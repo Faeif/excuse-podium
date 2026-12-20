@@ -215,25 +215,30 @@ class OpenRouterClient:
 
 
 class FallbackLLMClient:
-    """Tries primary provider, fails over to secondary, and finally emits explicit fallback=True."""
+    """Tries primary provider, fails over through ordered paid/backup chain, then stock fallback."""
 
     def __init__(
         self,
         primary: LLMClient,
         secondary: LLMClient | None = None,
         *,
+        fallbacks: tuple[LLMClient, ...] = (),
         total_budget_s: float | None = None,
     ) -> None:
         self._primary = primary
-        self._secondary = secondary
+        chain = list(fallbacks)
+        if secondary is not None and secondary not in chain:
+            chain.insert(0, secondary)
+        self._fallbacks = tuple(chain)
+        self._secondary = self._fallbacks[0] if self._fallbacks else None
         self._total_budget_s = total_budget_s
         self._lock = threading.Lock()
         self.failover_count = 0
         self.stock_fallback_count = 0
 
     def close(self) -> None:
-        for client in (self._primary, self._secondary):
-            if client is not None and hasattr(client, "close"):
+        for client in (self._primary, *self._fallbacks):
+            if hasattr(client, "close"):
                 client.close()  # type: ignore[misc]
 
     def __enter__(self) -> Self:
@@ -258,17 +263,25 @@ class FallbackLLMClient:
                 "primary llm failed; attempting failover",
                 extra={"cast_id": prompt.cast_id, **self._error_context(primary_err)},
             )
-            elapsed = time.monotonic() - started
-            within_budget = self._total_budget_s is None or elapsed < (self._total_budget_s * 0.85)
-            if self._secondary is not None and within_budget:
+            for idx, candidate in enumerate(self._fallbacks):
+                elapsed = time.monotonic() - started
+                within_budget = self._total_budget_s is None or elapsed < (
+                    self._total_budget_s * 0.85
+                )
+                if not within_budget:
+                    break
                 with self._lock:
                     self.failover_count += 1
                 try:
-                    return self._secondary.generate_cast_reply(prompt)
-                except Exception as secondary_err:
+                    return candidate.generate_cast_reply(prompt)
+                except Exception as fb_err:
                     logger.error(
-                        "secondary llm failed; using stock fallback",
-                        extra={"cast_id": prompt.cast_id, **self._error_context(secondary_err)},
+                        "fallback llm failed",
+                        extra={
+                            "cast_id": prompt.cast_id,
+                            "fallback_tier": idx + 1,
+                            **self._error_context(fb_err),
+                        },
                     )
             with self._lock:
                 self.stock_fallback_count += 1
@@ -293,52 +306,78 @@ def create_llm_client(settings: WorkerSettings) -> LLMClient:
     has_openrouter = bool(
         settings.openrouter_api_key and settings.openrouter_api_key.get_secret_value().strip()
     )
-    dual_provider = settings.llm_mode == "auto" and has_gemini and has_openrouter
+    has_paid_fallback = bool(
+        has_openrouter
+        and settings.openrouter_fallback_model.strip()
+        and settings.openrouter_fallback_model.strip() != settings.openrouter_model.strip()
+    )
+    has_failover = has_paid_fallback or (
+        settings.llm_mode == "auto" and has_gemini and has_openrouter
+    )
     primary_timeout = (
         max(0.5, settings.llm_timeout_seconds * 0.55)
-        if dual_provider
+        if has_failover
         else settings.llm_timeout_seconds
     )
     secondary_timeout = (
         max(0.5, settings.llm_timeout_seconds * 0.4)
-        if dual_provider
+        if has_failover
         else settings.llm_timeout_seconds
     )
 
     openrouter: LLMClient | None = None
+    openrouter_fallback: LLMClient | None = None
     if has_openrouter and settings.openrouter_api_key is not None:
+        or_key = settings.openrouter_api_key.get_secret_value().strip()
         openrouter = OpenRouterClient(
-            api_key=settings.openrouter_api_key.get_secret_value().strip(),
+            api_key=or_key,
             model=settings.openrouter_model,
             timeout_s=primary_timeout,
             max_output_tokens=settings.llm_max_output_tokens,
             base_url=settings.openrouter_base_url,
         )
+        if has_paid_fallback:
+            openrouter_fallback = OpenRouterClient(
+                api_key=or_key,
+                model=settings.openrouter_fallback_model.strip(),
+                timeout_s=secondary_timeout,
+                max_output_tokens=settings.llm_max_output_tokens,
+                base_url=settings.openrouter_base_url,
+            )
 
     gemini: LLMClient | None = None
     if has_gemini and settings.gemini_api_key is not None:
         gemini = GeminiDirectClient(
             api_key=settings.gemini_api_key.get_secret_value().strip(),
             model=settings.gemini_model,
-            timeout_s=secondary_timeout if dual_provider else primary_timeout,
+            timeout_s=secondary_timeout if has_failover else primary_timeout,
             max_output_tokens=settings.llm_max_output_tokens,
         )
 
     if settings.llm_mode == "gemini":
         if gemini is None:
             raise RuntimeError("GEMINI_API_KEY missing for LLM_MODE=gemini")
-        return FallbackLLMClient(primary=gemini, secondary=None)
+        return FallbackLLMClient(primary=gemini)
     if settings.llm_mode == "openrouter":
         if openrouter is None:
             raise RuntimeError("OPENROUTER_API_KEY missing for LLM_MODE=openrouter")
-        return FallbackLLMClient(primary=openrouter, secondary=None)
-    # LLM_MODE=auto: OpenRouter primary -> Google Gemini direct fallback
-    if openrouter is not None:
         return FallbackLLMClient(
             primary=openrouter,
-            secondary=gemini,
-            total_budget_s=settings.llm_timeout_seconds if dual_provider else None,
+            fallbacks=(openrouter_fallback,) if openrouter_fallback is not None else (),
+            total_budget_s=settings.llm_timeout_seconds if openrouter_fallback else None,
+        )
+    # LLM_MODE=auto: Paid OpenRouter Primary -> Paid Cross-Vendor Fallback -> Google Direct
+    if openrouter is not None:
+        chain: list[LLMClient] = []
+        if openrouter_fallback is not None:
+            chain.append(openrouter_fallback)
+        if gemini is not None:
+            chain.append(gemini)
+        return FallbackLLMClient(
+            primary=openrouter,
+            fallbacks=tuple(chain),
+            total_budget_s=settings.llm_timeout_seconds if chain else None,
         )
     if gemini is None:
         raise RuntimeError("No LLM provider key configured for LLM_MODE=auto")
-    return FallbackLLMClient(primary=gemini, secondary=None)
+    return FallbackLLMClient(primary=gemini)

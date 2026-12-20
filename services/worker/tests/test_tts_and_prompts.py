@@ -47,7 +47,10 @@ def test_livekit_llm_spec_prefers_openrouter_and_falls_back_to_google() -> None:
         gemini_api_key="gm-key",
         openrouter_api_key="or-key",
     )
-    assert build_livekit_llm_spec(s_both).provider == "openrouter"
+    spec_both = build_livekit_llm_spec(s_both)
+    assert spec_both.provider == "openrouter"
+    assert spec_both.model == "google/gemini-3.1-flash-lite"
+    assert spec_both.fallback_model == "anthropic/claude-haiku-5.5"
 
     s_google_only = WorkerSettings(
         _env_file=None,

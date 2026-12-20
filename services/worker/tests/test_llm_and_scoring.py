@@ -190,6 +190,24 @@ def test_fallback_client_counts_failover_and_stock_fallback_separately() -> None
     assert both_down.stock_fallback_count == 1
     assert res2.fallback is True and res2.provider == "stock-fallback"
 
+    # 3-tier chain: primary fails -> paid cross-vendor fallback succeeds (never hits tier 3)
+    tier3_calls = 0
+
+    class CountingTier3:
+        def generate_cast_reply(self, prompt: CastPromptInput) -> CastReply:
+            nonlocal tier3_calls
+            tier3_calls += 1
+            return MockLLMClient().generate_cast_reply(prompt)
+
+    chain = FallbackLLMClient(
+        primary=BrokenClient(),
+        fallbacks=(MockLLMClient(), CountingTier3()),
+    )
+    res3 = chain.generate_cast_reply(make_prompt())
+    assert res3.provider == "mock" and not res3.fallback
+    assert chain.failover_count == 1
+    assert tier3_calls == 0
+
 
 def test_schema_rejects_nan_inf_bool_extra_fields_and_caps_transcript_to_600() -> None:
     long_prompt = make_prompt(transcript="ก" * 900)

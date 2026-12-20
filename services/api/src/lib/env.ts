@@ -42,6 +42,7 @@ const RawEnv = z
     GEMINI_MODEL: z.string().trim().default('gemini-3.5-flash-lite'),
     OPENROUTER_API_KEY: z.string().trim().optional(),
     OPENROUTER_MODEL: z.string().trim().default('google/gemini-3.1-flash-lite'),
+    OPENROUTER_FALLBACK_MODEL: z.string().trim().default('anthropic/claude-haiku-5.5'),
     VOICE_MODE: z.enum(['mock', 'soniox']).default('mock'),
     SONIOX_API_KEY: z.string().trim().optional(),
     GCS_AUDIO_BUCKET: z.string().trim().optional(),

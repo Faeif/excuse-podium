@@ -71,6 +71,7 @@ export function registerLiveTalkRoutes<T extends { Variables: { requestId: strin
           geminiModel: deps.env.GEMINI_MODEL,
           openrouterApiKey: deps.env.OPENROUTER_API_KEY,
           openrouterModel: deps.env.OPENROUTER_MODEL,
+          openrouterFallbackModel: deps.env.OPENROUTER_FALLBACK_MODEL,
           voiceMode: deps.env.VOICE_MODE,
           sonioxApiKey: deps.env.SONIOX_API_KEY,
         }))
