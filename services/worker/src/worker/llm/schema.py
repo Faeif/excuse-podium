@@ -1,5 +1,6 @@
 import re
 import secrets
+import unicodedata
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
@@ -8,6 +9,19 @@ CastPose = Literal["neutral", "roast-laugh", "shocked-rage", "facepalm-done"]
 
 _FENCE_RE = re.compile(r"^```(?:json)?\s*|\s*```$", re.IGNORECASE)
 _NONCE_RE = re.compile(r"^[a-zA-Z0-9]{12,64}$")
+
+
+def sanitize_cast_line(raw: str, fallback: str = "ขอเวลาคิดแป๊บนะ!", max_chars: int = 140) -> str:
+    """Strip invisible Cf chars and flatten Cc control chars so LLM lines never fail wire schema."""
+    cleaned_chars = [
+        " " if unicodedata.category(ch) == "Cc" else ch
+        for ch in raw
+        if unicodedata.category(ch) != "Cf"
+    ]
+    normalized = " ".join(unicodedata.normalize("NFC", "".join(cleaned_chars)).split())[:max_chars]
+    if normalized:
+        return normalized
+    return " ".join(fallback.split())[:max_chars] or "..."
 
 
 class RawCastReply(BaseModel):
@@ -47,6 +61,8 @@ class CastPromptInput(BaseModel):
     system_prompt: str = Field(min_length=1, max_length=4000)
     situation: str = Field(min_length=1, max_length=400)
     transcript: str = Field(max_length=2000)
+    display_name: str = Field(default="", max_length=32)
+    previous_turns_summary: tuple[str, ...] = Field(default=(), max_length=3)
     nonce: str = Field(default_factory=lambda: secrets.token_hex(16))
     fallback_line: str = "ขอเวลาทีมงานประมวลผลคำแก้ตัวนี้สักครู่นะ!"
 
@@ -63,17 +79,23 @@ def strip_json_fences(raw_text: str) -> str:
     return _FENCE_RE.sub("", cleaned).strip()
 
 
-def clamp_cast_reply(cast_id: str, raw: RawCastReply, provider: str) -> CastReply:
+def clamp_cast_reply(
+    cast_id: str,
+    raw: RawCastReply,
+    provider: str,
+    *,
+    fallback_line: str = "ขอเวลาคิดแป๊บนะ!",
+) -> CastReply:
     clamped_score = round(min(10.0, max(0.0, raw.score)), 2)
     clamped_delta = max(-30, min(30, raw.score_delta))
-    trimmed_line = raw.line.strip()[:140]
+    trimmed_line = sanitize_cast_line(raw.line, fallback=fallback_line, max_chars=140)
     return CastReply(
         cast_id=cast_id,
         line=trimmed_line,
         score=clamped_score,
         score_delta=clamped_delta,
         pose=raw.pose,
-        provider=provider,
+        provider=provider[:64],
         fallback=False,
     )
 
