@@ -1,5 +1,21 @@
 {
-  "app": { "name": "Excuse Podium" },
-  "nav": { "episodes": "เลือกตอน", "create": "สร้างตอน", "settings": "ตั้งค่า" },
-  "roles": { "defendant": "จำเลย", "jury": "ลูกขุน", "host": "โฮสต์", "bot": "BOT" }
+  "app": {
+    "name": "Excuse Podium"
+  },
+  "nav": {
+    "episodes": "เลือกตอน",
+    "create": "สร้างตอน",
+    "settings": "ตั้งค่า"
+  },
+  "roles": {
+    "defendant": "จำเลย",
+    "jury": "ลูกขุน",
+    "host": "โฮสต์",
+    "bot": "BOT"
+  },
+  "preview": {
+    "title": "ตัวอย่างเวที",
+    "prev": "ฉากก่อนหน้า",
+    "next": "ฉากถัดไป"
+  }
 }

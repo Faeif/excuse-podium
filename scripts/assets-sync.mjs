@@ -32,7 +32,7 @@ async function ensureRaw(/** @type {string} */ hash) {
 async function build() {
   /** @type {Record<string, string>} */
   const renames = JSON.parse(readFileSync(join(ROOT, 'scripts/asset-renames.json'), 'utf8'))
-  rmSync(join(OUT, 'files'), { recursive: true, force: true })
+  rmSync(join(OUT, 'public/files'), { recursive: true, force: true })
   /** @type {Record<string, { kind: string, width: number, height: number, src: Record<string, string> }>} */
   const manifest = {}
   for (const [hash, id] of Object.entries(renames)) {
@@ -45,8 +45,12 @@ async function build() {
     const src = {}
     for (const w of widths.filter((w) => w <= width)) {
       const rel = `files/${kind}/${id.slice(kind.length + 1)}@${w}.webp`
-      mkdirSync(dirname(join(OUT, rel)), { recursive: true })
-      await input.clone().resize({ width: w }).webp({ quality: QUALITY }).toFile(join(OUT, rel))
+      mkdirSync(dirname(join(OUT, 'public', rel)), { recursive: true })
+      await input
+        .clone()
+        .resize({ width: w })
+        .webp({ quality: QUALITY })
+        .toFile(join(OUT, 'public', rel))
       src[w] = rel
     }
     manifest[id] = { kind, width, height, src }

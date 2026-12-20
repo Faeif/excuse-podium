@@ -9,7 +9,8 @@ const ROOT = fileURLToPath(new URL('.', import.meta.url))
 
 test('every manifest rendition exists on disk', () => {
   for (const entry of Object.values(manifest))
-    for (const rel of Object.values(entry.src)) expect(existsSync(ROOT + rel), rel).toBe(true)
+    for (const rel of Object.values(entry.src))
+      expect(existsSync(`${ROOT}public/${rel}`), rel).toBe(true)
 })
 
 test('assetPath picks the smallest rendition that is wide enough', () => {

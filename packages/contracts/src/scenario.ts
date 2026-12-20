@@ -15,6 +15,7 @@ export const CastMember = z.object({
   role: CastRole,
   asset: AssetId,
 })
+export type CastMember = z.infer<typeof CastMember>
 
 export const StageSpec = z
   .object({
