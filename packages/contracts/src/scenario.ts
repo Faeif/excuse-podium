@@ -4,7 +4,10 @@ export const LOCALES = ['th', 'en'] as const
 export const Locale = z.enum(LOCALES)
 export type Locale = z.infer<typeof Locale>
 
-export const Slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+export const Slug = z
+  .string()
+  .max(64)
+  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
 export type Slug = z.infer<typeof Slug>
 export const EpochMs = z.number().int().nonnegative()
 export const AssetId = z.string().regex(/^[a-z]+(?:\.[a-z0-9-]+)+$/)
@@ -27,7 +30,7 @@ export const StageSpec = z
   .object({
     id: Slug,
     backdrop: AssetId,
-    cast: z.array(CastMember).length(3),
+    cast: z.array(CastMember).min(1).max(3),
     situations: z.array(Slug).min(1),
   })
   .refine((s) => s.cast.filter((c) => c.role === 'lead').length === 1, {
@@ -75,6 +78,7 @@ export const GameRules = z
         mustSay: Points,
         banned: Points,
         challenge: Points,
+        snipeBonus: Points,
         predictCorrect: Points,
         juryTop: z.array(Points).min(1),
       })
@@ -95,6 +99,13 @@ export const GameRules = z
         aiWeight: z.number().min(0).max(1),
         crowdWeight: z.number().min(0).max(1),
         runoffGap: z.number().nonnegative(),
+        inputMultipliers: z
+          .object({
+            voice: z.number().gt(0).max(2),
+            text: z.number().gt(0).max(2),
+            choice: z.number().gt(0).max(2),
+          })
+          .strict(),
       })
       .strict()
       .refine((s) => Math.abs(s.aiWeight + s.crowdWeight - 1) < 1e-9, {

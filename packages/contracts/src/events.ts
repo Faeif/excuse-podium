@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { EpisodeRunState } from './episode.ts'
 import { RoomPhase } from './phase.ts'
 import { Player, RoomCode } from './player.ts'
 import { RoomSnapshot, SabotageCardEntry } from './room.ts'
@@ -45,6 +46,14 @@ export const SSEEvent = z.discriminatedUnion('type', [
     .strict(),
   z
     .object({
+      type: z.literal('player.ready'),
+      ...EventMeta,
+      playerId: z.string().min(1).max(64),
+      readyPlayerIds: z.array(z.string().min(1).max(64)).max(16),
+    })
+    .strict(),
+  z
+    .object({
       type: z.literal('card.thrown'),
       ...EventMeta,
       card: SabotageCardEntry,
@@ -82,6 +91,14 @@ export const SSEEvent = z.discriminatedUnion('type', [
       ...EventMeta,
       stickerId: AssetId,
       count: z.number().int().min(1).max(50),
+      poleDelta: z.number().int().min(-50).max(50),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal('episode.blockChanged'),
+      ...EventMeta,
+      episodeRun: EpisodeRunState,
     })
     .strict(),
   z

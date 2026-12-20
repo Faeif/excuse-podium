@@ -25,16 +25,17 @@ function loadFixture<T = unknown>(name: string): T {
 }
 
 describe('runtime contracts golden fixtures', () => {
-  it('parses valid RoomSnapshot, TurnRequest, TurnResponse, and all 10 SSEEvent variants', () => {
+  it('parses valid RoomSnapshot, TurnRequest, TurnResponse, and all 12 SSEEvent variants', () => {
     const snap = RoomSnapshot.parse(loadFixture('room-snapshot.valid.json'))
     expect(snap.rules.seconds.prep).toBe(30)
+    expect(snap.rules.points.snipeBonus).toBe(200)
     expect(() => TurnRequest.parse(loadFixture('turn-request.valid.json'))).not.toThrow()
     expect(() => TurnResponse.parse(loadFixture('turn-response.valid.json'))).not.toThrow()
 
     const events = loadFixture<unknown[]>('sse-events.valid.json')
-    expect(events).toHaveLength(10)
+    expect(events).toHaveLength(12)
     const types = new Set(events.map((e) => SSEEvent.parse(e).type))
-    expect(types.size).toBe(10)
+    expect(types.size).toBe(12)
 
     expect(CreateRoomRequest.parse({ stageId: 'classroom-r301' })).toEqual({
       stageId: 'classroom-r301',
