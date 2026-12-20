@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+MAX_BYTES=$((2 * 1024 * 1024))
+
+gitleaks git --staged --no-banner --redact
+
+oversized=0
+while IFS= read -r -d '' f; do
+  [ -f "$f" ] || continue
+  size=$(wc -c <"$f")
+  if [ "$size" -gt "$MAX_BYTES" ]; then
+    echo "BLOCKED: $f is $((size / 1024)) KB (limit 2048 KB). Optimize it with scripts/assets-sync." >&2
+    oversized=1
+  fi
+done < <(git diff --cached --name-only --diff-filter=AM -z)
+[ "$oversized" -eq 0 ]
+
+pnpm -s lint:no-hardcode
+pnpm -s exec biome check --staged --no-errors-on-unmatched
+
+if git diff --cached --name-only | grep -q '\.py$'; then
+  ruff check --force-exclude $(git diff --cached --name-only --diff-filter=AM -- '*.py')
+fi
