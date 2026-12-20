@@ -1,8 +1,14 @@
 # Design screens (Purist export)
 
-Source: Purist file `nSgh3a2g9BXGY7rS`, page "V2 · Sitcom Stage". Exported 2026-12-20 at 1200 px wide. Re-export after design changes.
+Source: Purist file `nSgh3a2g9BXGY7rS`, page "V2 · Sitcom Stage" + page "Flows" (unified 2-layer `EpisodeRunner` + `SceneFSM` diagram). Re-exported 2026-12-20 at 1200 px wide.
 
 Files are named `<section>-<order>-<frame>.webp`, ordered left to right as the flow runs on the canvas.
+
+## § 0 Engine & Scenario Spec
+
+|  #  | Frame            | File                                                                         |
+| :-: | :--------------- | :--------------------------------------------------------------------------- |
+|  1  | Scenario Library | [screens/0-01-scenario-library.webp](screens/0-01-scenario-library.webp)     |
 
 ## § 1 Entry
 
@@ -72,7 +78,7 @@ Files are named `<section>-<order>-<frame>.webp`, ordered left to right as the f
 | 10  | Results              | [screens/5-10-results.webp](screens/5-10-results.webp)                       |
 | 11  | Ending Card          | [screens/5-11-ending-card.webp](screens/5-11-ending-card.webp)               |
 
-## § 6 Phone
+## § 6B Phone Hub, Solo, Story & Live (W2/W3)
 
 |  #  | Frame                   | File                                                                               |
 | :-: | :---------------------- | :--------------------------------------------------------------------------------- |
@@ -95,7 +101,7 @@ Files are named `<section>-<order>-<frame>.webp`, ordered left to right as the f
 | 17  | Phone · My Episodes     | [screens/6-17-phone-my-episodes.webp](screens/6-17-phone-my-episodes.webp)         |
 | 18  | Phone · Settings        | [screens/6-18-phone-settings.webp](screens/6-18-phone-settings.webp)               |
 
-## § 7 Legacy Phone
+## § 6A Phone Party Core — Join, Sabotage, Record, Vote (W1 Demo)
 
 |  #  | Frame                | File                                                                             |
 | :-: | :------------------- | :------------------------------------------------------------------------------- |
