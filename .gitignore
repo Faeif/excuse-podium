@@ -18,3 +18,4 @@ docs/research/assets-raw/
 test-results/
 playwright-report/
 /apps/web/screenshots/
+.neon
