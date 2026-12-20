@@ -1,5 +1,5 @@
 import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams, useSearch } from 'wouter'
 import { stages } from '../content.ts'
@@ -14,11 +14,11 @@ import { useRoomStream } from '../lib/sse.ts'
 import { detectInAppBrowser, getInAppBrowserBannerText } from '../lib/ua.ts'
 import { Button, Card, PhoneShell, Pill } from '../ui/index.ts'
 import { DefendantRecorder } from '../voice/DefendantRecorder.tsx'
-import { LiveTalkStage } from '../voice/LiveTalkStage.tsx'
-import { useLiveTalkSession } from '../voice/useLiveTalkSession.ts'
+import { type LiveTalkBilling, LiveTalkStage } from '../voice/LiveTalkStage.tsx'
+import { MAX_WHISPERS_PER_SCENE, useLiveTalkSession } from '../voice/useLiveTalkSession.ts'
 
 export function PhoneJoinPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const params = useParams<{ code: string }>()
   const search = useSearch()
   const qs = new URLSearchParams(search)
@@ -32,7 +32,27 @@ export function PhoneJoinPage() {
   )
   const [lastSubmitText, setLastSubmitText] = useState<string | null>(null)
 
-  const playerToken = qs.get('token')
+  const queryToken = qs.get('token')
+  const tokenStorageKey = `ep:roomToken:${roomCode}`
+  const playerToken = useMemo(() => {
+    if (queryToken) return queryToken
+    if (typeof window === 'undefined') return null
+    try {
+      return window.sessionStorage.getItem(tokenStorageKey)
+    } catch {
+      return null
+    }
+  }, [queryToken, tokenStorageKey])
+
+  useEffect(() => {
+    if (!queryToken || typeof window === 'undefined') return
+    try {
+      window.sessionStorage.setItem(tokenStorageKey, queryToken)
+    } catch {
+      // Ignore private-mode storage restrictions
+    }
+  }, [queryToken, tokenStorageKey])
+
   const requestedPhase = qs.get('phase')
   const directLiveMode = !fakeMode && requestedPhase === 'LIVE' && Boolean(playerToken)
 
@@ -80,7 +100,16 @@ export function PhoneJoinPage() {
     leadCharacterId: leadCastId,
     initialThreads: demoPayload.dmThreads,
     initialLine: demoPayload.characterLine,
+    defaultCurrency: i18n.language.startsWith('th') ? 'thb' : 'usd',
   })
+  const billing: LiveTalkBilling = {
+    ...liveSession,
+    wallet: fakeMode ? demoPayload.wallet : liveSession.wallet,
+    claimDailyCheckin: () => void liveSession.claimDailyCheckin(),
+    startCheckout: (packId, currency) => void liveSession.startCheckout(packId, currency),
+    onRequestVoiceNote: (msg, targetCharacterId) =>
+      void liveSession.requestVoiceNote(msg.id, targetCharacterId, msg.text),
+  }
 
   // Full-bleed Live Talk + In-Game Secret Phone DM
   if (activePhase === 'LIVE') {
@@ -103,8 +132,8 @@ export function PhoneJoinPage() {
           canSpeak={fakeMode ? true : liveSession.canSpeak}
           meters={demoPayload.meters}
           choices={demoPayload.choices}
-          whispersRemaining={fakeMode ? 2 : liveSession.whispersRemaining}
-          maxWhispers={2}
+          whispersRemaining={fakeMode ? MAX_WHISPERS_PER_SCENE : liveSession.whispersRemaining}
+          maxWhispers={MAX_WHISPERS_PER_SCENE}
           suspicionRisk={fakeMode ? 12 : liveSession.suspicionRisk}
           jealousyAlert={fakeMode ? null : liveSession.jealousyAlert}
           dmThreads={fakeMode ? demoPayload.dmThreads : liveSession.dmThreads}
@@ -117,6 +146,7 @@ export function PhoneJoinPage() {
             void liveSession.sendDm(payload)
           }}
           onPlayVoiceNote={liveSession.playVoiceNote}
+          billing={billing}
         />
 
         {fakeMode && (

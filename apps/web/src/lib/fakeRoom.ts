@@ -7,6 +7,7 @@ import {
 } from '@ep/contracts'
 import rulesJson from '../../../../packages/scenarios/rules.json' with { type: 'json' }
 import { stages } from '../content.ts'
+import type { WalletView } from './billing.ts'
 
 export type FakeDisplayPhase = RoomPhase | 'RECORD' | 'LIVE'
 
@@ -188,7 +189,7 @@ export function buildFakeLiveDemoPayload(stageId = 'rooftop-mookata') {
               roleLabel: 'เพื่อนร่วมแก๊ง · ช่วยเตี๊ยมได้',
               unreadCount: 1,
               turnsUsed: 0,
-              maxTurns: 2,
+              maxTurns: 30,
               quickReplies: ['ช่วยยืนยันให้หน่อย!', 'เดี๋ยวเลี้ยงน้ำปั่น!'],
               messages: [],
             },
@@ -203,13 +204,24 @@ export function buildFakeLiveDemoPayload(stageId = 'rooftop-mookata') {
               unreadCount: 0,
               isGossipRisk: true,
               turnsUsed: 0,
-              maxTurns: 2,
+              maxTurns: 30,
               quickReplies: ['อย่าเพิ่งบอกนะ!', 'เรื่องนี้ความลับสุดยอด'],
               messages: [],
             },
           ]
         : []),
     ],
+    wallet: {
+      paidBalance: 0,
+      promoBalance: 100,
+      totalBalance: 100,
+      liveMinutesRemaining: 10,
+      promoExpiresAt: null,
+      canClaimDaily: true,
+      checkinStreak: 2,
+      firstTopupAvailable: true,
+      passActiveUntil: null,
+    } satisfies WalletView,
     recorderDefendantName: 'บอส',
     recorderMustWords: ['แฟลชไดรฟ์'],
     recorderBannedWords: ['ลืม'],

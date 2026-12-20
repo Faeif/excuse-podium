@@ -1,7 +1,21 @@
 import { type RemoteTrack, Room, RoomEvent, Track } from 'livekit-client'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { DmChatMessage, DmContactThread } from './InGamePhoneDrawer.tsx'
+import { type BillingCurrency, VoiceNoteResponse, WalletEnvelope } from '../lib/billing.ts'
+import {
+  type DmChatMessage,
+  type DmContactThread,
+  sliceByCodePoints,
+} from './InGamePhoneDrawer.tsx'
 import type { LiveChoiceOption } from './LiveTalkStage.tsx'
+import { useCoinWallet } from './useCoinWallet.ts'
+
+/** Mirrors services/api MAX_WHISPERS_PER_SCENE: DMs are free text, the fun risk is suspicion, not a lock. */
+export const MAX_WHISPERS_PER_SCENE = 10
+const LIVE_VOICE_TICK_MS = 12_000
+const VOICE_NOTE_MAX_CHARS = 180
+const VOICE_NOTE_TIMEOUT_MS = 15_000
+
+export type VoiceNoteStatus = 'loading' | 'error'
 
 export interface LiveTalkSessionParams {
   enabled: boolean
@@ -12,6 +26,7 @@ export interface LiveTalkSessionParams {
   leadCharacterId: string
   initialThreads: readonly DmContactThread[]
   initialLine: string
+  defaultCurrency: BillingCurrency
   apiBaseUrl?: string
 }
 
@@ -65,14 +80,25 @@ export function useLiveTalkSession(params: LiveTalkSessionParams) {
   const [characterLine, setCharacterLine] = useState(params.initialLine)
   const [liveTranscript, setLiveTranscript] = useState('')
   const [dmThreads, setDmThreads] = useState<DmContactThread[]>(() => [...params.initialThreads])
-  const [whispersRemaining, setWhispersRemaining] = useState(2)
+  const [whispersRemaining, setWhispersRemaining] = useState(MAX_WHISPERS_PER_SCENE)
   const [suspicionRisk, setSuspicionRisk] = useState(0)
   const [jealousyAlert, setJealousyAlert] = useState<string | null>(null)
   const [isSendingDm, setIsSendingDm] = useState(false)
+  const [isMicOn, setIsMicOn] = useState(false)
+  const [voiceNoteStatus, setVoiceNoteStatus] = useState<Record<string, VoiceNoteStatus>>({})
 
   const roomRef = useRef<Room | null>(null)
   const audioElsRef = useRef<HTMLMediaElement[]>([])
   const base = (params.apiBaseUrl ?? '').replace(/\/$/, '')
+  const roomPath = `${base}/api/rooms/${encodeURIComponent(params.roomCode.toUpperCase())}`
+
+  const coinWallet = useCoinWallet({
+    enabled: params.enabled,
+    playerToken: params.playerToken,
+    apiBase: base,
+    defaultCurrency: params.defaultCurrency,
+  })
+  const { setWallet, openCoinShop } = coinWallet
 
   useEffect(() => {
     setCharacterLine(params.initialLine)
@@ -160,6 +186,7 @@ export function useLiveTalkSession(params: LiveTalkSessionParams) {
           setIsConnected(false)
           setIsUserSpeaking(false)
           setIsAiSpeaking(false)
+          setIsMicOn(false)
         })
 
         await room.connect(session.url, session.token)
@@ -199,7 +226,54 @@ export function useLiveTalkSession(params: LiveTalkSessionParams) {
     const nextEnabled = !room.localParticipant.isMicrophoneEnabled
     void room.localParticipant.setMicrophoneEnabled(nextEnabled)
     setIsUserSpeaking(nextEnabled)
+    setIsMicOn(nextEnabled)
   }, [canSpeak])
+
+  const muteForEmptyWallet = useCallback(() => {
+    void roomRef.current?.localParticipant.setMicrophoneEnabled(false)
+    setIsMicOn(false)
+    setIsUserSpeaking(false)
+    openCoinShop()
+  }, [openCoinShop])
+
+  useEffect(() => {
+    if (!isConnected || !isMicOn || !params.playerToken) return
+    const sessionId = crypto.randomUUID()
+    let tick = 0
+    const timer = window.setInterval(async () => {
+      if (!roomRef.current?.localParticipant.isMicrophoneEnabled) return
+      tick += 1
+      try {
+        const res = await fetch(`${base}/api/billing/spend`, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${params.playerToken}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            action: 'live_voice_12s',
+            idempotencyKey: `live:${sessionId}:${tick}`,
+            refId: params.roomCode.toUpperCase(),
+          }),
+          signal: AbortSignal.timeout(LIVE_VOICE_TICK_MS),
+        })
+        if (res.status !== 402 && !res.ok) return
+        setWallet(WalletEnvelope.parse(await res.json()).wallet)
+        if (res.status === 402) muteForEmptyWallet()
+      } catch {
+        // shortcut: a dropped metering tick is not retried; next tick bills normally
+      }
+    }, LIVE_VOICE_TICK_MS)
+    return () => window.clearInterval(timer)
+  }, [
+    isConnected,
+    isMicOn,
+    params.playerToken,
+    params.roomCode,
+    base,
+    setWallet,
+    muteForEmptyWallet,
+  ])
 
   const bargeIn = useCallback(() => {
     void roomRef.current?.startAudio().catch(() => {})
@@ -230,24 +304,21 @@ export function useLiveTalkSession(params: LiveTalkSessionParams) {
       if (!params.playerToken) return
       setIsSendingDm(true)
       try {
-        const res = await fetch(
-          `${base}/api/rooms/${encodeURIComponent(params.roomCode.toUpperCase())}/dm`,
-          {
-            method: 'POST',
-            headers: {
-              Authorization: `Bearer ${params.playerToken}`,
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              sceneId: params.sceneId,
-              leadCharacterId: params.leadCharacterId,
-              targetCharacterId: payload.targetCharacterId,
-              senderDisplayName: params.displayName,
-              message: payload.message,
-              requestVoiceNote: payload.requestVoiceNote,
-            }),
+        const res = await fetch(`${roomPath}/dm`, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${params.playerToken}`,
+            'Content-Type': 'application/json',
           },
-        )
+          body: JSON.stringify({
+            sceneId: params.sceneId,
+            leadCharacterId: params.leadCharacterId,
+            targetCharacterId: payload.targetCharacterId,
+            senderDisplayName: params.displayName,
+            message: payload.message,
+            requestVoiceNote: payload.requestVoiceNote,
+          }),
+        })
         if (!res.ok) return
         const data = (await res.json()) as DmApiResponse
         setWhispersRemaining(data.whispersRemaining)
@@ -286,14 +357,7 @@ export function useLiveTalkSession(params: LiveTalkSessionParams) {
         setIsSendingDm(false)
       }
     },
-    [
-      params.playerToken,
-      params.roomCode,
-      params.sceneId,
-      params.leadCharacterId,
-      params.displayName,
-      base,
-    ],
+    [params.playerToken, params.sceneId, params.leadCharacterId, params.displayName, roomPath],
   )
 
   const playVoiceNote = useCallback((message: DmChatMessage) => {
@@ -301,6 +365,64 @@ export function useLiveTalkSession(params: LiveTalkSessionParams) {
     const audio = new Audio(message.voiceNoteUrl)
     void audio.play().catch(() => {})
   }, [])
+
+  const requestVoiceNote = useCallback(
+    async (messageId: string, targetCharacterId: string, text: string) => {
+      if (!params.playerToken) return
+      setVoiceNoteStatus((prev) => ({ ...prev, [messageId]: 'loading' }))
+      const settle = (status: VoiceNoteStatus | null) =>
+        setVoiceNoteStatus((prev) => {
+          const next = { ...prev }
+          if (status) next[messageId] = status
+          else delete next[messageId]
+          return next
+        })
+      try {
+        const res = await fetch(`${roomPath}/dm/voice-note`, {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${params.playerToken}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            turnId: messageId,
+            targetCharacterId,
+            text: sliceByCodePoints(text, VOICE_NOTE_MAX_CHARS),
+          }),
+          signal: AbortSignal.timeout(VOICE_NOTE_TIMEOUT_MS),
+        })
+        const body: unknown = await res.json()
+        if (res.status === 402) {
+          setWallet(WalletEnvelope.parse(body).wallet)
+          openCoinShop()
+          settle(null)
+          return
+        }
+        if (!res.ok) throw new Error(`voice-note ${res.status}`)
+        const data = VoiceNoteResponse.parse(body)
+        if (data.wallet) setWallet(data.wallet)
+        const url = data.voiceNoteAudioUrl
+        if (!url) throw new Error('voice-note: no audio')
+        setDmThreads((prev) =>
+          prev.map((thread) =>
+            thread.characterId !== targetCharacterId
+              ? thread
+              : {
+                  ...thread,
+                  messages: thread.messages.map((m) =>
+                    m.id === messageId ? { ...m, voiceNoteUrl: url } : m,
+                  ),
+                },
+          ),
+        )
+        settle(null)
+        if (typeof Audio !== 'undefined') void new Audio(url).play().catch(() => {})
+      } catch {
+        settle('error')
+      }
+    },
+    [params.playerToken, roomPath, setWallet, openCoinShop],
+  )
 
   return {
     isConnected,
@@ -320,5 +442,8 @@ export function useLiveTalkSession(params: LiveTalkSessionParams) {
     pickChoice,
     sendDm,
     playVoiceNote,
+    requestVoiceNote,
+    voiceNoteStatus,
+    ...coinWallet,
   }
 }

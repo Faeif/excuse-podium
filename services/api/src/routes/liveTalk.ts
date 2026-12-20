@@ -1,5 +1,6 @@
 import { RoomCode } from '@ep/contracts'
 import type { Hono } from 'hono'
+import { COIN_COSTS, type WalletStore } from '../domain/billing.ts'
 import {
   buildDmTurnInput,
   createLiveDmDispatcher,
@@ -10,7 +11,9 @@ import {
   LiveKitTokenRequest,
   LruDmQuotaStore,
   mintLiveKitSession,
+  OnDemandVoiceNoteRequest,
   type RoomSceneContext,
+  synthesizeWhisperVoiceNote,
 } from '../domain/liveTalk.ts'
 import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
 import { SlidingWindowLimiter } from '../domain/voice.ts'
@@ -20,6 +23,8 @@ import { AppError } from '../lib/errors.ts'
 export type LiveTalkRouteDeps = {
   env: ApiEnv
   dmQuotaStore?: DmQuotaStore
+  walletStore?: WalletStore
+  fetchFn?: typeof fetch
   tokenLimiter?: SlidingWindowLimiter
   dmLimiter?: SlidingWindowLimiter
   isPlayerRevoked?: (roomCode: string, playerId: string) => Promise<boolean> | boolean
@@ -59,8 +64,8 @@ export function registerLiveTalkRoutes<T extends { Variables: { requestId: strin
   deps: LiveTalkRouteDeps,
 ) {
   const dmQuotaStore: DmQuotaStore = deps.dmQuotaStore ?? new LruDmQuotaStore()
-  const tokenLimiter = deps.tokenLimiter ?? new SlidingWindowLimiter(10, 60_000)
-  const dmLimiter = deps.dmLimiter ?? new SlidingWindowLimiter(12, 60_000)
+  const tokenLimiter = deps.tokenLimiter ?? new SlidingWindowLimiter(15, 60_000)
+  const dmLimiter = deps.dmLimiter ?? new SlidingWindowLimiter(25, 60_000)
   const dispatchDmTurn: DmTurnDispatcher =
     deps.dispatchDmTurn ??
     (deps.env.LLM_MODE === 'mock'
@@ -193,6 +198,67 @@ export function registerLiveTalkRoutes<T extends { Variables: { requestId: strin
       unlockedCardTitle: dispatched.unlockedCardTitle,
       persisted: dispatched.persisted,
       observableEvent: dispatchInput.observableEvent,
+    })
+  })
+
+  app.post('/api/rooms/:code/dm/voice-note', async (c) => {
+    const claims = await requireValidRoomMember(
+      c.req.header('authorization'),
+      c.req.param('code'),
+      deps.env.ROOM_TOKEN_SECRET,
+      deps.isPlayerRevoked,
+    )
+    if (claims.role !== 'defendant' && claims.role !== 'host') {
+      throw new AppError(403, 'FORBIDDEN')
+    }
+    if (!dmLimiter.allow(`${claims.roomCode}:${claims.playerId}:vn`)) {
+      throw new AppError(429, 'RATE_LIMITED')
+    }
+
+    const rawBody = await c.req.json().catch(() => null)
+    const parsed = OnDemandVoiceNoteRequest.safeParse(rawBody)
+    if (!parsed.success) {
+      throw new AppError(400, 'BAD_REQUEST')
+    }
+
+    let updatedWallet = null
+    if (deps.walletStore) {
+      const spend = await deps.walletStore.spendCoins({
+        userId: `player:${claims.playerId}`,
+        amount: COIN_COSTS.voiceNote,
+        reason: 'voice_note',
+        idempotencyKey: `voice_note:${claims.roomCode}:${claims.playerId}:${parsed.data.turnId}`,
+        refId: parsed.data.turnId,
+      })
+      if (!spend.ok) {
+        return c.json(
+          { error: 'QUOTA_EXCEEDED', requiredCoins: COIN_COSTS.voiceNote, wallet: spend.wallet },
+          402,
+        )
+      }
+      updatedWallet = spend.wallet
+    }
+
+    const sceneCtx = deps.resolveSceneContext
+      ? await deps.resolveSceneContext(claims.roomCode, {})
+      : null
+    const voiceId = sceneCtx?.castById[parsed.data.targetCharacterId]?.voiceId ?? 'Daniel'
+
+    let voiceNoteAudioUrl: string | null = null
+    if (deps.env.VOICE_MODE === 'soniox' && deps.env.SONIOX_API_KEY) {
+      voiceNoteAudioUrl = await synthesizeWhisperVoiceNote({
+        sonioxApiKey: deps.env.SONIOX_API_KEY,
+        voiceId,
+        text: parsed.data.text,
+        doFetch: deps.fetchFn ?? fetch,
+      })
+    }
+
+    return c.json({
+      turnId: parsed.data.turnId,
+      voiceNoteAudioUrl,
+      spent: COIN_COSTS.voiceNote,
+      wallet: updatedWallet,
     })
   })
 }

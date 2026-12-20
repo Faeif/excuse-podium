@@ -1,6 +1,15 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import i18n from '../app/i18n.ts'
+import { CoinEnergyBar } from '../components/CoinEnergyBar.tsx'
+import { CoinShopModal } from '../components/CoinShopModal.tsx'
+import type {
+  BillingCurrency,
+  BillingErrorCode,
+  CatalogResponse,
+  PackId,
+  WalletView,
+} from '../lib/billing.ts'
 import { play } from '../sfx/sfx.ts'
 import {
   countTotalUnreadDms,
@@ -31,6 +40,25 @@ export interface LiveChallengeCard {
   title: string
   rule: string
   bonusLabel?: string
+}
+
+export interface LiveTalkBilling {
+  wallet: WalletView | null
+  catalog: CatalogResponse | null
+  currency: BillingCurrency
+  coinShopOpen: boolean
+  billingError: BillingErrorCode | null
+  isClaimingDaily: boolean
+  checkoutPackId: PackId | null
+  topupSucceeded: boolean
+  voiceNoteStatus: Readonly<Record<string, 'loading' | 'error'>>
+  setCurrency: (currency: BillingCurrency) => void
+  openCoinShop: () => void
+  closeCoinShop: () => void
+  claimDailyCheckin: () => void
+  startCheckout: (packId: PackId, currency: BillingCurrency) => void
+  dismissTopupSuccess: () => void
+  onRequestVoiceNote: (message: DmChatMessage, targetCharacterId: string) => void
 }
 
 export interface LiveTalkStageProps {
@@ -65,9 +93,12 @@ export interface LiveTalkStageProps {
     requestVoiceNote: boolean
   }) => void
   onPlayVoiceNote?: (message: DmChatMessage) => void
+  billing?: LiveTalkBilling | null
 }
 
 const MAX_TYPED_TURN_CHARS = 140
+const LOW_COIN_BANNER_THRESHOLD = 20
+const TOPUP_TOAST_MS = 5_000
 
 export function getLiveInputMultiplier(mode: LiveInputMode): number {
   if (mode === 'voice') return 1.0
@@ -162,6 +193,7 @@ export function LiveTalkStage({
   onPickChoice,
   onSendDm,
   onPlayVoiceNote,
+  billing = null,
 }: LiveTalkStageProps) {
   const { t } = useTranslation()
   const isDesktop = useIsDesktopLayout()
@@ -187,6 +219,16 @@ export function LiveTalkStage({
   const primaryDisabled = !isConnected || (!canSpeak && !canBargeIn)
   const sanitizedTyped = sanitizeDmMessage(typedDraft)
   const clampedRisk = Math.max(0, Math.min(100, Math.round(suspicionRisk)))
+  const wallet = billing?.wallet ?? null
+  const showLowCoinBanner = wallet !== null && wallet.totalBalance < LOW_COIN_BANNER_THRESHOLD
+  const dismissTopup = billing?.dismissTopupSuccess
+  const topupSucceeded = billing?.topupSucceeded ?? false
+
+  useEffect(() => {
+    if (!topupSucceeded || !dismissTopup) return
+    const timer = window.setTimeout(dismissTopup, TOPUP_TOAST_MS)
+    return () => window.clearTimeout(timer)
+  }, [topupSucceeded, dismissTopup])
 
   const micStatus = getMicLockLabel({
     isConnected,
@@ -247,27 +289,81 @@ export function LiveTalkStage({
           >
             {isConnected ? t('voice.live.badgeLive') : t('voice.live.badgeConnecting')}
           </span>
-          <span className="min-w-0 truncate rounded-pill border-2 border-cream/30 bg-ink/80 px-3 py-1 font-display text-caption font-bold text-cream">
+          <span className="hidden min-w-0 truncate rounded-pill border-2 border-cream/30 bg-ink/80 px-3 py-1 sm:inline font-display text-caption font-bold text-cream">
             {sceneTitle} · {beatLabel}
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            play('tap')
-            setPhoneOpen(true)
-          }}
-          className="relative flex min-h-11 shrink-0 items-center gap-2 rounded-pill border-3 border-ink bg-marquee px-4 py-1.5 font-display text-label font-extrabold text-ink shadow-offset-onair"
-        >
-          <span>{t('voice.live.secretChatBtn')}</span>
-          {unreadDms > 0 && (
-            <span className="rounded-pill bg-onair px-2 py-0.5 text-micro font-black text-cream">
-              {unreadDms}
-            </span>
+        <div className="flex shrink-0 items-center gap-2">
+          {billing && wallet && (
+            <CoinEnergyBar
+              totalCoins={wallet.totalBalance}
+              liveMinutes={wallet.liveMinutesRemaining}
+              canClaimDaily={wallet.canClaimDaily}
+              onOpenShop={billing.openCoinShop}
+            />
           )}
-        </button>
+          <button
+            type="button"
+            onClick={() => {
+              play('tap')
+              setPhoneOpen(true)
+            }}
+            className="relative flex min-h-11 shrink-0 items-center gap-2 rounded-pill border-3 border-ink bg-marquee px-4 py-1.5 font-display text-label font-extrabold text-ink shadow-offset-onair"
+          >
+            <span>{t('voice.live.secretChatBtn')}</span>
+            {unreadDms > 0 && (
+              <span className="rounded-pill bg-onair px-2 py-0.5 text-micro font-black text-cream">
+                {unreadDms}
+              </span>
+            )}
+          </button>
+        </div>
       </header>
+
+      {billing && wallet && showLowCoinBanner && (
+        <div
+          role="status"
+          className={`relative z-10 mx-4 mt-2 flex items-center justify-between gap-2 rounded-md border-2 border-ink px-3 py-1.5 ${
+            wallet.totalBalance === 0 ? 'bg-onair text-cream' : 'bg-drama text-ink'
+          }`}
+        >
+          <span className="font-display text-caption font-extrabold">
+            {wallet.totalBalance === 0
+              ? t('voice.billing.emptyBanner')
+              : t('voice.billing.lowBanner', { minutes: wallet.liveMinutesRemaining })}
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              play('tap')
+              billing.openCoinShop()
+            }}
+            className="min-h-11 shrink-0 rounded-pill border-2 border-ink bg-marquee px-3 py-1 font-display text-caption font-extrabold text-ink shadow-offset-onair"
+          >
+            {t('voice.billing.topupCta')}
+          </button>
+        </div>
+      )}
+
+      {billing?.topupSucceeded && (
+        <div
+          role="status"
+          className="fixed inset-x-4 top-4 z-50 mx-auto flex max-w-md items-center justify-between gap-2 rounded-card border-3 border-ink bg-saved px-4 py-3 text-ink shadow-stage motion-safe:animate-bounce"
+        >
+          <span className="font-display text-label font-black">
+            {t('voice.billing.topupSuccess')}
+          </span>
+          <button
+            type="button"
+            aria-label={t('common.dismissToast')}
+            onClick={billing.dismissTopupSuccess}
+            className="flex size-11 shrink-0 items-center justify-center rounded-pill border-2 border-ink bg-paper font-display font-black"
+          >
+            ✕
+          </button>
+        </div>
+      )}
 
       {/* Visual Progress Meters + Main-Stage Suspicion Pill + Active Challenge Card */}
       <div className="relative z-10 mt-2 flex flex-col gap-2 px-4">
@@ -468,6 +564,11 @@ export function LiveTalkStage({
         onSelectThread={setActiveThreadId}
         onSendMessage={onSendDm}
         onPlayVoiceNote={onPlayVoiceNote}
+        onRequestVoiceNote={
+          billing ? (msg) => billing.onRequestVoiceNote(msg, activeThreadId) : undefined
+        }
+        voiceNoteStatus={billing?.voiceNoteStatus}
+        voiceNoteCost={billing?.catalog?.costs.voiceNote ?? null}
         onUseUnlockedCard={(cardTitle) => {
           setShowTyping(true)
           setTypedDraft(
@@ -479,6 +580,22 @@ export function LiveTalkStage({
         }}
         onClose={() => setPhoneOpen(false)}
       />
+
+      {billing && (
+        <CoinShopModal
+          open={billing.coinShopOpen}
+          wallet={wallet}
+          catalog={billing.catalog}
+          currency={billing.currency}
+          onCurrencyChange={billing.setCurrency}
+          isClaimingDaily={billing.isClaimingDaily}
+          onClaimDaily={billing.claimDailyCheckin}
+          checkoutPackId={billing.checkoutPackId}
+          errorCode={billing.billingError}
+          onBuy={(packId) => billing.startCheckout(packId, billing.currency)}
+          onClose={billing.closeCoinShop}
+        />
+      )}
     </section>
   )
 }

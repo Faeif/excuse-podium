@@ -2,6 +2,9 @@ import { assetUrl } from '@ep/assets'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'wouter'
+import { CoinEnergyBar } from '../components/CoinEnergyBar.tsx'
+import { CoinShopModal } from '../components/CoinShopModal.tsx'
+import { useCoinWallet } from '../voice/useCoinWallet.ts'
 import { LanguageSwitcher } from './LanguageSwitcher.tsx'
 
 export interface StageFrameProps {
@@ -18,7 +21,13 @@ const NAV_ITEMS = [
 
 export function StageFrame({ children, fullBleed = false, hideNav = false }: StageFrameProps) {
   const [location] = useLocation()
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const billing = useCoinWallet({
+    enabled: !hideNav,
+    playerToken: null,
+    apiBase: '',
+    defaultCurrency: i18n.language.startsWith('th') ? 'thb' : 'usd',
+  })
 
   return (
     <div className="flex min-h-dvh w-full flex-col bg-ink text-cream">
@@ -52,6 +61,12 @@ export function StageFrame({ children, fullBleed = false, hideNav = false }: Sta
           </nav>
 
           <div className="flex items-center gap-2">
+            <CoinEnergyBar
+              totalCoins={billing.wallet?.totalBalance ?? 100}
+              liveMinutes={billing.wallet?.liveMinutesRemaining ?? 10}
+              canClaimDaily={billing.wallet?.canClaimDaily ?? false}
+              onOpenShop={billing.openCoinShop}
+            />
             <LanguageSwitcher compact />
             <Link
               href="/settings"
@@ -71,6 +86,22 @@ export function StageFrame({ children, fullBleed = false, hideNav = false }: Sta
       <main className={fullBleed ? 'flex flex-1 flex-col' : 'mx-auto w-full max-w-6xl flex-1 p-5'}>
         {children}
       </main>
+
+      {!hideNav && (
+        <CoinShopModal
+          open={billing.coinShopOpen}
+          wallet={billing.wallet}
+          catalog={billing.catalog}
+          currency={billing.currency}
+          onCurrencyChange={billing.setCurrency}
+          isClaimingDaily={billing.isClaimingDaily}
+          onClaimDaily={() => void billing.claimDailyCheckin()}
+          checkoutPackId={billing.checkoutPackId}
+          errorCode={billing.billingError}
+          onBuy={(packId) => void billing.startCheckout(packId, billing.currency)}
+          onClose={billing.closeCoinShop}
+        />
+      )}
     </div>
   )
 }

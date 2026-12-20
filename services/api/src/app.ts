@@ -5,6 +5,7 @@ import { isAllowedMutationOrigin, sanitizeRequestId } from './domain/security.ts
 import type { ApiEnv } from './lib/env.ts'
 import { AppError } from './lib/errors.ts'
 import type { Logger } from './lib/logger.ts'
+import { type BillingRouteDeps, registerBillingRoutes } from './routes/billing.ts'
 import { type LiveTalkRouteDeps, registerLiveTalkRoutes } from './routes/liveTalk.ts'
 import { type RoomRealtimeDeps, registerRoomSseRoutes } from './routes/sse.ts'
 import { registerVoiceRoutes } from './routes/voice.ts'
@@ -17,6 +18,7 @@ export type AppDeps = {
   authHandler: (req: Request) => Promise<Response> | Response
   fetchFn?: typeof fetch
   liveTalk?: Omit<LiveTalkRouteDeps, 'env'>
+  billing?: Omit<BillingRouteDeps, 'env'>
   roomRealtime?: RoomRealtimeDeps
 }
 
@@ -117,8 +119,15 @@ export function createApp(deps: AppDeps) {
     fetchFn: deps.fetchFn,
     isPlayerRevoked: sharedIsPlayerRevoked,
   })
+  registerBillingRoutes(app, {
+    env: deps.env,
+    fetchFn: deps.fetchFn,
+    ...deps.billing,
+  })
   registerLiveTalkRoutes(app, {
     env: deps.env,
+    walletStore: deps.billing?.walletStore,
+    fetchFn: deps.fetchFn,
     ...deps.liveTalk,
     isPlayerRevoked: sharedIsPlayerRevoked,
   })

@@ -53,6 +53,14 @@ const RawEnv = z
     LIVEKIT_API_SECRET: z.string().trim().optional(),
     GOOGLE_CLIENT_ID: z.string().trim().optional(),
     GOOGLE_CLIENT_SECRET: z.string().trim().optional(),
+    STRIPE_SECRET_KEY: z.string().trim().optional(),
+    STRIPE_PUBLISHABLE_KEY: z.string().trim().optional(),
+    STRIPE_WEBHOOK_SECRET: z.string().trim().optional(),
+    STRIPE_PRICE_FIRST_29: z.string().trim().optional(),
+    STRIPE_PRICE_STARTER_29: z.string().trim().optional(),
+    STRIPE_PRICE_PARTY_89: z.string().trim().optional(),
+    STRIPE_PRICE_DRAMA_199: z.string().trim().optional(),
+    STRIPE_PRICE_PASS_129: z.string().trim().optional(),
   })
   .superRefine((data, ctx) => {
     if (data.VOICE_MODE === 'soniox' && !data.SONIOX_API_KEY) {
