@@ -1,0 +1,74 @@
+{
+  "audio.bgm.lobby": {
+    "kind": "bgm",
+    "path": "audio/bgm-lobby.m4a",
+    "durationMs": 4000,
+    "lufsTarget": -16,
+    "license": "CC0-1.0",
+    "source": "excuse-podium-procedural-synth"
+  },
+  "audio.bgm.tension": {
+    "kind": "bgm",
+    "path": "audio/bgm-tension.m4a",
+    "durationMs": 4000,
+    "lufsTarget": -16,
+    "license": "CC0-1.0",
+    "source": "excuse-podium-procedural-synth"
+  },
+  "audio.bgm.bed": {
+    "kind": "bgm",
+    "path": "audio/bgm-bed.m4a",
+    "durationMs": 4000,
+    "lufsTarget": -16,
+    "license": "CC0-1.0",
+    "source": "excuse-podium-procedural-synth"
+  },
+  "audio.bgm.ending": {
+    "kind": "bgm",
+    "path": "audio/bgm-ending.m4a",
+    "durationMs": 4000,
+    "lufsTarget": -16,
+    "license": "CC0-1.0",
+    "source": "excuse-podium-procedural-synth"
+  },
+  "audio.sting.classroom-r301": {
+    "kind": "sting",
+    "path": "audio/sting-classroom-r301.m4a",
+    "durationMs": 1600,
+    "lufsTarget": -16,
+    "license": "CC0-1.0",
+    "source": "excuse-podium-procedural-synth"
+  },
+  "audio.sting.dorm-night": {
+    "kind": "sting",
+    "path": "audio/sting-dorm-night.m4a",
+    "durationMs": 1600,
+    "lufsTarget": -16,
+    "license": "CC0-1.0",
+    "source": "excuse-podium-procedural-synth"
+  },
+  "audio.sting.fantasy-throne": {
+    "kind": "sting",
+    "path": "audio/sting-fantasy-throne.m4a",
+    "durationMs": 1600,
+    "lufsTarget": -16,
+    "license": "CC0-1.0",
+    "source": "excuse-podium-procedural-synth"
+  },
+  "audio.sting.office-meeting": {
+    "kind": "sting",
+    "path": "audio/sting-office-meeting.m4a",
+    "durationMs": 1600,
+    "lufsTarget": -16,
+    "license": "CC0-1.0",
+    "source": "excuse-podium-procedural-synth"
+  },
+  "audio.sting.rooftop-mookata": {
+    "kind": "sting",
+    "path": "audio/sting-rooftop-mookata.m4a",
+    "durationMs": 1600,
+    "lufsTarget": -16,
+    "license": "CC0-1.0",
+    "source": "excuse-podium-procedural-synth"
+  }
+}
