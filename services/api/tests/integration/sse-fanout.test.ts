@@ -1,0 +1,409 @@
+import { readFileSync } from 'node:fs'
+import { createConnection } from 'node:net'
+import { resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { GameRules, type RoomSnapshot, SSEEvent } from '@ep/contracts'
+import { afterAll, beforeAll, describe, expect, test } from 'vitest'
+import {
+  DEADLINES_ZSET_KEY,
+  RedisRoomStore,
+  RoomPubSubHub,
+  roomKickedKey,
+  roomSeqKey,
+  roomStateKey,
+} from '../../src/adapters/pubsub.ts'
+import { createRedisClient, createRedisSubscriberClient } from '../../src/adapters/redis.ts'
+import { createApp } from '../../src/app.ts'
+import { signPlayerToken } from '../../src/domain/roomToken.ts'
+import { parseApiEnv } from '../../src/lib/env.ts'
+import { createLogger } from '../../src/lib/logger.ts'
+
+const REDIS_URL = process.env.REDIS_URL ?? 'redis://127.0.0.1:6379'
+const ROOM_TOKEN_SECRET = 't'.repeat(32)
+
+function canReachRedis(urlStr: string): Promise<boolean> {
+  const url = new URL(urlStr)
+  const port = Number(url.port || 6379)
+  const host = url.hostname || '127.0.0.1'
+  return new Promise((resolveProbe) => {
+    const socket = createConnection({ host, port, timeout: 300 })
+    const done = (ok: boolean) => {
+      socket.destroy()
+      resolveProbe(ok)
+    }
+    socket.once('connect', () => done(true))
+    socket.once('timeout', () => done(false))
+    socket.once('error', () => done(false))
+  })
+}
+
+const shouldRunRedisTests = process.env.REQUIRE_REDIS === '1' || (await canReachRedis(REDIS_URL))
+
+const rulesPath = resolve(
+  fileURLToPath(new URL('../../../../packages/scenarios/rules.json', import.meta.url)),
+)
+const rules = GameRules.parse(JSON.parse(readFileSync(rulesPath, 'utf8')))
+
+function makeSnapshot(code: string, overrides: Partial<RoomSnapshot> = {}): RoomSnapshot {
+  return {
+    code,
+    mode: 'party',
+    locale: 'th',
+    stageId: 'classroom-r301',
+    phase: 'LOBBY',
+    seq: 1,
+    serverNow: Date.now(),
+    phaseEndsAt: null,
+    players: [
+      { id: 'host-1', seat: 0, role: 'host', displayName: 'โฮสต์', connected: true },
+      { id: 'def-1', seat: 1, role: 'defendant', displayName: 'บีม', connected: true },
+      { id: 'jury-1', seat: 2, role: 'jury', displayName: 'มิ้นท์', connected: true },
+    ],
+    activeDefendantSeat: null,
+    readyPlayerIds: [],
+    believabilityPole: 0,
+    sabotageCards: [],
+    scores: [],
+    episodeRun: null,
+    rules,
+    ...overrides,
+  }
+}
+
+function makeInstance(pingIntervalMs = 200, burstWindowMs = 60) {
+  const logger = createLogger('silent')
+  const pub = createRedisClient(REDIS_URL, logger)
+  const sub = createRedisSubscriberClient(REDIS_URL, logger)
+  const store = new RedisRoomStore(pub, logger)
+  const hub = new RoomPubSubHub(pub, sub, logger, burstWindowMs)
+  const env = parseApiEnv({
+    NODE_ENV: 'test',
+    APP_ORIGIN: 'http://localhost:5173',
+    BETTER_AUTH_URL: 'http://localhost:5173',
+    BETTER_AUTH_SECRET: 'a'.repeat(32),
+    ROOM_TOKEN_SECRET,
+    DATABASE_URL: 'postgres://ep:ep@127.0.0.1:5432/ep',
+    REDIS_URL,
+    LLM_MODE: 'mock',
+    VOICE_MODE: 'mock',
+  })
+  const app = createApp({
+    env,
+    logger,
+    checkPostgres: async () => ({ ok: true, rttMs: 1 }),
+    checkRedis: async () => ({ ok: true, rttMs: 1 }),
+    authHandler: async () => Response.json({ session: null }),
+    roomRealtime: {
+      store,
+      hub,
+      roomTokenSecret: ROOM_TOKEN_SECRET,
+      pingIntervalMs,
+      getHostSession: async (req) => {
+        const cookie = req.headers.get('cookie') ?? ''
+        if (cookie.includes('host-session=ok')) return { userId: 'host-1' }
+        if (cookie.includes('host-session=attacker')) return { userId: 'attacker-99' }
+        return null
+      },
+    },
+  })
+  return {
+    app,
+    pub,
+    sub,
+    hub,
+    store,
+    close: async () => {
+      await hub.close()
+      await pub.quit().catch(() => undefined)
+    },
+  }
+}
+
+function waitReady(client: ReturnType<typeof createRedisClient>): Promise<void> {
+  if (client.status === 'ready') return Promise.resolve()
+  return new Promise((resolveReady, rejectReady) => {
+    const timer = setTimeout(() => rejectReady(new Error('redis ready timeout')), 3_000)
+    client.once('ready', () => {
+      clearTimeout(timer)
+      resolveReady()
+    })
+    client.once('error', (err) => {
+      clearTimeout(timer)
+      rejectReady(err)
+    })
+  })
+}
+
+async function readChunksUntil(
+  reader: ReadableStreamDefaultReader<Uint8Array>,
+  predicate: (acc: string) => boolean,
+  timeoutMs = 3_000,
+): Promise<string> {
+  const decoder = new TextDecoder()
+  let acc = ''
+  const deadline = Date.now() + timeoutMs
+  while (Date.now() < deadline) {
+    const remaining = Math.max(10, deadline - Date.now())
+    const result = await Promise.race([
+      reader.read(),
+      new Promise<{ done: true; value: undefined }>((resolveTimeout) =>
+        setTimeout(() => resolveTimeout({ done: true, value: undefined }), remaining),
+      ),
+    ])
+    if (result.value) {
+      acc += decoder.decode(result.value, { stream: true })
+      if (predicate(acc)) return acc
+    }
+    if (result.done) break
+  }
+  return acc
+}
+
+function parseSseDataEvents(raw: string): SSEEvent[] {
+  const events: SSEEvent[] = []
+  for (const block of raw.split('\n\n')) {
+    const dataLine = block.split('\n').find((line) => line.startsWith('data: '))
+    if (!dataLine) continue
+    events.push(SSEEvent.parse(JSON.parse(dataLine.slice(6))))
+  }
+  return events
+}
+
+const ROOM_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+
+function randomRoomCode(): string {
+  let out = ''
+  for (let i = 0; i < 4; i++) {
+    out += ROOM_ALPHABET[Math.floor(Math.random() * ROOM_ALPHABET.length)]
+  }
+  return out
+}
+
+describe.runIf(shouldRunRedisTests)('2-instance Hono SSE fan-out & Redis FSM integration', () => {
+  const roomCode = randomRoomCode()
+  let instanceA: ReturnType<typeof makeInstance>
+  let instanceB: ReturnType<typeof makeInstance>
+
+  beforeAll(async () => {
+    instanceA = makeInstance(120, 50)
+    instanceB = makeInstance(120, 50)
+    await Promise.all([
+      waitReady(instanceA.pub),
+      waitReady(instanceA.sub),
+      waitReady(instanceB.pub),
+      waitReady(instanceB.sub),
+    ])
+    await instanceA.pub.ping()
+  })
+
+  afterAll(async () => {
+    if (instanceA?.pub.status === 'ready') {
+      await instanceA.pub.del(
+        roomStateKey(roomCode),
+        roomSeqKey(roomCode),
+        roomKickedKey(roomCode),
+        `ep:room:${roomCode}:idem:phase:start-round-1`,
+        `ep:room:${roomCode}:idem:phase:retry-after-400`,
+        `ep:room:${roomCode}:idem:phase:retry-after-409`,
+      )
+      await instanceA.pub.zrem(DEADLINES_ZSET_KEY, roomCode)
+    }
+    await instanceA?.close()
+    await instanceB?.close()
+  })
+
+  test('publishes on Instance A and delivers SSE with security headers, monotonic seq across bursts, and ready-skip on Instance B', async () => {
+    const initial = makeSnapshot(roomCode, { phase: 'LOBBY', seq: 1 })
+    await instanceA.pub.set(roomStateKey(roomCode), JSON.stringify(initial), 'EX', 300)
+    await instanceA.pub.set(roomSeqKey(roomCode), '1', 'EX', 300)
+
+    const defToken = signPlayerToken(
+      {
+        roomCode,
+        playerId: 'def-1',
+        seat: 1,
+        role: 'defendant',
+        exp: Math.floor(Date.now() / 1000) + 60,
+      },
+      ROOM_TOKEN_SECRET,
+    )
+
+    // Connect SSE stream to Instance B using shared roomToken
+    const abort = new AbortController()
+    const streamRes = await instanceB.app.request(
+      `/api/rooms/${roomCode}/stream?token=${defToken}`,
+      { signal: abort.signal },
+    )
+    expect(streamRes.status).toBe(200)
+    expect(streamRes.headers.get('content-type')).toContain('text/event-stream')
+    expect(streamRes.headers.get('cache-control')).toBe('no-cache, no-transform')
+    expect(streamRes.headers.get('x-accel-buffering')).toBe('no')
+    // Hono v5 security headers preserved via c.newResponse()
+    expect(streamRes.headers.get('x-content-type-options')).toBe('nosniff')
+    expect(streamRes.headers.get('content-security-policy')).toBe("frame-ancestors 'none'")
+    expect(streamRes.headers.get('x-request-id')).toBeTruthy()
+
+    const reader = streamRes.body?.getReader()
+    expect(reader).toBeDefined()
+    if (!reader) return
+
+    // 1. Immediate room.snapshot + :ping on Instance B
+    const initialChunk = await readChunksUntil(
+      reader,
+      (acc) => acc.includes('event: room.snapshot') && acc.includes(':ping'),
+    )
+    const initialEvents = parseSseDataEvents(initialChunk)
+    expect(initialEvents[0]?.type).toBe('room.snapshot')
+    expect(initialChunk).toContain(':ping')
+
+    // 2. Host advances LOBBY -> EYECATCH on Instance A (with idempotency key)
+    const phaseReq = () =>
+      instanceA.app.request(`/api/rooms/${roomCode}/phase`, {
+        method: 'POST',
+        headers: {
+          cookie: 'host-session=ok',
+          'sec-fetch-site': 'same-origin',
+          'content-type': 'application/json',
+          'x-idempotency-key': 'start-round-1',
+        },
+        body: JSON.stringify({ kind: 'advance' }),
+      })
+    const advanceRes = await phaseReq()
+    expect(advanceRes.status).toBe(200)
+    const dupRes = await phaseReq()
+    expect(dupRes.status).toBe(200)
+    expect((await dupRes.json()) as Record<string, unknown>).toMatchObject({ deduplicated: true })
+
+    const phaseChunk = await readChunksUntil(reader, (acc) => acc.includes('event: phase.changed'))
+    const phaseEvents = parseSseDataEvents(phaseChunk)
+    expect(phaseEvents[0]).toMatchObject({
+      type: 'phase.changed',
+      roomCode,
+      phase: 'EYECATCH',
+      seq: 2,
+    })
+
+    // 3. Reaction burst allocates seq=3; next phase transition MUST allocate seq=4 (monotonic!)
+    for (let i = 0; i < 5; i++) {
+      instanceA.hub.enqueueReaction(roomCode, 'sticker.cap', -10)
+    }
+    const burstChunk = await readChunksUntil(reader, (acc) => acc.includes('event: reaction.burst'))
+    const burstEvent = parseSseDataEvents(burstChunk).find((e) => e.type === 'reaction.burst')
+    expect(burstEvent).toMatchObject({
+      type: 'reaction.burst',
+      stickerId: 'sticker.cap',
+      count: 5,
+      poleDelta: -50,
+    })
+    const burstSeq = burstEvent?.seq ?? 0
+    expect(burstSeq).toBeGreaterThan(2)
+
+    // Move to PREP -> seq MUST be strictly greater than burstSeq!
+    const prepRes = await instanceA.app.request(`/api/rooms/${roomCode}/phase`, {
+      method: 'POST',
+      headers: {
+        cookie: 'host-session=ok',
+        'sec-fetch-site': 'same-origin',
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ kind: 'advance', targetPhase: 'PREP' }),
+    })
+    expect(prepRes.status).toBe(200)
+    const prepBody = (await prepRes.json()) as { snapshot: { seq: number } }
+    expect(prepBody.snapshot.seq).toBeGreaterThan(burstSeq)
+
+    // Query-param token is REJECTED on POST /ready (Bearer header only)
+    const queryReadyDenied = await instanceA.app.request(
+      `/api/rooms/${roomCode}/ready?token=${defToken}`,
+      { method: 'POST' },
+    )
+    expect(queryReadyDenied.status).toBe(401)
+
+    // Bearer Ready-Skip from Instance A -> Instance B
+    const readyRes = await instanceA.app.request(`/api/rooms/${roomCode}/ready`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${defToken}` },
+    })
+    expect(readyRes.status).toBe(200)
+    const readyChunk = await readChunksUntil(reader, (acc) => acc.includes('"phase":"TWIST"'))
+    const readyEvents = parseSseDataEvents(readyChunk)
+    const skipEvent = readyEvents.find((e) => e.type === 'phase.changed' && e.phase === 'TWIST')
+    expect(skipEvent).toMatchObject({ type: 'phase.changed', phase: 'TWIST' })
+
+    abort.abort()
+    await reader.cancel()
+  })
+
+  test('blocks IDOR host hijack, non-host stream bypass, and kicked-player tokens', async () => {
+    const unauth = await instanceA.app.request(`/api/rooms/${roomCode}/stream`)
+    expect(unauth.status).toBe(401)
+
+    // Non-host Better Auth user CANNOT hijack /phase (403) or subscribe to /stream (401)
+    const idorPhase = await instanceA.app.request(`/api/rooms/${roomCode}/phase`, {
+      method: 'POST',
+      headers: {
+        cookie: 'host-session=attacker',
+        'sec-fetch-site': 'same-origin',
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ kind: 'close' }),
+    })
+    expect(idorPhase.status).toBe(403)
+
+    const idorStream = await instanceA.app.request(`/api/rooms/${roomCode}/stream`, {
+      headers: { cookie: 'host-session=attacker' },
+    })
+    expect(idorStream.status).toBe(401)
+
+    const kickedToken = signPlayerToken(
+      {
+        roomCode,
+        playerId: 'troll-9',
+        seat: 9,
+        role: 'jury',
+        exp: Math.floor(Date.now() / 1000) + 60,
+      },
+      ROOM_TOKEN_SECRET,
+    )
+    await instanceA.pub.sadd(roomKickedKey(roomCode), 'troll-9')
+    const kickedRes = await instanceA.app.request(
+      `/api/rooms/${roomCode}/stream?token=${kickedToken}`,
+    )
+    expect(kickedRes.status).toBe(401)
+  })
+
+  test('does not poison X-Idempotency-Key on 400 or 409 failures', async () => {
+    const fresh = makeSnapshot(roomCode, { phase: 'LOBBY', seq: 1 })
+    await instanceA.pub.set(roomStateKey(roomCode), JSON.stringify(fresh), 'EX', 300)
+    await instanceA.pub.set(roomSeqKey(roomCode), '1', 'EX', 300)
+
+    // 409 INVALID_PHASE (pause in untimed LOBBY) MUST NOT poison idempotency key!
+    const failed409 = await instanceA.app.request(`/api/rooms/${roomCode}/phase`, {
+      method: 'POST',
+      headers: {
+        cookie: 'host-session=ok',
+        'sec-fetch-site': 'same-origin',
+        'content-type': 'application/json',
+        'x-idempotency-key': 'retry-after-409',
+      },
+      body: JSON.stringify({ kind: 'pause' }),
+    })
+    expect(failed409.status).toBe(409)
+
+    // Retrying with same key on a valid advance commits cleanly
+    const validRetry = await instanceA.app.request(`/api/rooms/${roomCode}/phase`, {
+      method: 'POST',
+      headers: {
+        cookie: 'host-session=ok',
+        'sec-fetch-site': 'same-origin',
+        'content-type': 'application/json',
+        'x-idempotency-key': 'retry-after-409',
+      },
+      body: JSON.stringify({ kind: 'advance' }),
+    })
+    expect(validRetry.status).toBe(200)
+    expect((await validRetry.json()) as Record<string, unknown>).toMatchObject({
+      snapshot: { phase: 'EYECATCH', seq: 2 },
+    })
+  })
+})

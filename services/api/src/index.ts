@@ -3,7 +3,8 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { serve } from '@hono/node-server'
 import { checkPostgres, createPgPool } from './adapters/postgres.ts'
-import { checkRedis, createRedisClient } from './adapters/redis.ts'
+import { RedisRoomStore, RoomPubSubHub } from './adapters/pubsub.ts'
+import { checkRedis, createRedisClient, createRedisSubscriberClient } from './adapters/redis.ts'
 import { createApp } from './app.ts'
 import { createAuth } from './lib/auth.ts'
 import { parseApiEnv } from './lib/env.ts'
@@ -24,6 +25,9 @@ const env = parseApiEnv(process.env)
 const logger = createLogger()
 const pool = createPgPool(env.DATABASE_URL, logger)
 const redis = createRedisClient(env.REDIS_URL, logger)
+const redisSub = createRedisSubscriberClient(env.REDIS_URL, logger)
+const roomStore = new RedisRoomStore(redis, logger)
+const pubsubHub = new RoomPubSubHub(redis, redisSub, logger)
 const auth = createAuth(pool, env)
 
 const app = createApp({
@@ -32,6 +36,18 @@ const app = createApp({
   checkPostgres: () => checkPostgres(pool, logger),
   checkRedis: () => checkRedis(redis, logger),
   authHandler: (req) => auth.handler(req),
+  liveTalk: {
+    isPlayerRevoked: (code, playerId) => roomStore.isPlayerKicked(code, playerId),
+  },
+  roomRealtime: {
+    store: roomStore,
+    hub: pubsubHub,
+    roomTokenSecret: env.ROOM_TOKEN_SECRET,
+    getHostSession: async (req) => {
+      const session = await auth.api.getSession({ headers: req.headers })
+      return session?.user?.id ? { userId: session.user.id } : null
+    },
+  },
 })
 
 const server = serve({ fetch: app.fetch, port: env.port }, (info) => {
@@ -54,6 +70,9 @@ const shutdown = async (signal: string) => {
   if (shuttingDown) return
   shuttingDown = true
   logger.info({ signal }, 'shutting down api')
+
+  // Close active SSE streams BEFORE server.close() so Cloud Run drains cleanly without 8s hang
+  await pubsubHub.close().catch(() => undefined)
 
   const closeServer = new Promise<void>((resolveClose) => {
     server.close(() => resolveClose())

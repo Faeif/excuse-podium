@@ -1,0 +1,331 @@
+import { RoomCode, RoomPhase, type RoomSnapshot, type SSEEvent } from '@ep/contracts'
+import type { Hono } from 'hono'
+import { z } from 'zod'
+import {
+  formatSseFrame,
+  type RedisRoomStore,
+  type RoomPubSubHub,
+  type SseSubscriber,
+} from '../adapters/pubsub.ts'
+import { applyHostPhaseAction, type HostPhaseAction, markDefendantReady } from '../domain/fsm.ts'
+import {
+  extractBearerToken,
+  type PlayerTokenClaims,
+  verifyPlayerToken,
+} from '../domain/roomToken.ts'
+import { SlidingWindowLimiter } from '../domain/voice.ts'
+import { AppError } from '../lib/errors.ts'
+
+export type HostSession = { userId: string }
+
+export type RoomRealtimeDeps = {
+  store: RedisRoomStore
+  hub: RoomPubSubHub
+  roomTokenSecret: string
+  getHostSession: (req: Request) => Promise<HostSession | null>
+  pingIntervalMs?: number
+  maxConnectionsPerIp?: number
+}
+
+const PhaseActionBody = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('advance'), targetPhase: RoomPhase.optional() }).strict(),
+  z.object({ kind: z.literal('pause') }).strict(),
+  z.object({ kind: z.literal('extend'), extraSeconds: z.number().int().min(1).max(120) }).strict(),
+  z
+    .object({
+      kind: z.literal('close'),
+      reason: z.enum(['host_closed', 'idle_timeout', 'finished']).optional(),
+    })
+    .strict(),
+])
+
+const IDEM_KEY_RE = /^[a-zA-Z0-9._:-]{1,64}$/
+const DEFAULT_MAX_SSE_PER_IP = 20
+
+function parseIdempotencyKey(raw: string | undefined): string | null {
+  const trimmed = raw?.trim()
+  if (!trimmed) return null
+  if (!IDEM_KEY_RE.test(trimmed)) throw new AppError(400, 'BAD_REQUEST')
+  return trimmed
+}
+
+function parseRoomCode(raw: string): string {
+  const parsed = RoomCode.safeParse(raw.toUpperCase())
+  if (!parsed.success) throw new AppError(400, 'ROOM_NOT_FOUND')
+  return parsed.data
+}
+
+function isRoomHost(snapshot: RoomSnapshot, userId: string): boolean {
+  return snapshot.players.some((p) => p.role === 'host' && p.id === userId)
+}
+
+function extractStreamToken(req: Request): string | null {
+  const bearer = extractBearerToken(req.headers.get('authorization') ?? undefined)
+  if (bearer) return bearer
+  const url = new URL(req.url)
+  return url.searchParams.get('token')?.trim() || null
+}
+
+function extractClientIp(req: Request): string {
+  const forwarded = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
+  return forwarded || req.headers.get('x-real-ip')?.trim() || 'local'
+}
+
+async function authenticatePlayer(
+  token: string | null,
+  code: string,
+  deps: RoomRealtimeDeps,
+): Promise<PlayerTokenClaims | null> {
+  if (!token) return null
+  const claims = verifyPlayerToken(token, deps.roomTokenSecret)
+  if (!claims || claims.roomCode !== code) throw new AppError(401, 'INVALID_ROOM_TOKEN')
+  if (await deps.store.isPlayerKicked(code, claims.playerId)) {
+    throw new AppError(401, 'INVALID_ROOM_TOKEN')
+  }
+  return claims
+}
+
+async function commitWithRetry(
+  code: string,
+  deps: RoomRealtimeDeps,
+  compute: (snap: RoomSnapshot, nowMs: number) => ReturnType<typeof applyHostPhaseAction>,
+  opts?: {
+    idempotencyScopeKey?: string | null
+    assertSnapshot?: (snap: RoomSnapshot) => void
+  },
+): Promise<{ snapshot: RoomSnapshot; event?: SSEEvent; deduplicated?: true }> {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const snapshot = await deps.store.getSnapshot(code)
+    if (!snapshot) throw new AppError(404, 'ROOM_NOT_FOUND')
+
+    opts?.assertSnapshot?.(snapshot)
+
+    const result = compute(snapshot, Date.now())
+    if (!result.ok) {
+      throw new AppError(result.code === 'BAD_REQUEST' ? 400 : 409, result.code)
+    }
+    if (result.noop) {
+      return { snapshot: result.next, deduplicated: true }
+    }
+
+    const committed = await deps.store.commitTransition(
+      snapshot.seq,
+      result.next,
+      result.event,
+      result.deadlineMs,
+      opts?.idempotencyScopeKey,
+    )
+    if (committed.status === 'ok') {
+      return { snapshot: committed.snapshot, event: committed.event }
+    }
+    if (committed.status === 'deduplicated') {
+      const latest = (await deps.store.getSnapshot(code)) ?? snapshot
+      return { snapshot: latest, deduplicated: true }
+    }
+    if (committed.status === 'not_found') throw new AppError(404, 'ROOM_NOT_FOUND')
+  }
+  throw new AppError(409, 'INVALID_PHASE')
+}
+
+export function registerRoomSseRoutes<E extends { Variables: { requestId: string } }>(
+  app: Hono<E>,
+  deps: RoomRealtimeDeps,
+): void {
+  const pingMs = deps.pingIntervalMs ?? 15_000
+  const maxPerIp = deps.maxConnectionsPerIp ?? DEFAULT_MAX_SSE_PER_IP
+  const readyLimiter = new SlidingWindowLimiter(12, 60_000)
+  const sseCountByIp = new Map<string, number>()
+  const encoder = new TextEncoder()
+
+  app.get('/api/rooms/:code/stream', async (c) => {
+    const code = parseRoomCode(c.req.param('code'))
+    const hostSession = await deps.getHostSession(c.req.raw)
+    const streamToken = extractStreamToken(c.req.raw)
+    if (!hostSession && !streamToken) {
+      throw new AppError(401, 'UNAUTHORIZED')
+    }
+
+    const snapshot = await deps.store.getSnapshot(code)
+    if (!snapshot) throw new AppError(404, 'ROOM_NOT_FOUND')
+
+    let subscriberPlayerId: string | undefined
+    if (hostSession && isRoomHost(snapshot, hostSession.userId)) {
+      subscriberPlayerId = hostSession.userId
+    } else {
+      const claims = await authenticatePlayer(streamToken, code, deps)
+      if (!claims) throw new AppError(401, 'UNAUTHORIZED')
+      subscriberPlayerId = claims.playerId
+    }
+
+    const ip = extractClientIp(c.req.raw)
+    const activeForIp = sseCountByIp.get(ip) ?? 0
+    if (activeForIp >= maxPerIp) {
+      throw new AppError(429, 'RATE_LIMITED')
+    }
+    sseCountByIp.set(ip, activeForIp + 1)
+
+    let cleanup = () => {}
+    const stream = new ReadableStream<Uint8Array>(
+      {
+        async start(controller) {
+          let closed = false
+          let pingTimer: ReturnType<typeof setInterval> | null = null
+          let snapshotSent = false
+          const bufferedDuringHandshake: Array<{ seq: number; frame: string }> = []
+
+          const safeEnqueue = (chunk: string): boolean => {
+            if (closed) return false
+            if (controller.desiredSize !== null && controller.desiredSize <= 0) {
+              cleanup()
+              return false
+            }
+            try {
+              controller.enqueue(encoder.encode(chunk))
+              return true
+            } catch {
+              cleanup()
+              return false
+            }
+          }
+
+          const subscriber: SseSubscriber = {
+            playerId: subscriberPlayerId,
+            write: (event, frame) => {
+              if (!snapshotSent) {
+                if (bufferedDuringHandshake.length < 16) {
+                  bufferedDuringHandshake.push({ seq: event.seq, frame })
+                }
+                return true
+              }
+              return safeEnqueue(frame)
+            },
+            close: () => cleanup(),
+          }
+
+          cleanup = () => {
+            if (closed) return
+            closed = true
+            c.req.raw.signal.removeEventListener('abort', cleanup)
+            if (pingTimer) clearInterval(pingTimer)
+            const cur = sseCountByIp.get(ip) ?? 1
+            if (cur <= 1) sseCountByIp.delete(ip)
+            else sseCountByIp.set(ip, cur - 1)
+            void deps.hub.unsubscribe(code, subscriber)
+            try {
+              controller.close()
+            } catch {
+              // Stream already closed by client abort
+            }
+          }
+
+          if (c.req.raw.signal.aborted) {
+            cleanup()
+            return
+          }
+          c.req.raw.signal.addEventListener('abort', cleanup, { once: true })
+
+          try {
+            await deps.hub.subscribe(code, subscriber)
+          } catch {
+            cleanup()
+            return
+          }
+          if (closed) {
+            void deps.hub.unsubscribe(code, subscriber)
+            return
+          }
+
+          // Re-read after subscribe, send snapshot FIRST, then flush strictly newer buffered events
+          const latest = (await deps.store.getSnapshot(code)) ?? snapshot
+          const initialEvent: SSEEvent = {
+            type: 'room.snapshot',
+            roomCode: latest.code,
+            seq: latest.seq,
+            serverNow: Date.now(),
+            snapshot: latest,
+          }
+          if (!safeEnqueue(formatSseFrame(initialEvent))) return
+          snapshotSent = true
+
+          for (const pending of bufferedDuringHandshake) {
+            if (pending.seq > latest.seq) {
+              if (!safeEnqueue(pending.frame)) return
+            }
+          }
+          bufferedDuringHandshake.length = 0
+
+          pingTimer = setInterval(() => {
+            safeEnqueue(':ping\n\n')
+          }, pingMs)
+        },
+        cancel() {
+          cleanup()
+        },
+      },
+      { highWaterMark: 16 },
+    )
+
+    // Use c.newResponse so Hono v5 preserves X-Request-Id, CSP, HSTS, nosniff headers
+    return c.newResponse(stream, 200, {
+      'Content-Type': 'text/event-stream; charset=utf-8',
+      'Cache-Control': 'no-cache, no-transform',
+      Connection: 'keep-alive',
+      'X-Accel-Buffering': 'no',
+    })
+  })
+
+  app.post('/api/rooms/:code/phase', async (c) => {
+    const code = parseRoomCode(c.req.param('code'))
+    const hostSession = await deps.getHostSession(c.req.raw)
+    if (!hostSession) throw new AppError(401, 'UNAUTHORIZED')
+
+    let rawBody: unknown
+    try {
+      rawBody = await c.req.json()
+    } catch {
+      throw new AppError(400, 'BAD_REQUEST')
+    }
+    const parsed = PhaseActionBody.safeParse(rawBody)
+    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+
+    const idemKey = parseIdempotencyKey(c.req.header('x-idempotency-key'))
+    const action: HostPhaseAction = parsed.data
+    const committed = await commitWithRetry(
+      code,
+      deps,
+      (snap, now) => applyHostPhaseAction(snap, action, now),
+      {
+        idempotencyScopeKey: idemKey ? `phase:${idemKey}` : null,
+        assertSnapshot: (snap) => {
+          if (!isRoomHost(snap, hostSession.userId)) {
+            throw new AppError(403, 'FORBIDDEN')
+          }
+        },
+      },
+    )
+    return c.json(committed)
+  })
+
+  app.post('/api/rooms/:code/ready', async (c) => {
+    const code = parseRoomCode(c.req.param('code'))
+    // Strict Bearer header only on POST /ready (never leak player tokens in query string)
+    const token = extractBearerToken(c.req.header('authorization'))
+    const claims = await authenticatePlayer(token, code, deps)
+    if (!claims) throw new AppError(401, 'UNAUTHORIZED')
+    if (claims.role !== 'defendant') throw new AppError(403, 'FORBIDDEN')
+    if (!readyLimiter.allow(`${code}:${claims.playerId}`)) {
+      throw new AppError(429, 'RATE_LIMITED')
+    }
+
+    const idemKey = parseIdempotencyKey(c.req.header('x-idempotency-key'))
+    const committed = await commitWithRetry(
+      code,
+      deps,
+      (snap, now) => markDefendantReady(snap, claims.playerId, now),
+      {
+        idempotencyScopeKey: idemKey ? `ready:${claims.playerId}:${idemKey}` : null,
+      },
+    )
+    return c.json(committed)
+  })
+}
