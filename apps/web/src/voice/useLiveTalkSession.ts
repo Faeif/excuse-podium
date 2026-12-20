@@ -1,6 +1,7 @@
 import { type RemoteTrack, Room, RoomEvent, Track } from 'livekit-client'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { type BillingCurrency, VoiceNoteResponse, WalletEnvelope } from '../lib/billing.ts'
+import { extractSpokenDialogueOnly } from '../lib/storyFormat.ts'
 import {
   type DmChatMessage,
   type DmContactThread,
@@ -387,7 +388,7 @@ export function useLiveTalkSession(params: LiveTalkSessionParams) {
           body: JSON.stringify({
             turnId: messageId,
             targetCharacterId,
-            text: sliceByCodePoints(text, VOICE_NOTE_MAX_CHARS),
+            text: sliceByCodePoints(extractSpokenDialogueOnly(text), VOICE_NOTE_MAX_CHARS),
           }),
           signal: AbortSignal.timeout(VOICE_NOTE_TIMEOUT_MS),
         })

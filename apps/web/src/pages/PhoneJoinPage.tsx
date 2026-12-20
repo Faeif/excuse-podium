@@ -11,6 +11,7 @@ import {
   isFakeRoomEnabled,
 } from '../lib/fakeRoom.ts'
 import { useRoomStream } from '../lib/sse.ts'
+import { readSavedPlayerName } from '../lib/storyFormat.ts'
 import { detectInAppBrowser, getInAppBrowserBannerText } from '../lib/ua.ts'
 import { Button, Card, PhoneShell, Pill } from '../ui/index.ts'
 import { DefendantRecorder } from '../voice/DefendantRecorder.tsx'
@@ -31,6 +32,7 @@ export function PhoneJoinPage() {
     FAKE_PHASE_ORDER.includes(initialFakePhase) ? initialFakePhase : 'RECORD',
   )
   const [lastSubmitText, setLastSubmitText] = useState<string | null>(null)
+  const [savedPlayerName] = useState(readSavedPlayerName)
 
   const queryToken = qs.get('token')
   const tokenStorageKey = `ep:roomToken:${roomCode}`
@@ -95,7 +97,8 @@ export function PhoneJoinPage() {
     enabled: !fakeMode && activePhase === 'LIVE' && Boolean(playerToken),
     roomCode,
     playerToken,
-    displayName: snapshot?.players[1]?.displayName ?? demoPayload.recorderDefendantName,
+    displayName:
+      snapshot?.players[1]?.displayName ?? (savedPlayerName || demoPayload.recorderDefendantName),
     sceneId: stageView?.spec.id ?? stageId,
     leadCharacterId: leadCastId,
     initialThreads: demoPayload.dmThreads,
@@ -125,6 +128,7 @@ export function PhoneJoinPage() {
           characterName={demoPayload.leadCharacterName}
           characterPortraitUrl={leadAsset && hasAsset(leadAsset) ? assetUrl(leadAsset, 768) : null}
           characterLine={fakeMode ? demoPayload.characterLine : liveSession.characterLine}
+          playerName={savedPlayerName || null}
           liveTranscript={fakeMode ? '' : liveSession.liveTranscript}
           isConnected={fakeMode ? true : liveSession.isConnected}
           isAiSpeaking={fakeMode ? false : liveSession.isAiSpeaking}

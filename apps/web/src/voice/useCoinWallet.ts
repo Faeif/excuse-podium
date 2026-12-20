@@ -9,6 +9,11 @@ import {
   WalletResponse,
   type WalletView,
 } from '../lib/billing.ts'
+import {
+  normalizePromoCode,
+  RedeemCodeResponse,
+  RedeemConflictResponse,
+} from '../lib/storyFormat.ts'
 
 const FETCH_TIMEOUT_MS = 8_000
 // Stripe webhook can land a few seconds after the redirect back; refetch once so new coins show up.
@@ -20,6 +25,11 @@ export interface CoinWalletParams {
   apiBase: string
   defaultCurrency: BillingCurrency
 }
+
+export type PromoRedeemResult =
+  | { status: 'redeemed'; coinsAwarded: number }
+  | { status: 'invalid' | 'already_redeemed' | 'exhausted' | 'unauthorized' | 'rate_limited' }
+  | { status: 'error' }
 
 function authHeaders(token: string | null): Record<string, string> {
   return token
@@ -52,6 +62,7 @@ export function useCoinWallet(params: CoinWalletParams) {
   const [isClaimingDaily, setIsClaimingDaily] = useState(false)
   const [checkoutPackId, setCheckoutPackId] = useState<PackId | null>(null)
   const [topupSucceeded, setTopupSucceeded] = useState(readTopupSuccessFlag)
+  const [promoModalOpen, setPromoModalOpen] = useState(false)
 
   const refreshWallet = useCallback(async () => {
     try {
@@ -152,6 +163,39 @@ export function useCoinWallet(params: CoinWalletParams) {
     [apiBase, playerToken],
   )
 
+  const redeemPromoCode = useCallback(
+    async (rawCode: string): Promise<PromoRedeemResult> => {
+      const code = normalizePromoCode(rawCode)
+      if (code.length < 2) return { status: 'invalid' }
+      try {
+        const res = await fetch(`${apiBase}/api/billing/redeem-code`, {
+          method: 'POST',
+          headers: authHeaders(playerToken),
+          credentials: 'include',
+          body: JSON.stringify({ code }),
+          signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+        })
+        if (res.status === 401) return { status: 'unauthorized' }
+        if (res.status === 404 || res.status === 400) return { status: 'invalid' }
+        if (res.status === 429) return { status: 'rate_limited' }
+        if (res.status === 409) {
+          const conflict = RedeemConflictResponse.parse(await res.json())
+          if (conflict.wallet) setWallet(conflict.wallet)
+          return { status: conflict.status }
+        }
+        if (!res.ok) throw new Error(`redeem ${res.status}`)
+        const data = RedeemCodeResponse.parse(await res.json())
+        if (data.wallet) setWallet(data.wallet)
+        return { status: 'redeemed', coinsAwarded: data.coinsAwarded }
+      } catch {
+        return { status: 'error' }
+      }
+    },
+    [apiBase, playerToken],
+  )
+
+  const openPromoModal = useCallback(() => setPromoModalOpen(true), [])
+  const closePromoModal = useCallback(() => setPromoModalOpen(false), [])
   const openCoinShop = useCallback(() => setCoinShopOpen(true), [])
   const closeCoinShop = useCallback(() => setCoinShopOpen(false), [])
 
@@ -171,5 +215,9 @@ export function useCoinWallet(params: CoinWalletParams) {
     dismissTopupSuccess,
     claimDailyCheckin,
     startCheckout,
+    redeemPromoCode,
+    promoModalOpen,
+    openPromoModal,
+    closePromoModal,
   }
 }

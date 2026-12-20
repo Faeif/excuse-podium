@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { DualToneText } from '../components/DualToneText.tsx'
 import { play } from '../sfx/sfx.ts'
 
 export interface DmContactThread {
@@ -28,6 +29,7 @@ export interface InGamePhoneDrawerProps {
   open: boolean
   layout?: 'mobile' | 'desktop'
   leadCharacterName: string
+  playerName?: string | null
   sceneActivityLabel?: string
   whispersRemaining: number
   maxWhispers: number
@@ -93,6 +95,7 @@ export function InGamePhoneDrawer({
   open,
   layout = 'mobile',
   leadCharacterName,
+  playerName = null,
   sceneActivityLabel,
   whispersRemaining,
   maxWhispers,
@@ -344,7 +347,11 @@ export function InGamePhoneDrawer({
                           : 'border-ink-soft bg-ink-soft text-cream'
                       }`}
                     >
-                      <p className="break-words">{msg.text}</p>
+                      {msg.sender === 'npc' ? (
+                        <DualToneText text={msg.text} surface="dark" playerName={playerName} />
+                      ) : (
+                        <p className="break-words">{msg.text}</p>
+                      )}
                       {msg.voiceNoteUrl && onPlayVoiceNote && (
                         <button
                           type="button"

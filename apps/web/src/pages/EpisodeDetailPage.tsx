@@ -1,25 +1,72 @@
 import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'wouter'
+import {
+  OpeningScenesPanel,
+  pickLocale,
+  RelationshipPanel,
+  SupportingCastPanel,
+} from '../components/StageLorePanels.tsx'
 import { stages } from '../content.ts'
+import {
+  PLAYER_NAME_MAX_CHARS,
+  readSavedPlayerName,
+  type StageLore,
+  StageLoreResponse,
+  savePlayerName,
+} from '../lib/storyFormat.ts'
 import { BgmPlayerCard } from '../sfx/BgmPlayerCard.tsx'
 import { HybridBgmController } from '../sfx/bgmController.ts'
 import { Button, Card, Pill, StageFrame } from '../ui/index.ts'
 
+const LORE_TIMEOUT_MS = 6_000
+
+type LoreState =
+  { status: 'loading' } | { status: 'ready'; lore: StageLore } | { status: 'offline' }
+
+function useStageLore(stageId: string | undefined): LoreState {
+  const [state, setState] = useState<LoreState>({ status: 'loading' })
+  useEffect(() => {
+    if (!stageId) return
+    let active = true
+    setState({ status: 'loading' })
+    fetch(`/api/stages/${encodeURIComponent(stageId)}/lore`, {
+      signal: AbortSignal.timeout(LORE_TIMEOUT_MS),
+    })
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`lore ${res.status}`)
+        const { lore } = StageLoreResponse.parse(await res.json())
+        if (active) setState({ status: 'ready', lore })
+      })
+      .catch(() => {
+        if (active) setState({ status: 'offline' })
+      })
+    return () => {
+      active = false
+    }
+  }, [stageId])
+  return state
+}
+
 export function EpisodeDetailPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const params = useParams<{ id: string }>()
   const stage = stages.find((s) => s.spec.id === params.id) ?? stages[0]
+  const loreState = useStageLore(stage?.spec.id)
+  const lore = loreState.status === 'ready' ? loreState.lore : null
+  const [playerName, setPlayerName] = useState(readSavedPlayerName)
 
   const bgmSpec = useMemo(
     () => ({
       kind: 'preset' as const,
       assetId: 'lobby',
-      title: `${stage?.text.title ?? t('app.name')} · ${t('pages.detail.studioLoopSuffix')}`,
-      defaultVolume: 0.45,
+      title: lore
+        ? pickLocale(i18n.language, lore.bgmTitleTh, lore.bgmTitleEn)
+        : `${stage?.text.title ?? t('app.name')} · ${t('pages.detail.studioLoopSuffix')}`,
+      defaultVolume: lore ? lore.bgmDefaultVolume / 100 : 0.45,
     }),
-    [stage?.text.title, t],
+    [lore, i18n.language, stage?.text.title, t],
   )
 
   const [bgm] = useState(() => new HybridBgmController({ initialSpec: bgmSpec }))
@@ -106,7 +153,39 @@ export function EpisodeDetailPage() {
               onVolumeChange={(vol) => setBgmSnap(bgm.setUserVolume(vol))}
             />
 
-            {/* [GP-03] Teammate slot: add situation list, reviews, and match stats */}
+            <label className="flex flex-col gap-1.5">
+              <span className="font-display text-label font-extrabold text-marquee">
+                {t('pages.detail.nameLabel')}
+              </span>
+              <input
+                value={playerName}
+                maxLength={PLAYER_NAME_MAX_CHARS}
+                placeholder={t('pages.detail.namePlaceholder')}
+                onChange={(e) => {
+                  setPlayerName(e.target.value)
+                  savePlayerName(e.target.value)
+                }}
+                className="min-h-11 rounded-md border-2 border-ink-soft bg-ink-soft px-3 py-2 font-display text-label font-bold text-cream placeholder:text-cream-dim focus-visible:border-marquee focus-visible:outline-none"
+              />
+              <span className="text-micro text-cream-dim">{t('pages.detail.nameHint')}</span>
+            </label>
+
+            {loreState.status === 'offline' && (
+              <p
+                role="status"
+                className="rounded-md border-2 border-ink-soft px-3 py-2 text-small text-cream-dim"
+              >
+                {t('pages.detail.loreOffline')}
+              </p>
+            )}
+
+            {lore && (
+              <>
+                <OpeningScenesPanel scenes={lore.openingScenes} playerName={playerName} />
+                <RelationshipPanel relationship={lore.relationship} />
+                <SupportingCastPanel cast={lore.supportingCast} />
+              </>
+            )}
           </div>
         </div>
       </div>
