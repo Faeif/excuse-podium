@@ -26,7 +26,8 @@
       "**",
       "!**/theme.css",
       "!packages/assets/manifest.json",
-      "!docs/research/assets-raw"
+      "!docs/research/assets-raw",
+      "!docs/**/*.md"
     ]
   },
   "css": {

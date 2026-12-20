@@ -1,3 +1,5 @@
 #!/usr/bin/env bash
+# Fast feedback loop on push (~2 s). Full build + gitleaks + E2E run on `make ci` and `make merge`.
 set -euo pipefail
-scripts/ci-local.sh
+cd "$(git rev-parse --show-toplevel)"
+pnpm -s check

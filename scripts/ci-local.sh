@@ -3,7 +3,7 @@
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
 logs=$(mktemp -d)
-trap 'rm -r "$logs"' EXIT
+trap 'rm -rf "$logs"' EXIT
 start=$(date +%s)
 
 run() { local name=$1; shift; ( "$@" >"$logs/$name.log" 2>&1; echo $? >"$logs/$name.rc" ) & }
@@ -11,9 +11,19 @@ run biome       pnpm -s lint
 run no-hardcode pnpm -s lint:no-hardcode
 run typecheck   pnpm -s typecheck
 run test        pnpm -s test
-run lockfile    pnpm install --frozen-lockfile --offline --ignore-scripts --lockfile-only
+run lockfile    pnpm install --frozen-lockfile --prefer-offline --ignore-scripts --lockfile-only
 run gitleaks    gitleaks git --no-banner --redact --log-opts=--max-count=200
-run big-files   bash -c '! git ls-files -z | xargs -0 -I{} find {} -maxdepth 0 -size +2M | grep .'
+run big-files   node -e '
+  const { execFileSync } = require("node:child_process");
+  const { statSync } = require("node:fs");
+  const limit = 2 * 1024 * 1024;
+  const files = execFileSync("git", ["ls-files", "-z"]).toString("utf8").split("\0").filter(Boolean);
+  const bad = files.filter((f) => { try { return statSync(f).size > limit; } catch { return false; } });
+  if (bad.length) { console.error("Files > 2MB:\n" + bad.join("\n")); process.exit(1); }
+'
+if [ -f services/api/package.json ]; then
+  run api bash -c 'pnpm -s --filter ./services/api typecheck && pnpm -s --filter ./services/api test'
+fi
 if [ -f services/worker/pyproject.toml ]; then
   run worker bash -c 'cd services/worker && uv run ruff check . && uv run ruff format --check . && uv run pytest -q'
 fi
