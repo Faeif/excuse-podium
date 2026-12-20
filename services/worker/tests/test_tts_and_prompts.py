@@ -64,6 +64,8 @@ def test_soniox_tts_client_uses_official_url_validates_audio_content_type_and_ha
         body = request.read().decode("utf-8")
         assert "tts-rt-v2" in body
         assert "[sighs]" in body
+        assert '"speed":0.96' in body or '"speed": 0.96' in body
+        assert '"silence_reduction":true' in body or '"silence_reduction": true' in body
         return httpx.Response(
             200, content=b"FAKE_MP3_BYTES", headers={"content-type": "audio/mpeg"}
         )
@@ -180,3 +182,60 @@ def test_pipeline_gates_tts_key_on_upload_and_handles_tag_only_replies() -> None
         res_ok = pipeline.process_turn(req)
     assert res_ok.leadTtsAudioKey == "rooms/R327/s1-turn_tts_1-tts.mp3"
     assert len(uploaded) == 1
+
+
+def test_ugc_custom_stage_and_bcp47_locale_work_without_hardcoded_packs() -> None:
+    from worker.scenarios import CastMemberSpec, LoadedStage
+    from worker.tts import VoiceProfile
+
+    loader = ScenarioLoader()
+    ja_stage = loader.load_stage("classroom-r301", "ja")
+    assert ja_stage.id == "classroom-r301"
+
+    ugc_stage = LoadedStage(
+        id="ugc-space-cafe",
+        title="Space Cat Cafe",
+        tagline="Explain why you drank the captain's zero-gravity latte.",
+        cast=(
+            CastMemberSpec(
+                id="captain-neko",
+                role="lead",
+                name="Captain Neko",
+                criterion="comedy",
+                voice_profile=VoiceProfile(
+                    cast_id="captain-neko",
+                    voice_id="Sakura",
+                    style_hint="Playful space-faring cat captain",
+                    cadence_sample="Nyaa~ who stole my zero-G latte?!",
+                    dialect_hint="anime",
+                    allowed_tags=("[playful]", "[gasp]", "[laughs]"),
+                    speed=1.15,
+                ),
+            ),
+        ),
+        situations={"s1": "You are holding an empty mug floating in zero gravity."},
+    )
+    req = TurnRequestContract(
+        turnId="turn_ugc_1",
+        roomCode="R327",
+        stageId="ugc-space-cafe",
+        situationId="s1",
+        locale="en",
+        seat=1,
+        playerId="p_1",
+        displayName="Alex",
+        inputMethod="voice",
+        transcript="Gravity glitched and pulled the latte straight into my mouth!",
+        audioClipKey=None,
+        durationSeconds=7.0,
+        mustWords=["gravity"],
+        bannedWords=[],
+        bannedCards=[],
+        previousTurnsSummary=[],
+        challengeId=None,
+    )
+    settings = WorkerSettings(_env_file=None, llm_mode="mock", voice_mode="mock")
+    with TurnPipeline(settings=settings, use_process_pool=False) as pipeline:
+        res = pipeline.process_turn(req, custom_stage=ugc_stage)
+    assert res.replies[0].castId == "captain-neko"
+    assert res.matchedMustWords == ["gravity"]

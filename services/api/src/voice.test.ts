@@ -228,12 +228,27 @@ describe('Voice capture routes (#25 AI-02)', () => {
     expect(limiter.allow('k3', 100)).toBe(false)
   })
 
-  test('GET /api/voices filters unready cloned voices and caches for 60s', async () => {
+  test('GET /api/voices merges 200-voice tts-rt-v2 catalog + ready cloned voices, filters, and caches 60s', async () => {
     let fetchCalls = 0
     const app = makeApp({
       extraEnv: { VOICE_MODE: 'soniox', SONIOX_API_KEY: 'sk-master-secret' },
-      fetchFn: async () => {
+      fetchFn: async (input) => {
         fetchCalls += 1
+        const url = String(input)
+        if (url.includes('/v1/tts-models')) {
+          return Response.json({
+            models: [
+              {
+                id: 'tts-rt-v2',
+                voices: [
+                  { id: 'Daniel', gender: 'male', description: 'British baritone' },
+                  { id: 'Kenji', gender: 'male', description: 'Japanese narrator' },
+                  { id: 'Sakura', gender: 'female', description: 'Gentle Japanese female' },
+                ],
+              },
+            ],
+          })
+        }
         return Response.json({
           voices: [
             { id: 'uuid-ready', name: 'เสียงใต้เพื่อนบีม', models: [{ status: 'ready' }] },
@@ -245,12 +260,18 @@ describe('Voice capture routes (#25 AI-02)', () => {
 
     const res1 = await app.request('/api/voices')
     expect(res1.status).toBe(200)
-    const body1 = (await res1.json()) as { voices: Array<{ id: string }> }
+    const body1 = (await res1.json()) as { voices: Array<{ id: string; voiceId: string }> }
     expect(body1.voices.some((v) => v.id === 'cloned-uuid-ready')).toBe(true)
     expect(body1.voices.some((v) => v.id === 'cloned-uuid-pending')).toBe(false)
+    expect(body1.voices.some((v) => v.voiceId === 'Kenji')).toBe(true)
+    expect(body1.voices.some((v) => v.voiceId === 'Sakura')).toBe(true)
+    // Curated Daniel is not duplicated
+    expect(body1.voices.filter((v) => v.voiceId === 'Daniel')).toHaveLength(1)
 
-    const res2 = await app.request('/api/voices')
+    const res2 = await app.request('/api/voices?gender=female&q=sakura')
     expect(res2.status).toBe(200)
-    expect(fetchCalls).toBe(1)
+    const body2 = (await res2.json()) as { voices: Array<{ voiceId: string }> }
+    expect(body2.voices.map((v) => v.voiceId)).toEqual(['Sakura'])
+    expect(fetchCalls).toBe(2)
   })
 })

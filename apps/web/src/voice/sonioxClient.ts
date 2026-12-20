@@ -6,13 +6,16 @@ export interface SonioxToken {
   language?: string
   speaker?: string
   confidence?: number
+  translationStatus?: 'none' | 'original' | 'translation'
 }
 
 export interface SonioxTranscriptSnapshot {
   finalText: string
   partialText: string
   fullText: string
+  translatedText: string
   detectedLanguages: string[]
+  detectedSpeakers: string[]
   tokens: SonioxToken[]
 }
 
@@ -26,6 +29,12 @@ export interface SonioxSttSessionConfig {
   enableLanguageIdentification?: boolean
   enableEndpointDetection?: boolean
   enableSpeakerDiarization?: boolean
+  enableAgentTextInput?: boolean
+  maxEndpointDelayMs?: number
+  translation?: {
+    type: 'one_way'
+    targetLanguage: string
+  }
 }
 
 type RawSonioxMessage = {
@@ -37,6 +46,7 @@ type RawSonioxMessage = {
     language?: string
     speaker?: string
     confidence?: number
+    translation_status?: 'none' | 'original' | 'translation'
   }>
   error_message?: string
   finished?: boolean
@@ -45,10 +55,13 @@ type RawSonioxMessage = {
 export class SonioxTranscriptAccumulator {
   private readonly finalTokens: SonioxToken[] = []
   private partialTokens: SonioxToken[] = []
+  private readonly finalTranslationTokens: SonioxToken[] = []
+  private partialTranslationTokens: SonioxToken[] = []
 
   ingest(raw: RawSonioxMessage): SonioxTranscriptSnapshot {
     const incoming = raw.tokens ?? []
     const nextPartials: SonioxToken[] = []
+    const nextPartialTranslations: SonioxToken[] = []
 
     for (const t of incoming) {
       if (typeof t.text !== 'string' || t.text === '<end>') continue
@@ -60,6 +73,15 @@ export class SonioxTranscriptAccumulator {
         ...(t.language ? { language: t.language } : {}),
         ...(t.speaker ? { speaker: t.speaker } : {}),
         ...(typeof t.confidence === 'number' ? { confidence: t.confidence } : {}),
+        ...(t.translation_status ? { translationStatus: t.translation_status } : {}),
+      }
+      if (token.translationStatus === 'translation') {
+        if (token.isFinal) {
+          this.finalTranslationTokens.push(token)
+        } else {
+          nextPartialTranslations.push(token)
+        }
+        continue
       }
       if (token.isFinal) {
         this.finalTokens.push(token)
@@ -69,21 +91,28 @@ export class SonioxTranscriptAccumulator {
     }
 
     this.partialTokens = nextPartials
+    this.partialTranslationTokens = nextPartialTranslations
     return this.snapshot()
   }
 
   snapshot(): SonioxTranscriptSnapshot {
     const finalText = this.finalTokens.map((t) => t.text).join('')
     const partialText = this.partialTokens.map((t) => t.text).join('')
+    const translatedFinal = this.finalTranslationTokens.map((t) => t.text).join('')
+    const translatedPartial = this.partialTranslationTokens.map((t) => t.text).join('')
     const languages = new Set<string>()
+    const speakers = new Set<string>()
     for (const t of [...this.finalTokens, ...this.partialTokens]) {
       if (t.language) languages.add(t.language)
+      if (t.speaker) speakers.add(t.speaker)
     }
     return {
       finalText: finalText.trim(),
       partialText: partialText.trim(),
       fullText: `${finalText}${partialText}`.trim(),
+      translatedText: `${translatedFinal}${translatedPartial}`.trim(),
       detectedLanguages: [...languages],
+      detectedSpeakers: [...speakers],
       tokens: [...this.finalTokens, ...this.partialTokens],
     }
   }
@@ -98,6 +127,18 @@ export function buildSonioxHandshakePayload(config: SonioxSttSessionConfig): str
     enable_language_identification: config.enableLanguageIdentification ?? true,
     enable_endpoint_detection: config.enableEndpointDetection ?? true,
     enable_speaker_diarization: config.enableSpeakerDiarization ?? false,
+    ...(config.enableAgentTextInput ? { enable_agent_text_input: true } : {}),
+    ...(typeof config.maxEndpointDelayMs === 'number'
+      ? { max_endpoint_delay_ms: config.maxEndpointDelayMs }
+      : {}),
+    ...(config.translation
+      ? {
+          translation: {
+            type: config.translation.type,
+            target_language: config.translation.targetLanguage,
+          },
+        }
+      : {}),
     ...(config.languageHints && config.languageHints.length > 0
       ? { language_hints: config.languageHints }
       : {}),
@@ -186,6 +227,14 @@ export class SonioxRealtimeClient {
   sendAudioChunk(chunk: ArrayBuffer | Blob): void {
     if (this.ws && this.ws.readyState === WebSocket.OPEN) {
       this.ws.send(chunk)
+    }
+  }
+
+  /** Stream agent spoken text to Soniox stt-rt-v6 for Agent Voice Echo Cancellation. */
+  sendAgentText(text: string): void {
+    const trimmed = text.trim()
+    if (trimmed && this.ws && this.ws.readyState === WebSocket.OPEN) {
+      this.ws.send(JSON.stringify({ type: 'agent_text', text: trimmed }))
     }
   }
 

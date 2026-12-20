@@ -59,6 +59,10 @@ class LiveKitRuntimeConfig:
     soniox_tts_model: Literal["tts-rt-v2"] = LIVEKIT_TTS_MODEL
     language_hints: tuple[str, ...] = ("th", "en")
     enable_language_identification: bool = True
+    enable_endpoint_detection: bool = True
+    enable_agent_text_input: bool = True
+    enable_speaker_diarization: bool = False
+    translation_target_language: str | None = None
     max_endpoint_delay_ms: int = 800
     allow_interruptions: bool = True
 
@@ -123,14 +127,22 @@ def build_soniox_stt_params(
     memory: SceneMemoryState | None = None,
     extra_terms: list[str] | None = None,
 ) -> dict[str, Any]:
-    """Build Soniox stt-rt-v6 realtime STT parameters with language ID, endpointing, and terms."""
+    """Build Soniox stt-rt-v6 realtime STT parameters (echo cancel, endpointing, translation)."""
     terms = extract_soniox_context_terms(memory, extra_terms=extra_terms)
     params: dict[str, Any] = {
         "model": cfg.soniox_stt_model,
         "language_hints": list(cfg.language_hints),
         "enable_language_identification": cfg.enable_language_identification,
+        "enable_endpoint_detection": cfg.enable_endpoint_detection,
+        "enable_agent_text_input": cfg.enable_agent_text_input,
+        "enable_speaker_diarization": cfg.enable_speaker_diarization,
         "max_endpoint_delay_ms": cfg.max_endpoint_delay_ms,
     }
+    if cfg.translation_target_language:
+        params["translation"] = {
+            "type": "one_way",
+            "target_language": cfg.translation_target_language,
+        }
     if terms:
         params["context"] = {"terms": terms}
     return params
@@ -285,6 +297,7 @@ def parse_actor_from_room_metadata(metadata_raw: str | None) -> CharacterActorSp
                         dialect_hint=vp.get("dialectHint", "free"),
                         allowed_tags=tags or ("[chuckles]", "[gasp]", "[sighs]"),
                         source="cloned" if vp.get("source") == "cloned" else "builtin",
+                        speed=float(vp.get("speed", 1.0)),
                     )
                 return CharacterActorSpec(
                     character_id=str(data["characterId"]),

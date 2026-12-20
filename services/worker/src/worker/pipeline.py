@@ -15,7 +15,7 @@ from worker.contracts import (
 from worker.llm.adapters import LLMClient, create_llm_client
 from worker.llm.fanout import run_cast_fanout
 from worker.llm.schema import sanitize_cast_line
-from worker.scenarios import ScenarioLoader
+from worker.scenarios import LoadedStage, ScenarioLoader
 from worker.scoring.deterministic import (
     TurnCpuEvaluation,
     compute_ai_integer_score,
@@ -84,9 +84,14 @@ class TurnPipeline:
     def __exit__(self, *_: object) -> None:
         self.close()
 
-    def process_turn(self, req: TurnRequestContract) -> TurnResponseContract:
+    def process_turn(
+        self,
+        req: TurnRequestContract,
+        *,
+        custom_stage: LoadedStage | None = None,
+    ) -> TurnResponseContract:
         rules = self._scenarios.load_rules()
-        prompts = self._scenarios.build_cast_prompts(req)
+        prompts = self._scenarios.build_cast_prompts(req, custom_stage=custom_stage)
         banned_pairs = [(c.word, c.thrownByPlayerId) for c in req.bannedCards]
 
         cpu_args = (
@@ -150,15 +155,18 @@ class TurnPipeline:
             injection_detected=cpu_eval.suspicious_injection,
         )
 
-        stage = self._scenarios.load_stage(req.stageId, req.locale)
+        stage = custom_stage or self._scenarios.load_stage(req.stageId, req.locale)
         prompt_fallbacks = {p.cast_id: p.fallback_line for p in prompts}
-        lead_cast_id = next((c.id for c in stage.cast if c.role == "lead"), stage.cast[0].id)
-        lead_reply = next((r for r in cast_replies if r.cast_id == lead_cast_id), cast_replies[0])
+        lead_member = next((c for c in stage.cast if c.role == "lead"), stage.cast[0])
+        lead_reply = next((r for r in cast_replies if r.cast_id == lead_member.id), cast_replies[0])
         tts_object_key = f"rooms/{req.roomCode}/s{req.seat}-{req.turnId}-tts.mp3"
         tts_result = self._tts.synthesize(
             text=lead_reply.line,
             cast_id=lead_reply.cast_id,
             object_key=tts_object_key,
+            language=req.locale.split("-")[0].lower(),
+            voice_override_id=lead_member.voice_override_id,
+            custom_spec=lead_member.voice_profile,
         )
 
         persisted_tts_key: str | None = None

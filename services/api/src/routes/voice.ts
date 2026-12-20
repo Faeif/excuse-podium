@@ -68,9 +68,14 @@ export function registerVoiceRoutes<T extends { Variables: { requestId: string }
   const uploadLimiter = deps.uploadLimiter ?? new SlidingWindowLimiter(10, 60_000)
 
   app.get('/api/voices', async (c) => {
+    const genderRaw = c.req.query('gender')
+    const sourceRaw = c.req.query('source')
     const voices = await listAvailableVoices({
       voiceMode: deps.env.VOICE_MODE,
       sonioxApiKey: deps.env.SONIOX_API_KEY,
+      gender: genderRaw === 'male' || genderRaw === 'female' ? genderRaw : undefined,
+      source: sourceRaw === 'builtin' || sourceRaw === 'cloned' ? sourceRaw : undefined,
+      query: c.req.query('q'),
       fetchFn: deps.fetchFn,
     })
     return c.json({ voices })
@@ -103,6 +108,9 @@ export function registerVoiceRoutes<T extends { Variables: { requestId: string }
       languageHints: parsed.data.languageHints,
       contextTerms: parsed.data.contextTerms,
       enableSpeakerDiarization: parsed.data.enableSpeakerDiarization,
+      enableAgentTextInput: parsed.data.enableAgentTextInput,
+      maxEndpointDelayMs: parsed.data.maxEndpointDelayMs,
+      translationTargetLanguage: parsed.data.translationTargetLanguage,
       fetchFn: deps.fetchFn,
     })
     return c.json(tokenPayload)

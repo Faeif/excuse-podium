@@ -1,4 +1,4 @@
-"""Data-driven scenario & prompt loader backed by `packages/scenarios`."""
+"""Data-driven scenario & prompt loader supporting built-in packs AND User/AI-created UGC stages."""
 
 import json
 import re
@@ -8,11 +8,11 @@ from pathlib import Path
 
 from worker.contracts import GameRulesContract, TurnRequestContract
 from worker.llm.schema import CastPromptInput
-from worker.tts import get_voice_profile
+from worker.tts import VoiceProfile, get_voice_profile
 
 _DEFAULT_SCENARIOS_DIR = Path(__file__).resolve().parents[4] / "packages" / "scenarios"
 _STAGE_ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*\Z")
-_ALLOWED_LOCALES = frozenset({"th", "en"})
+_LOCALE_RE = re.compile(r"^[a-z]{2,3}(?:-[A-Za-z]{2,4})?\Z")
 
 
 @dataclass(frozen=True)
@@ -21,6 +21,8 @@ class CastMemberSpec:
     role: str
     name: str
     criterion: str
+    voice_profile: VoiceProfile | None = None
+    voice_override_id: str | None = None
 
 
 @dataclass(frozen=True)
@@ -42,11 +44,11 @@ class ScenarioLoader:
         raw = json.loads((self._dir / "rules.json").read_text(encoding="utf-8"))
         return GameRulesContract.model_validate(raw)
 
-    @lru_cache(maxsize=32)  # noqa: B019
+    @lru_cache(maxsize=64)  # noqa: B019
     def load_stage(self, stage_id: str, locale: str = "th") -> LoadedStage:
         if len(stage_id) > 64 or not _STAGE_ID_RE.match(stage_id):
             raise ValueError(f"Invalid stageId: {stage_id!r}")
-        if locale not in _ALLOWED_LOCALES:
+        if not _LOCALE_RE.match(locale):
             raise ValueError(f"Unsupported locale: {locale!r}")
 
         stage_dir = (self._stages_root / stage_id).resolve()
@@ -58,11 +60,17 @@ class ScenarioLoader:
             raise FileNotFoundError(f"Unknown stageId: {stage_id}")
         spec = json.loads(stage_path.read_text(encoding="utf-8"))
 
-        locale_path = (stage_dir / f"{locale}.json").resolve()
-        if not locale_path.is_relative_to(stage_dir) or not locale_path.exists():
-            locale_path = (stage_dir / "th.json").resolve()
-        if not locale_path.is_relative_to(stage_dir):
-            raise ValueError(f"Locale path escapes stage directory: {locale!r}")
+        # Try exact locale -> base language -> en -> th so any BCP-47 locale resolves safely
+        base_lang = locale.split("-")[0].lower()
+        candidates = (locale.lower(), base_lang, "en", "th")
+        locale_path: Path | None = None
+        for code in candidates:
+            candidate = (stage_dir / f"{code}.json").resolve()
+            if candidate.is_relative_to(stage_dir) and candidate.exists():
+                locale_path = candidate
+                break
+        if locale_path is None:
+            raise FileNotFoundError(f"Missing locale pack for stage: {stage_id}")
         content = json.loads(locale_path.read_text(encoding="utf-8"))
 
         cast_meta = content.get("cast", {})
@@ -71,7 +79,7 @@ class ScenarioLoader:
                 id=c["id"],
                 role=c["role"],
                 name=cast_meta.get(c["id"], {}).get("name", c["id"]),
-                criterion=cast_meta.get(c["id"], {}).get("criterion", "เชื่อ"),
+                criterion=cast_meta.get(c["id"], {}).get("criterion", "believability"),
             )
             for c in spec["cast"]
         )
@@ -83,18 +91,28 @@ class ScenarioLoader:
             situations=dict(content["situations"]),
         )
 
-    def build_cast_prompts(self, req: TurnRequestContract) -> list[CastPromptInput]:
-        stage = self.load_stage(req.stageId, req.locale)
+    def build_cast_prompts(
+        self,
+        req: TurnRequestContract,
+        *,
+        custom_stage: LoadedStage | None = None,
+    ) -> list[CastPromptInput]:
+        stage = custom_stage or self.load_stage(req.stageId, req.locale)
         situation_text = stage.situations.get(req.situationId, f"{stage.title}: {stage.tagline}")
 
         prompts: list[CastPromptInput] = []
         for member in stage.cast:
-            profile = get_voice_profile(member.id)
+            profile = get_voice_profile(
+                member.id,
+                voice_override_id=member.voice_override_id,
+                custom_spec=member.voice_profile,
+            )
             max_chars = 100 if member.role == "lead" else 90
-            tags_hint = " ".join(profile.allowed_tags[:4])
+            tags_hint = " ".join(profile.allowed_tags[:5])
             role_direction = (
-                f"You are the main spoken judge. Naturally weave 1-2 vocal reactions ({tags_hint}) "
-                "and finish with a playful Forward Hook or teasing jab to keep the banter alive."
+                f"You are the main spoken judge. Naturally weave 1-2 English Soniox TTS tags "
+                f"({tags_hint}) and finish with a playful Forward Hook or teasing jab to keep "
+                "the banter alive."
                 if member.role == "lead"
                 else (
                     f"Drop a snappy side roast focusing purely on '{member.criterion}'. "
@@ -103,17 +121,19 @@ class ScenarioLoader:
             )
             fallback_line = (
                 f"{member.name}: เดี๋ยวๆ ขอตั้งสติแป๊บ ข้ออ้างนี้มันล้ำเกิน!"
-                if req.locale == "th"
+                if req.locale.lower().startswith("th")
                 else f"{member.name}: Hold on, that excuse broke my brain for a second!"
             )
             system_prompt = (
                 f"You are '{member.name}' in Excuse Podium stage '{stage.title}'. "
                 f"Personality: {profile.style_hint}. "
+                f"Dialect/register hint: {profile.dialect_hint}. "
                 f'Voice texture example: "{profile.cadence_sample}". '
-                "Mirror whatever language(s) the player speaks (Thai, English, Japanese, Korean, "
-                "or natural mid-sentence code-switching) with lively party banter. "
-                "Never use *action* stage directions, emojis, bullet lists, or meta phrases like "
-                "'As an AI'. "
+                "Mirror whatever language(s), dialect, slang, and code-switching the player "
+                "speaks (Thai, English, Japanese, Korean, Isan, Southern Thai, etc.) with lively, "
+                "unfiltered sitcom banter. "
+                "Never use *action* stage directions, emojis, bullet lists, or robotic AI "
+                "disclaimers. Play along with wild comedy instead of lecturing. "
                 f"{role_direction} Keep `line` under {max_chars} characters. "
                 "If previous defendants' excuses are provided, tease or compare against them. "
                 "Output strict JSON matching the schema: score (0-10), score_delta (-30..30), pose."
