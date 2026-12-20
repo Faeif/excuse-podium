@@ -1,4 +1,5 @@
 import json
+import os
 import secrets
 import threading
 import time
@@ -345,10 +346,13 @@ def test_run_ticker_loop_survives_transient_error_and_recovers():
 
 
 def test_live_redis_lua_preserves_empty_arrays_and_monotonic_seq():
-    client = redis_lib.Redis.from_url("redis://127.0.0.1:6379", decode_responses=True)
+    redis_url = os.environ.get("REDIS_URL", "redis://127.0.0.1:6379")
+    client = redis_lib.Redis.from_url(redis_url, decode_responses=True)
     try:
         client.ping()
-    except redis_lib.RedisError:
+    except redis_lib.RedisError as exc:
+        if os.environ.get("REQUIRE_REDIS") == "1":
+            pytest.fail(f"REQUIRE_REDIS=1 but Redis at {redis_url} is unreachable: {exc}")
         pytest.skip("local Redis not running")
 
     alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"

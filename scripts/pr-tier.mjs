@@ -26,7 +26,7 @@ const TIER_A = [
   /^[^/]+\.md$/,
   /^apps\/web\//,
   /^packages\/tokens\//,
-  /^packages\/assets\/(public\/|manifest\.json|src\/)/,
+  /^packages\/assets\/(public\/|manifest\.json|audio-manifest\.json|src\/)/,
   /^scripts\/asset-renames\.json$/,
   /^packages\/scenarios\/(deck|stages)\//,
   /^packages\/i18n\//,

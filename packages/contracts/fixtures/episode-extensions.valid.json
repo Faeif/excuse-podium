@@ -1,0 +1,42 @@
+{
+  "remixPolicies": ["off", "template", "full"],
+  "bgmSpecs": [
+    {
+      "kind": "preset",
+      "assetId": "lobby",
+      "title": "Classroom Studio Loop",
+      "defaultVolume": 0.45
+    },
+    {
+      "kind": "youtube",
+      "videoId": "dQw4w9WgXcQ",
+      "title": "Rooftop Mookata Night Vibe",
+      "startSeconds": 15,
+      "defaultVolume": 0.4,
+      "fallbackPresetId": "lobby"
+    },
+    {
+      "kind": "uploaded",
+      "storageKey": "bgm/ep-rooftop/theme.m4a",
+      "title": "Original Acoustic Theme",
+      "defaultVolume": 0.5
+    }
+  ],
+  "localizedOverlays": [
+    {
+      "episodeId": "classroom-r301",
+      "sourceLocale": "th",
+      "targetLocale": "en",
+      "sourceHash": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+      "title": "Late for 8 AM Class in R301",
+      "tagline": "Convince Prof. Pae your flash drive was kidnapped by a stray cat.",
+      "situation": "You walk into Room R301 25 minutes late with iced tea in hand.",
+      "mustWords": ["flash drive", "cat"],
+      "bannedWords": ["overslept"],
+      "castDisplayNames": {
+        "ajarn-pae": "Prof. Pae",
+        "captain-joke": "Captain Joke"
+      }
+    }
+  ]
+}

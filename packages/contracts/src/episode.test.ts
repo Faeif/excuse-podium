@@ -1,11 +1,23 @@
+import { readFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import {
   EndingCondition,
+  EpisodeBgmSpec,
   EpisodeRunState,
+  LocalizedEpisodeOverlay,
   MeterSpec,
+  RemixPolicy,
   type StoryBlockNode,
   validateEpisodeReachability,
 } from './index.ts'
+
+const fixturesDir = resolve(dirname(fileURLToPath(import.meta.url)), '../fixtures')
+
+function loadFixture<T = unknown>(name: string): T {
+  return JSON.parse(readFileSync(resolve(fixturesDir, name), 'utf8')) as T
+}
 
 describe('EpisodeRunner & Story Reachability Validator', () => {
   it('accepts a valid multi-scene branching episode (1 branch converging to 2 endings)', () => {
@@ -122,5 +134,33 @@ describe('EpisodeRunner & Story Reachability Validator', () => {
         unlockedEndingId: null,
       }).success,
     ).toBe(false)
+  })
+
+  it('validates shared golden fixtures for RemixPolicy, EpisodeBgmSpec, and LocalizedEpisodeOverlay', () => {
+    const valid = loadFixture<{
+      remixPolicies: unknown[]
+      bgmSpecs: unknown[]
+      localizedOverlays: unknown[]
+    }>('episode-extensions.valid.json')
+    for (const p of valid.remixPolicies) expect(() => RemixPolicy.parse(p)).not.toThrow()
+    for (const b of valid.bgmSpecs) expect(() => EpisodeBgmSpec.parse(b)).not.toThrow()
+    for (const o of valid.localizedOverlays) {
+      expect(() => LocalizedEpisodeOverlay.parse(o)).not.toThrow()
+    }
+
+    const invalid = loadFixture<{
+      invalidRemixPolicies: unknown[]
+      invalidBgmSpecs: unknown[]
+      invalidLocalizedOverlays: unknown[]
+    }>('episode-extensions.invalid.json')
+    for (const p of invalid.invalidRemixPolicies) {
+      expect(RemixPolicy.safeParse(p).success).toBe(false)
+    }
+    for (const b of invalid.invalidBgmSpecs) {
+      expect(EpisodeBgmSpec.safeParse(b).success).toBe(false)
+    }
+    for (const o of invalid.invalidLocalizedOverlays) {
+      expect(LocalizedEpisodeOverlay.safeParse(o).success).toBe(false)
+    }
   })
 })

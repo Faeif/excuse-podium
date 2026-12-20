@@ -41,12 +41,16 @@ TurnInputMethod = Literal["voice", "text", "choice"]
 TurnStamp = Literal["saved", "cap", "chaos"]
 StoryBlockKind = Literal["narrator", "scene", "interlude", "branch", "ending"]
 SceneInputMode = Literal["simultaneous_clip", "live_turn", "ai_dialogue", "chain_turn"]
+RemixPolicy = Literal["off", "template", "full"]
 
 # \Z instead of $ so trailing newlines are strictly rejected (matches JS regex)
 _ROOM_CODE_RE = re.compile(r"^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{4}\Z")
 _SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 _ASSET_ID_RE = re.compile(r"^[a-z]+(?:\.[a-z0-9-]+)+\Z")
 _STORAGE_KEY_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9/_\-.]{0,255}\Z")
+_YOUTUBE_VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}\Z")
+_LOCALE_CODE_RE = re.compile(r"^[a-z]{2,3}(?:-[A-Za-z]{2,4})?\Z")
+_SOURCE_HASH_RE = re.compile(r"^[a-f0-9]{16,64}\Z")
 _WHITESPACE_CTRL_RE = re.compile(r"[\r\n\t]+")
 _MULTI_SPACE_RE = re.compile(r"\s+")
 _DEDUP_SUFFIX_RE = re.compile(r" #[1-9]\d?\Z")
@@ -496,3 +500,81 @@ SSEEventContract = Annotated[
     | RoomClosedEvent,
     Field(discriminator="type"),
 ]
+
+
+class PresetBgmSpecContract(_StrictContractModel):
+    kind: Literal["preset"]
+    assetId: SlugText
+    title: Annotated[str, AfterValidator(_clean_single_line(1, 60))]
+    defaultVolume: FiniteNumber = Field(default=0.45, ge=0.0, le=1.0)
+
+
+class YoutubeBgmSpecContract(_StrictContractModel):
+    kind: Literal["youtube"]
+    videoId: str
+    title: Annotated[str, AfterValidator(_clean_single_line(1, 80))]
+    startSeconds: StrictInt = Field(default=0, ge=0, le=3600)
+    defaultVolume: FiniteNumber = Field(default=0.4, ge=0.0, le=1.0)
+    fallbackPresetId: SlugText | None = None
+
+    @field_validator("videoId")
+    @classmethod
+    def check_video_id(cls, value: str) -> str:
+        if not _YOUTUBE_VIDEO_ID_RE.match(value):
+            raise ValueError("invalid YouTube videoId")
+        return value
+
+    @field_validator("fallbackPresetId", mode="before")
+    @classmethod
+    def reject_explicit_null_fallback_preset(cls, value: object) -> object:
+        if value is None:
+            raise ValueError("fallbackPresetId must be omitted rather than null")
+        return value
+
+
+class UploadedBgmSpecContract(_StrictContractModel):
+    kind: Literal["uploaded"]
+    storageKey: str
+    title: Annotated[str, AfterValidator(_clean_single_line(1, 80))]
+    defaultVolume: FiniteNumber = Field(default=0.45, ge=0.0, le=1.0)
+
+    @field_validator("storageKey")
+    @classmethod
+    def check_storage_key(cls, value: str) -> str:
+        validated = _validate_storage_key(value)
+        if validated is None:
+            raise ValueError("invalid storage key")
+        return validated
+
+
+EpisodeBgmSpecContract = Annotated[
+    PresetBgmSpecContract | YoutubeBgmSpecContract | UploadedBgmSpecContract,
+    Field(discriminator="kind"),
+]
+
+
+class LocalizedEpisodeOverlayContract(_StrictContractModel):
+    episodeId: SlugText
+    sourceLocale: str
+    targetLocale: str
+    sourceHash: str
+    title: Annotated[str, AfterValidator(_clean_single_line(1, 80))]
+    tagline: Annotated[str, AfterValidator(_clean_single_line(1, 140))]
+    situation: Annotated[str, AfterValidator(_clean_single_line(1, 240))]
+    mustWords: list[WordText] = Field(default_factory=list, max_length=6)
+    bannedWords: list[WordText] = Field(default_factory=list, max_length=6)
+    castDisplayNames: dict[SlugText, WordText] = Field(default_factory=dict)
+
+    @field_validator("sourceLocale", "targetLocale")
+    @classmethod
+    def check_locale(cls, value: str) -> str:
+        if not _LOCALE_CODE_RE.match(value):
+            raise ValueError("invalid locale code")
+        return value
+
+    @field_validator("sourceHash")
+    @classmethod
+    def check_source_hash(cls, value: str) -> str:
+        if not _SOURCE_HASH_RE.match(value):
+            raise ValueError("invalid sourceHash")
+        return value

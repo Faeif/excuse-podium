@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, test } from 'vitest'
-import { findHardcodedColors, scanDir } from './check-no-hardcode.mjs'
+import { findHardcodedColors, findHardcodedThai, scanDir } from './check-no-hardcode.mjs'
 
 describe('findHardcodedColors', () => {
   test('flags hex, rgb, rgba, hsl, oklch and color-mix literals with line numbers', () => {
@@ -65,5 +65,21 @@ describe('scanDir', () => {
 
   test('missing path has nothing to scan', () => {
     expect(scanDir(join(tmpdir(), 'does-not-exist-nohc'))).toEqual([])
+  })
+
+  test('flags hardcoded Thai UI copy outside comments while allowing fakeRoom.ts dev fixtures', () => {
+    const src = ['// คำอธิบายโค้ดภาษาไทยใน comment ได้', 'const label = "เริ่มเกมเลย"'].join('\n')
+    expect(findHardcodedThai(src)).toEqual([{ line: 2, match: 'เริ่มเกมเลย' }])
+
+    const root = mkdtempSync(join(tmpdir(), 'nohc-i18n-'))
+    const page = join(root, 'Page.tsx')
+    writeFileSync(page, 'export const Page = () => <h1>เลือกตอน</h1>')
+    writeFileSync(join(root, 'fakeRoom.ts'), 'export const demo = "บอส"')
+    writeFileSync(join(root, 'Page.test.tsx'), 'const expected = "เลือกตอน"')
+
+    const hits = scanDir(root)
+    expect(hits).toHaveLength(1)
+    expect(hits[0]?.file).toBe(page)
+    expect(hits[0]?.kind).toBe('i18n')
   })
 })

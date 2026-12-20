@@ -9,7 +9,13 @@ test('docs, content, assets, tokens and isolated web UI are tier A (self-merge a
       'packages/i18n/messages/en/common.json',
     ]),
   ).toBe('A')
-  expect(tierOf(['packages/assets/manifest.json', 'scripts/asset-renames.json'])).toBe('A')
+  expect(
+    tierOf([
+      'packages/assets/manifest.json',
+      'packages/assets/audio-manifest.json',
+      'scripts/asset-renames.json',
+    ]),
+  ).toBe('A')
   expect(tierOf(['apps/web/src/stage/Stage.tsx', 'packages/tokens/src/index.ts'])).toBe('A')
 })
 
