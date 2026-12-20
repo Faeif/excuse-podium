@@ -334,6 +334,7 @@ describe('Data-driven In-Game Phone DM & LRU Quota (#29 AI-04)', () => {
 
     const seenUrls: string[] = []
     const seenModels: string[] = []
+    let ttsBody: Record<string, unknown> | null = null
     const dispatcher = createLiveDmDispatcher({
       llmMode: 'auto',
       geminiApiKey: 'gm-test',
@@ -353,6 +354,7 @@ describe('Data-driven In-Game Phone DM & LRU Quota (#29 AI-04)', () => {
             choices: [{ message: { content: '**ชู่ว์!** เดี๋ยวช่วยเตี๊ยมให้นะ 😂' } }],
           })
         }
+        ttsBody = JSON.parse(String(init?.body ?? '{}')) as Record<string, unknown>
         return new Response(new Uint8Array([0x49, 0x44, 0x33]), {
           status: 200,
           headers: { 'content-type': 'audio/mpeg' },
@@ -379,6 +381,7 @@ describe('Data-driven In-Game Phone DM & LRU Quota (#29 AI-04)', () => {
     expect(seenModels).toEqual(['google/gemini-3.1-flash-lite', 'anthropic/claude-haiku-5.5'])
     expect(seenUrls.some((u) => u.includes('generativelanguage.googleapis.com'))).toBe(false)
     expect(seenUrls.some((u) => u.includes('tts-rt.soniox.com/tts'))).toBe(true)
+    expect(ttsBody).toMatchObject({ model: 'tts-rt-v2', language: 'th' })
     expect(res.replyText).toBe('ชู่ว์! เดี๋ยวช่วยเตี๊ยมให้นะ')
     expect(res.voiceNoteAudioUrl).toMatch(/^data:audio\/mpeg;base64,/)
   })
