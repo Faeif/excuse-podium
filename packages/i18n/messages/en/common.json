@@ -369,7 +369,7 @@
     "iconButton": "🎫",
     "shopLink": "Have a discount or free-coin code?",
     "hint": "Enter a code from an event or a friend (letters and numbers).",
-    "placeholder": "e.g. R301DEMO",
+    "placeholder": "e.g. PODIUM-XXXX",
     "submit": "Redeem",
     "submitting": "Checking code…",
     "success": "+{{coins}} coins added to your wallet!",
