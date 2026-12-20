@@ -10,10 +10,16 @@
 
 <!-- test ที่เพิ่ม, ผล curl/Playwright, ภาพหน้าจอ -->
 
+## ภาพหน้าจอ
+
+<!-- บังคับถ้าแก้สิ่งที่เห็นบนจอ (apps/web/src/**): `make shots` แล้วลากไฟล์จาก apps/web/screenshots/ มาวาง
+     มี animation/เสียง: แนบคลิปสั้น. ไม่มีอะไรบนจอเปลี่ยน: ลบหัวข้อนี้ -->
+
 ## Checklist (คนเปิด PR)
 
 - [ ] ชื่อ PR เป็นแบบ `type(scope): ...`
 - [ ] `make ci` ผ่าน และมี test สำหรับ logic ใหม่
+- [ ] แก้หน้าเว็บ: `make e2e` ผ่าน และแนบภาพแล้ว
 - [ ] ไม่มีสี/ข้อความ UI/ตัวเลขเกม/path รูป hardcode (ใช้ tokens, i18n, scenarios, assets)
 - [ ] input จากภายนอก parse ด้วย Zod/Pydantic ที่ขอบระบบ
 - [ ] อธิบายได้ทุกบรรทัด (รวมที่ AI เขียน)

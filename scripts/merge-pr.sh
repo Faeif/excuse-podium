@@ -23,7 +23,8 @@ if [ "$tier" != A ] && [ "$approvals" -lt 1 ]; then
 fi
 
 status() { gh api -X POST "repos/{owner}/{repo}/statuses/$sha" -f state="$1" -f context=local-ci -f description="$2" >/dev/null; }
-if ! scripts/ci-local.sh || ! pnpm audit --prod --audit-level high; then
+# merge gate also runs browser e2e (skipped on push for speed)
+if ! E2E=1 scripts/ci-local.sh || ! pnpm audit --prod --audit-level high; then
   status failure "local CI failed"; git switch -q "$back"; exit 1
 fi
 status success "local CI passed on $(hostname -s)"
