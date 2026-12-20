@@ -19,7 +19,7 @@ make ci           # ต้องเขียวก่อนเริ่มงา
    - แก้หน้าเว็บ: `make e2e` (เทสเบราว์เซอร์ ~20 วิ) และ `make shots` เอารูปไปแนบ PR — ดู `docs/STRUCTURE.md`
 5. เปิด PR เข้า `dev` ด้วย `gh pr create --base dev` ชื่อ PR ต้องเป็นแบบ commit (`feat(web): ...`) เพราะจะกลายเป็น commit ตอน squash
 6. ขอ review ตาม tier ด้านล่าง
-7. merge ด้วย `make merge PR=<เลข>` เท่านั้น (ห้ามกดปุ่ม Merge บนเว็บ) สคริปต์จะเช็ค tier, review, ชื่อ PR, local CI และ `pnpm audit` ให้
+7. merge ด้วย `make merge PR=<เลข>` เท่านั้น (ห้ามกดปุ่ม Merge บนเว็บ) สคริปต์จะเช็ค tier, review, ชื่อ PR, local CI และ `pnpm audit` ให้ แล้วลบ branch ทั้งในเครื่องและบน GitHub ให้เอง (branch ใช้ครั้งเดียว งานต่อไปแตกใหม่จาก `dev`) · เครื่องคนอื่นรัน `git fetch --prune` เพื่อล้าง branch ที่ถูกลบ
 
 **ขนาด PR:** เป้า < 400 บรรทัดที่แก้ (ไม่นับไฟล์ generate/รูป) ใหญ่กว่านั้นให้แตก PR
 

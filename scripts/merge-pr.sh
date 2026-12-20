@@ -28,5 +28,8 @@ if ! E2E=1 scripts/ci-local.sh || ! pnpm audit --prod --audit-level high; then
   status failure "local CI failed"; git switch -q "$back"; exit 1
 fi
 status success "local CI passed on $(hostname -s)"
-if [ "$base" = main ]; then gh pr merge "$pr" --merge; else gh pr merge "$pr" --squash; fi
+head=$(gh pr view "$pr" --json headRefName -q .headRefName)
+if [ "$base" = main ]; then gh pr merge "$pr" --merge
+elif [ "$head" = dev ] || [ "$head" = main ]; then gh pr merge "$pr" --squash
+else gh pr merge "$pr" --squash --delete-branch; fi # feature branches are single-use: delete local + remote
 git switch -q "$base" && git pull -q --ff-only
