@@ -37,6 +37,6 @@ Plan and decisions: `docs/PLAN.md`. Product: `docs/PRODUCT.md`. Architecture: `d
 
 ## Gates (run before claiming done)
 
-- `pnpm check` — Biome, no-hardcode, typecheck, Vitest.
-- Python worker (once it exists): `cd services/worker && uv run ruff check . && uv run pytest`.
-- Hooks: run `make setup` once; pre-commit runs gitleaks, the 2 MB file guard, no-hardcode and Biome on staged files.
+- `make ci` (= `scripts/ci-local.sh`): Biome, no-hardcode, typecheck, Vitest, lockfile, gitleaks, 2 MB guard, plus worker ruff/pytest and web build once they exist. Runs in parallel (~3 s). The `pre-push` hook runs it on every push.
+- GitHub Actions does not run (account billing), so **local CI is the merge gate**: merge only with `make merge PR=<n>`. It runs local CI and `pnpm audit` on the PR head, posts a `local-ci` commit status, then squash-merges into `dev` (merge commit into `main`).
+- Hooks: run `make setup` once. pre-commit: gitleaks, 2 MB guard, no-hardcode, Biome on staged files. commit-msg: conventional commits. pre-push: local CI. Never use `--no-verify`.

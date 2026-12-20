@@ -15,7 +15,8 @@
     "test": "vitest run",
     "hooks:install": "git config core.hooksPath .githooks",
     "tokens:build": "node packages/tokens/scripts/build-theme.ts",
-    "assets:sync": "node scripts/assets-sync.mjs"
+    "assets:sync": "node scripts/assets-sync.mjs",
+    "ci": "scripts/ci-local.sh"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
