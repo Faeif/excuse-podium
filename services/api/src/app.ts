@@ -6,6 +6,7 @@ import type { ApiEnv } from './lib/env.ts'
 import { AppError } from './lib/errors.ts'
 import type { Logger } from './lib/logger.ts'
 import { type LiveTalkRouteDeps, registerLiveTalkRoutes } from './routes/liveTalk.ts'
+import { type RoomRealtimeDeps, registerRoomSseRoutes } from './routes/sse.ts'
 import { registerVoiceRoutes } from './routes/voice.ts'
 
 export type AppDeps = {
@@ -16,6 +17,7 @@ export type AppDeps = {
   authHandler: (req: Request) => Promise<Response> | Response
   fetchFn?: typeof fetch
   liveTalk?: Omit<LiveTalkRouteDeps, 'env'>
+  roomRealtime?: RoomRealtimeDeps
 }
 
 type AppVariables = {
@@ -103,12 +105,26 @@ export function createApp(deps: AppDeps) {
 
   app.on(['GET', 'POST'], '/api/auth/*', (c) => deps.authHandler(c.req.raw))
 
+  const roomStore = deps.roomRealtime?.store
+  const sharedIsPlayerRevoked =
+    deps.liveTalk?.isPlayerRevoked ??
+    (roomStore
+      ? (code: string, playerId: string) => roomStore.isPlayerKicked(code, playerId)
+      : undefined)
+
   registerVoiceRoutes(app, {
     env: deps.env,
     fetchFn: deps.fetchFn,
-    isPlayerRevoked: deps.liveTalk?.isPlayerRevoked,
+    isPlayerRevoked: sharedIsPlayerRevoked,
   })
-  registerLiveTalkRoutes(app, { env: deps.env, ...deps.liveTalk })
+  registerLiveTalkRoutes(app, {
+    env: deps.env,
+    ...deps.liveTalk,
+    isPlayerRevoked: sharedIsPlayerRevoked,
+  })
+  if (deps.roomRealtime) {
+    registerRoomSseRoutes(app, deps.roomRealtime)
+  }
 
   app.notFound((c) => c.json({ error: 'NOT_FOUND' }, 404))
 

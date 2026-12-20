@@ -15,6 +15,20 @@ export function createRedisClient(url: string, logger?: Logger) {
   return redis
 }
 
+/** Dedicated Redis client for Pub/Sub SUBSCRIBE connections (requires offline queue & no request cap). */
+export function createRedisSubscriberClient(url: string, logger?: Logger) {
+  const redis = new Redis(url, {
+    maxRetriesPerRequest: null,
+    connectTimeout: 3_000,
+    enableOfflineQueue: true,
+    retryStrategy: (attempt) => Math.min(attempt * 250, 5_000),
+  })
+  redis.on('error', (err) => {
+    logger?.error({ err }, 'redis subscriber error')
+  })
+  return redis
+}
+
 export async function checkRedis(
   redis: Redis,
   logger?: Logger,
