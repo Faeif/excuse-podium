@@ -1,0 +1,95 @@
+import { z } from 'zod'
+import { RoomPhase } from './phase.ts'
+import { Player, RoomCode } from './player.ts'
+import { RoomSnapshot, SabotageCardEntry } from './room.ts'
+import { AssetId, EpochMs, Slug } from './scenario.ts'
+import { TurnResponse } from './turn.ts'
+
+const EventMeta = {
+  roomCode: RoomCode,
+  seq: z.number().int().nonnegative(),
+  serverNow: EpochMs,
+}
+
+export const SSEEvent = z.discriminatedUnion('type', [
+  z
+    .object({
+      type: z.literal('room.snapshot'),
+      ...EventMeta,
+      snapshot: RoomSnapshot,
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal('phase.changed'),
+      ...EventMeta,
+      phase: RoomPhase,
+      phaseEndsAt: EpochMs.nullable(),
+      activeDefendantSeat: z.number().int().min(1).max(16).nullable(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal('player.joined'),
+      ...EventMeta,
+      player: Player,
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal('player.left'),
+      ...EventMeta,
+      playerId: z.string().min(1).max(64),
+      reason: z.enum(['disconnect', 'kicked', 'left']),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal('card.thrown'),
+      ...EventMeta,
+      card: SabotageCardEntry,
+      reassigned: z.boolean(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal('challenge.picked'),
+      ...EventMeta,
+      seat: z.number().int().min(1).max(16),
+      challengeId: Slug,
+      autoPicked: z.boolean(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal('turn.scored'),
+      ...EventMeta,
+      result: TurnResponse,
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal('vote.updated'),
+      ...EventMeta,
+      seat: z.number().int().min(1).max(16),
+      capCount: z.number().int().nonnegative(),
+      savedCount: z.number().int().nonnegative(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal('reaction.burst'),
+      ...EventMeta,
+      stickerId: AssetId,
+      count: z.number().int().min(1).max(50),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal('room.closed'),
+      ...EventMeta,
+      reason: z.enum(['host_closed', 'idle_timeout', 'finished']),
+    })
+    .strict(),
+])
+export type SSEEvent = z.infer<typeof SSEEvent>

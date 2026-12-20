@@ -1,0 +1,16 @@
+{
+  "turnId": "turn_001",
+  "roomCode": "R327",
+  "stageId": "classroom-r301",
+  "situationId": "late-submission",
+  "locale": "th",
+  "seat": 1,
+  "playerId": "p_def1",
+  "displayName": "บีม",
+  "transcript": "อาจารย์ครับ Wi-Fi หอหลุดตอนกำลัง push โค้ดพอดีครับ ผมไม่ได้ลืมส่งนะครับ",
+  "audioClipKey": "rooms/R327/turn_001.webm",
+  "durationSeconds": 12.4,
+  "mustWords": ["Wi-Fi", "push"],
+  "bannedWords": ["ลืม"],
+  "challengeId": "speak-fast"
+}
