@@ -1,0 +1,100 @@
+import re
+import secrets
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
+
+CastPose = Literal["neutral", "roast-laugh", "shocked-rage", "facepalm-done"]
+
+_FENCE_RE = re.compile(r"^```(?:json)?\s*|\s*```$", re.IGNORECASE)
+_NONCE_RE = re.compile(r"^[a-zA-Z0-9]{12,64}$")
+
+
+class RawCastReply(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    line: str = Field(min_length=1, max_length=300)
+    score: float = Field(allow_inf_nan=False)
+    score_delta: StrictInt
+    pose: CastPose = "neutral"
+
+    @field_validator("line")
+    @classmethod
+    def reject_blank_line(cls, value: str) -> str:
+        stripped = value.strip()
+        if not stripped:
+            raise ValueError("line must contain non-whitespace characters")
+        return stripped
+
+
+class CastReply(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    cast_id: str
+    line: str = Field(min_length=1, max_length=140)
+    score: float = Field(ge=0.0, le=10.0, allow_inf_nan=False)
+    score_delta: StrictInt = Field(ge=-30, le=30)
+    pose: CastPose = "neutral"
+    provider: str
+    fallback: bool = False
+
+
+class CastPromptInput(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    cast_id: str = Field(min_length=1, max_length=64)
+    cast_name: str = Field(min_length=1, max_length=64)
+    system_prompt: str = Field(min_length=1, max_length=4000)
+    situation: str = Field(min_length=1, max_length=400)
+    transcript: str = Field(max_length=2000)
+    nonce: str = Field(default_factory=lambda: secrets.token_hex(16))
+    fallback_line: str = "ขอเวลาทีมงานประมวลผลคำแก้ตัวนี้สักครู่นะ!"
+
+    @field_validator("nonce")
+    @classmethod
+    def validate_nonce(cls, value: str) -> str:
+        if not _NONCE_RE.match(value):
+            raise ValueError("nonce must be 12-64 alphanumeric characters")
+        return value
+
+
+def strip_json_fences(raw_text: str) -> str:
+    cleaned = raw_text.strip()
+    return _FENCE_RE.sub("", cleaned).strip()
+
+
+def clamp_cast_reply(cast_id: str, raw: RawCastReply, provider: str) -> CastReply:
+    clamped_score = round(min(10.0, max(0.0, raw.score)), 2)
+    clamped_delta = max(-30, min(30, raw.score_delta))
+    trimmed_line = raw.line.strip()[:140]
+    return CastReply(
+        cast_id=cast_id,
+        line=trimmed_line,
+        score=clamped_score,
+        score_delta=clamped_delta,
+        pose=raw.pose,
+        provider=provider,
+        fallback=False,
+    )
+
+
+def parse_raw_cast_reply(raw_text: str) -> RawCastReply:
+    cleaned = strip_json_fences(raw_text)
+    return RawCastReply.model_validate_json(cleaned)
+
+
+def cast_reply_json_schema() -> dict[str, object]:
+    return {
+        "type": "object",
+        "properties": {
+            "line": {"type": "string"},
+            "score": {"type": "number"},
+            "score_delta": {"type": "integer"},
+            "pose": {
+                "type": "string",
+                "enum": ["neutral", "roast-laugh", "shocked-rage", "facepalm-done"],
+            },
+        },
+        "required": ["line", "score", "score_delta", "pose"],
+        "additionalProperties": False,
+    }

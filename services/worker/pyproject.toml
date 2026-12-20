@@ -1,0 +1,46 @@
+[project]
+name = "ep-worker"
+version = "0.1.0"
+description = "Excuse Podium V3 Python worker: parallel Gemini/OpenRouter fan-out, deterministic scoring, LiveKit Soniox agent"
+requires-python = ">=3.12"
+dependencies = [
+  "google-genai>=3.0.0,<4.0.0",
+  "httpx>=0.28.0,<1.0.0",
+  "pydantic>=2.10.0,<3.0.0",
+  "pydantic-settings>=2.7.0,<3.0.0",
+]
+
+[project.optional-dependencies]
+livekit = [
+  "livekit-agents>=1.9.0,<2.0.0",
+  "livekit-plugins-soniox>=1.9.0,<2.0.0",
+]
+
+[project.scripts]
+ep-livekit-agent = "worker.livekit_agent:run_agent"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3.0",
+  "ruff>=0.11.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/worker"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

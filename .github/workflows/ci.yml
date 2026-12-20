@@ -20,6 +20,9 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
       - run: pnpm install --frozen-lockfile
       - run: scripts/ci-local.sh
 
