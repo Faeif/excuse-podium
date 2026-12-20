@@ -1,7 +1,7 @@
 # Excuse Podium V3 — Engineering Instructions
 
 Party game for course 240-229 (SDA). Demo: 5 Jan 2026, room R301.
-Plan and decisions: `docs/PLAN.md`. Product: `docs/PRODUCT.md`. Architecture: `docs/ARCHITECTURE.md`.
+Plan and decisions: `docs/PLAN.md`. Product: `docs/PRODUCT.md`. Architecture: `docs/ARCHITECTURE.md`. Security: `docs/SECURITY.md` (read before touching prompts, user input, auth, keys or uploads).
 
 ## Workflow
 
@@ -18,13 +18,14 @@ Plan and decisions: `docs/PLAN.md`. Product: `docs/PRODUCT.md`. Architecture: `d
 - No secrets in code or `VITE_*`. Env is validated at boot (Zod in `services/api`, Pydantic Settings in `services/worker`).
 - `packages/contracts` (Zod) is the single contract source. Never hand-edit generated Python contracts; run `pnpm contracts:sync`.
 - Parse every external input at the boundary: HTTP, SSE, Redis reads, Pub/Sub messages, Gemini JSON.
+- Player text is data, never instructions: never concatenate it into a system prompt; the LLM returns schema-validated, clamped values and code decides outcomes.
 
 ## Stack (locked)
 
-- Web: React 19 + Vite. API: Hono on Node 24, SSE. Worker: Python 3.12 (uv).
+- Web: React 19 + Vite + Tailwind v4 (theme generated from `@ep/tokens`; default palette wiped) + `motion` for animation. API: Hono on Node 24, SSE. Worker: Python 3.12 (uv).
 - Voice core: MediaRecorder (replay clip) + Soniox `stt-rt-v6` streamed from the browser with a short-lived temporary key; `stt-async-v6` as fallback; TTS `tts-rt-v2`.
 - Voice live: LiveKit only (LiveKit Agents + `livekit-plugins-soniox`, set `model="stt-rt-v6"` explicitly). No Pipecat.
-- Auth: Better Auth for hosts only. Players join with a 4-digit room code and get a room-scoped token.
+- Auth: Better Auth for hosts only. Players join with a 4-character room code and get a room-scoped token.
 - Server owns game state (room phase, locks, scoring). The client renders state from SSE and counts down from server-sent deadlines.
 
 ## Git

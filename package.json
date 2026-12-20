@@ -14,11 +14,13 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "hooks:install": "git config core.hooksPath .githooks",
-    "tokens:build": "node packages/tokens/scripts/build-theme.ts"
+    "tokens:build": "node packages/tokens/scripts/build-theme.ts",
+    "assets:sync": "node scripts/assets-sync.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
     "@types/node": "^26.6.12",
+    "sharp": "^0.35.6",
     "typescript": "7.1.2",
     "vitest": "5.1.2"
   }

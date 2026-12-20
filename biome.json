@@ -22,7 +22,12 @@
     }
   },
   "files": {
-    "includes": ["**", "!**/theme.css"]
+    "includes": [
+      "**",
+      "!**/theme.css",
+      "!packages/assets/manifest.json",
+      "!docs/research/assets-raw"
+    ]
   },
   "css": {
     "parser": {

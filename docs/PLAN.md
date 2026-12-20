@@ -239,3 +239,24 @@ Route map ทำตาม Purist ทีละจอ: `/` Home · `/episodes` · 
 - **Python 3.12:** worker (fan-out Gemini, FSM, scoring, LiveKit agent) + ops-fn — เหตุผล: `livekit-plugins-soniox` ที่ docs Soniox อ้างเป็น Python, และ ThreadPool/ProcessPool โชว์ multithreading/parallel ตามเกณฑ์ Cat V ได้ตรงๆ
 - **HCL / YAML / SQL / Makefile:** infra (Cat II)
 - ไม่เพิ่ม Go/Rust — ภาษาที่ 3 ไม่คุ้มใน 16 วัน
+
+## 11. Motion / Animation Architecture (ให้รู้สึกเหมือนเกม)
+
+**หลัก: ฉากเป็น "เวที" ขนาดคงที่ + layer ซ้อนกัน + ผู้กำกับ (director) แปลง event เป็นคิวแอนิเมชัน**
+
+1. **Stage viewport คงที่** — จอโฮสต์วาดบนเวที 1440×900 (มือถือ 390×844) แล้ว `transform: scale()` ให้พอดีจอจริง → ทุกตำแหน่ง/ระยะเคลื่อนที่เป็นพิกัดเดียวกันทุกเครื่อง เหมือน game canvas
+2. **Layer stack (z-order ตายตัว, แต่ละ layer = component ของตัวเอง)**
+   `backdrop` (parallax เบาๆ) → `cast` (CastRig 3 ตัว) → `fx-back` (spotlight, sunburst) → `bubbles/captions` → `hud` (บน/ล่าง, มิเตอร์) → `fx-front` (การ์ดบิน, reaction ลอย, confetti, stamp "ตกลง!") → `overlay` (eyecatch, twist, ending card) → `host-panel` (ไม่ขึ้นจอคนดู)
+3. **Director (state → cue)** — SSE event (`phase.changed`, `card.thrown`, `score.revealed`, `reaction.burst`) เข้า `director` ที่แปลงเป็น cue ลงคิว:
+   - คิวแบบ serial สำหรับช็อตใหญ่ (eyecatch → twist → showtime) ไม่ให้ซ้อนกัน
+   - คิวแบบ parallel ที่จำกัดจำนวน (reaction ลอยพร้อมกันได้ ≤ N ตัว เกินทิ้ง) กันเฟรมตกตอนคน 30 คนกดพร้อมกัน
+   - SFX ผูกกับ cue เดียวกัน (เสียงกับภาพตรงกันเสมอ)
+4. **Phase transition** — แต่ละ `RoomPhase` มี `enter/exit` choreography (`AnimatePresence`), เปลี่ยน phase = exit ของเก่าจบก่อน enter ของใหม่
+5. **เวลาอิง server** — server ส่ง `phaseEndsAt`; client คำนวณ clock offset ตอนต่อ SSE → countdown/drumroll บน projector กับมือถือตรงกัน
+6. **CastRig** — ภาพซ้อน base + ตา + ปาก: ปากขยับตามความดังเสียง TTS (Web Audio analyser ใน rAF), กะพริบตาสุ่ม 3–5 วิ, เปลี่ยน pose แบบ squash/stretch สั้นๆ
+7. **ค่าความเร็ว/สปริงมาจาก tokens** — `duration-fast/normal`, `ease-pop`, spring presets (`bouncy`, `crisp`) อยู่ใน `@ep/tokens` ห้ามใส่ตัวเลขในคอมโพเนนต์
+8. **Performance + a11y** — ขยับเฉพาะ `transform/opacity`, particle ใช้ DOM pool หรือ canvas layer เดียว, `prefers-reduced-motion` → ตัด shake/particle เหลือ fade
+
+**Library:** `motion` (motion.dev, React) ตัวเดียว — ใช้ทั้ง presence, layout, spring และ sequence (`animate([...])`) · ไม่ใช้ GSAP ซ้อน (2 lib ทำงานเดียวกัน) · confetti ใช้ canvas เล็กๆ เขียนเองหรือ `canvas-confetti` (~6 KB)
+
+โครงไฟล์: `apps/web/src/stage/{Stage.tsx, layers/*, director/{cues.ts, queue.ts}, rig/CastRig.tsx, sfx/}`
