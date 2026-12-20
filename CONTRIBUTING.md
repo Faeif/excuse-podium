@@ -16,7 +16,7 @@ make ci           # ต้องเขียวก่อนเริ่มงา
 2. แตก branch: `git switch -c feat/<area>-<slug>` เช่น `feat/web-lobby`, `fix/api-join-429`
 3. ทำงานเป็นชิ้นเล็ก commit บ่อย ข้อความแบบ `feat(web): add lobby QR`
 4. `git push -u origin HEAD` → hook รัน local CI ให้เอง ไม่ผ่าน = push ไม่ได้
-   4.5 แก้หน้าเว็บ: `make e2e` (เทสเบราว์เซอร์ ~20 วิ) และ `make shots` เอารูปไปแนบ PR — ดู `docs/STRUCTURE.md`
+   - แก้หน้าเว็บ: `make e2e` (เทสเบราว์เซอร์ ~20 วิ) และ `make shots` เอารูปไปแนบ PR — ดู `docs/STRUCTURE.md`
 5. เปิด PR เข้า `dev` ด้วย `gh pr create --base dev` ชื่อ PR ต้องเป็นแบบ commit (`feat(web): ...`) เพราะจะกลายเป็น commit ตอน squash
 6. ขอ review ตาม tier ด้านล่าง
 7. merge ด้วย `make merge PR=<เลข>` เท่านั้น (ห้ามกดปุ่ม Merge บนเว็บ) สคริปต์จะเช็ค tier, review, ชื่อ PR, local CI และ `pnpm audit` ให้
