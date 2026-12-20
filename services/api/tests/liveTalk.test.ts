@@ -342,12 +342,12 @@ describe('Data-driven In-Game Phone DM & LRU Quota (#29 AI-04)', () => {
       fetchFn: async (input) => {
         const url = String(input)
         seenUrls.push(url)
-        if (url.includes('generativelanguage.googleapis.com')) {
+        if (url.includes('openrouter.ai')) {
           return new Response('rate limited', { status: 429 })
         }
-        if (url.includes('openrouter.ai')) {
+        if (url.includes('generativelanguage.googleapis.com')) {
           return Response.json({
-            choices: [{ message: { content: '**ชู่ว์!** เดี๋ยวช่วยเตี๊ยมให้นะ 😂' } }],
+            candidates: [{ content: { parts: [{ text: '**ชู่ว์!** เดี๋ยวช่วยเตี๊ยมให้นะ 😂' }] } }],
           })
         }
         return new Response(new Uint8Array([0x49, 0x44, 0x33]), {

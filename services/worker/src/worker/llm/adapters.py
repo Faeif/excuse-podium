@@ -159,11 +159,16 @@ class OpenRouterClient:
         self.close()
 
     def generate_cast_reply(self, prompt: CastPromptInput) -> CastReply:
-        payload = {
+        payload: dict[str, object] = {
             "model": self._model,
             "max_tokens": self._max_output_tokens,
             "temperature": 0.7,
-            "provider": {"require_parameters": True},
+            "provider": {"require_parameters": True, "data_collection": "deny"},
+            "reasoning": (
+                {"effort": "minimal", "exclude": True}
+                if "gemini-3.5" in self._model
+                else {"enabled": False}
+            ),
             "response_format": {
                 "type": "json_schema",
                 "json_schema": {
@@ -300,23 +305,23 @@ def create_llm_client(settings: WorkerSettings) -> LLMClient:
         else settings.llm_timeout_seconds
     )
 
-    gemini: LLMClient | None = None
-    if has_gemini and settings.gemini_api_key is not None:
-        gemini = GeminiDirectClient(
-            api_key=settings.gemini_api_key.get_secret_value().strip(),
-            model=settings.gemini_model,
-            timeout_s=primary_timeout,
-            max_output_tokens=settings.llm_max_output_tokens,
-        )
-
     openrouter: LLMClient | None = None
     if has_openrouter and settings.openrouter_api_key is not None:
         openrouter = OpenRouterClient(
             api_key=settings.openrouter_api_key.get_secret_value().strip(),
             model=settings.openrouter_model,
-            timeout_s=secondary_timeout if dual_provider else primary_timeout,
+            timeout_s=primary_timeout,
             max_output_tokens=settings.llm_max_output_tokens,
             base_url=settings.openrouter_base_url,
+        )
+
+    gemini: LLMClient | None = None
+    if has_gemini and settings.gemini_api_key is not None:
+        gemini = GeminiDirectClient(
+            api_key=settings.gemini_api_key.get_secret_value().strip(),
+            model=settings.gemini_model,
+            timeout_s=secondary_timeout if dual_provider else primary_timeout,
+            max_output_tokens=settings.llm_max_output_tokens,
         )
 
     if settings.llm_mode == "gemini":
@@ -327,12 +332,13 @@ def create_llm_client(settings: WorkerSettings) -> LLMClient:
         if openrouter is None:
             raise RuntimeError("OPENROUTER_API_KEY missing for LLM_MODE=openrouter")
         return FallbackLLMClient(primary=openrouter, secondary=None)
-    if gemini is not None:
+    # LLM_MODE=auto: OpenRouter primary -> Google Gemini direct fallback
+    if openrouter is not None:
         return FallbackLLMClient(
-            primary=gemini,
-            secondary=openrouter,
+            primary=openrouter,
+            secondary=gemini,
             total_budget_s=settings.llm_timeout_seconds if dual_provider else None,
         )
-    if openrouter is None:
+    if gemini is None:
         raise RuntimeError("No LLM provider key configured for LLM_MODE=auto")
-    return FallbackLLMClient(primary=openrouter, secondary=None)
+    return FallbackLLMClient(primary=gemini, secondary=None)

@@ -38,26 +38,26 @@ def test_audio_tag_stripping_nested_unclosed_and_emotes() -> None:
     assert sub == "บีม!"
 
 
-def test_livekit_llm_spec_prefers_gemini_and_falls_back_to_openrouter() -> None:
+def test_livekit_llm_spec_prefers_openrouter_and_falls_back_to_google() -> None:
     from worker.livekit_agent import build_livekit_llm_spec
 
-    s_gemini = WorkerSettings(
+    s_both = WorkerSettings(
         _env_file=None,
         llm_mode="auto",
         gemini_api_key="gm-key",
         openrouter_api_key="or-key",
     )
-    assert build_livekit_llm_spec(s_gemini).provider == "google"
+    assert build_livekit_llm_spec(s_both).provider == "openrouter"
 
-    s_or = WorkerSettings(
+    s_google_only = WorkerSettings(
         _env_file=None,
         llm_mode="auto",
-        openrouter_api_key="or-key",
+        gemini_api_key="gm-key",
     )
-    assert build_livekit_llm_spec(s_or).provider == "openrouter"
+    assert build_livekit_llm_spec(s_google_only).provider == "google"
 
     s_mock = WorkerSettings(_env_file=None, llm_mode="mock")
-    with pytest.raises(ValueError, match="GEMINI_API_KEY"):
+    with pytest.raises(ValueError, match="OPENROUTER_API_KEY"):
         build_livekit_llm_spec(s_mock)
 
 

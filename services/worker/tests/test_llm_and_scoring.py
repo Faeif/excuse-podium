@@ -147,7 +147,7 @@ def test_openrouter_client_strict_schema_fences_and_error_envelopes() -> None:
 
     body = captured["body"]
     assert isinstance(body, dict)
-    assert body["provider"] == {"require_parameters": True}
+    assert body["provider"] == {"require_parameters": True, "data_collection": "deny"}
     assert body["model"] == "google/gemini-2.5-flash"
     assert reply.score == 10.0
     assert reply.score_delta == 30
