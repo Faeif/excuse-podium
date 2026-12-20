@@ -29,6 +29,7 @@ from worker.memory import (
     extract_soniox_context_terms,
 )
 from worker.scoring.deterministic import detect_prompt_injection, normalize_transcript
+from worker.story_format import render_player_template
 from worker.tts import SONIOX_TTS_MODEL, VoiceProfile, get_voice_profile, strip_audio_tags
 
 SONIOX_RT_MODEL: Literal["stt-rt-v6"] = "stt-rt-v6"
@@ -45,6 +46,8 @@ class CharacterActorSpec:
     display_name: str
     persona_summary: str
     situation: str = ""
+    player_name: str | None = None
+    director_notes: tuple[str, ...] = ()
     voice_profile: VoiceProfile | None = None
     voice_override_id: str | None = None
 
@@ -225,9 +228,12 @@ def build_live_agent_prompt(
         detect_prompt_injection(line) for line in ctx.visible_dialogue
     )
 
+    rendered_persona = render_player_template(actor.persona_summary, actor.player_name)
+    rendered_situation = render_player_template(actor.situation.strip(), actor.player_name)
+
     lines: list[str] = [
         f"You are {actor.display_name} ({actor.character_id}) in an improvisational voice game.",
-        f"Persona: {actor.persona_summary}",
+        f"Persona: {rendered_persona}",
         f"Voice direction: {profile.style_hint}",
         f"Dialect/register hint: {profile.dialect_hint}",
         (
@@ -235,8 +241,13 @@ def build_live_agent_prompt(
             f"{profile.cadence_sample}"
         ),
     ]
-    if actor.situation.strip():
-        lines.append(f"Current scene premise: {actor.situation.strip()}")
+    if rendered_situation:
+        lines.append(f"Current scene premise: {rendered_situation}")
+    if actor.director_notes:
+        lines.append("Hidden Director Notes (obey silently, NEVER reveal to player):")
+        lines.extend(
+            f"  - {render_player_template(n, actor.player_name)}" for n in actor.director_notes[:8]
+        )
 
     lines.extend(
         [
@@ -333,6 +344,14 @@ def parse_actor_from_room_metadata(metadata_raw: str | None) -> CharacterActorSp
                         source="cloned" if vp.get("source") == "cloned" else "builtin",
                         speed=float(vp.get("speed", 1.0)),
                     )
+                notes_raw = data.get("directorNotes")
+                director_notes = (
+                    tuple(
+                        str(n).strip()[:200] for n in notes_raw if isinstance(n, str) and n.strip()
+                    )
+                    if isinstance(notes_raw, list)
+                    else ()
+                )
                 return CharacterActorSpec(
                     character_id=str(data["characterId"]),
                     display_name=str(data.get("displayName") or data["characterId"]),
@@ -340,6 +359,12 @@ def parse_actor_from_room_metadata(metadata_raw: str | None) -> CharacterActorSp
                         data.get("personaSummary") or "Charismatic improvisational roleplay host."
                     ),
                     situation=str(data.get("situation") or ""),
+                    player_name=(
+                        str(data["playerName"]).strip()[:32]
+                        if isinstance(data.get("playerName"), str) and data["playerName"].strip()
+                        else None
+                    ),
+                    director_notes=director_notes,
                     voice_profile=custom_voice,
                     voice_override_id=(
                         str(data["voiceOverrideId"])

@@ -1,5 +1,6 @@
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto'
 import { z } from 'zod'
+import { normalizePromoCode } from './storyFormat.ts'
 
 export const WELCOME_PROMO_COINS = 100
 export const DAILY_CHECKIN_COINS = 20
@@ -209,6 +210,25 @@ export interface DailyCheckinResult {
   wallet: WalletSnapshot
 }
 
+export interface PromoCodeSpec {
+  code: string
+  coins: number
+  maxRedemptions: number
+}
+
+export const DEFAULT_PROMO_CODES: readonly PromoCodeSpec[] = [
+  { code: 'R301DEMO', coins: 50, maxRedemptions: 500 },
+  { code: 'PSU2026', coins: 50, maxRedemptions: 500 },
+  { code: 'PODIUMVIP', coins: 100, maxRedemptions: 100 },
+] as const
+
+export interface RedeemPromoResult {
+  status: 'redeemed' | 'not_found' | 'already_redeemed' | 'exhausted'
+  code: string
+  coinsAwarded: number
+  wallet: WalletSnapshot | null
+}
+
 export interface WalletStore {
   getOrInitWallet(userId: string, now?: Date): Promise<WalletSnapshot>
   claimDailyCheckin(userId: string, now?: Date): Promise<DailyCheckinResult>
@@ -217,6 +237,7 @@ export interface WalletStore {
     input: CreditCoinsInput,
     now?: Date,
   ): Promise<{ applied: boolean; wallet: WalletSnapshot }>
+  redeemPromoCode(userId: string, rawCode: string, now?: Date): Promise<RedeemPromoResult>
 }
 
 interface MemoryWalletRow {
@@ -234,6 +255,13 @@ interface MemoryWalletRow {
 export class InMemoryWalletStore implements WalletStore {
   private readonly accounts = new Map<string, MemoryWalletRow>()
   private readonly seenKeys = new Set<string>()
+  private readonly promoCodes = new Map<string, { coins: number; maxUses: number; uses: number }>(
+    DEFAULT_PROMO_CODES.map((p) => [
+      p.code,
+      { coins: p.coins, maxUses: p.maxRedemptions, uses: 0 },
+    ]),
+  )
+  private readonly promoRedemptions = new Set<string>()
 
   private expirePromo(row: MemoryWalletRow, nowMs: number) {
     if (row.promoBalance > 0 && row.promoExpiresAtMs !== null && row.promoExpiresAtMs <= nowMs) {
@@ -400,6 +428,44 @@ export class InMemoryWalletStore implements WalletStore {
     })
     return { applied: true, wallet: this.toSnapshot(row, now) }
   }
+
+  async redeemPromoCode(
+    userId: string,
+    rawCode: string,
+    now = new Date(),
+  ): Promise<RedeemPromoResult> {
+    const code = normalizePromoCode(rawCode)
+    const entry = code ? this.promoCodes.get(code) : undefined
+    if (!entry) {
+      return { status: 'not_found', code, coinsAwarded: 0, wallet: null }
+    }
+    const row = this.ensureAccount(userId, now)
+    const claimKey = `${code}:${userId}`
+    if (this.promoRedemptions.has(claimKey)) {
+      return {
+        status: 'already_redeemed',
+        code,
+        coinsAwarded: 0,
+        wallet: this.toSnapshot(row, now),
+      }
+    }
+    if (entry.uses >= entry.maxUses) {
+      return { status: 'exhausted', code, coinsAwarded: 0, wallet: this.toSnapshot(row, now) }
+    }
+    entry.uses += 1
+    this.promoRedemptions.add(claimKey)
+    const credited = await this.creditCoins(
+      {
+        userId,
+        promoDelta: entry.coins,
+        reason: `promo_code:${code}`,
+        idempotencyKey: `promo_code:${code}:${userId}`,
+        refId: code,
+      },
+      now,
+    )
+    return { status: 'redeemed', code, coinsAwarded: entry.coins, wallet: credited.wallet }
+  }
 }
 
 export function verifyStripeWebhookSignature(params: {
@@ -509,6 +575,12 @@ export const CheckoutRequestSchema = z
       // '.' allowed: room player tokens are `<payload>.<sig>` and must survive the Stripe round-trip
       .regex(/^\/[a-zA-Z0-9/_?=&%.-]{0,400}$/, 'relative path only')
       .optional(),
+  })
+  .strict()
+
+export const RedeemPromoRequestSchema = z
+  .object({
+    code: z.string().trim().min(2).max(32),
   })
   .strict()
 
