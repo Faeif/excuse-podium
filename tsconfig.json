@@ -4,9 +4,9 @@
     "types": ["node"]
   },
   "include": [
-    "scripts/**/*",
-    "packages/*/src/**/*",
+    "packages/*/*.test.ts",
     "packages/*/scripts/**/*",
-    "packages/*/*.test.ts"
+    "packages/*/src/**/*",
+    "scripts/**/*"
   ]
 }
