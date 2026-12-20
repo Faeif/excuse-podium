@@ -2,6 +2,7 @@ import { RoomCode } from '@ep/contracts'
 import type { Hono } from 'hono'
 import {
   buildDmTurnInput,
+  createLiveDmDispatcher,
   createMockDmDispatcher,
   type DmQuotaStore,
   type DmTurnDispatcher,
@@ -60,8 +61,19 @@ export function registerLiveTalkRoutes<T extends { Variables: { requestId: strin
   const dmQuotaStore: DmQuotaStore = deps.dmQuotaStore ?? new LruDmQuotaStore()
   const tokenLimiter = deps.tokenLimiter ?? new SlidingWindowLimiter(10, 60_000)
   const dmLimiter = deps.dmLimiter ?? new SlidingWindowLimiter(12, 60_000)
-  const dispatchDmTurn: DmTurnDispatcher | undefined =
-    deps.dispatchDmTurn ?? (deps.env.LLM_MODE === 'mock' ? createMockDmDispatcher() : undefined)
+  const dispatchDmTurn: DmTurnDispatcher =
+    deps.dispatchDmTurn ??
+    (deps.env.LLM_MODE === 'mock'
+      ? createMockDmDispatcher()
+      : createLiveDmDispatcher({
+          llmMode: deps.env.LLM_MODE,
+          geminiApiKey: deps.env.GEMINI_API_KEY,
+          geminiModel: deps.env.GEMINI_MODEL,
+          openrouterApiKey: deps.env.OPENROUTER_API_KEY,
+          openrouterModel: deps.env.OPENROUTER_MODEL,
+          voiceMode: deps.env.VOICE_MODE,
+          sonioxApiKey: deps.env.SONIOX_API_KEY,
+        }))
 
   app.post('/api/rooms/:code/livekit-token', async (c) => {
     if (deps.env.flags.liveMode !== 'on') {

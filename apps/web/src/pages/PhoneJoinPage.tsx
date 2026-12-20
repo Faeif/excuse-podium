@@ -15,6 +15,7 @@ import { detectInAppBrowser, getInAppBrowserBannerText } from '../lib/ua.ts'
 import { Button, Card, PhoneShell, Pill } from '../ui/index.ts'
 import { DefendantRecorder } from '../voice/DefendantRecorder.tsx'
 import { LiveTalkStage } from '../voice/LiveTalkStage.tsx'
+import { useLiveTalkSession } from '../voice/useLiveTalkSession.ts'
 
 export function PhoneJoinPage() {
   const { t } = useTranslation()
@@ -63,6 +64,19 @@ export function PhoneJoinPage() {
     return getInAppBrowserBannerText(detectInAppBrowser(navigator.userAgent))
   }, [])
 
+  const playerToken = qs.get('token')
+  const leadCastId = stageView?.spec.cast[0]?.id ?? 'lead'
+  const liveSession = useLiveTalkSession({
+    enabled: !fakeMode && activePhase === 'LIVE' && Boolean(playerToken),
+    roomCode,
+    playerToken,
+    displayName: snapshot?.players[1]?.displayName ?? demoPayload.recorderDefendantName,
+    sceneId: stageView?.spec.id ?? stageId,
+    leadCharacterId: leadCastId,
+    initialThreads: demoPayload.dmThreads,
+    initialLine: demoPayload.characterLine,
+  })
+
   // Full-bleed Live Talk + In-Game Secret Phone DM
   if (activePhase === 'LIVE') {
     const lead = stageView?.spec.cast[0]
@@ -76,21 +90,28 @@ export function PhoneJoinPage() {
           backgroundUrl={bgUrl}
           characterName={demoPayload.leadCharacterName}
           characterPortraitUrl={leadAsset && hasAsset(leadAsset) ? assetUrl(leadAsset, 768) : null}
-          characterLine={demoPayload.characterLine}
-          isConnected
-          isAiSpeaking={false}
-          isUserSpeaking={false}
-          canSpeak
+          characterLine={fakeMode ? demoPayload.characterLine : liveSession.characterLine}
+          liveTranscript={fakeMode ? '' : liveSession.liveTranscript}
+          isConnected={fakeMode ? true : liveSession.isConnected}
+          isAiSpeaking={fakeMode ? false : liveSession.isAiSpeaking}
+          isUserSpeaking={fakeMode ? false : liveSession.isUserSpeaking}
+          canSpeak={fakeMode ? true : liveSession.canSpeak}
           meters={demoPayload.meters}
           choices={demoPayload.choices}
-          whispersRemaining={2}
+          whispersRemaining={fakeMode ? 2 : liveSession.whispersRemaining}
           maxWhispers={2}
-          suspicionRisk={12}
-          dmThreads={demoPayload.dmThreads}
-          onToggleTalk={() => {}}
-          onSendTypedTurn={() => {}}
-          onPickChoice={() => {}}
-          onSendDm={() => {}}
+          suspicionRisk={fakeMode ? 12 : liveSession.suspicionRisk}
+          jealousyAlert={fakeMode ? null : liveSession.jealousyAlert}
+          dmThreads={fakeMode ? demoPayload.dmThreads : liveSession.dmThreads}
+          isSendingDm={fakeMode ? false : liveSession.isSendingDm}
+          onToggleTalk={liveSession.toggleTalk}
+          onBargeIn={liveSession.bargeIn}
+          onSendTypedTurn={liveSession.sendTypedTurn}
+          onPickChoice={liveSession.pickChoice}
+          onSendDm={(payload) => {
+            void liveSession.sendDm(payload)
+          }}
+          onPlayVoiceNote={liveSession.playVoiceNote}
         />
 
         {fakeMode && (
