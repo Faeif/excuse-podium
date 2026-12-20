@@ -58,13 +58,13 @@
 
 แบ่ง "คนทำเว็บ / คนทำ API" ทำให้คนหนึ่งรออีกคนเสมอ แบ่งให้ 1 คนถือ 1 ฟีเจอร์ตั้งแต่ Redis ถึงปุ่มบนมือถือ:
 
-| slice                                | งานใน §4 (เรียง W1 → W2 → W3)                                                                        | ใคร                                               |
-| :----------------------------------- | :-------------------------------------------------------------------------------------------------- | :------------------------------------------------ |
-| **S0 ห้อง & lobby** (tracer bullet)   | **W1:** B1–B6 · A1–A3, A11–A13                                                                      | **ทั้งทีม 21–24 ธ.ค.** แบ่งกันคนละส่วน แล้วต่อกันให้ M1 ผ่าน |
-| **S1 การ์ด, โหวต & Create Episode**   | **W1:** B7–B9 · A4–A5, A9 · **W2:** B17–B19, B24–B29, B32 · A16–A17, A25–A29 · **W3:** A30–A31      | คนที่ 1                                             |
-| **S2 AI, เสียง, Live Talk & โหมดเล่น** | **W1:** B10–B14 · A6, A10, A14 · **W2:** B16, B20–B23, B30–B31 · A15, A18–A24 · **W3:** A33         | คนที่ 2                                             |
-| **S3 Cloud, LiveKit & โฮสต์**         | **W1:** C1–C8 · B15 · A7–A8 · **W2:** C9–C11 · B33 · **W3:** C12                                    | คนที่ 3 (เริ่ม C1 ตั้งแต่ 21 ธ.ค. ขนานกับ S0)             |
-| **D Demo**                           | **W1/M4–M5:** D1–D4                                                                                 | ทั้งทีม 1–4 ม.ค.                                     |
+| slice                                              | งานใน §4 (เรียง W1 → W2 → W3)                                                                                | ใคร                                                          |
+| :------------------------------------------------- | :----------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------- |
+| **S0 ห้อง & lobby** (tracer bullet)                | **W1:** B1–B6 · A1–A3, A11–A13                                                                               | **ทั้งทีม 21–24 ธ.ค.** (`CORE-01` ร่วมล็อก แล้วแยกทำตาม slice) |
+| **S1 (Slice A) AI, เสียง, Showtime & Live Talk**   | **W1:** B10–B14 · A6, A10, A14 · **W2:** C11(Cloud), B16, B20, B22–B23 · A15, A18, A22 · **W3:** A19, A33     | **คุณ (`@Faeif` · `owner:voice-ai`)**                         |
+| **S2 (Slice B) การ์ด, โหวต, Entry & Create Episode** | **W1:** B1, B3, B7–B9 · A1–A5, A9, A11–A13 · **W2:** B17–B19, B24–B32 · A16–A17, A25–A29 · **W3:** A20–A21, A30–A31 | **เพื่อน 2 (`6810110318@psu.ac.th` · `owner:gameplay`)**       |
+| **S3 (Slice C) SSE/FSM, Host Panel, Cloud & Ops**  | **W1:** C1–C8 · B4–B5, B15 · A7–A8 · **W2:** B21, B33 · A23–A24 · C9–C10 · **W3:** C12                        | **เพื่อน 1 (`6810110275@psu.ac.th` · `owner:cloud-ops`, `infra_admin`)** |
+| **D Demo**                                         | **W1/M4–M5:** D1–D4                                                                                          | ทั้งทีม 1–4 ม.ค.                                              |
 
 ตาราง §4 ยังแบ่งตามชั้น (A/B/C) เพื่อให้หางานง่าย แต่**คนถือ = ตาม slice**
 
@@ -275,9 +275,11 @@
 |  8  | Gemini/Soniox ช้าหรือล่ม                   | timeout บ่อย               | circuit breaker + คำตอบสำรอง + ปุ่ม F/T                                                                     |
 |  9  | AI ตอบ/สร้างตอนไม่เหมาะสม หรือหลุด schema   | pytest B11/B26 ไม่ผ่าน      | ห่อ input ด้วย nonce + validate schema strict + ตัวกรอง PG + ห้าม system prompt อิสระ + โฮสต์กด M/K             |
 
-## 8. ยังต้องตัดสินใจ (หัวหน้าทีม)
+## 8. การตัดสินใจที่ล็อกแล้ว (20 ธ.ค.)
 
-1. **เวลา Prep:** spec ขัดกัน 5 วิ (PRODUCT §1) / 30 วิ (PRODUCT §8.7) — เสนอ 30 วิ เพราะคนดูต้องมีเวลาโยนการ์ดและทาย และใช้ซ่อนเวลารอ AI
-2. ~~สไตล์ CSS~~ → **ตัดสินแล้ว 20 ธ.ค.: Tailwind v4 + theme จาก tokens** (ADR-009)
-3. **ใครถือ slice ไหน** (§2.3) และใครถือ critical path C1 / C11
-4. **รายการนอก design (§4.8):** ยืนยันไม่ทำ 5 ข้อ (XP ถาวร, ร้านค้า, การ์ด 50 ใบ, อัปโหลดรูปเอง, Email/password login) หรือจะดึงข้อไหนเข้าแผนเพิ่ม
+1. **เวลา Prep:** ล็อกที่ **`30 วินาที`** (เพื่อให้ลูกขุนทันโยนการ์ด/ทายผล และซ่อนเวลารอ AI)
+2. **สไตล์ CSS:** ล็อกที่ **Tailwind v4 + theme จาก `@ep/tokens`** ธีมมืด `Sitcom Stage` อย่างเดียว (ADR-009)
+3. **เจ้าของ Slice:** คุณ (`@Faeif`) = Voice/AI/Showtime/Live Talk · เพื่อน 1 (`6810110275`) = SSE/FSM/Host/Cloud/FinOps (`infra_admin`) · เพื่อน 2 (`6810110318`) = Contracts/Gameplay/Cards/Vote/Entry/Create (`developer`)
+4. **Username & Display Name:** ไม่ทำ global unique `@username`; ผู้เล่นใช้ชื่อเล่น 2–16 ตัวอักษร (ซ้ำในห้องเติม `#2` อัตโนมัติ, sanitize + ห่อ nonce ใน AI prompt กัน injection)
+5. **Stack & Migration:** PostgreSQL 16 (`migrations/*.sql` + `pnpm db:migrate` + `pg` + Zod — ไม่ใช้ Prisma), Contract sync ด้วย Shared Golden JSON Fixtures (Vitest + pytest), Frontend router ใช้ `react-router` (หรือ `wouter`) + `useReducer` SSE, Host Panel hotkeys ยึด `PRODUCT.md §3`, Romcom rival name ยึด `packages/scenarios` (`กาย`), CastRig อีก 4 ฉากใช้ squash/stretch fallback
+6. **รายการนอก design (§4.8):** ไม่ทำ XP ถาวร, ร้านค้า, การ์ด 50 ใบ, อัปโหลดรูปเอง, Light theme (ส่วน Email/Password login เปิดไว้แล้วใน Better Auth เพื่อความสะดวกตอนเทส/เดโมคู่กับ Google OAuth)
