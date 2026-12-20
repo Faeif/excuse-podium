@@ -1,0 +1,83 @@
+// Synthesised SFX via Web Audio: no audio files, no licensing. AudioContext starts on the first user gesture.
+export type Cue = 'tap' | 'whoosh' | 'boing' | 'sting'
+
+const MUTE_KEY = 'ep.sfx.muted'
+let ctx: AudioContext | undefined
+let muted = typeof localStorage !== 'undefined' && localStorage.getItem(MUTE_KEY) === '1'
+
+export const isMuted = () => muted
+export function setMuted(value: boolean) {
+  muted = value
+  localStorage.setItem(MUTE_KEY, value ? '1' : '0')
+}
+
+function audio() {
+  ctx ??= new AudioContext()
+  if (ctx.state === 'suspended') void ctx.resume()
+  return ctx
+}
+
+function envelope(a: AudioContext, peak: number, attack: number, release: number) {
+  const gain = a.createGain()
+  const t = a.currentTime
+  gain.gain.setValueAtTime(0.0001, t)
+  gain.gain.exponentialRampToValueAtTime(peak, t + attack)
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + attack + release)
+  gain.connect(a.destination)
+  return gain
+}
+
+function tone(
+  a: AudioContext,
+  type: OscillatorType,
+  from: number,
+  to: number,
+  seconds: number,
+  peak: number,
+  delay = 0,
+) {
+  const osc = a.createOscillator()
+  const t = a.currentTime + delay
+  osc.type = type
+  osc.frequency.setValueAtTime(from, t)
+  osc.frequency.exponentialRampToValueAtTime(to, t + seconds)
+  osc.connect(envelope(a, peak, 0.005, seconds))
+  osc.start(t)
+  osc.stop(t + seconds + 0.05)
+}
+
+function whoosh(a: AudioContext) {
+  const seconds = 0.38
+  const buffer = a.createBuffer(1, Math.ceil(a.sampleRate * seconds), a.sampleRate)
+  const data = buffer.getChannelData(0)
+  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1
+  const noise = a.createBufferSource()
+  noise.buffer = buffer
+  const band = a.createBiquadFilter()
+  band.type = 'bandpass'
+  band.Q.value = 1.2
+  band.frequency.setValueAtTime(300, a.currentTime)
+  band.frequency.exponentialRampToValueAtTime(2600, a.currentTime + seconds)
+  noise.connect(band).connect(envelope(a, 0.35, 0.12, seconds - 0.12))
+  noise.start()
+}
+
+const CUES: Record<Cue, (a: AudioContext) => void> = {
+  tap: (a) => tone(a, 'sine', 880, 440, 0.08, 0.25),
+  whoosh,
+  boing: (a) => {
+    tone(a, 'triangle', 180, 420, 0.12, 0.3)
+    tone(a, 'triangle', 420, 260, 0.18, 0.2, 0.1)
+  },
+  sting: (a) => {
+    tone(a, 'square', 523, 523, 0.12, 0.08)
+    tone(a, 'square', 784, 784, 0.22, 0.08, 0.1)
+  },
+}
+
+/** Plays a cue unless muted; also a light haptic tick where supported (Android). */
+export function play(cue: Cue) {
+  if (cue === 'tap' || cue === 'boing') navigator.vibrate?.(8)
+  if (muted) return
+  CUES[cue](audio())
+}

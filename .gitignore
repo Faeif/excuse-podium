@@ -13,3 +13,5 @@ __pycache__/
 .terraform/
 *.tfstate*
 docs/research/assets-raw/
+test-results/
+playwright-report/

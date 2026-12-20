@@ -70,4 +70,4 @@ export const motion = {
 export type ColorToken = keyof typeof color
 
 /** Fixed design viewport of the host stage; scaled to fit the screen. */
-export const viewport = { width: 1440, height: 900 } as const
+export const viewport = { width: 1440, height: 900, castLead: 460, castBubble: 380 } as const

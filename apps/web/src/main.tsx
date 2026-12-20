@@ -1,3 +1,7 @@
+import '@fontsource/ibm-plex-sans-thai/400.css'
+import '@fontsource/ibm-plex-sans-thai/600.css'
+import '@fontsource/kanit/600.css'
+import '@fontsource/kanit/900-italic.css'
 import { MotionConfig } from 'motion/react'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'

@@ -19,6 +19,8 @@ if [ -f services/worker/pyproject.toml ]; then
 fi
 if [ -f apps/web/package.json ]; then
   run web-build pnpm -s --filter ./apps/web build
+  # e2e boots a browser (~15 s): off on push, on at merge (E2E=1)
+  [ "${E2E:-0}" = 1 ] && run e2e pnpm -s --filter ./apps/web e2e
 fi
 wait
 

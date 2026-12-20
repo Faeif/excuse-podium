@@ -16,6 +16,8 @@
   "preview": {
     "title": "Stage preview",
     "prev": "Previous stage",
-    "next": "Next stage"
+    "next": "Next stage",
+    "mute": "Mute sound",
+    "unmute": "Unmute sound"
   }
 }
