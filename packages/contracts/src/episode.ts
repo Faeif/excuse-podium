@@ -238,3 +238,87 @@ export function validateEpisodeReachability(blocks: readonly StoryBlockNode[]): 
 
   return { valid: errors.length === 0, errors, reachableEndings }
 }
+
+const YOUTUBE_VIDEO_ID_RE = /^[A-Za-z0-9_-]{11}$/
+const SAFE_AUDIO_STORAGE_KEY_RE = /^[a-zA-Z0-9][a-zA-Z0-9/_\-.]{0,255}$/
+const LOCALE_CODE_RE = /^[a-z]{2,3}(?:-[A-Za-z]{2,4})?$/
+
+/**
+ * Safely extract an 11-char YouTube video ID from standard watch, youtu.be, shorts, or embed URLs.
+ * Rejects non-YouTube hosts and malformed/injection strings.
+ */
+export function parseYouTubeVideoId(raw: string): string | null {
+  const trimmed = raw.trim()
+  if (YOUTUBE_VIDEO_ID_RE.test(trimmed)) return trimmed
+  try {
+    const url = new URL(trimmed)
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return null
+    const host = url.hostname.toLowerCase().replace(/^www\./, '')
+    let candidate: string | null = null
+    if (host === 'youtu.be') {
+      candidate = url.pathname.split('/').filter(Boolean)[0] ?? null
+    } else if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'music.youtube.com') {
+      if (url.pathname === '/watch') {
+        candidate = url.searchParams.get('v')
+      } else {
+        const parts = url.pathname.split('/').filter(Boolean)
+        if (parts[0] === 'shorts' || parts[0] === 'embed' || parts[0] === 'live') {
+          candidate = parts[1] ?? null
+        }
+      }
+    }
+    return candidate && YOUTUBE_VIDEO_ID_RE.test(candidate) ? candidate : null
+  } catch {
+    return null
+  }
+}
+
+export const EpisodeBgmSpec = z.discriminatedUnion('kind', [
+  z
+    .object({
+      kind: z.literal('preset'),
+      assetId: Slug,
+      title: cleanSingleLineText(1, 60),
+      defaultVolume: z.number().min(0).max(1).default(0.45),
+    })
+    .strict(),
+  z
+    .object({
+      kind: z.literal('youtube'),
+      videoId: z.string().regex(YOUTUBE_VIDEO_ID_RE, 'invalid YouTube videoId'),
+      title: cleanSingleLineText(1, 80),
+      startSeconds: z.number().int().min(0).max(3600).default(0),
+      defaultVolume: z.number().min(0).max(1).default(0.4),
+      fallbackPresetId: Slug.optional(),
+    })
+    .strict(),
+  z
+    .object({
+      kind: z.literal('uploaded'),
+      storageKey: z
+        .string()
+        .regex(SAFE_AUDIO_STORAGE_KEY_RE, 'invalid storage key')
+        .refine((k) => !k.includes('..'), { message: 'path traversal rejected' }),
+      title: cleanSingleLineText(1, 80),
+      defaultVolume: z.number().min(0).max(1).default(0.45),
+    })
+    .strict(),
+])
+export type EpisodeBgmSpec = z.infer<typeof EpisodeBgmSpec>
+
+/** Cached lazy localization overlay so UGC episodes authored in any language play globally. */
+export const LocalizedEpisodeOverlay = z
+  .object({
+    episodeId: Slug,
+    sourceLocale: z.string().regex(LOCALE_CODE_RE),
+    targetLocale: z.string().regex(LOCALE_CODE_RE),
+    sourceHash: z.string().regex(/^[a-f0-9]{16,64}$/),
+    title: cleanSingleLineText(1, 80),
+    tagline: cleanSingleLineText(1, 140),
+    situation: cleanSingleLineText(1, 240),
+    mustWords: z.array(cleanSingleLineText(1, 40)).max(6).default([]),
+    bannedWords: z.array(cleanSingleLineText(1, 40)).max(6).default([]),
+    castDisplayNames: z.record(Slug, cleanSingleLineText(1, 40)).default({}),
+  })
+  .strict()
+export type LocalizedEpisodeOverlay = z.infer<typeof LocalizedEpisodeOverlay>
