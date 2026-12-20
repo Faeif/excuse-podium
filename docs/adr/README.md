@@ -11,3 +11,4 @@ One file per decision: context, decision, consequences. Never edit an accepted A
 | [005](005-auth-hosts-only.md)          | Better Auth (Google) for hosts only; players use room code + HMAC token                 | Accepted (revises ARCHITECTURE ADR-005) |
 | [006](006-tokens-from-purist.md)       | Design tokens from Purist, compiled to a locked Tailwind v4 theme                       | Accepted                                |
 | [007](007-content-as-data.md)          | Stages, cards, rules, prompts as validated JSON, not code                               | Accepted                                |
+| [008](008-audio-host-only.md)          | Audio from the host screen only; Record phase silent                                    | Accepted                                |
