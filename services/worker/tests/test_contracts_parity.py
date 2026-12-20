@@ -64,3 +64,45 @@ def test_invalid_golden_fixtures_rejected_strictly():
 
 def test_sanitize_display_name_preserves_word_break_on_newline():
     assert sanitize_display_name("  \u200bบีม\n\u200cสุดหล่อ  ") == "บีม สุดหล่อ"
+
+
+def test_ops02_optional_hooks_parity():
+    base_snap = _load("room-snapshot.valid.json")
+    snap = RoomSnapshotContract.model_validate(
+        {
+            **base_snap,
+            "readyPlayerIds": ["p-def-1"],
+            "episodeRun": {"episodeId": "classroom-r301", "blockIndex": 0, "blockKind": "scene"},
+        }
+    )
+    assert snap.readyPlayerIds == ["p-def-1"]
+    assert snap.episodeRun is not None and snap.episodeRun.blockKind == "scene"
+
+    snap_null_run = RoomSnapshotContract.model_validate({**base_snap, "episodeRun": None})
+    assert snap_null_run.episodeRun is None
+
+    burst = SSE_ADAPTER.validate_python(
+        {
+            "type": "reaction.burst",
+            "roomCode": "R327",
+            "seq": 11,
+            "serverNow": 1767580800000,
+            "stickerId": "sticker.cap",
+            "count": 8,
+            "believabilityPole": -45,
+        }
+    )
+    assert burst.believabilityPole == -45
+
+    with pytest.raises(ValidationError):
+        SSE_ADAPTER.validate_python(
+            {
+                "type": "reaction.burst",
+                "roomCode": "R327",
+                "seq": 12,
+                "serverNow": 1767580800000,
+                "stickerId": "sticker.cap",
+                "count": 8,
+                "believabilityPole": 101,
+            }
+        )

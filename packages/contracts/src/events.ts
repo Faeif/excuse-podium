@@ -26,6 +26,7 @@ export const SSEEvent = z.discriminatedUnion('type', [
       phase: RoomPhase,
       phaseEndsAt: EpochMs.nullable(),
       activeDefendantSeat: z.number().int().min(1).max(16).nullable(),
+      readyPlayerIds: z.array(z.string().min(1).max(64)).max(16).optional(),
     })
     .strict(),
   z
@@ -82,6 +83,7 @@ export const SSEEvent = z.discriminatedUnion('type', [
       ...EventMeta,
       stickerId: AssetId,
       count: z.number().int().min(1).max(50),
+      believabilityPole: z.number().int().min(-100).max(100).optional(),
     })
     .strict(),
   z

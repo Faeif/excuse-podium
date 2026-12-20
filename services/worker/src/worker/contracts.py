@@ -37,6 +37,7 @@ RoomPhase = Literal[
 RoomMode = Literal["party", "solo", "online"]
 Locale = Literal["th", "en"]
 PlayerRole = Literal["host", "defendant", "jury", "bot"]
+EpisodeBlockKind = Literal["scene", "narrator", "interlude", "branch", "ending"]
 
 # \Z instead of $ so trailing newlines are strictly rejected (matches JS regex)
 _ROOM_CODE_RE = re.compile(r"^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{4}\Z")
@@ -224,6 +225,19 @@ class GameRulesContract(_StrictContractModel):
     scoring: RulesScoringContract
 
 
+class EpisodeRunRefContract(_StrictContractModel):
+    episodeId: str
+    blockIndex: StrictInt = Field(ge=0)
+    blockKind: EpisodeBlockKind
+
+    @field_validator("episodeId")
+    @classmethod
+    def check_episode_id(cls, value: str) -> str:
+        if not _SLUG_RE.match(value):
+            raise ValueError("invalid episodeId")
+        return value
+
+
 class RoomSnapshotContract(_StrictContractModel):
     code: str
     mode: RoomMode
@@ -238,6 +252,24 @@ class RoomSnapshotContract(_StrictContractModel):
     sabotageCards: list[SabotageCardEntryContract] = Field(max_length=32)
     scores: list[ScoreEntryContract] = Field(max_length=16)
     rules: GameRulesContract
+    readyPlayerIds: list[str] | None = Field(default=None, max_length=16)
+    episodeRun: EpisodeRunRefContract | None = None
+
+    @field_validator("readyPlayerIds", mode="before")
+    @classmethod
+    def reject_explicit_null_ready_player_ids(cls, value: object) -> object:
+        if value is None:
+            raise ValueError("readyPlayerIds must be omitted rather than null")
+        return value
+
+    @field_validator("readyPlayerIds")
+    @classmethod
+    def check_ready_player_ids(cls, value: list[str] | None) -> list[str] | None:
+        if value is not None:
+            for pid in value:
+                if not isinstance(pid, str) or not (1 <= len(pid) <= 64):
+                    raise ValueError("invalid readyPlayerId")
+        return value
 
     @field_validator("code")
     @classmethod
@@ -368,6 +400,23 @@ class PhaseChangedEvent(_BaseSseEvent):
     phase: RoomPhase
     phaseEndsAt: StrictInt | None = Field(ge=0)
     activeDefendantSeat: StrictInt | None = Field(ge=1, le=16)
+    readyPlayerIds: list[str] | None = Field(default=None, max_length=16)
+
+    @field_validator("readyPlayerIds", mode="before")
+    @classmethod
+    def reject_explicit_null_ready_player_ids(cls, value: object) -> object:
+        if value is None:
+            raise ValueError("readyPlayerIds must be omitted rather than null")
+        return value
+
+    @field_validator("readyPlayerIds")
+    @classmethod
+    def check_ready_player_ids(cls, value: list[str] | None) -> list[str] | None:
+        if value is not None:
+            for pid in value:
+                if not isinstance(pid, str) or not (1 <= len(pid) <= 64):
+                    raise ValueError("invalid readyPlayerId")
+        return value
 
 
 class PlayerJoinedEvent(_BaseSseEvent):
@@ -417,6 +466,14 @@ class ReactionBurstEvent(_BaseSseEvent):
     type: Literal["reaction.burst"]
     stickerId: str
     count: StrictInt = Field(ge=1, le=50)
+    believabilityPole: StrictInt | None = Field(default=None, ge=-100, le=100)
+
+    @field_validator("believabilityPole", mode="before")
+    @classmethod
+    def reject_explicit_null_pole(cls, value: object) -> object:
+        if value is None:
+            raise ValueError("believabilityPole must be omitted rather than null")
+        return value
 
     @field_validator("stickerId")
     @classmethod

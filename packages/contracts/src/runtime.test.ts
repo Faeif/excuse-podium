@@ -118,4 +118,39 @@ describe('runtime contracts golden fixtures', () => {
       expect(ApiErrorCode.safeParse(code).success).toBe(true)
     }
   })
+
+  it('supports optional OPS-02 hooks (readyPlayerIds, believabilityPole, episodeRun)', () => {
+    const baseSnap = loadFixture<Record<string, unknown>>('room-snapshot.valid.json')
+    expect(
+      RoomSnapshot.safeParse({
+        ...baseSnap,
+        readyPlayerIds: ['p-def-1'],
+        episodeRun: { episodeId: 'classroom-r301', blockIndex: 0, blockKind: 'scene' },
+      }).success,
+    ).toBe(true)
+    expect(RoomSnapshot.safeParse({ ...baseSnap, episodeRun: null }).success).toBe(true)
+
+    expect(
+      SSEEvent.safeParse({
+        type: 'reaction.burst',
+        roomCode: 'R327',
+        seq: 11,
+        serverNow: 1767580800000,
+        stickerId: 'sticker.cap',
+        count: 8,
+        believabilityPole: -45,
+      }).success,
+    ).toBe(true)
+    expect(
+      SSEEvent.safeParse({
+        type: 'reaction.burst',
+        roomCode: 'R327',
+        seq: 12,
+        serverNow: 1767580800000,
+        stickerId: 'sticker.cap',
+        count: 8,
+        believabilityPole: 101,
+      }).success,
+    ).toBe(false)
+  })
 })

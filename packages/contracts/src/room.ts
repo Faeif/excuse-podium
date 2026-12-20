@@ -24,6 +24,19 @@ export const ScoreEntry = z
   .strict()
 export type ScoreEntry = z.infer<typeof ScoreEntry>
 
+export const EPISODE_BLOCK_KINDS = ['scene', 'narrator', 'interlude', 'branch', 'ending'] as const
+export const EpisodeBlockKind = z.enum(EPISODE_BLOCK_KINDS)
+export type EpisodeBlockKind = z.infer<typeof EpisodeBlockKind>
+
+export const EpisodeRunRef = z
+  .object({
+    episodeId: Slug,
+    blockIndex: z.number().int().nonnegative(),
+    blockKind: EpisodeBlockKind,
+  })
+  .strict()
+export type EpisodeRunRef = z.infer<typeof EpisodeRunRef>
+
 export const RoomSnapshot = z
   .object({
     code: RoomCode,
@@ -39,6 +52,8 @@ export const RoomSnapshot = z
     sabotageCards: z.array(SabotageCardEntry).max(32),
     scores: z.array(ScoreEntry).max(16),
     rules: GameRules,
+    readyPlayerIds: z.array(z.string().min(1).max(64)).max(16).optional(),
+    episodeRun: EpisodeRunRef.nullable().optional(),
   })
   .strict()
 export type RoomSnapshot = z.infer<typeof RoomSnapshot>
