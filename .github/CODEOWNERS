@@ -1,0 +1,7 @@
+# Owners are auto-requested for review. Add each teammate's GitHub username before P2.
+*                    @Faeif
+/apps/web/           @Faeif
+/services/api/       @Faeif
+/services/worker/    @Faeif
+/infra/              @Faeif
+/packages/scenarios/ @Faeif
