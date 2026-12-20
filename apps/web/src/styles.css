@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@import "@ep/tokens/theme.css";
+
+@layer base {
+  html,
+  body,
+  #root {
+    @apply h-full bg-ink font-body text-cream;
+  }
+}

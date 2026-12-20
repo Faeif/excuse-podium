@@ -1,0 +1,15 @@
+# Copy to terraform.tfvars (gitignored) and fill in real GCP project / billing IDs.
+project_id         = "sda-excuse-podium"
+billing_account_id = "012345-6789AB-CDEF01"
+region             = "asia-southeast1"
+zone               = "asia-southeast1-b"
+app_origin         = "https://excuse-podium-api-placeholder.a.run.app"
+extra_cors_origins = ["http://localhost:5173"]
+budget_amount_usd  = 30
+
+# Least-privilege team IAM (Cat IV: Security & IAM — never share Gmail passwords or Owner JSON keys)
+infra_admin_emails = []
+developer_emails = [
+  "6810110275@psu.ac.th",
+  "6810110318@psu.ac.th",
+]

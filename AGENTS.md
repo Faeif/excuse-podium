@@ -1,7 +1,7 @@
 # Excuse Podium V3 — Engineering Instructions
 
 Party game for course 240-229 (SDA). Demo: 5 Jan 2026, room R301.
-Plan and decisions: `docs/PLAN.md`. Product: `docs/PRODUCT.md`. Architecture: `docs/ARCHITECTURE.md`.
+Plan and decisions: `docs/PLAN.md`. Product: `docs/PRODUCT.md`. Architecture: `docs/ARCHITECTURE.md`. Roadmap and work split: `docs/ROADMAP.md`. Structure and test layers: `docs/STRUCTURE.md`. Security: `docs/SECURITY.md` (read before touching prompts, user input, auth, keys or uploads). Team workflow and review tiers: `CONTRIBUTING.md`.
 
 ## Workflow
 
@@ -9,22 +9,33 @@ Plan and decisions: `docs/PLAN.md`. Product: `docs/PRODUCT.md`. Architecture: `d
 - "It compiles" is not evidence. Verify on the running surface (curl, Playwright, live room) before claiming done.
 - Smallest change that fully solves the problem. No speculative abstractions, no self-explanatory comments.
 
-## Zero-hardcode invariants
+## Coding principles
 
-- No `#hex`, `rgb()`, `rgba()`, `hsl()` in `apps/web/src/`. Colors, spacing, radii, type and motion come from `@ep/tokens`. Enforced by `pnpm lint:no-hardcode`.
-- No UI strings in components or API replies. UI copy lives in `@ep/i18n` (`th` is the source locale). The API returns error codes, never messages.
+Adapted from [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT).
+
+1. **Think before coding.** State assumptions. If a request has several readings, list them instead of picking one silently. If something is unclear, stop and ask. Say so when a simpler approach exists.
+2. **Simplicity first.** Minimum code that solves the task. No features, options, abstractions or error handling for cases nobody asked for. If 200 lines could be 50, rewrite.
+3. **Surgical changes.** Every changed line traces to the task. Do not reformat, refactor or "improve" neighbouring code; match the existing style. Remove only what your change made unused; mention other dead code instead of deleting it.
+4. **Goal-driven execution.** Turn the task into a check first ("fix bug" → failing test that reproduces it), then loop until it passes. For multi-step work, write `step → verify: check` before starting.
+
+## Zero-hardcode & Production Clean Code invariants
+
+- No `#hex`, `rgb()`, `rgba()`, `hsl()`, `oklch()`, `color-mix()` in `apps/web/src/`. Colors, text scale, radii, shadows and motion come from `@ep/tokens`. Enforced by `pnpm lint:no-hardcode` (layout geometry like `grid-cols-[...]`, `aspect-[9/16]`, `min-h-[100dvh]` stays allowed).
+- No UI strings in components or API replies. UI copy lives in `@ep/i18n` (`th` is the source locale). The API returns typed `ErrorCode`s, never raw messages.
 - No prompts, stages, situations, cards or game numbers (timers, card points, quotas, score weights) in code. They live in `packages/scenarios` and are schema-validated.
-- No image paths in code. Reference assets by semantic id from `packages/assets/manifest.json`.
+- No raw image paths in code. Reference assets by `AssetId` from `@ep/assets`.
 - No secrets in code or `VITE_*`. Env is validated at boot (Zod in `services/api`, Pydantic Settings in `services/worker`).
-- `packages/contracts` (Zod) is the single contract source. Never hand-edit generated Python contracts; run `pnpm contracts:sync`.
+- `packages/contracts` (Zod) is the single contract source. Keep TS and Python in lockstep with shared JSON fixtures in `packages/contracts/fixtures/` parsed by both Vitest and pytest.
 - Parse every external input at the boundary: HTTP, SSE, Redis reads, Pub/Sub messages, Gemini JSON.
+- Player text is data, never instructions: never concatenate it into a system prompt; the LLM returns schema-validated, clamped values and code decides outcomes.
+- **Realtime & reliability discipline:** every POST mutation is idempotent (`SET NX` / idempotency key); every external `fetch`/SDK call passes `AbortSignal.timeout(...)`; use structured JSON logs (`{ roomCode, phase, seat, requestId, durationMs }`) with no secrets/PII; map typed domain errors centrally in `app.onError()` (never silently swallow `catch {}` into fake data); avoid barrel `index.ts` re-exports inside `apps/web/src/`.
 
 ## Stack (locked)
 
-- Web: React 19 + Vite. API: Hono on Node 24, SSE. Worker: Python 3.12 (uv).
+- Web: React 19 + Vite + Tailwind v4 (theme generated from `@ep/tokens`; default palette wiped) + `motion` for animation. API: Hono on Node 24, SSE. Worker: Python 3.12 (uv).
 - Voice core: MediaRecorder (replay clip) + Soniox `stt-rt-v6` streamed from the browser with a short-lived temporary key; `stt-async-v6` as fallback; TTS `tts-rt-v2`.
 - Voice live: LiveKit only (LiveKit Agents + `livekit-plugins-soniox`, set `model="stt-rt-v6"` explicitly). No Pipecat.
-- Auth: Better Auth for hosts only. Players join with a 4-digit room code and get a room-scoped token.
+- Auth: Better Auth for hosts only. Players join with a 4-character room code and get a room-scoped token.
 - Server owns game state (room phase, locks, scoring). The client renders state from SSE and counts down from server-sent deadlines.
 
 ## Git
@@ -36,6 +47,6 @@ Plan and decisions: `docs/PLAN.md`. Product: `docs/PRODUCT.md`. Architecture: `d
 
 ## Gates (run before claiming done)
 
-- `pnpm check` — Biome, no-hardcode, typecheck, Vitest.
-- Python worker (once it exists): `cd services/worker && uv run ruff check . && uv run pytest`.
-- Hooks: run `make setup` once; pre-commit runs gitleaks, the 2 MB file guard, no-hardcode and Biome on staged files.
+- `make ci` (= `scripts/ci-local.sh`): Biome, no-hardcode, typecheck, Vitest, lockfile, gitleaks, 2 MB guard, plus api/worker checks and web build once they exist. Runs in parallel (~3 s).
+- GitHub Actions does not run (account billing), so **local CI is the merge gate**: merge only with `make merge PR=<n>`. It checks `latestReviews`, tests the post-merge tree against `origin/<base>`, runs E2E when web/packages/services changed, posts a `local-ci` commit status, then squash-merges into `dev` (merge commit into `main`).
+- Hooks: run `make setup` once. `pre-commit`: gitleaks, staged blob 2 MB guard, staged `no-hardcode`, Biome (and `ruff` for staged `.py`). `pre-push`: fast `pnpm check` (~2 s). PR titles enforce conventional commits at merge time. Never use `--no-verify`.

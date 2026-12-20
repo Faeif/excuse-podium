@@ -1,0 +1,1572 @@
+{
+  "avatar.f1-creator": {
+    "kind": "avatar",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "256": "files/avatar/f1-creator@256.webp",
+      "512": "files/avatar/f1-creator@512.webp"
+    }
+  },
+  "avatar.f2-cafe": {
+    "kind": "avatar",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "256": "files/avatar/f2-cafe@256.webp",
+      "512": "files/avatar/f2-cafe@512.webp"
+    }
+  },
+  "avatar.f3-scholar": {
+    "kind": "avatar",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "256": "files/avatar/f3-scholar@256.webp",
+      "512": "files/avatar/f3-scholar@512.webp"
+    }
+  },
+  "avatar.f4-chaotic": {
+    "kind": "avatar",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "256": "files/avatar/f4-chaotic@256.webp",
+      "512": "files/avatar/f4-chaotic@512.webp"
+    }
+  },
+  "avatar.m1-eng": {
+    "kind": "avatar",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "256": "files/avatar/m1-eng@256.webp",
+      "512": "files/avatar/m1-eng@512.webp"
+    }
+  },
+  "avatar.m2-street": {
+    "kind": "avatar",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "256": "files/avatar/m2-street@256.webp",
+      "512": "files/avatar/m2-street@512.webp"
+    }
+  },
+  "avatar.m3-sporty": {
+    "kind": "avatar",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "256": "files/avatar/m3-sporty@256.webp",
+      "512": "files/avatar/m3-sporty@512.webp"
+    }
+  },
+  "avatar.m4-biz": {
+    "kind": "avatar",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "256": "files/avatar/m4-biz@256.webp",
+      "512": "files/avatar/m4-biz@512.webp"
+    }
+  },
+  "avatar.u1-highschool": {
+    "kind": "avatar",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "256": "files/avatar/u1-highschool@256.webp",
+      "512": "files/avatar/u1-highschool@512.webp"
+    }
+  },
+  "avatar.u2-sleepy": {
+    "kind": "avatar",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "256": "files/avatar/u2-sleepy@256.webp",
+      "512": "files/avatar/u2-sleepy@512.webp"
+    }
+  },
+  "avatar.x1-cat": {
+    "kind": "avatar",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "256": "files/avatar/x1-cat@256.webp",
+      "512": "files/avatar/x1-cat@512.webp"
+    }
+  },
+  "avatar.x2-bot": {
+    "kind": "avatar",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "256": "files/avatar/x2-bot@256.webp",
+      "512": "files/avatar/x2-bot@512.webp"
+    }
+  },
+  "backdrop.airport-gate": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/airport-gate@768.webp",
+      "1536": "files/backdrop/airport-gate@1536.webp"
+    }
+  },
+  "backdrop.beach-sunset": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/beach-sunset@768.webp",
+      "1536": "files/backdrop/beach-sunset@1536.webp"
+    }
+  },
+  "backdrop.board-game-cafe": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/board-game-cafe@768.webp",
+      "1536": "files/backdrop/board-game-cafe@1536.webp"
+    }
+  },
+  "backdrop.campsite": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/campsite@768.webp",
+      "1536": "files/backdrop/campsite@1536.webp"
+    }
+  },
+  "backdrop.canteen": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/canteen@768.webp",
+      "1536": "files/backdrop/canteen@1536.webp"
+    }
+  },
+  "backdrop.ceo-office": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/ceo-office@768.webp",
+      "1536": "files/backdrop/ceo-office@1536.webp"
+    }
+  },
+  "backdrop.cinema": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/cinema@768.webp",
+      "1536": "files/backdrop/cinema@1536.webp"
+    }
+  },
+  "backdrop.classroom-r301": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/classroom-r301@768.webp",
+      "1536": "files/backdrop/classroom-r301@1536.webp"
+    }
+  },
+  "backdrop.company-meeting-room": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/company-meeting-room@768.webp",
+      "1536": "files/backdrop/company-meeting-room@1536.webp"
+    }
+  },
+  "backdrop.concert-stage": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/concert-stage@768.webp",
+      "1536": "files/backdrop/concert-stage@1536.webp"
+    }
+  },
+  "backdrop.condo-elevator-lobby": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/condo-elevator-lobby@768.webp",
+      "1536": "files/backdrop/condo-elevator-lobby@1536.webp"
+    }
+  },
+  "backdrop.convenience-store-2am": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/convenience-store-2am@768.webp",
+      "1536": "files/backdrop/convenience-store-2am@1536.webp"
+    }
+  },
+  "backdrop.courtroom": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/courtroom@768.webp",
+      "1536": "files/backdrop/courtroom@1536.webp"
+    }
+  },
+  "backdrop.courtroom-lab": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/courtroom-lab@768.webp",
+      "1536": "files/backdrop/courtroom-lab@1536.webp"
+    }
+  },
+  "backdrop.dental-clinic": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/dental-clinic@768.webp",
+      "1536": "files/backdrop/dental-clinic@1536.webp"
+    }
+  },
+  "backdrop.dorm-kitchen": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/dorm-kitchen@768.webp",
+      "1536": "files/backdrop/dorm-kitchen@1536.webp"
+    }
+  },
+  "backdrop.dorm-night": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/dorm-night@768.webp",
+      "1536": "files/backdrop/dorm-night@1536.webp"
+    }
+  },
+  "backdrop.exam-hall": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/exam-hall@768.webp",
+      "1536": "files/backdrop/exam-hall@1536.webp"
+    }
+  },
+  "backdrop.fantasy-tavern": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/fantasy-tavern@768.webp",
+      "1536": "files/backdrop/fantasy-tavern@1536.webp"
+    }
+  },
+  "backdrop.fantasy-throne": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/fantasy-throne@768.webp",
+      "1536": "files/backdrop/fantasy-throne@1536.webp"
+    }
+  },
+  "backdrop.floating-market": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/floating-market@768.webp",
+      "1536": "files/backdrop/floating-market@1536.webp"
+    }
+  },
+  "backdrop.flooded-street": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/flooded-street@768.webp",
+      "1536": "files/backdrop/flooded-street@1536.webp"
+    }
+  },
+  "backdrop.game-show-stage": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/game-show-stage@768.webp",
+      "1536": "files/backdrop/game-show-stage@1536.webp"
+    }
+  },
+  "backdrop.graduation-hall": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/graduation-hall@768.webp",
+      "1536": "files/backdrop/graduation-hall@1536.webp"
+    }
+  },
+  "backdrop.gym": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/gym@768.webp",
+      "1536": "files/backdrop/gym@1536.webp"
+    }
+  },
+  "backdrop.haunted-school": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/haunted-school@768.webp",
+      "1536": "files/backdrop/haunted-school@1536.webp"
+    }
+  },
+  "backdrop.hospital-ward": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/hospital-ward@768.webp",
+      "1536": "files/backdrop/hospital-ward@1536.webp"
+    }
+  },
+  "backdrop.hotel-lobby": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/hotel-lobby@768.webp",
+      "1536": "files/backdrop/hotel-lobby@1536.webp"
+    }
+  },
+  "backdrop.interrogation-room": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/interrogation-room@768.webp",
+      "1536": "files/backdrop/interrogation-room@1536.webp"
+    }
+  },
+  "backdrop.job-interview": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/job-interview@768.webp",
+      "1536": "files/backdrop/job-interview@1536.webp"
+    }
+  },
+  "backdrop.karaoke": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/karaoke@768.webp",
+      "1536": "files/backdrop/karaoke@1536.webp"
+    }
+  },
+  "backdrop.khaosan-night": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/khaosan-night@768.webp",
+      "1536": "files/backdrop/khaosan-night@1536.webp"
+    }
+  },
+  "backdrop.library": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/library@768.webp",
+      "1536": "files/backdrop/library@1536.webp"
+    }
+  },
+  "backdrop.loy-krathong-river": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/loy-krathong-river@768.webp",
+      "1536": "files/backdrop/loy-krathong-river@1536.webp"
+    }
+  },
+  "backdrop.mall-food-court": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/mall-food-court@768.webp",
+      "1536": "files/backdrop/mall-food-court@1536.webp"
+    }
+  },
+  "backdrop.misty-mountain-cafe": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/misty-mountain-cafe@768.webp",
+      "1536": "files/backdrop/misty-mountain-cafe@1536.webp"
+    }
+  },
+  "backdrop.moto-taxi-alley": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/moto-taxi-alley@768.webp",
+      "1536": "files/backdrop/moto-taxi-alley@1536.webp"
+    }
+  },
+  "backdrop.muay-thai-ring": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/muay-thai-ring@768.webp",
+      "1536": "files/backdrop/muay-thai-ring@1536.webp"
+    }
+  },
+  "backdrop.news-studio": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/news-studio@768.webp",
+      "1536": "files/backdrop/news-studio@1536.webp"
+    }
+  },
+  "backdrop.night-market": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/night-market@768.webp",
+      "1536": "files/backdrop/night-market@1536.webp"
+    }
+  },
+  "backdrop.noir-detective-office": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/noir-detective-office@768.webp",
+      "1536": "files/backdrop/noir-detective-office@1536.webp"
+    }
+  },
+  "backdrop.office-meeting": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/office-meeting@768.webp",
+      "1536": "files/backdrop/office-meeting@1536.webp"
+    }
+  },
+  "backdrop.parents-living-room": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/parents-living-room@768.webp",
+      "1536": "files/backdrop/parents-living-room@1536.webp"
+    }
+  },
+  "backdrop.pharmacy": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/pharmacy@768.webp",
+      "1536": "files/backdrop/pharmacy@1536.webp"
+    }
+  },
+  "backdrop.principal-office": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/principal-office@768.webp",
+      "1536": "files/backdrop/principal-office@1536.webp"
+    }
+  },
+  "backdrop.rainy-bus-stop": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/rainy-bus-stop@768.webp",
+      "1536": "files/backdrop/rainy-bus-stop@1536.webp"
+    }
+  },
+  "backdrop.rainy-cafe": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/rainy-cafe@768.webp",
+      "1536": "files/backdrop/rainy-cafe@1536.webp"
+    }
+  },
+  "backdrop.rainy-dorm-corridor": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/rainy-dorm-corridor@768.webp",
+      "1536": "files/backdrop/rainy-dorm-corridor@1536.webp"
+    }
+  },
+  "backdrop.rooftop-bar": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/rooftop-bar@768.webp",
+      "1536": "files/backdrop/rooftop-bar@1536.webp"
+    }
+  },
+  "backdrop.rooftop-building-5": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/rooftop-building-5@768.webp",
+      "1536": "files/backdrop/rooftop-building-5@1536.webp"
+    }
+  },
+  "backdrop.rooftop-mookata": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/rooftop-mookata@768.webp",
+      "1536": "files/backdrop/rooftop-mookata@1536.webp"
+    }
+  },
+  "backdrop.school-football-field": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/school-football-field@768.webp",
+      "1536": "files/backdrop/school-football-field@1536.webp"
+    }
+  },
+  "backdrop.skytrain-platform": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/skytrain-platform@768.webp",
+      "1536": "files/backdrop/skytrain-platform@1536.webp"
+    }
+  },
+  "backdrop.sleeper-train": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/sleeper-train@768.webp",
+      "1536": "files/backdrop/sleeper-train@1536.webp"
+    }
+  },
+  "backdrop.songkran": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/songkran@768.webp",
+      "1536": "files/backdrop/songkran@1536.webp"
+    }
+  },
+  "backdrop.spaceship-bridge": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/spaceship-bridge@768.webp",
+      "1536": "files/backdrop/spaceship-bridge@1536.webp"
+    }
+  },
+  "backdrop.startup-stage": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/startup-stage@768.webp",
+      "1536": "files/backdrop/startup-stage@1536.webp"
+    }
+  },
+  "backdrop.temple-courtyard": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/temple-courtyard@768.webp",
+      "1536": "files/backdrop/temple-courtyard@1536.webp"
+    }
+  },
+  "backdrop.temple-fair": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/temple-fair@768.webp",
+      "1536": "files/backdrop/temple-fair@1536.webp"
+    }
+  },
+  "backdrop.wedding": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/wedding@768.webp",
+      "1536": "files/backdrop/wedding@1536.webp"
+    }
+  },
+  "cast.classroom-r301.ajarn-pae.blink": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/classroom-r301.ajarn-pae.blink@512.webp",
+      "1024": "files/cast/classroom-r301.ajarn-pae.blink@1024.webp"
+    }
+  },
+  "cast.classroom-r301.ajarn-pae.facepalm-done": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/classroom-r301.ajarn-pae.facepalm-done@512.webp",
+      "1024": "files/cast/classroom-r301.ajarn-pae.facepalm-done@1024.webp"
+    }
+  },
+  "cast.classroom-r301.ajarn-pae.mouth-half": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/classroom-r301.ajarn-pae.mouth-half@512.webp",
+      "1024": "files/cast/classroom-r301.ajarn-pae.mouth-half@1024.webp"
+    }
+  },
+  "cast.classroom-r301.ajarn-pae.mouth-open": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/classroom-r301.ajarn-pae.mouth-open@512.webp",
+      "1024": "files/cast/classroom-r301.ajarn-pae.mouth-open@1024.webp"
+    }
+  },
+  "cast.classroom-r301.ajarn-pae.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/classroom-r301.ajarn-pae.neutral@512.webp",
+      "1024": "files/cast/classroom-r301.ajarn-pae.neutral@1024.webp"
+    }
+  },
+  "cast.classroom-r301.ajarn-pae.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/classroom-r301.ajarn-pae.roast-laugh@512.webp",
+      "1024": "files/cast/classroom-r301.ajarn-pae.roast-laugh@1024.webp"
+    }
+  },
+  "cast.classroom-r301.ajarn-pae.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/classroom-r301.ajarn-pae.shocked-rage@512.webp",
+      "1024": "files/cast/classroom-r301.ajarn-pae.shocked-rage@1024.webp"
+    }
+  },
+  "cast.classroom-r301.ajarn-pae.speaking": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/classroom-r301.ajarn-pae.speaking@512.webp",
+      "1024": "files/cast/classroom-r301.ajarn-pae.speaking@1024.webp"
+    }
+  },
+  "cast.classroom-r301.captain-joke.blink": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/classroom-r301.captain-joke.blink@512.webp",
+      "1024": "files/cast/classroom-r301.captain-joke.blink@1024.webp"
+    }
+  },
+  "cast.classroom-r301.captain-joke.facepalm-done": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/classroom-r301.captain-joke.facepalm-done@512.webp",
+      "1024": "files/cast/classroom-r301.captain-joke.facepalm-done@1024.webp"
+    }
+  },
+  "cast.classroom-r301.captain-joke.mouth-half": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/classroom-r301.captain-joke.mouth-half@512.webp",
+      "1024": "files/cast/classroom-r301.captain-joke.mouth-half@1024.webp"
+    }
+  },
+  "cast.classroom-r301.captain-joke.mouth-open": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/classroom-r301.captain-joke.mouth-open@512.webp",
+      "1024": "files/cast/classroom-r301.captain-joke.mouth-open@1024.webp"
+    }
+  },
+  "cast.classroom-r301.captain-joke.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/classroom-r301.captain-joke.neutral@512.webp",
+      "1024": "files/cast/classroom-r301.captain-joke.neutral@1024.webp"
+    }
+  },
+  "cast.classroom-r301.captain-joke.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/classroom-r301.captain-joke.roast-laugh@512.webp",
+      "1024": "files/cast/classroom-r301.captain-joke.roast-laugh@1024.webp"
+    }
+  },
+  "cast.classroom-r301.captain-joke.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/classroom-r301.captain-joke.shocked-rage@512.webp",
+      "1024": "files/cast/classroom-r301.captain-joke.shocked-rage@1024.webp"
+    }
+  },
+  "cast.classroom-r301.captain-joke.speaking": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/classroom-r301.captain-joke.speaking@512.webp",
+      "1024": "files/cast/classroom-r301.captain-joke.speaking@1024.webp"
+    }
+  },
+  "cast.classroom-r301.gossip-queen.blink": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/classroom-r301.gossip-queen.blink@512.webp",
+      "1024": "files/cast/classroom-r301.gossip-queen.blink@1024.webp"
+    }
+  },
+  "cast.classroom-r301.gossip-queen.facepalm-done": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/classroom-r301.gossip-queen.facepalm-done@512.webp",
+      "1024": "files/cast/classroom-r301.gossip-queen.facepalm-done@1024.webp"
+    }
+  },
+  "cast.classroom-r301.gossip-queen.mouth-half": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/classroom-r301.gossip-queen.mouth-half@512.webp",
+      "1024": "files/cast/classroom-r301.gossip-queen.mouth-half@1024.webp"
+    }
+  },
+  "cast.classroom-r301.gossip-queen.mouth-open": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/classroom-r301.gossip-queen.mouth-open@512.webp",
+      "1024": "files/cast/classroom-r301.gossip-queen.mouth-open@1024.webp"
+    }
+  },
+  "cast.classroom-r301.gossip-queen.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/classroom-r301.gossip-queen.neutral@512.webp",
+      "1024": "files/cast/classroom-r301.gossip-queen.neutral@1024.webp"
+    }
+  },
+  "cast.classroom-r301.gossip-queen.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/classroom-r301.gossip-queen.roast-laugh@512.webp",
+      "1024": "files/cast/classroom-r301.gossip-queen.roast-laugh@1024.webp"
+    }
+  },
+  "cast.classroom-r301.gossip-queen.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/classroom-r301.gossip-queen.shocked-rage@512.webp",
+      "1024": "files/cast/classroom-r301.gossip-queen.shocked-rage@1024.webp"
+    }
+  },
+  "cast.classroom-r301.gossip-queen.speaking": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/classroom-r301.gossip-queen.speaking@512.webp",
+      "1024": "files/cast/classroom-r301.gossip-queen.speaking@1024.webp"
+    }
+  },
+  "cast.dorm-night.jay.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/dorm-night.jay.neutral@512.webp",
+      "1024": "files/cast/dorm-night.jay.neutral@1024.webp"
+    }
+  },
+  "cast.dorm-night.somjeed.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/dorm-night.somjeed.neutral@512.webp",
+      "1024": "files/cast/dorm-night.somjeed.neutral@1024.webp"
+    }
+  },
+  "cast.dorm-night.ton.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/dorm-night.ton.neutral@512.webp",
+      "1024": "files/cast/dorm-night.ton.neutral@1024.webp"
+    }
+  },
+  "cast.fantasy-throne.king.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/fantasy-throne.king.neutral@512.webp",
+      "1024": "files/cast/fantasy-throne.king.neutral@1024.webp"
+    }
+  },
+  "cast.fantasy-throne.mage.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/fantasy-throne.mage.neutral@512.webp",
+      "1024": "files/cast/fantasy-throne.mage.neutral@1024.webp"
+    }
+  },
+  "cast.fantasy-throne.pawn-uncle.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/fantasy-throne.pawn-uncle.neutral@512.webp",
+      "1024": "files/cast/fantasy-throne.pawn-uncle.neutral@1024.webp"
+    }
+  },
+  "cast.office-meeting.hr-head.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/office-meeting.hr-head.neutral@512.webp",
+      "1024": "files/cast/office-meeting.hr-head.neutral@1024.webp"
+    }
+  },
+  "cast.office-meeting.senior-hype.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/office-meeting.senior-hype.neutral@512.webp",
+      "1024": "files/cast/office-meeting.senior-hype.neutral@1024.webp"
+    }
+  },
+  "cast.office-meeting.vip-client.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/office-meeting.vip-client.neutral@512.webp",
+      "1024": "files/cast/office-meeting.vip-client.neutral@1024.webp"
+    }
+  },
+  "cast.rooftop-mookata.guy.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/rooftop-mookata.guy.neutral@512.webp",
+      "1024": "files/cast/rooftop-mookata.guy.neutral@1024.webp"
+    }
+  },
+  "cast.rooftop-mookata.mind.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/rooftop-mookata.mind.neutral@512.webp",
+      "1024": "files/cast/rooftop-mookata.mind.neutral@1024.webp"
+    }
+  },
+  "cast.rooftop-mookata.palm.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/rooftop-mookata.palm.neutral@512.webp",
+      "1024": "files/cast/rooftop-mookata.palm.neutral@1024.webp"
+    }
+  },
+  "character.gen-1c00f7": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/gen-1c00f7@512.webp",
+      "1024": "files/character/gen-1c00f7@1024.webp"
+    }
+  },
+  "character.gen-1f3449": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/gen-1f3449@512.webp",
+      "1024": "files/character/gen-1f3449@1024.webp"
+    }
+  },
+  "character.gen-2031ce": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/gen-2031ce@512.webp",
+      "1024": "files/character/gen-2031ce@1024.webp"
+    }
+  },
+  "character.gen-2f2e50": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/gen-2f2e50@512.webp",
+      "1024": "files/character/gen-2f2e50@1024.webp"
+    }
+  },
+  "character.gen-4c5c4c": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/gen-4c5c4c@512.webp",
+      "1024": "files/character/gen-4c5c4c@1024.webp"
+    }
+  },
+  "character.gen-7f37d1": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/gen-7f37d1@512.webp",
+      "1024": "files/character/gen-7f37d1@1024.webp"
+    }
+  },
+  "character.gen-98bcc0": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/gen-98bcc0@512.webp",
+      "1024": "files/character/gen-98bcc0@1024.webp"
+    }
+  },
+  "character.gen-9b46d0": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/gen-9b46d0@512.webp",
+      "1024": "files/character/gen-9b46d0@1024.webp"
+    }
+  },
+  "character.gen-b68b42": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/gen-b68b42@512.webp",
+      "1024": "files/character/gen-b68b42@1024.webp"
+    }
+  },
+  "character.gen-e94f8c": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/gen-e94f8c@512.webp",
+      "1024": "files/character/gen-e94f8c@1024.webp"
+    }
+  },
+  "character.gen-f9ab95": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/gen-f9ab95@512.webp",
+      "1024": "files/character/gen-f9ab95@1024.webp"
+    }
+  },
+  "character.glasses-guy": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/glasses-guy@512.webp",
+      "1024": "files/character/glasses-guy@1024.webp"
+    }
+  },
+  "character.shark-founder": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/shark-founder@512.webp",
+      "1024": "files/character/shark-founder@1024.webp"
+    }
+  },
+  "character.shark-legal": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/shark-legal@512.webp",
+      "1024": "files/character/shark-legal@1024.webp"
+    }
+  },
+  "character.shark-vc": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/shark-vc@512.webp",
+      "1024": "files/character/shark-vc@1024.webp"
+    }
+  },
+  "poster.academic-court": {
+    "kind": "poster",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/poster/academic-court@512.webp",
+      "1024": "files/poster/academic-court@1024.webp"
+    }
+  },
+  "poster.dorm-mystery": {
+    "kind": "poster",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/poster/dorm-mystery@512.webp",
+      "1024": "files/poster/dorm-mystery@1024.webp"
+    }
+  },
+  "poster.gen-0624c2": {
+    "kind": "poster",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/poster/gen-0624c2@512.webp",
+      "1024": "files/poster/gen-0624c2@1024.webp"
+    }
+  },
+  "poster.gen-25a9ef": {
+    "kind": "poster",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/poster/gen-25a9ef@512.webp",
+      "1024": "files/poster/gen-25a9ef@1024.webp"
+    }
+  },
+  "poster.gen-5aa16a": {
+    "kind": "poster",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/poster/gen-5aa16a@512.webp",
+      "1024": "files/poster/gen-5aa16a@1024.webp"
+    }
+  },
+  "poster.gen-d25318": {
+    "kind": "poster",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/poster/gen-d25318@512.webp",
+      "1024": "files/poster/gen-d25318@1024.webp"
+    }
+  },
+  "poster.romcom-confession": {
+    "kind": "poster",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/poster/romcom-confession@512.webp",
+      "1024": "files/poster/romcom-confession@1024.webp"
+    }
+  },
+  "poster.startup-shark": {
+    "kind": "poster",
+    "width": 1024,
+    "height": 1536,
+    "src": {
+      "512": "files/poster/startup-shark@512.webp",
+      "1024": "files/poster/startup-shark@1024.webp"
+    }
+  },
+  "sticker.bell": {
+    "kind": "sticker",
+    "width": 256,
+    "height": 256,
+    "src": {
+      "128": "files/sticker/bell@128.webp",
+      "256": "files/sticker/bell@256.webp"
+    }
+  },
+  "sticker.books": {
+    "kind": "sticker",
+    "width": 256,
+    "height": 256,
+    "src": {
+      "128": "files/sticker/books@128.webp",
+      "256": "files/sticker/books@256.webp"
+    }
+  },
+  "sticker.chat": {
+    "kind": "sticker",
+    "width": 241,
+    "height": 241,
+    "src": {
+      "128": "files/sticker/chat@128.webp"
+    }
+  },
+  "sticker.check": {
+    "kind": "sticker",
+    "width": 236,
+    "height": 236,
+    "src": {
+      "128": "files/sticker/check@128.webp"
+    }
+  },
+  "sticker.clapper": {
+    "kind": "sticker",
+    "width": 247,
+    "height": 247,
+    "src": {
+      "128": "files/sticker/clapper@128.webp"
+    }
+  },
+  "sticker.cross": {
+    "kind": "sticker",
+    "width": 235,
+    "height": 235,
+    "src": {
+      "128": "files/sticker/cross@128.webp"
+    }
+  },
+  "sticker.crown": {
+    "kind": "sticker",
+    "width": 240,
+    "height": 240,
+    "src": {
+      "128": "files/sticker/crown@128.webp"
+    }
+  },
+  "sticker.crystal": {
+    "kind": "sticker",
+    "width": 231,
+    "height": 231,
+    "src": {
+      "128": "files/sticker/crystal@128.webp"
+    }
+  },
+  "sticker.dice": {
+    "kind": "sticker",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "128": "files/sticker/dice@128.webp",
+      "256": "files/sticker/dice@256.webp"
+    }
+  },
+  "sticker.eye": {
+    "kind": "sticker",
+    "width": 256,
+    "height": 256,
+    "src": {
+      "128": "files/sticker/eye@128.webp",
+      "256": "files/sticker/eye@256.webp"
+    }
+  },
+  "sticker.fire": {
+    "kind": "sticker",
+    "width": 234,
+    "height": 234,
+    "src": {
+      "128": "files/sticker/fire@128.webp"
+    }
+  },
+  "sticker.flag": {
+    "kind": "sticker",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "128": "files/sticker/flag@128.webp",
+      "256": "files/sticker/flag@256.webp"
+    }
+  },
+  "sticker.gear": {
+    "kind": "sticker",
+    "width": 256,
+    "height": 256,
+    "src": {
+      "128": "files/sticker/gear@128.webp",
+      "256": "files/sticker/gear@256.webp"
+    }
+  },
+  "sticker.globe": {
+    "kind": "sticker",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "128": "files/sticker/globe@128.webp",
+      "256": "files/sticker/globe@256.webp"
+    }
+  },
+  "sticker.heart": {
+    "kind": "sticker",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "128": "files/sticker/heart@128.webp",
+      "256": "files/sticker/heart@256.webp"
+    }
+  },
+  "sticker.home": {
+    "kind": "sticker",
+    "width": 256,
+    "height": 256,
+    "src": {
+      "128": "files/sticker/home@128.webp",
+      "256": "files/sticker/home@256.webp"
+    }
+  },
+  "sticker.hourglass": {
+    "kind": "sticker",
+    "width": 247,
+    "height": 247,
+    "src": {
+      "128": "files/sticker/hourglass@128.webp"
+    }
+  },
+  "sticker.info": {
+    "kind": "sticker",
+    "width": 256,
+    "height": 256,
+    "src": {
+      "128": "files/sticker/info@128.webp",
+      "256": "files/sticker/info@256.webp"
+    }
+  },
+  "sticker.link": {
+    "kind": "sticker",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "128": "files/sticker/link@128.webp",
+      "256": "files/sticker/link@256.webp"
+    }
+  },
+  "sticker.lock": {
+    "kind": "sticker",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "128": "files/sticker/lock@128.webp",
+      "256": "files/sticker/lock@256.webp"
+    }
+  },
+  "sticker.login": {
+    "kind": "sticker",
+    "width": 256,
+    "height": 256,
+    "src": {
+      "128": "files/sticker/login@128.webp",
+      "256": "files/sticker/login@256.webp"
+    }
+  },
+  "sticker.masks": {
+    "kind": "sticker",
+    "width": 268,
+    "height": 268,
+    "src": {
+      "128": "files/sticker/masks@128.webp",
+      "256": "files/sticker/masks@256.webp"
+    }
+  },
+  "sticker.megaphone": {
+    "kind": "sticker",
+    "width": 261,
+    "height": 261,
+    "src": {
+      "128": "files/sticker/megaphone@128.webp",
+      "256": "files/sticker/megaphone@256.webp"
+    }
+  },
+  "sticker.mic": {
+    "kind": "sticker",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "128": "files/sticker/mic@128.webp",
+      "256": "files/sticker/mic@256.webp"
+    }
+  },
+  "sticker.micoff": {
+    "kind": "sticker",
+    "width": 225,
+    "height": 225,
+    "src": {
+      "128": "files/sticker/micoff@128.webp"
+    }
+  },
+  "sticker.party": {
+    "kind": "sticker",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "128": "files/sticker/party@128.webp",
+      "256": "files/sticker/party@256.webp"
+    }
+  },
+  "sticker.pause": {
+    "kind": "sticker",
+    "width": 256,
+    "height": 256,
+    "src": {
+      "128": "files/sticker/pause@128.webp",
+      "256": "files/sticker/pause@256.webp"
+    }
+  },
+  "sticker.pencil": {
+    "kind": "sticker",
+    "width": 217,
+    "height": 217,
+    "src": {
+      "128": "files/sticker/pencil@128.webp"
+    }
+  },
+  "sticker.phone": {
+    "kind": "sticker",
+    "width": 256,
+    "height": 256,
+    "src": {
+      "128": "files/sticker/phone@128.webp",
+      "256": "files/sticker/phone@256.webp"
+    }
+  },
+  "sticker.play": {
+    "kind": "sticker",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "128": "files/sticker/play@128.webp",
+      "256": "files/sticker/play@256.webp"
+    }
+  },
+  "sticker.plus": {
+    "kind": "sticker",
+    "width": 256,
+    "height": 256,
+    "src": {
+      "128": "files/sticker/plus@128.webp",
+      "256": "files/sticker/plus@256.webp"
+    }
+  },
+  "sticker.refresh": {
+    "kind": "sticker",
+    "width": 235,
+    "height": 235,
+    "src": {
+      "128": "files/sticker/refresh@128.webp"
+    }
+  },
+  "sticker.robot": {
+    "kind": "sticker",
+    "width": 251,
+    "height": 251,
+    "src": {
+      "128": "files/sticker/robot@128.webp"
+    }
+  },
+  "sticker.search": {
+    "kind": "sticker",
+    "width": 256,
+    "height": 256,
+    "src": {
+      "128": "files/sticker/search@128.webp",
+      "256": "files/sticker/search@256.webp"
+    }
+  },
+  "sticker.share": {
+    "kind": "sticker",
+    "width": 256,
+    "height": 256,
+    "src": {
+      "128": "files/sticker/share@128.webp",
+      "256": "files/sticker/share@256.webp"
+    }
+  },
+  "sticker.shield": {
+    "kind": "sticker",
+    "width": 256,
+    "height": 256,
+    "src": {
+      "128": "files/sticker/shield@128.webp",
+      "256": "files/sticker/shield@256.webp"
+    }
+  },
+  "sticker.sliders": {
+    "kind": "sticker",
+    "width": 256,
+    "height": 256,
+    "src": {
+      "128": "files/sticker/sliders@128.webp",
+      "256": "files/sticker/sliders@256.webp"
+    }
+  },
+  "sticker.sparkles": {
+    "kind": "sticker",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "128": "files/sticker/sparkles@128.webp",
+      "256": "files/sticker/sparkles@256.webp"
+    }
+  },
+  "sticker.star": {
+    "kind": "sticker",
+    "width": 253,
+    "height": 253,
+    "src": {
+      "128": "files/sticker/star@128.webp"
+    }
+  },
+  "sticker.ticket": {
+    "kind": "sticker",
+    "width": 248,
+    "height": 248,
+    "src": {
+      "128": "files/sticker/ticket@128.webp"
+    }
+  },
+  "sticker.tools": {
+    "kind": "sticker",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "128": "files/sticker/tools@128.webp",
+      "256": "files/sticker/tools@256.webp"
+    }
+  },
+  "sticker.tornado": {
+    "kind": "sticker",
+    "width": 256,
+    "height": 256,
+    "src": {
+      "128": "files/sticker/tornado@128.webp",
+      "256": "files/sticker/tornado@256.webp"
+    }
+  },
+  "sticker.trash": {
+    "kind": "sticker",
+    "width": 256,
+    "height": 256,
+    "src": {
+      "128": "files/sticker/trash@128.webp",
+      "256": "files/sticker/trash@256.webp"
+    }
+  },
+  "sticker.trophy": {
+    "kind": "sticker",
+    "width": 256,
+    "height": 256,
+    "src": {
+      "128": "files/sticker/trophy@128.webp",
+      "256": "files/sticker/trophy@256.webp"
+    }
+  },
+  "sticker.tv": {
+    "kind": "sticker",
+    "width": 256,
+    "height": 256,
+    "src": {
+      "128": "files/sticker/tv@128.webp",
+      "256": "files/sticker/tv@256.webp"
+    }
+  }
+}

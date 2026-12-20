@@ -1,110 +1,78 @@
----
+# System Architecture Spec — Excuse Podium V3 (`docs/ARCHITECTURE.md`)
 
-project: SDA-Multiverse-AI-Roleplay
-doc_type: system-architecture
-tags:
-
-- 240-229-sda
-- architecture
-- hono
-- soniox
-- livekit
-- gemini
-- proxmox
-- gcp
-- algorithms
+> สถาปัตยกรรมสำหรับ **Excuse Podium V3** (240-229 SDA · เดโม 5 ม.ค. 2569 ห้อง R301)
+> ยึดหลัก: **Stateless Edge (Cloud Run) · Single-Authority FSM & Locks (Proxmox) · Hybrid FinOps**
 
 ---
 
-# System Architecture Spec (`docs/ARCHITECTURE.md`)
-
-> สถาปัตยกรรมมาตรฐานวิศวกรรมสำหรับ **Multiverse AI Roleplay Arena** ยึดหลัก:
-> **Stateless Edge (Scale 0 -> N) · Stateful Lock Core (0 Race Condition) · Hybrid Waterfall Cost Routing (`FinOps`)**
-
----
-
-## 1. High-Level Topology (`React + Hono` on GCP <-> `K3s + Redis + PG` on Proxmox)
+## 1. High-Level Topology (`React + Hono` on GCP ↔ `K3s + Redis + PG` on Proxmox)
 
 ```text
-Browser / Mobile QR (React 19 + Vite SPA)
- ├── Voice Input (Optional LiveMic) ──► LiveKit SFU ◄──► LiveKit Agent (services/worker live entrypoint)
- │                                                                 ├── Soniox Semantic Endpointing
- │                                                                 ├── Soniox STT (stt-rt-v6: $0.12/hr, Thai hints)
- │                                                                 └── Soniox TTS (tts-rt-v2: $0.70/hr, 3 Voices)
+Host Projector (1440×900 Chrome) & Mobile Players (390×844 Safari/Chrome)
+ ├── Audio Clip Upload (Core W1): MediaRecorder (webm/ogg/mp4) ──► GCS Signed PUT (CORS + 1-day TTL)
+ ├── Live STT Stream (Core W1):   Browser Mic ──► Soniox stt-rt-v6 (60s temp key; fallback stt-async-v6)
+ ├── Live Talk (W2 LIVE_MODE):    WebRTC ──► LiveKit SFU (TURN TLS 443 / LiveKit Cloud) ◄──► LiveKit Agent
  │
- └── UI + Quick Cards + Hono RPC (hc<AppType>) + SSE ──► Cloud Load Balancer ──► Hono API (Cloud Run 0..N)
-                                                              ├── Zod Boundary Validation (@hono/zod-validator)
-                                                              ├── Redis 7 Lock + Semantic Cache (via Tailscale)
-                                                              └── Publish Turn Event ──► Cloud Pub/Sub
-                                                                                            │
-      ┌─────────────────────────────────────────────────────────────────────────────────────┘
+ └── UI + REST + SSE ──► Cloud Load Balancer ──► Cloud Run: Hono API (timeout=3600s, min-instances=1 demo)
+                                                  ├── Container 1: Hono API (Zod boundary, pg.Pool max=5,
+                                                  │                1 shared Redis Pub/Sub subscriber/instance)
+                                                  ├── Container 2: Tailscale userspace sidecar + TCP forwarder
+                                                  │                (127.0.0.1:5432 → PG, 127.0.0.1:6379 → Redis)
+                                                  └── Publish Turn / Game Events ──► Cloud Pub/Sub
+                                                                                         │
+      ┌──────────────────────────────────────────────────────────────────────────────────┘
       ▼
-Proxmox VE Private Cloud (VM + Docker / K3s + Tailscale Mesh + Snapshot & vzdump Backup)
- ├── Parallel Agent Workers (K3s Deployment + HPA 1..6 Pods, Python 3.12)
- │     ├── ThreadPoolExecutor (I/O Parallel): 3x Gemini Flash Characters + 1x Director LLM
- │     ├── ProcessPoolExecutor (CPU Parallel): Emotion Delta, Salience Scoring, Stress Batch
- │     ├── FSM Evaluator: Act 1 -> Act 2 Twist -> Climax -> Ending (Clamped +/-30 per turn)
- │     └── Writes State & Pushes SSE Notify ──► Redis 7 + PostgreSQL 17
+Proxmox VE Private Cloud (VM + Docker Compose / K3s + Tailscale Mesh + Snapshot & vzdump Backup)
+ ├── Redis 7 (Room state, SET NX PX locks, Pub/Sub fan-out, room:deadlines ZSET, kicked set)
+ ├── PostgreSQL 16 (Better Auth host sessions, match history, endings, custom episodes)
+ ├── Python 3.12 Worker (K3s Deployment + HPA 1..6 Pods; Docker Compose fallback if K3s delayed)
+ │     ├── Distributed FSM Deadline Ticker (polls Redis ZSET + SET NX PX lock — never setTimeout in Cloud Run)
+ │     ├── ThreadPoolExecutor (I/O): 3× Parallel Gemini Flash cast replies (clamped deltas) + Soniox TTS lead
+ │     └── ProcessPoolExecutor (CPU): Deterministic M_det (Thai segmented word match + aliases) & Bayesian score
  │
- └── Cloud Function Gen 2 (services/ops-fn): Subscribes game.ended / budget.alert ──► Leaderboard + Discord Alert
+ └── Cloud Function Gen 2 (services/ops-fn): Subscribes game.ended / budget.alert ──► Discord Summary & Kill-Switch
 ```
 
 ---
 
-## 2. Core Algorithms & Control Logic (แยก Logic ตายตัวออกจาก LLM)
+## 2. Core Control Logic (แยก Logic ตายตัวออกจาก LLM)
 
-1. **Scatter-Gather DAG + Turn Relevance Router:**
-   - ยิงคำขอไปยัง 3 Character Agents + 1 Director Agent พร้อมกันแบบ bounded fan-out (ลดเวลาจาก `~6–8s` เหลือ `~1.5–2s`)
-   - ใช้ Heuristic / Trigger Weight เลือกตัวละครที่ตอบ **Full Audio + Text** ส่วนอีก 2 ตัวที่ผลกระทบเบากว่าตอบเป็น **Short Reaction Bubble** (ประหยัด Token & เสียงไม่ตีกัน)
-2. **Deterministic Finite State Machine (`FSM`) + Delta Clamping:**
-   - State Transition: `INTRO -> ACT_1 -> ACT_2_TWIST -> CLIMAX -> ENDED (GOOD | BAD | SECRET_CHAOS)`
-   - บังคับให้ Gemini ส่งแค่ `trust_delta / anger_delta` แล้วโค้ด Python **Clamp ค่าไว้ใน `[-30, +30]` ต่อเทิร์น** — ให้ FSM เท่านั้นเป็นคนตัดสินจังหวะเปลี่ยน Act, Plot Twist และ Ending เพื่อกัน AI หลอนจบเกมมั่ว
-3. **Sliding Window + Salience Episodic Memory:**
-   - ส่งประวัติล่าสุดแค่ `6–8` ข้อความ + **Pinned Salience Events** (เก็บเฉพาะเทิร์นที่ `|delta| >= 20` ลง Redis/Postgres) ทำให้ตัวละครจำเหตุการณ์สำคัญข้ามรอบได้โดย Token ไม่บาน
-4. **Audio Priority Queue (TTS Sequencer):**
-   - ข้อความ Text เด้งขึ้น SSE ได้พร้อมกันทั้ง 3 ตัวละคร แต่ไฟล์เสียงจาก `Soniox TTS` เข้า Priority Queue เรียงตาม `|delta|` สูงสุดก่อน เพื่อให้ฟังชัดไม่พูดซ้อนทับกัน
-5. **Distributed Idempotency Lock (`Redis SET NX PX`):**
-   - ผูก `turn_id` + `lock:room:{id}` ป้องกันผู้เล่นกดซ้ำหรือ 3 Workers เขียนทับ Relationship Score พร้อมกัน
-
----
-
-## 3. Soniox Docs Leverage (ฟีเจอร์ที่มีให้แล้ว ลดแรงเขียนเอง >50%)
-
-อ้างอิงตรงจาก `soniox.com/docs`:
-
-1. **Semantic Endpoint Detection (`max_endpoint_delay_ms`, `endpoint_sensitivity`):** จับจังหวะจบประโยคจากความหมายแทนการนับเวลาเงียบ ช่วยให้ภาษาไทยไม่ขาดตอนกลางคำ
-2. **Thai Regional Dialects + Auto Word Segmentation:** รองรับภาษาไทย (กลาง/เหนือ/อีสาน/ใต้) ตัดคำให้อัตโนมัติและสลับไทย-อังกฤษกลางประโยคได้
-3. **Custom Context Terms (`context: { terms: [...] }`):** โยนชื่อตัวละครและคำคีย์เวิร์ดของด่าน (เช่น `อากิระ`, `FinOps`, `ซึนเดเระ`) เข้าไปใน config เพื่อให้ถอดเสียงศัพท์เฉพาะแม่นทันที
-4. **Interleaved Real-Time Translation:** แปลภาษาใน stream เดียวกัน (ถ้าเปิดโหมด 2 ภาษา) โดยไม่ต้องเรียกโมเดลแปลแยก
-5. **Native Plugins (`livekit-plugins-soniox`, ตั้ง `model="stt-rt-v6"` เอง):** ใช้ Adapter สำเร็จรูปจัดการ WebRTC audio framing และ WebSocket lifecycle
-6. **Soniox TTS v2 (`tts-rt-v2`, `$0.70/hr`):** Streaming ตั้งแต่คำแรก + **Voice Cloning** + **Emotion Control** แยก 3 เสียงตัวละครอนิเมะ (ถูกกว่าโมเดล Audio-to-Audio อย่าง Omnio `$2.40/hr` เกือบ `3x` และพูดได้หลายเสียง!)
+1. **Server-Authoritative FSM (`ADR-004`):**
+   - State machine: `LOBBY → EYECATCH → SABOTAGE → PREP → TWIST? → CHALLENGE → SHOWTIME[i] → RUNOFF? → RESULTS → CLOSED`
+   - **Timer Authority:** Cloud Run เป็น stateless scale `0..N` จึงห้ามใช้ `setTimeout()` ใน Hono — ตัวตรวจหมดเวลา phase อยู่ที่ Proxmox worker ผ่าน Redis ZSET (`room:deadlines`) + `SET NX PX` lock เพื่อให้ transition เกิดครั้งเดียวแน่นอน
+2. **Reliable SSE Fan-Out & Reconnect:**
+   - Cloud Run ตั้ง HTTP request timeout `3600s` และส่ง `Cache-Control: no-cache, no-transform`, `X-Accel-Buffering: no`, `:ping` ทุก 15 วิ
+   - ใช้ **1 shared Redis Pub/Sub subscriber ต่อ 1 Cloud Run instance** กระจายลง `Map<roomCode, Set<stream>>` ในหน่วยความจำ (กัน connection ระเบิดตอน 200 VU)
+   - ทุกครั้งที่ client เปิดหรือ reconnect SSE เซิร์ฟเวอร์ส่ง `room.snapshot` เต็ม + monotonic `seq` + `serverNow` ทันที เพื่อกู้ event ที่หลุดระหว่าง Wi-Fi ห้อง R301 กระตุก
+3. **Zero-Wait Parallel Scoring Pipeline:**
+   - ขณะจอโฮสต์เล่น Replay คลิปเสียงจำเลยคนที่ 1 (15 วิ), worker ดึงงานจาก Pub/Sub → ถอดเสียง fallback (ถ้าจำเป็น) → ยิง Gemini Flash 3 ตัวละครพร้อมกัน (`ThreadPoolExecutor`) → คำนวณ `M_det` แบบ deterministic (`ProcessPoolExecutor`, ใช้ Thai segmentation `pythainlp` / `Intl.Segmenter` + `aliases[]`) → สังเคราะห์ Soniox TTS ตัวหลัก (`tts-rt-v2`, ≤ 115 ตัวอักษร) → เก็บผลพร้อมเสิร์ฟใน Redis
+   - Gemini คืนเฉพาะคะแนน/delta ใน schema ที่ clamp แล้ว (`0–10` / `[-30, +30]`) ไม่สามารถเปลี่ยน phase หรือชนะเกมเองได้
+4. **Distributed Locks & Idempotency:**
+   - ทุก POST mutation (`join`, `sabotage`, `vote`, `turn`) ทำ idempotent ด้วย Redis Lua script / `SET NX PX` (ลด Tailscale RTT เหลือ 1 round-trip แทน 3–4 รอบ)
+5. **Pre-Demo Health Strip (Host Panel only):**
+   - `GET /api/healthz` / `/readyz` รายงาน `redisRttMs`, `workerHeartbeatAgeSec`, `sseClients`, `llmMode`, `voiceMode`, `flags` ให้ Host Panel (`P`) แสดงก่อนกดเริ่มเกมหน้าห้อง
 
 ---
 
-## 4. Waterfall Cost-Routing Funnel (`FinOps` Unit Cost Design)
+## 3. Waterfall FinOps Cost Design
 
-| Tier       | ตัวจัดการ                                                                   |  Latency   |      ต้นทุนโดยประมาณ       | ใช้เมื่อไหร่?                                                 |
-| :--------- | :------------------------------------------------------------------------ | :--------: | :----------------------: | :-------------------------------------------------------- |
-| **Tier 0** | **Deterministic Rules & Quick Card Presets** (`FSM`, dice `d20`)          | `< 10 ms`  |         **`$0`**         | ทอยเต๋า, เช็ค Twist/Ending, คำตอบมาตรฐาน                    |
-| **Tier 1** | **Redis Semantic / Prompt Cache** (บน Proxmox VM)                         | `< 30 ms`  |         **`$0`**         | คำทักทาย/ประโยคซ้ำ ๆ ของห้อง (Target Cache Hit `>= 25%`)     |
-| **Tier 2** | **Parallel Gemini Flash Text Engine** (`ThreadPool` 3 Cast + Mock Switch) | `~1.5–2 s` |    `~$0.0002 / turn`     | ผู้เล่นพิมพ์โต้ตอบ; เปิด `LLM_MODE=mock` ตอน Load Test 300 Users |
-| **Tier 3** | **Modular Soniox Voice Pipeline** (`stt-rt-v6` + `tts-rt-v2`)             | `< 1.8 s`  | **`~$0.82 / active hr`** | โหมดไมโครโฟนสดบนเวที (แยก 3 เสียงตัวละคร)                    |
-
----
-
-## 5. Two-Pipeline Analytics ("ตัวคำนวณ Progress & FinOps อยู่ตรงไหน?")
-
-| Pipeline                          | ตำแหน่งในระบบ                                                 | วิธีคำนวณ & สิ่งที่ส่งออก                                                                                                                                                                                                                                                          |
-| :-------------------------------- | :----------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hot Path** (Real-time ในตาที่เล่น) | `services/worker` -> `Redis Hash` -> `Hono SSE`              | คำนวณทันทีใน `<10 ms`:<br>• `progress_pct`: อิงจาก FSM Act (`1/2/3`) + `max(Trust) / win_threshold`<br>• `tension_index`: ผลรวม `                                                                                                                                              | delta | `เพื่อสั่ง UI เปลี่ยน Theme Border / สีหลอดอารมณ์<br>•`turn_unit_cost`: `(stt_sec*$0.12/3600) + (tts_sec*$0.70/3600) + tokens_usd` |
-| **Cold Path** (Async Background)  | `Cloud Pub/Sub` -> `Cloud Function (ops-fn)` -> `PostgreSQL` | แยกออกจาก Request Path (ไม่ถ่วงเกม):<br>• `ProcessPoolExecutor` สรุป Ending Stats, Trigger Heatmap, Leaderboard Ranking<br>• รวมบิล **FinOps** (`Cost/1,000 Turns`, Cache Savings %, เทียบ Hybrid vs Full Cloud)<br>• เช็ก Latency/Budget ทะลุเกณฑ์ -> **ยิง Discord Alert Webhook** |
+| Layer | ตัวจัดการ | Latency | ต้นทุน | บทบาท |
+| :--- | :--- | :---: | :---: | :--- |
+| **L0** | Deterministic FSM, `M_det`, `catchphrase_bank`, stock fallbacks | `< 10 ms` | **`$0`** | เช็คการ์ด, โหวต, นับเวลา, แซว CAP! ท่วม |
+| **L1** | Proxmox Redis + PostgreSQL + K3s Worker | `< 50 ms` | **`$0`** (VM เดิม) | เก็บ state, lock, worker HPA แทน Cloud SQL / GKE |
+| **L2** | Cloud Run API/Web (`0..N`, `min-instances=1` เฉพาะตอนเดโม/k6) | `< 100 ms` | Free tier / ต่ำมาก | Scale to zero นอกเวลาซ้อม |
+| **L3** | Gemini 2.5 Flash (3× parallel) + Soniox (`stt-rt-v6` + 1× lead `tts-rt-v2`) | `~1.5–2.5 s` | ต่ำ (`LLM_MODE=mock` ตอน k6) | ลดค่า TTS 67% ด้วย 1× lead voice + 2× text bubbles |
 
 ---
 
-## 6. Architecture Decision Records (ADRs)
+## 4. Architecture Decision Records (`docs/adr/`)
 
-- **ADR-001 (`React Vite + Hono` แทน `Next.js`):** ลด BFF ซ้ำซ้อน, Build Docker เหลือ ~3 วิ, แชร์ Zod RPC type (`hc<AppType>`), เสถียรกับ LiveKit WebRTC Client
-- **ADR-002 (`Hybrid Proxmox K3s + GCP Cloud Run`):** เซฟเครดิต GCP (`$0` ฝั่ง K3s/DB/Redis), โชว์ Hybrid + Tailscale Zero-Trust ชัดเจน
-- **ADR-003 (Dual Text + Voice Convergence):** Voice จาก Soniox และ Text/Load Test วิ่งเข้า `TurnOrchestrator` ตัวเดียวกัน
-- **ADR-004 (`FSM + Clamped Deltas`):** จำกัดการเปลี่ยนอารมณ์และให้ Deterministic FSM คุมตอนจบเกม (กัน AI หลอน)
-- **ADR-005 (Zero-Domain Same-Origin Auth & HTTPS Ingress):** ใช้ `Better Auth` (`Google OAuth` + `Email/Password` + `Anonymous QR Guest`) เก็บใน Proxmox PG/Redis; เสิร์ฟ `apps/web/dist` + `/api/*` ใต้ Same-Origin `Cloud Run` (`https://<service>.a.run.app` หรือ Firebase Hosting `*.web.app`) โดยไม่แตะ `curaloop.app` และตัด Apple Web Sign-In ออกเพื่อลดความซับซ้อน (ยังคงทดสอบ `Load Balancer` ผ่าน GCP HTTP LB IP / K3s Ingress ได้เต็มรูปแบบ)
+รายการ ADR ทั้งหมดดูที่ [docs/adr/README.md](adr/README.md):
+- **ADR-001:** React 19 + Vite + Hono
+- **ADR-002:** Hybrid Cloud Run (multi-container Tailscale sidecar) + Proxmox (K3s worker HPA + Redis/PG)
+- **ADR-003:** Voice Core = MediaRecorder + GCS Signed URL + Soniox (`stt-rt-v6` / `tts-rt-v2`); Live Mode = LiveKit only (no Pipecat)
+- **ADR-004:** Server-Authoritative FSM + Clamped LLM Deltas
+- **ADR-005:** Host-Only Better Auth (Google OAuth) + Room-Scoped HMAC Player Tokens
+- **ADR-006 / ADR-009:** `@ep/tokens` จาก Purist V2 (`Sitcom Stage` dark only) → Tailwind v4 theme
+- **ADR-007:** Content as Validated JSON Data (`packages/scenarios`)
+- **ADR-008:** Host-Only Audio Mixer (3 bus + ducking + silent Record phase)

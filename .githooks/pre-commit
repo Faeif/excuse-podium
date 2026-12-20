@@ -7,8 +7,7 @@ gitleaks git --staged --no-banner --redact
 
 oversized=0
 while IFS= read -r -d '' f; do
-  [ -f "$f" ] || continue
-  size=$(wc -c <"$f")
+  size=$(git cat-file -s ":$f" 2>/dev/null || echo 0)
   if [ "$size" -gt "$MAX_BYTES" ]; then
     echo "BLOCKED: $f is $((size / 1024)) KB (limit 2048 KB). Optimize it with scripts/assets-sync." >&2
     oversized=1
@@ -16,9 +15,24 @@ while IFS= read -r -d '' f; do
 done < <(git diff --cached --name-only --diff-filter=AM -z)
 [ "$oversized" -eq 0 ]
 
-pnpm -s lint:no-hardcode
+web_staged=()
+while IFS= read -r -d '' f; do
+  case "$f" in apps/web/src/*) web_staged+=("$f") ;; esac
+done < <(git diff --cached --name-only --diff-filter=AM -z)
+if [ "${#web_staged[@]}" -gt 0 ]; then
+  node scripts/check-no-hardcode.mjs "${web_staged[@]}"
+fi
+
 pnpm -s exec biome check --staged --no-errors-on-unmatched
 
-if git diff --cached --name-only | grep -q '\.py$'; then
-  ruff check --force-exclude $(git diff --cached --name-only --diff-filter=AM -- '*.py')
+py_staged=()
+while IFS= read -r -d '' f; do
+  py_staged+=("$f")
+done < <(git diff --cached --name-only --diff-filter=AM -z -- '*.py')
+if [ "${#py_staged[@]}" -gt 0 ]; then
+  if [ -f services/worker/pyproject.toml ] && command -v uv >/dev/null 2>&1; then
+    uv run --project services/worker ruff check --force-exclude "${py_staged[@]}"
+  else
+    ruff check --force-exclude "${py_staged[@]}"
+  fi
 fi

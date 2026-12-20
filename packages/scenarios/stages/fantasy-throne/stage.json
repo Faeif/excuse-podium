@@ -1,0 +1,22 @@
+{
+  "id": "fantasy-throne",
+  "backdrop": "backdrop.fantasy-throne",
+  "cast": [
+    {
+      "id": "king",
+      "role": "lead",
+      "asset": "cast.fantasy-throne.king"
+    },
+    {
+      "id": "mage",
+      "role": "bubble",
+      "asset": "cast.fantasy-throne.mage"
+    },
+    {
+      "id": "pawn-uncle",
+      "role": "bubble",
+      "asset": "cast.fantasy-throne.pawn-uncle"
+    }
+  ],
+  "situations": ["s1", "s2", "s3", "s4", "s5", "s6"]
+}
