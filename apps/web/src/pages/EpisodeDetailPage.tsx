@@ -18,6 +18,7 @@ import {
 } from '../lib/storyFormat.ts'
 import { BgmPlayerCard } from '../sfx/BgmPlayerCard.tsx'
 import { HybridBgmController } from '../sfx/bgmController.ts'
+import { createWebAudioPresetBgmDriver, resolveStageBgmTrack } from '../sfx/webAudioBgmDriver.ts'
 import { Button, Card, Pill, StageFrame } from '../ui/index.ts'
 
 const LORE_TIMEOUT_MS = 6_000
@@ -60,17 +61,35 @@ export function EpisodeDetailPage() {
   const bgmSpec = useMemo(
     () => ({
       kind: 'preset' as const,
-      assetId: 'lobby',
+      assetId: resolveStageBgmTrack(stage?.spec.id),
       title: lore
         ? pickLocale(i18n.language, lore.bgmTitleTh, lore.bgmTitleEn)
         : `${stage?.text.title ?? t('app.name')} · ${t('pages.detail.studioLoopSuffix')}`,
       defaultVolume: lore ? lore.bgmDefaultVolume / 100 : 0.45,
     }),
-    [lore, i18n.language, stage?.text.title, t],
+    [lore, i18n.language, stage?.spec.id, stage?.text.title, t],
   )
 
-  const [bgm] = useState(() => new HybridBgmController({ initialSpec: bgmSpec }))
+  const [bgm] = useState(
+    () =>
+      new HybridBgmController({
+        initialSpec: bgmSpec,
+        drivers: { preset: createWebAudioPresetBgmDriver() },
+      }),
+  )
   const [bgmSnap, setBgmSnap] = useState(() => bgm.getSnapshot())
+
+  useEffect(() => {
+    let active = true
+    void bgm.loadSpec(bgmSpec).then((snap) => {
+      if (active) setBgmSnap(snap)
+    })
+    return () => {
+      active = false
+    }
+  }, [bgm, bgmSpec])
+
+  useEffect(() => () => bgm.dispose(), [bgm])
 
   if (!stage) return null
   const bgId = stage.spec.backdrop as AssetId

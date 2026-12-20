@@ -1,5 +1,6 @@
-import { RoomCode } from '@ep/contracts'
+import { RoomCode, Slug } from '@ep/contracts'
 import type { Hono } from 'hono'
+import { type DmHistoryStore, InMemoryDmHistoryStore } from '../adapters/dmHistory.ts'
 import { COIN_COSTS, type WalletStore } from '../domain/billing.ts'
 import {
   buildDmTurnInput,
@@ -23,6 +24,7 @@ import { AppError } from '../lib/errors.ts'
 export type LiveTalkRouteDeps = {
   env: ApiEnv
   dmQuotaStore?: DmQuotaStore
+  dmHistoryStore?: DmHistoryStore
   walletStore?: WalletStore
   fetchFn?: typeof fetch
   tokenLimiter?: SlidingWindowLimiter
@@ -64,6 +66,7 @@ export function registerLiveTalkRoutes<T extends { Variables: { requestId: strin
   deps: LiveTalkRouteDeps,
 ) {
   const dmQuotaStore: DmQuotaStore = deps.dmQuotaStore ?? new LruDmQuotaStore()
+  const dmHistoryStore: DmHistoryStore = deps.dmHistoryStore ?? new InMemoryDmHistoryStore()
   const tokenLimiter = deps.tokenLimiter ?? new SlidingWindowLimiter(15, 60_000)
   const dmLimiter = deps.dmLimiter ?? new SlidingWindowLimiter(25, 60_000)
   const dispatchDmTurn: DmTurnDispatcher =
@@ -182,6 +185,23 @@ export function registerLiveTalkRoutes<T extends { Variables: { requestId: strin
     })
 
     const dispatched = await dispatchDmTurn(dispatchInput)
+    let persisted = false
+    try {
+      persisted = await dmHistoryStore.appendTurn({
+        turnId: dispatched.turnId,
+        roomCode: claims.roomCode,
+        playerId: claims.playerId,
+        sceneId: sceneContext.sceneId,
+        targetCharacterId: dispatchInput.targetCharacter.characterId,
+        playerMessage: dispatchInput.message,
+        npcReply: dispatched.replyText,
+        unlockedCardTitle: dispatched.unlockedCardTitle,
+        suspicionDelta: dispatchInput.observableEvent.suspicionDelta,
+        gossipLeakLine: dispatchInput.observableEvent.gossipLeakLine,
+      })
+    } catch {
+      persisted = false
+    }
 
     return c.json({
       turnId: dispatched.turnId,
@@ -196,9 +216,43 @@ export function registerLiveTalkRoutes<T extends { Variables: { requestId: strin
       replyText: dispatched.replyText,
       voiceNoteAudioUrl: dispatched.voiceNoteAudioUrl,
       unlockedCardTitle: dispatched.unlockedCardTitle,
-      persisted: dispatched.persisted,
+      persisted,
       observableEvent: dispatchInput.observableEvent,
     })
+  })
+
+  app.get('/api/rooms/:code/dm/history', async (c) => {
+    const claims = await requireValidRoomMember(
+      c.req.header('authorization'),
+      c.req.param('code'),
+      deps.env.ROOM_TOKEN_SECRET,
+      deps.isPlayerRevoked,
+    )
+    if (claims.role !== 'defendant' && claims.role !== 'host') {
+      throw new AppError(403, 'FORBIDDEN')
+    }
+
+    const rawSceneId = c.req.query('sceneId')
+    let sceneId: string | undefined
+    if (rawSceneId !== undefined && rawSceneId !== '') {
+      const parsedScene = Slug.safeParse(rawSceneId)
+      if (!parsedScene.success) {
+        throw new AppError(400, 'BAD_REQUEST')
+      }
+      sceneId = parsedScene.data
+    }
+
+    const sceneCtx = deps.resolveSceneContext
+      ? await deps.resolveSceneContext(claims.roomCode, { sceneId })
+      : null
+    const resolvedSceneId = sceneCtx?.sceneId ?? sceneId ?? 'default-scene'
+
+    const history = await dmHistoryStore.getHistory({
+      roomCode: claims.roomCode,
+      playerId: claims.playerId,
+      sceneId: resolvedSceneId,
+    })
+    return c.json(history)
   })
 
   app.post('/api/rooms/:code/dm/voice-note', async (c) => {
