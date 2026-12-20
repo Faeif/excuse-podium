@@ -18,10 +18,10 @@ resource "google_compute_resource_policy" "proxmox_nightly_stop" {
   ]
 }
 
-# FinOps Layer 2: $30 Billing Budget -> Pub/Sub billing-alerts -> ops-fn Discord & 100% VM kill-switch
+# FinOps Layer 2: Billing Budget (~10% of $300 Free Trial) -> Pub/Sub billing-alerts -> ops-fn Discord & 100% VM kill-switch
 resource "google_billing_budget" "sda_guard" {
   billing_account = var.billing_account_id
-  display_name    = "sda-excuse-podium-${var.budget_amount_usd}usd-cap"
+  display_name    = "sda-excuse-podium-${var.budget_amount}${lower(var.budget_currency)}-cap"
 
   budget_filter {
     projects = ["projects/${data.google_project.current.number}"]
@@ -31,8 +31,8 @@ resource "google_billing_budget" "sda_guard" {
 
   amount {
     specified_amount {
-      currency_code = "USD"
-      units         = tostring(var.budget_amount_usd)
+      currency_code = var.budget_currency
+      units         = tostring(var.budget_amount)
     }
   }
 

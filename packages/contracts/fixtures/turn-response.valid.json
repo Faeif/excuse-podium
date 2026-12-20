@@ -1,0 +1,41 @@
+{
+  "turnId": "turn_001",
+  "roomCode": "R327",
+  "seat": 1,
+  "transcript": "อาจารย์ครับ Wi-Fi หอหลุดตอนกำลัง push โค้ดพอดีครับ ผมไม่ได้ลืมส่งนะครับ",
+  "replies": [
+    {
+      "castId": "ajarn-pae",
+      "line": "บีม! อ้าง Wi-Fi หอหลุดอีกแล้วนะ แต่ดันหลุดปากคำว่าลืมเอง!",
+      "score": 6.5,
+      "scoreDelta": 3,
+      "pose": "roast-laugh",
+      "provider": "gemini-2.5-flash",
+      "fallback": false
+    },
+    {
+      "castId": "ta-mint",
+      "line": "เก็บครบทั้ง Wi-Fi ทั้ง push แต่โดนหักคำต้องห้ามไปเต็มๆ เลย",
+      "score": 6.0,
+      "scoreDelta": 0,
+      "pose": "facepalm-done",
+      "provider": "gemini-2.5-flash",
+      "fallback": false
+    },
+    {
+      "castId": "class-rep",
+      "line": "จังหวะนี้เพื่อนในห้องก็ช่วยไม่ไหวแล้วบีม!",
+      "score": 5.5,
+      "scoreDelta": -2,
+      "pose": "shocked-rage",
+      "provider": "gemini-2.5-flash",
+      "fallback": false
+    }
+  ],
+  "leadTtsAudioKey": "rooms/R327/turn_001_tts.mp3",
+  "detScore": 3,
+  "aiScore": 63.5,
+  "injectionDetected": false,
+  "matchedMustWords": ["Wi-Fi", "push"],
+  "hitBannedWords": ["ลืม"]
+}

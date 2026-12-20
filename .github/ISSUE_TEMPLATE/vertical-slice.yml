@@ -1,0 +1,74 @@
+name: Vertical-Slice Feature / Ops Ticket
+description: Professional full-stack vertical slice ticket for Excuse Podium V3 (AI-assisted 3-person team)
+title: "[ID] Short imperative title"
+labels: ["wave:W1"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Rule:** 1 Ticket = 1 verifiable vertical slice. Keep each PR < 400 LOC (split into `Refs #N` / `Closes #N` if larger). Never merge on GitHub web UI — always run `make merge PR=<num>`.
+
+  - type: textarea
+    id: context
+    attributes:
+      label: 1. Goal & Spec References
+      description: Link exact Roadmap IDs, spec sections (PRODUCT.md, ARCHITECTURE.md, SECURITY.md, AUDIO.md), and Purist screens (docs/research/design/screens/*.webp).
+      placeholder: |
+        - Roadmap IDs:
+        - Specs:
+        - Purist Screens:
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: 2. Owned Scope (Allowed Files vs Off-Limits)
+      description: Explicit file boundaries so humans and AI coding assistants do not cause merge conflicts across slices.
+      placeholder: |
+        - Allowed:
+        - Off-Limits (separate small PR if needed):
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: 3. Dependencies & Zero-Wait Mock Strategy
+      description: Blocked-by issues + how to develop and test immediately without waiting for teammates.
+      placeholder: |
+        - Blocked by:
+        - Mock strategy: ?fake=1 / LLM_MODE=mock / VOICE_MODE=mock
+    validations:
+      required: true
+
+  - type: textarea
+    id: requirements
+    attributes:
+      label: 4. Functional Requirements & Edge Cases (Given / When / Then)
+      description: Concrete behavior, timeouts, concurrency/idempotency, error codes, mobile 390px + iPad + 1440px, and security boundaries.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 5. Machine-Verifiable Acceptance Criteria
+      description: Exact tests, curl/Playwright proofs, and visual screenshots required before PR approval ("it compiles" does not count).
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 6. Pre-PR Verification Protocol (Mandatory)
+      options:
+        - label: "`make ci` passes locally (all gates green, zero `--no-verify`)"
+          required: true
+        - label: "`make e2e` passes + `make shots` screenshots attached (if `apps/web` changed)"
+        - label: "Zero hardcode (tokens/i18n/scenarios/assets only) & Zero fake/mock counters in production paths"
+          required: true
+        - label: "External inputs parsed with Zod/Pydantic at boundaries; untrusted strings (names/transcripts) wrapped in nonce for LLM"
+          required: true
+        - label: "AI self-review completed + PR author can explain every line + PR < 400 LOC + merged via `make merge PR=<num>`"
+          required: true

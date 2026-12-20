@@ -39,13 +39,23 @@ variable "extra_cors_origins" {
   description = "Optional extra CORS origins (e.g. [\"http://localhost:5173\"] for dev only; keep empty in prod)"
 }
 
-variable "budget_amount_usd" {
-  type        = number
-  default     = 30
-  description = "FinOps Layer 2 hard alert/kill-switch cap in USD (10% of $300 Free Trial, excluding credits)"
+variable "budget_currency" {
+  type        = string
+  default     = "THB"
+  description = "ISO-4217 currency code matching the GCP Billing Account currency (e.g. THB or USD)"
   validation {
-    condition     = var.budget_amount_usd >= 5 && var.budget_amount_usd <= 100
-    error_message = "budget_amount_usd must stay between 5 and 100 USD for course safety."
+    condition     = can(regex("^[A-Z]{3}$", var.budget_currency))
+    error_message = "budget_currency must be a 3-letter uppercase ISO-4217 currency code (e.g. THB, USD)."
+  }
+}
+
+variable "budget_amount" {
+  type        = number
+  default     = 1000
+  description = "FinOps Layer 2 hard alert/kill-switch cap in budget_currency (~10% of $300 Free Trial: 1000 THB or 30 USD, excluding credits)"
+  validation {
+    condition     = var.budget_amount >= 5 && var.budget_amount <= 5000
+    error_message = "budget_amount must stay between 5 and 5000 (in budget_currency) for course safety."
   }
 }
 

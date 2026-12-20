@@ -2,6 +2,27 @@
 
 > 1-page pre-flight checklist and live emergency fallback playbook for the 10-minute presentation.
 
+## 0. Production Go-Live Checklist (Do NOT Forget Before Cloud Deploy / Demo)
+
+Complete these once Cloud Run (`#27 [OPS-04]`) gets its real HTTPS URL:
+
+1. **Better Auth Production Env (`services/api` on Cloud Run):**
+   - Set `NODE_ENV=production` (activates Secure cookies + `trustedProxyHeaders` + GCP LB `trustedProxies` CIDRs).
+   - Set `APP_ORIGIN=https://<prod-domain>` and `BETTER_AUTH_URL=https://<prod-domain>` (serve Web + `/api/*` same-origin behind Cloud LB to avoid Safari ITP third-party cookie blocking).
+2. **Google Auth Platform (OAuth Client on `excuse-podium-sda-240229`):**
+   - Under **Clients** → add `https://<prod-domain>` to **Authorized JavaScript origins** and `https://<prod-domain>/api/auth/callback/google` to **Authorized redirect URIs**.
+   - Under **Audience** → click **Publish App** (`In production`) so any host/judge Gmail can sign in (standard `openid email profile` scopes publish immediately without Google review).
+3. **GCS Bucket CORS (`infra/terraform/terraform.tfvars`):**
+   - Update `app_origin = "https://<prod-domain>"` and run `terraform apply` so Safari/Chrome audio uploads & Range replays work from the prod origin.
+4. **GCP Secret Manager + Discord Kill-Switch (`#28 [OPS-05]`):**
+   - Populate real secrets via `gcloud secrets versions add` (including `DISCORD_WEBHOOK_URL` for `ops-fn` ฿1,000 budget kill-switch & match summary alerts).
+5. **Neon Postgres & Redis Failover:**
+   - Run `auth:migrate` and `pnpm db:migrate` using **`DATABASE_URL_UNPOOLED`**; run Cloud Run API using pooled **`DATABASE_URL`**.
+   - Primary Redis = Proxmox Redis 7 over Tailscale (`OPS-01`); backup Plan B = **`REDIS_URL_UPSTASH`** (Upstash Singapore, eviction OFF, 2-minute env switch if Tailscale drops).
+6. **Security Hygiene:**
+   - Turn OFF `chrome://inspect/#remote-debugging` on host laptop after setup.
+   - Optional: resolve GitHub account billing if you want remote GitHub Actions runners green alongside `local-ci`.
+
 ## 1. T−30 min Before Entering R301
 
 1. **Infra up & warm:**

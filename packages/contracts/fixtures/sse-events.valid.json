@@ -1,0 +1,187 @@
+[
+  {
+    "type": "room.snapshot",
+    "roomCode": "R327",
+    "seq": 1,
+    "serverNow": 1797768000000,
+    "snapshot": {
+      "code": "R327",
+      "mode": "party",
+      "locale": "th",
+      "stageId": "classroom-r301",
+      "phase": "LOBBY",
+      "seq": 1,
+      "serverNow": 1797768000000,
+      "phaseEndsAt": null,
+      "players": [
+        {
+          "id": "p_host",
+          "seat": 0,
+          "role": "host",
+          "displayName": "อาจารย์เป้",
+          "connected": true
+        }
+      ],
+      "activeDefendantSeat": null,
+      "sabotageCards": [],
+      "scores": [],
+      "rules": {
+        "defendantsPerRound": 3,
+        "seconds": {
+          "eyecatch": 3,
+          "sabotage": 15,
+          "challengePick": 5,
+          "prep": 30,
+          "record": 15,
+          "twist": 5,
+          "reconnect": 60
+        },
+        "points": {
+          "mustSay": 3,
+          "banned": -3,
+          "challenge": 5,
+          "predictCorrect": 300,
+          "juryTop": [300, 200, 100]
+        },
+        "limits": {
+          "sabotagePerJuror": 2,
+          "sabotagePerDefendant": 2,
+          "challengeChoices": 3,
+          "heckleMaxChars": 30,
+          "heckleCooldownSeconds": 5,
+          "createCardMaxChars": 40,
+          "twistsPerRound": 1
+        },
+        "scoring": {
+          "aiWeight": 0.85,
+          "crowdWeight": 0.15,
+          "runoffGap": 3
+        }
+      }
+    }
+  },
+  {
+    "type": "phase.changed",
+    "roomCode": "R327",
+    "seq": 2,
+    "serverNow": 1797768005000,
+    "phase": "PREP",
+    "phaseEndsAt": 1797768035000,
+    "activeDefendantSeat": 1
+  },
+  {
+    "type": "player.joined",
+    "roomCode": "R327",
+    "seq": 3,
+    "serverNow": 1797768006000,
+    "player": {
+      "id": "p_def1",
+      "seat": 1,
+      "role": "defendant",
+      "displayName": "บีม",
+      "connected": true
+    }
+  },
+  {
+    "type": "player.left",
+    "roomCode": "R327",
+    "seq": 4,
+    "serverNow": 1797768007000,
+    "playerId": "p_jury9",
+    "reason": "disconnect"
+  },
+  {
+    "type": "card.thrown",
+    "roomCode": "R327",
+    "seq": 5,
+    "serverNow": 1797768008000,
+    "card": {
+      "id": "card_1",
+      "kind": "must",
+      "word": "Wi-Fi",
+      "targetSeat": 1,
+      "thrownByPlayerId": "p_jury1"
+    },
+    "reassigned": false
+  },
+  {
+    "type": "challenge.picked",
+    "roomCode": "R327",
+    "seq": 6,
+    "serverNow": 1797768009000,
+    "seat": 1,
+    "challengeId": "speak-fast",
+    "autoPicked": true
+  },
+  {
+    "type": "turn.scored",
+    "roomCode": "R327",
+    "seq": 7,
+    "serverNow": 1797768025000,
+    "result": {
+      "turnId": "turn_001",
+      "roomCode": "R327",
+      "seat": 1,
+      "transcript": "อาจารย์ครับ Wi-Fi หอหลุดพอดี",
+      "replies": [
+        {
+          "castId": "ajarn-pae",
+          "line": "ไม่เชื่อ!",
+          "score": 5.0,
+          "scoreDelta": 0,
+          "pose": "neutral",
+          "provider": "mock",
+          "fallback": false
+        },
+        {
+          "castId": "ta-mint",
+          "line": "พอไหว",
+          "score": 6.0,
+          "scoreDelta": 1,
+          "pose": "neutral",
+          "provider": "mock",
+          "fallback": false
+        },
+        {
+          "castId": "class-rep",
+          "line": "แถเก่ง!",
+          "score": 7.0,
+          "scoreDelta": 2,
+          "pose": "roast-laugh",
+          "provider": "mock",
+          "fallback": false
+        }
+      ],
+      "leadTtsAudioKey": null,
+      "detScore": 3,
+      "aiScore": 60.0,
+      "injectionDetected": false,
+      "matchedMustWords": ["Wi-Fi"],
+      "hitBannedWords": []
+    }
+  },
+  {
+    "type": "vote.updated",
+    "roomCode": "R327",
+    "seq": 8,
+    "serverNow": 1797768030000,
+    "seat": 1,
+    "capCount": 14,
+    "savedCount": 6
+  },
+  {
+    "type": "reaction.burst",
+    "roomCode": "R327",
+    "seq": 9,
+    "serverNow": 1797768031000,
+    "stickerId": "sticker.cap",
+    "count": 8
+  },
+  {
+    "type": "room.closed",
+    "roomCode": "R327",
+    "seq": 10,
+    "serverNow": 1797768100000,
+    "reason": "finished"
+  }
+]

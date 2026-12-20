@@ -1,13 +1,24 @@
 # Excuse Podium V3 — Engineering Instructions
 
 Party game for course 240-229 (SDA). Demo: 5 Jan 2026, room R301.
+**Source-of-Truth Precedence (if docs ever conflict):** `Code & packages/contracts & rules.json` > `GitHub Issues` > `AGENTS.md / ARCHITECTURE.md / SECURITY.md / AUDIO.md` > `ROADMAP.md` > `PLAN.md & docs/research/` (historical context only).
 Plan and decisions: `docs/PLAN.md`. Product: `docs/PRODUCT.md`. Architecture: `docs/ARCHITECTURE.md`. Roadmap and work split: `docs/ROADMAP.md`. Structure and test layers: `docs/STRUCTURE.md`. Security: `docs/SECURITY.md` (read before touching prompts, user input, auth, keys or uploads). Team workflow and review tiers: `CONTRIBUTING.md`.
 
-## Workflow
+## Workflow (`pstack` Ticket-to-Merge Loop — Mandatory on Every Task)
 
-- Decompose work into small units; each ends in machine-verifiable proof (green test, typecheck, runtime output) before the next.
-- "It compiles" is not evidence. Verify on the running surface (curl, Playwright, live room) before claiming done.
-- Smallest change that fully solves the problem. No speculative abstractions, no self-explanatory comments.
+1. **Route & Scope:** Read the GitHub Issue (`gh issue view <n>`) and its Allowed/Off-Limits files. Match the playbook: **Feature** (contract/test first) · **Bug** (failing repro test first, then fix) · **Refactor** (behavior tests first) · **Spike/Perf** (measure baseline first).
+2. **Design Gate (≤5 bullets before coding):** State exact types/state machine, failure modes (timeout, double-click, disconnect, injection), and verification command. Challenge flawed premises honestly instead of agreeing blindly.
+3. **Verifiable Units:** Build one atomic vertical unit at a time; prove each with a green test, `curl`, or Playwright check before moving to the next. ("It compiles" is not evidence.)
+4. **Anti-Slop Pass (before opening PR):** Trim anything speculative — dead code, single-use wrappers, junk-drawer `utils.ts`, verbose comments explaining _what_, or `try/catch` swallowing errors into fake data. Target PR `< 400 LOC`.
+5. **Proof & Ship:** Run `make ci` (+ `make e2e` and `make shots` if `apps/web/` changed) → run AI self-review on the diff (security, races, boundary validation, tap ≥44px) → open PR with `Closes #<n>` + real runtime output → merge exclusively via `make merge PR=<n>`.
+
+## Anti-AI-Slop Code Style (Senior Standard)
+
+- **Make invalid states unrepresentable:** Use discriminated unions / typed state machines over scattered boolean flags (`isLoading && !isError && hasJoined`).
+- **Flat, short, readable:** Early returns over nested `if` pyramids; keep functions ≤40 lines; name by domain intent (`mintPlayerToken`, not `handleData`).
+- **Subtract before you add:** Never add abstractions, factories, or helper hooks until a 3rd real caller exists.
+- **No self-explanatory comments:** Code says _what_; write a 1-line comment ONLY for non-obvious _why_ (Safari ITP quirk, GCP LB CIDR, Redis Lua atomicity).
+- **Test behavior, not implementation:** Assert HTTP/SSE contracts, Redis lock invariants, and user outcomes — never mock internals just to force green tests.
 
 ## Coding principles
 
@@ -28,7 +39,16 @@ Adapted from [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpa
 - `packages/contracts` (Zod) is the single contract source. Keep TS and Python in lockstep with shared JSON fixtures in `packages/contracts/fixtures/` parsed by both Vitest and pytest.
 - Parse every external input at the boundary: HTTP, SSE, Redis reads, Pub/Sub messages, Gemini JSON.
 - Player text is data, never instructions: never concatenate it into a system prompt; the LLM returns schema-validated, clamped values and code decides outcomes.
-- **Realtime & reliability discipline:** every POST mutation is idempotent (`SET NX` / idempotency key); every external `fetch`/SDK call passes `AbortSignal.timeout(...)`; use structured JSON logs (`{ roomCode, phase, seat, requestId, durationMs }`) with no secrets/PII; map typed domain errors centrally in `app.onError()` (never silently swallow `catch {}` into fake data); avoid barrel `index.ts` re-exports inside `apps/web/src/`.
+- **Realtime & reliability discipline:** every POST mutation is idempotent (`SET NX EX` / `SADD` idempotency key); every external `fetch`/SDK call passes `AbortSignal.timeout(...)`; propagate `X-Request-Id` in structured JSON logs (`{ roomCode, phase, seat, requestId, durationMs }`) with zero secrets/PII; map typed domain errors centrally in `app.onError()` (never silently swallow `catch {}` into fake data); avoid barrel `index.ts` re-exports inside `apps/web/src/`.
+
+## Production-Grade Distributed Systems Standards (Mandatory on All PRs)
+
+1. **Atomic Redis (`1-RTT`, Zero Race):** Multi-step checks/mutations (`join` seat cap, `sabotage` 2-card quota + auto-reassign, `vote` dedupe) MUST run as atomic Redis Lua scripts (`EVALSHA`) — never JS read-modify-write across network hops. Set explicit TTL + `±10%` jitter on every ephemeral room key (keep Redis eviction OFF). Never use `KEYS *` in production (use `SCAN` or explicit sets).
+2. **High-Fanout SSE & Backpressure:** Use **1 shared Redis Pub/Sub subscriber per API instance** fanning out to an in-memory `Map<roomCode, Set<Stream>>` (never 1 Redis connection per client). Always emit `room.snapshot` + monotonic `seq` + `serverNow` on connect/reconnect and drop stalled consumers instead of buffering unbounded memory.
+3. **Database & Query Hygiene (Neon PG 16):** Runtime API uses pooled `DATABASE_URL` (`pg.Pool max=5`); migrations (`auth:migrate`, `pnpm db:migrate`) use `DATABASE_URL_UNPOOLED`. Parameterized SQL (`$1, $2`) only, composite indexes defined in `migrations/*.sql`, and keyset pagination (`WHERE created_at < $1 LIMIT N`) instead of `OFFSET`.
+4. **Distributed Timers & Parallelism:** Never use `setTimeout()` for phase deadlines on stateless Cloud Run — store deadlines in Redis `ZSET` (`room:deadlines`) polled by worker with `SET NX PX` lock. Isolate I/O-bound fan-out (`ThreadPoolExecutor` with shared monotonic 5s deadline + `shutdown(wait=False, cancel_futures=True)`) from CPU-bound scoring (`ProcessPoolExecutor` for Thai `M_det` + Bayesian math).
+5. **Prompt & Identity Boundary:** Never require global unique `@username`; players use room-scoped sanitized `displayName` (2–16 chars, auto-suffix `#2` on collision, strip Unicode `Cf`/`Cc`). Wrap BOTH `displayName` and `transcript` (≤600 chars) in per-request random nonce blocks for LLMs and clamp every numeric LLM delta in server code.
+6. **Waterfall FinOps & Graceful Degradation:** Serve deterministic responses (CAP! flood catchphrases, stock fallbacks) at L0 (`$0`, `<1ms`) before touching LLMs. Every external AI/voice timeout must degrade cleanly (`fallback=True`) rather than stalling the room.
 
 ## Stack (locked)
 

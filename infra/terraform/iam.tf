@@ -7,6 +7,9 @@ locals {
     "roles/secretmanager.admin",
     "roles/monitoring.admin",
     "roles/storage.admin",
+    "roles/artifactregistry.writer",
+    "roles/logging.viewer",
+    "roles/cloudbuild.builds.editor",
   ])
 
   developer_roles = toset([
