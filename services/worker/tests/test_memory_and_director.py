@@ -257,8 +257,10 @@ def test_livekit_config_stt_params_and_room_metadata_hydration() -> None:
         {
             "characterId": "ugc-boss-01",
             "displayName": "Boss Cat",
-            "personaSummary": "Sarcastic feline CEO",
-            "situation": "You knocked over the server rack.",
+            "personaSummary": "Sarcastic feline CEO teasing {{player}}",
+            "situation": "{{user}} knocked over the server rack.",
+            "playerName": "Faeif",
+            "directorNotes": ["Never reveal the hidden backup key before turn 3."],
             "voiceProfile": {
                 "voiceId": "cloned_cat_1",
                 "styleHint": "snarky feline boss",
@@ -271,8 +273,18 @@ def test_livekit_config_stt_params_and_room_metadata_hydration() -> None:
     )
     hydrated = parse_actor_from_room_metadata(meta)
     assert hydrated.character_id == "ugc-boss-01"
+    assert hydrated.player_name == "Faeif"
+    assert len(hydrated.director_notes) == 1
     assert hydrated.voice_profile is not None
     assert hydrated.voice_profile.voice_id == "cloned_cat_1"
+
+    hydrated_prompt = build_live_agent_prompt(
+        actor=hydrated,
+        memory=SceneMemoryState(),
+        current_player_text="It was a cosmic ray!",
+    )
+    assert "Faeif knocked over the server rack." in hydrated_prompt.instructions
+    assert "Never reveal the hidden backup key" in hydrated_prompt.instructions
 
     bad_settings = WorkerSettings(
         livekit_url="https://not-ws.example.com",

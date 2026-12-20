@@ -5,9 +5,11 @@ import {
   DAILY_CHECKIN_COINS,
   DAY7_STREAK_BONUS_COINS,
   type DailyCheckinResult,
+  DEFAULT_PROMO_CODES,
   getBangkokDateKey,
   getPreviousBangkokDateKey,
   PROMO_COINS_TTL_DAYS,
+  type RedeemPromoResult,
   type SpendCoinsInput,
   type SpendCoinsResult,
   type WalletLedgerEntry,
@@ -15,6 +17,7 @@ import {
   type WalletStore,
   WELCOME_PROMO_COINS,
 } from '../domain/billing.ts'
+import { normalizePromoCode } from '../domain/storyFormat.ts'
 
 interface AccountRow {
   user_id: string
@@ -62,6 +65,22 @@ CREATE TABLE IF NOT EXISTS wallet_ledger (
 
 CREATE INDEX IF NOT EXISTS wallet_ledger_user_created_idx
   ON wallet_ledger (user_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS promo_codes (
+  code TEXT PRIMARY KEY,
+  coins INTEGER NOT NULL CHECK (coins > 0),
+  max_redemptions INTEGER NOT NULL CHECK (max_redemptions > 0),
+  redemptions_count INTEGER NOT NULL DEFAULT 0 CHECK (redemptions_count >= 0),
+  active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS promo_redemptions (
+  code TEXT NOT NULL REFERENCES promo_codes(code) ON DELETE CASCADE,
+  user_id TEXT NOT NULL REFERENCES wallet_accounts(user_id) ON DELETE CASCADE,
+  redeemed_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (code, user_id)
+);
 `
 
 export class PostgresWalletStore implements WalletStore {
@@ -74,13 +93,20 @@ export class PostgresWalletStore implements WalletStore {
 
   ensureSchema(): Promise<void> {
     if (!this.schemaReady) {
-      this.schemaReady = this.pool
-        .query(WALLET_SCHEMA_SQL)
-        .then(() => undefined)
-        .catch((err) => {
-          this.schemaReady = null
-          throw err
-        })
+      this.schemaReady = (async () => {
+        await this.pool.query(WALLET_SCHEMA_SQL)
+        for (const p of DEFAULT_PROMO_CODES) {
+          await this.pool.query(
+            `INSERT INTO promo_codes (code, coins, max_redemptions)
+             VALUES ($1, $2, $3)
+             ON CONFLICT (code) DO NOTHING`,
+            [p.code, p.coins, p.maxRedemptions],
+          )
+        }
+      })().catch((err) => {
+        this.schemaReady = null
+        throw err
+      })
     }
     return this.schemaReady
   }
@@ -373,6 +399,89 @@ export class PostgresWalletStore implements WalletStore {
       )
 
       return { applied: true, wallet: await this.buildSnapshot(client, row, now) }
+    })
+  }
+
+  async redeemPromoCode(
+    userId: string,
+    rawCode: string,
+    now = new Date(),
+  ): Promise<RedeemPromoResult> {
+    const code = normalizePromoCode(rawCode)
+    if (!code) return { status: 'not_found', code: '', coinsAwarded: 0, wallet: null }
+
+    return this.withTx(async (client) => {
+      const codeRes = await client.query<{
+        code: string
+        coins: number
+        max_redemptions: number
+        redemptions_count: number
+        active: boolean
+      }>(
+        `SELECT code, coins, max_redemptions, redemptions_count, active
+         FROM promo_codes
+         WHERE code = $1
+         FOR UPDATE`,
+        [code],
+      )
+      const promo = codeRes.rows[0]
+      if (!promo?.active) {
+        return { status: 'not_found', code, coinsAwarded: 0, wallet: null }
+      }
+
+      const row = await this.ensureLockedAccount(client, userId, now)
+      const prev = await client.query(
+        'SELECT 1 FROM promo_redemptions WHERE code = $1 AND user_id = $2',
+        [code, userId],
+      )
+      if (prev.rowCount && prev.rowCount > 0) {
+        return {
+          status: 'already_redeemed',
+          code,
+          coinsAwarded: 0,
+          wallet: await this.buildSnapshot(client, row, now),
+        }
+      }
+      if (promo.redemptions_count >= promo.max_redemptions) {
+        return {
+          status: 'exhausted',
+          code,
+          coinsAwarded: 0,
+          wallet: await this.buildSnapshot(client, row, now),
+        }
+      }
+
+      await client.query(
+        'INSERT INTO promo_redemptions (code, user_id, redeemed_at) VALUES ($1, $2, $3)',
+        [code, userId, now],
+      )
+      await client.query(
+        'UPDATE promo_codes SET redemptions_count = redemptions_count + 1 WHERE code = $1',
+        [code],
+      )
+      await client.query(
+        `INSERT INTO wallet_ledger (user_id, delta_paid, delta_promo, reason, idempotency_key, ref_id, created_at)
+         VALUES ($1, 0, $2, $3, $4, $5, $6)
+         ON CONFLICT (idempotency_key) DO NOTHING`,
+        [userId, promo.coins, `promo_code:${code}`, `promo_code:${code}:${userId}`, code, now],
+      )
+
+      const nextExp = new Date(now.getTime() + PROMO_COINS_TTL_DAYS * 86_400_000)
+      row.promo_balance += promo.coins
+      row.promo_expires_at = nextExp
+      await client.query(
+        `UPDATE wallet_accounts
+         SET promo_balance = $2, promo_expires_at = $3, updated_at = $4
+         WHERE user_id = $1`,
+        [userId, row.promo_balance, nextExp, now],
+      )
+
+      return {
+        status: 'redeemed',
+        code,
+        coinsAwarded: promo.coins,
+        wallet: await this.buildSnapshot(client, row, now),
+      }
     })
   }
 }

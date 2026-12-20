@@ -12,12 +12,14 @@ import {
   getCoinPack,
   InMemoryWalletStore,
   PackId,
+  RedeemPromoRequestSchema,
   resolveCheckoutPaymentMethods,
   SpendCoinsRequestSchema,
   verifyStripeWebhookSignature,
   type WalletStore,
 } from '../domain/billing.ts'
 import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
+import { getPublicStageLore } from '../domain/stageLore.ts'
 import { SlidingWindowLimiter } from '../domain/voice.ts'
 import type { ApiEnv } from '../lib/env.ts'
 import { AppError } from '../lib/errors.ts'
@@ -60,6 +62,12 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
   const walletStore = deps.walletStore ?? new InMemoryWalletStore()
   const checkoutLimiter = deps.checkoutLimiter ?? new SlidingWindowLimiter(10, 60_000)
   const spendLimiter = deps.spendLimiter ?? new SlidingWindowLimiter(60, 60_000)
+  const promoLimiter = new SlidingWindowLimiter(6, 60_000)
+
+  app.get('/api/stages/:stageId/lore', (c) => {
+    const stageId = c.req.param('stageId')
+    return c.json({ lore: getPublicStageLore(stageId) })
+  })
 
   app.get('/api/billing/catalog', async (c) => {
     const currencyParsed = BillingCurrency.safeParse(c.req.query('currency') ?? 'thb')
@@ -105,6 +113,28 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
     if (!userId) throw new AppError(401, 'UNAUTHORIZED')
     const result = await walletStore.claimDailyCheckin(userId)
     return c.json(result)
+  })
+
+  app.post('/api/billing/redeem-code', async (c) => {
+    const userId = await resolveActorUserId(c.req.raw, deps.env, deps.getAuthUserId)
+    if (!userId) throw new AppError(401, 'UNAUTHORIZED')
+    if (!promoLimiter.allow(userId)) throw new AppError(429, 'RATE_LIMITED')
+
+    const rawBody = await c.req.json().catch(() => null)
+    const parsed = RedeemPromoRequestSchema.safeParse(rawBody)
+    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+
+    const result = await walletStore.redeemPromoCode(userId, parsed.data.code)
+    if (result.status === 'not_found') throw new AppError(404, 'NOT_FOUND')
+    if (result.status === 'already_redeemed' || result.status === 'exhausted') {
+      return c.json({ error: 'QUOTA_EXCEEDED', status: result.status, wallet: result.wallet }, 409)
+    }
+    return c.json({
+      redeemed: true,
+      code: result.code,
+      coinsAwarded: result.coinsAwarded,
+      wallet: result.wallet,
+    })
   })
 
   app.post('/api/billing/spend', async (c) => {
