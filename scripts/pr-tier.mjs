@@ -18,7 +18,7 @@ const TIER_C = [
 const TIER_A = [
   /^docs\//,
   /^[^/]+\.md$/,
-  /^packages\/assets\/(files\/|manifest\.json)/,
+  /^packages\/assets\/(public\/|manifest\.json)/,
   /^scripts\/asset-renames\.json$/,
   /^packages\/scenarios\/(deck|stages)\//,
   /^packages\/i18n\/messages\//,
