@@ -51,6 +51,7 @@ Files are named `<section>-<order>-<frame>.webp`, ordered left to right as the f
 |  4  | Romcom Ending Yes | [screens/3-04-romcom-ending-yes.webp](screens/3-04-romcom-ending-yes.webp) |
 |  5  | Romcom Ending No  | [screens/3-05-romcom-ending-no.webp](screens/3-05-romcom-ending-no.webp)   |
 |  6  | Story Map         | [screens/3-06-story-map.webp](screens/3-06-story-map.webp)                 |
+|  7  | In-Game Phone DM  | [screens/3-07-in-game-phone-dm.webp](screens/3-07-in-game-phone-dm.webp)   |
 
 ## § 4 Group Web
 
@@ -100,6 +101,7 @@ Files are named `<section>-<order>-<frame>.webp`, ordered left to right as the f
 | 16  | Phone · Create          | [screens/6-16-phone-create.webp](screens/6-16-phone-create.webp)                   |
 | 17  | Phone · My Episodes     | [screens/6-17-phone-my-episodes.webp](screens/6-17-phone-my-episodes.webp)         |
 | 18  | Phone · Settings        | [screens/6-18-phone-settings.webp](screens/6-18-phone-settings.webp)               |
+| 19  | Phone · In-Game DM      | [screens/6-19-phone-in-game-dm.webp](screens/6-19-phone-in-game-dm.webp)           |
 
 ## § 6A Phone Party Core — Join, Sabotage, Record, Vote (W1 Demo)
 
