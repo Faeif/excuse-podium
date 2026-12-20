@@ -1,18 +1,24 @@
-.PHONY: setup doctor dev check ci e2e audit shots merge
+.PHONY: setup doctor dev check ci e2e audit shots merge vm-up vm-down cost-check loadtest
 
-doctor: ## Verify required local tools (node, pnpm, gitleaks, gh)
+GCP_PROJECT ?=
+GCP_ZONE ?= asia-southeast1-b
+PROXMOX_VM ?= my-proxmox-host
+TARGET_URL ?= http://127.0.0.1:3001
+
+doctor: ## Verify required local tools (node, pnpm, uv, gitleaks, gh)
 	@node -e 'const [maj] = process.versions.node.split(".").map(Number); if (maj < 24) { console.error("Node >= 24 required, got " + process.versions.node); process.exit(1); }'
 	@command -v pnpm >/dev/null || { echo "Missing pnpm: corepack enable"; exit 1; }
+	@command -v uv >/dev/null || { echo "Missing uv: brew install uv"; exit 1; }
 	@command -v gitleaks >/dev/null || { echo "Missing gitleaks: brew install gitleaks"; exit 1; }
 	@command -v gh >/dev/null || { echo "Missing gh CLI: brew install gh"; exit 1; }
-	@echo "doctor ok (node $$(node -v), pnpm $$(pnpm -v))"
+	@echo "doctor ok (node $$(node -v), pnpm $$(pnpm -v), $$(uv --version))"
 
 setup: doctor ## Install dependencies, git hooks, and Playwright Chromium
 	pnpm install
 	pnpm hooks:install
 	pnpm --filter @ep/web exec playwright install chromium
 
-dev: ## Start local Postgres + Redis (compose.yaml) and web dev server
+dev: ## Start local Postgres + Redis (compose.yaml) and API + Web dev servers
 	docker compose up -d
 	pnpm dev
 
@@ -33,3 +39,22 @@ shots: ## Screenshots of every stage (host, projector, phone) into apps/web/scre
 
 merge: ## Merge a PR after local CI passes on merged state: make merge PR=1
 	scripts/merge-pr.sh $(PR)
+
+vm-up: ## Start Proxmox GCE VM when rehearsing (requires GCP_PROJECT; run make vm-down after!)
+	@test -n "$(GCP_PROJECT)" || { echo "ABORT: pass GCP_PROJECT=<project-id>"; exit 1; }
+	gcloud compute instances start "$(PROXMOX_VM)" --project="$(GCP_PROJECT)" --zone="$(GCP_ZONE)"
+
+vm-down: ## Stop Proxmox GCE VM immediately after rehearsing (FinOps Layer 1)
+	@test -n "$(GCP_PROJECT)" || { echo "ABORT: pass GCP_PROJECT=<project-id>"; exit 1; }
+	gcloud compute instances stop "$(PROXMOX_VM)" --project="$(GCP_PROJECT)" --zone="$(GCP_ZONE)"
+
+cost-check: ## Check Proxmox VM running status before leaving
+	@test -n "$(GCP_PROJECT)" || { echo "ABORT: pass GCP_PROJECT=<project-id>"; exit 1; }
+	gcloud compute instances describe "$(PROXMOX_VM)" --project="$(GCP_PROJECT)" --zone="$(GCP_ZONE)" --format="value(name,status,machineType.basename())"
+
+loadtest: ## Run 200-VU k6 load test (HARD LOCK: verifies live TARGET_URL /api/config reports mock modes)
+	@command -v k6 >/dev/null || { echo "Missing k6: brew install k6"; exit 1; }
+	@test "$$LLM_MODE" = "mock" || { echo "ABORT: LLM_MODE must be mock (got '$$LLM_MODE')"; exit 1; }
+	@test "$$VOICE_MODE" = "mock" || { echo "ABORT: VOICE_MODE must be mock (got '$$VOICE_MODE')"; exit 1; }
+	@node -e 'fetch(process.argv[1] + "/api/config", { signal: AbortSignal.timeout(4000) }).then((r) => r.json()).then((d) => { if (d?.modes?.llm !== "mock" || d?.modes?.voice !== "mock") { console.error("ABORT: target server is NOT in mock mode:", d?.modes); process.exit(1); } }).catch((e) => { console.error("ABORT: could not verify target /api/config:", e.message); process.exit(1); })' "$(TARGET_URL)"
+	TARGET_URL="$(TARGET_URL)" k6 run loadtest/arena-200vu.js

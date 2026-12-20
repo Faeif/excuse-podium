@@ -12,6 +12,8 @@ __pycache__/
 .ruff_cache/
 .terraform/
 *.tfstate*
+terraform.tfvars
+*.auto.tfvars
 docs/research/assets-raw/
 test-results/
 playwright-report/
