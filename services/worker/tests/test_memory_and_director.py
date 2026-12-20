@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import pickle
 
 import pytest
 from pydantic import SecretStr
@@ -12,10 +13,12 @@ from worker.director import ActiveChallengeSpec, SecretSpec, direct_next_turn, r
 from worker.livekit_agent import (
     SONIOX_RT_MODEL,
     CharacterActorSpec,
+    _prewarm_livekit_proc,
     build_live_agent_prompt,
     build_livekit_config,
     build_livekit_soniox_stt_options,
     build_soniox_stt_params,
+    livekit_entrypoint,
     parse_actor_from_room_metadata,
 )
 from worker.memory import (
@@ -245,6 +248,10 @@ def test_livekit_config_stt_params_and_room_metadata_hydration() -> None:
         assert typed_opts.enable_agent_text_input is True
         assert typed_opts.context is not None
         assert "Captain Nova" in (typed_opts.context.terms or [])
+
+    # macOS/Linux spawn multiprocessing requires top-level picklable entrypoint & prewarm
+    assert len(pickle.dumps(livekit_entrypoint)) > 0
+    assert len(pickle.dumps(_prewarm_livekit_proc)) > 0
 
     meta = json.dumps(
         {

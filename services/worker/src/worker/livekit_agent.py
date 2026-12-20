@@ -404,191 +404,232 @@ def build_livekit_llm_spec(settings: WorkerSettings) -> LiveKitLlmSpec:
     )
 
 
-def run_agent() -> None:  # pragma: no cover - requires live LiveKit Cloud session
-    """Start outbound LiveKit Agent worker (`uv sync --extra livekit` required)."""
+def _create_livekit_llm(llm_spec: LiveKitLlmSpec) -> Any:  # pragma: no cover
+    if llm_spec.provider == "google":
+        from livekit.plugins import google
+
+        return google.LLM(
+            model=llm_spec.model,
+            api_key=llm_spec.api_key.get_secret_value(),
+        )
+    from livekit.plugins import openai
+
+    extra_body: dict[str, Any] = {
+        "provider": {"data_collection": "deny"},
+        "reasoning": (
+            {"effort": "minimal", "exclude": True}
+            if "gemini-3.5" in llm_spec.model
+            else {"enabled": False}
+        ),
+    }
+    if llm_spec.fallback_model:
+        extra_body["models"] = [llm_spec.model, llm_spec.fallback_model]
+    return openai.LLM(
+        model=llm_spec.model,
+        api_key=llm_spec.api_key.get_secret_value(),
+        base_url=llm_spec.base_url or "https://openrouter.ai/api/v1",
+        extra_body=extra_body,
+    )
+
+
+def _load_silero_vad() -> Any | None:  # pragma: no cover
+    try:
+        from livekit.plugins import silero
+
+        return silero.VAD.load()
+    except Exception:
+        return None
+
+
+def _prewarm_livekit_proc(proc: Any) -> None:  # pragma: no cover
+    proc.userdata["vad"] = _load_silero_vad()
+
+
+def _detect_script_language(text: str) -> str:
+    for ch in text:
+        code = ord(ch)
+        if 0x0E00 <= code <= 0x0E7F:
+            return "th"
+        if 0x3040 <= code <= 0x30FF:
+            return "ja"
+        if 0xAC00 <= code <= 0xD7AF:
+            return "ko"
+        if 0x4E00 <= code <= 0x9FFF:
+            return "zh"
+    return "en"
+
+
+async def livekit_entrypoint(ctx: Any) -> None:  # pragma: no cover
+    """Module-level picklable entrypoint required for macOS/Linux spawn workers."""
     import asyncio
+
+    from livekit.agents import Agent, AgentSession, AutoSubscribe
+    from livekit.plugins import soniox
 
     settings = WorkerSettings()
     cfg = build_livekit_config(settings)
     llm_spec = build_livekit_llm_spec(settings)
 
-    from livekit.agents import (
-        Agent,
-        AgentSession,
-        AutoSubscribe,
-        JobContext,
-        WorkerOptions,
-        cli,
+    await ctx.connect(auto_subscribe=AutoSubscribe.AUDIO_ONLY)
+    actor = parse_actor_from_room_metadata(getattr(ctx.room, "metadata", None))
+    memory = SceneMemoryState()
+    prompt_bundle = build_live_agent_prompt(
+        actor=actor,
+        memory=memory,
+        current_player_text="",
+        turn_index=1,
+        total_beats=4,
     )
-    from livekit.plugins import soniox
+    stt_options = build_livekit_soniox_stt_options(
+        cfg,
+        memory,
+        extra_terms=list(prompt_bundle.context_terms),
+    )
+    profile = get_voice_profile(
+        actor.character_id,
+        voice_override_id=actor.voice_override_id,
+        custom_spec=actor.voice_profile,
+    )
 
-    def _create_llm() -> Any:
-        if llm_spec.provider == "google":
-            from livekit.plugins import google
-
-            return google.LLM(
-                model=llm_spec.model,
-                api_key=llm_spec.api_key.get_secret_value(),
-            )
-        from livekit.plugins import openai
-
-        extra_body: dict[str, Any] = {"provider": {"data_collection": "deny"}}
-        if llm_spec.fallback_model:
-            extra_body["models"] = [llm_spec.model, llm_spec.fallback_model]
-        return openai.LLM(
-            model=llm_spec.model,
-            api_key=llm_spec.api_key.get_secret_value(),
-            base_url=llm_spec.base_url or "https://openrouter.ai/api/v1",
-            extra_body=extra_body,
+    soniox_tts: Any | None = None
+    if hasattr(soniox, "TTS"):
+        soniox_tts = soniox.TTS(
+            api_key=cfg.soniox_api_key.get_secret_value(),
+            model=cfg.soniox_tts_model,
+            language=cfg.language_hints[0] if cfg.language_hints else "th",
+            voice=prompt_bundle.voice_id,
+            speed=profile.speed,
+            reduce_silence=True,
+            word_timestamps=True,
         )
 
-    def _load_vad() -> Any | None:
+    session_kwargs: dict[str, Any] = {
+        "stt": soniox.STT(
+            api_key=cfg.soniox_api_key.get_secret_value(),
+            params=stt_options,
+        ),
+        "llm": _create_livekit_llm(llm_spec),
+        "allow_interruptions": cfg.allow_interruptions,
+        "use_tts_aligned_transcript": True,
+        "preemptive_generation": True,
+    }
+    proc_vad = getattr(getattr(ctx, "proc", None), "userdata", {}).get("vad")
+    vad = proc_vad if proc_vad is not None else _load_silero_vad()
+    if vad is not None:
+        session_kwargs["vad"] = vad
+    if soniox_tts is not None:
+        session_kwargs["tts"] = soniox_tts
+
+    session = AgentSession(**session_kwargs)
+
+    async def _publish_ui_event(payload: dict[str, Any]) -> None:
         try:
-            from livekit.plugins import silero
-
-            return silero.VAD.load()
+            encoded = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+            await ctx.room.local_participant.publish_data(encoded, reliable=True)
         except Exception:
-            return None
+            logger.debug("failed publishing livekit data event", exc_info=True)
 
-    async def entrypoint(ctx: JobContext) -> None:
-        await ctx.connect(auto_subscribe=AutoSubscribe.AUDIO_ONLY)
-        actor = parse_actor_from_room_metadata(getattr(ctx.room, "metadata", None))
-        memory = SceneMemoryState()
-        prompt_bundle = build_live_agent_prompt(
-            actor=actor,
-            memory=memory,
-            current_player_text="",
-            turn_index=1,
-            total_beats=4,
-        )
-        stt_options = build_livekit_soniox_stt_options(
-            cfg,
-            memory,
-            extra_terms=list(prompt_bundle.context_terms),
-        )
-        profile = get_voice_profile(
-            actor.character_id,
-            voice_override_id=actor.voice_override_id,
-            custom_spec=actor.voice_profile,
-        )
+    def _sync_tts_lang(lang_code: str) -> None:
+        if soniox_tts is None:
+            return
+        code = lang_code.strip().lower()[:2]
+        if len(code) == 2 and code.isalpha():
+            try:
+                soniox_tts.update_options(language=code)
+            except Exception:
+                logger.debug("skipping unsupported tts language %s", code)
 
-        soniox_tts: Any | None = None
-        if hasattr(soniox, "TTS"):
-            soniox_tts = soniox.TTS(
-                api_key=cfg.soniox_api_key.get_secret_value(),
-                model=cfg.soniox_tts_model,
-                language=cfg.language_hints[0] if cfg.language_hints else "th",
-                voice=prompt_bundle.voice_id,
-                speed=profile.speed,
-                reduce_silence=True,
-                word_timestamps=True,
+    @session.on("user_input_transcribed")
+    def _on_user_transcribed(ev: Any) -> None:
+        text = str(getattr(ev, "transcript", "") or "").strip()
+        is_final = bool(getattr(ev, "is_final", False))
+        lang = getattr(ev, "language", None)
+        if is_final and isinstance(lang, str):
+            _sync_tts_lang(lang)
+        if text:
+            asyncio.create_task(
+                _publish_ui_event(
+                    {
+                        "type": "caption",
+                        "speaker": "player",
+                        "text": text,
+                        "isFinal": is_final,
+                    }
+                )
             )
 
-        session_kwargs: dict[str, Any] = {
-            "stt": soniox.STT(
-                api_key=cfg.soniox_api_key.get_secret_value(),
-                params=stt_options,
-            ),
-            "llm": _create_llm(),
-            "allow_interruptions": cfg.allow_interruptions,
-            "use_tts_aligned_transcript": True,
-            "preemptive_generation": True,
-        }
-        vad = _load_vad()
-        if vad is not None:
-            session_kwargs["vad"] = vad
-        if soniox_tts is not None:
-            session_kwargs["tts"] = soniox_tts
+    @session.on("conversation_item_added")
+    def _on_conversation_item(ev: Any) -> None:
+        item = getattr(ev, "item", None)
+        if getattr(item, "role", None) != "assistant":
+            return
+        raw_text = str(getattr(item, "text_content", "") or "").strip()
+        clean = strip_audio_tags(raw_text).strip()
+        if clean:
+            asyncio.create_task(
+                _publish_ui_event(
+                    {
+                        "type": "caption",
+                        "speaker": "agent",
+                        "text": clean,
+                    }
+                )
+            )
 
-        session = AgentSession(**session_kwargs)
+    @session.on("agent_state_changed")
+    def _on_agent_state(ev: Any) -> None:
+        state = str(getattr(ev, "new_state", "") or "").strip()
+        if state:
+            asyncio.create_task(_publish_ui_event({"type": "agent_state", "state": state}))
 
-        async def _publish_ui_event(payload: dict[str, Any]) -> None:
-            try:
-                encoded = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-                await ctx.room.local_participant.publish_data(encoded, reliable=True)
-            except Exception:
-                logger.debug("failed publishing livekit data event", exc_info=True)
-
-        @session.on("user_input_transcribed")
-        def _on_user_transcribed(ev: Any) -> None:
-            text = str(getattr(ev, "transcript", "") or "").strip()
-            is_final = bool(getattr(ev, "is_final", False))
-            lang = getattr(ev, "language", None)
-            if is_final and soniox_tts is not None and isinstance(lang, str):
-                code = lang.strip().lower()[:2]
-                if len(code) == 2 and code.isalpha():
-                    try:
-                        soniox_tts.update_options(language=code)
-                    except Exception:
-                        logger.debug("skipping unsupported tts language %s", code)
+    @ctx.room.on("data_received")
+    def _on_data_received(packet: Any) -> None:
+        try:
+            raw = getattr(packet, "data", packet)
+            msg = json.loads(raw.decode("utf-8"))
+        except Exception:
+            return
+        if not isinstance(msg, dict):
+            return
+        kind = msg.get("type")
+        if kind == "barge_in":
+            session.interrupt()
+        elif kind in ("typed_turn", "choice"):
+            text = normalize_transcript(str(msg.get("text", "")), max_chars=240).strip()
             if text:
-                asyncio.create_task(
-                    _publish_ui_event(
-                        {
-                            "type": "caption",
-                            "speaker": "player",
-                            "text": text,
-                            "isFinal": is_final,
-                        }
-                    )
-                )
+                _sync_tts_lang(_detect_script_language(text))
+                session.generate_reply(user_input=text)
 
-        @session.on("conversation_item_added")
-        def _on_conversation_item(ev: Any) -> None:
-            item = getattr(ev, "item", None)
-            if getattr(item, "role", None) != "assistant":
-                return
-            raw_text = str(getattr(item, "text_content", "") or "").strip()
-            clean = strip_audio_tags(raw_text).strip()
-            if clean:
-                asyncio.create_task(
-                    _publish_ui_event(
-                        {
-                            "type": "caption",
-                            "speaker": "agent",
-                            "text": clean,
-                        }
-                    )
-                )
+    async def _on_shutdown(_reason: str = "") -> None:
+        await session.aclose()
 
-        @session.on("agent_state_changed")
-        def _on_agent_state(ev: Any) -> None:
-            state = str(getattr(ev, "new_state", "") or "").strip()
-            if state:
-                asyncio.create_task(_publish_ui_event({"type": "agent_state", "state": state}))
-
-        @ctx.room.on("data_received")
-        def _on_data_received(packet: Any) -> None:
-            try:
-                raw = getattr(packet, "data", packet)
-                msg = json.loads(raw.decode("utf-8"))
-            except Exception:
-                return
-            if not isinstance(msg, dict):
-                return
-            kind = msg.get("type")
-            if kind == "barge_in":
-                asyncio.create_task(session.interrupt())
-            elif kind in ("typed_turn", "choice"):
-                text = normalize_transcript(str(msg.get("text", "")), max_chars=240).strip()
-                if text:
-                    asyncio.create_task(session.generate_reply(user_input=text))
-
-        async def _on_shutdown(_reason: str = "") -> None:
-            await session.aclose()
-
-        ctx.add_shutdown_callback(_on_shutdown)
-        await session.start(
-            room=ctx.room,
-            agent=Agent(instructions=prompt_bundle.instructions),
+    ctx.add_shutdown_callback(_on_shutdown)
+    await session.start(
+        room=ctx.room,
+        agent=Agent(instructions=prompt_bundle.instructions),
+    )
+    await _publish_ui_event(
+        {
+            "type": "agent_ready",
+            "characterId": actor.character_id,
+            "displayName": actor.display_name,
+        }
+    )
+    session.generate_reply(
+        instructions=(
+            "Greet the player in character in natural Thai with 1 snappy, funny opening line "
+            "(under 90 chars) challenging them to give their excuse right now."
         )
-        await _publish_ui_event(
-            {
-                "type": "agent_ready",
-                "characterId": actor.character_id,
-                "displayName": actor.display_name,
-            }
-        )
+    )
+
+
+def run_agent() -> None:  # pragma: no cover - requires live LiveKit Cloud session
+    """Start outbound LiveKit Agent worker (`uv sync --extra livekit` required)."""
+    settings = WorkerSettings()
+    cfg = build_livekit_config(settings)
+    llm_spec = build_livekit_llm_spec(settings)
+
+    from livekit.agents import WorkerOptions, cli
 
     logger.info(
         "starting livekit agent",
@@ -603,7 +644,8 @@ def run_agent() -> None:  # pragma: no cover - requires live LiveKit Cloud sessi
     )
     cli.run_app(
         WorkerOptions(
-            entrypoint_fnc=entrypoint,
+            entrypoint_fnc=livekit_entrypoint,
+            prewarm_fnc=_prewarm_livekit_proc,
             ws_url=cfg.url,
             api_key=cfg.api_key.get_secret_value(),
             api_secret=cfg.api_secret.get_secret_value(),
