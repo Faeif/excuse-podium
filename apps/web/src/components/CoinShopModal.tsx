@@ -23,6 +23,7 @@ export interface CoinShopModalProps {
   checkoutPackId: PackId | null
   errorCode: BillingErrorCode | null
   onBuy: (packId: PackId) => void
+  onOpenPromo?: () => void
   onClose: () => void
 }
 
@@ -292,6 +293,16 @@ export function CoinShopModal(props: CoinShopModalProps) {
               />
             </div>
           </section>
+        )}
+
+        {props.onOpenPromo && (
+          <button
+            type="button"
+            onClick={props.onOpenPromo}
+            className="mx-auto min-h-11 rounded-pill border-2 border-dashed border-marquee px-4 py-2 font-display text-caption font-extrabold text-marquee hover:bg-ink-soft"
+          >
+            {t('promo.shopLink')}
+          </button>
         )}
 
         <p className="text-center text-micro text-cream-dim">{t('voice.billing.reassurance')}</p>

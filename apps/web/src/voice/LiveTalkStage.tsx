@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 import i18n from '../app/i18n.ts'
 import { CoinEnergyBar } from '../components/CoinEnergyBar.tsx'
 import { CoinShopModal } from '../components/CoinShopModal.tsx'
+import { DualToneText } from '../components/DualToneText.tsx'
+import { PromoCodeModal } from '../components/PromoCodeModal.tsx'
 import type {
   BillingCurrency,
   BillingErrorCode,
@@ -19,6 +21,7 @@ import {
   sanitizeDmMessage,
   sliceByCodePoints,
 } from './InGamePhoneDrawer.tsx'
+import type { PromoRedeemResult } from './useCoinWallet.ts'
 
 export type LiveInputMode = 'voice' | 'text' | 'choice'
 
@@ -58,6 +61,10 @@ export interface LiveTalkBilling {
   claimDailyCheckin: () => void
   startCheckout: (packId: PackId, currency: BillingCurrency) => void
   dismissTopupSuccess: () => void
+  promoModalOpen: boolean
+  openPromoModal: () => void
+  closePromoModal: () => void
+  redeemPromoCode: (code: string) => Promise<PromoRedeemResult>
   onRequestVoiceNote: (message: DmChatMessage, targetCharacterId: string) => void
 }
 
@@ -68,6 +75,8 @@ export interface LiveTalkStageProps {
   characterName: string
   characterPortraitUrl?: string | null
   characterLine: string
+  /** Fills `{{player}}` in AI lines; saved in localStorage `ep:playerName`. */
+  playerName?: string | null
   liveTranscript?: string
   isConnected: boolean
   isAiSpeaking: boolean
@@ -172,6 +181,7 @@ export function LiveTalkStage({
   characterName,
   characterPortraitUrl = null,
   characterLine,
+  playerName = null,
   liveTranscript = '',
   isConnected,
   isAiSpeaking,
@@ -303,6 +313,16 @@ export function LiveTalkStage({
               onOpenShop={billing.openCoinShop}
             />
           )}
+          {billing && (
+            <button
+              type="button"
+              onClick={billing.openPromoModal}
+              aria-label={t('promo.title')}
+              className="flex min-h-11 min-w-11 items-center justify-center rounded-pill border-2 border-marquee bg-ink/80 px-2 font-display text-label font-extrabold text-marquee"
+            >
+              {t('promo.iconButton')}
+            </button>
+          )}
           <button
             type="button"
             onClick={() => {
@@ -431,9 +451,12 @@ export function LiveTalkStage({
               </span>
             )}
           </div>
-          <p className="mt-2 break-words font-display text-lead font-black text-ink">
-            “{characterLine}”
-          </p>
+          <DualToneText
+            text={characterLine}
+            surface="paper"
+            playerName={playerName}
+            className="mt-2 font-display text-lead"
+          />
           {liveTranscript && (
             <p className="mt-2 rounded-md bg-ink px-3 py-1.5 text-small text-marquee">
               {t('voice.live.youLabel', { text: liveTranscript })}
@@ -553,6 +576,7 @@ export function LiveTalkStage({
         open={phoneOpen}
         layout={isDesktop ? 'desktop' : 'mobile'}
         leadCharacterName={characterName}
+        playerName={playerName}
         sceneActivityLabel={`${sceneTitle} · ${beatLabel}`}
         whispersRemaining={whispersRemaining}
         maxWhispers={maxWhispers}
@@ -593,7 +617,15 @@ export function LiveTalkStage({
           checkoutPackId={billing.checkoutPackId}
           errorCode={billing.billingError}
           onBuy={(packId) => billing.startCheckout(packId, billing.currency)}
+          onOpenPromo={billing.openPromoModal}
           onClose={billing.closeCoinShop}
+        />
+      )}
+      {billing && (
+        <PromoCodeModal
+          open={billing.promoModalOpen}
+          onRedeem={billing.redeemPromoCode}
+          onClose={billing.closePromoModal}
         />
       )}
     </section>

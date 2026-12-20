@@ -260,7 +260,18 @@
       "hostPartyCta": "Host Party Room →",
       "soloLiveCta": "Play Solo Live",
       "remixTemplateCta": "Remix Template (Spoiler-Free)",
-      "studioLoopSuffix": "Studio Loop"
+      "studioLoopSuffix": "Studio Loop",
+      "nameLabel": "Your name in the story",
+      "namePlaceholder": "Type a nickname, e.g. Alex",
+      "nameHint": "Characters will call you by this name right away.",
+      "scenesHeading": "Opening scenes",
+      "scenesTabsAria": "Choose an opening scene",
+      "loreOffline": "Could not load story details. Showing the basics instead.",
+      "supportingHeading": "Supporting cast",
+      "gossipRiskBadge": "Gossip risk",
+      "safeAllyBadge": "Loyal ally",
+      "secretTipLabel": "Secret DM tip",
+      "relationshipHeading": "Starting relationship"
     },
     "create": {
       "remixBadge": "Template Remix · Spoiler-Free",
@@ -276,7 +287,15 @@
       "step1Desc": "Set the episode title, opening situation, and stage backdrop (or draft with AI).",
       "step2Desc": "Configure 3 characters, personalities, Soniox TTS v2 voices/dialects, and relationships.",
       "step3Desc": "Pick meter axes, sabotage word rules, and multi-ending story branches.",
-      "step4Desc": "Test live with AI, pick background music (CC0 / YouTube / Upload), and choose remix policy."
+      "step4Desc": "Test live with AI, pick background music (CC0 / YouTube / Upload), and choose remix policy.",
+      "directorNotesTitle": "Secret AI Director notes",
+      "directorNotesLock": "🔒 Hidden from players",
+      "directorNotesLockBody": "These rules go only to the AI Director. Players and remixers never see them.",
+      "directorNoteLabel": "Rule {{n}}",
+      "directorNotePlaceholder": "e.g. Never reveal the secret right away",
+      "directorNoteAdd": "+ Add rule",
+      "directorNoteRemove": "Remove rule {{n}}",
+      "directorNotesCount": "{{count}}/{{max}} rules"
     },
     "roomSetup": {
       "badge": "Room Setup · {{code}}",
@@ -340,5 +359,25 @@
       "s3Title": "3. Deleting your data",
       "s3Body": "Hosts can delete their account and all created episodes anytime from Settings → Data & Privacy."
     }
+  },
+  "story": {
+    "playerFallback": "Player"
+  },
+  "promo": {
+    "title": "Redeem a coin code",
+    "openButton": "🎫 Enter code",
+    "iconButton": "🎫",
+    "shopLink": "Have a discount or free-coin code?",
+    "hint": "Enter a code from an event or a friend (letters and numbers).",
+    "placeholder": "e.g. R301DEMO",
+    "submit": "Redeem",
+    "submitting": "Checking code…",
+    "success": "+{{coins}} coins added to your wallet!",
+    "errorInvalid": "Code not found. Check the spelling.",
+    "errorAlreadyRedeemed": "You already redeemed this code.",
+    "errorExhausted": "This code has run out of uses.",
+    "errorUnauthorized": "Sign in or join a live room first, then redeem.",
+    "errorRateLimited": "Too many tries. Wait a moment and retry.",
+    "errorNetwork": "Could not connect. Try again."
   }
 }

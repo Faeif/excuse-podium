@@ -260,7 +260,18 @@
       "hostPartyCta": "เปิดห้องเล่นกับเพื่อน →",
       "soloLiveCta": "ลองคุยสดคนเดียว",
       "remixTemplateCta": "ก๊อปไปแก้ (เฉพาะโครง · ไม่สปอยล์)",
-      "studioLoopSuffix": "Studio Loop"
+      "studioLoopSuffix": "Studio Loop",
+      "nameLabel": "ชื่อของคุณในเรื่อง",
+      "namePlaceholder": "พิมพ์ชื่อเล่น เช่น ต้นกล้า",
+      "nameHint": "ตัวละครจะเรียกคุณด้วยชื่อนี้ทันที",
+      "scenesHeading": "ฉากเปิดเรื่อง",
+      "scenesTabsAria": "เลือกฉากเปิดเรื่อง",
+      "loreOffline": "โหลดเนื้อเรื่องจากเซิร์ฟเวอร์ไม่ได้ ตอนนี้แสดงข้อมูลพื้นฐานแทน",
+      "supportingHeading": "ตัวละครสมทบ",
+      "gossipRiskBadge": "เสี่ยงหลุดปาก",
+      "safeAllyBadge": "พันธมิตรปากแข็ง",
+      "secretTipLabel": "ทริกแชทลับ",
+      "relationshipHeading": "ความสัมพันธ์เริ่มต้น"
     },
     "create": {
       "remixBadge": "ก๊อปเฉพาะโครง · ไม่สปอยล์",
@@ -276,7 +287,15 @@
       "step1Desc": "กำหนดชื่อเรื่อง สถานการณ์ตั้งต้น และพื้นหลังฉาก (หรือให้ AI ช่วยร่าง)",
       "step2Desc": "ตั้งค่าตัวละคร 3 ตัว บุคลิก สำเนียง/เสียงพากย์ Soniox TTS v2 และความสัมพันธ์",
       "step3Desc": "เลือกแกน Meter กติกาการ์ดคำ และโครงเรื่องแบบหลายฉากจบ",
-      "step4Desc": "ทดลองแก้ตัวกับ AI จริง เลือกเพลงพื้นหลัง (CC0 / YouTube / อัปโหลด) และตั้งค่าสิทธิ์ก๊อปไปแก้"
+      "step4Desc": "ทดลองแก้ตัวกับ AI จริง เลือกเพลงพื้นหลัง (CC0 / YouTube / อัปโหลด) และตั้งค่าสิทธิ์ก๊อปไปแก้",
+      "directorNotesTitle": "หมายเหตุลับสำหรับ AI",
+      "directorNotesLock": "🔒 ซ่อนจากผู้เล่น",
+      "directorNotesLockBody": "กฎเหล่านี้ส่งให้ AI Director เท่านั้น ผู้เล่นและคนที่รีมิกซ์ฉากของคุณจะไม่เห็น",
+      "directorNoteLabel": "กฎข้อ {{n}}",
+      "directorNotePlaceholder": "เช่น ห้ามเฉลยความลับทันที",
+      "directorNoteAdd": "+ เพิ่มกฎ",
+      "directorNoteRemove": "ลบกฎข้อ {{n}}",
+      "directorNotesCount": "{{count}}/{{max}} ข้อ"
     },
     "roomSetup": {
       "badge": "ตั้งค่าห้อง · {{code}}",
@@ -340,5 +359,25 @@
       "s3Title": "3. การลบข้อมูลของฉัน",
       "s3Body": "โฮสต์สามารถลบบัญชีและตอนที่สร้างไว้ทั้งหมดได้จากหน้า ตั้งค่า → ข้อมูล & ความเป็นส่วนตัว"
     }
+  },
+  "story": {
+    "playerFallback": "ผู้เล่น"
+  },
+  "promo": {
+    "title": "กรอกโค้ดรับเหรียญ",
+    "openButton": "🎫 กรอกโค้ด",
+    "iconButton": "🎫",
+    "shopLink": "มีโค้ดส่วนลด/โค้ดเหรียญฟรี?",
+    "hint": "ใส่โค้ดจากกิจกรรมหรือเพื่อนแชร์มา (ตัวอักษรอังกฤษกับตัวเลข)",
+    "placeholder": "เช่น R301DEMO",
+    "submit": "รับเหรียญ",
+    "submitting": "กำลังตรวจโค้ด…",
+    "success": "+{{coins}} เหรียญเข้ากระเป๋าแล้ว!",
+    "errorInvalid": "ไม่พบโค้ดนี้ ลองเช็กตัวสะกดอีกที",
+    "errorAlreadyRedeemed": "บัญชีนี้ใช้โค้ดนี้ไปแล้ว",
+    "errorExhausted": "โค้ดนี้ถูกใช้ครบสิทธิ์แล้ว",
+    "errorUnauthorized": "ล็อกอินหรือเข้าห้องเล่นสดก่อน แล้วค่อยกรอกโค้ด",
+    "errorRateLimited": "กรอกถี่เกินไป รอสักครู่แล้วลองใหม่",
+    "errorNetwork": "เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง"
   }
 }

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'wouter'
 import { CoinEnergyBar } from '../components/CoinEnergyBar.tsx'
 import { CoinShopModal } from '../components/CoinShopModal.tsx'
+import { PromoCodeModal } from '../components/PromoCodeModal.tsx'
 import { useCoinWallet } from '../voice/useCoinWallet.ts'
 import { LanguageSwitcher } from './LanguageSwitcher.tsx'
 
@@ -33,12 +34,21 @@ export function StageFrame({ children, fullBleed = false, hideNav = false }: Sta
     <div className="flex min-h-dvh w-full flex-col bg-ink text-cream">
       {!hideNav && (
         <header className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink-soft bg-ink/95 px-5 py-3 backdrop-blur-sm">
-          <Link
-            href="/"
-            className="font-display text-title font-black italic tracking-tight text-marquee"
-          >
-            {t('app.wordmark')}
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/"
+              className="font-display text-title font-black italic tracking-tight text-marquee"
+            >
+              {t('app.wordmark')}
+            </Link>
+            <button
+              type="button"
+              onClick={billing.openPromoModal}
+              className="min-h-11 rounded-pill border-2 border-marquee bg-ink-soft px-3 py-1.5 font-display text-caption font-extrabold text-marquee transition-colors hover:bg-marquee hover:text-ink"
+            >
+              {t('promo.openButton')}
+            </button>
+          </div>
 
           <nav
             aria-label={t('nav.primaryLabel')}
@@ -99,7 +109,15 @@ export function StageFrame({ children, fullBleed = false, hideNav = false }: Sta
           checkoutPackId={billing.checkoutPackId}
           errorCode={billing.billingError}
           onBuy={(packId) => void billing.startCheckout(packId, billing.currency)}
+          onOpenPromo={billing.openPromoModal}
           onClose={billing.closeCoinShop}
+        />
+      )}
+      {!hideNav && (
+        <PromoCodeModal
+          open={billing.promoModalOpen}
+          onRedeem={billing.redeemPromoCode}
+          onClose={billing.closePromoModal}
         />
       )}
     </div>

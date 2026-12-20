@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearch } from 'wouter'
 import { stages } from '../content.ts'
@@ -10,6 +10,78 @@ const STEPS = [
   { id: 3, labelKey: 'pages.create.step3Label', descKey: 'pages.create.step3Desc' },
   { id: 4, labelKey: 'pages.create.step4Label', descKey: 'pages.create.step4Desc' },
 ] as const
+
+const MAX_DIRECTOR_NOTES = 6
+const MAX_DIRECTOR_NOTE_CHARS = 160
+
+interface DirectorNote {
+  id: number
+  text: string
+}
+
+function DirectorNotesSection() {
+  const { t } = useTranslation()
+  const nextId = useRef(1)
+  const [notes, setNotes] = useState<DirectorNote[]>([{ id: 0, text: '' }])
+
+  const update = (id: number, text: string) =>
+    setNotes((prev) => prev.map((n) => (n.id === id ? { ...n, text } : n)))
+  const remove = (id: number) => setNotes((prev) => prev.filter((n) => n.id !== id))
+  const add = () => {
+    const id = nextId.current++
+    setNotes((prev) => (prev.length >= MAX_DIRECTOR_NOTES ? prev : [...prev, { id, text: '' }]))
+  }
+
+  return (
+    <Card variant="surface" className="flex flex-col gap-3 border-logic">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="font-display text-title font-extrabold text-cream">
+          {t('pages.create.directorNotesTitle')}
+        </h2>
+        <Pill tone="logic">{t('pages.create.directorNotesLock')}</Pill>
+      </div>
+      <p className="text-small text-cream-dim">{t('pages.create.directorNotesLockBody')}</p>
+      <ol className="flex flex-col gap-2">
+        {notes.map((note, index) => (
+          <li key={note.id} className="flex items-center gap-2">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-pill border-2 border-ink bg-logic font-display text-label font-black text-cream">
+              {index + 1}
+            </span>
+            <input
+              value={note.text}
+              maxLength={MAX_DIRECTOR_NOTE_CHARS}
+              aria-label={t('pages.create.directorNoteLabel', { n: index + 1 })}
+              placeholder={t('pages.create.directorNotePlaceholder')}
+              onChange={(e) => update(note.id, e.target.value)}
+              className="min-h-11 flex-1 rounded-md border-2 border-ink-soft bg-ink px-3 py-2 text-small text-cream placeholder:text-cream-dim focus-visible:border-logic focus-visible:outline-none"
+            />
+            <button
+              type="button"
+              aria-label={t('pages.create.directorNoteRemove', { n: index + 1 })}
+              onClick={() => remove(note.id)}
+              className="flex size-11 shrink-0 items-center justify-center rounded-pill border-2 border-ink-soft font-display text-label font-bold text-cream-dim hover:border-onair hover:text-onair"
+            >
+              ✕
+            </button>
+          </li>
+        ))}
+      </ol>
+      <div className="flex items-center justify-between gap-2">
+        <Button
+          size="sm"
+          variant="secondary"
+          disabled={notes.length >= MAX_DIRECTOR_NOTES}
+          onClick={add}
+        >
+          {t('pages.create.directorNoteAdd')}
+        </Button>
+        <span className="font-display text-micro font-bold tabular-nums text-cream-dim">
+          {t('pages.create.directorNotesCount', { count: notes.length, max: MAX_DIRECTOR_NOTES })}
+        </span>
+      </div>
+    </Card>
+  )
+}
 
 export function CreatePage() {
   const { t } = useTranslation()
@@ -81,6 +153,8 @@ export function CreatePage() {
             </Button>
           </div>
         </Card>
+
+        <DirectorNotesSection />
       </div>
     </StageFrame>
   )
