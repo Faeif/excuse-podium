@@ -1,0 +1,33 @@
+{
+  "defendantsPerRound": 3,
+  "seconds": {
+    "eyecatch": 3,
+    "sabotage": 15,
+    "challengePick": 5,
+    "prep": 5,
+    "record": 15,
+    "twist": 5,
+    "reconnect": 60
+  },
+  "points": {
+    "mustSay": 3,
+    "banned": -3,
+    "challenge": 5,
+    "predictCorrect": 300,
+    "juryTop": [300, 200, 100]
+  },
+  "limits": {
+    "sabotagePerJuror": 2,
+    "sabotagePerDefendant": 2,
+    "challengeChoices": 3,
+    "heckleMaxChars": 30,
+    "heckleCooldownSeconds": 5,
+    "createCardMaxChars": 40,
+    "twistsPerRound": 1
+  },
+  "scoring": {
+    "aiWeight": 0.85,
+    "crowdWeight": 0.15,
+    "runoffGap": 3
+  }
+}

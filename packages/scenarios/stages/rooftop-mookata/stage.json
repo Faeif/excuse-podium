@@ -1,0 +1,22 @@
+{
+  "id": "rooftop-mookata",
+  "backdrop": "backdrop.rooftop-mookata",
+  "cast": [
+    {
+      "id": "mind",
+      "role": "lead",
+      "asset": "cast.rooftop-mookata.mind"
+    },
+    {
+      "id": "guy",
+      "role": "bubble",
+      "asset": "cast.rooftop-mookata.guy"
+    },
+    {
+      "id": "palm",
+      "role": "bubble",
+      "asset": "cast.rooftop-mookata.palm"
+    }
+  ],
+  "situations": ["s1", "s2", "s3", "s4", "s5", "s6", "s7"]
+}

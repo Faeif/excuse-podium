@@ -1,0 +1,22 @@
+{
+  "id": "office-meeting",
+  "backdrop": "backdrop.office-meeting",
+  "cast": [
+    {
+      "id": "hr-head",
+      "role": "lead",
+      "asset": "cast.office-meeting.hr-head"
+    },
+    {
+      "id": "senior-hype",
+      "role": "bubble",
+      "asset": "cast.office-meeting.senior-hype"
+    },
+    {
+      "id": "vip-client",
+      "role": "bubble",
+      "asset": "cast.office-meeting.vip-client"
+    }
+  ],
+  "situations": ["s1", "s2", "s3", "s4", "s5", "s6"]
+}
