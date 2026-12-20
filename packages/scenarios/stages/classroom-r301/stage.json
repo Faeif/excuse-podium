@@ -1,0 +1,22 @@
+{
+  "id": "classroom-r301",
+  "backdrop": "backdrop.classroom-r301",
+  "cast": [
+    {
+      "id": "ajarn-pae",
+      "role": "lead",
+      "asset": "cast.classroom-r301.ajarn-pae"
+    },
+    {
+      "id": "captain-joke",
+      "role": "bubble",
+      "asset": "cast.classroom-r301.captain-joke"
+    },
+    {
+      "id": "gossip-queen",
+      "role": "bubble",
+      "asset": "cast.classroom-r301.gossip-queen"
+    }
+  ],
+  "situations": ["s1", "s2", "s3", "s4", "s5", "s6", "s7"]
+}

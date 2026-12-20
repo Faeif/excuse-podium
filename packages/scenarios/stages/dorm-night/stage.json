@@ -1,0 +1,22 @@
+{
+  "id": "dorm-night",
+  "backdrop": "backdrop.dorm-night",
+  "cast": [
+    {
+      "id": "ton",
+      "role": "lead",
+      "asset": "cast.dorm-night.ton"
+    },
+    {
+      "id": "jay",
+      "role": "bubble",
+      "asset": "cast.dorm-night.jay"
+    },
+    {
+      "id": "somjeed",
+      "role": "bubble",
+      "asset": "cast.dorm-night.somjeed"
+    }
+  ],
+  "situations": ["s1", "s2", "s3", "s4", "s5", "s6", "s7"]
+}

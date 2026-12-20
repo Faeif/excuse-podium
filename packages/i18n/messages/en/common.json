@@ -1,0 +1,5 @@
+{
+  "app": { "name": "Excuse Podium" },
+  "nav": { "episodes": "Episodes", "create": "Create", "settings": "Settings" },
+  "roles": { "defendant": "Defendant", "jury": "Jury", "host": "Host", "bot": "BOT" }
+}
