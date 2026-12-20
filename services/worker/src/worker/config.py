@@ -1,12 +1,15 @@
+from pathlib import Path
 from typing import Literal
 
 from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+_ROOT_ENV = Path(__file__).resolve().parents[4] / ".env"
+
 
 class WorkerSettings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file="../../.env",
+        env_file=_ROOT_ENV if _ROOT_ENV.exists() else None,
         env_file_encoding="utf-8",
         extra="ignore",
     )
@@ -26,7 +29,7 @@ class WorkerSettings(BaseSettings):
     livekit_api_key: SecretStr | None = None
     livekit_api_secret: SecretStr | None = None
 
-    redis_url: str = "redis://127.0.0.1:6379"
+    redis_url: SecretStr = SecretStr("redis://127.0.0.1:6379")
     llm_timeout_seconds: float = Field(default=4.5, gt=0.1, le=30.0)
     llm_max_output_tokens: int = Field(default=180, ge=32, le=512)
 
@@ -46,4 +49,6 @@ class WorkerSettings(BaseSettings):
             raise ValueError(
                 "At least one of GEMINI_API_KEY or OPENROUTER_API_KEY is required for LLM_MODE=auto"
             )
+        if self.voice_mode == "soniox" and not self._has_secret(self.soniox_api_key):
+            raise ValueError("SONIOX_API_KEY is required when VOICE_MODE=soniox")
         return self

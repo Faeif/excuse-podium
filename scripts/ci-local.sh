@@ -25,7 +25,7 @@ if [ -f services/api/package.json ]; then
   run api bash -c 'pnpm -s --filter ./services/api typecheck && pnpm -s --filter ./services/api test'
 fi
 if [ -f services/worker/pyproject.toml ]; then
-  run worker bash -c 'cd services/worker && uv run ruff check . && uv run ruff format --check . && uv run pytest -q'
+  run worker bash -c 'cd services/worker && uv run --frozen ruff check . && uv run --frozen ruff format --check . && uv run --frozen pytest -q'
 fi
 if [ -f apps/web/package.json ]; then
   run web-build pnpm -s --filter ./apps/web build

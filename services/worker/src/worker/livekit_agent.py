@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from typing import Literal
+
+from pydantic import SecretStr
 
 from worker.config import WorkerSettings
 
-SONIOX_RT_MODEL = "stt-rt-v6"
+SONIOX_RT_MODEL: Literal["stt-rt-v6"] = "stt-rt-v6"
 
 logger = logging.getLogger("worker.livekit")
 
@@ -15,17 +18,24 @@ logger = logging.getLogger("worker.livekit")
 @dataclass(frozen=True)
 class LiveKitRuntimeConfig:
     url: str
-    api_key: str
-    api_secret: str
-    soniox_api_key: str
-    soniox_stt_model: str = SONIOX_RT_MODEL
+    api_key: SecretStr = field(repr=False)
+    api_secret: SecretStr = field(repr=False)
+    soniox_api_key: SecretStr = field(repr=False)
+    soniox_stt_model: Literal["stt-rt-v6"] = SONIOX_RT_MODEL
     language_hints: tuple[str, ...] = ("th", "en")
+
+    def __post_init__(self) -> None:
+        if not self.url.startswith(("ws://", "wss://")):
+            raise ValueError("LIVEKIT_URL must start with ws:// or wss://")
+        if self.soniox_stt_model != SONIOX_RT_MODEL:
+            raise ValueError(f"soniox_stt_model must be pinned to {SONIOX_RT_MODEL}")
 
 
 def build_livekit_config(settings: WorkerSettings) -> LiveKitRuntimeConfig:
-    """Validate LiveKit Cloud + Soniox credentials before launching outbound Agent worker."""
+    """Validate LiveKit Cloud + Soniox credentials without unwrapping secrets into plain strings."""
+    url = (settings.livekit_url or "").strip()
     missing = []
-    if not settings.livekit_url:
+    if not url:
         missing.append("LIVEKIT_URL")
     if not settings.livekit_api_key or not settings.livekit_api_key.get_secret_value().strip():
         missing.append("LIVEKIT_API_KEY")
@@ -39,16 +49,18 @@ def build_livekit_config(settings: WorkerSettings) -> LiveKitRuntimeConfig:
     if missing:
         raise ValueError(f"Missing LiveKit/Soniox env vars: {', '.join(missing)}")
 
-    assert settings.livekit_url is not None
-    assert settings.livekit_api_key is not None
-    assert settings.livekit_api_secret is not None
-    assert settings.soniox_api_key is not None
+    if (
+        settings.livekit_api_key is None
+        or settings.livekit_api_secret is None
+        or settings.soniox_api_key is None
+    ):
+        raise ValueError("Missing LiveKit/Soniox secrets")
 
     return LiveKitRuntimeConfig(
-        url=settings.livekit_url,
-        api_key=settings.livekit_api_key.get_secret_value().strip(),
-        api_secret=settings.livekit_api_secret.get_secret_value().strip(),
-        soniox_api_key=settings.soniox_api_key.get_secret_value().strip(),
+        url=url,
+        api_key=SecretStr(settings.livekit_api_key.get_secret_value().strip()),
+        api_secret=SecretStr(settings.livekit_api_secret.get_secret_value().strip()),
+        soniox_api_key=SecretStr(settings.soniox_api_key.get_secret_value().strip()),
         soniox_stt_model=SONIOX_RT_MODEL,
     )
 
@@ -58,20 +70,28 @@ def run_agent() -> None:  # pragma: no cover - requires live LiveKit Cloud sessi
     settings = WorkerSettings()
     cfg = build_livekit_config(settings)
 
-    from livekit.agents import Agent, AgentSession, JobContext, WorkerOptions, cli
+    from livekit.agents import (
+        Agent,
+        AgentSession,
+        AutoSubscribe,
+        JobContext,
+        WorkerOptions,
+        cli,
+    )
     from livekit.plugins import soniox
 
     async def entrypoint(ctx: JobContext) -> None:
-        await ctx.connect()
+        await ctx.connect(auto_subscribe=AutoSubscribe.AUDIO_ONLY)
         session = AgentSession(
             stt=soniox.STT(
-                api_key=cfg.soniox_api_key,
+                api_key=cfg.soniox_api_key.get_secret_value(),
                 params=soniox.STTOptions(
                     model=cfg.soniox_stt_model,
                     language_hints=list(cfg.language_hints),
                 ),
             ),
         )
+        ctx.add_shutdown_callback(session.aclose)
         await session.start(
             room=ctx.room,
             agent=Agent(instructions="Excuse Podium live roleplay host."),
@@ -82,7 +102,7 @@ def run_agent() -> None:  # pragma: no cover - requires live LiveKit Cloud sessi
         WorkerOptions(
             entrypoint_fnc=entrypoint,
             ws_url=cfg.url,
-            api_key=cfg.api_key,
-            api_secret=cfg.api_secret,
+            api_key=cfg.api_key.get_secret_value(),
+            api_secret=cfg.api_secret.get_secret_value(),
         )
     )

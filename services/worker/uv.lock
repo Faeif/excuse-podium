@@ -606,12 +606,12 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "google-genai", specifier = ">=1.10.0" },
-    { name = "httpx", specifier = ">=0.28.0" },
-    { name = "livekit-agents", marker = "extra == 'livekit'", specifier = ">=1.0.0" },
-    { name = "livekit-plugins-soniox", marker = "extra == 'livekit'", specifier = ">=0.2.0" },
-    { name = "pydantic", specifier = ">=2.10.0" },
-    { name = "pydantic-settings", specifier = ">=2.7.0" },
+    { name = "google-genai", specifier = ">=3.0.0,<4.0.0" },
+    { name = "httpx", specifier = ">=0.28.0,<1.0.0" },
+    { name = "livekit-agents", marker = "extra == 'livekit'", specifier = ">=1.9.0,<2.0.0" },
+    { name = "livekit-plugins-soniox", marker = "extra == 'livekit'", specifier = ">=1.9.0,<2.0.0" },
+    { name = "pydantic", specifier = ">=2.10.0,<3.0.0" },
+    { name = "pydantic-settings", specifier = ">=2.7.0,<3.0.0" },
 ]
 provides-extras = ["livekit"]
 
