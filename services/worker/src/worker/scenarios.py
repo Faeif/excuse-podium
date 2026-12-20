@@ -8,6 +8,7 @@ from pathlib import Path
 
 from worker.contracts import GameRulesContract, TurnRequestContract
 from worker.llm.schema import CastPromptInput
+from worker.tts import get_voice_profile
 
 _DEFAULT_SCENARIOS_DIR = Path(__file__).resolve().parents[4] / "packages" / "scenarios"
 _STAGE_ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*\Z")
@@ -85,22 +86,37 @@ class ScenarioLoader:
     def build_cast_prompts(self, req: TurnRequestContract) -> list[CastPromptInput]:
         stage = self.load_stage(req.stageId, req.locale)
         situation_text = stage.situations.get(req.situationId, f"{stage.title}: {stage.tagline}")
-        lang_instruction = (
-            "Respond in natural, witty Thai (PG-13 party comedy)."
-            if req.locale == "th"
-            else "Respond in natural, witty English (PG-13 party comedy)."
-        )
 
         prompts: list[CastPromptInput] = []
         for member in stage.cast:
-            max_chars = 115 if member.role == "lead" else 100
+            profile = get_voice_profile(member.id)
+            max_chars = 100 if member.role == "lead" else 90
+            tags_hint = " ".join(profile.allowed_tags[:4])
+            role_direction = (
+                f"You are the main spoken judge. Naturally weave 1-2 vocal reactions ({tags_hint}) "
+                "and finish with a playful Forward Hook or teasing jab to keep the banter alive."
+                if member.role == "lead"
+                else (
+                    f"Drop a snappy side roast focusing purely on '{member.criterion}'. "
+                    "Do NOT use any bracket audio tags."
+                )
+            )
+            fallback_line = (
+                f"{member.name}: เดี๋ยวๆ ขอตั้งสติแป๊บ ข้ออ้างนี้มันล้ำเกิน!"
+                if req.locale == "th"
+                else f"{member.name}: Hold on, that excuse broke my brain for a second!"
+            )
             system_prompt = (
-                f"You are '{member.name}' ({member.role}) in Excuse Podium stage '{stage.title}'. "
-                f"Your judging focus is '{member.criterion}'. {lang_instruction} "
-                f"Keep `line` punchy and under {max_chars} characters. "
-                "If previous defendants' excuses are provided, feel free to roast or compare "
-                "this defendant against them. Output strict JSON matching the schema: "
-                "score (0-10), score_delta (-30..30), pose."
+                f"You are '{member.name}' in Excuse Podium stage '{stage.title}'. "
+                f"Personality: {profile.style_hint}. "
+                f'Voice texture example: "{profile.cadence_sample}". '
+                "Mirror whatever language(s) the player speaks (Thai, English, Japanese, Korean, "
+                "or natural mid-sentence code-switching) with lively party banter. "
+                "Never use *action* stage directions, emojis, bullet lists, or meta phrases like "
+                "'As an AI'. "
+                f"{role_direction} Keep `line` under {max_chars} characters. "
+                "If previous defendants' excuses are provided, tease or compare against them. "
+                "Output strict JSON matching the schema: score (0-10), score_delta (-30..30), pose."
             )
             prompts.append(
                 CastPromptInput(
@@ -111,7 +127,7 @@ class ScenarioLoader:
                     transcript=req.transcript,
                     display_name=req.displayName,
                     previous_turns_summary=tuple(req.previousTurnsSummary),
-                    fallback_line=f"[{member.name}] ข้ออ้างนี้ขอคิดแป๊บ เดี๋ยวตัดสินให้!",
+                    fallback_line=fallback_line,
                 )
             )
         return prompts

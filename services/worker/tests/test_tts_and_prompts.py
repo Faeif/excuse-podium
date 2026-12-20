@@ -1,0 +1,182 @@
+import httpx
+import pytest
+
+from worker.config import WorkerSettings
+from worker.contracts import BannedCardRefContract, TurnRequestContract
+from worker.llm.schema import CastPromptInput, CastReply
+from worker.pipeline import TurnPipeline
+from worker.scenarios import ScenarioLoader
+from worker.tts import (
+    DEFAULT_VOICE_PROFILES,
+    SONIOX_TTS_URL,
+    SonioxTTSClient,
+    create_tts_client,
+    get_voice_profile,
+    sanitize_expressive_text,
+    strip_audio_tags,
+)
+
+
+def test_audio_tag_stripping_nested_unclosed_and_emotes() -> None:
+    raw = "[gasp] *ถอนหายใจ* บีม! อ้าง Wi-Fi รอบที่สามแล้วนะ [chuckles] [evil_tag] [unclosed"
+    spoken = sanitize_expressive_text(raw, allowed_tags=("[gasp]", "[chuckles]", "[sighs]"))
+    assert "[gasp]" in spoken and "[chuckles]" in spoken
+    assert "[evil_tag]" not in spoken
+    assert "[unclosed" not in spoken
+    assert "*ถอนหายใจ*" not in spoken
+
+    # Nested and unclosed brackets cleanly removed from subtitles
+    sub = strip_audio_tags("[[laughs]] บีม! [unclosed")
+    assert "[" not in sub and "]" not in sub
+    assert sub == "บีม!"
+
+
+def test_voice_profiles_cover_all_15_stage_cast_with_cadence_samples_and_cloned_override() -> None:
+    loader = ScenarioLoader()
+    for stage_id in [
+        "classroom-r301",
+        "dorm-night",
+        "rooftop-mookata",
+        "office-meeting",
+        "fantasy-throne",
+    ]:
+        stage = loader.load_stage(stage_id, "th")
+        for member in stage.cast:
+            profile = DEFAULT_VOICE_PROFILES[member.id]
+            assert len(profile.cadence_sample) >= 10
+
+    cloned = get_voice_profile("pawn-uncle", voice_override_id="uuid-southern-clone-1")
+    assert cloned.source == "cloned"
+    assert cloned.voice_id == "uuid-southern-clone-1"
+    assert cloned.dialect_hint == "thai-south"
+
+
+def test_soniox_tts_client_uses_official_url_validates_audio_content_type_and_handles_timeout() -> (
+    None
+):
+    assert SONIOX_TTS_URL == "https://tts-rt.soniox.com/tts"
+
+    with pytest.raises(ValueError, match="non-empty"):
+        SonioxTTSClient(api_key="   ")
+
+    def ok_handler(request: httpx.Request) -> httpx.Response:
+        assert str(request.url) == SONIOX_TTS_URL
+        body = request.read().decode("utf-8")
+        assert "tts-rt-v2" in body
+        assert "[sighs]" in body
+        return httpx.Response(
+            200, content=b"FAKE_MP3_BYTES", headers={"content-type": "audio/mpeg"}
+        )
+
+    ok_client = SonioxTTSClient(
+        api_key="sk-soniox-test",
+        http_client=httpx.Client(transport=httpx.MockTransport(ok_handler)),
+    )
+    res = ok_client.synthesize(
+        text="[sighs] หลักฐานไม่ผ่านนะบีม!",
+        cast_id="ajarn-pae",
+        object_key="rooms/R327/s1-t1-tts.mp3",
+    )
+    assert res.fallback is False
+    assert res.audio_bytes == b"FAKE_MP3_BYTES"
+
+    def json_error_handler(_request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200, content=b'{"error":"bad"}', headers={"content-type": "application/json"}
+        )
+
+    bad_ct = SonioxTTSClient(
+        api_key="sk-soniox-test",
+        http_client=httpx.Client(transport=httpx.MockTransport(json_error_handler)),
+    )
+    bad_res = bad_ct.synthesize(
+        text="hello", cast_id="ajarn-pae", object_key="rooms/R327/s1-t2.mp3"
+    )
+    assert bad_res.fallback is True
+    assert bad_res.provider == "tts-error-fallback"
+
+    def timeout_handler(_request: httpx.Request) -> httpx.Response:
+        raise httpx.ReadTimeout("timed out after 4s")
+
+    slow_client = SonioxTTSClient(
+        api_key="sk-soniox-test",
+        http_client=httpx.Client(transport=httpx.MockTransport(timeout_handler)),
+    )
+    fb = slow_client.synthesize(
+        text="[gasp] ตกใจ!",
+        cast_id="gossip-queen",
+        object_key="rooms/R327/s1-t3-tts.mp3",
+    )
+    assert fb.fallback is True
+    assert fb.provider == "tts-timeout-fallback"
+    assert fb.audio_key is None
+
+
+def test_pipeline_gates_tts_key_on_upload_and_handles_tag_only_replies() -> None:
+    class TagOnlyLeadLLM:
+        def generate_cast_reply(self, prompt: CastPromptInput) -> CastReply:
+            line = (
+                "[sighs]" if prompt.cast_id == "ajarn-pae" else "[laughs] บีม! อ้าง Proxmox พังอีกแล้วนะ"
+            )
+            return CastReply(
+                cast_id=prompt.cast_id,
+                line=line,
+                score=7.0,
+                score_delta=5,
+                pose="roast-laugh",
+                provider="mock",
+                fallback=False,
+            )
+
+    uploaded: list[str] = []
+
+    class MemoryUploader:
+        def upload(self, object_key: str, data: bytes, content_type: str) -> bool:
+            uploaded.append(f"{object_key}:{content_type}:{len(data)}")
+            return True
+
+    req = TurnRequestContract(
+        turnId="turn_tts_1",
+        roomCode="R327",
+        stageId="classroom-r301",
+        situationId="s1",
+        locale="th",
+        seat=1,
+        playerId="p_def1",
+        displayName="บีม",
+        inputMethod="voice",
+        transcript="อาจารย์ครับ Proxmox ล่มครับ",
+        audioClipKey="rooms/R327/s1-turn_tts_1.webm",
+        durationSeconds=9.0,
+        mustWords=["Proxmox"],
+        bannedWords=[],
+        bannedCards=[BannedCardRefContract(word="ลืม", thrownByPlayerId="p_boss")],
+        previousTurnsSummary=[],
+        challengeId=None,
+    )
+
+    settings = WorkerSettings(_env_file=None, llm_mode="mock", voice_mode="mock")
+    # Tag-only lead falls back cleanly and produces no broken audio key
+    with TurnPipeline(
+        settings=settings,
+        llm_client=TagOnlyLeadLLM(),
+        tts_client=create_tts_client(settings),
+        audio_uploader=MemoryUploader(),
+        use_process_pool=False,
+    ) as pipeline:
+        res_tag_only = pipeline.process_turn(req)
+
+    assert res_tag_only.leadTtsAudioKey is None
+    assert res_tag_only.replies[0].fallback is True
+    assert all("[" not in r.line and "]" not in r.line for r in res_tag_only.replies)
+
+    # Normal lead with uploader persists audio and returns leadTtsAudioKey
+    with TurnPipeline(
+        settings=settings,
+        tts_client=create_tts_client(settings),
+        audio_uploader=MemoryUploader(),
+        use_process_pool=False,
+    ) as pipeline:
+        res_ok = pipeline.process_turn(req)
+    assert res_ok.leadTtsAudioKey == "rooms/R327/s1-turn_tts_1-tts.mp3"
+    assert len(uploaded) == 1
