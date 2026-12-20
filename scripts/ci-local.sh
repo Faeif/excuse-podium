@@ -27,6 +27,9 @@ fi
 if [ -f services/worker/pyproject.toml ]; then
   run worker bash -c 'cd services/worker && uv run --frozen ruff check . && uv run --frozen ruff format --check . && uv run --frozen pytest -q'
 fi
+if [ -f services/ops-fn/pyproject.toml ]; then
+  run ops-fn bash -c 'cd services/ops-fn && uv run --frozen ruff check . && uv run --frozen ruff format --check . && uv run --frozen pytest -q'
+fi
 if [ -f apps/web/package.json ]; then
   run web-build pnpm -s --filter ./apps/web build
   # e2e boots a browser (~15 s): off on push, on at merge (E2E=1)

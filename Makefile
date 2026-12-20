@@ -1,4 +1,7 @@
-.PHONY: setup doctor dev check ci e2e audit shots merge
+.PHONY: setup doctor dev check ci e2e audit shots merge vm-up vm-down cost-check loadtest
+
+GCP_ZONE ?= asia-southeast1-b
+PROXMOX_VM ?= my-proxmox-host
 
 doctor: ## Verify required local tools (node, pnpm, gitleaks, gh)
 	@node -e 'const [maj] = process.versions.node.split(".").map(Number); if (maj < 24) { console.error("Node >= 24 required, got " + process.versions.node); process.exit(1); }'
@@ -33,3 +36,17 @@ shots: ## Screenshots of every stage (host, projector, phone) into apps/web/scre
 
 merge: ## Merge a PR after local CI passes on merged state: make merge PR=1
 	scripts/merge-pr.sh $(PR)
+
+vm-up: ## Start Proxmox GCE VM when rehearsing (remember to run make vm-down after!)
+	gcloud compute instances start $(PROXMOX_VM) --zone=$(GCP_ZONE)
+
+vm-down: ## Stop Proxmox GCE VM immediately after rehearsing (FinOps Layer 1)
+	gcloud compute instances stop $(PROXMOX_VM) --zone=$(GCP_ZONE)
+
+cost-check: ## Check Proxmox VM running status before leaving
+	gcloud compute instances describe $(PROXMOX_VM) --zone=$(GCP_ZONE) --format="value(name,status,machineType.basename())"
+
+loadtest: ## Run 200-VU k6 load test (HARD LOCK: requires LLM_MODE=mock and VOICE_MODE=mock)
+	@test "$$LLM_MODE" = "mock" || { echo "ABORT: LLM_MODE must be mock for loadtest (got '$$LLM_MODE')"; exit 1; }
+	@test "$$VOICE_MODE" = "mock" || { echo "ABORT: VOICE_MODE must be mock for loadtest (got '$$VOICE_MODE')"; exit 1; }
+	k6 run loadtest/arena-200vu.js
