@@ -13,7 +13,8 @@
     "lint:no-hardcode": "node scripts/check-no-hardcode.mjs apps/web/src",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "hooks:install": "git config core.hooksPath .githooks"
+    "hooks:install": "git config core.hooksPath .githooks",
+    "tokens:build": "node packages/tokens/scripts/build-theme.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
