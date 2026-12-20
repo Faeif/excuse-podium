@@ -444,6 +444,14 @@ export function sanitizeSpokenTextForTts(raw: string, maxChars = 140): string {
   return [...cleaned].slice(0, maxChars).join('').trim()
 }
 
+export function detectTtsLanguage(text: string): string {
+  if (/[\u0E00-\u0E7F]/.test(text)) return 'th'
+  if (/[\u3040-\u30FF]/.test(text)) return 'ja'
+  if (/[\uAC00-\uD7AF]/.test(text)) return 'ko'
+  if (/[\u4E00-\u9FFF]/.test(text)) return 'zh'
+  return 'en'
+}
+
 async function synthesizeWhisperVoiceNote(params: {
   sonioxApiKey: string
   voiceId: string
@@ -461,13 +469,14 @@ async function synthesizeWhisperVoiceNote(params: {
       },
       body: JSON.stringify({
         model: SONIOX_TTS_MODEL,
+        language: detectTtsLanguage(cleanSpoken),
         voice: params.voiceId,
         audio_format: 'mp3',
         speed: 1.04,
         silence_reduction: true,
         text: `[whispering] ${cleanSpoken}`,
       }),
-      signal: AbortSignal.timeout(4000),
+      signal: AbortSignal.timeout(8000),
     })
     if (!res.ok) return null
     const ct = res.headers.get('content-type') ?? ''
