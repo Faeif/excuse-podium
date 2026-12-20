@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import i18n from '../app/i18n.ts'
 import { play } from '../sfx/sfx.ts'
 import {
   countTotalUnreadDms,
@@ -81,17 +83,19 @@ export function getMicLockLabel(params: {
   canBargeIn?: boolean
   activeSpeakerName?: string | null
 }): string {
-  if (params.isConnected === false) return '⏳ กำลังเชื่อมต่อห้องเสียงสด...'
-  if (params.isUserSpeaking) return '🎙️ กำลังฟังเสียงคุณอยู่ (แตะอีกครั้งเพื่อส่ง)'
+  if (params.isConnected === false) return i18n.t('voice.live.micConnecting')
+  if (params.isUserSpeaking) return i18n.t('voice.live.micListening')
   if (params.isAiSpeaking) {
-    return params.canBargeIn ? '⚡ AI กำลังพูด · แตะเพื่อพูดแทรกได้ทันที!' : '🔊 AI กำลังพูดอยู่...'
+    return params.canBargeIn
+      ? i18n.t('voice.live.micAiBargeIn')
+      : i18n.t('voice.live.micAiSpeaking')
   }
   if (!params.canSpeak) {
     return params.activeSpeakerName
-      ? `🔒 ${params.activeSpeakerName} กำลังถือไมค์อยู่`
-      : '🔒 รอคิวถือไมค์...'
+      ? i18n.t('voice.live.micLockedBy', { name: params.activeSpeakerName })
+      : i18n.t('voice.live.micLockedWait')
   }
-  return '🎙️ แตะเพื่อพูดสด (คะแนนเต็ม x1.0)'
+  return i18n.t('voice.live.micReady')
 }
 
 const METER_FILL_CLASS: Record<LiveMeterChip['tone'], string> = {
@@ -102,13 +106,13 @@ const METER_FILL_CLASS: Record<LiveMeterChip['tone'], string> = {
   logic: 'bg-logic',
 }
 
-const CHOICE_TONE_LABEL: Record<
+const CHOICE_TONE_CONFIG: Record<
   NonNullable<LiveChoiceOption['tone']>,
-  { text: string; cls: string }
+  { key: 'voice.live.toneSweet' | 'voice.live.tonePlayful' | 'voice.live.toneRisky'; cls: string }
 > = {
-  sweet: { text: 'หวาน', cls: 'bg-drama text-ink' },
-  playful: { text: 'กวน', cls: 'bg-marquee text-ink' },
-  risky: { text: 'เสี่ยง', cls: 'bg-onair text-cream' },
+  sweet: { key: 'voice.live.toneSweet', cls: 'bg-drama text-ink' },
+  playful: { key: 'voice.live.tonePlayful', cls: 'bg-marquee text-ink' },
+  risky: { key: 'voice.live.toneRisky', cls: 'bg-onair text-cream' },
 }
 
 function useIsDesktopLayout(): boolean {
@@ -159,6 +163,7 @@ export function LiveTalkStage({
   onSendDm,
   onPlayVoiceNote,
 }: LiveTalkStageProps) {
+  const { t } = useTranslation()
   const isDesktop = useIsDesktopLayout()
   const [phoneOpen, setPhoneOpen] = useState(false)
   const [activeThreadId, setActiveThreadId] = useState(dmThreads[0]?.characterId ?? '')
@@ -219,7 +224,7 @@ export function LiveTalkStage({
 
   return (
     <section
-      aria-label="Live Talk Full-Bleed Stage"
+      aria-label={t('voice.live.stageAria')}
       className="relative flex min-h-dvh w-full flex-col justify-between overflow-hidden bg-ink text-cream"
     >
       {/* Full-bleed edge-to-edge scene backdrop (matching Purist Node-P8do1ls / 6-11) */}
@@ -240,7 +245,7 @@ export function LiveTalkStage({
               isConnected ? 'bg-onair text-cream' : 'bg-ink-soft text-cream-dim'
             }`}
           >
-            {isConnected ? '● LIVE' : 'CONNECTING'}
+            {isConnected ? t('voice.live.badgeLive') : t('voice.live.badgeConnecting')}
           </span>
           <span className="min-w-0 truncate rounded-pill border-2 border-cream/30 bg-ink/80 px-3 py-1 font-display text-caption font-bold text-cream">
             {sceneTitle} · {beatLabel}
@@ -255,7 +260,7 @@ export function LiveTalkStage({
           }}
           className="relative flex min-h-11 shrink-0 items-center gap-2 rounded-pill border-3 border-ink bg-marquee px-4 py-1.5 font-display text-label font-extrabold text-ink shadow-offset-onair"
         >
-          <span>📱 แชทลับ</span>
+          <span>{t('voice.live.secretChatBtn')}</span>
           {unreadDms > 0 && (
             <span className="rounded-pill bg-onair px-2 py-0.5 text-micro font-black text-cream">
               {unreadDms}
@@ -290,7 +295,7 @@ export function LiveTalkStage({
 
           {(clampedRisk > 0 || jealousyAlert) && (
             <span className="rounded-pill border-2 border-ink bg-onair px-3 py-1 font-display text-micro font-extrabold text-cream">
-              👀 สงสัย {clampedRisk}%
+              {t('voice.live.suspicionPill', { risk: clampedRisk })}
             </span>
           )}
         </div>
@@ -325,7 +330,9 @@ export function LiveTalkStage({
               {characterName}
             </span>
             {isAiSpeaking && (
-              <span className="font-display text-micro font-bold text-onair">● กำลังพูดสด</span>
+              <span className="font-display text-micro font-bold text-onair">
+                {t('voice.live.aiSpeaking')}
+              </span>
             )}
           </div>
           <p className="mt-2 break-words font-display text-lead font-black text-ink">
@@ -333,7 +340,7 @@ export function LiveTalkStage({
           </p>
           {liveTranscript && (
             <p className="mt-2 rounded-md bg-ink px-3 py-1.5 text-small text-marquee">
-              คุณ: {liveTranscript}
+              {t('voice.live.youLabel', { text: liveTranscript })}
             </p>
           )}
         </div>
@@ -344,7 +351,7 @@ export function LiveTalkStage({
         {choices.length > 0 && !showTyping && (
           <div className={isDesktop ? 'grid grid-cols-3 gap-2' : 'flex flex-col gap-2'}>
             {choices.slice(0, 3).map((choice) => {
-              const toneMeta = choice.tone ? CHOICE_TONE_LABEL[choice.tone] : null
+              const toneMeta = choice.tone ? CHOICE_TONE_CONFIG[choice.tone] : null
               return (
                 <button
                   key={choice.id}
@@ -361,13 +368,13 @@ export function LiveTalkStage({
                       <span
                         className={`shrink-0 rounded-pill px-2 py-0.5 font-display text-micro font-extrabold ${toneMeta.cls}`}
                       >
-                        {toneMeta.text}
+                        {t(toneMeta.key)}
                       </span>
                     )}
                     <span>{choice.label}</span>
                   </span>
                   <span className="shrink-0 rounded-pill bg-ink px-2 py-0.5 font-display text-micro text-cream-dim">
-                    คะแนน x{getLiveInputMultiplier('choice')}
+                    {t('voice.live.scoreMultiplier', { mult: getLiveInputMultiplier('choice') })}
                   </span>
                 </button>
               )
@@ -391,7 +398,7 @@ export function LiveTalkStage({
                     handleTypedSubmit()
                   }
                 }}
-                placeholder="พิมพ์โต้ตอบสด (คะแนน x0.9)..."
+                placeholder={t('voice.live.typedPlaceholder')}
                 className="min-h-11 flex-1 rounded-pill border-2 border-marquee bg-ink px-4 py-2 text-small text-cream placeholder:text-muted focus:outline-none"
               />
               <button
@@ -400,18 +407,21 @@ export function LiveTalkStage({
                 disabled={!isConnected || !sanitizedTyped}
                 className="min-h-11 rounded-pill border-2 border-ink bg-saved px-4 py-2 font-display text-label font-extrabold text-ink disabled:opacity-50"
               >
-                ส่ง
+                {t('common.send')}
               </button>
               <button
                 type="button"
                 onClick={() => setShowTyping(false)}
                 className="min-h-11 rounded-pill border-2 border-muted bg-ink-soft px-3 py-2 text-caption text-cream-dim"
               >
-                ยกเลิก
+                {t('common.cancel')}
               </button>
             </div>
             <p className="text-right text-micro text-cream-dim">
-              {[...typedDraft].length}/{MAX_TYPED_TURN_CHARS} ตัวอักษร
+              {t('common.charsCount', {
+                count: [...typedDraft].length,
+                max: MAX_TYPED_TURN_CHARS,
+              })}
             </p>
           </div>
         ) : (
@@ -437,7 +447,7 @@ export function LiveTalkStage({
               onClick={() => setShowTyping(true)}
               className="min-h-12 shrink-0 rounded-pill border-2 border-cream/40 bg-ink-soft px-4 py-3 font-display text-caption font-bold text-cream disabled:opacity-50"
             >
-              ⌨️ พิมพ์ (x{getLiveInputMultiplier('text')})
+              {t('voice.live.typeBtn', { mult: getLiveInputMultiplier('text') })}
             </button>
           </div>
         )}
@@ -460,7 +470,12 @@ export function LiveTalkStage({
         onPlayVoiceNote={onPlayVoiceNote}
         onUseUnlockedCard={(cardTitle) => {
           setShowTyping(true)
-          setTypedDraft(sliceByCodePoints(`[การ์ดลับ: ${cardTitle}] `, MAX_TYPED_TURN_CHARS))
+          setTypedDraft(
+            sliceByCodePoints(
+              t('voice.live.secretCardPrefix', { title: cardTitle }),
+              MAX_TYPED_TURN_CHARS,
+            ),
+          )
         }}
         onClose={() => setPhoneOpen(false)}
       />

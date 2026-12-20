@@ -1,64 +1,77 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+import i18n from '../app/i18n.ts'
 
 export type PackTransitionStyle =
   'gavel-slam' | 'spotlight-iris' | 'curtain-sweep' | 'slide-sweep' | 'sakura-wipe'
+
+export type PackTransitionBadgeKey =
+  | 'stage.transition.classroom'
+  | 'stage.transition.dorm'
+  | 'stage.transition.throne'
+  | 'stage.transition.office'
+  | 'stage.transition.rooftop'
+  | 'stage.transition.default'
 
 export interface PackTransitionConfig {
   style: PackTransitionStyle
   durationMs: number
   reducedDurationMs: number
   accentClass: string
+  badgeKey: PackTransitionBadgeKey
   badgeText: string
 }
 
 export const MAX_PACK_TRANSITION_MS = 1200
 export const REDUCED_TRANSITION_MS = 150
 
-const STAGE_TRANSITIONS: Record<string, PackTransitionConfig> = {
+type BaseTransitionConfig = Omit<PackTransitionConfig, 'badgeText'>
+
+const STAGE_TRANSITIONS: Record<string, BaseTransitionConfig> = {
   'classroom-r301': {
     style: 'gavel-slam',
     durationMs: 900,
     reducedDurationMs: REDUCED_TRANSITION_MS,
     accentClass: 'bg-logic text-cream',
-    badgeText: 'เข้าห้องสอบสวน!',
+    badgeKey: 'stage.transition.classroom',
   },
   'dorm-night': {
     style: 'spotlight-iris',
     durationMs: 950,
     reducedDurationMs: REDUCED_TRANSITION_MS,
     accentClass: 'bg-chaos text-ink',
-    badgeText: 'ไฟฉายส่อง!',
+    badgeKey: 'stage.transition.dorm',
   },
   'fantasy-throne': {
     style: 'curtain-sweep',
     durationMs: 1100,
     reducedDurationMs: REDUCED_TRANSITION_MS,
     accentClass: 'bg-marquee text-ink',
-    badgeText: 'เปิดท้องพระโรง!',
+    badgeKey: 'stage.transition.throne',
   },
   'office-meeting': {
     style: 'slide-sweep',
     durationMs: 850,
     reducedDurationMs: REDUCED_TRANSITION_MS,
     accentClass: 'bg-saved text-ink',
-    badgeText: 'เริ่มประชุมด่วน!',
+    badgeKey: 'stage.transition.office',
   },
   'rooftop-mookata': {
     style: 'sakura-wipe',
     durationMs: 1000,
     reducedDurationMs: REDUCED_TRANSITION_MS,
     accentClass: 'bg-drama text-ink',
-    badgeText: 'เปลี่ยนฉากดาดฟ้า!',
+    badgeKey: 'stage.transition.rooftop',
   },
 }
 
-const DEFAULT_TRANSITION: PackTransitionConfig = {
+const DEFAULT_TRANSITION: BaseTransitionConfig = {
   style: 'spotlight-iris',
   durationMs: 900,
   reducedDurationMs: REDUCED_TRANSITION_MS,
   accentClass: 'bg-marquee text-ink',
-  badgeText: 'เปลี่ยนฉาก!',
+  badgeKey: 'stage.transition.default',
 }
 
 export function resolvePackTransition(
@@ -70,6 +83,7 @@ export function resolvePackTransition(
   return {
     ...base,
     style,
+    badgeText: i18n.t(base.badgeKey),
     durationMs: Math.min(MAX_PACK_TRANSITION_MS, Math.max(200, base.durationMs)),
     reducedDurationMs: Math.min(REDUCED_TRANSITION_MS, base.reducedDurationMs),
   }
@@ -101,6 +115,7 @@ export function PackTransition({
   customStyle,
   onComplete,
 }: PackTransitionProps) {
+  const { t } = useTranslation()
   const reducedMotion = Boolean(useReducedMotion())
   const config = resolvePackTransition(stageId, customStyle)
   const durationMs = getEffectiveTransitionDurationMs(config, reducedMotion)
@@ -144,7 +159,7 @@ export function PackTransition({
           <span
             className={`rounded-pill border-3 border-ink px-4 py-1 font-display text-caption font-extrabold shadow-offset-onair ${config.accentClass}`}
           >
-            {config.badgeText}
+            {t(config.badgeKey)}
           </span>
           <h2 className="mt-4 font-display text-display font-black tracking-tight text-marquee">
             {title}

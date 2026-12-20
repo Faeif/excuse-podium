@@ -1,5 +1,6 @@
 import { type RoomSnapshot, SSEEvent, type TurnResponse } from '@ep/contracts'
 import { useEffect, useReducer } from 'react'
+import i18n from '../app/i18n.ts'
 
 export type StreamConnectionStatus = 'idle' | 'connecting' | 'connected' | 'reconnecting' | 'closed'
 
@@ -250,7 +251,7 @@ export function useRoomStream(params: {
         dispatch({
           type: 'status',
           status: 'reconnecting',
-          error: 'สัญญาณขาดหาย · กำลังเชื่อมต่อใหม่อัตโนมัติ...',
+          error: i18n.t('lib.sse.reconnecting'),
         })
         retryTimer = setTimeout(connect, delay)
       }

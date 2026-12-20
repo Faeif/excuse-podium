@@ -1,17 +1,43 @@
 {
   "app": {
-    "name": "Excuse Podium"
+    "name": "Excuse Podium",
+    "wordmark": "EXCUSE PODIUM"
   },
   "nav": {
     "episodes": "เลือกตอน",
     "create": "สร้างตอน",
-    "settings": "ตั้งค่า"
+    "settings": "ตั้งค่า",
+    "hostProfileAlt": "โปรไฟล์โฮสต์",
+    "primaryLabel": "แถบนำทางหลัก"
   },
   "roles": {
     "defendant": "จำเลย",
     "jury": "ลูกขุน",
     "host": "โฮสต์",
-    "bot": "BOT"
+    "bot": "BOT",
+    "mc": "พิธีกร"
+  },
+  "lang": {
+    "label": "ภาษา",
+    "switcherAria": "สลับภาษาของแอป",
+    "th": "ไทย",
+    "en": "English",
+    "thShort": "TH",
+    "enShort": "EN",
+    "description": "เปลี่ยนภาษาเมนู ปุ่ม และการตั้งค่าทั้งแอป (AI และเสียงพูดรองรับทุกภาษาอัตโนมัติ)"
+  },
+  "common": {
+    "close": "ปิด",
+    "closeDialog": "ปิดหน้าต่าง",
+    "dismissToast": "ปิดการแจ้งเตือน",
+    "back": "← กลับ",
+    "backHome": "← กลับหน้าหลัก",
+    "prevStep": "← ย้อนกลับ",
+    "nextStep": "ถัดไป →",
+    "send": "ส่ง",
+    "cancel": "ยกเลิก",
+    "sending": "...",
+    "charsCount": "{{count}}/{{max}} ตัวอักษร"
   },
   "preview": {
     "title": "ตัวอย่างเวที",
@@ -19,5 +45,246 @@
     "next": "ฉากถัดไป",
     "mute": "ปิดเสียง",
     "unmute": "เปิดเสียง"
+  },
+  "lib": {
+    "sse": {
+      "reconnecting": "สัญญาณขาดหาย · กำลังเชื่อมต่อใหม่อัตโนมัติ..."
+    },
+    "ua": {
+      "inAppBanner": "กำลังเปิดผ่านเบราว์เซอร์ใน {{appName}} — แนะนำกด \"เปิดใน Safari / Chrome\" เพื่อให้ไมค์อัดเสียงติด 100%"
+    }
+  },
+  "bgm": {
+    "controlsAria": "แผงควบคุมเพลงพื้นหลัง",
+    "sourcePreset": "คลังเพลง CC0",
+    "sourceYoutube": "YouTube",
+    "sourceUploaded": "เพลงอัปโหลดเอง",
+    "silencedForRecord": "● เงียบอัตโนมัติตอนอัดเสียง",
+    "playing": "♪ กำลังเล่น",
+    "paused": "หยุดชั่วคราว",
+    "fellBackToPreset": "(สลับใช้เพลงสำรองอัตโนมัติ)",
+    "pauseAria": "หยุดเพลงพื้นหลัง",
+    "playAria": "เล่นเพลงพื้นหลัง",
+    "volumeAria": "ระดับเสียงเพลงพื้นหลัง"
+  },
+  "stage": {
+    "castRig": {
+      "speakingReduced": "กำลังพูด",
+      "speakingLoud": "เสียงดัง!",
+      "speakingLive": "พูดสด"
+    },
+    "transition": {
+      "classroom": "เข้าห้องสอบสวน!",
+      "dorm": "ไฟฉายส่อง!",
+      "throne": "เปิดท้องพระโรง!",
+      "office": "เริ่มประชุมด่วน!",
+      "rooftop": "เปลี่ยนฉากดาดฟ้า!",
+      "default": "เปลี่ยนฉาก!"
+    },
+    "showtime": {
+      "stageAria": "Showtime Stage",
+      "poleTitle": "หลอดความน่าเชื่อถือสด",
+      "poleCap": "CAP!",
+      "poleSaved": "รอด!",
+      "poleSummary": "หลอดเชื่อสด · รอด {{pct}}%",
+      "onAir": "● ON AIR",
+      "snipedBanner": "SNIPED +{{bonus}} · โดย {{juror}}",
+      "stampSavedHeadline": "ผ่าน!",
+      "stampSavedSub": "คำตัดสิน · รอดตัว",
+      "stampCapHeadline": "CAP!",
+      "stampCapSub": "คำตัดสิน · ไม่ผ่าน",
+      "stampChaosHeadline": "CHAOS!",
+      "stampChaosSub": "คำตัดสิน · ปั่นจัด",
+      "verdictBy": "{{castName}} ตัดสินแล้ว",
+      "listeningClip": "กำลังฟังคลิปแก้ตัว · {{defendantName}}",
+      "footerMeta": "{{defendantName}} · จำเลย {{seat}} · {{seconds}} วิ",
+      "nextCta": "คนต่อไป / โหวต →"
+    }
+  },
+  "voice": {
+    "recorder": {
+      "sectionAria": "Defendant Voice Recorder",
+      "seatHeader": "จำเลยที่ {{seat}} · {{displayName}}",
+      "titleRecording": "พูดแก้ตัวเลย!",
+      "titleWaiting": "พร้อมแล้ว รอจำเลยอื่น...",
+      "titleDefault": "ภารกิจแก้ตัว {{seconds}} วิ",
+      "promptLabel": "โจทย์ของคุณ",
+      "challengeLine": "ชาเลนจ์ (+5): {{title}} — {{rule}}",
+      "mustDone": "✅ พูดครบแล้ว (+3)",
+      "mustTodo": "ต้องพูด (+3)",
+      "mustEmpty": "ไม่มีคำบังคับ",
+      "bannedHit": "🚨 โดนสไนป์! (-3)",
+      "bannedSafe": "ห้ามพูด (-3)",
+      "bannedEmpty": "ไม่มีคำต้องห้าม",
+      "readyCta": "พร้อมแล้ว! (READY {{ready}}/{{total}})",
+      "switchToTypeHint": "ไมค์ไม่สะดวก? พิมพ์ข้ออ้างแทน (AI พากย์ให้บนเวที)",
+      "waitingCount": "พร้อมแล้ว! ({{ready}}/{{total}})",
+      "waitingHint": "พอจำเลยทุกคนกดพร้อม ระบบจะเริ่มอัดพร้อมกัน {{seconds}} วิทันที",
+      "connectingMic": "กำลังเปิดไมโครโฟน...",
+      "timeLeft": "เวลาที่เหลือ",
+      "minDurationGuard": "พูดอย่างน้อย 2 วิ...",
+      "submitExcuse": "ส่งคำแก้ตัวเลย!",
+      "listeningPlaceholder": "กำลังฟังอยู่... แถได้เต็มที่ทุกภาษาเลย!",
+      "micFailedSwitchType": "ไมค์ไม่ติด? สลับไปพิมพ์แทน",
+      "micBlockedTitle": "เข้าถึงไมโครโฟนไม่ได้",
+      "micUnsupportedError": "อุปกรณ์นี้ไม่รองรับการอัดเสียงในเบราว์เซอร์ พิมพ์ข้ออ้างแทนได้เลย!",
+      "micPermissionError": "ยังไม่ได้รับสิทธิ์ไมโครโฟน กดอนุญาตไมค์หรือสลับไปพิมพ์ข้ออ้างแทนได้ทันที",
+      "retryMic": "ลองเปิดไมค์ใหม่",
+      "typeInstead": "พิมพ์ข้ออ้างแทน",
+      "typePlaceholder": "พิมพ์คำแก้ตัวของคุณ (AI พากย์เสียงให้บนเวที)...",
+      "backToMic": "กลับไปใช้ไมค์",
+      "submittedVoiceQuoteFallback": "(ส่งคลิปเสียงแล้ว · กำลังถอดเสียง)",
+      "submittedVoiceLabel": "ส่งคลิปเสียงแล้ว · {{seconds}} วิ",
+      "submittedTypedLabel": "ส่งแล้ว · AI จะพากย์เสียงให้บนเวที!",
+      "submittedLookUpHint": "เงยหน้าดูจอใหญ่ได้เลย — AI กำลังรุมตัดสินคำแก้ตัวของคุณ!"
+    },
+    "phone": {
+      "backdropBackAria": "กลับสู่ฉากหลัก",
+      "dialogAria": "In-Game Secret Phone",
+      "backToStage": "← กลับฉากหลัก",
+      "title": "📱 แชทลับ",
+      "quotaSummary": "เหลือกระซิบ {{remaining}}/{{max}} · สงสัย {{risk}}%",
+      "suspicionActive": "👀 {{lead}} เริ่มสงสัยที่คุณก้มดูมือถือ!",
+      "suspicionPrivate": "🔒 {{lead}} ไม่เห็นข้อความนี้ · แอบทักบ่อยเพิ่มค่าสงสัย",
+      "suspicionBadge": "สงสัย {{risk}}%",
+      "sceneLive": "● ฉากหลักยังเดินอยู่ · {{activity}}",
+      "contactsAria": "รายชื่อแชทลับ",
+      "gossipBadge": "ปากโป้ง",
+      "turnsBadge": "เทิร์น {{used}}/{{max}}",
+      "unlockedCard": "🃏 ปลดล็อกการ์ดลับ: {{title}}",
+      "useCardOnStage": "เอาไปใช้หน้าเวที →",
+      "emptyThread": "ทักไปเตี๊ยมหรือแอบขอช่วยได้เลย — {{lead}} จะไม่เห็นข้อความนี้",
+      "playVoiceNote": "▶ ฟังเสียงกระซิบ",
+      "wantVoiceNoteOn": "🎙️ ให้ตอบเป็นเสียงกระซิบ",
+      "wantVoiceNoteOff": "💬 ตอบเป็นข้อความ",
+      "inputPlaceholder": "กระซิบหา {{name}}...",
+      "quotaExhausted": "ใช้โควต้ากระซิบห้องนี้ครบแล้ว — กลับไปลุยหน้าเวทีเลย!",
+      "footerHint": "🔒 {{lead}} ไม่เห็นแชทนี้ · แตะตัวเลือกด้านบนเพื่อเติมข้อความแล้วกดส่ง",
+      "noContacts": "ยังไม่มีรายชื่อเพื่อนในฉากนี้"
+    },
+    "live": {
+      "stageAria": "Live Talk Full-Bleed Stage",
+      "badgeLive": "● LIVE",
+      "badgeConnecting": "CONNECTING",
+      "secretChatBtn": "📱 แชทลับ",
+      "suspicionPill": "👀 สงสัย {{risk}}%",
+      "aiSpeaking": "● กำลังพูดสด",
+      "youLabel": "คุณ: {{text}}",
+      "toneSweet": "หวาน",
+      "tonePlayful": "กวน",
+      "toneRisky": "เสี่ยง",
+      "scoreMultiplier": "คะแนน x{{mult}}",
+      "typedPlaceholder": "พิมพ์โต้ตอบสด (คะแนน x0.9)...",
+      "typeBtn": "⌨️ พิมพ์ (x{{mult}})",
+      "secretCardPrefix": "[การ์ดลับ: {{title}}] ",
+      "micConnecting": "⏳ กำลังเชื่อมต่อห้องเสียงสด...",
+      "micListening": "🎙️ กำลังฟังเสียงคุณอยู่ (แตะอีกครั้งเพื่อส่ง)",
+      "micAiBargeIn": "⚡ AI กำลังพูด · แตะเพื่อพูดแทรกได้ทันที!",
+      "micAiSpeaking": "🔊 AI กำลังพูดอยู่...",
+      "micLockedBy": "🔒 {{name}} กำลังถือไมค์อยู่",
+      "micLockedWait": "🔒 รอคิวถือไมค์...",
+      "micReady": "🎙️ แตะเพื่อพูดสด (คะแนนเต็ม x1.0)"
+    }
+  },
+  "pages": {
+    "episodes": {
+      "badge": "เลือกตอนที่อยากเล่น",
+      "heading": "คลังด่าน Excuse Podium",
+      "subtitle": "เล่นเดี่ยวกับ AI สด หรือเปิดจอใหญ่เล่นปาร์ตี้กับเพื่อนในห้อง R301",
+      "previewHost": "พรีวิวเวทีโฮสต์ (?fake=1)",
+      "previewPhone": "พรีวิวจอมือถือ (?fake=1)",
+      "createNew": "สร้างตอนใหม่ →",
+      "officialBadge": "ทางการ",
+      "castCount": "{{count}} ตัวละคร",
+      "cardCta": "ดูรายละเอียด & เริ่มเล่น →"
+    },
+    "detail": {
+      "backToCatalog": "← กลับไปเลือกตอน",
+      "castHeading": "ตัวละครในตอนนี้",
+      "officialBadge": "ด่านทางการ",
+      "multilingualBadge": "รองรับเสียงสด 60+ ภาษา",
+      "hostPartyCta": "เปิดห้องเล่นกับเพื่อน →",
+      "soloLiveCta": "ลองคุยสดคนเดียว",
+      "remixTemplateCta": "ก๊อปไปแก้ (เฉพาะโครง · ไม่สปอยล์)",
+      "studioLoopSuffix": "Studio Loop"
+    },
+    "create": {
+      "remixBadge": "ก๊อปเฉพาะโครง · ไม่สปอยล์",
+      "remixBanner": "กำลังดัดแปลงจาก “{{title}}” — แต่งฉากจบลับใหม่ได้เต็มที่!",
+      "titleRemix": "ดัดแปลงตอนของคุณ",
+      "titleNew": "สร้างตอนใหม่",
+      "stepsNavAria": "ขั้นตอนสร้างตอน",
+      "stepCounter": "ขั้นตอนที่ {{step}} / 4",
+      "step1Label": "1. เรื่อง & ฉาก",
+      "step2Label": "2. ตัวละคร & เสียง",
+      "step3Label": "3. กติกา & ฉากจบ",
+      "step4Label": "4. ทดลอง & เผยแพร่",
+      "step1Desc": "กำหนดชื่อเรื่อง สถานการณ์ตั้งต้น และพื้นหลังฉาก (หรือให้ AI ช่วยร่าง)",
+      "step2Desc": "ตั้งค่าตัวละคร 3 ตัว บุคลิก สำเนียง/เสียงพากย์ Soniox TTS v2 และความสัมพันธ์",
+      "step3Desc": "เลือกแกน Meter กติกาการ์ดคำ และโครงเรื่องแบบหลายฉากจบ",
+      "step4Desc": "ทดลองแก้ตัวกับ AI จริง เลือกเพลงพื้นหลัง (CC0 / YouTube / อัปโหลด) และตั้งค่าสิทธิ์ก๊อปไปแก้"
+    },
+    "roomSetup": {
+      "badge": "ตั้งค่าห้อง · {{code}}",
+      "heading": "เตรียมเปิดเวที",
+      "playModeLabel": "โหมดการเล่น",
+      "modeParty": "จอใหญ่ปาร์ตี้ (ห้อง R301)",
+      "modeSolo": "เล่นคนเดียวกับ AI สด",
+      "modeOnline": "ออนไลน์กับเพื่อน",
+      "pickStageLabel": "เลือกด่าน",
+      "launchPreviewCta": "เปิดเวทีเลย (พรีวิว ?fake=1) →"
+    },
+    "hostRoom": {
+      "roomBadge": "ห้อง {{code}}",
+      "previewModeBadge": "โหมดพรีวิว ?fake=1",
+      "defaultDefendant": "จำเลย 1",
+      "defaultPlayer": "ผู้เล่น {{index}}",
+      "phaseHeading": "จอใหญ่โฮสต์ · เฟส {{phase}}",
+      "phaseLobbyDesc": "[GP-02 Slot] แสดง QR Code เข้าร่วมห้อง + รายชื่อจำเลย/ลูกขุนที่เชื่อมต่อแล้ว",
+      "phaseSabotageDesc": "[GP-04 Slot] นับถอยหลังโยนการ์ดคำต้องพูด/ต้องห้ามแบบเรียลไทม์",
+      "phasePrepDesc": "[GP-04 Slot] จำเลยเตรียมตัว & กด READY ครบทุกคนเพื่อข้ามไปอัดเสียงพร้อมกัน",
+      "phaseRecordDesc": "เงียบสนิท 15 วิ — จำเลยกำลังอัดเสียงแก้ตัวพร้อมกันบนมือถือ!",
+      "phaseLiveDesc": "โหมดคุยสด Full-Duplex — AI กำลังโต้ตอบสดผ่าน LiveKit + Soniox",
+      "phaseRunoffDesc": "[OPS-03 Slot] ชิงดำคะแนนสูสี — ลูกขุนโหวตตัดสินรอบสุดท้าย",
+      "phaseResultsDesc": "[OPS-03 Slot] เฉลยคะแนน 0-1000, ฉายาประจำรอบ, และ Ending Card",
+      "phaseSwitcherAria": "Fake Room Phase Switcher"
+    },
+    "phoneJoin": {
+      "roomBadge": "ห้อง {{code}}",
+      "phaseHeading": "จอมือถือ · เฟส {{phase}}",
+      "phaseLobbyDesc": "[GP-02 Slot] ฟอร์มกรอกชื่อเล่น + รอโฮสต์เริ่มเกม",
+      "phaseSabotageDesc": "[GP-04 Slot] ลูกขุนเลือกโยนการ์ดคำต้องพูด/ต้องห้าม",
+      "phaseShowtimeDesc": "[GP-05 Slot] ลูกขุนกด Reaction สด + โหวต CAP! / รอด!",
+      "phaseSyncingDesc": "รอซิงก์สถานะจากจอโฮสต์ผ่าน SSE...",
+      "lastSubmit": "ส่งล่าสุด: “{{text}}”",
+      "voiceSubmittedFallback": "(ส่งคลิปเสียงแล้ว)",
+      "phaseSwitcherAria": "Fake Phone Phase Switcher"
+    },
+    "settings": {
+      "heading": "ตั้งค่า",
+      "tabAudio": "เสียง & เสียงพากย์",
+      "tabAccount": "บัญชี",
+      "tabDisplay": "การแสดงผล",
+      "tabSafety": "เนื้อหา & ความปลอดภัย",
+      "tabData": "ข้อมูล & ความเป็นส่วนตัว",
+      "tabAbout": "เกี่ยวกับ & ข้อตกลง",
+      "volumeHeading": "ระดับเสียง",
+      "voiceLabel": "เสียงพูดตัวละคร",
+      "sfxLabel": "เสียงเอฟเฟกต์",
+      "musicLabel": "เพลงพื้นหลัง",
+      "duckTitle": "ลดเสียงเพลงตอนมีคนพูด",
+      "duckDesc": "ช่วยให้เสียงพากย์และเสียงเพื่อนชัดขึ้นอัตโนมัติ",
+      "slotPrefix": "[GP-09 Slot] พื้นที่สำหรับตั้งค่าส่วนนี้ — ดูนโยบายความเป็นส่วนตัวได้ที่หน้า"
+    },
+    "privacy": {
+      "badge": "PDPA & ความปลอดภัยข้อมูลเสียง",
+      "heading": "นโยบายความเป็นส่วนตัว",
+      "s1Title": "1. คลิปเสียงถูกลบอัตโนมัติภายใน 24 ชั่วโมง",
+      "s1Body": "คลิปเสียงคำแก้ตัวที่คุณอัดระหว่างเล่นจะถูกเก็บชั่วคราวบน Cloud Storage เพื่อใช้เล่นซ้ำบนเวทีและถอดเสียงเท่านั้น ระบบมีนโยบายลบไฟล์เสียงทิ้งอัตโนมัติภายใน 1 วัน และไม่นำไปใช้เทรนโมเดล AI",
+      "s2Title": "2. ผู้เล่นมือถือไม่ต้องสมัครบัญชี",
+      "s2Body": "ผู้เล่นที่สแกน QR เข้าร่วมห้องใช้เพียงชื่อเล่นและโทเคนชั่วคราวของห้อง (หมดอายุอัตโนมัติใน 4 ชั่วโมง) เฉพาะโฮสต์ที่ต้องการสร้างและบันทึกตอนเท่านั้นที่ใช้บัญชี Better Auth",
+      "s3Title": "3. การลบข้อมูลของฉัน",
+      "s3Body": "โฮสต์สามารถลบบัญชีและตอนที่สร้างไว้ทั้งหมดได้จากหน้า ตั้งค่า → ข้อมูล & ความเป็นส่วนตัว"
+    }
   }
 }

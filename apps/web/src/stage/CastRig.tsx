@@ -2,6 +2,7 @@ import { type AssetId, assetSrcSet, assetUrl, hasAsset } from '@ep/assets'
 import type { CastPose } from '@ep/contracts'
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
 export type MouthFrame = 'closed' | 'half' | 'wide'
 
@@ -121,6 +122,7 @@ export function CastRig({
   size = 'md',
   className = '',
 }: CastRigProps) {
+  const { t } = useTranslation()
   const reducedMotion = useReducedMotion()
   const [mouthFrame, setMouthFrame] = useState<MouthFrame>('closed')
   const [brokenSrc, setBrokenSrc] = useState<string | null>(null)
@@ -285,7 +287,11 @@ export function CastRig({
             />
           </span>
           <span className="font-display text-micro font-extrabold text-ink">
-            {reducedMotion ? 'กำลังพูด' : mouthFrame === 'wide' ? 'เสียงดัง!' : 'พูดสด'}
+            {reducedMotion
+              ? t('stage.castRig.speakingReduced')
+              : mouthFrame === 'wide'
+                ? t('stage.castRig.speakingLoud')
+                : t('stage.castRig.speakingLive')}
           </span>
         </div>
       )}

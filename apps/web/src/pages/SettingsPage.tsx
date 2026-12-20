@@ -1,18 +1,20 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { HostAudioMixer } from '../sfx/mixer.ts'
-import { Card, StageFrame } from '../ui/index.ts'
+import { Card, LanguageSwitcher, StageFrame } from '../ui/index.ts'
 
 const TABS = [
-  { id: 'audio', label: 'เสียง & เสียงพากย์' },
-  { id: 'account', label: 'บัญชี' },
-  { id: 'display', label: 'การแสดงผล' },
-  { id: 'safety', label: 'เนื้อหา & ความปลอดภัย' },
-  { id: 'data', label: 'ข้อมูล & ความเป็นส่วนตัว' },
-  { id: 'about', label: 'เกี่ยวกับ & ข้อตกลง' },
+  { id: 'audio', labelKey: 'pages.settings.tabAudio' },
+  { id: 'account', labelKey: 'pages.settings.tabAccount' },
+  { id: 'display', labelKey: 'pages.settings.tabDisplay' },
+  { id: 'safety', labelKey: 'pages.settings.tabSafety' },
+  { id: 'data', labelKey: 'pages.settings.tabData' },
+  { id: 'about', labelKey: 'pages.settings.tabAbout' },
 ] as const
 
 export function SettingsPage() {
+  const { t } = useTranslation()
   const [tab, setTab] = useState<(typeof TABS)[number]['id']>('audio')
   const [mixer] = useState(() => new HostAudioMixer())
   const [mixState, setMixState] = useState(() => mixer.getState())
@@ -22,23 +24,27 @@ export function SettingsPage() {
     setMixState(mixer.getState())
   }
 
+  const activeTabMeta = TABS.find((item) => item.id === tab) ?? TABS[0]
+
   return (
     <StageFrame>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
         <aside className="flex flex-col gap-2 md:col-span-3">
-          <h1 className="mb-2 font-display text-display font-black italic text-cream">ตั้งค่า</h1>
-          {TABS.map((t) => (
+          <h1 className="mb-2 font-display text-display font-black italic text-cream">
+            {t('pages.settings.heading')}
+          </h1>
+          {TABS.map((item) => (
             <button
-              key={t.id}
+              key={item.id}
               type="button"
-              onClick={() => setTab(t.id)}
+              onClick={() => setTab(item.id)}
               className={`min-h-11 cursor-pointer rounded-md px-4 py-2 text-left font-display text-label font-bold transition-colors ${
-                tab === t.id
+                tab === item.id
                   ? 'bg-ink-soft text-marquee'
                   : 'text-cream-dim hover:bg-ink-soft/50 hover:text-cream'
               }`}
             >
-              {t.label}
+              {t(item.labelKey)}
             </button>
           ))}
         </aside>
@@ -46,26 +52,28 @@ export function SettingsPage() {
         <section className="flex flex-col gap-4 md:col-span-9">
           {tab === 'audio' ? (
             <Card variant="stage" className="flex flex-col gap-5 p-6">
-              <h2 className="font-display text-title font-extrabold text-cream">ระดับเสียง</h2>
+              <h2 className="font-display text-title font-extrabold text-cream">
+                {t('pages.settings.volumeHeading')}
+              </h2>
 
               <div className="flex flex-col gap-4">
                 {(
                   [
                     {
                       key: 'voice',
-                      label: 'เสียงพูดตัวละคร',
+                      label: t('pages.settings.voiceLabel'),
                       val: mixState.voiceVolume,
                       onChange: (v: number) => updateVolumes({ voice: v }),
                     },
                     {
                       key: 'sfx',
-                      label: 'เสียงเอฟเฟกต์',
+                      label: t('pages.settings.sfxLabel'),
                       val: mixState.sfxVolume,
                       onChange: (v: number) => updateVolumes({ sfx: v }),
                     },
                     {
                       key: 'music',
-                      label: 'เพลงพื้นหลัง',
+                      label: t('pages.settings.musicLabel'),
                       val: mixState.musicVolume,
                       onChange: (v: number) => updateVolumes({ music: v }),
                     },
@@ -99,9 +107,9 @@ export function SettingsPage() {
                 <label className="flex cursor-pointer items-center justify-between gap-4">
                   <div>
                     <p className="font-display text-body font-bold text-cream">
-                      ลดเสียงเพลงตอนมีคนพูด
+                      {t('pages.settings.duckTitle')}
                     </p>
-                    <p className="text-small text-cream-dim">ช่วยให้เสียงพากย์และเสียงเพื่อนชัดขึ้นอัตโนมัติ</p>
+                    <p className="text-small text-cream-dim">{t('pages.settings.duckDesc')}</p>
                   </div>
                   <input
                     type="checkbox"
@@ -115,14 +123,24 @@ export function SettingsPage() {
                 </label>
               </div>
             </Card>
+          ) : tab === 'display' ? (
+            <Card variant="stage" className="flex flex-col gap-5 p-6">
+              <h2 className="font-display text-title font-extrabold text-cream">
+                {t('lang.label')}
+              </h2>
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <p className="max-w-lg text-body text-cream-dim">{t('lang.description')}</p>
+                <LanguageSwitcher />
+              </div>
+            </Card>
           ) : (
-            /* [GP-09] Teammate slot: account, display, safety, data delete, and about tabs */
+            /* [GP-09] Teammate slot: account, safety, data delete, and about tabs */
             <Card variant="stage" className="flex flex-col gap-3 p-6">
               <h2 className="font-display text-title font-extrabold text-marquee">
-                {TABS.find((t) => t.id === tab)?.label}
+                {t(activeTabMeta.labelKey)}
               </h2>
               <p className="text-body text-cream-dim">
-                [GP-09 Slot] พื้นที่สำหรับตั้งค่าส่วนนี้ — ดูนโยบายความเป็นส่วนตัวได้ที่หน้า{' '}
+                {t('pages.settings.slotPrefix')}{' '}
                 <Link href="/privacy" className="text-marquee underline">
                   /privacy
                 </Link>

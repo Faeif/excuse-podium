@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 
 export interface ModalProps {
   open: boolean
@@ -8,6 +9,8 @@ export interface ModalProps {
 }
 
 export function Modal({ open, title, onClose, children }: ModalProps) {
+  const { t } = useTranslation()
+
   useEffect(() => {
     if (!open) return
     const onKeyDown = (event: KeyboardEvent) => {
@@ -26,7 +29,7 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/75 p-4">
       <button
         type="button"
-        aria-label="ปิดหน้าต่าง"
+        aria-label={t('common.closeDialog')}
         onClick={onClose}
         className="fixed inset-0 cursor-default bg-transparent"
       />
@@ -40,7 +43,7 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
           <h2 className="font-display text-title font-extrabold text-marquee">{title}</h2>
           <button
             type="button"
-            aria-label="ปิด"
+            aria-label={t('common.close')}
             onClick={onClose}
             className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-pill border-2 border-cream/30 bg-ink font-display text-label font-bold text-cream hover:border-marquee"
           >
