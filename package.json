@@ -17,7 +17,7 @@
     "tokens:build": "node packages/tokens/scripts/build-theme.ts",
     "assets:sync": "node scripts/assets-sync.mjs",
     "ci": "scripts/ci-local.sh",
-    "dev": "pnpm --filter @ep/web dev"
+    "dev": "pnpm --parallel --filter @ep/api --filter @ep/web dev"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
