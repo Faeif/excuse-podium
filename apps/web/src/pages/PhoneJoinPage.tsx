@@ -50,7 +50,11 @@ export function PhoneJoinPage() {
     [fakeMode, roomCode, stageId, fakePhase, liveStream.snapshot],
   )
 
-  const activePhase: FakeDisplayPhase = fakeMode ? fakePhase : (snapshot?.phase ?? 'LOBBY')
+  const playerToken = qs.get('token')
+  const requestedPhase = qs.get('phase')
+  const activePhase: FakeDisplayPhase = fakeMode
+    ? fakePhase
+    : (snapshot?.phase ?? (requestedPhase === 'LIVE' && playerToken ? 'LIVE' : 'LOBBY'))
   const stageView = stages.find((s) => s.spec.id === (snapshot?.stageId ?? stageId)) ?? stages[0]
   const bgId = stageView?.spec.backdrop as AssetId | undefined
   const bgUrl = bgId && hasAsset(bgId) ? assetUrl(bgId, 768) : null
@@ -64,7 +68,6 @@ export function PhoneJoinPage() {
     return getInAppBrowserBannerText(detectInAppBrowser(navigator.userAgent))
   }, [])
 
-  const playerToken = qs.get('token')
   const leadCastId = stageView?.spec.cast[0]?.id ?? 'lead'
   const liveSession = useLiveTalkSession({
     enabled: !fakeMode && activePhase === 'LIVE' && Boolean(playerToken),

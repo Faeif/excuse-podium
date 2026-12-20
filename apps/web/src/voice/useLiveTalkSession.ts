@@ -125,6 +125,10 @@ export function useLiveTalkSession(params: LiveTalkSessionParams) {
           if (track.kind === Track.Kind.Audio) {
             const el = track.attach()
             el.autoplay = true
+            el.style.display = 'none'
+            if (typeof document !== 'undefined') {
+              document.body.appendChild(el)
+            }
             audioElsRef.current.push(el)
           }
         })
@@ -132,7 +136,10 @@ export function useLiveTalkSession(params: LiveTalkSessionParams) {
         room.on(RoomEvent.ActiveSpeakersChanged, (speakers) => {
           if (!active) return
           const localId = room.localParticipant.identity
-          setIsUserSpeaking(speakers.some((s) => s.identity === localId))
+          setIsUserSpeaking(
+            room.localParticipant.isMicrophoneEnabled ||
+              speakers.some((s) => s.identity === localId),
+          )
           setIsAiSpeaking(speakers.some((s) => s.identity !== localId))
         })
 
@@ -188,18 +195,21 @@ export function useLiveTalkSession(params: LiveTalkSessionParams) {
       setIsUserSpeaking((prev) => !prev)
       return
     }
+    void room.startAudio().catch(() => {})
     const nextEnabled = !room.localParticipant.isMicrophoneEnabled
     void room.localParticipant.setMicrophoneEnabled(nextEnabled)
     setIsUserSpeaking(nextEnabled)
   }, [canSpeak])
 
   const bargeIn = useCallback(() => {
+    void roomRef.current?.startAudio().catch(() => {})
     setIsAiSpeaking(false)
     publishData({ type: 'barge_in' })
   }, [publishData])
 
   const sendTypedTurn = useCallback(
     (text: string) => {
+      void roomRef.current?.startAudio().catch(() => {})
       setLiveTranscript(text)
       publishData({ type: 'typed_turn', text })
     },
@@ -208,6 +218,7 @@ export function useLiveTalkSession(params: LiveTalkSessionParams) {
 
   const pickChoice = useCallback(
     (choice: LiveChoiceOption) => {
+      void roomRef.current?.startAudio().catch(() => {})
       setLiveTranscript(choice.label)
       publishData({ type: 'choice', id: choice.id, text: choice.label })
     },

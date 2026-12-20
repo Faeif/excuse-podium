@@ -29,7 +29,7 @@ from worker.memory import (
     extract_soniox_context_terms,
 )
 from worker.scoring.deterministic import detect_prompt_injection, normalize_transcript
-from worker.tts import SONIOX_TTS_MODEL, VoiceProfile, get_voice_profile
+from worker.tts import SONIOX_TTS_MODEL, VoiceProfile, get_voice_profile, strip_audio_tags
 
 SONIOX_RT_MODEL: Literal["stt-rt-v6"] = "stt-rt-v6"
 LIVEKIT_TTS_MODEL: Literal["tts-rt-v2"] = SONIOX_TTS_MODEL
@@ -60,6 +60,7 @@ class LiveKitRuntimeConfig:
     language_hints: tuple[str, ...] = ("th", "en")
     enable_language_identification: bool = True
     enable_endpoint_detection: bool = True
+    enable_echo_cancellation: bool = True
     enable_agent_text_input: bool = True
     enable_speaker_diarization: bool = False
     translation_target_language: str | None = None
@@ -146,6 +147,34 @@ def build_soniox_stt_params(
     if terms:
         params["context"] = {"terms": terms}
     return params
+
+
+def build_livekit_soniox_stt_options(
+    cfg: LiveKitRuntimeConfig,
+    memory: SceneMemoryState | None = None,
+    extra_terms: list[str] | None = None,
+) -> Any:
+    """Build typed livekit.plugins.soniox.STTOptions compatible with plugin >=1.9."""
+    from livekit.plugins import soniox
+
+    terms = extract_soniox_context_terms(memory, extra_terms=extra_terms)
+    context_obj = soniox.ContextObject(terms=terms) if terms else None
+    translation_cfg = (
+        soniox.TranslationConfig(type="one_way", target_language=cfg.translation_target_language)
+        if cfg.translation_target_language
+        else None
+    )
+    return soniox.STTOptions(
+        model=cfg.soniox_stt_model,
+        language_hints=list(cfg.language_hints),
+        enable_language_identification=cfg.enable_language_identification,
+        enable_speaker_diarization=cfg.enable_speaker_diarization,
+        enable_agent_text_input=cfg.enable_agent_text_input,
+        enable_echo_cancellation=cfg.enable_echo_cancellation,
+        max_endpoint_delay_ms=cfg.max_endpoint_delay_ms,
+        context=context_obj,
+        translation=translation_cfg,
+    )
 
 
 def build_live_agent_prompt(
@@ -432,7 +461,7 @@ def run_agent() -> None:  # pragma: no cover - requires live LiveKit Cloud sessi
             turn_index=1,
             total_beats=4,
         )
-        stt_params = build_soniox_stt_params(
+        stt_options = build_livekit_soniox_stt_options(
             cfg,
             memory,
             extra_terms=list(prompt_bundle.context_terms),
@@ -443,24 +472,33 @@ def run_agent() -> None:  # pragma: no cover - requires live LiveKit Cloud sessi
             custom_spec=actor.voice_profile,
         )
 
+        soniox_tts: Any | None = None
+        if hasattr(soniox, "TTS"):
+            soniox_tts = soniox.TTS(
+                api_key=cfg.soniox_api_key.get_secret_value(),
+                model=cfg.soniox_tts_model,
+                language=cfg.language_hints[0] if cfg.language_hints else "th",
+                voice=prompt_bundle.voice_id,
+                speed=profile.speed,
+                reduce_silence=True,
+                word_timestamps=True,
+            )
+
         session_kwargs: dict[str, Any] = {
             "stt": soniox.STT(
                 api_key=cfg.soniox_api_key.get_secret_value(),
-                params=soniox.STTOptions(**stt_params),
+                params=stt_options,
             ),
             "llm": _create_llm(),
             "allow_interruptions": cfg.allow_interruptions,
+            "use_tts_aligned_transcript": True,
+            "preemptive_generation": True,
         }
         vad = _load_vad()
         if vad is not None:
             session_kwargs["vad"] = vad
-        if hasattr(soniox, "TTS"):
-            session_kwargs["tts"] = soniox.TTS(
-                api_key=cfg.soniox_api_key.get_secret_value(),
-                model=cfg.soniox_tts_model,
-                voice=prompt_bundle.voice_id,
-                speed=profile.speed,
-            )
+        if soniox_tts is not None:
+            session_kwargs["tts"] = soniox_tts
 
         session = AgentSession(**session_kwargs)
 
@@ -470,6 +508,54 @@ def run_agent() -> None:  # pragma: no cover - requires live LiveKit Cloud sessi
                 await ctx.room.local_participant.publish_data(encoded, reliable=True)
             except Exception:
                 logger.debug("failed publishing livekit data event", exc_info=True)
+
+        @session.on("user_input_transcribed")
+        def _on_user_transcribed(ev: Any) -> None:
+            text = str(getattr(ev, "transcript", "") or "").strip()
+            is_final = bool(getattr(ev, "is_final", False))
+            lang = getattr(ev, "language", None)
+            if is_final and soniox_tts is not None and isinstance(lang, str):
+                code = lang.strip().lower()[:2]
+                if len(code) == 2 and code.isalpha():
+                    try:
+                        soniox_tts.update_options(language=code)
+                    except Exception:
+                        logger.debug("skipping unsupported tts language %s", code)
+            if text:
+                asyncio.create_task(
+                    _publish_ui_event(
+                        {
+                            "type": "caption",
+                            "speaker": "player",
+                            "text": text,
+                            "isFinal": is_final,
+                        }
+                    )
+                )
+
+        @session.on("conversation_item_added")
+        def _on_conversation_item(ev: Any) -> None:
+            item = getattr(ev, "item", None)
+            if getattr(item, "role", None) != "assistant":
+                return
+            raw_text = str(getattr(item, "text_content", "") or "").strip()
+            clean = strip_audio_tags(raw_text).strip()
+            if clean:
+                asyncio.create_task(
+                    _publish_ui_event(
+                        {
+                            "type": "caption",
+                            "speaker": "agent",
+                            "text": clean,
+                        }
+                    )
+                )
+
+        @session.on("agent_state_changed")
+        def _on_agent_state(ev: Any) -> None:
+            state = str(getattr(ev, "new_state", "") or "").strip()
+            if state:
+                asyncio.create_task(_publish_ui_event({"type": "agent_state", "state": state}))
 
         @ctx.room.on("data_received")
         def _on_data_received(packet: Any) -> None:
