@@ -1,3 +1,4 @@
+import audioManifestJson from '../audio-manifest.json' with { type: 'json' }
 import manifest from '../manifest.json' with { type: 'json' }
 
 export type AssetId = keyof typeof manifest
@@ -8,9 +9,26 @@ export type AssetEntry = {
   src: Record<string, string>
 }
 
+export type AudioAssetId = keyof typeof audioManifestJson
+export type AudioAssetEntry = {
+  kind: 'bgm' | 'sting'
+  path: string
+  durationMs: number
+  lufsTarget: number
+  license: string
+  source: string
+}
+
 const entries: Record<string, AssetEntry> = manifest
+export const audioManifest: Record<AudioAssetId, AudioAssetEntry> = audioManifestJson as Record<
+  AudioAssetId,
+  AudioAssetEntry
+>
 
 export const hasAsset = (id: string): id is AssetId => id in entries
+export const hasAudioAsset = (id: string): id is AudioAssetId => id in audioManifest
+
+export const audioAssetUrl = (id: AudioAssetId): string => `/${audioManifest[id].path}`
 
 function sortedRenditions(id: AssetId): readonly (readonly [width: number, path: string])[] {
   return Object.entries(entries[id]?.src ?? {})

@@ -2,6 +2,11 @@ import { z } from 'zod'
 import { cleanSingleLineText } from './player.ts'
 import { Slug } from './scenario.ts'
 
+export const REMIX_POLICIES = ['off', 'template', 'full'] as const
+/** Controls how an episode may be remixed without leaking secret endings (`template` strips secrets server-side). */
+export const RemixPolicy = z.enum(REMIX_POLICIES)
+export type RemixPolicy = z.infer<typeof RemixPolicy>
+
 export const STORY_BLOCK_KINDS = ['narrator', 'scene', 'interlude', 'branch', 'ending'] as const
 export const StoryBlockKind = z.enum(STORY_BLOCK_KINDS)
 export type StoryBlockKind = z.infer<typeof StoryBlockKind>

@@ -1,16 +1,43 @@
-import { existsSync } from 'node:fs'
+import { existsSync, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { loadScenarios } from '@ep/scenarios'
 import { expect, test } from 'vitest'
 import manifest from '../manifest.json' with { type: 'json' }
-import { assetPath, assetSrcSet, assetUrl, hasAsset } from './index.ts'
+import {
+  assetPath,
+  assetSrcSet,
+  assetUrl,
+  audioAssetUrl,
+  audioManifest,
+  hasAsset,
+  hasAudioAsset,
+} from './index.ts'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
+const MAX_AUDIO_BYTES = 2 * 1024 * 1024
 
 test('every manifest rendition exists on disk', () => {
   for (const entry of Object.values(manifest))
     for (const rel of Object.values(entry.src))
       expect(existsSync(`${ROOT}public/${rel}`), rel).toBe(true)
+})
+
+test('every CC0 audio asset exists on disk, has license metadata, and is <= 2 MB', () => {
+  for (const [id, entry] of Object.entries(audioManifest)) {
+    const abs = `${ROOT}public/${entry.path}`
+    expect(existsSync(abs), abs).toBe(true)
+    expect(statSync(abs).size).toBeLessThanOrEqual(MAX_AUDIO_BYTES)
+    expect(entry.license).toBe('CC0-1.0')
+    expect(entry.lufsTarget).toBe(-16)
+    expect(hasAudioAsset(id)).toBe(true)
+  }
+  for (const s of loadScenarios().stages) {
+    const stingId = `audio.sting.${s.spec.id}`
+    expect(hasAudioAsset(stingId), stingId).toBe(true)
+    if (hasAudioAsset(stingId)) {
+      expect(audioAssetUrl(stingId)).toMatch(/^\/audio\/sting-.*\.m4a$/)
+    }
+  }
 })
 
 test('assetPath, assetUrl and assetSrcSet resolve valid renditions', () => {
