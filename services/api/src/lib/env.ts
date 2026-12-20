@@ -39,10 +39,38 @@ const RawEnv = z
     REDIS_URL: NonEmpty,
     LLM_MODE: z.enum(['mock', 'gemini', 'openrouter', 'auto']).default('mock'),
     VOICE_MODE: z.enum(['mock', 'soniox']).default('mock'),
+    SONIOX_API_KEY: z.string().trim().optional(),
+    GCS_AUDIO_BUCKET: z.string().trim().optional(),
+    GCS_SIGNER_EMAIL: z.string().trim().optional(),
+    GCS_SIGNER_PRIVATE_KEY: z.string().trim().optional(),
+    LIVEKIT_URL: z.string().trim().optional(),
+    LIVEKIT_API_KEY: z.string().trim().optional(),
+    LIVEKIT_API_SECRET: z.string().trim().optional(),
     GOOGLE_CLIENT_ID: z.string().trim().optional(),
     GOOGLE_CLIENT_SECRET: z.string().trim().optional(),
   })
   .superRefine((data, ctx) => {
+    if (data.VOICE_MODE === 'soniox' && !data.SONIOX_API_KEY) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['SONIOX_API_KEY'],
+        message: 'SONIOX_API_KEY is required when VOICE_MODE=soniox',
+      })
+    }
+    const gcsParts = [
+      Boolean(data.GCS_AUDIO_BUCKET),
+      Boolean(data.GCS_SIGNER_EMAIL),
+      Boolean(data.GCS_SIGNER_PRIVATE_KEY),
+    ]
+    const gcsCount = gcsParts.filter(Boolean).length
+    if (gcsCount > 0 && gcsCount < 3) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['GCS_AUDIO_BUCKET'],
+        message:
+          'GCS_AUDIO_BUCKET, GCS_SIGNER_EMAIL, and GCS_SIGNER_PRIVATE_KEY must all be set together',
+      })
+    }
     if (data.NODE_ENV === 'production') {
       if (!data.APP_ORIGIN.startsWith('https://')) {
         ctx.addIssue({
