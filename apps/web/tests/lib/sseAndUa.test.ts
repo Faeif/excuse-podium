@@ -1,0 +1,69 @@
+import { describe, expect, test } from 'vitest'
+import {
+  buildFakePhaseEvent,
+  buildFakeRoomSnapshot,
+  isFakeRoomEnabled,
+} from '../../src/lib/fakeRoom.ts'
+import {
+  computeReconnectDelayMs,
+  INITIAL_ROOM_STREAM_STATE,
+  roomStreamReducer,
+} from '../../src/lib/sse.ts'
+import { detectInAppBrowser, getInAppBrowserBannerText } from '../../src/lib/ua.ts'
+
+describe('SSE useReducer, clock offset, monotonic seq dedupe, & reconnect backoff (#17 GP-01)', () => {
+  test('hydrates snapshot, computes clockOffset, ignores duplicate/older seq, and applies phase.changed', () => {
+    const snap = buildFakeRoomSnapshot('R327', 'classroom-r301', 'LOBBY')
+    const s1 = roomStreamReducer(INITIAL_ROOM_STREAM_STATE, {
+      type: 'event',
+      receivedAtMs: snap.serverNow - 250,
+      event: {
+        type: 'room.snapshot',
+        roomCode: 'R327',
+        seq: 1,
+        serverNow: snap.serverNow,
+        snapshot: snap,
+      },
+    })
+    expect(s1.status).toBe('connected')
+    expect(s1.lastSeq).toBe(1)
+    expect(s1.clockOffsetMs).toBe(250)
+
+    // Duplicate seq=1 is dropped
+    const dup = roomStreamReducer(s1, {
+      type: 'event',
+      receivedAtMs: snap.serverNow,
+      event: buildFakePhaseEvent('R327', 1, 'EYECATCH'),
+    })
+    expect(dup.snapshot?.phase).toBe('LOBBY')
+
+    // Monotonic seq=2 advances cleanly
+    const s2 = roomStreamReducer(s1, {
+      type: 'event',
+      receivedAtMs: snap.serverNow,
+      event: buildFakePhaseEvent('R327', 2, 'SHOWTIME'),
+    })
+    expect(s2.lastSeq).toBe(2)
+    expect(s2.snapshot?.phase).toBe('SHOWTIME')
+    expect(s2.snapshot?.activeDefendantSeat).toBe(1)
+
+    // Exponential backoff caps cleanly at 10s
+    expect(computeReconnectDelayMs(0)).toBe(500)
+    expect(computeReconnectDelayMs(1)).toBe(1000)
+    expect(computeReconnectDelayMs(10)).toBe(10_000)
+  })
+
+  test('detects LINE/Instagram/Facebook/TikTok in-app WebViews and ?fake=1 query flag', () => {
+    expect(detectInAppBrowser('Mozilla/5.0 (iPhone) Mobile/15E148 Line/14.1.0')).toBe('line')
+    expect(detectInAppBrowser('Mozilla/5.0 Instagram 312.0.0')).toBe('instagram')
+    expect(detectInAppBrowser('Mozilla/5.0 FBAN/FBIOS')).toBe('facebook')
+    expect(detectInAppBrowser('Mozilla/5.0 TikTok')).toBe('tiktok')
+    expect(detectInAppBrowser('Mozilla/5.0 Safari/604.1')).toBeNull()
+
+    expect(getInAppBrowserBannerText('line')).toContain('LINE')
+    expect(getInAppBrowserBannerText(null)).toBeNull()
+
+    expect(isFakeRoomEnabled('?fake=1&stage=dorm-night')).toBe(true)
+    expect(isFakeRoomEnabled('?stage=dorm-night')).toBe(false)
+  })
+})

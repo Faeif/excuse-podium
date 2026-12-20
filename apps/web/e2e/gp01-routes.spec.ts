@@ -1,0 +1,43 @@
+import { expect, test } from '@playwright/test'
+
+test('navigates catalog -> episode detail -> create remix -> settings -> privacy cleanly', async ({
+  page,
+}) => {
+  await page.goto('/episodes')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('คลังด่าน')
+
+  await page
+    .getByRole('link', { name: /ดูรายละเอียด/ })
+    .first()
+    .click()
+  await expect(page).toHaveURL(/\/episodes\//)
+  await expect(page.getByLabel('Background Music Controls')).toBeVisible()
+
+  await page.getByRole('link', { name: /ก๊อปไปแก้/ }).click()
+  await expect(page).toHaveURL(/\/create\?remixOf=/)
+  await expect(page.getByText('ก๊อปเฉพาะโครง · ไม่สปอยล์')).toBeVisible()
+
+  await page.goto('/settings')
+  await expect(page.getByText('เสียงพูดตัวละคร')).toBeVisible()
+  await expect(page.getByText('ลดเสียงเพลงตอนมีคนพูด')).toBeVisible()
+
+  await page.goto('/privacy')
+  await expect(page.getByText('นโยบายความเป็นส่วนตัว')).toBeVisible()
+})
+
+test('?fake=1 switches host room phases to ShowtimeStage and phone phases to Recorder & LiveTalk', async ({
+  page,
+}) => {
+  await page.goto('/room/R327?fake=1')
+  await expect(page.getByText('จอใหญ่โฮสต์ · เฟส LOBBY')).toBeVisible()
+  await page.getByRole('button', { name: 'SHOWTIME', exact: true }).click()
+  await expect(page.getByLabel('Showtime Stage')).toBeVisible()
+
+  await page.goto('/j/R327?fake=1&phase=RECORD')
+  await expect(page.getByLabel('Defendant Voice Recorder')).toBeVisible()
+
+  await page.getByRole('button', { name: 'LIVE', exact: true }).click()
+  await expect(page.getByLabel('Live Talk Full-Bleed Stage')).toBeVisible()
+  await page.getByRole('button', { name: /แชทลับ/ }).click()
+  await expect(page.getByRole('dialog', { name: 'In-Game Secret Phone' })).toBeVisible()
+})
