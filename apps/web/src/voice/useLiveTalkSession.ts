@@ -55,6 +55,56 @@ export interface DmApiResponse {
   }
 }
 
+export interface DmHistoryApiResponse {
+  roomCode: string
+  sceneId: string
+  whispersRemaining: number
+  suspicionRisk: number
+  jealousyAlert: string | null
+  threads: ReadonlyArray<{
+    targetCharacterId: string
+    turnsUsed: number
+    unlockedCardTitle: string | null
+    messages: ReadonlyArray<{
+      id: string
+      sender: 'player' | 'npc'
+      text: string
+      createdAt: string
+    }>
+  }>
+}
+
+/** Merge Postgres-persisted DM threads onto initial cast threads without dropping unsaved local items. */
+export function mergePersistedDmHistory(
+  baseThreads: readonly DmContactThread[],
+  history: DmHistoryApiResponse,
+): DmContactThread[] {
+  const persistedById = new Map(history.threads.map((t) => [t.targetCharacterId, t]))
+  return baseThreads.map((thread) => {
+    const saved = persistedById.get(thread.characterId)
+    if (!saved) return thread
+    const existingIds = new Set(thread.messages.map((m) => m.id))
+    const mergedMessages: DmChatMessage[] = [
+      ...saved.messages.map((m) => ({
+        id: m.id,
+        sender: m.sender,
+        text: m.text,
+      })),
+      ...thread.messages.filter((m) => !saved.messages.some((s) => s.id === m.id)),
+    ]
+    const addedTurns = [...existingIds].filter(
+      (id) => id.endsWith('-p') && !saved.messages.some((s) => s.id === id),
+    ).length
+    return {
+      ...thread,
+      unreadCount: 0,
+      turnsUsed: Math.max(thread.turnsUsed, saved.turnsUsed + addedTurns),
+      unlockedCardTitle: thread.unlockedCardTitle ?? saved.unlockedCardTitle,
+      messages: mergedMessages,
+    }
+  })
+}
+
 export function encodeLiveDataEvent(payload: Record<string, unknown>): Uint8Array<ArrayBuffer> {
   const bytes = new TextEncoder().encode(JSON.stringify(payload))
   const copy = new Uint8Array(new ArrayBuffer(bytes.byteLength))
@@ -108,6 +158,35 @@ export function useLiveTalkSession(params: LiveTalkSessionParams) {
   useEffect(() => {
     setDmThreads([...params.initialThreads])
   }, [params.initialThreads])
+
+  useEffect(() => {
+    if (!params.enabled || !params.playerToken) return
+    let active = true
+    const url = `${roomPath}/dm/history?sceneId=${encodeURIComponent(params.sceneId)}`
+    fetch(url, {
+      headers: { Authorization: `Bearer ${params.playerToken}` },
+      signal: AbortSignal.timeout(8_000),
+    })
+      .then(async (res) => {
+        if (!res.ok || !active) return
+        const data = (await res.json()) as DmHistoryApiResponse
+        if (!active || !Array.isArray(data.threads)) return
+        setDmThreads((prev) => mergePersistedDmHistory(prev, data))
+        if (typeof data.whispersRemaining === 'number') {
+          setWhispersRemaining((prev) => Math.min(prev, data.whispersRemaining))
+        }
+        if (typeof data.suspicionRisk === 'number') {
+          setSuspicionRisk((prev) => Math.max(prev, data.suspicionRisk))
+        }
+        if (data.jealousyAlert) {
+          setJealousyAlert((prev) => prev ?? data.jealousyAlert)
+        }
+      })
+      .catch(() => undefined)
+    return () => {
+      active = false
+    }
+  }, [params.enabled, params.playerToken, params.sceneId, roomPath])
 
   useEffect(() => {
     if (!params.enabled || !params.playerToken) return
