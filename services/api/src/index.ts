@@ -5,6 +5,7 @@ import { serve } from '@hono/node-server'
 import { checkPostgres, createPgPool } from './adapters/postgres.ts'
 import { RedisRoomStore, RoomPubSubHub } from './adapters/pubsub.ts'
 import { checkRedis, createRedisClient, createRedisSubscriberClient } from './adapters/redis.ts'
+import { PostgresWalletStore } from './adapters/wallet.ts'
 import { createApp } from './app.ts'
 import { createAuth } from './lib/auth.ts'
 import { parseApiEnv } from './lib/env.ts'
@@ -28,7 +29,17 @@ const redis = createRedisClient(env.REDIS_URL, logger)
 const redisSub = createRedisSubscriberClient(env.REDIS_URL, logger)
 const roomStore = new RedisRoomStore(redis, logger)
 const pubsubHub = new RoomPubSubHub(redis, redisSub, logger)
+const walletStore = new PostgresWalletStore(pool)
 const auth = createAuth(pool, env)
+
+walletStore.ensureSchema().catch((err) => {
+  logger.warn({ err }, 'wallet schema init deferred until first request')
+})
+
+const getAuthUserId = async (req: Request): Promise<string | null> => {
+  const session = await auth.api.getSession({ headers: req.headers })
+  return session?.user?.id ?? null
+}
 
 const app = createApp({
   env,
@@ -36,16 +47,21 @@ const app = createApp({
   checkPostgres: () => checkPostgres(pool, logger),
   checkRedis: () => checkRedis(redis, logger),
   authHandler: (req) => auth.handler(req),
+  billing: {
+    walletStore,
+    getAuthUserId,
+  },
   liveTalk: {
     isPlayerRevoked: (code, playerId) => roomStore.isPlayerKicked(code, playerId),
+    walletStore,
   },
   roomRealtime: {
     store: roomStore,
     hub: pubsubHub,
     roomTokenSecret: env.ROOM_TOKEN_SECRET,
     getHostSession: async (req) => {
-      const session = await auth.api.getSession({ headers: req.headers })
-      return session?.user?.id ? { userId: session.user.id } : null
+      const userId = await getAuthUserId(req)
+      return userId ? { userId } : null
     },
   },
 })

@@ -9,8 +9,8 @@ const MAX_VOICE_NOTE_BYTES = 262_144
 
 export const LIVEKIT_TOKEN_TTL_SECONDS = 300
 export const LIVEKIT_NBF_LEEWAY_SECONDS = 10
-export const MAX_WHISPERS_PER_SCENE = 2
-export const MAX_TURNS_PER_WHISPER = 2
+export const MAX_WHISPERS_PER_SCENE = 10
+export const MAX_TURNS_PER_WHISPER = 30
 
 const safeSingleLineText = (maxCodePoints: number) =>
   z
@@ -125,8 +125,16 @@ export interface DmQuotaState {
  */
 export class LruDmQuotaStore implements DmQuotaStore {
   private readonly store = new Map<string, DmQuotaState>()
+  private readonly maxWhispers: number
+  private readonly maxTurnsPerWhisper: number
 
-  constructor(private readonly maxEntries = 2000) {}
+  constructor(
+    private readonly maxEntries = 2000,
+    opts?: { maxWhispers?: number; maxTurnsPerWhisper?: number },
+  ) {
+    this.maxWhispers = opts?.maxWhispers ?? MAX_WHISPERS_PER_SCENE
+    this.maxTurnsPerWhisper = opts?.maxTurnsPerWhisper ?? MAX_TURNS_PER_WHISPER
+  }
 
   consume(key: string, targetCharacterId: string): DmQuotaCheckResult {
     const existing = this.store.get(key)
@@ -143,17 +151,17 @@ export class LruDmQuotaStore implements DmQuotaStore {
     const targetTurns = current.turnsByTarget[targetCharacterId] ?? 0
 
     const isNewThread = targetTurns === 0
-    if (isNewThread && current.whispersUsed >= MAX_WHISPERS_PER_SCENE) {
+    if (isNewThread && current.whispersUsed >= this.maxWhispers) {
       return {
         allowed: false,
         whispersRemaining: 0,
         turnsUsedForTarget: targetTurns,
       }
     }
-    if (targetTurns >= MAX_TURNS_PER_WHISPER) {
+    if (targetTurns >= this.maxTurnsPerWhisper) {
       return {
         allowed: false,
-        whispersRemaining: Math.max(0, MAX_WHISPERS_PER_SCENE - current.whispersUsed),
+        whispersRemaining: Math.max(0, this.maxWhispers - current.whispersUsed),
         turnsUsedForTarget: targetTurns,
       }
     }
@@ -166,7 +174,7 @@ export class LruDmQuotaStore implements DmQuotaStore {
 
     return {
       allowed: true,
-      whispersRemaining: Math.max(0, MAX_WHISPERS_PER_SCENE - nextWhispersUsed),
+      whispersRemaining: Math.max(0, this.maxWhispers - nextWhispersUsed),
       turnsUsedForTarget: nextTurns,
     }
   }
@@ -452,7 +460,15 @@ export function detectTtsLanguage(text: string): string {
   return 'en'
 }
 
-async function synthesizeWhisperVoiceNote(params: {
+export const OnDemandVoiceNoteRequest = z
+  .object({
+    turnId: z.string().trim().min(4).max(64),
+    targetCharacterId: Slug,
+    text: safeSingleLineText(180),
+  })
+  .strict()
+
+export async function synthesizeWhisperVoiceNote(params: {
   sonioxApiKey: string
   voiceId: string
   text: string
