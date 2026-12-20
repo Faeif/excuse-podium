@@ -12,7 +12,7 @@ const entries: Record<string, AssetEntry> = manifest
 
 export const hasAsset = (id: string): id is AssetId => id in entries
 
-/** Smallest rendition at least `minWidth` wide, else the largest available. Path is relative to the package root. */
+/** Smallest rendition at least `minWidth` wide, else the largest available. Path is relative to `public/`, which the web app serves at `/`. */
 export function assetPath(id: AssetId, minWidth = 0): string {
   const renditions = Object.entries(entries[id]?.src ?? {})
     .map(([w, path]) => [Number(w), path] as const)

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
-import { renderTheme, THEME_PATH } from './scripts/build-theme.ts'
-import { color } from './src/index.ts'
+import { color } from '../src/index.ts'
+import { renderTheme, THEME_PATH } from './build-theme.ts'
 
 test('committed theme.css matches the token source', () => {
   expect(readFileSync(THEME_PATH, 'utf8')).toBe(renderTheme())

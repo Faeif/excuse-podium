@@ -2,7 +2,7 @@ import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { expect, test } from 'vitest'
-import { loadScenarios, SCENARIOS_DIR } from './src/index.ts'
+import { loadScenarios, SCENARIOS_DIR } from './index.ts'
 
 test('PO content pack loads: 5 stages, 33 situations, 20 challenges', () => {
   const s = loadScenarios()

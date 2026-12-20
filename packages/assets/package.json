@@ -3,8 +3,7 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts",
-    "./files/*": "./files/*"
+    ".": "./src/index.ts"
   },
   "devDependencies": {
     "@ep/scenarios": "workspace:*"
