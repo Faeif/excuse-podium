@@ -1,6 +1,7 @@
 import json
 import logging
 import threading
+import time
 from typing import Protocol, Self
 
 import httpx
@@ -45,13 +46,20 @@ def build_isolated_user_payload(prompt: CastPromptInput) -> str:
     """Normalize and cap player speech at 600 chars inside a nonce-tagged JSON data block."""
     tag = f"DEFENDANT_SPEECH_{prompt.nonce}"
     safe_speech = normalize_transcript(prompt.transcript, max_chars=LLM_TRANSCRIPT_MAX_CHARS)
-    return json.dumps(
-        {
-            "situation": prompt.situation,
-            "defendant_speech": f"<{tag}>{safe_speech}</{tag}>",
-        },
-        ensure_ascii=False,
-    )
+    payload: dict[str, object] = {
+        "situation": prompt.situation,
+        "defendant_speech": f"<{tag}>{safe_speech}</{tag}>",
+    }
+    if prompt.display_name:
+        safe_name = normalize_transcript(prompt.display_name, max_chars=32)
+        payload["defendant_name"] = f"<{tag}>{safe_name}</{tag}>"
+    if prompt.previous_turns_summary:
+        safe_prev = [
+            f"<{tag}>{normalize_transcript(line, max_chars=140)}</{tag}>"
+            for line in prompt.previous_turns_summary[:3]
+        ]
+        payload["previous_defendants"] = safe_prev
+    return json.dumps(payload, ensure_ascii=False)
 
 
 class MockLLMClient:
@@ -115,7 +123,12 @@ class GeminiDirectClient:
         if not text:
             raise LLMProviderError("gemini returned empty text")
         raw = parse_raw_cast_reply(text)
-        return clamp_cast_reply(prompt.cast_id, raw, provider=f"gemini:{self._model}")
+        return clamp_cast_reply(
+            prompt.cast_id,
+            raw,
+            provider=f"gemini:{self._model}"[:64],
+            fallback_line=prompt.fallback_line,
+        )
 
 
 class OpenRouterClient:
@@ -188,18 +201,41 @@ class OpenRouterClient:
         if not isinstance(content, str) or not content.strip():
             raise LLMProviderError("openrouter returned null/empty content")
         raw = parse_raw_cast_reply(content)
-        return clamp_cast_reply(prompt.cast_id, raw, provider=f"openrouter:{self._model}")
+        return clamp_cast_reply(
+            prompt.cast_id,
+            raw,
+            provider=f"openrouter:{self._model}"[:64],
+            fallback_line=prompt.fallback_line,
+        )
 
 
 class FallbackLLMClient:
     """Tries primary provider, fails over to secondary, and finally emits explicit fallback=True."""
 
-    def __init__(self, primary: LLMClient, secondary: LLMClient | None = None) -> None:
+    def __init__(
+        self,
+        primary: LLMClient,
+        secondary: LLMClient | None = None,
+        *,
+        total_budget_s: float | None = None,
+    ) -> None:
         self._primary = primary
         self._secondary = secondary
+        self._total_budget_s = total_budget_s
         self._lock = threading.Lock()
         self.failover_count = 0
         self.stock_fallback_count = 0
+
+    def close(self) -> None:
+        for client in (self._primary, self._secondary):
+            if client is not None and hasattr(client, "close"):
+                client.close()  # type: ignore[misc]
+
+    def __enter__(self) -> Self:
+        return self
+
+    def __exit__(self, *_: object) -> None:
+        self.close()
 
     @staticmethod
     def _error_context(err: Exception) -> dict[str, object]:
@@ -209,6 +245,7 @@ class FallbackLLMClient:
         return ctx
 
     def generate_cast_reply(self, prompt: CastPromptInput) -> CastReply:
+        started = time.monotonic()
         try:
             return self._primary.generate_cast_reply(prompt)
         except Exception as primary_err:
@@ -216,7 +253,9 @@ class FallbackLLMClient:
                 "primary llm failed; attempting failover",
                 extra={"cast_id": prompt.cast_id, **self._error_context(primary_err)},
             )
-            if self._secondary is not None:
+            elapsed = time.monotonic() - started
+            within_budget = self._total_budget_s is None or elapsed < (self._total_budget_s * 0.85)
+            if self._secondary is not None and within_budget:
                 with self._lock:
                     self.failover_count += 1
                 try:
@@ -243,21 +282,39 @@ def create_llm_client(settings: WorkerSettings) -> LLMClient:
     if settings.llm_mode == "mock":
         return MockLLMClient()
 
+    has_gemini = bool(
+        settings.gemini_api_key and settings.gemini_api_key.get_secret_value().strip()
+    )
+    has_openrouter = bool(
+        settings.openrouter_api_key and settings.openrouter_api_key.get_secret_value().strip()
+    )
+    dual_provider = settings.llm_mode == "auto" and has_gemini and has_openrouter
+    primary_timeout = (
+        max(0.5, settings.llm_timeout_seconds * 0.55)
+        if dual_provider
+        else settings.llm_timeout_seconds
+    )
+    secondary_timeout = (
+        max(0.5, settings.llm_timeout_seconds * 0.4)
+        if dual_provider
+        else settings.llm_timeout_seconds
+    )
+
     gemini: LLMClient | None = None
-    if settings.gemini_api_key and settings.gemini_api_key.get_secret_value().strip():
+    if has_gemini and settings.gemini_api_key is not None:
         gemini = GeminiDirectClient(
             api_key=settings.gemini_api_key.get_secret_value().strip(),
             model=settings.gemini_model,
-            timeout_s=settings.llm_timeout_seconds,
+            timeout_s=primary_timeout,
             max_output_tokens=settings.llm_max_output_tokens,
         )
 
     openrouter: LLMClient | None = None
-    if settings.openrouter_api_key and settings.openrouter_api_key.get_secret_value().strip():
+    if has_openrouter and settings.openrouter_api_key is not None:
         openrouter = OpenRouterClient(
             api_key=settings.openrouter_api_key.get_secret_value().strip(),
             model=settings.openrouter_model,
-            timeout_s=settings.llm_timeout_seconds,
+            timeout_s=secondary_timeout if dual_provider else primary_timeout,
             max_output_tokens=settings.llm_max_output_tokens,
             base_url=settings.openrouter_base_url,
         )
@@ -271,7 +328,11 @@ def create_llm_client(settings: WorkerSettings) -> LLMClient:
             raise RuntimeError("OPENROUTER_API_KEY missing for LLM_MODE=openrouter")
         return FallbackLLMClient(primary=openrouter, secondary=None)
     if gemini is not None:
-        return FallbackLLMClient(primary=gemini, secondary=openrouter)
+        return FallbackLLMClient(
+            primary=gemini,
+            secondary=openrouter,
+            total_budget_s=settings.llm_timeout_seconds if dual_provider else None,
+        )
     if openrouter is None:
         raise RuntimeError("No LLM provider key configured for LLM_MODE=auto")
     return FallbackLLMClient(primary=openrouter, secondary=None)
