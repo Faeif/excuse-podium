@@ -6,7 +6,14 @@ export const ApiErrorCode = z.enum([
   'FORBIDDEN',
   'CSRF_ORIGIN_MISMATCH',
   'NOT_FOUND',
+  'ROOM_NOT_FOUND',
+  'ROOM_FULL',
+  'INVALID_ROOM_TOKEN',
+  'QUOTA_EXCEEDED',
+  'ALREADY_VOTED',
+  'INVALID_PHASE',
   'RATE_LIMITED',
+  'MIC_REQUIRED',
   'INTERNAL_ERROR',
 ])
 export type ApiErrorCode = z.infer<typeof ApiErrorCode>

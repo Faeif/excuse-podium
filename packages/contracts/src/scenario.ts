@@ -4,8 +4,14 @@ export const LOCALES = ['th', 'en'] as const
 export const Locale = z.enum(LOCALES)
 export type Locale = z.infer<typeof Locale>
 
-const Slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+export const Slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+export type Slug = z.infer<typeof Slug>
+export const EpochMs = z.number().int().nonnegative()
 export const AssetId = z.string().regex(/^[a-z]+(?:\.[a-z0-9-]+)+$/)
+export const StorageObjectKey = z
+  .string()
+  .regex(/^[a-zA-Z0-9][a-zA-Z0-9/_\-.]{0,255}$/)
+  .refine((k) => !k.includes('..'), { message: 'storage key must not contain path traversal' })
 const Text = z.string().trim().min(1)
 
 export const CastRole = z.enum(['lead', 'bubble'])
@@ -50,41 +56,50 @@ export type DeckContent = z.infer<typeof DeckContent>
 const Seconds = z.number().int().positive()
 const Points = z.number().int()
 
-export const GameRules = z.object({
-  defendantsPerRound: z.number().int().min(1),
-  seconds: z.object({
-    eyecatch: Seconds,
-    sabotage: Seconds,
-    challengePick: Seconds,
-    prep: Seconds,
-    record: Seconds,
-    twist: Seconds,
-    reconnect: Seconds,
-  }),
-  points: z.object({
-    mustSay: Points,
-    banned: Points,
-    challenge: Points,
-    predictCorrect: Points,
-    juryTop: z.array(Points).min(1),
-  }),
-  limits: z.object({
-    sabotagePerJuror: z.number().int().positive(),
-    sabotagePerDefendant: z.number().int().positive(),
-    challengeChoices: z.number().int().positive(),
-    heckleMaxChars: z.number().int().positive(),
-    heckleCooldownSeconds: Seconds,
-    createCardMaxChars: z.number().int().positive(),
-    twistsPerRound: z.number().int().nonnegative(),
-  }),
-  scoring: z
-    .object({
-      aiWeight: z.number().min(0).max(1),
-      crowdWeight: z.number().min(0).max(1),
-      runoffGap: z.number().nonnegative(),
-    })
-    .refine((s) => Math.abs(s.aiWeight + s.crowdWeight - 1) < 1e-9, {
-      message: 'aiWeight + crowdWeight must equal 1',
-    }),
-})
+export const GameRules = z
+  .object({
+    defendantsPerRound: z.number().int().min(1),
+    seconds: z
+      .object({
+        eyecatch: Seconds,
+        sabotage: Seconds,
+        challengePick: Seconds,
+        prep: Seconds,
+        record: Seconds,
+        twist: Seconds,
+        reconnect: Seconds,
+      })
+      .strict(),
+    points: z
+      .object({
+        mustSay: Points,
+        banned: Points,
+        challenge: Points,
+        predictCorrect: Points,
+        juryTop: z.array(Points).min(1),
+      })
+      .strict(),
+    limits: z
+      .object({
+        sabotagePerJuror: z.number().int().positive(),
+        sabotagePerDefendant: z.number().int().positive(),
+        challengeChoices: z.number().int().positive(),
+        heckleMaxChars: z.number().int().positive(),
+        heckleCooldownSeconds: Seconds,
+        createCardMaxChars: z.number().int().positive(),
+        twistsPerRound: z.number().int().nonnegative(),
+      })
+      .strict(),
+    scoring: z
+      .object({
+        aiWeight: z.number().min(0).max(1),
+        crowdWeight: z.number().min(0).max(1),
+        runoffGap: z.number().nonnegative(),
+      })
+      .strict()
+      .refine((s) => Math.abs(s.aiWeight + s.crowdWeight - 1) < 1e-9, {
+        message: 'aiWeight + crowdWeight must equal 1',
+      }),
+  })
+  .strict()
 export type GameRules = z.infer<typeof GameRules>
