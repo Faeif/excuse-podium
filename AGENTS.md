@@ -3,11 +3,21 @@
 Party game for course 240-229 (SDA). Demo: 5 Jan 2026, room R301.
 Plan and decisions: `docs/PLAN.md`. Product: `docs/PRODUCT.md`. Architecture: `docs/ARCHITECTURE.md`. Roadmap and work split: `docs/ROADMAP.md`. Structure and test layers: `docs/STRUCTURE.md`. Security: `docs/SECURITY.md` (read before touching prompts, user input, auth, keys or uploads). Team workflow and review tiers: `CONTRIBUTING.md`.
 
-## Workflow
+## Workflow (`pstack` Ticket-to-Merge Loop — Mandatory on Every Task)
 
-- Decompose work into small units; each ends in machine-verifiable proof (green test, typecheck, runtime output) before the next.
-- "It compiles" is not evidence. Verify on the running surface (curl, Playwright, live room) before claiming done.
-- Smallest change that fully solves the problem. No speculative abstractions, no self-explanatory comments.
+1. **Route & Scope:** Read the GitHub Issue (`gh issue view <n>`) and its Allowed/Off-Limits files. Match the playbook: **Feature** (contract/test first) · **Bug** (failing repro test first, then fix) · **Refactor** (behavior tests first) · **Spike/Perf** (measure baseline first).
+2. **Design Gate (≤5 bullets before coding):** State exact types/state machine, failure modes (timeout, double-click, disconnect, injection), and verification command. Challenge flawed premises honestly instead of agreeing blindly.
+3. **Verifiable Units:** Build one atomic vertical unit at a time; prove each with a green test, `curl`, or Playwright check before moving to the next. ("It compiles" is not evidence.)
+4. **Anti-Slop Pass (before opening PR):** Trim anything speculative — dead code, single-use wrappers, junk-drawer `utils.ts`, verbose comments explaining _what_, or `try/catch` swallowing errors into fake data. Target PR `< 400 LOC`.
+5. **Proof & Ship:** Run `make ci` (+ `make e2e` and `make shots` if `apps/web/` changed) → run AI self-review on the diff (security, races, boundary validation, tap ≥44px) → open PR with `Closes #<n>` + real runtime output → merge exclusively via `make merge PR=<n>`.
+
+## Anti-AI-Slop Code Style (Senior Standard)
+
+- **Make invalid states unrepresentable:** Use discriminated unions / typed state machines over scattered boolean flags (`isLoading && !isError && hasJoined`).
+- **Flat, short, readable:** Early returns over nested `if` pyramids; keep functions ≤40 lines; name by domain intent (`mintPlayerToken`, not `handleData`).
+- **Subtract before you add:** Never add abstractions, factories, or helper hooks until a 3rd real caller exists.
+- **No self-explanatory comments:** Code says _what_; write a 1-line comment ONLY for non-obvious _why_ (Safari ITP quirk, GCP LB CIDR, Redis Lua atomicity).
+- **Test behavior, not implementation:** Assert HTTP/SSE contracts, Redis lock invariants, and user outcomes — never mock internals just to force green tests.
 
 ## Coding principles
 
