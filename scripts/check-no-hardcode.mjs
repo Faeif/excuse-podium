@@ -5,14 +5,17 @@ import { fileURLToPath } from 'node:url'
 const SCANNED_EXTENSIONS = new Set(['.ts', '.tsx', '.js', '.jsx', '.css'])
 const COLOR_LITERAL =
   /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b(?![0-9a-fA-F])|\b(?:rgba?|hsla?)\(/g
+// Tailwind arbitrary values that start with a number, e.g. border-[3px], w-[460px]; var(--token) stays allowed
+const ARBITRARY_NUMBER = /\b[a-z][a-z-]*-\[-?\.?\d[^\]]*\]/g
 
 /** @param {string} text */
 export function findHardcodedColors(text) {
-  return text
-    .split('\n')
-    .flatMap((content, i) =>
-      [...content.matchAll(COLOR_LITERAL)].map((m) => ({ line: i + 1, match: m[0] })),
-    )
+  return text.split('\n').flatMap((content, i) =>
+    [...content.matchAll(COLOR_LITERAL), ...content.matchAll(ARBITRARY_NUMBER)].map((m) => ({
+      line: i + 1,
+      match: m[0],
+    })),
+  )
 }
 
 /** @param {string} dir @returns {{ file: string, line: number, match: string }[]} */

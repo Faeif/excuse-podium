@@ -61,6 +61,9 @@ export const shadow = {
   float: '0 12px 32px rgba(0, 0, 0, 0.45)',
 } as const
 
+/** Named spacing steps outside Tailwind's 4px scale; `press` = how far a sticker button sinks (matches offset.sm). */
+export const space = { press: '3px' } as const
+
 export const motion = {
   fast: '150ms',
   normal: '300ms',

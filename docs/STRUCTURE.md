@@ -70,6 +70,6 @@ docs/                     PLAN, ARCHITECTURE, SECURITY, adr/, research/
 1. ชื่อบอกความหมาย ไม่ต้องมีคอมเมนต์อธิบายว่าทำอะไร — คอมเมนต์เฉพาะ "ทำไม"
 2. ฟังก์ชันสั้นทำอย่างเดียว ไฟล์ < 400 บรรทัด ซ้อน if ไม่เกิน 3 ชั้น (ใช้ early return)
 3. ข้อมูลจากภายนอก parse ที่ขอบระบบครั้งเดียว ข้างในเชื่อ type ได้
-4. ไม่มี magic number/สี/ข้อความในโค้ด — อยู่ใน tokens / scenarios / i18n
+4. ไม่มี magic number/สี/ข้อความในโค้ด — อยู่ใน tokens / scenarios / i18n · Tailwind ห้าม `[3px]` แบบพิมพ์เลขเอง ใช้ utility หรือเพิ่ม token (ADR-009) · ใช้ซ้ำด้วย component ไม่ใช่ copy class
 5. ทำให้ state ผิดเกิดไม่ได้ด้วย type (เช่น phase เป็น union ไม่ใช่ boolean หลายตัว)
 6. เขียนเท่าที่ต้องใช้ตอนนี้ ไม่เผื่ออนาคต
