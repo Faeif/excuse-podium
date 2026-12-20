@@ -1,13 +1,22 @@
 # Excuse Podium V3 — Engineering Instructions
 
 Party game for course 240-229 (SDA). Demo: 5 Jan 2026, room R301.
-Plan and decisions: `docs/PLAN.md`. Product: `docs/PRODUCT.md`. Architecture: `docs/ARCHITECTURE.md`. Structure and test layers: `docs/STRUCTURE.md`. Security: `docs/SECURITY.md` (read before touching prompts, user input, auth, keys or uploads).
+Plan and decisions: `docs/PLAN.md`. Product: `docs/PRODUCT.md`. Architecture: `docs/ARCHITECTURE.md`. Roadmap and work split: `docs/ROADMAP.md`. Structure and test layers: `docs/STRUCTURE.md`. Security: `docs/SECURITY.md` (read before touching prompts, user input, auth, keys or uploads). Team workflow and review tiers: `CONTRIBUTING.md`.
 
 ## Workflow
 
 - Decompose work into small units; each ends in machine-verifiable proof (green test, typecheck, runtime output) before the next.
 - "It compiles" is not evidence. Verify on the running surface (curl, Playwright, live room) before claiming done.
 - Smallest change that fully solves the problem. No speculative abstractions, no self-explanatory comments.
+
+## Coding principles
+
+Adapted from [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) (MIT).
+
+1. **Think before coding.** State assumptions. If a request has several readings, list them instead of picking one silently. If something is unclear, stop and ask. Say so when a simpler approach exists.
+2. **Simplicity first.** Minimum code that solves the task. No features, options, abstractions or error handling for cases nobody asked for. If 200 lines could be 50, rewrite.
+3. **Surgical changes.** Every changed line traces to the task. Do not reformat, refactor or "improve" neighbouring code; match the existing style. Remove only what your change made unused; mention other dead code instead of deleting it.
+4. **Goal-driven execution.** Turn the task into a check first ("fix bug" → failing test that reproduces it), then loop until it passes. For multi-step work, write `step → verify: check` before starting.
 
 ## Zero-hardcode invariants
 
