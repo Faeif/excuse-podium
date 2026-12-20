@@ -1,0 +1,47 @@
+{
+  "invalidRemixPolicies": ["secret", ""],
+  "invalidBgmSpecs": [
+    {
+      "kind": "youtube",
+      "videoId": "too-short",
+      "title": "Bad ID"
+    },
+    {
+      "kind": "youtube",
+      "videoId": "dQw4w9WgXcQ",
+      "title": "Explicit Null Fallback",
+      "fallbackPresetId": null
+    },
+    {
+      "kind": "uploaded",
+      "storageKey": "../secrets/key.mp3",
+      "title": "Traversal Attempt"
+    },
+    {
+      "kind": "preset",
+      "assetId": "lobby",
+      "title": "Volume Out Of Bounds",
+      "defaultVolume": 1.5
+    }
+  ],
+  "invalidLocalizedOverlays": [
+    {
+      "episodeId": "classroom-r301",
+      "sourceLocale": "INVALID_LOCALE",
+      "targetLocale": "en",
+      "sourceHash": "a1b2c3d4e5f60718",
+      "title": "Bad Locale",
+      "tagline": "Tag",
+      "situation": "Sit"
+    },
+    {
+      "episodeId": "classroom-r301",
+      "sourceLocale": "th",
+      "targetLocale": "en",
+      "sourceHash": "short",
+      "title": "Bad Hash",
+      "tagline": "Tag",
+      "situation": "Sit"
+    }
+  ]
+}

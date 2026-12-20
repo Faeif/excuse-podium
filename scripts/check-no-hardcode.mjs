@@ -4,12 +4,14 @@ import { fileURLToPath } from 'node:url'
 
 const SCANNED_EXTENSIONS = new Set(['.ts', '.tsx', '.js', '.jsx', '.css'])
 const TEST_FILE = /\.(test|spec)\.[cm]?[jt]sx?$/
+const THAI_UI_COPY_ALLOWLIST = new Set(['fakeRoom.ts'])
 const COLOR_LITERAL =
   /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b(?![0-9a-fA-F])|\b(?:rgba?|hsla?|oklch|oklab|lab|lch|color-mix)\(/g
 // Block arbitrary numeric literals for design-token properties (text, radius, border, shadow, spacing),
 // while allowing layout geometry (grid-cols, aspect, min-h, max-h, z, top/left, rotate, flex, basis) and var(--token).
 const ARBITRARY_TOKEN_NUMBER =
   /\b(?:text|rounded(?:-[trblse]{1,2})?|border(?:-[trblxyse])?|shadow|p[trblxyse]?|m[trblxyse]?|gap(?:-[xy])?|space-[xy]|translate-[xy]|ring|outline)-\[-?\.?\d[^\]]*\]/g
+const THAI_TEXT_LITERAL = /[\u0E00-\u0E7F]+/g
 
 /** Strip JS/CSS comments while preserving line count so reported line numbers stay exact.
  * @param {string} text
@@ -71,29 +73,56 @@ export function findHardcodedColors(text) {
     )
 }
 
-/** @param {string} target @returns {{ file: string, line: number, match: string }[]} */
+/** Detect hardcoded Thai UI copy in `apps/web/src` outside comments.
+ * @param {string} text
+ */
+export function findHardcodedThai(text) {
+  return stripComments(text)
+    .split('\n')
+    .flatMap((content, i) => {
+      const m = content.match(THAI_TEXT_LITERAL)
+      return m ? [{ line: i + 1, match: m[0] }] : []
+    })
+}
+
+/** @param {string} target @returns {{ file: string, line: number, match: string, kind: 'token' | 'i18n' }[]} */
 export function scanDir(target) {
   if (!existsSync(target)) return []
   const st = statSync(target)
   if (st.isFile()) {
     const name = basename(target)
     if (!SCANNED_EXTENSIONS.has(extname(name)) || TEST_FILE.test(name)) return []
-    return findHardcodedColors(readFileSync(target, 'utf8')).map((hit) => ({
+    const content = readFileSync(target, 'utf8')
+    const tokenHits = findHardcodedColors(content).map((hit) => ({
       file: target,
+      kind: /** @type {const} */ ('token'),
       ...hit,
     }))
+    const thaiHits = THAI_UI_COPY_ALLOWLIST.has(name)
+      ? []
+      : findHardcodedThai(content).map((hit) => ({
+          file: target,
+          kind: /** @type {const} */ ('i18n'),
+          ...hit,
+        }))
+    return [...tokenHits, ...thaiHits]
   }
   return readdirSync(target, { withFileTypes: true }).flatMap((entry) => {
     const path = join(target, entry.name)
     if (entry.isDirectory()) return scanDir(path)
     if (!SCANNED_EXTENSIONS.has(extname(entry.name)) || TEST_FILE.test(entry.name)) return []
-    return findHardcodedColors(readFileSync(path, 'utf8')).map((hit) => ({ file: path, ...hit }))
+    return scanDir(path)
   })
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const hits = process.argv.slice(2).flatMap(scanDir)
-  for (const h of hits)
-    console.error(`${h.file}:${h.line}  ${h.match}  → use a token from @ep/tokens`)
+  for (const h of hits) {
+    const hint =
+      h.kind === 'i18n'
+        ? 'move UI copy to @ep/i18n and render via t(...)'
+        : 'use a token from @ep/tokens'
+    console.error(`${h.file}:${h.line}  ${h.match}  → ${hint}`)
+  }
   if (hits.length > 0) process.exit(1)
 }

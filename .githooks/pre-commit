@@ -32,7 +32,9 @@ done < <(git diff --cached --name-only --diff-filter=AM -z -- '*.py')
 if [ "${#py_staged[@]}" -gt 0 ]; then
   if [ -f services/worker/pyproject.toml ] && command -v uv >/dev/null 2>&1; then
     uv run --project services/worker ruff check --force-exclude "${py_staged[@]}"
+    uv run --project services/worker ruff format --check --force-exclude "${py_staged[@]}"
   else
     ruff check --force-exclude "${py_staged[@]}"
+    ruff format --check --force-exclude "${py_staged[@]}"
   fi
 fi
