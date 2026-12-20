@@ -12,6 +12,14 @@ test('every color token becomes a Tailwind color variable', () => {
   for (const name of Object.keys(color)) expect(css).toContain(`--color-${name}:`)
 })
 
-test('Tailwind default palette is wiped so off-token classes do not exist', () => {
-  expect(renderTheme()).toContain('--color-*: initial;')
+test('Tailwind default palette and blurred drop-shadows are wiped', () => {
+  const css = renderTheme()
+  expect(css).toContain('--color-*: initial;')
+  expect(css).toContain('--drop-shadow-*: initial;')
+})
+
+test('motion durations emit Tailwind v4 --transition-duration-* variables', () => {
+  const css = renderTheme()
+  expect(css).toContain('--transition-duration-fast: 150ms;')
+  expect(css).toContain('--transition-duration-normal: 300ms;')
 })
