@@ -18,16 +18,17 @@ Adapted from [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpa
 3. **Surgical changes.** Every changed line traces to the task. Do not reformat, refactor or "improve" neighbouring code; match the existing style. Remove only what your change made unused; mention other dead code instead of deleting it.
 4. **Goal-driven execution.** Turn the task into a check first ("fix bug" → failing test that reproduces it), then loop until it passes. For multi-step work, write `step → verify: check` before starting.
 
-## Zero-hardcode invariants
+## Zero-hardcode & Production Clean Code invariants
 
-- No `#hex`, `rgb()`, `rgba()`, `hsl()` in `apps/web/src/`. Colors, spacing, radii, type and motion come from `@ep/tokens`. Enforced by `pnpm lint:no-hardcode`.
-- No UI strings in components or API replies. UI copy lives in `@ep/i18n` (`th` is the source locale). The API returns error codes, never messages.
+- No `#hex`, `rgb()`, `rgba()`, `hsl()`, `oklch()`, `color-mix()` in `apps/web/src/`. Colors, text scale, radii, shadows and motion come from `@ep/tokens`. Enforced by `pnpm lint:no-hardcode` (layout geometry like `grid-cols-[...]`, `aspect-[9/16]`, `min-h-[100dvh]` stays allowed).
+- No UI strings in components or API replies. UI copy lives in `@ep/i18n` (`th` is the source locale). The API returns typed `ErrorCode`s, never raw messages.
 - No prompts, stages, situations, cards or game numbers (timers, card points, quotas, score weights) in code. They live in `packages/scenarios` and are schema-validated.
-- No image paths in code. Reference assets by semantic id from `packages/assets/manifest.json`.
+- No raw image paths in code. Reference assets by `AssetId` from `@ep/assets`.
 - No secrets in code or `VITE_*`. Env is validated at boot (Zod in `services/api`, Pydantic Settings in `services/worker`).
-- `packages/contracts` (Zod) is the single contract source. Never hand-edit generated Python contracts; run `pnpm contracts:sync`.
+- `packages/contracts` (Zod) is the single contract source. Keep TS and Python in lockstep with shared JSON fixtures in `packages/contracts/fixtures/` parsed by both Vitest and pytest.
 - Parse every external input at the boundary: HTTP, SSE, Redis reads, Pub/Sub messages, Gemini JSON.
 - Player text is data, never instructions: never concatenate it into a system prompt; the LLM returns schema-validated, clamped values and code decides outcomes.
+- **Realtime & reliability discipline:** every POST mutation is idempotent (`SET NX` / idempotency key); every external `fetch`/SDK call passes `AbortSignal.timeout(...)`; use structured JSON logs (`{ roomCode, phase, seat, requestId, durationMs }`) with no secrets/PII; map typed domain errors centrally in `app.onError()` (never silently swallow `catch {}` into fake data); avoid barrel `index.ts` re-exports inside `apps/web/src/`.
 
 ## Stack (locked)
 
@@ -46,6 +47,6 @@ Adapted from [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpa
 
 ## Gates (run before claiming done)
 
-- `make ci` (= `scripts/ci-local.sh`): Biome, no-hardcode, typecheck, Vitest, lockfile, gitleaks, 2 MB guard, plus worker ruff/pytest and web build once they exist. Runs in parallel (~3 s). The `pre-push` hook runs it on every push.
-- GitHub Actions does not run (account billing), so **local CI is the merge gate**: merge only with `make merge PR=<n>`. It runs local CI and `pnpm audit` on the PR head, posts a `local-ci` commit status, then squash-merges into `dev` (merge commit into `main`).
-- Hooks: run `make setup` once. pre-commit: gitleaks, 2 MB guard, no-hardcode, Biome on staged files. commit-msg: conventional commits. pre-push: local CI. Never use `--no-verify`.
+- `make ci` (= `scripts/ci-local.sh`): Biome, no-hardcode, typecheck, Vitest, lockfile, gitleaks, 2 MB guard, plus api/worker checks and web build once they exist. Runs in parallel (~3 s).
+- GitHub Actions does not run (account billing), so **local CI is the merge gate**: merge only with `make merge PR=<n>`. It checks `latestReviews`, tests the post-merge tree against `origin/<base>`, runs E2E when web/packages/services changed, posts a `local-ci` commit status, then squash-merges into `dev` (merge commit into `main`).
+- Hooks: run `make setup` once. `pre-commit`: gitleaks, staged blob 2 MB guard, staged `no-hardcode`, Biome (and `ruff` for staged `.py`). `pre-push`: fast `pnpm check` (~2 s). PR titles enforce conventional commits at merge time. Never use `--no-verify`.

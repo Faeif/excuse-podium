@@ -5,38 +5,65 @@ import { describe, expect, test } from 'vitest'
 import { findHardcodedColors, scanDir } from './check-no-hardcode.mjs'
 
 describe('findHardcodedColors', () => {
-  test('flags hex, rgb, rgba and hsl literals with line numbers', () => {
-    const src =
-      'a { color: #FFD23F; }\nb { background: rgba(0, 0, 0, 0.5); }\nc { fill: hsl(10 20% 30%); }'
-    expect(findHardcodedColors(src).map((h) => h.line)).toEqual([1, 2, 3])
+  test('flags hex, rgb, rgba, hsl, oklch and color-mix literals with line numbers', () => {
+    const src = [
+      'a { color: #FFD23F; }',
+      'b { background: rgba(0, 0, 0, 0.5); }',
+      'c { fill: hsl(10 20% 30%); }',
+      'd { color: oklch(0.7 0.2 120); }',
+      'e { color: color-mix(in srgb, red, blue); }',
+    ].join('\n')
+    expect(findHardcodedColors(src).map((h) => h.line)).toEqual([1, 2, 3, 4, 5])
   })
 
-  test('flags Tailwind arbitrary numbers but not token arbitrary values or indexing', () => {
-    const src =
-      'a = "border-[3px] p-4"\nb = "active:translate-x-[-2px]"\nc = "shadow-[var(--offset-sm)_var(--color-onair)] border-3"\nd = stages[index] + list[0]'
+  test('flags arbitrary numeric values for token properties but allows layout geometry and vars', () => {
+    const src = [
+      'a = "border-[3px] p-[13px] text-[15px] rounded-[10px]"',
+      'b = "active:translate-x-[-2px]"',
+      'c = "shadow-[var(--offset-sm)_var(--color-onair)] border-3"',
+      'd = "grid-cols-[1fr_2fr] aspect-[9/16] min-h-[100dvh] max-h-[80vh] z-[60] top-[12%] rotate-[1.5deg]"',
+      'e = stages[index] + list[0]',
+      'f = /room-[0-9]+/.test(code)',
+    ].join('\n')
     expect(findHardcodedColors(src).map((h) => h.match)).toEqual([
       'border-[3px]',
+      'p-[13px]',
+      'text-[15px]',
+      'rounded-[10px]',
       'translate-x-[-2px]',
     ])
   })
 
+  test('ignores comments while preserving reported line numbers', () => {
+    const src = [
+      '// see PR #123 and replaces border-[3px]',
+      '/* block comment #FFD23F',
+      '   still comment text-[14px] */',
+      'const real = "#14110F"',
+    ].join('\n')
+    expect(findHardcodedColors(src)).toEqual([{ line: 4, match: '#14110F' }])
+  })
+
   test('accepts token variables and non-color hashes', () => {
-    const src = "a { color: var(--ep-marquee); }\nconst id = '#app'\nconst n = '#1234567'"
+    const src = "a { color: var(--color-marquee); }\nconst id = '#app'\nconst n = '#1234567'"
     expect(findHardcodedColors(src)).toEqual([])
   })
 })
 
 describe('scanDir', () => {
-  test('reports offending files and ignores other extensions', () => {
+  test('reports offending files, accepts single file path, and ignores tests and other extensions', () => {
     const root = mkdtempSync(join(tmpdir(), 'nohc-'))
     mkdirSync(join(root, 'ui'))
-    writeFileSync(join(root, 'ui', 'Card.tsx'), 'const s = { color: "#14110F" }')
-    writeFileSync(join(root, 'ui', 'ok.css'), '.a { color: var(--ep-ink); }')
+    const card = join(root, 'ui', 'Card.tsx')
+    writeFileSync(card, 'const s = { color: "#14110F" }')
+    writeFileSync(join(root, 'ui', 'Card.test.tsx'), 'const fixture = "#14110F"')
+    writeFileSync(join(root, 'ui', 'ok.css'), '.a { color: var(--color-ink); }')
     writeFileSync(join(root, 'notes.md'), '#14110F')
-    expect(scanDir(root).map((h) => h.file)).toEqual([join(root, 'ui', 'Card.tsx')])
+    expect(scanDir(root).map((h) => h.file)).toEqual([card])
+    expect(scanDir(card).map((h) => h.file)).toEqual([card])
   })
 
-  test('missing directory has nothing to scan', () => {
+  test('missing path has nothing to scan', () => {
     expect(scanDir(join(tmpdir(), 'does-not-exist-nohc'))).toEqual([])
   })
 })

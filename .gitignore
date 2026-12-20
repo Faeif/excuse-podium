@@ -15,4 +15,4 @@ __pycache__/
 docs/research/assets-raw/
 test-results/
 playwright-report/
-screenshots/
+/apps/web/screenshots/
