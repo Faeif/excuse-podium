@@ -1,0 +1,380 @@
+import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
+import type { TurnResponse, TurnStamp } from '@ep/contracts'
+import { motion, useReducedMotion } from 'motion/react'
+import { stages } from '../content.ts'
+import type { SonioxToken } from '../voice/sonioxClient.ts'
+
+export interface ShowtimeScoreChip {
+  playerId: string
+  displayName: string
+  totalScore: number
+  mysteryHidden: boolean
+  active?: boolean
+}
+
+export interface FloatingReaction {
+  id: string
+  label: string
+  count: number
+}
+
+export interface ShowtimeStageProps {
+  stageId?: string
+  stageTitle: string
+  defendantName: string
+  defendantSeat: number
+  durationSeconds: number
+  believabilityPole: number
+  playbackMs: number
+  phase?: 'replay' | 'verdict'
+  tokens: readonly SonioxToken[]
+  result: TurnResponse
+  castNamesById?: Record<string, string>
+  jurorNamesById?: Record<string, string>
+  scoreChips: readonly ShowtimeScoreChip[]
+  reactions: readonly FloatingReaction[]
+  onNext?: () => void
+}
+
+const DEFAULT_CAST_NAMES: Record<string, string> = Object.fromEntries(
+  stages.flatMap((s) => Object.entries(s.text.cast).map(([id, meta]) => [id, meta.name])),
+)
+
+export function resolveCastName(castId: string, overrides?: Record<string, string>): string {
+  return overrides?.[castId] ?? DEFAULT_CAST_NAMES[castId] ?? 'พิธีกร'
+}
+
+export function poleToSavedPercent(believabilityPole: number): number {
+  const clamped = Math.max(-100, Math.min(100, believabilityPole))
+  return Math.round(((clamped + 100) / 200) * 100)
+}
+
+export function getActiveTokenIndex(tokens: readonly SonioxToken[], playbackMs: number): number {
+  for (let i = 0; i < tokens.length; i++) {
+    const t = tokens[i]
+    if (t && playbackMs >= t.startMs && playbackMs <= Math.max(t.endMs, t.startMs + 250)) {
+      return i
+    }
+  }
+  return -1
+}
+
+export function computeTokenHighlights(
+  tokens: readonly SonioxToken[],
+  mustWords: readonly string[],
+  bannedWords: readonly string[],
+): Array<'none' | 'must' | 'banned'> {
+  const joined = tokens
+    .map((t) => t.text)
+    .join('')
+    .toLowerCase()
+  const marks: Array<'none' | 'must' | 'banned'> = tokens.map(() => 'none')
+  const spans: Array<{ start: number; end: number }> = []
+  let cursor = 0
+  for (const t of tokens) {
+    spans.push({ start: cursor, end: cursor + t.text.length })
+    cursor += t.text.length
+  }
+
+  const markMatches = (words: readonly string[], kind: 'must' | 'banned') => {
+    for (const rawWord of words) {
+      const needle = rawWord.trim().toLowerCase()
+      if (!needle) continue
+      let from = 0
+      while (from < joined.length) {
+        const idx = joined.indexOf(needle, from)
+        if (idx === -1) break
+        const end = idx + needle.length
+        for (let i = 0; i < spans.length; i++) {
+          const sp = spans[i]
+          if (sp && sp.start < end && sp.end > idx) {
+            marks[i] = kind
+          }
+        }
+        from = end
+      }
+    }
+  }
+
+  markMatches(mustWords, 'must')
+  markMatches(bannedWords, 'banned')
+  return marks
+}
+
+export function formatScoreChipValue(
+  chip: Pick<ShowtimeScoreChip, 'totalScore' | 'mysteryHidden'>,
+): string {
+  return chip.mysteryHidden ? '???' : String(Math.round(chip.totalScore))
+}
+
+function resolveCastPortrait(
+  stageId: string | undefined,
+  castId: string,
+  pose: string,
+): string | null {
+  if (!stageId) return null
+  const poseAsset = `cast.${stageId}.${castId}.${pose}` as AssetId
+  if (hasAsset(poseAsset)) return assetUrl(poseAsset, 360)
+  const neutralAsset = `cast.${stageId}.${castId}.neutral` as AssetId
+  if (hasAsset(neutralAsset)) return assetUrl(neutralAsset, 360)
+  return null
+}
+
+const STAMP_LABELS: Record<TurnStamp, { headline: string; sub: string; badgeClass: string }> = {
+  saved: { headline: 'ผ่าน!', sub: 'คำตัดสิน · รอดตัว', badgeClass: 'border-ink bg-saved text-ink' },
+  cap: { headline: 'CAP!', sub: 'คำตัดสิน · ไม่ผ่าน', badgeClass: 'border-ink bg-onair text-cream' },
+  chaos: { headline: 'CHAOS!', sub: 'คำตัดสิน · ปั่นจัด', badgeClass: 'border-ink bg-chaos text-ink' },
+}
+
+export function ShowtimeStage({
+  stageId,
+  stageTitle,
+  defendantName,
+  defendantSeat,
+  durationSeconds,
+  believabilityPole,
+  playbackMs,
+  phase,
+  tokens,
+  result,
+  castNamesById,
+  jurorNamesById = {},
+  scoreChips,
+  reactions,
+  onNext,
+}: ShowtimeStageProps) {
+  const reducedMotion = useReducedMotion()
+  const savedPct = poleToSavedPercent(believabilityPole)
+  const capPct = 100 - savedPct
+  const activeIdx = getActiveTokenIndex(tokens, playbackMs)
+  const highlights = computeTokenHighlights(tokens, result.matchedMustWords, result.hitBannedWords)
+  const lastTokenEnd = tokens.length > 0 ? Math.max(...tokens.map((t) => t.endMs)) : 0
+  let runningOffset = 0
+  const keyedTokens = tokens.map((tok, i) => {
+    const offset = runningOffset
+    runningOffset += tok.text.length
+    return { tok, offset, mark: highlights[i] ?? 'none', isActive: i === activeIdx }
+  })
+  const effectivePhase: 'replay' | 'verdict' =
+    phase ?? (tokens.length === 0 || playbackMs > lastTokenEnd ? 'verdict' : 'replay')
+
+  const firstBannedIdx = highlights.indexOf('banned')
+  const snipeStartMs = firstBannedIdx >= 0 ? (tokens[firstBannedIdx]?.startMs ?? 0) : 0
+  const primarySnipe = result.snipedHits[0]
+  const snipeRevealed =
+    Boolean(primarySnipe) && (effectivePhase === 'verdict' || playbackMs >= snipeStartMs)
+
+  const leadReply = result.replies[0]
+  const sideReplies = result.replies.slice(1)
+  const stampMeta = STAMP_LABELS[result.stamp]
+  const leadPortrait = leadReply
+    ? resolveCastPortrait(stageId, leadReply.castId, leadReply.pose)
+    : null
+
+  return (
+    <motion.section
+      aria-label="Showtime Stage"
+      animate={snipeRevealed && !reducedMotion ? { x: [0, -6, 6, -4, 4, 0] } : { x: 0 }}
+      transition={{ duration: 0.35 }}
+      className="relative flex min-h-full w-full flex-col justify-between overflow-hidden rounded-card border-3 border-ink bg-ink p-5 text-cream shadow-stage motion-reduce:transform-none"
+    >
+      {/* Top Bar: Episode + Live Believability Pole */}
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <span className="font-display text-title font-black italic tracking-tight text-marquee">
+            EXCUSE PODIUM
+          </span>
+          <span className="rounded-pill border-2 border-cream bg-ink-soft px-3 py-1 font-display text-caption font-bold text-cream">
+            {stageTitle}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2 rounded-pill border-2 border-cream bg-ink-soft px-3 py-1">
+          <span className="rounded-pill bg-onair px-2 py-0.5 font-display text-micro font-extrabold text-cream">
+            CAP!
+          </span>
+          <div
+            title="Live Believability Pole"
+            className="flex h-3 w-40 overflow-hidden rounded-pill border-2 border-ink bg-ink"
+          >
+            <div
+              className="h-full bg-onair transition-all duration-normal motion-reduce:transition-none"
+              style={{ width: `${capPct}%` }}
+            />
+            <div
+              className="h-full bg-saved transition-all duration-normal motion-reduce:transition-none"
+              style={{ width: `${savedPct}%` }}
+            />
+          </div>
+          <span className="rounded-pill bg-saved px-2 py-0.5 font-display text-micro font-extrabold text-ink">
+            รอด!
+          </span>
+          <span className="font-display text-caption font-bold text-cream">
+            หลอดเชื่อสด · รอด {savedPct}%
+          </span>
+        </div>
+
+        <span className="rounded-pill bg-onair px-3 py-1 font-display text-caption font-extrabold text-cream">
+          ● ON AIR
+        </span>
+      </header>
+
+      {/* Middle: Side Bubble Roasts (Verdict) + Floating Reactions + Lead Portrait */}
+      <div className="my-4 grid grid-cols-3 items-center gap-4">
+        <div className="min-w-0 flex flex-col gap-2">
+          {effectivePhase === 'verdict' && sideReplies[0] && (
+            <div className="rounded-card border-3 border-ink bg-paper p-3 text-ink shadow-offset-chaos">
+              <span className="inline-block rounded-pill bg-chaos px-2 py-0.5 font-display text-micro font-extrabold text-ink">
+                {resolveCastName(sideReplies[0].castId, castNamesById)}
+              </span>
+              <p className="mt-1 break-words font-display text-body font-bold text-ink">
+                “{sideReplies[0].line}”
+              </p>
+            </div>
+          )}
+        </div>
+
+        <div className="min-w-0 flex flex-col items-center justify-center gap-2">
+          {leadPortrait && (
+            <img
+              src={leadPortrait}
+              alt={leadReply ? resolveCastName(leadReply.castId, castNamesById) : stageTitle}
+              className="max-h-44 object-contain"
+            />
+          )}
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {reactions.slice(0, 6).map((r) => (
+              <span
+                key={r.id}
+                className="rounded-pill border-2 border-ink bg-marquee px-3 py-1 font-display text-label font-extrabold text-ink shadow-offset-onair"
+              >
+                {r.label} x{r.count}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div className="min-w-0 flex flex-col gap-2">
+          {effectivePhase === 'verdict' && sideReplies[1] && (
+            <div className="rounded-card border-3 border-ink bg-paper p-3 text-ink shadow-offset-drama">
+              <span className="inline-block rounded-pill bg-drama px-2 py-0.5 font-display text-micro font-extrabold text-ink">
+                {resolveCastName(sideReplies[1].castId, castNamesById)}
+              </span>
+              <p className="mt-1 break-words font-display text-body font-bold text-ink">
+                “{sideReplies[1].line}”
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Center Verdict Dialogue + Word-Pop Subtitles + SNIPED + Stamp */}
+      <div aria-live="polite" className="relative mx-auto flex w-full max-w-3xl flex-col gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          {snipeRevealed && primarySnipe ? (
+            <div className="rounded-pill border-3 border-ink bg-marquee px-4 py-1 font-display text-label font-black text-ink shadow-offset-onair">
+              SNIPED +{primarySnipe.bonusPoints} · โดย{' '}
+              {jurorNamesById[primarySnipe.thrownByPlayerId] ?? 'ลูกขุน'}
+            </div>
+          ) : (
+            <span />
+          )}
+
+          {effectivePhase === 'verdict' && (
+            <motion.div
+              initial={reducedMotion ? false : { scale: 2, rotate: -14, opacity: 0 }}
+              animate={{ scale: 1, rotate: 4, opacity: 1 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 20 }}
+              className={`rounded-card border-3 px-4 py-1 text-center shadow-stage ${stampMeta.badgeClass}`}
+            >
+              <p className="font-display text-heading font-black leading-none">
+                {stampMeta.headline}
+              </p>
+              <p className="font-display text-micro font-bold">{stampMeta.sub}</p>
+            </motion.div>
+          )}
+        </div>
+
+        <div className="rounded-card border-3 border-logic bg-paper p-4 text-ink shadow-stage">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="rounded-pill bg-logic px-3 py-0.5 font-display text-caption font-bold text-cream">
+              {effectivePhase === 'verdict' && leadReply
+                ? `${resolveCastName(leadReply.castId, castNamesById)} ตัดสินแล้ว`
+                : `กำลังฟังคลิปแก้ตัว · ${defendantName}`}
+            </span>
+            {effectivePhase === 'verdict' && (
+              <span className="rounded-pill bg-ink px-3 py-0.5 font-display text-caption font-extrabold text-marquee">
+                {result.aiScore} / 1000
+              </span>
+            )}
+          </div>
+
+          {effectivePhase === 'verdict' && leadReply && (
+            <p className="mt-2 break-words font-display text-heading font-black text-ink">
+              “{leadReply.line}”
+            </p>
+          )}
+
+          {/* Word-Pop Transcript Strip (continuous Thai without broken spacing) */}
+          <div className="mt-3 max-h-40 overflow-y-auto break-words rounded-md bg-ink p-3 text-body text-cream">
+            {keyedTokens.length > 0 ? (
+              keyedTokens.map(({ tok, offset, mark, isActive }) => (
+                <span
+                  key={`${offset}-${tok.startMs}-${tok.endMs}`}
+                  className={`inline rounded-sm transition-colors motion-reduce:transition-none ${
+                    mark === 'banned'
+                      ? 'bg-onair px-1 font-bold text-cream'
+                      : mark === 'must'
+                        ? 'bg-saved px-1 font-bold text-ink'
+                        : isActive
+                          ? 'bg-marquee px-1 font-bold text-ink'
+                          : 'text-cream-dim'
+                  }`}
+                >
+                  {tok.text}
+                </span>
+              ))
+            ) : (
+              <span className="text-cream-dim">“{result.transcript}”</span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Score Chips (with ??? Mystery Reveal) + Next CTA */}
+      <footer className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          {scoreChips.map((chip) => (
+            <span
+              key={chip.playerId}
+              className={`rounded-pill border-2 border-ink px-3 py-1 font-display text-label font-extrabold ${
+                chip.mysteryHidden
+                  ? 'bg-ink-soft text-marquee'
+                  : chip.active
+                    ? 'bg-logic text-cream'
+                    : 'bg-marquee text-ink'
+              }`}
+            >
+              {chip.displayName} {formatScoreChipValue(chip)}
+            </span>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-3">
+          <span className="text-small text-cream-dim">
+            {defendantName} · จำเลย {defendantSeat} · {durationSeconds.toFixed(1)} วิ
+          </span>
+          {onNext && (
+            <button
+              type="button"
+              onClick={onNext}
+              className="min-h-11 cursor-pointer rounded-pill border-3 border-ink bg-marquee px-5 py-2 font-display text-label font-extrabold text-ink shadow-offset-onair transition-transform duration-fast ease-pop motion-reduce:transition-none hover:-translate-y-0.5 focus-visible:outline-4 focus-visible:outline-cream active:translate-x-press active:translate-y-press active:shadow-none"
+            >
+              คนต่อไป / โหวต →
+            </button>
+          )}
+        </div>
+      </footer>
+    </motion.section>
+  )
+}

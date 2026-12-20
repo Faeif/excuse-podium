@@ -22,6 +22,12 @@ from worker.scoring.deterministic import (
     compute_turn_stamp,
     evaluate_turn_cpu_job,
 )
+from worker.tts import (
+    AudioStorageUploader,
+    TTSClient,
+    create_tts_client,
+    strip_audio_tags,
+)
 
 logger = logging.getLogger("worker.pipeline")
 
@@ -34,6 +40,8 @@ class TurnPipeline:
         settings: WorkerSettings,
         llm_client: LLMClient | None = None,
         scenario_loader: ScenarioLoader | None = None,
+        tts_client: TTSClient | None = None,
+        audio_uploader: AudioStorageUploader | None = None,
         *,
         use_process_pool: bool = True,
         max_cpu_workers: int = 2,
@@ -41,11 +49,17 @@ class TurnPipeline:
         self._settings = settings
         self._llm = llm_client or create_llm_client(settings)
         self._scenarios = scenario_loader or ScenarioLoader()
+        self._tts = tts_client or create_tts_client(settings)
+        self._audio_uploader = audio_uploader
         self._use_process_pool = use_process_pool
         self._max_cpu_workers = max_cpu_workers
-        self._pool: ProcessPoolExecutor | None = (
-            ProcessPoolExecutor(max_workers=max_cpu_workers) if use_process_pool else None
-        )
+        self._pool: ProcessPoolExecutor | None = None
+        if use_process_pool:
+            try:
+                self._pool = ProcessPoolExecutor(max_workers=max_cpu_workers)
+            except Exception:
+                self.close()
+                raise
 
     def _reset_pool(self) -> None:
         if self._pool is not None:
@@ -62,6 +76,7 @@ class TurnPipeline:
             self._pool = None
         if hasattr(self._llm, "close"):
             self._llm.close()  # type: ignore[misc]
+        self._tts.close()
 
     def __enter__(self) -> Self:
         return self
@@ -135,18 +150,49 @@ class TurnPipeline:
             injection_detected=cpu_eval.suspicious_injection,
         )
 
-        wire_replies = [
-            CastReplyWireContract(
-                castId=r.cast_id,
-                line=sanitize_cast_line(r.line, max_chars=140),
-                score=r.score,
-                scoreDelta=r.score_delta,
-                pose=r.pose,
-                provider=r.provider[:64],
-                fallback=r.fallback,
+        stage = self._scenarios.load_stage(req.stageId, req.locale)
+        prompt_fallbacks = {p.cast_id: p.fallback_line for p in prompts}
+        lead_cast_id = next((c.id for c in stage.cast if c.role == "lead"), stage.cast[0].id)
+        lead_reply = next((r for r in cast_replies if r.cast_id == lead_cast_id), cast_replies[0])
+        tts_object_key = f"rooms/{req.roomCode}/s{req.seat}-{req.turnId}-tts.mp3"
+        tts_result = self._tts.synthesize(
+            text=lead_reply.line,
+            cast_id=lead_reply.cast_id,
+            object_key=tts_object_key,
+        )
+
+        persisted_tts_key: str | None = None
+        if tts_result.audio_bytes and tts_result.audio_key and self._audio_uploader is not None:
+            try:
+                if self._audio_uploader.upload(
+                    tts_result.audio_key, tts_result.audio_bytes, tts_result.content_type
+                ):
+                    persisted_tts_key = tts_result.audio_key
+            except Exception:
+                logger.warning("tts audio upload failed", extra={"audio_key": tts_result.audio_key})
+
+        wire_replies: list[CastReplyWireContract] = []
+        for r in cast_replies:
+            stripped = strip_audio_tags(r.line)
+            used_fallback = r.fallback
+            if not stripped:
+                stripped = prompt_fallbacks.get(r.cast_id, "ขอเวลาตั้งสติแป๊บนะ!")
+                used_fallback = True
+            wire_replies.append(
+                CastReplyWireContract(
+                    castId=r.cast_id,
+                    line=sanitize_cast_line(
+                        stripped,
+                        fallback=prompt_fallbacks.get(r.cast_id, "ขอเวลาตั้งสติแป๊บนะ!"),
+                        max_chars=140,
+                    ),
+                    score=r.score,
+                    scoreDelta=r.score_delta,
+                    pose=r.pose,
+                    provider=r.provider[:64],
+                    fallback=used_fallback,
+                )
             )
-            for r in cast_replies
-        ]
         sniped_hits = [
             SnipedHitContract(
                 word=h.word,
@@ -162,7 +208,7 @@ class TurnPipeline:
             seat=req.seat,
             transcript=cpu_eval.normalized_transcript[:600],
             replies=wire_replies,
-            leadTtsAudioKey=None,
+            leadTtsAudioKey=persisted_tts_key,
             detScore=cpu_eval.m_det_score,
             inputMultiplier=input_multiplier,
             aiScore=ai_score,
