@@ -406,6 +406,10 @@ async function callOpenRouterDm(
       model,
       max_tokens: 120,
       temperature: 0.85,
+      provider: { data_collection: 'deny' },
+      reasoning: model.includes('gemini-3.5')
+        ? { effort: 'minimal', exclude: true }
+        : { enabled: false },
       messages: [
         { role: 'system', content: systemInstruction },
         { role: 'user', content: userContent },
@@ -481,16 +485,17 @@ export function createLiveDmDispatcher(cfg: LiveDmDispatcherConfig): DmTurnDispa
     const { systemInstruction, userContent } = buildDmPromptPayload(input)
     let replyText: string | null = null
 
-    const tryGemini =
-      (cfg.llmMode === 'gemini' || cfg.llmMode === 'auto') && Boolean(cfg.geminiApiKey)
     const tryOpenRouter =
       (cfg.llmMode === 'openrouter' || cfg.llmMode === 'auto') && Boolean(cfg.openrouterApiKey)
+    const tryGemini =
+      (cfg.llmMode === 'gemini' || cfg.llmMode === 'auto') && Boolean(cfg.geminiApiKey)
 
-    if (tryGemini && cfg.geminiApiKey) {
+    // OpenRouter primary -> Google Gemini direct fallback
+    if (tryOpenRouter && cfg.openrouterApiKey) {
       try {
-        replyText = await callGeminiDm(
-          cfg.geminiApiKey,
-          cfg.geminiModel ?? 'gemini-3.5-flash-lite',
+        replyText = await callOpenRouterDm(
+          cfg.openrouterApiKey,
+          cfg.openrouterModel ?? 'google/gemini-3.1-flash-lite',
           systemInstruction,
           userContent,
           doFetch,
@@ -499,11 +504,11 @@ export function createLiveDmDispatcher(cfg: LiveDmDispatcherConfig): DmTurnDispa
         replyText = null
       }
     }
-    if (!replyText && tryOpenRouter && cfg.openrouterApiKey) {
+    if (!replyText && tryGemini && cfg.geminiApiKey) {
       try {
-        replyText = await callOpenRouterDm(
-          cfg.openrouterApiKey,
-          cfg.openrouterModel ?? 'google/gemini-3.5-flash-lite',
+        replyText = await callGeminiDm(
+          cfg.geminiApiKey,
+          cfg.geminiModel ?? 'gemini-3.5-flash-lite',
           systemInstruction,
           userContent,
           doFetch,

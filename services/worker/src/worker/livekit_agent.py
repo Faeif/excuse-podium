@@ -339,23 +339,13 @@ class LiveKitLlmSpec:
 
 
 def build_livekit_llm_spec(settings: WorkerSettings) -> LiveKitLlmSpec:
-    """Resolve the live LLM backend for LiveKit (Gemini primary, OpenRouter fallback)."""
-    has_gemini = bool(
-        settings.gemini_api_key and settings.gemini_api_key.get_secret_value().strip()
-    )
+    """Resolve the live LLM backend for LiveKit (OpenRouter primary, Google direct fallback)."""
     has_or = bool(
         settings.openrouter_api_key and settings.openrouter_api_key.get_secret_value().strip()
     )
-    if (
-        settings.llm_mode in ("gemini", "auto")
-        and has_gemini
-        and settings.gemini_api_key is not None
-    ):
-        return LiveKitLlmSpec(
-            provider="google",
-            model=settings.gemini_model,
-            api_key=SecretStr(settings.gemini_api_key.get_secret_value().strip()),
-        )
+    has_gemini = bool(
+        settings.gemini_api_key and settings.gemini_api_key.get_secret_value().strip()
+    )
     if (
         settings.llm_mode in ("openrouter", "auto")
         and has_or
@@ -367,8 +357,18 @@ def build_livekit_llm_spec(settings: WorkerSettings) -> LiveKitLlmSpec:
             api_key=SecretStr(settings.openrouter_api_key.get_secret_value().strip()),
             base_url=settings.openrouter_base_url,
         )
+    if (
+        settings.llm_mode in ("gemini", "auto")
+        and has_gemini
+        and settings.gemini_api_key is not None
+    ):
+        return LiveKitLlmSpec(
+            provider="google",
+            model=settings.gemini_model,
+            api_key=SecretStr(settings.gemini_api_key.get_secret_value().strip()),
+        )
     raise ValueError(
-        "LiveKit agent requires GEMINI_API_KEY or OPENROUTER_API_KEY (and LLM_MODE != mock)"
+        "LiveKit agent requires OPENROUTER_API_KEY or GEMINI_API_KEY (and LLM_MODE != mock)"
     )
 
 

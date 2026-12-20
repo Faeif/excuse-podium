@@ -21,7 +21,7 @@ class WorkerSettings(BaseSettings):
     gemini_model: str = "gemini-3.5-flash-lite"
 
     openrouter_api_key: SecretStr | None = None
-    openrouter_model: str = "google/gemini-3.5-flash-lite"
+    openrouter_model: str = "google/gemini-3.1-flash-lite"
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
 
     soniox_api_key: SecretStr | None = None
