@@ -71,6 +71,26 @@ const RawEnv = z
           'GCS_AUDIO_BUCKET, GCS_SIGNER_EMAIL, and GCS_SIGNER_PRIVATE_KEY must all be set together',
       })
     }
+    const lkParts = [
+      Boolean(data.LIVEKIT_URL),
+      Boolean(data.LIVEKIT_API_KEY),
+      Boolean(data.LIVEKIT_API_SECRET),
+    ]
+    const lkCount = lkParts.filter(Boolean).length
+    if (lkCount > 0 && lkCount < 3) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['LIVEKIT_URL'],
+        message: 'LIVEKIT_URL, LIVEKIT_API_KEY, and LIVEKIT_API_SECRET must all be set together',
+      })
+    }
+    if (data.LIVEKIT_URL && !/^wss?:\/\//.test(data.LIVEKIT_URL)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['LIVEKIT_URL'],
+        message: 'LIVEKIT_URL must start with ws:// or wss://',
+      })
+    }
     if (data.NODE_ENV === 'production') {
       if (!data.APP_ORIGIN.startsWith('https://')) {
         ctx.addIssue({

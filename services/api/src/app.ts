@@ -5,6 +5,7 @@ import { isAllowedMutationOrigin, sanitizeRequestId } from './domain/security.ts
 import type { ApiEnv } from './lib/env.ts'
 import { AppError } from './lib/errors.ts'
 import type { Logger } from './lib/logger.ts'
+import { type LiveTalkRouteDeps, registerLiveTalkRoutes } from './routes/liveTalk.ts'
 import { registerVoiceRoutes } from './routes/voice.ts'
 
 export type AppDeps = {
@@ -14,6 +15,7 @@ export type AppDeps = {
   checkRedis: () => Promise<ProbeResult>
   authHandler: (req: Request) => Promise<Response> | Response
   fetchFn?: typeof fetch
+  liveTalk?: Omit<LiveTalkRouteDeps, 'env'>
 }
 
 type AppVariables = {
@@ -101,7 +103,12 @@ export function createApp(deps: AppDeps) {
 
   app.on(['GET', 'POST'], '/api/auth/*', (c) => deps.authHandler(c.req.raw))
 
-  registerVoiceRoutes(app, { env: deps.env, fetchFn: deps.fetchFn })
+  registerVoiceRoutes(app, {
+    env: deps.env,
+    fetchFn: deps.fetchFn,
+    isPlayerRevoked: deps.liveTalk?.isPlayerRevoked,
+  })
+  registerLiveTalkRoutes(app, { env: deps.env, ...deps.liveTalk })
 
   app.notFound((c) => c.json({ error: 'NOT_FOUND' }, 404))
 

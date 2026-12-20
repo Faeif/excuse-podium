@@ -203,8 +203,20 @@ def _normalize_clean_text(raw: str) -> str:
     return " ".join(text.split())
 
 
-def get_voice_profile(cast_id: str, voice_override_id: str | None = None) -> VoiceProfile:
-    base = DEFAULT_VOICE_PROFILES.get(cast_id, FALLBACK_VOICE_PROFILE)
+def get_voice_profile(
+    cast_id: str,
+    voice_override_id: str | None = None,
+    custom_spec: VoiceProfile | None = None,
+) -> VoiceProfile:
+    """Resolve a character's voice profile.
+
+    Priority:
+    1. Data-driven `custom_spec` from a User-Created or AI-Generated EpisodeSpec (UGC-first!).
+    2. Built-in official preset in `DEFAULT_VOICE_PROFILES`.
+    3. Language-agnostic `FALLBACK_VOICE_PROFILE`.
+    Any explicit `voice_override_id` (e.g., cloned Soniox voice) overrides `voice_id`.
+    """
+    base = custom_spec or DEFAULT_VOICE_PROFILES.get(cast_id, FALLBACK_VOICE_PROFILE)
     if voice_override_id and voice_override_id.strip():
         return VoiceProfile(
             cast_id=base.cast_id,

@@ -6,7 +6,7 @@
     "dev": "tsx watch src/index.ts",
     "start": "tsx src/index.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run src",
+    "test": "vitest run src tests",
     "auth:migrate": "pnpm exec auth migrate --config src/lib/auth-cli.ts"
   },
   "dependencies": {
