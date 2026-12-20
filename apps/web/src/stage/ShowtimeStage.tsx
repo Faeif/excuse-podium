@@ -3,6 +3,7 @@ import type { TurnResponse, TurnStamp } from '@ep/contracts'
 import { motion, useReducedMotion } from 'motion/react'
 import { stages } from '../content.ts'
 import type { SonioxToken } from '../voice/sonioxClient.ts'
+import { CastRig } from './CastRig.tsx'
 
 export interface ShowtimeScoreChip {
   playerId: string
@@ -30,7 +31,10 @@ export interface ShowtimeStageProps {
   tokens: readonly SonioxToken[]
   result: TurnResponse
   castNamesById?: Record<string, string>
+  castPortraitsById?: Record<string, string>
   jurorNamesById?: Record<string, string>
+  isCastSpeaking?: boolean
+  getVoiceRmsLevel?: () => number
   scoreChips: readonly ShowtimeScoreChip[]
   reactions: readonly FloatingReaction[]
   onNext?: () => void
@@ -107,17 +111,10 @@ export function formatScoreChipValue(
   return chip.mysteryHidden ? '???' : String(Math.round(chip.totalScore))
 }
 
-function resolveCastPortrait(
-  stageId: string | undefined,
-  castId: string,
-  pose: string,
-): string | null {
+function resolveStageBackground(stageId: string | undefined): string | null {
   if (!stageId) return null
-  const poseAsset = `cast.${stageId}.${castId}.${pose}` as AssetId
-  if (hasAsset(poseAsset)) return assetUrl(poseAsset, 360)
-  const neutralAsset = `cast.${stageId}.${castId}.neutral` as AssetId
-  if (hasAsset(neutralAsset)) return assetUrl(neutralAsset, 360)
-  return null
+  const bgAsset = `stage.${stageId}.bg` as AssetId
+  return hasAsset(bgAsset) ? assetUrl(bgAsset, 1280) : null
 }
 
 const STAMP_LABELS: Record<TurnStamp, { headline: string; sub: string; badgeClass: string }> = {
@@ -138,7 +135,10 @@ export function ShowtimeStage({
   tokens,
   result,
   castNamesById,
+  castPortraitsById,
   jurorNamesById = {},
+  isCastSpeaking = false,
+  getVoiceRmsLevel,
   scoreChips,
   reactions,
   onNext,
@@ -167,19 +167,26 @@ export function ShowtimeStage({
   const leadReply = result.replies[0]
   const sideReplies = result.replies.slice(1)
   const stampMeta = STAMP_LABELS[result.stamp]
-  const leadPortrait = leadReply
-    ? resolveCastPortrait(stageId, leadReply.castId, leadReply.pose)
-    : null
+  const stageBgUrl = resolveStageBackground(stageId)
 
   return (
     <motion.section
       aria-label="Showtime Stage"
       animate={snipeRevealed && !reducedMotion ? { x: [0, -6, 6, -4, 4, 0] } : { x: 0 }}
       transition={{ duration: 0.35 }}
-      className="relative flex min-h-full w-full flex-col justify-between overflow-hidden rounded-card border-3 border-ink bg-ink p-5 text-cream shadow-stage motion-reduce:transform-none"
+      className="relative flex min-h-full w-full flex-col justify-between overflow-hidden bg-ink p-5 text-cream motion-reduce:transform-none"
     >
+      {stageBgUrl && (
+        <img
+          src={stageBgUrl}
+          alt={stageTitle}
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55"
+        />
+      )}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/25 to-ink/90" />
+
       {/* Top Bar: Episode + Live Believability Pole */}
-      <header className="flex flex-wrap items-center justify-between gap-3">
+      <header className="relative z-10 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <span className="font-display text-title font-black italic tracking-tight text-marquee">
             EXCUSE PODIUM
@@ -219,27 +226,42 @@ export function ShowtimeStage({
         </span>
       </header>
 
-      {/* Middle: Side Bubble Roasts (Verdict) + Floating Reactions + Lead Portrait */}
-      <div className="my-4 grid grid-cols-3 items-center gap-4">
-        <div className="min-w-0 flex flex-col gap-2">
+      {/* Middle: Side CastRigs + Roasts (Verdict) + Lead CastRig + Floating Reactions */}
+      <div className="relative z-10 my-4 grid grid-cols-3 items-end gap-4">
+        <div className="min-w-0 flex flex-col items-center gap-2">
           {effectivePhase === 'verdict' && sideReplies[0] && (
-            <div className="rounded-card border-3 border-ink bg-paper p-3 text-ink shadow-offset-chaos">
-              <span className="inline-block rounded-pill bg-chaos px-2 py-0.5 font-display text-micro font-extrabold text-ink">
-                {resolveCastName(sideReplies[0].castId, castNamesById)}
-              </span>
-              <p className="mt-1 break-words font-display text-body font-bold text-ink">
-                “{sideReplies[0].line}”
-              </p>
-            </div>
+            <>
+              <div className="w-full rounded-card border-3 border-ink bg-paper p-3 text-ink shadow-offset-chaos">
+                <span className="inline-block rounded-pill bg-chaos px-2 py-0.5 font-display text-micro font-extrabold text-ink">
+                  {resolveCastName(sideReplies[0].castId, castNamesById)}
+                </span>
+                <p className="mt-1 break-words font-display text-body font-bold text-ink">
+                  “{sideReplies[0].line}”
+                </p>
+              </div>
+              <CastRig
+                stageId={stageId}
+                castId={sideReplies[0].castId}
+                castName={resolveCastName(sideReplies[0].castId, castNamesById)}
+                pose={sideReplies[0].pose}
+                portraitUrl={castPortraitsById?.[sideReplies[0].castId]}
+                size="sm"
+              />
+            </>
           )}
         </div>
 
-        <div className="min-w-0 flex flex-col items-center justify-center gap-2">
-          {leadPortrait && (
-            <img
-              src={leadPortrait}
-              alt={leadReply ? resolveCastName(leadReply.castId, castNamesById) : stageTitle}
-              className="max-h-44 object-contain"
+        <div className="min-w-0 flex flex-col items-center justify-end gap-2">
+          {leadReply && (
+            <CastRig
+              stageId={stageId}
+              castId={leadReply.castId}
+              castName={resolveCastName(leadReply.castId, castNamesById)}
+              pose={leadReply.pose}
+              portraitUrl={castPortraitsById?.[leadReply.castId]}
+              isSpeaking={isCastSpeaking && effectivePhase === 'verdict'}
+              getVoiceRmsLevel={getVoiceRmsLevel}
+              size="md"
             />
           )}
           <div className="flex flex-wrap items-center justify-center gap-2">
@@ -254,22 +276,35 @@ export function ShowtimeStage({
           </div>
         </div>
 
-        <div className="min-w-0 flex flex-col gap-2">
+        <div className="min-w-0 flex flex-col items-center gap-2">
           {effectivePhase === 'verdict' && sideReplies[1] && (
-            <div className="rounded-card border-3 border-ink bg-paper p-3 text-ink shadow-offset-drama">
-              <span className="inline-block rounded-pill bg-drama px-2 py-0.5 font-display text-micro font-extrabold text-ink">
-                {resolveCastName(sideReplies[1].castId, castNamesById)}
-              </span>
-              <p className="mt-1 break-words font-display text-body font-bold text-ink">
-                “{sideReplies[1].line}”
-              </p>
-            </div>
+            <>
+              <div className="w-full rounded-card border-3 border-ink bg-paper p-3 text-ink shadow-offset-drama">
+                <span className="inline-block rounded-pill bg-drama px-2 py-0.5 font-display text-micro font-extrabold text-ink">
+                  {resolveCastName(sideReplies[1].castId, castNamesById)}
+                </span>
+                <p className="mt-1 break-words font-display text-body font-bold text-ink">
+                  “{sideReplies[1].line}”
+                </p>
+              </div>
+              <CastRig
+                stageId={stageId}
+                castId={sideReplies[1].castId}
+                castName={resolveCastName(sideReplies[1].castId, castNamesById)}
+                pose={sideReplies[1].pose}
+                portraitUrl={castPortraitsById?.[sideReplies[1].castId]}
+                size="sm"
+              />
+            </>
           )}
         </div>
       </div>
 
       {/* Center Verdict Dialogue + Word-Pop Subtitles + SNIPED + Stamp */}
-      <div aria-live="polite" className="relative mx-auto flex w-full max-w-3xl flex-col gap-3">
+      <div
+        aria-live="polite"
+        className="relative z-10 mx-auto flex w-full max-w-3xl flex-col gap-3"
+      >
         <div className="flex flex-wrap items-center justify-between gap-2">
           {snipeRevealed && primarySnipe ? (
             <div className="rounded-pill border-3 border-ink bg-marquee px-4 py-1 font-display text-label font-black text-ink shadow-offset-onair">
@@ -342,7 +377,7 @@ export function ShowtimeStage({
       </div>
 
       {/* Bottom Score Chips (with ??? Mystery Reveal) + Next CTA */}
-      <footer className="mt-4 flex flex-wrap items-center justify-between gap-3">
+      <footer className="relative z-10 mt-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           {scoreChips.map((chip) => (
             <span
