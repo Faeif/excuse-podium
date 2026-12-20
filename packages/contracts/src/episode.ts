@@ -31,11 +31,20 @@ export const MeterSpec = z
     min: z.number().int(),
     max: z.number().int(),
     carryOver: z.boolean(),
+    secretUnlockAt: z.number().int().optional(),
   })
   .strict()
-  .refine((m) => m.min <= m.start && m.start <= m.max && m.min < m.max, {
-    message: 'meter bounds must satisfy min <= start <= max and min < max',
-  })
+  .refine(
+    (m) =>
+      m.min <= m.start &&
+      m.start <= m.max &&
+      m.min < m.max &&
+      (m.secretUnlockAt === undefined || (m.min <= m.secretUnlockAt && m.secretUnlockAt <= m.max)),
+    {
+      message:
+        'meter bounds must satisfy min <= start <= max, min < max, and secretUnlockAt within [min, max]',
+    },
+  )
 export type MeterSpec = z.infer<typeof MeterSpec>
 
 export const StoryCarryOver = z
@@ -147,6 +156,10 @@ export function validateEpisodeReachability(blocks: readonly StoryBlockNode[]): 
     }
   }
 
+  if (blocks.length > 16) {
+    errors.push(`too many blocks: ${blocks.length} (max 16)`)
+  }
+
   const sceneCount = blocks.filter((b) => b.kind === 'scene').length
   if (sceneCount > 5) errors.push(`too many scene blocks: ${sceneCount} (max 5)`)
 
@@ -169,6 +182,12 @@ export function validateEpisodeReachability(blocks: readonly StoryBlockNode[]): 
     }
     if (b.kind === 'branch' && uniqueTargets.size !== 2) {
       errors.push(`branch block ${b.id} must have exactly 2 distinct targets`)
+    }
+    if (b.kind !== 'branch' && b.kind !== 'ending' && b.nextBlockIds.length > 1) {
+      const allTargetsAreEndings = b.nextBlockIds.every((t) => byId.get(t)?.kind === 'ending')
+      if (!allTargetsAreEndings) {
+        errors.push(`non-branch block ${b.id} may only fan out to ending blocks`)
+      }
     }
     for (const target of b.nextBlockIds) {
       if (!byId.has(target)) errors.push(`block ${b.id} points to unknown target ${target}`)
