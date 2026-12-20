@@ -14,6 +14,7 @@ from worker.livekit_agent import (
     CharacterActorSpec,
     build_live_agent_prompt,
     build_livekit_config,
+    build_livekit_soniox_stt_options,
     build_soniox_stt_params,
     parse_actor_from_room_metadata,
 )
@@ -232,6 +233,18 @@ def test_livekit_config_stt_params_and_room_metadata_hydration() -> None:
     assert stt_params["model"] == "stt-rt-v6"
     assert stt_params["max_endpoint_delay_ms"] == 800
     assert "Captain Nova" in stt_params["context"]["terms"]
+
+    try:
+        from livekit.plugins import soniox as _soniox_plugin
+    except ImportError:
+        _soniox_plugin = None
+    if _soniox_plugin is not None:
+        typed_opts = build_livekit_soniox_stt_options(cfg, None, extra_terms=["Captain Nova"])
+        assert typed_opts.model == "stt-rt-v6"
+        assert typed_opts.enable_echo_cancellation is True
+        assert typed_opts.enable_agent_text_input is True
+        assert typed_opts.context is not None
+        assert "Captain Nova" in (typed_opts.context.terms or [])
 
     meta = json.dumps(
         {
