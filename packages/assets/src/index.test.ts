@@ -2,10 +2,10 @@ import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { loadScenarios } from '@ep/scenarios'
 import { expect, test } from 'vitest'
-import manifest from './manifest.json' with { type: 'json' }
-import { assetPath, hasAsset } from './src/index.ts'
+import manifest from '../manifest.json' with { type: 'json' }
+import { assetPath, hasAsset } from './index.ts'
 
-const ROOT = fileURLToPath(new URL('.', import.meta.url))
+const ROOT = fileURLToPath(new URL('..', import.meta.url))
 
 test('every manifest rendition exists on disk', () => {
   for (const entry of Object.values(manifest))

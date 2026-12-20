@@ -2,9 +2,9 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from 'vitest'
-import { SOURCE_LOCALE, SUPPORTED_LOCALES } from './src/index.ts'
+import { SOURCE_LOCALE, SUPPORTED_LOCALES } from './index.ts'
 
-const MESSAGES = fileURLToPath(new URL('./messages', import.meta.url))
+const MESSAGES = fileURLToPath(new URL('../messages', import.meta.url))
 
 const keys = (obj: Record<string, unknown>, prefix = ''): string[] =>
   Object.entries(obj).flatMap(([k, v]) =>

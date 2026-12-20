@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { GameRules, StageSpec } from './src/index.ts'
+import { GameRules, StageSpec } from './index.ts'
 
 const cast = (role: 'lead' | 'bubble', id: string) => ({ id, role, asset: `cast.x.${id}` })
 

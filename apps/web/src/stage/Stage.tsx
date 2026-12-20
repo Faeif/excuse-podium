@@ -19,10 +19,15 @@ export function Stage({ children }: { children: ReactNode }) {
   return (
     <div className="grid h-full place-items-center overflow-hidden">
       <div
-        className="relative shrink-0 overflow-hidden"
-        style={{ width: viewport.width, height: viewport.height, transform: `scale(${scale})` }}
+        className="relative"
+        style={{ width: viewport.width * scale, height: viewport.height * scale }}
       >
-        {children}
+        <div
+          className="absolute top-0 left-0 origin-top-left overflow-hidden"
+          style={{ width: viewport.width, height: viewport.height, transform: `scale(${scale})` }}
+        >
+          {children}
+        </div>
       </div>
     </div>
   )

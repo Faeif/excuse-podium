@@ -3,11 +3,5 @@
   "compilerOptions": {
     "types": ["node"]
   },
-  "include": [
-    "packages/*/*.test.ts",
-    "packages/*/scripts/**/*",
-    "packages/*/src/**/*",
-    "scripts/**/*",
-    "vitest.config.ts"
-  ]
+  "include": ["packages/*/scripts/**/*", "packages/*/src/**/*", "scripts/**/*", "vitest.config.ts"]
 }
