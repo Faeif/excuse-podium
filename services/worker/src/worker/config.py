@@ -22,6 +22,7 @@ class WorkerSettings(BaseSettings):
 
     openrouter_api_key: SecretStr | None = None
     openrouter_model: str = "google/gemini-3.1-flash-lite"
+    openrouter_fallback_model: str = "anthropic/claude-haiku-5.5"
     openrouter_base_url: str = "https://openrouter.ai/api/v1"
 
     soniox_api_key: SecretStr | None = None

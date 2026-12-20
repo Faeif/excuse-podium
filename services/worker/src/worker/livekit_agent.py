@@ -336,10 +336,11 @@ class LiveKitLlmSpec:
     model: str
     api_key: SecretStr = field(repr=False)
     base_url: str | None = None
+    fallback_model: str | None = None
 
 
 def build_livekit_llm_spec(settings: WorkerSettings) -> LiveKitLlmSpec:
-    """Resolve the live LLM backend for LiveKit (OpenRouter primary, Google direct fallback)."""
+    """Resolve live LLM for LiveKit (OpenRouter paid primary + cross-vendor fallback)."""
     has_or = bool(
         settings.openrouter_api_key and settings.openrouter_api_key.get_secret_value().strip()
     )
@@ -351,11 +352,13 @@ def build_livekit_llm_spec(settings: WorkerSettings) -> LiveKitLlmSpec:
         and has_or
         and settings.openrouter_api_key is not None
     ):
+        fb = settings.openrouter_fallback_model.strip()
         return LiveKitLlmSpec(
             provider="openrouter",
             model=settings.openrouter_model,
             api_key=SecretStr(settings.openrouter_api_key.get_secret_value().strip()),
             base_url=settings.openrouter_base_url,
+            fallback_model=fb if fb and fb != settings.openrouter_model else None,
         )
     if (
         settings.llm_mode in ("gemini", "auto")
@@ -400,10 +403,14 @@ def run_agent() -> None:  # pragma: no cover - requires live LiveKit Cloud sessi
             )
         from livekit.plugins import openai
 
+        extra_body: dict[str, Any] = {"provider": {"data_collection": "deny"}}
+        if llm_spec.fallback_model:
+            extra_body["models"] = [llm_spec.model, llm_spec.fallback_model]
         return openai.LLM(
             model=llm_spec.model,
             api_key=llm_spec.api_key.get_secret_value(),
             base_url=llm_spec.base_url or "https://openrouter.ai/api/v1",
+            extra_body=extra_body,
         )
 
     def _load_vad() -> Any | None:

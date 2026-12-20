@@ -332,6 +332,7 @@ export interface LiveDmDispatcherConfig {
   geminiModel?: string
   openrouterApiKey?: string
   openrouterModel?: string
+  openrouterFallbackModel?: string
   voiceMode: 'mock' | 'soniox'
   sonioxApiKey?: string
   fetchFn?: typeof fetch
@@ -490,18 +491,33 @@ export function createLiveDmDispatcher(cfg: LiveDmDispatcherConfig): DmTurnDispa
     const tryGemini =
       (cfg.llmMode === 'gemini' || cfg.llmMode === 'auto') && Boolean(cfg.geminiApiKey)
 
-    // OpenRouter primary -> Google Gemini direct fallback
+    // Paid OpenRouter primary -> Paid Cross-Vendor OpenRouter fallback -> Google direct emergency
     if (tryOpenRouter && cfg.openrouterApiKey) {
+      const primaryModel = cfg.openrouterModel ?? 'google/gemini-3.1-flash-lite'
+      const fallbackModel = cfg.openrouterFallbackModel ?? 'anthropic/claude-haiku-5.5'
       try {
         replyText = await callOpenRouterDm(
           cfg.openrouterApiKey,
-          cfg.openrouterModel ?? 'google/gemini-3.1-flash-lite',
+          primaryModel,
           systemInstruction,
           userContent,
           doFetch,
         )
       } catch {
         replyText = null
+      }
+      if (!replyText && fallbackModel && fallbackModel !== primaryModel) {
+        try {
+          replyText = await callOpenRouterDm(
+            cfg.openrouterApiKey,
+            fallbackModel,
+            systemInstruction,
+            userContent,
+            doFetch,
+          )
+        } catch {
+          replyText = null
+        }
       }
     }
     if (!replyText && tryGemini && cfg.geminiApiKey) {

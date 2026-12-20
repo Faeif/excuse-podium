@@ -333,21 +333,24 @@ describe('Data-driven In-Game Phone DM & LRU Quota (#29 AI-04)', () => {
     ).toBe('โอเคเลย ดูที่ ลับ code')
 
     const seenUrls: string[] = []
+    const seenModels: string[] = []
     const dispatcher = createLiveDmDispatcher({
       llmMode: 'auto',
       geminiApiKey: 'gm-test',
       openrouterApiKey: 'or-test',
       voiceMode: 'soniox',
       sonioxApiKey: 'sx-test',
-      fetchFn: async (input) => {
+      fetchFn: async (input, init) => {
         const url = String(input)
         seenUrls.push(url)
         if (url.includes('openrouter.ai')) {
-          return new Response('rate limited', { status: 429 })
-        }
-        if (url.includes('generativelanguage.googleapis.com')) {
+          const parsedBody = JSON.parse(String(init?.body ?? '{}')) as { model?: string }
+          if (parsedBody.model) seenModels.push(parsedBody.model)
+          if (parsedBody.model === 'google/gemini-3.1-flash-lite') {
+            return new Response('rate limited', { status: 429 })
+          }
           return Response.json({
-            candidates: [{ content: { parts: [{ text: '**ชู่ว์!** เดี๋ยวช่วยเตี๊ยมให้นะ 😂' }] } }],
+            choices: [{ message: { content: '**ชู่ว์!** เดี๋ยวช่วยเตี๊ยมให้นะ 😂' } }],
           })
         }
         return new Response(new Uint8Array([0x49, 0x44, 0x33]), {
@@ -372,8 +375,9 @@ describe('Data-driven In-Game Phone DM & LRU Quota (#29 AI-04)', () => {
     })
 
     const res = await dispatcher(input)
-    expect(seenUrls.some((u) => u.includes('generativelanguage.googleapis.com'))).toBe(true)
-    expect(seenUrls.some((u) => u.includes('openrouter.ai'))).toBe(true)
+    // Primary OpenRouter failed -> failed over to Paid Cross-Vendor OpenRouter (Claude Haiku 5.5) without needing Google free key!
+    expect(seenModels).toEqual(['google/gemini-3.1-flash-lite', 'anthropic/claude-haiku-5.5'])
+    expect(seenUrls.some((u) => u.includes('generativelanguage.googleapis.com'))).toBe(false)
     expect(seenUrls.some((u) => u.includes('tts-rt.soniox.com/tts'))).toBe(true)
     expect(res.replyText).toBe('ชู่ว์! เดี๋ยวช่วยเตี๊ยมให้นะ')
     expect(res.voiceNoteAudioUrl).toMatch(/^data:audio\/mpeg;base64,/)
