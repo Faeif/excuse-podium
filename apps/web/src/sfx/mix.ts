@@ -12,6 +12,8 @@ export interface PhaseMixCue {
 
 /** Linear gain for -18 dB music ducking when replay or AI TTS speaks (docs/AUDIO.md). */
 export const VOICE_DUCK_GAIN = 0.125
+/** Linear gain for -8 dB SFX ducking when AI TTS or replay speaks so voices stay crystal clear. */
+export const SFX_VOICE_DUCK_GAIN = 0.4
 export const PHASE_CROSSFADE_SECONDS = 0.4
 
 export const PHASE_MIX: Record<MixPhase, PhaseMixCue> = {
@@ -37,11 +39,30 @@ export function computeEffectiveMusicGain(
   musicVolume: number,
   voiceActive: boolean,
   muted: boolean,
+  autoDuckOnVoice = true,
 ): number {
   if (muted || !Number.isFinite(musicVolume)) return 0
   const cue = PHASE_MIX[phase]
   if (!cue.track || cue.level <= 0) return 0
   const clampedVol = Math.max(0, Math.min(1, musicVolume))
   const base = cue.level * clampedVol
-  return voiceActive && cue.duckOnVoice ? Number((base * VOICE_DUCK_GAIN).toFixed(4)) : base
+  return voiceActive && cue.duckOnVoice && autoDuckOnVoice
+    ? Number((base * VOICE_DUCK_GAIN).toFixed(4))
+    : base
+}
+
+export function computeEffectiveSfxGain(
+  phase: MixPhase,
+  sfxVolume: number,
+  voiceActive: boolean,
+  muted: boolean,
+  autoDuckOnVoice = true,
+): number {
+  if (muted || !Number.isFinite(sfxVolume)) return 0
+  const cue = PHASE_MIX[phase]
+  if (!cue.allowSfx) return 0
+  const clampedVol = Math.max(0, Math.min(1, sfxVolume))
+  return voiceActive && cue.duckOnVoice && autoDuckOnVoice
+    ? Number((clampedVol * SFX_VOICE_DUCK_GAIN).toFixed(4))
+    : clampedVol
 }

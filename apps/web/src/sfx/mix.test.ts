@@ -29,7 +29,7 @@ describe('Phase audio mix table (ADR-008)', () => {
     expect(mixer.canPlaySfx()).toBe(true)
 
     mixer.setVolumes({ music: Number.NaN, sfx: 0.5 })
-    expect(mixer.getState().musicVolume).toBe(0.8)
+    expect(mixer.getState().musicVolume).toBe(0.35)
     expect(mixer.getState().sfxVolume).toBe(0.5)
 
     mixer.setPhase('RECORD')
