@@ -1,0 +1,319 @@
+import { randomUUID } from 'node:crypto'
+import type { Hono } from 'hono'
+import { type ClonedVoiceStore, InMemoryClonedVoiceStore } from '../adapters/clonedVoices.ts'
+import { COIN_COSTS, InMemoryWalletStore, type WalletStore } from '../domain/billing.ts'
+import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
+import { resetVoiceListCache, SlidingWindowLimiter } from '../domain/voice.ts'
+import {
+  createSonioxClonedVoice,
+  deleteSonioxClonedVoice,
+  fetchSonioxClonedVoice,
+  MAX_VOICE_CLONE_BYTES,
+  MIN_VOICE_CLONE_BYTES,
+  normalizeCloneAudioMime,
+  SonioxVoiceCloneError,
+  synthesizeClonedVoicePreview,
+  VoiceCloneMetadataSchema,
+  VoicePreviewRequestSchema,
+} from '../domain/voiceClone.ts'
+import type { ApiEnv } from '../lib/env.ts'
+import { AppError } from '../lib/errors.ts'
+
+export type VoiceCloneRouteDeps = {
+  env: ApiEnv
+  walletStore?: WalletStore
+  clonedVoiceStore?: ClonedVoiceStore
+  getAuthUserId?: (req: Request) => Promise<string | null>
+  fetchFn?: typeof fetch
+  cloneLimiter?: SlidingWindowLimiter
+  previewLimiter?: SlidingWindowLimiter
+}
+
+async function resolveActorUserId(
+  req: Request,
+  env: ApiEnv,
+  getAuthUserId?: (req: Request) => Promise<string | null>,
+): Promise<string | null> {
+  if (getAuthUserId) {
+    const authUser = await getAuthUserId(req).catch(() => null)
+    if (authUser) return authUser
+  }
+  const bearer = extractBearerToken(req.headers.get('authorization') ?? undefined)
+  if (bearer) {
+    const claims = verifyPlayerToken(bearer, env.ROOM_TOKEN_SECRET)
+    if (claims) return `player:${claims.playerId}`
+  }
+  return null
+}
+
+function isVoiceCloneConfigured(env: ApiEnv): boolean {
+  return env.VOICE_MODE === 'soniox' && Boolean(env.SONIOX_API_KEY)
+}
+
+export function registerVoiceCloneRoutes<T extends { Variables: { requestId: string } }>(
+  app: Hono<T>,
+  deps: VoiceCloneRouteDeps,
+) {
+  const walletStore = deps.walletStore ?? new InMemoryWalletStore()
+  const clonedVoiceStore = deps.clonedVoiceStore ?? new InMemoryClonedVoiceStore()
+  const cloneLimiter = deps.cloneLimiter ?? new SlidingWindowLimiter(6, 60_000)
+  const previewLimiter = deps.previewLimiter ?? new SlidingWindowLimiter(15, 60_000)
+
+  app.get('/api/voices/cloned', async (c) => {
+    const userId = await resolveActorUserId(c.req.raw, deps.env, deps.getAuthUserId)
+    if (!userId) throw new AppError(401, 'UNAUTHORIZED')
+
+    const configured = isVoiceCloneConfigured(deps.env)
+    const records = await clonedVoiceStore.listByUser(userId)
+
+    // Refresh any in-flight processing voices live against Soniox
+    const refreshed = await Promise.all(
+      records.map(async (rec) => {
+        if (
+          configured &&
+          deps.env.SONIOX_API_KEY &&
+          (rec.status === 'processing' || rec.status === 'not_computed')
+        ) {
+          const live = await fetchSonioxClonedVoice({
+            sonioxApiKey: deps.env.SONIOX_API_KEY,
+            voiceId: rec.voiceId,
+            fetchFn: deps.fetchFn,
+          }).catch(() => null)
+          if (live && live.status !== rec.status) {
+            const updated = await clonedVoiceStore.updateStatus(
+              rec.voiceId,
+              live.status,
+              live.errorMessage,
+            )
+            if (live.status === 'ready') resetVoiceListCache()
+            return updated ?? rec
+          }
+        }
+        return rec
+      }),
+    )
+
+    return c.json({
+      configured,
+      costCoins: COIN_COSTS.voiceClone,
+      voices: refreshed,
+    })
+  })
+
+  app.post('/api/voices/clone', async (c) => {
+    const userId = await resolveActorUserId(c.req.raw, deps.env, deps.getAuthUserId)
+    if (!userId) throw new AppError(401, 'UNAUTHORIZED')
+    if (!cloneLimiter.allow(userId)) throw new AppError(429, 'RATE_LIMITED')
+
+    if (!isVoiceCloneConfigured(deps.env) || !deps.env.SONIOX_API_KEY) {
+      return c.json({ error: 'VOICE_CLONE_UNAVAILABLE' }, 503)
+    }
+
+    const formData = await c.req.formData().catch(() => null)
+    if (!formData) throw new AppError(400, 'BAD_REQUEST')
+
+    const rawName = formData.get('name')
+    const rawConsent = formData.get('consentConfirmed')
+    const rawFile = formData.get('file')
+
+    const parsedMeta = VoiceCloneMetadataSchema.safeParse({
+      name: typeof rawName === 'string' ? rawName : '',
+      consentConfirmed: rawConsent === 'true' || rawConsent === '1',
+    })
+    if (!parsedMeta.success) {
+      return c.json({ error: 'INVALID_CLONE_METADATA' }, 400)
+    }
+
+    if (!(rawFile instanceof Blob)) {
+      return c.json({ error: 'AUDIO_FILE_REQUIRED' }, 400)
+    }
+    const normalizedMime = normalizeCloneAudioMime(rawFile.type || 'audio/webm')
+    if (!normalizedMime) {
+      return c.json({ error: 'UNSUPPORTED_AUDIO_FORMAT' }, 400)
+    }
+    if (rawFile.size < MIN_VOICE_CLONE_BYTES) {
+      return c.json({ error: 'AUDIO_TOO_SHORT' }, 400)
+    }
+    if (rawFile.size > MAX_VOICE_CLONE_BYTES) {
+      return c.json({ error: 'AUDIO_TOO_LARGE' }, 413)
+    }
+
+    const rawIdem = c.req.header('x-idempotency-key')?.trim()
+    const idempotencyKey =
+      rawIdem && rawIdem.length >= 6 && rawIdem.length <= 120
+        ? `voice_clone:${userId}:${rawIdem}`
+        : `voice_clone:${userId}:${randomUUID()}`
+
+    const spend = await walletStore.spendCoins({
+      userId,
+      amount: COIN_COSTS.voiceClone,
+      reason: 'voice_clone',
+      idempotencyKey,
+      refId: parsedMeta.data.name,
+    })
+    if (!spend.ok) {
+      return c.json(
+        {
+          error: 'QUOTA_EXCEEDED',
+          requiredCoins: COIN_COSTS.voiceClone,
+          wallet: spend.wallet,
+        },
+        402,
+      )
+    }
+
+    // Capture exact paid vs promo split so refunds never convert promo coins into paid coins
+    const debitEntry = spend.wallet.recentLedger[0]
+    const refundPaid = debitEntry ? Math.max(0, -debitEntry.deltaPaid) : 0
+    const refundPromo = debitEntry
+      ? Math.max(0, -debitEntry.deltaPromo)
+      : COIN_COSTS.voiceClone - refundPaid
+
+    const audioBytes = new Uint8Array(await rawFile.arrayBuffer())
+    const filename =
+      'name' in rawFile && typeof rawFile.name === 'string' ? rawFile.name : undefined
+
+    try {
+      const created = await createSonioxClonedVoice({
+        sonioxApiKey: deps.env.SONIOX_API_KEY,
+        name: parsedMeta.data.name,
+        audioBytes,
+        mimeType: normalizedMime,
+        filename,
+        fetchFn: deps.fetchFn,
+      })
+
+      const record = await clonedVoiceStore.create({
+        voiceId: created.voiceId,
+        userId,
+        name: created.name,
+        status: created.status,
+        errorMessage: created.errorMessage,
+        consentConfirmed: true,
+      })
+
+      resetVoiceListCache()
+
+      return c.json(
+        {
+          voice: record,
+          spent: COIN_COSTS.voiceClone,
+          wallet: spend.wallet,
+        },
+        201,
+      )
+    } catch (err) {
+      // Full atomic refund on any Soniox upload/validation failure
+      const refunded = await walletStore.creditCoins({
+        userId,
+        paidDelta: refundPaid,
+        promoDelta: refundPromo,
+        reason: 'voice_clone_refund',
+        idempotencyKey: `refund:${idempotencyKey}`,
+        refId: parsedMeta.data.name,
+      })
+      if (err instanceof SonioxVoiceCloneError) {
+        return c.json(
+          {
+            error: err.code,
+            refunded: refunded.applied,
+            wallet: refunded.wallet,
+          },
+          err.httpStatus as 400 | 502,
+        )
+      }
+      return c.json(
+        {
+          error: 'UPSTREAM_VOICE_CLONE_ERROR',
+          refunded: refunded.applied,
+          wallet: refunded.wallet,
+        },
+        502,
+      )
+    }
+  })
+
+  app.get('/api/voices/cloned/:voiceId', async (c) => {
+    const userId = await resolveActorUserId(c.req.raw, deps.env, deps.getAuthUserId)
+    if (!userId) throw new AppError(401, 'UNAUTHORIZED')
+
+    const voiceId = c.req.param('voiceId').trim()
+    if (!voiceId || voiceId.length > 128) throw new AppError(400, 'BAD_REQUEST')
+
+    const record = await clonedVoiceStore.getByUserAndId(userId, voiceId)
+    if (!record) throw new AppError(404, 'NOT_FOUND')
+
+    if (
+      isVoiceCloneConfigured(deps.env) &&
+      deps.env.SONIOX_API_KEY &&
+      (record.status === 'processing' || record.status === 'not_computed')
+    ) {
+      const live = await fetchSonioxClonedVoice({
+        sonioxApiKey: deps.env.SONIOX_API_KEY,
+        voiceId,
+        fetchFn: deps.fetchFn,
+      }).catch(() => null)
+      if (live && live.status !== record.status) {
+        const updated = await clonedVoiceStore.updateStatus(voiceId, live.status, live.errorMessage)
+        if (live.status === 'ready') resetVoiceListCache()
+        return c.json({ voice: updated ?? record })
+      }
+    }
+
+    return c.json({ voice: record })
+  })
+
+  app.post('/api/voices/cloned/:voiceId/preview', async (c) => {
+    const userId = await resolveActorUserId(c.req.raw, deps.env, deps.getAuthUserId)
+    if (!userId) throw new AppError(401, 'UNAUTHORIZED')
+    if (!previewLimiter.allow(userId)) throw new AppError(429, 'RATE_LIMITED')
+
+    if (!isVoiceCloneConfigured(deps.env) || !deps.env.SONIOX_API_KEY) {
+      return c.json({ error: 'VOICE_CLONE_UNAVAILABLE' }, 503)
+    }
+
+    const voiceId = c.req.param('voiceId').trim()
+    const record = await clonedVoiceStore.getByUserAndId(userId, voiceId)
+    if (!record) throw new AppError(404, 'NOT_FOUND')
+    if (record.status !== 'ready') {
+      return c.json({ error: 'VOICE_NOT_READY', status: record.status }, 409)
+    }
+
+    const rawBody = await c.req.json().catch(() => null)
+    const parsed = VoicePreviewRequestSchema.safeParse(rawBody)
+    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+
+    const audioUrl = await synthesizeClonedVoicePreview({
+      sonioxApiKey: deps.env.SONIOX_API_KEY,
+      voiceId,
+      text: parsed.data.text,
+      audioTag: parsed.data.audioTag,
+      fetchFn: deps.fetchFn,
+    })
+    if (!audioUrl) {
+      return c.json({ error: 'PREVIEW_FAILED' }, 502)
+    }
+    return c.json({ voiceId, audioUrl })
+  })
+
+  app.delete('/api/voices/cloned/:voiceId', async (c) => {
+    const userId = await resolveActorUserId(c.req.raw, deps.env, deps.getAuthUserId)
+    if (!userId) throw new AppError(401, 'UNAUTHORIZED')
+
+    const voiceId = c.req.param('voiceId').trim()
+    const record = await clonedVoiceStore.getByUserAndId(userId, voiceId)
+    if (!record) throw new AppError(404, 'NOT_FOUND')
+
+    if (isVoiceCloneConfigured(deps.env) && deps.env.SONIOX_API_KEY) {
+      await deleteSonioxClonedVoice({
+        sonioxApiKey: deps.env.SONIOX_API_KEY,
+        voiceId,
+        fetchFn: deps.fetchFn,
+      }).catch(() => false)
+    }
+
+    await clonedVoiceStore.delete(userId, voiceId)
+    resetVoiceListCache()
+    return c.json({ deleted: true, voiceId })
+  })
+}

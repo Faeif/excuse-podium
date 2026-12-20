@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useSearch } from 'wouter'
 import { stages } from '../content.ts'
 import { Button, Card, Pill, StageFrame } from '../ui/index.ts'
+import { VoiceCloneStudio } from '../voice/VoiceCloneStudio.tsx'
 
 const STEPS = [
   { id: 1, labelKey: 'pages.create.step1Label', descKey: 'pages.create.step1Desc' },
@@ -89,6 +90,7 @@ export function CreatePage() {
   const remixOf = new URLSearchParams(search).get('remixOf')
   const sourceStage = remixOf ? stages.find((s) => s.spec.id === remixOf) : null
   const [step, setStep] = useState<number>(1)
+  const [showVoiceStudio, setShowVoiceStudio] = useState(false)
   const currentStep = STEPS[step - 1] ?? STEPS[0]
 
   return (
@@ -155,6 +157,22 @@ export function CreatePage() {
         </Card>
 
         <DirectorNotesSection />
+
+        <Card variant="surface" className="flex flex-col gap-3 border-marquee">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-small text-cream-dim">{t('voiceClone.createEntryHint')}</p>
+            <Button
+              size="sm"
+              variant={showVoiceStudio ? 'secondary' : 'primary'}
+              onClick={() => setShowVoiceStudio((prev) => !prev)}
+            >
+              {showVoiceStudio
+                ? t('voiceClone.createEntryToggleClose')
+                : t('voiceClone.createEntryToggleOpen')}
+            </Button>
+          </div>
+          {showVoiceStudio && <VoiceCloneStudio />}
+        </Card>
       </div>
     </StageFrame>
   )

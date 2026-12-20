@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { serve } from '@hono/node-server'
+import { PostgresClonedVoiceStore } from './adapters/clonedVoices.ts'
 import { PostgresDmHistoryStore } from './adapters/dmHistory.ts'
 import { checkPostgres, createPgPool } from './adapters/postgres.ts'
 import { RedisRoomStore, RoomPubSubHub } from './adapters/pubsub.ts'
@@ -32,6 +33,7 @@ const roomStore = new RedisRoomStore(redis, logger)
 const pubsubHub = new RoomPubSubHub(redis, redisSub, logger)
 const walletStore = new PostgresWalletStore(pool)
 const dmHistoryStore = new PostgresDmHistoryStore(pool)
+const clonedVoiceStore = new PostgresClonedVoiceStore(pool)
 const auth = createAuth(pool, env)
 
 walletStore.ensureSchema().catch((err) => {
@@ -39,6 +41,9 @@ walletStore.ensureSchema().catch((err) => {
 })
 dmHistoryStore.ensureSchema().catch((err) => {
   logger.warn({ err }, 'dm history schema init deferred until first request')
+})
+clonedVoiceStore.ensureSchema().catch((err) => {
+  logger.warn({ err }, 'cloned voices schema init deferred until first request')
 })
 
 const getAuthUserId = async (req: Request): Promise<string | null> => {
@@ -53,6 +58,11 @@ const app = createApp({
   checkRedis: () => checkRedis(redis, logger),
   authHandler: (req) => auth.handler(req),
   billing: {
+    walletStore,
+    getAuthUserId,
+  },
+  voiceClone: {
+    clonedVoiceStore,
     walletStore,
     getAuthUserId,
   },
