@@ -890,6 +890,60 @@
       "1024": "files/cast/dorm-night.ton.neutral@1024.webp"
     }
   },
+  "cast.fantasy-throne.king.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/fantasy-throne.king.neutral@512.webp",
+      "1024": "files/cast/fantasy-throne.king.neutral@1024.webp"
+    }
+  },
+  "cast.fantasy-throne.mage.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/fantasy-throne.mage.neutral@512.webp",
+      "1024": "files/cast/fantasy-throne.mage.neutral@1024.webp"
+    }
+  },
+  "cast.fantasy-throne.pawn-uncle.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/fantasy-throne.pawn-uncle.neutral@512.webp",
+      "1024": "files/cast/fantasy-throne.pawn-uncle.neutral@1024.webp"
+    }
+  },
+  "cast.office-meeting.hr-head.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/office-meeting.hr-head.neutral@512.webp",
+      "1024": "files/cast/office-meeting.hr-head.neutral@1024.webp"
+    }
+  },
+  "cast.office-meeting.senior-hype.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/office-meeting.senior-hype.neutral@512.webp",
+      "1024": "files/cast/office-meeting.senior-hype.neutral@1024.webp"
+    }
+  },
+  "cast.office-meeting.vip-client.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/office-meeting.vip-client.neutral@512.webp",
+      "1024": "files/cast/office-meeting.vip-client.neutral@1024.webp"
+    }
+  },
   "cast.rooftop-mookata.guy.neutral": {
     "kind": "cast",
     "width": 1024,
