@@ -159,3 +159,59 @@ export function buildFakeTurnResult(roomCode = 'R327', stageId = 'classroom-r301
     snipedHits: [],
   }
 }
+
+export function buildFakeLiveDemoPayload(stageId = 'rooftop-mookata') {
+  const stageView = stages.find((s) => s.spec.id === stageId) ?? stages[0]
+  const lead = stageView?.spec.cast[0]
+  const sideA = stageView?.spec.cast[1]
+  const sideB = stageView?.spec.cast[2]
+  return {
+    sceneTitle: stageView?.text.title ?? 'ดาดฟ้าหมูกระทะ',
+    beatLabel: 'ฉาก 1/4',
+    leadCharacterName: lead ? (stageView?.text.cast[lead.id]?.name ?? lead.id) : 'พิธีกร',
+    characterLine: 'อ้าว... ไหนบอกไปติวหนังสือไง ทำไมกลิ่นหมูกระทะลอยมาขนาดนี้ล่ะ?!',
+    meters: [
+      { id: 'trust', label: 'ความเชื่อใจ', value: 62, max: 100, tone: 'saved' as const },
+      { id: 'drama', label: 'ความงอน', value: 28, max: 100, tone: 'drama' as const },
+    ],
+    choices: [
+      { id: 'c1', label: 'มาซื้อให้เธอนั่นแหละ!', tone: 'sweet' as const },
+      { id: 'c2', label: 'เพื่อนลากมาจริงๆ สาบาน!', tone: 'playful' as const },
+      { id: 'c3', label: 'จมูกเธอเพี้ยนแล้ว นี่กลิ่นเทียนหอม!', tone: 'risky' as const },
+    ],
+    dmThreads: [
+      ...(sideA
+        ? [
+            {
+              characterId: sideA.id,
+              characterName: stageView?.text.cast[sideA.id]?.name ?? sideA.id,
+              roleLabel: 'เพื่อนร่วมแก๊ง · ช่วยเตี๊ยมได้',
+              unreadCount: 1,
+              turnsUsed: 0,
+              maxTurns: 2,
+              quickReplies: ['ช่วยยืนยันให้หน่อย!', 'เดี๋ยวเลี้ยงน้ำปั่น!'],
+              messages: [],
+            },
+          ]
+        : []),
+      ...(sideB
+        ? [
+            {
+              characterId: sideB.id,
+              characterName: stageView?.text.cast[sideB.id]?.name ?? sideB.id,
+              roleLabel: 'สายเม้าท์ · เสี่ยงหลุดความลับ',
+              unreadCount: 0,
+              isGossipRisk: true,
+              turnsUsed: 0,
+              maxTurns: 2,
+              quickReplies: ['อย่าเพิ่งบอกนะ!', 'เรื่องนี้ความลับสุดยอด'],
+              messages: [],
+            },
+          ]
+        : []),
+    ],
+    recorderDefendantName: 'บอส',
+    recorderMustWords: ['แฟลชไดรฟ์'],
+    recorderBannedWords: ['ลืม'],
+  }
+}

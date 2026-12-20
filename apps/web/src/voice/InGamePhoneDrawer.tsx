@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { play } from '../sfx/sfx.ts'
 
 export interface DmContactThread {
@@ -95,6 +96,7 @@ export function InGamePhoneDrawer({
   onUseUnlockedCard,
   onClose,
 }: InGamePhoneDrawerProps) {
+  const { t } = useTranslation()
   const [draftsByThread, setDraftsByThread] = useState<Record<string, string>>({})
   const [wantVoiceNote, setWantVoiceNote] = useState(true)
 
@@ -160,7 +162,7 @@ export function InGamePhoneDrawer({
       {layout === 'mobile' && (
         <button
           type="button"
-          aria-label="กลับสู่ฉากหลัก"
+          aria-label={t('voice.phone.backdropBackAria')}
           onClick={() => {
             play('tap')
             onClose()
@@ -169,7 +171,12 @@ export function InGamePhoneDrawer({
         />
       )}
 
-      <div role="dialog" aria-modal="true" aria-label="In-Game Secret Phone" className={sheetClass}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={t('voice.phone.dialogAria')}
+        className={sheetClass}
+      >
         {/* Top Phone Chrome */}
         <header className="flex items-center justify-between gap-2 border-b-2 border-ink-soft bg-ink-soft px-4 py-3">
           <button
@@ -180,13 +187,19 @@ export function InGamePhoneDrawer({
             }}
             className="min-h-11 rounded-pill border-2 border-ink bg-marquee px-3 py-1.5 font-display text-caption font-extrabold text-ink shadow-offset-onair"
           >
-            ← กลับฉากหลัก
+            {t('voice.phone.backToStage')}
           </button>
 
           <div className="min-w-0 text-right">
-            <p className="truncate font-display text-label font-extrabold text-cream">📱 แชทลับ</p>
+            <p className="truncate font-display text-label font-extrabold text-cream">
+              {t('voice.phone.title')}
+            </p>
             <p className="truncate font-display text-micro text-marquee">
-              เหลือกระซิบ {whispersRemaining}/{maxWhispers} · สงสัย {clampedRisk}%
+              {t('voice.phone.quotaSummary', {
+                remaining: whispersRemaining,
+                max: maxWhispers,
+                risk: clampedRisk,
+              })}
             </p>
           </div>
         </header>
@@ -204,24 +217,29 @@ export function InGamePhoneDrawer({
               {jealousyAlert
                 ? `👀 ${jealousyAlert}`
                 : hasActiveAlert
-                  ? `👀 ${leadCharacterName} เริ่มสงสัยที่คุณก้มดูมือถือ!`
-                  : `🔒 ${leadCharacterName} ไม่เห็นข้อความนี้ · แอบทักบ่อยเพิ่มค่าสงสัย`}
+                  ? t('voice.phone.suspicionActive', { lead: leadCharacterName })
+                  : t('voice.phone.suspicionPrivate', { lead: leadCharacterName })}
             </span>
             <span
               className={`shrink-0 rounded-pill px-2 py-0.5 font-display text-micro font-extrabold ${
                 hasActiveAlert ? 'bg-onair text-cream' : 'bg-ink text-marquee'
               }`}
             >
-              สงสัย {clampedRisk}%
+              {t('voice.phone.suspicionBadge', { risk: clampedRisk })}
             </span>
           </div>
           {sceneActivityLabel && (
-            <p className="mt-1 text-micro text-cream-dim">● ฉากหลักยังเดินอยู่ · {sceneActivityLabel}</p>
+            <p className="mt-1 text-micro text-cream-dim">
+              {t('voice.phone.sceneLive', { activity: sceneActivityLabel })}
+            </p>
           )}
         </div>
 
         {/* Contact Thread Tabs */}
-        <nav aria-label="Secret DM Contacts" className="flex gap-2 overflow-x-auto px-4 py-2">
+        <nav
+          aria-label={t('voice.phone.contactsAria')}
+          className="flex gap-2 overflow-x-auto px-4 py-2"
+        >
           {threads.map((thread) => {
             const isActive = activeThread?.characterId === thread.characterId
             return (
@@ -241,7 +259,7 @@ export function InGamePhoneDrawer({
                 <span>{thread.characterName}</span>
                 {thread.isGossipRisk && (
                   <span className="rounded-pill bg-drama px-1.5 py-0.5 text-micro text-ink">
-                    ปากโป้ง
+                    {t('voice.phone.gossipBadge')}
                   </span>
                 )}
                 {thread.unreadCount > 0 && (
@@ -265,14 +283,17 @@ export function InGamePhoneDrawer({
                 <p className="truncate text-micro text-cream-dim">{activeThread.roleLabel}</p>
               </div>
               <span className="shrink-0 rounded-pill border-2 border-ink bg-ink px-2.5 py-0.5 font-display text-micro font-bold text-marquee">
-                เทิร์น {activeThread.turnsUsed}/{activeThread.maxTurns}
+                {t('voice.phone.turnsBadge', {
+                  used: activeThread.turnsUsed,
+                  max: activeThread.maxTurns,
+                })}
               </span>
             </div>
 
             {activeThread.unlockedCardTitle && (
               <div className="mx-4 mt-3 flex items-center justify-between gap-2 rounded-md border-2 border-saved bg-saved px-3 py-2 text-ink">
                 <p className="font-display text-caption font-extrabold">
-                  🃏 ปลดล็อกการ์ดลับ: {activeThread.unlockedCardTitle}
+                  {t('voice.phone.unlockedCard', { title: activeThread.unlockedCardTitle })}
                 </p>
                 {onUseUnlockedCard && (
                   <button
@@ -284,7 +305,7 @@ export function InGamePhoneDrawer({
                     }}
                     className="shrink-0 rounded-pill border-2 border-ink bg-marquee px-2.5 py-1 font-display text-micro font-extrabold text-ink"
                   >
-                    เอาไปใช้หน้าเวที →
+                    {t('voice.phone.useCardOnStage')}
                   </button>
                 )}
               </div>
@@ -293,7 +314,7 @@ export function InGamePhoneDrawer({
             <div className="flex flex-1 flex-col gap-3 overflow-y-auto px-4 py-3">
               {activeThread.messages.length === 0 ? (
                 <p className="rounded-md border-2 border-ink-soft bg-ink-soft p-3 text-center text-small text-cream-dim">
-                  ทักไปเตี๊ยมหรือแอบขอช่วยได้เลย — {leadCharacterName} จะไม่เห็นข้อความนี้
+                  {t('voice.phone.emptyThread', { lead: leadCharacterName })}
                 </p>
               ) : (
                 activeThread.messages.map((msg) => (
@@ -317,7 +338,7 @@ export function InGamePhoneDrawer({
                           onClick={() => onPlayVoiceNote(msg)}
                           className="mt-2 flex items-center gap-2 rounded-pill border-2 border-ink bg-logic px-3 py-1 font-display text-micro font-bold text-cream"
                         >
-                          <span>▶ ฟังเสียงกระซิบ</span>
+                          <span>{t('voice.phone.playVoiceNote')}</span>
                           <span>{msg.voiceNoteLabel}</span>
                         </button>
                       )}
@@ -359,7 +380,9 @@ export function InGamePhoneDrawer({
                       : 'border-muted bg-ink text-cream-dim'
                   }`}
                 >
-                  {wantVoiceNote ? '🎙️ ให้ตอบเป็นเสียงกระซิบ' : '💬 ตอบเป็นข้อความ'}
+                  {wantVoiceNote
+                    ? t('voice.phone.wantVoiceNoteOn')
+                    : t('voice.phone.wantVoiceNoteOff')}
                 </button>
                 <span className="text-micro text-cream-dim">
                   {[...draft].length}/{MAX_DM_CHARS}
@@ -379,7 +402,9 @@ export function InGamePhoneDrawer({
                         handleSubmit(draft)
                       }
                     }}
-                    placeholder={`กระซิบหา ${activeThread.characterName}...`}
+                    placeholder={t('voice.phone.inputPlaceholder', {
+                      name: activeThread.characterName,
+                    })}
                     className="min-h-11 flex-1 rounded-pill border-2 border-marquee bg-ink px-4 py-2 text-small text-cream placeholder:text-muted focus:outline-none"
                   />
                   <button
@@ -388,23 +413,23 @@ export function InGamePhoneDrawer({
                     onClick={() => handleSubmit(draft)}
                     className="min-h-11 rounded-pill border-2 border-ink bg-saved px-4 py-2 font-display text-label font-extrabold text-ink disabled:opacity-50"
                   >
-                    {isSending ? '...' : 'ส่ง'}
+                    {isSending ? t('common.sending') : t('common.send')}
                   </button>
                 </div>
               ) : (
                 <p className="rounded-md border-2 border-ink bg-ink p-2 text-center font-display text-caption font-bold text-marquee">
-                  ใช้โควต้ากระซิบห้องนี้ครบแล้ว — กลับไปลุยหน้าเวทีเลย!
+                  {t('voice.phone.quotaExhausted')}
                 </p>
               )}
 
               <p className="mt-2 text-center text-micro text-cream-dim">
-                🔒 {leadCharacterName} ไม่เห็นแชทนี้ · แตะตัวเลือกด้านบนเพื่อเติมข้อความแล้วกดส่ง
+                {t('voice.phone.footerHint', { lead: leadCharacterName })}
               </p>
             </footer>
           </>
         ) : (
           <div className="flex flex-1 items-center justify-center p-6 text-center text-small text-cream-dim">
-            ยังไม่มีรายชื่อเพื่อนในฉากนี้
+            {t('voice.phone.noContacts')}
           </div>
         )}
       </div>

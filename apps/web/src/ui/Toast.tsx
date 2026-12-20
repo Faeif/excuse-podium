@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next'
+
 export type ToastTone = 'info' | 'success' | 'error'
 
 export interface ToastProps {
@@ -13,6 +15,7 @@ const TONE_CLASS: Record<ToastTone, string> = {
 }
 
 export function Toast({ message, tone = 'info', onDismiss }: ToastProps) {
+  const { t } = useTranslation()
   if (!message) return null
   return (
     <div
@@ -24,7 +27,7 @@ export function Toast({ message, tone = 'info', onDismiss }: ToastProps) {
       {onDismiss && (
         <button
           type="button"
-          aria-label="ปิดการแจ้งเตือน"
+          aria-label={t('common.dismissToast')}
           onClick={onDismiss}
           className="cursor-pointer font-extrabold opacity-80 hover:opacity-100"
         >

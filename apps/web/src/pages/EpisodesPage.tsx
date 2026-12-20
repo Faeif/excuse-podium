@@ -1,37 +1,38 @@
 import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { stages } from '../content.ts'
 import { Button, Card, Pill, StageFrame } from '../ui/index.ts'
 
 export function EpisodesPage() {
+  const { t } = useTranslation()
+
   return (
     <StageFrame>
       <div className="flex flex-col gap-6">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <Pill tone="marquee">เลือกตอนที่อยากเล่น</Pill>
+            <Pill tone="marquee">{t('pages.episodes.badge')}</Pill>
             <h1 className="mt-2 font-display text-display font-black italic text-cream">
-              คลังด่าน Excuse Podium
+              {t('pages.episodes.heading')}
             </h1>
-            <p className="mt-1 text-body text-cream-dim">
-              เล่นเดี่ยวกับ AI สด หรือเปิดจอใหญ่เล่นปาร์ตี้กับเพื่อนในห้อง R301
-            </p>
+            <p className="mt-1 text-body text-cream-dim">{t('pages.episodes.subtitle')}</p>
           </div>
 
           <div className="flex flex-wrap gap-2">
             <Link href="/room/R327?fake=1">
               <Button variant="secondary" size="sm">
-                พรีวิวเวทีโฮสต์ (?fake=1)
+                {t('pages.episodes.previewHost')}
               </Button>
             </Link>
             <Link href="/j/R327?fake=1">
               <Button variant="secondary" size="sm">
-                พรีวิวจอมือถือ (?fake=1)
+                {t('pages.episodes.previewPhone')}
               </Button>
             </Link>
             <Link href="/create">
               <Button variant="primary" size="sm">
-                สร้างตอนใหม่ →
+                {t('pages.episodes.createNew')}
               </Button>
             </Link>
           </div>
@@ -58,8 +59,10 @@ export function EpisodesPage() {
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent" />
                     <div className="absolute bottom-3 left-3 flex flex-wrap gap-1.5">
-                      <Pill tone="marquee">ทางการ</Pill>
-                      <Pill tone="ink">{stage.spec.cast.length} ตัวละคร</Pill>
+                      <Pill tone="marquee">{t('pages.episodes.officialBadge')}</Pill>
+                      <Pill tone="ink">
+                        {t('pages.episodes.castCount', { count: stage.spec.cast.length })}
+                      </Pill>
                     </div>
                   </div>
 
@@ -71,7 +74,7 @@ export function EpisodesPage() {
                       <p className="mt-1 text-small text-cream-dim">{stage.text.tagline}</p>
                     </div>
                     <p className="font-display text-caption font-bold text-marquee">
-                      ดูรายละเอียด & เริ่มเล่น →
+                      {t('pages.episodes.cardCta')}
                     </p>
                   </div>
                 </Card>

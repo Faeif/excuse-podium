@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('navigates catalog -> episode detail -> create remix -> settings -> privacy cleanly', async ({
+test('navigates catalog -> episode detail -> create remix -> settings -> privacy cleanly and switches TH/EN', async ({
   page,
 }) => {
   await page.goto('/episodes')
@@ -11,7 +11,7 @@ test('navigates catalog -> episode detail -> create remix -> settings -> privacy
     .first()
     .click()
   await expect(page).toHaveURL(/\/episodes\//)
-  await expect(page.getByLabel('Background Music Controls')).toBeVisible()
+  await expect(page.getByLabel('แผงควบคุมเพลงพื้นหลัง')).toBeVisible()
 
   await page.getByRole('link', { name: /ก๊อปไปแก้/ }).click()
   await expect(page).toHaveURL(/\/create\?remixOf=/)
@@ -21,7 +21,18 @@ test('navigates catalog -> episode detail -> create remix -> settings -> privacy
   await expect(page.getByText('เสียงพูดตัวละคร')).toBeVisible()
   await expect(page.getByText('ลดเสียงเพลงตอนมีคนพูด')).toBeVisible()
 
+  // Switch language to English via topbar switcher and verify persistence across navigation
+  await page.getByRole('button', { name: 'EN', exact: true }).click()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page.getByText('Character Voices')).toBeVisible()
+  await expect(page.getByText('Lower music when someone speaks')).toBeVisible()
+
   await page.goto('/privacy')
+  await expect(page.getByText('Privacy Policy')).toBeVisible()
+
+  // Switch back to Thai so default locale works both ways
+  await page.getByRole('button', { name: 'TH', exact: true }).click()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'th')
   await expect(page.getByText('นโยบายความเป็นส่วนตัว')).toBeVisible()
 })
 

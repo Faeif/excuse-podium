@@ -1,9 +1,19 @@
 import enCommon from '../messages/en/common.json' with { type: 'json' }
 import thCommon from '../messages/th/common.json' with { type: 'json' }
 
+export { matchesLiveWord } from './wordMatch.ts'
+
 export const SOURCE_LOCALE = 'th'
 export const SUPPORTED_LOCALES = ['th', 'en'] as const
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number]
+
+export function normalizeLocale(raw: string | null | undefined): SupportedLocale {
+  if (!raw) return SOURCE_LOCALE
+  const prefix = raw.trim().toLowerCase().split(/[-_]/)[0]
+  return (SUPPORTED_LOCALES as readonly string[]).includes(prefix ?? '')
+    ? (prefix as SupportedLocale)
+    : SOURCE_LOCALE
+}
 
 type Messages = { common: typeof thCommon }
 

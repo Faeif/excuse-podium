@@ -1,4 +1,6 @@
+import { matchesLiveWord } from '@ep/i18n'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { play } from '../sfx/sfx.ts'
 import {
   getAudioFileExtension,
@@ -10,6 +12,8 @@ import {
   type SonioxSttSessionConfig,
   type SonioxTranscriptSnapshot,
 } from './sonioxClient.ts'
+
+export { matchesLiveWord }
 
 export type RecorderMode =
   'prep' | 'waiting-ready' | 'connecting' | 'recording' | 'mic-blocked' | 'typing' | 'submitted'
@@ -54,34 +58,6 @@ export function sanitizeTypedTranscript(raw: string, maxCodePoints = MAX_TYPING_
   return [...cleaned].slice(0, maxCodePoints).join('')
 }
 
-const THAI_FALSE_POSITIVE_COMPOUNDS: Record<string, readonly string[]> = {
-  เรา: ['หัวเราะ', 'เราะ'],
-  มา: ['ประมาณ', 'สามารถ', 'มาตรา', 'มาตรฐาน'],
-  ดี: ['ยินดี', 'คดี', 'พอดี', 'อดีต'],
-}
-
-export function matchesLiveWord(text: string, term: string): boolean {
-  const normalizedText = text
-    .normalize('NFC')
-    .replace(/\u0e4d\u0e32/g, '\u0e33')
-    .toLowerCase()
-  const needle = term
-    .normalize('NFC')
-    .replace(/\u0e4d\u0e32/g, '\u0e33')
-    .trim()
-    .toLowerCase()
-  if (!needle || !normalizedText) return false
-  if (/^[\x20-\x7e]+$/.test(needle)) {
-    const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-    return new RegExp(`(?<![a-z0-9])${escaped}(?![a-z0-9])`, 'i').test(normalizedText)
-  }
-  let masked = normalizedText
-  for (const compound of THAI_FALSE_POSITIVE_COMPOUNDS[needle] ?? []) {
-    masked = masked.replaceAll(compound, ' ')
-  }
-  return masked.includes(needle)
-}
-
 export function DefendantRecorder({
   displayName,
   seat,
@@ -97,6 +73,7 @@ export function DefendantRecorder({
   requestSttConfig,
   onSubmit,
 }: DefendantRecorderProps) {
+  const { t } = useTranslation()
   const [mode, setMode] = useState<RecorderMode>('prep')
   const [secondsLeft, setSecondsLeft] = useState(maxSeconds)
   const [elapsedSeconds, setElapsedSeconds] = useState(0)
@@ -197,7 +174,7 @@ export function DefendantRecorder({
     if (!mimeType || !navigator.mediaDevices?.getUserMedia) {
       startingRef.current = false
       setMode('mic-blocked')
-      setErrorMsg('อุปกรณ์นี้ไม่รองรับการอัดเสียงในเบราว์เซอร์ พิมพ์ข้ออ้างแทนได้เลย!')
+      setErrorMsg(t('voice.recorder.micUnsupportedError'))
       return
     }
 
@@ -278,8 +255,10 @@ export function DefendantRecorder({
           const audioBlob = new Blob(chunksRef.current, { type: mimeType })
           cleanupCapture()
           play('boing')
-          setSubmittedQuote(finalTranscript || '(ส่งคลิปเสียงแล้ว · กำลังถอดเสียง)')
-          setSubmittedLabel(`ส่งคลิปเสียงแล้ว · ${elapsedSec.toFixed(1)} วิ`)
+          setSubmittedQuote(finalTranscript || t('voice.recorder.submittedVoiceQuoteFallback'))
+          setSubmittedLabel(
+            t('voice.recorder.submittedVoiceLabel', { seconds: elapsedSec.toFixed(1) }),
+          )
           setMode('submitted')
           onSubmit({
             inputMethod: 'voice',
@@ -308,10 +287,10 @@ export function DefendantRecorder({
       cleanupCapture()
       if (mountedRef.current) {
         setMode('mic-blocked')
-        setErrorMsg('ยังไม่ได้รับสิทธิ์ไมโครโฟน กดอนุญาตไมค์หรือสลับไปพิมพ์ข้ออ้างแทนได้ทันที')
+        setErrorMsg(t('voice.recorder.micPermissionError'))
       }
     }
-  }, [cleanupCapture, maxSeconds, onSubmit, requestSttConfig, stopRecording])
+  }, [cleanupCapture, maxSeconds, onSubmit, requestSttConfig, stopRecording, t])
 
   // Sync multiplayer recording start with server FSM RECORD phase
   useEffect(() => {
@@ -336,7 +315,7 @@ export function DefendantRecorder({
     cleanupCapture()
     play('boing')
     setSubmittedQuote(clean)
-    setSubmittedLabel('ส่งแล้ว · AI จะพากย์เสียงให้บนเวที!')
+    setSubmittedLabel(t('voice.recorder.submittedTypedLabel'))
     setMode('submitted')
     onSubmit({
       inputMethod: 'text',
@@ -365,20 +344,20 @@ export function DefendantRecorder({
 
   return (
     <section
-      aria-label="Defendant Voice Recorder"
+      aria-label={t('voice.recorder.sectionAria')}
       className="mx-auto flex w-full max-w-md flex-col gap-3 rounded-card border-3 border-ink bg-ink-soft p-4 text-cream shadow-stage"
     >
       <header className="flex items-center justify-between gap-2">
         <div>
           <p className="font-display text-caption tracking-wide text-marquee">
-            จำเลยที่ {seat} · {displayName}
+            {t('voice.recorder.seatHeader', { seat, displayName })}
           </p>
           <h2 className="font-display text-title font-extrabold text-cream">
             {mode === 'recording'
-              ? 'พูดแก้ตัวเลย!'
+              ? t('voice.recorder.titleRecording')
               : mode === 'waiting-ready'
-                ? 'พร้อมแล้ว รอจำเลยอื่น...'
-                : 'ภารกิจแก้ตัว 15 วิ'}
+                ? t('voice.recorder.titleWaiting')
+                : t('voice.recorder.titleDefault', { seconds: maxSeconds })}
           </h2>
         </div>
         <span
@@ -396,11 +375,16 @@ export function DefendantRecorder({
 
       {situation && (
         <div className="rounded-md border-2 border-ink bg-ink p-3">
-          <p className="font-display text-micro font-bold text-marquee">โจทย์ของคุณ</p>
+          <p className="font-display text-micro font-bold text-marquee">
+            {t('voice.recorder.promptLabel')}
+          </p>
           <p className="mt-1 text-small text-cream">{situation}</p>
           {challenge && (
             <p className="mt-2 rounded-sm bg-chaos px-2 py-1 font-display text-micro font-bold text-ink">
-              ชาเลนจ์ (+5): {challenge.title} — {challenge.rule}
+              {t('voice.recorder.challengeLine', {
+                title: challenge.title,
+                rule: challenge.rule,
+              })}
             </p>
           )}
         </div>
@@ -415,10 +399,10 @@ export function DefendantRecorder({
           }`}
         >
           <p className="font-display text-micro font-bold">
-            {matchedMust.length > 0 ? '✅ พูดครบแล้ว (+3)' : 'ต้องพูด (+3)'}
+            {matchedMust.length > 0 ? t('voice.recorder.mustDone') : t('voice.recorder.mustTodo')}
           </p>
           <p className="mt-1 text-small font-semibold">
-            {mustWords.length > 0 ? mustWords.join(' · ') : 'ไม่มีคำบังคับ'}
+            {mustWords.length > 0 ? mustWords.join(' · ') : t('voice.recorder.mustEmpty')}
           </p>
         </div>
         <div
@@ -429,10 +413,10 @@ export function DefendantRecorder({
           }`}
         >
           <p className="font-display text-micro font-bold">
-            {hitBanned.length > 0 ? '🚨 โดนสไนป์! (-3)' : 'ห้ามพูด (-3)'}
+            {hitBanned.length > 0 ? t('voice.recorder.bannedHit') : t('voice.recorder.bannedSafe')}
           </p>
           <p className="mt-1 text-small font-semibold">
-            {bannedWords.length > 0 ? bannedWords.join(' · ') : 'ไม่มีคำต้องห้าม'}
+            {bannedWords.length > 0 ? bannedWords.join(' · ') : t('voice.recorder.bannedEmpty')}
           </p>
         </div>
       </div>
@@ -444,14 +428,14 @@ export function DefendantRecorder({
             onClick={handleReadyTap}
             className="w-full rounded-pill border-3 border-ink bg-saved px-4 py-3 font-display text-lead font-extrabold text-ink shadow-offset-marquee transition-transform duration-fast ease-pop active:translate-x-press active:translate-y-press active:shadow-none"
           >
-            พร้อมแล้ว! (READY {readyCount}/{totalDefendants})
+            {t('voice.recorder.readyCta', { ready: readyCount, total: totalDefendants })}
           </button>
           <button
             type="button"
             onClick={() => setMode('typing')}
             className="w-full rounded-pill border-2 border-muted bg-ink px-4 py-2 text-small text-cream-dim"
           >
-            ไมค์ไม่สะดวก? พิมพ์ข้ออ้างแทน (AI พากย์ให้บนเวที)
+            {t('voice.recorder.switchToTypeHint')}
           </button>
         </div>
       )}
@@ -459,24 +443,28 @@ export function DefendantRecorder({
       {mode === 'waiting-ready' && (
         <div className="rounded-md border-2 border-saved bg-ink p-4 text-center">
           <p className="font-display text-lead font-extrabold text-saved">
-            พร้อมแล้ว! ({readyCount}/{totalDefendants})
+            {t('voice.recorder.waitingCount', { ready: readyCount, total: totalDefendants })}
           </p>
           <p className="mt-1 text-small text-cream-dim">
-            พอจำเลยทุกคนกดพร้อม ระบบจะเริ่มอัดพร้อมกัน 15 วิทันที
+            {t('voice.recorder.waitingHint', { seconds: maxSeconds })}
           </p>
         </div>
       )}
 
       {mode === 'connecting' && (
         <div className="rounded-md border-2 border-marquee bg-ink p-4 text-center">
-          <p className="font-display text-label font-bold text-marquee">กำลังเปิดไมโครโฟน...</p>
+          <p className="font-display text-label font-bold text-marquee">
+            {t('voice.recorder.connectingMic')}
+          </p>
         </div>
       )}
 
       {mode === 'recording' && (
         <div className="flex flex-col gap-3">
           <div className="flex items-center justify-between rounded-md border-2 border-ink bg-ink px-4 py-2">
-            <span className="font-display text-caption text-cream-dim">เวลาที่เหลือ</span>
+            <span className="font-display text-caption text-cream-dim">
+              {t('voice.recorder.timeLeft')}
+            </span>
             <span
               className={`font-display text-hero font-black tabular-nums ${
                 secondsLeft <= 5 ? 'animate-pulse text-onair' : 'text-marquee'
@@ -491,10 +479,14 @@ export function DefendantRecorder({
             disabled={elapsedSeconds < 2}
             className="w-full rounded-pill border-3 border-ink bg-onair px-4 py-3 font-display text-lead font-extrabold text-cream shadow-offset-marquee disabled:opacity-60"
           >
-            {elapsedSeconds < 2 ? 'พูดอย่างน้อย 2 วิ...' : 'ส่งคำแก้ตัวเลย!'}
+            {elapsedSeconds < 2
+              ? t('voice.recorder.minDurationGuard')
+              : t('voice.recorder.submitExcuse')}
           </button>
           <div className="min-h-20 rounded-md border-2 border-marquee bg-ink p-3">
-            <p className="text-body text-cream">{transcript || 'กำลังฟังอยู่... แถได้เต็มที่ทุกภาษาเลย!'}</p>
+            <p className="text-body text-cream">
+              {transcript || t('voice.recorder.listeningPlaceholder')}
+            </p>
           </div>
           <button
             type="button"
@@ -504,14 +496,16 @@ export function DefendantRecorder({
             }}
             className="text-center text-caption text-cream-dim underline"
           >
-            ไมค์ไม่ติด? สลับไปพิมพ์แทน
+            {t('voice.recorder.micFailedSwitchType')}
           </button>
         </div>
       )}
 
       {mode === 'mic-blocked' && (
         <div className="flex flex-col gap-3 rounded-md border-2 border-onair bg-ink p-3">
-          <p className="font-display text-label font-bold text-onair">เข้าถึงไมโครโฟนไม่ได้</p>
+          <p className="font-display text-label font-bold text-onair">
+            {t('voice.recorder.micBlockedTitle')}
+          </p>
           <p className="text-small text-cream-dim">{errorMsg}</p>
           <div className="flex gap-2">
             <button
@@ -519,14 +513,14 @@ export function DefendantRecorder({
               onClick={() => void startRecording()}
               className="flex-1 rounded-pill border-2 border-ink bg-marquee px-3 py-2 font-display text-label font-bold text-ink"
             >
-              ลองเปิดไมค์ใหม่
+              {t('voice.recorder.retryMic')}
             </button>
             <button
               type="button"
               onClick={() => setMode('typing')}
               className="flex-1 rounded-pill border-2 border-ink bg-saved px-3 py-2 font-display text-label font-bold text-ink"
             >
-              พิมพ์ข้ออ้างแทน
+              {t('voice.recorder.typeInstead')}
             </button>
           </div>
         </div>
@@ -537,20 +531,20 @@ export function DefendantRecorder({
           <textarea
             value={typedText}
             onChange={(e) => setTypedText(e.target.value.slice(0, MAX_TYPING_CHARS))}
-            placeholder="พิมพ์คำแก้ตัวของคุณ (AI พากย์เสียงให้บนเวที)..."
+            placeholder={t('voice.recorder.typePlaceholder')}
             rows={3}
             className="w-full rounded-md border-2 border-marquee bg-ink p-3 text-body text-cream placeholder:text-muted focus:outline-none"
           />
           <div className="flex items-center justify-between text-micro text-cream-dim">
             <span>
-              {typedText.length}/{MAX_TYPING_CHARS} ตัวอักษร
+              {t('common.charsCount', { count: typedText.length, max: MAX_TYPING_CHARS })}
             </span>
             <button
               type="button"
               onClick={() => setMode('prep')}
               className="underline hover:text-cream"
             >
-              กลับไปใช้ไมค์
+              {t('voice.recorder.backToMic')}
             </button>
           </div>
           <button
@@ -559,7 +553,7 @@ export function DefendantRecorder({
             onClick={submitTyped}
             className="w-full rounded-pill border-3 border-ink bg-marquee px-4 py-3 font-display text-lead font-extrabold text-ink shadow-offset-onair disabled:opacity-50"
           >
-            ส่งคำแก้ตัวเลย!
+            {t('voice.recorder.submitExcuse')}
           </button>
         </div>
       )}
@@ -568,9 +562,7 @@ export function DefendantRecorder({
         <div className="flex flex-col gap-2 rounded-md border-2 border-saved bg-ink p-4">
           <p className="font-display text-lead font-extrabold text-saved">{submittedLabel}</p>
           <p className="rounded-sm bg-ink-soft p-2 text-small text-cream">“{submittedQuote}”</p>
-          <p className="text-caption text-cream-dim">
-            เงยหน้าดูจอใหญ่ได้เลย — AI กำลังรุมตัดสินคำแก้ตัวของคุณ!
-          </p>
+          <p className="text-caption text-cream-dim">{t('voice.recorder.submittedLookUpHint')}</p>
         </div>
       )}
     </section>

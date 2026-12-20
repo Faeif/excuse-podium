@@ -1,8 +1,10 @@
 import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
 import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useParams, useSearch } from 'wouter'
 import { stages } from '../content.ts'
 import {
+  buildFakeLiveDemoPayload,
   buildFakeRoomSnapshot,
   FAKE_PHASE_ORDER,
   type FakeDisplayPhase,
@@ -15,6 +17,7 @@ import { DefendantRecorder } from '../voice/DefendantRecorder.tsx'
 import { LiveTalkStage } from '../voice/LiveTalkStage.tsx'
 
 export function PhoneJoinPage() {
+  const { t } = useTranslation()
   const params = useParams<{ code: string }>()
   const search = useSearch()
   const qs = new URLSearchParams(search)
@@ -50,6 +53,10 @@ export function PhoneJoinPage() {
   const stageView = stages.find((s) => s.spec.id === (snapshot?.stageId ?? stageId)) ?? stages[0]
   const bgId = stageView?.spec.backdrop as AssetId | undefined
   const bgUrl = bgId && hasAsset(bgId) ? assetUrl(bgId, 768) : null
+  const demoPayload = useMemo(
+    () => buildFakeLiveDemoPayload(stageView?.spec.id ?? stageId),
+    [stageView?.spec.id, stageId],
+  )
 
   const uaBanner = useMemo(() => {
     if (typeof navigator === 'undefined') return null
@@ -59,66 +66,27 @@ export function PhoneJoinPage() {
   // Full-bleed Live Talk + In-Game Secret Phone DM
   if (activePhase === 'LIVE') {
     const lead = stageView?.spec.cast[0]
-    const sideA = stageView?.spec.cast[1]
-    const sideB = stageView?.spec.cast[2]
     const leadAsset = lead ? (`${lead.asset}.neutral` as AssetId) : null
 
     return (
       <div className="relative flex min-h-dvh flex-col">
         <LiveTalkStage
-          sceneTitle={stageView?.text.title ?? 'ดาดฟ้าหมูกระทะ'}
-          beatLabel="ฉาก 1/4"
+          sceneTitle={demoPayload.sceneTitle}
+          beatLabel={demoPayload.beatLabel}
           backgroundUrl={bgUrl}
-          characterName={lead ? (stageView?.text.cast[lead.id]?.name ?? lead.id) : 'พิธีกร'}
+          characterName={demoPayload.leadCharacterName}
           characterPortraitUrl={leadAsset && hasAsset(leadAsset) ? assetUrl(leadAsset, 768) : null}
-          characterLine="อ้าว... ไหนบอกไปติวหนังสือไง ทำไมกลิ่นหมูกระทะลอยมาขนาดนี้ล่ะ?!"
+          characterLine={demoPayload.characterLine}
           isConnected
           isAiSpeaking={false}
           isUserSpeaking={false}
           canSpeak
-          meters={[
-            { id: 'trust', label: 'ความเชื่อใจ', value: 62, max: 100, tone: 'saved' },
-            { id: 'drama', label: 'ความงอน', value: 28, max: 100, tone: 'drama' },
-          ]}
-          choices={[
-            { id: 'c1', label: 'มาซื้อให้เธอนั่นแหละ!', tone: 'sweet' },
-            { id: 'c2', label: 'เพื่อนลากมาจริงๆ สาบาน!', tone: 'playful' },
-            { id: 'c3', label: 'จมูกเธอเพี้ยนแล้ว นี่กลิ่นเทียนหอม!', tone: 'risky' },
-          ]}
+          meters={demoPayload.meters}
+          choices={demoPayload.choices}
           whispersRemaining={2}
           maxWhispers={2}
           suspicionRisk={12}
-          dmThreads={[
-            ...(sideA
-              ? [
-                  {
-                    characterId: sideA.id,
-                    characterName: stageView?.text.cast[sideA.id]?.name ?? sideA.id,
-                    roleLabel: 'เพื่อนร่วมแก๊ง · ช่วยเตี๊ยมได้',
-                    unreadCount: 1,
-                    turnsUsed: 0,
-                    maxTurns: 2,
-                    quickReplies: ['ช่วยยืนยันให้หน่อย!', 'เดี๋ยวเลี้ยงน้ำปั่น!'],
-                    messages: [],
-                  },
-                ]
-              : []),
-            ...(sideB
-              ? [
-                  {
-                    characterId: sideB.id,
-                    characterName: stageView?.text.cast[sideB.id]?.name ?? sideB.id,
-                    roleLabel: 'สายเม้าท์ · เสี่ยงหลุดความลับ',
-                    unreadCount: 0,
-                    isGossipRisk: true,
-                    turnsUsed: 0,
-                    maxTurns: 2,
-                    quickReplies: ['อย่าเพิ่งบอกนะ!', 'เรื่องนี้ความลับสุดยอด'],
-                    messages: [],
-                  },
-                ]
-              : []),
-          ]}
+          dmThreads={demoPayload.dmThreads}
           onToggleTalk={() => {}}
           onSendTypedTurn={() => {}}
           onPickChoice={() => {}}
@@ -127,7 +95,7 @@ export function PhoneJoinPage() {
 
         {fakeMode && (
           <nav
-            aria-label="Fake Phone Phase Switcher"
+            aria-label={t('pages.phoneJoin.phaseSwitcherAria')}
             className="sticky bottom-0 z-40 flex flex-wrap items-center justify-center gap-1.5 border-t-2 border-marquee bg-ink/95 px-3 py-2"
           >
             {(['LOBBY', 'SABOTAGE', 'RECORD', 'LIVE', 'SHOWTIME'] as const).map((ph) => (
@@ -158,40 +126,42 @@ export function PhoneJoinPage() {
       }
     >
       <header className="flex items-center justify-between gap-2">
-        <Pill tone="marquee">ห้อง {roomCode}</Pill>
+        <Pill tone="marquee">{t('pages.phoneJoin.roomBadge', { code: roomCode })}</Pill>
         <Pill tone="logic">{activePhase}</Pill>
       </header>
 
       <div className="my-auto py-4">
         {activePhase === 'RECORD' ? (
           <DefendantRecorder
-            displayName="บอส"
+            displayName={demoPayload.recorderDefendantName}
             seat={1}
             situation={stageView?.text.tagline}
-            mustWords={['แฟลชไดรฟ์']}
-            bannedWords={['ลืม']}
+            mustWords={demoPayload.recorderMustWords}
+            bannedWords={demoPayload.recorderBannedWords}
             readyCount={1}
             totalDefendants={1}
-            onSubmit={(sub) => setLastSubmitText(sub.transcript || '(ส่งคลิปเสียงแล้ว)')}
+            onSubmit={(sub) =>
+              setLastSubmitText(sub.transcript || t('pages.phoneJoin.voiceSubmittedFallback'))
+            }
           />
         ) : (
           /* Teammate phone slots: [GP-02] JOIN/LOBBY, [GP-04] SABOTAGE, [GP-05] VOTE/JURY */
           <Card variant="stage" className="flex flex-col gap-3 text-center">
             <h1 className="font-display text-title font-black text-marquee">
-              จอมือถือ · เฟส {activePhase}
+              {t('pages.phoneJoin.phaseHeading', { phase: activePhase })}
             </h1>
             <p className="text-body text-cream-dim">
-              {activePhase === 'LOBBY' && '[GP-02 Slot] ฟอร์มกรอกชื่อเล่น + รอโฮสต์เริ่มเกม'}
-              {activePhase === 'SABOTAGE' && '[GP-04 Slot] ลูกขุนเลือกโยนการ์ดคำต้องพูด/ต้องห้าม'}
-              {activePhase === 'SHOWTIME' && '[GP-05 Slot] ลูกขุนกด Reaction สด + โหวต CAP! / รอด!'}
-              {activePhase !== 'LOBBY' &&
-                activePhase !== 'SABOTAGE' &&
-                activePhase !== 'SHOWTIME' &&
-                'รอซิงก์สถานะจากจอโฮสต์ผ่าน SSE...'}
+              {activePhase === 'LOBBY'
+                ? t('pages.phoneJoin.phaseLobbyDesc')
+                : activePhase === 'SABOTAGE'
+                  ? t('pages.phoneJoin.phaseSabotageDesc')
+                  : activePhase === 'SHOWTIME'
+                    ? t('pages.phoneJoin.phaseShowtimeDesc')
+                    : t('pages.phoneJoin.phaseSyncingDesc')}
             </p>
             {lastSubmitText && (
               <p className="rounded-md bg-ink p-2 text-caption text-saved">
-                ส่งล่าสุด: “{lastSubmitText}”
+                {t('pages.phoneJoin.lastSubmit', { text: lastSubmitText })}
               </p>
             )}
           </Card>
@@ -200,7 +170,7 @@ export function PhoneJoinPage() {
 
       {fakeMode && (
         <nav
-          aria-label="Fake Phone Phase Switcher"
+          aria-label={t('pages.phoneJoin.phaseSwitcherAria')}
           className="flex flex-wrap items-center justify-center gap-1.5 rounded-card border-2 border-marquee bg-ink/90 p-2"
         >
           {(['LOBBY', 'SABOTAGE', 'RECORD', 'LIVE', 'SHOWTIME'] as const).map((ph) => (

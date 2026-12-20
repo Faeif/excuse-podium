@@ -1,3 +1,5 @@
+import i18n from '../app/i18n.ts'
+
 export type InAppBrowserKind = 'line' | 'instagram' | 'facebook' | 'tiktok' | null
 
 /**
@@ -23,5 +25,5 @@ export function getInAppBrowserBannerText(kind: InAppBrowserKind): string | null
         : kind === 'facebook'
           ? 'Facebook'
           : 'TikTok'
-  return `กำลังเปิดผ่านเบราว์เซอร์ใน ${appName} — แนะนำกด "เปิดใน Safari / Chrome" เพื่อให้ไมค์อัดเสียงติด 100%`
+  return i18n.t('lib.ua.inAppBanner', { appName })
 }

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useParams, useSearch } from 'wouter'
 import { stages } from '../content.ts'
 import {
@@ -14,6 +15,7 @@ import { ShowtimeStage } from '../stage/ShowtimeStage.tsx'
 import { Button, Card, Pill, StageFrame } from '../ui/index.ts'
 
 export function HostRoomPage() {
+  const { t } = useTranslation()
   const params = useParams<{ code: string }>()
   const search = useSearch()
   const qs = new URLSearchParams(search)
@@ -49,13 +51,30 @@ export function HostRoomPage() {
     [liveStream.lastTurnResult, roomCode, stageView?.spec.id],
   )
 
+  const phaseDesc =
+    activePhase === 'LOBBY'
+      ? t('pages.hostRoom.phaseLobbyDesc')
+      : activePhase === 'SABOTAGE'
+        ? t('pages.hostRoom.phaseSabotageDesc')
+        : activePhase === 'PREP'
+          ? t('pages.hostRoom.phasePrepDesc')
+          : activePhase === 'RECORD'
+            ? t('pages.hostRoom.phaseRecordDesc')
+            : activePhase === 'LIVE'
+              ? t('pages.hostRoom.phaseLiveDesc')
+              : activePhase === 'RUNOFF'
+                ? t('pages.hostRoom.phaseRunoffDesc')
+                : activePhase === 'RESULTS'
+                  ? t('pages.hostRoom.phaseResultsDesc')
+                  : null
+
   return (
     <StageFrame fullBleed hideNav>
       <div className="relative flex min-h-dvh flex-1 flex-col bg-ink text-cream">
         <PackTransition
           visible={activePhase === 'EYECATCH'}
           stageId={stageView?.spec.id ?? stageId}
-          title={stageView?.text.title ?? 'Excuse Podium'}
+          title={stageView?.text.title ?? t('app.name')}
           subtitle={stageView?.text.tagline}
           onComplete={fakeMode ? () => setFakePhase('SABOTAGE') : undefined}
         />
@@ -64,8 +83,10 @@ export function HostRoomPage() {
           <div className="flex flex-1">
             <ShowtimeStage
               stageId={stageView?.spec.id}
-              stageTitle={stageView?.text.title ?? 'Excuse Podium'}
-              defendantName={snapshot?.players[1]?.displayName ?? 'จำเลย 1'}
+              stageTitle={stageView?.text.title ?? t('app.name')}
+              defendantName={
+                snapshot?.players[1]?.displayName ?? t('pages.hostRoom.defaultDefendant')
+              }
               defendantSeat={snapshot?.activeDefendantSeat ?? 1}
               durationSeconds={14.2}
               believabilityPole={snapshot?.believabilityPole ?? 24}
@@ -78,7 +99,7 @@ export function HostRoomPage() {
                 playerId: s.playerId,
                 displayName:
                   snapshot?.players.find((p) => p.id === s.playerId)?.displayName ??
-                  `ผู้เล่น ${idx + 1}`,
+                  t('pages.hostRoom.defaultPlayer', { index: idx + 1 }),
                 totalScore: s.totalScore,
                 mysteryHidden: s.mysteryHidden,
                 active: idx === 0,
@@ -92,15 +113,15 @@ export function HostRoomPage() {
             <header className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <span className="font-display text-title font-black italic text-marquee">
-                  EXCUSE PODIUM
+                  {t('app.wordmark')}
                 </span>
-                <Pill tone="marquee">ห้อง {roomCode}</Pill>
+                <Pill tone="marquee">{t('pages.hostRoom.roomBadge', { code: roomCode })}</Pill>
                 <Pill tone="logic">{activePhase}</Pill>
               </div>
               <Pill
                 tone={fakeMode ? 'chaos' : liveStream.status === 'connected' ? 'saved' : 'onair'}
               >
-                {fakeMode ? 'โหมดพรีวิว ?fake=1' : liveStream.status}
+                {fakeMode ? t('pages.hostRoom.previewModeBadge') : liveStream.status}
               </Pill>
             </header>
 
@@ -111,23 +132,9 @@ export function HostRoomPage() {
             >
               <Pill tone="marquee">{stageView?.text.title}</Pill>
               <h1 className="font-display text-display font-black text-cream">
-                จอใหญ่โฮสต์ · เฟส {activePhase}
+                {t('pages.hostRoom.phaseHeading', { phase: activePhase })}
               </h1>
-              <p className="max-w-xl text-lead text-cream-dim">
-                {activePhase === 'LOBBY' &&
-                  '[GP-02 Slot] แสดง QR Code เข้าร่วมห้อง + รายชื่อจำเลย/ลูกขุนที่เชื่อมต่อแล้ว'}
-                {activePhase === 'SABOTAGE' &&
-                  '[GP-04 Slot] นับถอยหลังโยนการ์ดคำต้องพูด/ต้องห้ามแบบเรียลไทม์'}
-                {activePhase === 'PREP' &&
-                  '[GP-04 Slot] จำเลยเตรียมตัว & กด READY ครบทุกคนเพื่อข้ามไปอัดเสียงพร้อมกัน'}
-                {activePhase === 'RECORD' &&
-                  'เงียบสนิท 15 วิ (ADR-008) — จำเลยกำลังอัดเสียงแก้ตัวพร้อมกันบนมือถือ!'}
-                {activePhase === 'LIVE' &&
-                  'โหมดคุยสด Full-Duplex — AI กำลังโต้ตอบสดผ่าน LiveKit + Soniox'}
-                {activePhase === 'RUNOFF' && '[OPS-03 Slot] ชิงดำคะแนนสูสี — ลูกขุนโหวตตัดสินรอบสุดท้าย'}
-                {activePhase === 'RESULTS' &&
-                  '[OPS-03 Slot] เฉลยคะแนน 0-1000, ฉายาประจำรอบ, และ Ending Card'}
-              </p>
+              {phaseDesc && <p className="max-w-xl text-lead text-cream-dim">{phaseDesc}</p>}
               <div className="flex flex-wrap justify-center gap-2 pt-2">
                 {(snapshot?.players ?? []).map((p) => (
                   <Pill key={p.id} tone={p.role === 'defendant' ? 'saved' : 'ink'}>
@@ -142,7 +149,7 @@ export function HostRoomPage() {
         {/* Dev-only ?fake=1 Phase Switcher Bar for instant UI preview & E2E */}
         {fakeMode && (
           <nav
-            aria-label="Fake Room Phase Switcher"
+            aria-label={t('pages.hostRoom.phaseSwitcherAria')}
             className="sticky bottom-0 z-40 flex flex-wrap items-center justify-center gap-1.5 border-t-2 border-marquee bg-ink/95 px-3 py-2"
           >
             {FAKE_PHASE_ORDER.map((ph) => (

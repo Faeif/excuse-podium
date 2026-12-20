@@ -1,6 +1,8 @@
 import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
 import type { TurnResponse, TurnStamp } from '@ep/contracts'
 import { motion, useReducedMotion } from 'motion/react'
+import { useTranslation } from 'react-i18next'
+import i18n from '../app/i18n.ts'
 import { stages } from '../content.ts'
 import type { SonioxToken } from '../voice/sonioxClient.ts'
 import { CastRig } from './CastRig.tsx'
@@ -45,7 +47,7 @@ const DEFAULT_CAST_NAMES: Record<string, string> = Object.fromEntries(
 )
 
 export function resolveCastName(castId: string, overrides?: Record<string, string>): string {
-  return overrides?.[castId] ?? DEFAULT_CAST_NAMES[castId] ?? 'พิธีกร'
+  return overrides?.[castId] ?? DEFAULT_CAST_NAMES[castId] ?? i18n.t('roles.mc')
 }
 
 export function poleToSavedPercent(believabilityPole: number): number {
@@ -117,10 +119,35 @@ function resolveStageBackground(stageId: string | undefined): string | null {
   return hasAsset(bgAsset) ? assetUrl(bgAsset, 1280) : null
 }
 
-const STAMP_LABELS: Record<TurnStamp, { headline: string; sub: string; badgeClass: string }> = {
-  saved: { headline: 'ผ่าน!', sub: 'คำตัดสิน · รอดตัว', badgeClass: 'border-ink bg-saved text-ink' },
-  cap: { headline: 'CAP!', sub: 'คำตัดสิน · ไม่ผ่าน', badgeClass: 'border-ink bg-onair text-cream' },
-  chaos: { headline: 'CHAOS!', sub: 'คำตัดสิน · ปั่นจัด', badgeClass: 'border-ink bg-chaos text-ink' },
+const STAMP_CONFIG: Record<
+  TurnStamp,
+  {
+    headlineKey:
+      | 'stage.showtime.stampSavedHeadline'
+      | 'stage.showtime.stampCapHeadline'
+      | 'stage.showtime.stampChaosHeadline'
+    subKey:
+      | 'stage.showtime.stampSavedSub'
+      | 'stage.showtime.stampCapSub'
+      | 'stage.showtime.stampChaosSub'
+    badgeClass: string
+  }
+> = {
+  saved: {
+    headlineKey: 'stage.showtime.stampSavedHeadline',
+    subKey: 'stage.showtime.stampSavedSub',
+    badgeClass: 'border-ink bg-saved text-ink',
+  },
+  cap: {
+    headlineKey: 'stage.showtime.stampCapHeadline',
+    subKey: 'stage.showtime.stampCapSub',
+    badgeClass: 'border-ink bg-onair text-cream',
+  },
+  chaos: {
+    headlineKey: 'stage.showtime.stampChaosHeadline',
+    subKey: 'stage.showtime.stampChaosSub',
+    badgeClass: 'border-ink bg-chaos text-ink',
+  },
 }
 
 export function ShowtimeStage({
@@ -143,6 +170,7 @@ export function ShowtimeStage({
   reactions,
   onNext,
 }: ShowtimeStageProps) {
+  const { t } = useTranslation()
   const reducedMotion = useReducedMotion()
   const savedPct = poleToSavedPercent(believabilityPole)
   const capPct = 100 - savedPct
@@ -166,12 +194,12 @@ export function ShowtimeStage({
 
   const leadReply = result.replies[0]
   const sideReplies = result.replies.slice(1)
-  const stampMeta = STAMP_LABELS[result.stamp]
+  const stampMeta = STAMP_CONFIG[result.stamp]
   const stageBgUrl = resolveStageBackground(stageId)
 
   return (
     <motion.section
-      aria-label="Showtime Stage"
+      aria-label={t('stage.showtime.stageAria')}
       animate={snipeRevealed && !reducedMotion ? { x: [0, -6, 6, -4, 4, 0] } : { x: 0 }}
       transition={{ duration: 0.35 }}
       className="relative flex min-h-full w-full flex-col justify-between overflow-hidden bg-ink p-5 text-cream motion-reduce:transform-none"
@@ -189,7 +217,7 @@ export function ShowtimeStage({
       <header className="relative z-10 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <span className="font-display text-title font-black italic tracking-tight text-marquee">
-            EXCUSE PODIUM
+            {t('app.wordmark')}
           </span>
           <span className="rounded-pill border-2 border-cream bg-ink-soft px-3 py-1 font-display text-caption font-bold text-cream">
             {stageTitle}
@@ -198,10 +226,10 @@ export function ShowtimeStage({
 
         <div className="flex items-center gap-2 rounded-pill border-2 border-cream bg-ink-soft px-3 py-1">
           <span className="rounded-pill bg-onair px-2 py-0.5 font-display text-micro font-extrabold text-cream">
-            CAP!
+            {t('stage.showtime.poleCap')}
           </span>
           <div
-            title="Live Believability Pole"
+            title={t('stage.showtime.poleTitle')}
             className="flex h-3 w-40 overflow-hidden rounded-pill border-2 border-ink bg-ink"
           >
             <div
@@ -214,15 +242,15 @@ export function ShowtimeStage({
             />
           </div>
           <span className="rounded-pill bg-saved px-2 py-0.5 font-display text-micro font-extrabold text-ink">
-            รอด!
+            {t('stage.showtime.poleSaved')}
           </span>
           <span className="font-display text-caption font-bold text-cream">
-            หลอดเชื่อสด · รอด {savedPct}%
+            {t('stage.showtime.poleSummary', { pct: savedPct })}
           </span>
         </div>
 
         <span className="rounded-pill bg-onair px-3 py-1 font-display text-caption font-extrabold text-cream">
-          ● ON AIR
+          {t('stage.showtime.onAir')}
         </span>
       </header>
 
@@ -308,8 +336,10 @@ export function ShowtimeStage({
         <div className="flex flex-wrap items-center justify-between gap-2">
           {snipeRevealed && primarySnipe ? (
             <div className="rounded-pill border-3 border-ink bg-marquee px-4 py-1 font-display text-label font-black text-ink shadow-offset-onair">
-              SNIPED +{primarySnipe.bonusPoints} · โดย{' '}
-              {jurorNamesById[primarySnipe.thrownByPlayerId] ?? 'ลูกขุน'}
+              {t('stage.showtime.snipedBanner', {
+                bonus: primarySnipe.bonusPoints,
+                juror: jurorNamesById[primarySnipe.thrownByPlayerId] ?? t('roles.jury'),
+              })}
             </div>
           ) : (
             <span />
@@ -323,9 +353,9 @@ export function ShowtimeStage({
               className={`rounded-card border-3 px-4 py-1 text-center shadow-stage ${stampMeta.badgeClass}`}
             >
               <p className="font-display text-heading font-black leading-none">
-                {stampMeta.headline}
+                {t(stampMeta.headlineKey)}
               </p>
-              <p className="font-display text-micro font-bold">{stampMeta.sub}</p>
+              <p className="font-display text-micro font-bold">{t(stampMeta.subKey)}</p>
             </motion.div>
           )}
         </div>
@@ -334,8 +364,10 @@ export function ShowtimeStage({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="rounded-pill bg-logic px-3 py-0.5 font-display text-caption font-bold text-cream">
               {effectivePhase === 'verdict' && leadReply
-                ? `${resolveCastName(leadReply.castId, castNamesById)} ตัดสินแล้ว`
-                : `กำลังฟังคลิปแก้ตัว · ${defendantName}`}
+                ? t('stage.showtime.verdictBy', {
+                    castName: resolveCastName(leadReply.castId, castNamesById),
+                  })
+                : t('stage.showtime.listeningClip', { defendantName })}
             </span>
             {effectivePhase === 'verdict' && (
               <span className="rounded-pill bg-ink px-3 py-0.5 font-display text-caption font-extrabold text-marquee">
@@ -397,7 +429,11 @@ export function ShowtimeStage({
 
         <div className="flex items-center gap-3">
           <span className="text-small text-cream-dim">
-            {defendantName} · จำเลย {defendantSeat} · {durationSeconds.toFixed(1)} วิ
+            {t('stage.showtime.footerMeta', {
+              defendantName,
+              seat: defendantSeat,
+              seconds: durationSeconds.toFixed(1),
+            })}
           </span>
           {onNext && (
             <button
@@ -405,7 +441,7 @@ export function ShowtimeStage({
               onClick={onNext}
               className="min-h-11 cursor-pointer rounded-pill border-3 border-ink bg-marquee px-5 py-2 font-display text-label font-extrabold text-ink shadow-offset-onair transition-transform duration-fast ease-pop motion-reduce:transition-none hover:-translate-y-0.5 focus-visible:outline-4 focus-visible:outline-cream active:translate-x-press active:translate-y-press active:shadow-none"
             >
-              คนต่อไป / โหวต →
+              {t('stage.showtime.nextCta')}
             </button>
           )}
         </div>

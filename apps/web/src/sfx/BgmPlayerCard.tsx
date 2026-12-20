@@ -1,4 +1,5 @@
 import type { EpisodeBgmSpec } from '@ep/contracts'
+import { useTranslation } from 'react-i18next'
 import { sanitizePortraitUrl } from '../stage/CastRig.tsx'
 
 export interface BgmPlayerCardProps {
@@ -12,10 +13,13 @@ export interface BgmPlayerCardProps {
   onVolumeChange: (nextVolume: number) => void
 }
 
-const SOURCE_BADGE: Record<EpisodeBgmSpec['kind'], string> = {
-  preset: 'คลังเพลง CC0',
-  youtube: 'YouTube',
-  uploaded: 'เพลงอัปโหลดเอง',
+const SOURCE_BADGE_KEYS: Record<
+  EpisodeBgmSpec['kind'],
+  'bgm.sourcePreset' | 'bgm.sourceYoutube' | 'bgm.sourceUploaded'
+> = {
+  preset: 'bgm.sourcePreset',
+  youtube: 'bgm.sourceYoutube',
+  uploaded: 'bgm.sourceUploaded',
 }
 
 export function BgmPlayerCard({
@@ -28,12 +32,13 @@ export function BgmPlayerCard({
   onTogglePlay,
   onVolumeChange,
 }: BgmPlayerCardProps) {
+  const { t } = useTranslation()
   const pct = Math.round(Math.max(0, Math.min(1, userVolume)) * 100)
   const safeCover = sanitizePortraitUrl(coverUrl)
 
   return (
     <section
-      aria-label="Background Music Controls"
+      aria-label={t('bgm.controlsAria')}
       className="flex flex-col gap-3 rounded-card border-2 border-ink-soft bg-ink-soft p-4 text-cream"
     >
       <div className="flex items-center justify-between gap-3">
@@ -61,16 +66,16 @@ export function BgmPlayerCard({
                 }`}
               >
                 {isSilencedForRecord
-                  ? '● เงียบอัตโนมัติตอนอัดเสียง'
+                  ? t('bgm.silencedForRecord')
                   : isPlaying
-                    ? '♪ กำลังเล่น'
-                    : 'หยุดชั่วคราว'}
+                    ? t('bgm.playing')
+                    : t('bgm.paused')}
               </span>
               <span className="rounded-pill bg-ink px-2 py-0.5 font-display text-micro text-marquee">
-                {SOURCE_BADGE[spec.kind]}
+                {t(SOURCE_BADGE_KEYS[spec.kind])}
               </span>
               {fellBackToPreset && (
-                <span className="text-micro text-cream-dim">(สลับใช้เพลงสำรองอัตโนมัติ)</span>
+                <span className="text-micro text-cream-dim">{t('bgm.fellBackToPreset')}</span>
               )}
             </div>
           </div>
@@ -79,7 +84,7 @@ export function BgmPlayerCard({
         <button
           type="button"
           disabled={isSilencedForRecord}
-          aria-label={isPlaying ? 'หยุดเพลงพื้นหลัง' : 'เล่นเพลงพื้นหลัง'}
+          aria-label={isPlaying ? t('bgm.pauseAria') : t('bgm.playAria')}
           onClick={onTogglePlay}
           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-pill border-2 border-ink bg-cream font-display text-label font-black text-ink shadow-offset-marquee disabled:opacity-50"
         >
@@ -98,7 +103,7 @@ export function BgmPlayerCard({
           max={100}
           step={1}
           value={pct}
-          aria-label="ระดับเสียงเพลงพื้นหลัง"
+          aria-label={t('bgm.volumeAria')}
           onChange={(e) => onVolumeChange(Number(e.target.value) / 100)}
           className="h-2 flex-1 cursor-pointer accent-marquee"
         />
