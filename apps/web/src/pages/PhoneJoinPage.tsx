@@ -32,10 +32,14 @@ export function PhoneJoinPage() {
   )
   const [lastSubmitText, setLastSubmitText] = useState<string | null>(null)
 
+  const playerToken = qs.get('token')
+  const requestedPhase = qs.get('phase')
+  const directLiveMode = !fakeMode && requestedPhase === 'LIVE' && Boolean(playerToken)
+
   const { state: liveStream } = useRoomStream({
     roomCode,
-    token: qs.get('token'),
-    enabled: !fakeMode,
+    token: playerToken,
+    enabled: !fakeMode && !directLiveMode,
   })
 
   const snapshot = useMemo(
@@ -50,11 +54,9 @@ export function PhoneJoinPage() {
     [fakeMode, roomCode, stageId, fakePhase, liveStream.snapshot],
   )
 
-  const playerToken = qs.get('token')
-  const requestedPhase = qs.get('phase')
   const activePhase: FakeDisplayPhase = fakeMode
     ? fakePhase
-    : (snapshot?.phase ?? (requestedPhase === 'LIVE' && playerToken ? 'LIVE' : 'LOBBY'))
+    : (snapshot?.phase ?? (directLiveMode ? 'LIVE' : 'LOBBY'))
   const stageView = stages.find((s) => s.spec.id === (snapshot?.stageId ?? stageId)) ?? stages[0]
   const bgId = stageView?.spec.backdrop as AssetId | undefined
   const bgUrl = bgId && hasAsset(bgId) ? assetUrl(bgId, 768) : null
