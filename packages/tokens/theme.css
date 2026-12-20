@@ -5,6 +5,7 @@
   --text-*: initial;
   --radius-*: initial;
   --shadow-*: initial;
+  --drop-shadow-*: initial;
   --tracking-*: initial;
   --color-ink: #14110F;
   --color-ink-soft: #2A2420;
@@ -13,6 +14,7 @@
   --color-cream-warm: #FFE7C2;
   --color-paper: #FFFFFF;
   --color-muted: #8A7F74;
+  --color-muted-on-cream: #5E554B;
   --color-onair: #FF3B30;
   --color-marquee: #FFD23F;
   --color-logic: #4C7BF3;
@@ -22,6 +24,7 @@
   --color-spot: rgba(255, 226, 160, 0.55);
   --font-display: 'Kanit', 'IBM Plex Sans Thai', sans-serif;
   --font-body: 'IBM Plex Sans Thai', 'Kanit', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
   --text-micro: 11px;
   --text-micro--line-height: 14px;
   --text-caption: 12px;
@@ -44,6 +47,7 @@
   --text-hero--line-height: 60px;
   --text-mega: 64px;
   --text-mega--line-height: 64px;
+  --tracking-normal: 0em;
   --tracking-tight: -0.02em;
   --tracking-tighter: -0.04em;
   --tracking-wide: 0.08em;
@@ -55,11 +59,17 @@
   --radius-pill: 999px;
   --shadow-stage: 6px 6px 0 #14110F;
   --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-offset-onair: 3px 3px 0 #FF3B30;
+  --shadow-offset-marquee: 3px 3px 0 #FFD23F;
+  --shadow-offset-logic: 5px 5px 0 #4C7BF3;
+  --shadow-offset-chaos: 5px 5px 0 #F08A0C;
+  --shadow-offset-drama: 5px 5px 0 #EC4899;
+  --shadow-offset-saved: 5px 5px 0 #19B37D;
   --spacing-press: 3px;
   --offset-sm: 3px 3px 0;
   --offset-md: 5px 5px 0;
   --offset-lg: 8px 8px 0;
-  --duration-fast: 150ms;
-  --duration-normal: 300ms;
+  --transition-duration-fast: 150ms;
+  --transition-duration-normal: 300ms;
   --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
 }

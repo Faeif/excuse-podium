@@ -44,6 +44,7 @@ apps/web/src/sfx/
 - ตาราง `mix.ts` มี unit test: ทุก phase มีค่า, `record` ต้องเงียบเสมอ
 - เปลี่ยน phase = crossfade 400 ms ไม่ตัดฉับ
 - Autoplay: เบราว์เซอร์ไม่ยอมเล่นเสียงก่อนมีคนกด → จอ Lobby มีปุ่ม "เปิดเสียง" ให้โฮสต์กดครั้งแรก (อยู่ใน spec แล้ว)
+- **Web Audio + GCS CORS (สำคัญมาก):** การเล่นไฟล์เสียงจาก GCS signed GET URL ผ่าน `AudioContext` (`voice` bus) ต้องตั้ง **GCS bucket CORS** (`GET`, `PUT`, `Origin: <APP_ORIGIN>`) และใส่ `crossOrigin="anonymous"` มิฉะนั้นเบราว์เซอร์จะ mute เงียบๆ โดยไม่โยน error · และเครื่องโฮสต์หน้าห้อง R301 ต้องใช้ **Chrome** (macOS Safari ไม่รองรับ `decodeAudioData` บน `audio/webm;codecs=opus` ที่อัดจาก Android)
 
 ## ไฟล์เสียงมาจากไหน
 

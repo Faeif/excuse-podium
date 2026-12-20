@@ -11,7 +11,16 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 720 } },
       testMatch: /responsive/,
     },
-    { name: 'phone', use: { ...devices['Pixel 7'] }, testMatch: /responsive|shots/ },
+    {
+      name: 'ipad',
+      use: { ...devices['Desktop Chrome'], viewport: { width: 768, height: 1024 } },
+      testMatch: /responsive/,
+    },
+    {
+      name: 'phone',
+      use: { ...devices['Pixel 7'], viewport: { width: 390, height: 844 } },
+      testMatch: /responsive|shots/,
+    },
   ],
   webServer: {
     command: 'pnpm exec vite --port 5198 --strictPort',

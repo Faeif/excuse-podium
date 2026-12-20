@@ -3,26 +3,48 @@ export type Cue = 'tap' | 'whoosh' | 'boing' | 'sting'
 
 const MUTE_KEY = 'ep.sfx.muted'
 let ctx: AudioContext | undefined
-let muted = typeof localStorage !== 'undefined' && localStorage.getItem(MUTE_KEY) === '1'
+
+function readMuted(): boolean {
+  try {
+    return typeof localStorage !== 'undefined' && localStorage.getItem(MUTE_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+let muted = readMuted()
 
 export const isMuted = () => muted
 export function setMuted(value: boolean) {
   muted = value
-  localStorage.setItem(MUTE_KEY, value ? '1' : '0')
+  try {
+    if (typeof localStorage !== 'undefined') localStorage.setItem(MUTE_KEY, value ? '1' : '0')
+  } catch {
+    // Ignore storage failures in restricted browsing contexts.
+  }
 }
 
-function audio() {
-  ctx ??= new AudioContext()
-  if (ctx.state === 'suspended') void ctx.resume()
-  return ctx
+function audio(): AudioContext | undefined {
+  try {
+    ctx ??= new AudioContext()
+    if (ctx.state === 'suspended') void ctx.resume().catch(() => {})
+    return ctx
+  } catch {
+    return undefined
+  }
 }
 
-function envelope(a: AudioContext, peak: number, attack: number, release: number) {
+export function envelope(
+  a: AudioContext,
+  peak: number,
+  attack: number,
+  release: number,
+  startTime = a.currentTime,
+) {
   const gain = a.createGain()
-  const t = a.currentTime
-  gain.gain.setValueAtTime(0.0001, t)
-  gain.gain.exponentialRampToValueAtTime(peak, t + attack)
-  gain.gain.exponentialRampToValueAtTime(0.0001, t + attack + release)
+  gain.gain.setValueAtTime(0.0001, startTime)
+  gain.gain.exponentialRampToValueAtTime(peak, startTime + attack)
+  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + attack + release)
   gain.connect(a.destination)
   return gain
 }
@@ -41,7 +63,7 @@ function tone(
   osc.type = type
   osc.frequency.setValueAtTime(from, t)
   osc.frequency.exponentialRampToValueAtTime(to, t + seconds)
-  osc.connect(envelope(a, peak, 0.005, seconds))
+  osc.connect(envelope(a, peak, 0.005, seconds, t))
   osc.start(t)
   osc.stop(t + seconds + 0.05)
 }
@@ -58,7 +80,7 @@ function whoosh(a: AudioContext) {
   band.Q.value = 1.2
   band.frequency.setValueAtTime(300, a.currentTime)
   band.frequency.exponentialRampToValueAtTime(2600, a.currentTime + seconds)
-  noise.connect(band).connect(envelope(a, 0.35, 0.12, seconds - 0.12))
+  noise.connect(band).connect(envelope(a, 0.35, 0.12, seconds - 0.12, a.currentTime))
   noise.start()
 }
 
@@ -77,7 +99,13 @@ const CUES: Record<Cue, (a: AudioContext) => void> = {
 
 /** Plays a cue unless muted; also a light haptic tick where supported (Android). */
 export function play(cue: Cue) {
-  if (cue === 'tap' || cue === 'boing') navigator.vibrate?.(8)
   if (muted) return
-  CUES[cue](audio())
+  if (cue === 'tap' || cue === 'boing') navigator.vibrate?.(8)
+  const a = audio()
+  if (!a) return
+  try {
+    CUES[cue](a)
+  } catch {
+    // Never let audio synthesis errors interrupt gameplay.
+  }
 }

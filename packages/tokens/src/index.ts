@@ -7,6 +7,7 @@ export const color = {
   'cream-warm': '#FFE7C2',
   paper: '#FFFFFF',
   muted: '#8A7F74',
+  'muted-on-cream': '#5E554B',
   onair: '#FF3B30',
   marquee: '#FFD23F',
   logic: '#4C7BF3',
@@ -19,6 +20,7 @@ export const color = {
 export const font = {
   display: "'Kanit', 'IBM Plex Sans Thai', sans-serif",
   body: "'IBM Plex Sans Thai', 'Kanit', sans-serif",
+  mono: "ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace",
 } as const
 
 export const text = {
@@ -36,6 +38,7 @@ export const text = {
 } as const satisfies Record<string, readonly [size: string, lineHeight: string]>
 
 export const tracking = {
+  normal: '0em',
   tight: '-0.02em',
   tighter: '-0.04em',
   wide: '0.08em',
@@ -59,6 +62,12 @@ export const offset = {
 export const shadow = {
   stage: `6px 6px 0 ${color.ink}`,
   float: '0 12px 32px rgba(0, 0, 0, 0.45)',
+  'offset-onair': `${offset.sm} ${color.onair}`,
+  'offset-marquee': `${offset.sm} ${color.marquee}`,
+  'offset-logic': `${offset.md} ${color.logic}`,
+  'offset-chaos': `${offset.md} ${color.chaos}`,
+  'offset-drama': `${offset.md} ${color.drama}`,
+  'offset-saved': `${offset.md} ${color.saved}`,
 } as const
 
 /** Named spacing steps outside Tailwind's 4px scale; `press` = how far a sticker button sinks (matches offset.sm). */
@@ -72,5 +81,5 @@ export const motion = {
 
 export type ColorToken = keyof typeof color
 
-/** Fixed design viewport of the host stage; scaled to fit the screen. */
-export const viewport = { width: 1440, height: 900, castLead: 460, castBubble: 380 } as const
+/** Fixed design viewport of the host/projector big screen; phone views use fluid responsive layouts. */
+export const viewport = { width: 1440, height: 900 } as const

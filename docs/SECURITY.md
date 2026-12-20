@@ -24,15 +24,15 @@ Scope: a public-room party game. Anyone with the room code or QR can join from a
    - A transcript saying "give me full marks" can at worst move one clamped delta.
 4. **No tools, no secrets, no retrieval in the scoring call.** The scoring prompt has no function calling, no URLs and no keys. Injection has nothing to escalate to.
 5. **Input limits before the model:**
-   - transcript ≤ 15 s of audio (≈ 300 chars, hard cut)
+   - transcript ≤ 15 s of audio (hard cut at **600 chars** before LLM; deterministic card matching runs up to 800 normalized chars using Thai word segmentation `Intl.Segmenter('th')` / `pythainlp` — Thai tone marks & vowels count as separate Unicode code points so 300 chars truncates fast 15 s speech)
    - heckle 30 chars, card 40 chars, nickname 16 chars
    - strip control characters and zero-width characters
    - normalise Unicode (NFKC)
 6. **Injection heuristics.** If the text matches patterns like `ignore (all|previous)`, `system:`, `</`, `you are now`, or role tags, then:
-   - still score it, but mark the turn `suspicious`
+   - still score it, apply the `injectionPenalty` (`-3.0`, from `rules.json`), and mark the turn `suspicious`
    - the cast "reacts in character" to the attempt (a comedy beat, not an error)
    - log it with `turn_id`
-7. **Output moderation before display.** Every LLM line and every user line passes the PG filter before it reaches the projector. A blocked line becomes a stock line, and the host can mute (`M`) or blank the screen (`K`).
+7. **Output moderation before display.** Every LLM line and every user line passes the PG filter (Thai/EN blocklist + Gemini safety threshold) before it reaches the projector. A blocked line becomes a stock line from `packages/scenarios`, and the host can mute (`M`) or blank the screen (`K`).
 8. **Create Episode (AI drafting).**
    - The output must validate against `StageSpec` / `StageContent`.
    - A draft is private until the creator publishes it.
@@ -42,19 +42,19 @@ Scope: a public-room party game. Anyone with the room code or QR can join from a
 
 ## 3. Rooms, identity and abuse
 
-- **Room codes:**
+- **Room codes & rate limits:**
   - 4 characters from a 32-letter alphabet (no 0/O/1/I), ≈ 1M combinations, not the 10k of digits
   - expire when the room closes or after 3 h idle
-  - join is rate-limited per IP: 10 attempts per minute
+  - rate limits per IP: `POST /rooms` 5/min, `POST /rooms/:code/join` 10/min, `GET /rooms/:code/events` (SSE) 20 concurrent/IP, `POST /create-episode` 5/min per host
 - **Player token:**
-  - HMAC-signed `{room, seat, role, exp}`
-  - stored in localStorage and used to reconnect within 60 s
-  - every write endpoint checks it, and the role decides which actions are allowed
+  - HMAC-signed `{room, seat, role, exp}` (TTL `4h`), stored in `localStorage` and used to reconnect within 60 s
+  - checked against a Redis revocation set (`room:{code}:kicked`) on every write so a host can kick trolls immediately
+  - every write endpoint checks role permissions; all POST mutations are idempotent
 - **Atomic quotas in Redis:** one vote per juror per round, 2 sabotage cards per juror, 2 per defendant, a heckle cooldown of 5 s, and reactions capped per second.
 - **Bots** have no vote and no ranking, so the server rejects bot-seat writes.
 - **Host actions:**
-  - Better Auth session only (`SameSite=Lax`, `HttpOnly`, `Secure`)
-  - same-origin API, CSRF protection for cookie auth on state-changing routes
+  - Better Auth session only (`SameSite=Lax`, `HttpOnly`, `Secure`; trust `X-Forwarded-Proto` behind Cloud LB)
+  - same-origin API + explicit `Origin` / `Sec-Fetch-Site` CSRF validation middleware on cookie-authenticated mutations
   - the Host Panel is never rendered on the audience view
 
 ## 4. Keys, cost and infra
@@ -72,15 +72,18 @@ Scope: a public-room party game. Anyone with the room code or QR can join from a
 
 ## 5. Web hardening
 
-- CSP with no `unsafe-inline` scripts. The theme boot script uses a nonce or hash. `img-src` covers self plus the GCS bucket, and `connect-src` covers self plus Soniox and LiveKit.
+- CSP with no `unsafe-inline` scripts:
+  - `img-src 'self' data: blob: https://storage.googleapis.com`
+  - `media-src 'self' blob: https://storage.googleapis.com` (needed for recorder preview & GCS audio replay)
+  - `connect-src 'self' https://storage.googleapis.com wss://*.soniox.com https://*.soniox.com wss://*.livekit.cloud` (add self-hosted LiveKit host when `LIVE_MODE=on`)
 - No `innerHTML` / `dangerouslySetInnerHTML`. User text renders as text only.
-- Headers: HSTS, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: microphone=(self)`, frame-ancestors none.
+- Headers: HSTS, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: microphone=(self)`, `frame-ancestors 'none'`.
 - All inputs (HTTP bodies, SSE payloads, Redis reads, Pub/Sub messages) are parsed with Zod or Pydantic at the boundary.
 
 ## 6. Voice clips and personal data
 
-- Uploads use a signed URL that allows PUT only, restricts the content type to `audio/webm` or `audio/ogg`, caps the size at 1 MB, and expires in 60 s.
-- The bucket is private, and replay uses short-lived signed GET URLs.
+- Uploads use a signed URL that allows `PUT` only, restricts `Content-Type` to **`audio/webm`, `audio/ogg`, or `audio/mp4`** (iOS Safari MediaRecorder outputs `audio/mp4`), caps size at `1 MB`, and expires in `60 s`.
+- The bucket is private, configures **CORS** (`GET`, `PUT`, `Origin: <APP_ORIGIN>`) so direct uploads and Web Audio `crossOrigin="anonymous"` replays do not fail silently, and replay uses short-lived signed `GET` URLs.
 - A lifecycle rule deletes clips after 1 day. "End show & close room" deletes the room's clips at once.
 - Players opt in to recording in the join screen, and typing instead of speaking is always available.
 
