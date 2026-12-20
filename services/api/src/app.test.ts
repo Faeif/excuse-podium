@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { createApp } from './app.ts'
+import { sanitizeRequestId } from './domain/security.ts'
 import { parseApiEnv } from './lib/env.ts'
 import { createLogger } from './lib/logger.ts'
 
@@ -31,9 +32,32 @@ function makeApp(overrides?: {
 }
 
 describe('parseApiEnv', () => {
-  test('rejects short secrets and missing DATABASE_URL', () => {
+  test('rejects short, whitespace-only secrets, non-http origins, and http origins in production', () => {
     expect(() => parseApiEnv({ ...baseRawEnv, BETTER_AUTH_SECRET: 'short' })).toThrow()
+    expect(() => parseApiEnv({ ...baseRawEnv, BETTER_AUTH_SECRET: ' '.repeat(40) })).toThrow()
     expect(() => parseApiEnv({ ...baseRawEnv, DATABASE_URL: '' })).toThrow()
+    expect(() => parseApiEnv({ ...baseRawEnv, APP_ORIGIN: 'ftp://example.com' })).toThrow()
+    expect(() =>
+      parseApiEnv({
+        ...baseRawEnv,
+        NODE_ENV: 'production',
+        APP_ORIGIN: 'http://insecure.example.com',
+        BETTER_AUTH_URL: 'https://ok.example.com',
+      }),
+    ).toThrow()
+  })
+
+  test('normalizes origins with trailing slashes/paths and prefers Cloud Run PORT over API_PORT', () => {
+    const env = parseApiEnv({
+      ...baseRawEnv,
+      APP_ORIGIN: 'https://podium.example.com/lobby/',
+      BETTER_AUTH_URL: 'https://podium.example.com/api/auth',
+      PORT: '8080',
+      API_PORT: '3001',
+    })
+    expect(env.APP_ORIGIN).toBe('https://podium.example.com')
+    expect(env.BETTER_AUTH_URL).toBe('https://podium.example.com')
+    expect(env.port).toBe(8080)
   })
 
   test('detects googleAuthEnabled only when both client id and secret exist', () => {
@@ -47,11 +71,15 @@ describe('parseApiEnv', () => {
 })
 
 describe('API routes & security boundaries', () => {
-  test('GET /healthz returns 200 ok with security headers', async () => {
-    const res = await makeApp().request('/healthz')
+  test('GET /healthz returns 200 ok with security headers and sanitized request id', async () => {
+    const res = await makeApp().request('/healthz', {
+      headers: { 'x-request-id': 'bad header value!' },
+    })
     expect(res.status).toBe(200)
     expect(res.headers.get('x-content-type-options')).toBe('nosniff')
-    expect(res.headers.get('x-request-id')).toBeTruthy()
+    expect(res.headers.get('content-security-policy')).toBe("frame-ancestors 'none'")
+    expect(res.headers.get('x-request-id')).not.toBe('bad header value!')
+    expect(sanitizeRequestId('req_123.abc-456')).toBe('req_123.abc-456')
     expect(await res.json()).toMatchObject({ ok: true })
   })
 
@@ -89,21 +117,47 @@ describe('API routes & security boundaries', () => {
     expect(JSON.stringify(body)).not.toContain('gsec')
   })
 
-  test('blocks cross-origin POST mutations with 403 CSRF_ORIGIN_MISMATCH', async () => {
+  test('enforces Origin and Sec-Fetch-Site CSRF protection on cookie mutations', async () => {
     const app = makeApp()
-    const blocked = await app.request('/api/auth/sign-in/email', {
+
+    // Cross-origin Origin header rejected
+    const badOrigin = await app.request('/api/auth/sign-in/email', {
       method: 'POST',
       headers: { origin: 'https://evil.example.com', 'content-type': 'application/json' },
-      body: JSON.stringify({ email: 'a@b.com', password: 'secret' }),
+      body: '{}',
     })
-    expect(blocked.status).toBe(403)
-    expect(await blocked.json()).toEqual({ error: 'CSRF_ORIGIN_MISMATCH' })
+    expect(badOrigin.status).toBe(403)
 
-    const allowed = await app.request('/api/auth/sign-in/email', {
+    // Cross-site Sec-Fetch-Site rejected even without Origin
+    const crossSite = await app.request('/api/auth/sign-in/email', {
+      method: 'POST',
+      headers: { 'sec-fetch-site': 'cross-site', cookie: 'session=abc' },
+      body: '{}',
+    })
+    expect(crossSite.status).toBe(403)
+
+    // Cookie mutation missing both Origin and same-origin Sec-Fetch-Site rejected
+    const missingOriginWithCookie = await app.request('/api/auth/sign-in/email', {
+      method: 'POST',
+      headers: { cookie: 'session=abc', 'content-type': 'application/json' },
+      body: '{}',
+    })
+    expect(missingOriginWithCookie.status).toBe(403)
+
+    // Same-origin Sec-Fetch-Site with Cookie allowed
+    const sameOriginCookie = await app.request('/api/auth/sign-in/email', {
+      method: 'POST',
+      headers: { 'sec-fetch-site': 'same-origin', cookie: 'session=abc' },
+      body: '{}',
+    })
+    expect(sameOriginCookie.status).toBe(200)
+
+    // Matching Origin header allowed
+    const allowedOrigin = await app.request('/api/auth/sign-in/email', {
       method: 'POST',
       headers: { origin: 'http://localhost:5173', 'content-type': 'application/json' },
-      body: JSON.stringify({ email: 'a@b.com', password: 'secret' }),
+      body: '{}',
     })
-    expect(allowed.status).toBe(200)
+    expect(allowedOrigin.status).toBe(200)
   })
 })

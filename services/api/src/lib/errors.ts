@@ -1,13 +1,5 @@
+import type { ApiErrorCode } from '@ep/contracts'
 import type { ContentfulStatusCode } from 'hono/utils/http-status'
-
-export type ApiErrorCode =
-  | 'BAD_REQUEST'
-  | 'UNAUTHORIZED'
-  | 'FORBIDDEN'
-  | 'CSRF_ORIGIN_MISMATCH'
-  | 'NOT_FOUND'
-  | 'RATE_LIMITED'
-  | 'INTERNAL_ERROR'
 
 export class AppError extends Error {
   readonly status: ContentfulStatusCode

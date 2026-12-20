@@ -1,6 +1,7 @@
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
-import { buildReadinessReport, isAllowedMutationOrigin, type ProbeResult } from './domain/health.ts'
+import { buildReadinessReport, type ProbeResult } from './domain/health.ts'
+import { isAllowedMutationOrigin, sanitizeRequestId } from './domain/security.ts'
 import type { ApiEnv } from './lib/env.ts'
 import { AppError } from './lib/errors.ts'
 import type { Logger } from './lib/logger.ts'
@@ -13,16 +14,26 @@ export type AppDeps = {
   authHandler: (req: Request) => Promise<Response> | Response
 }
 
+type AppVariables = {
+  requestId: string
+}
+
 export function createApp(deps: AppDeps) {
-  const app = new Hono()
+  const app = new Hono<{ Variables: AppVariables }>()
   const allowedOrigins = [...new Set([deps.env.APP_ORIGIN, deps.env.BETTER_AUTH_URL])]
+  const isProd = deps.env.NODE_ENV === 'production'
 
   app.use('*', async (c, next) => {
     const start = performance.now()
-    const requestId = c.req.header('x-request-id') ?? crypto.randomUUID()
+    const requestId = sanitizeRequestId(c.req.header('x-request-id'))
+    c.set('requestId', requestId)
     c.header('X-Request-Id', requestId)
     c.header('X-Content-Type-Options', 'nosniff')
     c.header('Referrer-Policy', 'strict-origin-when-cross-origin')
+    c.header('Content-Security-Policy', "frame-ancestors 'none'")
+    if (isProd) {
+      c.header('Strict-Transport-Security', 'max-age=31536000; includeSubDomains')
+    }
     await next()
     deps.logger.info({
       requestId,
@@ -44,8 +55,14 @@ export function createApp(deps: AppDeps) {
   )
 
   app.use('/api/*', async (c, next) => {
-    const origin = c.req.header('origin')
-    if (!isAllowedMutationOrigin(c.req.method, origin, allowedOrigins)) {
+    const allowed = isAllowedMutationOrigin({
+      method: c.req.method,
+      origin: c.req.header('origin'),
+      secFetchSite: c.req.header('sec-fetch-site'),
+      hasCookie: Boolean(c.req.header('cookie')),
+      allowedOrigins,
+    })
+    if (!allowed) {
       throw new AppError(403, 'CSRF_ORIGIN_MISMATCH')
     }
     await next()
@@ -88,7 +105,10 @@ export function createApp(deps: AppDeps) {
     if (err instanceof AppError) {
       return c.json({ error: err.code }, err.status)
     }
-    deps.logger.error({ err, path: c.req.path }, 'unhandled api error')
+    deps.logger.error(
+      { err, requestId: c.get('requestId'), path: c.req.path },
+      'unhandled api error',
+    )
     return c.json({ error: 'INTERNAL_ERROR' }, 500)
   })
 

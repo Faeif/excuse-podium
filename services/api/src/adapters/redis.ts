@@ -1,19 +1,30 @@
 import { Redis } from 'ioredis'
+import type { Logger } from '../lib/logger.ts'
 
-export function createRedisClient(url: string) {
-  return new Redis(url, {
+export function createRedisClient(url: string, logger?: Logger) {
+  const redis = new Redis(url, {
     maxRetriesPerRequest: 2,
     connectTimeout: 3_000,
-    lazyConnect: false,
+    commandTimeout: 3_000,
+    enableOfflineQueue: false,
+    retryStrategy: (attempt) => Math.min(attempt * 250, 5_000),
   })
+  redis.on('error', (err) => {
+    logger?.error({ err }, 'redis client error')
+  })
+  return redis
 }
 
-export async function checkRedis(redis: Redis): Promise<{ ok: boolean; rttMs: number }> {
+export async function checkRedis(
+  redis: Redis,
+  logger?: Logger,
+): Promise<{ ok: boolean; rttMs: number }> {
   const start = performance.now()
   try {
     const res = await redis.ping()
     return { ok: res === 'PONG', rttMs: Math.round(performance.now() - start) }
-  } catch {
+  } catch (err) {
+    logger?.warn({ err }, 'redis readiness probe failed')
     return { ok: false, rttMs: Math.round(performance.now() - start) }
   }
 }

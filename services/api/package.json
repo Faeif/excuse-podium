@@ -7,7 +7,7 @@
     "start": "tsx src/index.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run src",
-    "auth:migrate": "npx --yes auth@latest migrate --config src/lib/auth-cli.ts -y"
+    "auth:migrate": "pnpm exec auth migrate --config src/lib/auth-cli.ts"
   },
   "dependencies": {
     "@ep/contracts": "workspace:*",
@@ -21,6 +21,7 @@
   },
   "devDependencies": {
     "@types/pg": "^8.15.6",
+    "auth": "1.7.31",
     "tsx": "^4.21.0"
   }
 }

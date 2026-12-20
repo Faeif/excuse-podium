@@ -1,9 +1,9 @@
 import { betterAuth } from 'better-auth'
 import type { Pool } from 'pg'
-import { createPgPool } from '../adapters/postgres.ts'
-import { type ApiEnv, parseApiEnv } from './env.ts'
+import type { ApiEnv } from './env.ts'
 
 export function createAuth(pool: Pool, env: ApiEnv) {
+  const isProd = env.NODE_ENV === 'production'
   const socialProviders =
     env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
       ? {
@@ -23,18 +23,21 @@ export function createAuth(pool: Pool, env: ApiEnv) {
       enabled: true,
       requireEmailVerification: false,
     },
+    advanced: {
+      useSecureCookies: isProd,
+      trustedProxyHeaders: isProd,
+      ipAddress: {
+        ipAddressHeaders: ['x-forwarded-for'],
+        ...(isProd
+          ? {
+              // Official GCP HTTP(S) Load Balancer & internal proxy CIDRs
+              trustedProxies: ['130.211.0.0/22', '35.191.0.0/16', '10.0.0.0/8', '127.0.0.1/32'],
+            }
+          : {}),
+      },
+    },
     ...(socialProviders ? { socialProviders } : {}),
   })
 }
 
 export type AuthInstance = ReturnType<typeof createAuth>
-
-// Default CLI export for `pnpm --filter @ep/api auth:migrate` (only instantiated when CLI loads this file directly).
-let cliAuth: AuthInstance | undefined
-export function getCliAuth(): AuthInstance {
-  if (!cliAuth) {
-    const env = parseApiEnv(process.env)
-    cliAuth = createAuth(createPgPool(env.DATABASE_URL), env)
-  }
-  return cliAuth
-}

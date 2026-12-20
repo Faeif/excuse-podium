@@ -25,16 +25,3 @@ export function buildReadinessReport(input: {
     ...input,
   }
 }
-
-const MUTATING_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE'])
-
-/** Pure Origin check for cookie-authenticated mutations; allows non-mutating methods and trusted origins. */
-export function isAllowedMutationOrigin(
-  method: string,
-  originHeader: string | undefined,
-  allowedOrigins: readonly string[],
-): boolean {
-  if (!MUTATING_METHODS.has(method.toUpperCase())) return true
-  if (!originHeader) return true
-  return allowedOrigins.includes(originHeader)
-}
