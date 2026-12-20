@@ -1,8 +1,9 @@
 import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams, useSearch } from 'wouter'
 import { stages } from '../content.ts'
+import { PhoneJoinView } from '../features/phone-join/PhoneJoinView.tsx'
 import {
   buildFakeLiveDemoPayload,
   buildFakeRoomSnapshot,
@@ -31,12 +32,21 @@ export function PhoneJoinPage() {
     FAKE_PHASE_ORDER.includes(initialFakePhase) ? initialFakePhase : 'RECORD',
   )
   const [lastSubmitText, setLastSubmitText] = useState<string | null>(null)
+  const [playerToken, setPlayerToken] = useState<string | null>(() => qs.get('token'))
 
   const { state: liveStream } = useRoomStream({
     roomCode,
-    token: qs.get('token'),
-    enabled: !fakeMode,
+    token: playerToken,
+    enabled: !fakeMode && Boolean(playerToken),
   })
+
+  const handleJoined = useCallback((result: { playerToken: string }) => {
+    setPlayerToken(result.playerToken)
+  }, [])
+
+  const handleLeave = useCallback(() => {
+    setPlayerToken(null)
+  }, [])
 
   const snapshot = useMemo(
     () =>
@@ -64,7 +74,6 @@ export function PhoneJoinPage() {
     return getInAppBrowserBannerText(detectInAppBrowser(navigator.userAgent))
   }, [])
 
-  const playerToken = qs.get('token')
   const leadCastId = stageView?.spec.cast[0]?.id ?? 'lead'
   const liveSession = useLiveTalkSession({
     enabled: !fakeMode && activePhase === 'LIVE' && Boolean(playerToken),
@@ -137,7 +146,7 @@ export function PhoneJoinPage() {
 
   return (
     <PhoneShell
-      backgroundUrl={bgUrl}
+      backgroundUrl={activePhase === 'LOBBY' ? null : bgUrl}
       topBanner={
         uaBanner ? (
           <div className="rounded-md border-2 border-ink bg-marquee px-3 py-2 font-display text-caption font-bold text-ink">
@@ -146,10 +155,12 @@ export function PhoneJoinPage() {
         ) : null
       }
     >
-      <header className="flex items-center justify-between gap-2">
-        <Pill tone="marquee">{t('pages.phoneJoin.roomBadge', { code: roomCode })}</Pill>
-        <Pill tone="logic">{activePhase}</Pill>
-      </header>
+      {activePhase !== 'LOBBY' && (
+        <header className="flex items-center justify-between gap-2">
+          <Pill tone="marquee">{t('pages.phoneJoin.roomBadge', { code: roomCode })}</Pill>
+          <Pill tone="logic">{activePhase}</Pill>
+        </header>
+      )}
 
       <div className="my-auto py-4">
         {activePhase === 'RECORD' ? (
@@ -165,20 +176,27 @@ export function PhoneJoinPage() {
               setLastSubmitText(sub.transcript || t('pages.phoneJoin.voiceSubmittedFallback'))
             }
           />
+        ) : activePhase === 'LOBBY' ? (
+          <PhoneJoinView
+            roomCode={roomCode}
+            stageTitle={stageView?.text.title ?? t('app.name')}
+            snapshot={snapshot}
+            fakeMode={fakeMode}
+            onJoined={handleJoined}
+            onLeave={handleLeave}
+          />
         ) : (
-          /* Teammate phone slots: [GP-02] JOIN/LOBBY, [GP-04] SABOTAGE, [GP-05] VOTE/JURY */
+          /* Teammate phone slots: [GP-04] SABOTAGE, [GP-05] VOTE/JURY */
           <Card variant="stage" className="flex flex-col gap-3 text-center">
             <h1 className="font-display text-title font-black text-marquee">
               {t('pages.phoneJoin.phaseHeading', { phase: activePhase })}
             </h1>
             <p className="text-body text-cream-dim">
-              {activePhase === 'LOBBY'
-                ? t('pages.phoneJoin.phaseLobbyDesc')
-                : activePhase === 'SABOTAGE'
-                  ? t('pages.phoneJoin.phaseSabotageDesc')
-                  : activePhase === 'SHOWTIME'
-                    ? t('pages.phoneJoin.phaseShowtimeDesc')
-                    : t('pages.phoneJoin.phaseSyncingDesc')}
+              {activePhase === 'SABOTAGE'
+                ? t('pages.phoneJoin.phaseSabotageDesc')
+                : activePhase === 'SHOWTIME'
+                  ? t('pages.phoneJoin.phaseShowtimeDesc')
+                  : t('pages.phoneJoin.phaseSyncingDesc')}
             </p>
             {lastSubmitText && (
               <p className="rounded-md bg-ink p-2 text-caption text-saved">

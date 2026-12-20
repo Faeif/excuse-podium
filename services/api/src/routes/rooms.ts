@@ -1,0 +1,315 @@
+import { randomBytes } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import {
+  CreateRoomRequest,
+  GameRules,
+  JoinRoomRequest,
+  JoinRoomResponse,
+  type Player,
+  RoomCode,
+  type RoomSnapshot,
+  type SSEEvent,
+} from '@ep/contracts'
+import type { Hono } from 'hono'
+import type { RedisRoomStore } from '../adapters/pubsub.ts'
+import { prepareDisplayName } from '../domain/displayName.ts'
+import {
+  extractBearerToken,
+  generateRoomCode,
+  signPlayerToken,
+  verifyPlayerToken,
+} from '../domain/roomToken.ts'
+import { SlidingWindowLimiter } from '../domain/voice.ts'
+import { AppError } from '../lib/errors.ts'
+import type { HostSession } from './sse.ts'
+
+export type RoomRouteDeps = {
+  store: RedisRoomStore
+  roomTokenSecret: string
+  getHostSession: (req: Request) => Promise<HostSession | null>
+  defaultRules?: GameRules
+  maxPlayersPerRoom?: number
+  createRateLimitPerMin?: number
+  joinRateLimitPerMin?: number
+}
+
+const PLAYER_TOKEN_TTL_SEC = 3 * 60 * 60
+const DEFAULT_MAX_PLAYERS = 64
+const DEFAULT_CREATE_LIMIT_PER_MIN = 20
+const DEFAULT_JOIN_LIMIT_PER_MIN = 30
+const CREATE_CODE_ATTEMPTS = 5
+const JOIN_CAS_ATTEMPTS = 3
+
+let cachedRules: GameRules | null = null
+
+function loadDefaultRules(): GameRules {
+  if (cachedRules) return cachedRules
+  const rulesPath = new URL('../../../../packages/scenarios/rules.json', import.meta.url)
+  cachedRules = GameRules.parse(JSON.parse(readFileSync(rulesPath, 'utf8')))
+  return cachedRules
+}
+
+function extractClientIp(req: Request): string {
+  const forwarded = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
+  return forwarded || req.headers.get('x-real-ip')?.trim() || 'local'
+}
+
+function parseRoomCodeParam(raw: string): string {
+  const parsed = RoomCode.safeParse(raw.toUpperCase())
+  if (!parsed.success) throw new AppError(404, 'ROOM_NOT_FOUND')
+  return parsed.data
+}
+
+function allocateSeat(
+  snapshot: RoomSnapshot,
+  preferredRole: 'defendant' | 'jury',
+  maxPlayers: number,
+): { role: 'defendant' | 'jury'; seat: number } | null {
+  if (snapshot.players.length >= maxPlayers) return null
+  const takenSeats = new Set(snapshot.players.map((p) => p.seat))
+  const maxDef = snapshot.rules.defendantsPerRound
+
+  if (preferredRole === 'defendant') {
+    for (let seat = 1; seat <= maxDef; seat++) {
+      if (!takenSeats.has(seat)) return { role: 'defendant', seat }
+    }
+  }
+
+  for (let seat = maxDef + 1; seat < maxPlayers; seat++) {
+    if (!takenSeats.has(seat)) return { role: 'jury', seat }
+  }
+  return null
+}
+
+function buildInitialSnapshot(params: {
+  code: string
+  stageId: string
+  locale: 'th' | 'en'
+  mode: 'party' | 'solo' | 'online'
+  hostUserId: string
+  rules: GameRules
+  nowMs: number
+}): RoomSnapshot {
+  return {
+    code: params.code,
+    mode: params.mode,
+    locale: params.locale,
+    stageId: params.stageId,
+    phase: 'LOBBY',
+    seq: 1,
+    serverNow: params.nowMs,
+    phaseEndsAt: null,
+    players: [
+      {
+        id: params.hostUserId,
+        seat: 0,
+        role: 'host',
+        displayName: 'Host',
+        connected: true,
+      },
+    ],
+    activeDefendantSeat: null,
+    readyPlayerIds: [],
+    believabilityPole: 0,
+    sabotageCards: [],
+    scores: [],
+    episodeRun: null,
+    rules: params.rules,
+  }
+}
+
+export function registerRoomRoutes<E extends { Variables: { requestId: string } }>(
+  app: Hono<E>,
+  deps: RoomRouteDeps,
+): void {
+  const rules = deps.defaultRules ?? loadDefaultRules()
+  const maxPlayers = Math.min(64, Math.max(2, deps.maxPlayersPerRoom ?? DEFAULT_MAX_PLAYERS))
+  const createLimiter = new SlidingWindowLimiter(
+    deps.createRateLimitPerMin ?? DEFAULT_CREATE_LIMIT_PER_MIN,
+    60_000,
+  )
+  const joinLimiter = new SlidingWindowLimiter(
+    deps.joinRateLimitPerMin ?? DEFAULT_JOIN_LIMIT_PER_MIN,
+    60_000,
+  )
+
+  app.post('/api/rooms', async (c) => {
+    const ip = extractClientIp(c.req.raw)
+    if (!createLimiter.allow(ip)) throw new AppError(429, 'RATE_LIMITED')
+
+    const hostSession = await deps.getHostSession(c.req.raw)
+    if (!hostSession) throw new AppError(401, 'UNAUTHORIZED')
+
+    let rawBody: unknown
+    try {
+      rawBody = await c.req.json()
+    } catch {
+      throw new AppError(400, 'BAD_REQUEST')
+    }
+    const parsed = CreateRoomRequest.safeParse(rawBody)
+    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+
+    const nowMs = Date.now()
+    for (let attempt = 0; attempt < CREATE_CODE_ATTEMPTS; attempt++) {
+      const code = generateRoomCode()
+      const snapshot = buildInitialSnapshot({
+        code,
+        stageId: parsed.data.stageId,
+        locale: parsed.data.locale,
+        mode: parsed.data.mode,
+        hostUserId: hostSession.userId,
+        rules,
+        nowMs,
+      })
+      if (await deps.store.createRoom(snapshot)) {
+        return c.json({ roomCode: code, snapshot }, 201)
+      }
+    }
+    throw new AppError(500, 'INTERNAL_ERROR')
+  })
+
+  app.post('/api/rooms/:code/join', async (c) => {
+    const ip = extractClientIp(c.req.raw)
+    if (!joinLimiter.allow(ip)) throw new AppError(429, 'RATE_LIMITED')
+
+    const code = parseRoomCodeParam(c.req.param('code'))
+    const bearer = extractBearerToken(c.req.header('authorization'))
+
+    if (bearer) {
+      const claims = verifyPlayerToken(bearer, deps.roomTokenSecret)
+      if (!claims || claims.roomCode !== code) {
+        throw new AppError(401, 'INVALID_ROOM_TOKEN')
+      }
+      if (await deps.store.isPlayerKicked(code, claims.playerId)) {
+        throw new AppError(401, 'INVALID_ROOM_TOKEN')
+      }
+
+      for (let attempt = 0; attempt < JOIN_CAS_ATTEMPTS; attempt++) {
+        const snapshot = await deps.store.getSnapshot(code)
+        if (!snapshot) throw new AppError(404, 'ROOM_NOT_FOUND')
+        if (snapshot.phase === 'CLOSED') throw new AppError(409, 'INVALID_PHASE')
+
+        const existing = snapshot.players.find((p) => p.id === claims.playerId)
+        if (!existing) throw new AppError(401, 'INVALID_ROOM_TOKEN')
+
+        const nowMs = Date.now()
+        const reconnectedPlayer: Player = { ...existing, connected: true }
+        const nextSnapshot: RoomSnapshot = {
+          ...snapshot,
+          seq: snapshot.seq + 1,
+          serverNow: nowMs,
+          players: snapshot.players.map((p) =>
+            p.id === reconnectedPlayer.id ? reconnectedPlayer : p,
+          ),
+        }
+        const event: SSEEvent = {
+          type: 'player.joined',
+          roomCode: code,
+          seq: nextSnapshot.seq,
+          serverNow: nowMs,
+          player: reconnectedPlayer,
+        }
+        const committed = await deps.store.commitTransition(
+          snapshot.seq,
+          nextSnapshot,
+          event,
+          snapshot.phaseEndsAt,
+        )
+        if (committed.status === 'ok') {
+          const refreshedToken = signPlayerToken(
+            {
+              roomCode: code,
+              playerId: reconnectedPlayer.id,
+              seat: reconnectedPlayer.seat,
+              role: reconnectedPlayer.role,
+              exp: Math.floor(nowMs / 1000) + PLAYER_TOKEN_TTL_SEC,
+            },
+            deps.roomTokenSecret,
+          )
+          const res = JoinRoomResponse.parse({
+            roomCode: code,
+            player: reconnectedPlayer,
+            playerToken: refreshedToken,
+            snapshot: committed.snapshot,
+          })
+          return c.json(res, 200)
+        }
+        if (committed.status === 'not_found') throw new AppError(404, 'ROOM_NOT_FOUND')
+      }
+      throw new AppError(409, 'INVALID_PHASE')
+    }
+
+    let rawBody: unknown
+    try {
+      rawBody = await c.req.json()
+    } catch {
+      throw new AppError(400, 'BAD_REQUEST')
+    }
+    const parsed = JoinRoomRequest.safeParse(rawBody)
+    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+
+    for (let attempt = 0; attempt < JOIN_CAS_ATTEMPTS; attempt++) {
+      const snapshot = await deps.store.getSnapshot(code)
+      if (!snapshot) throw new AppError(404, 'ROOM_NOT_FOUND')
+      if (snapshot.phase === 'CLOSED') throw new AppError(409, 'INVALID_PHASE')
+
+      const nameRes = prepareDisplayName(
+        parsed.data.displayName,
+        snapshot.players.map((p) => p.displayName),
+      )
+      if (!nameRes.ok) throw new AppError(400, nameRes.code)
+
+      const allocation = allocateSeat(snapshot, parsed.data.preferredRole, maxPlayers)
+      if (!allocation) throw new AppError(409, 'ROOM_FULL')
+
+      const nowMs = Date.now()
+      const player: Player = {
+        id: `p_${randomBytes(8).toString('hex')}`,
+        seat: allocation.seat,
+        role: allocation.role,
+        displayName: nameRes.displayName,
+        connected: true,
+      }
+      const nextSnapshot: RoomSnapshot = {
+        ...snapshot,
+        seq: snapshot.seq + 1,
+        serverNow: nowMs,
+        players: [...snapshot.players, player],
+      }
+      const event: SSEEvent = {
+        type: 'player.joined',
+        roomCode: code,
+        seq: nextSnapshot.seq,
+        serverNow: nowMs,
+        player,
+      }
+      const committed = await deps.store.commitTransition(
+        snapshot.seq,
+        nextSnapshot,
+        event,
+        snapshot.phaseEndsAt,
+      )
+      if (committed.status === 'ok') {
+        const playerToken = signPlayerToken(
+          {
+            roomCode: code,
+            playerId: player.id,
+            seat: player.seat,
+            role: player.role,
+            exp: Math.floor(nowMs / 1000) + PLAYER_TOKEN_TTL_SEC,
+          },
+          deps.roomTokenSecret,
+        )
+        const res = JoinRoomResponse.parse({
+          roomCode: code,
+          player,
+          playerToken,
+          snapshot: committed.snapshot,
+        })
+        return c.json(res, 201)
+      }
+      if (committed.status === 'not_found') throw new AppError(404, 'ROOM_NOT_FOUND')
+    }
+    throw new AppError(409, 'ROOM_FULL')
+  })
+}
