@@ -9,6 +9,7 @@ import { type BillingRouteDeps, registerBillingRoutes } from './routes/billing.t
 import { type LiveTalkRouteDeps, registerLiveTalkRoutes } from './routes/liveTalk.ts'
 import { type RoomRealtimeDeps, registerRoomSseRoutes } from './routes/sse.ts'
 import { registerVoiceRoutes } from './routes/voice.ts'
+import { registerVoiceCloneRoutes, type VoiceCloneRouteDeps } from './routes/voiceClone.ts'
 
 export type AppDeps = {
   env: ApiEnv
@@ -19,6 +20,7 @@ export type AppDeps = {
   fetchFn?: typeof fetch
   liveTalk?: Omit<LiveTalkRouteDeps, 'env'>
   billing?: Omit<BillingRouteDeps, 'env'>
+  voiceClone?: Omit<VoiceCloneRouteDeps, 'env'>
   roomRealtime?: RoomRealtimeDeps
 }
 
@@ -118,6 +120,13 @@ export function createApp(deps: AppDeps) {
     env: deps.env,
     fetchFn: deps.fetchFn,
     isPlayerRevoked: sharedIsPlayerRevoked,
+  })
+  registerVoiceCloneRoutes(app, {
+    env: deps.env,
+    walletStore: deps.billing?.walletStore,
+    getAuthUserId: deps.billing?.getAuthUserId,
+    fetchFn: deps.fetchFn,
+    ...deps.voiceClone,
   })
   registerBillingRoutes(app, {
     env: deps.env,
