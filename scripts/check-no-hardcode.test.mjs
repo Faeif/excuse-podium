@@ -11,6 +11,15 @@ describe('findHardcodedColors', () => {
     expect(findHardcodedColors(src).map((h) => h.line)).toEqual([1, 2, 3])
   })
 
+  test('flags Tailwind arbitrary numbers but not token arbitrary values or indexing', () => {
+    const src =
+      'a = "border-[3px] p-4"\nb = "active:translate-x-[-2px]"\nc = "shadow-[var(--offset-sm)_var(--color-onair)] border-3"\nd = stages[index] + list[0]'
+    expect(findHardcodedColors(src).map((h) => h.match)).toEqual([
+      'border-[3px]',
+      'translate-x-[-2px]',
+    ])
+  })
+
   test('accepts token variables and non-color hashes', () => {
     const src = "a { color: var(--ep-marquee); }\nconst id = '#app'\nconst n = '#1234567'"
     expect(findHardcodedColors(src)).toEqual([])

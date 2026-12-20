@@ -1,6 +1,6 @@
 import { writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { color, font, motion, offset, radius, shadow, text, tracking } from '../src/index.ts'
+import { color, font, motion, offset, radius, shadow, space, text, tracking } from '../src/index.ts'
 
 const vars = (prefix: string, entries: Record<string, string>) =>
   Object.entries(entries).map(([k, v]) => `  --${prefix}-${k}: ${v};`)
@@ -25,6 +25,7 @@ export function renderTheme(): string {
     ...vars('tracking', tracking),
     ...vars('radius', radius),
     ...vars('shadow', shadow),
+    ...vars('spacing', space),
     ...vars('offset', offset),
     ...vars('duration', { fast: motion.fast, normal: motion.normal }),
     `  --ease-pop: ${motion['ease-pop']};`,

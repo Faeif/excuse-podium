@@ -12,7 +12,7 @@ const url = (id: string, minWidth: number) =>
   hasAsset(id) ? `/${assetPath(id as AssetId, minWidth)}` : undefined
 
 const pressable =
-  'rounded-pill border-[3px] border-ink shadow-[var(--offset-sm)_var(--color-onair)] transition-transform duration-fast ease-pop hover:-translate-y-0.5 focus-visible:outline-4 focus-visible:outline-cream active:translate-x-[3px] active:translate-y-[3px] active:shadow-none'
+  'rounded-pill border-3 border-ink shadow-[var(--offset-sm)_var(--color-onair)] transition-transform duration-fast ease-pop hover:-translate-y-0.5 focus-visible:outline-4 focus-visible:outline-cream active:translate-x-press active:translate-y-press active:shadow-none'
 
 function CastFigure({
   member,
@@ -64,7 +64,7 @@ function CastFigure({
           }}
         />
       </motion.button>
-      <figcaption className="relative z-10 -mt-6 rounded-pill border-[3px] border-ink bg-cream px-5 py-1 font-display text-title text-ink shadow-stage">
+      <figcaption className="relative z-10 -mt-6 rounded-pill border-3 border-ink bg-cream px-5 py-1 font-display text-title text-ink shadow-stage">
         {info?.name} <span className="text-label text-muted">· {info?.criterion}</span>
       </figcaption>
     </motion.figure>

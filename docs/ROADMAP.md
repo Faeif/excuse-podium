@@ -26,9 +26,53 @@ design ใน Purist มี **~90 จอ** (โฮสต์, มือถือ,
 - `apps/web`: เวทีโฮสต์ 1440×900, ดูฉากได้ครบ 5, SFX synth, Playwright 3 ขนาดจอ (PR #3)
 - เอกสาร: PLAN, PRODUCT, ARCHITECTURE, SECURITY, STRUCTURE, AUDIO, ADR 001–008
 
-## 2. แบ่งเป็น 4 สาย (track)
+## 2. แบ่งงานยังไงไม่ให้รอกัน
 
-เสนอให้ 1 คนถือ 1 สายหลัก สาย D ช่วยกันทำช่วงท้าย
+ทุกคนเป็น full stack และ AI เขียนโค้ดเร็ว คอขวดจึงไม่ใช่ "เขียนไม่ทัน" แต่คือ **รอกัน** 3 แบบ: รอ API ของอีกคน · รอ review · แก้ไฟล์เดียวกันจน conflict กติกาข้างล่างตัดทั้ง 3 แบบ
+
+### 2.1 สัญญาก่อน แล้วแยกย้าย (วันที่ 21 ทำด้วยกัน 2–3 ชม.)
+
+นั่งเขียน **B1 ด้วยกันทั้งทีม**: Zod ของ `RoomPhase`, `SSEEvent` ทุกตัว, route ทุกเส้น (request/response), `ErrorCode` merge ภายในวันนั้น หลังจากนี้ทุกคนเขียนโค้ดเทียบกับ contract ไม่ต้องรอโค้ดของใคร
+
+### 2.2 ทุกรอยต่อมีของปลอมตั้งแต่วันแรก
+
+| ถ้ารอสิ่งนี้            | ใช้ของปลอมนี้แทน                                                                                        |
+| :----------------- | :--------------------------------------------------------------------------------------------------- |
+| API / SSE ยังไม่เสร็จ | dev-only fake room ในเว็บ: เล่น `SSEEvent` จาก fixture ตาม contract (`?fake=1`) ทำจอได้ครบโดยไม่มี server |
+| worker / Gemini    | `LLM_MODE=mock` คืนคำตอบ 3 ตัวละครตาม schema                                                           |
+| Soniox             | `VOICE_MODE=mock` คืน transcript ตายตัว + คลิปตัวอย่าง                                                    |
+| Cloud ยังไม่ขึ้น       | docker compose บนเครื่อง (env สลับได้)                                                                   |
+
+ของปลอมต้องผ่าน schema เดียวกับของจริง (parse ด้วย Zod/Pydantic) ไม่งั้นจะเจอ bug ตอนต่อจริง
+
+### 2.3 แบ่งตามฟีเจอร์ (vertical slice) ไม่ใช่ตามชั้น
+
+แบ่ง "คนทำเว็บ / คนทำ API" ทำให้คนหนึ่งรออีกคนเสมอ แบ่งให้ 1 คนถือ 1 ฟีเจอร์ตั้งแต่ Redis ถึงปุ่มบนมือถือ:
+
+| slice                              | งานใน §4                             | ใคร                                               |
+| :--------------------------------- | :----------------------------------- | :------------------------------------------------ |
+| **S0 ห้อง & lobby** (tracer bullet) | B1–B6, A1–A3, A12, A13               | **ทั้งทีม 21–24 ธ.ค.** แบ่งกันคนละส่วน แล้วต่อกันให้ M1 ผ่าน |
+| **S1 การ์ด & โหวต**                 | B7 B8 B9 B19 B17 B18 · A5 A9 A16 A17 | คนที่ 1                                             |
+| **S2 AI & เสียง**                   | B10–B14 B20 · A6 A10 A14 A15 A18     | คนที่ 2                                             |
+| **S3 Cloud & โฮสต์**                | C1–C10 · B15 · A7 A8                 | คนที่ 3 (เริ่ม C1 ตั้งแต่ 21 ธ.ค. ขนานกับ S0)             |
+| **D Demo**                         | D1–D4                                | ทั้งทีม 1–4 ม.ค.                                     |
+
+ตาราง §4 ยังแบ่งตามชั้น (A/B/C) เพื่อให้หางานง่าย แต่**คนถือ = ตาม slice**
+
+### 2.4 review ต้องไม่กลายเป็นคอขวดใหม่
+
+- PR เล็ก (< 400 บรรทัด) ให้ AI review ก่อน (`/code-review`) แก้ให้เรียบร้อย แล้วค่อยขอคน
+- **SLA:** tier B/C ต้องมีคน review ภายใน **2 ชม.** ในช่วงทำงาน ใครเปิด PR ทิ้งไว้ให้แท็กในแชท ทุกคนเช็ค PR ก่อนเริ่มงานใหม่ทุกครั้ง
+- tier A (docs, content, รูป) merge เองได้เลย
+- ระหว่างรอ review ให้แตก branch งานถัดไปจาก `dev` (ไม่ต่อจาก branch ที่ยังไม่ merge)
+
+### 2.5 กันแก้ไฟล์เดียวกัน
+
+- ไฟล์ที่ทุกคนแตะ (`packages/contracts`, `rules.json`, i18n) → แก้เป็น PR เล็กแยก merge เร็ว แล้วค่อยใช้
+- i18n แยกไฟล์ตาม namespace (`lobby`, `showtime`, `phone` …) คนละ slice คนละไฟล์
+- merge เข้า `dev` อย่างน้อยวันละครั้ง จอที่ยังไม่เสร็จซ่อนหลัง flag แทนการเก็บ branch ยาว
+
+### 2.6 สาย (track) สำหรับอ้างอิงในตาราง §4
 
 | สาย           | ขอบเขต                                                               | ภาษา/เครื่องมือ                        |
 | :------------ | :------------------------------------------------------------------- | :---------------------------------- |
@@ -56,34 +100,34 @@ design ใน Purist มี **~90 จอ** (โฮสต์, มือถือ,
 
 ### 4.1 สาย B — Core (contracts, API, worker)
 
-| ID     | งาน                                                                                                                                                          |  ระดับ  | ขนาด | ต้องรอ | เสร็จเมื่อ                                             | เจ้าของ |
-| :----- | :----------------------------------------------------------------------------------------------------------------------------------------------------------- | :----: | :--: | :---- | :-------------------------------------------------- | :----- |
-| **B1** | contracts: `Room`, `RoomPhase` (state machine), `Player` (host/defendant/jury/bot), `SSEEvent` union, `ErrorCode`, `TurnRequest/Response` + codegen Pydantic |  Must  |  M   | —     | unit test schema ผ่าน, Python import model ได้        |        |
-| **B2** | `services/api` โครง Hono: env ผ่าน Zod, `/healthz` `/readyz`, docker compose (Redis + PG)                                                                     |  Must  |  S   | —     | `curl /readyz` = 200 ตอน Redis/PG ขึ้น                |        |
-| **B3** | ห้อง: โฮสต์สร้างห้อง (รหัส 4 หลัก), join → player token (HMAC ผูก room+seat), reconnect 60 วิ, จำกัด rate                                                             |  Must  |  M   | B1 B2 | integration test: join, join ซ้ำ, ห้องเต็ม, token ปลอม |        |
-| **B4** | SSE: fan-out ผ่าน Redis pub/sub, `:ping` 15 วิ, ส่ง `phaseEndsAt` + เวลา server                                                                                 |  Must  |  M   | B2    | 2 instance ของ API ส่ง event ถึง client ครบ           |        |
-| **B5** | FSM ฝั่ง server: เปลี่ยน phase ตามเวลา + โฮสต์กดข้าม, ค่าเวลาจาก `rules.json`                                                                                       |  Must  |  M   | B1 B4 | unit test ทุกเส้นทางของ state machine                 |        |
-| B6     | Auth โฮสต์: Better Auth (Google + guest) เก็บใน PG, migration (Tier C)                                                                                         |  Must  |  M   | B2    | login แล้วสร้างห้องได้, ไม่ login = 401                  |        |
-| B7     | การ์ดป่วน: Redis lock, ลูกขุน 2 ใบ/คน, จำเลยรับได้สูงสุด 2 ใบ, เกินแล้วย้ายให้คนอื่นอัตโนมัติ                                                                                 |  Must  |  M   | B3    | integration test: 20 request พร้อมกัน ไม่มีใครเกินโควตา  |        |
-| B8     | Challenge: จำเลยเลือก 1 ใน 3 ภายใน 5 วิ ไม่เลือกระบบสุ่มให้                                                                                                         |  Must  |  S   | B5    | unit test timeout → สุ่ม                              |        |
-| B9     | โหวต: ทายผล (Predict), CAP!/SAVED!, Runoff (เมื่อ Top 2 ห่าง < 3), กันกดซ้ำ                                                                                       |  Must  |  M   | B3    | integration test กดซ้ำนับครั้งเดียว                      |        |
-| B10    | worker Python: โครง, Pydantic Settings, ดึงงานจาก Pub/Sub (ตอน dev ใช้ Redis queue), **`LLM_MODE=mock`**                                                       |  Must  |  M   | B1    | pytest + ส่ง turn แล้วได้คำตอบ mock 3 ตัว               |        |
-| B11    | Gemini fan-out: 3 ตัวละครพร้อมกัน (ThreadPool), prompt จาก scenarios, ห่อคำพูดด้วย nonce, กัน injection (−3), timeout 5 วิ → คำตอบสำรอง                              |  Must  |  L   | B10   | pytest ด้วย fake client + รันจริง 1 ครั้งผ่าน             |        |
-| B12    | การให้คะแนน: `M_det` (คำบังคับ + aliases, คำต้องห้าม, เวลา, injection), น้ำหนักตัวละคร, สูตร 85/15, Bayesian smoothing (ProcessPool)                                  |  Must  |  M   | B10   | pytest ครอบทุกกฎใน PRODUCT §2                        |        |
-| B13    | STT: ออก Soniox temporary key (60 วิ, `client_reference_id`), fallback `stt-async-v6` ใน worker                                                               |  Must  |  M   | B3    | ถอดเสียงคลิปไทยจริงได้ทั้ง 2 ทาง                          |        |
-| B14    | TTS ตัวหลัก: Soniox `tts-rt-v2` ≤ 115 ตัวอักษร, timeout 4 วิ → แสดงเป็นข้อความ                                                                                      |  Must  |  M   | B11   | ได้ไฟล์เสียงไทย, timeout แล้วเกมไม่ค้าง                   |        |
-| B15    | ผลเกมบันทึกลง PG + ส่ง `game.ended` เข้า Pub/Sub                                                                                                                 |  Must  |  S   | B12   | แถวใน PG + message ใน topic                         |        |
-| B16    | บอทเติมที่ว่าง (ป้าย BOT, ไม่มีสิทธิ์โหวต)                                                                                                                             | Should |  S   | B11   | รอบที่มีจำเลย 1 คน + บอท 2 เล่นจบได้                     |        |
-| B17    | แซวสด: ≤ 30 ตัวอักษร ทุก 5 วิ, ตัวกรอง PG, โฮสต์ปิดได้                                                                                                               | Should |  M   | B4    | test: ส่งถี่ถูกปฏิเสธ, คำหยาบไม่ขึ้นจอ                      |        |
-| B18    | สร้างการ์ด: AI ตรวจ PG + คิวโฮสต์อนุมัติ                                                                                                                            | Should |  M   | B11   | การ์ดที่ไม่ผ่านไม่เข้ากอง                                  |        |
-| B19    | Twist: สุ่ม 1 ครั้ง/รอบ, โฮสต์ปิดได้                                                                                                                                | Should |  S   | B5    | unit test                                           |        |
-| B20    | มาตรวัด ใจเต้น/เขิน/อิจฉา สำหรับฉาก Romcom + ฉากจบ 3 แบบ                                                                                                          | Should |  M   | B11   | ฉากดาดฟ้าเล่นจบได้พร้อมฉากจบ                            |        |
+| ID     | งาน                                                                                                                                                                                             |  ระดับ  | ขนาด | ต้องรอ | เสร็จเมื่อ                                             | เจ้าของ |
+| :----- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----: | :--: | :---- | :-------------------------------------------------- | :----- |
+| **B1** | contracts (**ทั้งทีมเขียนด้วยกัน 21 ธ.ค.** ดู §2.1): `Room`, `RoomPhase` (state machine), `Player` (host/defendant/jury/bot), `SSEEvent` union, `ErrorCode`, `TurnRequest/Response` + codegen Pydantic |  Must  |  M   | —     | unit test schema ผ่าน, Python import model ได้        |        |
+| **B2** | `services/api` โครง Hono: env ผ่าน Zod, `/healthz` `/readyz`, docker compose (Redis + PG)                                                                                                        |  Must  |  S   | —     | `curl /readyz` = 200 ตอน Redis/PG ขึ้น                |        |
+| **B3** | ห้อง: โฮสต์สร้างห้อง (รหัส 4 หลัก), join → player token (HMAC ผูก room+seat), reconnect 60 วิ, จำกัด rate                                                                                                |  Must  |  M   | B1 B2 | integration test: join, join ซ้ำ, ห้องเต็ม, token ปลอม |        |
+| **B4** | SSE: fan-out ผ่าน Redis pub/sub, `:ping` 15 วิ, ส่ง `phaseEndsAt` + เวลา server                                                                                                                    |  Must  |  M   | B2    | 2 instance ของ API ส่ง event ถึง client ครบ           |        |
+| **B5** | FSM ฝั่ง server: เปลี่ยน phase ตามเวลา + โฮสต์กดข้าม, ค่าเวลาจาก `rules.json`                                                                                                                          |  Must  |  M   | B1 B4 | unit test ทุกเส้นทางของ state machine                 |        |
+| B6     | Auth โฮสต์: Better Auth (Google + guest) เก็บใน PG, migration (Tier C)                                                                                                                            |  Must  |  M   | B2    | login แล้วสร้างห้องได้, ไม่ login = 401                  |        |
+| B7     | การ์ดป่วน: Redis lock, ลูกขุน 2 ใบ/คน, จำเลยรับได้สูงสุด 2 ใบ, เกินแล้วย้ายให้คนอื่นอัตโนมัติ                                                                                                                    |  Must  |  M   | B3    | integration test: 20 request พร้อมกัน ไม่มีใครเกินโควตา  |        |
+| B8     | Challenge: จำเลยเลือก 1 ใน 3 ภายใน 5 วิ ไม่เลือกระบบสุ่มให้                                                                                                                                            |  Must  |  S   | B5    | unit test timeout → สุ่ม                              |        |
+| B9     | โหวต: ทายผล (Predict), CAP!/SAVED!, Runoff (เมื่อ Top 2 ห่าง < 3), กันกดซ้ำ                                                                                                                          |  Must  |  M   | B3    | integration test กดซ้ำนับครั้งเดียว                      |        |
+| B10    | worker Python: โครง, Pydantic Settings, ดึงงานจาก Pub/Sub (ตอน dev ใช้ Redis queue), **`LLM_MODE=mock`**                                                                                          |  Must  |  M   | B1    | pytest + ส่ง turn แล้วได้คำตอบ mock 3 ตัว               |        |
+| B11    | Gemini fan-out: 3 ตัวละครพร้อมกัน (ThreadPool), prompt จาก scenarios, ห่อคำพูดด้วย nonce, กัน injection (−3), timeout 5 วิ → คำตอบสำรอง                                                                 |  Must  |  L   | B10   | pytest ด้วย fake client + รันจริง 1 ครั้งผ่าน             |        |
+| B12    | การให้คะแนน: `M_det` (คำบังคับ + aliases, คำต้องห้าม, เวลา, injection), น้ำหนักตัวละคร, สูตร 85/15, Bayesian smoothing (ProcessPool)                                                                     |  Must  |  M   | B10   | pytest ครอบทุกกฎใน PRODUCT §2                        |        |
+| B13    | STT: ออก Soniox temporary key (60 วิ, `client_reference_id`), fallback `stt-async-v6` ใน worker                                                                                                  |  Must  |  M   | B3    | ถอดเสียงคลิปไทยจริงได้ทั้ง 2 ทาง                          |        |
+| B14    | TTS ตัวหลัก: Soniox `tts-rt-v2` ≤ 115 ตัวอักษร, timeout 4 วิ → แสดงเป็นข้อความ                                                                                                                         |  Must  |  M   | B11   | ได้ไฟล์เสียงไทย, timeout แล้วเกมไม่ค้าง                   |        |
+| B15    | ผลเกมบันทึกลง PG + ส่ง `game.ended` เข้า Pub/Sub                                                                                                                                                    |  Must  |  S   | B12   | แถวใน PG + message ใน topic                         |        |
+| B16    | บอทเติมที่ว่าง (ป้าย BOT, ไม่มีสิทธิ์โหวต)                                                                                                                                                                | Should |  S   | B11   | รอบที่มีจำเลย 1 คน + บอท 2 เล่นจบได้                     |        |
+| B17    | แซวสด: ≤ 30 ตัวอักษร ทุก 5 วิ, ตัวกรอง PG, โฮสต์ปิดได้                                                                                                                                                  | Should |  M   | B4    | test: ส่งถี่ถูกปฏิเสธ, คำหยาบไม่ขึ้นจอ                      |        |
+| B18    | สร้างการ์ด: AI ตรวจ PG + คิวโฮสต์อนุมัติ                                                                                                                                                               | Should |  M   | B11   | การ์ดที่ไม่ผ่านไม่เข้ากอง                                  |        |
+| B19    | Twist: สุ่ม 1 ครั้ง/รอบ, โฮสต์ปิดได้                                                                                                                                                                   | Should |  S   | B5    | unit test                                           |        |
+| B20    | มาตรวัด ใจเต้น/เขิน/อิจฉา สำหรับฉาก Romcom + ฉากจบ 3 แบบ                                                                                                                                             | Should |  M   | B11   | ฉากดาดฟ้าเล่นจบได้พร้อมฉากจบ                            |        |
 
 ### 4.2 สาย A — Web
 
 | ID      | งาน                                                                                                                                                           |  ระดับ  | ขนาด | ต้องรอ                                    | เสร็จเมื่อ                                       | เจ้าของ |
 | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------ | :----: | :--: | :--------------------------------------- | :-------------------------------------------- | :----- |
-| **A1**  | router + SSE client + clock offset + renderer ตาม phase (`/room/:code` โฮสต์, `/j/:code` มือถือ)                                                                 |  Must  |  M   | B1                                       | เปลี่ยน phase ที่ server แล้วทุกจอเปลี่ยนตาม          |        |
+| **A1**  | router + SSE client + clock offset + renderer ตาม phase (`/room/:code` โฮสต์, `/j/:code` มือถือ) + **fake room `?fake=1`** (§2.2)                                |  Must  |  M   | B1                                       | เปลี่ยน phase ที่ server แล้วทุกจอเปลี่ยนตาม          |        |
 | **A2**  | Lobby โฮสต์ (QR, รายชื่อ, ปุ่มเริ่ม) + Join / Waiting มือถือ                                                                                                           |  Must  |  M   | A1 B3                                    | **Playwright 2 context = M1**                 |        |
 | A3      | layout มือถือ 390×844 mobile-first + ตัวจัดการ reconnect                                                                                                          |  Must  |  S   | A1                                       | e2e project `phone` ผ่าน, ปิดเน็ต 10 วิแล้วกลับที่เดิม |        |
 | A4      | director + คิว cue (serial / parallel จำกัดจำนวน) + การเปลี่ยน phase                                                                                              |  Must  |  M   | A1                                       | unit test คิว: เกิน N ทิ้ง, serial ไม่ซ้อน          |        |
@@ -181,5 +225,5 @@ design ใน Purist มี **~90 จอ** (โฮสต์, มือถือ,
 ## 8. ยังต้องตัดสินใจ (หัวหน้าทีม)
 
 1. **เวลา Prep:** spec ขัดกัน 5 วิ (PRODUCT §1) / 30 วิ (PRODUCT §8.7) — เสนอ 30 วิ เพราะคนดูต้องมีเวลาโยนการ์ดและทาย และใช้ซ่อนเวลารอ AI
-2. **สไตล์ CSS:** PLAN §1 เขียนว่า CSS Modules แต่โค้ดจริงใช้ Tailwind v4 + tokens (PR #3) — เสนอใช้ Tailwind ต่อแล้วแก้ PLAN
-3. **เจ้าของแต่ละสาย** และใครถือ critical path B1 / C1 / A2
+2. ~~สไตล์ CSS~~ → **ตัดสินแล้ว 20 ธ.ค.: Tailwind v4 + theme จาก tokens** (ADR-009)
+3. **ใครถือ slice ไหน** (§2.3) และใครถือ critical path C1
