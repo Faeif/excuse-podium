@@ -2,11 +2,14 @@ import { createHmac } from 'node:crypto'
 import { describe, expect, test } from 'vitest'
 import { createApp } from '../src/app.ts'
 import {
+  buildDmTurnInput,
+  createLiveDmDispatcher,
   LIVEKIT_NBF_LEEWAY_SECONDS,
   LruDmQuotaStore,
   MAX_TURNS_PER_WHISPER,
   MAX_WHISPERS_PER_SCENE,
   type RoomSceneContext,
+  sanitizeSpokenTextForTts,
   signLiveKitJwt,
 } from '../src/domain/liveTalk.ts'
 import { signPlayerToken } from '../src/domain/roomToken.ts'
@@ -322,5 +325,57 @@ describe('Data-driven In-Game Phone DM & LRU Quota (#29 AI-04)', () => {
     expect(store.consume('k1', 'a').allowed).toBe(false)
     expect(MAX_WHISPERS_PER_SCENE).toBe(2)
     expect(MAX_TURNS_PER_WHISPER).toBe(2)
+  })
+
+  test('sanitizeSpokenTextForTts strips non-spoken symbols and createLiveDmDispatcher wires Gemini/OpenRouter + Soniox whisper', async () => {
+    expect(
+      sanitizeSpokenTextForTts('(กระซิบ) **โอเคเลย** 😂 ดูที่ https://x.co #ลับ <tag> [evil] `code`'),
+    ).toBe('โอเคเลย ดูที่ ลับ code')
+
+    const seenUrls: string[] = []
+    const dispatcher = createLiveDmDispatcher({
+      llmMode: 'auto',
+      geminiApiKey: 'gm-test',
+      openrouterApiKey: 'or-test',
+      voiceMode: 'soniox',
+      sonioxApiKey: 'sx-test',
+      fetchFn: async (input) => {
+        const url = String(input)
+        seenUrls.push(url)
+        if (url.includes('generativelanguage.googleapis.com')) {
+          return new Response('rate limited', { status: 429 })
+        }
+        if (url.includes('openrouter.ai')) {
+          return Response.json({
+            choices: [{ message: { content: '**ชู่ว์!** เดี๋ยวช่วยเตี๊ยมให้นะ 😂' } }],
+          })
+        }
+        return new Response(new Uint8Array([0x49, 0x44, 0x33]), {
+          status: 200,
+          headers: { 'content-type': 'audio/mpeg' },
+        })
+      },
+    })
+
+    const input = buildDmTurnInput({
+      roomCode: 'R327',
+      playerId: 'p_1',
+      sceneContext: ugcSceneContext,
+      req: {
+        targetCharacterId: 'chef-zorb',
+        senderDisplayName: 'Pilot',
+        message: 'ช่วยยืนยันให้หน่อย!',
+        requestVoiceNote: true,
+      },
+      whispersRemaining: 1,
+      turnsUsedForTarget: 1,
+    })
+
+    const res = await dispatcher(input)
+    expect(seenUrls.some((u) => u.includes('generativelanguage.googleapis.com'))).toBe(true)
+    expect(seenUrls.some((u) => u.includes('openrouter.ai'))).toBe(true)
+    expect(seenUrls.some((u) => u.includes('tts-rt.soniox.com/tts'))).toBe(true)
+    expect(res.replyText).toBe('ชู่ว์! เดี๋ยวช่วยเตี๊ยมให้นะ')
+    expect(res.voiceNoteAudioUrl).toMatch(/^data:audio\/mpeg;base64,/)
   })
 })

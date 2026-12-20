@@ -20,7 +20,7 @@ logger = logging.getLogger("worker.tts")
 SONIOX_TTS_MODEL = "tts-rt-v2"
 SONIOX_TTS_URL = "https://tts-rt.soniox.com/tts"
 TTS_MAX_CHARS = 115
-TTS_DEFAULT_TIMEOUT_S = 4.0
+TTS_DEFAULT_TIMEOUT_S = 6.0
 TTS_MAX_AUDIO_BYTES = 2 * 1024 * 1024
 TTS_SPEED_MIN = 0.7
 TTS_SPEED_MAX = 1.3
@@ -69,7 +69,16 @@ KNOWN_AUDIO_TAGS: frozenset[str] = frozenset(
 
 _BRACKET_TAG_RE = re.compile(r"\[[^\]]*\]")
 _UNCLOSED_BRACKET_RE = re.compile(r"\[[^\]]*$")
+_BOLD_MD_RE = re.compile(r"\*\*([^*]{1,80})\*\*")
 _EMOTE_ACTION_RE = re.compile(r"\*[^*]{1,40}\*")
+_PAREN_ACTION_RE = re.compile(r"\([^()]{1,40}\)")
+_URL_RE = re.compile(r"https?://\S+|www\.\S+", re.IGNORECASE)
+_XML_TAG_RE = re.compile(r"<[^>]{1,80}>")
+_MARKDOWN_NOISE_RE = re.compile(r"[*_`~#|\\{}<>]+")
+_EMOJI_RE = re.compile(
+    "[\U0001f300-\U0001faff\U00002600-\U000027bf\U0000fe0f\U0000200d]+",
+    flags=re.UNICODE,
+)
 
 
 @dataclass(frozen=True)
@@ -89,22 +98,33 @@ def clamp_tts_speed(speed: float) -> float:
     return max(TTS_SPEED_MIN, min(TTS_SPEED_MAX, round(float(speed), 2)))
 
 
-# Verified against live `GET https://api.soniox.com/v1/tts-models` (`tts-rt-v2` 200-voice catalog)
+# Verified against live `GET https://api.soniox.com/v1/tts-models` (`tts-rt-v2` 200-voice catalog).
+# Language-agnostic English acting directions ensure official characters mirror ANY player language
+# cleanly, while UGC/remixed characters override this completely via `custom_spec`.
 DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
     "ajarn-pae": VoiceProfile(
         cast_id="ajarn-pae",
         voice_id="Daniel",
-        style_hint="อาจารย์สุดเนี้ยบ จับผิดคม แต่หลุดขำแห้งเวลาข้ออ้างมั่วเกินเบอร์",
-        cadence_sample="เดี๋ยวนะครับ... อ้างไฟดับอีกรอบแล้วนะ แต่ log มันฟ้องคาจอเลย!",
-        dialect_hint="thai-central",
+        style_hint=(
+            "Strict, eagle-eyed professor who pokes holes in excuses yet cracks "
+            "a dry chuckle when a lie gets absurd"
+        ),
+        cadence_sample=(
+            "Wait a second... blaming the power outage again when the logs are right on screen?"
+        ),
+        dialect_hint="free",
         allowed_tags=("[sighs]", "[chuckles]", "[stern]", "[sarcastic]", "[surprised]"),
         speed=0.96,
     ),
     "captain-joke": VoiceProfile(
         cast_id="captain-joke",
         voice_id="Rohan",
-        style_hint="พากย์เวอร์สไตล์พระเอกอนิเมะโชเน็น ชงมุกแรง ฮาดัง ตบมุกไม่พัก",
-        cadence_sample="โอ้โหหห! สกิลแถระดับตำนานมาแล้วเว้ยเพื่อน! นี่มันไม้ตายลับชัดๆ!",
+        style_hint=(
+            "Over-the-top shonen anime hype-man who yells dramatic punchlines and laughs loudly"
+        ),
+        cadence_sample=(
+            "Whoa! Legendary improvisation right there! That was a forbidden ultimate move!"
+        ),
         dialect_hint="anime",
         allowed_tags=("[laughs]", "[playful]", "[excited]", "[dramatically]", "[gasp]"),
         speed=1.12,
@@ -112,35 +132,52 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
     "gossip-queen": VoiceProfile(
         cast_id="gossip-queen",
         voice_id="Reyna",
-        style_hint="จริตตัวแม่จัดจ้าน แซวแรง ตกใจโอเวอร์ ขยายข่าวเก่งเหมือนเม้าท์หลังไมค์",
-        cadence_sample="ว้ายยย คุณขาาา! แถแบบนี้ละครหลังข่าวยังอายเลยนะแม่!",
-        dialect_hint="thai-central",
+        style_hint=(
+            "Fierce, theatrical gossip diva with dramatic gasps, sharp teasing, "
+            "and soap-opera energy"
+        ),
+        cadence_sample=(
+            "Oh honey, please! Even a prime-time soap opera would blush at an excuse that messy!"
+        ),
+        dialect_hint="free",
         allowed_tags=("[gasp]", "[mockingly]", "[whispering]", "[dramatically]", "[surprised]"),
         speed=1.1,
     ),
     "ton": VoiceProfile(
         cast_id="ton",
         voice_id="Bryce",
-        style_hint="เพื่อนร่วมหอที่ของหายแล้วขึ้นง่าย พูดเร็ว ถามจี้หาความจริง",
-        cadence_sample="เฮ้ยๆ อย่าเพิ่งเบี่ยงประเด็น! แล้วของฉันมันเดินไปห้องแกเองเหรอ?!",
-        dialect_hint="thai-central",
+        style_hint=(
+            "Hot-headed dorm roommate whose stuff went missing; talks fast and fires follow-ups"
+        ),
+        cadence_sample=(
+            "Hey, stop dodging! Did my headphones just sprout legs and walk into your room?!"
+        ),
+        dialect_hint="free",
         allowed_tags=("[angry]", "[annoyed]", "[sighs]", "[gasp]", "[chuckles]"),
         speed=1.08,
     ),
     "jay": VoiceProfile(
         cast_id="jay",
         voice_id="Gilang",
-        style_hint="รูมเมทสายสืบ ช่างสังเกต ชอบจับผิดพิรุธแบบกวนๆ",
-        cadence_sample="แปลกนะ... เมื่อคืนตอนตีสองยังเห็นเปิดไฟอยู่เลย ไม่เนียนอะเพื่อน",
-        dialect_hint="thai-central",
+        style_hint=(
+            "Observant armchair-detective roommate who spots contradictions with a playful smirk"
+        ),
+        cadence_sample=(
+            "Funny thing... your light was still on at 2 AM, so that alibi looks shaky."
+        ),
+        dialect_hint="free",
         allowed_tags=("[chuckles]", "[sarcastic]", "[whispering]", "[curious]"),
         speed=1.02,
     ),
     "somjeed": VoiceProfile(
         cast_id="somjeed",
         voice_id="Rina",
-        style_hint="แมวพูดได้เสียงเล็กแสบๆ หยิ่งแต่รู้ทุกความลับในหอ ชอบแฉหน้าตาย",
-        cadence_sample="เมี้ยว~ มนุษย์นี่โกหกไม่เก่งเลยนะ ฉันนอนดูอยู่บนตู้เย็นเห็นหมด!",
+        style_hint=(
+            "Cheeky, smug talking cat perched on the fridge who exposes human lies deadpan"
+        ),
+        cadence_sample=(
+            "Meow~ Humans are terrible liars. I was napping on the fridge and saw everything."
+        ),
         dialect_hint="anime",
         allowed_tags=("[giggles]", "[deadpan]", "[whispering]", "[mockingly]", "[sighs]"),
         speed=1.12,
@@ -148,26 +185,32 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
     "mind": VoiceProfile(
         cast_id="mind",
         voice_id="Aoi",
-        style_hint="เขินแต่เก๊กฟอร์มเก่ง แซวหยอกล้อเก่ง และแอบจับผิด/หึงแบบเนียนๆ",
-        cadence_sample="อ้าว... จำได้ด้วยเหรอว่าไม่ชอบหวาน แต่เมื่อกี้แอบคุยกับใครอยู่อะ?",
-        dialect_hint="thai-central",
+        style_hint=(
+            "Playful romcom crush who tries to act cool while teasing and catching jealous hints"
+        ),
+        cadence_sample=(
+            "Oh, you remembered my order? Wait... who were you just texting under the table?"
+        ),
+        dialect_hint="free",
         allowed_tags=("[giggles]", "[flirty]", "[playful]", "[whispering]", "[surprised]"),
         speed=1.02,
     ),
     "guy": VoiceProfile(
         cast_id="guy",
         voice_id="Hyunwoo",
-        style_hint="คู่แข่งสายหล่อ น้ำเสียงนุ่มมั่นใจ แหย่คู่แข่งนิ่มๆ แต่เจ็บจี๊ด",
-        cadence_sample="ใจเย็นๆ นะน้อง เดี๋ยวพี่ช่วยถือแก้วให้ก็ได้ ถ้าแถต่อไม่ไหวอะ",
-        dialect_hint="thai-central",
+        style_hint="Smooth, confident romcom rival with velvet charm and razor-sharp polite digs",
+        cadence_sample="Relax, I can hold the drink if you are running out of excuses already.",
+        dialect_hint="free",
         allowed_tags=("[chuckles]", "[flirty]", "[sarcastic]", "[whispering]"),
         speed=0.98,
     ),
     "palm": VoiceProfile(
         cast_id="palm",
         voice_id="Aiman",
-        style_hint="เพื่อนซี้สายแอบถ่าย ชงมุกเก่ง แทรกคำอีสานม่วนๆ เวลาแซว",
-        cadence_sample="ป๊าดโธ่! เอาอีหลีบ่นี่เพื่อน ทรงนี้มีพิรุธคักๆ ถ่ายคลิปไว้แล้วเด้อ!",
+        style_hint=(
+            "Mischievous best friend filming everything on their phone with lively regional banter"
+        ),
+        cadence_sample="No way! Caught in 4K already, friend—you look super suspicious right now!",
         dialect_hint="thai-isan",
         allowed_tags=("[laughing]", "[playful]", "[excited]", "[whispering]"),
         speed=1.1,
@@ -175,35 +218,39 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
     "hr-head": VoiceProfile(
         cast_id="hr-head",
         voice_id="Margo",
-        style_hint="หัวหน้าฝ่าย HR สุภาพเยือกเย็น ยิ้มเชือด ถามคำเดียวเหงื่อตกทั้งห้อง",
-        cadence_sample="เข้าใจค่ะ... งั้นขออนุญาตจดเข้าบันทึก KPI รอบนี้นะคะ มีอะไรเสริมไหม?",
-        dialect_hint="thai-central",
+        style_hint="Icy-polite HR director whose calm single questions make the whole room sweat",
+        cadence_sample="Noted... adding that straight to your quarterly KPI review. Anything else?",
+        dialect_hint="free",
         allowed_tags=("[deadpan]", "[sarcastic]", "[sighs]", "[calm]"),
         speed=0.94,
     ),
     "senior-hype": VoiceProfile(
         cast_id="senior-hype",
         voice_id="Owen",
-        style_hint="รุ่นพี่ออฟฟิศตัวชง ขี้เล่น ชอบแซวเพื่อนร่วมทีมตอนพรีเซนต์",
-        cadence_sample="เอาเรื่องว่ะน้อง! กล้าพูดต่อหน้าบอสขนาดนี้ พี่ขอยกนิ้วให้เลย!",
-        dialect_hint="thai-central",
+        style_hint="Playful office senior who hypes bold teammates and cracks jokes in stand-ups",
+        cadence_sample="Bold move! Pitching that straight to the boss takes guts—respect!",
+        dialect_hint="free",
         allowed_tags=("[laughs]", "[playful]", "[chuckles]", "[excited]"),
         speed=1.04,
     ),
     "vip-client": VoiceProfile(
         cast_id="vip-client",
         voice_id="Dominic",
-        style_hint="ลูกค้า VIP จริงจัง คาดหวังสูง แต่ใจอ่อนถ้ามุกฮาจริง",
-        cadence_sample="ผมจ่ายงบมาไม่ใช่เพื่อฟังนิทานนะ... แต่ข้ออ้างนี้มันก็ creative ดี",
-        dialect_hint="thai-central",
+        style_hint="Demanding deep-voiced VIP client who secretly softens for genuinely funny wit",
+        cadence_sample=(
+            "I did not wire this budget for bedtime stories... though that pitch was creative."
+        ),
+        dialect_hint="free",
         allowed_tags=("[stern]", "[sighs]", "[surprised]", "[chuckles]"),
         speed=0.94,
     ),
     "king": VoiceProfile(
         cast_id="king",
         voice_id="Arthur",
-        style_hint="พระราชาเครายาว เสียงทุ้มใหญ่สไตล์อนิเมะแฟนตาซี โอเวอร์แอคติ้งทุกประโยค",
-        cadence_sample="บังอาจนัก! กล้าอ้างมังกรกินดาบศักดิ์สิทธิ์ต่อหน้าราชบัลลังก์ข้าเรอะ?!",
+        style_hint="Booming, theatrical fantasy king who treats every petty excuse like treason",
+        cadence_sample=(
+            "Insolence! You claim a dragon ate the sacred blade before my royal throne?!"
+        ),
         dialect_hint="anime",
         allowed_tags=("[dramatically]", "[laughs]", "[angry]", "[gasp]"),
         speed=0.9,
@@ -211,8 +258,8 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
     "mage": VoiceProfile(
         cast_id="mage",
         voice_id="Freya",
-        style_hint="นักเวทย์ร่วมตี้ พูดจามีหลักการแต่ชอบเหน็บแรงๆ",
-        cadence_sample="มานาในห้องนี้ยังสะอาดกว่าข้ออ้างของเจ้าเลยนะ ลองร่ายเหตุผลใหม่สิ",
+        style_hint="Sharp-tongued party archmage delivering logical takedowns with biting sarcasm",
+        cadence_sample="The mana in this room is cleaner than that alibi. Cast a better lie.",
         dialect_hint="anime",
         allowed_tags=("[sarcastic]", "[sighs]", "[chuckles]", "[gasp]"),
         speed=1.0,
@@ -220,8 +267,8 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
     "pawn-uncle": VoiceProfile(
         cast_id="pawn-uncle",
         voice_id="Russell",
-        style_hint="ลุงร้านจำนำสายใต้ จังหวะฉะฉานต่อรองเก่ง สอดแทรกสำนวนใต้ให้มีสีสัน",
-        cadence_sample="อ้าวเห้อ! มาพันพรืออีกหล่ะไอ้บ่าว แหลงให้ชัดๆ ตะ ลุงฟังไม่ทัน!",
+        style_hint="Street-smart pawnshop uncle with brisk haggling rhythm and warm southern humor",
+        cadence_sample="Whoa there! What tall tale are you bringing today? Talk straight!",
         dialect_hint="thai-south",
         allowed_tags=("[laughs]", "[warm]", "[chuckles]", "[gasp]"),
         speed=1.04,
@@ -231,21 +278,28 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
 FALLBACK_VOICE_PROFILE = VoiceProfile(
     cast_id="default",
     voice_id="Daniel",
-    style_hint="คุยสนุก เป็นธรรมชาติ หยอกล้อตามสถานการณ์",
-    cadence_sample="เอาดีๆ นะ ข้ออ้างนี้มันฟังขึ้นจริงเหรอ?!",
+    style_hint="Playful improvisational actor who mirrors the player's language and comedic energy",
+    cadence_sample="Be honest now—did you really expect anyone to buy that excuse?!",
     dialect_hint="free",
     allowed_tags=("[chuckles]", "[gasp]", "[sighs]", "[laughs]"),
 )
 
 
 def _normalize_clean_text(raw: str) -> str:
+    """Strip emojis, URLs, markdown, XML/code noise, and *action*/(action) stage directions."""
     chars = [
         " " if unicodedata.category(ch) == "Cc" else ch
         for ch in raw
         if unicodedata.category(ch) != "Cf"
     ]
     text = unicodedata.normalize("NFC", "".join(chars)).replace("\u0e4d\u0e32", "\u0e33")
+    text = _URL_RE.sub(" ", text)
+    text = _XML_TAG_RE.sub(" ", text)
+    text = _BOLD_MD_RE.sub(r"\1", text)
     text = _EMOTE_ACTION_RE.sub(" ", text)
+    text = _PAREN_ACTION_RE.sub(" ", text)
+    text = _EMOJI_RE.sub(" ", text)
+    text = _MARKDOWN_NOISE_RE.sub(" ", text)
     return " ".join(text.split())
 
 

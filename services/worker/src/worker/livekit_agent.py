@@ -229,7 +229,12 @@ def build_live_agent_prompt(
                 "full-duplex turn-taking."
             ),
             (
-                "- You MAY include at most 1 inline Soniox TTS expressive tag from: "
+                "- Output PURE spoken dialogue only: NEVER write emojis, markdown (**bold**, "
+                "`code`, #hashtags), URLs, bullet lists, or parenthetical stage actions like "
+                "(laughs) or (หัวเราะ) — those get read aloud awkwardly."
+            ),
+            (
+                "- You MAY include at most 1 inline English Soniox TTS expressive tag from: "
                 f"{', '.join(profile.allowed_tags)}."
             ),
             f"- Story beat: {decision.beat}. Director cue: {decision.pacing_cue}",
@@ -325,10 +330,55 @@ def parse_actor_from_room_metadata(metadata_raw: str | None) -> CharacterActorSp
     )
 
 
+@dataclass(frozen=True)
+class LiveKitLlmSpec:
+    provider: Literal["google", "openrouter"]
+    model: str
+    api_key: SecretStr = field(repr=False)
+    base_url: str | None = None
+
+
+def build_livekit_llm_spec(settings: WorkerSettings) -> LiveKitLlmSpec:
+    """Resolve the live LLM backend for LiveKit (Gemini primary, OpenRouter fallback)."""
+    has_gemini = bool(
+        settings.gemini_api_key and settings.gemini_api_key.get_secret_value().strip()
+    )
+    has_or = bool(
+        settings.openrouter_api_key and settings.openrouter_api_key.get_secret_value().strip()
+    )
+    if (
+        settings.llm_mode in ("gemini", "auto")
+        and has_gemini
+        and settings.gemini_api_key is not None
+    ):
+        return LiveKitLlmSpec(
+            provider="google",
+            model=settings.gemini_model,
+            api_key=SecretStr(settings.gemini_api_key.get_secret_value().strip()),
+        )
+    if (
+        settings.llm_mode in ("openrouter", "auto")
+        and has_or
+        and settings.openrouter_api_key is not None
+    ):
+        return LiveKitLlmSpec(
+            provider="openrouter",
+            model=settings.openrouter_model,
+            api_key=SecretStr(settings.openrouter_api_key.get_secret_value().strip()),
+            base_url=settings.openrouter_base_url,
+        )
+    raise ValueError(
+        "LiveKit agent requires GEMINI_API_KEY or OPENROUTER_API_KEY (and LLM_MODE != mock)"
+    )
+
+
 def run_agent() -> None:  # pragma: no cover - requires live LiveKit Cloud session
     """Start outbound LiveKit Agent worker (`uv sync --extra livekit` required)."""
+    import asyncio
+
     settings = WorkerSettings()
     cfg = build_livekit_config(settings)
+    llm_spec = build_livekit_llm_spec(settings)
 
     from livekit.agents import (
         Agent,
@@ -339,6 +389,30 @@ def run_agent() -> None:  # pragma: no cover - requires live LiveKit Cloud sessi
         cli,
     )
     from livekit.plugins import soniox
+
+    def _create_llm() -> Any:
+        if llm_spec.provider == "google":
+            from livekit.plugins import google
+
+            return google.LLM(
+                model=llm_spec.model,
+                api_key=llm_spec.api_key.get_secret_value(),
+            )
+        from livekit.plugins import openai
+
+        return openai.LLM(
+            model=llm_spec.model,
+            api_key=llm_spec.api_key.get_secret_value(),
+            base_url=llm_spec.base_url or "https://openrouter.ai/api/v1",
+        )
+
+    def _load_vad() -> Any | None:
+        try:
+            from livekit.plugins import silero
+
+            return silero.VAD.load()
+        except Exception:
+            return None
 
     async def entrypoint(ctx: JobContext) -> None:
         await ctx.connect(auto_subscribe=AutoSubscribe.AUDIO_ONLY)
@@ -356,30 +430,56 @@ def run_agent() -> None:  # pragma: no cover - requires live LiveKit Cloud sessi
             memory,
             extra_terms=list(prompt_bundle.context_terms),
         )
-        stt_kwargs: dict[str, Any] = {
-            "model": stt_params["model"],
-            "language_hints": stt_params["language_hints"],
-            "enable_language_identification": stt_params["enable_language_identification"],
-            "max_endpoint_delay_ms": stt_params["max_endpoint_delay_ms"],
-        }
-        if "context" in stt_params:
-            stt_kwargs["context"] = stt_params["context"]
+        profile = get_voice_profile(
+            actor.character_id,
+            voice_override_id=actor.voice_override_id,
+            custom_spec=actor.voice_profile,
+        )
 
         session_kwargs: dict[str, Any] = {
             "stt": soniox.STT(
                 api_key=cfg.soniox_api_key.get_secret_value(),
-                params=soniox.STTOptions(**stt_kwargs),
+                params=soniox.STTOptions(**stt_params),
             ),
+            "llm": _create_llm(),
             "allow_interruptions": cfg.allow_interruptions,
         }
+        vad = _load_vad()
+        if vad is not None:
+            session_kwargs["vad"] = vad
         if hasattr(soniox, "TTS"):
             session_kwargs["tts"] = soniox.TTS(
                 api_key=cfg.soniox_api_key.get_secret_value(),
                 model=cfg.soniox_tts_model,
                 voice=prompt_bundle.voice_id,
+                speed=profile.speed,
             )
 
         session = AgentSession(**session_kwargs)
+
+        async def _publish_ui_event(payload: dict[str, Any]) -> None:
+            try:
+                encoded = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+                await ctx.room.local_participant.publish_data(encoded, reliable=True)
+            except Exception:
+                logger.debug("failed publishing livekit data event", exc_info=True)
+
+        @ctx.room.on("data_received")
+        def _on_data_received(packet: Any) -> None:
+            try:
+                raw = getattr(packet, "data", packet)
+                msg = json.loads(raw.decode("utf-8"))
+            except Exception:
+                return
+            if not isinstance(msg, dict):
+                return
+            kind = msg.get("type")
+            if kind == "barge_in":
+                asyncio.create_task(session.interrupt())
+            elif kind in ("typed_turn", "choice"):
+                text = normalize_transcript(str(msg.get("text", "")), max_chars=240).strip()
+                if text:
+                    asyncio.create_task(session.generate_reply(user_input=text))
 
         async def _on_shutdown(_reason: str = "") -> None:
             await session.aclose()
@@ -389,11 +489,20 @@ def run_agent() -> None:  # pragma: no cover - requires live LiveKit Cloud sessi
             room=ctx.room,
             agent=Agent(instructions=prompt_bundle.instructions),
         )
+        await _publish_ui_event(
+            {
+                "type": "agent_ready",
+                "characterId": actor.character_id,
+                "displayName": actor.display_name,
+            }
+        )
 
     logger.info(
         "starting livekit agent",
         extra={
             "url": cfg.url,
+            "llm_provider": llm_spec.provider,
+            "llm_model": llm_spec.model,
             "stt_model": cfg.soniox_stt_model,
             "tts_model": cfg.soniox_tts_model,
             "allow_interruptions": cfg.allow_interruptions,

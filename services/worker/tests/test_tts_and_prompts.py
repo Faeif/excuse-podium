@@ -18,17 +18,47 @@ from worker.tts import (
 
 
 def test_audio_tag_stripping_nested_unclosed_and_emotes() -> None:
-    raw = "[gasp] *ถอนหายใจ* บีม! อ้าง Wi-Fi รอบที่สามแล้วนะ [chuckles] [evil_tag] [unclosed"
+    raw = (
+        "[gasp] *ถอนหายใจ* (หัวเราะ) **บีม!** อ้าง `Wi-Fi` 😂🔥 https://example.com "
+        "<UNTRUSTED_123> รอบที่สามแล้วนะ #โดนจับได้ [chuckles] [evil_tag] [unclosed"
+    )
     spoken = sanitize_expressive_text(raw, allowed_tags=("[gasp]", "[chuckles]", "[sighs]"))
     assert "[gasp]" in spoken and "[chuckles]" in spoken
     assert "[evil_tag]" not in spoken
     assert "[unclosed" not in spoken
     assert "*ถอนหายใจ*" not in spoken
+    assert "(หัวเราะ)" not in spoken
+    assert "บีม!" in spoken
+    assert "**" not in spoken and "`" not in spoken and "#" not in spoken
+    assert "😂" not in spoken and "https://" not in spoken and "UNTRUSTED" not in spoken
 
     # Nested and unclosed brackets cleanly removed from subtitles
     sub = strip_audio_tags("[[laughs]] บีม! [unclosed")
     assert "[" not in sub and "]" not in sub
     assert sub == "บีม!"
+
+
+def test_livekit_llm_spec_prefers_gemini_and_falls_back_to_openrouter() -> None:
+    from worker.livekit_agent import build_livekit_llm_spec
+
+    s_gemini = WorkerSettings(
+        _env_file=None,
+        llm_mode="auto",
+        gemini_api_key="gm-key",
+        openrouter_api_key="or-key",
+    )
+    assert build_livekit_llm_spec(s_gemini).provider == "google"
+
+    s_or = WorkerSettings(
+        _env_file=None,
+        llm_mode="auto",
+        openrouter_api_key="or-key",
+    )
+    assert build_livekit_llm_spec(s_or).provider == "openrouter"
+
+    s_mock = WorkerSettings(_env_file=None, llm_mode="mock")
+    with pytest.raises(ValueError, match="GEMINI_API_KEY"):
+        build_livekit_llm_spec(s_mock)
 
 
 def test_voice_profiles_cover_all_15_stage_cast_with_cadence_samples_and_cloned_override() -> None:
