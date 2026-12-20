@@ -6,9 +6,11 @@ import { z } from 'zod'
 import { AppError } from '../lib/errors.ts'
 
 export const SONIOX_STT_MODEL = 'stt-rt-v6' as const
+export const SONIOX_TTS_MODEL = 'tts-rt-v2' as const
 export const SONIOX_WS_URL = 'wss://stt-rt.soniox.com/transcribe-websocket'
 export const SONIOX_TEMP_KEY_URL = 'https://api.soniox.com/v1/auth/temporary-api-key'
 export const SONIOX_VOICES_URL = 'https://api.soniox.com/v1/voices'
+export const SONIOX_TTS_MODELS_URL = 'https://api.soniox.com/v1/tts-models'
 export const SONIOX_TEMP_KEY_TTL_SECONDS = 60
 export const MAX_AUDIO_CLIP_BYTES = 1_048_576
 export const UPLOAD_PUT_TTL_SECONDS = 60
@@ -29,11 +31,17 @@ export const SttTokenRequest = z
   .object({
     stageId: Slug.optional(),
     languageHints: z
-      .array(z.string().regex(/^[a-z]{2}(?:-[A-Z]{2})?$/))
+      .array(z.string().regex(/^[a-z]{2,3}(?:-[A-Z]{2})?$/))
       .max(8)
       .default(['th', 'en']),
     contextTerms: z.array(z.string().trim().min(1).max(40)).max(40).default([]),
     enableSpeakerDiarization: z.boolean().default(false),
+    enableAgentTextInput: z.boolean().default(false),
+    maxEndpointDelayMs: z.number().int().min(300).max(2000).default(800),
+    translationTargetLanguage: z
+      .string()
+      .regex(/^[a-z]{2,3}$/)
+      .optional(),
   })
   .strict()
 
@@ -56,7 +64,9 @@ export type VoiceProfile = {
   castId: string | null
   name: string
   voiceId: string
+  gender?: 'male' | 'female' | 'neutral'
   source: 'builtin' | 'cloned'
+  speed?: number
   styleHint: string
   dialectHint: 'thai-central' | 'thai-south' | 'thai-isan' | 'thai-north' | 'anime' | 'free'
   supportedAudioTags: readonly string[]
@@ -68,124 +78,205 @@ export const EXPRESSIVE_AUDIO_TAGS = [
   '[chuckles]',
   '[giggles]',
   '[gasp]',
+  '[sigh]',
   '[sighs]',
   '[whispering]',
   '[excited]',
+  '[playful]',
+  '[sarcastic]',
+  '[flirty]',
+  '[deadpan]',
+  '[dramatically]',
+  '[mockingly]',
+  '[warm]',
+  '[stern]',
   '[angry]',
   '[surprised]',
+  '[nervous]',
   '[sobs]',
 ] as const
 
+// Verified against live `GET https://api.soniox.com/v1/tts-models` (`tts-rt-v2` 200-voice catalog)
 export const CURATED_VOICE_PROFILES: readonly VoiceProfile[] = [
   {
     id: 'vp-ajarn-pae',
     castId: 'ajarn-pae',
     name: 'อ.เป๊ะ (เข้ม · จับผิด)',
     voiceId: 'Daniel',
+    gender: 'male',
+    speed: 0.96,
     source: 'builtin',
     styleHint: 'อาจารย์สุดเนี้ยบ จับผิดทุกจุด แต่หลุดขำแห้งเวลาข้ออ้างมั่วเกินเบอร์',
     dialectHint: 'thai-central',
-    supportedAudioTags: ['[sighs]', '[chuckles]', '[angry]', '[surprised]'],
+    supportedAudioTags: ['[sighs]', '[chuckles]', '[stern]', '[sarcastic]', '[surprised]'],
   },
   {
     id: 'vp-gossip-queen',
     castId: 'gossip-queen',
     name: 'เจ้าแม่หลังข่าว (แซ่บ · จริตตัวแม่)',
-    voiceId: 'Aria',
+    voiceId: 'Reyna',
+    gender: 'female',
+    speed: 1.1,
     source: 'builtin',
     styleHint: 'จริตตัวแม่จัดจ้าน แซวแรง ตกใจโอเวอร์ ขยายข่าวเก่งเหมือนเม้าท์หลังไมค์',
     dialectHint: 'thai-central',
-    supportedAudioTags: ['[gasp]', '[laughing]', '[whispering]', '[excited]', '[surprised]'],
+    supportedAudioTags: ['[gasp]', '[mockingly]', '[whispering]', '[dramatically]', '[surprised]'],
   },
   {
     id: 'vp-captain-joke',
     castId: 'captain-joke',
     name: 'กัปตันระเบิดมุก (สายอนิเมะ · ตบมุกไว)',
-    voiceId: 'Liam',
+    voiceId: 'Rohan',
+    gender: 'male',
+    speed: 1.12,
     source: 'builtin',
     styleHint: 'พากย์เวอร์สไตล์พระเอกอนิเมะโชเน็น ชงมุกแรง ฮาดัง ตบมุกไม่พัก',
     dialectHint: 'anime',
-    supportedAudioTags: ['[laughs]', '[laughing]', '[excited]', '[gasp]'],
+    supportedAudioTags: ['[laughs]', '[playful]', '[excited]', '[dramatically]', '[gasp]'],
   },
   {
     id: 'vp-ton-dorm',
     castId: 'ton',
     name: 'ต้น เจ้าของหอ (เดือด · ถามจี้)',
-    voiceId: 'Ethan',
+    voiceId: 'Bryce',
+    gender: 'male',
+    speed: 1.08,
     source: 'builtin',
     styleHint: 'เพื่อนร่วมหอที่ของหายแล้วขึ้นง่าย พูดเร็ว ถามจี้หาความจริง',
     dialectHint: 'thai-central',
     supportedAudioTags: ['[angry]', '[sighs]', '[gasp]', '[chuckles]'],
   },
   {
+    id: 'vp-jay-dorm',
+    castId: 'jay',
+    name: 'เจย์ สายสืบหอพัก (กวน · จับพิรุธ)',
+    voiceId: 'Gilang',
+    gender: 'male',
+    speed: 1.02,
+    source: 'builtin',
+    styleHint: 'รูมเมทสายสืบ ช่างสังเกต ชอบจับผิดพิรุธแบบกวนๆ',
+    dialectHint: 'thai-central',
+    supportedAudioTags: ['[chuckles]', '[sarcastic]', '[whispering]'],
+  },
+  {
     id: 'vp-somjeed-cat',
     castId: 'somjeed',
     name: 'ส้มจี๊ด แมวพูดได้ (กวน · หยิ่ง)',
-    voiceId: 'Chloe',
+    voiceId: 'Rina',
+    gender: 'female',
+    speed: 1.12,
     source: 'builtin',
     styleHint: 'เสียงเล็กแสบๆ หยิ่งแต่รู้ทุกความลับในหอ ชอบแฉหน้าตาย',
     dialectHint: 'anime',
-    supportedAudioTags: ['[giggles]', '[sighs]', '[whispering]', '[chuckles]'],
+    supportedAudioTags: ['[giggles]', '[deadpan]', '[whispering]', '[mockingly]', '[sighs]'],
   },
   {
     id: 'vp-mind-romcom',
     castId: 'mind',
     name: 'มายด์ (เขินแต่ฟอร์มจัด · จับผิดเนียน)',
-    voiceId: 'Clara',
+    voiceId: 'Aoi',
+    gender: 'female',
+    speed: 1.02,
     source: 'builtin',
     styleHint: 'เขินแต่เก๊กฟอร์มเก่ง แซวหยอกล้อเก่ง และแอบจับผิด/หึงแบบเนียนๆ',
     dialectHint: 'thai-central',
-    supportedAudioTags: ['[giggles]', '[sighs]', '[whispering]', '[surprised]', '[chuckles]'],
+    supportedAudioTags: ['[giggles]', '[flirty]', '[playful]', '[whispering]', '[surprised]'],
   },
   {
     id: 'vp-guy-rival',
     castId: 'guy',
     name: 'คู่แข่งสายหล่อ (นุ่ม · ปั่นประสาท)',
-    voiceId: 'Marcus',
+    voiceId: 'Hyunwoo',
+    gender: 'male',
+    speed: 0.98,
     source: 'builtin',
     styleHint: 'น้ำเสียงนุ่มมั่นใจ แหย่คู่แข่งนิ่มๆ แต่เจ็บจี๊ด',
     dialectHint: 'thai-central',
-    supportedAudioTags: ['[chuckles]', '[sighs]', '[whispering]'],
+    supportedAudioTags: ['[chuckles]', '[flirty]', '[sarcastic]', '[whispering]'],
+  },
+  {
+    id: 'vp-palm-isan',
+    castId: 'palm',
+    name: 'ปาล์ม เพื่อนแอบถ่าย (สายอีสาน · ชงมุก)',
+    voiceId: 'Aiman',
+    gender: 'male',
+    speed: 1.1,
+    source: 'builtin',
+    styleHint: 'เพื่อนซี้ขี้แกล้ง ชงเก่ง แทรกคำอีสานม่วนๆ เวลาแซว',
+    dialectHint: 'thai-isan',
+    supportedAudioTags: ['[laughing]', '[playful]', '[excited]', '[whispering]'],
   },
   {
     id: 'vp-hr-head',
     castId: 'hr-head',
     name: 'หัวหน้าฝ่าย HR (นิ่ง · กดดัน)',
-    voiceId: 'Elena',
+    voiceId: 'Margo',
+    gender: 'female',
+    speed: 0.94,
     source: 'builtin',
     styleHint: 'สุภาพเยือกเย็น ยิ้มเชือด ถามคำเดียวเหงื่อตกทั้งห้องประชุม',
     dialectHint: 'thai-central',
-    supportedAudioTags: ['[sighs]', '[chuckles]', '[surprised]'],
+    supportedAudioTags: ['[deadpan]', '[sarcastic]', '[sighs]'],
+  },
+  {
+    id: 'vp-senior-hype',
+    castId: 'senior-hype',
+    name: 'รุ่นพี่ออฟฟิศ (สายชง · ขี้เล่น)',
+    voiceId: 'Owen',
+    gender: 'male',
+    speed: 1.04,
+    source: 'builtin',
+    styleHint: 'รุ่นพี่ออฟฟิศตัวชง ขี้เล่น ชอบแซวเพื่อนร่วมทีมตอนพรีเซนต์',
+    dialectHint: 'thai-central',
+    supportedAudioTags: ['[laughs]', '[playful]', '[chuckles]', '[excited]'],
+  },
+  {
+    id: 'vp-vip-client',
+    castId: 'vip-client',
+    name: 'ลูกค้า VIP (ทุ้ม · กดดัน)',
+    voiceId: 'Dominic',
+    gender: 'male',
+    speed: 0.94,
+    source: 'builtin',
+    styleHint: 'ลูกค้า VIP จริงจัง คาดหวังสูง แต่ใจอ่อนถ้ามุกฮาจริง',
+    dialectHint: 'thai-central',
+    supportedAudioTags: ['[stern]', '[sighs]', '[surprised]', '[chuckles]'],
   },
   {
     id: 'vp-fantasy-king',
     castId: 'king',
     name: 'พระราชาเครายาว (ก้อง · ดราม่า)',
     voiceId: 'Arthur',
+    gender: 'male',
+    speed: 0.9,
     source: 'builtin',
     styleHint: 'เสียงทุ้มใหญ่สไตล์ราชาแฟนตาซี โอเวอร์แอคติ้งทุกประโยค',
     dialectHint: 'anime',
-    supportedAudioTags: ['[laughs]', '[angry]', '[gasp]', '[sighs]'],
+    supportedAudioTags: ['[dramatically]', '[laughs]', '[angry]', '[gasp]'],
+  },
+  {
+    id: 'vp-fantasy-mage',
+    castId: 'mage',
+    name: 'นักเวทย์ร่วมตี้ (หลักการ · เหน็บแรง)',
+    voiceId: 'Freya',
+    gender: 'female',
+    speed: 1.0,
+    source: 'builtin',
+    styleHint: 'นักเวทย์ร่วมตี้ พูดจามีหลักการแต่ชอบเหน็บแรงๆ',
+    dialectHint: 'anime',
+    supportedAudioTags: ['[sarcastic]', '[sighs]', '[chuckles]', '[gasp]'],
   },
   {
     id: 'vp-pawn-uncle',
     castId: 'pawn-uncle',
     name: 'ลุงร้านจำนำ (สายใต้ · ดุดันแต่ใจดี)',
-    voiceId: 'Noah',
+    voiceId: 'Russell',
+    gender: 'male',
+    speed: 1.04,
     source: 'builtin',
     styleHint: 'จังหวะฉะฉานต่อรองเก่ง สอดแทรกสำนวนใต้ให้มีสีสัน',
     dialectHint: 'thai-south',
-    supportedAudioTags: ['[laughs]', '[chuckles]', '[gasp]', '[sighs]'],
-  },
-  {
-    id: 'vp-palm-isan',
-    castId: 'palm',
-    name: 'ปาล์ม เพื่อนแอบถ่าย (สายอีสาน · ชงมุก)',
-    voiceId: 'Maya',
-    source: 'builtin',
-    styleHint: 'เพื่อนซี้ขี้แกล้ง ชงเก่ง แทรกคำอีสานม่วนๆ เวลาแซว',
-    dialectHint: 'thai-isan',
-    supportedAudioTags: ['[laughing]', '[giggles]', '[excited]', '[whispering]'],
+    supportedAudioTags: ['[laughs]', '[warm]', '[chuckles]', '[gasp]'],
   },
 ]
 
@@ -246,6 +337,9 @@ export async function mintSonioxTempKey(params: {
   languageHints: string[]
   contextTerms: string[]
   enableSpeakerDiarization: boolean
+  enableAgentTextInput?: boolean
+  maxEndpointDelayMs?: number
+  translationTargetLanguage?: string
   fetchFn?: typeof fetch
 }) {
   const stageTerms = params.stageId ? loadStageContextTerms(params.stageId) : []
@@ -256,6 +350,16 @@ export async function mintSonioxTempKey(params: {
     enableLanguageIdentification: true,
     enableEndpointDetection: true,
     enableSpeakerDiarization: params.enableSpeakerDiarization,
+    enableAgentTextInput: params.enableAgentTextInput ?? false,
+    maxEndpointDelayMs: params.maxEndpointDelayMs ?? 800,
+    ...(params.translationTargetLanguage
+      ? {
+          translation: {
+            type: 'one_way' as const,
+            targetLanguage: params.translationTargetLanguage,
+          },
+        }
+      : {}),
     languageHints: params.languageHints,
     context: { terms: cleanTerms },
   }
@@ -320,54 +424,97 @@ export function resetVoiceListCache(): void {
 export async function listAvailableVoices(params: {
   voiceMode: 'mock' | 'soniox'
   sonioxApiKey?: string
+  gender?: 'male' | 'female'
+  source?: 'builtin' | 'cloned'
+  query?: string
   fetchFn?: typeof fetch
   nowMs?: number
 }): Promise<VoiceProfile[]> {
+  const applyFilters = (list: VoiceProfile[]): VoiceProfile[] => {
+    const q = params.query?.trim().toLowerCase()
+    return list.filter((v) => {
+      if (params.gender && v.gender && v.gender !== params.gender) return false
+      if (params.source && v.source !== params.source) return false
+      if (q && !`${v.name} ${v.voiceId} ${v.styleHint}`.toLowerCase().includes(q)) return false
+      return true
+    })
+  }
+
   const profiles: VoiceProfile[] = [...CURATED_VOICE_PROFILES]
   if (params.voiceMode !== 'soniox' || !params.sonioxApiKey) {
-    return profiles
+    return applyFilters(profiles)
   }
 
   const now = params.nowMs ?? Date.now()
   if (voiceCache && voiceCache.expiresAt > now) {
-    return [...voiceCache.profiles]
+    return applyFilters([...voiceCache.profiles])
   }
 
+  const seenVoiceIds = new Set(profiles.map((p) => p.voiceId))
+  const doFetch = params.fetchFn ?? fetch
+  const headers = { Authorization: `Bearer ${params.sonioxApiKey}` }
+
   try {
-    const doFetch = params.fetchFn ?? fetch
-    const res = await doFetch(`${SONIOX_VOICES_URL}?limit=50`, {
-      headers: { Authorization: `Bearer ${params.sonioxApiKey}` },
-      signal: AbortSignal.timeout(3000),
-    })
-    if (!res.ok) return profiles
-    const data = (await res.json()) as {
-      voices?: Array<{
-        id?: string
-        name?: string
-        models?: Array<{ status?: string }>
-      }>
-    }
-    for (const v of data.voices ?? []) {
-      if (!v.id || !v.name) continue
-      if (v.models && v.models.length > 0 && !v.models.some((m) => m.status === 'ready')) {
-        continue
+    const [clonedRes, modelsRes] = await Promise.allSettled([
+      doFetch(`${SONIOX_VOICES_URL}?limit=50`, { headers, signal: AbortSignal.timeout(3000) }),
+      doFetch(SONIOX_TTS_MODELS_URL, { headers, signal: AbortSignal.timeout(3000) }),
+    ])
+
+    if (clonedRes.status === 'fulfilled' && clonedRes.value.ok) {
+      const data = (await clonedRes.value.json()) as {
+        voices?: Array<{ id?: string; name?: string; models?: Array<{ status?: string }> }>
       }
-      profiles.push({
-        id: `cloned-${v.id}`,
-        castId: null,
-        name: v.name,
-        voiceId: v.id,
-        source: 'cloned',
-        styleHint: 'เสียงโคลนกำหนดเอง (Soniox Custom Voice)',
-        dialectHint: 'free',
-        supportedAudioTags: EXPRESSIVE_AUDIO_TAGS,
-      })
+      for (const v of data.voices ?? []) {
+        if (!v.id || !v.name) continue
+        if (v.models && v.models.length > 0 && !v.models.some((m) => m.status === 'ready')) {
+          continue
+        }
+        seenVoiceIds.add(v.id)
+        profiles.push({
+          id: `cloned-${v.id}`,
+          castId: null,
+          name: v.name,
+          voiceId: v.id,
+          source: 'cloned',
+          speed: 1.0,
+          styleHint: 'Custom Cloned Voice (Soniox Voice Cloning)',
+          dialectHint: 'free',
+          supportedAudioTags: EXPRESSIVE_AUDIO_TAGS,
+        })
+      }
     }
+
+    if (modelsRes.status === 'fulfilled' && modelsRes.value.ok) {
+      const data = (await modelsRes.value.json()) as {
+        models?: Array<{
+          id?: string
+          voices?: Array<{ id?: string; gender?: string; description?: string }>
+        }>
+      }
+      const v2 = data.models?.find((m) => m.id === SONIOX_TTS_MODEL)
+      for (const v of v2?.voices ?? []) {
+        if (!v.id || seenVoiceIds.has(v.id)) continue
+        seenVoiceIds.add(v.id)
+        profiles.push({
+          id: `soniox-${v.id.toLowerCase()}`,
+          castId: null,
+          name: v.id,
+          voiceId: v.id,
+          gender: v.gender === 'male' || v.gender === 'female' ? v.gender : 'neutral',
+          source: 'builtin',
+          speed: 1.0,
+          styleHint: v.description ?? 'Soniox TTS v2 built-in voice (63 languages)',
+          dialectHint: 'free',
+          supportedAudioTags: EXPRESSIVE_AUDIO_TAGS,
+        })
+      }
+    }
+
     voiceCache = { expiresAt: now + 60_000, profiles: [...profiles] }
   } catch {
     // Graceful degradation to curated built-in voices if Soniox list times out
   }
-  return profiles
+  return applyFilters(profiles)
 }
 
 function sha256Hex(value: string): string {

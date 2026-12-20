@@ -22,6 +22,8 @@ SONIOX_TTS_URL = "https://tts-rt.soniox.com/tts"
 TTS_MAX_CHARS = 115
 TTS_DEFAULT_TIMEOUT_S = 4.0
 TTS_MAX_AUDIO_BYTES = 2 * 1024 * 1024
+TTS_SPEED_MIN = 0.7
+TTS_SPEED_MAX = 1.3
 
 KNOWN_AUDIO_TAGS: frozenset[str] = frozenset(
     {
@@ -30,15 +32,37 @@ KNOWN_AUDIO_TAGS: frozenset[str] = frozenset(
         "[chuckles]",
         "[giggles]",
         "[gasp]",
+        "[sigh]",
         "[sighs]",
         "[sighing]",
         "[whispering]",
         "[softly]",
         "[excited]",
+        "[happy]",
+        "[sad]",
         "[angry]",
         "[surprised]",
         "[nervous]",
+        "[fearful]",
+        "[annoyed]",
+        "[relieved]",
+        "[disappointed]",
+        "[curious]",
+        "[delighted]",
+        "[calm]",
+        "[warm]",
+        "[stern]",
+        "[serious]",
+        "[playful]",
+        "[sarcastic]",
+        "[flirty]",
+        "[deadpan]",
+        "[sincerely]",
+        "[reassuringly]",
+        "[dramatically]",
+        "[mockingly]",
         "[sobs]",
+        "[sniffles]",
         "[tired]",
     }
 )
@@ -57,8 +81,15 @@ class VoiceProfile:
     dialect_hint: Literal["thai-central", "thai-south", "thai-isan", "thai-north", "anime", "free"]
     allowed_tags: tuple[str, ...]
     source: Literal["builtin", "cloned"] = "builtin"
+    speed: float = 1.0
+    silence_reduction: bool = True
 
 
+def clamp_tts_speed(speed: float) -> float:
+    return max(TTS_SPEED_MIN, min(TTS_SPEED_MAX, round(float(speed), 2)))
+
+
+# Verified against live `GET https://api.soniox.com/v1/tts-models` (`tts-rt-v2` 200-voice catalog)
 DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
     "ajarn-pae": VoiceProfile(
         cast_id="ajarn-pae",
@@ -66,79 +97,89 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
         style_hint="อาจารย์สุดเนี้ยบ จับผิดคม แต่หลุดขำแห้งเวลาข้ออ้างมั่วเกินเบอร์",
         cadence_sample="เดี๋ยวนะครับ... อ้างไฟดับอีกรอบแล้วนะ แต่ log มันฟ้องคาจอเลย!",
         dialect_hint="thai-central",
-        allowed_tags=("[sighs]", "[chuckles]", "[angry]", "[surprised]"),
+        allowed_tags=("[sighs]", "[chuckles]", "[stern]", "[sarcastic]", "[surprised]"),
+        speed=0.96,
     ),
     "captain-joke": VoiceProfile(
         cast_id="captain-joke",
-        voice_id="Liam",
+        voice_id="Rohan",
         style_hint="พากย์เวอร์สไตล์พระเอกอนิเมะโชเน็น ชงมุกแรง ฮาดัง ตบมุกไม่พัก",
         cadence_sample="โอ้โหหห! สกิลแถระดับตำนานมาแล้วเว้ยเพื่อน! นี่มันไม้ตายลับชัดๆ!",
         dialect_hint="anime",
-        allowed_tags=("[laughs]", "[laughing]", "[excited]", "[gasp]"),
+        allowed_tags=("[laughs]", "[playful]", "[excited]", "[dramatically]", "[gasp]"),
+        speed=1.12,
     ),
     "gossip-queen": VoiceProfile(
         cast_id="gossip-queen",
-        voice_id="Aria",
+        voice_id="Reyna",
         style_hint="จริตตัวแม่จัดจ้าน แซวแรง ตกใจโอเวอร์ ขยายข่าวเก่งเหมือนเม้าท์หลังไมค์",
         cadence_sample="ว้ายยย คุณขาาา! แถแบบนี้ละครหลังข่าวยังอายเลยนะแม่!",
         dialect_hint="thai-central",
-        allowed_tags=("[gasp]", "[laughing]", "[whispering]", "[excited]", "[surprised]"),
+        allowed_tags=("[gasp]", "[mockingly]", "[whispering]", "[dramatically]", "[surprised]"),
+        speed=1.1,
     ),
     "ton": VoiceProfile(
         cast_id="ton",
-        voice_id="Ethan",
+        voice_id="Bryce",
         style_hint="เพื่อนร่วมหอที่ของหายแล้วขึ้นง่าย พูดเร็ว ถามจี้หาความจริง",
         cadence_sample="เฮ้ยๆ อย่าเพิ่งเบี่ยงประเด็น! แล้วของฉันมันเดินไปห้องแกเองเหรอ?!",
         dialect_hint="thai-central",
-        allowed_tags=("[angry]", "[sighs]", "[gasp]", "[chuckles]"),
+        allowed_tags=("[angry]", "[annoyed]", "[sighs]", "[gasp]", "[chuckles]"),
+        speed=1.08,
     ),
     "jay": VoiceProfile(
         cast_id="jay",
-        voice_id="Lucas",
+        voice_id="Gilang",
         style_hint="รูมเมทสายสืบ ช่างสังเกต ชอบจับผิดพิรุธแบบกวนๆ",
         cadence_sample="แปลกนะ... เมื่อคืนตอนตีสองยังเห็นเปิดไฟอยู่เลย ไม่เนียนอะเพื่อน",
         dialect_hint="thai-central",
-        allowed_tags=("[chuckles]", "[whispering]", "[surprised]"),
+        allowed_tags=("[chuckles]", "[sarcastic]", "[whispering]", "[curious]"),
+        speed=1.02,
     ),
     "somjeed": VoiceProfile(
         cast_id="somjeed",
-        voice_id="Chloe",
+        voice_id="Rina",
         style_hint="แมวพูดได้เสียงเล็กแสบๆ หยิ่งแต่รู้ทุกความลับในหอ ชอบแฉหน้าตาย",
         cadence_sample="เมี้ยว~ มนุษย์นี่โกหกไม่เก่งเลยนะ ฉันนอนดูอยู่บนตู้เย็นเห็นหมด!",
         dialect_hint="anime",
-        allowed_tags=("[giggles]", "[sighs]", "[whispering]", "[chuckles]"),
+        allowed_tags=("[giggles]", "[deadpan]", "[whispering]", "[mockingly]", "[sighs]"),
+        speed=1.12,
     ),
     "mind": VoiceProfile(
         cast_id="mind",
-        voice_id="Clara",
+        voice_id="Aoi",
         style_hint="เขินแต่เก๊กฟอร์มเก่ง แซวหยอกล้อเก่ง และแอบจับผิด/หึงแบบเนียนๆ",
         cadence_sample="อ้าว... จำได้ด้วยเหรอว่าไม่ชอบหวาน แต่เมื่อกี้แอบคุยกับใครอยู่อะ?",
         dialect_hint="thai-central",
-        allowed_tags=("[giggles]", "[sighs]", "[whispering]", "[surprised]", "[chuckles]"),
+        allowed_tags=("[giggles]", "[flirty]", "[playful]", "[whispering]", "[surprised]"),
+        speed=1.02,
     ),
     "guy": VoiceProfile(
         cast_id="guy",
-        voice_id="Marcus",
+        voice_id="Hyunwoo",
         style_hint="คู่แข่งสายหล่อ น้ำเสียงนุ่มมั่นใจ แหย่คู่แข่งนิ่มๆ แต่เจ็บจี๊ด",
         cadence_sample="ใจเย็นๆ นะน้อง เดี๋ยวพี่ช่วยถือแก้วให้ก็ได้ ถ้าแถต่อไม่ไหวอะ",
         dialect_hint="thai-central",
-        allowed_tags=("[chuckles]", "[sighs]", "[whispering]"),
+        allowed_tags=("[chuckles]", "[flirty]", "[sarcastic]", "[whispering]"),
+        speed=0.98,
     ),
     "palm": VoiceProfile(
         cast_id="palm",
-        voice_id="Maya",
+        voice_id="Aiman",
         style_hint="เพื่อนซี้สายแอบถ่าย ชงมุกเก่ง แทรกคำอีสานม่วนๆ เวลาแซว",
         cadence_sample="ป๊าดโธ่! เอาอีหลีบ่นี่เพื่อน ทรงนี้มีพิรุธคักๆ ถ่ายคลิปไว้แล้วเด้อ!",
         dialect_hint="thai-isan",
-        allowed_tags=("[laughing]", "[giggles]", "[excited]", "[whispering]"),
+        allowed_tags=("[laughing]", "[playful]", "[excited]", "[whispering]"),
+        speed=1.1,
     ),
     "hr-head": VoiceProfile(
         cast_id="hr-head",
-        voice_id="Elena",
+        voice_id="Margo",
         style_hint="หัวหน้าฝ่าย HR สุภาพเยือกเย็น ยิ้มเชือด ถามคำเดียวเหงื่อตกทั้งห้อง",
         cadence_sample="เข้าใจค่ะ... งั้นขออนุญาตจดเข้าบันทึก KPI รอบนี้นะคะ มีอะไรเสริมไหม?",
         dialect_hint="thai-central",
-        allowed_tags=("[sighs]", "[chuckles]", "[surprised]"),
+        allowed_tags=("[deadpan]", "[sarcastic]", "[sighs]", "[calm]"),
+        speed=0.94,
     ),
     "senior-hype": VoiceProfile(
         cast_id="senior-hype",
@@ -146,15 +187,17 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
         style_hint="รุ่นพี่ออฟฟิศตัวชง ขี้เล่น ชอบแซวเพื่อนร่วมทีมตอนพรีเซนต์",
         cadence_sample="เอาเรื่องว่ะน้อง! กล้าพูดต่อหน้าบอสขนาดนี้ พี่ขอยกนิ้วให้เลย!",
         dialect_hint="thai-central",
-        allowed_tags=("[laughs]", "[chuckles]", "[excited]"),
+        allowed_tags=("[laughs]", "[playful]", "[chuckles]", "[excited]"),
+        speed=1.04,
     ),
     "vip-client": VoiceProfile(
         cast_id="vip-client",
-        voice_id="Victor",
+        voice_id="Dominic",
         style_hint="ลูกค้า VIP จริงจัง คาดหวังสูง แต่ใจอ่อนถ้ามุกฮาจริง",
         cadence_sample="ผมจ่ายงบมาไม่ใช่เพื่อฟังนิทานนะ... แต่ข้ออ้างนี้มันก็ creative ดี",
         dialect_hint="thai-central",
-        allowed_tags=("[sighs]", "[surprised]", "[chuckles]"),
+        allowed_tags=("[stern]", "[sighs]", "[surprised]", "[chuckles]"),
+        speed=0.94,
     ),
     "king": VoiceProfile(
         cast_id="king",
@@ -162,7 +205,8 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
         style_hint="พระราชาเครายาว เสียงทุ้มใหญ่สไตล์อนิเมะแฟนตาซี โอเวอร์แอคติ้งทุกประโยค",
         cadence_sample="บังอาจนัก! กล้าอ้างมังกรกินดาบศักดิ์สิทธิ์ต่อหน้าราชบัลลังก์ข้าเรอะ?!",
         dialect_hint="anime",
-        allowed_tags=("[laughs]", "[angry]", "[gasp]", "[sighs]"),
+        allowed_tags=("[dramatically]", "[laughs]", "[angry]", "[gasp]"),
+        speed=0.9,
     ),
     "mage": VoiceProfile(
         cast_id="mage",
@@ -170,15 +214,17 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
         style_hint="นักเวทย์ร่วมตี้ พูดจามีหลักการแต่ชอบเหน็บแรงๆ",
         cadence_sample="มานาในห้องนี้ยังสะอาดกว่าข้ออ้างของเจ้าเลยนะ ลองร่ายเหตุผลใหม่สิ",
         dialect_hint="anime",
-        allowed_tags=("[sighs]", "[chuckles]", "[gasp]"),
+        allowed_tags=("[sarcastic]", "[sighs]", "[chuckles]", "[gasp]"),
+        speed=1.0,
     ),
     "pawn-uncle": VoiceProfile(
         cast_id="pawn-uncle",
-        voice_id="Noah",
+        voice_id="Russell",
         style_hint="ลุงร้านจำนำสายใต้ จังหวะฉะฉานต่อรองเก่ง สอดแทรกสำนวนใต้ให้มีสีสัน",
         cadence_sample="อ้าวเห้อ! มาพันพรืออีกหล่ะไอ้บ่าว แหลงให้ชัดๆ ตะ ลุงฟังไม่ทัน!",
         dialect_hint="thai-south",
-        allowed_tags=("[laughs]", "[chuckles]", "[gasp]", "[sighs]"),
+        allowed_tags=("[laughs]", "[warm]", "[chuckles]", "[gasp]"),
+        speed=1.04,
     ),
 }
 
@@ -226,6 +272,8 @@ def get_voice_profile(
             dialect_hint=base.dialect_hint,
             allowed_tags=base.allowed_tags,
             source="cloned",
+            speed=clamp_tts_speed(base.speed),
+            silence_reduction=base.silence_reduction,
         )
     return base
 
@@ -301,6 +349,7 @@ class TTSClient(Protocol):
         object_key: str,
         language: str | None = None,
         voice_override_id: str | None = None,
+        custom_spec: VoiceProfile | None = None,
     ) -> TTSResult: ...
 
     def close(self) -> None: ...
@@ -317,8 +366,11 @@ class MockTTSClient:
         object_key: str,
         language: str | None = None,
         voice_override_id: str | None = None,
+        custom_spec: VoiceProfile | None = None,
     ) -> TTSResult:
-        profile = get_voice_profile(cast_id, voice_override_id=voice_override_id)
+        profile = get_voice_profile(
+            cast_id, voice_override_id=voice_override_id, custom_spec=custom_spec
+        )
         spoken = sanitize_expressive_text(text, profile.allowed_tags)
         if not strip_audio_tags(spoken):
             return TTSResult(
@@ -384,8 +436,11 @@ class SonioxTTSClient:
         object_key: str,
         language: str | None = None,
         voice_override_id: str | None = None,
+        custom_spec: VoiceProfile | None = None,
     ) -> TTSResult:
-        profile = get_voice_profile(cast_id, voice_override_id=voice_override_id)
+        profile = get_voice_profile(
+            cast_id, voice_override_id=voice_override_id, custom_spec=custom_spec
+        )
         spoken = sanitize_expressive_text(text, profile.allowed_tags)
         if not strip_audio_tags(spoken):
             return TTSResult(
@@ -403,6 +458,8 @@ class SonioxTTSClient:
             "voice": profile.voice_id,
             "audio_format": "mp3",
             "text": spoken,
+            "speed": clamp_tts_speed(profile.speed),
+            "silence_reduction": profile.silence_reduction,
         }
         if language:
             payload["language"] = language
