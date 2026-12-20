@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { EpisodeRunState } from './episode.ts'
 import { RoomMode, RoomPhase } from './phase.ts'
 import { cleanSingleLineText, Player, RawDisplayNameInput, RoomCode } from './player.ts'
 import { EpochMs, GameRules, Locale, Slug } from './scenario.ts'
@@ -17,9 +18,11 @@ export type SabotageCardEntry = z.infer<typeof SabotageCardEntry>
 export const ScoreEntry = z
   .object({
     playerId: z.string().min(1).max(64),
-    aiScore: z.number().min(0).max(100),
-    crowdScore: z.number().min(0).max(100),
-    totalScore: z.number().min(0).max(100),
+    aiScore: z.number().int().min(0).max(1000),
+    crowdScore: z.number().int().min(0).max(1000),
+    totalScore: z.number().int().min(0).max(1000),
+    mysteryHidden: z.boolean(),
+    titles: z.array(cleanSingleLineText(1, 40)).max(4),
   })
   .strict()
 export type ScoreEntry = z.infer<typeof ScoreEntry>
@@ -36,8 +39,11 @@ export const RoomSnapshot = z
     phaseEndsAt: EpochMs.nullable(),
     players: z.array(Player).max(64),
     activeDefendantSeat: z.number().int().min(1).max(16).nullable(),
+    readyPlayerIds: z.array(z.string().min(1).max(64)).max(16),
+    believabilityPole: z.number().int().min(-100).max(100),
     sabotageCards: z.array(SabotageCardEntry).max(32),
     scores: z.array(ScoreEntry).max(16),
+    episodeRun: EpisodeRunState.nullable(),
     rules: GameRules,
   })
   .strict()

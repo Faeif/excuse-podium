@@ -32,8 +32,20 @@
     }
   ],
   "activeDefendantSeat": null,
+  "readyPlayerIds": [],
+  "believabilityPole": 0,
   "sabotageCards": [],
-  "scores": [],
+  "scores": [
+    {
+      "playerId": "p_def1",
+      "aiScore": 640,
+      "crowdScore": 720,
+      "totalScore": 652,
+      "mysteryHidden": false,
+      "titles": ["เทพข้ออ้าง"]
+    }
+  ],
+  "episodeRun": null,
   "rules": {
     "defendantsPerRound": 3,
     "seconds": {
@@ -49,6 +61,7 @@
       "mustSay": 3,
       "banned": -3,
       "challenge": 5,
+      "snipeBonus": 200,
       "predictCorrect": 300,
       "juryTop": [300, 200, 100]
     },
@@ -64,7 +77,12 @@
     "scoring": {
       "aiWeight": 0.85,
       "crowdWeight": 0.15,
-      "runoffGap": 3
+      "runoffGap": 30,
+      "inputMultipliers": {
+        "voice": 1.0,
+        "text": 0.9,
+        "choice": 0.6
+      }
     }
   }
 }

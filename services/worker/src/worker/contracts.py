@@ -37,6 +37,10 @@ RoomPhase = Literal[
 RoomMode = Literal["party", "solo", "online"]
 Locale = Literal["th", "en"]
 PlayerRole = Literal["host", "defendant", "jury", "bot"]
+TurnInputMethod = Literal["voice", "text", "choice"]
+TurnStamp = Literal["saved", "cap", "chaos"]
+StoryBlockKind = Literal["narrator", "scene", "interlude", "branch", "ending"]
+SceneInputMode = Literal["simultaneous_clip", "live_turn", "ai_dialogue", "chain_turn"]
 
 # \Z instead of $ so trailing newlines are strictly rejected (matches JS regex)
 _ROOM_CODE_RE = re.compile(r"^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{4}\Z")
@@ -86,9 +90,16 @@ def _validate_storage_key(value: str | None) -> str | None:
     return value
 
 
+def _validate_slug(value: str) -> str:
+    if len(value) > 64 or not _SLUG_RE.match(value):
+        raise ValueError("invalid slug")
+    return value
+
+
 WordText = Annotated[str, AfterValidator(_clean_single_line(1, 40))]
 CastLineText = Annotated[str, AfterValidator(_clean_single_line(1, 140))]
 TranscriptText = Annotated[str, AfterValidator(_validate_transcript)]
+SlugText = Annotated[str, AfterValidator(_validate_slug)]
 
 
 def sanitize_display_name(raw: str) -> str:
@@ -171,9 +182,27 @@ class SabotageCardEntryContract(_StrictContractModel):
 
 class ScoreEntryContract(_StrictContractModel):
     playerId: str = Field(min_length=1, max_length=64)
-    aiScore: FiniteNumber = Field(ge=0.0, le=100.0)
-    crowdScore: FiniteNumber = Field(ge=0.0, le=100.0)
-    totalScore: FiniteNumber = Field(ge=0.0, le=100.0)
+    aiScore: StrictInt = Field(ge=0, le=1000)
+    crowdScore: StrictInt = Field(ge=0, le=1000)
+    totalScore: StrictInt = Field(ge=0, le=1000)
+    mysteryHidden: StrictBool
+    titles: list[WordText] = Field(max_length=4)
+
+
+class StoryCarryOverContract(_StrictContractModel):
+    meters: dict[SlugText, FiniteNumber] = Field(max_length=8)
+    items: list[WordText] = Field(max_length=2)
+    memoryQuotes: list[CastLineText] = Field(max_length=3)
+    secretsUnlocked: list[SlugText] = Field(max_length=8)
+
+
+class EpisodeRunStateContract(_StrictContractModel):
+    episodeId: SlugText
+    currentBlockId: SlugText
+    currentBlockKind: StoryBlockKind
+    visitedBlockIds: list[SlugText] = Field(min_length=1, max_length=16)
+    carryOver: StoryCarryOverContract
+    unlockedEndingId: SlugText | None
 
 
 class RulesSecondsContract(_StrictContractModel):
@@ -190,6 +219,7 @@ class RulesPointsContract(_StrictContractModel):
     mustSay: StrictInt
     banned: StrictInt
     challenge: StrictInt
+    snipeBonus: StrictInt
     predictCorrect: StrictInt
     juryTop: list[StrictInt] = Field(min_length=1)
 
@@ -204,10 +234,17 @@ class RulesLimitsContract(_StrictContractModel):
     twistsPerRound: StrictInt = Field(ge=0)
 
 
+class RulesInputMultipliersContract(_StrictContractModel):
+    voice: FiniteNumber = Field(gt=0.0, le=2.0)
+    text: FiniteNumber = Field(gt=0.0, le=2.0)
+    choice: FiniteNumber = Field(gt=0.0, le=2.0)
+
+
 class RulesScoringContract(_StrictContractModel):
     aiWeight: FiniteNumber = Field(ge=0.0, le=1.0)
     crowdWeight: FiniteNumber = Field(ge=0.0, le=1.0)
     runoffGap: FiniteNumber = Field(ge=0.0)
+    inputMultipliers: RulesInputMultipliersContract
 
     @model_validator(mode="after")
     def weights_sum_to_one(self) -> "RulesScoringContract":
@@ -228,15 +265,18 @@ class RoomSnapshotContract(_StrictContractModel):
     code: str
     mode: RoomMode
     locale: Locale
-    stageId: str
+    stageId: SlugText
     phase: RoomPhase
     seq: StrictInt = Field(ge=0)
     serverNow: StrictInt = Field(ge=0)
     phaseEndsAt: StrictInt | None = Field(ge=0)
     players: list[PlayerContract] = Field(max_length=64)
     activeDefendantSeat: StrictInt | None = Field(ge=1, le=16)
+    readyPlayerIds: list[str] = Field(max_length=16)
+    believabilityPole: StrictInt = Field(ge=-100, le=100)
     sabotageCards: list[SabotageCardEntryContract] = Field(max_length=32)
     scores: list[ScoreEntryContract] = Field(max_length=16)
+    episodeRun: EpisodeRunStateContract | None
     rules: GameRulesContract
 
     @field_validator("code")
@@ -246,29 +286,44 @@ class RoomSnapshotContract(_StrictContractModel):
             raise ValueError("invalid room code")
         return value
 
-    @field_validator("stageId")
+    @field_validator("readyPlayerIds")
     @classmethod
-    def check_stage_id(cls, value: str) -> str:
-        if not _SLUG_RE.match(value):
-            raise ValueError("invalid stageId")
-        return value
+    def check_ready_ids(cls, values: list[str]) -> list[str]:
+        for v in values:
+            if not (1 <= len(v) <= 64):
+                raise ValueError("invalid player id in readyPlayerIds")
+        return values
+
+
+class BannedCardRefContract(_StrictContractModel):
+    word: WordText
+    thrownByPlayerId: str = Field(min_length=1, max_length=64)
+
+
+class SnipedHitContract(_StrictContractModel):
+    word: WordText
+    thrownByPlayerId: str = Field(min_length=1, max_length=64)
+    bonusPoints: StrictInt = Field(gt=0)
 
 
 class TurnRequestContract(_StrictContractModel):
     turnId: str = Field(min_length=1, max_length=64)
     roomCode: str
-    stageId: str
-    situationId: str
+    stageId: SlugText
+    situationId: SlugText
     locale: Locale
     seat: StrictInt = Field(ge=1, le=16)
     playerId: str = Field(min_length=1, max_length=64)
     displayName: str
+    inputMethod: TurnInputMethod
     transcript: TranscriptText
     audioClipKey: str | None
     durationSeconds: FiniteNumber = Field(ge=0.0, le=60.0)
     mustWords: list[WordText] = Field(max_length=6)
     bannedWords: list[WordText] = Field(max_length=6)
-    challengeId: str | None
+    bannedCards: list[BannedCardRefContract] = Field(max_length=6)
+    previousTurnsSummary: list[CastLineText] = Field(max_length=3)
+    challengeId: SlugText | None
 
     @field_validator("roomCode")
     @classmethod
@@ -277,24 +332,10 @@ class TurnRequestContract(_StrictContractModel):
             raise ValueError("invalid roomCode")
         return value
 
-    @field_validator("stageId", "situationId")
-    @classmethod
-    def check_slugs(cls, value: str) -> str:
-        if not _SLUG_RE.match(value):
-            raise ValueError("invalid slug")
-        return value
-
     @field_validator("audioClipKey")
     @classmethod
     def check_audio_clip_key(cls, value: str | None) -> str | None:
         return _validate_storage_key(value)
-
-    @field_validator("challengeId")
-    @classmethod
-    def check_challenge_id(cls, value: str | None) -> str | None:
-        if value is not None and not _SLUG_RE.match(value):
-            raise ValueError("invalid challengeId")
-        return value
 
     @field_validator("displayName")
     @classmethod
@@ -303,7 +344,7 @@ class TurnRequestContract(_StrictContractModel):
 
 
 class CastReplyWireContract(_StrictContractModel):
-    castId: str
+    castId: SlugText
     line: CastLineText
     score: FiniteNumber = Field(ge=0.0, le=10.0)
     scoreDelta: StrictInt = Field(ge=-30, le=30)
@@ -311,26 +352,22 @@ class CastReplyWireContract(_StrictContractModel):
     provider: str = Field(min_length=1, max_length=64)
     fallback: StrictBool
 
-    @field_validator("castId")
-    @classmethod
-    def check_cast_id(cls, value: str) -> str:
-        if not _SLUG_RE.match(value):
-            raise ValueError("invalid castId")
-        return value
-
 
 class TurnResponseContract(_StrictContractModel):
     turnId: str = Field(min_length=1, max_length=64)
     roomCode: str
     seat: StrictInt = Field(ge=1, le=16)
     transcript: TranscriptText
-    replies: list[CastReplyWireContract] = Field(min_length=3, max_length=3)
+    replies: list[CastReplyWireContract] = Field(min_length=1, max_length=3)
     leadTtsAudioKey: str | None
     detScore: FiniteNumber = Field(ge=-50.0, le=50.0)
-    aiScore: FiniteNumber = Field(ge=0.0, le=100.0)
+    inputMultiplier: FiniteNumber = Field(gt=0.0, le=2.0)
+    aiScore: StrictInt = Field(ge=0, le=1000)
+    stamp: TurnStamp
     injectionDetected: StrictBool
     matchedMustWords: list[WordText] = Field(max_length=6)
     hitBannedWords: list[WordText] = Field(max_length=6)
+    snipedHits: list[SnipedHitContract] = Field(max_length=6)
 
     @field_validator("roomCode")
     @classmethod
@@ -381,6 +418,20 @@ class PlayerLeftEvent(_BaseSseEvent):
     reason: Literal["disconnect", "kicked", "left"]
 
 
+class PlayerReadyEvent(_BaseSseEvent):
+    type: Literal["player.ready"]
+    playerId: str = Field(min_length=1, max_length=64)
+    readyPlayerIds: list[str] = Field(max_length=16)
+
+    @field_validator("readyPlayerIds")
+    @classmethod
+    def check_ready_ids(cls, values: list[str]) -> list[str]:
+        for v in values:
+            if not (1 <= len(v) <= 64):
+                raise ValueError("invalid player id in readyPlayerIds")
+        return values
+
+
 class CardThrownEvent(_BaseSseEvent):
     type: Literal["card.thrown"]
     card: SabotageCardEntryContract
@@ -390,15 +441,8 @@ class CardThrownEvent(_BaseSseEvent):
 class ChallengePickedEvent(_BaseSseEvent):
     type: Literal["challenge.picked"]
     seat: StrictInt = Field(ge=1, le=16)
-    challengeId: str
+    challengeId: SlugText
     autoPicked: StrictBool
-
-    @field_validator("challengeId")
-    @classmethod
-    def check_challenge_id(cls, value: str) -> str:
-        if not _SLUG_RE.match(value):
-            raise ValueError("invalid challengeId")
-        return value
 
 
 class TurnScoredEvent(_BaseSseEvent):
@@ -417,6 +461,7 @@ class ReactionBurstEvent(_BaseSseEvent):
     type: Literal["reaction.burst"]
     stickerId: str
     count: StrictInt = Field(ge=1, le=50)
+    poleDelta: StrictInt = Field(ge=-50, le=50)
 
     @field_validator("stickerId")
     @classmethod
@@ -424,6 +469,11 @@ class ReactionBurstEvent(_BaseSseEvent):
         if not _ASSET_ID_RE.match(value):
             raise ValueError("invalid stickerId")
         return value
+
+
+class EpisodeBlockChangedEvent(_BaseSseEvent):
+    type: Literal["episode.blockChanged"]
+    episodeRun: EpisodeRunStateContract
 
 
 class RoomClosedEvent(_BaseSseEvent):
@@ -436,11 +486,13 @@ SSEEventContract = Annotated[
     | PhaseChangedEvent
     | PlayerJoinedEvent
     | PlayerLeftEvent
+    | PlayerReadyEvent
     | CardThrownEvent
     | ChallengePickedEvent
     | TurnScoredEvent
     | VoteUpdatedEvent
     | ReactionBurstEvent
+    | EpisodeBlockChangedEvent
     | RoomClosedEvent,
     Field(discriminator="type"),
 ]

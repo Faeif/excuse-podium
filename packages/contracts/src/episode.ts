@@ -1,0 +1,216 @@
+import { z } from 'zod'
+import { cleanSingleLineText } from './player.ts'
+import { Slug } from './scenario.ts'
+
+export const STORY_BLOCK_KINDS = ['narrator', 'scene', 'interlude', 'branch', 'ending'] as const
+export const StoryBlockKind = z.enum(STORY_BLOCK_KINDS)
+export type StoryBlockKind = z.infer<typeof StoryBlockKind>
+
+export const SCENE_INPUT_MODES = [
+  'simultaneous_clip',
+  'live_turn',
+  'ai_dialogue',
+  'chain_turn',
+] as const
+export const SceneInputMode = z.enum(SCENE_INPUT_MODES)
+export type SceneInputMode = z.infer<typeof SceneInputMode>
+
+export const MeterScope = z.enum(['per_player', 'shared', 'per_team'])
+export type MeterScope = z.infer<typeof MeterScope>
+
+export const MeterDirection = z.enum(['higher_wins', 'lower_wins'])
+export type MeterDirection = z.infer<typeof MeterDirection>
+
+export const MeterSpec = z
+  .object({
+    id: Slug,
+    label: cleanSingleLineText(1, 40),
+    scope: MeterScope,
+    direction: MeterDirection,
+    start: z.number().int(),
+    min: z.number().int(),
+    max: z.number().int(),
+    carryOver: z.boolean(),
+  })
+  .strict()
+  .refine((m) => m.min <= m.start && m.start <= m.max && m.min < m.max, {
+    message: 'meter bounds must satisfy min <= start <= max and min < max',
+  })
+export type MeterSpec = z.infer<typeof MeterSpec>
+
+export const StoryCarryOver = z
+  .object({
+    meters: z
+      .record(Slug, z.number().finite())
+      .refine((m) => Object.keys(m).length <= 8, { message: 'meters exceeds max 8 keys' }),
+    items: z.array(cleanSingleLineText(1, 40)).max(2),
+    memoryQuotes: z.array(cleanSingleLineText(1, 140)).max(3),
+    secretsUnlocked: z.array(Slug).max(8),
+  })
+  .strict()
+export type StoryCarryOver = z.infer<typeof StoryCarryOver>
+
+export const EndingCondition = z
+  .object({
+    meterId: Slug.optional(),
+    min: z.number().finite().optional(),
+    max: z.number().finite().optional(),
+    requiredItem: cleanSingleLineText(1, 40).optional(),
+  })
+  .strict()
+  .superRefine((c, ctx) => {
+    const hasMin = c.min !== undefined
+    const hasMax = c.max !== undefined
+    const hasMeter = c.meterId !== undefined
+    if (!hasMeter && c.requiredItem === undefined) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'ending condition must specify meterId or requiredItem',
+      })
+    }
+    if ((hasMin || hasMax) && !hasMeter) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'min/max requires meterId',
+      })
+    }
+    if (hasMeter && !hasMin && !hasMax) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'meterId requires at least one of min or max',
+      })
+    }
+    if (hasMin && hasMax && (c.min as number) > (c.max as number)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'min cannot exceed max',
+      })
+    }
+  })
+export type EndingCondition = z.infer<typeof EndingCondition>
+
+export const EndingRule = z
+  .object({
+    endingId: Slug,
+    priority: z.number().int().nonnegative(),
+    condition: EndingCondition.nullable(),
+  })
+  .strict()
+export type EndingRule = z.infer<typeof EndingRule>
+
+export const StoryBlockNode = z
+  .object({
+    id: Slug,
+    kind: StoryBlockKind,
+    nextBlockIds: z.array(Slug).max(2),
+    stageId: Slug.optional(),
+    inputMode: SceneInputMode.optional(),
+  })
+  .strict()
+export type StoryBlockNode = z.infer<typeof StoryBlockNode>
+
+export const EpisodeRunState = z
+  .object({
+    episodeId: Slug,
+    currentBlockId: Slug,
+    currentBlockKind: StoryBlockKind,
+    visitedBlockIds: z.array(Slug).min(1).max(16),
+    carryOver: StoryCarryOver,
+    unlockedEndingId: Slug.nullable(),
+  })
+  .strict()
+export type EpisodeRunState = z.infer<typeof EpisodeRunState>
+
+export interface ReachabilityResult {
+  valid: boolean
+  errors: string[]
+  reachableEndings: string[]
+}
+
+export function validateEpisodeReachability(blocks: readonly StoryBlockNode[]): ReachabilityResult {
+  const errors: string[] = []
+  const start = blocks[0]
+  if (!start) {
+    return {
+      valid: false,
+      errors: ['episode must contain at least one block'],
+      reachableEndings: [],
+    }
+  }
+
+  const byId = new Map<string, StoryBlockNode>()
+  for (const b of blocks) {
+    if (byId.has(b.id)) {
+      errors.push(`duplicate block id: ${b.id}`)
+    } else {
+      byId.set(b.id, b)
+    }
+  }
+
+  const sceneCount = blocks.filter((b) => b.kind === 'scene').length
+  if (sceneCount > 5) errors.push(`too many scene blocks: ${sceneCount} (max 5)`)
+
+  const branchCount = blocks.filter((b) => b.kind === 'branch').length
+  if (branchCount > 1) errors.push(`too many branch blocks: ${branchCount} (max 1)`)
+
+  const endings = blocks.filter((b) => b.kind === 'ending')
+  if (endings.length === 0) errors.push('episode must contain at least one ending block')
+
+  for (const b of blocks) {
+    const uniqueTargets = new Set(b.nextBlockIds)
+    if (uniqueTargets.size !== b.nextBlockIds.length) {
+      errors.push(`block ${b.id} has duplicate nextBlockIds`)
+    }
+    if (b.kind === 'ending' && b.nextBlockIds.length > 0) {
+      errors.push(`ending block ${b.id} must not have outgoing transitions`)
+    }
+    if (b.kind !== 'ending' && b.nextBlockIds.length === 0) {
+      errors.push(`non-ending block ${b.id} is a dead end`)
+    }
+    if (b.kind === 'branch' && uniqueTargets.size !== 2) {
+      errors.push(`branch block ${b.id} must have exactly 2 distinct targets`)
+    }
+    for (const target of b.nextBlockIds) {
+      if (!byId.has(target)) errors.push(`block ${b.id} points to unknown target ${target}`)
+    }
+  }
+
+  const state = new Map<string, 0 | 1 | 2>()
+  let hasCycle = false
+  const dfs = (id: string): void => {
+    state.set(id, 1)
+    const node = byId.get(id)
+    if (node) {
+      for (const next of node.nextBlockIds) {
+        if (!byId.has(next)) continue
+        const s = state.get(next) ?? 0
+        if (s === 1) {
+          hasCycle = true
+        } else if (s === 0) {
+          dfs(next)
+        }
+      }
+    }
+    state.set(id, 2)
+  }
+
+  dfs(start.id)
+  const reachableFromStart = new Set(
+    [...state.entries()].filter(([, s]) => s === 2).map(([id]) => id),
+  )
+
+  for (const b of blocks) {
+    if (!reachableFromStart.has(b.id)) {
+      errors.push(`block ${b.id} is unreachable from start block ${start.id}`)
+    }
+    if ((state.get(b.id) ?? 0) === 0) {
+      dfs(b.id)
+    }
+  }
+
+  if (hasCycle) errors.push('episode graph contains a cycle')
+
+  const reachableEndings = endings.filter((e) => reachableFromStart.has(e.id)).map((e) => e.id)
+
+  return { valid: errors.length === 0, errors, reachableEndings }
+}
