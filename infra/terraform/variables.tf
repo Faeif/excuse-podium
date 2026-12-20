@@ -3,14 +3,13 @@ variable "project_id" {
   description = "GCP project ID for Excuse Podium (240-229 SDA)"
 }
 
-variable "project_number" {
-  type        = string
-  description = "Numeric GCP project number (required by google_billing_budget filter)"
-}
-
 variable "billing_account_id" {
   type        = string
   description = "GCP Billing Account ID (format: 012345-6789AB-CDEF01)"
+  validation {
+    condition     = can(regex("^[A-Z0-9]{6}-[A-Z0-9]{6}-[A-Z0-9]{6}$", var.billing_account_id))
+    error_message = "billing_account_id must match XXXXXX-XXXXXX-XXXXXX."
+  }
 }
 
 variable "region" {
@@ -34,10 +33,16 @@ variable "app_origin" {
   }
 }
 
+variable "extra_cors_origins" {
+  type        = list(string)
+  default     = []
+  description = "Optional extra CORS origins (e.g. [\"http://localhost:5173\"] for dev only; keep empty in prod)"
+}
+
 variable "budget_amount_usd" {
   type        = number
   default     = 30
-  description = "FinOps Layer 2 hard alert/kill-switch cap in USD (10% of $300 Free Trial)"
+  description = "FinOps Layer 2 hard alert/kill-switch cap in USD (10% of $300 Free Trial, excluding credits)"
   validation {
     condition     = var.budget_amount_usd >= 5 && var.budget_amount_usd <= 100
     error_message = "budget_amount_usd must stay between 5 and 100 USD for course safety."

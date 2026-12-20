@@ -1,15 +1,30 @@
-# Private GCS Audio Bucket: direct signed PUT/GET + CORS for Web Audio + 1-day PDPA/FinOps TTL
+# Private GCS Audio Bucket: direct signed PUT/GET + CORS (1 MB range & Safari Web Audio) + true 1-day TTL
 resource "google_storage_bucket" "audio_clips" {
   name                        = "${var.project_id}-audio-clips"
+  project                     = var.project_id
   location                    = var.region
   storage_class               = "STANDARD"
   uniform_bucket_level_access = true
   public_access_prevention    = "enforced"
+  force_destroy               = true
+
+  # Disable default 7-day soft delete so deleted clips are purged immediately (PDPA + FinOps)
+  soft_delete_policy {
+    retention_duration_seconds = 0
+  }
 
   cors {
-    origin          = [var.app_origin, "http://localhost:5173"]
-    method          = ["GET", "PUT", "HEAD", "OPTIONS"]
-    response_header = ["Content-Type", "Content-Length", "ETag"]
+    origin = distinct(concat([var.app_origin], var.extra_cors_origins))
+    method = ["GET", "PUT", "HEAD", "OPTIONS"]
+    response_header = [
+      "Content-Type",
+      "Content-Length",
+      "ETag",
+      "Range",
+      "Content-Range",
+      "Accept-Ranges",
+      "x-goog-content-length-range",
+    ]
     max_age_seconds = 3600
   }
 
@@ -21,6 +36,8 @@ resource "google_storage_bucket" "audio_clips" {
       type = "Delete"
     }
   }
+
+  depends_on = [google_project_service.apis]
 }
 
 resource "google_storage_bucket_iam_member" "api_audio_rw" {
@@ -37,32 +54,98 @@ resource "google_storage_bucket_iam_member" "worker_audio_read" {
 
 # Pub/Sub topics with 1-day retention cap (FinOps Layer 3)
 resource "google_pubsub_topic" "turns" {
+  project                    = var.project_id
   name                       = "excuse-turns"
   message_retention_duration = "86400s"
+  depends_on                 = [google_project_service.apis]
+}
+
+resource "google_pubsub_topic" "turns_dlq" {
+  project                    = var.project_id
+  name                       = "excuse-turns-dlq"
+  message_retention_duration = "86400s"
+  depends_on                 = [google_project_service.apis]
 }
 
 resource "google_pubsub_subscription" "turns_worker_pull" {
+  project                    = var.project_id
   name                       = "excuse-turns-worker-pull"
   topic                      = google_pubsub_topic.turns.id
   ack_deadline_seconds       = 30
   message_retention_duration = "86400s"
+
+  retry_policy {
+    minimum_backoff = "5s"
+    maximum_backoff = "60s"
+  }
+
+  dead_letter_policy {
+    dead_letter_topic     = google_pubsub_topic.turns_dlq.id
+    max_delivery_attempts = 5
+  }
 }
 
 resource "google_pubsub_topic" "game_ended" {
+  project                    = var.project_id
   name                       = "game-ended"
   message_retention_duration = "86400s"
+  depends_on                 = [google_project_service.apis]
 }
 
 resource "google_pubsub_topic" "billing_alerts" {
+  project                    = var.project_id
   name                       = "billing-alerts"
   message_retention_duration = "86400s"
+  depends_on                 = [google_project_service.apis]
+}
+
+# Explicit Pub/Sub IAM bindings
+resource "google_pubsub_topic_iam_member" "api_publish_turns" {
+  project = var.project_id
+  topic   = google_pubsub_topic.turns.name
+  role    = "roles/pubsub.publisher"
+  member  = "serviceAccount:${google_service_account.api.email}"
+}
+
+resource "google_pubsub_topic_iam_member" "api_publish_game_ended" {
+  project = var.project_id
+  topic   = google_pubsub_topic.game_ended.name
+  role    = "roles/pubsub.publisher"
+  member  = "serviceAccount:${google_service_account.api.email}"
+}
+
+resource "google_pubsub_subscription_iam_member" "worker_pull_turns" {
+  project      = var.project_id
+  subscription = google_pubsub_subscription.turns_worker_pull.name
+  role         = "roles/pubsub.subscriber"
+  member       = "serviceAccount:${google_service_account.worker.email}"
+}
+
+# Grant GCP Billing Budget service agent permission to publish budget alerts
+resource "google_pubsub_topic_iam_member" "billing_budget_publisher" {
+  project = var.project_id
+  topic   = google_pubsub_topic.billing_alerts.name
+  role    = "roles/pubsub.publisher"
+  member  = "serviceAccount:billing-budget-alert@system.gserviceaccount.com"
 }
 
 resource "google_artifact_registry_repository" "containers" {
+  project       = var.project_id
   location      = var.region
   repository_id = "excuse-podium"
   format        = "DOCKER"
   description   = "Container images for Excuse Podium API, Web, and Worker"
+
+  # FinOps Layer 3: keep only the 5 newest tags so storage stays within the 0.5 GB free tier
+  cleanup_policies {
+    id     = "keep-recent-images"
+    action = "KEEP"
+    most_recent_versions {
+      keep_count = 5
+    }
+  }
+
+  depends_on = [google_project_service.apis]
 }
 
 # Secret Manager shells (secret versions are populated out-of-band via gcloud, never stored in tfstate)
@@ -81,8 +164,10 @@ locals {
 }
 
 resource "google_secret_manager_secret" "app_secrets" {
-  for_each  = local.secret_names
-  secret_id = each.value
+  for_each   = local.secret_names
+  project    = var.project_id
+  secret_id  = each.value
+  depends_on = [google_project_service.apis]
 
   replication {
     auto {}
