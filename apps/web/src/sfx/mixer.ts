@@ -1,5 +1,6 @@
 import {
   computeEffectiveMusicGain,
+  computeEffectiveSfxGain,
   type MixPhase,
   PHASE_CROSSFADE_SECONDS,
   PHASE_MIX,
@@ -9,17 +10,22 @@ import { setMuted as setSfxMuted } from './sfx.ts'
 export interface MixerState {
   phase: MixPhase
   muted: boolean
+  voiceVolume: number
   musicVolume: number
   sfxVolume: number
   voiceActive: boolean
+  autoDuckOnVoice: boolean
+  voicePresenceBoost: boolean
 }
 
 export class HostAudioMixer {
   private ctx: AudioContext | null = null
   private masterGain: GainNode | null = null
   private musicGain: GainNode | null = null
+  private musicSpeechCarve: BiquadFilterNode | null = null
   private sfxGain: GainNode | null = null
   private voiceGain: GainNode | null = null
+  private voicePresenceEq: BiquadFilterNode | null = null
   private voiceAnalyser: AnalyserNode | null = null
   private activeVoiceSource: AudioBufferSourceNode | null = null
   private activeVoiceAbort: AbortController | null = null
@@ -28,9 +34,12 @@ export class HostAudioMixer {
   private state: MixerState = {
     phase: 'LOBBY',
     muted: false,
-    musicVolume: 0.8,
-    sfxVolume: 0.9,
+    voiceVolume: 1.0,
+    musicVolume: 0.35,
+    sfxVolume: 0.75,
     voiceActive: false,
+    autoDuckOnVoice: true,
+    voicePresenceBoost: true,
   }
 
   constructor(private readonly createContext: () => AudioContext | null = defaultCreateContext) {}
@@ -65,9 +74,51 @@ export class HostAudioMixer {
       this.sfxGain.gain.value = sfxTarget
       this.voiceGain.gain.value = voiceTarget
 
-      this.musicGain.connect(this.masterGain)
+      // Music bus -> optional speech-carve EQ (-5 dB @ 2.5 kHz while AI speaks) -> master
+      if (typeof ctx.createBiquadFilter === 'function') {
+        const carve = ctx.createBiquadFilter()
+        carve.type = 'peaking'
+        carve.frequency.value = 2500
+        carve.Q.value = 0.9
+        carve.gain.value = 0
+        this.musicSpeechCarve = carve
+        this.musicGain.connect(carve)
+        carve.connect(this.masterGain)
+      } else {
+        this.musicGain.connect(this.masterGain)
+      }
+
       this.sfxGain.connect(this.masterGain)
-      this.voiceGain.connect(this.voiceAnalyser)
+
+      // Voice bus -> 85 Hz HPF -> +3 dB @ 2.8 kHz presence EQ -> broadcast compressor -> analyser -> master
+      let voiceTail: AudioNode = this.voiceGain
+      if (typeof ctx.createBiquadFilter === 'function') {
+        const hpf = ctx.createBiquadFilter()
+        hpf.type = 'highpass'
+        hpf.frequency.value = 85
+
+        const presence = ctx.createBiquadFilter()
+        presence.type = 'peaking'
+        presence.frequency.value = 2800
+        presence.Q.value = 1.1
+        presence.gain.value = this.state.voicePresenceBoost ? 3.0 : 0
+        this.voicePresenceEq = presence
+
+        voiceTail.connect(hpf)
+        hpf.connect(presence)
+        voiceTail = presence
+      }
+      if (typeof ctx.createDynamicsCompressor === 'function') {
+        const comp = ctx.createDynamicsCompressor()
+        comp.threshold.value = -18
+        comp.knee.value = 12
+        comp.ratio.value = 3
+        comp.attack.value = 0.005
+        comp.release.value = 0.15
+        voiceTail.connect(comp)
+        voiceTail = comp
+      }
+      voiceTail.connect(this.voiceAnalyser)
       this.voiceAnalyser.connect(this.masterGain)
       this.masterGain.connect(ctx.destination)
     }
@@ -98,12 +149,25 @@ export class HostAudioMixer {
     return this.state.muted
   }
 
-  setVolumes(volumes: { music?: number; sfx?: number }): void {
+  setVolumes(volumes: { voice?: number; music?: number; sfx?: number }): void {
+    if (typeof volumes.voice === 'number' && Number.isFinite(volumes.voice)) {
+      this.state.voiceVolume = Math.max(0, Math.min(1, volumes.voice))
+    }
     if (typeof volumes.music === 'number' && Number.isFinite(volumes.music)) {
       this.state.musicVolume = Math.max(0, Math.min(1, volumes.music))
     }
     if (typeof volumes.sfx === 'number' && Number.isFinite(volumes.sfx)) {
       this.state.sfxVolume = Math.max(0, Math.min(1, volumes.sfx))
+    }
+    this.applyGains(false)
+  }
+
+  setClarityOptions(opts: { autoDuckOnVoice?: boolean; voicePresenceBoost?: boolean }): void {
+    if (typeof opts.autoDuckOnVoice === 'boolean') {
+      this.state.autoDuckOnVoice = opts.autoDuckOnVoice
+    }
+    if (typeof opts.voicePresenceBoost === 'boolean') {
+      this.state.voicePresenceBoost = opts.voicePresenceBoost
     }
     this.applyGains(false)
   }
@@ -239,13 +303,19 @@ export class HostAudioMixer {
       this.ctx = null
       this.masterGain = null
       this.musicGain = null
+      this.musicSpeechCarve = null
       this.sfxGain = null
       this.voiceGain = null
+      this.voicePresenceEq = null
       this.voiceAnalyser = null
     }
   }
 
   private computeTargets() {
+    const shouldCarveMusic =
+      this.state.voiceActive &&
+      this.state.autoDuckOnVoice &&
+      PHASE_MIX[this.state.phase].duckOnVoice
     return {
       masterTarget: this.state.muted ? 0 : 1,
       musicTarget: computeEffectiveMusicGain(
@@ -253,9 +323,18 @@ export class HostAudioMixer {
         this.state.musicVolume,
         this.state.voiceActive,
         this.state.muted,
+        this.state.autoDuckOnVoice,
       ),
-      sfxTarget: this.canPlaySfx() ? this.state.sfxVolume : 0,
-      voiceTarget: this.state.muted || this.state.phase === 'RECORD' ? 0 : 1,
+      sfxTarget: computeEffectiveSfxGain(
+        this.state.phase,
+        this.state.sfxVolume,
+        this.state.voiceActive,
+        this.state.muted,
+        this.state.autoDuckOnVoice,
+      ),
+      voiceTarget: this.state.muted || this.state.phase === 'RECORD' ? 0 : this.state.voiceVolume,
+      musicCarveDb: shouldCarveMusic ? -5.0 : 0,
+      voicePresenceDb: this.state.voicePresenceBoost ? 3.0 : 0,
     }
   }
 
@@ -264,19 +343,26 @@ export class HostAudioMixer {
       return
     }
     const now = this.ctx.currentTime
-    const { masterTarget, musicTarget, sfxTarget, voiceTarget } = this.computeTargets()
-    const pairs: [GainNode, number][] = [
-      [this.masterGain, masterTarget],
-      [this.musicGain, musicTarget],
-      [this.sfxGain, sfxTarget],
-      [this.voiceGain, voiceTarget],
+    const { masterTarget, musicTarget, sfxTarget, voiceTarget, musicCarveDb, voicePresenceDb } =
+      this.computeTargets()
+    const pairs: [AudioParam, number][] = [
+      [this.masterGain.gain, masterTarget],
+      [this.musicGain.gain, musicTarget],
+      [this.sfxGain.gain, sfxTarget],
+      [this.voiceGain.gain, voiceTarget],
     ]
-    for (const [node, target] of pairs) {
-      node.gain.cancelScheduledValues(now)
+    if (this.musicSpeechCarve) {
+      pairs.push([this.musicSpeechCarve.gain, musicCarveDb])
+    }
+    if (this.voicePresenceEq) {
+      pairs.push([this.voicePresenceEq.gain, voicePresenceDb])
+    }
+    for (const [param, target] of pairs) {
+      param.cancelScheduledValues(now)
       if (immediate) {
-        node.gain.setValueAtTime(target, now)
+        param.setValueAtTime(target, now)
       } else {
-        node.gain.setTargetAtTime(target, now, PHASE_CROSSFADE_SECONDS / 3)
+        param.setTargetAtTime(target, now, PHASE_CROSSFADE_SECONDS / 3)
       }
     }
   }
