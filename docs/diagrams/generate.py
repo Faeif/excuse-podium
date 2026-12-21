@@ -1,0 +1,1880 @@
+#!/usr/bin/env python3
+"""Diagram-as-Code generator for Excuse Podium V3 (240-229 SDA).
+
+Style B — Official Full-Color Cloud Architecture Cards (Google Cloud / Stripe / AWS Whitepaper):
+- Pure white elevated cards (#FFFFFF, crisp #E2E8F0 border, pure-vector subtle shadow)
+- Official full-color brand vector logos (React, Hono, GCP Cloud Run/GCS/PubSub/Fn,
+  Upstash Redis, Neon Postgres, Kubernetes, Proxmox, Python, OpenRouter, Stripe, Discord, Terraform)
+- Restrained semantic zone tints (GCP ice-blue, Proxmox warm-amber, neutral slate)
+- Rounded orthogonal connectors (8px Q-curve corners) with ZERO crossed lines
+- Automatic SVG gradient/clipPath ID namespacing + <title> a11y compliance for Biome
+"""
+
+from __future__ import annotations
+
+import html
+import pathlib
+import re
+
+ROOT = pathlib.Path(__file__).resolve().parent
+ICONS_COLOR = ROOT / "icons-color"
+
+# Restrained Staff SWE Palette (Style B: White Cards + Full-Color Brand Marks)
+BG_CANVAS = "#FFFFFF"
+TEXT_INK = "#0F172A"
+TEXT_BODY = "#334155"
+TEXT_MUTED = "#64748B"
+
+# Semantic Zone Themes (only 3 subtle tints — never rainbow!)
+Z_SLATE = ("#F8FAFC", "#CBD5E1", "#334155")  # Clients, State, External, Generic
+Z_GCP = ("#F4F8FF", "#BFDBFE", "#1D4ED8")  # Google Cloud Platform
+Z_PROX = ("#FFFBF5", "#FCD9B6", "#C2410C")  # Proxmox VE / Python Worker
+
+# Semantic Edges
+EDGE_SYNC = "#64748B"  # Standard sync request/data flow
+EDGE_CRIT = "#2563EB"  # Real-time critical / hot path (Google Blue)
+EDGE_SAFETY = "#DC2626"  # Safety / Guard / Budget Alert (Crimson)
+EDGE_ASYNC = "#94A3B8"  # Async / PubSub / Fallback (Dashed)
+
+BASE_CSS = """
+  .f-zone   { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; }
+  .f-loc    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 500; fill: #64748B; }
+  .f-title  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0F172A; }
+  .f-sub    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9.8px; font-weight: 500; fill: #475569; }
+  .f-sub2   { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 400; fill: #64748B; }
+  .f-pill   { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9.2px; font-weight: 700; fill: #FFFFFF; }
+  .f-pill-d { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9.2px; font-weight: 700; fill: #334155; }
+  .f-ext    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 8.2px; font-weight: 700; fill: #64748B; letter-spacing: 0.05em; }
+  .f-leg    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.2px; font-weight: 500; fill: #334155; }
+  .f-leg-b  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.2px; font-weight: 700; fill: #0F172A; }
+  .f-hdr    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #0F172A; }
+  .f-bar-w  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.8px; font-weight: 700; fill: #FFFFFF; }
+  .f-bar-d  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.8px; font-weight: 700; fill: #0F172A; }
+  .f-sub-w  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9.5px; font-weight: 400; fill: #CBD5E1; }
+  .f-sec    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #64748B; letter-spacing: 0.07em; }
+"""
+
+MARKERS = f"""
+  <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="{EDGE_SYNC}"/>
+  </marker>
+  <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="{EDGE_CRIT}"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="{EDGE_SAFETY}"/>
+  </marker>
+  <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="{EDGE_ASYNC}"/>
+  </marker>
+"""
+
+_ICON_INSTANCE = 0
+
+
+def embed_color_icon(
+    name: str, x: float, y: float, size: float, opacity: float = 1.0
+) -> str:
+    """Embed full-color official SVG with unique ID namespacing to prevent gradient collisions."""
+    global _ICON_INSTANCE
+    _ICON_INSTANCE += 1
+    prefix = f"ic{_ICON_INSTANCE}_"
+
+    raw = (ICONS_COLOR / f"{name}.svg").read_text(encoding="utf-8")
+    vb_m = re.search(r'viewBox="([^"]+)"', raw)
+    vb = vb_m.group(1) if vb_m else "0 0 24 24"
+    inner = re.sub(r"^<svg[^>]*>", "", raw).strip()
+    inner = re.sub(r"</svg>\s*$", "", inner).strip()
+
+    # Namespace all internal id="...", url(#...), and xlink:href/href="#..."
+    ids = set(re.findall(r'\bid="([^"]+)"', inner))
+    for old_id in sorted(ids, key=len, reverse=True):
+        new_id = f"{prefix}{old_id}"
+        inner = inner.replace(f'id="{old_id}"', f'id="{new_id}"')
+        inner = inner.replace(f"url(#{old_id})", f"url(#{new_id})")
+        inner = inner.replace(f'href="#{old_id}"', f'href="#{new_id}"')
+
+    if "<title>" not in inner:
+        inner = f"<title>{html.escape(name)}</title>{inner}"
+
+    op_attr = f' opacity="{opacity:.2f}"' if opacity < 0.99 else ""
+    return (
+        f'<svg x="{x:.1f}" y="{y:.1f}" width="{size:.1f}" height="{size:.1f}" '
+        f'viewBox="{vb}" preserveAspectRatio="xMidYMid meet"{op_attr}>{inner}</svg>'
+    )
+
+
+def ortho_path(points: list[tuple[float, float]], radius: float = 8.0) -> str:
+    """Build a crisp rounded orthogonal SVG path using quadratic Bezier corners."""
+    if len(points) < 2:
+        return ""
+    if len(points) == 2:
+        (x0, y0), (x1, y1) = points
+        return f"M {x0:.1f} {y0:.1f} L {x1:.1f} {y1:.1f}"
+
+    cmds = [f"M {points[0][0]:.1f} {points[0][1]:.1f}"]
+    for i in range(1, len(points) - 1):
+        px, py = points[i - 1]
+        cx, cy = points[i]
+        nx, ny = points[i + 1]
+        d1 = ((cx - px) ** 2 + (cy - py) ** 2) ** 0.5
+        d2 = ((nx - cx) ** 2 + (ny - cy) ** 2) ** 0.5
+        r = min(radius, d1 / 2.2, d2 / 2.2)
+        if r < 1.0:
+            cmds.append(f"L {cx:.1f} {cy:.1f}")
+            continue
+        ux1, uy1 = (cx - px) / d1, (cy - py) / d1
+        ux2, uy2 = (nx - cx) / d2, (ny - cy) / d2
+        sx, sy = cx - ux1 * r, cy - uy1 * r
+        ex, ey = cx + ux2 * r, cy + uy2 * r
+        cmds.append(f"L {sx:.1f} {sy:.1f} Q {cx:.1f} {cy:.1f} {ex:.1f} {ey:.1f}")
+    cmds.append(f"L {points[-1][0]:.1f} {points[-1][1]:.1f}")
+    return " ".join(cmds)
+
+
+def edge(
+    points: list[tuple[float, float]],
+    color: str = EDGE_SYNC,
+    width: float = 1.6,
+    dashed: bool = False,
+    start_marker: str = "",
+    end_marker: str = "arr-s",
+    radius: float = 8.0,
+) -> str:
+    d = ortho_path(points, radius)
+    dash = ' stroke-dasharray="5,4"' if dashed else ""
+    ms = f' marker-start="url(#{start_marker})"' if start_marker else ""
+    me = f' marker-end="url(#{end_marker})"' if end_marker else ""
+    return f'<path d="{d}" stroke="{color}" stroke-width="{width}" fill="none" stroke-linecap="round"{dash}{ms}{me}/>'
+
+
+def zone(
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    title: str,
+    location: str = "",
+    theme: tuple[str, str, str] = Z_SLATE,
+    icon: str | None = None,
+    dashed: bool = False,
+) -> str:
+    fill, stroke, hdr_col = theme
+    dash = ' stroke-dasharray="5,4"' if dashed else ""
+    parts = [
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="{fill}" stroke="{stroke}" stroke-width="1.2"{dash}/>',
+    ]
+    tx = x + 16
+    if icon:
+        parts.append(embed_color_icon(icon, x + 14, y + 12, 16))
+        tx = x + 36
+    parts.append(
+        f'<text x="{tx}" y="{y + 24}" class="f-zone" fill="{hdr_col}">{html.escape(title)}</text>'
+    )
+    if location:
+        parts.append(
+            f'<text x="{x + w - 16}" y="{y + 24}" text-anchor="end" class="f-loc">{html.escape(location)}</text>'
+        )
+    parts.append(
+        f'<line x1="{x + 14}" y1="{y + 36}" x2="{x + w - 14}" y2="{y + 36}" stroke="{stroke}" stroke-width="0.9"/>'
+    )
+    return "\n  ".join(parts)
+
+
+def card(
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    icon: str,
+    title: str,
+    sub1: str = "",
+    sub2: str = "",
+    accent: str | None = None,
+    dashed: bool = False,
+    badge: str = "",
+    muted: bool = False,
+) -> str:
+    """Style B Official Full-Color Brand Card (Google/Stripe/AWS white elevated card)."""
+    parts: list[str] = []
+    if not dashed and not muted:
+        # Pure-vector soft elevation shadow (crisp in Typst PDF!)
+        parts.append(
+            f'<rect x="{x}" y="{y + 2.5}" width="{w}" height="{h}" rx="10" fill="#0F172A" fill-opacity="0.055"/>'
+        )
+
+    bg = "#F8FAFC" if muted else "#FFFFFF"
+    st = "#CBD5E1" if (dashed or muted) else "#E2E8F0"
+    dash_attr = ' stroke-dasharray="4,3"' if dashed else ""
+    parts.append(
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{bg}" stroke="{st}" stroke-width="1.15"{dash_attr}/>'
+    )
+
+    # Optional crisp left semantic accent strip (e.g., Crimson for Safety/Guard, Blue for Hot Path)
+    if accent and not muted:
+        parts.append(
+            f'<rect x="{x}" y="{y + 8}" width="3.5" height="{h - 16}" rx="1.75" fill="{accent}"/>'
+        )
+
+    # Left Icon Well holding Official Full-Color Brand SVG
+    well_sz = 36 if h >= 68 else 32
+    wx = x + (12 if accent else 11)
+    wy = y + (h - well_sz) / 2
+    well_bg = "#F1F5F9" if not muted else "#E2E8F0"
+    parts.append(
+        f'<rect x="{wx:.1f}" y="{wy:.1f}" width="{well_sz}" height="{well_sz}" rx="8" fill="{well_bg}"/>'
+    )
+    ic_sz = 22 if h >= 68 else 20
+    parts.append(
+        embed_color_icon(
+            icon,
+            wx + (well_sz - ic_sz) / 2,
+            wy + (well_sz - ic_sz) / 2,
+            ic_sz,
+            opacity=0.55 if muted else 1.0,
+        )
+    )
+
+    # Text block on right of icon well
+    tx = wx + well_sz + 10
+    lines = [title] + ([sub1] if sub1 else []) + ([sub2] if sub2 else [])
+    if len(lines) == 3:
+        ty0 = y + h / 2 - 11
+    elif len(lines) == 2:
+        ty0 = y + h / 2 - 3
+    else:
+        ty0 = y + h / 2 + 4
+
+    title_fill = ' fill="#64748B"' if muted else ""
+    parts.append(
+        f'<text x="{tx:.1f}" y="{ty0:.1f}" class="f-title"{title_fill}>{html.escape(title)}</text>'
+    )
+    if sub1:
+        parts.append(
+            f'<text x="{tx:.1f}" y="{ty0 + 14.5:.1f}" class="f-sub">{html.escape(sub1)}</text>'
+        )
+    if sub2:
+        parts.append(
+            f'<text x="{tx:.1f}" y="{ty0 + 27.5:.1f}" class="f-sub2">{html.escape(sub2)}</text>'
+        )
+
+    if badge:
+        bw = max(36, len(badge) * 5.6 + 12)
+        bx = x + w - bw - 8
+        by = y + 7
+        b_fill = "#FEF2F2" if badge in ("SAFETY", "CAP ฿1K") else "#F1F5F9"
+        b_stroke = "#FECACA" if badge in ("SAFETY", "CAP ฿1K") else "#CBD5E1"
+        b_txt = "#DC2626" if badge in ("SAFETY", "CAP ฿1K") else "#475569"
+        parts.append(
+            f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="15" rx="7.5" fill="{b_fill}" stroke="{b_stroke}" stroke-width="0.9"/>'
+        )
+        parts.append(
+            f'<text x="{bx + bw / 2:.1f}" y="{by + 10.3:.1f}" text-anchor="middle" class="f-ext" fill="{b_txt}">{html.escape(badge)}</text>'
+        )
+
+    return "\n  ".join(parts)
+
+
+def edge_pill(
+    cx: float,
+    cy: float,
+    label: str,
+    bg: str = "#FFFFFF",
+    fg: str = "#334155",
+    border: str = "#CBD5E1",
+) -> str:
+    w = max(46, len(label) * 5.8 + 16)
+    cls = "f-pill" if fg == "#FFFFFF" else "f-pill-d"
+    stroke_attr = f' stroke="{border}" stroke-width="1"' if border else ""
+    return (
+        f'<rect x="{cx - w / 2:.1f}" y="{cy - 9.5:.1f}" width="{w:.1f}" height="19" rx="9.5" fill="{bg}"{stroke_attr}/>'
+        f'<text x="{cx:.1f}" y="{cy + 3.2:.1f}" text-anchor="middle" class="{cls}">{html.escape(label)}</text>'
+    )
+
+
+def wrap_svg(w: int, h: int, title: str, body: str) -> str:
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">\n'
+        f"  <title>{html.escape(title)}</title>\n"
+        f"  <defs>\n"
+        f"    <style>{BASE_CSS}</style>\n"
+        f"    {MARKERS}\n"
+        f"  </defs>\n"
+        f'  <rect width="{w}" height="{h}" fill="{BG_CANVAS}"/>\n'
+        f"  {body}\n"
+        f"</svg>\n"
+    )
+
+
+# ==============================================================================
+# 1. VIEW 1: FULL-REPO SOFTWARE & ENGINE ARCHITECTURE (C4 Container · Zero Crossing)
+# ==============================================================================
+def build_software_engines() -> str:
+    parts: list[str] = []
+
+    # --- TOP REAL-TIME RETURN RAIL (SSE Push back to Clients — ZERO CROSSINGS!) ---
+    parts.append(
+        edge(
+            [(434, 62), (434, 24), (144, 24), (144, 62)],
+            color=EDGE_CRIT,
+            width=1.8,
+            end_marker="arr-c",
+        )
+    )
+    parts.append(
+        edge_pill(
+            289,
+            24,
+            "SSE Real-Time Push (State · Audio Verdict · Votes)",
+            bg=EDGE_CRIT,
+            fg="#FFFFFF",
+            border="",
+        )
+    )
+
+    # --- 4 CLEAN LEFT-TO-RIGHT SWIMLANES (y = 62 .. 528, h = 466) ---
+    # Zone 1: CLIENTS (x=20..268, w=248)
+    parts.append(
+        zone(
+            20, 62, 248, 466, "1. CLIENTS", "apps/web · React 19", Z_SLATE, icon="react"
+        )
+    )
+    parts.append(
+        card(
+            34,
+            114,
+            220,
+            78,
+            "monitor",
+            "Host Projector Stage",
+            "ShowtimeStage · CastRig",
+            "WebAudio BGM & SFX Mixer",
+            accent=EDGE_CRIT,
+        )
+    )
+    parts.append(
+        card(
+            34,
+            210,
+            220,
+            78,
+            "smartphone",
+            "Mobile Controller",
+            "Join · 15s Recorder · Cards",
+            "Soniox Live STT · Fallback Text",
+        )
+    )
+    parts.append(
+        card(
+            34,
+            316,
+            220,
+            78,
+            "audio-lines",
+            "Voice Studio & Shop",
+            "VoiceClone · CoinShop",
+            "VIP Club · LiveTalk UI",
+            dashed=True,
+            badge="EXT",
+        )
+    )
+    # Stack pill strip inside Zone 1
+    parts.append(
+        '<rect x="34" y="422" width="220" height="86" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>'
+    )
+    parts.append('<text x="46" y="441" class="f-sec">FRONTEND STACK</text>')
+    parts.append(embed_color_icon("react", 46, 452, 20))
+    parts.append(embed_color_icon("vitejs", 74, 452, 20))
+    parts.append(embed_color_icon("typescript", 102, 452, 20))
+    parts.append('<text x="132" y="466" class="f-sub">React 19 + Vite</text>')
+    parts.append(
+        '<text x="46" y="492" class="f-sub2">Tailwind v4 · Dual-Screen 1440×900 &amp; Mobile</text>'
+    )
+
+    # Zone 2: API CONTROL PLANE (x=308..560, w=252)
+    parts.append(
+        zone(
+            308, 62, 252, 466, "2. API EDGE", "services/api · Hono", Z_GCP, icon="hono"
+        )
+    )
+    parts.append(
+        card(
+            322,
+            114,
+            224,
+            78,
+            "hono",
+            "Room & SSE Engine",
+            "Atomic Lua · Pure FSM",
+            "1-Sub Redis Pub/Sub Fan-out",
+            accent=EDGE_CRIT,
+        )
+    )
+    parts.append(
+        card(
+            322,
+            210,
+            224,
+            78,
+            "lock",
+            "Auth & Media Gate",
+            "Better Auth (Host) · HMAC",
+            "GCS Signed PUT URL (1 MB)",
+        )
+    )
+    parts.append(
+        card(
+            322,
+            316,
+            224,
+            78,
+            "stripe",
+            "Voice, Clone & Billing",
+            "LiveKit Token · Clone CRUD",
+            "Stripe PromptPay · Idempotent",
+            dashed=True,
+            badge="EXT",
+        )
+    )
+    # Stack pill strip inside Zone 2
+    parts.append(
+        '<rect x="322" y="422" width="224" height="86" rx="10" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1"/>'
+    )
+    parts.append('<text x="334" y="441" class="f-sec">RUNTIME &amp; EDGE</text>')
+    parts.append(embed_color_icon("gcp-run", 334, 452, 20))
+    parts.append(embed_color_icon("nodejs", 362, 452, 20))
+    parts.append(embed_color_icon("zod", 390, 452, 20))
+    parts.append('<text x="420" y="466" class="f-sub">Cloud Run (0..N)</text>')
+    parts.append(
+        '<text x="334" y="492" class="f-sub2">Stateless Node 24 · Built-in GFE HTTPS LB</text>'
+    )
+
+    # Zone 3: AI & VOICE ENGINE (x=600..1004, w=404)
+    parts.append(
+        zone(
+            600,
+            62,
+            404,
+            466,
+            "3. AI & VOICE ENGINE",
+            "services/worker · Python 3.12",
+            Z_PROX,
+            icon="python",
+        )
+    )
+    parts.append(
+        '<text x="616" y="116" class="f-sec">CORE PARTY TURN PIPELINE (OVERLAPPED INSIDE 15s REPLAY)</text>'
+    )
+
+    # Row 1 inside Zone 3 (y=126)
+    parts.append(
+        card(
+            616,
+            126,
+            178,
+            72,
+            "clock",
+            "FSM & Queue",
+            "ZSET Deadline Ticker",
+            "Lua Owner Lock",
+        )
+    )
+    parts.append(
+        card(
+            814,
+            126,
+            174,
+            72,
+            "workflow",
+            "Director & Memory",
+            "Cast Memory · Meters",
+            "Scenarios + Rules",
+        )
+    )
+    # Row 2 inside Zone 3 (y=222)
+    parts.append(
+        card(
+            616,
+            222,
+            178,
+            72,
+            "openrouter",
+            "3x Parallel LLM",
+            "ThreadPool · 4-Tier",
+            "Gemini → Claude → Local",
+            accent=EDGE_CRIT,
+        )
+    )
+    parts.append(
+        card(
+            814,
+            222,
+            174,
+            72,
+            "shield",
+            "Guard & Score",
+            "Nonce · ProcessPool",
+            "Thai M_det · [-30,+30]",
+            accent=EDGE_SAFETY,
+        )
+    )
+    # Row 3 inside Zone 3 (y=318)
+    parts.append(
+        card(
+            616,
+            318,
+            178,
+            72,
+            "volume",
+            "1x Lead TTS",
+            "Soniox tts-rt-v2",
+            "-67% Voice Cost",
+        )
+    )
+    parts.append(
+        card(
+            814,
+            318,
+            174,
+            72,
+            "languages",
+            "Translate & Filter",
+            "Multilingual · Sanitizer",
+            "PG Moderation",
+        )
+    )
+    # Row 4 inside Zone 3 (y=424, Full-width EXT card)
+    parts.append(
+        card(
+            616,
+            424,
+            372,
+            84,
+            "radio",
+            "LiveKit Full-Duplex Voice Agent (Realtime)",
+            "Outbound WSS to LiveKit Cloud SFU · Soniox stt-rt-v6 + tts-rt-v2",
+            "Controlled via LIVE_MODE Feature Flag · Zero Inbound Ports",
+            dashed=True,
+            badge="EXT",
+        )
+    )
+
+    # Clean internal pipeline connectors inside Zone 3 (strictly in 24px row gaps — ZERO crossings!)
+    parts.append(
+        edge([(794, 162), (812, 162)], color=EDGE_SYNC, width=1.5, end_marker="arr-s")
+    )
+    # Row 1 Right -> Row 2 Left (routed cleanly through horizontal gap y=210!)
+    parts.append(
+        edge(
+            [(901, 198), (901, 210), (705, 210), (705, 220)],
+            color=EDGE_CRIT,
+            width=1.6,
+            end_marker="arr-c",
+            radius=6,
+        )
+    )
+    parts.append(
+        edge([(794, 258), (812, 258)], color=EDGE_CRIT, width=1.6, end_marker="arr-c")
+    )
+    # Row 2 Right -> Row 3 Left (routed cleanly through horizontal gap y=306!)
+    parts.append(
+        edge(
+            [(901, 294), (901, 306), (705, 306), (705, 316)],
+            color=EDGE_SYNC,
+            width=1.5,
+            end_marker="arr-s",
+            radius=6,
+        )
+    )
+    parts.append(
+        edge([(794, 354), (812, 354)], color=EDGE_SYNC, width=1.5, end_marker="arr-s")
+    )
+
+    # Zone 4: DATA, EXTERNAL & FINOPS (x=1044..1280, w=236)
+    parts.append(
+        zone(
+            1044,
+            62,
+            236,
+            466,
+            "4. DATA & OPS",
+            "State · AI · FinOps",
+            Z_SLATE,
+            icon="database",
+        )
+    )
+    parts.append(
+        card(
+            1058,
+            114,
+            208,
+            76,
+            "upstash",
+            "Upstash Redis",
+            "FSM · Locks · Queue · SSE",
+            "Singapore · TLS <10ms",
+        )
+    )
+    parts.append(
+        card(
+            1058,
+            208,
+            208,
+            76,
+            "neon",
+            "Neon PostgreSQL 16",
+            "Auth · Matches · Coins",
+            "Pooled + Unpooled TLS",
+        )
+    )
+    parts.append(
+        card(
+            1058,
+            302,
+            208,
+            92,
+            "gcs",
+            "GCS & External APIs",
+            "GCS 24h Audio TTL",
+            "OpenRouter · Soniox · Stripe",
+        )
+    )
+    parts.append(
+        card(
+            1058,
+            416,
+            208,
+            92,
+            "gcp-fn",
+            "Ops & Budget Guard",
+            "Pub/Sub → Cloud Fn Gen 2",
+            "฿1,000 VM Stop · Discord",
+            accent=EDGE_SAFETY,
+            badge="CAP ฿1K",
+        )
+    )
+
+    # --- INTER-ZONE HORIZONTAL ARROWS (strictly inside 40px column gutters — ZERO crossings!) ---
+    # Zone 1 -> Zone 2
+    parts.append(
+        edge([(254, 153), (320, 153)], color=EDGE_CRIT, width=1.7, end_marker="arr-c")
+    )
+    parts.append(
+        edge([(254, 249), (320, 249)], color=EDGE_SYNC, width=1.6, end_marker="arr-s")
+    )
+    parts.append(
+        edge(
+            [(254, 355), (320, 355)],
+            color=EDGE_ASYNC,
+            width=1.4,
+            dashed=True,
+            end_marker="arr-a",
+        )
+    )
+
+    # Zone 2 <-> Zone 3 (Turn Queue & Result via Redis)
+    parts.append(
+        edge(
+            [(546, 153), (614, 153)],
+            color=EDGE_CRIT,
+            width=1.7,
+            start_marker="arr-c",
+            end_marker="arr-c",
+        )
+    )
+    parts.append(
+        edge(
+            [(546, 355), (580, 355), (580, 466), (614, 466)],
+            color=EDGE_ASYNC,
+            width=1.4,
+            dashed=True,
+            end_marker="arr-a",
+        )
+    )
+
+    # Zone 3 <-> Zone 4 (State + AI APIs)
+    parts.append(
+        edge(
+            [(988, 153), (1056, 153)],
+            color=EDGE_CRIT,
+            width=1.7,
+            start_marker="arr-c",
+            end_marker="arr-c",
+        )
+    )
+    parts.append(
+        edge(
+            [(988, 258), (1024, 258), (1024, 348), (1056, 348)],
+            color=EDGE_SYNC,
+            width=1.5,
+            end_marker="arr-s",
+        )
+    )
+
+    # Async Ops rail cleanly BELOW all 4 zones (y=544) from Zone 2 -> Zone 4 Ops Card (ZERO crossings!)
+    parts.append(
+        edge(
+            [(434, 528), (434, 544), (1162, 544), (1162, 510)],
+            color=EDGE_ASYNC,
+            width=1.5,
+            dashed=True,
+            end_marker="arr-a",
+        )
+    )
+    parts.append(
+        edge_pill(
+            798,
+            544,
+            "Async Cloud Pub/Sub (game.ended · billing-alerts) → Ops Function",
+            bg="#FFFFFF",
+            fg="#475569",
+            border="#CBD5E1",
+        )
+    )
+
+    # --- SHARED MONOREPO FOUNDATION STRIP (packages/* + CI + Terraform) ---
+    parts.append(
+        '<rect x="20" y="564" width="1260" height="46" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>'
+    )
+    parts.append(embed_color_icon("zod", 34, 577, 20))
+    parts.append(embed_color_icon("pydantic", 58, 577, 20))
+    parts.append(
+        '<text x="88" y="591" class="f-leg">'
+        '<tspan class="f-leg-b">Shared Monorepo Foundation (packages/*):</tspan> '
+        "Zod ↔ Pydantic v2 Contracts · 5 Stages / 33 Scenarios JSON · TH/EN i18n · Design Tokens · Terraform IaC · 11-Gate CI + k6 200 VU"
+        "</text>"
+    )
+
+    # --- SEMANTIC LEGEND BAR (y = 622) ---
+    parts.append(
+        '<rect x="20" y="620" width="1260" height="34" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>'
+    )
+    # Legend items
+    parts.append(
+        '<rect x="36" y="631" width="16" height="12" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>'
+    )
+    parts.append('<text x="58" y="641" class="f-leg">Core Demo Engine</text>')
+
+    parts.append(
+        '<rect x="184" y="631" width="16" height="12" rx="3" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.5"/>'
+    )
+    parts.append('<text x="206" y="641" class="f-leg">Safety / Budget Guard</text>')
+
+    parts.append(
+        '<rect x="352" y="631" width="16" height="12" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,2"/>'
+    )
+    parts.append(
+        '<text x="374" y="641" class="f-leg">EXT (Feature-Flagged Extension)</text>'
+    )
+
+    parts.append(
+        f'<line x1="582" y1="637" x2="612" y2="637" stroke="{EDGE_CRIT}" stroke-width="2"/>'
+    )
+    parts.append('<text x="618" y="641" class="f-leg">Real-Time / Hot Path</text>')
+
+    parts.append(
+        f'<line x1="762" y1="637" x2="792" y2="637" stroke="{EDGE_ASYNC}" stroke-width="1.6" stroke-dasharray="4,3"/>'
+    )
+    parts.append('<text x="798" y="641" class="f-leg">Async / Extension Path</text>')
+
+    parts.append(
+        '<text x="1264" y="641" text-anchor="end" class="f-loc">View 1 of 2 · C4 Container Architecture</text>'
+    )
+
+    return wrap_svg(
+        1300,
+        670,
+        "Excuse Podium V3 Full-Repo Software and Engine Architecture",
+        "\n  ".join(parts),
+    )
+
+
+# ==============================================================================
+# 2. VIEW 2: HYBRID CLOUD DEPLOYMENT & NETWORK BOUNDARIES (C4 Deployment · 0 Crossings)
+# ==============================================================================
+def build_cloud_deployment() -> str:
+    parts: list[str] = []
+
+    # --- COL 1: CLASSROOM CLIENTS (x=20..226, w=206) ---
+    parts.append(zone(20, 22, 206, 404, "ROOM R301", "Clients", Z_SLATE, icon="react"))
+    parts.append(
+        card(
+            32,
+            82,
+            182,
+            82,
+            "monitor",
+            "Host Projector",
+            "1440×900 · Audio Stage",
+            "SSE Listener",
+            accent=EDGE_CRIT,
+        )
+    )
+    parts.append(
+        card(
+            32,
+            186,
+            182,
+            82,
+            "smartphone",
+            "Mobile Players",
+            "3 Defendants + 30 Jury",
+            "Mic / Text Fallback",
+        )
+    )
+    parts.append(
+        '<rect x="32" y="294" width="182" height="114" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>'
+    )
+    parts.append('<text x="44" y="314" class="f-sec">EDGE CONSTRAINTS</text>')
+    parts.append('<text x="44" y="336" class="f-sub">• No account for players</text>')
+    parts.append('<text x="44" y="355" class="f-sub">• Single speaker on Host</text>')
+    parts.append('<text x="44" y="374" class="f-sub">• Direct upload bypasses</text>')
+    parts.append('<text x="52" y="389" class="f-sub">API memory (1 MB max)</text>')
+
+    # --- COL 2: GOOGLE CLOUD PLATFORM (x=282..556, w=274) ---
+    parts.append(
+        zone(282, 22, 274, 404, "GOOGLE CLOUD", "asia-southeast1", Z_GCP, icon="gcp")
+    )
+    parts.append(
+        card(
+            296,
+            82,
+            234,
+            82,
+            "gcp-run",
+            "Cloud Run API",
+            "Hono Node 24 · Scale 0..N",
+            "Built-in GFE HTTPS + SSE",
+            accent=EDGE_CRIT,
+        )
+    )
+    parts.append(
+        card(
+            296,
+            186,
+            234,
+            82,
+            "gcs",
+            "Cloud Storage (GCS)",
+            "Private Audio Bucket",
+            "24h Auto-Delete (No Soft Del)",
+        )
+    )
+    parts.append(
+        card(
+            296,
+            300,
+            234,
+            108,
+            "gcp-fn",
+            "Pub/Sub + Ops Function",
+            "Cloud Function Gen 2 (Python)",
+            "฿1,000 VM Auto-Stop · Discord",
+            accent=EDGE_SAFETY,
+            badge="CAP ฿1K",
+        )
+    )
+    # Clean internal dashed route inside GCP (x=543, right of GCS — ZERO crossing!)
+    parts.append(
+        edge(
+            [(530, 146), (544, 146), (544, 344), (532, 344)],
+            color=EDGE_ASYNC,
+            width=1.4,
+            dashed=True,
+            end_marker="arr-a",
+            radius=6,
+        )
+    )
+
+    # --- COL 3: MANAGED STATE & EXTERNAL APIS (x=612..874, w=262) ---
+    parts.append(
+        zone(
+            612,
+            22,
+            262,
+            264,
+            "MANAGED STATE",
+            "Singapore · TLS",
+            Z_SLATE,
+            icon="database",
+        )
+    )
+    parts.append(
+        card(
+            626,
+            82,
+            234,
+            82,
+            "upstash",
+            "Upstash Redis",
+            "FSM · Lua Locks · Queue",
+            "SSE Pub/Sub · No Eviction",
+            accent=EDGE_CRIT,
+        )
+    )
+    parts.append(
+        card(
+            626,
+            186,
+            234,
+            82,
+            "neon",
+            "Neon PostgreSQL 16",
+            "Pooled Runtime · Unpooled",
+            "Auth · History · Coins · VIP",
+        )
+    )
+
+    # External AI & Ops mini-zone cleanly below Managed State (y=302..426)
+    parts.append(
+        zone(
+            612,
+            300,
+            262,
+            126,
+            "EXTERNAL AI & OPS",
+            "Outbound HTTPS",
+            Z_SLATE,
+            icon="openrouter",
+        )
+    )
+    parts.append(
+        card(
+            626,
+            348,
+            234,
+            64,
+            "claude",
+            "OpenRouter · Soniox · Ops",
+            "Gemini/Claude · LiveKit · Discord",
+        )
+    )
+
+    # --- COL 4: PROXMOX VE PRIVATE CLOUD (x=930..1200, w=270) ---
+    parts.append(
+        zone(
+            930,
+            22,
+            270,
+            404,
+            "PROXMOX VE",
+            "Outbound-Only · 0 Port",
+            Z_PROX,
+            icon="proxmox",
+        )
+    )
+    parts.append(
+        card(
+            944,
+            82,
+            242,
+            82,
+            "kubernetes",
+            "K3s Worker Cluster",
+            "Python 3.12 · HPA 1..6 Pods",
+            "Docker Compose Fallback",
+            accent=EDGE_CRIT,
+        )
+    )
+    parts.append(
+        card(
+            944,
+            186,
+            242,
+            82,
+            "proxmox",
+            "Local PG + vzdump DR",
+            "Backup & Restore Drill",
+            "Break-Even (>300–500/d)",
+            dashed=True,
+            badge="DR / PREM",
+        )
+    )
+    parts.append(
+        card(
+            944,
+            300,
+            242,
+            108,
+            "terraform",
+            "Terraform & FinOps",
+            "3 Least-Privilege IAM SAs",
+            "22:00 Nightly Stop · GLB Flag",
+            dashed=True,
+            badge="IaC",
+        )
+    )
+
+    # --- INTER-COLUMN CONNECTORS (MATHEMATICALLY ZERO CROSSINGS!) ---
+    # 1. Host Projector <-> Cloud Run (straight y=118)
+    parts.append(
+        edge(
+            [(214, 118), (294, 118)],
+            color=EDGE_CRIT,
+            width=1.8,
+            start_marker="arr-c",
+            end_marker="arr-c",
+        )
+    )
+    parts.append(
+        edge_pill(254, 101, "HTTPS · SSE", bg=EDGE_CRIT, fg="#FFFFFF", border="")
+    )
+
+    # 2. Mobile -> Cloud Run (exits upper-right of Mobile y=206 -> elbows UP in gutter x=254 -> enters Cloud Run y=142)
+    parts.append(
+        edge(
+            [(214, 206), (254, 206), (254, 142), (294, 142)],
+            color=EDGE_SYNC,
+            width=1.6,
+            end_marker="arr-s",
+        )
+    )
+
+    # 3. Mobile -> Cloud Storage (straight y=238 — never touches #2!)
+    parts.append(
+        edge(
+            [(214, 238), (294, 238)],
+            color=EDGE_SAFETY,
+            width=1.6,
+            dashed=True,
+            end_marker="arr-r",
+        )
+    )
+    parts.append(
+        edge_pill(254, 257, "Signed PUT", bg="#FEF2F2", fg="#DC2626", border="#FECACA")
+    )
+
+    # 4. Cloud Run <-> Upstash Redis (straight y=118)
+    parts.append(
+        edge(
+            [(530, 118), (624, 118)],
+            color=EDGE_CRIT,
+            width=1.8,
+            start_marker="arr-c",
+            end_marker="arr-c",
+        )
+    )
+    parts.append(
+        edge_pill(584, 101, "TLS <10ms", bg=EDGE_CRIT, fg="#FFFFFF", border="")
+    )
+
+    # 5. Cloud Run -> Neon Postgres (exits Cloud Run y=136 -> elbows in Col 2-3 gutter x=584 -> enters Neon y=227)
+    parts.append(
+        edge(
+            [(530, 136), (584, 136), (584, 227), (624, 227)],
+            color=EDGE_SYNC,
+            width=1.6,
+            end_marker="arr-s",
+        )
+    )
+
+    # 6. Pub/Sub Ops Fn -> External Discord (straight horizontal dashed y=378)
+    parts.append(
+        edge(
+            [(530, 378), (624, 378)],
+            color=EDGE_ASYNC,
+            width=1.5,
+            dashed=True,
+            end_marker="arr-a",
+        )
+    )
+    parts.append(
+        edge_pill(584, 396, "Alerts", bg="#FFFFFF", fg="#475569", border="#CBD5E1")
+    )
+
+    # 7. Upstash Redis <-> K3s Worker (straight y=123 · Outbound Pull!)
+    parts.append(
+        edge(
+            [(860, 123), (942, 123)],
+            color=EDGE_CRIT,
+            width=1.8,
+            start_marker="arr-c",
+            end_marker="arr-c",
+        )
+    )
+    parts.append(edge_pill(902, 104, "Outbound", bg="#0F172A", fg="#FFFFFF", border=""))
+
+    # 8. K3s Worker -> External AI (exits left of K3s y=144 -> drops in Col 3-4 gutter x=902 -> enters right of External y=378!)
+    parts.append(
+        edge(
+            [(944, 144), (902, 144), (902, 378), (862, 378)],
+            color=EDGE_SYNC,
+            width=1.6,
+            end_marker="arr-s",
+        )
+    )
+
+    # --- TRUST BOUNDARY & SECURITY FOOTER BAR ---
+    parts.append(
+        '<rect x="20" y="446" width="1180" height="52" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>'
+    )
+    parts.append(embed_color_icon("shield", 34, 462, 20))
+    parts.append(
+        '<text x="62" y="468" class="f-leg">'
+        '<tspan class="f-leg-b">Network &amp; Security Boundaries:</tspan> '
+        "Inbound HTTPS only on Cloud Run GFE · Zero Inbound Ports on Proxmox · Direct Signed PUT to GCS (24h PDPA Auto-Delete)"
+        "</text>"
+    )
+    parts.append(
+        '<text x="62" y="485" class="f-sub2">'
+        "3 Least-Privilege IAM Service Accounts (API / Worker / Ops) · Env-Configured Datastore Failover (Zero Code Changes) · Optional External Cloud LB Flag"
+        "</text>"
+    )
+    parts.append(
+        '<text x="1184" y="476" text-anchor="end" class="f-loc">View 2 of 2 · C4 Deployment</text>'
+    )
+
+    return wrap_svg(
+        1220,
+        514,
+        "Excuse Podium V3 Hybrid Cloud Deployment and Network Topology",
+        "\n  ".join(parts),
+    )
+
+
+# ==============================================================================
+# 3. OVERLAPPED PIPELINE TIMELINE + STYLE B CONCURRENCY CARDS
+# ==============================================================================
+def build_concurrency_pipeline() -> str:
+    parts: list[str] = []
+
+    # --- TOP PANEL: OVERLAPPED TIMELINE ---
+    parts.append(
+        zone(
+            20,
+            18,
+            1160,
+            198,
+            "A. OVERLAPPED AUDIO-REPLAY & SCORING PIPELINE (LATENCY HIDING)",
+            "Showtime Stage",
+            Z_SLATE,
+            icon="clock",
+        )
+    )
+
+    parts.append('<text x="42" y="98" class="f-title">Host Projector</text>')
+    parts.append('<text x="42" y="113" class="f-sub">Audio &amp; Verdict</text>')
+    parts.append('<text x="42" y="158" class="f-title">Python Worker</text>')
+    parts.append('<text x="42" y="173" class="f-sub">Hidden Compute</text>')
+
+    # Time Guides
+    for x, lbl, is_crit in [
+        (196, "0s", False),
+        (304, "5s", False),
+        (522, "15s (No Wait)", True),
+        (654, "21s", False),
+        (982, "36s (No Wait)", True),
+        (1114, "42s", False),
+    ]:
+        col = EDGE_SAFETY if is_crit else "#CBD5E1"
+        sw = "1.7" if is_crit else "1"
+        parts.append(
+            f'<line x1="{x}" y1="74" x2="{x}" y2="202" stroke="{col}" stroke-width="{sw}" stroke-dasharray="3,3"/>'
+        )
+        cls = "f-bar-d" if is_crit else "f-sub2"
+        parts.append(
+            f'<text x="{x}" y="70" text-anchor="middle" class="{cls}">{lbl}</text>'
+        )
+
+    # Host Track
+    parts.append('<rect x="196" y="84" width="324" height="36" rx="8" fill="#0F172A"/>')
+    parts.append(
+        '<text x="358" y="106" text-anchor="middle" class="f-bar-w">D1 Voice Replay (15s) + Live CAP! Votes</text>'
+    )
+
+    parts.append(
+        f'<rect x="524" y="84" width="128" height="36" rx="8" fill="{EDGE_CRIT}"/>'
+    )
+    parts.append(
+        '<text x="588" y="106" text-anchor="middle" class="f-bar-w">D1 Verdict (6s)</text>'
+    )
+
+    parts.append('<rect x="656" y="84" width="324" height="36" rx="8" fill="#0F172A"/>')
+    parts.append(
+        '<text x="818" y="106" text-anchor="middle" class="f-bar-w">D2 Voice Replay (15s)</text>'
+    )
+
+    parts.append(
+        f'<rect x="984" y="84" width="128" height="36" rx="8" fill="{EDGE_CRIT}"/>'
+    )
+    parts.append(
+        '<text x="1048" y="106" text-anchor="middle" class="f-bar-w">D2 Verdict (6s)</text>'
+    )
+
+    # Worker Track
+    parts.append('<rect x="196" y="136" width="38" height="28" rx="6" fill="#475569"/>')
+    parts.append('<text x="215" y="154" text-anchor="middle" class="f-pill">STT</text>')
+
+    parts.append(
+        f'<rect x="238" y="136" width="108" height="28" rx="6" fill="{EDGE_CRIT}"/>'
+    )
+    parts.append(
+        '<text x="292" y="154" text-anchor="middle" class="f-pill">3x LLM (~2.0s)</text>'
+    )
+
+    parts.append(
+        '<rect x="238" y="168" width="108" height="21" rx="5" fill="#7C3AED"/>'
+    )
+    parts.append(
+        '<text x="292" y="182" text-anchor="middle" class="f-pill">M_det (&lt;5ms)</text>'
+    )
+
+    parts.append('<rect x="350" y="136" width="66" height="28" rx="6" fill="#0F172A"/>')
+    parts.append(
+        '<text x="383" y="154" text-anchor="middle" class="f-pill">1x TTS</text>'
+    )
+
+    parts.append(
+        '<rect x="422" y="136" width="94" height="53" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3" stroke-dasharray="4,3"/>'
+    )
+    parts.append(
+        '<text x="469" y="159" text-anchor="middle" class="f-bar-d">Cached Ready</text>'
+    )
+    parts.append(
+        '<text x="469" y="175" text-anchor="middle" class="f-sub2">~10.5s Margin</text>'
+    )
+
+    parts.append(
+        '<rect x="534" y="140" width="214" height="36" rx="8" fill="#334155"/>'
+    )
+    parts.append(
+        '<text x="641" y="162" text-anchor="middle" class="f-bar-w">Pre-Score D2 (Ready Early)</text>'
+    )
+    parts.append(
+        '<rect x="760" y="140" width="214" height="36" rx="8" fill="#475569"/>'
+    )
+    parts.append(
+        '<text x="867" y="162" text-anchor="middle" class="f-bar-w">Pre-Score D3 (Ready Early)</text>'
+    )
+
+    # --- BOTTOM PANEL: STYLE B FORK-JOIN WORKER CONCURRENCY ---
+    parts.append(
+        zone(
+            20,
+            232,
+            1160,
+            260,
+            "B. WORKER CONCURRENCY MODEL (I/O THREADPOOL VS CPU PROCESSPOOL)",
+            "Python 3.12 · GIL Isolation",
+            Z_PROX,
+            icon="python",
+        )
+    )
+
+    parts.append(
+        card(42, 344, 174, 76, "upstash", "Redis Queue", "Lua Owner Lock", "Idempotent")
+    )
+    parts.append(
+        card(
+            294,
+            286,
+            206,
+            76,
+            "openrouter",
+            "ThreadPool (x3)",
+            "I/O-Bound 3x LLM",
+            "4.5s Shared Deadline",
+            accent=EDGE_CRIT,
+        )
+    )
+    parts.append(
+        card(
+            294,
+            396,
+            206,
+            76,
+            "cpu",
+            "ProcessPool (x2)",
+            "CPU Thai M_det + Score",
+            "Bypasses Python GIL",
+            accent="#7C3AED",
+        )
+    )
+    parts.append(
+        card(
+            580,
+            344,
+            182,
+            76,
+            "shield",
+            "Schema & Clamp",
+            "[-30,+30] · -3.0 Pen",
+            "PG Moderation",
+            accent=EDGE_SAFETY,
+        )
+    )
+    parts.append(
+        card(
+            788,
+            344,
+            176,
+            76,
+            "volume",
+            "1x Lead TTS",
+            "Soniox tts-rt-v2",
+            "-67% Voice Cost",
+        )
+    )
+    parts.append(
+        card(
+            990,
+            344,
+            170,
+            76,
+            "radio",
+            "SSE Broadcast",
+            "1 Sub / Instance",
+            "Snapshot + seq",
+            accent=EDGE_CRIT,
+        )
+    )
+
+    # Rounded Orthogonal Fork-Join Edges (ZERO crossings!)
+    parts.append(
+        edge(
+            [(216, 382), (254, 382), (254, 324), (292, 324)],
+            color=EDGE_CRIT,
+            width=1.8,
+            end_marker="arr-c",
+        )
+    )
+    parts.append(
+        edge(
+            [(254, 382), (254, 434), (292, 434)],
+            color="#7C3AED",
+            width=1.8,
+            end_marker="arr-s",
+        )
+    )
+    parts.append(edge_pill(254, 382, "Fork", bg="#0F172A", fg="#FFFFFF", border=""))
+
+    parts.append(
+        edge(
+            [(500, 324), (540, 324), (540, 382), (578, 382)],
+            color=EDGE_CRIT,
+            width=1.8,
+            end_marker="arr-c",
+        )
+    )
+    parts.append(
+        edge(
+            [(500, 434), (540, 434), (540, 382)],
+            color="#7C3AED",
+            width=1.8,
+            end_marker="",
+        )
+    )
+    parts.append(edge_pill(540, 382, "Join", bg="#0F172A", fg="#FFFFFF", border=""))
+
+    parts.append(
+        edge([(762, 382), (786, 382)], color=EDGE_SYNC, width=1.6, end_marker="arr-s")
+    )
+    parts.append(
+        edge([(964, 382), (988, 382)], color=EDGE_CRIT, width=1.8, end_marker="arr-c")
+    )
+
+    return wrap_svg(
+        1200,
+        510,
+        "Overlapped Audio-Replay Pipeline and Python Worker Concurrency Model",
+        "\n  ".join(parts),
+    )
+
+
+# ==============================================================================
+# 4. EMPIRICAL EXPERIMENT: TAILSCALE GVISOR SIDECAR VS MANAGED FAILOVER (Style B)
+# ==============================================================================
+def build_tailscale_experiment() -> str:
+    parts: list[str] = []
+
+    # Left: Empirical Bar Chart
+    parts.append(
+        zone(
+            20,
+            20,
+            540,
+            412,
+            "MEASURED BENCHMARK (20x /readyz ON GCP CLOUD RUN)",
+            "asia-southeast1",
+            Z_SLATE,
+            icon="gcp-run",
+        )
+    )
+    parts.append(
+        '<text x="42" y="84" class="f-hdr">Success Rate by Payload Size over gVisor Tailscale</text>'
+    )
+
+    # Bar 1: Postgres < 200 B (20/20 = 100%)
+    parts.append(
+        '<text x="42" y="128" class="f-title">PostgreSQL SELECT 1  (&lt; 200 B · Single Packet)</text>'
+    )
+    parts.append('<rect x="42" y="138" width="494" height="38" rx="8" fill="#E2E8F0"/>')
+    parts.append('<rect x="42" y="138" width="494" height="38" rx="8" fill="#0F172A"/>')
+    parts.append('<text x="58" y="161" class="f-bar-w">20 / 20 Passed (100%)</text>')
+    parts.append(
+        '<text x="520" y="161" text-anchor="end" class="f-bar-w">p95 = 83–103 ms</text>'
+    )
+
+    # Bar 2: Redis INFO 5,726 B (0/20 = 0%)
+    parts.append(
+        '<text x="42" y="216" class="f-title">Redis INFO  (5,726 B · Multi-Packet Burst)</text>'
+    )
+    parts.append(
+        '<rect x="42" y="226" width="494" height="38" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>'
+    )
+    parts.append(
+        f'<rect x="42" y="226" width="22" height="38" rx="6" fill="{EDGE_SAFETY}"/>'
+    )
+    parts.append(
+        '<text x="76" y="249" class="f-title" fill="#DC2626">0 / 20 Passed (HTTP 503 · ioredis 3s Timeout)</text>'
+    )
+
+    # Root Cause Summary Card
+    parts.append(
+        '<rect x="42" y="290" width="494" height="122" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>'
+    )
+    parts.append(
+        f'<rect x="42" y="298" width="3.5" height="106" rx="1.75" fill="{EDGE_SAFETY}"/>'
+    )
+    parts.append(
+        '<text x="60" y="316" class="f-title">Root Cause (gVisor Userspace Netstack)</text>'
+    )
+    parts.append(
+        '<text x="60" y="340" class="f-sub">• tailscaled rebinding every ~22s (magicsock netcheck send error)</text>'
+    )
+    parts.append(
+        '<text x="60" y="361" class="f-sub">• IPv6 MTU 1360 retransmission asymmetry: tx 391,432 / rx 42,808</text>'
+    )
+    parts.append(
+        '<text x="60" y="382" class="f-sub">• Real room snapshots (~5 KB) match INFO size → unsafe for live demo</text>'
+    )
+
+    # Right: Style B Architectural Decision
+    parts.append(
+        zone(
+            584,
+            20,
+            576,
+            412,
+            "ARCHITECTURAL DECISION: ENV-CONFIGURED FAILOVER",
+            "No Code Changes",
+            Z_GCP,
+            icon="gcp",
+        )
+    )
+
+    # Top: Rejected Path (Muted Dashed Cards)
+    parts.append(
+        card(
+            604,
+            78,
+            162,
+            66,
+            "gcp-run",
+            "Cloud Run",
+            "Sidecar Setup",
+            dashed=True,
+            muted=True,
+        )
+    )
+    parts.append(
+        card(
+            792,
+            78,
+            162,
+            66,
+            "tailscale",
+            "Tailscale",
+            "gVisor MTU Drop",
+            dashed=True,
+            muted=True,
+            badge="REPLACED",
+        )
+    )
+    parts.append(
+        card(
+            980,
+            78,
+            162,
+            66,
+            "proxmox",
+            "Local DB/Redis",
+            "Inbound Tunnel",
+            dashed=True,
+            muted=True,
+        )
+    )
+    parts.append(
+        edge(
+            [(766, 111), (790, 111)],
+            color=EDGE_ASYNC,
+            width=1.5,
+            dashed=True,
+            end_marker="arr-a",
+        )
+    )
+    parts.append(
+        edge(
+            [(954, 111), (978, 111)],
+            color=EDGE_ASYNC,
+            width=1.5,
+            dashed=True,
+            end_marker="arr-a",
+        )
+    )
+
+    # Clean Divider
+    parts.append(
+        '<line x1="604" y1="184" x2="1142" y2="184" stroke="#BFDBFE" stroke-width="1.2"/>'
+    )
+    parts.append(
+        edge_pill(
+            873,
+            184,
+            "Active Production Topology (Env Switch Only)",
+            bg=EDGE_CRIT,
+            fg="#FFFFFF",
+            border="",
+        )
+    )
+
+    # Bottom: Active Full-Color Production Cards (Zero crossings!)
+    parts.append(
+        card(
+            604,
+            272,
+            164,
+            74,
+            "gcp-run",
+            "Cloud Run",
+            "Single Container",
+            "Built-in GFE",
+            accent=EDGE_CRIT,
+        )
+    )
+    parts.append(
+        card(
+            800,
+            218,
+            168,
+            70,
+            "upstash",
+            "Upstash Redis",
+            "Singapore · TLS",
+            "Hot Path <10ms",
+            accent=EDGE_CRIT,
+        )
+    )
+    parts.append(
+        card(800, 326, 168, 70, "neon", "Neon Postgres", "PostgreSQL 16", "Pooled TLS")
+    )
+    parts.append(
+        card(
+            996,
+            272,
+            148,
+            74,
+            "proxmox",
+            "Proxmox K3s",
+            "Worker Only",
+            "Outbound Pull",
+            accent="#EA580C",
+        )
+    )
+
+    parts.append(
+        edge(
+            [(768, 298), (784, 298), (784, 253), (798, 253)],
+            color=EDGE_CRIT,
+            width=1.8,
+            end_marker="arr-c",
+            radius=6,
+        )
+    )
+    parts.append(
+        edge(
+            [(768, 320), (784, 320), (784, 361), (798, 361)],
+            color=EDGE_SYNC,
+            width=1.6,
+            end_marker="arr-s",
+            radius=6,
+        )
+    )
+    parts.append(
+        edge(
+            [(968, 253), (982, 253), (982, 309), (994, 309)],
+            color=EDGE_CRIT,
+            width=1.8,
+            start_marker="arr-c",
+            end_marker="arr-c",
+            radius=6,
+        )
+    )
+
+    return wrap_svg(
+        1180,
+        452,
+        "Empirical Cloud Run Tailscale Benchmark and Failover Decision",
+        "\n  ".join(parts),
+    )
+
+
+# ==============================================================================
+# 5. HORIZONTAL 5-STEP SECURITY PIPELINE (Style B Elevated Cards)
+# ==============================================================================
+def build_security_flow() -> str:
+    parts: list[str] = []
+    parts.append(
+        zone(
+            20,
+            16,
+            1160,
+            174,
+            "DEFENSE-IN-DEPTH PIPELINE FOR PUBLIC ROOM INPUTS",
+            "Untrusted Mic / Text → Stage",
+            Z_SLATE,
+            icon="shield",
+        )
+    )
+
+    steps = [
+        ("lock", "1. Edge Auth", "HMAC · Rate Limit", "Redis Revocation", EDGE_CRIT),
+        ("shield", "2. Nonce Guard", "Data != Prompt", "600ch + NFKC", EDGE_SAFETY),
+        ("cpu", "3. Score Clamp", "[-30,+30] · No Tools", "Code Runs M_det", "#7C3AED"),
+        ("bell", "4. Output Filter", "PG Blocklist", "Host Mute (M/K)", "#D97706"),
+        ("trash", "5. 24h Delete", "GCS Lifecycle TTL", "PDPA Compliance", "#475569"),
+    ]
+    labels = ["Validate", "XML Tag", "-3.0 Pen", "Cleanup"]
+
+    xs = [36, 272, 508, 744, 980]
+    cw = 182
+    for i, (ic, t, s1, s2, acc) in enumerate(steps):
+        parts.append(card(xs[i], 76, cw, 88, ic, t, s1, s2, accent=acc))
+    for i in range(len(steps) - 1):
+        x1 = xs[i] + cw
+        x2 = xs[i + 1] - 2
+        parts.append(
+            edge([(x1, 124), (x2, 124)], color=EDGE_SYNC, width=1.7, end_marker="arr-s")
+        )
+        parts.append(
+            edge_pill(
+                (x1 + x2) / 2,
+                102,
+                labels[i],
+                bg="#FFFFFF",
+                fg="#334155",
+                border="#CBD5E1",
+            )
+        )
+
+    # Infrastructure Hygiene Footer Strip
+    parts.append(
+        '<rect x="20" y="204" width="1160" height="44" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>'
+    )
+    parts.append(embed_color_icon("terraform", 34, 216, 20))
+    parts.append(embed_color_icon("gcp", 60, 216, 20))
+    parts.append(
+        '<text x="90" y="230" class="f-leg">'
+        '<tspan class="f-leg-b">Infrastructure Hygiene:</tspan> '
+        "3 Least-Privilege IAM Service Accounts · GCP Secret Manager · gitleaks 200-Commit Scan · Strict CSP / HSTS · Trivy Image Scan"
+        "</text>"
+    )
+
+    return wrap_svg(
+        1200, 264, "Five-Layer Defense-in-Depth Security Pipeline", "\n  ".join(parts)
+    )
+
+
+# ==============================================================================
+# 6. COST BREAK-EVEN CURVE + 4-TIER FINOPS GUARDRAILS (Style B)
+# ==============================================================================
+def build_cost_breakeven() -> str:
+    parts: list[str] = []
+
+    # Left: Clean Break-Even Line Chart
+    parts.append(
+        zone(
+            20,
+            20,
+            560,
+            404,
+            "INFRASTRUCTURE COST BREAK-EVEN ANALYSIS",
+            "THB / Month",
+            Z_SLATE,
+            icon="coins",
+        )
+    )
+
+    ox, oy, gw, gh = 86, 344, 454, 250
+    for val, lbl in [(0, "0"), (5, "5k"), (10, "10k"), (15, "15k"), (20, "20k")]:
+        y = oy - (val / 21.0) * gh
+        if val > 0:
+            parts.append(
+                f'<line x1="{ox}" y1="{y:.1f}" x2="{ox + gw}" y2="{y:.1f}" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>'
+            )
+        parts.append(
+            f'<text x="{ox - 10}" y="{y + 4:.1f}" text-anchor="end" class="f-sub2">{lbl}</text>'
+        )
+
+    for rooms, lbl in [
+        (0, "0"),
+        (500, "500"),
+        (1000, "1,000"),
+        (1500, "1,500"),
+        (2000, "2,000"),
+    ]:
+        x = ox + (rooms / 2000.0) * gw
+        parts.append(
+            f'<text x="{x:.1f}" y="{oy + 18}" text-anchor="middle" class="f-sub2">{lbl}</text>'
+        )
+    parts.append(
+        f'<text x="{ox + gw / 2:.1f}" y="{oy + 40}" text-anchor="middle" class="f-sub">Daily Active Rooms (rooms / day)</text>'
+    )
+
+    parts.append(
+        f'<line x1="{ox}" y1="{oy - gh - 6}" x2="{ox}" y2="{oy}" stroke="#334155" stroke-width="1.4"/>'
+    )
+    parts.append(
+        f'<line x1="{ox}" y1="{oy}" x2="{ox + gw}" y2="{oy}" stroke="#334155" stroke-width="1.4"/>'
+    )
+
+    # Curves
+    parts.append(
+        f'<path d="M {ox} {oy - 2} C {ox + 56} {oy - 4}, {ox + 100} {oy - 44}, {ox + 172} {oy - 104} '
+        f'S {ox + 335} {oy - 196}, {ox + 444} {oy - 230}" '
+        f'stroke="{EDGE_SAFETY}" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    )
+    parts.append(
+        f'<path d="M {ox} {oy - 30} L {ox + 444} {oy - 48}" '
+        f'stroke="{EDGE_CRIT}" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
+    )
+
+    bx, by = ox + 88, oy - 34
+    parts.append(
+        f'<line x1="{bx}" y1="{by - 8}" x2="{bx}" y2="{by - 104}" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3,3"/>'
+    )
+    parts.append(
+        f'<circle cx="{bx}" cy="{by}" r="6" fill="{EDGE_SAFETY}" stroke="#FFFFFF" stroke-width="2.2"/>'
+    )
+    parts.append(
+        f'<rect x="{bx - 64}" y="{by - 150}" width="184" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>'
+    )
+    parts.append(
+        f'<text x="{bx + 28}" y="{by - 130}" text-anchor="middle" class="f-title">Break-Even (~300–500/d)</text>'
+    )
+    parts.append(
+        f'<text x="{bx + 28}" y="{by - 114}" text-anchor="middle" class="f-sub2">Left: Serverless · Right: Hybrid</text>'
+    )
+
+    parts.append(
+        f'<text x="{ox + 232}" y="{oy - 226}" class="f-title" fill="{EDGE_SAFETY}">Managed Cloud</text>'
+    )
+    parts.append(
+        f'<text x="{ox + 232}" y="{oy - 211}" class="f-sub2">Cloud SQL + Redis + NAT</text>'
+    )
+    parts.append(
+        f'<text x="{ox + 322}" y="{oy - 72}" class="f-title" fill="{EDGE_CRIT}">Hybrid On-Premises</text>'
+    )
+    parts.append(
+        f'<text x="{ox + 322}" y="{oy - 57}" class="f-sub2">Fixed Bare-Metal / VM</text>'
+    )
+
+    # Right: 4-Tier Cost Optimization (Style B Elevated Cards)
+    parts.append(
+        zone(
+            604,
+            20,
+            556,
+            404,
+            "4-TIER COST OPTIMIZATION & BUDGET CONTROLS",
+            "Hard Cap <= ฿1,000",
+            Z_GCP,
+            icon="terraform",
+        )
+    )
+
+    tiers = [
+        (
+            "python",
+            "T0 · Local Deterministic Logic",
+            "FSM · Thai M_det · Stock Fallbacks",
+            "฿0",
+            "#0F172A",
+        ),
+        (
+            "upstash",
+            "T1 · Datastore Tier (Env Switch)",
+            "Free Serverless / On-Premises PG",
+            "฿0 Idle",
+            "#047857",
+        ),
+        (
+            "gcp-run",
+            "T2 · Stateless Edge Compute",
+            "Cloud Run 0..N · Built-in GFE (No GLB)",
+            "-฿630/mo",
+            EDGE_CRIT,
+        ),
+        (
+            "openrouter",
+            "T3 · Targeted AI & Voice Calls",
+            "3x Flash-Lite · 1x Lead TTS Only",
+            "-67% TTS",
+            EDGE_SAFETY,
+        ),
+    ]
+    for i, (ic, t, s, metric, badge_col) in enumerate(tiers):
+        cy = 72 + i * 68
+        parts.append(card(622, cy, 520, 58, ic, t, s, accent=badge_col))
+        # Right metric pill
+        pw = 78
+        px = 622 + 520 - pw - 12
+        parts.append(
+            f'<rect x="{px}" y="{cy + 18}" width="{pw}" height="22" rx="11" fill="{badge_col}"/>'
+        )
+        parts.append(
+            f'<text x="{px + pw / 2}" y="{cy + 32.5}" text-anchor="middle" class="f-pill">{html.escape(metric)}</text>'
+        )
+
+    # Bottom Dark Automated Guardrails Card
+    parts.append(
+        '<rect x="622" y="352" width="520" height="56" rx="10" fill="#0F172A"/>'
+    )
+    parts.append(embed_color_icon("gcp-fn", 638, 369, 22))
+    parts.append(
+        '<text x="670" y="376" class="f-bar-w">Automated Budget Guardrails (Terraform + Cloud Function + CI)</text>'
+    )
+    parts.append(
+        '<text x="670" y="394" class="f-sub-w">22:00 Nightly VM Stop · ฿1,000 Auto-Shutdown · Mock AI Lock in CI/k6</text>'
+    )
+
+    return wrap_svg(
+        1180,
+        444,
+        "Infrastructure Cost Break-Even Curve and Four-Tier Budget Controls",
+        "\n  ".join(parts),
+    )
+
+
+def main() -> None:
+    # Remove old merged v2 diagram if present
+    old = ROOT / "arch-system-topology.svg"
+    if old.exists():
+        old.unlink()
+
+    outputs = {
+        "arch-software-engines.svg": build_software_engines(),
+        "arch-cloud-deployment.svg": build_cloud_deployment(),
+        "arch-concurrency-pipeline.svg": build_concurrency_pipeline(),
+        "arch-tailscale-experiment.svg": build_tailscale_experiment(),
+        "arch-security-flow.svg": build_security_flow(),
+        "arch-cost-breakeven.svg": build_cost_breakeven(),
+    }
+    for name, content in outputs.items():
+        p = ROOT / name
+        p.write_text(content, encoding="utf-8")
+        print(f"wrote {name} ({len(content):,} bytes)")
+
+
+if __name__ == "__main__":
+    main()
