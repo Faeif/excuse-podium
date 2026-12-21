@@ -106,7 +106,6 @@ CastLineText = Annotated[str, AfterValidator(_clean_single_line(1, 140))]
 TranscriptText = Annotated[str, AfterValidator(_validate_transcript)]
 SlugText = Annotated[str, AfterValidator(_validate_slug)]
 ScenarioText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
-StorageObjectKeyText = Annotated[str, AfterValidator(_validate_storage_key)]
 
 
 def sanitize_display_name(raw: str) -> str:
@@ -201,6 +200,13 @@ class RecordingSeatContract(_StrictContractModel):
     levelAt: StrictInt | None = Field(default=None, ge=0)
     status: Literal["recording", "uploaded", "typed", "failed"]
 
+    @field_validator("levelAt", mode="before")
+    @classmethod
+    def reject_explicit_null_level_at(cls, value: object) -> object:
+        if value is None:
+            raise ValueError("levelAt must be omitted rather than null")
+        return value
+
 
 class RecordingWindowContract(_StrictContractModel):
     id: StrictInt = Field(ge=0)
@@ -259,6 +265,13 @@ class RulesSecondsContract(_StrictContractModel):
     recordUpload: StrictInt | None = Field(default=None, gt=0)
     twist: StrictInt = Field(gt=0)
     reconnect: StrictInt = Field(gt=0)
+
+    @field_validator("recordUpload", mode="before")
+    @classmethod
+    def reject_explicit_null_record_upload(cls, value: object) -> object:
+        if value is None:
+            raise ValueError("recordUpload must be omitted rather than null")
+        return value
 
 
 class RulesPointsContract(_StrictContractModel):
@@ -348,10 +361,13 @@ class RoomSnapshotContract(_StrictContractModel):
         return values
 
     @model_validator(mode="after")
-    def unique_challenge_selection_seats(self) -> "RoomSnapshotContract":
-        seats = [selection.seat for selection in self.challengeSelections]
-        if len(seats) != len(set(seats)):
+    def unique_challenge_and_recording_seats(self) -> "RoomSnapshotContract":
+        challenge_seats = [selection.seat for selection in self.challengeSelections]
+        if len(challenge_seats) != len(set(challenge_seats)):
             raise ValueError("challengeSelections contains duplicate seats")
+        rec_seats = [seat.seat for seat in self.recordingSeats]
+        if len(rec_seats) != len(set(rec_seats)):
+            raise ValueError("recordingSeats contains duplicate seats")
         return self
 
 
@@ -467,7 +483,7 @@ class PhaseChangedEvent(_BaseSseEvent):
     activeDefendantSeat: StrictInt | None = Field(ge=1, le=16)
     sabotageRound: StrictInt | None = Field(default=None, ge=0)
     recordingWindow: RecordingWindowContract | None = None
-    recordingSeats: list[RecordingSeatContract] | None = None
+    recordingSeats: list[RecordingSeatContract] | None = Field(default=None, max_length=16)
 
 
 class PlayerJoinedEvent(_BaseSseEvent):

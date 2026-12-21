@@ -170,6 +170,7 @@ async function commitWithRetry(
     }
     if (committed.status === 'not_found') throw new AppError(404, 'ROOM_NOT_FOUND')
     if (committed.status === 'deadline_expired') throw new AppError(409, 'INVALID_PHASE')
+    if (committed.status === 'revoked') throw new AppError(401, 'INVALID_ROOM_TOKEN')
     if (committed.status === 'forbidden') throw new AppError(403, 'FORBIDDEN')
   }
   throw new AppError(409, 'INVALID_PHASE')

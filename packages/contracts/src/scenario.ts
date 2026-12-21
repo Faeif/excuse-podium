@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { cleanSingleLineText } from './player.ts'
 
 export const LOCALES = ['th', 'en'] as const
 export const Locale = z.enum(LOCALES)
@@ -54,10 +55,17 @@ export const ChallengePrompt = z
   .strict()
 export type ChallengePrompt = z.infer<typeof ChallengePrompt>
 
-export const DeckContent = z.object({
-  sabotage: z.object({ must: z.array(Text).min(1), banned: z.array(Text).min(1) }),
-  challenges: z.array(ChallengePrompt),
-})
+export const DeckContent = z
+  .object({
+    sabotage: z
+      .object({
+        must: z.array(cleanSingleLineText(1, 40)).min(1),
+        banned: z.array(cleanSingleLineText(1, 40)).min(1),
+      })
+      .strict(),
+    challenges: z.array(ChallengePrompt).min(1),
+  })
+  .strict()
 export type DeckContent = z.infer<typeof DeckContent>
 
 const Seconds = z.number().int().positive()

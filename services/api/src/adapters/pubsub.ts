@@ -47,7 +47,7 @@ const THROW_SABOTAGE_LUA = `
 local stateKey = KEYS[1]
 local seqKey = KEYS[2]
 local channel = KEYS[3]
-local idemPrefix = KEYS[4]
+local idemHashKey = KEYS[4]
 local kickedKey = KEYS[5]
 local playerId = ARGV[1]
 local cardId = ARGV[2]
@@ -82,8 +82,8 @@ if not actor or actor.role ~= 'jury' or not actor.connected or actor.seat ~= act
   return cjson.encode({ status = 'forbidden' })
 end
 local round = tonumber(snapshot.sabotageRound) or 0
-local idemKey = idemPrefix .. round .. ':' .. string.len(playerId) .. ':' .. playerId .. ':' .. requestKey
-local previous = redis.call('GET', idemKey)
+local idemField = round .. ':' .. string.len(playerId) .. ':' .. playerId .. ':' .. requestKey
+local previous = redis.call('HGET', idemHashKey, idemField)
 if previous then
   local parsed, saved = pcall(cjson.decode, previous)
   if not parsed or type(saved) ~= 'table' then return cjson.encode({ status = 'corrupt' }) end
@@ -97,6 +97,9 @@ local nowMs = tonumber(now[1]) * 1000 + math.floor(tonumber(now[2]) / 1000)
 local deadline = tonumber(snapshot.phaseEndsAt)
 if snapshot.phase ~= 'SABOTAGE' or not deadline or deadline <= nowMs then
   return cjson.encode({ status = 'invalid_phase' })
+end
+if #snapshot.sabotageCards >= 32 then
+  return cjson.encode({ status = 'quota_exceeded' })
 end
 local jurorCount = 0
 for _, existing in ipairs(snapshot.sabotageCards) do
@@ -145,16 +148,98 @@ local event = {
   serverNow = snapshot.serverNow, card = card, reassigned = targetSeat ~= requestedSeat,
 }
 local stateJson = cjson.encode(snapshot)
-for field in string.gmatch(raw, '"([%w_]+)"%s*:%s*%[%s*%]') do
+local arrayFields = {
+  'players', 'readyPlayerIds', 'challengeSelections', 'recordingSeats',
+  'sabotageCards', 'scores', 'levels', 'titles', 'visitedBlockIds',
+  'items', 'memoryQuotes', 'secretsUnlocked',
+}
+for _, field in ipairs(arrayFields) do
   stateJson = string.gsub(stateJson, '"' .. field .. '":{}', '"' .. field .. '":[]')
 end
 redis.call('SET', stateKey, stateJson, 'EX', ttlSec)
 redis.call('SET', seqKey, tostring(seq), 'EX', ttlSec)
 local eventJson = cjson.encode(event)
 local responseJson = '{"status":"ok","snapshot":' .. stateJson .. ',"event":' .. eventJson .. '}'
-redis.call('SET', idemKey, cjson.encode({kind = kind, word = word, requestedSeat = requestedSeat, response = responseJson}), 'EX', ttlSec)
+redis.call('HSET', idemHashKey, idemField, cjson.encode({kind = kind, word = word, requestedSeat = requestedSeat, response = responseJson}))
+redis.call('EXPIRE', idemHashKey, ttlSec)
 redis.call('PUBLISH', channel, eventJson)
 return responseJson
+`
+
+const RECORDING_LEVEL_LUA = `
+local stateKey = KEYS[1]
+local kickedKey = KEYS[2]
+local seqKey = KEYS[3]
+local channel = KEYS[4]
+local cdKey = KEYS[5]
+local ringKey = KEYS[6]
+local playerId = ARGV[1]
+local seatNum = tonumber(ARGV[2])
+local recordingId = tonumber(ARGV[3])
+local level = tonumber(ARGV[4])
+local intervalMs = tonumber(ARGV[5])
+local maxHistory = tonumber(ARGV[6])
+local ttlSec = tonumber(ARGV[7])
+
+if redis.call('SISMEMBER', kickedKey, playerId) == 1 then
+  return 'revoked'
+end
+local raw = redis.call('GET', stateKey)
+if not raw then return 'not_found' end
+local ok, current = pcall(cjson.decode, raw)
+if not ok or type(current) ~= 'table' then return 'invalid_phase' end
+local actor
+for _, candidate in ipairs(current.players or {}) do
+  if candidate.id == playerId then actor = candidate break end
+end
+if not actor or actor.role ~= 'defendant' or not actor.connected or actor.seat ~= seatNum then
+  return 'forbidden'
+end
+local window = current.recordingWindow
+if current.phase ~= 'SHOWTIME' or type(window) ~= 'table' or window.id ~= recordingId or window.stage ~= 'capturing' then
+  return 'invalid_phase'
+end
+local now = redis.call('TIME')
+local nowMs = tonumber(now[1]) * 1000 + math.floor(tonumber(now[2]) / 1000)
+local captureEndsAt = tonumber(window.captureEndsAt)
+if not captureEndsAt or nowMs >= captureEndsAt then
+  return 'invalid_phase'
+end
+local seatEntry
+for _, entry in ipairs(current.recordingSeats or {}) do
+  if entry.seat == seatNum then seatEntry = entry break end
+end
+if not seatEntry or seatEntry.status ~= 'recording' then
+  return 'invalid_phase'
+end
+local acquired = redis.call('SET', cdKey, '1', 'PX', intervalMs, 'NX')
+if not acquired then
+  return 'throttled'
+end
+local ringRaw = redis.call('GET', ringKey)
+local levels = {}
+if ringRaw then
+  local okRing, parsedRing = pcall(cjson.decode, ringRaw)
+  if okRing and type(parsedRing) == 'table' then levels = parsedRing end
+end
+table.insert(levels, level)
+while #levels > maxHistory do
+  table.remove(levels, 1)
+end
+redis.call('SET', ringKey, cjson.encode(levels), 'EX', 90)
+local seq = redis.call('INCR', seqKey)
+redis.call('EXPIRE', seqKey, ttlSec)
+local eventJson = cjson.encode({
+  type = 'recording.level',
+  roomCode = current.code,
+  recordingId = recordingId,
+  seat = seatNum,
+  levels = levels,
+  seq = seq,
+  serverNow = nowMs,
+})
+redis.call('PUBLISH', channel, eventJson)
+return 'ok'
 `
 
 const COMMIT_TRANSITION_LUA = `
@@ -179,12 +264,14 @@ local playerId = ARGV[9]
 local guardedPhase = ARGV[10]
 local guardedPlayerId = ARGV[11]
 local guardedSeat = tonumber(ARGV[12])
-local extraEvents = cjson.decode(ARGV[13])
+local okExtra, extraEvents = pcall(cjson.decode, ARGV[13])
+if not okExtra or type(extraEvents) ~= 'table' then return 0 end
 local uploadId = ARGV[14]
+local guardedRecordingId = tonumber(ARGV[15])
 
 local checkedPlayerId = guardedPlayerId ~= '' and guardedPlayerId or playerId
 if checkedPlayerId ~= '' and redis.call('SISMEMBER', kickedKey, checkedPlayerId) == 1 then
-  return -3
+  return -6
 end
 
 if hasIdem and redis.call('EXISTS', idemKey) == 1 then
@@ -200,25 +287,43 @@ if not ok or type(current) ~= 'table' or tonumber(current['seq']) ~= expectedSeq
   return 0
 end
 if guardedPhase ~= '' then
-  local deadline = tonumber(current.phaseEndsAt)
   local clock = redis.call('TIME')
   local nowMs = tonumber(clock[1]) * 1000 + math.floor(tonumber(clock[2]) / 1000)
-  if current.phase ~= guardedPhase or not deadline or nowMs >= deadline then return -4 end
+  if current.phase ~= guardedPhase then return -4 end
   local actor
-  for _, candidate in ipairs(current.players) do
+  for _, candidate in ipairs(current.players or {}) do
     if candidate.id == guardedPlayerId then actor = candidate break end
   end
   if not actor or actor.role ~= 'defendant' or not actor.connected or actor.seat ~= guardedSeat then return -3 end
+  if guardedRecordingId then
+    local win = current.recordingWindow
+    if type(win) ~= 'table' or win.id ~= guardedRecordingId then return -4 end
+    local recSeat
+    for _, entry in ipairs(current.recordingSeats or {}) do
+      if entry.seat == guardedSeat then recSeat = entry break end
+    end
+    if not recSeat or recSeat.status ~= 'recording' then return -4 end
+    local deadline = tonumber(current.phaseEndsAt)
+    if win.stage == 'capturing' then
+      deadline = tonumber(win.captureEndsAt) + (tonumber(current.rules.seconds.recordUpload) or tonumber(current.rules.seconds.reconnect)) * 1000
+    end
+    if not deadline or nowMs >= deadline then return -4 end
+  else
+    local deadline = tonumber(current.phaseEndsAt)
+    if not deadline or nowMs >= deadline then return -4 end
+  end
 end
 if uploadId ~= '' then
   local intentRaw = redis.call('GET', uploadIntentKey)
   if not intentRaw or redis.call('EXISTS', uploadObjectKey) ~= 1 then return -5 end
-  local intent = cjson.decode(intentRaw)
-  local private = cjson.decode(privatePayload)
+  local okIntent, intent = pcall(cjson.decode, intentRaw)
+  local okPriv, private = pcall(cjson.decode, privatePayload)
+  if not okIntent or type(intent) ~= 'table' or not okPriv or type(private) ~= 'table' then return -5 end
   if intent.id ~= uploadId or intent.roomCode ~= roomCode or intent.playerId ~= playerId or intent.seat ~= private.seat or intent.recordingId ~= private.recordingId then return -5 end
   if intent.provider == 'gcs' then
-    local proof = cjson.decode(redis.call('GET', uploadObjectKey))
-    if proof.id ~= uploadId or not proof.objectKey or not proof.generation then return -5 end
+    local proofRaw = redis.call('GET', uploadObjectKey)
+    local okProof, proof = pcall(cjson.decode, proofRaw or '')
+    if not okProof or type(proof) ~= 'table' or proof.id ~= uploadId or not proof.objectKey or not proof.generation then return -5 end
     privatePayload = cjson.encode({ uploadId = uploadId, objectKey = proof.objectKey, generation = proof.generation, recordingId = private.recordingId, seat = private.seat, provider = 'gcs' })
   elseif intent.provider == 'local' then
     if redis.call('STRLEN', uploadObjectKey) ~= intent.sizeBytes then return -5 end
@@ -476,6 +581,7 @@ export type CommitTransitionResult =
         | 'conflict'
         | 'not_found'
         | 'deduplicated'
+        | 'revoked'
         | 'forbidden'
         | 'deadline_expired'
         | 'upload_invalid'
@@ -593,7 +699,12 @@ export class RedisRoomStore {
       objectKey?: string
       provider?: 'local' | 'gcs'
     },
-    deadlineGuard?: { phase: 'PREP' | 'CHALLENGE' | 'SHOWTIME'; playerId: string; seat: number },
+    deadlineGuard?: {
+      phase: 'PREP' | 'CHALLENGE' | 'SHOWTIME'
+      playerId: string
+      seat: number
+      recordingId?: number
+    },
     extraEvents: SSEEvent[] = [],
   ): Promise<CommitTransitionResult> {
     const validNext = RoomSnapshot.parse(next)
@@ -648,6 +759,7 @@ export class RedisRoomStore {
       deadlineGuard ? String(deadlineGuard.seat) : '',
       JSON.stringify(extraWithSentinel),
       privateRecording?.objectKey ?? '',
+      deadlineGuard?.recordingId !== undefined ? String(deadlineGuard.recordingId) : '',
     )
     const res = Number(rawRes)
     if (res > 0) {
@@ -658,11 +770,52 @@ export class RedisRoomStore {
       }
     }
     if (res === -2) return { status: 'deduplicated' }
+    if (res === -6) return { status: 'revoked' }
     if (res === -3) return { status: 'forbidden' }
     if (res === -4) return { status: 'deadline_expired' }
     if (res === -5) return { status: 'upload_invalid' }
     if (res === -1) return { status: 'not_found' }
     return { status: 'conflict' }
+  }
+
+  async publishRecordingLevel(input: {
+    roomCode: string
+    playerId: string
+    seat: number
+    recordingId: number
+    level: number
+    intervalMs: number
+    maxHistory: number
+  }): Promise<'ok' | 'throttled' | 'revoked' | 'forbidden' | 'not_found' | 'invalid_phase'> {
+    const res = String(
+      await this.redis.eval(
+        RECORDING_LEVEL_LUA,
+        6,
+        roomStateKey(input.roomCode),
+        roomKickedKey(input.roomCode),
+        roomSeqKey(input.roomCode),
+        roomEventsChannel(input.roomCode),
+        `ep:room:${input.roomCode}:rec-level-cd:${input.seat}`,
+        `ep:room:${input.roomCode}:rec-levels:${input.recordingId}:${input.seat}`,
+        input.playerId,
+        String(input.seat),
+        String(input.recordingId),
+        String(input.level),
+        String(input.intervalMs),
+        String(input.maxHistory),
+        String(ttlWithJitter()),
+      ),
+    )
+    if (
+      res === 'ok' ||
+      res === 'throttled' ||
+      res === 'revoked' ||
+      res === 'forbidden' ||
+      res === 'not_found'
+    ) {
+      return res
+    }
+    return 'invalid_phase'
   }
 
   async throwSabotage(input: {
@@ -693,7 +846,7 @@ export class RedisRoomStore {
       roomStateKey(input.roomCode),
       roomSeqKey(input.roomCode),
       roomEventsChannel(input.roomCode),
-      `ep:room:${input.roomCode}:sab:`,
+      `ep:room:${input.roomCode}:sab:idem`,
       roomKickedKey(input.roomCode),
     ]
     const args = [

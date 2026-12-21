@@ -95,6 +95,24 @@ export const RoomSnapshot = z
     rules: GameRules,
   })
   .strict()
+  .superRefine((snap, ctx) => {
+    const chSeats = snap.challengeSelections.map((s) => s.seat)
+    if (chSeats.length !== new Set(chSeats).size) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['challengeSelections'],
+        message: 'challengeSelections contains duplicate seats',
+      })
+    }
+    const recSeats = snap.recordingSeats.map((s) => s.seat)
+    if (recSeats.length !== new Set(recSeats).size) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['recordingSeats'],
+        message: 'recordingSeats contains duplicate seats',
+      })
+    }
+  })
 export type RoomSnapshot = z.infer<typeof RoomSnapshot>
 
 export const CreateRoomRequest = z
@@ -142,7 +160,11 @@ export const RecordingStatusRequest = z
     if ((recording.status === 'uploaded') !== Boolean(recording.objectKey)) {
       ctx.addIssue({ code: 'custom', message: 'uploaded recordings require an objectKey' })
     }
-    if ((recording.status === 'typed') !== Boolean(recording.transcript?.trim())) {
+    if (
+      recording.status === 'typed'
+        ? !recording.transcript?.trim()
+        : recording.transcript !== undefined
+    ) {
       ctx.addIssue({ code: 'custom', message: 'typed recordings require a transcript' })
     }
   })
