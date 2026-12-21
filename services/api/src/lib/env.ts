@@ -48,6 +48,8 @@ const RawEnv = z
     GCS_AUDIO_BUCKET: z.string().trim().optional(),
     GCS_SIGNER_EMAIL: z.string().trim().optional(),
     GCS_SIGNER_PRIVATE_KEY: z.string().trim().optional(),
+    GCP_PROJECT_ID: z.string().trim().optional(),
+    PUBSUB_GAME_ENDED_TOPIC: z.string().trim().default('game-ended'),
     LIVEKIT_URL: z.string().trim().optional(),
     LIVEKIT_API_KEY: z.string().trim().optional(),
     LIVEKIT_API_SECRET: z.string().trim().optional(),

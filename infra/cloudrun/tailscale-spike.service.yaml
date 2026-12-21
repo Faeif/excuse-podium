@@ -1,0 +1,97 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: ep-api-tailscale-spike
+  namespace: REPLACE_PROJECT_ID
+  labels:
+    cloud.googleapis.com/location: asia-southeast1
+  annotations:
+    run.googleapis.com/ingress: all
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "2"
+        run.googleapis.com/container-dependencies: '{"api":["tailscale"]}'
+        run.googleapis.com/cpu-throttling: "false"
+        run.googleapis.com/startup-cpu-boost: "true"
+    spec:
+      serviceAccountName: sa-ep-api@REPLACE_PROJECT_ID.iam.gserviceaccount.com
+      timeoutSeconds: 3600
+      containerConcurrency: 250
+      containers:
+        - name: api
+          image: asia-southeast1-docker.pkg.dev/REPLACE_PROJECT_ID/excuse-podium/api-spike:latest
+          ports:
+            - name: http1
+              containerPort: 8080
+          env:
+            - name: NODE_ENV
+              value: production
+            # Replace with the actual HTTPS Cloud Run URL after first deploy
+            - name: APP_ORIGIN
+              value: https://ep-api-tailscale-spike.invalid
+            - name: BETTER_AUTH_URL
+              value: https://ep-api-tailscale-spike.invalid
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: SPIKE_DATABASE_URL
+                  key: latest
+            - name: REDIS_URL
+              value: redis://127.0.0.1:6379
+            - name: LLM_MODE
+              value: mock
+            - name: VOICE_MODE
+              value: mock
+            - name: BETTER_AUTH_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: BETTER_AUTH_SECRET
+                  key: latest
+            - name: ROOM_TOKEN_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: ROOM_TOKEN_SECRET
+                  key: latest
+          resources:
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 2
+            periodSeconds: 3
+            failureThreshold: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            periodSeconds: 30
+
+        - name: tailscale
+          image: asia-southeast1-docker.pkg.dev/REPLACE_PROJECT_ID/excuse-podium/tailscale-sidecar:latest
+          env:
+            # Replace with Proxmox/local Tailnet IP (100.x.y.z) before deploying
+            - name: TARGET_TS_IP
+              value: REPLACE_WITH_TARGET_TS_IP
+            - name: TAILSCALE_HOSTNAME
+              value: ep-cloudrun-spike
+            - name: TAILSCALE_AUTHKEY
+              valueFrom:
+                secretKeyRef:
+                  name: TAILSCALE_AUTHKEY
+                  key: latest
+          resources:
+            limits:
+              cpu: "0.5"
+              memory: 256Mi
+          startupProbe:
+            tcpSocket:
+              port: 8081
+            initialDelaySeconds: 2
+            periodSeconds: 2
+            failureThreshold: 20

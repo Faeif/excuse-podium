@@ -151,6 +151,8 @@ resource "google_artifact_registry_repository" "containers" {
 # Secret Manager shells (secret versions are populated out-of-band via gcloud, never stored in tfstate)
 locals {
   secret_names = toset([
+    "DATABASE_URL",
+    "REDIS_URL",
     "GEMINI_API_KEY",
     "OPENROUTER_API_KEY",
     "SONIOX_API_KEY",

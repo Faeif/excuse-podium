@@ -142,9 +142,17 @@ function commitPhase(
     recordingSeats:
       targetPhase === 'SHOWTIME' && snapshot.phase !== 'SHOWTIME'
         ? snapshot.players
-            .filter((player) => player.role === 'defendant' && player.connected)
+            .filter(
+              (player) =>
+                player.role === 'defendant' &&
+                player.connected &&
+                player.seat >= 1 &&
+                player.seat <= 16,
+            )
             .map((player) => ({ seat: player.seat, status: 'recording' as const }))
-        : snapshot.recordingSeats,
+        : targetPhase === 'LOBBY'
+          ? []
+          : snapshot.recordingSeats,
     recordingWindow:
       targetPhase === 'SHOWTIME' && snapshot.phase !== 'SHOWTIME' && phaseEndsAt !== null
         ? { id: seq, stage: 'capturing', captureEndsAt: phaseEndsAt }
@@ -160,6 +168,9 @@ function commitPhase(
     activeDefendantSeat,
     sabotageRound: next.sabotageRound,
     recordingWindow: next.recordingWindow,
+    ...(targetPhase === 'SHOWTIME' && snapshot.phase !== 'SHOWTIME'
+      ? { recordingSeats: next.recordingSeats }
+      : {}),
   }
   return { ok: true, next, event, deadlineMs: phaseEndsAt }
 }
@@ -237,6 +248,7 @@ export function applyHostPhaseAction(
       serverNow: nowMs,
       phaseEndsAt: null,
       activeDefendantSeat: null,
+      recordingWindow: null,
     }
     const event: SSEEvent = {
       type: 'room.closed',

@@ -226,7 +226,7 @@ describe.runIf(shouldRun)('Sabotage Redis atomicity', () => {
     await pub.set(roomStateKey(roomCode), JSON.stringify(paused), 'EX', 300)
     expect((await send('paused')).status).toBe(409)
     const expired = makeSabotageSnapshot(roomCode)
-    expired.phaseEndsAt = Date.now() - 1
+    expired.phaseEndsAt = Date.now() - 5000
     await pub.set(roomStateKey(roomCode), JSON.stringify(expired), 'EX', 300)
     expect((await send('expired')).status).toBe(409)
     expect((await store.getSnapshot(roomCode))?.sabotageCards).toHaveLength(0)
@@ -299,7 +299,7 @@ describe.runIf(shouldRun)('Sabotage Redis atomicity', () => {
     const first = await send(1)
     expect(first.status).toBe(200)
     const original = await first.json()
-    expect(await pub.ttl(`ep:room:${roomCode}:sab:0:6:jury-1:stable-retry`)).toBeGreaterThan(0)
+    expect(await pub.ttl(`ep:room:${roomCode}:sab:idem`)).toBeGreaterThan(0)
     const saved = await store.getSnapshot(roomCode)
     if (!saved?.phaseEndsAt) throw new Error('expected active sabotage deadline')
     await pub.set(
@@ -841,5 +841,109 @@ describe.runIf(shouldRun)('Sabotage Redis atomicity', () => {
       `ep:room:${roomCode}:recording-upload:proof:${payload.uploadId}`,
       `ep:room:${roomCode}:recording-upload:idem:93:1:gcs-plan`,
     )
+  })
+
+  test('recording-level streams telemetry without bumping RoomSnapshot seq or conflicting with recording-status', async () => {
+    const snapshot = makeSabotageSnapshot(roomCode)
+    snapshot.phase = 'SHOWTIME'
+    snapshot.recordingWindow = { id: 95, stage: 'capturing', captureEndsAt: Date.now() + 20_000 }
+    snapshot.phaseEndsAt = Date.now() + 20_000
+    snapshot.recordingSeats = [{ seat: 1, status: 'recording' }]
+    await pub.set(roomStateKey(roomCode), JSON.stringify(snapshot), 'EX', 300)
+    await pub.set(roomSeqKey(roomCode), '1', 'EX', 300)
+    const token = signPlayerToken(
+      {
+        roomCode,
+        playerId: 'def-1',
+        seat: 1,
+        role: 'defendant',
+        exp: Math.floor(Date.now() / 1000) + 60,
+      },
+      ROOM_TOKEN_SECRET,
+    )
+    const channel = roomEventsChannel(roomCode)
+    const levelEvents: Array<{ type: string; seq: number; levels: number[] }> = []
+    const onMessage = (topic: string, body: string) => {
+      if (topic !== channel) return
+      const parsed = JSON.parse(body)
+      if (parsed.type === 'recording.level') levelEvents.push(parsed)
+    }
+    sub.on('message', onMessage)
+    await sub.subscribe(channel)
+    try {
+      const res1 = await app.request(`/api/rooms/${roomCode}/recording-level`, {
+        method: 'POST',
+        headers: {
+          authorization: `Bearer ${token}`,
+          'content-type': 'application/json',
+          'x-idempotency-key': 'lvl-1',
+        },
+        body: JSON.stringify({ recordingId: 95, level: 72 }),
+      })
+      expect(res1.status).toBe(204)
+      await vi.waitFor(() => expect(levelEvents).toHaveLength(1))
+      expect(levelEvents[0]).toMatchObject({ type: 'recording.level', seq: 2, levels: [72] })
+      // RoomSnapshot.seq must remain 1 (decoupled from high-frequency level ticks!)
+      expect((await store.getSnapshot(roomCode))?.seq).toBe(1)
+
+      // Immediate second tick within cooldown is throttled (204, no duplicate publish)
+      const res2 = await app.request(`/api/rooms/${roomCode}/recording-level`, {
+        method: 'POST',
+        headers: {
+          authorization: `Bearer ${token}`,
+          'content-type': 'application/json',
+          'x-idempotency-key': 'lvl-2',
+        },
+        body: JSON.stringify({ recordingId: 95, level: 80 }),
+      })
+      expect(res2.status).toBe(204)
+
+      // Local upload with parameterized MIME (`audio/webm; codecs=opus`) succeeds cleanly
+      const plan = await app.request(`/api/rooms/${roomCode}/recording-upload`, {
+        method: 'POST',
+        headers: {
+          authorization: `Bearer ${token}`,
+          'content-type': 'application/json',
+          'x-idempotency-key': 'opus-plan',
+        },
+        body: JSON.stringify({
+          recordingId: 95,
+          contentType: 'audio/webm; codecs=opus',
+          sizeBytes: 4,
+        }),
+      })
+      expect(plan.status).toBe(200)
+      const { uploadId, putUrl, headers } = await plan.json()
+      expect(headers).toEqual({ 'Content-Type': 'audio/webm;codecs=opus' })
+      const putRes = await app.request(putUrl, {
+        method: 'PUT',
+        headers: { authorization: `Bearer ${token}`, 'content-type': 'audio/webm; codecs=opus' },
+        body: 'opus',
+      })
+      expect(putRes.status).toBe(204)
+      const statusRes = await app.request(`/api/rooms/${roomCode}/recording-status`, {
+        method: 'POST',
+        headers: {
+          authorization: `Bearer ${token}`,
+          'content-type': 'application/json',
+          'x-idempotency-key': 'opus-status',
+        },
+        body: JSON.stringify({ recordingId: 95, status: 'uploaded', objectKey: uploadId }),
+      })
+      expect(statusRes.status).toBe(200)
+      expect((await store.getSnapshot(roomCode))?.seq).toBe(3)
+
+      await pub.del(
+        `ep:room:${roomCode}:recording:95:1`,
+        `ep:room:${roomCode}:rec-level-cd:1`,
+        `ep:room:${roomCode}:rec-levels:95:1`,
+        `ep:room:${roomCode}:recording-upload:intent:${uploadId}`,
+        `ep:room:${roomCode}:recording-upload:object:${uploadId}`,
+        `ep:room:${roomCode}:recording-upload:idem:95:1:opus-plan`,
+      )
+    } finally {
+      sub.off('message', onMessage)
+      await sub.unsubscribe(channel)
+    }
   })
 })

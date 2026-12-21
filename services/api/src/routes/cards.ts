@@ -14,6 +14,7 @@ import {
 import type { Hono } from 'hono'
 import type { RedisRoomStore } from '../adapters/pubsub.ts'
 import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
+import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
 
 type CardRouteDeps = {
@@ -40,13 +41,24 @@ export function challengeOptions(
   limit: number,
 ) {
   const seed = `${roomCode}:${round}:${seat}`
-  return [...deck.challenges]
-    .sort((a, b) => {
-      const aHash = createHash('sha256').update(`${seed}:${a.id}`).digest('hex')
-      const bHash = createHash('sha256').update(`${seed}:${b.id}`).digest('hex')
-      return aHash < bHash ? -1 : aHash > bHash ? 1 : a.id < b.id ? -1 : a.id > b.id ? 1 : 0
-    })
+  return deck.challenges
+    .map((challenge) => ({
+      challenge,
+      hash: createHash('sha256').update(`${seed}:${challenge.id}`).digest('hex'),
+    }))
+    .sort((a, b) =>
+      a.hash < b.hash
+        ? -1
+        : a.hash > b.hash
+          ? 1
+          : a.challenge.id < b.challenge.id
+            ? -1
+            : a.challenge.id > b.challenge.id
+              ? 1
+              : 0,
+    )
     .slice(0, limit)
+    .map((entry) => entry.challenge)
 }
 
 export function registerCardRoutes<E extends { Variables: { requestId: string } }>(
@@ -54,6 +66,9 @@ export function registerCardRoutes<E extends { Variables: { requestId: string } 
   deps: CardRouteDeps,
 ): void {
   const deck = loadGameContent()
+  const sabotageLimiter = new SlidingWindowLimiter(60, 60_000)
+  const challengeOptionsLimiter = new SlidingWindowLimiter(20, 60_000)
+  const challengePickLimiter = new SlidingWindowLimiter(20, 60_000)
 
   app.post('/api/rooms/:code/sabotage', async (c) => {
     const parsedCode = RoomCode.safeParse(c.req.param('code').toUpperCase())
@@ -62,6 +77,10 @@ export function registerCardRoutes<E extends { Variables: { requestId: string } 
     const token = extractBearerToken(c.req.header('authorization'))
     const claims = token ? verifyPlayerToken(token, deps.roomTokenSecret) : null
     if (!claims || claims.roomCode !== roomCode) throw new AppError(401, 'INVALID_ROOM_TOKEN')
+    if (claims.role !== 'jury') throw new AppError(403, 'FORBIDDEN')
+    if (!sabotageLimiter.allow(`${roomCode}:${claims.playerId}`)) {
+      throw new AppError(429, 'RATE_LIMITED')
+    }
     const idempotencyKey = c.req.header('x-idempotency-key')?.trim()
     if (!idempotencyKey || !IDEM_KEY_RE.test(idempotencyKey)) {
       throw new AppError(400, 'BAD_REQUEST')
@@ -111,6 +130,9 @@ export function registerCardRoutes<E extends { Variables: { requestId: string } 
     const claims = token ? verifyPlayerToken(token, deps.roomTokenSecret) : null
     if (!claims || claims.roomCode !== roomCode) throw new AppError(401, 'INVALID_ROOM_TOKEN')
     if (claims.role !== 'defendant') throw new AppError(403, 'FORBIDDEN')
+    if (!challengeOptionsLimiter.allow(`${roomCode}:${claims.playerId}`)) {
+      throw new AppError(429, 'RATE_LIMITED')
+    }
     if (await deps.store.isPlayerKicked(roomCode, claims.playerId)) {
       throw new AppError(401, 'INVALID_ROOM_TOKEN')
     }
@@ -149,6 +171,9 @@ export function registerCardRoutes<E extends { Variables: { requestId: string } 
     const claims = token ? verifyPlayerToken(token, deps.roomTokenSecret) : null
     if (!claims || claims.roomCode !== roomCode) throw new AppError(401, 'INVALID_ROOM_TOKEN')
     if (claims.role !== 'defendant') throw new AppError(403, 'FORBIDDEN')
+    if (!challengePickLimiter.allow(`${roomCode}:${claims.playerId}`)) {
+      throw new AppError(429, 'RATE_LIMITED')
+    }
     if (await deps.store.isPlayerKicked(roomCode, claims.playerId)) {
       throw new AppError(401, 'INVALID_ROOM_TOKEN')
     }
@@ -227,11 +252,12 @@ export function registerCardRoutes<E extends { Variables: { requestId: string } 
       }
       if (result.status === 'not_found') throw new AppError(404, 'ROOM_NOT_FOUND')
       if (result.status === 'deadline_expired') throw new AppError(409, 'INVALID_PHASE')
+      if (result.status === 'revoked') throw new AppError(401, 'INVALID_ROOM_TOKEN')
       if (result.status === 'forbidden') throw new AppError(403, 'FORBIDDEN')
       if (result.status === 'deduplicated') {
         const latest = await deps.store.getSnapshot(roomCode)
         const committed = latest?.challengeSelections.find((item) => item.seat === player.seat)
-        if (latest && committed)
+        if (latest && committed && committed.challengeId === parsed.data.challengeId)
           return c.json(ChallengePickResponse.parse({ snapshot: latest, selection: committed }))
         throw new AppError(409, 'INVALID_PHASE')
       }
