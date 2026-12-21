@@ -55,6 +55,7 @@ export function buildCheckoutReturnPath(pathname: string, search: string): strin
 export function useCoinWallet(params: CoinWalletParams) {
   const { enabled, playerToken, apiBase } = params
   const [wallet, setWallet] = useState<WalletView | null>(null)
+  const [walletUnauthorized, setWalletUnauthorized] = useState(false)
   const [catalog, setCatalog] = useState<CatalogResponse | null>(null)
   const [currency, setCurrency] = useState<BillingCurrency>(params.defaultCurrency)
   const [coinShopOpen, setCoinShopOpen] = useState(false)
@@ -73,9 +74,11 @@ export function useCoinWallet(params: CoinWalletParams) {
       })
       if (res.status === 401) {
         setWallet(null)
+        setWalletUnauthorized(true)
         return
       }
       if (!res.ok) throw new Error(`wallet ${res.status}`)
+      setWalletUnauthorized(false)
       setWallet(WalletResponse.parse(await res.json()).wallet)
     } catch {
       if (playerToken) setBillingError('load')
@@ -128,6 +131,11 @@ export function useCoinWallet(params: CoinWalletParams) {
         credentials: 'include',
         signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
       })
+      if (res.status === 401) {
+        setWalletUnauthorized(true)
+        setBillingError('unauthorized')
+        return
+      }
       if (!res.ok) throw new Error(`checkin ${res.status}`)
       setWallet(DailyCheckinResponse.parse(await res.json()).wallet)
     } catch {
@@ -153,6 +161,12 @@ export function useCoinWallet(params: CoinWalletParams) {
           }),
           signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
         })
+        if (res.status === 401) {
+          setWalletUnauthorized(true)
+          setBillingError('unauthorized')
+          setCheckoutPackId(null)
+          return
+        }
         if (!res.ok) throw new Error(`checkout ${res.status}`)
         window.location.assign(CheckoutResponse.parse(await res.json()).checkoutUrl)
       } catch {
@@ -201,6 +215,7 @@ export function useCoinWallet(params: CoinWalletParams) {
 
   return {
     wallet,
+    walletUnauthorized,
     setWallet,
     catalog,
     currency,

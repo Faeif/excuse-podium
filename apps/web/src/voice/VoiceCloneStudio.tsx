@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { signIn } from '../lib/auth-client.ts'
 import {
   type ClonedVoiceItem,
   deleteClonedVoice,
@@ -331,12 +332,24 @@ export function VoiceCloneStudio() {
         </p>
       )}
       {unauthorized && (
-        <p
+        <div
           role="status"
-          className="rounded-md border-2 border-marquee bg-ink p-3 text-small text-marquee"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-md border-2 border-marquee bg-ink p-3"
         >
-          {t('voiceClone.authRequiredNotice')}
-        </p>
+          <p className="text-small text-marquee">{t('voiceClone.authRequiredNotice')}</p>
+          <Button
+            size="sm"
+            variant="primary"
+            onClick={() =>
+              void signIn.social({
+                provider: 'google',
+                callbackURL: typeof window !== 'undefined' ? window.location.href : '/settings',
+              })
+            }
+          >
+            {t('voice.billing.signInGoogleCta')}
+          </Button>
+        </div>
       )}
 
       {/* Capture Mode Tabs */}

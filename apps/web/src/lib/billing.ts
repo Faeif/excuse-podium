@@ -69,7 +69,7 @@ export const VoiceNoteResponse = z.object({
   wallet: WalletView.nullable(),
 })
 
-export type BillingErrorCode = 'load' | 'checkin' | 'checkout'
+export type BillingErrorCode = 'load' | 'checkin' | 'checkout' | 'unauthorized'
 
 export function formatPackPrice(amount: number, currency: BillingCurrency, locale: string): string {
   return new Intl.NumberFormat(locale, {

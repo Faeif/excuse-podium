@@ -15,6 +15,8 @@ import { play } from '../sfx/sfx.ts'
 export interface CoinShopModalProps {
   open: boolean
   wallet: WalletView | null
+  unauthorized?: boolean
+  onSignIn?: () => void
   catalog: CatalogResponse | null
   currency: BillingCurrency
   onCurrencyChange: (currency: BillingCurrency) => void
@@ -31,6 +33,7 @@ const ERROR_KEY = {
   load: 'voice.billing.errorLoad',
   checkin: 'voice.billing.errorCheckin',
   checkout: 'voice.billing.errorCheckout',
+  unauthorized: 'voice.billing.errorUnauthorized',
 } as const satisfies Record<BillingErrorCode, string>
 
 const CHECKIN_DAYS = [1, 2, 3, 4, 5, 6, 7] as const
@@ -184,6 +187,22 @@ export function CoinShopModal(props: CoinShopModalProps) {
 
         {wallet ? (
           <WalletSummary wallet={wallet} />
+        ) : props.unauthorized ? (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-card border-2 border-marquee bg-ink-soft p-3">
+            <p className="text-small text-cream">{t('voice.billing.signInPrompt')}</p>
+            {props.onSignIn && (
+              <button
+                type="button"
+                onClick={() => {
+                  play('tap')
+                  props.onSignIn?.()
+                }}
+                className="min-h-11 shrink-0 rounded-pill border-2 border-ink bg-marquee px-4 py-2 font-display text-caption font-extrabold text-ink shadow-offset-onair"
+              >
+                {t('voice.billing.signInGoogleCta')}
+              </button>
+            )}
+          </div>
         ) : (
           <p className="text-small text-cream-dim">{t('voice.billing.loading')}</p>
         )}
