@@ -1,0 +1,487 @@
+import type { Pool, PoolClient } from 'pg'
+import {
+  COIN_COSTS,
+  type CreditCoinsInput,
+  DAILY_CHECKIN_COINS,
+  DAY7_STREAK_BONUS_COINS,
+  type DailyCheckinResult,
+  DEFAULT_PROMO_CODES,
+  getBangkokDateKey,
+  getPreviousBangkokDateKey,
+  PROMO_COINS_TTL_DAYS,
+  type RedeemPromoResult,
+  type SpendCoinsInput,
+  type SpendCoinsResult,
+  type WalletLedgerEntry,
+  type WalletSnapshot,
+  type WalletStore,
+  WELCOME_PROMO_COINS,
+} from '../domain/billing.ts'
+import { normalizePromoCode } from '../domain/storyFormat.ts'
+
+interface AccountRow {
+  user_id: string
+  paid_balance: number
+  promo_balance: number
+  promo_expires_at: Date | null
+  first_topup_claimed: boolean
+  last_checkin_date: string | null
+  checkin_streak: number
+  pass_active_until: Date | null
+}
+
+interface LedgerRow {
+  id: string
+  delta_paid: number
+  delta_promo: number
+  reason: string
+  ref_id: string | null
+  created_at: Date
+}
+
+export const WALLET_SCHEMA_SQL = `
+CREATE TABLE IF NOT EXISTS wallet_accounts (
+  user_id TEXT PRIMARY KEY,
+  paid_balance INTEGER NOT NULL DEFAULT 0 CHECK (paid_balance >= 0),
+  promo_balance INTEGER NOT NULL DEFAULT 0 CHECK (promo_balance >= 0),
+  promo_expires_at TIMESTAMPTZ,
+  first_topup_claimed BOOLEAN NOT NULL DEFAULT FALSE,
+  last_checkin_date TEXT,
+  checkin_streak INTEGER NOT NULL DEFAULT 0,
+  pass_active_until TIMESTAMPTZ,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS wallet_ledger (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id TEXT NOT NULL REFERENCES wallet_accounts(user_id) ON DELETE CASCADE,
+  delta_paid INTEGER NOT NULL DEFAULT 0,
+  delta_promo INTEGER NOT NULL DEFAULT 0,
+  reason TEXT NOT NULL,
+  idempotency_key TEXT NOT NULL UNIQUE,
+  ref_id TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS wallet_ledger_user_created_idx
+  ON wallet_ledger (user_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS promo_codes (
+  code TEXT PRIMARY KEY,
+  coins INTEGER NOT NULL CHECK (coins > 0),
+  max_redemptions INTEGER NOT NULL CHECK (max_redemptions > 0),
+  redemptions_count INTEGER NOT NULL DEFAULT 0 CHECK (redemptions_count >= 0),
+  active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS promo_redemptions (
+  code TEXT NOT NULL REFERENCES promo_codes(code) ON DELETE CASCADE,
+  user_id TEXT NOT NULL REFERENCES wallet_accounts(user_id) ON DELETE CASCADE,
+  redeemed_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (code, user_id)
+);
+`
+
+export class PostgresWalletStore implements WalletStore {
+  private readonly pool: Pool
+  private schemaReady: Promise<void> | null = null
+
+  constructor(pool: Pool) {
+    this.pool = pool
+  }
+
+  ensureSchema(): Promise<void> {
+    if (!this.schemaReady) {
+      this.schemaReady = (async () => {
+        await this.pool.query(WALLET_SCHEMA_SQL)
+        for (const p of DEFAULT_PROMO_CODES) {
+          await this.pool.query(
+            `INSERT INTO promo_codes (code, coins, max_redemptions)
+             VALUES ($1, $2, $3)
+             ON CONFLICT (code) DO NOTHING`,
+            [p.code, p.coins, p.maxRedemptions],
+          )
+        }
+      })().catch((err) => {
+        this.schemaReady = null
+        throw err
+      })
+    }
+    return this.schemaReady
+  }
+
+  private async ensureLockedAccount(
+    client: PoolClient,
+    userId: string,
+    now: Date,
+  ): Promise<AccountRow> {
+    const expiresAt = new Date(now.getTime() + PROMO_COINS_TTL_DAYS * 86_400_000)
+    const inserted = await client.query<{ user_id: string }>(
+      `INSERT INTO wallet_accounts (user_id, paid_balance, promo_balance, promo_expires_at, updated_at)
+       VALUES ($1, 0, $2, $3, $4)
+       ON CONFLICT (user_id) DO NOTHING
+       RETURNING user_id`,
+      [userId, WELCOME_PROMO_COINS, expiresAt, now],
+    )
+    if (inserted.rowCount && inserted.rowCount > 0) {
+      await client.query(
+        `INSERT INTO wallet_ledger (user_id, delta_paid, delta_promo, reason, idempotency_key, ref_id, created_at)
+         VALUES ($1, 0, $2, 'welcome_trial', $3, NULL, $4)
+         ON CONFLICT (idempotency_key) DO NOTHING`,
+        [userId, WELCOME_PROMO_COINS, `welcome:${userId}`, now],
+      )
+    }
+
+    const res = await client.query<AccountRow>(
+      `SELECT user_id, paid_balance, promo_balance, promo_expires_at,
+              first_topup_claimed, last_checkin_date, checkin_streak, pass_active_until
+       FROM wallet_accounts
+       WHERE user_id = $1
+       FOR UPDATE`,
+      [userId],
+    )
+    const row = res.rows[0]
+    if (!row) throw new Error(`Failed locking wallet account for ${userId}`)
+
+    if (row.promo_balance > 0 && row.promo_expires_at && row.promo_expires_at <= now) {
+      await client.query(
+        `UPDATE wallet_accounts
+         SET promo_balance = 0, promo_expires_at = NULL, updated_at = $2
+         WHERE user_id = $1`,
+        [userId, now],
+      )
+      row.promo_balance = 0
+      row.promo_expires_at = null
+    }
+    return row
+  }
+
+  private async buildSnapshot(
+    client: PoolClient,
+    row: AccountRow,
+    now: Date,
+  ): Promise<WalletSnapshot> {
+    const ledgerRes = await client.query<LedgerRow>(
+      `SELECT id, delta_paid, delta_promo, reason, ref_id, created_at
+       FROM wallet_ledger
+       WHERE user_id = $1
+       ORDER BY created_at DESC
+       LIMIT 12`,
+      [row.user_id],
+    )
+    const recentLedger: WalletLedgerEntry[] = ledgerRes.rows.map((r) => ({
+      id: r.id,
+      deltaPaid: r.delta_paid,
+      deltaPromo: r.delta_promo,
+      reason: r.reason,
+      refId: r.ref_id,
+      createdAt: r.created_at.toISOString(),
+    }))
+    const today = getBangkokDateKey(now)
+    const total = row.paid_balance + row.promo_balance
+    return {
+      userId: row.user_id,
+      paidBalance: row.paid_balance,
+      promoBalance: row.promo_balance,
+      totalBalance: total,
+      liveMinutesRemaining: Math.floor(total / COIN_COSTS.liveVoicePerMin),
+      promoExpiresAt: row.promo_expires_at ? row.promo_expires_at.toISOString() : null,
+      canClaimDaily: row.last_checkin_date !== today,
+      checkinStreak: row.checkin_streak,
+      firstTopupAvailable: !row.first_topup_claimed,
+      passActiveUntil:
+        row.pass_active_until && row.pass_active_until > now
+          ? row.pass_active_until.toISOString()
+          : null,
+      recentLedger,
+    }
+  }
+
+  private async withTx<T>(fn: (client: PoolClient) => Promise<T>): Promise<T> {
+    await this.ensureSchema()
+    const client = await this.pool.connect()
+    try {
+      await client.query('BEGIN')
+      const out = await fn(client)
+      await client.query('COMMIT')
+      return out
+    } catch (err) {
+      await client.query('ROLLBACK').catch(() => undefined)
+      throw err
+    } finally {
+      client.release()
+    }
+  }
+
+  async getOrInitWallet(userId: string, now = new Date()): Promise<WalletSnapshot> {
+    return this.withTx(async (client) => {
+      const row = await this.ensureLockedAccount(client, userId, now)
+      return this.buildSnapshot(client, row, now)
+    })
+  }
+
+  async claimDailyCheckin(userId: string, now = new Date()): Promise<DailyCheckinResult> {
+    return this.withTx(async (client) => {
+      const row = await this.ensureLockedAccount(client, userId, now)
+      const today = getBangkokDateKey(now)
+      const yesterday = getPreviousBangkokDateKey(now)
+      const idemKey = `daily:${userId}:${today}`
+
+      if (row.last_checkin_date === today) {
+        return {
+          claimed: false,
+          coinsAwarded: 0,
+          streak: row.checkin_streak,
+          isDay7Bonus: false,
+          wallet: await this.buildSnapshot(client, row, now),
+        }
+      }
+
+      const nextStreak = row.last_checkin_date === yesterday ? (row.checkin_streak % 7) + 1 : 1
+      const isDay7Bonus = nextStreak === 7
+      const award = DAILY_CHECKIN_COINS + (isDay7Bonus ? DAY7_STREAK_BONUS_COINS : 0)
+      const ins = await client.query(
+        `INSERT INTO wallet_ledger (user_id, delta_paid, delta_promo, reason, idempotency_key, ref_id, created_at)
+         VALUES ($1, 0, $2, $3, $4, $5, $6)
+         ON CONFLICT (idempotency_key) DO NOTHING
+         RETURNING id`,
+        [userId, award, isDay7Bonus ? 'daily_checkin_day7' : 'daily_checkin', idemKey, today, now],
+      )
+      if (!ins.rowCount) {
+        return {
+          claimed: false,
+          coinsAwarded: 0,
+          streak: row.checkin_streak,
+          isDay7Bonus: false,
+          wallet: await this.buildSnapshot(client, row, now),
+        }
+      }
+
+      const nextExp = new Date(now.getTime() + PROMO_COINS_TTL_DAYS * 86_400_000)
+      row.promo_balance += award
+      row.promo_expires_at = nextExp
+      row.last_checkin_date = today
+      row.checkin_streak = nextStreak
+      await client.query(
+        `UPDATE wallet_accounts
+         SET promo_balance = $2, promo_expires_at = $3, last_checkin_date = $4, checkin_streak = $5, updated_at = $6
+         WHERE user_id = $1`,
+        [userId, row.promo_balance, nextExp, today, nextStreak, now],
+      )
+      return {
+        claimed: true,
+        coinsAwarded: award,
+        streak: nextStreak,
+        isDay7Bonus,
+        wallet: await this.buildSnapshot(client, row, now),
+      }
+    })
+  }
+
+  async spendCoins(input: SpendCoinsInput, now = new Date()): Promise<SpendCoinsResult> {
+    return this.withTx(async (client) => {
+      const row = await this.ensureLockedAccount(client, input.userId, now)
+      const existing = await client.query(
+        'SELECT id FROM wallet_ledger WHERE idempotency_key = $1',
+        [input.idempotencyKey],
+      )
+      if (existing.rowCount && existing.rowCount > 0) {
+        return {
+          ok: true,
+          alreadyProcessed: true,
+          wallet: await this.buildSnapshot(client, row, now),
+        }
+      }
+
+      const amount = Math.max(0, Math.floor(input.amount))
+      if (row.paid_balance + row.promo_balance < amount) {
+        return {
+          ok: false,
+          alreadyProcessed: false,
+          wallet: await this.buildSnapshot(client, row, now),
+        }
+      }
+
+      const fromPromo = Math.min(row.promo_balance, amount)
+      const fromPaid = amount - fromPromo
+      row.promo_balance -= fromPromo
+      row.paid_balance -= fromPaid
+
+      await client.query(
+        `INSERT INTO wallet_ledger (user_id, delta_paid, delta_promo, reason, idempotency_key, ref_id, created_at)
+         VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+        [
+          input.userId,
+          -fromPaid,
+          -fromPromo,
+          input.reason,
+          input.idempotencyKey,
+          input.refId ?? null,
+          now,
+        ],
+      )
+      await client.query(
+        `UPDATE wallet_accounts
+         SET paid_balance = $2, promo_balance = $3, updated_at = $4
+         WHERE user_id = $1`,
+        [input.userId, row.paid_balance, row.promo_balance, now],
+      )
+
+      return {
+        ok: true,
+        alreadyProcessed: false,
+        wallet: await this.buildSnapshot(client, row, now),
+      }
+    })
+  }
+
+  async creditCoins(
+    input: CreditCoinsInput,
+    now = new Date(),
+  ): Promise<{ applied: boolean; wallet: WalletSnapshot }> {
+    return this.withTx(async (client) => {
+      const row = await this.ensureLockedAccount(client, input.userId, now)
+      const paidDelta = Math.max(0, Math.floor(input.paidDelta ?? 0))
+      const promoDelta = Math.max(0, Math.floor(input.promoDelta ?? 0))
+      const ins = await client.query(
+        `INSERT INTO wallet_ledger (user_id, delta_paid, delta_promo, reason, idempotency_key, ref_id, created_at)
+         VALUES ($1, $2, $3, $4, $5, $6, $7)
+         ON CONFLICT (idempotency_key) DO NOTHING
+         RETURNING id`,
+        [
+          input.userId,
+          paidDelta,
+          promoDelta,
+          input.reason,
+          input.idempotencyKey,
+          input.refId ?? null,
+          now,
+        ],
+      )
+      if (!ins.rowCount) {
+        return { applied: false, wallet: await this.buildSnapshot(client, row, now) }
+      }
+
+      row.paid_balance += paidDelta
+      if (promoDelta > 0) {
+        row.promo_balance += promoDelta
+        row.promo_expires_at = new Date(
+          now.getTime() + (input.promoTtlDays ?? PROMO_COINS_TTL_DAYS) * 86_400_000,
+        )
+      }
+      if (input.markFirstTopupClaimed) {
+        row.first_topup_claimed = true
+      }
+      if (input.extendPassDays && input.extendPassDays > 0) {
+        const baseMs = Math.max(now.getTime(), row.pass_active_until?.getTime() ?? 0)
+        row.pass_active_until = new Date(baseMs + input.extendPassDays * 86_400_000)
+      }
+
+      await client.query(
+        `UPDATE wallet_accounts
+         SET paid_balance = $2,
+             promo_balance = $3,
+             promo_expires_at = $4,
+             first_topup_claimed = $5,
+             pass_active_until = $6,
+             updated_at = $7
+         WHERE user_id = $1`,
+        [
+          input.userId,
+          row.paid_balance,
+          row.promo_balance,
+          row.promo_expires_at,
+          row.first_topup_claimed,
+          row.pass_active_until,
+          now,
+        ],
+      )
+
+      return { applied: true, wallet: await this.buildSnapshot(client, row, now) }
+    })
+  }
+
+  async redeemPromoCode(
+    userId: string,
+    rawCode: string,
+    now = new Date(),
+  ): Promise<RedeemPromoResult> {
+    const code = normalizePromoCode(rawCode)
+    if (!code) return { status: 'not_found', code: '', coinsAwarded: 0, wallet: null }
+
+    return this.withTx(async (client) => {
+      const codeRes = await client.query<{
+        code: string
+        coins: number
+        max_redemptions: number
+        redemptions_count: number
+        active: boolean
+      }>(
+        `SELECT code, coins, max_redemptions, redemptions_count, active
+         FROM promo_codes
+         WHERE code = $1
+         FOR UPDATE`,
+        [code],
+      )
+      const promo = codeRes.rows[0]
+      if (!promo?.active) {
+        return { status: 'not_found', code, coinsAwarded: 0, wallet: null }
+      }
+
+      const row = await this.ensureLockedAccount(client, userId, now)
+      const prev = await client.query(
+        'SELECT 1 FROM promo_redemptions WHERE code = $1 AND user_id = $2',
+        [code, userId],
+      )
+      if (prev.rowCount && prev.rowCount > 0) {
+        return {
+          status: 'already_redeemed',
+          code,
+          coinsAwarded: 0,
+          wallet: await this.buildSnapshot(client, row, now),
+        }
+      }
+      if (promo.redemptions_count >= promo.max_redemptions) {
+        return {
+          status: 'exhausted',
+          code,
+          coinsAwarded: 0,
+          wallet: await this.buildSnapshot(client, row, now),
+        }
+      }
+
+      await client.query(
+        'INSERT INTO promo_redemptions (code, user_id, redeemed_at) VALUES ($1, $2, $3)',
+        [code, userId, now],
+      )
+      await client.query(
+        'UPDATE promo_codes SET redemptions_count = redemptions_count + 1 WHERE code = $1',
+        [code],
+      )
+      await client.query(
+        `INSERT INTO wallet_ledger (user_id, delta_paid, delta_promo, reason, idempotency_key, ref_id, created_at)
+         VALUES ($1, 0, $2, $3, $4, $5, $6)
+         ON CONFLICT (idempotency_key) DO NOTHING`,
+        [userId, promo.coins, `promo_code:${code}`, `promo_code:${code}:${userId}`, code, now],
+      )
+
+      const nextExp = new Date(now.getTime() + PROMO_COINS_TTL_DAYS * 86_400_000)
+      row.promo_balance += promo.coins
+      row.promo_expires_at = nextExp
+      await client.query(
+        `UPDATE wallet_accounts
+         SET promo_balance = $2, promo_expires_at = $3, updated_at = $4
+         WHERE user_id = $1`,
+        [userId, row.promo_balance, nextExp, now],
+      )
+
+      return {
+        status: 'redeemed',
+        code,
+        coinsAwarded: promo.coins,
+        wallet: await this.buildSnapshot(client, row, now),
+      }
+    })
+  }
+}

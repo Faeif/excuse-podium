@@ -3,6 +3,7 @@ import { JoinRoomResponse, type Player, type RoomSnapshot } from '@ep/contracts'
 import { type FormEvent, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button, Card, Sticker, Toast } from '../../ui/index.ts'
+import { PhoneWaitingView } from './PhoneWaitingView.tsx'
 
 export interface PhoneJoinViewProps {
   roomCode: string
@@ -38,14 +39,15 @@ const KNOWN_ERROR_CODES = new Set([
   'INVALID_ROOM_TOKEN',
 ])
 
+/** Unified sessionStorage key shared with PhoneJoinPage, StageFrame, and VoiceCloneStudio. */
 export function getRoomTokenStorageKey(roomCode: string): string {
-  return `ep:room:${roomCode.toUpperCase()}:token`
+  return `ep:roomToken:${roomCode.toUpperCase()}`
 }
 
 function readStoredToken(roomCode: string): string | null {
   if (typeof window === 'undefined') return null
   try {
-    return window.localStorage.getItem(getRoomTokenStorageKey(roomCode))
+    return window.sessionStorage.getItem(getRoomTokenStorageKey(roomCode))
   } catch {
     return null
   }
@@ -55,8 +57,8 @@ function writeStoredToken(roomCode: string, token: string | null): void {
   if (typeof window === 'undefined') return
   try {
     const key = getRoomTokenStorageKey(roomCode)
-    if (token) window.localStorage.setItem(key, token)
-    else window.localStorage.removeItem(key)
+    if (token) window.sessionStorage.setItem(key, token)
+    else window.sessionStorage.removeItem(key)
   } catch {
     // Ignore storage quota / private mode errors
   }
@@ -159,6 +161,7 @@ export function PhoneJoinView({
         body: JSON.stringify({
           displayName: nickname.trim(),
           preferredRole,
+          avatarId: selectedAvatarId,
         }),
       })
       if (!res.ok) {
@@ -196,117 +199,19 @@ export function PhoneJoinView({
     )
   }
 
-  // Waiting Screen matching Purist 7-11-waiting-player (Defendant) & 7-02-waiting (Jury)
   if (joinedPlayer) {
-    const playerCount = snapshot?.players.filter((p) => p.role !== 'host').length ?? 1
-    const recordSeconds = snapshot?.rules.seconds.record ?? 15
-    const sabotageLimit = snapshot?.rules.limits.sabotagePerJuror ?? 2
-    const isDefendant = joinedPlayer.role === 'defendant'
-
     return (
-      <div
-        className="flex flex-1 flex-col items-center justify-between gap-6 py-4 text-center"
-        data-testid="phone-waiting-card"
-      >
-        <div className="flex w-full flex-col items-center gap-4">
-          <p className="font-display text-small font-bold text-cream-dim">
-            {isDefendant
-              ? t('phone.topMetaStage', { code: roomCode, stage: stageTitle })
-              : t('phone.topMetaCount', { code: roomCode, count: playerCount })}
-          </p>
-
-          <div className="flex flex-col items-center gap-1">
-            <p className="font-display text-lead font-bold text-marquee">
-              {isDefendant ? t('phone.defendantEyebrow') : t('phone.juryEyebrow')}
-            </p>
-            <h1 className="font-display text-hero leading-none font-black italic text-cream">
-              {isDefendant
-                ? t('phone.defendantHeading', { seat: joinedPlayer.seat })
-                : t('phone.juryHeading')}
-            </h1>
-          </div>
-
-          {isDefendant ? (
-            <div className="flex h-40 w-40 items-center justify-center overflow-hidden rounded-pill border-4 border-chaos bg-cream shadow-stage">
-              {selectedAvatarUrl ? (
-                <img
-                  src={selectedAvatarUrl}
-                  alt={joinedPlayer.displayName}
-                  loading="eager"
-                  decoding="sync"
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <Sticker id="sticker.mic" size="lg" />
-              )}
-            </div>
-          ) : (
-            <div className="py-2">
-              <Sticker id="sticker.fire" size="lg" />
-            </div>
-          )}
-
-          <p
-            data-testid="phone-joined-name"
-            className="font-display text-body font-bold text-saved"
-          >
-            {t('phone.yourName', { name: joinedPlayer.displayName })}
-          </p>
-
-          <div className="w-full rounded-card border border-cream/15 bg-ink-soft p-5 text-left">
-            {isDefendant ? (
-              <ol className="flex flex-col gap-3.5 text-label leading-snug text-cream">
-                {[
-                  t('phone.defendantStep1'),
-                  t('phone.defendantStep2'),
-                  t('phone.defendantStep3', { seconds: recordSeconds }),
-                ].map((step, i) => (
-                  <li key={step} className="flex items-start gap-3">
-                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-pill bg-marquee font-display text-caption font-black text-ink">
-                      {i + 1}
-                    </span>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <ul className="flex flex-col gap-3 text-label leading-snug text-cream">
-                {[
-                  t('phone.juryRule1'),
-                  t('phone.juryRule2', { limit: sabotageLimit }),
-                  t('phone.juryRule3'),
-                  t('phone.juryRule4'),
-                ].map((rule) => (
-                  <li key={rule} className="flex items-start gap-3">
-                    <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-pill bg-marquee" />
-                    <span>{rule}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-
-          {isDefendant && (
-            <p className="text-caption text-cream-dim">{t('phone.defendantMicHint')}</p>
-          )}
-        </div>
-
-        <div className="flex flex-col items-center gap-2 pt-2">
-          <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 animate-pulse rounded-pill bg-marquee" />
-            <span className="font-display text-body font-bold text-cream">
-              {t('phone.waitingHost')}
-            </span>
-          </div>
-          <Button size="sm" variant="ghost" onClick={handleLeave}>
-            {t('phone.leaveSeat')}
-          </Button>
-        </div>
-      </div>
+      <PhoneWaitingView
+        roomCode={roomCode}
+        stageTitle={stageTitle}
+        snapshot={snapshot}
+        player={joinedPlayer}
+        fallbackAvatarId={selectedAvatarId}
+        onLeave={handleLeave}
+      />
     )
   }
 
-  // Join Form matching Purist 7-01-join
   return (
     <div className="flex flex-1 flex-col justify-between gap-6 py-3">
       <div className="flex flex-col gap-5">
@@ -321,7 +226,6 @@ export function PhoneJoinView({
           <p className="text-small text-cream-dim">{t('phone.joinSubtitle')}</p>
         </div>
 
-        {/* 4-Tile Room Code display matching Purist 7-01-join */}
         <div className="grid grid-cols-4 gap-3">
           {codeTiles.map(({ pos, ch }) => (
             <div
@@ -362,7 +266,6 @@ export function PhoneJoinView({
             />
           </label>
 
-          {/* PDPA Consent Checkbox matching Purist 7-01-join */}
           <label className="flex cursor-pointer items-start gap-3">
             <input
               type="checkbox"
@@ -375,7 +278,6 @@ export function PhoneJoinView({
             </span>
           </label>
 
-          {/* Avatar Picker Card matching Purist 7-01-join */}
           <div className="flex items-center justify-between gap-3 rounded-card border-2 border-cream/15 bg-ink-soft p-3.5">
             <div className="flex items-center gap-3">
               <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-pill border-3 border-marquee bg-cream">
@@ -409,7 +311,6 @@ export function PhoneJoinView({
             </button>
           </div>
 
-          {/* Role Picker */}
           <div className="grid grid-cols-2 gap-2.5">
             <Button
               type="button"

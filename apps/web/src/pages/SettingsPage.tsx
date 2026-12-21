@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { HostAudioMixer } from '../sfx/mixer.ts'
 import { Card, LanguageSwitcher, StageFrame } from '../ui/index.ts'
+import { VoiceCloneStudio } from '../voice/VoiceCloneStudio.tsx'
 
 const TABS = [
   { id: 'audio', labelKey: 'pages.settings.tabAudio' },
@@ -51,78 +52,81 @@ export function SettingsPage() {
 
         <section className="flex flex-col gap-4 md:col-span-9">
           {tab === 'audio' ? (
-            <Card variant="stage" className="flex flex-col gap-5 p-6">
-              <h2 className="font-display text-title font-extrabold text-cream">
-                {t('pages.settings.volumeHeading')}
-              </h2>
+            <>
+              <Card variant="stage" className="flex flex-col gap-5 p-6">
+                <h2 className="font-display text-title font-extrabold text-cream">
+                  {t('pages.settings.volumeHeading')}
+                </h2>
 
-              <div className="flex flex-col gap-4">
-                {(
-                  [
-                    {
-                      key: 'voice',
-                      label: t('pages.settings.voiceLabel'),
-                      val: mixState.voiceVolume,
-                      onChange: (v: number) => updateVolumes({ voice: v }),
-                    },
-                    {
-                      key: 'sfx',
-                      label: t('pages.settings.sfxLabel'),
-                      val: mixState.sfxVolume,
-                      onChange: (v: number) => updateVolumes({ sfx: v }),
-                    },
-                    {
-                      key: 'music',
-                      label: t('pages.settings.musicLabel'),
-                      val: mixState.musicVolume,
-                      onChange: (v: number) => updateVolumes({ music: v }),
-                    },
-                  ] as const
-                ).map((row) => {
-                  const pct = Math.round(row.val * 100)
-                  return (
-                    <label key={row.key} className="grid grid-cols-12 items-center gap-4">
-                      <span className="col-span-4 font-display text-body font-bold text-cream">
-                        {row.label}
-                      </span>
-                      <input
-                        type="range"
-                        min={0}
-                        max={100}
-                        step={1}
-                        value={pct}
-                        aria-label={row.label}
-                        onChange={(e) => row.onChange(Number(e.target.value) / 100)}
-                        className="col-span-6 h-2 cursor-pointer accent-marquee"
-                      />
-                      <span className="col-span-2 text-right font-display text-body font-bold tabular-nums text-cream-dim">
-                        {pct}%
-                      </span>
-                    </label>
-                  )
-                })}
-              </div>
+                <div className="flex flex-col gap-4">
+                  {(
+                    [
+                      {
+                        key: 'voice',
+                        label: t('pages.settings.voiceLabel'),
+                        val: mixState.voiceVolume,
+                        onChange: (v: number) => updateVolumes({ voice: v }),
+                      },
+                      {
+                        key: 'sfx',
+                        label: t('pages.settings.sfxLabel'),
+                        val: mixState.sfxVolume,
+                        onChange: (v: number) => updateVolumes({ sfx: v }),
+                      },
+                      {
+                        key: 'music',
+                        label: t('pages.settings.musicLabel'),
+                        val: mixState.musicVolume,
+                        onChange: (v: number) => updateVolumes({ music: v }),
+                      },
+                    ] as const
+                  ).map((row) => {
+                    const pct = Math.round(row.val * 100)
+                    return (
+                      <label key={row.key} className="grid grid-cols-12 items-center gap-4">
+                        <span className="col-span-4 font-display text-body font-bold text-cream">
+                          {row.label}
+                        </span>
+                        <input
+                          type="range"
+                          min={0}
+                          max={100}
+                          step={1}
+                          value={pct}
+                          aria-label={row.label}
+                          onChange={(e) => row.onChange(Number(e.target.value) / 100)}
+                          className="col-span-6 h-2 cursor-pointer accent-marquee"
+                        />
+                        <span className="col-span-2 text-right font-display text-body font-bold tabular-nums text-cream-dim">
+                          {pct}%
+                        </span>
+                      </label>
+                    )
+                  })}
+                </div>
 
-              <div className="border-t-2 border-ink pt-4">
-                <label className="flex cursor-pointer items-center justify-between gap-4">
-                  <div>
-                    <p className="font-display text-body font-bold text-cream">
-                      {t('pages.settings.duckTitle')}
-                    </p>
-                    <p className="text-small text-cream-dim">{t('pages.settings.duckDesc')}</p>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={mixState.autoDuckOnVoice}
-                    onChange={(e) => {
-                      mixer.setClarityOptions({ autoDuckOnVoice: e.target.checked })
-                      setMixState(mixer.getState())
-                    }}
-                    className="size-6 cursor-pointer accent-saved"
-                  />
-                </label>
-              </div>
-            </Card>
+                <div className="border-t-2 border-ink pt-4">
+                  <label className="flex cursor-pointer items-center justify-between gap-4">
+                    <div>
+                      <p className="font-display text-body font-bold text-cream">
+                        {t('pages.settings.duckTitle')}
+                      </p>
+                      <p className="text-small text-cream-dim">{t('pages.settings.duckDesc')}</p>
+                    </div>
+                    <input
+                      type="checkbox"
+                      checked={mixState.autoDuckOnVoice}
+                      onChange={(e) => {
+                        mixer.setClarityOptions({ autoDuckOnVoice: e.target.checked })
+                        setMixState(mixer.getState())
+                      }}
+                      className="size-6 cursor-pointer accent-saved"
+                    />
+                  </label>
+                </div>
+              </Card>
+              <VoiceCloneStudio />
+            </>
           ) : tab === 'display' ? (
             <Card variant="stage" className="flex flex-col gap-5 p-6">
               <h2 className="font-display text-title font-extrabold text-cream">

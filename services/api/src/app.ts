@@ -5,10 +5,12 @@ import { isAllowedMutationOrigin, sanitizeRequestId } from './domain/security.ts
 import type { ApiEnv } from './lib/env.ts'
 import { AppError } from './lib/errors.ts'
 import type { Logger } from './lib/logger.ts'
+import { type BillingRouteDeps, registerBillingRoutes } from './routes/billing.ts'
 import { type LiveTalkRouteDeps, registerLiveTalkRoutes } from './routes/liveTalk.ts'
 import { registerRoomRoutes } from './routes/rooms.ts'
 import { type RoomRealtimeDeps, registerRoomSseRoutes } from './routes/sse.ts'
 import { registerVoiceRoutes } from './routes/voice.ts'
+import { registerVoiceCloneRoutes, type VoiceCloneRouteDeps } from './routes/voiceClone.ts'
 
 export type AppDeps = {
   env: ApiEnv
@@ -18,6 +20,8 @@ export type AppDeps = {
   authHandler: (req: Request) => Promise<Response> | Response
   fetchFn?: typeof fetch
   liveTalk?: Omit<LiveTalkRouteDeps, 'env'>
+  billing?: Omit<BillingRouteDeps, 'env'>
+  voiceClone?: Omit<VoiceCloneRouteDeps, 'env'>
   roomRealtime?: RoomRealtimeDeps
 }
 
@@ -118,8 +122,22 @@ export function createApp(deps: AppDeps) {
     fetchFn: deps.fetchFn,
     isPlayerRevoked: sharedIsPlayerRevoked,
   })
+  registerVoiceCloneRoutes(app, {
+    env: deps.env,
+    walletStore: deps.billing?.walletStore,
+    getAuthUserId: deps.billing?.getAuthUserId,
+    fetchFn: deps.fetchFn,
+    ...deps.voiceClone,
+  })
+  registerBillingRoutes(app, {
+    env: deps.env,
+    fetchFn: deps.fetchFn,
+    ...deps.billing,
+  })
   registerLiveTalkRoutes(app, {
     env: deps.env,
+    walletStore: deps.billing?.walletStore,
+    fetchFn: deps.fetchFn,
     ...deps.liveTalk,
     isPlayerRevoked: sharedIsPlayerRevoked,
   })

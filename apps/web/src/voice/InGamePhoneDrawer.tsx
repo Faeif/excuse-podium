@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { DualToneText } from '../components/DualToneText.tsx'
 import { play } from '../sfx/sfx.ts'
 
 export interface DmContactThread {
@@ -28,6 +29,7 @@ export interface InGamePhoneDrawerProps {
   open: boolean
   layout?: 'mobile' | 'desktop'
   leadCharacterName: string
+  playerName?: string | null
   sceneActivityLabel?: string
   whispersRemaining: number
   maxWhispers: number
@@ -43,11 +45,16 @@ export interface InGamePhoneDrawerProps {
     requestVoiceNote: boolean
   }) => void
   onPlayVoiceNote?: (message: DmChatMessage) => void
+  onRequestVoiceNote?: (message: DmChatMessage) => void
+  voiceNoteStatus?: Readonly<Record<string, 'loading' | 'error'>>
+  voiceNoteCost?: number | null
   onUseUnlockedCard?: (cardTitle: string) => void
   onClose: () => void
 }
 
 const MAX_DM_CHARS = 240
+/** Turns with one contact before the lead starts to notice; a nudge, never a lock. */
+const CHATTY_RISK_TURNS = 3
 
 export function countTotalUnreadDms(
   threads: readonly Pick<DmContactThread, 'unreadCount'>[],
@@ -62,6 +69,12 @@ export function canSendToThread(
   if (thread.turnsUsed >= thread.maxTurns) return false
   if (thread.turnsUsed === 0 && whispersRemaining <= 0) return false
   return true
+}
+
+export function isChattyRisk(thread: Pick<DmContactThread, 'turnsUsed' | 'isGossipRisk'>): boolean {
+  return (
+    thread.turnsUsed >= CHATTY_RISK_TURNS || (thread.turnsUsed > 0 && Boolean(thread.isGossipRisk))
+  )
 }
 
 export function sliceByCodePoints(raw: string, maxCodePoints: number): string {
@@ -82,6 +95,7 @@ export function InGamePhoneDrawer({
   open,
   layout = 'mobile',
   leadCharacterName,
+  playerName = null,
   sceneActivityLabel,
   whispersRemaining,
   maxWhispers,
@@ -93,12 +107,14 @@ export function InGamePhoneDrawer({
   onSelectThread,
   onSendMessage,
   onPlayVoiceNote,
+  onRequestVoiceNote,
+  voiceNoteStatus = {},
+  voiceNoteCost = null,
   onUseUnlockedCard,
   onClose,
 }: InGamePhoneDrawerProps) {
   const { t } = useTranslation()
   const [draftsByThread, setDraftsByThread] = useState<Record<string, string>>({})
-  const [wantVoiceNote, setWantVoiceNote] = useState(true)
 
   useEffect(() => {
     if (!open) return
@@ -142,7 +158,7 @@ export function InGamePhoneDrawer({
     onSendMessage({
       targetCharacterId: activeThread.characterId,
       message: clean,
-      requestVoiceNote: wantVoiceNote,
+      requestVoiceNote: false,
     })
     setThreadDraft('')
   }
@@ -331,17 +347,46 @@ export function InGamePhoneDrawer({
                           : 'border-ink-soft bg-ink-soft text-cream'
                       }`}
                     >
-                      <p className="break-words">{msg.text}</p>
-                      {msg.voiceNoteLabel && msg.voiceNoteUrl && onPlayVoiceNote && (
+                      {msg.sender === 'npc' ? (
+                        <DualToneText text={msg.text} surface="dark" playerName={playerName} />
+                      ) : (
+                        <p className="break-words">{msg.text}</p>
+                      )}
+                      {msg.voiceNoteUrl && onPlayVoiceNote && (
                         <button
                           type="button"
                           onClick={() => onPlayVoiceNote(msg)}
-                          className="mt-2 flex items-center gap-2 rounded-pill border-2 border-ink bg-logic px-3 py-1 font-display text-micro font-bold text-cream"
+                          className="mt-2 flex min-h-11 items-center gap-2 rounded-pill border-2 border-ink bg-logic px-3 py-1 font-display text-micro font-bold text-cream"
                         >
                           <span>{t('voice.phone.playVoiceNote')}</span>
-                          <span>{msg.voiceNoteLabel}</span>
+                          {msg.voiceNoteLabel && <span>{msg.voiceNoteLabel}</span>}
                         </button>
                       )}
+                      {msg.sender === 'npc' &&
+                        !msg.voiceNoteUrl &&
+                        onRequestVoiceNote &&
+                        voiceNoteCost !== null && (
+                          <button
+                            type="button"
+                            disabled={voiceNoteStatus[msg.id] === 'loading'}
+                            aria-busy={voiceNoteStatus[msg.id] === 'loading'}
+                            onClick={() => {
+                              play('tap')
+                              onRequestVoiceNote(msg)
+                            }}
+                            className={`mt-2 flex min-h-11 items-center gap-2 rounded-pill border-2 px-3 py-1 font-display text-micro font-bold disabled:opacity-70 ${
+                              voiceNoteStatus[msg.id] === 'error'
+                                ? 'border-onair bg-ink text-onair'
+                                : 'border-ink bg-marquee text-ink'
+                            }`}
+                          >
+                            {voiceNoteStatus[msg.id] === 'loading'
+                              ? t('voice.phone.requestVoiceNoteLoading')
+                              : voiceNoteStatus[msg.id] === 'error'
+                                ? t('voice.phone.requestVoiceNoteRetry')
+                                : t('voice.phone.requestVoiceNote', { cost: voiceNoteCost })}
+                          </button>
+                        )}
                     </div>
                   </div>
                 ))
@@ -370,21 +415,12 @@ export function InGamePhoneDrawer({
             {/* Composer */}
             <footer className="border-t-2 border-ink-soft bg-ink-soft p-3">
               <div className="mb-2 flex items-center justify-between gap-2">
-                <button
-                  type="button"
-                  aria-pressed={wantVoiceNote}
-                  onClick={() => setWantVoiceNote((prev) => !prev)}
-                  className={`rounded-pill border-2 px-3 py-1 font-display text-micro font-bold ${
-                    wantVoiceNote
-                      ? 'border-ink bg-drama text-ink'
-                      : 'border-muted bg-ink text-cream-dim'
-                  }`}
-                >
-                  {wantVoiceNote
-                    ? t('voice.phone.wantVoiceNoteOn')
-                    : t('voice.phone.wantVoiceNoteOff')}
-                </button>
-                <span className="text-micro text-cream-dim">
+                <span className="font-display text-micro font-bold text-drama">
+                  {isChattyRisk(activeThread)
+                    ? t('voice.phone.chattyRisk', { lead: leadCharacterName })
+                    : ''}
+                </span>
+                <span className="shrink-0 text-micro text-cream-dim">
                   {[...draft].length}/{MAX_DM_CHARS}
                 </span>
               </div>

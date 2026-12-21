@@ -406,4 +406,37 @@ describe.runIf(shouldRunRedisTests)('2-instance Hono SSE fan-out & Redis FSM int
       snapshot: { phase: 'EYECATCH', seq: 2 },
     })
   })
+
+  test('CREATE_ROOM_LUA creates rooms atomically with NX and supports live POST /join over Redis', async () => {
+    const newCode = 'K7M9'
+    await instanceA.pub.del(roomStateKey(newCode), roomSeqKey(newCode))
+    try {
+      const snap = makeSnapshot(newCode, { phase: 'LOBBY', seq: 1 })
+      const firstCreate = await instanceA.store.createRoom(snap)
+      const dupCreate = await instanceA.store.createRoom(snap)
+      expect(firstCreate).toBe(true)
+      expect(dupCreate).toBe(false)
+
+      const joinRes = await instanceA.app.request(`/api/rooms/${newCode}/join`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          displayName: 'Mint',
+          preferredRole: 'defendant',
+          avatarId: 'avatar.f1-creator',
+        }),
+      })
+      expect(joinRes.status).toBe(201)
+      const joined = (await joinRes.json()) as {
+        player: { displayName: string; role: string; avatarId?: string }
+        snapshot: { seq: number }
+      }
+      expect(joined.player.displayName).toBe('Mint')
+      expect(joined.player.role).toBe('defendant')
+      expect(joined.player.avatarId).toBe('avatar.f1-creator')
+      expect(joined.snapshot.seq).toBe(2)
+    } finally {
+      await instanceA.pub.del(roomStateKey(newCode), roomSeqKey(newCode))
+    }
+  })
 })

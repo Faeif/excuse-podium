@@ -264,4 +264,70 @@ describe('POST /api/rooms & POST /api/rooms/:code/join', () => {
     expect(limited.status).toBe(429)
     expect(await limited.json()).toEqual({ error: 'RATE_LIMITED' })
   })
+
+  test('rejects unknown stageId, persists avatarId, and forces mid-game joiners into jury role', async () => {
+    const { app, store } = makeTestApp()
+
+    const badStage = await app.request('/api/rooms', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ stageId: 'nonexistent-stage', locale: 'th', mode: 'party' }),
+    })
+    expect(badStage.status).toBe(400)
+
+    const createdRes = await app.request('/api/rooms', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ stageId: 'classroom-r301', locale: 'th', mode: 'party' }),
+    })
+    const { roomCode, snapshot } = (await createdRes.json()) as {
+      roomCode: string
+      snapshot: RoomSnapshot
+    }
+
+    // Lobby join persists chosen avatarId
+    const lobbyJoin = await app.request(`/api/rooms/${roomCode}/join`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        displayName: 'Mint',
+        preferredRole: 'defendant',
+        avatarId: 'avatar.x1-cat',
+      }),
+    })
+    expect(lobbyJoin.status).toBe(201)
+    const lobbyBody = (await lobbyJoin.json()) as {
+      player: { role: string; avatarId?: string }
+    }
+    expect(lobbyBody.player.role).toBe('defendant')
+    expect(lobbyBody.player.avatarId).toBe('avatar.x1-cat')
+
+    // Advance room out of LOBBY -> mid-game joiner requesting defendant MUST be assigned jury
+    const current = await store.getSnapshot(roomCode)
+    expect(current).not.toBeNull()
+    if (!current) throw new Error('expected snapshot')
+    await store.commitTransition(
+      current.seq,
+      { ...current, phase: 'SABOTAGE', seq: current.seq + 1 },
+      {
+        type: 'phase.changed',
+        roomCode,
+        seq: current.seq + 1,
+        serverNow: Date.now(),
+        phase: 'SABOTAGE',
+        phaseEndsAt: null,
+        activeDefendantSeat: null,
+      },
+    )
+
+    const lateJoin = await app.request(`/api/rooms/${roomCode}/join`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ displayName: 'Latecomer', preferredRole: 'defendant' }),
+    })
+    expect(lateJoin.status).toBe(201)
+    const lateBody = (await lateJoin.json()) as { player: { role: string; seat: number } }
+    expect(lateBody.player.role).toBe('jury')
+    expect(lateBody.player.seat).toBeGreaterThan(snapshot.rules.defendantsPerRound)
+  })
 })

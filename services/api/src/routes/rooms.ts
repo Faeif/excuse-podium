@@ -1,5 +1,6 @@
 import { randomBytes } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import {
   CreateRoomRequest,
   GameRules,
@@ -33,7 +34,7 @@ export type RoomRouteDeps = {
   joinRateLimitPerMin?: number
 }
 
-const PLAYER_TOKEN_TTL_SEC = 3 * 60 * 60
+const PLAYER_TOKEN_TTL_SEC = 4 * 60 * 60
 const DEFAULT_MAX_PLAYERS = 64
 const DEFAULT_CREATE_LIMIT_PER_MIN = 20
 const DEFAULT_JOIN_LIMIT_PER_MIN = 30
@@ -41,6 +42,7 @@ const CREATE_CODE_ATTEMPTS = 5
 const JOIN_CAS_ATTEMPTS = 3
 
 let cachedRules: GameRules | null = null
+let cachedOfficialStageIds: Set<string> | null = null
 
 function loadDefaultRules(): GameRules {
   if (cachedRules) return cachedRules
@@ -49,9 +51,29 @@ function loadDefaultRules(): GameRules {
   return cachedRules
 }
 
+function loadOfficialStageIds(): Set<string> {
+  if (cachedOfficialStageIds) return cachedOfficialStageIds
+  const stagesDir = fileURLToPath(new URL('../../../../packages/scenarios/stages', import.meta.url))
+  if (!existsSync(stagesDir)) {
+    cachedOfficialStageIds = new Set(['classroom-r301'])
+    return cachedOfficialStageIds
+  }
+  const ids = readdirSync(stagesDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+  cachedOfficialStageIds = new Set(ids)
+  return cachedOfficialStageIds
+}
+
 function extractClientIp(req: Request): string {
-  const forwarded = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
-  return forwarded || req.headers.get('x-real-ip')?.trim() || 'local'
+  const realIp = req.headers.get('x-real-ip')?.trim()
+  if (realIp) return realIp
+  // Behind GCP HTTP(S) LB, client-supplied XFF values are prepended; the rightmost hop is LB-appended.
+  const hops = (req.headers.get('x-forwarded-for') ?? '')
+    .split(',')
+    .map((part) => part.trim())
+    .filter(Boolean)
+  return hops.at(-1) || 'local'
 }
 
 function parseRoomCodeParam(raw: string): string {
@@ -148,6 +170,9 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
     }
     const parsed = CreateRoomRequest.safeParse(rawBody)
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+    if (!loadOfficialStageIds().has(parsed.data.stageId)) {
+      throw new AppError(400, 'BAD_REQUEST')
+    }
 
     const nowMs = Date.now()
     for (let attempt = 0; attempt < CREATE_CODE_ATTEMPTS; attempt++) {
@@ -259,7 +284,9 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
       )
       if (!nameRes.ok) throw new AppError(400, nameRes.code)
 
-      const allocation = allocateSeat(snapshot, parsed.data.preferredRole, maxPlayers)
+      // Mid-game joiners can only spectate/sabotage as jury, never inject a defendant mid-round
+      const effectiveRole = snapshot.phase === 'LOBBY' ? parsed.data.preferredRole : 'jury'
+      const allocation = allocateSeat(snapshot, effectiveRole, maxPlayers)
       if (!allocation) throw new AppError(409, 'ROOM_FULL')
 
       const nowMs = Date.now()
@@ -269,6 +296,7 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
         role: allocation.role,
         displayName: nameRes.displayName,
         connected: true,
+        ...(parsed.data.avatarId ? { avatarId: parsed.data.avatarId } : {}),
       }
       const nextSnapshot: RoomSnapshot = {
         ...snapshot,

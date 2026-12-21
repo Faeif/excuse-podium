@@ -279,14 +279,14 @@ describe('Data-driven In-Game Phone DM & LRU Quota (#29 AI-04)', () => {
       'Chef Zorb',
     )
 
-    // Turn 3 hits QUOTA_EXCEEDED despite spoofed sceneId
+    // Free text DM unlocked: Turn 3 succeeds cleanly without anti-fun hard-lock
     const r3 = await sendDm({
       sceneId: 'spoofed-scene-3',
       targetCharacterId: 'chef-zorb',
       senderDisplayName: 'Pilot',
       message: 'One more!',
     })
-    expect(r3.status).toBe(429)
+    expect(r3.status).toBe(200)
 
     // Whisper #2 to data-driven gossipRisk character 'astro-blabber' triggers leak on turn 2
     expect(
@@ -308,13 +308,13 @@ describe('Data-driven In-Game Phone DM & LRU Quota (#29 AI-04)', () => {
       whispersRemaining: number
       observableEvent: { gossipLeakTriggered: boolean; gossipLeakLine: string | null }
     }
-    expect(gb2.whispersRemaining).toBe(0)
+    expect(gb2.whispersRemaining).toBe(MAX_WHISPERS_PER_SCENE - 2)
     expect(gb2.observableEvent.gossipLeakTriggered).toBe(true)
     expect(gb2.observableEvent.gossipLeakLine).toContain('Astro Blabber')
   })
 
   test('LruDmQuotaStore refreshes recency on access so active entries are not evicted first', () => {
-    const store = new LruDmQuotaStore(2)
+    const store = new LruDmQuotaStore(2, { maxWhispers: 2, maxTurnsPerWhisper: 2 })
     expect(store.consume('k1', 'a').allowed).toBe(true)
     expect(store.consume('k2', 'a').allowed).toBe(true)
     // Touch k1 so k2 becomes least-recently-used
@@ -323,8 +323,8 @@ describe('Data-driven In-Game Phone DM & LRU Quota (#29 AI-04)', () => {
     expect(store.consume('k3', 'a').allowed).toBe(true)
     // k1 is still at max turns -> blocked
     expect(store.consume('k1', 'a').allowed).toBe(false)
-    expect(MAX_WHISPERS_PER_SCENE).toBe(2)
-    expect(MAX_TURNS_PER_WHISPER).toBe(2)
+    expect(MAX_WHISPERS_PER_SCENE).toBe(10)
+    expect(MAX_TURNS_PER_WHISPER).toBe(30)
   })
 
   test('sanitizeSpokenTextForTts strips non-spoken symbols and createLiveDmDispatcher wires Gemini/OpenRouter + Soniox whisper', async () => {
@@ -334,6 +334,7 @@ describe('Data-driven In-Game Phone DM & LRU Quota (#29 AI-04)', () => {
 
     const seenUrls: string[] = []
     const seenModels: string[] = []
+    let ttsBody: Record<string, unknown> | null = null
     const dispatcher = createLiveDmDispatcher({
       llmMode: 'auto',
       geminiApiKey: 'gm-test',
@@ -353,6 +354,7 @@ describe('Data-driven In-Game Phone DM & LRU Quota (#29 AI-04)', () => {
             choices: [{ message: { content: '**ชู่ว์!** เดี๋ยวช่วยเตี๊ยมให้นะ 😂' } }],
           })
         }
+        ttsBody = JSON.parse(String(init?.body ?? '{}')) as Record<string, unknown>
         return new Response(new Uint8Array([0x49, 0x44, 0x33]), {
           status: 200,
           headers: { 'content-type': 'audio/mpeg' },
@@ -379,6 +381,7 @@ describe('Data-driven In-Game Phone DM & LRU Quota (#29 AI-04)', () => {
     expect(seenModels).toEqual(['google/gemini-3.1-flash-lite', 'anthropic/claude-haiku-5.5'])
     expect(seenUrls.some((u) => u.includes('generativelanguage.googleapis.com'))).toBe(false)
     expect(seenUrls.some((u) => u.includes('tts-rt.soniox.com/tts'))).toBe(true)
+    expect(ttsBody).toMatchObject({ model: 'tts-rt-v2', language: 'th' })
     expect(res.replyText).toBe('ชู่ว์! เดี๋ยวช่วยเตี๊ยมให้นะ')
     expect(res.voiceNoteAudioUrl).toMatch(/^data:audio\/mpeg;base64,/)
   })

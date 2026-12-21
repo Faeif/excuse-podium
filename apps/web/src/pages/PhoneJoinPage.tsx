@@ -1,9 +1,9 @@
 import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams, useSearch } from 'wouter'
 import { stages } from '../content.ts'
-import { PhoneJoinView } from '../features/phone-join/PhoneJoinView.tsx'
+import { getRoomTokenStorageKey, PhoneJoinView } from '../features/phone-join/PhoneJoinView.tsx'
 import {
   buildFakeLiveDemoPayload,
   buildFakeRoomSnapshot,
@@ -12,14 +12,15 @@ import {
   isFakeRoomEnabled,
 } from '../lib/fakeRoom.ts'
 import { useRoomStream } from '../lib/sse.ts'
+import { readSavedPlayerName } from '../lib/storyFormat.ts'
 import { detectInAppBrowser, getInAppBrowserBannerText } from '../lib/ua.ts'
 import { Button, Card, PhoneShell, Pill } from '../ui/index.ts'
 import { DefendantRecorder } from '../voice/DefendantRecorder.tsx'
-import { LiveTalkStage } from '../voice/LiveTalkStage.tsx'
-import { useLiveTalkSession } from '../voice/useLiveTalkSession.ts'
+import { type LiveTalkBilling, LiveTalkStage } from '../voice/LiveTalkStage.tsx'
+import { MAX_WHISPERS_PER_SCENE, useLiveTalkSession } from '../voice/useLiveTalkSession.ts'
 
 export function PhoneJoinPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const params = useParams<{ code: string }>()
   const search = useSearch()
   const qs = new URLSearchParams(search)
@@ -32,20 +33,45 @@ export function PhoneJoinPage() {
     FAKE_PHASE_ORDER.includes(initialFakePhase) ? initialFakePhase : 'RECORD',
   )
   const [lastSubmitText, setLastSubmitText] = useState<string | null>(null)
-  const [playerToken, setPlayerToken] = useState<string | null>(() => qs.get('token'))
+  const [savedPlayerName] = useState(readSavedPlayerName)
+
+  const queryToken = qs.get('token')
+  const tokenStorageKey = getRoomTokenStorageKey(roomCode)
+  const [joinedToken, setJoinedToken] = useState<string | null>(() => {
+    if (queryToken) return queryToken
+    if (typeof window === 'undefined') return null
+    try {
+      return window.sessionStorage.getItem(tokenStorageKey)
+    } catch {
+      return null
+    }
+  })
+  const playerToken = queryToken ?? joinedToken
+
+  useEffect(() => {
+    if (!queryToken || typeof window === 'undefined') return
+    try {
+      window.sessionStorage.setItem(tokenStorageKey, queryToken)
+    } catch {
+      // Ignore private-mode storage restrictions
+    }
+  }, [queryToken, tokenStorageKey])
+
+  const requestedPhase = qs.get('phase')
+  const directLiveMode = !fakeMode && requestedPhase === 'LIVE' && Boolean(playerToken)
 
   const { state: liveStream } = useRoomStream({
     roomCode,
     token: playerToken,
-    enabled: !fakeMode && Boolean(playerToken),
+    enabled: !fakeMode && !directLiveMode && Boolean(playerToken),
   })
 
   const handleJoined = useCallback((result: { playerToken: string }) => {
-    setPlayerToken(result.playerToken)
+    setJoinedToken(result.playerToken)
   }, [])
 
   const handleLeave = useCallback(() => {
-    setPlayerToken(null)
+    setJoinedToken(null)
   }, [])
 
   const snapshot = useMemo(
@@ -60,7 +86,9 @@ export function PhoneJoinPage() {
     [fakeMode, roomCode, stageId, fakePhase, liveStream.snapshot],
   )
 
-  const activePhase: FakeDisplayPhase = fakeMode ? fakePhase : (snapshot?.phase ?? 'LOBBY')
+  const activePhase: FakeDisplayPhase = fakeMode
+    ? fakePhase
+    : (snapshot?.phase ?? (directLiveMode ? 'LIVE' : 'LOBBY'))
   const stageView = stages.find((s) => s.spec.id === (snapshot?.stageId ?? stageId)) ?? stages[0]
   const bgId = stageView?.spec.backdrop as AssetId | undefined
   const bgUrl = bgId && hasAsset(bgId) ? assetUrl(bgId, 768) : null
@@ -79,12 +107,22 @@ export function PhoneJoinPage() {
     enabled: !fakeMode && activePhase === 'LIVE' && Boolean(playerToken),
     roomCode,
     playerToken,
-    displayName: snapshot?.players[1]?.displayName ?? demoPayload.recorderDefendantName,
+    displayName:
+      snapshot?.players[1]?.displayName ?? (savedPlayerName || demoPayload.recorderDefendantName),
     sceneId: stageView?.spec.id ?? stageId,
     leadCharacterId: leadCastId,
     initialThreads: demoPayload.dmThreads,
     initialLine: demoPayload.characterLine,
+    defaultCurrency: i18n.language.startsWith('th') ? 'thb' : 'usd',
   })
+  const billing: LiveTalkBilling = {
+    ...liveSession,
+    wallet: fakeMode ? demoPayload.wallet : liveSession.wallet,
+    claimDailyCheckin: () => void liveSession.claimDailyCheckin(),
+    startCheckout: (packId, currency) => void liveSession.startCheckout(packId, currency),
+    onRequestVoiceNote: (msg, targetCharacterId) =>
+      void liveSession.requestVoiceNote(msg.id, targetCharacterId, msg.text),
+  }
 
   // Full-bleed Live Talk + In-Game Secret Phone DM
   if (activePhase === 'LIVE') {
@@ -100,6 +138,7 @@ export function PhoneJoinPage() {
           characterName={demoPayload.leadCharacterName}
           characterPortraitUrl={leadAsset && hasAsset(leadAsset) ? assetUrl(leadAsset, 768) : null}
           characterLine={fakeMode ? demoPayload.characterLine : liveSession.characterLine}
+          playerName={savedPlayerName || null}
           liveTranscript={fakeMode ? '' : liveSession.liveTranscript}
           isConnected={fakeMode ? true : liveSession.isConnected}
           isAiSpeaking={fakeMode ? false : liveSession.isAiSpeaking}
@@ -107,8 +146,8 @@ export function PhoneJoinPage() {
           canSpeak={fakeMode ? true : liveSession.canSpeak}
           meters={demoPayload.meters}
           choices={demoPayload.choices}
-          whispersRemaining={fakeMode ? 2 : liveSession.whispersRemaining}
-          maxWhispers={2}
+          whispersRemaining={fakeMode ? MAX_WHISPERS_PER_SCENE : liveSession.whispersRemaining}
+          maxWhispers={MAX_WHISPERS_PER_SCENE}
           suspicionRisk={fakeMode ? 12 : liveSession.suspicionRisk}
           jealousyAlert={fakeMode ? null : liveSession.jealousyAlert}
           dmThreads={fakeMode ? demoPayload.dmThreads : liveSession.dmThreads}
@@ -121,6 +160,7 @@ export function PhoneJoinPage() {
             void liveSession.sendDm(payload)
           }}
           onPlayVoiceNote={liveSession.playVoiceNote}
+          billing={billing}
         />
 
         {fakeMode && (

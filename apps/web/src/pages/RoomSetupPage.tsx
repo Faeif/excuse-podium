@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useParams, useSearch } from 'wouter'
+import { Link, useLocation, useParams, useSearch } from 'wouter'
 import { stages } from '../content.ts'
+import { signIn } from '../lib/auth-client.ts'
 import { Button, Card, Pill, StageFrame } from '../ui/index.ts'
 
 const PLAY_MODES = [
@@ -11,14 +12,56 @@ const PLAY_MODES = [
 ] as const
 
 export function RoomSetupPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const [, navigate] = useLocation()
   const params = useParams<{ code: string }>()
   const search = useSearch()
   const initialStage =
     new URLSearchParams(search).get('stage') ?? stages[0]?.spec.id ?? 'classroom-r301'
   const [selectedStage, setSelectedStage] = useState(initialStage)
   const [mode, setMode] = useState<'party' | 'solo' | 'online'>('party')
+  const [creating, setCreating] = useState(false)
+  const [authNeeded, setAuthNeeded] = useState(false)
+  const [errorMsg, setErrorMsg] = useState<string | null>(null)
   const roomCode = (params.code ?? 'R327').toUpperCase()
+
+  const handleCreateLiveRoom = async () => {
+    setCreating(true)
+    setAuthNeeded(false)
+    setErrorMsg(null)
+    try {
+      const res = await fetch('/api/rooms', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          stageId: selectedStage,
+          locale: i18n.language.startsWith('en') ? 'en' : 'th',
+          mode,
+        }),
+      })
+      if (res.status === 401) {
+        setAuthNeeded(true)
+        return
+      }
+      if (!res.ok) {
+        setErrorMsg(t('pages.roomSetup.createError'))
+        return
+      }
+      const data = (await res.json()) as { roomCode?: string }
+      if (!data.roomCode) {
+        setErrorMsg(t('pages.roomSetup.createError'))
+        return
+      }
+      navigate(
+        `/room/${encodeURIComponent(data.roomCode)}?stage=${encodeURIComponent(selectedStage)}`,
+      )
+    } catch {
+      setErrorMsg(t('pages.roomSetup.createError'))
+    } finally {
+      setCreating(false)
+    }
+  }
 
   return (
     <StageFrame>
@@ -30,7 +73,6 @@ export function RoomSetupPage() {
           </h1>
         </div>
 
-        {/* [GP-02 / OPS-06] Teammate slot: wire POST /api/rooms & sliders */}
         <Card variant="stage" className="flex flex-col gap-5">
           <div>
             <p className="font-display text-label font-bold text-marquee">
@@ -68,15 +110,57 @@ export function RoomSetupPage() {
             </div>
           </div>
 
+          {authNeeded && (
+            <div
+              role="status"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-md border-2 border-marquee bg-ink p-3"
+            >
+              <p className="text-small text-marquee">{t('pages.roomSetup.hostAuthRequired')}</p>
+              <Button
+                size="sm"
+                variant="primary"
+                onClick={() =>
+                  void signIn.social({
+                    provider: 'google',
+                    callbackURL: typeof window !== 'undefined' ? window.location.href : '/',
+                  })
+                }
+              >
+                {t('voice.billing.signInGoogleCta')}
+              </Button>
+            </div>
+          )}
+
+          {errorMsg && (
+            <p
+              role="alert"
+              className="rounded-md border-2 border-onair bg-ink p-3 text-small font-bold text-onair"
+            >
+              {errorMsg}
+            </p>
+          )}
+
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
             <Link href="/episodes">
               <Button variant="ghost">{t('common.back')}</Button>
             </Link>
-            <Link href={`/room/${roomCode}?fake=1&stage=${selectedStage}`}>
-              <Button variant="primary" size="lg">
-                {t('pages.roomSetup.launchPreviewCta')}
+            <div className="flex flex-wrap items-center gap-2">
+              <Link href={`/room/${roomCode}?fake=1&stage=${selectedStage}`}>
+                <Button variant="secondary" size="md">
+                  {t('pages.roomSetup.launchPreviewCta')}
+                </Button>
+              </Link>
+              <Button
+                variant="primary"
+                size="lg"
+                disabled={creating}
+                onClick={() => void handleCreateLiveRoom()}
+              >
+                {creating
+                  ? t('pages.roomSetup.creatingLiveCta')
+                  : t('pages.roomSetup.launchLiveCta')}
               </Button>
-            </Link>
+            </div>
           </div>
         </Card>
       </div>

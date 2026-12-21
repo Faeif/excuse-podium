@@ -121,7 +121,7 @@ export function HostLobbyView({
         credentials: 'include',
         headers: {
           'content-type': 'application/json',
-          'x-idempotency-key': `start-${roomCode}-${Date.now()}`,
+          'x-idempotency-key': `start-${roomCode}-seq-${snapshot?.seq ?? 1}`,
         },
         body: JSON.stringify({ kind: 'advance' }),
       })

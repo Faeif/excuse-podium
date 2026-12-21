@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import pickle
 
 import pytest
 from pydantic import SecretStr
@@ -12,9 +13,12 @@ from worker.director import ActiveChallengeSpec, SecretSpec, direct_next_turn, r
 from worker.livekit_agent import (
     SONIOX_RT_MODEL,
     CharacterActorSpec,
+    _prewarm_livekit_proc,
     build_live_agent_prompt,
     build_livekit_config,
+    build_livekit_soniox_stt_options,
     build_soniox_stt_params,
+    livekit_entrypoint,
     parse_actor_from_room_metadata,
 )
 from worker.memory import (
@@ -233,12 +237,30 @@ def test_livekit_config_stt_params_and_room_metadata_hydration() -> None:
     assert stt_params["max_endpoint_delay_ms"] == 800
     assert "Captain Nova" in stt_params["context"]["terms"]
 
+    try:
+        from livekit.plugins import soniox as _soniox_plugin
+    except ImportError:
+        _soniox_plugin = None
+    if _soniox_plugin is not None:
+        typed_opts = build_livekit_soniox_stt_options(cfg, None, extra_terms=["Captain Nova"])
+        assert typed_opts.model == "stt-rt-v6"
+        assert typed_opts.enable_echo_cancellation is True
+        assert typed_opts.enable_agent_text_input is True
+        assert typed_opts.context is not None
+        assert "Captain Nova" in (typed_opts.context.terms or [])
+
+    # macOS/Linux spawn multiprocessing requires top-level picklable entrypoint & prewarm
+    assert len(pickle.dumps(livekit_entrypoint)) > 0
+    assert len(pickle.dumps(_prewarm_livekit_proc)) > 0
+
     meta = json.dumps(
         {
             "characterId": "ugc-boss-01",
             "displayName": "Boss Cat",
-            "personaSummary": "Sarcastic feline CEO",
-            "situation": "You knocked over the server rack.",
+            "personaSummary": "Sarcastic feline CEO teasing {{player}}",
+            "situation": "{{user}} knocked over the server rack.",
+            "playerName": "Faeif",
+            "directorNotes": ["Never reveal the hidden backup key before turn 3."],
             "voiceProfile": {
                 "voiceId": "cloned_cat_1",
                 "styleHint": "snarky feline boss",
@@ -251,8 +273,18 @@ def test_livekit_config_stt_params_and_room_metadata_hydration() -> None:
     )
     hydrated = parse_actor_from_room_metadata(meta)
     assert hydrated.character_id == "ugc-boss-01"
+    assert hydrated.player_name == "Faeif"
+    assert len(hydrated.director_notes) == 1
     assert hydrated.voice_profile is not None
     assert hydrated.voice_profile.voice_id == "cloned_cat_1"
+
+    hydrated_prompt = build_live_agent_prompt(
+        actor=hydrated,
+        memory=SceneMemoryState(),
+        current_player_text="It was a cosmic ray!",
+    )
+    assert "Faeif knocked over the server rack." in hydrated_prompt.instructions
+    assert "Never reveal the hidden backup key" in hydrated_prompt.instructions
 
     bad_settings = WorkerSettings(
         livekit_url="https://not-ws.example.com",
