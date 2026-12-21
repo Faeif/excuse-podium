@@ -1,4 +1,10 @@
-import { RoomCode, RoomPhase, type RoomSnapshot, type SSEEvent } from '@ep/contracts'
+import {
+  type DeckContent,
+  RoomCode,
+  RoomPhase,
+  type RoomSnapshot,
+  type SSEEvent,
+} from '@ep/contracts'
 import type { Hono } from 'hono'
 import { z } from 'zod'
 import {
@@ -15,6 +21,7 @@ import {
 } from '../domain/roomToken.ts'
 import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
+import { challengeOptions, loadGameContent } from './cards.ts'
 
 export type HostSession = { userId: string }
 
@@ -92,6 +99,8 @@ async function commitWithRetry(
   opts?: {
     idempotencyScopeKey?: string | null
     assertSnapshot?: (snap: RoomSnapshot) => void
+    deadlineGuard?: { phase: 'PREP' | 'CHALLENGE'; playerId: string; seat: number }
+    challengeDeck?: DeckContent
   },
 ): Promise<{ snapshot: RoomSnapshot; event?: SSEEvent; deduplicated?: true }> {
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -108,12 +117,49 @@ async function commitWithRetry(
       return { snapshot: result.next, deduplicated: true }
     }
 
+    let next = result.next
+    const extraEvents: SSEEvent[] = []
+    if (snapshot.phase === 'CHALLENGE' && next.phase === 'SHOWTIME' && opts?.challengeDeck) {
+      const selections = [...snapshot.challengeSelections]
+      for (const player of snapshot.players) {
+        if (
+          player.role !== 'defendant' ||
+          !player.connected ||
+          player.seat < 1 ||
+          player.seat > 16 ||
+          selections.some((item) => item.seat === player.seat)
+        )
+          continue
+        const first = challengeOptions(
+          opts.challengeDeck,
+          code,
+          snapshot.challengeRound,
+          player.seat,
+          snapshot.rules.limits.challengeChoices,
+        )[0]
+        if (!first) continue
+        const selection = { seat: player.seat, challengeId: first.id, autoPicked: true }
+        selections.push(selection)
+        extraEvents.push({
+          type: 'challenge.picked',
+          roomCode: code,
+          seq: next.seq,
+          serverNow: next.serverNow,
+          ...selection,
+        })
+      }
+      next = { ...next, challengeSelections: selections }
+    }
+
     const committed = await deps.store.commitTransition(
       snapshot.seq,
-      result.next,
+      next,
       result.event,
       result.deadlineMs,
       opts?.idempotencyScopeKey,
+      undefined,
+      opts?.deadlineGuard,
+      extraEvents,
     )
     if (committed.status === 'ok') {
       return { snapshot: committed.snapshot, event: committed.event }
@@ -123,6 +169,9 @@ async function commitWithRetry(
       return { snapshot: latest, deduplicated: true }
     }
     if (committed.status === 'not_found') throw new AppError(404, 'ROOM_NOT_FOUND')
+    if (committed.status === 'deadline_expired') throw new AppError(409, 'INVALID_PHASE')
+    if (committed.status === 'revoked') throw new AppError(401, 'INVALID_ROOM_TOKEN')
+    if (committed.status === 'forbidden') throw new AppError(403, 'FORBIDDEN')
   }
   throw new AppError(409, 'INVALID_PHASE')
 }
@@ -136,6 +185,7 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
   const readyLimiter = new SlidingWindowLimiter(12, 60_000)
   const sseCountByIp = new Map<string, number>()
   const encoder = new TextEncoder()
+  const challengeDeck = loadGameContent()
 
   app.get('/api/rooms/:code/stream', async (c) => {
     const code = parseRoomCode(c.req.param('code'))
@@ -296,6 +346,7 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
       (snap, now) => applyHostPhaseAction(snap, action, now),
       {
         idempotencyScopeKey: idemKey ? `phase:${idemKey}` : null,
+        challengeDeck,
         assertSnapshot: (snap) => {
           if (!isRoomHost(snap, hostSession.userId)) {
             throw new AppError(403, 'FORBIDDEN')
@@ -324,6 +375,7 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
       (snap, now) => markDefendantReady(snap, claims.playerId, now),
       {
         idempotencyScopeKey: idemKey ? `ready:${claims.playerId}:${idemKey}` : null,
+        deadlineGuard: { phase: 'PREP', playerId: claims.playerId, seat: claims.seat },
       },
     )
     return c.json(committed)

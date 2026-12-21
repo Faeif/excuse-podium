@@ -55,6 +55,10 @@ export function buildFakeRoomSnapshot(
     ],
     activeDefendantSeat: phase === 'SHOWTIME' ? 1 : null,
     readyPlayerIds: [],
+    sabotageRound: 0,
+    challengeRound: 0,
+    challengeSelections: [],
+    recordingSeats: [],
     believabilityPole: 24,
     sabotageCards: [
       {

@@ -33,6 +33,10 @@
   ],
   "activeDefendantSeat": null,
   "readyPlayerIds": [],
+  "sabotageRound": 0,
+  "challengeRound": 0,
+  "challengeSelections": [],
+  "recordingSeats": [],
   "believabilityPole": 0,
   "sabotageCards": [],
   "scores": [

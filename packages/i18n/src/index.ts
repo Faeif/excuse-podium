@@ -1,5 +1,7 @@
+import enCards from '../messages/en/cards.json' with { type: 'json' }
 import enCommon from '../messages/en/common.json' with { type: 'json' }
 import enLobby from '../messages/en/lobby.json' with { type: 'json' }
+import thCards from '../messages/th/cards.json' with { type: 'json' }
 import thCommon from '../messages/th/common.json' with { type: 'json' }
 import thLobby from '../messages/th/lobby.json' with { type: 'json' }
 
@@ -17,12 +19,12 @@ export function normalizeLocale(raw: string | null | undefined): SupportedLocale
     : SOURCE_LOCALE
 }
 
-type Messages = { common: typeof thCommon; lobby: typeof thLobby }
+type Messages = { common: typeof thCommon; lobby: typeof thLobby; cards: typeof thCards }
 
 // Every locale must satisfy the shape of the source locale, so a missing key is a type error.
 export const resources: Record<SupportedLocale, Messages> = {
-  th: { common: thCommon, lobby: thLobby },
-  en: { common: enCommon, lobby: enLobby },
+  th: { common: thCommon, lobby: thLobby, cards: thCards },
+  en: { common: enCommon, lobby: enLobby, cards: enCards },
 }
 
 export type Namespace = keyof Messages

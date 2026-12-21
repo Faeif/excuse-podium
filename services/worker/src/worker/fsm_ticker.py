@@ -12,7 +12,17 @@ from typing import Protocol
 
 from pydantic import ValidationError
 
-from .contracts import GameRulesContract, PhaseChangedEvent, RoomPhase, RoomSnapshotContract
+from .challenges import auto_pick_missing_challenges
+from .contracts import (
+    ChallengePickedEvent,
+    GameRulesContract,
+    PhaseChangedEvent,
+    RecordingSeatContract,
+    RecordingWindowContract,
+    RoomPhase,
+    RoomSnapshotContract,
+)
+from .scenarios import ScenarioLoader
 
 logger = logging.getLogger("worker.fsm_ticker")
 
@@ -35,6 +45,7 @@ local eventJson = ARGV[3]
 local ttlSec = tonumber(ARGV[4])
 local roomCode = ARGV[5]
 local deadlineMs = ARGV[6]
+local extraEvents = cjson.decode(ARGV[7])
 
 local currentRaw = redis.call('GET', stateKey)
 if not currentRaw then
@@ -45,6 +56,13 @@ if not ok or type(current) ~= 'table' or tonumber(current['seq']) ~= expectedSeq
   return 0
 end
 
+if not string.find(nextJson, '"seq":%-999999') or not string.find(eventJson, '"seq":%-999999') then
+  return 0
+end
+for _, extraEventJson in ipairs(extraEvents) do
+  if not string.find(extraEventJson, '"seq":%-999999') then return 0 end
+end
+
 local incremented = redis.call('INCR', seqKey)
 local nextSeq = incremented
 if nextSeq <= expectedSeq then
@@ -53,7 +71,8 @@ if nextSeq <= expectedSeq then
 end
 redis.call('EXPIRE', seqKey, ttlSec)
 
-local finalNextJson, n1 = string.gsub(nextJson, '"seq":%-999999', '"seq":' .. tostring(nextSeq), 1)
+local finalSeq = nextSeq + #extraEvents
+local finalNextJson, n1 = string.gsub(nextJson, '"seq":%-999999', '"seq":' .. tostring(finalSeq), 1)
 local finalEventJson, n2 = string.gsub(
   eventJson, '"seq":%-999999', '"seq":' .. tostring(nextSeq), 1
 )
@@ -62,13 +81,21 @@ if n1 ~= 1 or n2 ~= 1 then
 end
 
 redis.call('SET', stateKey, finalNextJson, 'EX', ttlSec)
+redis.call('SET', seqKey, tostring(finalSeq), 'EX', ttlSec)
 if deadlineMs ~= '' then
   redis.call('ZADD', zsetKey, tonumber(deadlineMs), roomCode)
 else
   redis.call('ZREM', zsetKey, roomCode)
 end
 redis.call('PUBLISH', channel, finalEventJson)
-return nextSeq
+for index, extraEventJson in ipairs(extraEvents) do
+  local extraSeq = nextSeq + index
+  local finalExtraEventJson = string.gsub(
+    extraEventJson, '"seq":%-999999', '"seq":' .. tostring(extraSeq), 1
+  )
+  redis.call('PUBLISH', channel, finalExtraEventJson)
+end
+return finalSeq
 """
 
 # Conditional ZREM: only remove roomCode if its ZSET score is still <= observed now_ms,
@@ -193,9 +220,51 @@ def resolve_next_step(snapshot: RoomSnapshotContract) -> tuple[RoomPhase, int | 
 def compute_timeout_transition(
     snapshot: RoomSnapshotContract,
     now_ms: int,
-) -> tuple[RoomSnapshotContract, PhaseChangedEvent, int | None] | None:
+    scenarios: ScenarioLoader | None = None,
+) -> tuple[RoomSnapshotContract, PhaseChangedEvent, int | None, list[ChallengePickedEvent]] | None:
     if snapshot.phase == "CLOSED" or snapshot.phaseEndsAt is None or now_ms < snapshot.phaseEndsAt:
         return None
+    if snapshot.phase == "SHOWTIME" and snapshot.recordingWindow is not None:
+        window = snapshot.recordingWindow
+        next_window = (
+            window.model_copy(update={"stage": "finalizing"})
+            if window.stage == "capturing"
+            else None
+        )
+        seconds = (
+            snapshot.rules.seconds.recordUpload or snapshot.rules.seconds.reconnect
+            if next_window is not None
+            else snapshot.rules.seconds.record
+        )
+        complete = all(item.status != "recording" for item in snapshot.recordingSeats)
+        deadline = now_ms if next_window is not None and complete else now_ms + seconds * 1000
+        seats = [
+            item
+            if next_window is not None or item.status != "recording"
+            else RecordingSeatContract(seat=item.seat, status="failed")
+            for item in snapshot.recordingSeats
+        ]
+        next_snapshot = snapshot.model_copy(
+            update={
+                "seq": snapshot.seq + 1,
+                "serverNow": now_ms,
+                "phaseEndsAt": deadline,
+                "recordingWindow": next_window,
+                "recordingSeats": seats,
+            }
+        )
+        event = PhaseChangedEvent(
+            type="phase.changed",
+            roomCode=snapshot.code,
+            seq=next_snapshot.seq,
+            serverNow=now_ms,
+            phase="SHOWTIME",
+            phaseEndsAt=deadline,
+            activeDefendantSeat=snapshot.activeDefendantSeat,
+            recordingWindow=next_window,
+            recordingSeats=seats,
+        )
+        return next_snapshot, event, deadline, []
     step = resolve_next_step(snapshot)
     if step is None:
         return None
@@ -212,8 +281,49 @@ def compute_timeout_transition(
         "phaseEndsAt": deadline_ms,
         "activeDefendantSeat": next_seat,
     }
+    if target_phase == "SABOTAGE" and snapshot.phase != "SABOTAGE":
+        updates["sabotageRound"] = snapshot.sabotageRound + 1
+        updates["sabotageCards"] = []
+    if target_phase == "CHALLENGE":
+        updates["challengeRound"] = snapshot.challengeRound + 1
+        updates["challengeSelections"] = []
+    elif target_phase == "LOBBY":
+        updates["challengeSelections"] = []
+        updates["recordingSeats"] = []
+    if target_phase == "SHOWTIME" and snapshot.phase != "SHOWTIME":
+        if deadline_ms is None:
+            raise ValueError("SHOWTIME requires a capture deadline")
+        updates["recordingWindow"] = RecordingWindowContract(
+            id=next_seq, stage="capturing", captureEndsAt=deadline_ms
+        )
+        updates["recordingSeats"] = [
+            RecordingSeatContract(seat=player.seat, status="recording")
+            for player in snapshot.players
+            if player.role == "defendant" and player.connected and 1 <= player.seat <= 16
+        ]
+    else:
+        updates["recordingWindow"] = None
     if target_phase in ("PREP", "LOBBY"):
         updates["readyPlayerIds"] = []
+
+    auto_events: list[ChallengePickedEvent] = []
+    if snapshot.phase == "CHALLENGE" and target_phase == "SHOWTIME":
+        selections, auto_picks = auto_pick_missing_challenges(
+            snapshot.model_copy(update=updates), (scenarios or ScenarioLoader()).load_deck()
+        )
+        updates["challengeSelections"] = selections
+        auto_events = [
+            ChallengePickedEvent(
+                type="challenge.picked",
+                roomCode=snapshot.code,
+                seq=next_seq,
+                serverNow=now_ms,
+                seat=selection.seat,
+                challengeId=selection.challengeId,
+                autoPicked=True,
+            )
+            for selection in auto_picks
+        ]
 
     next_snapshot = snapshot.model_copy(update=updates)
     event_data: dict[str, object] = {
@@ -224,9 +334,12 @@ def compute_timeout_transition(
         "phase": target_phase,
         "phaseEndsAt": deadline_ms,
         "activeDefendantSeat": next_seat,
+        "sabotageRound": updates.get("sabotageRound"),
+        "recordingWindow": updates["recordingWindow"],
+        "recordingSeats": updates.get("recordingSeats"),
     }
     event = PhaseChangedEvent.model_validate(event_data)
-    return next_snapshot, event, deadline_ms
+    return next_snapshot, event, deadline_ms, auto_events
 
 
 def _serialize_with_seq_sentinel(json_str: str, draft_seq: int) -> str:
@@ -245,10 +358,12 @@ class FsmDeadlineTicker:
         *,
         clock_ms: Callable[[], int] | None = None,
         lock_ttl_ms: int = LOCK_TTL_MS,
+        scenarios: ScenarioLoader | None = None,
     ) -> None:
         self._redis = redis_client
         self._clock_ms = clock_ms or (lambda: int(time.time() * 1000))
         self._lock_ttl_ms = lock_ttl_ms
+        self._scenarios = scenarios or ScenarioLoader()
 
     def _conditional_zrem(self, code: str, now_ms: int) -> None:
         self._redis.eval(_CONDITIONAL_ZREM_LUA, 1, DEADLINES_ZSET_KEY, code, str(now_ms))
@@ -308,7 +423,7 @@ class FsmDeadlineTicker:
             return None
 
         try:
-            transition = compute_timeout_transition(snapshot, now_ms)
+            transition = compute_timeout_transition(snapshot, now_ms, self._scenarios)
         except ValidationError:
             logger.warning(
                 "invalid timeout transition; removing deadline", extra={"roomCode": code}
@@ -324,13 +439,22 @@ class FsmDeadlineTicker:
         if not self._redis.set(lock_key, lock_token, nx=True, px=self._lock_ttl_ms):
             return None
 
-        next_snap, event, deadline_ms = transition
+        next_snap, event, deadline_ms, auto_events = transition
         # exclude_unset keeps explicit nulls (phaseEndsAt) and omits unset avatarId
         next_json = _serialize_with_seq_sentinel(
             next_snap.model_dump_json(exclude_unset=True),
             next_snap.seq,
         )
-        event_json = _serialize_with_seq_sentinel(event.model_dump_json(), event.seq)
+        event_json = _serialize_with_seq_sentinel(
+            event.model_dump_json(exclude_unset=True), event.seq
+        )
+        extra_events_json = json.dumps(
+            [
+                _serialize_with_seq_sentinel(auto_event.model_dump_json(), auto_event.seq)
+                for auto_event in auto_events
+            ],
+            separators=(",", ":"),
+        )
 
         try:
             raw_committed = self._redis.eval(
@@ -346,6 +470,7 @@ class FsmDeadlineTicker:
                 str(_ttl_with_jitter()),
                 code,
                 "" if deadline_ms is None else str(deadline_ms),
+                extra_events_json,
             )
         except Exception:
             try:
@@ -356,7 +481,7 @@ class FsmDeadlineTicker:
 
         committed_seq = int(raw_committed) if isinstance(raw_committed, (int, str)) else 0
         if committed_seq > 0:
-            return event.model_copy(update={"seq": committed_seq})
+            return event.model_copy(update={"seq": committed_seq - len(auto_events)})
         logger.debug(
             "fsm transition skipped due to CAS conflict or missing room",
             extra={"roomCode": code, "result": committed_seq},
