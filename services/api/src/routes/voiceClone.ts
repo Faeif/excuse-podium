@@ -64,7 +64,10 @@ export function registerVoiceCloneRoutes<T extends { Variables: { requestId: str
     if (!userId) throw new AppError(401, 'UNAUTHORIZED')
 
     const configured = isVoiceCloneConfigured(deps.env)
-    const records = await clonedVoiceStore.listByUser(userId)
+    const [records, wallet] = await Promise.all([
+      clonedVoiceStore.listByUser(userId),
+      walletStore.getOrInitWallet(userId),
+    ])
 
     // Refresh any in-flight processing voices live against Soniox
     const refreshed = await Promise.all(
@@ -95,7 +98,11 @@ export function registerVoiceCloneRoutes<T extends { Variables: { requestId: str
 
     return c.json({
       configured,
-      costCoins: COIN_COSTS.voiceClone,
+      costCoins: wallet.vip.freeVoiceClonesRemaining > 0 ? 0 : wallet.vip.perks.voiceCloneCost,
+      baseCostCoins: COIN_COSTS.voiceClone,
+      freeClonesRemaining: wallet.vip.freeVoiceClonesRemaining,
+      maxClonedVoices: wallet.vip.perks.maxClonedVoices,
+      proAudioTags: wallet.vip.perks.proAudioTags,
       voices: refreshed,
     })
   })
@@ -138,36 +145,65 @@ export function registerVoiceCloneRoutes<T extends { Variables: { requestId: str
       return c.json({ error: 'AUDIO_TOO_LARGE' }, 413)
     }
 
+    const [existingVoices, preWallet] = await Promise.all([
+      clonedVoiceStore.listByUser(userId),
+      walletStore.getOrInitWallet(userId),
+    ])
+    if (existingVoices.length >= preWallet.vip.perks.maxClonedVoices) {
+      return c.json(
+        {
+          error: 'VOICE_CLONE_LIMIT_REACHED',
+          maxClonedVoices: preWallet.vip.perks.maxClonedVoices,
+        },
+        409,
+      )
+    }
+
     const rawIdem = c.req.header('x-idempotency-key')?.trim()
     const idempotencyKey =
       rawIdem && rawIdem.length >= 6 && rawIdem.length <= 120
         ? `voice_clone:${userId}:${rawIdem}`
         : `voice_clone:${userId}:${randomUUID()}`
 
-    const spend = await walletStore.spendCoins({
-      userId,
-      amount: COIN_COSTS.voiceClone,
-      reason: 'voice_clone',
-      idempotencyKey,
-      refId: parsedMeta.data.name,
-    })
-    if (!spend.ok) {
-      return c.json(
-        {
-          error: 'QUOTA_EXCEEDED',
-          requiredCoins: COIN_COSTS.voiceClone,
-          wallet: spend.wallet,
-        },
-        402,
-      )
+    let usedFreeSlot = false
+    let spentCoins = 0
+    let activeWallet = preWallet
+    let refundPaid = 0
+    let refundPromo = 0
+
+    if (preWallet.vip.freeVoiceClonesRemaining > 0) {
+      const slotRes = await walletStore.consumeFreeVoiceCloneSlot(userId)
+      if (slotRes.ok) {
+        usedFreeSlot = true
+        activeWallet = slotRes.wallet
+      }
     }
 
-    // Capture exact paid vs promo split so refunds never convert promo coins into paid coins
-    const debitEntry = spend.wallet.recentLedger[0]
-    const refundPaid = debitEntry ? Math.max(0, -debitEntry.deltaPaid) : 0
-    const refundPromo = debitEntry
-      ? Math.max(0, -debitEntry.deltaPromo)
-      : COIN_COSTS.voiceClone - refundPaid
+    if (!usedFreeSlot) {
+      const effectiveCost = preWallet.vip.perks.voiceCloneCost
+      const spend = await walletStore.spendCoins({
+        userId,
+        amount: effectiveCost,
+        reason: 'voice_clone',
+        idempotencyKey,
+        refId: parsedMeta.data.name,
+      })
+      if (!spend.ok) {
+        return c.json(
+          {
+            error: 'QUOTA_EXCEEDED',
+            requiredCoins: effectiveCost,
+            wallet: spend.wallet,
+          },
+          402,
+        )
+      }
+      spentCoins = effectiveCost
+      activeWallet = spend.wallet
+      const debitEntry = spend.wallet.recentLedger[0]
+      refundPaid = debitEntry ? Math.max(0, -debitEntry.deltaPaid) : 0
+      refundPromo = debitEntry ? Math.max(0, -debitEntry.deltaPromo) : effectiveCost - refundPaid
+    }
 
     const audioBytes = new Uint8Array(await rawFile.arrayBuffer())
     const filename =
@@ -197,27 +233,36 @@ export function registerVoiceCloneRoutes<T extends { Variables: { requestId: str
       return c.json(
         {
           voice: record,
-          spent: COIN_COSTS.voiceClone,
-          wallet: spend.wallet,
+          spent: spentCoins,
+          usedFreeSlot,
+          wallet: activeWallet,
         },
         201,
       )
     } catch (err) {
-      // Full atomic refund on any Soniox upload/validation failure
-      const refunded = await walletStore.creditCoins({
-        userId,
-        paidDelta: refundPaid,
-        promoDelta: refundPromo,
-        reason: 'voice_clone_refund',
-        idempotencyKey: `refund:${idempotencyKey}`,
-        refId: parsedMeta.data.name,
-      })
+      let refundedApplied = false
+      let refundedWallet = activeWallet
+      if (usedFreeSlot) {
+        refundedWallet = await walletStore.restoreFreeVoiceCloneSlot(userId)
+        refundedApplied = true
+      } else {
+        const refunded = await walletStore.creditCoins({
+          userId,
+          paidDelta: refundPaid,
+          promoDelta: refundPromo,
+          reason: 'voice_clone_refund',
+          idempotencyKey: `refund:${idempotencyKey}`,
+          refId: parsedMeta.data.name,
+        })
+        refundedApplied = refunded.applied
+        refundedWallet = refunded.wallet
+      }
       if (err instanceof SonioxVoiceCloneError) {
         return c.json(
           {
             error: err.code,
-            refunded: refunded.applied,
-            wallet: refunded.wallet,
+            refunded: refundedApplied,
+            wallet: refundedWallet,
           },
           err.httpStatus as 400 | 502,
         )
@@ -225,8 +270,8 @@ export function registerVoiceCloneRoutes<T extends { Variables: { requestId: str
       return c.json(
         {
           error: 'UPSTREAM_VOICE_CLONE_ERROR',
-          refunded: refunded.applied,
-          wallet: refunded.wallet,
+          refunded: refundedApplied,
+          wallet: refundedWallet,
         },
         502,
       )

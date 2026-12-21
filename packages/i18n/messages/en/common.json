@@ -215,16 +215,30 @@
       "firstTopupSub": "Normally {{base}} coins — one-time welcome bonus",
       "packsTitle": "Coin packs",
       "packName": {
-        "first_topup_29": "Welcome x2",
-        "starter_29": "Starter",
-        "party_89": "Party Pack",
-        "drama_199": "Drama King",
-        "podium_pass_129": "💎 Podium Pass"
+        "first_topup_29": "🎟️ Backstage x2",
+        "mic_39": "🎤 Mic Check",
+        "smooth_79": "⚡ Smooth Talker",
+        "legend_149": "🔥 Stage Legend",
+        "showrunner_299": "🎬 Showrunner",
+        "mogul_599": "👑 Prime-Time Icon",
+        "pass_99": "🎫 Front-Row Pass"
       },
-      "packCoins": "{{coins}} coins",
-      "packMinutes": "~{{minutes}} min live",
+      "packCoins": "{{coins}} 🪙",
+      "packMinutes": "~{{minutes}} min",
       "packBonus": "+{{pct}}% bonus",
-      "popularBadge": "🔥 Most popular",
+      "popularBadge": "🔥 Popular",
+      "bestValueBadge": "👑 Best Value",
+      "unlocksVipShort": "Unlocks Lv.{{lvl}}",
+      "tabCoins": "🪙 Buy Coins",
+      "tabPass": "🎫 Front-Row Pass",
+      "paySelectedCta": "Pay {{price}} ({{coins}} 🪙)",
+      "checkinQuickBtn": "🎁 Check-in +{{coins}} 🪙",
+      "checkinClaimedShort": "Checked in ✓",
+      "passDailyClaim": "🎫 Claim +15 🪙",
+      "passWelkinSub": "Just ~$0.11/day · up to 750 🪙/month",
+      "passBullet1": "300 🪙 instant + claim 15 🪙 daily login bonus (30 days)",
+      "passBullet2": "Keeps VIP Active for 30 days + grants +99 VIP points",
+      "passBullet3": "Paid coins never expire · cancel anytime",
       "passPerks": "{{coins}} coins/mo · 1 free voice clone · long-term memory",
       "passPrice": "{{price}}/mo",
       "passActive": "Active until {{date}}",
@@ -241,6 +255,44 @@
       "errorUnauthorized": "Sign in with Google or join a live room first to buy coins.",
       "signInPrompt": "Sign in to save your wallet, claim daily check-ins, and open Stripe Checkout.",
       "signInGoogleCta": "Sign in with Google"
+    },
+    "vip": {
+      "title": "👑 Podium Club (VIP Ranks)",
+      "subtitle": "Lifetime cumulative top-ups (฿1 = 1 pt) · Ranks & badges are permanent",
+      "viewPerksLink": "View VIP perks",
+      "pointsProgress": "{{current}} / {{target}} pts",
+      "pointsCount": "{{pts}} lifetime pts",
+      "pointsToNext": "{{need}} pts to next rank",
+      "maxRankReached": "Max rank unlocked!",
+      "minPointsBadge": "{{pts}} pts",
+      "activeUntil": "VIP Active until {{date}}",
+      "inactiveBadge": "Top up ≥ ฿39 to activate 30d buffs",
+      "hybridRuleFootnote": "Ranks, badges & voice clone slots are permanent · Discount buffs stay active for 30 days and renew on any ≥ ฿39 top-up",
+      "rankName": {
+        "lv0": "🎬 Lv.0 Studio Audience",
+        "lv1": "🥉 Lv.1 Bronze Mic",
+        "lv2": "🥈 Lv.2 Silver Stage",
+        "lv3": "🥇 Lv.3 Gold Podium",
+        "lv4": "💎 Lv.4 Platinum Star",
+        "lv5": "🔥 Lv.5 Diamond Mogul",
+        "lv6": "👑 Lv.6 Podium Legend"
+      },
+      "permPerk": {
+        "lv1": "Permanent: +{{bonus}} 🪙 rank-up bonus · Persistent Secret DM history",
+        "lv2": "Permanent: +{{bonus}} 🪙 bonus · Store up to {{slots}} cloned voices",
+        "lv3": "Permanent: +{{bonus}} 🪙 bonus · 1 Free Voice Clone slot ({{slots}} max) · {{notes}} Director Notes",
+        "lv4": "Permanent: +{{bonus}} 🪙 bonus · +1 Free Voice Clone slot ({{slots}} max) · {{notes}} Director Notes",
+        "lv5": "Permanent: +{{bonus}} 🪙 bonus · Store up to {{slots}} cloned voices · {{notes}} Director Notes",
+        "lv6": "Permanent: +{{bonus}} 🪙 bonus · +1 Free Voice Clone slot ({{slots}} max) · {{notes}} Director Notes"
+      },
+      "activePerk": {
+        "lv1": "30d Active: Secret DM Voice Note 50% off ({{vnCost}} 🪙)",
+        "lv2": "30d Active: Voice Cloning 30% off ({{cloneCost}} 🪙) + Voice Note {{vnCost}} 🪙",
+        "lv3": "30d Active: Unlock Pro Expressive Tags + Daily check-in +{{checkinPct}}%",
+        "lv4": "30d Active: Daily check-in +{{checkinPct}}% + Voice Cloning {{cloneCost}} 🪙",
+        "lv5": "30d Active: Voice Cloning 50% off ({{cloneCost}} 🪙) + Daily check-in +{{checkinPct}}%",
+        "lv6": "30d Active: Maximum discounts (Voice Note {{vnCost}} 🪙 · Clone {{cloneCost}} 🪙 · Check-in +{{checkinPct}}%)"
+      }
     }
   },
   "pages": {

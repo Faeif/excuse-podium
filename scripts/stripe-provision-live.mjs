@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Provision Excuse Podium's 5 multi-currency (THB + USD) Coin Packs & Podium Pass
+ * Provision Excuse Podium's 7 multi-currency (THB + USD) Coin Packs & Front-Row Pass
  * on ANY Stripe account (Test Sandbox OR Live Production).
  *
  * Safety:
@@ -17,61 +17,96 @@ const PACKS = [
   {
     envKey: 'STRIPE_PRICE_FIRST_29',
     packId: 'first_topup_29',
-    name: 'Excuse Podium — First Top-up x2 (300 Coins)',
+    name: 'Excuse Podium — Backstage Pass x2 (300 Coins)',
     description:
       'First-time welcome bonus: 300 Coins (30 min Live Voice, never expires). Limit 1 per account.',
     thbAmount: 2900,
     usdAmount: 99,
     coins: 300,
+    vipPoints: 29,
     recurring: false,
     firstTimeOnly: true,
     promptpayOnly: true,
   },
   {
-    envKey: 'STRIPE_PRICE_STARTER_29',
-    packId: 'starter_29',
-    name: 'Excuse Podium — Starter Pack (150 Coins)',
-    description: '150 Coins (15 min Live Voice, never expires).',
-    thbAmount: 2900,
-    usdAmount: 149,
-    coins: 150,
+    envKey: 'STRIPE_PRICE_MIC_39',
+    packId: 'mic_39',
+    name: 'Excuse Podium — Mic Check (200 Coins)',
+    description: '200 Coins (~20 min Live Voice, never expires) + 39 VIP Points.',
+    thbAmount: 3900,
+    usdAmount: 129,
+    coins: 200,
+    vipPoints: 39,
     recurring: false,
     firstTimeOnly: false,
     promptpayOnly: true,
   },
   {
-    envKey: 'STRIPE_PRICE_PARTY_89',
-    packId: 'party_89',
-    name: 'Excuse Podium — Party Pack (500 Coins)',
-    description: 'Most popular! 500 Coins (50 min Live Voice, +11% bonus, never expires).',
-    thbAmount: 8900,
-    usdAmount: 299,
-    coins: 500,
-    recurring: false,
-    firstTimeOnly: false,
-    promptpayOnly: false,
-  },
-  {
-    envKey: 'STRIPE_PRICE_DRAMA_199',
-    packId: 'drama_199',
-    name: 'Excuse Podium — Drama King Pack (1,200 Coins)',
-    description: '1,200 Coins (2 hours Live Voice, +20% bonus, never expires).',
-    thbAmount: 19900,
-    usdAmount: 599,
-    coins: 1200,
-    recurring: false,
-    firstTimeOnly: false,
-    promptpayOnly: false,
-  },
-  {
-    envKey: 'STRIPE_PRICE_PASS_129',
-    packId: 'podium_pass_129',
-    name: 'Excuse Podium — Podium Pass (Monthly)',
+    envKey: 'STRIPE_PRICE_SMOOTH_79',
+    packId: 'smooth_79',
+    name: 'Excuse Podium — Smooth Talker (440 Coins · +10%)',
     description:
-      '800 Coins/month (80 min Live Voice) + 1 Free Voice Clone/month + Long-Term Memory.',
-    thbAmount: 12900,
-    usdAmount: 399,
-    coins: 800,
+      '440 Coins (400 + 40 bonus, ~44 min Live Voice) + 79 VIP Points (Unlocks Lv.1 Bronze Mic).',
+    thbAmount: 7900,
+    usdAmount: 249,
+    coins: 440,
+    vipPoints: 79,
+    recurring: false,
+    firstTimeOnly: false,
+    promptpayOnly: true,
+  },
+  {
+    envKey: 'STRIPE_PRICE_LEGEND_149',
+    packId: 'legend_149',
+    name: 'Excuse Podium — Stage Legend (950 Coins · +25%)',
+    description:
+      'Most Popular! 950 Coins (760 + 190 bonus, ~95 min Live Voice) + 149 VIP Points (Unlocks Lv.2 Silver Stage).',
+    thbAmount: 14900,
+    usdAmount: 499,
+    coins: 950,
+    vipPoints: 149,
+    recurring: false,
+    firstTimeOnly: false,
+    promptpayOnly: false,
+  },
+  {
+    envKey: 'STRIPE_PRICE_SHOWRUNNER_299',
+    packId: 'showrunner_299',
+    name: 'Excuse Podium — Showrunner (2,150 Coins · +40%)',
+    description:
+      '2,150 Coins (1,530 + 620 bonus, ~3.5 hr Live Voice) + 299 VIP Points (Unlocks Lv.3 Gold Podium + 1 Free Voice Clone).',
+    thbAmount: 29900,
+    usdAmount: 999,
+    coins: 2150,
+    vipPoints: 299,
+    recurring: false,
+    firstTimeOnly: false,
+    promptpayOnly: false,
+  },
+  {
+    envKey: 'STRIPE_PRICE_MOGUL_599',
+    packId: 'mogul_599',
+    name: 'Excuse Podium — Prime-Time Icon (4,750 Coins · +55%)',
+    description:
+      'Best Value! 4,750 Coins (3,060 + 1,690 bonus, ~8 hr Live Voice) + 599 VIP Points (Unlocks Lv.4 Platinum Star).',
+    thbAmount: 59900,
+    usdAmount: 1999,
+    coins: 4750,
+    vipPoints: 599,
+    recurring: false,
+    firstTimeOnly: false,
+    promptpayOnly: false,
+  },
+  {
+    envKey: 'STRIPE_PRICE_PASS_99',
+    packId: 'pass_99',
+    name: 'Excuse Podium — Front-Row Pass (Monthly)',
+    description:
+      '300 Coins instant + 15 Coins daily login bonus (up to 750 Coins/mo) + 30-day Active VIP + 99 VIP Points.',
+    thbAmount: 9900,
+    usdAmount: 349,
+    coins: 300,
+    vipPoints: 99,
     recurring: true,
     firstTimeOnly: false,
     promptpayOnly: false,
@@ -137,7 +172,7 @@ for (const p of PACKS) {
 
   if (!apply) {
     console.log(
-      `[DRY-RUN] Would create ${p.packId}: ${p.thbAmount / 100} THB / $${(p.usdAmount / 100).toFixed(2)} USD (${p.coins} coins${p.recurring ? '/mo' : ''})`,
+      `[DRY-RUN] Would create ${p.packId}: ${p.thbAmount / 100} THB / $${(p.usdAmount / 100).toFixed(2)} USD (${p.coins} coins${p.recurring ? ' instant + daily' : ''})`,
     )
     continue
   }
@@ -148,6 +183,7 @@ for (const p of PACKS) {
     'metadata[app]': 'excuse-podium',
     'metadata[pack_id]': p.packId,
     'metadata[coins]': String(p.coins),
+    'metadata[vip_points]': String(p.vipPoints),
     'metadata[first_time_only]': String(p.firstTimeOnly),
     'metadata[promptpay_only]': String(p.promptpayOnly),
   })
@@ -160,6 +196,7 @@ for (const p of PACKS) {
     'currency_options[usd][unit_amount]': String(p.usdAmount),
     'metadata[pack_id]': p.packId,
     'metadata[coins]': String(p.coins),
+    'metadata[vip_points]': String(p.vipPoints),
   }
   if (p.recurring) {
     priceBody['recurring[interval]'] = 'month'
@@ -172,6 +209,6 @@ for (const p of PACKS) {
 }
 
 if (envOut.length > 0) {
-  console.log('\n# Paste into production env:')
+  console.log('\n# Env vars:')
   for (const line of envOut) console.log(line)
 }
