@@ -1,8 +1,12 @@
-.PHONY: setup doctor dev check ci e2e audit shots merge vm-up vm-down cost-check loadtest
+.PHONY: setup doctor dev check ci e2e audit shots merge deploy vm-up vm-down cost-check loadtest
 
 GCP_PROJECT ?=
+GCP_REGION ?= asia-southeast1
 GCP_ZONE ?= asia-southeast1-b
 PROXMOX_VM ?= my-proxmox-host
+MIN_INSTANCES ?= 0
+LLM_MODE ?= mock
+VOICE_MODE ?= mock
 TARGET_URL ?= http://127.0.0.1:3001
 
 doctor: ## Verify required local tools (node, pnpm, uv, gitleaks, gh)
@@ -39,6 +43,12 @@ shots: ## Screenshots of every stage (host, projector, phone) into apps/web/scre
 
 merge: ## Merge a PR after local CI passes on merged state: make merge PR=1
 	scripts/merge-pr.sh $(PR)
+
+deploy: ## Build and deploy API, Web, and Worker images via Cloud Build
+	@test -n "$(GCP_PROJECT)" || { echo "ABORT: pass GCP_PROJECT=<project-id>"; exit 1; }
+	gcloud builds submit --project="$(GCP_PROJECT)" --region="$(GCP_REGION)" \
+	  --config=infra/cloudbuild.yaml \
+	  --substitutions=_MIN_INSTANCES="$(MIN_INSTANCES)",_LLM_MODE="$(LLM_MODE)",_VOICE_MODE="$(VOICE_MODE)" .
 
 vm-up: ## Start Proxmox GCE VM when rehearsing (requires GCP_PROJECT; run make vm-down after!)
 	@test -n "$(GCP_PROJECT)" || { echo "ABORT: pass GCP_PROJECT=<project-id>"; exit 1; }
