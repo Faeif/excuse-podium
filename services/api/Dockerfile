@@ -1,0 +1,40 @@
+# syntax=docker/dockerfile:1.7
+
+FROM node:24-slim AS deps
+WORKDIR /app
+
+ENV COREPACK_ENABLE_STRICT=0
+RUN corepack enable && corepack prepare pnpm@10.25.0 --activate
+
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
+COPY packages/contracts/package.json ./packages/contracts/package.json
+COPY packages/scenarios/package.json ./packages/scenarios/package.json
+COPY services/api/package.json ./services/api/package.json
+
+RUN pnpm install --frozen-lockfile --filter @ep/api...
+
+FROM node:24-slim AS runtime
+WORKDIR /app
+
+ENV NODE_ENV=production
+ENV PORT=8080
+
+COPY package.json pnpm-workspace.yaml tsconfig.base.json ./
+COPY packages/contracts/package.json ./packages/contracts/package.json
+COPY packages/contracts/src ./packages/contracts/src
+COPY packages/scenarios/package.json ./packages/scenarios/package.json
+COPY packages/scenarios/rules.json ./packages/scenarios/rules.json
+COPY packages/scenarios/deck ./packages/scenarios/deck
+COPY packages/scenarios/stages ./packages/scenarios/stages
+COPY services/api/package.json services/api/tsconfig.json ./services/api/
+COPY services/api/src ./services/api/src
+
+COPY --from=deps /app/node_modules ./node_modules
+COPY --from=deps /app/packages/contracts/node_modules ./packages/contracts/node_modules
+COPY --from=deps /app/services/api/node_modules ./services/api/node_modules
+
+USER node
+EXPOSE 8080
+
+# Execute workspace tsx directly to avoid corepack network/cache access at Cloud Run boot
+CMD ["./services/api/node_modules/.bin/tsx", "services/api/src/index.ts"]
