@@ -308,7 +308,11 @@
       "modeSolo": "Solo Live with AI",
       "modeOnline": "Online with Friends",
       "pickStageLabel": "Choose Stage",
-      "launchPreviewCta": "Launch Stage (Preview ?fake=1) →"
+      "launchPreviewCta": "Preview (?fake=1)",
+      "launchLiveCta": "Create Live Room →",
+      "creatingLiveCta": "Creating room...",
+      "hostAuthRequired": "Sign in as host with Google before creating a live room.",
+      "createError": "Could not create the room. Please try again."
     },
     "hostRoom": {
       "roomBadge": "Room {{code}}",

@@ -1,6 +1,18 @@
-import { createHmac, timingSafeEqual } from 'node:crypto'
+import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
 import { PlayerRole, RoomCode } from '@ep/contracts'
 import { z } from 'zod'
+
+// 32 unambiguous uppercase chars (excludes O/0/I/1) — 32 divides 256 evenly so byte & 31 is uniform
+export const ROOM_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+
+export function generateRoomCode(): string {
+  const bytes = randomBytes(4)
+  let code = ''
+  for (let i = 0; i < 4; i++) {
+    code += ROOM_CODE_ALPHABET[(bytes[i] ?? 0) & 31]
+  }
+  return RoomCode.parse(code)
+}
 
 export const PlayerTokenClaims = z
   .object({

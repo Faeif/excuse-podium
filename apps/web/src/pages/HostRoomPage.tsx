@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams, useSearch } from 'wouter'
 import { stages } from '../content.ts'
+import { HostLobbyView } from '../features/lobby/HostLobbyView.tsx'
 import {
   buildFakeRoomSnapshot,
   buildFakeTurnResult,
@@ -108,6 +109,14 @@ export function HostRoomPage() {
               onNext={fakeMode ? () => setFakePhase('RESULTS') : undefined}
             />
           </div>
+        ) : activePhase === 'LOBBY' ? (
+          <HostLobbyView
+            roomCode={roomCode}
+            stageTitle={stageView?.text.title ?? t('app.name')}
+            snapshot={snapshot}
+            fakeMode={fakeMode}
+            onStartFake={() => setFakePhase('EYECATCH')}
+          />
         ) : (
           <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-between gap-6 p-6">
             <header className="flex flex-wrap items-center justify-between gap-3">
@@ -125,7 +134,7 @@ export function HostRoomPage() {
               </Pill>
             </header>
 
-            {/* Teammate phase slots: [GP-02] LOBBY, [GP-04] SABOTAGE/PREP/CHALLENGE, [OPS-03] RUNOFF/RESULTS */}
+            {/* Teammate phase slots: [GP-04] SABOTAGE/PREP/CHALLENGE, [OPS-03] RUNOFF/RESULTS */}
             <Card
               variant="stage"
               className="my-auto flex flex-col items-center gap-4 p-8 text-center"

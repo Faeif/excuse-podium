@@ -40,9 +40,13 @@ test('?fake=1 switches host room phases to ShowtimeStage and phone phases to Rec
   page,
 }) => {
   await page.goto('/room/R327?fake=1')
-  await expect(page.getByText('จอใหญ่โฮสต์ · เฟส LOBBY')).toBeVisible()
+  await expect(page.getByTestId('lobby-room-code')).toHaveText('R327')
+  await expect(page.getByTestId('lobby-start-btn')).toBeVisible()
   await page.getByRole('button', { name: 'SHOWTIME', exact: true }).click()
   await expect(page.getByLabel('Showtime Stage')).toBeVisible()
+
+  await page.goto('/j/R327?fake=1&phase=LOBBY')
+  await expect(page.getByTestId('phone-nickname-input')).toBeVisible()
 
   await page.goto('/j/R327?fake=1&phase=RECORD')
   await expect(page.getByLabel('Defendant Voice Recorder')).toBeVisible()

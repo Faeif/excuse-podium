@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { EpisodeRunState } from './episode.ts'
 import { RoomMode, RoomPhase } from './phase.ts'
 import { cleanSingleLineText, Player, RawDisplayNameInput, RoomCode } from './player.ts'
-import { EpochMs, GameRules, Locale, Slug } from './scenario.ts'
+import { AssetId, EpochMs, GameRules, Locale, Slug } from './scenario.ts'
 
 export const SabotageCardEntry = z
   .object({
@@ -62,6 +62,7 @@ export const JoinRoomRequest = z
   .object({
     displayName: RawDisplayNameInput,
     preferredRole: z.enum(['defendant', 'jury']).default('jury'),
+    avatarId: AssetId.optional(),
   })
   .strict()
 export type JoinRoomRequest = z.infer<typeof JoinRoomRequest>

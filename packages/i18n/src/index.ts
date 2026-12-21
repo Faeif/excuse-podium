@@ -1,5 +1,7 @@
 import enCommon from '../messages/en/common.json' with { type: 'json' }
+import enLobby from '../messages/en/lobby.json' with { type: 'json' }
 import thCommon from '../messages/th/common.json' with { type: 'json' }
+import thLobby from '../messages/th/lobby.json' with { type: 'json' }
 
 export { matchesLiveWord } from './wordMatch.ts'
 
@@ -15,12 +17,12 @@ export function normalizeLocale(raw: string | null | undefined): SupportedLocale
     : SOURCE_LOCALE
 }
 
-type Messages = { common: typeof thCommon }
+type Messages = { common: typeof thCommon; lobby: typeof thLobby }
 
 // Every locale must satisfy the shape of the source locale, so a missing key is a type error.
 export const resources: Record<SupportedLocale, Messages> = {
-  th: { common: thCommon },
-  en: { common: enCommon },
+  th: { common: thCommon, lobby: thLobby },
+  en: { common: enCommon, lobby: enLobby },
 }
 
 export type Namespace = keyof Messages

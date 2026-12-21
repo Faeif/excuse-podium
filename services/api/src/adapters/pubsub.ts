@@ -26,6 +26,21 @@ export const roomIdemKey = (code: string, key: string) => `ep:room:${code}:idem:
  *    -1  : room not found
  *    -2  : deduplicated via idempotency key
  */
+const CREATE_ROOM_LUA = `
+local stateKey = KEYS[1]
+local seqKey = KEYS[2]
+local stateJson = ARGV[1]
+local seq = ARGV[2]
+local ttlSec = tonumber(ARGV[3])
+
+local ok = redis.call('SET', stateKey, stateJson, 'EX', ttlSec, 'NX')
+if not ok then
+  return 0
+end
+redis.call('SET', seqKey, seq, 'EX', ttlSec)
+return 1
+`
+
 const COMMIT_TRANSITION_LUA = `
 local stateKey = KEYS[1]
 local zsetKey = KEYS[2]
@@ -290,6 +305,20 @@ export class RedisRoomStore {
   constructor(redis: Redis, logger?: Logger) {
     this.redis = redis
     this.logger = logger
+  }
+
+  async createRoom(snapshot: RoomSnapshot): Promise<boolean> {
+    const valid = RoomSnapshot.parse(snapshot)
+    const rawRes = await this.redis.eval(
+      CREATE_ROOM_LUA,
+      2,
+      roomStateKey(valid.code),
+      roomSeqKey(valid.code),
+      JSON.stringify(valid),
+      String(valid.seq),
+      String(ttlWithJitter()),
+    )
+    return Number(rawRes) === 1
   }
 
   async getSnapshot(code: string): Promise<RoomSnapshot | null> {

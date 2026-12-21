@@ -308,7 +308,11 @@
       "modeSolo": "เล่นคนเดียวกับ AI สด",
       "modeOnline": "ออนไลน์กับเพื่อน",
       "pickStageLabel": "เลือกด่าน",
-      "launchPreviewCta": "เปิดเวทีเลย (พรีวิว ?fake=1) →"
+      "launchPreviewCta": "พรีวิว (?fake=1)",
+      "launchLiveCta": "เปิดห้องจริง →",
+      "creatingLiveCta": "กำลังเปิดห้อง...",
+      "hostAuthRequired": "กรุณาเข้าสู่ระบบโฮสต์ด้วย Google ก่อนเปิดห้องจริง",
+      "createError": "เปิดห้องไม่สำเร็จ กรุณาลองใหม่อีกครั้ง"
     },
     "hostRoom": {
       "roomBadge": "ห้อง {{code}}",
