@@ -168,9 +168,11 @@ def handle_game_ended(
 ) -> bool:
     """Post end-of-match summary & FinOps cost to Discord webhook."""
     event = GameEndedEvent.model_validate(decode_pubsub_json(encoded_pubsub_data))
+    safe_room = _escape_markdown(event.room_code)
+    safe_stage = _escape_markdown(event.stage_id)
     safe_winner = _escape_markdown(event.winner_name)
     msg = (
-        f"🏆 **Excuse Podium Room `{event.room_code}` Finished** (`{event.stage_id}`)\n"
+        f"🏆 **Excuse Podium Room `{safe_room}` Finished** (`{safe_stage}`)\n"
         f"Winner: **{safe_winner}** ({event.winner_score:.1f}/10) · "
         f"Players: {event.player_count} · Est. AI cost: `${event.estimated_cost_usd:.4f}`"
     )
