@@ -1568,5 +1568,113 @@
       "128": "files/sticker/tv@128.webp",
       "256": "files/sticker/tv@256.webp"
     }
+  },
+  "coin.mic-39": {
+    "kind": "coin",
+    "width": 512,
+    "height": 512,
+    "src": {
+      "256": "files/coin/mic-39@256.webp",
+      "512": "files/coin/mic-39@512.webp"
+    }
+  },
+  "coin.smooth-79": {
+    "kind": "coin",
+    "width": 512,
+    "height": 512,
+    "src": {
+      "256": "files/coin/smooth-79@256.webp",
+      "512": "files/coin/smooth-79@512.webp"
+    }
+  },
+  "coin.legend-149": {
+    "kind": "coin",
+    "width": 512,
+    "height": 512,
+    "src": {
+      "256": "files/coin/legend-149@256.webp",
+      "512": "files/coin/legend-149@512.webp"
+    }
+  },
+  "coin.showrunner-299": {
+    "kind": "coin",
+    "width": 512,
+    "height": 512,
+    "src": {
+      "256": "files/coin/showrunner-299@256.webp",
+      "512": "files/coin/showrunner-299@512.webp"
+    }
+  },
+  "coin.mogul-599": {
+    "kind": "coin",
+    "width": 512,
+    "height": 512,
+    "src": {
+      "256": "files/coin/mogul-599@256.webp",
+      "512": "files/coin/mogul-599@512.webp"
+    }
+  },
+  "coin.pass-99": {
+    "kind": "coin",
+    "width": 512,
+    "height": 512,
+    "src": {
+      "256": "files/coin/pass-99@256.webp",
+      "512": "files/coin/pass-99@512.webp"
+    }
+  },
+  "vip.lv1-bronze": {
+    "kind": "vip",
+    "width": 512,
+    "height": 512,
+    "src": {
+      "256": "files/vip/lv1-bronze@256.webp",
+      "512": "files/vip/lv1-bronze@512.webp"
+    }
+  },
+  "vip.lv2-silver": {
+    "kind": "vip",
+    "width": 512,
+    "height": 512,
+    "src": {
+      "256": "files/vip/lv2-silver@256.webp",
+      "512": "files/vip/lv2-silver@512.webp"
+    }
+  },
+  "vip.lv3-gold": {
+    "kind": "vip",
+    "width": 512,
+    "height": 512,
+    "src": {
+      "256": "files/vip/lv3-gold@256.webp",
+      "512": "files/vip/lv3-gold@512.webp"
+    }
+  },
+  "vip.lv4-platinum": {
+    "kind": "vip",
+    "width": 512,
+    "height": 512,
+    "src": {
+      "256": "files/vip/lv4-platinum@256.webp",
+      "512": "files/vip/lv4-platinum@512.webp"
+    }
+  },
+  "vip.lv5-diamond": {
+    "kind": "vip",
+    "width": 512,
+    "height": 512,
+    "src": {
+      "256": "files/vip/lv5-diamond@256.webp",
+      "512": "files/vip/lv5-diamond@512.webp"
+    }
+  },
+  "vip.lv6-legend": {
+    "kind": "vip",
+    "width": 512,
+    "height": 512,
+    "src": {
+      "256": "files/vip/lv6-legend@256.webp",
+      "512": "files/vip/lv6-legend@512.webp"
+    }
   }
 }

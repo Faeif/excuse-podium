@@ -215,16 +215,30 @@
       "firstTopupSub": "ปกติ {{base}} เหรียญ — โบนัสต้อนรับเฉพาะครั้งแรกเท่านั้น",
       "packsTitle": "แพ็กเหรียญ",
       "packName": {
-        "first_topup_29": "Welcome x2",
-        "starter_29": "Starter",
-        "party_89": "Party Pack",
-        "drama_199": "Drama King",
-        "podium_pass_129": "💎 Podium Pass"
+        "first_topup_29": "🎟️ บัตรหลังเวที x2",
+        "mic_39": "🎤 วอร์มไมค์",
+        "smooth_79": "⚡ แถลื่นไหล",
+        "legend_149": "🔥 ตัวตึงโพเดียม",
+        "showrunner_299": "🎬 ผกก.ตัวแม่",
+        "mogul_599": "👑 เจ้าพ่อรายการสด",
+        "pass_99": "🎫 บัตร VIP หน้าเวที"
       },
-      "packCoins": "{{coins}} เหรียญ",
-      "packMinutes": "คุยสด ~{{minutes}} นาที",
+      "packCoins": "{{coins}} 🪙",
+      "packMinutes": "~{{minutes}} นาที",
       "packBonus": "+{{pct}}% โบนัส",
-      "popularBadge": "🔥 ยอดฮิต",
+      "popularBadge": "🔥 ยอดนิยม",
+      "bestValueBadge": "👑 คุ้มสุด",
+      "unlocksVipShort": "ปลดล็อก Lv.{{lvl}}",
+      "tabCoins": "🪙 เติมเหรียญ",
+      "tabPass": "🎫 บัตร VIP รายเดือน",
+      "paySelectedCta": "ชำระ {{price}} ({{coins}} 🪙)",
+      "checkinQuickBtn": "🎁 เช็กอิน +{{coins}} 🪙",
+      "checkinClaimedShort": "เช็กอินแล้ว ✓",
+      "passDailyClaim": "🎫 รับ +15 🪙",
+      "passWelkinSub": "เฉลี่ยวันละ 3 บาท · รับสูงสุด 750 🪙/เดือน",
+      "passBullet1": "รับทันที 300 🪙 เมื่อสมัคร + กดรับวันละ 15 🪙 (30 วัน)",
+      "passBullet2": "ต่ออายุไฟ VIP Active 30 วันทันที + รับ +99 แต้มสะสม VIP",
+      "passBullet3": "เหรียญที่ซื้อไม่หมดอายุ · ยกเลิกเมื่อไหร่ก็ได้",
       "passPerks": "{{coins}} เหรียญ/เดือน · โคลนเสียงฟรี 1 ครั้ง · ความจำระยะยาว",
       "passPrice": "{{price}}/เดือน",
       "passActive": "ใช้งานอยู่ถึง {{date}}",
@@ -241,6 +255,44 @@
       "errorUnauthorized": "กรุณาเข้าสู่ระบบด้วย Google หรือเข้าห้องเล่นสดก่อนเติมเหรียญ",
       "signInPrompt": "เข้าสู่ระบบเพื่อเก็บเหรียญ เช็กอินรายวัน และเปิดหน้าชำระเงิน Stripe",
       "signInGoogleCta": "เข้าสู่ระบบด้วย Google"
+    },
+    "vip": {
+      "title": "👑 ทำเนียบโพเดียม (Podium Club)",
+      "subtitle": "เติมสะสมตลอดชีพ ฿1 = 1 แต้ม · ยศและป้ายอยู่ถาวรไม่โดนยึด",
+      "viewPerksLink": "ดูสิทธิ์ VIP ทั้งหมด",
+      "pointsProgress": "{{current}} / {{target}} แต้ม",
+      "pointsCount": "สะสมแล้ว {{pts}} แต้ม",
+      "pointsToNext": "อีก {{need}} แต้ม ขึ้นยศถัดไป",
+      "maxRankReached": "ถึงยศสูงสุดแล้ว!",
+      "minPointsBadge": "{{pts}} แต้ม",
+      "activeUntil": "ไฟ VIP Active ถึง {{date}}",
+      "inactiveBadge": "เติม ≥ ฿39 เพื่อเปิดไฟ VIP 30 วัน",
+      "hybridRuleFootnote": "ยศ ป้าย และสล็อตเสียงโคลนอยู่ถาวร · บัฟส่วนลดเปิดใช้งาน 30 วันและต่ออายุอัตโนมัติทุกครั้งที่เติม ≥ ฿39",
+      "rankName": {
+        "lv0": "🎬 Lv.0 คนดูในสตู",
+        "lv1": "🥉 Lv.1 ขาประจำ (Bronze Mic)",
+        "lv2": "🥈 Lv.2 ตัวตึงเวที (Silver Stage)",
+        "lv3": "🥇 Lv.3 ผกก.ประจำช่อง (Gold Podium)",
+        "lv4": "💎 Lv.4 ดาวเด่นไพรม์ไทม์ (Platinum)",
+        "lv5": "🔥 Lv.5 เจ้าพ่อรายการสด (Diamond)",
+        "lv6": "👑 Lv.6 ตำนานโพเดียม (Legend)"
+      },
+      "permPerk": {
+        "lv1": "ถาวร: โบนัสขึ้นยศ +{{bonus}} 🪙 · เก็บประวัติแชทลับถาวร",
+        "lv2": "ถาวร: โบนัส +{{bonus}} 🪙 · เก็บเสียงโคลน {{slots}} เสียง",
+        "lv3": "ถาวร: โบนัส +{{bonus}} 🪙 · ฟรีโคลนเสียง 1 สล็อต (เก็บ {{slots}} เสียง) · Director Notes {{notes}} กฎ",
+        "lv4": "ถาวร: โบนัส +{{bonus}} 🪙 · ฟรีโคลนเสียง +1 สล็อต (เก็บ {{slots}} เสียง) · Director Notes {{notes}} กฎ",
+        "lv5": "ถาวร: โบนัส +{{bonus}} 🪙 · เก็บเสียงโคลน {{slots}} เสียง · Director Notes {{notes}} กฎ",
+        "lv6": "ถาวร: โบนัส +{{bonus}} 🪙 · ฟรีโคลนเสียง +1 สล็อต (เก็บ {{slots}} เสียง) · Director Notes {{notes}} กฎ"
+      },
+      "activePerk": {
+        "lv1": "Active 30 วัน: Voice Note แชทลับลด 50% (เหลือ {{vnCost}} 🪙)",
+        "lv2": "Active 30 วัน: โคลนเสียงลด 30% ({{cloneCost}} 🪙) + Voice Note {{vnCost}} 🪙",
+        "lv3": "Active 30 วัน: ปลดล็อก Expressive Tags Pro + เช็กอินโบนัส +{{checkinPct}}%",
+        "lv4": "Active 30 วัน: เช็กอินโบนัส +{{checkinPct}}% + โคลนเสียง {{cloneCost}} 🪙",
+        "lv5": "Active 30 วัน: โคลนเสียงลด 50% ({{cloneCost}} 🪙) + เช็กอินโบนัส +{{checkinPct}}%",
+        "lv6": "Active 30 วัน: สิทธิ์ส่วนลดสูงสุดทุกอย่าง (Voice Note {{vnCost}} 🪙 · โคลน {{cloneCost}} 🪙 · เช็กอิน +{{checkinPct}}%)"
+      }
     }
   },
   "pages": {

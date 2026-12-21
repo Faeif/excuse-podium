@@ -1,17 +1,24 @@
 import type { Pool, PoolClient } from 'pg'
 import {
+  buildWalletVipView,
   COIN_COSTS,
   type CreditCoinsInput,
+  computeVipLevel,
   DAILY_CHECKIN_COINS,
   DAY7_STREAK_BONUS_COINS,
   type DailyCheckinResult,
   DEFAULT_PROMO_CODES,
   getBangkokDateKey,
   getPreviousBangkokDateKey,
+  getVipTier,
+  PASS_DAILY_BONUS_COINS,
+  type PassDailyClaimResult,
   PROMO_COINS_TTL_DAYS,
   type RedeemPromoResult,
   type SpendCoinsInput,
   type SpendCoinsResult,
+  VIP_ACTIVE_DAYS,
+  VIP_RENEW_MIN_POINTS,
   type WalletLedgerEntry,
   type WalletSnapshot,
   type WalletStore,
@@ -28,6 +35,11 @@ interface AccountRow {
   last_checkin_date: string | null
   checkin_streak: number
   pass_active_until: Date | null
+  last_pass_daily_date: string | null
+  lifetime_vip_points: number
+  vip_level: number
+  vip_active_until: Date | null
+  free_voice_clones_remaining: number
 }
 
 interface LedgerRow {
@@ -49,8 +61,19 @@ CREATE TABLE IF NOT EXISTS wallet_accounts (
   last_checkin_date TEXT,
   checkin_streak INTEGER NOT NULL DEFAULT 0,
   pass_active_until TIMESTAMPTZ,
+  last_pass_daily_date TEXT,
+  lifetime_vip_points INTEGER NOT NULL DEFAULT 0 CHECK (lifetime_vip_points >= 0),
+  vip_level INTEGER NOT NULL DEFAULT 0 CHECK (vip_level >= 0 AND vip_level <= 6),
+  vip_active_until TIMESTAMPTZ,
+  free_voice_clones_remaining INTEGER NOT NULL DEFAULT 0 CHECK (free_voice_clones_remaining >= 0),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE wallet_accounts ADD COLUMN IF NOT EXISTS last_pass_daily_date TEXT;
+ALTER TABLE wallet_accounts ADD COLUMN IF NOT EXISTS lifetime_vip_points INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE wallet_accounts ADD COLUMN IF NOT EXISTS vip_level INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE wallet_accounts ADD COLUMN IF NOT EXISTS vip_active_until TIMESTAMPTZ;
+ALTER TABLE wallet_accounts ADD COLUMN IF NOT EXISTS free_voice_clones_remaining INTEGER NOT NULL DEFAULT 0;
 
 CREATE TABLE IF NOT EXISTS wallet_ledger (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -135,7 +158,9 @@ export class PostgresWalletStore implements WalletStore {
 
     const res = await client.query<AccountRow>(
       `SELECT user_id, paid_balance, promo_balance, promo_expires_at,
-              first_topup_claimed, last_checkin_date, checkin_streak, pass_active_until
+              first_topup_claimed, last_checkin_date, checkin_streak, pass_active_until,
+              last_pass_daily_date, lifetime_vip_points, vip_level, vip_active_until,
+              free_voice_clones_remaining
        FROM wallet_accounts
        WHERE user_id = $1
        FOR UPDATE`,
@@ -194,6 +219,15 @@ export class PostgresWalletStore implements WalletStore {
         row.pass_active_until && row.pass_active_until > now
           ? row.pass_active_until.toISOString()
           : null,
+      vip: buildWalletVipView({
+        vipLevel: row.vip_level,
+        lifetimeVipPoints: row.lifetime_vip_points,
+        vipActiveUntilMs: row.vip_active_until ? row.vip_active_until.getTime() : null,
+        passActiveUntilMs: row.pass_active_until ? row.pass_active_until.getTime() : null,
+        lastPassDailyDate: row.last_pass_daily_date,
+        freeVoiceClonesRemaining: row.free_voice_clones_remaining,
+        now,
+      }),
       recentLedger,
     }
   }
@@ -240,7 +274,18 @@ export class PostgresWalletStore implements WalletStore {
 
       const nextStreak = row.last_checkin_date === yesterday ? (row.checkin_streak % 7) + 1 : 1
       const isDay7Bonus = nextStreak === 7
-      const award = DAILY_CHECKIN_COINS + (isDay7Bonus ? DAY7_STREAK_BONUS_COINS : 0)
+      const baseAward = DAILY_CHECKIN_COINS + (isDay7Bonus ? DAY7_STREAK_BONUS_COINS : 0)
+      const vipView = buildWalletVipView({
+        vipLevel: row.vip_level,
+        lifetimeVipPoints: row.lifetime_vip_points,
+        vipActiveUntilMs: row.vip_active_until ? row.vip_active_until.getTime() : null,
+        passActiveUntilMs: row.pass_active_until ? row.pass_active_until.getTime() : null,
+        lastPassDailyDate: row.last_pass_daily_date,
+        freeVoiceClonesRemaining: row.free_voice_clones_remaining,
+        now,
+      })
+      const award = Math.round(baseAward * (1 + vipView.perks.checkinBonusPct / 100))
+
       const ins = await client.query(
         `INSERT INTO wallet_ledger (user_id, delta_paid, delta_promo, reason, idempotency_key, ref_id, created_at)
          VALUES ($1, 0, $2, $3, $4, $5, $6)
@@ -276,6 +321,78 @@ export class PostgresWalletStore implements WalletStore {
         isDay7Bonus,
         wallet: await this.buildSnapshot(client, row, now),
       }
+    })
+  }
+
+  async claimPassDaily(userId: string, now = new Date()): Promise<PassDailyClaimResult> {
+    return this.withTx(async (client) => {
+      const row = await this.ensureLockedAccount(client, userId, now)
+      const today = getBangkokDateKey(now)
+      const passActive = Boolean(row.pass_active_until && row.pass_active_until > now)
+      if (!passActive || row.last_pass_daily_date === today) {
+        return {
+          claimed: false,
+          coinsAwarded: 0,
+          wallet: await this.buildSnapshot(client, row, now),
+        }
+      }
+      const ins = await client.query(
+        `INSERT INTO wallet_ledger (user_id, delta_paid, delta_promo, reason, idempotency_key, ref_id, created_at)
+         VALUES ($1, $2, 0, 'pass_daily_bonus', $3, $4, $5)
+         ON CONFLICT (idempotency_key) DO NOTHING
+         RETURNING id`,
+        [userId, PASS_DAILY_BONUS_COINS, `pass_daily:${userId}:${today}`, today, now],
+      )
+      if (!ins.rowCount) {
+        return {
+          claimed: false,
+          coinsAwarded: 0,
+          wallet: await this.buildSnapshot(client, row, now),
+        }
+      }
+      row.paid_balance += PASS_DAILY_BONUS_COINS
+      row.last_pass_daily_date = today
+      await client.query(
+        `UPDATE wallet_accounts
+         SET paid_balance = $2, last_pass_daily_date = $3, updated_at = $4
+         WHERE user_id = $1`,
+        [userId, row.paid_balance, today, now],
+      )
+      return {
+        claimed: true,
+        coinsAwarded: PASS_DAILY_BONUS_COINS,
+        wallet: await this.buildSnapshot(client, row, now),
+      }
+    })
+  }
+
+  async consumeFreeVoiceCloneSlot(
+    userId: string,
+    now = new Date(),
+  ): Promise<{ ok: boolean; wallet: WalletSnapshot }> {
+    return this.withTx(async (client) => {
+      const row = await this.ensureLockedAccount(client, userId, now)
+      if (row.free_voice_clones_remaining <= 0) {
+        return { ok: false, wallet: await this.buildSnapshot(client, row, now) }
+      }
+      row.free_voice_clones_remaining -= 1
+      await client.query(
+        `UPDATE wallet_accounts SET free_voice_clones_remaining = $2, updated_at = $3 WHERE user_id = $1`,
+        [userId, row.free_voice_clones_remaining, now],
+      )
+      return { ok: true, wallet: await this.buildSnapshot(client, row, now) }
+    })
+  }
+
+  async restoreFreeVoiceCloneSlot(userId: string, now = new Date()): Promise<WalletSnapshot> {
+    return this.withTx(async (client) => {
+      const row = await this.ensureLockedAccount(client, userId, now)
+      row.free_voice_clones_remaining += 1
+      await client.query(
+        `UPDATE wallet_accounts SET free_voice_clones_remaining = $2, updated_at = $3 WHERE user_id = $1`,
+        [userId, row.free_voice_clones_remaining, now],
+      )
+      return this.buildSnapshot(client, row, now)
     })
   }
 
@@ -378,6 +495,45 @@ export class PostgresWalletStore implements WalletStore {
         row.pass_active_until = new Date(baseMs + input.extendPassDays * 86_400_000)
       }
 
+      const vipDelta = Math.max(0, Math.floor(input.vipPointsDelta ?? 0))
+      if (vipDelta > 0) {
+        const prevLevel = row.vip_level
+        row.lifetime_vip_points += vipDelta
+        const nextLevel = computeVipLevel(row.lifetime_vip_points)
+        row.vip_level = nextLevel
+
+        if (vipDelta >= VIP_RENEW_MIN_POINTS && nextLevel > 0) {
+          const baseActiveMs = Math.max(now.getTime(), row.vip_active_until?.getTime() ?? 0)
+          row.vip_active_until = new Date(baseActiveMs + VIP_ACTIVE_DAYS * 86_400_000)
+        }
+
+        for (let lvl = prevLevel + 1; lvl <= nextLevel; lvl++) {
+          const tier = getVipTier(lvl)
+          if (tier.freeCloneGrant > 0) {
+            row.free_voice_clones_remaining += tier.freeCloneGrant
+          }
+          if (tier.rankUpBonusCoins > 0) {
+            const rankIns = await client.query(
+              `INSERT INTO wallet_ledger (user_id, delta_paid, delta_promo, reason, idempotency_key, ref_id, created_at)
+               VALUES ($1, $2, 0, $3, $4, $5, $6)
+               ON CONFLICT (idempotency_key) DO NOTHING
+               RETURNING id`,
+              [
+                input.userId,
+                tier.rankUpBonusCoins,
+                `vip_rank_up:lv${lvl}`,
+                `vip_rank_up:${input.userId}:lv${lvl}`,
+                `lv${lvl}`,
+                now,
+              ],
+            )
+            if (rankIns.rowCount && rankIns.rowCount > 0) {
+              row.paid_balance += tier.rankUpBonusCoins
+            }
+          }
+        }
+      }
+
       await client.query(
         `UPDATE wallet_accounts
          SET paid_balance = $2,
@@ -385,7 +541,11 @@ export class PostgresWalletStore implements WalletStore {
              promo_expires_at = $4,
              first_topup_claimed = $5,
              pass_active_until = $6,
-             updated_at = $7
+             lifetime_vip_points = $7,
+             vip_level = $8,
+             vip_active_until = $9,
+             free_voice_clones_remaining = $10,
+             updated_at = $11
          WHERE user_id = $1`,
         [
           input.userId,
@@ -394,6 +554,10 @@ export class PostgresWalletStore implements WalletStore {
           row.promo_expires_at,
           row.first_topup_claimed,
           row.pass_active_until,
+          row.lifetime_vip_points,
+          row.vip_level,
+          row.vip_active_until,
+          row.free_voice_clones_remaining,
           now,
         ],
       )
