@@ -2,7 +2,16 @@ import { z } from 'zod'
 import { EpisodeRunState } from './episode.ts'
 import { RoomMode, RoomPhase } from './phase.ts'
 import { cleanSingleLineText, Player, RawDisplayNameInput, RoomCode } from './player.ts'
-import { AssetId, EpochMs, GameRules, Locale, Slug } from './scenario.ts'
+import {
+  AssetId,
+  ChallengePrompt,
+  EpochMs,
+  GameRules,
+  Locale,
+  Slug,
+  StorageObjectKey,
+} from './scenario.ts'
+import { TranscriptText } from './turn.ts'
 
 export const SabotageCardEntry = z
   .object({
@@ -14,6 +23,40 @@ export const SabotageCardEntry = z
   })
   .strict()
 export type SabotageCardEntry = z.infer<typeof SabotageCardEntry>
+
+export const ChallengeSelection = z
+  .object({
+    seat: z.number().int().min(1).max(16),
+    challengeId: Slug,
+    autoPicked: z.boolean(),
+  })
+  .strict()
+export type ChallengeSelection = z.infer<typeof ChallengeSelection>
+
+export const RECORDING_LEVEL_INTERVAL_MS = 500
+export const RECORDING_LEVEL_HISTORY = 8
+export const RecordingLevel = z.number().int().min(0).max(100)
+export const RecordingLevelRequest = z
+  .object({ recordingId: z.number().int().nonnegative(), level: RecordingLevel })
+  .strict()
+
+export const RecordingSeat = z
+  .object({
+    seat: z.number().int().min(1).max(16),
+    status: z.enum(['recording', 'uploaded', 'typed', 'failed']),
+    levels: z.array(RecordingLevel).max(RECORDING_LEVEL_HISTORY).optional(),
+    levelAt: EpochMs.optional(),
+  })
+  .strict()
+export type RecordingSeat = z.infer<typeof RecordingSeat>
+
+export const RecordingWindow = z
+  .object({
+    id: z.number().int().nonnegative(),
+    stage: z.enum(['capturing', 'finalizing']),
+    captureEndsAt: EpochMs,
+  })
+  .strict()
 
 export const ScoreEntry = z
   .object({
@@ -40,6 +83,11 @@ export const RoomSnapshot = z
     players: z.array(Player).max(64),
     activeDefendantSeat: z.number().int().min(1).max(16).nullable(),
     readyPlayerIds: z.array(z.string().min(1).max(64)).max(16),
+    sabotageRound: z.number().int().nonnegative().default(0),
+    challengeRound: z.number().int().nonnegative().default(0),
+    challengeSelections: z.array(ChallengeSelection).max(16).default([]),
+    recordingSeats: z.array(RecordingSeat).max(16).default([]),
+    recordingWindow: RecordingWindow.nullable().optional(),
     believabilityPole: z.number().int().min(-100).max(100),
     sabotageCards: z.array(SabotageCardEntry).max(32),
     scores: z.array(ScoreEntry).max(16),
@@ -76,3 +124,44 @@ export const JoinRoomResponse = z
   })
   .strict()
 export type JoinRoomResponse = z.infer<typeof JoinRoomResponse>
+
+export const SabotageThrowResponse = z
+  .object({ snapshot: RoomSnapshot, card: SabotageCardEntry, reassigned: z.boolean() })
+  .strict()
+export type SabotageThrowResponse = z.infer<typeof SabotageThrowResponse>
+
+export const RecordingStatusRequest = z
+  .object({
+    recordingId: z.number().int().nonnegative(),
+    status: z.enum(['uploaded', 'typed', 'failed']),
+    objectKey: StorageObjectKey.optional(),
+    transcript: TranscriptText.optional(),
+  })
+  .strict()
+  .superRefine((recording, ctx) => {
+    if ((recording.status === 'uploaded') !== Boolean(recording.objectKey)) {
+      ctx.addIssue({ code: 'custom', message: 'uploaded recordings require an objectKey' })
+    }
+    if ((recording.status === 'typed') !== Boolean(recording.transcript?.trim())) {
+      ctx.addIssue({ code: 'custom', message: 'typed recordings require a transcript' })
+    }
+  })
+export type RecordingStatusRequest = z.infer<typeof RecordingStatusRequest>
+
+export const ChallengePickRequest = z.object({ challengeId: Slug }).strict()
+export type ChallengePickRequest = z.infer<typeof ChallengePickRequest>
+
+export const ChallengePickResponse = z
+  .object({ snapshot: RoomSnapshot, selection: ChallengeSelection })
+  .strict()
+export type ChallengePickResponse = z.infer<typeof ChallengePickResponse>
+
+export const ChallengeOptionsResponse = z
+  .object({
+    challengeRound: z.number().int().nonnegative(),
+    phaseEndsAt: EpochMs,
+    options: z.array(ChallengePrompt).min(1).max(16),
+    selected: ChallengeSelection.nullable(),
+  })
+  .strict()
+export type ChallengeOptionsResponse = z.infer<typeof ChallengeOptionsResponse>

@@ -49,10 +49,14 @@ export const StageContent = z.object({
 export type StageContent = z.infer<typeof StageContent>
 
 export const ChallengeCategory = z.enum(['self-sabotage', 'voice', 'odd-rule', 'constraint'])
+export const ChallengePrompt = z
+  .object({ id: Slug, category: ChallengeCategory, title: Text, rule: Text })
+  .strict()
+export type ChallengePrompt = z.infer<typeof ChallengePrompt>
 
 export const DeckContent = z.object({
   sabotage: z.object({ must: z.array(Text).min(1), banned: z.array(Text).min(1) }),
-  challenges: z.array(z.object({ id: Slug, category: ChallengeCategory, title: Text, rule: Text })),
+  challenges: z.array(ChallengePrompt),
 })
 export type DeckContent = z.infer<typeof DeckContent>
 
@@ -69,6 +73,7 @@ export const GameRules = z
         challengePick: Seconds,
         prep: Seconds,
         record: Seconds,
+        recordUpload: Seconds.optional(),
         twist: Seconds,
         reconnect: Seconds,
       })

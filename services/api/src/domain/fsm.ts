@@ -132,6 +132,23 @@ function commitPhase(
     phaseEndsAt,
     activeDefendantSeat,
     readyPlayerIds: nextReady,
+    sabotageRound:
+      snapshot.sabotageRound + Number(targetPhase === 'SABOTAGE' && snapshot.phase !== 'SABOTAGE'),
+    sabotageCards:
+      targetPhase === 'SABOTAGE' && snapshot.phase !== 'SABOTAGE' ? [] : snapshot.sabotageCards,
+    challengeRound: snapshot.challengeRound + Number(targetPhase === 'CHALLENGE'),
+    challengeSelections:
+      targetPhase === 'CHALLENGE' || targetPhase === 'LOBBY' ? [] : snapshot.challengeSelections,
+    recordingSeats:
+      targetPhase === 'SHOWTIME' && snapshot.phase !== 'SHOWTIME'
+        ? snapshot.players
+            .filter((player) => player.role === 'defendant' && player.connected)
+            .map((player) => ({ seat: player.seat, status: 'recording' as const }))
+        : snapshot.recordingSeats,
+    recordingWindow:
+      targetPhase === 'SHOWTIME' && snapshot.phase !== 'SHOWTIME' && phaseEndsAt !== null
+        ? { id: seq, stage: 'capturing', captureEndsAt: phaseEndsAt }
+        : null,
   }
   const event: SSEEvent = {
     type: 'phase.changed',
@@ -141,6 +158,8 @@ function commitPhase(
     phase: targetPhase,
     phaseEndsAt,
     activeDefendantSeat,
+    sabotageRound: next.sabotageRound,
+    recordingWindow: next.recordingWindow,
   }
   return { ok: true, next, event, deadlineMs: phaseEndsAt }
 }
@@ -156,6 +175,42 @@ export function advanceOnTimeout(
   if (nowMs < snapshot.phaseEndsAt) {
     return { ok: false, code: 'INVALID_PHASE' }
   }
+  if (snapshot.phase === 'SHOWTIME' && snapshot.recordingWindow) {
+    const recordingWindow =
+      snapshot.recordingWindow.stage === 'capturing'
+        ? { ...snapshot.recordingWindow, stage: 'finalizing' as const }
+        : null
+    const seconds = recordingWindow
+      ? (snapshot.rules.seconds.recordUpload ?? snapshot.rules.seconds.reconnect)
+      : snapshot.rules.seconds.record
+    const allComplete = snapshot.recordingSeats.every((item) => item.status !== 'recording')
+    const phaseEndsAt = recordingWindow && allComplete ? nowMs : nowMs + seconds * 1000
+    const recordingSeats = recordingWindow
+      ? snapshot.recordingSeats
+      : snapshot.recordingSeats.map((item) =>
+          item.status === 'recording' ? { seat: item.seat, status: 'failed' as const } : item,
+        )
+    const next = {
+      ...snapshot,
+      seq: snapshot.seq + 1,
+      serverNow: nowMs,
+      phaseEndsAt,
+      recordingWindow,
+      recordingSeats,
+    }
+    const event: SSEEvent = {
+      type: 'phase.changed',
+      roomCode: snapshot.code,
+      seq: next.seq,
+      serverNow: nowMs,
+      phase: snapshot.phase,
+      phaseEndsAt,
+      activeDefendantSeat: snapshot.activeDefendantSeat,
+      recordingWindow,
+      recordingSeats,
+    }
+    return { ok: true, next, event, deadlineMs: phaseEndsAt }
+  }
   const step = resolveNextStep(snapshot, opts)
   if (!step) return { ok: false, code: 'INVALID_PHASE' }
   return commitPhase(snapshot, step.phase, step.activeDefendantSeat, nowMs)
@@ -168,6 +223,10 @@ export function applyHostPhaseAction(
   opts: FsmOptions = {},
 ): FsmTransitionResult {
   if (snapshot.phase === 'CLOSED') return { ok: false, code: 'INVALID_PHASE' }
+
+  if (snapshot.recordingWindow && action.kind !== 'close') {
+    return { ok: false, code: 'INVALID_PHASE' }
+  }
 
   if (action.kind === 'close') {
     const seq = snapshot.seq + 1
@@ -258,7 +317,6 @@ export function markDefendantReady(
   nowMs: number,
   opts: FsmOptions = {},
 ): FsmTransitionResult {
-  if (snapshot.phase !== 'PREP') return { ok: false, code: 'INVALID_PHASE' }
   const player = snapshot.players.find(
     (p) => p.id === playerId && p.role === 'defendant' && p.connected,
   )
@@ -281,6 +339,10 @@ export function markDefendantReady(
       deadlineMs: snapshot.phaseEndsAt,
       noop: true,
     }
+  }
+
+  if (snapshot.phase !== 'PREP' || snapshot.phaseEndsAt === null || nowMs >= snapshot.phaseEndsAt) {
+    return { ok: false, code: 'INVALID_PHASE' }
   }
 
   const readySet = new Set(existing)

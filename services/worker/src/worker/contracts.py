@@ -16,6 +16,7 @@ from pydantic import (
     StrictBool,
     StrictFloat,
     StrictInt,
+    StringConstraints,
     field_validator,
     model_validator,
 )
@@ -104,6 +105,8 @@ WordText = Annotated[str, AfterValidator(_clean_single_line(1, 40))]
 CastLineText = Annotated[str, AfterValidator(_clean_single_line(1, 140))]
 TranscriptText = Annotated[str, AfterValidator(_validate_transcript)]
 SlugText = Annotated[str, AfterValidator(_validate_slug)]
+ScenarioText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+StorageObjectKeyText = Annotated[str, AfterValidator(_validate_storage_key)]
 
 
 def sanitize_display_name(raw: str) -> str:
@@ -184,6 +187,44 @@ class SabotageCardEntryContract(_StrictContractModel):
     thrownByPlayerId: str = Field(min_length=1, max_length=64)
 
 
+class ChallengeSelectionContract(_StrictContractModel):
+    seat: StrictInt = Field(ge=1, le=16)
+    challengeId: SlugText
+    autoPicked: StrictBool
+
+
+class RecordingSeatContract(_StrictContractModel):
+    seat: StrictInt = Field(ge=1, le=16)
+    levels: list[Annotated[StrictInt, Field(ge=0, le=100)]] = Field(
+        default_factory=list, max_length=8
+    )
+    levelAt: StrictInt | None = Field(default=None, ge=0)
+    status: Literal["recording", "uploaded", "typed", "failed"]
+
+
+class RecordingWindowContract(_StrictContractModel):
+    id: StrictInt = Field(ge=0)
+    stage: Literal["capturing", "finalizing"]
+    captureEndsAt: StrictInt = Field(ge=0)
+
+
+class ChallengePromptContract(_StrictContractModel):
+    id: SlugText
+    category: Literal["self-sabotage", "voice", "odd-rule", "constraint"]
+    title: ScenarioText
+    rule: ScenarioText
+
+
+class SabotageWordsContract(_StrictContractModel):
+    must: list[WordText] = Field(min_length=1)
+    banned: list[WordText] = Field(min_length=1)
+
+
+class DeckContentContract(_StrictContractModel):
+    sabotage: SabotageWordsContract
+    challenges: list[ChallengePromptContract] = Field(min_length=1)
+
+
 class ScoreEntryContract(_StrictContractModel):
     playerId: str = Field(min_length=1, max_length=64)
     aiScore: StrictInt = Field(ge=0, le=1000)
@@ -215,6 +256,7 @@ class RulesSecondsContract(_StrictContractModel):
     challengePick: StrictInt = Field(gt=0)
     prep: StrictInt = Field(gt=0)
     record: StrictInt = Field(gt=0)
+    recordUpload: StrictInt | None = Field(default=None, gt=0)
     twist: StrictInt = Field(gt=0)
     reconnect: StrictInt = Field(gt=0)
 
@@ -277,6 +319,13 @@ class RoomSnapshotContract(_StrictContractModel):
     players: list[PlayerContract] = Field(max_length=64)
     activeDefendantSeat: StrictInt | None = Field(ge=1, le=16)
     readyPlayerIds: list[str] = Field(max_length=16)
+    sabotageRound: StrictInt = Field(default=0, ge=0)
+    challengeRound: StrictInt = Field(default=0, ge=0)
+    challengeSelections: list[ChallengeSelectionContract] = Field(
+        default_factory=list, max_length=16
+    )
+    recordingSeats: list[RecordingSeatContract] = Field(default_factory=list, max_length=16)
+    recordingWindow: RecordingWindowContract | None = None
     believabilityPole: StrictInt = Field(ge=-100, le=100)
     sabotageCards: list[SabotageCardEntryContract] = Field(max_length=32)
     scores: list[ScoreEntryContract] = Field(max_length=16)
@@ -297,6 +346,13 @@ class RoomSnapshotContract(_StrictContractModel):
             if not (1 <= len(v) <= 64):
                 raise ValueError("invalid player id in readyPlayerIds")
         return values
+
+    @model_validator(mode="after")
+    def unique_challenge_selection_seats(self) -> "RoomSnapshotContract":
+        seats = [selection.seat for selection in self.challengeSelections]
+        if len(seats) != len(set(seats)):
+            raise ValueError("challengeSelections contains duplicate seats")
+        return self
 
 
 class BannedCardRefContract(_StrictContractModel):
@@ -409,6 +465,9 @@ class PhaseChangedEvent(_BaseSseEvent):
     phase: RoomPhase
     phaseEndsAt: StrictInt | None = Field(ge=0)
     activeDefendantSeat: StrictInt | None = Field(ge=1, le=16)
+    sabotageRound: StrictInt | None = Field(default=None, ge=0)
+    recordingWindow: RecordingWindowContract | None = None
+    recordingSeats: list[RecordingSeatContract] | None = None
 
 
 class PlayerJoinedEvent(_BaseSseEvent):
@@ -447,6 +506,19 @@ class ChallengePickedEvent(_BaseSseEvent):
     seat: StrictInt = Field(ge=1, le=16)
     challengeId: SlugText
     autoPicked: StrictBool
+
+
+class RecordingLevelEvent(_BaseSseEvent):
+    type: Literal["recording.level"]
+    recordingId: StrictInt = Field(ge=0)
+    seat: StrictInt = Field(ge=1, le=16)
+    levels: list[Annotated[StrictInt, Field(ge=0, le=100)]] = Field(max_length=8)
+
+
+class RecordingStatusEvent(_BaseSseEvent):
+    type: Literal["recording.status"]
+    seat: StrictInt = Field(ge=1, le=16)
+    status: Literal["uploaded", "typed", "failed"]
 
 
 class TurnScoredEvent(_BaseSseEvent):
@@ -493,6 +565,8 @@ SSEEventContract = Annotated[
     | PlayerReadyEvent
     | CardThrownEvent
     | ChallengePickedEvent
+    | RecordingLevelEvent
+    | RecordingStatusEvent
     | TurnScoredEvent
     | VoteUpdatedEvent
     | ReactionBurstEvent
