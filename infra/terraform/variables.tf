@@ -76,3 +76,9 @@ variable "developer_emails" {
   default     = []
   description = "Team member emails granted developer/viewer roles (Cloud Run dev, logs, monitoring, AR writer)"
 }
+
+variable "alert_notification_emails" {
+  type        = list(string)
+  default     = []
+  description = "Optional email addresses notified by Cloud Monitoring alert policies"
+}
