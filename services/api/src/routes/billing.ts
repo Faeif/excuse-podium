@@ -15,6 +15,7 @@ import {
   RedeemPromoRequestSchema,
   resolveCheckoutPaymentMethods,
   SpendCoinsRequestSchema,
+  VIP_TIERS,
   verifyStripeWebhookSignature,
   type WalletStore,
 } from '../domain/billing.ts'
@@ -82,6 +83,7 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
       costs: COIN_COSTS,
       checkin: { dailyCoins: DAILY_CHECKIN_COINS, day7BonusCoins: DAY7_STREAK_BONUS_COINS },
       firstTopupAvailable: wallet ? wallet.firstTopupAvailable : true,
+      vipTiers: VIP_TIERS,
       packs: COIN_PACKS.map((pack) => ({
         id: pack.id,
         coins: pack.coins,
@@ -90,9 +92,14 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
         liveMinutes: pack.liveMinutes,
         amount: currency === 'thb' ? pack.thbAmount : pack.usdAmount,
         currency,
+        vipPoints: pack.vipPoints,
+        unlocksVipLevel: pack.unlocksVipLevel,
+        dailyBonusCoins: pack.dailyBonusCoins,
+        assetId: pack.assetId,
         mode: pack.mode,
         firstTimeOnly: pack.firstTimeOnly,
         popular: pack.popular,
+        bestValue: pack.bestValue,
         paymentMethods: resolveCheckoutPaymentMethods(pack, currency),
         available:
           (!pack.firstTimeOnly || (wallet ? wallet.firstTopupAvailable : true)) &&
@@ -112,6 +119,13 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
     const userId = await resolveActorUserId(c.req.raw, deps.env, deps.getAuthUserId)
     if (!userId) throw new AppError(401, 'UNAUTHORIZED')
     const result = await walletStore.claimDailyCheckin(userId)
+    return c.json(result)
+  })
+
+  app.post('/api/billing/pass-daily', async (c) => {
+    const userId = await resolveActorUserId(c.req.raw, deps.env, deps.getAuthUserId)
+    if (!userId) throw new AppError(401, 'UNAUTHORIZED')
+    const result = await walletStore.claimPassDaily(userId)
     return c.json(result)
   })
 
@@ -268,6 +282,7 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
           refId: obj?.id ?? event.id,
           markFirstTopupClaimed: pack.firstTimeOnly,
           extendPassDays: pack.mode === 'subscription' ? 31 : undefined,
+          vipPointsDelta: pack.vipPoints,
         })
         return c.json({
           received: true,

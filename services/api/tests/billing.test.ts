@@ -38,10 +38,12 @@ function makeEnv(extra: Record<string, string> = {}) {
     STRIPE_SECRET_KEY: 'sk_test_mock_key',
     STRIPE_WEBHOOK_SECRET: WEBHOOK_SECRET,
     STRIPE_PRICE_FIRST_29: 'price_first_29',
-    STRIPE_PRICE_STARTER_29: 'price_starter_29',
-    STRIPE_PRICE_PARTY_89: 'price_party_89',
-    STRIPE_PRICE_DRAMA_199: 'price_drama_199',
-    STRIPE_PRICE_PASS_129: 'price_pass_129',
+    STRIPE_PRICE_MIC_39: 'price_mic_39',
+    STRIPE_PRICE_SMOOTH_79: 'price_smooth_79',
+    STRIPE_PRICE_LEGEND_149: 'price_legend_149',
+    STRIPE_PRICE_SHOWRUNNER_299: 'price_showrunner_299',
+    STRIPE_PRICE_MOGUL_599: 'price_mogul_599',
+    STRIPE_PRICE_PASS_99: 'price_pass_99',
     ...extra,
   })
 }
@@ -60,21 +62,74 @@ function makeToken(playerId = 'p_coin_1', roomCode = 'R329') {
 }
 
 describe('Coin Wallet Ledger & Stripe Billing (THB + USD)', () => {
-  test('enforces PromptPay-only on 29 THB packs, PromptPay+Card on 89+ THB, and Card on USD/subscriptions', () => {
+  test('enforces PromptPay-only on <=79 THB packs, PromptPay+Card on 149+ THB, and Card on USD/subscriptions', () => {
     expect(resolveCheckoutPaymentMethods(getCoinPack('first_topup_29'), 'thb')).toEqual([
       'promptpay',
     ])
-    expect(resolveCheckoutPaymentMethods(getCoinPack('starter_29'), 'thb')).toEqual(['promptpay'])
-    expect(resolveCheckoutPaymentMethods(getCoinPack('party_89'), 'thb')).toEqual([
+    expect(resolveCheckoutPaymentMethods(getCoinPack('mic_39'), 'thb')).toEqual(['promptpay'])
+    expect(resolveCheckoutPaymentMethods(getCoinPack('smooth_79'), 'thb')).toEqual(['promptpay'])
+    expect(resolveCheckoutPaymentMethods(getCoinPack('legend_149'), 'thb')).toEqual([
       'promptpay',
       'card',
     ])
-    expect(resolveCheckoutPaymentMethods(getCoinPack('drama_199'), 'thb')).toEqual([
+    expect(resolveCheckoutPaymentMethods(getCoinPack('mogul_599'), 'thb')).toEqual([
       'promptpay',
       'card',
     ])
-    expect(resolveCheckoutPaymentMethods(getCoinPack('party_89'), 'usd')).toEqual(['card'])
-    expect(resolveCheckoutPaymentMethods(getCoinPack('podium_pass_129'), 'thb')).toEqual(['card'])
+    expect(resolveCheckoutPaymentMethods(getCoinPack('legend_149'), 'usd')).toEqual(['card'])
+    expect(resolveCheckoutPaymentMethods(getCoinPack('pass_99'), 'thb')).toEqual(['card'])
+  })
+
+  test('Podium Club 6-rank Hybrid VIP awards rank-up bonuses, active discounts, and Pass daily +15 coins', async () => {
+    const store = new InMemoryWalletStore()
+    const t0 = new Date('2026-12-21T10:00:00+07:00')
+
+    // Buying showrunner_299 (299 VIP pts) jumps Lv.0 -> Lv.3 (Gold Podium):
+    // Rank-up bonuses = 20 (Lv1) + 30 (Lv2) + 50 (Lv3) = +100 paid coins + 1 free voice clone slot!
+    const topup = await store.creditCoins(
+      {
+        userId: 'vip-user',
+        paidDelta: 2150,
+        vipPointsDelta: 299,
+        reason: 'stripe:showrunner_299',
+        idempotencyKey: 'evt_vip_299',
+      },
+      t0,
+    )
+    expect(topup.applied).toBe(true)
+    expect(topup.wallet.vip.level).toBe(3)
+    expect(topup.wallet.vip.isActive).toBe(true)
+    expect(topup.wallet.vip.freeVoiceClonesRemaining).toBe(1)
+    expect(topup.wallet.vip.perks.voiceNoteCost).toBe(1)
+    expect(topup.wallet.vip.perks.voiceCloneCost).toBe(35)
+    expect(topup.wallet.vip.perks.directorNotesMax).toBe(10)
+    expect(topup.wallet.paidBalance).toBe(2150 + 100)
+
+    // After 31 days without renewing: permanent level (3) & directorNotesMax (10) stay, active buffs pause
+    const tExpired = new Date(t0.getTime() + 31 * 86_400_000)
+    const expiredSnap = await store.getOrInitWallet('vip-user', tExpired)
+    expect(expiredSnap.vip.level).toBe(3)
+    expect(expiredSnap.vip.isActive).toBe(false)
+    expect(expiredSnap.vip.perks.directorNotesMax).toBe(10)
+    expect(expiredSnap.vip.perks.voiceNoteCost).toBe(2)
+
+    // Subscribing to pass_99 reactivates VIP and unlocks +15 daily Pass coins
+    await store.creditCoins(
+      {
+        userId: 'vip-user',
+        paidDelta: 300,
+        extendPassDays: 31,
+        vipPointsDelta: 99,
+        reason: 'stripe:pass_99',
+        idempotencyKey: 'evt_pass_99',
+      },
+      tExpired,
+    )
+    const daily1 = await store.claimPassDaily('vip-user', tExpired)
+    expect(daily1.claimed).toBe(true)
+    expect(daily1.coinsAwarded).toBe(15)
+    const dailyDup = await store.claimPassDaily('vip-user', tExpired)
+    expect(dailyDup.claimed).toBe(false)
   })
 
   test('wallet grants 100 welcome promo coins, drains promo before paid, expires promo at 7d, never expires paid', async () => {

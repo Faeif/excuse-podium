@@ -57,10 +57,12 @@ const RawEnv = z
     STRIPE_PUBLISHABLE_KEY: z.string().trim().optional(),
     STRIPE_WEBHOOK_SECRET: z.string().trim().optional(),
     STRIPE_PRICE_FIRST_29: z.string().trim().optional(),
-    STRIPE_PRICE_STARTER_29: z.string().trim().optional(),
-    STRIPE_PRICE_PARTY_89: z.string().trim().optional(),
-    STRIPE_PRICE_DRAMA_199: z.string().trim().optional(),
-    STRIPE_PRICE_PASS_129: z.string().trim().optional(),
+    STRIPE_PRICE_MIC_39: z.string().trim().optional(),
+    STRIPE_PRICE_SMOOTH_79: z.string().trim().optional(),
+    STRIPE_PRICE_LEGEND_149: z.string().trim().optional(),
+    STRIPE_PRICE_SHOWRUNNER_299: z.string().trim().optional(),
+    STRIPE_PRICE_MOGUL_599: z.string().trim().optional(),
+    STRIPE_PRICE_PASS_99: z.string().trim().optional(),
   })
   .superRefine((data, ctx) => {
     if (data.VOICE_MODE === 'soniox' && !data.SONIOX_API_KEY) {

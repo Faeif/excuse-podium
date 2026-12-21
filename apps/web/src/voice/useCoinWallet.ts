@@ -6,6 +6,7 @@ import {
   CheckoutResponse,
   DailyCheckinResponse,
   type PackId,
+  PassDailyResponse,
   WalletResponse,
   type WalletView,
 } from '../lib/billing.ts'
@@ -61,9 +62,11 @@ export function useCoinWallet(params: CoinWalletParams) {
   const [coinShopOpen, setCoinShopOpen] = useState(false)
   const [billingError, setBillingError] = useState<BillingErrorCode | null>(null)
   const [isClaimingDaily, setIsClaimingDaily] = useState(false)
+  const [isClaimingPassDaily, setIsClaimingPassDaily] = useState(false)
   const [checkoutPackId, setCheckoutPackId] = useState<PackId | null>(null)
   const [topupSucceeded, setTopupSucceeded] = useState(readTopupSuccessFlag)
   const [promoModalOpen, setPromoModalOpen] = useState(false)
+  const [vipModalOpen, setVipModalOpen] = useState(false)
 
   const refreshWallet = useCallback(async () => {
     try {
@@ -145,6 +148,30 @@ export function useCoinWallet(params: CoinWalletParams) {
     }
   }, [apiBase, playerToken])
 
+  const claimPassDaily = useCallback(async () => {
+    setIsClaimingPassDaily(true)
+    setBillingError(null)
+    try {
+      const res = await fetch(`${apiBase}/api/billing/pass-daily`, {
+        method: 'POST',
+        headers: authHeaders(playerToken),
+        credentials: 'include',
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      })
+      if (res.status === 401) {
+        setWalletUnauthorized(true)
+        setBillingError('unauthorized')
+        return
+      }
+      if (!res.ok) throw new Error(`pass-daily ${res.status}`)
+      setWallet(PassDailyResponse.parse(await res.json()).wallet)
+    } catch {
+      setBillingError('checkin')
+    } finally {
+      setIsClaimingPassDaily(false)
+    }
+  }, [apiBase, playerToken])
+
   const startCheckout = useCallback(
     async (packId: PackId, checkoutCurrency: BillingCurrency) => {
       setCheckoutPackId(packId)
@@ -210,6 +237,8 @@ export function useCoinWallet(params: CoinWalletParams) {
 
   const openPromoModal = useCallback(() => setPromoModalOpen(true), [])
   const closePromoModal = useCallback(() => setPromoModalOpen(false), [])
+  const openVipModal = useCallback(() => setVipModalOpen(true), [])
+  const closeVipModal = useCallback(() => setVipModalOpen(false), [])
   const openCoinShop = useCallback(() => setCoinShopOpen(true), [])
   const closeCoinShop = useCallback(() => setCoinShopOpen(false), [])
 
@@ -225,14 +254,19 @@ export function useCoinWallet(params: CoinWalletParams) {
     closeCoinShop,
     billingError,
     isClaimingDaily,
+    isClaimingPassDaily,
     checkoutPackId,
     topupSucceeded,
     dismissTopupSuccess,
     claimDailyCheckin,
+    claimPassDaily,
     startCheckout,
     redeemPromoCode,
     promoModalOpen,
     openPromoModal,
     closePromoModal,
+    vipModalOpen,
+    openVipModal,
+    closeVipModal,
   }
 }
