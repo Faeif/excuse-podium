@@ -1,4 +1,19 @@
-# Cloud Monitoring dashboard & alert policies for Excuse Podium (#28 [OPS-05])
+# Cloud Monitoring dashboard, notification channels & alert policies for Excuse Podium (#28 [OPS-05])
+
+resource "google_monitoring_notification_channel" "alert_email" {
+  for_each     = toset(var.alert_notification_emails)
+  project      = var.project_id
+  display_name = "Excuse Podium Ops Email (${each.value})"
+  type         = "email"
+  labels = {
+    email_address = each.value
+  }
+  depends_on = [google_project_service.apis]
+}
+
+locals {
+  alert_channel_names = [for ch in google_monitoring_notification_channel.alert_email : ch.name]
+}
 
 resource "google_monitoring_dashboard" "excuse_podium" {
   project = var.project_id
@@ -13,7 +28,7 @@ resource "google_monitoring_dashboard" "excuse_podium" {
             dataSets = [{
               timeSeriesQuery = {
                 timeSeriesFilter = {
-                  filter = "metric.type=\"run.googleapis.com/request_count\" resource.type=\"cloud_run_revision\""
+                  filter = "metric.type=\"run.googleapis.com/request_count\" AND resource.type=\"cloud_run_revision\""
                   aggregation = {
                     alignmentPeriod    = "60s"
                     perSeriesAligner   = "ALIGN_RATE"
@@ -32,7 +47,7 @@ resource "google_monitoring_dashboard" "excuse_podium" {
             dataSets = [{
               timeSeriesQuery = {
                 timeSeriesFilter = {
-                  filter = "metric.type=\"run.googleapis.com/request_latencies\" resource.type=\"cloud_run_revision\""
+                  filter = "metric.type=\"run.googleapis.com/request_latencies\" AND resource.type=\"cloud_run_revision\""
                   aggregation = {
                     alignmentPeriod    = "60s"
                     perSeriesAligner   = "ALIGN_DELTA"
@@ -51,7 +66,7 @@ resource "google_monitoring_dashboard" "excuse_podium" {
             dataSets = [{
               timeSeriesQuery = {
                 timeSeriesFilter = {
-                  filter = "metric.type=\"pubsub.googleapis.com/topic/send_message_operation_count\" resource.type=\"pubsub_topic\" resource.label.topic_id=\"${google_pubsub_topic.turns_dlq.name}\""
+                  filter = "metric.type=\"pubsub.googleapis.com/topic/send_message_operation_count\" AND resource.type=\"pubsub_topic\" AND resource.label.topic_id=\"${google_pubsub_topic.turns_dlq.name}\""
                   aggregation = {
                     alignmentPeriod    = "60s"
                     perSeriesAligner   = "ALIGN_SUM"
@@ -71,20 +86,23 @@ resource "google_monitoring_dashboard" "excuse_podium" {
 }
 
 resource "google_monitoring_alert_policy" "cloud_run_5xx" {
-  project      = var.project_id
-  display_name = "Excuse Podium — Cloud Run 5xx Spike"
-  combiner     = "OR"
+  project               = var.project_id
+  display_name          = "Excuse Podium — Cloud Run 5xx Spike"
+  combiner              = "OR"
+  notification_channels = local.alert_channel_names
 
   conditions {
     display_name = "Cloud Run 5xx requests > 5 / min"
     condition_threshold {
-      filter          = "metric.type=\"run.googleapis.com/request_count\" resource.type=\"cloud_run_revision\" metric.label.response_code_class=\"5xx\""
+      filter          = "metric.type=\"run.googleapis.com/request_count\" AND resource.type=\"cloud_run_revision\" AND metric.label.response_code_class=\"5xx\""
       duration        = "60s"
       comparison      = "COMPARISON_GT"
       threshold_value = 5
       aggregations {
-        alignment_period   = "60s"
-        per_series_aligner = "ALIGN_SUM"
+        alignment_period     = "60s"
+        per_series_aligner   = "ALIGN_SUM"
+        cross_series_reducer = "REDUCE_SUM"
+        group_by_fields      = ["resource.label.service_name"]
       }
       trigger {
         count = 1
@@ -95,15 +113,18 @@ resource "google_monitoring_alert_policy" "cloud_run_5xx" {
   depends_on = [google_project_service.apis]
 }
 
+# Note: Cloud Run request_latencies counts full SSE stream lifetimes on /api/rooms/:code/stream;
+# scope alert by service_name so ep-api / ep-web / ops-fn incidents stay isolated.
 resource "google_monitoring_alert_policy" "cloud_run_p95_latency" {
-  project      = var.project_id
-  display_name = "Excuse Podium — Cloud Run p95 Latency > 1500ms"
-  combiner     = "OR"
+  project               = var.project_id
+  display_name          = "Excuse Podium — Cloud Run p95 Latency > 1500ms"
+  combiner              = "OR"
+  notification_channels = local.alert_channel_names
 
   conditions {
     display_name = "Cloud Run p95 latency > 1500ms"
     condition_threshold {
-      filter          = "metric.type=\"run.googleapis.com/request_latencies\" resource.type=\"cloud_run_revision\""
+      filter          = "metric.type=\"run.googleapis.com/request_latencies\" AND resource.type=\"cloud_run_revision\" AND metric.label.response_code_class=\"2xx\""
       duration        = "60s"
       comparison      = "COMPARISON_GT"
       threshold_value = 1500
@@ -111,6 +132,7 @@ resource "google_monitoring_alert_policy" "cloud_run_p95_latency" {
         alignment_period     = "60s"
         per_series_aligner   = "ALIGN_DELTA"
         cross_series_reducer = "REDUCE_PERCENTILE_95"
+        group_by_fields      = ["resource.label.service_name"]
       }
       trigger {
         count = 1
@@ -122,20 +144,23 @@ resource "google_monitoring_alert_policy" "cloud_run_p95_latency" {
 }
 
 resource "google_monitoring_alert_policy" "pubsub_dlq" {
-  project      = var.project_id
-  display_name = "Excuse Podium — Pub/Sub DLQ Non-Empty"
-  combiner     = "OR"
+  project               = var.project_id
+  display_name          = "Excuse Podium — Pub/Sub DLQ Non-Empty"
+  combiner              = "OR"
+  notification_channels = local.alert_channel_names
 
   conditions {
     display_name = "excuse-turns-dlq received > 0 messages"
     condition_threshold {
-      filter          = "metric.type=\"pubsub.googleapis.com/topic/send_message_operation_count\" resource.type=\"pubsub_topic\" resource.label.topic_id=\"${google_pubsub_topic.turns_dlq.name}\""
-      duration        = "60s"
+      filter          = "metric.type=\"pubsub.googleapis.com/topic/send_message_operation_count\" AND resource.type=\"pubsub_topic\" AND resource.label.topic_id=\"${google_pubsub_topic.turns_dlq.name}\""
+      # Sparse metric: duration=0s ensures even a single poison-turn message opens an incident immediately.
+      duration        = "0s"
       comparison      = "COMPARISON_GT"
       threshold_value = 0
       aggregations {
-        alignment_period   = "60s"
-        per_series_aligner = "ALIGN_SUM"
+        alignment_period     = "60s"
+        per_series_aligner   = "ALIGN_SUM"
+        cross_series_reducer = "REDUCE_SUM"
       }
       trigger {
         count = 1

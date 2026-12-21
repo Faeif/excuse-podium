@@ -159,3 +159,18 @@ resource "google_secret_manager_secret_iam_member" "ops_fn_discord_secret" {
   role      = "roles/secretmanager.secretAccessor"
   member    = "serviceAccount:${google_service_account.ops_fn.email}"
 }
+
+# Cloud Functions Gen 2 Eventarc trigger identity permissions for sa-ep-ops-fn
+resource "google_project_iam_member" "ops_fn_eventarc_receiver" {
+  project    = var.project_id
+  role       = "roles/eventarc.eventReceiver"
+  member     = "serviceAccount:${google_service_account.ops_fn.email}"
+  depends_on = [google_project_service.apis]
+}
+
+resource "google_project_iam_member" "ops_fn_run_invoker" {
+  project    = var.project_id
+  role       = "roles/run.invoker"
+  member     = "serviceAccount:${google_service_account.ops_fn.email}"
+  depends_on = [google_project_service.apis]
+}
