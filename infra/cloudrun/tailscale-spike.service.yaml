@@ -2,11 +2,10 @@ apiVersion: serving.knative.dev/v1
 kind: Service
 metadata:
   name: ep-api-tailscale-spike
-  namespace: excuse-podium-sda-240229
+  namespace: REPLACE_PROJECT_ID
   labels:
     cloud.googleapis.com/location: asia-southeast1
   annotations:
-    run.googleapis.com/launch-stage: BETA
     run.googleapis.com/ingress: all
 spec:
   template:
@@ -18,12 +17,12 @@ spec:
         run.googleapis.com/cpu-throttling: "false"
         run.googleapis.com/startup-cpu-boost: "true"
     spec:
-      serviceAccountName: sa-ep-api@excuse-podium-sda-240229.iam.gserviceaccount.com
+      serviceAccountName: sa-ep-api@REPLACE_PROJECT_ID.iam.gserviceaccount.com
       timeoutSeconds: 3600
       containerConcurrency: 250
       containers:
         - name: api
-          image: asia-southeast1-docker.pkg.dev/excuse-podium-sda-240229/excuse-podium/api-spike:latest
+          image: asia-southeast1-docker.pkg.dev/REPLACE_PROJECT_ID/excuse-podium/api-spike:latest
           ports:
             - name: http1
               containerPort: 8080
@@ -74,7 +73,7 @@ spec:
             periodSeconds: 30
 
         - name: tailscale
-          image: asia-southeast1-docker.pkg.dev/excuse-podium-sda-240229/excuse-podium/tailscale-sidecar:latest
+          image: asia-southeast1-docker.pkg.dev/REPLACE_PROJECT_ID/excuse-podium/tailscale-sidecar:latest
           env:
             # Replace with Proxmox/local Tailnet IP (100.x.y.z) before deploying
             - name: TARGET_TS_IP

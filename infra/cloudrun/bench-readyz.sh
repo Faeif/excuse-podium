@@ -3,6 +3,12 @@ set -euo pipefail
 
 CLOUD_RUN_URL="${1:?usage: infra/cloudrun/bench-readyz.sh <CLOUD_RUN_URL> [RUNS]}"
 RUNS="${2:-20}"
+
+if [[ ! "${CLOUD_RUN_URL}" =~ ^https?:// ]]; then
+  echo "CLOUD_RUN_URL must start with http:// or https://" >&2
+  exit 1
+fi
+
 URL="${CLOUD_RUN_URL%/}/readyz"
 
 if [[ ! "${RUNS}" =~ ^[0-9]+$ ]] || (( RUNS < 1 || RUNS > 200 )); then
@@ -14,7 +20,7 @@ TMP_JSONL=$(mktemp)
 trap 'rm -f "${TMP_JSONL}"' EXIT
 
 for i in $(seq 1 "${RUNS}"); do
-  OUT=$(curl -sS --max-time 10 -w $'\n%{http_code}\n%{time_total}' "${URL}")
+  OUT=$(curl -sS --max-time 10 -w $'\n%{http_code}\n%{time_total}' -- "${URL}" || printf '\n000\n10.000')
   TIME_SEC=$(printf '%s\n' "${OUT}" | tail -n 1)
   CODE=$(printf '%s\n' "${OUT}" | tail -n 2 | head -n 1)
   BODY=$(printf '%s\n' "${OUT}" | sed '$d' | sed '$d')

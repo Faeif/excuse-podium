@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 
-FROM node:24-slim AS deps
+FROM node:24-bookworm-slim AS deps
 WORKDIR /app
 
 ENV COREPACK_ENABLE_STRICT=0
@@ -8,12 +8,11 @@ RUN corepack enable && corepack prepare pnpm@10.25.0 --activate
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
 COPY packages/contracts/package.json ./packages/contracts/package.json
-COPY packages/scenarios/package.json ./packages/scenarios/package.json
 COPY services/api/package.json ./services/api/package.json
 
 RUN pnpm install --frozen-lockfile --filter @ep/api...
 
-FROM node:24-slim AS runtime
+FROM node:24-bookworm-slim AS runtime
 WORKDIR /app
 
 ENV NODE_ENV=production

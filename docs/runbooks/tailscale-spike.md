@@ -3,7 +3,7 @@
 > **Issue:** `#16 [OPS-01]` · **Roadmap:** `C1` · **Decision Gate:** **2026-12-22 23:59 ICT**  
 > **GCP Project:** `excuse-podium-sda-240229` (`asia-southeast1`)  
 > **Artifacts:** `services/api/Dockerfile`, `infra/tailscale/*`, `infra/cloudrun/*`  
-> **Decision (recorded 2026-12-21):** **`PLAN B` — Neon Postgres 16 + Upstash Redis Singapore Free Tier (`$0`) for Cloud Run API; keep Proxmox K3s / Docker strictly for outbound-only Pub/Sub-pull Worker**
+> **Decision (recorded 2026-12-21):** **`PLAN B` — Neon Postgres 16 + Upstash Redis Singapore Free Tier (`$0`) for Cloud Run API; keep Proxmox K3s / Docker strictly for outbound-only Redis-pull Python Worker**
 
 ## 1. Decision Gate Criteria
 
@@ -120,8 +120,8 @@ URL=$(gcloud run services describe ep-api-tailscale-spike --region=asia-southeas
 
 ## 6. Phase 2 — Live Cloud Run 20× `/readyz` Benchmark (Completed 2026-12-21)
 
-- **Live Spike URL:** `https://ep-api-tailscale-spike-202924409610.asia-southeast1.run.app`
-- **Topology:** Cloud Run (`asia-southeast1`) ↔ Tailscale userspace sidecar (`100.104.209.86`) ↔ macOS OrbStack Postgres 16 + Redis 7 (`100.70.176.27`, direct IPv6 `tailscale ping = 79ms`)
+- **Live Spike URL:** `https://ep-api-tailscale-spike-<PROJECT_NUMBER>.asia-southeast1.run.app` (redacted; temporary spike service scheduled for teardown)
+- **Topology:** Cloud Run (`asia-southeast1`) ↔ Tailscale userspace sidecar (`100.x.y.z`) ↔ macOS OrbStack Postgres 16 + Redis 7 (`100.x.y.w`, direct IPv6 `tailscale ping = 79ms`)
 
 ### Trial 1 — `ep-api-tailscale-spike-00002-mvb` (Default request-based CPU throttling)
 
@@ -162,7 +162,7 @@ URL=$(gcloud run services describe ep-api-tailscale-spike --region=asia-southeas
 - Switch Cloud Run API datastores via env vars only (zero code changes):
   - **`DATABASE_URL`** (pooled) / **`DATABASE_URL_UNPOOLED`** (migrations) → **Neon Postgres 16** (already in use for billing/DM features).
   - **`REDIS_URL`** → **Upstash Redis Singapore** (`rediss://...`, eviction OFF, `$0` Free Tier).
-- Keep **Proxmox K3s / Docker** strictly for the outbound-only **Pub/Sub-pull Python Worker** (zero inbound ports, zero Cloud Run sidecars), preserving the hybrid Proxmox + GCP architecture per `ADR-002`.
+- Keep **Proxmox K3s / Docker** strictly for the outbound-only **Redis-pull Python Worker** (zero inbound ports, zero Cloud Run sidecars), preserving the hybrid Proxmox + GCP architecture per `ADR-002`.
 - Keep `infra/tailscale/` and `infra/cloudrun/` in the repo as reproducible spike evidence.
 
 ### FinOps Hygiene & Teardown
