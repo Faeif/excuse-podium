@@ -46,9 +46,10 @@ merge: ## Merge a PR after local CI passes on merged state: make merge PR=1
 
 deploy: ## Build and deploy API, Web, and Worker images via Cloud Build
 	@test -n "$(GCP_PROJECT)" || { echo "ABORT: pass GCP_PROJECT=<project-id>"; exit 1; }
+	@TAG="$$(git rev-parse --short HEAD)"; test -n "$$TAG" || { echo "ABORT: cannot resolve git short SHA"; exit 1; }; \
 	gcloud builds submit --project="$(GCP_PROJECT)" --region="$(GCP_REGION)" \
 	  --config=infra/cloudbuild.yaml \
-	  --substitutions=_MIN_INSTANCES="$(MIN_INSTANCES)",_LLM_MODE="$(LLM_MODE)",_VOICE_MODE="$(VOICE_MODE)" .
+	  --substitutions=_TAG="$$TAG",_MIN_INSTANCES="$(MIN_INSTANCES)",_LLM_MODE="$(LLM_MODE)",_VOICE_MODE="$(VOICE_MODE)" .
 
 vm-up: ## Start Proxmox GCE VM when rehearsing (requires GCP_PROJECT; run make vm-down after!)
 	@test -n "$(GCP_PROJECT)" || { echo "ABORT: pass GCP_PROJECT=<project-id>"; exit 1; }

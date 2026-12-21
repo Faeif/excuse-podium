@@ -12,7 +12,7 @@ RUN uv sync --frozen --no-dev --no-install-project
 COPY services/worker/src ./src
 RUN uv sync --frozen --no-dev
 
-FROM python:3.12-slim AS runtime
+FROM python:3.12-slim-bookworm AS runtime
 
 RUN useradd --create-home --uid 10001 worker
 WORKDIR /app/services/worker

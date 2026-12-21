@@ -30,6 +30,8 @@ locals {
   }
 
   api_secret_ids = toset([
+    "DATABASE_URL",
+    "REDIS_URL",
     "BETTER_AUTH_SECRET",
     "ROOM_TOKEN_SECRET",
     "GOOGLE_CLIENT_SECRET",
@@ -68,6 +70,13 @@ resource "google_service_account" "api" {
   project      = var.project_id
   account_id   = "sa-ep-api"
   display_name = "Excuse Podium API (Cloud Run)"
+  depends_on   = [google_project_service.apis]
+}
+
+resource "google_service_account" "web" {
+  project      = var.project_id
+  account_id   = "sa-ep-web"
+  display_name = "Excuse Podium Web Frontend (Cloud Run Static/Proxy — Zero Permissions)"
   depends_on   = [google_project_service.apis]
 }
 
@@ -173,4 +182,31 @@ resource "google_project_iam_member" "ops_fn_run_invoker" {
   role       = "roles/run.invoker"
   member     = "serviceAccount:${google_service_account.ops_fn.email}"
   depends_on = [google_project_service.apis]
+}
+
+# Scoped Cloud Build deploy permissions (Artifact Registry push + Cloud Run deploy as sa-ep-api / sa-ep-web only)
+resource "google_project_iam_member" "cloudbuild_run_admin" {
+  project    = var.project_id
+  role       = "roles/run.admin"
+  member     = "serviceAccount:${data.google_project.current.number}@cloudbuild.gserviceaccount.com"
+  depends_on = [google_project_service.apis]
+}
+
+resource "google_project_iam_member" "cloudbuild_ar_writer" {
+  project    = var.project_id
+  role       = "roles/artifactregistry.writer"
+  member     = "serviceAccount:${data.google_project.current.number}@cloudbuild.gserviceaccount.com"
+  depends_on = [google_project_service.apis]
+}
+
+resource "google_service_account_iam_member" "cloudbuild_act_as_api" {
+  service_account_id = google_service_account.api.name
+  role               = "roles/iam.serviceAccountUser"
+  member             = "serviceAccount:${data.google_project.current.number}@cloudbuild.gserviceaccount.com"
+}
+
+resource "google_service_account_iam_member" "cloudbuild_act_as_web" {
+  service_account_id = google_service_account.web.name
+  role               = "roles/iam.serviceAccountUser"
+  member             = "serviceAccount:${data.google_project.current.number}@cloudbuild.gserviceaccount.com"
 }

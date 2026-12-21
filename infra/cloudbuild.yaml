@@ -1,9 +1,11 @@
 substitutions:
   _REGION: asia-southeast1
   _REPO: excuse-podium
+  _TAG: latest
   _API_SERVICE: ep-api
   _WEB_SERVICE: ep-web
   _API_SA: sa-ep-api
+  _WEB_SA: sa-ep-web
   _MIN_INSTANCES: "0"
   _LLM_MODE: mock
   _VOICE_MODE: mock
@@ -16,41 +18,47 @@ options:
 steps:
   - id: build-api
     name: gcr.io/cloud-builders/docker
+    env: ["DOCKER_BUILDKIT=1"]
     args:
       - build
       - -f
       - services/api/Dockerfile
       - -t
-      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/api:${SHORT_SHA}
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/api:${_TAG}
       - -t
       - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/api:latest
       - .
+    waitFor: ["-"]
 
   - id: build-web
     name: gcr.io/cloud-builders/docker
+    env: ["DOCKER_BUILDKIT=1"]
     args:
       - build
       - -f
       - apps/web/Dockerfile
       - -t
-      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/web:${SHORT_SHA}
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/web:${_TAG}
       - -t
       - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/web:latest
       - .
+    waitFor: ["-"]
 
   - id: build-worker
     name: gcr.io/cloud-builders/docker
+    env: ["DOCKER_BUILDKIT=1"]
     args:
       - build
       - -f
       - services/worker/Dockerfile
       - -t
-      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/worker:${SHORT_SHA}
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/worker:${_TAG}
       - -t
       - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/worker:latest
       - .
+    waitFor: ["-"]
 
-  - id: push-images
+  - id: push-api
     name: gcr.io/cloud-builders/docker
     args:
       - push
@@ -76,26 +84,35 @@ steps:
 
   - id: deploy-api
     name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
-    entrypoint: gcloud
+    entrypoint: bash
     args:
-      - run
-      - deploy
-      - ${_API_SERVICE}
-      - --image=${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/api:${SHORT_SHA}
-      - --region=${_REGION}
-      - --platform=managed
-      - --service-account=${_API_SA}@${PROJECT_ID}.iam.gserviceaccount.com
-      - --allow-unauthenticated
-      - --port=8080
-      - --timeout=3600
-      - --concurrency=250
-      - --min-instances=${_MIN_INSTANCES}
-      - --max-instances=4
-      - --no-cpu-throttling
-      - --cpu-boost
-      - --set-env-vars=NODE_ENV=production,APP_ORIGIN=https://placeholder.invalid,BETTER_AUTH_URL=https://placeholder.invalid,LLM_MODE=${_LLM_MODE},VOICE_MODE=${_VOICE_MODE}
-      - --set-secrets=DATABASE_URL=${_DATABASE_SECRET}:latest,REDIS_URL=${_REDIS_SECRET}:latest,BETTER_AUTH_SECRET=BETTER_AUTH_SECRET:latest,ROOM_TOKEN_SECRET=ROOM_TOKEN_SECRET:latest
-    waitFor: [push-images]
+      - -euo
+      - pipefail
+      - -c
+      - |
+        EXISTING_WEB_URL=$$(gcloud run services describe "${_WEB_SERVICE}" --region="${_REGION}" --format='value(status.url)' 2>/dev/null || true)
+        ORIGIN="$${EXISTING_WEB_URL:-https://placeholder.invalid}"
+        SECRETS="DATABASE_URL=${_DATABASE_SECRET}:latest,REDIS_URL=${_REDIS_SECRET}:latest,BETTER_AUTH_SECRET=BETTER_AUTH_SECRET:latest,ROOM_TOKEN_SECRET=ROOM_TOKEN_SECRET:latest"
+        if [ "${_VOICE_MODE}" = "soniox" ]; then
+          SECRETS="$${SECRETS},SONIOX_API_KEY=SONIOX_API_KEY:latest"
+        fi
+        gcloud run deploy "${_API_SERVICE}" \
+          --image="${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/api:${_TAG}" \
+          --region="${_REGION}" \
+          --platform=managed \
+          --service-account="${_API_SA}@${PROJECT_ID}.iam.gserviceaccount.com" \
+          --allow-unauthenticated \
+          --port=8080 \
+          --cpu=1 \
+          --memory=512Mi \
+          --timeout=3600 \
+          --concurrency=250 \
+          --min-instances="${_MIN_INSTANCES}" \
+          --max-instances=4 \
+          --cpu-boost \
+          --update-env-vars="NODE_ENV=production,GCP_PROJECT_ID=${PROJECT_ID},APP_ORIGIN=$${ORIGIN},BETTER_AUTH_URL=$${ORIGIN},LLM_MODE=${_LLM_MODE},VOICE_MODE=${_VOICE_MODE}" \
+          --update-secrets="$${SECRETS}"
+    waitFor: [push-api]
 
   - id: deploy-web-and-wire-origin
     name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
@@ -107,26 +124,22 @@ steps:
       - |
         API_URL=$$(gcloud run services describe "${_API_SERVICE}" --region="${_REGION}" --format='value(status.url)')
         gcloud run deploy "${_WEB_SERVICE}" \
-          --image="${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/web:${SHORT_SHA}" \
+          --image="${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/web:${_TAG}" \
           --region="${_REGION}" \
           --platform=managed \
+          --service-account="${_WEB_SA}@${PROJECT_ID}.iam.gserviceaccount.com" \
           --allow-unauthenticated \
           --port=8080 \
+          --cpu=1 \
+          --memory=256Mi \
+          --concurrency=250 \
           --timeout=3600 \
           --min-instances="${_MIN_INSTANCES}" \
           --max-instances=4 \
-          --set-env-vars="API_UPSTREAM=$${API_URL}"
+          --update-env-vars="API_UPSTREAM=$${API_URL}"
         WEB_URL=$$(gcloud run services describe "${_WEB_SERVICE}" --region="${_REGION}" --format='value(status.url)')
         gcloud run services update "${_API_SERVICE}" \
           --region="${_REGION}" \
           --update-env-vars="APP_ORIGIN=$${WEB_URL},BETTER_AUTH_URL=$${WEB_URL}"
         echo "Deployed WEB=$${WEB_URL} -> API=$${API_URL}"
     waitFor: [deploy-api, push-web]
-
-images:
-  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/api:${SHORT_SHA}
-  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/api:latest
-  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/web:${SHORT_SHA}
-  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/web:latest
-  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/worker:${SHORT_SHA}
-  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/worker:latest
