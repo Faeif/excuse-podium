@@ -5,7 +5,10 @@ import { normalizePromoCode } from './storyFormat.ts'
 export const WELCOME_PROMO_COINS = 100
 export const DAILY_CHECKIN_COINS = 20
 export const DAY7_STREAK_BONUS_COINS = 50
+export const PASS_DAILY_BONUS_COINS = 15
 export const PROMO_COINS_TTL_DAYS = 7
+export const VIP_ACTIVE_DAYS = 30
+export const VIP_RENEW_MIN_POINTS = 39
 
 export const COIN_COSTS = {
   liveVoiceTick12s: 2,
@@ -21,10 +24,12 @@ export type BillingCurrency = z.infer<typeof BillingCurrency>
 
 export const PackId = z.enum([
   'first_topup_29',
-  'starter_29',
-  'party_89',
-  'drama_199',
-  'podium_pass_129',
+  'mic_39',
+  'smooth_79',
+  'legend_149',
+  'showrunner_299',
+  'mogul_599',
+  'pass_99',
 ])
 export type PackId = z.infer<typeof PackId>
 
@@ -36,16 +41,23 @@ export interface CoinPackSpec {
   liveMinutes: number
   thbAmount: number
   usdAmount: number
+  vipPoints: number
+  unlocksVipLevel: number | null
+  dailyBonusCoins: number
+  assetId: string
   mode: 'payment' | 'subscription'
   firstTimeOnly: boolean
   promptpayOnlyThb: boolean
   popular: boolean
+  bestValue: boolean
   priceEnvKey:
     | 'STRIPE_PRICE_FIRST_29'
-    | 'STRIPE_PRICE_STARTER_29'
-    | 'STRIPE_PRICE_PARTY_89'
-    | 'STRIPE_PRICE_DRAMA_199'
-    | 'STRIPE_PRICE_PASS_129'
+    | 'STRIPE_PRICE_MIC_39'
+    | 'STRIPE_PRICE_SMOOTH_79'
+    | 'STRIPE_PRICE_LEGEND_149'
+    | 'STRIPE_PRICE_SHOWRUNNER_299'
+    | 'STRIPE_PRICE_MOGUL_599'
+    | 'STRIPE_PRICE_PASS_99'
 }
 
 export const COIN_PACKS: readonly CoinPackSpec[] = [
@@ -57,69 +69,289 @@ export const COIN_PACKS: readonly CoinPackSpec[] = [
     liveMinutes: 30,
     thbAmount: 29,
     usdAmount: 0.99,
+    vipPoints: 29,
+    unlocksVipLevel: null,
+    dailyBonusCoins: 0,
+    assetId: 'coin.pass-99',
     mode: 'payment',
     firstTimeOnly: true,
     promptpayOnlyThb: true,
     popular: false,
+    bestValue: false,
     priceEnvKey: 'STRIPE_PRICE_FIRST_29',
   },
   {
-    id: 'starter_29',
-    coins: 150,
-    baseCoins: 150,
+    id: 'mic_39',
+    coins: 200,
+    baseCoins: 200,
     bonusPct: 0,
-    liveMinutes: 15,
-    thbAmount: 29,
-    usdAmount: 1.49,
+    liveMinutes: 20,
+    thbAmount: 39,
+    usdAmount: 1.29,
+    vipPoints: 39,
+    unlocksVipLevel: null,
+    dailyBonusCoins: 0,
+    assetId: 'coin.mic-39',
     mode: 'payment',
     firstTimeOnly: false,
     promptpayOnlyThb: true,
     popular: false,
-    priceEnvKey: 'STRIPE_PRICE_STARTER_29',
+    bestValue: false,
+    priceEnvKey: 'STRIPE_PRICE_MIC_39',
   },
   {
-    id: 'party_89',
-    coins: 500,
-    baseCoins: 450,
-    bonusPct: 11,
-    liveMinutes: 50,
-    thbAmount: 89,
-    usdAmount: 2.99,
+    id: 'smooth_79',
+    coins: 440,
+    baseCoins: 400,
+    bonusPct: 10,
+    liveMinutes: 44,
+    thbAmount: 79,
+    usdAmount: 2.49,
+    vipPoints: 79,
+    unlocksVipLevel: 1,
+    dailyBonusCoins: 0,
+    assetId: 'coin.smooth-79',
+    mode: 'payment',
+    firstTimeOnly: false,
+    promptpayOnlyThb: true,
+    popular: false,
+    bestValue: false,
+    priceEnvKey: 'STRIPE_PRICE_SMOOTH_79',
+  },
+  {
+    id: 'legend_149',
+    coins: 950,
+    baseCoins: 760,
+    bonusPct: 25,
+    liveMinutes: 95,
+    thbAmount: 149,
+    usdAmount: 4.99,
+    vipPoints: 149,
+    unlocksVipLevel: 2,
+    dailyBonusCoins: 0,
+    assetId: 'coin.legend-149',
     mode: 'payment',
     firstTimeOnly: false,
     promptpayOnlyThb: false,
     popular: true,
-    priceEnvKey: 'STRIPE_PRICE_PARTY_89',
+    bestValue: false,
+    priceEnvKey: 'STRIPE_PRICE_LEGEND_149',
   },
   {
-    id: 'drama_199',
-    coins: 1200,
-    baseCoins: 1000,
-    bonusPct: 20,
-    liveMinutes: 120,
-    thbAmount: 199,
-    usdAmount: 5.99,
+    id: 'showrunner_299',
+    coins: 2150,
+    baseCoins: 1530,
+    bonusPct: 40,
+    liveMinutes: 215,
+    thbAmount: 299,
+    usdAmount: 9.99,
+    vipPoints: 299,
+    unlocksVipLevel: 3,
+    dailyBonusCoins: 0,
+    assetId: 'coin.showrunner-299',
     mode: 'payment',
     firstTimeOnly: false,
     promptpayOnlyThb: false,
     popular: false,
-    priceEnvKey: 'STRIPE_PRICE_DRAMA_199',
+    bestValue: false,
+    priceEnvKey: 'STRIPE_PRICE_SHOWRUNNER_299',
   },
   {
-    id: 'podium_pass_129',
-    coins: 800,
-    baseCoins: 650,
-    bonusPct: 23,
-    liveMinutes: 80,
-    thbAmount: 129,
-    usdAmount: 3.99,
+    id: 'mogul_599',
+    coins: 4750,
+    baseCoins: 3060,
+    bonusPct: 55,
+    liveMinutes: 475,
+    thbAmount: 599,
+    usdAmount: 19.99,
+    vipPoints: 599,
+    unlocksVipLevel: 4,
+    dailyBonusCoins: 0,
+    assetId: 'coin.mogul-599',
+    mode: 'payment',
+    firstTimeOnly: false,
+    promptpayOnlyThb: false,
+    popular: false,
+    bestValue: true,
+    priceEnvKey: 'STRIPE_PRICE_MOGUL_599',
+  },
+  {
+    id: 'pass_99',
+    coins: 300,
+    baseCoins: 300,
+    bonusPct: 150,
+    liveMinutes: 75,
+    thbAmount: 99,
+    usdAmount: 3.49,
+    vipPoints: 99,
+    unlocksVipLevel: 1,
+    dailyBonusCoins: PASS_DAILY_BONUS_COINS,
+    assetId: 'coin.pass-99',
     mode: 'subscription',
     firstTimeOnly: false,
     promptpayOnlyThb: false,
     popular: false,
-    priceEnvKey: 'STRIPE_PRICE_PASS_129',
+    bestValue: false,
+    priceEnvKey: 'STRIPE_PRICE_PASS_99',
   },
 ] as const
+
+export interface VipTierSpec {
+  level: number
+  minPoints: number
+  badgeAssetId: string | null
+  rankUpBonusCoins: number
+  freeCloneGrant: number
+  maxClonedVoices: number
+  directorNotesMax: number
+  activeVoiceNoteCost: number
+  activeVoiceCloneCost: number
+  activeCheckinBonusPct: number
+  activeProAudioTags: boolean
+}
+
+export const VIP_TIERS: readonly VipTierSpec[] = [
+  {
+    level: 0,
+    minPoints: 0,
+    badgeAssetId: null,
+    rankUpBonusCoins: 0,
+    freeCloneGrant: 0,
+    maxClonedVoices: 2,
+    directorNotesMax: 6,
+    activeVoiceNoteCost: 2,
+    activeVoiceCloneCost: 50,
+    activeCheckinBonusPct: 0,
+    activeProAudioTags: false,
+  },
+  {
+    level: 1,
+    minPoints: 79,
+    badgeAssetId: 'vip.lv1-bronze',
+    rankUpBonusCoins: 20,
+    freeCloneGrant: 0,
+    maxClonedVoices: 2,
+    directorNotesMax: 6,
+    activeVoiceNoteCost: 1,
+    activeVoiceCloneCost: 50,
+    activeCheckinBonusPct: 0,
+    activeProAudioTags: false,
+  },
+  {
+    level: 2,
+    minPoints: 149,
+    badgeAssetId: 'vip.lv2-silver',
+    rankUpBonusCoins: 30,
+    freeCloneGrant: 0,
+    maxClonedVoices: 3,
+    directorNotesMax: 6,
+    activeVoiceNoteCost: 1,
+    activeVoiceCloneCost: 35,
+    activeCheckinBonusPct: 0,
+    activeProAudioTags: false,
+  },
+  {
+    level: 3,
+    minPoints: 299,
+    badgeAssetId: 'vip.lv3-gold',
+    rankUpBonusCoins: 50,
+    freeCloneGrant: 1,
+    maxClonedVoices: 5,
+    directorNotesMax: 10,
+    activeVoiceNoteCost: 1,
+    activeVoiceCloneCost: 35,
+    activeCheckinBonusPct: 25,
+    activeProAudioTags: true,
+  },
+  {
+    level: 4,
+    minPoints: 599,
+    badgeAssetId: 'vip.lv4-platinum',
+    rankUpBonusCoins: 80,
+    freeCloneGrant: 1,
+    maxClonedVoices: 8,
+    directorNotesMax: 10,
+    activeVoiceNoteCost: 1,
+    activeVoiceCloneCost: 35,
+    activeCheckinBonusPct: 50,
+    activeProAudioTags: true,
+  },
+  {
+    level: 5,
+    minPoints: 1499,
+    badgeAssetId: 'vip.lv5-diamond',
+    rankUpBonusCoins: 150,
+    freeCloneGrant: 0,
+    maxClonedVoices: 12,
+    directorNotesMax: 12,
+    activeVoiceNoteCost: 1,
+    activeVoiceCloneCost: 25,
+    activeCheckinBonusPct: 50,
+    activeProAudioTags: true,
+  },
+  {
+    level: 6,
+    minPoints: 2999,
+    badgeAssetId: 'vip.lv6-legend',
+    rankUpBonusCoins: 300,
+    freeCloneGrant: 1,
+    maxClonedVoices: 20,
+    directorNotesMax: 15,
+    activeVoiceNoteCost: 1,
+    activeVoiceCloneCost: 25,
+    activeCheckinBonusPct: 50,
+    activeProAudioTags: true,
+  },
+] as const
+
+const BASE_VIP_TIER: VipTierSpec = {
+  level: 0,
+  minPoints: 0,
+  badgeAssetId: null,
+  rankUpBonusCoins: 0,
+  freeCloneGrant: 0,
+  maxClonedVoices: 2,
+  directorNotesMax: 6,
+  activeVoiceNoteCost: 2,
+  activeVoiceCloneCost: 50,
+  activeCheckinBonusPct: 0,
+  activeProAudioTags: false,
+}
+
+export function getVipTier(level: number): VipTierSpec {
+  const clamped = Math.max(0, Math.min(VIP_TIERS.length - 1, Math.floor(level)))
+  return VIP_TIERS[clamped] ?? BASE_VIP_TIER
+}
+
+export function computeVipLevel(lifetimePoints: number): number {
+  let matched = 0
+  for (const tier of VIP_TIERS) {
+    if (lifetimePoints >= tier.minPoints) matched = tier.level
+  }
+  return matched
+}
+
+export interface EffectiveVipPerks {
+  maxClonedVoices: number
+  directorNotesMax: number
+  voiceNoteCost: number
+  voiceCloneCost: number
+  checkinBonusPct: number
+  proAudioTags: boolean
+}
+
+export function resolveEffectiveVipPerks(vipLevel: number, isActive: boolean): EffectiveVipPerks {
+  const tier = getVipTier(vipLevel)
+  const base = BASE_VIP_TIER
+  return {
+    maxClonedVoices: tier.maxClonedVoices,
+    directorNotesMax: tier.directorNotesMax,
+    voiceNoteCost: isActive ? tier.activeVoiceNoteCost : base.activeVoiceNoteCost,
+    voiceCloneCost: isActive ? tier.activeVoiceCloneCost : base.activeVoiceCloneCost,
+    checkinBonusPct: isActive ? tier.activeCheckinBonusPct : 0,
+    proAudioTags: isActive ? tier.activeProAudioTags : false,
+  }
+}
 
 export function getCoinPack(id: PackId): CoinPackSpec {
   const found = COIN_PACKS.find((p) => p.id === id)
@@ -129,9 +361,9 @@ export function getCoinPack(id: PackId): CoinPackSpec {
 
 /**
  * Stripe Thailand fee guard:
- * - Domestic card fee is 3.65% + 10 THB (+7% VAT = 11.83 THB on a 29 THB pack = 40.8%!)
- * - PromptPay fee is 1.65% (+7% VAT = 0.51 THB on a 29 THB pack = 1.77%!)
- * Therefore THB packs below 89 THB MUST use PromptPay only.
+ * - Domestic card fee is 3.65% + 10 THB (+7% VAT = 11.83 THB on small packs!)
+ * - PromptPay fee is 1.65% (+7% VAT = 1.77% flat!)
+ * Therefore THB packs below 149 THB MUST use PromptPay only.
  */
 export function resolveCheckoutPaymentMethods(
   pack: CoinPackSpec,
@@ -162,6 +394,17 @@ export interface WalletLedgerEntry {
   createdAt: string
 }
 
+export interface WalletVipView {
+  level: number
+  lifetimePoints: number
+  nextLevelPoints: number | null
+  activeUntil: string | null
+  isActive: boolean
+  freeVoiceClonesRemaining: number
+  canClaimPassDaily: boolean
+  perks: EffectiveVipPerks
+}
+
 export interface WalletSnapshot {
   userId: string
   paidBalance: number
@@ -173,6 +416,7 @@ export interface WalletSnapshot {
   checkinStreak: number
   firstTopupAvailable: boolean
   passActiveUntil: string | null
+  vip: WalletVipView
   recentLedger: WalletLedgerEntry[]
 }
 
@@ -200,6 +444,7 @@ export interface CreditCoinsInput {
   refId?: string | null
   markFirstTopupClaimed?: boolean
   extendPassDays?: number
+  vipPointsDelta?: number
 }
 
 export interface DailyCheckinResult {
@@ -207,6 +452,12 @@ export interface DailyCheckinResult {
   coinsAwarded: number
   streak: number
   isDay7Bonus: boolean
+  wallet: WalletSnapshot
+}
+
+export interface PassDailyClaimResult {
+  claimed: boolean
+  coinsAwarded: number
   wallet: WalletSnapshot
 }
 
@@ -232,6 +483,12 @@ export interface RedeemPromoResult {
 export interface WalletStore {
   getOrInitWallet(userId: string, now?: Date): Promise<WalletSnapshot>
   claimDailyCheckin(userId: string, now?: Date): Promise<DailyCheckinResult>
+  claimPassDaily(userId: string, now?: Date): Promise<PassDailyClaimResult>
+  consumeFreeVoiceCloneSlot(
+    userId: string,
+    now?: Date,
+  ): Promise<{ ok: boolean; wallet: WalletSnapshot }>
+  restoreFreeVoiceCloneSlot(userId: string, now?: Date): Promise<WalletSnapshot>
   spendCoins(input: SpendCoinsInput, now?: Date): Promise<SpendCoinsResult>
   creditCoins(
     input: CreditCoinsInput,
@@ -249,7 +506,40 @@ interface MemoryWalletRow {
   lastCheckinDate: string | null
   checkinStreak: number
   passActiveUntilMs: number | null
+  lastPassDailyDate: string | null
+  lifetimeVipPoints: number
+  vipLevel: number
+  vipActiveUntilMs: number | null
+  freeVoiceClonesRemaining: number
   ledger: WalletLedgerEntry[]
+}
+
+export function buildWalletVipView(params: {
+  vipLevel: number
+  lifetimeVipPoints: number
+  vipActiveUntilMs: number | null
+  passActiveUntilMs: number | null
+  lastPassDailyDate: string | null
+  freeVoiceClonesRemaining: number
+  now: Date
+}): WalletVipView {
+  const nowMs = params.now.getTime()
+  const passActive = Boolean(params.passActiveUntilMs && params.passActiveUntilMs > nowMs)
+  const effectiveActiveMs = Math.max(params.vipActiveUntilMs ?? 0, params.passActiveUntilMs ?? 0)
+  const isActive = params.vipLevel > 0 && effectiveActiveMs > nowMs
+  const nextTier = VIP_TIERS.find((t) => t.level === params.vipLevel + 1) ?? null
+  const today = getBangkokDateKey(params.now)
+
+  return {
+    level: params.vipLevel,
+    lifetimePoints: params.lifetimeVipPoints,
+    nextLevelPoints: nextTier ? nextTier.minPoints : null,
+    activeUntil: effectiveActiveMs > nowMs ? new Date(effectiveActiveMs).toISOString() : null,
+    isActive,
+    freeVoiceClonesRemaining: params.freeVoiceClonesRemaining,
+    canClaimPassDaily: passActive && params.lastPassDailyDate !== today,
+    perks: resolveEffectiveVipPerks(params.vipLevel, isActive),
+  }
 }
 
 export class InMemoryWalletStore implements WalletStore {
@@ -286,6 +576,11 @@ export class InMemoryWalletStore implements WalletStore {
       lastCheckinDate: null,
       checkinStreak: 0,
       passActiveUntilMs: null,
+      lastPassDailyDate: null,
+      lifetimeVipPoints: 0,
+      vipLevel: 0,
+      vipActiveUntilMs: null,
+      freeVoiceClonesRemaining: 0,
       ledger: [
         {
           id: randomUUID(),
@@ -320,6 +615,15 @@ export class InMemoryWalletStore implements WalletStore {
         row.passActiveUntilMs && row.passActiveUntilMs > now.getTime()
           ? new Date(row.passActiveUntilMs).toISOString()
           : null,
+      vip: buildWalletVipView({
+        vipLevel: row.vipLevel,
+        lifetimeVipPoints: row.lifetimeVipPoints,
+        vipActiveUntilMs: row.vipActiveUntilMs,
+        passActiveUntilMs: row.passActiveUntilMs,
+        lastPassDailyDate: row.lastPassDailyDate,
+        freeVoiceClonesRemaining: row.freeVoiceClonesRemaining,
+        now,
+      }),
       recentLedger: row.ledger.slice(0, 12),
     }
   }
@@ -345,7 +649,11 @@ export class InMemoryWalletStore implements WalletStore {
     }
     const nextStreak = row.lastCheckinDate === yesterday ? (row.checkinStreak % 7) + 1 : 1
     const isDay7Bonus = nextStreak === 7
-    const award = DAILY_CHECKIN_COINS + (isDay7Bonus ? DAY7_STREAK_BONUS_COINS : 0)
+    const baseAward = DAILY_CHECKIN_COINS + (isDay7Bonus ? DAY7_STREAK_BONUS_COINS : 0)
+    const snapBefore = this.toSnapshot(row, now)
+    const bonusPct = snapBefore.vip.perks.checkinBonusPct
+    const award = Math.round(baseAward * (1 + bonusPct / 100))
+
     this.seenKeys.add(idemKey)
     row.promoBalance += award
     row.promoExpiresAtMs = now.getTime() + PROMO_COINS_TTL_DAYS * 86_400_000
@@ -366,6 +674,50 @@ export class InMemoryWalletStore implements WalletStore {
       isDay7Bonus,
       wallet: this.toSnapshot(row, now),
     }
+  }
+
+  async claimPassDaily(userId: string, now = new Date()): Promise<PassDailyClaimResult> {
+    const row = this.ensureAccount(userId, now)
+    const today = getBangkokDateKey(now)
+    const passActive = Boolean(row.passActiveUntilMs && row.passActiveUntilMs > now.getTime())
+    const idemKey = `pass_daily:${userId}:${today}`
+    if (!passActive || row.lastPassDailyDate === today || this.seenKeys.has(idemKey)) {
+      return { claimed: false, coinsAwarded: 0, wallet: this.toSnapshot(row, now) }
+    }
+    this.seenKeys.add(idemKey)
+    row.paidBalance += PASS_DAILY_BONUS_COINS
+    row.lastPassDailyDate = today
+    row.ledger.unshift({
+      id: randomUUID(),
+      deltaPaid: PASS_DAILY_BONUS_COINS,
+      deltaPromo: 0,
+      reason: 'pass_daily_bonus',
+      refId: today,
+      createdAt: now.toISOString(),
+    })
+    return {
+      claimed: true,
+      coinsAwarded: PASS_DAILY_BONUS_COINS,
+      wallet: this.toSnapshot(row, now),
+    }
+  }
+
+  async consumeFreeVoiceCloneSlot(
+    userId: string,
+    now = new Date(),
+  ): Promise<{ ok: boolean; wallet: WalletSnapshot }> {
+    const row = this.ensureAccount(userId, now)
+    if (row.freeVoiceClonesRemaining <= 0) {
+      return { ok: false, wallet: this.toSnapshot(row, now) }
+    }
+    row.freeVoiceClonesRemaining -= 1
+    return { ok: true, wallet: this.toSnapshot(row, now) }
+  }
+
+  async restoreFreeVoiceCloneSlot(userId: string, now = new Date()): Promise<WalletSnapshot> {
+    const row = this.ensureAccount(userId, now)
+    row.freeVoiceClonesRemaining += 1
+    return this.toSnapshot(row, now)
   }
 
   async spendCoins(input: SpendCoinsInput, now = new Date()): Promise<SpendCoinsResult> {
@@ -426,6 +778,38 @@ export class InMemoryWalletStore implements WalletStore {
       refId: input.refId ?? null,
       createdAt: now.toISOString(),
     })
+
+    const vipDelta = Math.max(0, Math.floor(input.vipPointsDelta ?? 0))
+    if (vipDelta > 0) {
+      const prevLevel = row.vipLevel
+      row.lifetimeVipPoints += vipDelta
+      const nextLevel = computeVipLevel(row.lifetimeVipPoints)
+      row.vipLevel = nextLevel
+
+      if (vipDelta >= VIP_RENEW_MIN_POINTS && nextLevel > 0) {
+        const baseActiveMs = Math.max(now.getTime(), row.vipActiveUntilMs ?? 0)
+        row.vipActiveUntilMs = baseActiveMs + VIP_ACTIVE_DAYS * 86_400_000
+      }
+
+      for (let lvl = prevLevel + 1; lvl <= nextLevel; lvl++) {
+        const tier = getVipTier(lvl)
+        if (tier.freeCloneGrant > 0) {
+          row.freeVoiceClonesRemaining += tier.freeCloneGrant
+        }
+        if (tier.rankUpBonusCoins > 0) {
+          row.paidBalance += tier.rankUpBonusCoins
+          row.ledger.unshift({
+            id: randomUUID(),
+            deltaPaid: tier.rankUpBonusCoins,
+            deltaPromo: 0,
+            reason: `vip_rank_up:lv${lvl}`,
+            refId: `lv${lvl}`,
+            createdAt: now.toISOString(),
+          })
+        }
+      }
+    }
+
     return { applied: true, wallet: this.toSnapshot(row, now) }
   }
 
@@ -531,6 +915,7 @@ export async function createStripeCheckoutSession(
   form.set('metadata[user_id]', params.userId)
   form.set('metadata[pack_id]', params.pack.id)
   form.set('metadata[coins]', String(params.pack.coins))
+  form.set('metadata[vip_points]', String(params.pack.vipPoints))
   methods.forEach((m, idx) => {
     form.set(`payment_method_types[${idx}]`, m)
   })
@@ -538,6 +923,7 @@ export async function createStripeCheckoutSession(
     form.set('subscription_data[metadata][user_id]', params.userId)
     form.set('subscription_data[metadata][pack_id]', params.pack.id)
     form.set('subscription_data[metadata][coins]', String(params.pack.coins))
+    form.set('subscription_data[metadata][vip_points]', String(params.pack.vipPoints))
   }
 
   const headers: Record<string, string> = {
@@ -572,7 +958,6 @@ export const CheckoutRequestSchema = z
     returnPath: z
       .string()
       .trim()
-      // '.' allowed: room player tokens are `<payload>.<sig>` and must survive the Stripe round-trip
       .regex(/^\/[a-zA-Z0-9/_?=&%.-]{0,400}$/, 'relative path only')
       .optional(),
   })

@@ -276,17 +276,20 @@ export function registerLiveTalkRoutes<T extends { Variables: { requestId: strin
     }
 
     let updatedWallet = null
+    let effectiveVoiceNoteCost: number = COIN_COSTS.voiceNote
     if (deps.walletStore) {
+      const currentWallet = await deps.walletStore.getOrInitWallet(`player:${claims.playerId}`)
+      effectiveVoiceNoteCost = currentWallet.vip.perks.voiceNoteCost
       const spend = await deps.walletStore.spendCoins({
         userId: `player:${claims.playerId}`,
-        amount: COIN_COSTS.voiceNote,
+        amount: effectiveVoiceNoteCost,
         reason: 'voice_note',
         idempotencyKey: `voice_note:${claims.roomCode}:${claims.playerId}:${parsed.data.turnId}`,
         refId: parsed.data.turnId,
       })
       if (!spend.ok) {
         return c.json(
-          { error: 'QUOTA_EXCEEDED', requiredCoins: COIN_COSTS.voiceNote, wallet: spend.wallet },
+          { error: 'QUOTA_EXCEEDED', requiredCoins: effectiveVoiceNoteCost, wallet: spend.wallet },
           402,
         )
       }
@@ -311,7 +314,7 @@ export function registerLiveTalkRoutes<T extends { Variables: { requestId: strin
     return c.json({
       turnId: parsed.data.turnId,
       voiceNoteAudioUrl,
-      spent: COIN_COSTS.voiceNote,
+      spent: effectiveVoiceNoteCost,
       wallet: updatedWallet,
     })
   })
