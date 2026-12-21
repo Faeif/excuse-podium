@@ -1,7 +1,9 @@
+import { RECORDING_LEVEL_INTERVAL_MS } from '@ep/contracts'
 import { matchesLiveWord } from '@ep/i18n'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { play } from '../sfx/sfx.ts'
+import { createCaptureMeter } from './captureMeter.ts'
 import {
   getAudioFileExtension,
   pickSupportedAudioMime,
@@ -41,7 +43,11 @@ export interface DefendantRecorderProps {
   totalDefendants?: number
   /** Driven by server FSM: when true, recording starts automatically in sync with room. */
   isRecordingPhase?: boolean
+  captureDeadlineMs?: number
   onReady?: () => void
+  onLevel?: (level: number) => void
+  resumeAsText?: boolean
+  onCaptureStart?: () => void
   requestSttConfig?: () => Promise<SonioxSttSessionConfig | null>
   onSubmit: (submission: RecorderSubmission) => void
 }
@@ -69,12 +75,16 @@ export function DefendantRecorder({
   readyCount = 0,
   totalDefendants = 3,
   isRecordingPhase = false,
+  captureDeadlineMs,
   onReady,
+  onLevel,
+  onCaptureStart,
+  resumeAsText = false,
   requestSttConfig,
   onSubmit,
 }: DefendantRecorderProps) {
   const { t } = useTranslation()
-  const [mode, setMode] = useState<RecorderMode>('prep')
+  const [mode, setMode] = useState<RecorderMode>(resumeAsText ? 'typing' : 'prep')
   const [secondsLeft, setSecondsLeft] = useState(maxSeconds)
   const [elapsedSeconds, setElapsedSeconds] = useState(0)
   const [transcript, setTranscript] = useState('')
@@ -89,6 +99,11 @@ export function DefendantRecorder({
   const chunksRef = useRef<Blob[]>([])
   const startedAtRef = useRef<number>(0)
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const meterRef = useRef<ReturnType<typeof createCaptureMeter>>(null)
+  const onLevelRef = useRef(onLevel)
+  onLevelRef.current = onLevel
+  const onCaptureStartRef = useRef(onCaptureStart)
+  onCaptureStartRef.current = onCaptureStart
   const startingRef = useRef(false)
   const mountedRef = useRef(true)
   const sessionIdRef = useRef(0)
@@ -139,6 +154,8 @@ export function DefendantRecorder({
       }
       mediaRecorderRef.current = null
     }
+    meterRef.current?.close()
+    meterRef.current = null
     sonioxRef.current?.close()
     sonioxRef.current = null
     if (streamRef.current) {
@@ -191,6 +208,13 @@ export function DefendantRecorder({
         return
       }
 
+      if (captureDeadlineMs !== undefined && Date.now() >= captureDeadlineMs) {
+        for (const track of stream.getTracks()) track.stop()
+        startingRef.current = false
+        setMode('mic-blocked')
+        return
+      }
+
       streamRef.current = stream
       chunksRef.current = []
       transcriptRef.current = ''
@@ -226,6 +250,11 @@ export function DefendantRecorder({
         }
       }
 
+      if (captureDeadlineMs !== undefined && Date.now() >= captureDeadlineMs) {
+        cleanupCapture()
+        setMode('mic-blocked')
+        return
+      }
       const recorder = new MediaRecorder(stream, { mimeType })
       mediaRecorderRef.current = recorder
       startedAtRef.current = Date.now()
@@ -274,12 +303,24 @@ export function DefendantRecorder({
       }
 
       recorder.start(250)
+      onCaptureStartRef.current?.()
+      if (onLevelRef.current) meterRef.current = createCaptureMeter(stream)
+      let lastSampleAt = 0
       timerRef.current = setInterval(() => {
-        const elapsed = (Date.now() - startedAtRef.current) / 1000
+        const now = Date.now()
+        if (now - lastSampleAt >= RECORDING_LEVEL_INTERVAL_MS) {
+          const level = meterRef.current?.read()
+          if (level !== undefined && level !== null) onLevelRef.current?.(level)
+          lastSampleAt = now
+        }
+        const elapsed = (now - startedAtRef.current) / 1000
         setElapsedSeconds(elapsed)
         const left = Math.max(0, Math.ceil(maxSeconds - elapsed))
         setSecondsLeft(left)
-        if (elapsed >= maxSeconds) {
+        if (
+          elapsed >= maxSeconds ||
+          (captureDeadlineMs !== undefined && Date.now() >= captureDeadlineMs)
+        ) {
           stopRecording()
         }
       }, 200)
@@ -290,14 +331,17 @@ export function DefendantRecorder({
         setErrorMsg(t('voice.recorder.micPermissionError'))
       }
     }
-  }, [cleanupCapture, maxSeconds, onSubmit, requestSttConfig, stopRecording, t])
+  }, [captureDeadlineMs, cleanupCapture, maxSeconds, onSubmit, requestSttConfig, stopRecording, t])
 
   // Sync multiplayer recording start with server FSM RECORD phase
   useEffect(() => {
+    if (captureDeadlineMs !== undefined && !isRecordingPhase && mode === 'recording') {
+      stopRecording()
+    }
     if (isRecordingPhase && (mode === 'prep' || mode === 'waiting-ready')) {
       void startRecording()
     }
-  }, [isRecordingPhase, mode, startRecording])
+  }, [captureDeadlineMs, isRecordingPhase, mode, startRecording, stopRecording])
 
   const handleReadyTap = () => {
     play('tap')

@@ -1,5 +1,5 @@
 import { ROOM_PHASES } from '@ep/contracts'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import { computeEffectiveMusicGain, getPhaseMix, PHASE_MIX, VOICE_DUCK_GAIN } from './mix.ts'
 import { bindHostAudioShortcuts, HostAudioMixer } from './mixer.ts'
 
@@ -21,6 +21,51 @@ describe('Phase audio mix table (ADR-008)', () => {
     const ducked = computeEffectiveMusicGain('SHOWTIME', 1.0, true, false)
     expect(ducked).toBeCloseTo(normal * VOICE_DUCK_GAIN, 3)
     expect(computeEffectiveMusicGain('SHOWTIME', 1.0, false, true)).toBe(0)
+  })
+
+  test('stops the active host music loop and silences both output buses during Record', async () => {
+    const buffer = {} as AudioBuffer
+    const musicSource = {
+      loop: false,
+      connect: vi.fn(),
+      start: vi.fn(),
+      stop: vi.fn(),
+      disconnect: vi.fn(),
+    }
+    const gainParam = () => ({
+      value: 1,
+      cancelScheduledValues: vi.fn(),
+      setTargetAtTime: vi.fn(),
+      setValueAtTime: vi.fn(),
+    })
+    const createGain = () => ({ gain: gainParam(), connect: vi.fn() })
+    const ctx = {
+      currentTime: 1,
+      destination: {},
+      createGain,
+      createAnalyser: () => ({ connect: vi.fn() }),
+      createBufferSource: () => musicSource,
+      close: vi.fn().mockResolvedValue(undefined),
+    } as unknown as AudioContext
+    const loadBuffer = vi.fn().mockResolvedValue(buffer)
+    const mixer = new HostAudioMixer(() => ctx, { loadBuffer })
+    expect(mixer.enablePhaseMusic()).toBe(true)
+    await Promise.resolve()
+    expect(musicSource.start).toHaveBeenCalledOnce()
+
+    mixer.setPhase('RECORD')
+
+    expect(musicSource.stop).toHaveBeenCalledOnce()
+    expect(mixer.getMusicBus()?.gain.setValueAtTime).toHaveBeenCalledWith(0, ctx.currentTime)
+    expect(mixer.getSfxBus()?.gain.setValueAtTime).toHaveBeenCalledWith(0, ctx.currentTime)
+    mixer.playSfx('whoosh')
+    expect(mixer.canPlaySfx()).toBe(false)
+
+    mixer.setPhase('SHOWTIME')
+    await Promise.resolve()
+    expect(musicSource.start).toHaveBeenCalledTimes(2)
+    expect(mixer.getState().muted).toBe(false)
+    mixer.dispose()
   })
 
   test('HostAudioMixer enforces RECORD silence, guards NaN volumes, and binds M mute shortcut', () => {

@@ -25,7 +25,7 @@ export class StageAudioBank {
   private readonly cache = new Map<string, AudioBuffer>()
   private readonly pending = new Map<string, Promise<AudioBuffer | null>>()
 
-  constructor(private readonly fetchFn: typeof fetch = fetch) {}
+  constructor(private readonly fetchFn: typeof fetch = globalThis.fetch.bind(globalThis)) {}
 
   async loadBuffer(ctx: AudioContext, url: string): Promise<AudioBuffer | null> {
     const cached = this.cache.get(url)
@@ -36,7 +36,7 @@ export class StageAudioBank {
 
     const task = (async () => {
       try {
-        const res = await this.fetchFn(url)
+        const res = await this.fetchFn(url, { signal: AbortSignal.timeout(5000) })
         if (!res.ok) return null
         const raw = await res.arrayBuffer()
         const decoded = await ctx.decodeAudioData(raw.slice(0))

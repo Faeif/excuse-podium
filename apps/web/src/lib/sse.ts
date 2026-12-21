@@ -1,5 +1,5 @@
 import { type RoomSnapshot, SSEEvent, type TurnResponse } from '@ep/contracts'
-import { useEffect, useReducer } from 'react'
+import { useEffect, useReducer, useRef } from 'react'
 import i18n from '../app/i18n.ts'
 
 export type StreamConnectionStatus = 'idle' | 'connecting' | 'connected' | 'reconnecting' | 'closed'
@@ -83,6 +83,21 @@ export function roomStreamReducer(
           serverNow: ev.serverNow,
           phaseEndsAt: ev.phaseEndsAt,
           activeDefendantSeat: ev.activeDefendantSeat,
+          sabotageRound: ev.sabotageRound ?? prevSnap.sabotageRound,
+          sabotageCards:
+            ev.phase === 'SABOTAGE' && prevSnap.phase !== 'SABOTAGE' ? [] : prevSnap.sabotageCards,
+          recordingWindow: ev.recordingWindow ?? null,
+          challengeRound:
+            ev.phase === 'CHALLENGE' ? prevSnap.challengeRound + 1 : prevSnap.challengeRound,
+          challengeSelections:
+            ev.phase === 'CHALLENGE' || ev.phase === 'LOBBY' ? [] : prevSnap.challengeSelections,
+          recordingSeats:
+            ev.recordingSeats ??
+            (ev.phase === 'SHOWTIME' && prevSnap.phase !== 'SHOWTIME'
+              ? prevSnap.players
+                  .filter((player) => player.role === 'defendant' && player.connected)
+                  .map((player) => ({ seat: player.seat, status: 'recording' as const }))
+              : prevSnap.recordingSeats),
           readyPlayerIds:
             ev.phase === 'PREP' || ev.phase === 'LOBBY' ? [] : prevSnap.readyPlayerIds,
         },
@@ -115,6 +130,56 @@ export function roomStreamReducer(
         lastSeq: ev.seq,
         clockOffsetMs,
         snapshot: { ...prevSnap, seq: ev.seq, readyPlayerIds: ev.readyPlayerIds },
+      }
+    case 'challenge.picked':
+      return {
+        ...state,
+        lastSeq: ev.seq,
+        clockOffsetMs,
+        snapshot: {
+          ...prevSnap,
+          seq: ev.seq,
+          challengeSelections: [
+            ...prevSnap.challengeSelections.filter((selection) => selection.seat !== ev.seat),
+            { seat: ev.seat, challengeId: ev.challengeId, autoPicked: ev.autoPicked },
+          ],
+        },
+      }
+    case 'recording.level':
+      return {
+        ...state,
+        lastSeq: ev.seq,
+        clockOffsetMs,
+        snapshot: {
+          ...prevSnap,
+          seq: ev.seq,
+          recordingSeats:
+            prevSnap.recordingWindow?.id === ev.recordingId
+              ? prevSnap.recordingSeats.map((item) =>
+                  item.seat === ev.seat && item.status === 'recording'
+                    ? { ...item, levels: ev.levels, levelAt: ev.serverNow }
+                    : item,
+                )
+              : prevSnap.recordingSeats,
+        },
+      }
+    case 'recording.status':
+      return {
+        ...state,
+        lastSeq: ev.seq,
+        clockOffsetMs,
+        snapshot: {
+          ...prevSnap,
+          seq: ev.seq,
+          recordingSeats: prevSnap.recordingSeats.map((item) =>
+            item.seat === ev.seat
+              ? {
+                  ...item,
+                  status: ev.status,
+                }
+              : item,
+          ),
+        },
       }
     case 'card.thrown':
       return {
@@ -184,8 +249,11 @@ export function useRoomStream(params: {
   token?: string | null
   enabled?: boolean
   apiBaseUrl?: string
+  onEvent?: (event: SSEEvent) => void
 }) {
   const [state, dispatch] = useReducer(roomStreamReducer, INITIAL_ROOM_STREAM_STATE)
+  const onEvent = useRef(params.onEvent)
+  onEvent.current = params.onEvent
   const enabled = params.enabled ?? true
 
   useEffect(() => {
@@ -210,6 +278,7 @@ export function useRoomStream(params: {
           const parsed = SSEEvent.safeParse(JSON.parse(ev.data))
           if (parsed.success) {
             attempt = 0
+            onEvent.current?.(parsed.data)
             dispatch({ type: 'event', event: parsed.data, receivedAtMs: Date.now() })
           }
         } catch {
@@ -231,6 +300,8 @@ export function useRoomStream(params: {
         'player.ready',
         'card.thrown',
         'challenge.picked',
+        'recording.level',
+        'recording.status',
         'turn.scored',
         'vote.updated',
         'reaction.burst',

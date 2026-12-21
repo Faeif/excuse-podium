@@ -40,17 +40,19 @@ export function envelope(
   attack: number,
   release: number,
   startTime = a.currentTime,
+  output: AudioNode = a.destination,
 ) {
   const gain = a.createGain()
   gain.gain.setValueAtTime(0.0001, startTime)
   gain.gain.exponentialRampToValueAtTime(peak, startTime + attack)
   gain.gain.exponentialRampToValueAtTime(0.0001, startTime + attack + release)
-  gain.connect(a.destination)
+  gain.connect(output)
   return gain
 }
 
 function tone(
   a: AudioContext,
+  output: AudioNode,
   type: OscillatorType,
   from: number,
   to: number,
@@ -63,12 +65,12 @@ function tone(
   osc.type = type
   osc.frequency.setValueAtTime(from, t)
   osc.frequency.exponentialRampToValueAtTime(to, t + seconds)
-  osc.connect(envelope(a, peak, 0.005, seconds, t))
+  osc.connect(envelope(a, peak, 0.005, seconds, t, output))
   osc.start(t)
   osc.stop(t + seconds + 0.05)
 }
 
-function whoosh(a: AudioContext) {
+function whoosh(a: AudioContext, output: AudioNode) {
   const seconds = 0.38
   const buffer = a.createBuffer(1, Math.ceil(a.sampleRate * seconds), a.sampleRate)
   const data = buffer.getChannelData(0)
@@ -80,20 +82,20 @@ function whoosh(a: AudioContext) {
   band.Q.value = 1.2
   band.frequency.setValueAtTime(300, a.currentTime)
   band.frequency.exponentialRampToValueAtTime(2600, a.currentTime + seconds)
-  noise.connect(band).connect(envelope(a, 0.35, 0.12, seconds - 0.12, a.currentTime))
+  noise.connect(band).connect(envelope(a, 0.35, 0.12, seconds - 0.12, a.currentTime, output))
   noise.start()
 }
 
-const CUES: Record<Cue, (a: AudioContext) => void> = {
-  tap: (a) => tone(a, 'sine', 880, 440, 0.08, 0.25),
+const CUES: Record<Cue, (a: AudioContext, output: AudioNode) => void> = {
+  tap: (a, output) => tone(a, output, 'sine', 880, 440, 0.08, 0.25),
   whoosh,
-  boing: (a) => {
-    tone(a, 'triangle', 180, 420, 0.12, 0.3)
-    tone(a, 'triangle', 420, 260, 0.18, 0.2, 0.1)
+  boing: (a, output) => {
+    tone(a, output, 'triangle', 180, 420, 0.12, 0.3)
+    tone(a, output, 'triangle', 420, 260, 0.18, 0.2, 0.1)
   },
-  sting: (a) => {
-    tone(a, 'square', 523, 523, 0.12, 0.08)
-    tone(a, 'square', 784, 784, 0.22, 0.08, 0.1)
+  sting: (a, output) => {
+    tone(a, output, 'square', 523, 523, 0.12, 0.08)
+    tone(a, output, 'square', 784, 784, 0.22, 0.08, 0.1)
   },
 }
 
@@ -102,9 +104,12 @@ export function play(cue: Cue) {
   if (muted) return
   if (cue === 'tap' || cue === 'boing') navigator.vibrate?.(8)
   const a = audio()
-  if (!a) return
+  if (a) playSfxOnBus(cue, a, a.destination)
+}
+
+export function playSfxOnBus(cue: Cue, a: AudioContext, output: AudioNode) {
   try {
-    CUES[cue](a)
+    CUES[cue](a, output)
   } catch {
     // Never let audio synthesis errors interrupt gameplay.
   }

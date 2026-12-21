@@ -149,6 +149,7 @@ export function PhoneJoinView({
         avatarId: selectedAvatarId,
       }
       setJoinedPlayer(mockPlayer)
+      if (snapshot) onJoined({ player: mockPlayer, playerToken: 'fake-room-token', snapshot })
       return
     }
 
@@ -262,7 +263,7 @@ export function PhoneJoinView({
               required
               autoComplete="nickname"
               data-testid="phone-nickname-input"
-              className="min-h-14 rounded-card border-2 border-cream/20 bg-ink-soft px-4 py-3 font-body text-lead font-bold text-cream placeholder:text-cream-dim/50 focus:border-marquee focus:outline-none"
+              className="h-14 rounded-card border-2 border-cream/20 bg-ink-soft px-4 py-3 font-body text-lead font-bold leading-normal text-cream placeholder:text-cream-dim/50 focus:border-marquee focus:outline-none"
             />
           </label>
 

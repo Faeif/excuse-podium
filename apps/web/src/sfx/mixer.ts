@@ -2,10 +2,12 @@ import {
   computeEffectiveMusicGain,
   computeEffectiveSfxGain,
   type MixPhase,
+  type MusicTrack,
   PHASE_CROSSFADE_SECONDS,
   PHASE_MIX,
 } from './mix.ts'
-import { setMuted as setSfxMuted } from './sfx.ts'
+import { resolveBgmUrl, StageAudioBank } from './music.ts'
+import { type Cue, playSfxOnBus, setMuted as setSfxMuted } from './sfx.ts'
 
 export interface MixerState {
   phase: MixPhase
@@ -31,6 +33,10 @@ export class HostAudioMixer {
   private activeVoiceAbort: AbortController | null = null
   private activeVoiceResolve: ((ok: boolean) => void) | null = null
   private voicePlaybackId = 0
+  private musicEnabled = false
+  private musicTrack: MusicTrack | null = null
+  private musicSource: AudioBufferSourceNode | null = null
+  private musicGeneration = 0
   private state: MixerState = {
     phase: 'LOBBY',
     muted: false,
@@ -42,7 +48,10 @@ export class HostAudioMixer {
     voicePresenceBoost: true,
   }
 
-  constructor(private readonly createContext: () => AudioContext | null = defaultCreateContext) {}
+  constructor(
+    private readonly createContext: () => AudioContext | null = defaultCreateContext,
+    private readonly audioBank: Pick<StageAudioBank, 'loadBuffer'> = new StageAudioBank(),
+  ) {}
 
   getState(): MixerState {
     return { ...this.state }
@@ -133,9 +142,50 @@ export class HostAudioMixer {
     if (phase === 'RECORD' || phase === 'CLOSED') {
       this.stopVoice()
       this.applyGains(true)
-      return
+    } else {
+      this.applyGains(false)
     }
-    this.applyGains(false)
+    void this.updatePhaseMusic()
+  }
+
+  enablePhaseMusic(): boolean {
+    if (!this.ensureUnlocked()) return false
+    this.musicEnabled = true
+    void this.updatePhaseMusic()
+    return true
+  }
+
+  playSfx(cue: Cue): void {
+    if (!this.ctx || !this.sfxGain || !this.canPlaySfx()) return
+    playSfxOnBus(cue, this.ctx, this.sfxGain)
+  }
+
+  private async updatePhaseMusic(): Promise<void> {
+    if (!this.musicEnabled || !this.ctx) return
+    const track = PHASE_MIX[this.state.phase].track
+    if (track === this.musicTrack) return
+    this.stopMusic()
+    if (!track) return
+    this.musicTrack = track
+    const generation = this.musicGeneration
+    const ctx = this.ctx
+    const buffer = await this.audioBank.loadBuffer(ctx, resolveBgmUrl(track))
+    if (!buffer || this.musicGeneration !== generation || this.ctx !== ctx || !this.musicGain)
+      return
+    const loop = ctx.createBufferSource()
+    loop.buffer = buffer
+    loop.loop = true
+    loop.connect(this.musicGain)
+    loop.start()
+    this.musicSource = loop
+  }
+
+  private stopMusic(): void {
+    this.musicGeneration += 1
+    this.musicTrack = null
+    this.musicSource?.stop()
+    this.musicSource?.disconnect()
+    this.musicSource = null
   }
 
   setMuted(muted: boolean): void {
@@ -297,6 +347,8 @@ export class HostAudioMixer {
   }
 
   dispose(): void {
+    this.musicEnabled = false
+    this.stopMusic()
     this.stopVoice()
     if (this.ctx) {
       void this.ctx.close().catch(() => {})
