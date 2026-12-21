@@ -1,10 +1,12 @@
 import { assetUrl } from '@ep/assets'
-import type { ReactNode } from 'react'
+import { type ReactNode, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'wouter'
 import { CoinEnergyBar } from '../components/CoinEnergyBar.tsx'
 import { CoinShopModal } from '../components/CoinShopModal.tsx'
 import { PromoCodeModal } from '../components/PromoCodeModal.tsx'
+import { signIn, useSession } from '../lib/auth-client.ts'
+import { findStoredRoomBearerToken } from '../lib/voiceClone.ts'
 import { useCoinWallet } from '../voice/useCoinWallet.ts'
 import { LanguageSwitcher } from './LanguageSwitcher.tsx'
 
@@ -23,12 +25,21 @@ const NAV_ITEMS = [
 export function StageFrame({ children, fullBleed = false, hideNav = false }: StageFrameProps) {
   const [location] = useLocation()
   const { t, i18n } = useTranslation()
+  const { data: session } = useSession()
+  const [storedRoomToken] = useState(findStoredRoomBearerToken)
   const billing = useCoinWallet({
     enabled: !hideNav,
-    playerToken: null,
+    playerToken: storedRoomToken,
     apiBase: '',
     defaultCurrency: i18n.language.startsWith('th') ? 'thb' : 'usd',
   })
+
+  const handleGoogleSignIn = () => {
+    void signIn.social({
+      provider: 'google',
+      callbackURL: typeof window !== 'undefined' ? window.location.href : '/',
+    })
+  }
 
   return (
     <div className="flex min-h-dvh w-full flex-col bg-ink text-cream">
@@ -78,17 +89,27 @@ export function StageFrame({ children, fullBleed = false, hideNav = false }: Sta
               onOpenShop={billing.openCoinShop}
             />
             <LanguageSwitcher compact />
-            <Link
-              href="/settings"
-              className="flex min-h-11 items-center gap-2 rounded-pill border-2 border-ink-soft bg-ink-soft px-3 py-1.5 font-display text-caption font-bold text-cream hover:border-marquee"
-            >
-              <span>{t('roles.host')}</span>
-              <img
-                src={assetUrl('avatar.f1-creator', 256)}
-                alt={t('nav.hostProfileAlt')}
-                className="size-8 rounded-pill border-2 border-marquee object-cover"
-              />
-            </Link>
+            {session?.user ? (
+              <Link
+                href="/settings"
+                className="flex min-h-11 items-center gap-2 rounded-pill border-2 border-ink-soft bg-ink-soft px-3 py-1.5 font-display text-caption font-bold text-cream hover:border-marquee"
+              >
+                <span className="max-w-28 truncate">{session.user.name || t('roles.host')}</span>
+                <img
+                  src={session.user.image || assetUrl('avatar.f1-creator', 256)}
+                  alt={t('nav.hostProfileAlt')}
+                  className="size-8 rounded-pill border-2 border-marquee object-cover"
+                />
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={handleGoogleSignIn}
+                className="min-h-11 rounded-pill border-2 border-ink bg-saved px-3.5 py-1.5 font-display text-caption font-extrabold text-ink shadow-offset-marquee"
+              >
+                {t('voice.billing.signInGoogleCta')}
+              </button>
+            )}
           </div>
         </header>
       )}
@@ -101,6 +122,8 @@ export function StageFrame({ children, fullBleed = false, hideNav = false }: Sta
         <CoinShopModal
           open={billing.coinShopOpen}
           wallet={billing.wallet}
+          unauthorized={billing.walletUnauthorized}
+          onSignIn={handleGoogleSignIn}
           catalog={billing.catalog}
           currency={billing.currency}
           onCurrencyChange={billing.setCurrency}
