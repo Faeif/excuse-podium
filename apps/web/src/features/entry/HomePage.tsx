@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'wouter'
 import { z } from 'zod'
 import { authClient, useSession } from '../../lib/auth-client.ts'
+import { BrandLogo } from '../../ui/BrandLogo.tsx'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
 import { LanguageSwitcher } from '../../ui/LanguageSwitcher.tsx'
@@ -27,9 +28,7 @@ export function HomePage() {
   return (
     <StageFrame hideNav>
       <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <p className="font-display text-title font-black italic text-marquee">
-          {t('app.wordmark', { ns: 'common' })}
-        </p>
+        <BrandLogo size="md" />
         <LanguageSwitcher />
       </header>
       <h1 className="mb-6 font-display text-display font-black text-cream">{copy.heading}</h1>

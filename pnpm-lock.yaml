@@ -38,10 +38,10 @@ importers:
       '@ep/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
-      '@fontsource/ibm-plex-sans-thai':
-        specifier: ^5.3.1
-        version: 5.3.1
-      '@fontsource/kanit':
+      '@fontsource/line-seed-sans-th':
+        specifier: ^5.2.1
+        version: 5.2.1
+      '@fontsource/mitr':
         specifier: ^5.3.1
         version: 5.3.1
       better-auth:
@@ -649,11 +649,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource/ibm-plex-sans-thai@5.3.1':
-    resolution: {integrity: sha512-mQhlrTl6FC1YYZQ/IpT2Kxk5s0qSW34wms3v+0bAz8WH5t2V/7QZadU1pgAKglJaAuejHMvpqvfOBBOkRsxZoA==}
+  '@fontsource/line-seed-sans-th@5.2.1':
+    resolution: {integrity: sha512-NRSQknByC60s5y2hDbST3X7H9F6Jjtr5RW0GAAX40GzRNK92DUOCyzi89MvIP73PZ+SZte9cfRT8KiAmVgGUQg==}
 
-  '@fontsource/kanit@5.3.1':
-    resolution: {integrity: sha512-EI7GQXHgQGWoTPctXLpnEyD9qSaueDLCzEyOUzmaHfVmsR1OAy6JVsf8zeXYPJviuAs1O3AKZBNOsKm13xWNUQ==}
+  '@fontsource/mitr@5.3.1':
+    resolution: {integrity: sha512-XzZhuSXQfIWXurWo2KIECHxBJ/VueFu5zbDY7G2g01+CjnaKDhvCXzdzBJwKqas3mMayIP5DZYVZ1C9fKQMz5g==}
 
   '@hono/node-server@2.1.13':
     resolution: {integrity: sha512-/GunSCimhJKMmv3jREzs5qk1DlWxjETtyxlqsQBSEsG7LUUeVpD2VEwrDsCqU4jdedRodnhJpOHW/64iugnQiw==}
@@ -2645,9 +2645,9 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource/ibm-plex-sans-thai@5.3.1': {}
+  '@fontsource/line-seed-sans-th@5.2.1': {}
 
-  '@fontsource/kanit@5.3.1': {}
+  '@fontsource/mitr@5.3.1': {}
 
   '@hono/node-server@2.1.13(hono@5.0.3)':
     dependencies:
