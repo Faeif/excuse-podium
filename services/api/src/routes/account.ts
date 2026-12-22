@@ -1,0 +1,168 @@
+import type { Hono } from 'hono'
+import type { Pool, PoolClient } from 'pg'
+import { withUserScope } from '../adapters/postgres.ts'
+import { AppError } from '../lib/errors.ts'
+
+export type AccountRouteDeps = {
+  pool?: Pool
+  getAuthUserId?: (req: Request) => Promise<string | null>
+}
+
+export type AccountDataSummary = {
+  clonedVoices: number
+  endingUnlocks: number
+  matchesHosted: number
+  walletBalance: number
+}
+
+export type AccountDeletionCounts = {
+  clonedVoices: number
+  endingUnlocks: number
+  promoRedemptions: number
+  walletLedger: number
+  walletAccounts: number
+  matchesAnonymized: number
+  customEpisodes: number
+  authSessions: number
+  authAccounts: number
+  authUsers: number
+}
+
+async function tableExists(client: PoolClient, tableName: string): Promise<boolean> {
+  const res = await client.query<{ reg: string | null }>('SELECT to_regclass($1) AS reg', [
+    tableName,
+  ])
+  return Boolean(res.rows[0]?.reg)
+}
+
+export async function getAccountSummary(pool: Pool, userId: string): Promise<AccountDataSummary> {
+  return withUserScope(pool, userId, async (client) => {
+    const counts: AccountDataSummary = {
+      clonedVoices: 0,
+      endingUnlocks: 0,
+      matchesHosted: 0,
+      walletBalance: 0,
+    }
+    if (await tableExists(client, 'public.cloned_voices')) {
+      const r = await client.query<{ n: string }>(
+        'SELECT count(*)::text AS n FROM cloned_voices WHERE user_id = $1',
+        [userId],
+      )
+      counts.clonedVoices = Number(r.rows[0]?.n ?? 0)
+    }
+    if (await tableExists(client, 'public.ending_unlocks')) {
+      const r = await client.query<{ n: string }>(
+        'SELECT count(*)::text AS n FROM ending_unlocks WHERE user_id = $1',
+        [userId],
+      )
+      counts.endingUnlocks = Number(r.rows[0]?.n ?? 0)
+    }
+    if (await tableExists(client, 'public.matches')) {
+      const r = await client.query<{ n: string }>(
+        'SELECT count(*)::text AS n FROM matches WHERE host_user_id = $1',
+        [userId],
+      )
+      counts.matchesHosted = Number(r.rows[0]?.n ?? 0)
+    }
+    if (await tableExists(client, 'public.wallet_accounts')) {
+      const r = await client.query<{ bal: string }>(
+        'SELECT COALESCE(SUM(paid_balance + promo_balance), 0)::text AS bal FROM wallet_accounts WHERE user_id = $1',
+        [userId],
+      )
+      counts.walletBalance = Number(r.rows[0]?.bal ?? 0)
+    }
+    return counts
+  })
+}
+
+export async function deleteAllUserAccountData(
+  pool: Pool,
+  userId: string,
+): Promise<AccountDeletionCounts> {
+  return withUserScope(pool, userId, async (client) => {
+    const deleted: AccountDeletionCounts = {
+      clonedVoices: 0,
+      endingUnlocks: 0,
+      promoRedemptions: 0,
+      walletLedger: 0,
+      walletAccounts: 0,
+      matchesAnonymized: 0,
+      customEpisodes: 0,
+      authSessions: 0,
+      authAccounts: 0,
+      authUsers: 0,
+    }
+
+    if (await tableExists(client, 'public.ending_unlocks')) {
+      const r = await client.query('DELETE FROM ending_unlocks WHERE user_id = $1', [userId])
+      deleted.endingUnlocks = r.rowCount ?? 0
+    }
+    if (await tableExists(client, 'public.cloned_voices')) {
+      const r = await client.query('DELETE FROM cloned_voices WHERE user_id = $1', [userId])
+      deleted.clonedVoices = r.rowCount ?? 0
+    }
+    if (await tableExists(client, 'public.promo_redemptions')) {
+      const r = await client.query('DELETE FROM promo_redemptions WHERE user_id = $1', [userId])
+      deleted.promoRedemptions = r.rowCount ?? 0
+    }
+    if (await tableExists(client, 'public.wallet_ledger')) {
+      const r = await client.query('DELETE FROM wallet_ledger WHERE user_id = $1', [userId])
+      deleted.walletLedger = r.rowCount ?? 0
+    }
+    if (await tableExists(client, 'public.wallet_accounts')) {
+      const r = await client.query('DELETE FROM wallet_accounts WHERE user_id = $1', [userId])
+      deleted.walletAccounts = r.rowCount ?? 0
+    }
+    if (await tableExists(client, 'public.custom_episodes')) {
+      const r = await client.query('DELETE FROM custom_episodes WHERE owner_user_id = $1', [userId])
+      deleted.customEpisodes = r.rowCount ?? 0
+    }
+    if (await tableExists(client, 'public.matches')) {
+      const r = await client.query(
+        'UPDATE matches SET host_user_id = NULL WHERE host_user_id = $1',
+        [userId],
+      )
+      deleted.matchesAnonymized = r.rowCount ?? 0
+    }
+    if (await tableExists(client, 'public."session"')) {
+      const r = await client.query('DELETE FROM "session" WHERE "userId" = $1', [userId])
+      deleted.authSessions = r.rowCount ?? 0
+    }
+    if (await tableExists(client, 'public."account"')) {
+      const r = await client.query('DELETE FROM "account" WHERE "userId" = $1', [userId])
+      deleted.authAccounts = r.rowCount ?? 0
+    }
+    if (await tableExists(client, 'public."user"')) {
+      const r = await client.query('DELETE FROM "user" WHERE id = $1', [userId])
+      deleted.authUsers = r.rowCount ?? 0
+    }
+
+    return deleted
+  })
+}
+
+export function registerAccountRoutes<E extends { Variables: { requestId: string } }>(
+  app: Hono<E>,
+  deps: AccountRouteDeps,
+): void {
+  app.get('/api/account/summary', async (c) => {
+    const userId = deps.getAuthUserId ? await deps.getAuthUserId(c.req.raw) : null
+    if (!userId) throw new AppError(401, 'UNAUTHORIZED')
+    if (!deps.pool) {
+      return c.json({
+        summary: { clonedVoices: 0, endingUnlocks: 0, matchesHosted: 0, walletBalance: 0 },
+      })
+    }
+    const summary = await getAccountSummary(deps.pool, userId)
+    return c.json({ summary })
+  })
+
+  app.delete('/api/account/data', async (c) => {
+    const userId = deps.getAuthUserId ? await deps.getAuthUserId(c.req.raw) : null
+    if (!userId) throw new AppError(401, 'UNAUTHORIZED')
+    if (!deps.pool) throw new AppError(503, 'INTERNAL_ERROR')
+
+    const deletedCounts = await deleteAllUserAccountData(deps.pool, userId)
+    return c.json({ deleted: true, deletedCounts })
+  })
+}
