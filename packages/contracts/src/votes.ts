@@ -57,10 +57,11 @@ export const VoteResponse = z
   .strict()
 export type VoteResponse = z.infer<typeof VoteResponse>
 
+export const MAX_REACTION_COUNT = 10
 export const ReactionRequest = z
   .object({
     stickerId: ReactionStickerId,
-    count: z.number().int().min(1).max(10).default(1),
+    count: z.number().int().min(1).max(MAX_REACTION_COUNT).default(1),
   })
   .strict()
 export type ReactionRequest = z.infer<typeof ReactionRequest>

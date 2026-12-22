@@ -4,6 +4,14 @@ import { join } from 'node:path'
 import { expect, test } from 'vitest'
 import { loadScenarios, SCENARIOS_DIR } from './index.ts'
 
+test('rooms provide positive reaction batching and cooldown intervals', () => {
+  const { rules } = loadScenarios()
+  expect(rules.limits.reaction?.batchMs).toBeGreaterThan(0)
+  expect(rules.limits.reaction?.cooldownMs).toBeGreaterThanOrEqual(
+    rules.limits.reaction?.batchMs ?? 0,
+  )
+})
+
 test('PO content pack loads: 5 stages, 33 situations, 20 challenges', () => {
   const s = loadScenarios()
   expect(s.stages).toHaveLength(5)

@@ -2,6 +2,38 @@ import { z } from 'zod'
 import { cleanSingleLineText } from './player.ts'
 import { Slug } from './scenario.ts'
 
+export const ALLOWED_CREATE_BACKDROPS = [
+  'backdrop.classroom-r301',
+  'backdrop.dorm-night',
+  'backdrop.rooftop-mookata',
+  'backdrop.office-meeting',
+  'backdrop.fantasy-throne',
+] as const
+
+export const ALLOWED_CREATE_PORTRAITS = [
+  'avatar.f1-creator',
+  'avatar.f2-cafe',
+  'avatar.f3-scholar',
+  'avatar.f4-chaotic',
+  'avatar.m1-eng',
+  'avatar.m2-street',
+  'avatar.m3-sporty',
+  'avatar.m4-biz',
+  'avatar.u1-highschool',
+  'avatar.u2-sleepy',
+  'avatar.x1-cat',
+  'avatar.x2-bot',
+] as const
+
+export const CREATE_TEXT_LIMITS = {
+  idea: 300,
+  title: 80,
+  tagline: 140,
+  situation: 240,
+  name: 40,
+  bio: 160,
+} as const
+
 export const REMIX_POLICIES = ['off', 'template', 'full'] as const
 /** Controls how an episode may be remixed without leaking secret endings (`template` strips secrets server-side). */
 export const RemixPolicy = z.enum(REMIX_POLICIES)
