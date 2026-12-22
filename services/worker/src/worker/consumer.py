@@ -40,6 +40,79 @@ else
 end
 """
 
+_UPSERT_SCORE_LUA = """
+local stateKey = KEYS[1]
+local seatNum = tonumber(ARGV[1])
+local aiScore = tonumber(ARGV[2])
+local ttlSec = tonumber(ARGV[3])
+local raw = redis.call('GET', stateKey)
+if not raw then return 0 end
+local ok, snap = pcall(cjson.decode, raw)
+if not ok or type(snap) ~= 'table' or type(snap.players) ~= 'table' then return 0 end
+local playerId
+for _, p in ipairs(snap.players) do
+  if p.seat == seatNum and (p.role == 'defendant' or p.role == 'bot') then
+    playerId = p.id
+    break
+  end
+end
+if not playerId then return 0 end
+if type(snap.scores) ~= 'table' then snap.scores = {} end
+local updated = false
+for _, s in ipairs(snap.scores) do
+  if s.playerId == playerId then
+    s.aiScore = aiScore
+    local crowd = tonumber(s.crowdScore) or 0
+    s.totalScore = math.min(1000, aiScore + crowd)
+    updated = true
+    break
+  end
+end
+if not updated then
+  table.insert(snap.scores, {
+    playerId = playerId,
+    aiScore = aiScore,
+    crowdScore = 0,
+    totalScore = aiScore,
+    mysteryHidden = false,
+    titles = {},
+  })
+end
+local encoded = cjson.encode(snap)
+local arrayFields = {
+  'players', 'readyPlayerIds', 'challengeSelections', 'recordingSeats',
+  'sabotageCards', 'scores', 'levels', 'titles', 'visitedBlockIds',
+  'items', 'memoryQuotes', 'secretsUnlocked',
+}
+for _, field in ipairs(arrayFields) do
+  encoded = string.gsub(encoded, '"' .. field .. '":{}', '"' .. field .. '":[]')
+end
+redis.call('SET', stateKey, encoded, 'EX', ttlSec)
+return 1
+"""
+
+MEDIA_TTL_SECONDS = 3 * 60 * 60
+
+
+class RedisAudioUploader:
+    """Stores synthesized Lead TTS bytes in Redis for local/Proxmox playback."""
+
+    def __init__(self, redis_binary_client: redis.Redis, *, ttl_s: int = MEDIA_TTL_SECONDS) -> None:
+        self._redis = redis_binary_client
+        self._ttl_s = ttl_s
+
+    def upload(self, object_key: str, data: bytes, content_type: str) -> bool:
+        if not data or not object_key or ".." in object_key:
+            return False
+        parts = object_key.split("/")
+        if len(parts) != 3 or parts[0] != "rooms":
+            return False
+        room_code, filename = parts[1], parts[2]
+        if not room_code or not filename:
+            return False
+        self._redis.set(f"ep:room:{room_code}:media:tts:{filename}", data, ex=self._ttl_s)
+        return True
+
 
 class RedisTurnConsumer:
     def __init__(
@@ -89,6 +162,22 @@ class RedisTurnConsumer:
         except redis.RedisError:
             logger.warning("failed to release turn lock", extra={"lock_key": lock_key})
 
+    def _upsert_room_score(self, result: TurnResponseContract) -> None:
+        try:
+            self._redis.eval(
+                _UPSERT_SCORE_LUA,
+                1,
+                f"ep:room:{result.roomCode}:state",
+                str(result.seat),
+                str(result.aiScore),
+                str(MEDIA_TTL_SECONDS),
+            )
+        except redis.RedisError:
+            logger.warning(
+                "failed to upsert room score",
+                extra={"room_code": result.roomCode, "seat": result.seat},
+            )
+
     def _publish_scored_event(self, result: TurnResponseContract) -> TurnScoredEvent:
         if result.snipedHits:
             prefix = f"ep:room:{result.roomCode}"
@@ -110,6 +199,7 @@ class RedisTurnConsumer:
             self._credit_snipes(
                 keys=keys, args=[ttl + secrets.randbelow(2 * jitter + 1) - jitter, *entries]
             )
+        self._upsert_room_score(result)
         seq = int(self._redis.incr(f"ep:room:{result.roomCode}:seq"))
         now_ms = int(time.time() * 1000)
         event = TurnScoredEvent(
@@ -219,7 +309,20 @@ def run_worker() -> None:
         health_check_interval=15,
         retry_on_timeout=True,
     )
-    with TurnPipeline(settings=settings, use_process_pool=True) as pipeline:
+    redis_binary = redis.Redis.from_url(
+        settings.redis_url.get_secret_value(),
+        decode_responses=False,
+        socket_connect_timeout=5,
+        socket_timeout=block_timeout_s + 5,
+        health_check_interval=15,
+        retry_on_timeout=True,
+    )
+    uploader = RedisAudioUploader(redis_binary)
+    with TurnPipeline(
+        settings=settings,
+        audio_uploader=uploader,
+        use_process_pool=True,
+    ) as pipeline:
         consumer = RedisTurnConsumer(redis_client=redis_client, pipeline=pipeline)
 
         def _handle_signal(_signum: int, _frame: Any) -> None:
@@ -231,6 +334,7 @@ def run_worker() -> None:
             consumer.run_forever(block_timeout_s=block_timeout_s)
         finally:
             redis_client.close()
+            redis_binary.close()
 
 
 def enqueue_turn_request(

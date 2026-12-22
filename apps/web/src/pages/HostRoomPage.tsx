@@ -82,15 +82,85 @@ export function HostRoomPage() {
   const snapshot = fakeMode ? fakeSnapshot : liveStream.snapshot
   const activePhase: FakeDisplayPhase = fakeMode ? fakePhase : (snapshot?.phase ?? 'LOBBY')
   const stageView = stages.find((s) => s.spec.id === (snapshot?.stageId ?? stageId)) ?? stages[0]
-  const turnResult = useMemo(
-    () =>
-      fakeMode ? buildFakeTurnResult(roomCode, stageView?.spec.id) : liveStream.lastTurnResult,
-    [fakeMode, liveStream.lastTurnResult, roomCode, stageView?.spec.id],
-  )
+  const activeSeat = snapshot?.activeDefendantSeat ?? null
+  const turnResult = useMemo(() => {
+    if (fakeMode) return buildFakeTurnResult(roomCode, stageView?.spec.id)
+    if (activeSeat !== null && liveStream.turnResultsBySeat[activeSeat]) {
+      return liveStream.turnResultsBySeat[activeSeat]
+    }
+    return liveStream.lastTurnResult
+  }, [
+    activeSeat,
+    fakeMode,
+    liveStream.lastTurnResult,
+    liveStream.turnResultsBySeat,
+    roomCode,
+    stageView?.spec.id,
+  ])
 
   const [mixer] = useState(() => new HostAudioMixer())
   const [audioEnabled, setAudioEnabled] = useState(false)
   const [audioMuted, setAudioMuted] = useState(() => isMuted())
+  const [livePlaybackMs, setLivePlaybackMs] = useState(0)
+  const [liveCastSpeaking, setLiveCastSpeaking] = useState(false)
+  const playedTurnIdRef = useRef<string | null>(null)
+  const getVoiceRmsLevel = useCallback(() => mixer.getVoiceRmsLevel(), [mixer])
+
+  useEffect(() => {
+    if (fakeMode || activePhase !== 'SHOWTIME' || snapshot?.recordingWindow || !turnResult) {
+      setLivePlaybackMs(0)
+      setLiveCastSpeaking(false)
+      return
+    }
+    const startedAt = performance.now()
+    let rafId = 0
+    const step = (now: number) => {
+      setLivePlaybackMs(Math.max(0, Math.round(now - startedAt)))
+      rafId = requestAnimationFrame(step)
+    }
+    rafId = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(rafId)
+  }, [activePhase, fakeMode, snapshot?.recordingWindow, turnResult])
+
+  useEffect(() => {
+    if (
+      fakeMode ||
+      !audioEnabled ||
+      audioMuted ||
+      activePhase !== 'SHOWTIME' ||
+      snapshot?.recordingWindow ||
+      !turnResult?.leadTtsAudioKey
+    ) {
+      return
+    }
+    if (playedTurnIdRef.current === turnResult.turnId) return
+    playedTurnIdRef.current = turnResult.turnId
+    const filename = turnResult.leadTtsAudioKey.split('/').at(-1)
+    if (!filename) return
+    let cancelled = false
+    setLiveCastSpeaking(true)
+    void mixer
+      .playVoiceUrl(
+        `/api/rooms/${encodeURIComponent(roomCode)}/media/tts/${encodeURIComponent(filename)}`,
+      )
+      .finally(() => {
+        if (!cancelled) setLiveCastSpeaking(false)
+      })
+    return () => {
+      cancelled = true
+      setLiveCastSpeaking(false)
+    }
+  }, [
+    activePhase,
+    audioEnabled,
+    audioMuted,
+    fakeMode,
+    mixer,
+    roomCode,
+    snapshot?.recordingWindow,
+    turnResult,
+  ])
+
   const heardSerial = useRef<number | null>(null)
   const heardParallel = useRef(new Set<number>())
   const recording = Boolean(snapshot?.recordingWindow)
@@ -214,21 +284,24 @@ export function HostRoomPage() {
 
         {activePhase === 'SHOWTIME' || (fakeMode && activePhase === 'RECORD') ? (
           <div className="flex flex-1">
-            {!snapshot?.recordingWindow && fakeMode && turnResult && (
+            {!snapshot?.recordingWindow && turnResult && (
               <ShowtimeStage
                 stageId={stageView?.spec.id}
                 stageTitle={stageView?.text.title ?? t('app.name')}
                 defendantName={
-                  snapshot?.players[1]?.displayName ?? t('pages.hostRoom.defaultDefendant')
+                  snapshot?.players.find((p) => p.seat === turnResult.seat)?.displayName ??
+                  snapshot?.players[1]?.displayName ??
+                  t('pages.hostRoom.defaultDefendant')
                 }
-                defendantSeat={snapshot?.activeDefendantSeat ?? 1}
-                durationSeconds={14.2}
+                defendantSeat={turnResult.seat}
+                durationSeconds={snapshot?.rules.seconds.record ?? 15}
                 believabilityPole={snapshot?.believabilityPole ?? 24}
-                playbackMs={4000}
+                playbackMs={fakeMode ? 4000 : livePlaybackMs}
                 phase="verdict"
                 tokens={[]}
                 result={turnResult}
-                isCastSpeaking
+                isCastSpeaking={fakeMode ? true : liveCastSpeaking}
+                getVoiceRmsLevel={fakeMode ? undefined : getVoiceRmsLevel}
                 scoreChips={(snapshot?.scores ?? []).map((s, idx) => ({
                   playerId: s.playerId,
                   displayName:
@@ -236,13 +309,14 @@ export function HostRoomPage() {
                     t('pages.hostRoom.defaultPlayer', { index: idx + 1 }),
                   totalScore: s.totalScore,
                   mysteryHidden: s.mysteryHidden,
-                  active: idx === 0,
+                  active:
+                    snapshot?.players.find((p) => p.id === s.playerId)?.seat === turnResult.seat,
                 }))}
                 reactions={liveStream.reactions}
                 onNext={fakeMode ? () => setFakePhase('RESULTS') : undefined}
               />
             )}
-            {!snapshot?.recordingWindow && !fakeMode && (
+            {!snapshot?.recordingWindow && !fakeMode && !turnResult && (
               <Card
                 variant="stage"
                 className="mx-auto my-auto flex w-full max-w-5xl flex-col items-center gap-3 text-center"
@@ -254,20 +328,9 @@ export function HostRoomPage() {
                     value={poleToSavedPercent(snapshot.believabilityPole)}
                   />
                 )}
-                {turnResult ? (
-                  <>
-                    <h2 className="font-display text-title font-bold text-cream">
-                      {tCards('record.result')}
-                    </h2>
-                    <p className="font-display text-display font-black text-marquee">
-                      {turnResult.aiScore}
-                    </p>
-                  </>
-                ) : (
-                  <h2 className="font-display text-title font-bold text-cream">
-                    {tCards('record.awaitingResult')}
-                  </h2>
-                )}
+                <h2 className="font-display text-title font-bold text-cream">
+                  {tCards('record.awaitingResult')}
+                </h2>
               </Card>
             )}
             {snapshot?.recordingWindow && (

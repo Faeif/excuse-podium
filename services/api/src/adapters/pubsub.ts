@@ -7,6 +7,7 @@ import {
   RoomSnapshot,
   SSEEvent,
   TranscriptText,
+  TurnRequest,
   type VoteChoice,
   type VoteStatusResponse,
 } from '@ep/contracts'
@@ -1280,5 +1281,30 @@ export class RedisRoomStore {
         predictCorrectBonus: snapshot.rules.points.predictCorrect,
       }),
     }
+  }
+
+  async enqueueTurnRequest(request: TurnRequest, queueKey = 'ep:turns:queue'): Promise<number> {
+    const valid = TurnRequest.parse(request)
+    return this.redis.rpush(queueKey, JSON.stringify(valid))
+  }
+
+  async getLocalRecordingClip(
+    code: string,
+    objectKey: string,
+  ): Promise<{ body: Buffer; contentType: string } | null> {
+    const intent = await this.recordingUploads.getIntent(code, objectKey)
+    if (intent?.provider !== 'local') return null
+    const body = await this.redis.getBuffer(`ep:room:${code}:recording-upload:object:${objectKey}`)
+    if (!body || body.length === 0) return null
+    return { body, contentType: intent.contentType }
+  }
+
+  async getLocalTtsAudio(
+    code: string,
+    turnKey: string,
+  ): Promise<{ body: Buffer; contentType: string } | null> {
+    const body = await this.redis.getBuffer(`ep:room:${code}:media:tts:${turnKey}`)
+    if (!body || body.length === 0) return null
+    return { body, contentType: 'audio/mpeg' }
   }
 }
