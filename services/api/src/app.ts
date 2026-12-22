@@ -14,6 +14,7 @@ import { registerRoomRoutes } from './routes/rooms.ts'
 import { type RoomRealtimeDeps, registerRoomSseRoutes } from './routes/sse.ts'
 import { registerVoiceRoutes } from './routes/voice.ts'
 import { registerVoiceCloneRoutes, type VoiceCloneRouteDeps } from './routes/voiceClone.ts'
+import { registerVoteRoutes } from './routes/votes.ts'
 
 export type AppDeps = {
   env: ApiEnv
@@ -165,6 +166,7 @@ export function createApp(deps: AppDeps) {
       gcsUpload,
     })
     registerRecordingLevelRoute(app, deps.roomRealtime)
+    registerVoteRoutes(app, deps.roomRealtime)
     registerRoomSseRoutes(app, deps.roomRealtime)
   }
 
