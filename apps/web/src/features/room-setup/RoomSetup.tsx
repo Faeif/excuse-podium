@@ -1,4 +1,4 @@
-import type { PlayMode } from '@ep/contracts'
+import type { PlayMode, RoundFlow } from '@ep/contracts'
 import { normalizeLocale, SUPPORTED_LOCALES } from '@ep/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -64,7 +64,7 @@ export function RoomSetup({
   const { modes, configError } = usePlayModes()
   const [selectedMode, setMode] = useState<PlayMode>(initialMode)
   const mode = modes.includes(selectedMode) ? selectedMode : modes[0]
-  const [flow, setFlow] = useState(defaultFlow)
+  const [chosenFlow, setChosenFlow] = useState<RoundFlow>()
   const [status, setStatus] = useState<SubmitState>('idle')
   const busy = useRef(false)
   const active = useRef(false)
@@ -80,7 +80,7 @@ export function RoomSetup({
     busy.current = true
     setStatus('pending')
     try {
-      const result = await createRoom({ stageId, locale, mode, flow })
+      const result = await createRoom({ stageId, locale, mode, flow: chosenFlow })
       if (!active.current) return
       if (result.status === 'created') navigate(`/room/${result.roomCode}`)
       else setStatus(result.status)
@@ -112,7 +112,7 @@ export function RoomSetup({
           selected={mode}
           select={setMode}
         />
-        <FlowEditor flow={flow} onChange={setFlow} />
+        <FlowEditor flow={chosenFlow ?? defaultFlow} onChange={setChosenFlow} />
       </fieldset>
       {configError && <p role="status">{t('setup.configError', { ns: 'entry' })}</p>}
       {status === 'auth' && (
