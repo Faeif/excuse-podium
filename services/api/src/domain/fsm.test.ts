@@ -41,12 +41,16 @@ function makeSnapshot(overrides: Partial<RoomSnapshot> = {}): RoomSnapshot {
     ],
     activeDefendantSeat: null,
     readyPlayerIds: [],
+    sabotageRound: 0,
+    challengeRound: 0,
+    challengeSelections: [],
     believabilityPole: 0,
     sabotageCards: [],
     scores: [],
     episodeRun: null,
     rules,
     ...overrides,
+    recordingSeats: overrides.recordingSeats ?? [],
   }
 }
 
@@ -75,6 +79,8 @@ describe('pure FSM transitions & rules.json durations', () => {
       { phase: 'PREP', seat: null },
       { phase: 'TWIST', seat: null },
       { phase: 'CHALLENGE', seat: null },
+      { phase: 'SHOWTIME', seat: 1 },
+      { phase: 'SHOWTIME', seat: 1 },
       { phase: 'SHOWTIME', seat: 1 },
       { phase: 'SHOWTIME', seat: 2 },
       { phase: 'RUNOFF', seat: null },
@@ -111,6 +117,12 @@ describe('pure FSM transitions & rules.json durations', () => {
       expect(res.next.phase).toBe(step.phase)
       expect(res.next.activeDefendantSeat).toBe(step.seat)
       expect(res.next.seq).toBe(snap.seq + 1)
+      if (snap.phase !== 'SHOWTIME' && step.phase === 'SHOWTIME') {
+        expect(res.next.recordingSeats).toEqual([
+          { seat: 1, status: 'recording' },
+          { seat: 2, status: 'recording' },
+        ])
+      }
       snap = res.next
     }
 
@@ -166,6 +178,68 @@ describe('pure FSM transitions & rules.json durations', () => {
     expect(closed.ok && closed.next.phase === 'CLOSED' && closed.event.type === 'room.closed').toBe(
       true,
     )
+  })
+
+  test('transitions simultaneous capture to upload finalization before advancing seats', () => {
+    const deadline = 1_767_580_030_000
+    const capture = makeSnapshot({
+      phase: 'SHOWTIME',
+      phaseEndsAt: deadline,
+      activeDefendantSeat: 1,
+      recordingWindow: { id: 3, stage: 'capturing', captureEndsAt: deadline },
+      recordingSeats: [{ seat: 1, status: 'recording' }],
+    })
+    const result = advanceOnTimeout(capture, deadline)
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.next.activeDefendantSeat).toBe(1)
+    expect(result.next.recordingWindow?.stage).toBe('finalizing')
+    expect(result.next.phaseEndsAt).toBe(
+      deadline + (rules.seconds.recordUpload ?? rules.seconds.reconnect) * 1000,
+    )
+  })
+
+  test('does not wait for uploads when no seats are eligible', () => {
+    const deadline = 1_767_580_030_000
+    const capture = makeSnapshot({
+      phase: 'SHOWTIME',
+      phaseEndsAt: deadline,
+      activeDefendantSeat: 1,
+      recordingWindow: { id: 3, stage: 'capturing', captureEndsAt: deadline },
+      recordingSeats: [],
+    })
+    const result = advanceOnTimeout(capture, deadline)
+    expect(result.ok && result.next.phaseEndsAt).toBe(deadline)
+  })
+
+  test('starts a fresh sabotage round and retains its identity across pause and extend', () => {
+    const now = 1_767_580_000_000
+    const previous = makeSnapshot({
+      phase: 'EYECATCH',
+      sabotageRound: 2,
+      sabotageCards: [
+        { id: 'old', kind: 'banned', word: 'ลืม', targetSeat: 1, thrownByPlayerId: 'jury-1' },
+      ],
+    })
+    const entered = applyHostPhaseAction(previous, { kind: 'advance' }, now)
+    expect(entered.ok).toBe(true)
+    if (!entered.ok) return
+    expect(entered.next.sabotageRound).toBe(3)
+    expect(entered.next.sabotageCards).toEqual([])
+    const paused = applyHostPhaseAction(entered.next, { kind: 'pause' }, now + 1)
+    expect(paused.ok && paused.next.sabotageRound).toBe(3)
+    if (!paused.ok) return
+    const extended = applyHostPhaseAction(paused.next, { kind: 'extend', extraSeconds: 5 }, now + 2)
+    expect(extended.ok && extended.next.sabotageRound).toBe(3)
+  })
+
+  test('rejects a new ready submission at the prep deadline', () => {
+    const deadline = 1_767_580_030_000
+    const prep = makeSnapshot({ phase: 'PREP', phaseEndsAt: deadline })
+    expect(markDefendantReady(prep, 'def-1', deadline)).toEqual({
+      ok: false,
+      code: 'INVALID_PHASE',
+    })
   })
 
   test('PREP Ready-Skip deduplicates repeat ready taps and advances once all connected defendants are ready', () => {

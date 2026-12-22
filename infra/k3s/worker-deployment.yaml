@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ep-worker
+  labels:
+    app: ep-worker
+spec:
+  # Omit spec.replicas so HorizontalPodAutoscaler (worker-hpa.yaml) owns replica count
+  selector:
+    matchLabels:
+      app: ep-worker
+  template:
+    metadata:
+      labels:
+        app: ep-worker
+    spec:
+      imagePullSecrets:
+        - name: ar-registry-key
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: worker
+          image: asia-southeast1-docker.pkg.dev/REPLACE_PROJECT_ID/excuse-podium/worker:REPLACE_TAG
+          imagePullPolicy: IfNotPresent
+          command: ["ep-worker"]
+          envFrom:
+            - secretRef:
+                name: ep-worker-secrets
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          livenessProbe:
+            exec:
+              command: ["python", "-c", "import os; os.kill(1, 0)"]
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 5
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: 1000m
+              memory: 512Mi
+      volumes:
+        - name: tmp
+          emptyDir: {}

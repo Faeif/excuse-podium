@@ -15,7 +15,7 @@ export const TurnStamp = z.enum(TURN_STAMPS)
 export type TurnStamp = z.infer<typeof TurnStamp>
 
 const WordEntry = cleanSingleLineText(1, 40)
-const TranscriptText = z
+export const TranscriptText = z
   .string()
   .refine((v) => !/[\p{Cc}\p{Cf}]/u.test(v), {
     message: 'transcript must not contain control or invisible characters',

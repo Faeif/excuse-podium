@@ -2,7 +2,14 @@ import { z } from 'zod'
 import { EpisodeRunState } from './episode.ts'
 import { RoomPhase } from './phase.ts'
 import { Player, RoomCode } from './player.ts'
-import { RoomSnapshot, SabotageCardEntry } from './room.ts'
+import {
+  RECORDING_LEVEL_HISTORY,
+  RecordingLevel,
+  RecordingSeat,
+  RecordingWindow,
+  RoomSnapshot,
+  SabotageCardEntry,
+} from './room.ts'
 import { AssetId, EpochMs, Slug } from './scenario.ts'
 import { TurnResponse } from './turn.ts'
 
@@ -27,6 +34,9 @@ export const SSEEvent = z.discriminatedUnion('type', [
       phase: RoomPhase,
       phaseEndsAt: EpochMs.nullable(),
       activeDefendantSeat: z.number().int().min(1).max(16).nullable(),
+      sabotageRound: z.number().int().nonnegative().nullable().optional(),
+      recordingWindow: RecordingWindow.nullable().optional(),
+      recordingSeats: z.array(RecordingSeat).max(16).nullable().optional(),
     })
     .strict(),
   z
@@ -67,6 +77,23 @@ export const SSEEvent = z.discriminatedUnion('type', [
       seat: z.number().int().min(1).max(16),
       challengeId: Slug,
       autoPicked: z.boolean(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal('recording.level'),
+      ...EventMeta,
+      recordingId: z.number().int().nonnegative(),
+      seat: z.number().int().min(1).max(16),
+      levels: z.array(RecordingLevel).max(RECORDING_LEVEL_HISTORY),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal('recording.status'),
+      ...EventMeta,
+      seat: z.number().int().min(1).max(16),
+      status: z.enum(['uploaded', 'typed', 'failed']),
     })
     .strict(),
   z

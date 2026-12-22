@@ -1,5 +1,5 @@
 import { type RoomSnapshot, SSEEvent, type TurnResponse } from '@ep/contracts'
-import { useEffect, useReducer } from 'react'
+import { useEffect, useReducer, useRef } from 'react'
 import i18n from '../app/i18n.ts'
 
 export type StreamConnectionStatus = 'idle' | 'connecting' | 'connected' | 'reconnecting' | 'closed'
@@ -43,7 +43,7 @@ export function roomStreamReducer(
   }
 
   const ev = action.event
-  const clockOffsetMs = ev.serverNow - action.receivedAtMs
+  const rawOffsetMs = ev.serverNow - action.receivedAtMs
 
   // Always accept room.snapshot (rehydrates after reconnect or full resync)
   if (ev.type === 'room.snapshot') {
@@ -55,10 +55,16 @@ export function roomStreamReducer(
       status: 'connected',
       snapshot: ev.snapshot,
       lastSeq: ev.seq,
-      clockOffsetMs,
+      clockOffsetMs: rawOffsetMs,
       error: null,
     }
   }
+
+  // Smooth incremental clock samples to damp single-packet network jitter
+  const clockOffsetMs =
+    state.snapshot === null
+      ? rawOffsetMs
+      : Math.round(state.clockOffsetMs * 0.7 + rawOffsetMs * 0.3)
 
   // Strictly enforce monotonic seq dedupe for incremental SSE events
   if (ev.seq <= state.lastSeq) {
@@ -71,7 +77,11 @@ export function roomStreamReducer(
   }
 
   switch (ev.type) {
-    case 'phase.changed':
+    case 'phase.changed': {
+      const enteringChallenge = ev.phase === 'CHALLENGE' && prevSnap.phase !== 'CHALLENGE'
+      const enteringSabotage = ev.phase === 'SABOTAGE' && prevSnap.phase !== 'SABOTAGE'
+      const enteringShowtime = ev.phase === 'SHOWTIME' && prevSnap.phase !== 'SHOWTIME'
+      const samePhase = ev.phase === prevSnap.phase
       return {
         ...state,
         lastSeq: ev.seq,
@@ -83,10 +93,32 @@ export function roomStreamReducer(
           serverNow: ev.serverNow,
           phaseEndsAt: ev.phaseEndsAt,
           activeDefendantSeat: ev.activeDefendantSeat,
+          sabotageRound: ev.sabotageRound ?? prevSnap.sabotageRound,
+          sabotageCards: enteringSabotage ? [] : prevSnap.sabotageCards,
+          recordingWindow:
+            ev.recordingWindow !== undefined
+              ? ev.recordingWindow
+              : samePhase
+                ? (prevSnap.recordingWindow ?? null)
+                : null,
+          challengeRound: enteringChallenge ? prevSnap.challengeRound + 1 : prevSnap.challengeRound,
+          challengeSelections:
+            enteringChallenge || ev.phase === 'LOBBY' ? [] : prevSnap.challengeSelections,
+          recordingSeats:
+            ev.recordingSeats != null
+              ? ev.recordingSeats
+              : ev.phase === 'LOBBY'
+                ? []
+                : enteringShowtime
+                  ? prevSnap.players
+                      .filter((player) => player.role === 'defendant' && player.connected)
+                      .map((player) => ({ seat: player.seat, status: 'recording' as const }))
+                  : prevSnap.recordingSeats,
           readyPlayerIds:
             ev.phase === 'PREP' || ev.phase === 'LOBBY' ? [] : prevSnap.readyPlayerIds,
         },
       }
+    }
     case 'player.joined': {
       const filtered = prevSnap.players.filter((p) => p.id !== ev.player.id)
       return {
@@ -115,6 +147,56 @@ export function roomStreamReducer(
         lastSeq: ev.seq,
         clockOffsetMs,
         snapshot: { ...prevSnap, seq: ev.seq, readyPlayerIds: ev.readyPlayerIds },
+      }
+    case 'challenge.picked':
+      return {
+        ...state,
+        lastSeq: ev.seq,
+        clockOffsetMs,
+        snapshot: {
+          ...prevSnap,
+          seq: ev.seq,
+          challengeSelections: [
+            ...prevSnap.challengeSelections.filter((selection) => selection.seat !== ev.seat),
+            { seat: ev.seat, challengeId: ev.challengeId, autoPicked: ev.autoPicked },
+          ],
+        },
+      }
+    case 'recording.level':
+      return {
+        ...state,
+        lastSeq: ev.seq,
+        clockOffsetMs,
+        snapshot: {
+          ...prevSnap,
+          seq: ev.seq,
+          recordingSeats:
+            prevSnap.recordingWindow?.id === ev.recordingId
+              ? prevSnap.recordingSeats.map((item) =>
+                  item.seat === ev.seat && item.status === 'recording'
+                    ? { ...item, levels: ev.levels, levelAt: ev.serverNow }
+                    : item,
+                )
+              : prevSnap.recordingSeats,
+        },
+      }
+    case 'recording.status':
+      return {
+        ...state,
+        lastSeq: ev.seq,
+        clockOffsetMs,
+        snapshot: {
+          ...prevSnap,
+          seq: ev.seq,
+          recordingSeats: prevSnap.recordingSeats.map((item) =>
+            item.seat === ev.seat
+              ? {
+                  ...item,
+                  status: ev.status,
+                }
+              : item,
+          ),
+        },
       }
     case 'card.thrown':
       return {
@@ -184,11 +266,20 @@ export function useRoomStream(params: {
   token?: string | null
   enabled?: boolean
   apiBaseUrl?: string
+  onEvent?: (event: SSEEvent) => void
 }) {
   const [state, dispatch] = useReducer(roomStreamReducer, INITIAL_ROOM_STREAM_STATE)
+  const onEvent = useRef(params.onEvent)
+  onEvent.current = params.onEvent
+  const prevRoomRef = useRef<string | null>(params.roomCode?.toUpperCase() ?? null)
   const enabled = params.enabled ?? true
 
   useEffect(() => {
+    const normalizedRoom = params.roomCode?.toUpperCase() ?? null
+    if (prevRoomRef.current !== normalizedRoom) {
+      prevRoomRef.current = normalizedRoom
+      dispatch({ type: 'reset' })
+    }
     if (!enabled || !params.roomCode) return
     let active = true
     let es: EventSource | null = null
@@ -210,6 +301,7 @@ export function useRoomStream(params: {
           const parsed = SSEEvent.safeParse(JSON.parse(ev.data))
           if (parsed.success) {
             attempt = 0
+            onEvent.current?.(parsed.data)
             dispatch({ type: 'event', event: parsed.data, receivedAtMs: Date.now() })
           }
         } catch {
@@ -231,6 +323,8 @@ export function useRoomStream(params: {
         'player.ready',
         'card.thrown',
         'challenge.picked',
+        'recording.level',
+        'recording.status',
         'turn.scored',
         'vote.updated',
         'reaction.burst',

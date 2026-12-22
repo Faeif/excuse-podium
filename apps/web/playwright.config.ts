@@ -1,15 +1,19 @@
 import { defineConfig, devices } from '@playwright/test'
 
+const port = process.env.PLAYWRIGHT_PORT ?? '5198'
+const gp04Live = process.env.GP04_LIVE === '1'
+const gp04ApiPort = process.env.GP04_API_PORT ?? '5204'
+
 export default defineConfig({
   testDir: 'e2e',
   reporter: 'line',
-  use: { baseURL: 'http://localhost:5198' },
+  use: { baseURL: `http://localhost:${port}` },
   projects: [
     { name: 'host', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
     {
       name: 'projector',
       use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 720 } },
-      testMatch: /responsive/,
+      testMatch: /responsive|gp04-(?:challenge|shots)/,
     },
     {
       name: 'ipad',
@@ -19,12 +23,13 @@ export default defineConfig({
     {
       name: 'phone',
       use: { ...devices['Pixel 7'], viewport: { width: 390, height: 844 } },
-      testMatch: /responsive|shots/,
+      testMatch: /responsive|shots|gp04-gameplay/,
     },
   ],
   webServer: {
-    command: 'pnpm exec vite --port 5198 --strictPort',
-    url: 'http://localhost:5198',
-    reuseExistingServer: false,
+    command: `pnpm exec vite --port ${port} --strictPort`,
+    url: `http://localhost:${port}`,
+    reuseExistingServer: port !== '5198' && !gp04Live,
+    env: gp04Live ? { EP_DEV_API_ORIGIN: `http://127.0.0.1:${gp04ApiPort}` } : {},
   },
 })

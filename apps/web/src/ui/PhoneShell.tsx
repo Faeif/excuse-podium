@@ -12,7 +12,7 @@ export interface PhoneShellProps {
  */
 export function PhoneShell({ backgroundUrl = null, topBanner = null, children }: PhoneShellProps) {
   return (
-    <div className="relative flex min-h-dvh w-full flex-col overflow-hidden bg-ink text-cream">
+    <div className="relative flex min-h-dvh w-full flex-col overflow-x-hidden bg-ink text-cream">
       {backgroundUrl && (
         <img
           src={backgroundUrl}

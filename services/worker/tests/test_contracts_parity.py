@@ -38,9 +38,9 @@ def test_valid_golden_fixtures_parse_with_pydantic_v2():
     assert len(res.replies) == 3
 
     events_raw = _load("sse-events.valid.json")
-    assert len(events_raw) == 12
+    assert len(events_raw) == 14
     parsed_types = {SSE_ADAPTER.validate_python(item).type for item in events_raw}
-    assert len(parsed_types) == 12
+    assert len(parsed_types) == 14
 
 
 def test_invalid_golden_fixtures_rejected_strictly():

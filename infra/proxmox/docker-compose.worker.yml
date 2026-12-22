@@ -1,0 +1,19 @@
+services:
+  ep-worker:
+    image: ${WORKER_IMAGE:?set WORKER_IMAGE to Artifact Registry worker image}
+    command: ["ep-worker"]
+    env_file: ${ENV_FILE:-../../.env.worker}
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M

@@ -6,6 +6,7 @@
     "challengePick": 5,
     "prep": 30,
     "record": 15,
+    "recordUpload": 60,
     "twist": 5,
     "reconnect": 60
   },

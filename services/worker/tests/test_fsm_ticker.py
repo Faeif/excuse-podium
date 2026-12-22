@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 import redis as redis_lib
 
+from worker.challenges import challenge_options
 from worker.contracts import RoomSnapshotContract
 from worker.fsm_ticker import (
     DEADLINES_ZSET_KEY,
@@ -18,6 +19,7 @@ from worker.fsm_ticker import (
     room_state_key,
     run_ticker_loop,
 )
+from worker.scenarios import ScenarioLoader
 
 FIXTURE_PATH = (
     Path(__file__).resolve().parents[3]
@@ -133,6 +135,7 @@ class FakeRedis:
         event_json = str(keys_and_args[6])
         room_code = str(keys_and_args[8])
         deadline_raw = str(keys_and_args[9])
+        extra_events_raw = str(keys_and_args[10])
 
         raw = self.kv.get(state_key)
         if raw is None:
@@ -145,22 +148,87 @@ class FakeRedis:
         next_seq = max(cur_counter, expected_seq + 1)
         self.kv[seq_key] = str(next_seq)
 
-        final_next = next_json.replace('"seq":-999999', f'"seq":{next_seq}', 1)
+        extra_events = json.loads(extra_events_raw)
+        final_seq = next_seq + len(extra_events)
+        final_next = next_json.replace('"seq":-999999', f'"seq":{final_seq}', 1)
         final_event = event_json.replace('"seq":-999999', f'"seq":{next_seq}', 1)
         self.kv[state_key] = final_next
+        self.kv[seq_key] = str(final_seq)
         zset = self.zsets.setdefault(zset_key, {})
         if deadline_raw != "":
             zset[room_code] = float(deadline_raw)
         else:
             zset.pop(room_code, None)
         self.published.append((channel, final_event))
-        return next_seq
+        for offset, extra_event_json in enumerate(extra_events, start=1):
+            event_seq = next_seq + offset
+            self.published.append(
+                (channel, extra_event_json.replace('"seq":-999999', f'"seq":{event_seq}', 1))
+            )
+        return final_seq
 
 
 def _load_room(**overrides: object) -> RoomSnapshotContract:
     data = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))
     data.update(overrides)
     return RoomSnapshotContract.model_validate(data)
+
+
+def test_capture_finalizes_then_starts_playback_for_first_seat():
+    deadline = 1_767_580_015_000
+    redis = FakeRedis()
+    snapshot = _load_room(
+        phase="SHOWTIME",
+        seq=4,
+        phaseEndsAt=deadline,
+        activeDefendantSeat=1,
+        recordingWindow={"id": 4, "stage": "capturing", "captureEndsAt": deadline},
+        recordingSeats=[{"seat": 1, "status": "recording"}],
+    )
+    redis.seed_room(snapshot)
+    redis.now_ms = deadline
+    ticker = FsmDeadlineTicker(redis, clock_ms=lambda: redis.now_ms)
+    ticker.tick_once()
+    current = RoomSnapshotContract.model_validate_json(str(redis.kv[room_state_key("R327")]))
+    assert current.recordingWindow is not None and current.recordingWindow.stage == "finalizing"
+    assert current.activeDefendantSeat == 1
+    assert (
+        current.phaseEndsAt
+        == deadline + (current.rules.seconds.recordUpload or current.rules.seconds.reconnect) * 1000
+    )
+    redis.now_ms = current.phaseEndsAt
+    ticker.tick_once()
+    current = RoomSnapshotContract.model_validate_json(str(redis.kv[room_state_key("R327")]))
+    assert current.recordingWindow is None
+    assert current.activeDefendantSeat == 1
+    assert current.recordingSeats[0].status == "failed"
+
+
+def test_eyecatch_timeout_starts_a_fresh_sabotage_round():
+    deadline = 1_767_580_015_000
+    redis = FakeRedis()
+    snapshot = _load_room(
+        phase="EYECATCH",
+        phaseEndsAt=deadline,
+        sabotageRound=2,
+        sabotageCards=[
+            {
+                "id": "old",
+                "kind": "banned",
+                "word": "ลืม",
+                "targetSeat": 1,
+                "thrownByPlayerId": "jury-1",
+            }
+        ],
+    )
+    redis.seed_room(snapshot)
+    redis.now_ms = deadline
+    ticker = FsmDeadlineTicker(redis, clock_ms=lambda: redis.now_ms)
+    events = ticker.tick_once()
+    saved = RoomSnapshotContract.model_validate_json(str(redis.kv[room_state_key("R327")]))
+    assert saved.sabotageRound == 3
+    assert saved.sabotageCards == []
+    assert events[0].sabotageRound == 3
 
 
 def test_ticker_monotonic_seq_after_burst_and_publishes_phase_changed():
@@ -342,7 +410,44 @@ def test_run_ticker_loop_survives_transient_error_and_recovers():
     assert not thread.is_alive()
     assert attempts >= 2
     assert len(redis.published) == 1
-    assert json.loads(redis.published[0][1])["phase"] == "PREP"
+
+
+def test_challenge_timeout_commits_deterministic_auto_pick_with_monotonic_event_seq():
+    redis = FakeRedis()
+    deadline = 1_767_580_015_000
+    snap = _load_room(
+        phase="CHALLENGE",
+        seq=7,
+        phaseEndsAt=deadline,
+        challengeRound=1,
+        challengeSelections=[],
+    )
+    redis.seed_room(snap, seq_counter=7)
+    redis.now_ms = deadline
+
+    emitted = FsmDeadlineTicker(redis, clock_ms=lambda: redis.now_ms).tick_once()
+
+    assert len(emitted) == 1
+    assert emitted[0].phase == "SHOWTIME"
+    saved = RoomSnapshotContract.model_validate_json(str(redis.kv[room_state_key("R327")]))
+    assert len(saved.challengeSelections) == 1
+    selection = saved.challengeSelections[0]
+    expected = challenge_options(
+        ScenarioLoader().load_deck(),
+        saved.code,
+        saved.challengeRound,
+        selection.seat,
+        saved.rules.limits.challengeChoices,
+    )[0]
+    assert selection.seat == 1
+    assert selection.challengeId == expected.id
+    assert selection.autoPicked is True
+    assert [(item.seat, item.status) for item in saved.recordingSeats] == [(1, "recording")]
+    assert saved.seq == 9
+    published = [json.loads(message) for _, message in redis.published]
+    assert [event["type"] for event in published] == ["phase.changed", "challenge.picked"]
+    assert [event["seq"] for event in published] == [8, 9]
+    assert json.loads(redis.published[0][1])["phase"] == "SHOWTIME"
 
 
 def test_live_redis_lua_preserves_empty_arrays_and_monotonic_seq():

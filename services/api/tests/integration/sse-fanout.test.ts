@@ -3,7 +3,7 @@ import { createConnection } from 'node:net'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { GameRules, type RoomSnapshot, SSEEvent } from '@ep/contracts'
-import { afterAll, beforeAll, describe, expect, test } from 'vitest'
+import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest'
 import {
   DEADLINES_ZSET_KEY,
   RedisRoomStore,
@@ -61,12 +61,16 @@ function makeSnapshot(code: string, overrides: Partial<RoomSnapshot> = {}): Room
     ],
     activeDefendantSeat: null,
     readyPlayerIds: [],
+    sabotageRound: 0,
+    challengeRound: 0,
+    challengeSelections: [],
     believabilityPole: 0,
     sabotageCards: [],
     scores: [],
     episodeRun: null,
     rules,
     ...overrides,
+    recordingSeats: overrides.recordingSeats ?? [],
   }
 }
 
@@ -210,6 +214,194 @@ describe.runIf(shouldRunRedisTests)('2-instance Hono SSE fan-out & Redis FSM int
     }
     await instanceA?.close()
     await instanceB?.close()
+  })
+
+  test('rejects a ready or challenge commit that reaches Redis after the server deadline', async () => {
+    for (const phase of ['PREP', 'CHALLENGE'] as const) {
+      const deadline = Date.now() - 1000
+      const snapshot = makeSnapshot(roomCode, { phase, seq: 1, phaseEndsAt: deadline })
+      await instanceA.pub.set(roomStateKey(roomCode), JSON.stringify(snapshot), 'EX', 300)
+      await instanceA.pub.set(roomSeqKey(roomCode), '1', 'EX', 300)
+      const next = { ...snapshot, seq: 2 }
+      const event: SSEEvent = {
+        type: 'player.ready',
+        roomCode,
+        seq: 2,
+        serverNow: deadline - 1,
+        playerId: 'def-1',
+        readyPlayerIds: ['def-1'],
+      }
+      const result = await instanceA.store.commitTransition(
+        1,
+        next,
+        event,
+        deadline,
+        `guard-${phase}`,
+        undefined,
+        { phase, playerId: 'def-1', seat: 1 },
+      )
+      expect(result.status).toBe('deadline_expired')
+      expect((await instanceA.store.getSnapshot(roomCode))?.seq).toBe(1)
+    }
+  })
+
+  test('recording commit accepts the active capture and rejects its expired deadline', async () => {
+    const deadline = Date.now() + 30_000
+    const snapshot = makeSnapshot(roomCode, {
+      phase: 'SHOWTIME',
+      seq: 1,
+      phaseEndsAt: deadline,
+      recordingWindow: { id: 7, stage: 'finalizing', captureEndsAt: deadline - 1000 },
+      recordingSeats: [{ seat: 1, status: 'recording' }],
+    })
+    const event: SSEEvent = {
+      type: 'recording.status',
+      roomCode,
+      seq: 2,
+      serverNow: Date.now(),
+      seat: 1,
+      status: 'failed',
+    }
+    const next = { ...snapshot, seq: 2, recordingSeats: [{ seat: 1, status: 'failed' as const }] }
+    await instanceA.pub.set(roomStateKey(roomCode), JSON.stringify(snapshot), 'EX', 300)
+    await instanceA.pub.set(roomSeqKey(roomCode), '1', 'EX', 300)
+    const guard = { phase: 'SHOWTIME' as const, playerId: 'def-1', seat: 1 }
+    const before = await instanceA.store.commitTransition(
+      1,
+      next,
+      event,
+      deadline,
+      null,
+      undefined,
+      guard,
+    )
+    expect(before.status).toBe('ok')
+    const expired = { ...snapshot, phaseEndsAt: Date.now() - 1000 }
+    await instanceA.pub.set(roomStateKey(roomCode), JSON.stringify(expired), 'EX', 300)
+    await instanceA.pub.set(roomSeqKey(roomCode), '1', 'EX', 300)
+    const after = await instanceA.store.commitTransition(
+      1,
+      next,
+      event,
+      deadline,
+      null,
+      undefined,
+      guard,
+    )
+    expect(after.status).toBe('deadline_expired')
+  })
+
+  test('host advance from Challenge auto-selects for connected defendants', async () => {
+    const deadline = Date.now() + 30_000
+    const snapshot = makeSnapshot(roomCode, {
+      phase: 'CHALLENGE',
+      seq: 1,
+      phaseEndsAt: deadline,
+      challengeRound: 1,
+    })
+    await instanceA.pub.set(roomStateKey(roomCode), JSON.stringify(snapshot), 'EX', 300)
+    await instanceA.pub.set(roomSeqKey(roomCode), '1', 'EX', 300)
+    const channel = `ep:room:${roomCode}:events`
+    const events: SSEEvent[] = []
+    const listener = (topic: string, body: string) => {
+      if (topic === channel) events.push(SSEEvent.parse(JSON.parse(body)))
+    }
+    instanceA.sub.on('message', listener)
+    await instanceA.sub.subscribe(channel)
+    const response = await instanceA.app.request(`/api/rooms/${roomCode}/phase`, {
+      method: 'POST',
+      headers: {
+        cookie: 'host-session=ok',
+        'sec-fetch-site': 'same-origin',
+        'content-type': 'application/json',
+        'x-idempotency-key': 'host-challenge-advance',
+      },
+      body: JSON.stringify({ kind: 'advance' }),
+    })
+    expect(response.status).toBe(200)
+    const saved = await instanceA.store.getSnapshot(roomCode)
+    expect(saved?.phase).toBe('SHOWTIME')
+    expect(saved?.challengeSelections).toHaveLength(1)
+    expect(saved?.challengeSelections[0]).toMatchObject({ seat: 1, autoPicked: true })
+    await vi.waitFor(() => expect(events).toHaveLength(2))
+    expect(events.map((event) => event.type)).toEqual(['phase.changed', 'challenge.picked'])
+    expect(events.map((event) => event.seq)).toEqual([2, 3])
+    expect(saved?.seq).toBe(3)
+    instanceA.sub.off('message', listener)
+    await instanceA.sub.unsubscribe(channel)
+  })
+
+  test('manual Challenge selection racing host advance commits one selection and monotonic events', async () => {
+    const snapshot = makeSnapshot(roomCode, {
+      phase: 'CHALLENGE',
+      seq: 1,
+      phaseEndsAt: Date.now() + 30_000,
+      challengeRound: 5,
+    })
+    await instanceA.pub.set(roomStateKey(roomCode), JSON.stringify(snapshot), 'EX', 300)
+    await instanceA.pub.set(roomSeqKey(roomCode), '1', 'EX', 300)
+    const token = signPlayerToken(
+      {
+        roomCode,
+        playerId: 'def-1',
+        seat: 1,
+        role: 'defendant',
+        exp: Math.floor(Date.now() / 1000) + 60,
+      },
+      ROOM_TOKEN_SECRET,
+    )
+    const optionsResponse = await instanceA.app.request(
+      `/api/rooms/${roomCode}/challenge/options`,
+      { headers: { authorization: `Bearer ${token}` } },
+    )
+    expect(optionsResponse.status).toBe(200)
+    const { options } = await optionsResponse.json()
+    const channel = `ep:room:${roomCode}:events`
+    const events: SSEEvent[] = []
+    const listener = (topic: string, body: string) => {
+      if (topic === channel) events.push(SSEEvent.parse(JSON.parse(body)))
+    }
+    instanceA.sub.on('message', listener)
+    await instanceA.sub.subscribe(channel)
+    try {
+      const [pick, advance] = await Promise.all([
+        instanceA.app.request(`/api/rooms/${roomCode}/challenge`, {
+          method: 'POST',
+          headers: {
+            authorization: `Bearer ${token}`,
+            'content-type': 'application/json',
+            'x-idempotency-key': 'race-pick',
+          },
+          body: JSON.stringify({ challengeId: options[1].id }),
+        }),
+        instanceB.app.request(`/api/rooms/${roomCode}/phase`, {
+          method: 'POST',
+          headers: {
+            cookie: 'host-session=ok',
+            'sec-fetch-site': 'same-origin',
+            'content-type': 'application/json',
+            'x-idempotency-key': 'race-advance',
+          },
+          body: JSON.stringify({ kind: 'advance' }),
+        }),
+      ])
+      expect(advance.status).toBe(200)
+      expect([200, 409]).toContain(pick.status)
+      const saved = await instanceA.store.getSnapshot(roomCode)
+      expect(saved?.phase).toBe('SHOWTIME')
+      expect(saved?.challengeSelections).toHaveLength(1)
+      await vi.waitFor(() => expect(events).toHaveLength(2))
+      expect(events.map((event) => event.seq)).toEqual([2, 3])
+      expect(events.filter((event) => event.type === 'challenge.picked')).toHaveLength(1)
+      expect(saved?.seq).toBe(3)
+    } finally {
+      instanceA.sub.off('message', listener)
+      await instanceA.sub.unsubscribe(channel)
+      await instanceA.pub.del(
+        `ep:room:${roomCode}:idem:phase:race-advance`,
+        `ep:room:${roomCode}:idem:challenge:def-1:5:race-pick`,
+      )
+    }
   })
 
   test('publishes on Instance A and delivers SSE with security headers, monotonic seq across bursts, and ready-skip on Instance B', async () => {

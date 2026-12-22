@@ -529,7 +529,7 @@ function encodeRfc3986(value: string): string {
 }
 
 export function buildGcsV4SignedUrl(params: {
-  method: 'PUT' | 'GET'
+  method: 'PUT' | 'GET' | 'HEAD'
   bucket: string
   objectKey: string
   signerEmail: string
@@ -537,6 +537,7 @@ export function buildGcsV4SignedUrl(params: {
   expiresSeconds: number
   contentType?: string
   contentLengthRange?: string
+  createOnly?: boolean
   now?: Date
 }): string {
   const segments = params.objectKey.split('/')
@@ -557,6 +558,7 @@ export function buildGcsV4SignedUrl(params: {
   if (params.contentLengthRange && params.method === 'PUT') {
     headers['x-goog-content-length-range'] = params.contentLengthRange
   }
+  if (params.createOnly && params.method === 'PUT') headers['x-goog-if-generation-match'] = '0'
   const headerKeys = Object.keys(headers).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
   const signedHeaders = headerKeys.join(';')
   const canonicalHeaders = headerKeys.map((k) => `${k}:${headers[k]}\n`).join('')
@@ -605,6 +607,7 @@ export function createAudioUploadPlan(params: {
   gcsBucket?: string
   gcsSignerEmail?: string
   gcsPrivateKeyPem?: string
+  createOnly?: boolean
   now?: Date
 }) {
   const code = RoomCode.parse(params.roomCode)
@@ -624,6 +627,7 @@ export function createAudioUploadPlan(params: {
       expiresSeconds: putTtl,
       contentType: params.contentType,
       contentLengthRange: lengthRange,
+      createOnly: params.createOnly,
       now: params.now,
     })
     return {
@@ -633,6 +637,7 @@ export function createAudioUploadPlan(params: {
       headers: {
         'Content-Type': params.contentType,
         'x-goog-content-length-range': lengthRange,
+        ...(params.createOnly ? { 'x-goog-if-generation-match': '0' } : {}),
       },
       expiresInSeconds: putTtl,
     }

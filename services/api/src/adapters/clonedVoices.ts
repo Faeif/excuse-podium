@@ -1,4 +1,5 @@
 import type { Pool } from 'pg'
+import { isTableRlsForced, withUserScope } from './postgres.ts'
 
 export type ClonedVoiceStatus = 'not_computed' | 'processing' | 'ready' | 'failed'
 
@@ -27,6 +28,7 @@ export interface ClonedVoiceStore {
   getByUserAndId(userId: string, voiceId: string): Promise<ClonedVoiceRecord | null>
   create(input: CreateClonedVoiceInput, now?: Date): Promise<ClonedVoiceRecord>
   updateStatus(
+    userId: string,
     voiceId: string,
     status: ClonedVoiceStatus,
     errorMessage?: string | null,
@@ -50,6 +52,21 @@ CREATE TABLE IF NOT EXISTS cloned_voices (
 
 CREATE INDEX IF NOT EXISTS cloned_voices_user_created_idx
   ON cloned_voices (user_id, created_at DESC);
+
+ALTER TABLE cloned_voices ENABLE ROW LEVEL SECURITY;
+ALTER TABLE cloned_voices FORCE ROW LEVEL SECURITY;
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'public' AND tablename = 'cloned_voices' AND policyname = 'cloned_voices_user_isolation'
+  ) THEN
+    CREATE POLICY cloned_voices_user_isolation ON cloned_voices
+      FOR ALL
+      USING (user_id = NULLIF(current_setting('app.current_user_id', true), ''))
+      WITH CHECK (user_id = NULLIF(current_setting('app.current_user_id', true), ''));
+  END IF;
+END $$;
 `
 
 interface ClonedVoiceRow {
@@ -108,13 +125,14 @@ export class InMemoryClonedVoiceStore implements ClonedVoiceStore {
   }
 
   async updateStatus(
+    userId: string,
     voiceId: string,
     status: ClonedVoiceStatus,
     errorMessage: string | null = null,
     now = new Date(),
   ): Promise<ClonedVoiceRecord | null> {
     const existing = this.records.get(voiceId)
-    if (!existing) return null
+    if (!existing || existing.userId !== userId) return null
     const updated: ClonedVoiceRecord = {
       ...existing,
       status,
@@ -142,87 +160,102 @@ export class PostgresClonedVoiceStore implements ClonedVoiceStore {
 
   ensureSchema(): Promise<void> {
     if (!this.schemaReady) {
-      this.schemaReady = this.pool
-        .query(CLONED_VOICES_SCHEMA_SQL)
-        .then(() => undefined)
-        .catch((err) => {
-          this.schemaReady = null
-          throw err
-        })
+      this.schemaReady = (async () => {
+        const alreadyHardened = await isTableRlsForced(this.pool, 'cloned_voices').catch(
+          () => false,
+        )
+        if (!alreadyHardened) {
+          await this.pool.query(CLONED_VOICES_SCHEMA_SQL)
+        }
+      })().catch((err) => {
+        this.schemaReady = null
+        throw err
+      })
     }
     return this.schemaReady
   }
 
   async listByUser(userId: string): Promise<ClonedVoiceRecord[]> {
     await this.ensureSchema()
-    const res = await this.pool.query<ClonedVoiceRow>(
-      `SELECT voice_id, user_id, name, status, error_message, consent_confirmed, created_at, updated_at
-       FROM cloned_voices
-       WHERE user_id = $1
-       ORDER BY created_at DESC
-       LIMIT 30`,
-      [userId],
-    )
-    return res.rows.map(rowToRecord)
+    return withUserScope(this.pool, userId, async (client) => {
+      const res = await client.query<ClonedVoiceRow>(
+        `SELECT voice_id, user_id, name, status, error_message, consent_confirmed, created_at, updated_at
+         FROM cloned_voices
+         WHERE user_id = $1
+         ORDER BY created_at DESC
+         LIMIT 30`,
+        [userId],
+      )
+      return res.rows.map(rowToRecord)
+    })
   }
 
   async getByUserAndId(userId: string, voiceId: string): Promise<ClonedVoiceRecord | null> {
     await this.ensureSchema()
-    const res = await this.pool.query<ClonedVoiceRow>(
-      `SELECT voice_id, user_id, name, status, error_message, consent_confirmed, created_at, updated_at
-       FROM cloned_voices
-       WHERE user_id = $1 AND voice_id = $2`,
-      [userId, voiceId],
-    )
-    return res.rows[0] ? rowToRecord(res.rows[0]) : null
+    return withUserScope(this.pool, userId, async (client) => {
+      const res = await client.query<ClonedVoiceRow>(
+        `SELECT voice_id, user_id, name, status, error_message, consent_confirmed, created_at, updated_at
+         FROM cloned_voices
+         WHERE user_id = $1 AND voice_id = $2`,
+        [userId, voiceId],
+      )
+      return res.rows[0] ? rowToRecord(res.rows[0]) : null
+    })
   }
 
   async create(input: CreateClonedVoiceInput, now = new Date()): Promise<ClonedVoiceRecord> {
     await this.ensureSchema()
-    const res = await this.pool.query<ClonedVoiceRow>(
-      `INSERT INTO cloned_voices (
-        voice_id, user_id, name, status, error_message, consent_confirmed, created_at, updated_at
+    return withUserScope(this.pool, input.userId, async (client) => {
+      const res = await client.query<ClonedVoiceRow>(
+        `INSERT INTO cloned_voices (
+          voice_id, user_id, name, status, error_message, consent_confirmed, created_at, updated_at
+        )
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $7)
+        RETURNING voice_id, user_id, name, status, error_message, consent_confirmed, created_at, updated_at`,
+        [
+          input.voiceId,
+          input.userId,
+          input.name,
+          input.status,
+          input.errorMessage ?? null,
+          input.consentConfirmed,
+          now,
+        ],
       )
-      VALUES ($1, $2, $3, $4, $5, $6, $7, $7)
-      RETURNING voice_id, user_id, name, status, error_message, consent_confirmed, created_at, updated_at`,
-      [
-        input.voiceId,
-        input.userId,
-        input.name,
-        input.status,
-        input.errorMessage ?? null,
-        input.consentConfirmed,
-        now,
-      ],
-    )
-    const row = res.rows[0]
-    if (!row) throw new Error('Failed inserting cloned voice record')
-    return rowToRecord(row)
+      const row = res.rows[0]
+      if (!row) throw new Error('Failed inserting cloned voice record')
+      return rowToRecord(row)
+    })
   }
 
   async updateStatus(
+    userId: string,
     voiceId: string,
     status: ClonedVoiceStatus,
     errorMessage: string | null = null,
     now = new Date(),
   ): Promise<ClonedVoiceRecord | null> {
     await this.ensureSchema()
-    const res = await this.pool.query<ClonedVoiceRow>(
-      `UPDATE cloned_voices
-       SET status = $2, error_message = $3, updated_at = $4
-       WHERE voice_id = $1
-       RETURNING voice_id, user_id, name, status, error_message, consent_confirmed, created_at, updated_at`,
-      [voiceId, status, errorMessage, now],
-    )
-    return res.rows[0] ? rowToRecord(res.rows[0]) : null
+    return withUserScope(this.pool, userId, async (client) => {
+      const res = await client.query<ClonedVoiceRow>(
+        `UPDATE cloned_voices
+         SET status = $3, error_message = $4, updated_at = $5
+         WHERE user_id = $1 AND voice_id = $2
+         RETURNING voice_id, user_id, name, status, error_message, consent_confirmed, created_at, updated_at`,
+        [userId, voiceId, status, errorMessage, now],
+      )
+      return res.rows[0] ? rowToRecord(res.rows[0]) : null
+    })
   }
 
   async delete(userId: string, voiceId: string): Promise<boolean> {
     await this.ensureSchema()
-    const res = await this.pool.query(
-      'DELETE FROM cloned_voices WHERE user_id = $1 AND voice_id = $2',
-      [userId, voiceId],
-    )
-    return Boolean(res.rowCount && res.rowCount > 0)
+    return withUserScope(this.pool, userId, async (client) => {
+      const res = await client.query(
+        'DELETE FROM cloned_voices WHERE user_id = $1 AND voice_id = $2',
+        [userId, voiceId],
+      )
+      return Boolean(res.rowCount && res.rowCount > 0)
+    })
   }
 }

@@ -24,6 +24,7 @@
       ],
       "activeDefendantSeat": null,
       "readyPlayerIds": [],
+      "sabotageRound": 0,
       "believabilityPole": 0,
       "sabotageCards": [],
       "scores": [],
@@ -76,6 +77,7 @@
     "serverNow": 1797768005000,
     "phase": "PREP",
     "phaseEndsAt": 1797768035000,
+    "sabotageRound": 0,
     "activeDefendantSeat": 1
   },
   {
@@ -223,5 +225,22 @@
     "seq": 12,
     "serverNow": 1797768100000,
     "reason": "finished"
+  },
+  {
+    "type": "recording.level",
+    "roomCode": "R327",
+    "seq": 48,
+    "serverNow": 1797768000123,
+    "recordingId": 3,
+    "seat": 1,
+    "levels": [8, 25, 97]
+  },
+  {
+    "type": "recording.status",
+    "roomCode": "R327",
+    "seq": 49,
+    "serverNow": 1797768000188,
+    "seat": 1,
+    "status": "uploaded"
   }
 ]

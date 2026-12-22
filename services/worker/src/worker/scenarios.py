@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-from worker.contracts import GameRulesContract, TurnRequestContract
+from worker.contracts import DeckContentContract, GameRulesContract, TurnRequestContract
 from worker.llm.schema import CastPromptInput
 from worker.tts import VoiceProfile, get_voice_profile
 
@@ -43,6 +43,17 @@ class ScenarioLoader:
     def load_rules(self) -> GameRulesContract:
         raw = json.loads((self._dir / "rules.json").read_text(encoding="utf-8"))
         return GameRulesContract.model_validate(raw)
+
+    @lru_cache(maxsize=8)  # noqa: B019
+    def load_deck(self, locale: str = "th") -> DeckContentContract:
+        if not _LOCALE_RE.match(locale):
+            raise ValueError(f"Unsupported locale: {locale!r}")
+        deck_root = (self._dir / "deck").resolve()
+        deck_path = (deck_root / f"{locale.lower()}.json").resolve()
+        if not deck_path.is_relative_to(deck_root) or not deck_path.exists():
+            raise FileNotFoundError(f"Missing deck for locale: {locale}")
+        raw = json.loads(deck_path.read_text(encoding="utf-8"))
+        return DeckContentContract.model_validate(raw)
 
     @lru_cache(maxsize=64)  # noqa: B019
     def load_stage(self, stage_id: str, locale: str = "th") -> LoadedStage:
