@@ -16,7 +16,7 @@ export interface CastRigProps {
   isSpeaking?: boolean
   /** Live RMS loudness callback (`0..1`) from `HostAudioMixer.getVoiceRmsLevel()`. */
   getVoiceRmsLevel?: () => number
-  size?: 'sm' | 'md' | 'lg'
+  size?: 'sm' | 'md' | 'lg' | 'scene'
   className?: string
 }
 
@@ -74,6 +74,7 @@ const SIZE_MIN_WIDTH: Record<NonNullable<CastRigProps['size']>, number> = {
   sm: 360,
   md: 480,
   lg: 768,
+  scene: 1024,
 }
 
 export function resolveCastRigAsset(
@@ -102,6 +103,7 @@ const SIZE_CLASS: Record<NonNullable<CastRigProps['size']>, string> = {
   sm: 'h-32 w-32',
   md: 'h-56 w-56',
   lg: 'h-72 w-72',
+  scene: 'aspect-square h-full max-w-full',
 }
 
 const POSE_KICK_ROTATE: Record<CastPose, number> = {
@@ -246,7 +248,7 @@ export function CastRig({
       </motion.div>
 
       {/* Fixed-height 3-bar EQ speaking pill so the badge never jitters vertically */}
-      {isSpeaking && (
+      {isSpeaking && size !== 'scene' && (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -bottom-1 flex h-7 items-center gap-1.5 rounded-pill border-2 border-ink bg-marquee px-3 shadow-offset-onair"

@@ -47,5 +47,9 @@ test('live host renders ShowtimeStage when a real turn.scored SSE event arrives'
     }),
   )
   await page.goto('/room/R327')
-  await expect(page.getByLabel('Showtime Stage')).toBeVisible()
+  const stage = page.getByLabel('Showtime Stage')
+  await expect(stage).toBeVisible()
+  await expect(stage.locator('[data-front="true"]')).toHaveCount(1)
+  const speaker = await stage.locator('[data-front="true"] img').boundingBox()
+  expect(speaker?.height).toBeGreaterThan((page.viewportSize()?.height ?? 0) * 0.6)
 })
