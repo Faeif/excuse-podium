@@ -22,13 +22,13 @@ export function JuryRunoffVote({
 }) {
   const { t } = useTranslation('phone')
   const contestants = snapshot.players
-    .filter((p) => (p.role === 'defendant' || p.role === 'bot') && p.connected)
+    .filter((p) => p.role === 'defendant' || p.role === 'bot')
     .sort((a, b) => a.seat - b.seat)
   const finalists =
     finalistSeats.length >= 2
       ? contestants.filter((p) => finalistSeats.includes(p.seat))
       : contestants.slice(0, 2)
-  const votedPlayer = finalists.find((p) => p.seat === votedSeat)
+  const votedPlayer = votedSeat !== null ? contestants.find((p) => p.seat === votedSeat) : undefined
 
   return (
     <Card variant="stage" className="flex flex-col gap-4 text-center">
@@ -48,24 +48,28 @@ export function JuryRunoffVote({
           return (
             <div
               key={finalist.id}
-              className={`flex items-center gap-3 rounded-card border-3 p-3 ${
+              className={`flex flex-col gap-3 rounded-card border-3 p-3 ${
                 isPicked ? 'border-marquee bg-paper text-ink' : 'border-cream/25 bg-ink text-cream'
               }`}
             >
-              <DefendantAvatar
-                seat={finalist.seat}
-                name={finalist.displayName}
-                avatarId={finalist.avatarId}
-                size="sm"
-              />
-              <span className="min-w-0 flex-1 truncate text-left font-display text-lead font-black">
-                {finalist.displayName}
-              </span>
+              <div className="flex items-center gap-3">
+                <DefendantAvatar
+                  seat={finalist.seat}
+                  name={finalist.displayName}
+                  avatarId={finalist.avatarId}
+                  size="sm"
+                />
+                <span className="min-w-0 flex-1 truncate text-left font-display text-lead font-black">
+                  {finalist.displayName}
+                </span>
+              </div>
               <Button
                 size="md"
                 variant={isPicked ? 'saved' : 'primary'}
+                aria-busy={busy}
                 disabled={votedSeat !== null || busy}
                 onClick={() => onVoteFinalist(finalist.seat)}
+                className="w-full"
               >
                 {t('jury.runoff.voteFor', { name: finalist.displayName })}
               </Button>
@@ -74,9 +78,13 @@ export function JuryRunoffVote({
         })}
       </div>
 
-      {votedPlayer && (
-        <div className="flex flex-col items-center gap-1">
-          <Pill tone="saved">{t('jury.runoff.locked', { name: votedPlayer.displayName })}</Pill>
+      {votedSeat !== null && (
+        <div role="status" aria-live="polite" className="flex flex-col items-center gap-1">
+          <Pill tone="saved">
+            {t('jury.runoff.locked', {
+              name: votedPlayer?.displayName ?? t('jury.predict.seatLabel', { seat: votedSeat }),
+            })}
+          </Pill>
           <p className="text-caption text-cream-dim">{t('jury.runoff.waiting')}</p>
         </div>
       )}

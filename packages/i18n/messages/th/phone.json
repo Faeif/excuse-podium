@@ -61,6 +61,8 @@
       "snipeSummary": "ดักคำโดน {{count}} ครั้ง (+{{points}})",
       "leaderboardTitle": "ตารางคะแนนลูกขุน",
       "emptyLeaderboard": "ยังไม่มีคะแนนลูกขุนในรอบนี้",
+      "loading": "กำลังสรุปผลคะแนนลูกขุน...",
+      "retry": "ลองโหลดผลใหม่",
       "backToEpisodes": "กลับหน้าคลังตอน"
     },
     "closed": {

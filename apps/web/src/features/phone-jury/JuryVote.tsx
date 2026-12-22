@@ -24,6 +24,7 @@ export function JuryVote({
   myVote,
   tally,
   busy = false,
+  cooldownMs = 1500,
   errorText = null,
   reactionNote = null,
   activeSnipe = null,
@@ -37,49 +38,69 @@ export function JuryVote({
   myVote: VoteChoice | null
   tally: { capCount: number; savedCount: number }
   busy?: boolean
+  cooldownMs?: number
   errorText?: string | null
   reactionNote?: string | null
   activeSnipe?: JurySnipeEntry | null
   onDismissSnipe?: () => void
   onVote: (seat: number, choice: VoteChoice) => void
-  onReactBatch: (stickerId: ReactionStickerId, count: number) => void
+  onReactBatch: (stickerId: ReactionStickerId, count: number) => Promise<number>
   onSimulateSnipe?: () => void
 }) {
   const { t } = useTranslation('phone')
   const [tapCount, setTapCount] = useState(0)
   const pendingRef = useRef<Partial<Record<ReactionStickerId, number>>>({})
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const cooldownUntilRef = useRef(0)
+  const onReactBatchRef = useRef(onReactBatch)
+  onReactBatchRef.current = onReactBatch
+  const mountedRef = useRef(true)
 
-  const defendant = snapshot.players.find((p) => p.seat === targetSeat)
+  const defendant =
+    targetSeat !== null ? snapshot.players.find((p) => p.seat === targetSeat) : undefined
   const snipedDefendant = activeSnipe
     ? snapshot.players.find((p) => p.seat === activeSnipe.targetSeat)
     : undefined
   const totalVotes = tally.capCount + tally.savedCount
   const savedPct = totalVotes > 0 ? Math.round((tally.savedCount / totalVotes) * 100) : 50
+  const meterTone = totalVotes === 0 ? 'marquee' : savedPct >= 50 ? 'saved' : 'onair'
 
   useEffect(() => {
+    mountedRef.current = true
     return () => {
+      mountedRef.current = false
       if (timerRef.current) clearTimeout(timerRef.current)
     }
   }, [])
 
-  const flushReactions = () => {
-    timerRef.current = null
-    const snapshotPending = { ...pendingRef.current }
-    pendingRef.current = {}
-    for (const [stickerId, count] of Object.entries(snapshotPending)) {
-      if (count && count > 0) {
-        onReactBatch(stickerId as ReactionStickerId, Math.min(10, count))
+  const scheduleFlush = (delayMs: number) => {
+    if (timerRef.current) return
+    timerRef.current = setTimeout(() => {
+      timerRef.current = null
+      const entries = Object.entries(pendingRef.current).filter(
+        (entry): entry is [ReactionStickerId, number] => (entry[1] ?? 0) > 0,
+      )
+      const first = entries[0]
+      if (!first) return
+      const [firstSticker, firstCount] = first
+      delete pendingRef.current[firstSticker]
+      cooldownUntilRef.current = Date.now() + cooldownMs
+      void onReactBatchRef.current(firstSticker, Math.min(10, firstCount)).then((accepted) => {
+        if (mountedRef.current && accepted > 0) {
+          setTapCount((prev) => prev + accepted)
+        }
+      })
+      if (entries.length > 1) {
+        scheduleFlush(Math.max(300, cooldownMs))
       }
-    }
+    }, delayMs)
   }
 
   const handleTapReaction = (stickerId: ReactionStickerId) => {
-    setTapCount((prev) => prev + 1)
+    if (!defendant) return
     pendingRef.current[stickerId] = (pendingRef.current[stickerId] ?? 0) + 1
-    if (!timerRef.current) {
-      timerRef.current = setTimeout(flushReactions, 300)
-    }
+    const remainingCooldown = Math.max(0, cooldownUntilRef.current - Date.now())
+    scheduleFlush(Math.max(300, remainingCooldown))
   }
 
   return (
@@ -105,7 +126,7 @@ export function JuryVote({
             <button
               type="button"
               onClick={onDismissSnipe}
-              className="min-h-11 min-w-11 shrink-0 cursor-pointer rounded-pill border-2 border-ink bg-paper px-2 font-display text-caption font-extrabold text-ink"
+              className="min-h-11 min-w-11 shrink-0 cursor-pointer rounded-pill border-2 border-ink bg-paper px-2 font-display text-caption font-extrabold text-ink focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
               {t('jury.snipe.dismiss')}
             </button>
@@ -141,6 +162,7 @@ export function JuryVote({
           <Button
             variant="danger"
             size="lg"
+            aria-busy={busy}
             disabled={!defendant || myVote !== null || busy}
             onClick={() => defendant && onVote(defendant.seat, 'cap')}
             className="min-h-20 flex-col gap-0.5 rounded-card py-4"
@@ -151,6 +173,7 @@ export function JuryVote({
           <Button
             variant="saved"
             size="lg"
+            aria-busy={busy}
             disabled={!defendant || myVote !== null || busy}
             onClick={() => defendant && onVote(defendant.seat, 'saved')}
             className="min-h-20 flex-col gap-0.5 rounded-card py-4"
@@ -161,7 +184,7 @@ export function JuryVote({
         </div>
 
         {myVote && (
-          <div className="flex justify-center">
+          <div role="status" aria-live="polite" className="flex justify-center">
             <Pill tone={myVote === 'saved' ? 'saved' : 'onair'}>
               {myVote === 'saved' ? t('jury.vote.votedSaved') : t('jury.vote.votedCap')}
             </Pill>
@@ -173,7 +196,7 @@ export function JuryVote({
             label={t('jury.vote.tally', { cap: tally.capCount, saved: tally.savedCount })}
             value={savedPct}
             max={100}
-            tone={savedPct >= 50 ? 'saved' : 'onair'}
+            tone={meterTone}
             showValue={false}
           />
         </div>
@@ -194,7 +217,7 @@ export function JuryVote({
             {t('jury.react.title')}
           </span>
           {tapCount > 0 && (
-            <span className="text-caption font-bold text-marquee">
+            <span role="status" aria-live="polite" className="text-caption font-bold text-marquee">
               {t('jury.react.sentCount', { count: tapCount })}
             </span>
           )}
@@ -204,8 +227,9 @@ export function JuryVote({
             <button
               key={btn.stickerId}
               type="button"
+              disabled={!defendant}
               onClick={() => handleTapReaction(btn.stickerId)}
-              className="flex min-h-14 cursor-pointer flex-col items-center justify-center gap-1 rounded-card border-2 border-cream/25 bg-ink px-1 py-2 text-cream transition-[transform,border-color] duration-fast ease-pop hover:border-marquee active:scale-95"
+              className="flex min-h-14 cursor-pointer flex-col items-center justify-center gap-1 rounded-card border-2 border-cream/25 bg-ink px-1 py-2 text-cream transition-[transform,border-color] duration-fast ease-pop hover:border-marquee focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-marquee active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none"
             >
               <Sticker id={btn.stickerId} size="sm" />
               <span className="font-display text-caption font-extrabold leading-none">
@@ -215,7 +239,7 @@ export function JuryVote({
           ))}
         </div>
         {reactionNote && (
-          <p role="status" className="text-center text-caption text-marquee">
+          <p role="status" aria-live="polite" className="text-center text-caption text-marquee">
             {reactionNote}
           </p>
         )}

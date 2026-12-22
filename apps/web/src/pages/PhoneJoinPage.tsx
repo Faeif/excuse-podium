@@ -448,18 +448,24 @@ export function PhoneJoinPage() {
       activePhase === 'RESULTS' ||
       activePhase === 'CLOSED')
 
+  const showReconnectBanner = activePhase !== 'LOBBY'
+  const streamReconnecting = !fakeMode && liveStream.status === 'reconnecting'
+  const streamError = !fakeMode && liveStream.status === 'closed' ? liveStream.error : null
+  const bannerReconnecting = showReconnectBanner && (reconnecting || streamReconnecting)
+  const bannerError = showReconnectBanner ? (reconnectError ?? streamError) : null
+
   return (
     <PhoneShell
       backgroundUrl={darkSolidPhase ? null : bgUrl}
       topBanner={
-        uaBanner || reconnecting || reconnectError ? (
+        uaBanner || bannerReconnecting || bannerError ? (
           <div className="flex flex-col gap-2">
             {uaBanner && (
               <div className="rounded-md border-2 border-ink bg-marquee px-3 py-2 font-display text-caption font-bold text-ink">
                 {uaBanner}
               </div>
             )}
-            <JuryReconnectBanner reconnecting={reconnecting} errorText={reconnectError} />
+            <JuryReconnectBanner reconnecting={bannerReconnecting} errorText={bannerError} />
           </div>
         ) : null
       }
@@ -571,7 +577,10 @@ export function PhoneJoinPage() {
           </Card>
         ) : showJuryFlow && snapshot && displayPhonePlayer ? (
           <JuryPhaseRouter
+            key={snapshot.sabotageRound}
             scoredTurnId={liveStream.lastTurnResult?.turnId}
+            streamStatus={liveStream.status}
+            liveTallies={liveStream.voteTalliesBySeat}
             roomCode={roomCode}
             snapshot={snapshot}
             player={displayPhonePlayer}

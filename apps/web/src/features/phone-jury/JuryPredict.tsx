@@ -24,14 +24,20 @@ export function JuryPredict({
 }) {
   const { t } = useTranslation('phone')
   const countdown = useServerCountdown(snapshot.phaseEndsAt, clockOffsetMs)
-  const contestants = snapshot.players
-    .filter((p) => (p.role === 'defendant' || p.role === 'bot') && p.connected)
+  const allContestants = snapshot.players
+    .filter((p) => p.role === 'defendant' || p.role === 'bot')
     .sort((a, b) => a.seat - b.seat)
+  const contestants = allContestants.filter((p) => p.connected)
   const [selectedSeat, setSelectedSeat] = useState<number | null>(
     lockedSeat ?? contestants[0]?.seat ?? null,
   )
-  const activeSeat = lockedSeat ?? selectedSeat
-  const lockedPlayer: Player | undefined = contestants.find((p) => p.seat === lockedSeat)
+  const activeSeat =
+    lockedSeat ??
+    (contestants.some((c) => c.seat === selectedSeat)
+      ? selectedSeat
+      : (contestants[0]?.seat ?? null))
+  const lockedPlayer: Player | undefined =
+    lockedSeat !== null ? allContestants.find((p) => p.seat === lockedSeat) : undefined
 
   return (
     <Card variant="stage" className="flex flex-col gap-4">
@@ -51,7 +57,7 @@ export function JuryPredict({
       </div>
 
       <div className="grid grid-cols-1 gap-2.5">
-        {contestants.map((candidate) => {
+        {(lockedSeat !== null ? allContestants : contestants).map((candidate) => {
           const isSelected = activeSeat === candidate.seat
           const theme = seatTheme(candidate.seat)
           return (
@@ -61,7 +67,7 @@ export function JuryPredict({
               disabled={lockedSeat !== null || busy}
               aria-pressed={isSelected}
               onClick={() => setSelectedSeat(candidate.seat)}
-              className={`flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-card border-3 p-3 text-left transition-[transform,border-color,background-color] duration-fast ease-pop disabled:cursor-default ${
+              className={`flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-card border-3 p-3 text-left transition-[transform,border-color,background-color] duration-fast ease-pop focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-marquee disabled:cursor-default motion-reduce:transition-none ${
                 isSelected
                   ? 'border-marquee bg-paper text-ink shadow-offset-onair'
                   : 'border-cream/25 bg-ink text-cream hover:border-marquee/60'
@@ -83,16 +89,26 @@ export function JuryPredict({
                   {t('jury.predict.seatLabel', { seat: candidate.seat })}
                 </span>
               </div>
-              {isSelected && <Pill tone="marquee">✓</Pill>}
+              {isSelected && (
+                <Pill tone="marquee">
+                  <span aria-hidden="true">✓</span>
+                </Pill>
+              )}
             </button>
           )
         })}
       </div>
 
-      {lockedPlayer ? (
-        <div role="status" className="rounded-card border-2 border-saved bg-ink p-3 text-center">
+      {lockedSeat !== null ? (
+        <div
+          role="status"
+          aria-live="polite"
+          className="rounded-card border-2 border-saved bg-ink p-3 text-center"
+        >
           <p className="font-display text-label font-extrabold text-saved">
-            {t('jury.predict.locked', { name: lockedPlayer.displayName })}
+            {t('jury.predict.locked', {
+              name: lockedPlayer?.displayName ?? t('jury.predict.seatLabel', { seat: lockedSeat }),
+            })}
           </p>
           <p className="mt-1 text-caption text-cream-dim">{t('jury.predict.waiting')}</p>
         </div>
@@ -100,6 +116,7 @@ export function JuryPredict({
         <Button
           size="lg"
           variant="primary"
+          aria-busy={busy}
           disabled={activeSeat === null || busy}
           onClick={() => activeSeat !== null && onSubmit(activeSeat)}
           className="w-full"

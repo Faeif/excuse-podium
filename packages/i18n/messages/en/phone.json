@@ -61,6 +61,8 @@
       "snipeSummary": "{{count}} snipes landed (+{{points}})",
       "leaderboardTitle": "Jury Leaderboard",
       "emptyLeaderboard": "No jury scores recorded yet",
+      "loading": "Tallying final jury scores...",
+      "retry": "Retry loading results",
       "backToEpisodes": "Back to Episodes"
     },
     "closed": {
