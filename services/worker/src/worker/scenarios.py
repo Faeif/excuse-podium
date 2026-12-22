@@ -6,7 +6,12 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-from worker.contracts import DeckContentContract, GameRulesContract, TurnRequestContract
+from worker.contracts import (
+    CastPersonaContract,
+    DeckContentContract,
+    GameRulesContract,
+    TurnRequestContract,
+)
 from worker.llm.schema import CastPromptInput
 from worker.tts import VoiceProfile, get_voice_profile
 
@@ -23,6 +28,7 @@ class CastMemberSpec:
     criterion: str
     voice_profile: VoiceProfile | None = None
     voice_override_id: str | None = None
+    persona: CastPersonaContract | None = None
 
 
 @dataclass(frozen=True)
@@ -32,6 +38,21 @@ class LoadedStage:
     tagline: str
     cast: tuple[CastMemberSpec, ...]
     situations: dict[str, str]
+
+
+def _inner_life(member: CastMemberSpec, cast: tuple[CastMemberSpec, ...]) -> str:
+    if member.persona is None:
+        return ""
+    names = {other.id: other.name for other in cast}
+    bonds = " ".join(f"{names.get(k, k)}: {v}." for k, v in member.persona.bonds.items())
+    return (
+        f"What you want right now: {member.persona.want}. "
+        f"Your soft spot: {member.persona.softSpot}. "
+        f"Your secret: {member.persona.secret}. Never state the secret outright; if the player "
+        "gets close to it, get flustered and change the subject. "
+        f"What you think of your castmates: {bonds} "
+        "Let one of these colour your reply only when it makes the moment funnier. "
+    )
 
 
 class ScenarioLoader:
@@ -85,12 +106,19 @@ class ScenarioLoader:
         content = json.loads(locale_path.read_text(encoding="utf-8"))
 
         cast_meta = content.get("cast", {})
+        persona_path = stage_dir / "cast.json"
+        personas = (
+            json.loads(persona_path.read_text(encoding="utf-8")) if persona_path.exists() else {}
+        )
         cast_members = tuple(
             CastMemberSpec(
                 id=c["id"],
                 role=c["role"],
                 name=cast_meta.get(c["id"], {}).get("name", c["id"]),
                 criterion=cast_meta.get(c["id"], {}).get("criterion", "believability"),
+                persona=CastPersonaContract.model_validate(personas[c["id"]])
+                if c["id"] in personas
+                else None,
             )
             for c in spec["cast"]
         )
@@ -138,6 +166,7 @@ class ScenarioLoader:
             system_prompt = (
                 f"You are '{member.name}' in Excuse Podium stage '{stage.title}'. "
                 f"Personality: {profile.style_hint}. "
+                f"{_inner_life(member, stage.cast)}"
                 f"Dialect/register hint: {profile.dialect_hint}. "
                 f'Voice texture example: "{profile.cadence_sample}". '
                 "CRITICAL LANGUAGE RULE: ALWAYS reply in the EXACT language the player spoke "
@@ -149,7 +178,9 @@ class ScenarioLoader:
                 "bullet lists, or robotic AI disclaimers. Play along with wild comedy instead of "
                 "lecturing. "
                 f"{role_direction} Keep `line` punchy and strictly under {max_chars} characters. "
-                "If previous defendants' excuses are provided, tease or compare against them. "
+                "previous_defendants lists earlier claims in this room as 'name: claim'. If one is "
+                "by this same player and clashes with what they say now, throw it back at them. "
+                "Otherwise tease or compare against it. "
                 "Output strict JSON matching the schema: score (0-10), score_delta (-30..30), pose."
             )
             prompts.append(

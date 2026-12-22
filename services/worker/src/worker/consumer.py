@@ -14,6 +14,7 @@ from pydantic import ValidationError
 from worker.config import WorkerSettings
 from worker.contracts import TurnRequestContract, TurnResponseContract, TurnScoredEvent
 from worker.pipeline import TurnPipeline
+from worker.room_memory import RoomMemory
 
 logger = logging.getLogger("worker.consumer")
 
@@ -130,6 +131,7 @@ class RedisTurnConsumer:
         self._dlq_key = dlq_key
         self._heartbeat_key = heartbeat_key
         self._running = True
+        self._memory = RoomMemory(redis_client)
         self._credit_snipes = redis_client.register_script(_CREDIT_SNIPES)
 
     def stop(self) -> None:
@@ -254,12 +256,15 @@ class RedisTurnConsumer:
 
         result: TurnResponseContract | None = None
         try:
-            result = self._pipeline.process_turn(req)
+            result = self._pipeline.process_turn(
+                req.model_copy(update={"previousTurnsSummary": self._memory.recall(req)})
+            )
             self._redis.set(
                 self._result_key(req.roomCode, req.turnId),
                 result.model_dump_json(),
                 ex=RESULT_TTL_SECONDS,
             )
+            self._memory.remember(req, result.transcript)
         except Exception:
             self._redis.rpush(self._dlq_key, text)
             logger.exception(
