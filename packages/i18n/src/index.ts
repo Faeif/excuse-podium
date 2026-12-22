@@ -1,9 +1,11 @@
 import enCards from '../messages/en/cards.json' with { type: 'json' }
 import enCommon from '../messages/en/common.json' with { type: 'json' }
+import enEntry from '../messages/en/entry.json' with { type: 'json' }
 import enLobby from '../messages/en/lobby.json' with { type: 'json' }
 import enPhone from '../messages/en/phone.json' with { type: 'json' }
 import thCards from '../messages/th/cards.json' with { type: 'json' }
 import thCommon from '../messages/th/common.json' with { type: 'json' }
+import thEntry from '../messages/th/entry.json' with { type: 'json' }
 import thLobby from '../messages/th/lobby.json' with { type: 'json' }
 import thPhone from '../messages/th/phone.json' with { type: 'json' }
 
@@ -25,13 +27,13 @@ type Messages = {
   common: typeof thCommon
   lobby: typeof thLobby
   cards: typeof thCards
+  entry: typeof thEntry
   phone: typeof thPhone
 }
 
-// Every locale must satisfy the shape of the source locale, so a missing key is a type error.
 export const resources: Record<SupportedLocale, Messages> = {
-  th: { common: thCommon, lobby: thLobby, cards: thCards, phone: thPhone },
-  en: { common: enCommon, lobby: enLobby, cards: enCards, phone: enPhone },
+  th: { common: thCommon, lobby: thLobby, cards: thCards, entry: thEntry, phone: thPhone },
+  en: { common: enCommon, lobby: enLobby, cards: enCards, entry: enEntry, phone: enPhone },
 }
 
 export type Namespace = keyof Messages

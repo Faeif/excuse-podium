@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 test('cycles every stage by button and keyboard, wrapping around', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/preview')
   const title = page.getByRole('heading', { level: 1 })
   const first = await title.textContent()
   const seen = new Set([first])
@@ -20,7 +20,7 @@ test('cycles every stage by button and keyboard, wrapping around', async ({ page
 })
 
 test('every stage shows three cast images that load', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/preview')
   for (let i = 0; i < 5; i++) {
     const images = page.locator('figure img')
     await expect(images).toHaveCount(3)
@@ -33,7 +33,7 @@ test('every stage shows three cast images that load', async ({ page }) => {
 })
 
 test('mute toggle persists across reloads', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/preview')
   await page.getByRole('button', { name: 'ปิดเสียง' }).click()
   await page.reload()
   await expect(page.getByRole('button', { name: 'เปิดเสียง' })).toHaveAttribute(

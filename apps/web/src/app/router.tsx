@@ -1,4 +1,5 @@
 import { Route, Switch } from 'wouter'
+import { HomePage } from '../features/entry/HomePage.tsx'
 import { CreatePage } from '../pages/CreatePage.tsx'
 import { EpisodeDetailPage } from '../pages/EpisodeDetailPage.tsx'
 import { EpisodesPage } from '../pages/EpisodesPage.tsx'
@@ -12,8 +13,7 @@ import { StagePreview } from '../stage/StagePreview.tsx'
 export function AppRouter() {
   return (
     <Switch>
-      {/* Keep interactive StagePreview on / until [GP-03] Home replaces it (preserves W1 E2E) */}
-      <Route path="/" component={StagePreview} />
+      <Route path="/" component={HomePage} />
       <Route path="/preview" component={StagePreview} />
       <Route path="/episodes" component={EpisodesPage} />
       <Route path="/episodes/:id" component={EpisodeDetailPage} />
