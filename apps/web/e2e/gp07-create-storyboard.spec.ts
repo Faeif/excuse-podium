@@ -1,3 +1,4 @@
+import { CREATE_TEXT_LIMITS } from '@ep/contracts'
 import { expect, test } from '@playwright/test'
 
 test('GP-07 Create Wizard drafts, validates Story Board DAG, and publishes share link', async ({
@@ -74,9 +75,28 @@ test('GP-07 Create Wizard drafts, validates Story Board DAG, and publishes share
   )
 
   await page.goto('/create')
+  await expect(page.getByPlaceholder(/ลืมวันครบรอบ/)).toHaveAttribute(
+    'maxlength',
+    String(CREATE_TEXT_LIMITS.idea),
+  )
   await page.getByPlaceholder(/ลืมวันครบรอบ/).fill('ปิ้งหมูกระทะไหม้ทั้งเตาแล้วต้องแก้ตัว')
   await page.getByRole('button', { name: 'สร้างร่างตอนอัตโนมัติ' }).click()
   await expect(page.getByText('สร้างร่างตอนเรียบร้อย!')).toBeVisible()
+
+  await page.getByRole('button', { name: /^2\./ }).click()
+  const imageChoices = page
+    .getByRole('button', { pressed: false })
+    .filter({ has: page.locator('img') })
+  const choice = imageChoices.first()
+  const name = await choice.getAttribute('aria-label')
+  if (!name) throw new Error('Missing image choice label')
+  await choice.click()
+  await expect(page.getByRole('button', { name, exact: true, pressed: true }).first()).toBeVisible()
+  for (const target of await page.locator('button[aria-pressed]').all()) {
+    const box = await target.boundingBox()
+    expect(box?.height).toBeGreaterThanOrEqual(44)
+    expect(box?.width).toBeGreaterThanOrEqual(44)
+  }
 
   // Go to Step 3 Story Board and verify live DAG validation
   await page.getByRole('button', { name: '3. กติกา & ฉากจบ' }).click()

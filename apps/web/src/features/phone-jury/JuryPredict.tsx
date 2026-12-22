@@ -61,17 +61,13 @@ export function JuryPredict({
           const isSelected = activeSeat === candidate.seat
           const theme = seatTheme(candidate.seat)
           return (
-            <button
+            <Button
               key={candidate.id}
-              type="button"
+              variant={isSelected ? 'primary' : 'secondary'}
               disabled={lockedSeat !== null || busy}
               aria-pressed={isSelected}
               onClick={() => setSelectedSeat(candidate.seat)}
-              className={`flex min-h-14 w-full cursor-pointer items-center gap-3 rounded-card border-3 p-3 text-left transition-[transform,border-color,background-color] duration-fast ease-pop focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-marquee disabled:cursor-default motion-reduce:transition-none ${
-                isSelected
-                  ? 'border-marquee bg-paper text-ink shadow-offset-onair'
-                  : 'border-cream/25 bg-ink text-cream hover:border-marquee/60'
-              }`}
+              className="w-full text-left"
             >
               <DefendantAvatar
                 seat={candidate.seat}
@@ -94,7 +90,7 @@ export function JuryPredict({
                   <span aria-hidden="true">✓</span>
                 </Pill>
               )}
-            </button>
+            </Button>
           )
         })}
       </div>

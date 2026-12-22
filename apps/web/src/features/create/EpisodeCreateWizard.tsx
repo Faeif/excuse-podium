@@ -1,10 +1,16 @@
 import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
-import { type StoryBlockNode, validateEpisodeReachability } from '@ep/contracts'
+import {
+  ALLOWED_CREATE_BACKDROPS,
+  CREATE_TEXT_LIMITS,
+  type StoryBlockNode,
+  validateEpisodeReachability,
+} from '@ep/contracts'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
+import { Input, TextArea } from '../../ui/Field.tsx'
 import { Pill } from '../../ui/Pill.tsx'
 import { StoryBoardEditor } from './StoryBoardEditor.tsx'
 
@@ -35,13 +41,6 @@ interface PublishedEpisodeItem {
 }
 
 const DRAFT_STORAGE_KEY = 'ep.create.draft.v1'
-const BACKDROP_OPTIONS: readonly AssetId[] = [
-  'backdrop.classroom-r301',
-  'backdrop.dorm-night',
-  'backdrop.rooftop-mookata',
-  'backdrop.office-meeting',
-  'backdrop.fantasy-throne',
-]
 const AVATAR_OPTIONS: readonly AssetId[] = [
   'avatar.m4-biz',
   'avatar.f4-chaotic',
@@ -59,7 +58,7 @@ function buildDefaultDraft(t: (key: string) => string, initialTitle?: string): C
     title: initialTitle ?? t('wizard.defaults.title'),
     tagline: t('wizard.defaults.tagline'),
     situation: t('wizard.defaults.situation'),
-    backdropAssetId: 'backdrop.classroom-r301',
+    backdropAssetId: ALLOWED_CREATE_BACKDROPS[0],
     cast: [
       {
         id: 'lead-host',
@@ -268,17 +267,17 @@ export function EpisodeCreateWizard({ step, onStepChange, remixTitle }: EpisodeC
 
       {step === 1 && (
         <div className="flex flex-col gap-4">
-          <label className="flex flex-col gap-1.5">
+          <label htmlFor="draft-idea" className="flex flex-col gap-1.5">
             <span className="font-display text-label font-bold text-marquee">
               {t('wizard.ideaLabel')}
             </span>
-            <textarea
+            <TextArea
+              id="draft-idea"
               rows={3}
-              maxLength={300}
+              maxLength={CREATE_TEXT_LIMITS.idea}
               value={draft.idea}
               placeholder={t('wizard.ideaPlaceholder')}
               onChange={(e) => setDraft((prev) => ({ ...prev, idea: e.target.value }))}
-              className="rounded-md border-2 border-ink-soft bg-ink p-3 text-body text-cream placeholder:text-cream-dim focus-visible:border-marquee focus-visible:outline-none"
             />
           </label>
           <div className="flex flex-wrap gap-3">
@@ -291,39 +290,39 @@ export function EpisodeCreateWizard({ step, onStepChange, remixTitle }: EpisodeC
             </Button>
           </div>
           <div className="grid grid-cols-1 gap-4 border-t-2 border-ink-soft pt-4 md:grid-cols-2">
-            <label className="flex flex-col gap-1">
+            <label htmlFor="draft-title" className="flex flex-col gap-1">
               <span className="font-display text-small font-bold text-cream">
                 {t('wizard.titleLabel')}
               </span>
-              <input
+              <Input
+                id="draft-title"
                 value={draft.title}
-                maxLength={80}
+                maxLength={CREATE_TEXT_LIMITS.title}
                 onChange={(e) => setDraft((prev) => ({ ...prev, title: e.target.value }))}
-                className="min-h-11 rounded-md border-2 border-ink-soft bg-ink px-3 py-2 text-body text-cream"
               />
             </label>
-            <label className="flex flex-col gap-1">
+            <label htmlFor="draft-tagline" className="flex flex-col gap-1">
               <span className="font-display text-small font-bold text-cream">
                 {t('wizard.taglineLabel')}
               </span>
-              <input
+              <Input
+                id="draft-tagline"
                 value={draft.tagline}
-                maxLength={140}
+                maxLength={CREATE_TEXT_LIMITS.tagline}
                 onChange={(e) => setDraft((prev) => ({ ...prev, tagline: e.target.value }))}
-                className="min-h-11 rounded-md border-2 border-ink-soft bg-ink px-3 py-2 text-body text-cream"
               />
             </label>
           </div>
-          <label className="flex flex-col gap-1">
+          <label htmlFor="draft-situation" className="flex flex-col gap-1">
             <span className="font-display text-small font-bold text-cream">
               {t('wizard.situationLabel')}
             </span>
-            <textarea
+            <TextArea
+              id="draft-situation"
               rows={2}
-              maxLength={240}
+              maxLength={CREATE_TEXT_LIMITS.situation}
               value={draft.situation}
               onChange={(e) => setDraft((prev) => ({ ...prev, situation: e.target.value }))}
-              className="rounded-md border-2 border-ink-soft bg-ink p-3 text-body text-cream"
             />
           </label>
         </div>
@@ -336,25 +335,25 @@ export function EpisodeCreateWizard({ step, onStepChange, remixTitle }: EpisodeC
               {t('wizard.backdropLabel')}
             </p>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-              {BACKDROP_OPTIONS.map((bgId) => {
+              {ALLOWED_CREATE_BACKDROPS.map((bgId, index) => {
                 const selected = draft.backdropAssetId === bgId
                 return (
-                  <button
+                  <Button
                     key={bgId}
+                    variant="image"
+                    aria-pressed={selected}
+                    aria-label={`${t('wizard.backdropLabel')} ${index + 1}`}
                     type="button"
                     onClick={() => setDraft((prev) => ({ ...prev, backdropAssetId: bgId }))}
-                    className={`overflow-hidden rounded-md border-2 transition-transform ${
-                      selected ? 'border-marquee scale-[1.02]' : 'border-ink-soft opacity-75'
-                    }`}
                   >
                     {hasAsset(bgId) && (
                       <img
                         src={assetUrl(bgId, 768)}
-                        alt={bgId}
+                        alt=""
                         className="aspect-video w-full object-cover"
                       />
                     )}
-                  </button>
+                  </Button>
                 )
               })}
             </div>
@@ -379,13 +378,14 @@ export function EpisodeCreateWizard({ step, onStepChange, remixTitle }: EpisodeC
                       />
                     )}
                   </div>
-                  <label className="flex flex-col gap-1">
+                  <label htmlFor={`cast-name-${idx}`} className="flex flex-col gap-1">
                     <span className="text-micro font-bold text-cream-dim">
                       {t('wizard.castName')}
                     </span>
-                    <input
+                    <Input
+                      id={`cast-name-${idx}`}
                       value={member.name}
-                      maxLength={40}
+                      maxLength={CREATE_TEXT_LIMITS.name}
                       onChange={(e) =>
                         setDraft((prev) => ({
                           ...prev,
@@ -394,16 +394,16 @@ export function EpisodeCreateWizard({ step, onStepChange, remixTitle }: EpisodeC
                           ),
                         }))
                       }
-                      className="min-h-10 rounded-md border border-ink-soft bg-ink px-2.5 py-1.5 text-small text-cream"
                     />
                   </label>
-                  <label className="flex flex-col gap-1">
+                  <label htmlFor={`cast-bio-${idx}`} className="flex flex-col gap-1">
                     <span className="text-micro font-bold text-cream-dim">
                       {t('wizard.castBio')}
                     </span>
-                    <textarea
+                    <TextArea
+                      id={`cast-bio-${idx}`}
                       rows={2}
-                      maxLength={160}
+                      maxLength={CREATE_TEXT_LIMITS.bio}
                       value={member.bio}
                       onChange={(e) =>
                         setDraft((prev) => ({
@@ -413,13 +413,15 @@ export function EpisodeCreateWizard({ step, onStepChange, remixTitle }: EpisodeC
                           ),
                         }))
                       }
-                      className="rounded-md border border-ink-soft bg-ink p-2 text-small text-cream"
                     />
                   </label>
                   <div className="flex flex-wrap gap-1.5">
-                    {AVATAR_OPTIONS.map((avId) => (
-                      <button
+                    {AVATAR_OPTIONS.map((avId, index) => (
+                      <Button
                         key={avId}
+                        variant="image"
+                        aria-pressed={member.portraitAssetId === avId}
+                        aria-label={`${t('wizard.castAvatar')} ${index + 1}`}
                         type="button"
                         onClick={() =>
                           setDraft((prev) => ({
@@ -429,20 +431,16 @@ export function EpisodeCreateWizard({ step, onStepChange, remixTitle }: EpisodeC
                             ),
                           }))
                         }
-                        className={`size-9 overflow-hidden rounded-pill border-2 ${
-                          member.portraitAssetId === avId
-                            ? 'border-marquee'
-                            : 'border-ink-soft opacity-65'
-                        }`}
+                        className="size-11"
                       >
                         {hasAsset(avId) && (
                           <img
                             src={assetUrl(avId, 256)}
-                            alt={avId}
+                            alt=""
                             className="h-full w-full object-cover"
                           />
                         )}
-                      </button>
+                      </Button>
                     ))}
                   </div>
                 </Card>

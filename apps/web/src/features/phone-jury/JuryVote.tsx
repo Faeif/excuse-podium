@@ -1,6 +1,15 @@
-import type { JurySnipeEntry, ReactionStickerId, RoomSnapshot, VoteChoice } from '@ep/contracts'
+import {
+  type JurySnipeEntry,
+  MAX_REACTION_COUNT,
+  REACTION_STICKER_CONFIG,
+  REACTION_STICKER_IDS,
+  type ReactionStickerId,
+  type RoomSnapshot,
+  type VoteChoice,
+} from '@ep/contracts'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import rules from '../../../../../packages/scenarios/rules.json' with { type: 'json' }
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
 import { Meter } from '../../ui/Meter.tsx'
@@ -8,23 +17,13 @@ import { Pill } from '../../ui/Pill.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
 import { DefendantAvatar } from '../showtime/BroadcastChrome.tsx'
 
-const REACTION_BUTTONS: ReadonlyArray<{
-  stickerId: ReactionStickerId
-  labelKey: 'jury.react.cap' | 'jury.react.saved' | 'jury.react.fire' | 'jury.react.shameless'
-}> = [
-  { stickerId: 'sticker.cross', labelKey: 'jury.react.cap' },
-  { stickerId: 'sticker.check', labelKey: 'jury.react.saved' },
-  { stickerId: 'sticker.fire', labelKey: 'jury.react.fire' },
-  { stickerId: 'sticker.masks', labelKey: 'jury.react.shameless' },
-]
-
 export function JuryVote({
   snapshot,
   targetSeat,
   myVote,
   tally,
   busy = false,
-  cooldownMs = 1500,
+  cooldownMs = (snapshot.rules.limits.reaction ?? rules.limits.reaction).cooldownMs,
   errorText = null,
   reactionNote = null,
   activeSnipe = null,
@@ -48,6 +47,7 @@ export function JuryVote({
   onSimulateSnipe?: () => void
 }) {
   const { t } = useTranslation('phone')
+  const { batchMs } = snapshot.rules.limits.reaction ?? rules.limits.reaction
   const [tapCount, setTapCount] = useState(0)
   const pendingRef = useRef<Partial<Record<ReactionStickerId, number>>>({})
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -85,13 +85,15 @@ export function JuryVote({
       const [firstSticker, firstCount] = first
       delete pendingRef.current[firstSticker]
       cooldownUntilRef.current = Date.now() + cooldownMs
-      void onReactBatchRef.current(firstSticker, Math.min(10, firstCount)).then((accepted) => {
-        if (mountedRef.current && accepted > 0) {
-          setTapCount((prev) => prev + accepted)
-        }
-      })
+      void onReactBatchRef
+        .current(firstSticker, Math.min(MAX_REACTION_COUNT, firstCount))
+        .then((accepted) => {
+          if (mountedRef.current && accepted > 0) {
+            setTapCount((prev) => prev + accepted)
+          }
+        })
       if (entries.length > 1) {
-        scheduleFlush(Math.max(300, cooldownMs))
+        scheduleFlush(Math.max(batchMs, cooldownMs))
       }
     }, delayMs)
   }
@@ -100,7 +102,7 @@ export function JuryVote({
     if (!defendant) return
     pendingRef.current[stickerId] = (pendingRef.current[stickerId] ?? 0) + 1
     const remainingCooldown = Math.max(0, cooldownUntilRef.current - Date.now())
-    scheduleFlush(Math.max(300, remainingCooldown))
+    scheduleFlush(Math.max(batchMs, remainingCooldown))
   }
 
   return (
@@ -123,13 +125,14 @@ export function JuryVote({
             </span>
           </div>
           {onDismissSnipe && (
-            <button
-              type="button"
+            <Button
+              variant="secondary"
+              size="sm"
               onClick={onDismissSnipe}
-              className="min-h-11 min-w-11 shrink-0 cursor-pointer rounded-pill border-2 border-ink bg-paper px-2 font-display text-caption font-extrabold text-ink focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              className="min-w-11 shrink-0"
             >
               {t('jury.snipe.dismiss')}
-            </button>
+            </Button>
           )}
         </div>
       )}
@@ -161,22 +164,22 @@ export function JuryVote({
         <div className="grid grid-cols-2 gap-3">
           <Button
             variant="danger"
-            size="lg"
+            size="tile"
             aria-busy={busy}
             disabled={!defendant || myVote !== null || busy}
             onClick={() => defendant && onVote(defendant.seat, 'cap')}
-            className="min-h-20 flex-col gap-0.5 rounded-card py-4"
+            className="min-h-20 flex-col gap-0.5"
           >
             <span className="font-display text-title font-black">{t('jury.vote.cap')}</span>
             <span className="text-caption font-bold">{t('jury.vote.capSub')}</span>
           </Button>
           <Button
             variant="saved"
-            size="lg"
+            size="tile"
             aria-busy={busy}
             disabled={!defendant || myVote !== null || busy}
             onClick={() => defendant && onVote(defendant.seat, 'saved')}
-            className="min-h-20 flex-col gap-0.5 rounded-card py-4"
+            className="min-h-20 flex-col gap-0.5"
           >
             <span className="font-display text-title font-black">{t('jury.vote.saved')}</span>
             <span className="text-caption font-bold">{t('jury.vote.savedSub')}</span>
@@ -195,7 +198,6 @@ export function JuryVote({
           <Meter
             label={t('jury.vote.tally', { cap: tally.capCount, saved: tally.savedCount })}
             value={savedPct}
-            max={100}
             tone={meterTone}
             showValue={false}
           />
@@ -223,19 +225,20 @@ export function JuryVote({
           )}
         </div>
         <div className="grid grid-cols-4 gap-2">
-          {REACTION_BUTTONS.map((btn) => (
-            <button
-              key={btn.stickerId}
-              type="button"
+          {REACTION_STICKER_IDS.map((stickerId) => (
+            <Button
+              key={stickerId}
+              variant="secondary"
+              size="tile"
               disabled={!defendant}
-              onClick={() => handleTapReaction(btn.stickerId)}
-              className="flex min-h-14 cursor-pointer flex-col items-center justify-center gap-1 rounded-card border-2 border-cream/25 bg-ink px-1 py-2 text-cream transition-[transform,border-color] duration-fast ease-pop hover:border-marquee focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-marquee active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none"
+              onClick={() => handleTapReaction(stickerId)}
+              className="min-w-0 flex-col"
             >
-              <Sticker id={btn.stickerId} size="sm" />
+              <Sticker id={stickerId} size="sm" />
               <span className="font-display text-caption font-extrabold leading-none">
-                {t(btn.labelKey)}
+                {t(`jury.react.${REACTION_STICKER_CONFIG[stickerId].key}`)}
               </span>
-            </button>
+            </Button>
           ))}
         </div>
         {reactionNote && (
