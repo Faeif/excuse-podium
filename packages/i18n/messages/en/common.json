@@ -378,7 +378,6 @@
       "previewModeBadge": "Demo Mode",
       "defaultDefendant": "Defendant 1",
       "defaultPlayer": "Player {{index}}",
-      "phaseHeading": "Host Big Screen · {{phase}}",
       "phaseLobbyDesc": "Scan the QR code to join the room and see connected players.",
       "phaseSabotageDesc": "Jurors are throwing must-say and banned word cards in real time.",
       "phasePrepDesc": "Defendants are preparing — tap ready to start recording together.",
@@ -390,7 +389,6 @@
     },
     "phoneJoin": {
       "roomBadge": "Room {{code}}",
-      "phaseHeading": "Phone View · {{phase}}",
       "phaseLobbyDesc": "Enter your nickname and wait for the host to start.",
       "phaseSabotageDesc": "Jurors are picking must-say and banned words to throw.",
       "phaseShowtimeDesc": "Send live reactions and vote on the stage performance.",

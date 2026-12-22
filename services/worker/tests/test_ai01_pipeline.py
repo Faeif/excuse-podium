@@ -82,6 +82,19 @@ def test_scenario_loader_loads_all_five_stages_and_blocks_path_traversal() -> No
     assert payload["previous_defendants"] == [f"<{tag}>ฟ้า อ้างว่าไฟดับทั้งหอแล้วอัดไม่ทัน</{tag}>"]
 
 
+def test_judges_are_told_the_twist_and_challenge_the_player_saw() -> None:
+    loader = ScenarioLoader()
+    deck = loader.load_deck()
+    req = _sample_turn().model_copy(
+        update={"twistId": deck.twists[0].id, "challengeId": deck.challenges[0].id}
+    )
+    situation = json.loads(build_isolated_user_payload(loader.build_cast_prompts(req)[0]))[
+        "situation"
+    ]
+    assert deck.twists[0].text in situation
+    assert deck.challenges[0].rule in situation
+
+
 def test_pipeline_with_real_process_pool_sniped_bonus_and_input_multipliers() -> None:
     settings = WorkerSettings(_env_file=None, llm_mode="mock")
     with TurnPipeline(settings=settings, use_process_pool=True, max_cpu_workers=1) as pipeline:

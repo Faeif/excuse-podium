@@ -45,6 +45,7 @@ export const TurnRequest = z
     roomCode: RoomCode,
     stageId: Slug,
     situationId: Slug,
+    twistId: Slug.optional(),
     locale: Locale,
     seat: z.number().int().min(1).max(16),
     playerId: z.string().min(1).max(64),
