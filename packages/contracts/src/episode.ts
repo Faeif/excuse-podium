@@ -139,6 +139,7 @@ export interface ReachabilityResult {
   valid: boolean
   errors: string[]
   reachableEndings: string[]
+  deadEndBlockIds: string[]
 }
 
 export function validateEpisodeReachability(blocks: readonly StoryBlockNode[]): ReachabilityResult {
@@ -149,6 +150,7 @@ export function validateEpisodeReachability(blocks: readonly StoryBlockNode[]): 
       valid: false,
       errors: ['episode must contain at least one block'],
       reachableEndings: [],
+      deadEndBlockIds: [],
     }
   }
 
@@ -236,7 +238,81 @@ export function validateEpisodeReachability(blocks: readonly StoryBlockNode[]): 
 
   const reachableEndings = endings.filter((e) => reachableFromStart.has(e.id)).map((e) => e.id)
 
-  return { valid: errors.length === 0, errors, reachableEndings }
+  // Reverse-BFS from every ending node to prove every block can reach an ending
+  const reverseAdj = new Map<string, string[]>()
+  for (const b of blocks) {
+    for (const target of b.nextBlockIds) {
+      if (!byId.has(target)) continue
+      const parents = reverseAdj.get(target) ?? []
+      parents.push(b.id)
+      reverseAdj.set(target, parents)
+    }
+  }
+  const canReachEnding = new Set<string>(endings.map((e) => e.id))
+  const revQueue = [...canReachEnding]
+  while (revQueue.length > 0) {
+    const cur = revQueue.shift()
+    if (!cur) continue
+    for (const parent of reverseAdj.get(cur) ?? []) {
+      if (!canReachEnding.has(parent)) {
+        canReachEnding.add(parent)
+        revQueue.push(parent)
+      }
+    }
+  }
+  const deadEndBlockIds = blocks.filter((b) => !canReachEnding.has(b.id)).map((b) => b.id)
+  for (const id of deadEndBlockIds) {
+    const msg = `block ${id} cannot reach any ending`
+    if (!errors.some((e) => e.includes(id))) {
+      errors.push(msg)
+    }
+  }
+
+  return { valid: errors.length === 0, errors, reachableEndings, deadEndBlockIds }
+}
+
+/** Layer a Story Board DAG into topological columns via Kahn's algorithm. */
+export function computeStoryBoardLayers(blocks: readonly StoryBlockNode[]): StoryBlockNode[][] {
+  if (blocks.length === 0) return []
+  const byId = new Map<string, StoryBlockNode>()
+  const inDegree = new Map<string, number>()
+  for (const b of blocks) {
+    byId.set(b.id, b)
+    inDegree.set(b.id, 0)
+  }
+  for (const b of blocks) {
+    for (const next of b.nextBlockIds) {
+      if (byId.has(next)) {
+        inDegree.set(next, (inDegree.get(next) ?? 0) + 1)
+      }
+    }
+  }
+
+  const layers: StoryBlockNode[][] = []
+  const placed = new Set<string>()
+  let frontier = blocks.filter((b) => (inDegree.get(b.id) ?? 0) === 0)
+
+  while (frontier.length > 0) {
+    layers.push(frontier)
+    const nextFrontier: StoryBlockNode[] = []
+    for (const node of frontier) {
+      placed.add(node.id)
+      for (const target of node.nextBlockIds) {
+        if (!byId.has(target) || placed.has(target)) continue
+        const nextDeg = (inDegree.get(target) ?? 1) - 1
+        inDegree.set(target, nextDeg)
+        if (nextDeg === 0) {
+          const targetNode = byId.get(target)
+          if (targetNode) nextFrontier.push(targetNode)
+        }
+      }
+    }
+    frontier = nextFrontier
+  }
+
+  const remaining = blocks.filter((b) => !placed.has(b.id))
+  if (remaining.length > 0) layers.push(remaining)
+  return layers
 }
 
 const YOUTUBE_VIDEO_ID_RE = /^[A-Za-z0-9_-]{11}$/
