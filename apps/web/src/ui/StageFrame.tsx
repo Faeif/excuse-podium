@@ -10,6 +10,7 @@ import { PhoneBottomNav } from '../features/phone-hub/PhoneBottomNav.tsx'
 import { signIn, useSession } from '../lib/auth-client.ts'
 import { findStoredRoomBearerToken } from '../lib/voiceClone.ts'
 import { useCoinWallet } from '../voice/useCoinWallet.ts'
+import { BrandLogo } from './BrandLogo.tsx'
 import { LanguageSwitcher } from './LanguageSwitcher.tsx'
 
 export interface StageFrameProps {
@@ -48,11 +49,8 @@ export function StageFrame({ children, fullBleed = false, hideNav = false }: Sta
       {!hideNav && (
         <header className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink-soft bg-ink/95 px-5 py-3 backdrop-blur-sm">
           <div className="flex items-center gap-2">
-            <Link
-              href="/"
-              className="font-display text-title font-black italic tracking-tight text-marquee"
-            >
-              {t('app.wordmark')}
+            <Link href="/" className="group inline-flex items-center">
+              <BrandLogo size="sm" />
             </Link>
             <button
               type="button"

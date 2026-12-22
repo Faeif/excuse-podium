@@ -18,8 +18,8 @@ export const color = {
 } as const
 
 export const font = {
-  display: "'Kanit', 'IBM Plex Sans Thai', sans-serif",
-  body: "'IBM Plex Sans Thai', 'Kanit', sans-serif",
+  display: "'Mitr', 'LINE Seed Sans TH', sans-serif",
+  body: "'LINE Seed Sans TH', 'Mitr', sans-serif",
   mono: "ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace",
 } as const
 
