@@ -571,6 +571,7 @@ export function PhoneJoinPage() {
           </Card>
         ) : showJuryFlow && snapshot && displayPhonePlayer ? (
           <JuryPhaseRouter
+            scoredTurnId={liveStream.lastTurnResult?.turnId}
             roomCode={roomCode}
             snapshot={snapshot}
             player={displayPhonePlayer}

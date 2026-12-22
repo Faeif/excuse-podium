@@ -23,9 +23,10 @@ import {
 import { useRoomStream } from '../lib/sse.ts'
 import { bindHostAudioShortcuts, HostAudioMixer } from '../sfx/mixer.ts'
 import { isMuted } from '../sfx/sfx.ts'
-import { ShowtimeStage } from '../stage/ShowtimeStage.tsx'
+import { poleToSavedPercent, ShowtimeStage } from '../stage/ShowtimeStage.tsx'
 import { Button } from '../ui/Button.tsx'
 import { Card } from '../ui/Card.tsx'
+import { Meter } from '../ui/Meter.tsx'
 import { Pill } from '../ui/Pill.tsx'
 import { StageFrame } from '../ui/StageFrame.tsx'
 import { Sticker } from '../ui/Sticker.tsx'
@@ -246,6 +247,13 @@ export function HostRoomPage() {
                 variant="stage"
                 className="mx-auto my-auto flex w-full max-w-5xl flex-col items-center gap-3 text-center"
               >
+                {snapshot && (
+                  <Meter
+                    className="w-full"
+                    label={t('stage.showtime.poleTitle')}
+                    value={poleToSavedPercent(snapshot.believabilityPole)}
+                  />
+                )}
                 {turnResult ? (
                   <>
                     <h2 className="font-display text-title font-bold text-cream">

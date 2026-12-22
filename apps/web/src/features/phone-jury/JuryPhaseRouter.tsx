@@ -11,7 +11,7 @@ import {
   VoteResponse,
   VoteStatusResponse,
 } from '@ep/contracts'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { JuryPredict } from './JuryPredict.tsx'
 import { JuryResult } from './JuryResult.tsx'
@@ -44,12 +44,14 @@ export function JuryPhaseRouter({
   snapshot,
   player,
   playerToken,
+  scoredTurnId,
   clockOffsetMs = 0,
   fakeMode = false,
 }: {
   roomCode: string
   snapshot: RoomSnapshot
   player: Player
+  scoredTurnId?: string
   playerToken: string | null
   clockOffsetMs?: number
   fakeMode?: boolean
@@ -69,7 +71,10 @@ export function JuryPhaseRouter({
   const [errorText, setErrorText] = useState<string | null>(null)
   const [reactionNote, setReactionNote] = useState<string | null>(null)
 
+  const lastSnipeCount = useRef(0)
+  const revision = useRef(0)
   const hydrateVotes = useCallback(async () => {
+    const request = ++revision.current
     if (fakeMode || !playerToken) return
     try {
       const response = await fetch(`/api/rooms/${roomCode}/votes`, {
@@ -78,6 +83,11 @@ export function JuryPhaseRouter({
       })
       if (!response.ok) return
       const status = VoteStatusResponse.parse(await response.json())
+      if (request !== revision.current) return
+      if (status.phase === 'RUNOFF') {
+        const voted = Object.keys(status.myVoteBySeat)[0]
+        setRunoffVotedSeat(voted ? Number(voted) : null)
+      }
       setLockedPrediction(status.myPredictionSeat)
       setMyVotes(status.myVoteBySeat)
       setTallies(status.tallies)
@@ -85,22 +95,30 @@ export function JuryPhaseRouter({
       setServerStandings(status.juryStandings)
       setServerRunoffSeats(status.runoff.finalistSeats)
       const latestSnipe = status.mySnipes[status.mySnipes.length - 1]
-      if (latestSnipe) setActiveSnipe((prev) => prev ?? latestSnipe)
+      if (latestSnipe && status.mySnipes.length > lastSnipeCount.current)
+        setActiveSnipe(latestSnipe)
+      lastSnipeCount.current = status.mySnipes.length
     } catch {
-      // Non-fatal hydration failure; UI stays interactive
+      if (request === revision.current) setErrorText(t('jury.reconnect.error'))
     }
-  }, [fakeMode, playerToken, roomCode])
+  }, [fakeMode, playerToken, roomCode, t])
 
   useEffect(() => {
-    setErrorText(null)
-    void hydrateVotes()
-  }, [hydrateVotes])
+    if (!scoredTurnId || snapshot.phase !== 'SHOWTIME') setActiveSnipe(null)
+    if (snapshot.activeDefendantSeat !== null || snapshot.phase !== 'SHOWTIME') {
+      setErrorText(null)
+      void hydrateVotes()
+    }
+    return () => {
+      revision.current++
+    }
+  }, [hydrateVotes, snapshot.phase, snapshot.activeDefendantSeat, scoredTurnId])
 
   const runoffDecision = useMemo(() => {
     const scoreCandidates = snapshot.scores
       .map((entry) => {
         const match = snapshot.players.find((p) => p.id === entry.playerId)
-        return match ? { seat: match.seat, score: entry.totalScore } : null
+        return match ? { seat: match.seat, score: entry.aiScore } : null
       })
       .filter((item): item is { seat: number; score: number } => item !== null)
     return computeRunoffDecision(scoreCandidates, snapshot.rules.scoring.runoffGap)
@@ -263,21 +281,22 @@ export function JuryPhaseRouter({
       .then((res) => {
         if (res.status === 429) setReactionNote(t('jury.react.rateLimited'))
       })
-      .catch(() => undefined)
+      .catch(() => setReactionNote(t('jury.reconnect.error')))
   }
 
-  const handleSimulateSnipe = fakeMode
-    ? () => {
-        const card = snapshot.sabotageCards.find((c) => c.kind === 'banned')
-        const entry: JurySnipeEntry = {
-          word: card?.word ?? t('jury.preview.defaultSnipeWord'),
-          targetSeat: card?.targetSeat ?? 1,
-          bonusPoints: snapshot.rules.points.snipeBonus,
+  const handleSimulateSnipe =
+    import.meta.env.DEV && fakeMode
+      ? () => {
+          const card = snapshot.sabotageCards.find((c) => c.kind === 'banned')
+          const entry: JurySnipeEntry = {
+            word: card?.word ?? t('jury.preview.defaultSnipeWord'),
+            targetSeat: card?.targetSeat ?? 1,
+            bonusPoints: snapshot.rules.points.snipeBonus,
+          }
+          setMySnipes((prev) => [...prev, entry])
+          setActiveSnipe(entry)
         }
-        setMySnipes((prev) => [...prev, entry])
-        setActiveSnipe(entry)
-      }
-    : undefined
+      : undefined
 
   if (snapshot.phase === 'PREP') {
     return (
