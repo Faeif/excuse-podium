@@ -11,6 +11,7 @@ import {
 } from '@ep/contracts'
 import type { z } from 'zod'
 
+export * from './catalog.ts'
 export const SCENARIOS_DIR = fileURLToPath(new URL('..', import.meta.url))
 
 export type Stage = {

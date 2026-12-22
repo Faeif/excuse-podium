@@ -1,0 +1,3344 @@
+[
+  {
+    "id": "s07-island-ration-sabotage",
+    "episodeNumber": 61,
+    "seasonId": "s07-survival-gameshow",
+    "flagship": true,
+    "titleTh": "เกาะร้อยล้าน: ใครแอบกินมาม่าหม้อสุดท้าย",
+    "titleEn": "Million-Baht Island: Who Ate the Last Noodle Pot",
+    "hookTh": "วันที่เก้าบนเกาะร้าง มาม่าเสบียงฉุกเฉินหายเกลี้ยงหม้อตอนตีสาม และภาพโดรนจับเงาคุณถือทัพพีเต็มๆ ตา",
+    "hookEn": "Day nine on a survival island: the tribe's emergency instant noodles vanished at 3 AM, and drone footage shows your silhouette holding a ladle.",
+    "tropeInspirationTh": "เรียลลิตี้เอาตัวรอดเกาะร้างชิงเงินรางวัลร้อยล้าน",
+    "tropeInspirationEn": "High-stakes desert island survival reality elimination show",
+    "difficulty": 3,
+    "estimatedMinutes": 14,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.campsite",
+    "secondaryBackdropId": "backdrop.game-show-stage",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "ความเชื่อใจเผ่า",
+      "primaryLabelEn": "Tribe Trust",
+      "secondaryLabelTh": "เรตติ้งดราม่าสด",
+      "secondaryLabelEn": "Live Drama Rating",
+      "startPrimary": 45,
+      "startSecondary": 60,
+      "initialStatusTh": "ทั้งเผ่าหิวจนตาลายและจ้องหม้อเปล่า",
+      "initialStatusEn": "The whole tribe is hangry and staring at the empty pot"
+    },
+    "cast": [
+      {
+        "id": "host-kritsada",
+        "role": "lead",
+        "nameTh": "พิธีกรกริช ไฟแรง",
+        "nameEn": "Host Krit",
+        "titleTh": "พิธีกรรายการเกาะรอดตายชิงร้อยล้าน",
+        "titleEn": "Survival Arena Master of Ceremonies",
+        "assetId": "character.shark-founder",
+        "personalityTh": "เสียงทุ้มเร้าอารมณ์ ชอบเว้นจังหวะก่อนประกาศผลและยิ้มมุมปากเวลาคนแถ",
+        "personalityEn": "Booming dramatic voice, loves suspenseful pauses and smirks whenever someone bluffs",
+        "speechStyleTh": "พูดจังหวะรายการเกมโชว์ ชอบขึ้นต้นว่า 'และหลักฐานชิ้นนี้กำลังจะเปลี่ยนชีวิตคุณ'",
+        "speechStyleEn": "Speaks in theatrical game-show cadences and dramatic cliffhangers",
+        "catchphraseTh": "กล้องทุกตัวบนเกาะไม่เคยโกหก... แต่มนุษย์โกหกเก่งมากครับ",
+        "catchphraseEn": "The island cameras never lie... but contestants certainly try",
+        "relationshipTh": "พิธีกรผู้คุมกติกาและปุ่มโหวตออก",
+        "relationshipEn": "Show host controlling the elimination vote",
+        "secretTipTh": "พิธีกรรักโมเมนต์ดราม่าเรียกเรตติ้ง ถ้าแถให้ดูเสียสละเพื่อทีม เขาจะยอมเปิดทางรอดให้",
+        "secretTipEn": "He adores high-rating plot twists; frame your excuse as heroic self-sacrifice for the tribe",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ally-kaopun",
+        "role": "ally",
+        "nameTh": "ข้าวปั้น สายลุย",
+        "nameEn": "Kaopun the Scout",
+        "titleTh": "พันธมิตรร่วมเต็นท์ผู้หิวเหมือนกัน",
+        "titleEn": "Hungry Tentmate & Secret Ally",
+        "assetId": "avatar.m3-sporty",
+        "personalityTh": "ซื่อสัตย์แต่ขี้ตื่น ตื่นเต้นทีไรชอบหลุดปากเรื่องที่ไม่ควรถาม",
+        "personalityEn": "Loyal yet jumpy; blurts out incriminating details whenever nervous",
+        "speechStyleTh": "พูดไวเหมือนกลัวไฟดับ ชอบกระซิบเสียงดังจนไมค์บูมจับได้",
+        "speechStyleEn": "Talks fast in loud stage whispers that boom mics easily catch",
+        "catchphraseTh": "เฮ้ย กูไม่ได้กลิ่นต้มยำกุ้งเลยนะเว้ย จริงๆ นะ!",
+        "catchphraseEn": "Hey, I definitely did NOT smell tom-yum seasoning, swear!",
+        "relationshipTh": "พันธมิตรแอบแบ่งเส้นกันตอนตีสาม",
+        "relationshipEn": "Secret 3 AM noodle co-conspirator",
+        "secretTipTh": "รีบส่งซิกให้ข้าวปั้นโยนความผิดไปที่ลิงเกาะร้างก่อนเขาจะเผลอเรอเป็นกลิ่นต้มยำ",
+        "secretTipEn": "Cue Kaopun to blame island monkeys before he burps up tom-yum aroma",
+        "isGossipRisk": false
+      },
+      {
+        "id": "gossip-linda",
+        "role": "gossip",
+        "nameTh": "ลินดา ข่าวไว",
+        "nameEn": "Linda the Scooper",
+        "titleTh": "ผู้เข้าแข่งขันสายปั่นดราม่าหาซีน",
+        "titleEn": "Camera-Hungry Alliance Instigator",
+        "assetId": "avatar.f1-creator",
+        "personalityTh": "หูไวตาไว จับผิดเก่งยิ่งกว่ากล้องอินฟราเรด พร้อมตัดคลิปลงโซเชียลทันทีที่จบรายการ",
+        "personalityEn": "Eagle-eyed drama magnet who tracks every crumb to steal screen time",
+        "speechStyleTh": "พูดจาหวานซ่อนมีด ชอบหันไปยิ้มให้กล้องโดรนทุกครั้งที่เปิดโปงคนอื่น",
+        "speechStyleEn": "Sweet-toned with sharp barbs, constantly winking at the overhead drone",
+        "catchphraseTh": "อุ๊ย กลิ่นผงปรุงรสติดเสื้อใครคะ กล้องซูมหน่อยค่ะ!",
+        "catchphraseEn": "Oops, whose shirt smells like chili paste? Zoom in, cameras!",
+        "relationshipTh": "คู่แข่งร่วมเผ่าที่จ้องโหวตคุณออก",
+        "relationshipEn": "Rival tribemate gunning for your elimination",
+        "secretTipTh": "อย่าเถียงลินดาตรงๆ ให้ชวนเธอดูหม้อเปล่าแล้วถามว่าทำไมตะเกียบสีชมพูของเธอถึงเปียก",
+        "secretTipEn": "Never argue head-on; ask why her pink chopsticks are suspiciously damp",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "พิธีกรสั่งย้ายทั้งเผ่าขึ้นเวทีสภาถ่ายทอดสดทันที แล้วเปิดคลิปกล้องจับความร้อนตอนตีสามให้ผู้ชมทางบ้านโหวตตัดสินชะตา!",
+    "plotTwistEn": "The host marches the entire tribe onto the live broadcast elimination stage and replays the 3 AM thermal footage for viewers to vote on your fate!",
+    "carryOverItemTh": "ซองผงปรุงรสต้มยำยับยู่ยี่",
+    "carryOverItemEn": "Crumpled Tom-Yum Seasoning Packet",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.campsite",
+        "locationHeaderTh": "แคมป์เกาะร้าง ช่วงเช้าวันที่ 9",
+        "locationHeaderEn": "Desert Island Camp — Morning of Day 9",
+        "narrationTh": "แสงแดดยามเช้าสาดลงกองไฟที่ยังอุ่นกรุ่น หม้อเสบียงกลางแคมป์ว่างเปล่าเหลือเพียงคราบน้ำซุปสีส้มวาววับ ลินดาชูทัพพีขึ้นเหนือหัวราวกับเจอหลักฐานฆาตกรรม ส่วนข้าวปั้นยืนกลืนน้ำลายดังเอื๊อกข้างๆ คุณ",
+        "narrationEn": "Morning sunlight hits the still-warm campfire. The communal ration pot sits spotless except for glowing orange broth rings. Linda hoists the soup ladle like a murder weapon while Kaopun swallows loudly beside you.",
+        "leadLineTh": "อรุณสวัสดิ์ครับผู้รอดชีวิตทั้งหลาย... เช้านี้มาม่าหกซองสุดท้ายหายไปอย่างลึกลับ และมีคนหนึ่งบนเกาะนี้ที่ปากยังมันวาวอยู่เลยครับ!",
+        "leadLineEn": "Good morning, survivors... Our final six noodle packs vanished overnight, and someone standing here still has glossy chili-oil lips!",
+        "choices": [
+          {
+            "id": "c1-monkey",
+            "labelTh": "ชี้ไปที่พุ่มไม้แล้วอ้างว่าฝูงลิงแสมลงมาก่อไฟต้มเอง",
+            "labelEn": "Point at the bushes and claim island monkeys cooked it themselves",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-quality",
+            "labelTh": "ทำหน้าขรึมบอกว่าคุณตื่นมาตรวจวันหมดอายุเพื่อความปลอดภัยของเผ่า",
+            "labelEn": "Look solemn and claim you did a 3 AM food-safety inspection",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-sweet",
+            "labelTh": "สารภาพว่าต้มไว้ให้เผ่ากินมื้อเช้าแต่ลมทะเลพัดหม้อคว่ำลงทราย",
+            "labelEn": "Claim you cooked breakfast for everyone before a rogue wave tipped the pot",
+            "tone": "sweet",
+            "primaryDelta": 5,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.campsite",
+        "locationHeaderTh": "ข้างกองไฟแคมป์ — การสอบสวนด่วน",
+        "locationHeaderEn": "Campfire Circle — Impromptu Interrogation",
+        "narrationTh": "ลินดาเดินวนรอบตัวคุณเหมือนฉลามได้กลิ่นน้ำปลา เธอหยิบซองผงปรุงรสยับๆ ที่ตกข้างรองเท้าแตะคุณขึ้นมาโบกต่อหน้ากล้อง ข้าวปั้นรีบกระแอมดังลั่นเพื่อกลบเสียงท้องร้องของตัวเอง",
+        "narrationEn": "Linda circles you like a shark smelling fish sauce, waving a crumpled seasoning packet found near your flip-flops. Kaopun coughs violently to mask his own growling stomach.",
+        "leadLineTh": "น่าสนใจมากครับ... ถ้าอย่างนั้นช่วยอธิบายหน่อยได้ไหมว่าทำไมซองพริกเผาถึงมาหล่นอยู่ข้างรองเท้าคุณ แถมกล้องโดรนยังจับภาพเงาคนถือทัพพีได้ชัดเจน?",
+        "leadLineEn": "Fascinating... Then care to explain why this chili-paste packet landed beside your flip-flop, and why our night drone caught a ladle-wielding silhouette?",
+        "choices": [
+          {
+            "id": "c2-decoy",
+            "labelTh": "บอกว่าซองพริกเผาเอาไว้ทาไล่ยุงป่าตามภูมิปัญญาชาวบ้าน",
+            "labelEn": "Claim chili paste is your secret folk mosquito repellent",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-sleepwalk",
+            "labelTh": "เปิดโหมดละเมอเดินเพราะขาดคาร์โบไฮเดรตจนสมองสั่งการอัตโนมัติ",
+            "labelEn": "Plead carb-deprived sleepwalking on autopilot",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.game-show-stage",
+        "locationHeaderTh": "เวทีสภาโหวตออกถ่ายทอดสด",
+        "locationHeaderEn": "Live Broadcast Elimination Stage",
+        "narrationTh": "พล็อตทวิสต์มาแบบไม่ทันตั้งตัว! พิธีกรกริชเป่านกหวีดพาทั้งเผ่าขึ้นเรือสปีดโบ๊ตตรงเข้าเวทีสตูดิโอสด จอยักษ์หลังเวทีฉายภาพอินฟราเรดตอนตีสามเห็นคุณซดน้ำซุปเสียงดังแจ๊บๆ ต่อหน้าผู้ชมทั้งประเทศ!",
+        "narrationEn": "Plot twist! Host Krit whistles everyone onto a speedboat straight to the live studio arena. The jumbotron blasts 3 AM thermal footage of you slurping broth in front of the entire nation!",
+        "leadLineTh": "ยินดีต้อนรับสู่สภาฉุกเฉินถ่ายทอดสดครับ! ภาพความร้อนจากโดรนฟ้องขนาดนี้ คุณยังมีข้ออ้างอะไรจะเปลี่ยนใจคนดูทางบ้านในสามสิบวินาทีสุดท้ายไหมครับ!",
+        "leadLineEn": "Welcome to our live emergency tribunal! With thermal drone proof blazing behind you, do you have any excuse left to sway home viewers in thirty seconds?",
+        "choices": [
+          {
+            "id": "c3-heroic",
+            "labelTh": "ชี้จอแล้วประกาศว่าคุณยอมลองชิมพิษแทนเผ่าเพราะสงสัยน้ำทะเลซึมเข้าหม้อ",
+            "labelEn": "Point at the screen and declare you taste-tested for seawater contamination",
+            "tone": "bold",
+            "primaryDelta": 20,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-counter",
+            "labelTh": "โยนประเด็นว่าภาพความร้อนเห็นเงาอีกคนถือตะเกียบสีชมพูอยู่ข้างหลัง",
+            "labelEn": "Zoom in on the thermal clip and point out a second silhouette holding pink chopsticks",
+            "tone": "risky",
+            "primaryDelta": 10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-sponsor",
+            "labelTh": "หันเข้ากล้องแล้วชมรสชาติมาม่าสปอนเซอร์จนทั้งสตูต้องปรบมือ",
+            "labelEn": "Turn to Camera One and deliver a tearful tribute to the sponsor's noodles",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 30,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.game-show-stage",
+        "locationHeaderTh": "โพเดียมตัดสิน — นับถอยหลังผลโหวต",
+        "locationHeaderEn": "Verdict Podium — Final Vote Countdown",
+        "narrationTh": "ไฟสปอตไลต์สีแดงหมุนวนทั่วสตูดิโอ ทีมงานส่งซิกว่ากราฟเรตติ้งพุ่งทะลุเพดาน ลินดาอ้าปากค้างเมื่อหน้าจอโหวตทางบ้านเริ่มพลิกกลับอย่างบ้าคลั่ง ส่วนข้าวปั้นยกนิ้วโป้งให้คุณแบบสั่นๆ",
+        "narrationEn": "Red spotlights sweep the arena while producers signal record-breaking live ratings. Linda's jaw drops as the home-viewer poll swings wildly, and Kaopun gives you a shaky thumbs-up.",
+        "leadLineTh": "คะแนนโหวตกำลังสูสีอย่างเหลือเชื่อครับ! เหลือคำให้การปิดท้ายประโยคเดียว ก่อนผมจะกดปุ่มเปิดคบเพลิงตัดสิน!",
+        "leadLineEn": "The live poll is neck-and-neck! One closing statement before I slam the torch verdict button!",
+        "choices": [
+          {
+            "id": "c4-promise",
+            "labelTh": "สาบานว่าจะจับปลามาทำต้มยำเลี้ยงทั้งเผ่าคืนนี้พร้อมโชว์สด",
+            "labelEn": "Swear to catch fish and cook a feast for the whole tribe tonight",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-villain",
+            "labelTh": "ยิ้มร้ายใส่กล้องแล้วประกาศว่านี่คือกลยุทธ์จิตวิทยาขั้นสูงสุดของซีซัน",
+            "labelEn": "Smirk into the lens and declare it the ultimate psychological play of the season",
+            "tone": "bold",
+            "primaryDelta": -10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.game-show-stage",
+        "locationHeaderTh": "บทสรุปสภาเกาะร้อยล้าน",
+        "locationHeaderEn": "Million-Baht Island Final Verdict",
+        "narrationTh": "เสียงกลองรัวจบลงพร้อมควันดรายไอซ์ที่พวยพุ่งรอบโพเดียม คบเพลิงประจำตัวของคุณสว่างวาบหรือดับวูบ ขึ้นอยู่กับศิลปะการแถที่คุณเพิ่งฝากไว้กลางรายการสด",
+        "narrationEn": "The drumroll snaps shut as dry ice floods the podium. Whether your torch blazes on or snuffs out depends entirely on the art of the excuse you just broadcast live.",
+        "leadLineTh": "และผลการตัดสินของทั้งเผ่าและผู้ชมทั่วประเทศในค่ำคืนนี้ก็คือ...",
+        "leadLineEn": "And the final verdict of the tribe and viewers nationwide tonight is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "วีรบุรุษนักชิมพิษประจำเผ่า",
+        "titleEn": "Heroic Tribe Taste-Tester",
+        "epilogueTh": "ทั้งเผ่าซึ้งน้ำตาไหลเชื่อสนิทว่าคุณยอมสละท้องตรวจคุณภาพเสบียง แถมสปอนเซอร์ยังส่งมาม่ามาให้เพิ่มอีกสิบลังเป็นรางวัลความทุ่มเท",
+        "epilogueEn": "The tribe buys your food-safety heroism completely, and the sponsor helicopters in ten bonus crates of instant noodles in honor of your dedication.",
+        "badgeTh": "เชฟกู้ชีพเกาะร้าง",
+        "badgeEn": "Island Safety Hero",
+        "secret": false,
+        "unlockHintTh": "รักษาความเชื่อใจเผ่าให้สูงและเน้นข้ออ้างสายเสียสละ",
+        "unlockHintEn": "Keep Tribe Trust high and lean into self-sacrificing excuses"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ตัวร้ายเรตติ้งถล่มทลาย",
+        "titleEn": "Ratings-Breaking Antihero",
+        "epilogueTh": "ไม่มีใครเชื่อคำแถของคุณสักคน แต่คนดูทางบ้านฮาจนโหวตเซฟคุณให้อยู่ต่อเพื่อปั่นดราม่าซีซันนี้ ลินดาถึงกับกุมขมับเพราะโดนแย่งซีนหมดเวที",
+        "epilogueEn": "Nobody believes a single word, yet home viewers laugh so hard they vote to keep you for pure chaos. Linda fumes as you steal her entire spotlight.",
+        "badgeTh": "ราชาดราม่าตีสาม",
+        "badgeEn": "3 AM Drama Monarch",
+        "secret": false,
+        "unlockHintTh": "ปั่นเรตติ้งดราม่าสดให้พุ่งสุดแม้ความเชื่อใจจะลดลง",
+        "unlockHintEn": "Max out Live Drama Rating even while Tribe Trust wobbles"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "คบเพลิงดับกลางน้ำซุป",
+        "titleEn": "Torch Snuffed in Broth",
+        "epilogueTh": "ข้าวปั้นเผลอเรอกลิ่นต้มยำใส่ไมค์บูมตอนคุณกำลังสรุปคำแถ ทั้งสตูเงียบกริบสามวินาทีก่อนพิธีกรจะกดดับคบเพลิงส่งคุณกลับฝั่งทันที",
+        "epilogueEn": "Kaopun accidentally burps tom-yum fumes directly into the boom mic mid-speech. After three seconds of dead silence, the host snuffs your torch on the spot.",
+        "badgeTh": "ผู้ต้องหาซองพริกเผา",
+        "badgeEn": "Chili-Paste Suspect",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ทั้งความเชื่อใจและเรตติ้งดราม่าตกลงพร้อมกัน",
+        "unlockHintEn": "Let both Tribe Trust and Live Drama Rating collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "พรีเซนเตอร์มาม่าสายฟ้าแลบ",
+        "titleEn": "Instant Brand Ambassador",
+        "epilogueTh": "คำแถชมรสชาติน้ำซุปตอนตีสามของคุณไวรัลติดเทรนด์อันดับหนึ่ง เจ้าของแบรนด์โทรเข้าสตูดิโอเซ็นสัญญาพรีเซนเตอร์ทันที คุณรอดโหวตแถมได้ค่าตัวก่อนชิงร้อยล้านอีก!",
+        "epilogueEn": "Your passionate 3 AM noodle tribute trends number one nationwide. The sponsor CEO calls the studio live to sign you as brand ambassador—you survive elimination with a paycheck!",
+        "badgeTh": "ตำนานซดสดได้สปอน",
+        "badgeEn": "Viral Broth Ambassador",
+        "secret": true,
+        "unlockHintTh": "หันเข้ากล้องสดแล้วเปลี่ยนวิกฤตมาม่าให้เป็นโฆษณาสปอนเซอร์สุดซึ้ง",
+        "unlockHintEn": "Pivot the live tribunal into an emotional tribute to the noodle sponsor"
+      }
+    ],
+    "situationsTh": [
+      "โดรนจับภาพความร้อนเห็นคุณซดน้ำซุปตอนตีสามกลางแคมป์",
+      "ลินดาชูซองผงปรุงรสยับๆ ที่ตกข้างรองเท้าแตะคุณขึ้นกลางวง",
+      "ข้าวปั้นแอบสะกิดบอกว่าลืมล้างคราบพริกเผาตรงมุมปากคุณ",
+      "พิธีกรเปิดสายโหวตสดให้คนดูทางบ้านตัดสินใน 30 วินาที"
+    ],
+    "situationsEn": [
+      "Thermal drone footage shows you slurping broth at 3 AM",
+      "Linda waves a crumpled seasoning packet found next to your sandal",
+      "Kaopun whispers that chili oil is still visible on your chin",
+      "The host opens a 30-second live audience vote on your fate"
+    ],
+    "words": {
+      "must": ["มาม่า", "โดรน", "ทัพพี", "เสียสละ", "เรตติ้ง"],
+      "banned": ["หิว", "แอบกิน", "อร่อย", "โกหก", "ยอมรับ"]
+    },
+    "directorSecretNotes": [
+      "If the player blames island monkeys, Host Krit should ask how monkeys learned to tear open a seasoning packet cleanly.",
+      "Kaopun secretly ate two of the six packs too; if pressured lightly, he panics and blurts out a helpful distraction.",
+      "Reward any excuse that turns the incident into a dramatic live-TV sponsor moment."
+    ]
+  },
+  {
+    "id": "s07-live-news-hot-mic",
+    "episodeNumber": 62,
+    "seasonId": "s07-survival-gameshow",
+    "flagship": true,
+    "titleTh": "ข่าวค่ำไมค์ค้าง: เผลอด่าสปอนเซอร์กลางสด",
+    "titleEn": "Evening News Hot Mic: Sponsor Roast Gone Live",
+    "hookTh": "นึกว่าเข้าโฆษณาแล้วเลยเผลอบ่นออกไมค์ว่าเครื่องดื่มสมุนไพรสปอนเซอร์รสชาติเหมือนน้ำต้มหญ้าหน้าสถานี—แต่ไฟออนแอร์ยังแดงจ้า!",
+    "hookEn": "Thinking it was a commercial break, you muttered on a hot mic that the headline herbal sponsor drink tastes like boiled lawn clippings—while the ON AIR light blazed red.",
+    "tropeInspirationTh": "ข่าวสดยามเย็นหลุดไมค์ค้างระดับตำนาน",
+    "tropeInspirationEn": "Classic live evening news broadcast hot-mic catastrophe",
+    "difficulty": 4,
+    "estimatedMinutes": 15,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.news-studio",
+    "secondaryBackdropId": "backdrop.game-show-stage",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "ใจสปอนเซอร์ใหญ่",
+      "primaryLabelEn": "Sponsor Goodwill",
+      "secondaryLabelTh": "ความนิ่งผู้ประกาศ",
+      "secondaryLabelEn": "Anchor Composure",
+      "startPrimary": 30,
+      "startSecondary": 55,
+      "initialStatusTh": "ห้องคอนโทรลชี้มือเป็นพัดลมให้คุณแก้ตัวด่วน",
+      "initialStatusEn": "Producers are frantically waving through the glass"
+    },
+    "cast": [
+      {
+        "id": "anchor-varin",
+        "role": "lead",
+        "nameTh": "พี่วารินทร์ ข่าวเจาะลึก",
+        "nameEn": "Senior Anchor Varin",
+        "titleTh": "ผู้ประกาศข่าวรุ่นใหญ่เจ้าของรายการ",
+        "titleEn": "Veteran Prime-Time News Anchor",
+        "assetId": "character.shark-vc",
+        "personalityTh": "สุขุมเยือกเย็นแต่นัยน์ตาแทบพ่นไฟเวลาลูกทีมทำรายการหลุดคิว",
+        "personalityEn": "Icy-calm on camera, volcanic fury behind the teleprompter when scripts derail",
+        "speechStyleTh": "น้ำเสียงนุ่มลึกชัดเจนแบบผู้ประกาศมืออาชีพ แต่แฝงแรงกดดันทุกคำถาม",
+        "speechStyleEn": "Velvet-smooth broadcast diction laced with razor-sharp pressure",
+        "catchphraseTh": "คุณผู้ชมครับ น้องเขาคงมีคำอธิบายเชิงวิทยาศาสตร์ให้เราฟังใช่ไหมครับ?",
+        "catchphraseEn": "Viewers at home, surely our co-anchor has a scientific explanation for that?",
+        "relationshipTh": "ผู้ประกาศข่าวคู่ที่กำลังเกร็งรอยยิ้มจนปวดแก้ม",
+        "relationshipEn": "Co-anchor clenching a broadcast smile through sheer panic",
+        "secretTipTh": "พี่วารินทร์เกลียดเดดแอร์ที่สุด ถ้าคุณไหลต่อด้วยโทนสารคดีวิชาการ เขาจะช่วยชงลูกให้ทันที",
+        "secretTipEn": "Varin despises dead air; pivot smoothly into documentary tone and he will lob you softballs",
+        "isGossipRisk": false
+      },
+      {
+        "id": "producer-boom",
+        "role": "ally",
+        "nameTh": "บูม ห้องคอนโทรล",
+        "nameEn": "Producer Boom",
+        "titleTh": "โปรดิวเซอร์เสียงสั่งผ่านหูฟังอินเอียร์",
+        "titleEn": "Panicking In-Ear Control Room Producer",
+        "assetId": "character.glasses-guy",
+        "personalityTh": "มือสั่น กาแฟหก แต่ไหวพริบดี ชอบพิมพ์ป้ายกระดาษคำใบ้ชูหน้ากล้อง",
+        "personalityEn": "Jittery and caffeinated, scribbles frantic cue cards behind the lens",
+        "speechStyleTh": "กระซิบเร็วรัวผ่านอินเอียร์ สลับเสียงถอนหายใจดังลั่น",
+        "speechStyleEn": "Rapid-fire ear-piece whispers punctuated by dramatic sighs",
+        "catchphraseTh": "อย่าเงียบ! ชมสมุนไพรเข้าไป! สปอนเซอร์ถือสายรออยู่!",
+        "catchphraseEn": "Do not freeze! Praise the herbs! The sponsor is on line one!",
+        "relationshipTh": "เพื่อนซี้หลังกระจกที่พร้อมตัดภาพช่วย",
+        "relationshipEn": "Control-room lifeline ready to cut camera angles",
+        "secretTipTh": "เล่นตามป้ายกระดาษของบูมที่เขียนว่า 'รสชาติธรรมชาติบริสุทธิ์ระดับป่าอเมซอน'",
+        "secretTipEn": "Follow Boom's cue card praising 'unfiltered botanical authenticity'",
+        "isGossipRisk": false
+      },
+      {
+        "id": "rep-kanya",
+        "role": "gossip",
+        "nameTh": "คุณกันยา ฝ่ายการตลาด",
+        "nameEn": "Marketing VP Kanya",
+        "titleTh": "ผู้แทนแบรนด์น้ำสมุนไพรเจ้าใหญ่",
+        "titleEn": "Furious Herbal Drink Brand Director",
+        "assetId": "cast.office-meeting.vip-client.neutral",
+        "personalityTh": "เป๊ะทุกตัวเลข ยอดขายคือชีวิต จ้องจับผิดทุกคำพูดเกี่ยวกับแบรนด์",
+        "personalityEn": "Obsessed with brand equity and tracks every syllable spoken about her drink",
+        "speechStyleTh": "พูดสุภาพช้าๆ แต่ทุกประโยคฟังเหมือนกำลังร่างจดหมายยกเลิกสัญญา",
+        "speechStyleEn": "Polite, measured delivery that sounds like a contract termination notice",
+        "catchphraseTh": "คำว่าน้ำต้มหญ้าเมื่อสักครู่ หมายถึงสารสกัดออร์แกนิกของเราหรือคะ?",
+        "catchphraseEn": "When you said boiled grass, were you referring to our organic extract?",
+        "relationshipTh": "สปอนเซอร์หลักที่จ่ายงบรายการทั้งปี",
+        "relationshipEn": "Title sponsor funding the entire broadcast season",
+        "secretTipTh": "เปลี่ยนคำว่า 'น้ำต้มหญ้า' ให้กลายเป็นศัพท์เฉพาะสายสุขภาพระดับพรีเมียมที่เธอเอาไปทำแคมเปญต่อได้",
+        "secretTipEn": "Rebrand 'boiled grass' into an ultra-premium wellness buzzword she can monetize",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ทีมงานดันตัดสัญญาณสดข้ามไปเวทีแจกรางวัลใหญ่ของสปอนเซอร์ที่เปิดจอ LED ยักษ์ให้คุณกันยาจ้องหน้าคุณพร้อมแก้วน้ำสมุนไพรเต็มมือ!",
+    "plotTwistEn": "The switcher accidentally live-links your desk to the sponsor's giant giveaway stage—where VP Kanya is glaring at you on a 10-meter LED wall while holding a chilled bottle!",
+    "carryOverItemTh": "ขวดน้ำสมุนไพรสูตรเข้มข้นสีเขียวสะท้อนแสง",
+    "carryOverItemEn": "Neon-Green Extra-Strength Herbal Tonic Bottle",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.news-studio",
+        "locationHeaderTh": "สตูดิโอข่าวค่ำ — ไฟ ON AIR สว่างจ้า",
+        "locationHeaderEn": "Evening News Desk — ON AIR Light Blazing",
+        "narrationTh": "ประโยค 'โอ๊ย รสเหมือนน้ำต้มหญ้าหน้าตึก' ของคุณเพิ่งลอยเข้าบ้านคนดูสามล้านหลังคาเรือน กล้องหลักซูมเข้ามาใกล้หน้าคุณพอดี พี่วารินทร์หันมามองด้วยรอยยิ้มแข็งค้างราวกับหุ่นขี้ผึ้ง",
+        "narrationEn": "Your muttered 'Ugh, tastes like boiled lawn grass' just echoed into three million living rooms. Camera One pushes into a tight close-up as Anchor Varin turns with a wax-museum smile.",
+        "leadLineTh": "ครับคุณผู้ชม... เมื่อสักครู่เป็นคำเปรียบเทียบที่แปลกใหม่มากจากผู้ประกาศร่วมของเรา เชิญขยายความให้ชัดๆ ตรงนี้เลยครับ!",
+        "leadLineEn": "Well viewers... that was a bold flavor metaphor from our co-anchor. Please elaborate right now, live on air!",
+        "choices": [
+          {
+            "id": "c1-poetry",
+            "labelTh": "ยกแก้วชูขึ้นแล้วบอกว่า 'น้ำต้มหญ้า' คือคำชมขั้นสูงสุดของสายคลีนออร์แกนิก",
+            "labelEn": "Raise the bottle and call 'boiled grass' the highest organic wellness compliment",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-quote",
+            "labelTh": "แกล้งอ่านสคริปต์ต่อว่าคุณกำลังจำลองคอมเมนต์ของคนที่ยังไม่เคยลองดื่มจริง",
+            "labelEn": "Pretend you were dramatizing a skeptic's quote before tasting the real thing",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-cough",
+            "labelTh": "แกล้งสำลักเบาๆ แล้วอ้างว่าพูดผิดจากคำว่า 'น้ำต้มสมุนไพรหายาก'",
+            "labelEn": "Fake a cough and claim you tripped over the words 'rare herbal infusion'",
+            "tone": "sweet",
+            "primaryDelta": 5,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.news-studio",
+        "locationHeaderTh": "โต๊ะผู้ประกาศ — อินเอียร์ดังลั่น",
+        "locationHeaderEn": "Anchor Desk — Ear-Piece Meltdown",
+        "narrationTh": "บูมชูป้ายกระดาษที่เขียนด้วยปากกาเมจิกตัวเบ้อเร่อว่า 'ดื่มโชว์เดี๋ยวนี้ ห้ามทำหน้าเบ้!' แถมคุณยังเห็นสายเรียกเข้าจากฝ่ายการตลาดสปอนเซอร์กะพริบแดงบนหน้าจอโต๊ะข่าว",
+        "narrationEn": "Boom holds up a giant marker sign reading 'DRINK IT LIVE — DO NOT FLINCH!' Meanwhile, the sponsor's hotline flashes bright red on your desk monitor.",
+        "leadLineTh": "เพื่อพิสูจน์ว่าคุณหมายความอย่างนั้นจริงๆ คุณผู้ชมทางบ้านอยากเห็นคุณยกดื่มสดๆ สักอึกใหญ่เลยครับ!",
+        "leadLineEn": "To prove you truly meant it, our audience would love to watch you take a generous live sip right now!",
+        "choices": [
+          {
+            "id": "c2-gulp",
+            "labelTh": "กลั้นหายใจยกซดรวดเดียวแล้วทำตาโตชมว่าสดชื่นเหมือนวิ่งกลางทุ่งหญ้าสวิส",
+            "labelEn": "Hold your breath, chug it straight, and rave about Swiss-meadow freshness",
+            "tone": "bold",
+            "primaryDelta": 20,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-science",
+            "labelTh": "จิบปลายลิ้นแล้วบรรยายกลิ่นคลอโรฟิลล์ราวกับนักวิจารณ์ไวน์ระดับโลก",
+            "labelEn": "Sip delicately and critique its chlorophyll notes like a world-class sommelier",
+            "tone": "playful",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.game-show-stage",
+        "locationHeaderTh": "ลิงก์สดเวทีแคมเปญใหญ่ของสปอนเซอร์",
+        "locationHeaderEn": "Live Cross-Link to Sponsor's Mega Giveaway Stage",
+        "narrationTh": "ทันใดนั้นจอหลังโต๊ะข่าวตัดภาพสดไปที่เวทีแคมเปญแจกทองของสปอนเซอร์ คุณกันยายืนถือไมค์ท่ามกลางแสงไฟเวทีและคนดูนับพัน ก่อนจะจ้องกล้องยิงคำถามตรงเข้าหน้าคุณ!",
+        "narrationEn": "Suddenly the studio switcher links live to the sponsor's gold-giveaway arena. VP Kanya stands onstage before a thousand guests, locking onto the camera to grill you directly!",
+        "leadLineTh": "สวัสดีจากเวทีใหญ่ค่ะ! ดิฉันได้ยินคำว่าน้ำต้มหญ้าชัดเจนมาก อยากทราบว่าคุณตั้งใจจะสื่อถึงนวัตกรรมคลอโรฟิลล์สดของเรา หรือมีอะไรอยากชี้แจงต่อหน้าลูกค้าพันคนตรงนี้คะ?",
+        "leadLineEn": "Hello from our mega-stage! I heard 'boiled grass' loud and clear. Are you praising our cold-pressed chlorophyll, or would you like to explain yourself before a thousand customers?",
+        "choices": [
+          {
+            "id": "c3-campaign",
+            "labelTh": "เสนอสโลแกนสดเดี๋ยวนั้นว่า 'ขมอย่างหญ้า ปังอย่างทอง' ให้เธอเอาไปใช้เลย",
+            "labelEn": "Pitch a viral slogan on the spot: 'Raw as Grass, Rich as Gold!'",
+            "tone": "bold",
+            "primaryDelta": 25,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-honest-twist",
+            "labelTh": "บอกว่าเพราะมันไม่ใส่น้ำตาลปลอมเลยได้กลิ่นธรรมชาติแท้ๆ จนตกใจ",
+            "labelEn": "Explain you were shocked by zero artificial sugar and pure botanical power",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-dare",
+            "labelTh": "ท้าให้คุณกันยายกดื่มพร้อมกันบนเวทีเพื่อพิสูจน์ความเข้มข้นระดับสิบ",
+            "labelEn": "Challenge VP Kanya to a simultaneous live chug-off across both cameras",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.game-show-stage",
+        "locationHeaderTh": "เวทีแจกรางวัลสด — ยอดสั่งซื้อออนไลน์พุ่ง",
+        "locationHeaderEn": "Live Stage Feed — Real-Time Orders Spiking",
+        "narrationTh": "แฮชแท็ก #น้ำต้มหญ้าข่าวค่ำ พุ่งขึ้นเทรนด์อันดับหนึ่งภายในสองนาที ทีมมาร์เก็ตติ้งวิ่งมากระซิบข้างหูคุณกันยาว่ายอดสั่งซื้อออนไลน์พุ่งสามเท่าเพราะคนอยากลองชิมว่ามันเหมือนหญ้าจริงไหม!",
+        "narrationEn": "The hashtag #EveningNewsLawnJuice rockets to number one in two minutes. A marketer whispers to VP Kanya that online orders just tripled from curious viewers wanting to taste-test it!",
+        "leadLineTh": "ยอดขายกำลังวิ่งไม่หยุดเลยครับ! ก่อนตัดเข้าช่วงต่อไป ขอประโยคปิดท้ายที่จะฝากถึงคนดูที่กำลังกดสั่งซื้อตอนนี้เลยครับ!",
+        "leadLineEn": "Live orders are exploding! Before we toss to weather, give our viewers one unforgettable closing line!",
+        "choices": [
+          {
+            "id": "c4-legend",
+            "labelTh": "ชูขวดแล้วยิ้มหล่อบอกว่า 'ของดีไม่ต้องหวาน แค่เปิดใจรับรสชาติธรรมชาติ'",
+            "labelEn": "Hold up the bottle: 'Real wellness doesn't sugarcoat—taste pure nature!'",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-meme",
+            "labelTh": "พูดหน้าตายว่า 'ใครไม่เชื่อว่าสดจริง กดสั่งไปต้มแข่งกับสนามหญ้าหน้าบ้านได้เลย'",
+            "labelEn": "Deadpan: 'Doubt the freshness? Order a case and challenge your own front lawn!'",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.game-show-stage",
+        "locationHeaderTh": "หลังไฟ ON AIR ดับลง",
+        "locationHeaderEn": "Moments After the ON AIR Light Fades",
+        "narrationTh": "สัญญาณถ่ายทอดสดตัดเข้าช่วงโฆษณาอย่างเป็นทางการ ห้องส่งทั้งห้องเงียบสนิทเพื่อฟังเสียงโทรศัพท์จากห้องผู้บริหารว่าคืนนี้คุณจะได้โบนัสหรือซองขาว",
+        "narrationEn": "The broadcast finally cuts to commercials. The entire studio freezes as the executive hotline rings to deliver either a bonus check or a pink slip.",
+        "leadLineTh": "จบรายการแล้วครับ... สายจากคุณกันยาต่อเข้ามาพอดี มาฟังกันว่าชะตาเก้าอี้ผู้ประกาศของคุณจะเป็นยังไง",
+        "leadLineEn": "We're off air... Kanya's calling the desk right now. Let's hear the fate of your anchor chair.",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "พลิกวิกฤตเป็นพรีเซนเตอร์สายคลีน",
+        "titleEn": "Crisis-to-Campaign Legend",
+        "epilogueTh": "คุณกันยาประทับใจไหวพริบที่เปลี่ยนคำบ่นเป็นจุดขายไร้สารปรุงแต่ง พี่วารินทร์ตบบ่าชมไม่หยุด ส่วนคุณได้เลื่อนขั้นเป็นพิธีกรช่วงไลฟ์สไตล์ทันที",
+        "epilogueEn": "Kanya loves how you spun the slip into a zero-sugar badge of honor. Varin claps your shoulder in awe, and you land your own prime-time lifestyle segment.",
+        "badgeTh": "นักแก้เกมหน้ากล้อง",
+        "badgeEn": "Live Broadcast Wizard",
+        "secret": false,
+        "unlockHintTh": "ทำให้ทั้งใจสปอนเซอร์และความนิ่งผู้ประกาศพุ่งสูง",
+        "unlockHintEn": "Keep both Sponsor Goodwill and Anchor Composure high"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "เจ้าพ่อมีมข่าวค่ำแห่งปี",
+        "titleEn": "Viral News Meme Icon",
+        "epilogueTh": "แม้คุณกันยาจะยังคิ้วกระตุก แต่สินค้าขาดตลาดทั่วประเทศภายในหนึ่งชั่วโมง สถานีจึงจำใจเก็บคุณไว้ต่อเพราะคนดูรอคอยความหลุดของคุณทุกเย็น",
+        "epilogueEn": "Kanya's eye still twitches, yet the tonic sells out nationwide in an hour. The network keeps you on air because viewers tune in daily hoping for another slip.",
+        "badgeTh": "ไมค์ค้างสร้างตำนาน",
+        "badgeEn": "Hot-Mic Legend",
+        "secret": false,
+        "unlockHintTh": "เน้นความกวนและความนิ่งหน้าตายให้ติดเทรนด์โซเชียล",
+        "unlockHintEn": "Lean into deadpan viral comedy and composure"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "โดนย้ายไปอ่านข่าวพยากรณ์ฝนตีสี่",
+        "titleEn": "Demoted to 4 AM Weather",
+        "epilogueTh": "คุณเผลอทำหน้าเบ้ตอนยกดื่มโชว์กลางกล้องซูมระดับ 4K สปอนเซอร์สั่งถอนโฆษณาครึ่งเดือน และคุณถูกย้ายไปรายงานสภาพอากาศกะตีสี่พร้อมน้ำสมุนไพรหนึ่งลัง",
+        "epilogueEn": "You visibly winced during the 4K close-up sip. The sponsor pauses ads for two weeks, and you are reassigned to the 4 AM drizzle report with a complimentary crate of grass juice.",
+        "badgeTh": "ผู้ประกาศกะตีสี่",
+        "badgeEn": "4 AM Weather Exile",
+        "secret": false,
+        "unlockHintTh": "ทำใจสปอนเซอร์พังและเสียอาการหน้ากล้อง",
+        "unlockHintEn": "Tank Sponsor Goodwill and lose Anchor Composure"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "รุ่นลิมิเต็ดสูตรสนามหญ้าหน้าตึก",
+        "titleEn": "Limited-Edition Lawn Reserve",
+        "epilogueTh": "สโลแกนสด 'ขมอย่างหญ้า ปังอย่างทอง' ของคุณถูกปั๊มลงข้างขวดรุ่นลิมิเต็ดภายในสัปดาห์เดียว แถมคุณยังได้ส่วนแบ่งยอดขายจนซื้อสถานีข่าวเล็กๆ ได้ครึ่งตึก!",
+        "epilogueEn": "Your improvised slogan 'Raw as Grass, Rich as Gold' is printed onto a limited-edition bottle within a week—with royalties big enough to buy half the newsroom!",
+        "badgeTh": "เจ้าพ่อสโลแกนสด",
+        "badgeEn": "Improvised Ad Mogul",
+        "secret": true,
+        "unlockHintTh": "คิดสโลแกนสดให้คุณกันยาบนเวทีแจกรางวัลพร้อมซดโชว์แบบไม่กะพริบตา",
+        "unlockHintEn": "Chug without flinching and pitch a killer slogan live on the sponsor stage"
+      }
+    ],
+    "situationsTh": [
+      "ไฟ ON AIR ยังแดงจ้าตอนคุณบ่นว่ารสเหมือนน้ำต้มหญ้า",
+      "บูมชูป้ายกระดาษสั่งให้ยกดื่มโชว์ห้ามทำหน้าเบ้",
+      "จอยักษ์ตัดสดไปหาคุณกันยาที่ยืนถือขวดสมุนไพรอยู่บนเวที",
+      "แฮชแท็ก #น้ำต้มหญ้าข่าวค่ำ ขึ้นเทรนด์อันดับหนึ่งแบบเรียลไทม์"
+    ],
+    "situationsEn": [
+      "The ON AIR light stays red while you roast the herbal drink",
+      "Boom waves a cue card ordering a straight-faced live sip",
+      "The studio cross-links to VP Kanya holding the drink onstage",
+      "A viral lawn-juice hashtag tops trending charts in real time"
+    ],
+    "words": {
+      "must": ["สมุนไพร", "คลอโรฟิลล์", "ธรรมชาติ", "สดชื่น", "ออแกนิก"],
+      "banned": ["ไม่อร่อย", "เหม็นเขียว", "ขมปี๋", "คายทิ้ง", "พลาด"]
+    },
+    "directorSecretNotes": [
+      "If the player tries to deny speaking, Anchor Varin reminds them the clip already has 400k replays.",
+      "VP Kanya secretly hates overly corporate jargon; punchy, self-aware viral marketing wins her over fastest.",
+      "Keep Producer Boom feeding comedic panic updates through the ear-piece."
+    ]
+  },
+  {
+    "id": "s07-buzzer-bluff-million",
+    "episodeNumber": 63,
+    "seasonId": "s07-survival-gameshow",
+    "flagship": false,
+    "titleTh": "ปุ่มไฟล้านบาท: กดไวแต่ไม่รู้คำตอบ",
+    "titleEn": "Million-Baht Buzzer: Fast Hand, Blank Brain",
+    "hookTh": "รอบชิงเกมโชว์ตอบคำถาม คุณเผลอตบปุ่มไฟไวเกินเหตุก่อนพิธีกรอ่านโจทย์จบ—และตอนนี้หัวโล่งสนิทต่อหน้าคนดูทั้งฮอลล์!",
+    "hookEn": "In the million-baht quiz finale, you reflex-slammed the golden buzzer before the question finished—and now your brain is totally blank in front of a packed arena.",
+    "tropeInspirationTh": "เกมโชว์กดปุ่มไฟชิงเงินล้านที่ต้องแถให้ดูเหมือนอัจฉริยะ",
+    "tropeInspirationEn": "High-pressure million-baht quiz buzzer bluffing showdown",
+    "difficulty": 3,
+    "estimatedMinutes": 12,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.game-show-stage",
+    "secondaryBackdropId": "backdrop.news-studio",
+    "bgmId": "audio.bgm.lobby",
+    "relationship": {
+      "primaryLabelTh": "ความน่าเชื่อถือ",
+      "primaryLabelEn": "Genius Credibility",
+      "secondaryLabelTh": "เสียงเชียร์คนดู",
+      "secondaryLabelEn": "Studio Crowd Hype",
+      "startPrimary": 40,
+      "startSecondary": 65,
+      "initialStatusTh": "ปุ่มไฟแดงสว่างวาบพร้อมนาฬิกานับถอยหลัง 15 วิ",
+      "initialStatusEn": "Your buzzer blares red with 15 seconds ticking down"
+    },
+    "cast": [
+      {
+        "id": "mc-tan",
+        "role": "lead",
+        "nameTh": "พิธีกรแทน สายฟ้าแลบ",
+        "nameEn": "MC Tan Lightning",
+        "titleTh": "พิธีกรเกมโชว์สายจับผิดความมั่นใจ",
+        "titleEn": "Razor-Sharp Quiz Show Host",
+        "assetId": "cast.office-meeting.senior-hype.neutral",
+        "personalityTh": "เอเนอร์จี้ล้นเวที ชอบชงมุกให้ผู้เข้าแข่งขันมั่นหน้าจนตกม้าตาย",
+        "personalityEn": "Hyper-energetic host who loves hyping overconfident players into hilarious traps",
+        "speechStyleTh": "พูดจังหวะเร้าใจ สลับกระซิบเสียงเบาตอนถามว่า 'มั่นใจนะครับ?'",
+        "speechStyleEn": "Rapid arena hype suddenly dropping to an ominous whisper of 'Final answer?'",
+        "catchphraseTh": "มือไวขนาดนี้ ต้องคำตอบระดับโนเบลแล้วครับ!",
+        "catchphraseEn": "A buzzer slap that fast deserves a Nobel-level answer!",
+        "relationshipTh": "พิธีกรจอมปั่นบนเวที",
+        "relationshipEn": "Mischievous quiz show emcee",
+        "secretTipTh": "พิธีกรแพ้คำศัพท์วิชาการยาวๆ ที่ฟังดูจริงจัง ถ้าคุณร่ายทฤษฎีแบบมั่นใจ เขาจะลังเลไม่กล้ากดผิดทันที",
+        "secretTipEn": "MC Tan gets rattled by confident pseudo-academic jargon—sound authoritative to stall the buzzer",
+        "isGossipRisk": false
+      },
+      {
+        "id": "cheer-mook",
+        "role": "ally",
+        "nameTh": "มุก กองเชียร์หน้าเวที",
+        "nameEn": "Mook the Front-Row Pal",
+        "titleTh": "เพื่อนซี้ถือป้ายไฟคอยใบ้คำจากแถวหน้า",
+        "titleEn": "Front-Row Friend Sending Chaotic Hand Signals",
+        "assetId": "avatar.f4-chaotic",
+        "personalityTh": "ตั้งใจช่วยสุดชีวิตแต่ท่าใบ้คำอ่านยากเหมือนรหัสมอร์สจากต่างดาว",
+        "personalityEn": "Eager to help, yet her charades look like alien semaphore",
+        "speechStyleTh": "กระซิบปากเปล่าสลับทำมือเป็นรูปวงกลมและสี่เหลี่ยมมั่วไปหมด",
+        "speechStyleEn": "Mouths silent syllables while flailing wildly in unreadable charades",
+        "catchphraseTh": "คำตอบมันเกี่ยวกับ... เอ่อ... ก้อนกลมๆ ที่บินได้มั้ง!",
+        "catchphraseEn": "It's about a... uh... round thing that maybe flies!",
+        "relationshipTh": "เพื่อนสนิทผู้หวังดีแต่ใบ้ผิดตลอด",
+        "relationshipEn": "Well-meaning friend whose hints cause chaos",
+        "secretTipTh": "อย่าเดาตามท่ามือมุกตรงๆ ให้เอาท่ามือเธอมาอ้างว่าเป็นหลักฐานการทดลองฟิสิกส์แทน",
+        "secretTipEn": "Don't trust Mook's literal charades—reframe her wild gestures as a kinetic physics demonstration",
+        "isGossipRisk": false
+      },
+      {
+        "id": "prof-somchai",
+        "role": "gossip",
+        "nameTh": "ดร.สมชาย จอมเช็กแฟกต์",
+        "nameEn": "Dr. Somchai Fact-Check",
+        "titleTh": "กรรมการวิชาการประจำรายการ",
+        "titleEn": "Strict Academic Fact-Checker",
+        "assetId": "character.gen-1c00f7",
+        "personalityTh": "เจ้าระเบียบ ขยับแว่นทุกสามวินาที ไม่ยอมปล่อยผ่านแม้แต่ทศนิยมตำแหน่งที่สี่",
+        "personalityEn": "Pedantic scholar who adjusts his glasses every three seconds and hunts tiny errors",
+        "speechStyleTh": "พูดช้า ชัด เหมือนกำลังตรวจวิทยานิพนธ์นักศึกษาปีสี่",
+        "speechStyleEn": "Slow, clipped academic cadence like a strict thesis defense examiner",
+        "catchphraseTh": "อ้างอิงจากตำราเล่มไหนครับ? ผมไม่เคยเห็นคำตอบนี้มาก่อน!",
+        "catchphraseEn": "Which peer-reviewed textbook are you citing? I have never heard this!",
+        "relationshipTh": "กรรมการผู้ตัดสินคำตอบล้านบาท",
+        "relationshipEn": "Lead judge guarding the million-baht vault",
+        "secretTipTh": "ชวน ดร.สมชาย ถกประเด็นนิยามของโจทย์จนเขาเริ่มสงสัยว่าโจทย์เองต่างหากที่กำกวม",
+        "secretTipEn": "Question the wording of the trivia prompt itself until Dr. Somchai doubts the writers",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "คำแถทฤษฎีมั่วนิ่มของคุณดันสะดุดหูห้องข่าวที่เชื่อมสัญญาณมาทำสกู๊ปพิเศษ จนเชิญคุณไปดีเบตสดในสตูดิโอข่าวกับ ดร.สมชาย ทันที!",
+    "plotTwistEn": "Your improvised nonsense theory catches the ear of the sister newsroom, which immediately pulls you and Dr. Somchai onto a live fact-check debate desk!",
+    "carryOverItemTh": "ปุ่มไฟทองคำที่กดแรงจนสปริงค้าง",
+    "carryOverItemEn": "Golden Buzzer With a Jammed Spring",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.game-show-stage",
+        "locationHeaderTh": "เวทีศึกปุ่มไฟสายฟ้า — รอบชิงหนึ่งล้านบาท",
+        "locationHeaderEn": "Lightning Buzzer Arena — Million-Baht Final",
+        "narrationTh": "พิธีกรเพิ่งอ่านไปแค่คำว่า 'สิ่งมีชีวิตชนิดใดที่มีสามหัวใจและ...' มือคุณก็ลั่นตบปุ่มไฟดังปังเพราะกลัวคู่แข่งแย่งกด ไฟสปอตไลต์สาดเข้าหน้าคุณทันทีพร้อมเสียงเงียบกริบทั้งฮอลล์",
+        "narrationEn": "The host barely gets out 'Which creature possesses three hearts and...' before your palm slams the buzzer on pure reflex. Spotlights blind you as the studio falls dead silent.",
+        "leadLineTh": "โอ้โห! ยังอ่านโจทย์ไม่ทันจบเลยครับ! เชิญตอบคำถามชิงเงินหนึ่งล้านบาทเดี๋ยวนี้เลยครับ!",
+        "leadLineEn": "Whoa! I didn't even finish the sentence! Give us your million-baht answer right now!",
+        "choices": [
+          {
+            "id": "c1-stall",
+            "labelTh": "ทำหน้าเข้มถามกลับว่า 'หมายถึงหัวใจทางชีววิทยา หรือหัวใจทางวรรณกรรมครับ?'",
+            "labelEn": "Frown deeply: 'Do you mean biological hearts or metaphorical literary hearts?'",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-mook",
+            "labelTh": "แอบมองมือมุกที่ทำท่าหนวดยุบยับแล้วตะโกนเดาว่า 'หมึกยักษ์สายพันธุ์พิเศษ!'",
+            "labelEn": "Read Mook's wiggly fingers and shout 'A specialized giant octopus!'",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-mechanical",
+            "labelTh": "ชี้ไปที่ปุ่มไฟแล้วอ้างว่าไฟฟ้าสถิตจากพรมเวทีดูดมือลงไปเอง",
+            "labelEn": "Blame static electricity from the studio carpet for magnetizing your palm",
+            "tone": "risky",
+            "primaryDelta": -10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.game-show-stage",
+        "locationHeaderTh": "กลางเวที — ดร.สมชาย ขยับแว่น",
+        "locationHeaderEn": "Center Stage — Dr. Somchai Adjusts His Glasses",
+        "narrationTh": "ดร.สมชาย ลุกขึ้นยืนจากโต๊ะกรรมการพร้อมเปิดแฟ้มหนาเตอะ ปรากฏว่าโจทย์เต็มๆ ถามถึง 'สีเลือด' ของสิ่งมีชีวิตนั้นในอุณหภูมิต่ำ ซึ่งคุณไม่รู้แม้แต่นิดเดียว!",
+        "narrationEn": "Dr. Somchai rises from the judges' table with a thick binder. Turns out the full question asked for the creature's exact blood color at sub-zero temperatures—and you have zero clue!",
+        "leadLineTh": "ดร.สมชาย ส่งสัญญาณขอรายละเอียดเพิ่มครับ! ถ้ารู้จริงช่วยบอกเหตุผลทางวิทยาศาสตร์ด้วยว่าทำไมต้องเป็นคำตอบนี้!",
+        "leadLineEn": "Dr. Somchai demands elaboration! If you truly know it, explain the scientific mechanism behind your answer!",
+        "choices": [
+          {
+            "id": "c2-copper",
+            "labelTh": "ร่ายศัพท์มั่วแบบเนียนๆ เรื่อง 'การสะท้อนแสงสีครามของออกซิเจนใต้ทะเลลึก'",
+            "labelEn": "Spin smooth jargon about 'deep-sea indigo oxygen refraction'",
+            "tone": "bold",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-drama",
+            "labelTh": "ดึงดราม่าว่าตอนเด็กเคยอ่านสารานุกรมกับคุณปู่จนจำขึ้นใจแต่ขอไม่สปอยล์เด็กทางบ้าน",
+            "labelEn": "Say you memorized it with your grandpa but don't want to spoil curious kids at home",
+            "tone": "sweet",
+            "primaryDelta": 5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.news-studio",
+        "locationHeaderTh": "ห้องข่าวด่วน — ตัดเข้าช่วงเช็กแฟกต์สด",
+        "locationHeaderEn": "Breaking News Studio — Live Fact-Check Segment",
+        "narrationTh": "พีคกว่าที่คิด! ช่องข่าวในเครือตัดสัญญาณสดดึงคุณกับ ดร.สมชาย เข้าห้องข่าวข้างๆ เพื่อวิเคราะห์ 'ทฤษฎีใหม่สุดล้ำ' ที่คุณเพิ่งด้นสดเมื่อกี้ ต่อหน้ากราฟิก 3D สุดอลังการ!",
+        "narrationEn": "Wild twist! The sister news channel pulls you and Dr. Somchai straight into the adjacent news studio to dissect your improvised 'breakthrough theory' beside glossy 3D graphics!",
+        "leadLineTh": "ดร.สมชาย บอกว่าคำอธิบายของคุณไม่ตรงตำราสักบรรทัดเลยครับ แต่คนดูทางบ้านกำลังทึ่งมาก คุณจะยืนยันคำแถเดิมหรือพลิกตำราโชว์ดีครับ?",
+        "leadLineEn": "Dr. Somchai insists your theory matches zero textbooks, yet viewers are mesmerized. Double down or rewrite science live?",
+        "choices": [
+          {
+            "id": "c3-critique",
+            "labelTh": "ชี้ว่าตำราของ ดร.สมชาย ตีพิมพ์ตั้งแต่ปี 2012 ยังไม่อัปเดตงานวิจัยใต้สมุทรล่าสุด",
+            "labelEn": "Claim Dr. Somchai's 2012 textbook hasn't caught up with latest oceanography",
+            "tone": "bold",
+            "primaryDelta": 20,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-humble",
+            "labelTh": "ยิ้มกว้างแล้วยอมรับว่าคุณแค่เดาจากเซนส์มนุษย์แต่ดันใกล้เคียงความจริงอย่างน่าขนลุก",
+            "labelEn": "Grin and admit pure human intuition got eerily close to the truth",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-challenge",
+            "labelTh": "ท้าให้ทีมข่าวเสิร์ชสดกลางจอเลยว่าคำตอบหลักเรื่องหมึกเลือดสีฟ้าถูกหรือไม่",
+            "labelEn": "Dare the newsroom to live-verify blue octopus blood right on the big screen",
+            "tone": "risky",
+            "primaryDelta": 25,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.news-studio",
+        "locationHeaderTh": "โต๊ะเช็กแฟกต์สด — ผลตรวจจากห้องสมุดกลางมาถึงแล้ว",
+        "locationHeaderEn": "Fact-Check Desk — Live Verification Arrives",
+        "narrationTh": "กราฟิกบนจอข่าวหมุนติ้วก่อนโชว์คำว่า 'หมึกยักษ์มี 3 หัวใจและเลือดสีน้ำเงินจากทองแดง' ทำเอา ดร.สมชาย กะพริบตาปริบๆ เพราะแก่นคำตอบของคุณดันเฉียดถูกอย่างปาฏิหาริย์!",
+        "narrationEn": "The verification graphic flashes: 'Octopuses have 3 hearts and copper-based blue blood.' Dr. Somchai blinks rapidly—your reckless guess miraculously landed right on the bullseye!",
+        "leadLineTh": "พระเจ้าช่วย! แก่นคำตอบมันดันตรงความจริงครับ! เหลือแค่คุณปิดจ๊อบให้ ดร.สมชาย ยอมเซ็นอนุมัติเช็คหนึ่งล้านบาทเท่านั้น!",
+        "leadLineEn": "Unbelievable! The core fact actually checks out! Now close the deal so Dr. Somchai signs off on the million-baht check!",
+        "choices": [
+          {
+            "id": "c4-respect",
+            "labelTh": "ยกมือไหว้ ดร.สมชาย แล้วบอกว่าทั้งหมดได้แรงบันดาลใจจากเลกเชอร์ของอาจารย์เอง",
+            "labelEn": "Wai politely and credit Dr. Somchai's own past lectures for your brilliance",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-micdrop",
+            "labelTh": "เคาะโต๊ะข่าวเบาๆ แล้วบอกว่า 'บางครั้งสัญชาตญาณก็ไวกว่าปุ่มไฟครับ'",
+            "labelEn": "Tap the news desk: 'Sometimes instinct moves faster than any golden buzzer.'",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.news-studio",
+        "locationHeaderTh": "วินาทีประกาศผลเช็คเงินล้าน",
+        "locationHeaderEn": "Million-Baht Check Verdict",
+        "narrationTh": "ไฟสีทองบนเวทีและห้องข่าวสว่างเชื่อมกันเป็นฉากเดียว พิธีกรแทนชูเช็คใบยักษ์ขึ้นรอฟังคำพยักหน้าสุดท้ายจาก ดร.สมชาย",
+        "narrationEn": "Golden stage lights link both studios into one grand finale. MC Tan holds up the oversized check awaiting Dr. Somchai's final nod.",
+        "leadLineTh": "ดร.สมชายครับ... ตกลงเราจ่ายเงินรางวัลหนึ่งล้านบาทให้ผู้เข้าแข่งขันมือไวคนนี้ไหมครับ?",
+        "leadLineEn": "Dr. Somchai... do we award the million-baht prize to our fastest buzzer in history?",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "แชมป์ปุ่มไฟอัจฉริยะสายมั่ว",
+        "titleEn": "Accidental Genius Champion",
+        "epilogueTh": "ดร.สมชาย พยักหน้ายอมรับอย่างจำนน คุณคว้าเช็คหนึ่งล้านบาทกลับบ้านพร้อมแบ่งให้มุกไปกินบุฟเฟ่ต์หมึกยักษ์ฉลองสามวันติด",
+        "epilogueEn": "Dr. Somchai nods in stunned defeat. You walk away with the million-baht check and treat Mook to three straight days of seafood buffet.",
+        "badgeTh": "มือตบปุ่มทองคำ",
+        "badgeEn": "Golden Buzzer Savant",
+        "secret": false,
+        "unlockHintTh": "รักษาความน่าเชื่อถือสูงและปิดเกมอย่างสุภาพ",
+        "unlockHintEn": "Keep Genius Credibility high and seal the deal gracefully"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "รางวัลขวัญใจคนดูแต่ชวดเงินล้าน",
+        "titleEn": "Fan-Favorite Runner-Up",
+        "epilogueTh": "กรรมการตัดสิทธิ์คำอธิบายมั่วไปครึ่งคะแนน แต่คนดูฮาจนโหวตให้คุณได้รางวัลป๊อปปูลาร์โหวตหนึ่งแสนบาทแทน แถมยังได้งานพิธีกรสายวาไรตี้เพิ่ม",
+        "epilogueEn": "Judges dock half a point for your wild physics, yet viewers vote you the 100,000-baht Fan Favorite prize—plus a variety show hosting gig.",
+        "badgeTh": "สายแถเรตติ้งพุ่ง",
+        "badgeEn": "Crowd-Favorite Bluffer",
+        "secret": false,
+        "unlockHintTh": "ทำเสียงเชียร์คนดูให้ทะลุเพดานแม้หลักฐานวิชาการจะสั่นคลอน",
+        "unlockHintEn": "Skyrocket Crowd Hype even with shaky textbook accuracy"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "โดนจับได้ว่าเดามั่วกลางข่าวสด",
+        "titleEn": "Exposed Live on Fact-Check",
+        "epilogueTh": "คุณดันจำสลับบอกว่าหมึกมีเลือดสีชมพูเพราะกินสตรอว์เบอร์รีทะเล ดร.สมชาย กดออดสีแดงยาวสิบวินาทีจนทั้งฮอลล์หัวเราะลั่น",
+        "epilogueEn": "You mistakenly claim octopuses have pink blood from eating sea strawberries. Dr. Somchai leans on the red fail-horn for ten full seconds as the arena erupts.",
+        "badgeTh": "ผู้แพ้ปุ่มไฟลั่น",
+        "badgeEn": "Premature Buzzer Victim",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความน่าเชื่อถือพังทลายต่อหน้า ดร.สมชาย",
+        "unlockHintEn": "Let Genius Credibility crater in front of Dr. Somchai"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "อาจารย์รับเชิญจำเป็นประจำรายการ",
+        "titleEn": "Surprise Guest Professor",
+        "epilogueTh": "คำแถท้าเสิร์ชสดบวกกับมุกยกเครดิตให้เลกเชอร์ของ ดร.สมชาย ทำเอาอาจารย์ปลื้มจนชวนคุณมาร่วมเป็นกรรมการรับเชิญซีซันหน้า แถมได้เช็คเงินล้านเต็มจำนวน!",
+        "epilogueEn": "Daring live verification and crediting Dr. Somchai's lectures melts his heart—he hands over the full million and invites you onto next season's judging panel!",
+        "badgeTh": "ลูกศิษย์กิตติมศักดิ์",
+        "badgeEn": "Honorary Quiz Scholar",
+        "secret": true,
+        "unlockHintTh": "ท้าทีมข่าวเสิร์ชสดแล้วตบท้ายด้วยยกเครดิตให้ ดร.สมชาย อย่างแนบเนียน",
+        "unlockHintEn": "Challenge live news verification, then graciously credit Dr. Somchai"
+      }
+    ],
+    "situationsTh": [
+      "เผลอตบปุ่มไฟก่อนพิธีกรอ่านโจทย์จบทั้งประโยค",
+      "มุกทำท่าใบ้คำจากแถวหน้าเหมือนกำลังรำมวยจีน",
+      "ดร.สมชาย เปิดแฟ้มตำราจี้ถามกลไกวิทยาศาสตร์สดกลางจอ",
+      "ทีมข่าวดึงคุณไปดีเบตเช็กแฟกต์กลางสตูดิโอข่าว"
+    ],
+    "situationsEn": [
+      "Slammed the buzzer before the host finished reading the prompt",
+      "Mook flashes indecipherable charades from the front row",
+      "Dr. Somchai flips open a textbook demanding scientific proof",
+      "The news desk drags you into a live fact-check debate"
+    ],
+    "words": {
+      "must": ["หัวใจ", "หมึกยักษ์", "สัญชาตญาณ", "วิจัย", "ปุ่มไฟ"],
+      "banned": ["เดา", "มั่ว", "ไม่รู้", "กดผิด", "ลืม"]
+    },
+    "directorSecretNotes": [
+      "The real trivia answer is octopus (3 hearts, copper-based blue blood), so reward players who bluff close to marine biology.",
+      "Dr. Somchai softens dramatically whenever his own academic reputation is flattered."
+    ]
+  },
+  {
+    "id": "s07-night-market-spy-mission",
+    "episodeNumber": 64,
+    "seasonId": "s07-survival-gameshow",
+    "flagship": false,
+    "titleTh": "ภารกิจลับตลาดโต้รุ่ง: ซ่อนธงทีมในหม้อลูกชิ้น",
+    "titleEn": "Night Market Spy Op: Flag in the Meatball Pot",
+    "hookTh": "เกมไล่ล่ากลางตลาดโต้รุ่ง คุณแอบยัดธงคุ้มกันของทีมคู่แข่งไว้หลังรถเข็นลูกชิ้น—แต่ดันจำร้านไม่ได้แถมแม่ค้ากำลังมองแรง!",
+    "hookEn": "During an urban chase show, you stashed the rival team's immunity flag behind a meatball cart—only to lose track of the stall while the vendor glares daggers.",
+    "tropeInspirationTh": "วาไรตี้วิ่งไล่ล่าดึงป้ายชื่อและภารกิจลับกลางเมือง",
+    "tropeInspirationEn": "High-energy urban chase variety show and hidden-flag mission",
+    "difficulty": 2,
+    "estimatedMinutes": 11,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.night-market",
+    "secondaryBackdropId": "backdrop.campsite",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "ความแนบเนียนสายลับ",
+      "primaryLabelEn": "Spy Stealth",
+      "secondaryLabelTh": "ใจแม่ค้าตลาดโต้รุ่ง",
+      "secondaryLabelEn": "Vendor Mercy",
+      "startPrimary": 50,
+      "startSecondary": 45,
+      "initialStatusTh": "ทีมนักล่าเดินเข้าซอยลูกชิ้นมาแล้วในระยะยี่สิบเมตร",
+      "initialStatusEn": "The hunter squad is twenty meters down the alley"
+    },
+    "cast": [
+      {
+        "id": "hunter-pek",
+        "role": "lead",
+        "nameTh": "เป๊ก หัวหน้าทีมนักล่า",
+        "nameEn": "Hunter Captain Pek",
+        "titleTh": "กัปตันทีมคู่แข่งสายตาเหยี่ยว",
+        "titleEn": "Hawk-Eyed Rival Chase Captain",
+        "assetId": "avatar.m2-street",
+        "personalityTh": "วิ่งไว สังเกตละเอียด เชื่อว่าตัวเองคือสายลับมือหนึ่งของรายการ",
+        "personalityEn": "Lightning-fast tracker convinced he is the show's greatest tactical genius",
+        "speechStyleTh": "พูดห้วนสั้นสไตล์หน่วยรบพิเศษ ชอบขมวดคิ้วเวลาเห็นคนทำตัวมีพิรุธ",
+        "speechStyleEn": "Clipped tactical radio lingo, squinting hard at anyone acting shady",
+        "catchphraseTh": "หยุดอยู่ตรงนั้น! ทำไมไม้ลูกชิ้นในมือมึงมีผ้าสีเหลืองติดอยู่!",
+        "catchphraseEn": "Freeze! Why is there yellow flag cloth tied to your meatball skewer?!",
+        "relationshipTh": "คู่แข่งผู้ตามล่าธงคุ้มกันคืน",
+        "relationshipEn": "Rival captain hunting down his stolen flag",
+        "secretTipTh": "เป๊กแพ้การชิงไหวชิงพริบแบบแกล้งยอมรับเรื่องเล็กเพื่อกลบเรื่องใหญ่",
+        "secretTipEn": "Pek falls for misdirection—confess a harmless snack crime to hide the flag heist",
+        "isGossipRisk": false
+      },
+      {
+        "id": "vendor-pajoy",
+        "role": "ally",
+        "nameTh": "ป้าจอย ลูกชิ้นระเบิด",
+        "nameEn": "Auntie Joy Meatballs",
+        "titleTh": "เจ้าของรถเข็นลูกชิ้นทอดชื่อดังประจำซอย",
+        "titleEn": "Legendary Alleyway Meatball Vendor",
+        "assetId": "character.gen-9b46d0",
+        "personalityTh": "เสียงดังใจดี แต่ห้ามใครมาทำน้ำจิ้มสูตรลับป้าหกเด็ดขาด",
+        "personalityEn": "Loud, warm-hearted, fiercely protective of her secret sweet-chili sauce",
+        "speechStyleTh": "พูดไทยคำสำเนียงแม่ค้าคล่องปรื๋อ ลงท้ายด้วย 'นะลูกนะ'",
+        "speechStyleEn": "Rapid, booming street-vendor banter overflowing with auntie energy",
+        "catchphraseTh": "จะถ่ายรายการอะไรก็ถ่ายไป แต่อย่าทำหม้อน้ำจิ้มป้าคว่ำนะลูก!",
+        "catchphraseEn": "Film whatever show you want, just don't spill my chili sauce pot!",
+        "relationshipTh": "เจ้าของพื้นที่ที่ถือชะตาที่ซ่อนธงไว้",
+        "relationshipEn": "Turf boss guarding the exact hiding spot",
+        "secretTipTh": "อุดหนุนลูกชิ้นป้าจอยสักสองร้อยบาทแล้วป้าจะช่วยกันทีมนักล่าให้แบบเนียนกริบ",
+        "secretTipEn": "Buy 200 baht of meatballs and Auntie Joy will run full interference against the hunters",
+        "isGossipRisk": false
+      },
+      {
+        "id": "cameraman-not",
+        "role": "gossip",
+        "nameTh": "น็อต ตากล้องสายปั่น",
+        "nameEn": "Cameraman Not",
+        "titleTh": "ตากล้องวิ่งตามที่ชอบซูมของกลาง",
+        "titleEn": "Mischievous Handheld Cameraman",
+        "assetId": "avatar.m1-eng",
+        "personalityTh": "รักความฮายิ่งกว่าชัยชนะของทีม ชอบแอบหันเลนส์ไปชี้เป้าให้คู่แข่งเห็น",
+        "personalityEn": "Loves comedy gold more than fairness; deliberately pans toward incriminating evidence",
+        "speechStyleTh": "พูดน้อยแต่หัวเราะคิกคักหลังกล้องตลอดเวลา",
+        "speechStyleEn": "Speaks little, mostly giggling ominously behind the viewfinder",
+        "catchphraseTh": "พี่ครับ ขออนุญาตซูมมุมถังน้ำแข็งข้างขาพี่หน่อยนะครับ ฮ่าๆ",
+        "catchphraseEn": "Mind if I zoom in on that cooler right beside your ankle? Hehe!",
+        "relationshipTh": "ตากล้องประจำตัวที่พร้อมขายเพื่อนเพื่อซีนตลก",
+        "relationshipEn": "Assigned cameraman happy to betray you for a punchline",
+        "secretTipTh": "ยื่นลูกชิ้นร้อนๆ ให้น็อตหนึ่งไม้ เขาจะยอมแพนกล้องหนีให้สามสิบวินาที",
+        "secretTipEn": "Bribe Not with a hot meatball skewer and he'll pan away for thirty priceless seconds",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "เสียงแตรจบภารกิจดังสนั่น! ทีมงานจับทุกคนขึ้นรถตู้กลับแคมป์กลางดึกเพื่อเปิดกระเป๋าตรวจค้นว่าใครแอบซ่อนธงคุ้มกันที่เปื้อนน้ำจิ้มลูกชิ้น!",
+    "plotTwistEn": "The mission horn blasts! Producers bundle everyone back to midnight base camp for a surprise bag search—for a missing flag dripping with sweet chili sauce!",
+    "carryOverItemTh": "ถุงลูกชิ้นทอดน้ำจิ้มชุ่มมีชายผ้าเหลืองโผล่",
+    "carryOverItemEn": "Sauce-Soaked Meatball Bag With Yellow Fabric Peeking Out",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.night-market",
+        "locationHeaderTh": "ซอยตลาดโต้รุ่ง — 21:45 น.",
+        "locationHeaderEn": "Night Market Food Alley — 9:45 PM",
+        "narrationTh": "ควันลูกชิ้นทอดหอมคลุ้งเต็มซอย เป๊กเดินแหวกฝูงชนเข้ามาพร้อมวิทยุสื่อสารในมือ ส่วนคุณกำลังยืนกอดถุงลูกชิ้นร้อนจี๋ที่มีชายธงสีเหลืองแอบแพลมออกมาครึ่งเซนติเมตร!",
+        "narrationEn": "Fried-meatball smoke fills the neon alley. Captain Pek pushes through the crowd walkie-talkie in hand, while you clutch a steaming snack bag with half a centimeter of yellow flag fabric peeking out!",
+        "leadLineTh": "เจอกันจนได้! พิกัดจีพีเอสธงทีมผมดับตรงซอยนี้พอดี คุณมาทำอะไรหน้ารถเข็นลูกชิ้นพร้อมเหงื่อท่วมหน้าครับ!",
+        "leadLineEn": "Gotcha! Our flag's GPS went dark in this exact alley. Why are you sweating buckets at a meatball cart?",
+        "choices": [
+          {
+            "id": "c1-foodvlog",
+            "labelTh": "แกล้งทำเป็นถ่ายรีวิวลูกชิ้นป้าจอยแล้วชวนเป๊กชิมฟรีหนึ่งไม้",
+            "labelEn": "Pretend you're filming a street-food review and offer Pek a free skewer",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-decoy",
+            "labelTh": "ชี้ไปทางร้านโรตีท้ายซอยแล้วบอกว่าเห็นเงาคนใส่เสื้อดำวิ่งหอบธงไปทางนั้น",
+            "labelEn": "Point toward the roti stall claiming a hooded runner sprinted that way",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 0,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-auntie",
+            "labelTh": "สั่งลูกชิ้นเพิ่มอีกสองร้อยบาทแล้วฝากป้าจอยช่วยถือถุงใบนั้นไว้ก่อน",
+            "labelEn": "Order 200 baht more meatballs and ask Auntie Joy to hold that bag",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.night-market",
+        "locationHeaderTh": "หน้ารถเข็นป้าจอย — น็อตเริ่มซูมกล้อง",
+        "locationHeaderEn": "Auntie Joy's Cart — Cameraman Zooms In",
+        "narrationTh": "น็อตตากล้องหัวเราะคิกคักพลางกดซูมเข้าใกล้ชายผ้าสีเหลืองที่โผล่จากถุง ป้าจอยขมวดคิ้วมองแล้วหันมากระซิบว่า 'นี่มันผ้ากันเปื้อนหรือธงรายการกันแน่ลูก?'",
+        "narrationEn": "Cameraman Not chuckles and zooms straight onto the peeking yellow cloth. Auntie Joy squints and mutters, 'Is that a napkin or a game-show flag, kid?'",
+        "leadLineTh": "เดี๋ยวนะครับ... ทำไมตากล้องคุณซูมแต่ถุงลูกชิ้น? ในถุงนั้นมีแค่ลูกชิ้นจริงๆ เหรอครับ!",
+        "leadLineEn": "Hold on... why is your cameraman zooming exclusively on that snack bag? Is it really just meatballs in there?",
+        "choices": [
+          {
+            "id": "c2-bribe-not",
+            "labelTh": "ยื่นลูกชิ้นร้อนๆ ให้น็อตหนึ่งไม้แล้วบอกว่าตากล้องหิวจนเบลอเลยซูมอาหาร",
+            "labelEn": "Hand Not a hot skewer and blame cameraman hunger for food close-ups",
+            "tone": "playful",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-sauce",
+            "labelTh": "บอกว่าสีเหลืองนั่นคือถุงพริกดองสูตรพิเศษของป้าจอย ห้ามเปิดเดี๋ยวกลิ่นฟุ้ง",
+            "labelEn": "Claim the yellow glint is Auntie Joy's extra-spicy pickled chili pouch",
+            "tone": "risky",
+            "primaryDelta": 10,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.campsite",
+        "locationHeaderTh": "แคมป์ฐานทัพกลางดึก — พิธีตรวจค้นของกลาง",
+        "locationHeaderEn": "Midnight Base Camp — Surprise Bag Inspection",
+        "narrationTh": "แตรจบเวลาดังลั่น! รถตู้รายการพาทุกทีมกลับมาตั้งแถวที่แคมป์ฐานทัพ เป๊กประกาศขอตรวจกระเป๋าทุกคนเพราะพบหยดน้ำจิ้มลูกชิ้นนำทางมาถึงเต็นท์ของคุณเป๊ะๆ!",
+        "narrationEn": "Time's up! Production vans haul every squad back to base camp. Pek demands a full bag audit after tracing a trail of sweet chili sauce straight to your tent!",
+        "leadLineTh": "หยดน้ำจิ้มสีส้มลากยาวจากรถตู้มาถึงรองเท้าคุณเลยครับ! เปิดถุงลูกชิ้นโชว์ต่อหน้าทั้งแคมป์เดี๋ยวนี้เลย!",
+        "leadLineEn": "A trail of sweet chili sauce leads from the van straight to your sneakers! Dump that meatball bag in front of camp right now!",
+        "choices": [
+          {
+            "id": "c3-swap",
+            "labelTh": "เปิดถุงเปล่าโชว์อย่างมั่นใจเพราะแอบฝากธงไว้กับรถเข็นป้าจอยพร้อมนัดส่งพรุ่งนี้แล้ว",
+            "labelEn": "Proudly dump the empty bag—you secretly left the flag with Auntie Joy for safe keeping",
+            "tone": "bold",
+            "primaryDelta": 25,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-napkin",
+            "labelTh": "รีบคว้าผ้าสีเหลืองมาเช็ดปากโชว์แล้วบอกว่าเป็นผ้าเช็ดหน้าลายทีมแฟนคลับ",
+            "labelEn": "Wipe your mouth with the yellow cloth claiming it's your lucky fan-club handkerchief",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-share",
+            "labelTh": "ยื่นลูกชิ้นแจกทั้งแคมป์ก่อนเบี่ยงประเด็นว่ากลิ่นน้ำจิ้มหอมจนใครก็เดินตาม",
+            "labelEn": "Pass out meatballs to the whole camp to distract from the sauce trail",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.campsite",
+        "locationHeaderTh": "กองไฟฐานทัพ — ป้าจอยโทรเข้ามาพอดี",
+        "locationHeaderEn": "Base Camp Bonfire — Auntie Joy Calls",
+        "narrationTh": "มือถือทีมงานดังขึ้นกะทันหัน ปลายสายคือป้าจอยที่โทรมาถามว่า 'ลูกชายลืมผ้าสีเหลืองไว้ในหม้อแตงกวาป้าหรือเปล่า' ทำเอาเป๊กหันขวับมาจ้องคุณตาเขม็ง!",
+        "narrationEn": "The producer's phone rings on speaker—it's Auntie Joy asking if 'that nice kid left a yellow cloth in her cucumber bucket.' Pek whips his head toward you!",
+        "leadLineTh": "ได้ยินชัดเต็มสองหูเลยครับ! ผ้าสีเหลืองในหม้อแตงกวาป้าจอย... คุณจะอธิบายว่ามันคืออะไรครับ!",
+        "leadLineEn": "Heard that loud and clear! A yellow cloth in Auntie Joy's cucumber bucket... care to explain?!",
+        "choices": [
+          {
+            "id": "c4-decoy-flag",
+            "labelTh": "หัวเราะเบาๆ แล้วบอกว่านั่นคือธงปลอมที่คุณจงใจล่อให้เป๊กเสียเวลา ส่วนของจริงซ่อนอยู่ที่อื่น",
+            "labelEn": "Chuckle and claim that's a decoy flag planted to waste Pek's time",
+            "tone": "bold",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-apology",
+            "labelTh": "บอกว่าผ้ากันเปื้อนป้าจอยติดมากับถุงลูกชิ้นเอง ไม่เกี่ยวกับธงทีมสักนิด",
+            "labelEn": "Insist Auntie Joy accidentally dropped her yellow apron into your takeaway order",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.campsite",
+        "locationHeaderTh": "สรุปคะแนนภารกิจลับกลางดึก",
+        "locationHeaderEn": "Midnight Spy Mission Verdict",
+        "narrationTh": "กรรมการรายการเดินถือซองผลคะแนนเข้ามาหน้ากองไฟ เสียงจิ้งหรีดดังแข่งกับเสียงหัวใจเต้นของทั้งสองทีม",
+        "narrationEn": "The show referee steps into the firelight holding the mission envelope as crickets chirp louder than everyone's racing hearts.",
+        "leadLineTh": "หมดเวลาสืบสวนครับ! มาดูกันว่าภารกิจซ่อนธงคืนนี้ ใครกันแน่ที่เป็นสายลับตัวจริง!",
+        "leadLineEn": "Interrogation over! Let's reveal who really won tonight's hidden-flag spy operation!",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "สุดยอดสายลับลูกชิ้นทอด",
+        "titleEn": "Master Meatball Spy",
+        "epilogueTh": "เป๊กหลงเชื่อแผนธงปลอมจนยอมถอยทัพ ทีมคุณคว้าสิทธิ์คุ้มกันเต็มร้อย แถมป้าจอยยังส่งลูกชิ้นฟรีมาเลี้ยงทั้งแคมป์เช้าวันรุ่งขึ้น",
+        "epilogueEn": "Pek buys the decoy-flag bluff hook, line, and sinker. Your team secures full immunity, and Auntie Joy delivers free morning meatballs for the whole camp.",
+        "badgeTh": "สายลับซอยโต้รุ่ง",
+        "badgeEn": "Alleyway Mastermind",
+        "secret": false,
+        "unlockHintTh": "ทำคะแนนความแนบเนียนสายลับและใจแม่ค้าให้สูงทั้งคู่",
+        "unlockHintEn": "Keep both Spy Stealth and Vendor Mercy high"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "รอดเพราะทุกคนมัวแต่กินลูกชิ้น",
+        "titleEn": "Saved by Street-Food Fever",
+        "epilogueTh": "ระหว่างเป๊กกำลังเถียงเรื่องผ้าสีเหลือง ทุกคนในแคมป์ดันแย่งลูกชิ้นทอดกันจนลืมโหวต ทีมงานเลยประกาศยกประโยชน์ให้คุณรอดไปแบบงงๆ",
+        "epilogueEn": "While Pek argues over yellow cloth, the rest of the cast fights over the crispy meatballs and misses the vote deadline, granting you a baffling survival pass.",
+        "badgeTh": "จอมเบี่ยงเบนด้วยของกิน",
+        "badgeEn": "Snack Distraction Ace",
+        "secret": false,
+        "unlockHintTh": "เน้นใช้เสน่ห์ของกินและป้าจอยป่วนแคมป์ให้วุ่น",
+        "unlockHintEn": "Maximize Vendor Mercy and turn the audit into a snack party"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "โดนจับคาหนังคาเขาเพราะน้ำจิ้ม",
+        "titleEn": "Busted by Sweet Chili Sauce",
+        "epilogueTh": "คุณเผลอเช็ดปากด้วยธงทีมคู่แข่งที่มีโลโก้รายการปักตัวเบ้อเร่อ เป๊กถ่ายรูปเก็บเป็นหลักฐานแล้วส่งคุณไปล้างจานให้ทั้งแคมป์",
+        "epilogueEn": "You wiped your mouth with the rival flag—huge show logo facing the camera. Pek snaps a trophy photo and sentences you to camp dishwashing duty.",
+        "badgeTh": "สายลับเปื้อนน้ำจิ้ม",
+        "badgeEn": "Sauce-Stained Agent",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ทั้งความแนบเนียนและใจแม่ค้าตกต่ำ",
+        "unlockHintEn": "Let Spy Stealth and Vendor Mercy plummet"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ป้าจอยขึ้นแท่นแขกรับเชิญ MVP",
+        "titleEn": "Auntie Joy Steals MVP",
+        "epilogueTh": "ป้าจอยขับซาเล้งเอาธงมาคืนตอนเช้าพร้อมแกล้งบอกกล้องว่าเป๊กนั่นแหละที่แอบฝากไว้ เป๊กโดนทีมตัวเองโหวตออกแทน ส่วนร้านลูกชิ้นป้าจอยคิวยาวข้ามซอย!",
+        "epilogueEn": "Auntie Joy rides up at dawn with the flag and tells cameras Pek stashed it there himself. Pek gets voted out by his own squad, and Auntie Joy's cart gets a mile-long queue!",
+        "badgeTh": "พันธมิตรลูกชิ้นระเบิด",
+        "badgeEn": "Meatball Syndicate",
+        "secret": true,
+        "unlockHintTh": "ฝากธงไว้กับป้าจอยอย่างเป็นทางการและซื้อใจทั้งป้าจอยกับน็อตตากล้อง",
+        "unlockHintEn": "Trust Auntie Joy with the stash and win over both her and Cameraman Not"
+      }
+    ],
+    "situationsTh": [
+      "เป๊กจับพิกัดจีพีเอสธงได้ตรงรถเข็นลูกชิ้นทอดพอดี",
+      "ชายธงสีเหลืองแอบโผล่ออกจากถุงลูกชิ้นต่อหน้าเลนส์ซูม",
+      "หยดน้ำจิ้มหวานลากเป็นทางยาวถึงเต็นท์ของคุณที่แคมป์",
+      "ป้าจอยโทรเข้ามือถือทีมงานถามหาผ้าสีเหลืองในหม้อแตงกวา"
+    ],
+    "situationsEn": [
+      "Pek tracks the flag's GPS signal right to your meatball cart",
+      "Yellow flag cloth peeks out of your snack bag under a tight zoom",
+      "A chili-sauce trail leads directly to your base camp tent",
+      "Auntie Joy calls production asking about a yellow cloth in her bucket"
+    ],
+    "words": {
+      "must": ["ลูกชิ้น", "น้ำจิ้ม", "ธงปลอม", "ตลาดโต้รุ่ง", "ภารกิจ"],
+      "banned": ["ซ่อน", "ขโมย", "แอบ", "ความลับ", "เจอแล้ว"]
+    },
+    "directorSecretNotes": [
+      "Keep the tone bouncy and fast-paced like a Sunday-night Thai chase variety show.",
+      "Auntie Joy is the secret kingmaker: treating her respectfully unlocks the funniest ally saves."
+    ]
+  },
+  {
+    "id": "s07-cinema-spoiler-tribunal",
+    "episodeNumber": 65,
+    "seasonId": "s07-survival-gameshow",
+    "flagship": false,
+    "titleTh": "ศึกโรงหนังปิดตาย: ใครสปอยล์ตอนจบก่อนฉาย",
+    "titleEn": "Lockdown Cinema: Who Spoiled the Finale",
+    "hookTh": "เกมโชว์ขังแฟนพันธุ์แท้ร้อยคนในโรงหนังชิงห้าแสน—แต่มือถือคุณดันเชื่อมลำโพงโรงแล้วเปิดคลิปเสียงสปอยล์ตอนจบดังลั่น!",
+    "hookEn": "A survival stunt locks 100 die-hard fans in a premiere theater for 500,000 baht—and your phone auto-connects to the theater speakers blasting your voice memo spoiling the ending.",
+    "tropeInspirationTh": "ชาเลนจ์ปิดตายในโรงหนังและการไต่สวนจับคนสปอยล์",
+    "tropeInspirationEn": "Locked-theater endurance challenge and spoiler-leak tribunal",
+    "difficulty": 4,
+    "estimatedMinutes": 13,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.cinema",
+    "secondaryBackdropId": "backdrop.news-studio",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "ความสงบแฟนคลับ",
+      "primaryLabelEn": "Fandom Peace",
+      "secondaryLabelTh": "น้ำหนักข้ออ้าง",
+      "secondaryLabelEn": "Alibi Strength",
+      "startPrimary": 25,
+      "startSecondary": 50,
+      "initialStatusTh": "แฟนหนังร้อยคนถือถังป๊อปคอร์นพร้อมพุ่งใส่คุณ",
+      "initialStatusEn": "One hundred fans grip popcorn buckets ready to riot"
+    },
+    "cast": [
+      {
+        "id": "director-keng",
+        "role": "lead",
+        "nameTh": "ผู้กำกับเก่ง จอมหวงพล็อต",
+        "nameEn": "Director Keng",
+        "titleTh": "ผู้กำกับภาพยนตร์และหัวหน้าเกมชาเลนจ์",
+        "titleEn": "Secretive Film Director & Challenge Boss",
+        "assetId": "character.gen-2031ce",
+        "personalityTh": "หวงตอนจบหนังยิ่งกว่าชีวิตตัวเอง เสียงสั่นทุกครั้งที่ได้ยินคำว่าสปอยล์",
+        "personalityEn": "Guards plot twists like nuclear codes and trembles at the word 'spoiler'",
+        "speechStyleTh": "พูดช้าเนิบสไตล์ศิลปินแต่กดดันเหมือนฉากไคลแมกซ์หนังระทึกขวัญ",
+        "speechStyleEn": "Slow auteur intensity like a thriller climax monologue",
+        "catchphraseTh": "ผมถ่ายทำฉากจบหลอกไว้สามแบบ... แต่เสียงเมื่อกี้มันตรงกับฉบับจริงเป๊ะเลย!",
+        "catchphraseEn": "I filmed three fake endings... and your audio matched the real cut!",
+        "relationshipTh": "ผู้กำกับที่พร้อมตัดสิทธิ์เงินรางวัลคุณทันที",
+        "relationshipEn": "Director ready to disqualify you on the spot",
+        "secretTipTh": "ชมงานศิลปะของผู้กำกับเก่งแล้วแกล้งบอกว่าเสียงนั่นคือแฟนฟิกชันที่คุณมโนขึ้นเพราะอินกับตัวอย่างหนังมากเกินไป",
+        "secretTipEn": "Flatter Keng's trailer craft and swear the voice memo was pure hyper-excited fan fiction",
+        "isGossipRisk": false
+      },
+      {
+        "id": "fan-beam",
+        "role": "ally",
+        "nameTh": "บีม แฟนเดนตาย",
+        "nameEn": "Superfan Beam",
+        "titleTh": "เพื่อนร่วมแถวที่ใส่ชุดคอสเพลย์มาเต็มยศ",
+        "titleEn": "Cosplaying Seatmate Trying to Help",
+        "assetId": "avatar.u1-highschool",
+        "personalityTh": "รักหนังเรื่องนี้สุดหัวใจ แต่อยากช่วยคุณรอดเพราะคุณเป็นคนจองตั๋วแถวกลางให้",
+        "personalityEn": "Obsessed with the franchise yet fiercely loyal because you snagged center-row seats",
+        "speechStyleTh": "พูดเร็วรัวอ้างอิงชื่อภาคเก่าและทฤษฎีแฟนคลับยาวเป็นหางว่าว",
+        "speechStyleEn": "Machine-gun lore trivia mixed with frantic defense pleas",
+        "catchphraseTh": "ใจเย็นครับทุกคน! มันอาจจะเป็นทฤษฎีจักรวาลคู่ขนานก็ได้นะ!",
+        "catchphraseEn": "Hold on everyone! Maybe it's just an alternate-universe fan theory!",
+        "relationshipTh": "เพื่อนซี้ที่พร้อมโยนป๊อปคอร์นเบี่ยงความสนใจ",
+        "relationshipEn": "Loyal buddy ready to toss popcorn as a smokescreen",
+        "secretTipTh": "ให้บีมช่วยยืนยันว่าเสียงในคลิปคือพอดแคสต์เดาพล็อตที่คุณสองคนอัดเล่นเมื่อคืน",
+        "secretTipEn": "Have Beam vouch that the clip is your late-night fan-theory podcast draft",
+        "isGossipRisk": false
+      },
+      {
+        "id": "reporter-fai",
+        "role": "gossip",
+        "nameTh": "ฝ้าย ข่าวบันเทิงด่วน",
+        "nameEn": "Entertainment Reporter Fai",
+        "titleTh": "นักข่าวสายบันเทิงผู้กระหายข่าวหลุด",
+        "titleEn": "Scoop-Hungry Entertainment Reporter",
+        "assetId": "avatar.f2-cafe",
+        "personalityTh": "ยิ้มหวานแต่ถือไมค์จ่อปากไวกว่าใคร ชอบพาดหัวข่าวแรงให้คนคลิก",
+        "personalityEn": "Sweet smile, lightning-fast mic thrust, addicted to sensational headlines",
+        "speechStyleTh": "พูดจังหวะข่าวบันเทิง ชอบใส่คำว่า 'ช็อกวงการ' และ 'หลุดจริงหรือไม่'",
+        "speechStyleEn": "Tabloid-headline cadence packed with 'industry shocker' hooks",
+        "catchphraseTh": "แหล่งข่าววงในส่งบทให้คุณใช่ไหมคะ? ตอบกล้องข่าวสดหน่อยค่ะ!",
+        "catchphraseEn": "Did a studio insider leak the script to you? Tell our live cameras!",
+        "relationshipTh": "นักข่าวที่จ้องปั้นคุณเป็นตัวร้ายพาดหัวข่าว",
+        "relationshipEn": "Reporter eager to brand you Public Spoiler Number One",
+        "secretTipTh": "หักมุมป้อนพาดหัวข่าวใหม่ให้ฝ้ายว่านี่คือแผนการตลาดลับของหนังจนเธอหันไปสัมภาษณ์ผู้กำกับแทน",
+        "secretTipEn": "Feed Fai a juicier headline claiming it's guerrilla marketing so she pivots to the director",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "นักข่าวฝ้ายตัดสัญญาณถ่ายทอดสดเข้าสตูดิโอข่าวบันเทิงทันที พร้อมเชิญคุณไปนั่งเก้าอี้แถลงข่าวจับมือใครดมว่าคุณได้สคริปต์ลับมาจากไหน!",
+    "plotTwistEn": "Reporter Fai patches live straight into the entertainment news studio, dragging you onto the broadcast panel to confess who leaked the secret script!",
+    "carryOverItemTh": "มือถือที่ขึ้นสถานะเชื่อมต่อลำโพงโรงหนัง",
+    "carryOverItemEn": "Phone Still Paired to Cinema Dolby Speakers",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.cinema",
+        "locationHeaderTh": "โรงภาพยนตร์รอบปฐมทัศน์ปิดตาย",
+        "locationHeaderEn": "Locked Premiere Cinema Hall",
+        "narrationTh": "ไฟในโรงเพิ่งหรี่ลงเพื่อเริ่มฉายรอบพิเศษ ทันใดนั้นลำโพงรอบทิศทางก็ดังสนั่นด้วยเสียงคุณเองว่า 'สรุปพระเอกเป็นพ่อบ้านปลอมตัวมานะมึง!' ไฟโรงเปิดสว่างจ้าทันทีพร้อมสายตาร้อยคู่ที่หันมาหาคุณ",
+        "narrationEn": "The house lights barely dim before surround-sound speakers blast your own voice: 'Turns out the hero was the butler all along!' The lights slam back on and a hundred eyes lock onto you.",
+        "leadLineTh": "หยุดเครื่องฉายเดี๋ยวนี้! เจ้าของเสียงในลำโพงเมื่อกี้ลุกขึ้นยืนครับ—คุณรู้ความลับเรื่องพ่อบ้านได้ยังไงในเมื่อหนังยังไม่เคยฉายที่ไหนเลย!",
+        "leadLineEn": "Stop the projector! Owner of that voice, stand up—how did you know the butler twist when this film has never screened anywhere?!",
+        "choices": [
+          {
+            "id": "c1-fanfic",
+            "labelTh": "ชูสมุดโน้ตบอกว่านั่นคือเสียงอัดแฟนฟิกชันมโนล้วนๆ แค่เดาเก่งเกินไปเอง",
+            "labelEn": "Hold up a notebook swearing it's pure fan-fiction audio—you just guess too well",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-wrong-movie",
+            "labelTh": "ทำหน้างงบอกว่าคุณกำลังรีวิวละครหลังข่าวเรื่องอื่น ไม่เกี่ยวอะไรกับหนังเรื่องนี้เลย",
+            "labelEn": "Look baffled and claim you were reviewing an old soap opera, not this movie",
+            "tone": "playful",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-ai-prank",
+            "labelTh": "อ้างว่าเพื่อนแกล้งอัดเสียงเลียนแบบส่งมาปั่นประสาทก่อนเข้าโรง",
+            "labelEn": "Blame a prank voice note sent by a chaotic friend to mess with you",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.cinema",
+        "locationHeaderTh": "แถวกลางโรงหนัง — ป๊อปคอร์นเริ่มสั่น",
+        "locationHeaderEn": "Center Row — Popcorn Buckets Trembling",
+        "narrationTh": "แฟนหนังแถวหน้าเริ่มโห่เพราะกลัวเสียอรรถรส ผู้กำกับเก่งเดินถือไมค์ขึ้นบันไดมาจ่อหน้าคุณ ส่วนบีมรีบยกมือบอกว่า 'ใช่ครับ! เมื่อกี้มันพูดถึงละครเรื่องพ่อบ้านใจกล้าต่างหาก!'",
+        "narrationEn": "Front-row fans start booing in horror. Director Keng marches up the aisle mic in hand while Beam yells, 'Yes! That was totally about the TV drama Brave Butler!'",
+        "leadLineTh": "อย่าเพิ่งแถครับ! ในคลิปเสียงเมื่อกี้คุณยังพูดชื่อดาวเคราะห์ในหนังผมถูกต้องทุกพยางค์เลยนะ!",
+        "leadLineEn": "Don't bluff me! Your voice memo pronounced the fictional planet from my script syllable for syllable!",
+        "choices": [
+          {
+            "id": "c2-trailer",
+            "labelTh": "ชมว่าเพราะดูตัวอย่างหนังวนไปสามร้อยรอบจนแกะรหัสลับจากโปสเตอร์ออกหมด",
+            "labelEn": "Flatter him: you rewatched the trailer 300 times and decoded every poster clue",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-double-bluff",
+            "labelTh": "กระซิบใส่ไมค์ว่า 'ผู้กำกับครับ ถ้าผู้กำกับบอกว่าผมเดาถูก เท่ากับผู้กำกับสปอยล์เองนะ!'",
+            "labelEn": "Whisper into the mic: 'Director, confirming my guess means YOU just spoiled it!'",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.news-studio",
+        "locationHeaderTh": "สตูดิโอข่าวบันเทิงด่วน — แถลงสดเคลียร์ดราม่า",
+        "locationHeaderEn": "Breaking Entertainment News Desk — Live Clarification",
+        "narrationTh": "ข่าวหลุดไวกว่าความเร็วแสง! นักข่าวฝ้ายเชิญคุณและผู้กำกับเก่งเข้าสตูดิโอข่าวบันเทิงด่วนหน้าโรงเพื่อเคลียร์ประเด็น 'สปอยล์หลุดหรือการตลาดจงใจ' ต่อหน้ากล้องถ่ายทอดสด!",
+        "narrationEn": "News travels faster than light! Reporter Fai hauls you and Director Keng onto the live entertainment news desk to settle 'Real Leak or Genius Stunt?' on air!",
+        "leadLineTh": "คุณผู้ชมขา! ตอนนี้เรานั่งอยู่กับเจ้าของเสียงสปอยล์ปริศนาแล้วค่ะ ตกลงนี่คือแผนโปรโมตหนังแบบใหม่ หรือคุณไปแอบอ่านบทมาจากไหนคะ?",
+        "leadLineEn": "Viewers! We are live with the mystery voice! Was this a bold guerrilla marketing stunt, or how did you get the secret script?",
+        "choices": [
+          {
+            "id": "c3-marketing",
+            "labelTh": "ขยิบตาให้ผู้กำกับแล้วตอบนิ่งๆ ว่า 'ทั้งหมดคือการทดลองทางจิตวิทยา ห้ามเชื่อผม!'",
+            "labelEn": "Wink at Keng: 'It's a psychological teaser—don't believe a word you heard!'",
+            "tone": "bold",
+            "primaryDelta": 25,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-decoy",
+            "labelTh": "สารภาพหน้าซื่อว่านั่นคือตอนจบปลอมที่แต่งขึ้นเพื่อหลอกพวกชอบแอบดักฟัง",
+            "labelEn": "Claim you recorded a fake ending to trap snoopy friends who eavesdrop",
+            "tone": "playful",
+            "primaryDelta": 15,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-blame-fai",
+            "labelTh": "ถามกลับนักข่าวฝ้ายว่าทำไมทีมข่าวถึงตั้งกล้องไวขนาดนี้ หรือฝ้ายต่างหากที่วางแผน?",
+            "labelEn": "Flip it on Fai: how did her news crew set up so fast—was she in on it?",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.news-studio",
+        "locationHeaderTh": "ห้องข่าวบันเทิง — ยอดจองตั๋วพุ่งทะลุจอ",
+        "locationHeaderEn": "Entertainment Studio — Ticket Pre-Sales Explode",
+        "narrationTh": "ผู้กำกับเก่งเงียบไปสามวินาทีก่อนจะเห็นแจ้งเตือนบนมือถือว่ายอดจองตั๋วรอบสัปดาห์แรกเต็มทุกโรงเพราะคนดูอยากไปพิสูจน์ว่าสรุปพระเอกเป็นพ่อบ้านจริงไหม!",
+        "narrationEn": "Director Keng pauses three seconds—then checks his phone to see opening-weekend tickets selling out nationwide as fans rush to check if the butler twist is real!",
+        "leadLineTh": "เอาล่ะครับ... ตั๋วกำลังจะเต็มทุกรอบแล้ว คุณมีอะไรจะฝากถึงแฟนหนังที่ยังโกรธอยู่ในโรงข้างๆ อีกไหมครับ?",
+        "leadLineEn": "Alright... every screening is selling out. One final message for the angry fans waiting next door?",
+        "choices": [
+          {
+            "id": "c4-apology",
+            "labelTh": "สัญญาว่าจะเลี้ยงป๊อปคอร์นไซซ์จัมโบ้ทั้งโรงถ้าตอนจบจริงไม่เหมือนที่พูด",
+            "labelEn": "Promise jumbo popcorn for the whole theater if the real twist proves you wrong",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-mystery",
+            "labelTh": "ยิ้มมีเลศนัยแล้วบอกว่า 'ความจริงในฉากหลังเครดิตโหดกว่าที่ทุกคนคิดอีกครับ'",
+            "labelEn": "Smile mysteriously: 'Wait till you see the post-credits scene—nobody saw it coming.'",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.news-studio",
+        "locationHeaderTh": "บทสรุปคดีสปอยล์สะท้านโรง",
+        "locationHeaderEn": "Verdict of the Cinema Spoiler Trial",
+        "narrationTh": "ไฟสตูดิโอข่าวค่อยๆ หรี่ลงพร้อมกับประตูโรงหนังที่เปิดออก แฟนคลับร้อยคนและผู้กำกับเก่งยืนรอตัดสินชะตาเงินรางวัลห้าแสนบาทของคุณ",
+        "narrationEn": "Studio lights dim as the theater doors swing open. One hundred fans and Director Keng wait to decide the fate of your 500,000-baht prize.",
+        "leadLineTh": "และนี่คือคำตัดสินของคดีสปอยล์แห่งปีครับ...",
+        "leadLineEn": "And here is the final verdict on the spoiler scandal of the year...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ปรมาจารย์แกะทฤษฎีแห่งวงการหนัง",
+        "titleEn": "Grandmaster Film Theorist",
+        "epilogueTh": "แฟนคลับทั้งโรงเชื่อสนิทว่าคุณแค่เดาจากตัวอย่างหนังแถมยังปรบมือให้ตอนหนังจบจริง คุณคว้าเงินรางวัลห้าแสนพร้อมตั๋วดูฟรีตลอดปี",
+        "epilogueEn": "The entire crowd buys your trailer-decoding genius and applauds when the credits roll. You take home 500,000 baht plus a free year of cinema passes.",
+        "badgeTh": "นักแกะพล็อตเทพเจ้า",
+        "badgeEn": "Trailer Codebreaker",
+        "secret": false,
+        "unlockHintTh": "ทำให้แฟนคลับใจเย็นลงและสร้างข้ออ้างที่แน่นหนา",
+        "unlockHintEn": "Restore Fandom Peace with a rock-solid alibi"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ผู้ต้องสงสัยที่ทำหนังทำเงินร้อยล้าน",
+        "titleEn": "Box-Office Chaos Catalyst",
+        "epilogueTh": "แม้ทุกคนยังสงสัยว่าคุณไปแอบอ่านบทมาจริงไหม แต่ค่ายหนังปลื้มกระแสไวรัลจนยกโทษให้ทั้งหมด แถมชวนบีมไปทำคลิปวิเคราะห์หนังต่อด้วย",
+        "epilogueEn": "Everyone still suspects a leak, yet the studio loves the box-office surge so much they pardon you completely—and hire you and Beam for official lore breakdowns.",
+        "badgeTh": "ตัวปั่นยอดตั๋ว",
+        "badgeEn": "Viral Box-Office Spark",
+        "secret": false,
+        "unlockHintTh": "ใช้น้ำหนักข้ออ้างสายปั่นกระแสให้ค่ายหนังต้องยอม",
+        "unlockHintEn": "Maximize Alibi Strength through viral misdirection"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "โดนแบนเข้าโรงหนังจนกว่าภาคสองจะออก",
+        "titleEn": "Banned Until the Sequel",
+        "epilogueTh": "คุณเผลอหลุดสปอยล์ฉากหลังเครดิตเพิ่มอีกหนึ่งฉากกลางรายการสด แฟนคลับพร้อมใจกันโหวตตัดสิทธิ์เงินรางวัลและส่งป๊อปคอร์นเค็มให้คุณกินปลอบใจ",
+        "epilogueEn": "You accidentally blurted out the real post-credits twist live on air. Fans unanimously disqualify you and hand you a bucket of unbuttered popcorn.",
+        "badgeTh": "จอมสปอยล์ต้องห้าม",
+        "badgeEn": "Public Spoiler Enemy",
+        "secret": false,
+        "unlockHintTh": "ทำลายความสงบของแฟนคลับและเสียความน่าเชื่อถือ",
+        "unlockHintEn": "Let Fandom Peace and Alibi Strength collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ที่ปรึกษาพล็อตทวิสต์อย่างเป็นทางการ",
+        "titleEn": "Official Plot-Twist Consultant",
+        "epilogueTh": "จังหวะขยิบตาหักมุมว่าเป็นการตลาดจิตวิทยาบวกมุกตอกกลับว่าผู้กำกับสปอยล์เอง ทำเอาผู้กำกับเก่งทึ่งจัดจนจ้างคุณไปช่วยเขียนบทภาคต่อทันที!",
+        "epilogueEn": "Your slick wink turning the leak into psychological marketing—after catching Keng confirming it himself—blows his mind. He hires you to co-write the sequel!",
+        "badgeTh": "นักหักมุมเหนือผู้กำกับ",
+        "badgeEn": "Twist Above the Director",
+        "secret": true,
+        "unlockHintTh": "ตอกกลับว่าผู้กำกับสปอยล์เองแล้วพลิกกลางรายการข่าวว่าทั้งหมดคือแผนโปรโมตลับ",
+        "unlockHintEn": "Catch Keng confirming your guess, then spin it as guerrilla marketing live on news"
+      }
+    ],
+    "situationsTh": [
+      "มือถือเชื่อมบลูทูธลำโพงโรงหนังแล้วเล่นคลิปเสียงสปอยล์ดังลั่น",
+      "ผู้กำกับเก่งเดินถือไมค์ขึ้นมาจ่อถามที่มาของชื่อดาวเคราะห์ลับ",
+      "นักข่าวฝ้ายดึงคุณเข้าสตูดิโอข่าวบันเทิงสดหน้าโรง",
+      "ยอดจองตั๋วพุ่งเพราะคนอยากพิสูจน์เรื่องพ่อบ้านปลอมตัว"
+    ],
+    "situationsEn": [
+      "Your phone blasts a spoiler voice memo over Dolby surround speakers",
+      "Director Keng marches up demanding how you knew the secret planet name",
+      "Reporter Fai drags you into a live entertainment news breakdown",
+      "Ticket pre-sales surge as fans rush to check the butler twist"
+    ],
+    "words": {
+      "must": ["ทฤษฎี", "ตัวอย่างหนัง", "พ่อบ้าน", "การตลาด", "แฟนฟิก"],
+      "banned": ["สปอยล์", "หลุด", "แอบอ่าน", "ตอนจบจริง", "ขอโทษที่เล่า"]
+    },
+    "directorSecretNotes": [
+      "Director Keng is secretly delighted whenever ticket sales spike, even though he acts furious.",
+      "Reward meta-comedy where the player points out that confirming a spoiler is itself a spoiler."
+    ]
+  },
+  {
+    "id": "s07-green-light-sneeze",
+    "episodeNumber": 66,
+    "seasonId": "s07-survival-gameshow",
+    "flagship": false,
+    "titleTh": "เกมหยุดห้ามขยับ: ดันจามตอนตุ๊กตาหันมา",
+    "titleEn": "Freeze-Tag Arena: The Forbidden Sneeze",
+    "hookTh": "เกมเอาตัวรอดไฟแดงห้ามขยับ คุณดันจามสนั่นลั่นฮอลล์ตอนตุ๊กตายักษ์หันขวับมาพอดี จนเพื่อนข้างๆ ล้มระเนระนาดสองคน!",
+    "hookEn": "In the giant freeze-tag survival arena, you unleashed an earth-shaking sneeze right as the mascot head snapped around—knocking over two rival players.",
+    "tropeInspirationTh": "เกมเอาตัวรอดไฟแดงห้ามกะพริบกับกรรมการหน้ากากสุดโหด",
+    "tropeInspirationEn": "High-stakes freeze-tag survival game with masked strict referees",
+    "difficulty": 3,
+    "estimatedMinutes": 12,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.game-show-stage",
+    "secondaryBackdropId": "backdrop.campsite",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "ใจกรรมการหน้ากาก",
+      "primaryLabelEn": "Masked Referee Mercy",
+      "secondaryLabelTh": "มิตรภาพผู้รอดชีวิต",
+      "secondaryLabelEn": "Contestant Solidarity",
+      "startPrimary": 35,
+      "startSecondary": 40,
+      "initialStatusTh": "ลำแสงเลเซอร์สแกนสีแดงจ่อตรงปลายจมูกคุณเป๊ะ",
+      "initialStatusEn": "A red motion-sensor laser locks onto the tip of your nose"
+    },
+    "cast": [
+      {
+        "id": "ref-zero",
+        "role": "lead",
+        "nameTh": "กรรมการหน้ากากหมายเลข 0",
+        "nameEn": "Masked Referee Zero",
+        "titleTh": "ผู้คุมกฎสนามเอาตัวรอดสุดเนี้ยบ",
+        "titleEn": "Hyper-Literal Arena Rules Enforcer",
+        "assetId": "avatar.x2-bot",
+        "personalityTh": "เคร่งกฎทุกตัวอักษร พูดเสียงเรียบเหมือนหุ่นยนต์แต่แพ้ช่องโหว่ทางกฎหมาย",
+        "personalityEn": "Follows the rulebook to the letter in robotic monotone—yet short-circuits on technicalities",
+        "speechStyleTh": "น้ำเสียงสังเคราะห์เรียบนิ่ง ชอบอ้างหมายเลขข้อบังคับทุกประโยค",
+        "speechStyleEn": "Deadpan mechanical cadence citing fictional clause numbers constantly",
+        "catchphraseTh": "ตรวจพบแรงสั่นสะเทือน 4.2 ริกเตอร์จากจมูกผู้เล่นหมายเลข 404 ครับ",
+        "catchphraseEn": "Motion sensor detected a 4.2 magnitude nasal blast from Player 404.",
+        "relationshipTh": "กรรมการผู้ถือปุ่มกดตกรอบ",
+        "relationshipEn": "Referee hovering over the elimination trigger",
+        "secretTipTh": "กรรมการหมายเลข 0 เชื่อกติกาที่เป็นลายลักษณ์อักษรมาก ชี้ช่องโหว่ว่ากติกาห้าม 'ก้าวขา' ไม่ได้ห้าม 'ปล่อยลมหายใจ'!",
+        "secretTipEn": "Exploit legal loopholes: the rulebook bans stepping forward, not 'involuntary pneumatic exhalation'",
+        "isGossipRisk": false
+      },
+      {
+        "id": "player-toey",
+        "role": "ally",
+        "nameTh": "เตย เบอร์ 088",
+        "nameEn": "Player 088 Toey",
+        "titleTh": "เพื่อนร่วมสนามที่โดนแรงจามคุณเป่าจนหมวกปลิว",
+        "titleEn": "Neighboring Player Whose Cap Flew Off",
+        "assetId": "avatar.f3-scholar",
+        "personalityTh": "หัวไว รักความยุติธรรม เป็นนักศึกษานิติศาสตร์ที่อ่านคู่มือกติกาจบสามรอบ",
+        "personalityEn": "Sharp law student who memorized all 48 pages of the contestant handbook",
+        "speechStyleTh": "พูดฉะฉานเป็นลำดับขั้นตอนเหมือนกำลังว่าความกลางสนาม",
+        "speechStyleEn": "Crisp courtroom cadence even while frozen mid-lunge",
+        "catchphraseTh": "ตามมาตรา 7 วรรคสอง การจามคือเหตุสุดวิสัยนะคะกรรมการ!",
+        "catchphraseEn": "Under Clause 7, Section 2, sneezing qualifies as force majeure, Referee!",
+        "relationshipTh": "เพื่อนร่วมทีมที่โดนคุณจามใส่แต่ยอมช่วยแก้ต่าง",
+        "relationshipEn": "Law-student ally defending you despite losing her cap",
+        "secretTipTh": "ส่งลูกให้เตยช่วยอ้างมาตราในคู่มือกติกา แล้วคุณเสริมเรื่องฝุ่นบนเวทีเพื่อโยนความผิดให้ทีมจัดสถานที่",
+        "secretTipEn": "Tag-team with Toey's legal citations and blame unvacuumed arena dust",
+        "isGossipRisk": false
+      },
+      {
+        "id": "player-big",
+        "role": "gossip",
+        "nameTh": "บิ๊ก เบอร์ 999",
+        "nameEn": "Player 999 Big",
+        "titleTh": "คู่แข่งขี้ฟ้องที่แกล้งล้มเกินจริง",
+        "titleEn": "Theatrical Rival Flopper",
+        "assetId": "cast.dorm-night.ton.neutral",
+        "personalityTh": "ชอบเล่นใหญ่เหมือนโดนรถชนทุกครั้งที่มีคนแตะตัว หวังกำจัดคู่แข่งฟรีๆ",
+        "personalityEn": "Flops dramatically like a soccer striker hoping to get rivals disqualified",
+        "speechStyleTh": "พูดโอเวอร์แอ็กติ้งปนเสียงโอดโอยเกินเหตุ",
+        "speechStyleEn": "Over-the-top groaning and theatrical victimhood",
+        "catchphraseTh": "โอ๊ย! แรงลมจามมันซัดผมกระเด็นตั้งสามเมตร กรรมการตัดสิทธิ์มันเลยครับ!",
+        "catchphraseEn": "Ouch! That sneeze shockwave threw me three meters—disqualify them now!",
+        "relationshipTh": "คู่แข่งสายฟ้องที่แกล้งล้มใส่กล้อง",
+        "relationshipEn": "Drama-king rival milking the sneeze for cameras",
+        "secretTipTh": "ถามบิ๊กว่าถ้าเขากระเด็นสามเมตรจริง ทำไมตอนนี้เขายังขยับปากฟ้องกลางไฟแดงได้ไม่โดนจับ!",
+        "secretTipEn": "Ask why Big is allowed to move his mouth complaining during red light!",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "กรรมการส่งตัวคุณพร้อมบิ๊กและเตยไปค่ายกักกันรอบแก้ตัวกลางแคมป์ เพื่อไต่สวนอุทธรณ์แบบไวลด์การ์ด—ผู้รอดเพียงคนเดียวจะได้กลับเข้าเวทีชิงแชมป์!",
+    "plotTwistEn": "The Referee ships you, Toey, and Big straight to the Losers' Wildcard Campsite for an emergency appeal trial—only one contestant earns a ticket back into the arena!",
+    "carryOverItemTh": "ผ้าเช็ดหน้าเปื้อนฝุ่นเวทีและคู่มือกติกาหน้า 19",
+    "carryOverItemEn": "Dusty Handkerchief & Rulebook Page 19",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.game-show-stage",
+        "locationHeaderTh": "สนามไฟแดงห้ามกะพริบ — รอบคัดเลือก",
+        "locationHeaderEn": "Red-Light Freeze Arena — Elimination Round",
+        "narrationTh": "เสียงเพลงหยุดกึก หัวตุ๊กตามาสคอตยักษ์หมุนควับ 180 องศา วินาทีนั้นฝุ่นเวทีลอยเข้าจมูกคุณพอดี—ฮัดชิ่วววว! เสียงสะท้อนก้องฮอลล์จนบิ๊กแกล้งพุ่งล้มกลิ้งเป็นลูกขนุน",
+        "narrationEn": "The music snaps silent. The giant mascot head whips 180 degrees. A speck of stage dust hits your nose—ACHOOOO! The boom echoes across the arena as Big theatric-rolls across the floor.",
+        "leadLineTh": "ผู้เล่นหมายเลข 404 ตรวจพบการเคลื่อนไหวของศีรษะและกระแสลมความเร็วสูง กรุณาชี้แจงก่อนระบบตัดสิทธิ์อัตโนมัติจะทำงานในสิบวินาที",
+        "leadLineEn": "Player 404: cranial recoil and high-velocity airflow detected. Justify your infraction before automatic elimination triggers in ten seconds.",
+        "choices": [
+          {
+            "id": "c1-loophole",
+            "labelTh": "ชี้เท้าตัวเองที่ยังปักแน่นกับพื้น แล้วอ้างว่ากติกาห้าม 'ก้าวขา' ไม่ได้ห้าม 'จาม'",
+            "labelEn": "Point to your planted sneakers—the rules ban stepping, not sneezing!",
+            "tone": "bold",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-dust",
+            "labelTh": "กล่าวหาว่าฝ่ายจัดงานไม่ได้ดูดฝุ่นพรมแดงจนละเมิดความปลอดภัยผู้เข้าแข่งขัน",
+            "labelEn": "Accuse arena maintenance of violating dust-free safety standards",
+            "tone": "risky",
+            "primaryDelta": 10,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-counter-big",
+            "labelTh": "ชี้บิ๊กที่กำลังนอนโอดโอยแล้วทักว่า 'กรรมการครับ เบอร์ 999 ขยับปากพูดกลางไฟแดง!'",
+            "labelEn": "Point at Big groaning on the floor: 'Referee! Player 999 is moving his mouth!'",
+            "tone": "playful",
+            "primaryDelta": 15,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.game-show-stage",
+        "locationHeaderTh": "กลางลานประลอง — เซนเซอร์ประมวลผลค้าง",
+        "locationHeaderEn": "Arena Floor — Motion Sensors Buffering",
+        "narrationTh": "ไฟบนหน้ากากกรรมการหมายเลข 0 กะพริบสีส้มรัวๆ เหมือนคอมพิวเตอร์ค้าง เตยรีบชูคู่มือกติกาหน้า 19 ขึ้นฟ้า ส่วนบิ๊กกลิ้งตัวกลับมานั่งพับเพียบทำหน้าซื่อทันที",
+        "narrationEn": "Referee Zero's visor blinks frantic amber like a crashing computer. Toey thrusts Rulebook Page 19 skyward while Big scrambles back into an innocent freeze pose.",
+        "leadLineTh": "ระบบกำลังประมวลผลคำแย้ง... แต่ภาพสโลว์โมชันพบว่าหมวกของเบอร์ 088 ปลิวหลุดเพราะแรงลมจากคุณ คุณจะรับผิดชอบความเสียหายนี้อย่างไร?",
+        "leadLineEn": "Processing appeal... However, slow-motion replay confirms Player 088's cap blew off due to your airflow. Explain this aerodynamic violation.",
+        "choices": [
+          {
+            "id": "c2-ac",
+            "labelTh": "ชี้ช่องแอร์ยักษ์บนเพดานแล้วบอกว่าลมแอร์สตูดิโอแรงต่างหาก คุณแค่บังเอิญจามพร้อมกัน",
+            "labelEn": "Blame the giant ceiling AC vents for the gust—your sneeze was pure coincidence",
+            "tone": "playful",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-save-toey",
+            "labelTh": "อ้างว่าเห็นแมลงต่อยกำลังบินเข้าหน้าเตย เลยใช้ลมหายใจเป่าไล่ช่วยชีวิตเพื่อนร่วมสนาม",
+            "labelEn": "Claim a wasp was diving at Toey, so you blasted it away to save her",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.campsite",
+        "locationHeaderTh": "ค่ายกักกันรอบแก้ตัวไวลด์การ์ด",
+        "locationHeaderEn": "Wildcard Appeal Campsite",
+        "narrationTh": "กรรมการตัดจบแบบหักมุม! ทั้งคุณ เตย และบิ๊ก ถูกย้ายออกมาที่แคมป์รอบแก้ตัวกลางแจ้งเพื่อไต่สวนต่อหน้าผู้ตกรอบทั้งหมด ใครโน้มน้าวกรรมการหมายเลข 0 ได้ดีที่สุดจะได้ตั๋วทองกลับเข้าชิงแชมป์!",
+        "narrationEn": "Plot twist! Referee Zero transports you, Toey, and Big outdoors to the Wildcard Appeal Campsite. Whoever wins this sudden-death hearing before eliminated players earns the Golden Re-Entry Ticket!",
+        "leadLineTh": "ยินดีต้อนรับสู่ค่ายอุทธรณ์ครับ ผู้เล่นหมายเลข 999 ยื่นคำร้องว่าคุณจงใจใช้เสียงจามทำลายสมาธิทั้งสนาม คุณมีข้อหักล้างขั้นเด็ดขาดไหมครับ?",
+        "leadLineEn": "Welcome to Wildcard Appeals. Player 999 alleges tactical acoustic sabotage via sneezing. Deliver your decisive rebuttal.",
+        "choices": [
+          {
+            "id": "c3-clause",
+            "labelTh": "ร่วมมือกับเตยอ้างมาตรา 7 ว่าการจามคือระบบป้องกันตัวตามธรรมชาติที่กฎห้ามลงโทษ",
+            "labelEn": "Team up with Toey citing Clause 7: involuntary reflexes are legally immune",
+            "tone": "bold",
+            "primaryDelta": 25,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-demo",
+            "labelTh": "ท้าบิ๊กพิสูจน์ด้วยการยืนรับลมเป่าดูว่าแรงลมจากจมูกคนทำให้คนหนัก 80 โลกลิ้งได้จริงไหม",
+            "labelEn": "Challenge Big to a live physics re-enactment proving a sneeze can't bowl over 80 kilos",
+            "tone": "playful",
+            "primaryDelta": 15,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-truce",
+            "labelTh": "เสนอให้กรรมการคืนสิทธิ์ให้ทั้งคุณและเตยเพื่อสร้างดราม่าทีมคู่หูสายกฎหมาย",
+            "labelEn": "Propose a double wildcard return for both you and Toey as a fan-favorite duo",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.campsite",
+        "locationHeaderTh": "ลานตัดสินแคมป์อุทธรณ์",
+        "locationHeaderEn": "Appeal Camp Verdict Circle",
+        "narrationTh": "ผู้ตกรอบรอบกองไฟเริ่มส่งเสียงเชียร์คุณกับเตยดังลั่น ขณะที่บิ๊กดันเผลอจามออกมาเองหนึ่งทีเพราะควันกองไฟ! หน้ากากกรรมการหมายเลข 0 หันขวับไปหาบิ๊กทันที",
+        "narrationEn": "Eliminated players around the campfire erupt in cheers for you and Toey—right as campfire smoke makes Big sneeze loudly himself! Referee Zero's mask snaps directly toward Big!",
+        "leadLineTh": "ตรวจพบการจามจากผู้เล่น 999 เช่นกัน... ก่อนระบบจะสรุปคำตัดสิน คุณจะเลือกปิดคดีนี้อย่างไรครับ?",
+        "leadLineEn": "Nasal discharge also detected from Player 999... How do you move to close this appeal?",
+        "choices": [
+          {
+            "id": "c4-mercy",
+            "labelTh": "ประกาศอย่างสง่างามว่าไม่เอาผิดบิ๊ก เพราะการจามคือสิทธิมนุษยชนของทุกผู้เล่น",
+            "labelEn": "Magnanimously spare Big—declaring sneezing a universal contestant right",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-karma",
+            "labelTh": "หันไปยิ้มหวานแล้วพูดว่า 'เห็นไหมครับบิ๊ก แรงลมเมื่อกี้ทำเอาเก้าอี้ผมสั่นไปสามเมตรเลย!'",
+            "labelEn": "Smile sweetly: 'See, Big? Your sneeze just blew my camp chair three meters back!'",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.campsite",
+        "locationHeaderTh": "ประกาศผลตั๋วทองกลับเข้าสนาม",
+        "locationHeaderEn": "Golden Re-Entry Ticket Announcement",
+        "narrationTh": "หน้ากากของกรรมการหมายเลข 0 เปลี่ยนจากสีแดงเป็นสีเขียวสว่างวาบ พร้อมเสียงลำโพงประกาศผลอุทธรณ์ที่ประวัติศาสตร์เกมโชว์ต้องจารึก",
+        "narrationEn": "Referee Zero's visor shifts from crimson to glowing green as loudspeakers announce the most absurd legal ruling in game-show history.",
+        "leadLineTh": "คำตัดสินอุทธรณ์คดีจามประวัติศาสตร์ได้ข้อสรุปแล้วครับ...",
+        "leadLineEn": "The ruling on the historic sneeze appeal is now final...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ผู้ชนะอุทธรณ์ด้วยช่องโหว่ระดับตำนาน",
+        "titleEn": "Loophole Appeal Champion",
+        "epilogueTh": "กรรมการหมายเลข 0 ยอมรับข้อกฎหมายมาตรา 7 และออกกฎใหม่เพิ่มข้อยกเว้นให้การจาม คุณได้ตั๋วทองกลับเข้าชิงแชมป์พร้อมเสียงปรบมือทั้งแคมป์",
+        "epilogueEn": "Referee Zero upholds Clause 7 and amends the official handbook to protect sneezes. You march back into the arena with the Golden Ticket to thunderous applause.",
+        "badgeTh": "ทนายสนามไฟแดง",
+        "badgeEn": "Red-Light Barrister",
+        "secret": false,
+        "unlockHintTh": "เอาชนะใจกรรมการหมายเลข 0 ด้วยช่องโหว่กติกาและน้ำใจนักกีฬา",
+        "unlockHintEn": "Win over Referee Zero with sharp loopholes and sportsmanship"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ขวัญใจผู้ตกรอบผู้ทำกรรมการเออเรอร์",
+        "titleEn": "Glitch-Maker Fan Favorite",
+        "epilogueTh": "หน้ากากกรรมการเกิดบั๊กประมวลผลไม่ทันเพราะตรรกะสุดป่วนของคุณ ทีมงานเลยจำใจแจกตั๋วไวลด์การ์ดให้กลับเข้าสนามเพื่อไม่ให้รายการล่ม",
+        "epilogueEn": "Your chaotic logic overflows Referee Zero's rule engine. Producers hastily hand you a wildcard pass just to reboot the broadcast.",
+        "badgeTh": "คนทำระบบรวน",
+        "badgeEn": "Rulebook Glitcher",
+        "secret": false,
+        "unlockHintTh": "เน้นความฮาและมิตรภาพผู้เข้าแข่งขันจนกรรมการตั้งตัวไม่ทัน",
+        "unlockHintEn": "Drive Contestant Solidarity sky-high while scrambling the Referee"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "โดนปรับแพ้เพราะเผลอจามซ้ำสอง",
+        "titleEn": "Eliminated by Double Sneeze",
+        "epilogueTh": "คุณกำลังจะชนะอุทธรณ์อยู่แล้วแต่ดันจามซ้ำใส่หน้ากากกรรมการเต็มๆ ระบบกดตัดสิทธิ์ทันทีพร้อมแจกยาแก้แพ้และทิชชู่หนึ่งกล่องเป็นรางวัลปลอบใจ",
+        "epilogueEn": "Right on the brink of victory, you sneeze directly onto Referee Zero's visor. Instant elimination—with a consolation box of tissues and antihistamines.",
+        "badgeTh": "ตำนานฮัดชิ่วดับเบิล",
+        "badgeEn": "Double-Sneeze Casualty",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ทั้งใจกรรมการและมิตรภาพผู้เล่นตกต่ำ",
+        "unlockHintEn": "Let both Referee Mercy and Contestant Solidarity drop"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "พันธมิตรทนายสนามคืนสังเวียนคู่",
+        "titleEn": "Double-Wildcard Legal Duo",
+        "epilogueTh": "คำแถอันสง่างามของคุณทำให้กรรมการปลื้มจนแจกตั๋วทองให้ทั้งคุณและเตยกลับเข้าสนามพร้อมกัน ส่วนบิ๊กขอสมัครเป็นลูกน้องช่วยถือคู่มือกติกาตลอดซีซัน!",
+        "epilogueEn": "Your magnanimous defense moves Referee Zero to grant double Golden Tickets to both you and Toey—and Big begs to carry your rulebook for the rest of the season!",
+        "badgeTh": "คู่หูมาตรา 7",
+        "badgeEn": "Clause 7 Legends",
+        "secret": true,
+        "unlockHintTh": "เสนอตั๋วคืนสนามคู่กับเตยแล้วแสดงน้ำใจให้อภัยบิ๊กตอนจบ",
+        "unlockHintEn": "Propose a double return with Toey and magnanimously spare Big at the end"
+      }
+    ],
+    "situationsTh": [
+      "เผลอจามสนั่นตอนตุ๊กตามาสคอตหันมาตรวจจับความเคลื่อนไหว",
+      "บิ๊กแกล้งกลิ้งล้มสามเมตรแล้วฟ้องกรรมการให้ตัดสิทธิ์คุณ",
+      "เตยชูคู่มือกติกาหน้า 19 อ้างเหตุสุดวิสัยกลางสนาม",
+      "บิ๊กเผลอจามใส่กองไฟเองกลางค่ายอุทธรณ์ไวลด์การ์ด"
+    ],
+    "situationsEn": [
+      "Unleashed a booming sneeze the instant the mascot snapped around",
+      "Big theatrical-flops three meters demanding your disqualification",
+      "Toey waves Rulebook Page 19 citing force majeure",
+      "Big accidentally sneezes from campfire smoke during the appeal"
+    ],
+    "words": {
+      "must": ["มาตรา", "เหตุสุดวิสัย", "ฝุ่น", "ไฟแดง", "กติกา"],
+      "banned": ["ขยับ", "แพ้", "ตั้งใจ", "ผลัก", "ยอมออก"]
+    },
+    "directorSecretNotes": [
+      "Referee Zero speaks like an overly literal software rule engine; legalistic phrasing makes them pause and reconsider.",
+      "Never reference any copyrighted survival drama titles—keep it purely original Thai arena parody."
+    ]
+  },
+  {
+    "id": "s07-weather-forecast-prop",
+    "episodeNumber": 67,
+    "seasonId": "s07-survival-gameshow",
+    "flagship": false,
+    "titleTh": "พยากรณ์อากาศหลุดจอ: แผนที่ฝนกลายเป็นออเดอร์ส้มตำ",
+    "titleEn": "Weather Desk Glitch: Radar Turns Into Somtam Order",
+    "hookTh": "รายงานพยากรณ์อากาศสดหนึ่งทุ่ม คุณแชร์หน้าจอแท็บเล็ตขึ้นผนังจอใหญ่—แต่ดันขึ้นตะกร้าสั่งส้มตำปูปลาร้าสี่ร้อยบาทกับแชทนินทา บก.!",
+    "hookEn": "Live on the 7 PM weather bulletin, you mirror your tablet to the giant radar wall—broadcasting your 400-baht somtam cart and a spicy chat roasting the chief editor!",
+    "tropeInspirationTh": "ผู้ประกาศพยากรณ์อากาศมือใหม่ทำหน้าจอหลุดกลางถ่ายทอดสด",
+    "tropeInspirationEn": "Rookie weathercaster screen-mirror disaster during live prime-time news",
+    "difficulty": 2,
+    "estimatedMinutes": 11,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.news-studio",
+    "secondaryBackdropId": "backdrop.night-market",
+    "bgmId": "audio.bgm.bed",
+    "relationship": {
+      "primaryLabelTh": "ใจ บก.ข่าวใหญ่",
+      "primaryLabelEn": "Chief Editor Mercy",
+      "secondaryLabelTh": "ความเอ็นดูคนดู",
+      "secondaryLabelEn": "Viewer Charm",
+      "startPrimary": 30,
+      "startSecondary": 60,
+      "initialStatusTh": "บนจอยักษ์ขึ้นคำว่า 'พริก 15 เม็ด เผ็ดกว่าปาก บก.' หราเลย",
+      "initialStatusEn": "The radar reads '15 chilies, spicier than Boss'"
+    },
+    "cast": [
+      {
+        "id": "editor-wijit",
+        "role": "lead",
+        "nameTh": "บก.วิจิตร เนี้ยบทุกฟอนต์",
+        "nameEn": "Chief Editor Wijit",
+        "titleTh": "บรรณาธิการข่าวใหญ่ผู้คุมห้องส่ง",
+        "titleEn": "Perfectionist Newsroom Chief Editor",
+        "assetId": "character.gen-2f2e50",
+        "personalityTh": "เจ้าระเบียบ หวงภาพลักษณ์สถานี แต่แอบเป็นแฟนพันธุ์แท้ส้มตำปลาร้าเหมือนกัน",
+        "personalityEn": "Strict about broadcast dignity yet secretly addicted to extra-spicy papaya salad",
+        "speechStyleTh": "พูดเสียงขรึมคมชัดเหมือนอ่านแถลงการณ์ทางการ",
+        "speechStyleEn": "Stern executive tone like an official press release",
+        "catchphraseTh": "อธิบายมาเดี๋ยวนี้ว่า 'พริกสิบห้าเม็ด' มันเกี่ยวกับมรสุมตะวันตกเฉียงใต้ยังไง!",
+        "catchphraseEn": "Explain right now what '15 chilies' has to do with the southwest monsoon!",
+        "relationshipTh": "หัวหน้าใหญ่ที่จ้องจากหลังกระจกห้องควบคุม",
+        "relationshipEn": "Boss glaring from behind the control-room glass",
+        "secretTipTh": "บก.วิจิตรแพ้ของแซ่บ! เปลี่ยนหมายเหตุในบิลให้กลายเป็นรหัสลับ 'ดัชนีความร้อนแรงของพายุฤดูร้อน' แล้วแถมส้มตำให้แกหนึ่งชุด",
+        "secretTipEn": "Wijit secretly craves spicy food—reframe the chili note as a 'thermal storm index' and offer him a plate",
+        "isGossipRisk": false
+      },
+      {
+        "id": "tech-oat",
+        "role": "ally",
+        "nameTh": "โอ๊ต ฝ่ายกราฟิกสด",
+        "nameEn": "Graphics Tech Oat",
+        "titleTh": "หนุ่มไอทีผู้พยายามช่วยตัดภาพแต่กดปุ่มผิด",
+        "titleEn": "Well-Meaning Broadcast Graphics Operator",
+        "assetId": "avatar.u2-sleepy",
+        "personalityTh": "ง่วงนอนตลอดเวลาแต่มือไว พร้อมเสกกราฟิกเมฆฝนมาแปะทับหน้าจอให้ทันที",
+        "personalityEn": "Perpetually sleepy yet fast at slapping cartoon rainclouds over disasters",
+        "speechStyleTh": "พูดยานๆ ง่วงๆ สไตล์คนอดนอนตัดต่อข้ามคืน",
+        "speechStyleEn": "Sleepy drawl of an overnight editing survivor",
+        "catchphraseTh": "พี่ครับ ผมแปะไอคอนพายุทับคำว่าปลาร้าให้แล้วนะครับ... อุ๊ย ทับผิดบรรทัด",
+        "catchphraseEn": "I pasted a storm icon over the fermented fish... oops, wrong line.",
+        "relationshipTh": "เพื่อนร่วมงานที่พยายามช่วยกลบหลักฐาน",
+        "relationshipEn": "Coworker trying (poorly) to cover your screen",
+        "secretTipTh": "บอกโอ๊ตให้เปิดกราฟิกความร้อนสีแดงทับรูปส้มตำ แล้วคุณบรรยายเป็นแผนที่อุณหภูมิภาคอีสานไปเลย",
+        "secretTipEn": "Tell Oat to overlay a heat-map gradient on the somtam photo and narrate it as regional heat!",
+        "isGossipRisk": false
+      },
+      {
+        "id": "rival-ploy",
+        "role": "gossip",
+        "nameTh": "พลอย ข่าวโซเชียล",
+        "nameEn": "Social Anchor Ploy",
+        "titleTh": "ผู้ประกาศช่วงถัดไปที่แคปหน้าจอทันพอดี",
+        "titleEn": "Next-Segment Anchor Who Screenshotted Everything",
+        "assetId": "cast.rooftop-mookata.mind.neutral",
+        "personalityTh": "ไวทุกกระแส มือถือพร้อมแคปทุกวินาที รอชงประเด็นต่อในช่วงข่าวโซเชียลของตัวเอง",
+        "personalityEn": "Chronically online, screenshots bloopers in milliseconds for her own segment",
+        "speechStyleTh": "พูดเร็วรัวติดแฮชแท็ก ชอบหัวเราะเบาๆ เวลาเพื่อนร่วมงานพลาด",
+        "speechStyleEn": "Rapid hashtag-laced banter with sly chuckles",
+        "catchphraseTh": "อุ๊ย ชาวเน็ตแคปคำว่า 'เผ็ดกว่าปาก บก.' ไปสามหมื่นแชร์แล้วค่ะพี่!",
+        "catchphraseEn": "Oops! Netizens already shared 'spicier than Boss' thirty thousand times!",
+        "relationshipTh": "เพื่อนร่วมสถานีที่พร้อมเปิดช่วงข่าวขยี้ต่อ",
+        "relationshipEn": "Colleague eager to feature your blunder next",
+        "secretTipTh": "ดึงพลอยมาร่วมเฟรมแล้วบอกว่าส้มตำชุดนั้นคุณตั้งใจสั่งมาเลี้ยงทั้งทีมข่าวรวมถึงเธอด้วย",
+        "secretTipEn": "Pull Ploy in and claim the huge order was a surprise treat for the entire newsroom including her",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "บก.วิจิตร สั่งลงโทษสดๆ ด้วยการส่งรถถ่ายทอดนอกสถานที่พาคุณบุกตลาดโต้รุ่งเดี๋ยวนั้นเพื่อทำสกู๊ป 'พยากรณ์อากาศคู่ของแซ่บ' พิสูจน์ว่าคุณไม่ได้แอบสั่งกินเอง!",
+    "plotTwistEn": "Chief Editor Wijit punishes you live by dispatching an outside-broadcast van straight to the night market to prove your somtam order was 'culinary weather journalism'!",
+    "carryOverItemTh": "แท็บเล็ตที่เปิดหน้าแอปเดลิเวอรีค้างอยู่",
+    "carryOverItemEn": "Tablet Frozen on a 400-Baht Somtam Cart",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.news-studio",
+        "locationHeaderTh": "ผนังจอพยากรณ์อากาศ — 19:15 น. สด",
+        "locationHeaderEn": "Weather Radar Wall — 7:15 PM Live",
+        "narrationTh": "คุณผายมืออย่างสง่างามไปทางจอยักษ์ด้านหลังพร้อมพูดว่า 'และนี่คือกลุ่มฝนคืนนี้ครับ'—แต่สิ่งที่โผล่บนจอสูงสี่เมตรคือรูปส้มตำปูปลาร้ากับโน้ตถึงร้านว่า 'พริก 15 เม็ด เผ็ดกว่าปาก บก.!'",
+        "narrationEn": "You sweep your hand gracefully toward the four-meter wall declaring 'Here is tonight's storm system!'—revealing a giant spicy papaya salad photo captioned '15 chilies, spicier than Boss!'",
+        "leadLineTh": "เสียง บก.วิจิตรดังก้องในหูฟัง: นี่มันแผนที่อากาศภาคไหนกันครับ! แล้วข้อความพาดพิง บก. บนจอใหญ่หมายความว่ายังไง!",
+        "leadLineEn": "Wijit's voice booms in your ear: Which weather region is THAT?! And explain the chili remark about your Chief Editor!",
+        "choices": [
+          {
+            "id": "c1-metaphor",
+            "labelTh": "ชี้รูปพริกสิบห้าเม็ดแล้วบรรยายว่าเป็น 'กราฟิกแบบใหม่แสดงระดับความร้อนระอุของอากาศคืนนี้'",
+            "labelEn": "Point at the 15 chilies and call it a bold new heat-index graphic",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-acronym",
+            "labelTh": "แถหน้าตายว่า 'บก.' ในหมายเหตุย่อมาจาก 'บรรยากาศกลางคืน' ไม่ใช่บรรณาธิการ!",
+            "labelEn": "Deadpan that the initials stand for 'Balmy Gusts', definitely not the Boss!",
+            "tone": "playful",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-compliment",
+            "labelTh": "หันยิ้มให้กล้องแล้วบอกว่า 'เผ็ดกว่าปาก บก.' คือคำชมว่า บก. เป็นคนอ่านข่าวแซ่บถึงใจคนดู!",
+            "labelEn": "Smile at Camera One: calling Boss 'spicy' celebrates his sharp journalism!",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.news-studio",
+        "locationHeaderTh": "หน้าจอกรีนสกรีน — โอ๊ตแปะเมฆฝนพลาด",
+        "locationHeaderEn": "Green Screen Wall — Graphics Rescue Gone Sideways",
+        "narrationTh": "โอ๊ตพยายามช่วยด้วยการแปะไอคอนพายุหมุนลงบนหน้าจอ แต่ดันไปแปะตรงคำว่า 'ไก่ย่าง 2 ตัว' พอดี ทำให้ดูเหมือนพายุไก่ย่างกำลังพัดถล่มภาคกลาง ส่วนพลอยยืนกลั้นขำอยู่ข้างกล้องสอง",
+        "narrationEn": "Oat tries to save you by pasting a cyclone icon—landing squarely on '2 Grilled Chickens,' making it look like a poultry hurricane hitting Central Thailand while Ploy shakes with laughter.",
+        "leadLineTh": "แล้วไก่ย่างสองตัวกับข้าวเหนียวสี่ห่อนี่ล่ะครับ! มันเป็นสัญญาณความกดอากาศต่ำตรงไหนไม่ทราบ!",
+        "leadLineEn": "And those two grilled chickens plus four sticky rice packs?! What barometric pressure system is THAT?!",
+        "choices": [
+          {
+            "id": "c2-team-treat",
+            "labelTh": "ประกาศออกอากาศว่านี่คือชุดเสบียงเลี้ยงทีมข่าวหลังเลิกงานเพื่อขอบคุณทุกคนที่ทำงานหนัก",
+            "labelEn": "Announce live it's a surprise post-broadcast feast you ordered for the whole newsroom",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-econ",
+            "labelTh": "เปลี่ยนโหมดเป็นข่าวเศรษฐกิจบอกว่าคุณกำลังวิเคราะห์ดัชนีราคาส้มตำช่วงหน้าฝน",
+            "labelEn": "Pivot into economics: analyzing rainy-season street-food inflation",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.night-market",
+        "locationHeaderTh": "ตลาดโต้รุ่ง — ถ่ายทอดสดภาคสนามด่วน",
+        "locationHeaderEn": "Night Market — Emergency Field Broadcast",
+        "narrationTh": "บก.วิจิตร ส่งคุณลงสนามจริงทันที! สิบนาทีต่อมาคุณยืนถือไมค์หน้าครกส้มตำเจ้าดังกลางตลาดโต้รุ่ง ขณะที่แม่ค้าตะโกนลั่นออกอากาศว่า 'อ้าว น้องคนเดิมที่สั่งพริกสิบห้าเม็ดทุกเย็นนี่นา!'",
+        "narrationEn": "Wijit puts your bluff to the test! Ten minutes later you're live beside the exact night-market somtam mortar—and the vendor yells on mic: 'Hey! My regular 15-chili customer!'",
+        "leadLineTh": "แม่ค้าจำหน้าได้แม่นขนาดนี้ แสดงว่าแอบสั่งกินเองทุกวันใช่ไหมครับ! รายงานสดพิสูจน์เดี๋ยวนี้ว่าอากาศคืนนี้กับส้มตำมันเกี่ยวกันยังไง!",
+        "leadLineEn": "The vendor knows you by sight! Prove live on air how tonight's forecast connects to papaya salad!",
+        "choices": [
+          {
+            "id": "c3-forecast-food",
+            "labelTh": "ชูถุงส้มตำแล้วพยากรณ์ว่า 'คืนนี้อากาศชื้นเหมาะกับเมนูรสจัดไล่หวัด แถมมีคอลลาเจนความแซ่บ!'",
+            "labelEn": "Hoist the bag: 'High humidity tonight calls for spicy chili warmth—chef's forecast!'",
+            "tone": "playful",
+            "primaryDelta": 20,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-boss-plate",
+            "labelTh": "สั่งตำพิเศษไม่ใส่ผงชูรสให้ บก.วิจิตร สดกลางจอแล้วชวน บก. ชิมหลังข่าวจบ",
+            "labelEn": "Order a special VIP plate live for Chief Editor Wijit to taste after the show",
+            "tone": "sweet",
+            "primaryDelta": 25,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-live-poll",
+            "labelTh": "ชวนคนดูโหวตหน้าตลาดว่าคืนนี้ฝนจะตกก่อนหรือส้มตำจะหมดครกก่อน",
+            "labelEn": "Poll the market crowd on whether rain hits first or the somtam sells out first",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.night-market",
+        "locationHeaderTh": "หน้าร้านส้มตำตลาดโต้รุ่ง — เรตติ้งช่วงพยากรณ์พุ่งสูงสุด",
+        "locationHeaderEn": "Somtam Stall — Weather Ratings Hit All-Time High",
+        "narrationTh": "คนเดินตลาดมามุงเชียร์หน้ากล้องจนแน่นซอย พลอยส่งข้อความเข้าจอมอนิเตอร์ว่าเรตติ้งช่วงพยากรณ์อากาศคืนนี้แซงละครหลังข่าวไปแล้ว แถม บก.วิจิตร ก็เงียบเสียงดุลงอย่างน่าสงสัย",
+        "narrationEn": "Market shoppers crowd around cheering for your live report. Ploy texts that weather ratings just beat prime-time dramas—and Chief Editor Wijit has gone suspiciously quiet.",
+        "leadLineTh": "ก่อนส่งสัญญาณกลับห้องส่ง... ขอประโยคปิดช่วงพยากรณ์อากาศฉบับส้มตำสักหนึ่งประโยคครับ!",
+        "leadLineEn": "Before tossing back to the studio... give us one iconic sign-off for tonight's spicy forecast!",
+        "choices": [
+          {
+            "id": "c4-signoff-pro",
+            "labelTh": "ยิ้มมั่นใจบอกว่า 'พกร่มกันฝน และอย่าลืมพกของอร่อยกลับบ้านให้คนที่รักนะครับ'",
+            "labelEn": "Smile warmly: 'Carry an umbrella—and carry something spicy home to someone you love!'",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-signoff-cheeky",
+            "labelTh": "ขยิบตาใส่กล้องว่า 'คืนนี้ฝนอาจไม่ตก แต่รับรองว่า บก. มีส้มตำทานแน่นอนครับ!'",
+            "labelEn": "Wink at the lens: 'Rain is at 20%, but Chief Editor's spicy dinner is 100% guaranteed!'",
+            "tone": "playful",
+            "primaryDelta": 15,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.night-market",
+        "locationHeaderTh": "หลังตัดภาพกลับห้องส่ง",
+        "locationHeaderEn": "Back to the Studio — The Verdict",
+        "narrationTh": "ไฟกล้องภาคสนามดับลงพร้อมกลิ่นไก่ย่างลอยหอมฉุย มือถือในมือคุณสั่นแจ้งเตือนข้อความตรงจาก บก.วิจิตร",
+        "narrationEn": "The field camera light clicks off amid fragrant grilled-chicken smoke. Your phone buzzes with a direct message from Chief Editor Wijit.",
+        "leadLineTh": "ข้อความจาก บก.วิจิตร เด้งขึ้นมาแล้ว มาลุ้นกันว่าจะโดนใบเตือนหรือได้รายการใหม่!",
+        "leadLineEn": "Wijit's message just popped up—formal warning or your own spin-off show?",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "เจ้าของช่วงใหม่ พยากรณ์อากาศพากินแซ่บ",
+        "titleEn": "Host of Spicy Weather Eats",
+        "epilogueTh": "บก.วิจิตร ยิ้มมุมปากตอนแกะถุงส้มตำที่คุณถือกลับสถานี แล้วอนุมัติช่วงใหม่ 'ฟ้าฝนกับของแซ่บ' ให้คุณจัดทุกวันศุกร์พร้อมงบค่าอาหารไม่อั้น",
+        "epilogueEn": "Wijit smirks while digging into the somtam you brought back, then greenlights your new Friday segment 'Storms & Street Food' with an unlimited meal stipend.",
+        "badgeTh": "นักพยากรณ์สายแซ่บ",
+        "badgeEn": "Spicy Forecaster",
+        "secret": false,
+        "unlockHintTh": "เอาชนะใจ บก.วิจิตร และครองใจคนดูตลาดโต้รุ่ง",
+        "unlockHintEn": "Win both Chief Editor Mercy and Viewer Charm"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ไวรัลพายุไก่ย่างถล่มโซเชียล",
+        "titleEn": "Grilled-Chicken Cyclone Viral Star",
+        "epilogueTh": "ภาพพายุไก่ย่างของโอ๊ตกลายเป็นสติกเกอร์ฮิตทั่วประเทศ บก.วิจิตร เลยต้องยอมยกโทษให้เพราะยอดผู้ติดตามช่องข่าวพุ่งขึ้นสองแสนคนในคืนเดียว",
+        "epilogueEn": "Oat's poultry-hurricane graphic becomes Thailand's top meme sticker overnight. Wijit spares you because channel followers surged by 200,000.",
+        "badgeTh": "ผู้ประกาศพายุไก่ย่าง",
+        "badgeEn": "Poultry Cyclone Anchor",
+        "secret": false,
+        "unlockHintTh": "ปั่นความเอ็นดูคนดูให้พุ่งกระฉูดจากมุกสดหน้างาน",
+        "unlockHintEn": "Skyrocket Viewer Charm with chaotic on-site improvisation"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "โดนยึดแท็บเล็ตและเลี้ยงส้มตำทั้งตึก",
+        "titleEn": "Tablet Confiscated, Newsroom Fed",
+        "epilogueTh": "คุณเผลอหลุดปากบ่น บก. ซ้ำอีกรอบตอนลืมปิดไมค์ภาคสนาม ผลคือคุณต้องควักกระเป๋าเลี้ยงส้มตำไก่ย่างทั้งฝ่ายข่าวรวมสี่สิบชีวิต!",
+        "epilogueEn": "You accidentally roasted Wijit a second time on a live field mic. Your punishment: funding papaya salad and grilled chicken for all forty newsroom staffers!",
+        "badgeTh": "เจ้ามือจำเป็นประจำช่อง",
+        "badgeEn": "Newsroom Snack Sponsor",
+        "secret": false,
+        "unlockHintTh": "ทำให้ บก.วิจิตร โกรธและเสียคะแนนความเอ็นดู",
+        "unlockHintEn": "Anger Chief Editor Wijit and drop Viewer Charm"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "รหัสลับพริกสิบห้าเม็ดฉบับห้องข่าว",
+        "titleEn": "Secret 15-Chili Newsroom Code",
+        "epilogueTh": "บก.วิจิตร ส่งข้อความลับตอบกลับมาว่า 'ทีหลังสั่งพริกยี่สิบเม็ดเลยนะ ใส่ปลาร้าเพิ่มด้วย เดี๋ยวพี่ช่วยออกครึ่งหนึ่ง'—กลายเป็นคู่หูสายแซ่บประจำสถานี!",
+        "epilogueEn": "Wijit texts back secretly: 'Next time make it 20 chilies with extra fermented fish—I'll split the bill.' You become the station's covert spicy-food duo!",
+        "badgeTh": "สายลับปลาร้า บก.",
+        "badgeEn": "Boss's Chili Confidant",
+        "secret": true,
+        "unlockHintTh": "พลิกความหมายคำว่า บก. อย่างแนบเนียนแล้วสั่งตำพิเศษให้ บก.วิจิตร สดกลางจอ",
+        "unlockHintEn": "Spin the Boss initials smoothly, then order a VIP plate for Wijit live on camera"
+      }
+    ],
+    "situationsTh": [
+      "หน้าจอพยากรณ์อากาศดันขึ้นตะกร้าส้มตำปูปลาร้าพริก 15 เม็ด",
+      "โน้ตในบิลเขียนพาดพิงว่าเผ็ดกว่าปาก บก. หราอยู่กลางจอ",
+      "โอ๊ตแปะไอคอนพายุหมุนทับคำว่าไก่ย่าง 2 ตัวจนเหมือนพายุไก่",
+      "แม่ค้าตลาดโต้รุ่งทักออกไมค์สดว่าคุณคือลูกค้าประจำพริก 15 เม็ด"
+    ],
+    "situationsEn": [
+      "The radar screen displays a 15-chili papaya salad delivery cart",
+      "An order note roasting the Chief Editor flashes four meters tall",
+      "Oat pastes a cyclone icon directly over '2 Grilled Chickens'",
+      "The night-market vendor greets you live as her 15-chili regular"
+    ],
+    "words": {
+      "must": ["พยากรณ์", "ความร้อน", "พริก", "ทีมข่าว", "มรสุม"],
+      "banned": ["นินทา", "แอบสั่ง", "ลืมปิด", "ด่าหัวหน้า", "หิวข้าว"]
+    },
+    "directorSecretNotes": [
+      "Chief Editor Wijit acts strict but softens immediately if the player turns the blunder into a team-bonding meal or a ratings boost.",
+      "Keep Oat's graphics mishaps lovingly absurd and PG-clean."
+    ]
+  },
+  {
+    "id": "s07-survival-fire-lighter",
+    "episodeNumber": 68,
+    "seasonId": "s07-survival-gameshow",
+    "flagship": false,
+    "titleTh": "ค่ายแคมป์เอาตัวรอด: ไฟแช็กหล่นกลางกองฟืน",
+    "titleEn": "Wilderness Survival: The Contraband Lighter",
+    "hookTh": "เพิ่งโม้หน้ากล้องว่าเป็นเซียนจุดไฟด้วยไม้ไผ่แบบดึกดำบรรพ์—แต่ไฟแช็กสีชมพูสะท้อนแสงดันร่วงตุ๊บออกจากกระเป๋าต่อหน้าเลนส์มาโคร!",
+    "hookEn": "You just bragged on camera about mastering primitive bamboo fire-starting—when a neon-pink convenience-store lighter drops straight from your pocket into a macro close-up!",
+    "tropeInspirationTh": "สารคดีและเรียลลิตี้เอาตัวรอดกลางป่าที่เบื้องหลังสุดฮา",
+    "tropeInspirationEn": "Wilderness survival documentary parody with hilarious behind-the-scenes twists",
+    "difficulty": 3,
+    "estimatedMinutes": 13,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.campsite",
+    "secondaryBackdropId": "backdrop.mall-food-court",
+    "bgmId": "audio.bgm.lobby",
+    "relationship": {
+      "primaryLabelTh": "ศักดิ์ศรีเซียนป่า",
+      "primaryLabelEn": "Wilderness Cred",
+      "secondaryLabelTh": "ความฮาทีมงาน",
+      "secondaryLabelEn": "Crew Amusement",
+      "startPrimary": 35,
+      "startSecondary": 60,
+      "initialStatusTh": "ไฟแช็กสีชมพูลายแมวนอนเด่นอยู่กลางใบไม้แห้ง",
+      "initialStatusEn": "A pink cat-sticker lighter gleams proudly on the dry twigs"
+    },
+    "cast": [
+      {
+        "id": "pd-art",
+        "role": "lead",
+        "nameTh": "พี่อาร์ต ผู้กำกับสารคดี",
+        "nameEn": "Director Art",
+        "titleTh": "ผู้กำกับรายการเอาตัวรอดสายจริงจัง",
+        "titleEn": "Dead-Serious Survival Show Director",
+        "assetId": "character.gen-4c5c4c",
+        "personalityTh": "อินกับความสมจริงขั้นสุด เชื่อว่าทุกเฟรมต้องเป็นศิลปะแห่งธรรมชาติ",
+        "personalityEn": "Obsessed with raw authenticity; treats every frame like an Oscar nature doc",
+        "speechStyleTh": "พูดช้าลึกซึ้งเหมือนผู้บรรยายสารคดีสัตว์ป่า แต่พอโมโหจะเสียงแหลมขึ้นทันที",
+        "speechStyleEn": "Poetic nature-narrator voice that squeaks high-pitched whenever annoyed",
+        "catchphraseTh": "ในป่าดิบชื้นที่ห่างไกลอารยธรรม... ทำไมมีไฟแช็กลายแมวราคาสิบห้าบาทหล่นอยู่ครับ!",
+        "catchphraseEn": "Deep in untouched wilderness... why is there a 15-baht cat lighter on the moss?!",
+        "relationshipTh": "ผู้กำกับที่กำลังเช็กฟุตเทจย้อนหลัง",
+        "relationshipEn": "Director scrubbing back the macro footage",
+        "secretTipTh": "พี่อาร์ตชอบคำอธิบายแนวอนุรักษ์สิ่งแวดล้อม บอกว่าคุณเก็บขยะพลาสติกมาจากข้างทางเพื่อช่วยดูแลป่า!",
+        "secretTipEn": "Art loves eco-conservation angles—claim you picked it up as litter to protect the forest!",
+        "isGossipRisk": false
+      },
+      {
+        "id": "medic-pong",
+        "role": "ally",
+        "nameTh": "พี่ป๋อง ทีมเซฟตี้",
+        "nameEn": "Safety Officer Pong",
+        "titleTh": "เจ้าหน้าที่ดูแลความปลอดภัยกองถ่าย",
+        "titleEn": "Laid-Back On-Set Safety Medic",
+        "assetId": "cast.dorm-night.jay.neutral",
+        "personalityTh": "ชิลล์สุดในกองถ่าย แอบรู้ความจริงว่าหลังพุ่มไม้ห้าร้อยเมตรคือห้างสรรพสินค้า",
+        "personalityEn": "Chillest crew member; knows a suburban shopping mall sits 500 meters behind the bushes",
+        "speechStyleTh": "พูดเนิบๆ ใจเย็น ชอบแอบเคี้ยวขนมปังตอนกล้องไม่แพนมา",
+        "speechStyleEn": "Relaxed deadpan while secretly snacking off-camera",
+        "catchphraseTh": "ใจเย็นครับพี่อาร์ต ผมอาจทำหล่นตอนตรวจเช็กความปลอดภัยเองก็ได้นะ",
+        "catchphraseEn": "Easy, Director—maybe I dropped it during my safety sweep.",
+        "relationshipTh": "พันธมิตรทีมงานที่พร้อมออกรับหน้าแทนบางส่วน",
+        "relationshipEn": "Friendly crew medic willing to run mild cover",
+        "secretTipTh": "ส่งซิกให้พี่ป๋องยืนยันว่าไฟแช็กนั้นเอาไว้เผาเชือกฉุกเฉิน ไม่ใช่ไว้จุดฟืน",
+        "secretTipEn": "Have Pong back you up that it's strictly a medical-kit rope-sealing tool",
+        "isGossipRisk": false
+      },
+      {
+        "id": "rival-nate",
+        "role": "gossip",
+        "nameTh": "เนตร นักเดินป่าสายคลีน",
+        "nameEn": "Purist Camper Nate",
+        "titleTh": "ผู้ร่วมรายการที่ถือมีดพกอันเดียวมาจริง",
+        "titleEn": "Hardcore Minimalist Co-Star",
+        "assetId": "character.gen-7f37d1",
+        "personalityTh": "จริงจังเรื่องการเดินป่ามาก หมั่นไส้คนที่ชอบสร้างภาพหน้ากล้อง",
+        "personalityEn": "Hardcore bushcraft purist who despises fake wilderness influencers",
+        "speechStyleTh": "พูดตรงขวานผ่าซากและชอบโชว์ตุ่มพองที่มือจากการปั่นไม้จริง",
+        "speechStyleEn": "Blunt bushcraft snob constantly showing off genuine wood-friction blisters",
+        "catchphraseTh": "มือผมพองไปสามนิ้ว แต่คุณพกไฟแช็กสีชมพูเข้าป่าเนี่ยนะ!",
+        "catchphraseEn": "I blistered three fingers while you smuggled a pink cat lighter?!",
+        "relationshipTh": "คู่แข่งสายเดินป่าตัวจริงที่จับโป๊ะคุณ",
+        "relationshipEn": "Authentic survivalist calling out your bluff",
+        "secretTipTh": "อย่าเกทับเรื่องเดินป่ากับเนตร ให้ชมความเก่งของเนตรแล้วชวนกันขำเรื่องโลเคชันถ่ายทำแทน",
+        "secretTipEn": "Never out-macho Nate—praise his real blisters and bond over the absurd shooting location",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "เนตรดันหยิบใบเสร็จร้านสะดวกซื้อที่ติดมากับไฟแช็กขึ้นมาอ่าน—เวลาพิมพ์คือเมื่อยี่สิบนาทีที่แล้ว! พี่อาร์ตเลยพาทุกคนเดินทะลุพุ่มไม้ห้านาทีโผล่กลางฟู้ดคอร์ตห้างข้างป่าทันที!",
+    "plotTwistEn": "Nate pulls a folded receipt stuck to the lighter—timestamped twenty minutes ago! Art marches the whole crew five minutes through the bushes straight into the mall food court next door!",
+    "carryOverItemTh": "ไฟแช็กสีชมพูลายแมวพร้อมใบเสร็จเมื่อ 20 นาทีก่อน",
+    "carryOverItemEn": "Pink Cat Lighter & 20-Minute-Old Receipt",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.campsite",
+        "locationHeaderTh": "ลานกองฟืนกลางป่า (ห่างห้าง 500 เมตร)",
+        "locationHeaderEn": "Deep Wilderness Campfire (500m From a Mall)",
+        "narrationTh": "คุณเพิ่งพูดปิดประโยคสุดเท่ว่า 'มนุษย์ที่แท้จริงต้องพึ่งพาแค่ไม้ไผ่สองท่อนกับแรงศรัทธา'—แล้วก้มลงหยิบกาบมะพร้าว ไฟแช็กสีชมพูลายแมวก็ร่วงลงกลางกองฟืนดังแป๊กต่อหน้าเลนส์ซูม!",
+        "narrationEn": "You finish your noble speech—'True survivalists need only two bamboo sticks and willpower'—bend down, and a neon-pink cat lighter clatters onto the kindling right inside a macro shot!",
+        "leadLineTh": "คัท! คัทเดี๋ยวนี้เลย! ไฟแช็กสีชมพูลายแมวนั่นมันวิวัฒนาการมาจากต้นไผ่สายพันธุ์ไหนไม่ทราบครับ!",
+        "leadLineEn": "Cut! Cut right now! Which ancient bamboo species evolved into a pink cat-themed lighter?!",
+        "choices": [
+          {
+            "id": "c1-eco",
+            "labelTh": "หยิบขึ้นด้วยสีหน้าเศร้าแล้วบอกว่าคุณเก็บขยะพลาสติกจากป่าเพื่อรณรงค์รักษ์โลก",
+            "labelEn": "Pick it up solemnly—you collected forest plastic litter for an eco-segment",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-charm",
+            "labelTh": "อ้างว่าเป็นเครื่องรางนำโชคลายแมวที่แม่ให้พกติดตัวไว้ ไม่มีแก๊สอยู่ข้างในสักหยด",
+            "labelEn": "Swear it's an empty lucky cat talisman from your mom with zero gas inside",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-safety",
+            "labelTh": "โยนให้พี่ป๋องแล้วบอกว่านี่คืออุปกรณ์ส่งสัญญาณขอความช่วยเหลือฉุกเฉินตามกฎกองถ่าย",
+            "labelEn": "Toss it to Pong claiming it's mandatory emergency rescue gear",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.campsite",
+        "locationHeaderTh": "ข้างกองฟืน — เนตรหยิบใบเสร็จยับๆ ขึ้นมา",
+        "locationHeaderEn": "Campfire Ring — Nate Finds the Receipt",
+        "narrationTh": "เนตรหยิบไฟแช็กขึ้นเขย่าโชว์ให้เห็นน้ำแก๊สสีใสเต็มถัง แถมยังมีกระดาษใบเสร็จพับติดไว้ข้างๆ พี่อาร์ตขมวดคิ้วแน่นแล้วเดินมาจ่อไมค์ถามต่อ",
+        "narrationEn": "Nate shakes the lighter—clearly 100% full of fluid—and peels off a crisp folded receipt stuck beside it. Director Art squints hard and shoves the boom mic closer.",
+        "leadLineTh": "ไหนบอกว่าไม่มีแก๊สครับ! นี่ยังเต็มถัง แถมมีใบเสร็จร้านสะดวกซื้อซื้อพร้อมชานมไข่มุกอีกต่างหาก!",
+        "leadLineEn": "Empty?! It's brand-new full—and bundled with a receipt for iced bubble tea!",
+        "choices": [
+          {
+            "id": "c2-bubbletea",
+            "labelTh": "บอกว่าชานมไข่มุกเป็นเครื่องดื่มเกลือแร่สูตรฉุกเฉินสำหรับทดลองค่าน้ำตาลกลางป่า",
+            "labelEn": "Claim bubble tea is an emergency electrolyte glucose field-test",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-respect-nate",
+            "labelTh": "ยอมรับแบบเท่ๆ ว่าแอบพกไว้กันพลาด แต่ขอให้เนตรสอนปั่นไม้ไผ่ของจริงออกกล้องเลย",
+            "labelEn": "Admit carrying a backup and ask Nate to teach real bamboo fire-making on camera",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.mall-food-court",
+        "locationHeaderTh": "ฟู้ดคอร์ตห้างสรรพสินค้าหลังแนวป่า",
+        "locationHeaderEn": "Suburban Mall Food Court Right Behind the Woods",
+        "narrationTh": "ความลับแตกทั้งกองถ่าย! พี่อาร์ตพาทุกคนเดินแหวกพุ่มไม้แค่ห้านาทีก็โผล่เข้าประตูหลังห้างแอร์เย็นฉ่ำ พนักงานฟู้ดคอร์ตโบกมือทักคุณว่า 'อ้าว พี่ชุดเดินป่า กลับมาเอาหลอดชานมเหรอครับ!'",
+        "narrationEn": "Total fourth-wall collapse! Art marches everyone five minutes through the brush straight into an air-conditioned mall—where a food-court clerk waves: 'Hey bushcraft guy, forgot your boba straw?!'",
+        "leadLineTh": "กล้องยังเดินอยู่นะครับ! คุณแอบเดินจากแคมป์ป่าดิบชื้นมาซื้อชานมไข่มุกกับไฟแช็กที่นี่เมื่อยี่สิบนาทีที่แล้วใช่ไหมครับ!",
+        "leadLineEn": "Cameras are still rolling! Did you literally hike out of our 'remote jungle' twenty minutes ago for bubble tea and a cat lighter?!",
+        "choices": [
+          {
+            "id": "c3-meta",
+            "labelTh": "หันเข้ากล้องแล้วทำเป็นสารคดีหักมุมชื่อ 'เอาตัวรอดในป่าคอนกรีตยุค 2026'",
+            "labelEn": "Turn to the lens and pivot into an ironic doc: 'Surviving the Concrete Jungle!'",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-treat-crew",
+            "labelTh": "ชี้ถุงชานมหกแก้วที่เคาน์เตอร์ แล้วบอกว่าแอบออกมาซื้อเลี้ยงพี่อาร์ตกับทีมงาน",
+            "labelEn": "Point to six boba cups waiting at the counter—you snuck out to treat the whole crew!",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-compass",
+            "labelTh": "แกล้งดูเข็มทิศแล้วทำหน้าตกใจว่าหลงป่าจนเผลอเดินทะลุมาเจอแหล่งอารยธรรมโดยบังเอิญ",
+            "labelEn": "Check your compass in mock shock—claiming you got lost and stumbled into civilization",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.mall-food-court",
+        "locationHeaderTh": "โต๊ะฟู้ดคอร์ต — ทีมงานเริ่มลังเลจะตัดออกหรือเก็บไว้",
+        "locationHeaderEn": "Food Court Table — Keep the Blooper or Cut It?",
+        "narrationTh": "ผู้คนที่กินข้าวในฟู้ดคอร์ตพากันถ่ายคลิปแก๊งชุดเดินป่าถือไม้ไผ่ยืนถือชานมไข่มุก พี่ป๋องกระซิบว่าถ้าตัดเทปนี้เป็นตอนพิเศษสายคอมเมดี้ ยอดวิวทะลุล้านแน่นอน!",
+        "narrationEn": "Mall diners start filming a crew in full safari gear holding bamboo sticks and boba cups. Pong whispers that airing this meta-twist could hit a million views!",
+        "leadLineTh": "ผมกำลังตัดสินใจอยู่ว่าจะสั่งถ่ายใหม่ทั้งหมด หรือเปลี่ยนแนวรายการเป็นคอมเมดี้ซะเลย... คุณมีเหตุผลสุดท้ายมาโน้มน้าวผมไหม?",
+        "leadLineEn": "I'm deciding whether to reshoot from scratch or rebrand this entire episode as comedy... Give me your final pitch.",
+        "choices": [
+          {
+            "id": "c4-real",
+            "labelTh": "บอกว่าความจริงใจปนฮาคือเสน่ห์ของรายการยุคนี้ แถมคนดูจะได้เห็นเนตรโชว์จุดไฟของจริงด้วย",
+            "labelEn": "Pitch honest humor plus letting Nate showcase genuine fire-starting skills",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-viral",
+            "labelTh": "ประกาศว่า 'สารคดีจริงจังมีเป็นร้อย แต่เซียนป่าหลงฟู้ดคอร์ตมีแค่ช่องพี่อาร์ต!'",
+            "labelEn": "Declare: 'A hundred shows do serious woods—only Director Art has Jungle-to-Boba!'",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.mall-food-court",
+        "locationHeaderTh": "คำตัดสินสุดท้ายกลางฟู้ดคอร์ต",
+        "locationHeaderEn": "Final Cut Verdict in the Food Court",
+        "narrationTh": "พี่อาร์ตมองจอมอนิเตอร์สลับกับแก้วชานมไข่มุกในมือ เนตรยืนกอดอกรอฟังว่าเทปนี้จะออกอากาศในฐานะสารคดีหรือตำนานความฮา",
+        "narrationEn": "Art glances between his monitor and a cold boba cup while Nate crosses his arms awaiting the final editorial call.",
+        "leadLineTh": "เอาล่ะ... สรุปเทปเอาตัวรอดตอนที่ 68 ของเราจะจบลงแบบนี้ครับ...",
+        "leadLineEn": "Alright... Here is how Survival Episode 68 makes the final cut...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "เทปเบื้องหลังสุดจริงใจยอดวิวทะลุล้าน",
+        "titleEn": "Million-View Honest Special",
+        "epilogueTh": "พี่อาร์ตยอมตัดต่อเป็นตอนพิเศษ 'เบื้องหลังคนสู้ป่า' ที่ทั้งฮาและได้ความรู้จริงจากเนตร คุณได้โบนัสเพิ่มแถมทีมงานอิ่มชานมกันถ้วนหน้า",
+        "epilogueEn": "Art edits it into an acclaimed behind-the-scenes comedy special featuring Nate's real fire skills. You score a bonus and the whole crew gets boba.",
+        "badgeTh": "เซียนป่าใจป้ำ",
+        "badgeEn": "Generous Bushcraft Star",
+        "secret": false,
+        "unlockHintTh": "รักษาศักดิ์ศรีเซียนป่าและทำให้ทีมงานเอ็นดู",
+        "unlockHintEn": "Balance Wilderness Cred and Crew Amusement"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ผู้บุกเบิกรายการเดินป่าติดแอร์",
+        "titleEn": "Air-Conditioned Survival Pioneer",
+        "epilogueTh": "คลิปชุดเดินป่าถือชานมไวรัลสนั่นเน็ต ห้างสรรพสินค้าติดต่อมาเป็นสปอนเซอร์ซีซันหน้าทันที พี่อาร์ตเลยจำใจยอมปล่อยผ่านแบบกุมขมับ",
+        "epilogueEn": "The safari-gear boba clip goes mega-viral and the mall immediately sponsors Season 2. Art sighs deeply and signs off.",
+        "badgeTh": "นักเอาตัวรอดฟู้ดคอร์ต",
+        "badgeEn": "Food-Court Survivalist",
+        "secret": false,
+        "unlockHintTh": "ปั่นความฮาทีมงานให้สูงสุดด้วยมุกหักมุมป่าคอนกรีต",
+        "unlockHintEn": "Max out Crew Amusement with concrete-jungle comedy"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "โดนส่งไปปั่นไม้ไผ่จนไฟติดจริงสามชั่วโมง",
+        "titleEn": "Three-Hour Bamboo Detention",
+        "epilogueTh": "พี่อาร์ตสั่งยึดไฟแช็กและชานมทั้งหมด แล้วให้คุณนั่งปั่นไม้ไผ่ข้างเนตรจนกว่าควันจะขึ้นจริงเป็นเวลาสามชั่วโมงเต็ม",
+        "epilogueEn": "Art confiscates both lighter and boba, sentencing you to three straight hours of genuine bamboo-friction practice beside a smug Nate.",
+        "badgeTh": "นักเรียนปั่นไม้ซ่อมเสริม",
+        "badgeEn": "Bamboo Friction Student",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ศักดิ์ศรีเซียนป่าพังและไม่สามารถโน้มน้าวทีมงานได้",
+        "unlockHintEn": "Lose Wilderness Cred and fail to win over the crew"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "คู่หูชานมพิชิตไพรขวัญใจคนดู",
+        "titleEn": "Boba-and-Bamboo Fan-Favorite Duo",
+        "epilogueTh": "เนตรยอมดื่มชานมไข่มุกที่คุณเลี้ยงแล้วสอนคุณจุดไฟไม้ไผ่ติดในสามนาที กลายเป็นคู่หูสุดต่างขั้วที่คนดูโหวตให้มีซีซันแยกทันที!",
+        "epilogueEn": "Nate accepts your boba peace offering and teaches you real bamboo fire-starting in three minutes flat—spawning an instant odd-couple spin-off series!",
+        "badgeTh": "คู่หูชานมกับไม้ไผ่",
+        "badgeEn": "Boba & Bamboo Duo",
+        "secret": true,
+        "unlockHintTh": "ให้เกียรติฝีมือเนตรตั้งแต่ในป่าและซื้อชานมเลี้ยงทุกคนที่ฟู้ดคอร์ต",
+        "unlockHintEn": "Respect Nate's craft in camp and treat the whole crew to boba at the mall"
+      }
+    ],
+    "situationsTh": [
+      "ไฟแช็กสีชมพูลายแมวหล่นกลางกองฟืนต่อหน้ากล้องมาโคร",
+      "เนตรเขย่าไฟแช็กโชว์ว่าแก๊สเต็มถังพร้อมใบเสร็จชานมไข่มุก",
+      "เดินทะลุพุ่มไม้ห้านาทีโผล่ฟู้ดคอร์ตห้างที่พนักงานจำหน้าได้",
+      "ลูกค้าฟู้ดคอร์ตถ่ายคลิปแก๊งชุดเดินป่าถือไม้ไผ่กับชานม"
+    ],
+    "situationsEn": [
+      "A neon-pink cat lighter drops onto dry kindling in a macro shot",
+      "Nate shakes the full lighter and finds a fresh bubble-tea receipt",
+      "A five-minute walk reveals a mall food court where staff know you",
+      "Diners film your safari-clad crew holding bamboo and boba cups"
+    ],
+    "words": {
+      "must": ["ไม้ไผ่", "ชานม", "สารคดี", "ทีมงาน", "อนุรักษ์"],
+      "banned": ["จุดไฟแช็ก", "โกง", "แอบซื้อ", "เฟก", "หลอกคนดู"]
+    },
+    "directorSecretNotes": [
+      "The contrast between dramatic wildlife-doc narration and a suburban mall food court is the core comedic engine.",
+      "Nate is actually soft-hearted once his genuine outdoor skills are respected."
+    ]
+  },
+  {
+    "id": "s07-hidden-camera-food-critic",
+    "episodeNumber": 69,
+    "seasonId": "s07-survival-gameshow",
+    "flagship": false,
+    "titleTh": "ศึกชิมปิดตา: ทายข้าวผัดไมโครเวฟว่าฝีมือเชฟมิชลิน",
+    "titleEn": "Blind Taste Showdown: Praising Microwave Fried Rice",
+    "hookTh": "โม้กลางรายการอาหารว่าตัวเองมีลิ้นทองคำ แล้ววิจารณ์กลิ่นกระทะระดับตำนานอยู่สามนาที—โดยไม่รู้ว่าเป็นข้าวกล่อง 39 บาทเวฟมาแกล้ง!",
+    "hookEn": "You boasted of having a 'golden palate' and delivered a three-minute poetic ode to heirloom wok-hei—not realizing it was a 39-baht convenience-store microwave box!",
+    "tropeInspirationTh": "เกมโชว์ชิมอาหารปิดตาจับผิดนักชิมจอมแอ็ก",
+    "tropeInspirationEn": "Blindfolded culinary taste-test prank show exposing pretentious critics",
+    "difficulty": 3,
+    "estimatedMinutes": 12,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.mall-food-court",
+    "secondaryBackdropId": "backdrop.game-show-stage",
+    "bgmId": "audio.bgm.bed",
+    "relationship": {
+      "primaryLabelTh": "ศักดิ์ศรีลิ้นทองคำ",
+      "primaryLabelEn": "Golden Palate Ego",
+      "secondaryLabelTh": "เสียงฮาสตูดิโอ",
+      "secondaryLabelEn": "Studio Laughter",
+      "startPrimary": 35,
+      "startSecondary": 70,
+      "initialStatusTh": "ผ้าปิดตาเพิ่งถูกดึงออก—ตรงหน้าคือกล่องพลาสติกใสแปะป้ายลดราคา",
+      "initialStatusEn": "Blindfold off: a discounted plastic microwave tray"
+    },
+    "cast": [
+      {
+        "id": "chef-krong",
+        "role": "lead",
+        "nameTh": "เชฟก้อง เตาถ่าน",
+        "nameEn": "Chef Kong",
+        "titleTh": "เชฟใหญ่พิธีกรเกมชิมปิดตา",
+        "titleEn": "Master Chef & Prank-Show Host",
+        "assetId": "character.gen-98bcc0",
+        "personalityTh": "อารมณ์ดีขี้แกล้ง แต่เคารพคนที่รักอาหารจริงไม่ว่าถูกหรือแพง",
+        "personalityEn": "Playful prankster who genuinely respects anyone who appreciates good food at any price",
+        "speechStyleTh": "เสียงดังอบอุ่น ชอบหัวเราะหึๆ ก่อนเปิดฝาครอบจาน",
+        "speechStyleEn": "Warm booming voice with mischievous chuckles before lifting cloches",
+        "catchphraseTh": "ไหนครับ กลิ่นควันกระทะสืบทอดสามรุ่น... นี่มันเสียงติ๊งจากไมโครเวฟสามนาทีครับ!",
+        "catchphraseEn": "Three-generation wok smoke? That was a three-minute microwave ding!",
+        "relationshipTh": "เชฟพิธีกรที่วางกับดักข้าวกล่องไว้",
+        "relationshipEn": "Chef host who planted the microwave decoy",
+        "secretTipTh": "เชฟก้องแพ้คำพูดที่ให้เกียรติอาหารของคนธรรมดา ยืนยันว่าอาหาร 39 บาทก็มีความอร่อยระดับศิลปะได้ถ้ากินด้วยใจ!",
+        "secretTipEn": "Chef Kong respects everyday food—defend the dignity of a 39-baht meal crafted with consistency",
+        "isGossipRisk": false
+      },
+      {
+        "id": "sous-prae",
+        "role": "ally",
+        "nameTh": "แพร ผู้ช่วยเชฟสายซัพพอร์ต",
+        "nameEn": "Sous-Chef Prae",
+        "titleTh": "ผู้ช่วยรายการที่แอบโรยต้นหอมให้ดูหรู",
+        "titleEn": "Kind Sous-Chef Who Added Fancy Garnish",
+        "assetId": "avatar.f2-cafe",
+        "personalityTh": "ใจดีขี้สงสาร แอบจัดจานข้าวกล่องให้ดูเหมือนไฟน์ไดนิงจนคุณหลงเชื่อ",
+        "personalityEn": "Soft-hearted plating artist who garnished the microwave rice so well it fooled you",
+        "speechStyleTh": "พูดเสียงหวานเกรงใจ ชอบยิ้มเจื่อนๆ เวลาก้มดูจาน",
+        "speechStyleEn": "Gentle, apologetic tone with sheepish smiles",
+        "catchphraseTh": "หนูแค่โรยต้นหอมกับแตะน้ำมันงาสองหยดเองนะคะ ไม่นึกว่าจะเนียนขนาดนี้!",
+        "catchphraseEn": "I only added scallions and two drops of sesame oil—I didn't think it'd fool you!",
+        "relationshipTh": "ผู้ช่วยเชฟที่พร้อมเป็นพยานว่าจัดจานหลอกจริง",
+        "relationshipEn": "Ally who can testify the garnish was an intentional trap",
+        "secretTipTh": "ยกเครดิตให้แพรเรื่องน้ำมันงาสองหยดเพื่อพิสูจน์ว่าลิ้นคุณจับรสชาติของพรีเมียมได้จริง!",
+        "secretTipEn": "Credit Prae's two drops of sesame oil to prove your palate really detected craft",
+        "isGossipRisk": false
+      },
+      {
+        "id": "critic-ton",
+        "role": "gossip",
+        "nameTh": "ต้น นักวิจารณ์สายโหด",
+        "nameEn": "Snob Critic Ton",
+        "titleTh": "คู่แข่งนักชิมผู้รอซ้ำเติมทุกจังหวะ",
+        "titleEn": "Rival Food Critic Ready to Roast You",
+        "assetId": "character.gen-b68b42",
+        "personalityTh": "มั่นหน้า หยิ่งในรสนิยม รอขยี้คุณให้จมดินเพื่อชิงตำแหน่งกรรมการประจำ",
+        "personalityEn": "Arrogant gastronomy snob itching to crush you for the permanent judge seat",
+        "speechStyleTh": "พูดเหน็บแนมปนศัพท์ฝรั่งเศสแบบกระแดะหน่อยๆ",
+        "speechStyleEn": "Snide critiques sprinkled with pretentious culinary jargon",
+        "catchphraseTh": "โอ้โห ลิ้นทองคำแยกข้าวเวฟกับข้าวผัดเชฟไม่ออก อย่างนี้ต้องคืนตำแหน่งแล้วมั้งครับ!",
+        "catchphraseEn": "A 'golden palate' fooled by microwave rice? Time to hand back your crown!",
+        "relationshipTh": "คู่แข่งตัวฉกาจในศึกนักชิม",
+        "relationshipEn": "Arch-rival competing for the critic seat",
+        "secretTipTh": "ท้าต้นให้ชิมปิดตาอีกจานบ้าง—เพราะจานของต้นก็แอบปรุงจากผงซุปก้อนเหมือนกัน!",
+        "secretTipEn": "Dare Ton to blind-taste his own favorite bowl—rumor says it uses instant bouillon!",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ม่านฉากหลังฟู้ดคอร์ตเลื่อนเปิดออกพรวด! ปรากฏว่าเก้าอี้คุณตั้งอยู่บนรางเลื่อนที่พาพุ่งเข้าสู่เวทีเกมโชว์ใหญ่ต่อหน้าผู้ชมห้าร้อยคนเพื่อเฉลยคะแนนสด!",
+    "plotTwistEn": "The food-court backdrop slides open! Your tasting chair rolls straight onto the giant game-show arena floor before 500 live audience members for the brutal score reveal!",
+    "carryOverItemTh": "กล่องข้าวผัดไมโครเวฟติดสติกเกอร์ป้ายเหลือง",
+    "carryOverItemEn": "Clearance-Stickered Microwave Fried Rice Tray",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.mall-food-court",
+        "locationHeaderTh": "โซนทดสอบชิมปิดตา — ฟู้ดคอร์ตถ่ายทำลับ",
+        "locationHeaderEn": "Secret Food-Court Blind Tasting Booth",
+        "narrationTh": "คุณเพิ่งซับปากด้วยผ้าเช็ดปากอย่างผู้ดีพร้อมเอ่ยชมว่า 'เม็ดข้าวเรียงตัวราวกับผ่านไฟถ่านไม้ลิ้นจี่อายุร้อยปี'—ทันใดนั้นเชฟก้องก็ดึงผ้าปิดตาคุณออก เผยให้เห็นกล่องพลาสติกใสป้ายเหลือง 39 บาทวางคู่ไมโครเวฟ!",
+        "narrationEn": "You dab your lips gracefully, praising 'grains kissed by century-old lychee charcoal'—then Chef Kong pulls off your blindfold to reveal a 39-baht clearance microwave tray!",
+        "leadLineTh": "ฮ่าๆๆๆ! ขอแสดงความยินดีด้วยครับนักชิมลิ้นทองคำ! คุณเพิ่งให้สิบเต็มสิบกับข้าวผัดแช่แข็งป้ายเหลืองครับผม!",
+        "leadLineEn": "Hahaha! Congrats, Golden Palate! You just gave a 10 out of 10 to clearance-rack frozen fried rice!",
+        "choices": [
+          {
+            "id": "c1-democracy",
+            "labelTh": "ยืดตัวตรงแล้วยกย่องเทคโนโลยีที่ทำให้ทุกคนเข้าถึงความอร่อยในราคา 39 บาท",
+            "labelEn": "Sit tall: you're celebrating food engineering that delivers joy for 39 baht",
+            "tone": "bold",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-prae",
+            "labelTh": "ชี้ไปที่ต้นหอมกับกลิ่นน้ำมันงาแล้วบอกว่าคุณชมฝีมือการปรุงแต่งลับๆ ของแพรต่างหาก!",
+            "labelEn": "Point at the garnish—you were detecting Prae's secret sesame-oil finishing touch!",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-sarcasm",
+            "labelTh": "หัวเราะเบาๆ แล้วแกล้งบอกว่าคุณรู้ตั้งแต่นาทีแรกแล้ว แค่เล่นมุกประชดให้รายการสนุก",
+            "labelEn": "Chuckle and claim you knew from bite one—it was deadpan culinary satire",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.mall-food-court",
+        "locationHeaderTh": "บูธชิมลับ — นักวิจารณ์ต้นเดินเข้ามาขยี้",
+        "locationHeaderEn": "Tasting Booth — Rival Critic Ton Moves In",
+        "narrationTh": "ต้นเดินถือแก้วน้ำเปล่าเข้ามาทำหน้าเหยียดพร้อมเปิดคลิปเสียงที่คุณชม 'กลิ่นควันกระทะสามชั่วอายุคน' ซ้ำอีกรอบให้ทุกคนขำลั่น ส่วนแพรรีบกระซิบว่า 'น้ำมันงาหนูใช้ของดีจริงๆ นะคะพี่!'",
+        "narrationEn": "Ton strolls over replaying your 'three-generation wok smoke' quote on his phone while everyone howls. Prae whispers desperately, 'My sesame oil really was artisanal!'",
+        "leadLineTh": "คู่แข่งคุณเอาคลิปมายันแล้วนะครับ! คุณยังจะกล้าบอกอีกไหมว่าจับกลิ่นควันกระทะจากตู้ไมโครเวฟได้จริง?",
+        "leadLineEn": "Your rival brought the replay! Still claiming you tasted heirloom wok smoke inside a microwave?",
+        "choices": [
+          {
+            "id": "c2-factory",
+            "labelTh": "ยืนยันว่าโรงงานเขาผัดด้วยกระทะยักษ์ก่อนแช่แข็ง ลิ้นคุณเลยรับรู้ร่องรอยความร้อนตั้งต้นได้!",
+            "labelEn": "Insist the factory wok-seared it before freezing—your tongue traced the origin!",
+            "tone": "bold",
+            "primaryDelta": 20,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-dare-ton",
+            "labelTh": "หันไปท้าต้นให้ลองชิมปิดตาแข่งกันสดๆ ว่ากล้าทายราคาจานถัดไปถูกเป๊ะไหม",
+            "labelEn": "Challenge Ton to a live blind taste-off right now to see if he survives",
+            "tone": "risky",
+            "primaryDelta": 15,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.game-show-stage",
+        "locationHeaderTh": "เวทีเกมโชว์หลัก — รางเลื่อนเปิดตัวสุดช็อก",
+        "locationHeaderEn": "Main Game-Show Arena — Surprise Rolling Reveal",
+        "narrationTh": "ครืดดด! ผนังฟู้ดคอร์ตแยกออกเป็นสองฝั่ง รางเลื่อนพาโต๊ะชิมของคุณพุ่งออกกลางเวทีเกมโชว์ไฟกระพริบต่อหน้าผู้ชมห้าร้อยคนที่กำลังดูคลิปข้าวกล่อง 39 บาทบนจอยักษ์!",
+        "narrationEn": "WHOOSH! The food-court wall splits open and your motorized chair rolls straight into a flashing 500-seat game-show arena playing your 39-baht rice review on the jumbotron!",
+        "leadLineTh": "เซอร์ไพรส์ครับ! ทุกคำวิจารณ์เมื่อกี้ถ่ายทอดสดให้คนดูทั้งฮอลล์ฟังหมดแล้ว! เชิญแก้ต่างต่อหน้ากรรมการทั้งประเทศเลยครับ!",
+        "leadLineEn": "Surprise! Five hundred live fans heard every poetic word! Defend your golden palate before the whole arena!",
+        "choices": [
+          {
+            "id": "c3-people",
+            "labelTh": "ชูกล่องข้าว 39 บาทเหนือหัว 'อาหารอร่อยไม่ต้องแพง คนทำงานทุกคนรู้ดี!'",
+            "labelEn": "Raise the 39-baht tray skyward: 'Great comfort food needs no luxury price tag!'",
+            "tone": "sweet",
+            "primaryDelta": 25,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-expose-ton",
+            "labelTh": "ชี้จานซุปหรูของต้นแล้วแฉว่าแพรแอบกระซิบว่ามันคือซุปก้อนต้มใส่เห็ดทรัฟเฟิลน้ำมันสองหยด",
+            "labelEn": "Point at Ton's fancy soup and reveal it's bouillon cube dressed up with truffle oil",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-dance",
+            "labelTh": "ตักข้าวกล่องกินโชว์อีกคำใหญ่แล้วยิ้มภูมิใจว่า 'อร่อยจริง ไม่เห็นต้องอาย!'",
+            "labelEn": "Take another proud giant spoonful onstage: 'It's genuinely tasty—zero shame!'",
+            "tone": "playful",
+            "primaryDelta": 15,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.game-show-stage",
+        "locationHeaderTh": "กลางเวที — เสียงปรบมือเริ่มดังขึ้น",
+        "locationHeaderEn": "Center Stage — Applause Builds",
+        "narrationTh": "ผู้ชมทั้งฮอลล์พากันปรบมือชอบใจความไม่ถือตัวของคุณ เชฟก้องยิ้มกว้างพยักหน้าให้แพร ขณะที่ต้นยืนหน้าซีดเมื่อเชฟหยิบฝาครอบจานซุปของต้นขึ้นมาเตรียมเฉลยเหมือนกัน!",
+        "narrationEn": "The audience erupts in cheers for your down-to-earth swagger. Chef Kong beams at Prae while Ton turns pale as Kong lifts the cloche over Ton's own mystery dish!",
+        "leadLineTh": "คะแนนขวัญใจผู้ชมพุ่งปรี๊ดเลยครับ! ก่อนปิดรายการ ขอคำนิยามสั้นๆ ให้ข้าวผัด 39 บาทกล่องนี้อีกครั้งครับ!",
+        "leadLineEn": "Audience approval is soaring! Give this 39-baht fried rice one final official critic's rating!",
+        "choices": [
+          {
+            "id": "c4-five-star",
+            "labelTh": "ให้ห้าดาวเต็มพร้อมรางวัล 'ขวัญใจมนุษย์เงินเดือนปลายเดือน'",
+            "labelEn": "Award five full stars and the 'Payday-Eve Lifesaver Medal'",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-chef-note",
+            "labelTh": "บอกว่า 'ถ้าได้เชฟก้องผัดเองคงสิบดาว แต่กล่องนี้ให้เก้าจุดเก้าเพราะป้ายเหลืองลดราคา!'",
+            "labelEn": "Say 'Chef Kong's version gets ten stars, this tray gets 9.9 for the discount sticker!'",
+            "tone": "playful",
+            "primaryDelta": 15,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.game-show-stage",
+        "locationHeaderTh": "ประกาศผลตำแหน่งกรรมการนักชิม",
+        "locationHeaderEn": "Culinary Judge Seat Verdict",
+        "narrationTh": "ป้ายไฟคะแนนกลางเวทีหมุนหยุดลงพร้อมเสียงกระดิ่งครัวดังกิ๊ง เชฟก้องเดินถือผ้ากันเปื้อนทองคำเข้ามามอบให้ผู้ชนะตัวจริงของคืนนี้",
+        "narrationEn": "The stage scoreboard locks in with a bright kitchen bell. Chef Kong steps forward carrying the Golden Apron for tonight's true winner.",
+        "leadLineTh": "และผู้ที่จะได้นั่งเก้าอี้นักชิมประจำรายการซีซันนี้ก็คือ...",
+        "leadLineEn": "And the winner of this season's permanent Culinary Judge seat is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "นักชิมขวัญใจมหาชนสายติดดิน",
+        "titleEn": "People's Down-to-Earth Critic",
+        "epilogueTh": "เชฟก้องมอบผ้ากันเปื้อนทองคำให้คุณด้วยความประทับใจ เพราะคุณพิสูจน์แล้วว่านักชิมที่ดีต้องไม่ดูถูกอาหารราคาประหยัด ส่วนต้นโดนเฉลยซุปก้อนจนเดินลงเวทีแทบไม่ทัน",
+        "epilogueEn": "Chef Kong awards you the Golden Apron for honoring everyday food with heart—while Ton flees backstage after his bouillon-cube soup gets exposed.",
+        "badgeTh": "ลิ้นทองคำสายติดดิน",
+        "badgeEn": "People's Golden Palate",
+        "secret": false,
+        "unlockHintTh": "เชิดชูคุณค่าของอาหาร 39 บาทและชนะใจทั้งเชฟกับผู้ชม",
+        "unlockHintEn": "Champion the 39-baht meal and win over both Chef Kong and the crowd"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "เจ้าพ่อนักรีวิวข้าวกล่องไวรัล",
+        "titleEn": "Viral Convenience-Food Reviewer",
+        "epilogueTh": "แม้จะชวดตำแหน่งกรรมการไฟน์ไดนิง แต่คลิปวิจารณ์ข้าวเวฟด้วยศัพท์หรูของคุณมียอดวิวห้าล้าน ร้านสะดวกซื้อติดต่อจ้างคุณรีวิวทุกเมนูใหม่ทันที!",
+        "epilogueEn": "You miss the fine-dining seat, yet your poetic microwave-rice review hits five million views—landing you a lucrative gig reviewing convenience-store hits!",
+        "badgeTh": "กวีแห่งตู้ไมโครเวฟ",
+        "badgeEn": "Microwave Poet",
+        "secret": false,
+        "unlockHintTh": "เน้นความฮาในสตูดิโอให้พุ่งสุดขีดด้วยมุกประชดสุดปั่น",
+        "unlockHintEn": "Push Studio Laughter to the max with deadpan satire"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "โดนริบฉายาลิ้นทองคำชั่วคราว",
+        "titleEn": "Golden Palate Suspended",
+        "epilogueTh": "คุณดันเถียงข้างๆ คูๆ จนคนดูโห่ฮาทั้งฮอลล์ เชฟก้องเลยมอบรางวัลปลอบใจเป็นไมโครเวฟหนึ่งเครื่องให้กลับไปฝึกแยกกลิ่นควันกระทะที่บ้าน",
+        "epilogueEn": "Your stubborn bluffing sparks arena-wide laughter. Chef Kong hands you a consolation microwave oven to practice spotting wok-hei at home.",
+        "badgeTh": "นักชิมป้ายเหลือง",
+        "badgeEn": "Clearance-Tray Critic",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ทั้งศักดิ์ศรีลิ้นทองคำและเสียงเชียร์ลดลง",
+        "unlockHintEn": "Let both Golden Palate Ego and audience support tank"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ตำนานน้ำมันงาสองหยดพลิกบัลลังก์",
+        "titleEn": "Two Drops of Sesame Oil Legend",
+        "epilogueTh": "แพรยืนยันกลางเวทีว่าคุณเป็นคนเดียวที่จับกลิ่นน้ำมันงาสูตรลับของเธอได้จริงๆ เชฟก้องถึงกับซูฮกยกตำแหน่งหัวหน้ากรรมการให้คุณพร้อมตั้งเมนูพิเศษชื่อคุณ!",
+        "epilogueEn": "Prae confirms live that nobody else detected her secret artisanal sesame oil. Chef Kong bows in awe, crowning you Head Judge and naming a signature dish after you!",
+        "badgeTh": "เทพเจ้าจมูกไว",
+        "badgeEn": "Sesame-Drop Savant",
+        "secret": true,
+        "unlockHintTh": "ยกเครดิตน้ำมันงาของแพรตั้งแต่องก์แรกแล้วปิดด้วยคะแนนขวัญใจมนุษย์เงินเดือน",
+        "unlockHintEn": "Spot Prae's sesame-oil touch early and honor working folks at the finale"
+      }
+    ],
+    "situationsTh": [
+      "วิจารณ์กลิ่นควันกระทะสามรุ่นก่อนรู้ว่าเป็นข้าวกล่อง 39 บาท",
+      "ต้นเปิดคลิปเสียงคำชมสุดเวอร์ของคุณซ้ำกลางบูธชิม",
+      "ผนังฟู้ดคอร์ตเลื่อนเปิดพาคุณพุ่งกลางเวทีเกมโชว์สด 500 ที่นั่ง",
+      "แพรยืนยันว่าแอบเหยาะน้ำมันงาสูตรลับลงไปสองหยดจริง"
+    ],
+    "situationsEn": [
+      "Praised three-generation wok-hei on a 39-baht microwave tray",
+      "Ton replays your overly poetic critique on speaker",
+      "The wall opens rolling your chair into a 500-seat game-show arena",
+      "Prae admits adding two drops of premium sesame oil"
+    ],
+    "words": {
+      "must": ["ข้าวผัด", "ไมโครเวฟ", "น้ำมันงา", "ป้ายเหลือง", "ความอร่อย"],
+      "banned": ["หน้าแตก", "แยกไม่ออก", "อาย", "ปลอม", "โดนหลอก"]
+    },
+    "directorSecretNotes": [
+      "Chef Kong loves humility paired with bold wit; arrogance fails while celebrating everyday Thai comfort food wins big.",
+      "Keep Ton's bouillon-cube secret ready as comedic payback."
+    ]
+  },
+  {
+    "id": "s07-alliance-mic-betrayal",
+    "episodeNumber": 70,
+    "seasonId": "s07-survival-gameshow",
+    "flagship": false,
+    "titleTh": "สภาโหวตออก: ดันส่งแผนหักหลังลงกรุ๊ปใหญ่",
+    "titleEn": "Tribal Council Leak: Betrayal Plan in the Main Chat",
+    "hookTh": "รอบสี่คนสุดท้ายเกมบัลลังก์พันธมิตร คุณตั้งใจส่งแผนลับโหวตหัวหน้าเผ่าออกในแชทส่วนตัว—แต่ดันกดส่งเข้ากรุ๊ปแชทรวมทั้งรายการก่อนเริ่มโหวตสองนาที!",
+    "hookEn": "Final four of an alliance survival show: you meant to DM your secret plan to blindside the beloved captain—and pasted it into the whole-cast group chat two minutes before tribal vote!",
+    "tropeInspirationTh": "สภาหักหลังเกมพันธมิตรและแชทหลุดก่อนรอบชิง",
+    "tropeInspirationEn": "Final-four alliance survival betrayal and accidental group-chat leak",
+    "difficulty": 5,
+    "estimatedMinutes": 16,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.game-show-stage",
+    "secondaryBackdropId": "backdrop.cinema",
+    "bgmId": "audio.bgm.ending",
+    "relationship": {
+      "primaryLabelTh": "ความไว้ใจกัปตัน",
+      "primaryLabelEn": "Captain's Trust",
+      "secondaryLabelTh": "คะแนนคณะลูกขุน",
+      "secondaryLabelEn": "Jury Respect",
+      "startPrimary": 20,
+      "startSecondary": 50,
+      "initialStatusTh": "ข้อความ 'คืนนี้เขี่ยกัปตันทิ้งซะ' ขึ้นสถานะอ่านแล้ว 12 คน",
+      "initialStatusEn": "Your message 'Vote out the Captain tonight' reads Seen by 12"
+    },
+    "cast": [
+      {
+        "id": "captain-phat",
+        "role": "lead",
+        "nameTh": "กัปตันภัทร ขวัญใจมหาชน",
+        "nameEn": "Captain Phat",
+        "titleTh": "หัวหน้าพันธมิตรแสนดีที่เพิ่งอ่านแชทจบ",
+        "titleEn": "Beloved Alliance Captain Who Just Read the Chat",
+        "assetId": "cast.rooftop-mookata.guy.neutral",
+        "personalityTh": "ใจดี ซื่อสัตย์เหมือนพระเอกละคร แต่พอโดนหักหลังจะกลายเป็นสายเงียบสุดน่ากลัว",
+        "personalityEn": "Golden-retriever loyal hero who turns chillingly quiet when betrayed",
+        "speechStyleTh": "พูดนุ่มสุภาพแต่แฝงความตัดพ้อจนคนฟังรู้สึกผิดสุดขีด",
+        "speechStyleEn": "Soft, polite hurt that hits harder than any yell",
+        "catchphraseTh": "เราสาบานกันตั้งแต่ตอนแรกนะ... ทำไมในกรุ๊ปใหญ่ถึงพิมพ์ว่าเขี่ยพี่ทิ้งล่ะ?",
+        "catchphraseEn": "We swore an oath on Day One... why does the main chat say to dump me?",
+        "relationshipTh": "หัวหน้าพันธมิตรที่ถือสร้อยคุ้มกันอยู่",
+        "relationshipEn": "Alliance leader currently wearing the immunity necklace",
+        "secretTipTh": "กัปตันภัทรแอบกลัวตัวเองถูกมองว่าไม่รู้จักเล่นเกม กล่อมเขาว่าคุณจงใจส่งแชทปลอมเพื่อเช็กว่าใครในอีกฝั่งจะรีบรับลูก!",
+        "secretTipEn": "Convince Phat you sent a fake bait message to expose which rival would jump at betraying him!",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ally-mint",
+        "role": "ally",
+        "nameTh": "มิ้นท์ คู่หูสายเนียน",
+        "nameEn": "Mint the Co-Schemer",
+        "titleTh": "พันธมิตรลับที่กำลังแกล้งทำเป็นไม่รู้จักคุณ",
+        "titleEn": "Secret Co-Conspirator Pretending Not to Know You",
+        "assetId": "avatar.f4-chaotic",
+        "personalityTh": "ฉลาดแกมโกง ไหวพริบไว แต่พร้อมถีบคุณลงเรือทันทีถ้าแผนดูไม่รอด",
+        "personalityEn": "Clever, lightning-fast tactician ready to cut bait unless you pitch a stronger play",
+        "speechStyleTh": "พูดเร็วติดขำ ชอบแกล้งทำตาโตเหมือนไม่รู้เรื่องอะไรเลย",
+        "speechStyleEn": "Breezy, wide-eyed innocence hiding a razor-sharp strategist",
+        "catchphraseTh": "อุ๊ย แชทหลุดเหรอคะ? หนูเพิ่งตื่นยังไม่ได้อ่านเลยค่ะพี่ภัทร!",
+        "catchphraseEn": "Whoa, a leaked chat? I just woke up and totally didn't read it!",
+        "relationshipTh": "เพื่อนร่วมแผนที่รอดูว่าคุณจะเอาตัวรอดได้ไหม",
+        "relationshipEn": "Partner-in-crime waiting to see if you salvage the plan",
+        "secretTipTh": "โยนบทให้มิ้นท์เป็น 'สายล่อเป้า' ร่วมในแผนซ้อนแผน เธอจะรีบกระโดดรับบททันทีเพื่อเก็บคะแนนจากลูกขุน",
+        "secretTipEn": "Cast Mint as your deliberate co-decoy in a double-bluff; she'll jump in to impress the jury",
+        "isGossipRisk": false
+      },
+      {
+        "id": "jury-bank",
+        "role": "gossip",
+        "nameTh": "แบงก์ ประธานลูกขุน",
+        "nameEn": "Jury Chair Bank",
+        "titleTh": "ผู้ตกรอบคนก่อนที่แค้นฝังหุ่นและรักเกมหักมุม",
+        "titleEn": "Eliminated Strategist & Jury Chair",
+        "assetId": "character.gen-e94f8c",
+        "personalityTh": "รักความโหดของการวางกลยุทธ์ แต่เกลียดคนขี้ขลาดที่ไม่กล้ายอมรับแผนตัวเอง",
+        "personalityEn": "Worships bold strategy and despises cowardly excuses",
+        "speechStyleTh": "พูดจิกกัดนิ่มๆ เหมือนนักวิจารณ์หมากรุกระดับเซียน",
+        "speechStyleEn": "Cool chess-commentator sarcasm from the jury bench",
+        "catchphraseTh": "ถ้าส่งผิดจริงก็อ่อนหัดครับ... แต่ถ้าตั้งใจปั่นทั้งสภา ผมจะยอมยกมือโหวตให้!",
+        "catchphraseEn": "If that was a typo, pathetic... if it was 4D chess, you have my jury vote!",
+        "relationshipTh": "หัวหน้าลูกขุนผู้กุมคะแนนตัดสินแชมป์",
+        "relationshipEn": "Jury chair swaying the final championship votes",
+        "secretTipTh": "แบงก์เคารพความกล้า! อย่าอ้างว่าแมวพิมพ์ ให้ประกาศเป็นกลยุทธ์ซ้อนแผนขั้นเทพแล้วเขจะเชียร์คุณเอง",
+        "secretTipEn": "Never blame a cat stepping on your keyboard—own it as 4D psychological warfare to win Bank's vote",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "พิธีกรสั่งปิดไฟเวทีแล้วเปิดประตูพาคณะลูกขุนทั้งหมดเข้าโรงฉายจอยักษ์ เพื่อฉายแชทหลุดของคุณเป็นฟอนต์ขนาด 200 พอยต์พร้อมวิเคราห์ทีละคำเหมือนรอบปฐมทัศน์หนัง!",
+    "plotTwistEn": "The host blacks out the stage and marches the jury into a giant screening cinema—projecting your leaked chat in 200-point font for a frame-by-frame forensic premiere!",
+    "carryOverItemTh": "ภาพแคปแชทกลุ่มที่มีสติกเกอร์ยกนิ้วโป้งต่อท้าย",
+    "carryOverItemEn": "Group-chat screenshot plus an awkward thumbs-up",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.game-show-stage",
+        "locationHeaderTh": "เวทีสภาโหวตออกรอบ 4 คนสุดท้าย",
+        "locationHeaderEn": "Final Four Tribal Council Stage",
+        "narrationTh": "เสียงแจ้งเตือนกรุ๊ปแชทดังติ๊งพร้อมกันสิบสองเครื่องรอบเวที กัปตันภัทรก้มมองจอแล้วค่อยๆ เงยหน้าขึ้นสบตาคุณ ข้อความ 'คืนนี้เขี่ยกัปตันทิ้งซะ เขาใสซื่อเกินไป' ค้างหราอยู่กลางแชทใหญ่!",
+        "narrationEn": "Twelve phones chime in unison around the council ring. Captain Phat looks down, then slowly lifts his eyes to yours. 'Vote out the Captain tonight, he's too naive' glows in the main chat!",
+        "leadLineTh": "ผมอ่านซ้ำสามรอบแล้วนะครับ... ข้อความในกรุ๊ปใหญ่เมื่อกี้ คุณช่วยอธิบายต่อหน้าทุกคนทีว่ามันคืออะไร?",
+        "leadLineEn": "I read that three times... Please explain to the entire council what you just posted in the main chat.",
+        "choices": [
+          {
+            "id": "c1-bait",
+            "labelTh": "ยิ้มนิ่งๆ แล้วประกาศว่านี่คือ 'กับดักจับหนอนบ่อนไส้' เพื่อดูว่าใครจะรีบกดหัวใจเห็นด้วย",
+            "labelEn": "Smile calmly: it was a mole-trap to see who reacted with a heart first",
+            "tone": "bold",
+            "primaryDelta": 20,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-rehearsal",
+            "labelTh": "บอกว่ากำลังซ้อมบทละครสั้นปลุกใจให้กัปตันระวังตัวจากอีกฝั่งที่กำลังจ้องหักหลังจริง",
+            "labelEn": "Claim you were warning Phat by roleplaying what the rival alliance is plotting",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-autocorrect",
+            "labelTh": "อ้างว่าพิมพ์ผิดจากคำว่า 'เชียร์กัปตันให้ถึงฝั่ง' แต่ระบบแก้คำอัตโนมัติมันเกเร",
+            "labelEn": "Blame a rogue autocorrect for mangling 'Cheer the Captain to victory'",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.game-show-stage",
+        "locationHeaderTh": "โพเดียมสภา — สติกเกอร์ยกนิ้วโป้งมรณะ",
+        "locationHeaderEn": "Council Ring — The Fatal Thumbs-Up Sticker",
+        "narrationTh": "แบงก์ประธานลูกขุนยกมือขัดจังหวะพลางชี้ว่าหลังส่งข้อความไปสามวินาที คุณยังส่งสติกเกอร์หมีชูนิ้วโป้งต่อท้ายอีกด้วย ส่วนมิ้นท์รีบขยิบตาให้คุณดึงเธอเข้าร่วมแผนซ้อนแผน",
+        "narrationEn": "Jury Chair Bank interrupts, pointing out you followed the betrayal text with a cheerful bear thumbs-up sticker three seconds later. Mint subtly winks, signaling you to loop her into a double-bluff.",
+        "leadLineTh": "ถ้าเป็นกับดักจริง แล้วทำไมคุณถึงกดส่งสติกเกอร์หมีชูนิ้วโป้งตามหลังมาด้วยล่ะครับ? แล้วมิ้นท์รู้เรื่องแผนนี้ด้วยหรือเปล่า?",
+        "leadLineEn": "If that was a trap, explain the giant thumbs-up bear sticker right after! And was Mint in on this?",
+        "choices": [
+          {
+            "id": "c2-loop-mint",
+            "labelTh": "ชี้มิ้นท์แล้วเฉลยว่าสติกเกอร์หมีคือรหัสลับบอกมิ้นท์ให้จับตาดูสีหน้าคนอื่นในห้อง!",
+            "labelEn": "Point to Mint: the thumbs-up bear was our covert code to scan everyone's faces!",
+            "tone": "bold",
+            "primaryDelta": 20,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-protect-mint",
+            "labelTh": "ออกตัวรับคนเดียวว่ามิ้นท์ไม่เกี่ยว คุณวางแผนจิตวิทยานี้คนเดียวเพื่อปลุกไฟให้กัปตัน",
+            "labelEn": "Shield Mint completely—own the solo psychological test to fire up the Captain",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.cinema",
+        "locationHeaderTh": "โรงฉายหลักฐานพิเศษ — จอยักษ์ 200 พอยต์",
+        "locationHeaderEn": "Special Screening Hall — 200-Point Font Playback",
+        "narrationTh": "พิธีกรจัดเต็ม! ทั้งสภาและคณะลูกขุนถูกพาเข้าโรงหนังส่วนตัว ทีมงานฉายประวัติแชทของคุณขึ้นจอยักษ์พร้อมดนตรีระทึกขวัญ แบงก์นั่งถือป๊อปคอร์นรอฟังคำแถลงปิดท้ายที่จะตัดสินทั้งแชมป์และมิตรภาพ!",
+        "narrationEn": "Ultimate production twist! The host ushers finalists and jury into a private screening hall, projecting your chat log onto a 10-meter cinema screen with thriller music. Bank munches popcorn waiting for your masterstroke!",
+        "leadLineTh": "หลักฐานเต็มจอขนาดนี้แล้วครับ! ถ้าคุณกล้าบอกว่าทั้งหมดคือแผนซ้อนแผนระดับมาสเตอร์พีซ ช่วยบอกลูกขุนหน่อยว่าตกลงคืนนี้คุณจะโหวตใครออก!",
+        "leadLineEn": "Your chat fills the cinema screen! If this truly is master-level 4D chess, tell the jury right now—who are you actually voting out tonight?!",
+        "choices": [
+          {
+            "id": "c3-honest-chess",
+            "labelTh": "มองตากัปตันแล้วพูดตรงๆ 'ผมโหวตคนที่นิ่งที่สุด เกมนี้ต้องชนะด้วยสมอง!'",
+            "labelEn": "Lock eyes with Phat: 'I'm voting the silent threat—win by strategy, not hiding!'",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 30,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-loyalty-pact",
+            "labelTh": "ประกาศหน้าจอยักษ์ว่ายังโหวตข้างกัปตัน และพร้อมไปวัดใจลูกขุนในรอบชิง",
+            "labelEn": "Vow before the giant screen to stay loyal and face Phat head-to-head at Final Two",
+            "tone": "sweet",
+            "primaryDelta": 30,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-chaos-vote",
+            "labelTh": "เสนอให้ทุกคนโหวตสลับไขว้เพื่อบังคับจับฉลากหินสีสร้างตำนานซีซันนี้ไปเลย",
+            "labelEn": "Propose a deadlocked tie vote to force a legendary rock-draw tiebreaker",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.cinema",
+        "locationHeaderTh": "หน้าจอโรงฉาย — ช่วงลงคะแนนลับ",
+        "locationHeaderEn": "Cinema Aisles — Secret Ballot Moment",
+        "narrationTh": "บรรยากาศในโรงหนังเดือดยิ่งกว่าหนังแอ็กชัน แบงก์วางถังป๊อปคอร์นแล้วพยักหน้าอย่างทึ่งจัด กัปตันภัทรยืนกำสร้อยคุ้มกันแน่นก่อนถามคำถามสุดท้ายก่อนเดินเข้าคูหาโหวต",
+        "narrationEn": "Tension rivals a blockbuster finale. Bank sets down his popcorn with genuine respect, while Captain Phat grips his immunity necklace to ask one final question before the ballot box.",
+        "leadLineTh": "ถามคำสุดท้ายในฐานะเพื่อนร่วมเผ่า... ถ้าเราสองคนรอดเข้าไปรอบชิงด้วยกัน คุณจะยังจับมือผมอยู่ไหม?",
+        "leadLineEn": "One last question as tribemates... If we both make Final Two, will you still shake my hand?",
+        "choices": [
+          {
+            "id": "c4-handshake",
+            "labelTh": "ยื่นมือไปจับกัปตันแล้วยิ้มว่า 'ในเกมเราอาจปั่นกันสุดทาง แต่นอกเกมพี่คือเพื่อนแท้เสมอ'",
+            "labelEn": "Extend your hand: 'We play hard inside the arena, but outside we're friends for life.'",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-rival-respect",
+            "labelTh": "ยิ้มมั่นใจว่า 'จับมือแน่นอนครับ... ตอนขึ้นรับเช็คด้วยกันนะ!'",
+            "labelEn": "Grin boldly: 'Count on it—right after we battle for the final check!'",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.cinema",
+        "locationHeaderTh": "วินาทีเปิดหีบบัตรโหวต",
+        "locationHeaderEn": "Reading the Final Votes",
+        "narrationTh": "พิธีกรหยิบกระดาษโหวตใบสุดท้ายขึ้นมาจากโถแก้ว ไฟในโรงฉายหรี่ลงจนเหลือเพียงแสงสว่างบนชื่อผู้ที่จะต้องเก็บกระเป๋ากลับบ้านคืนนี้",
+        "narrationEn": "The host pulls the final parchment from the glass urn. The theater darkens until only a single spotlight illuminates the decisive vote.",
+        "leadLineTh": "บัตรโหวตใบสุดท้าย... ชื่อที่ถูกเขียนลงไปในค่ำคืนนี้ก็คือ...",
+        "leadLineEn": "Final vote... the name written on tonight's decisive parchment is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ปรมาจารย์แผนซ้อนแผนแห่งสภา",
+        "titleEn": "Grandmaster of 4D Council Chess",
+        "epilogueTh": "กัปตันภัทรเชื่อใจและจับมือพาคุณเข้าสู่รอบชิง ขณะที่คณะลูกขุนปรบมือให้การพลิกแชทหลุดให้กลายเป็นกับดักจิตวิทยาได้อย่างเหนือชั้น",
+        "epilogueEn": "Captain Phat keeps his trust and marches with you into the Finale, while the jury applauds how you turned a catastrophic chat leak into a brilliant mind game.",
+        "badgeTh": "เซียนหมากสภาโหวต",
+        "badgeEn": "Council Grandmaster",
+        "secret": false,
+        "unlockHintTh": "กู้ความไว้ใจกัปตันกลับมาได้พร้อมคว้าใจคณะลูกขุน",
+        "unlockHintEn": "Rebuild Captain's Trust while winning strong Jury Respect"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "วายร้ายในตำนานผู้รอดด้วยคะแนนลูกขุน",
+        "titleEn": "Legendary Villain Saved by the Jury",
+        "epilogueTh": "กัปตันภัทรยังงอนตุ๊บป่อง แต่แบงก์และลูกขุนยกนิ้วให้ความใจกล้าของคุณ มิ้นท์ยอมเปลี่ยนโหวตวินาทีสุดท้ายพาคุณรอดเฉียดฉิวท่ามกลางเสียงฮือฮาทั้งโรง",
+        "epilogueEn": "Phat stays frosty, yet Bank and the jury adore your fearless gameplay. Mint flips her vote at the buzzer, carrying you through in an electric upset.",
+        "badgeTh": "วายร้ายสติกเกอร์หมี",
+        "badgeEn": "Thumbs-Up Villain",
+        "secret": false,
+        "unlockHintTh": "เน้นโกยคะแนนความเคารพจากคณะลูกขุนแบบไม่เกรงใจใคร",
+        "unlockHintEn": "Maximize Jury Respect with fearless strategic boldness"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ตกรอบเอกฉันท์เพราะสติกเกอร์หมี",
+        "titleEn": "Unanimously Voted Out by Bear Sticker",
+        "epilogueTh": "ไม่มีใครเชื่อคำอ้างแก้คำอัตโนมัติเลยสักคน ผลโหวตออกมาเอกฉันท์ให้คุณเก็บกระเป๋า แถมทีมงานยังทำสติกเกอร์หมีชูนิ้วโป้งติดหน้ากระเป๋าเดินทางให้ด้วย",
+        "epilogueEn": "Zero people buy the autocorrect excuse. A unanimous vote sends you packing—with a complimentary thumbs-up bear decal slapped onto your suitcase.",
+        "badgeTh": "ผู้ตกรอบแชทผิดห้อง",
+        "badgeEn": "Wrong-Chat Castoff",
+        "secret": false,
+        "unlockHintTh": "เสียทั้งความไว้ใจกัปตันและคะแนนความเคารพจากลูกขุน",
+        "unlockHintEn": "Lose both Captain's Trust and Jury Respect"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "คู่ชิงแชมป์สุดเดือดที่คนดูโหวตเป็นซีซันยอดเยี่ยม",
+        "titleEn": "Hall-of-Fame Final Two",
+        "epilogueTh": "แผนดึงมิ้นท์มาเป็นรหัสลับจับหนอนบ่อนไส้ดันจับคู่แข่งอีกคนได้คาหนังคาเขา! คุณกับกัปตันภัทรจับมือทะลุรอบชิงและได้รับคะแนนปรบมือยืนลุกจากลูกขุนทุกคน!",
+        "epilogueEn": "Your bear-sticker decoy with Mint actually exposes a real hidden traitor! You and Captain Phat stride into Final Two to a standing ovation from every juror!",
+        "badgeTh": "ตำนานสภาหักมุม",
+        "badgeEn": "Hall-of-Fame Strategist",
+        "secret": true,
+        "unlockHintTh": "พลิกเป็นกับดักจับหนอน ดึงมิ้นท์รับบทรหัสลับ แล้วจับมือสัญญากับกัปตันภัทร",
+        "unlockHintEn": "Spin the leak as a mole-trap, loop Mint into the bear-sticker code, and seal a final-two pact with Phat"
+      }
+    ],
+    "situationsTh": [
+      "เผลอส่งแผนเขี่ยกัปตันทิ้งเข้ากรุ๊ปใหญ่ก่อนโหวตสองนาที",
+      "ดันกดส่งสติกเกอร์หมีชูนิ้วโป้งตามหลังข้อความหักหลังไปอีก",
+      "ทีมงานฉายประวัติแชทขึ้นจอโรงหนังฟอนต์ยักษ์ 200 พอยต์",
+      "ประธานลูกขุนแบงก์จ้องจับผิดว่าคุณเก่งจริงหรือแค่กดผิด"
+    ],
+    "situationsEn": [
+      "Pasted your blindside plan into the main cast chat two minutes before tribal",
+      "Accidentally followed the betrayal message with a thumbs-up bear sticker",
+      "Production projects your chat log in 200-point font inside a cinema",
+      "Jury Chair Bank tests whether you're a mastermind or just clumsy"
+    ],
+    "words": {
+      "must": ["กลยุทธ์", "กับดัก", "พันธมิตร", "สติกเกอร์", "รอบชิง"],
+      "banned": ["ส่งผิดห้อง", "มือลั่น", "ขอโทษจริง", "หักหลัง", "ลบแชท"]
+    },
+    "directorSecretNotes": [
+      "This is Season 7's high-difficulty finale: Bank immediately penalizes timid 'my phone glitched' excuses and rewards bold strategic reframing.",
+      "Captain Phat values emotional honesty paired with competitive respect."
+    ]
+  }
+]

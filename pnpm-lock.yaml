@@ -130,6 +130,9 @@ importers:
       '@ep/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@ep/scenarios':
+        specifier: workspace:*
+        version: link:../../packages/scenarios
       '@hono/node-server':
         specifier: ^2.1.13
         version: 2.1.13(hono@5.0.3)
