@@ -9,12 +9,20 @@ import {
   StageContent,
   StageSpec,
 } from '@ep/contracts'
-import type { z } from 'zod'
+import { z } from 'zod'
+import { EpisodeV2 } from '../../contracts/src/episodeV2.ts'
 
 export const SCENARIOS_DIR = fileURLToPath(new URL('..', import.meta.url))
 
+const legacyStage = StageSpec.safeExtend({
+  storyBoard: z.never().optional(),
+  status: z.never().optional(),
+  shareSlug: z.never().optional(),
+})
+const StagePack = z.union([EpisodeV2, legacyStage])
+
 export type Stage = {
-  spec: StageSpec
+  spec: z.infer<typeof StagePack>
   content: Partial<Record<Locale, StageContent>>
 }
 
@@ -59,11 +67,19 @@ export function loadScenarios(dir = SCENARIOS_DIR): Scenarios {
     .filter((e) => e.isDirectory())
     .map((e): Stage => {
       const stageDir = join(stagesDir, e.name)
-      const spec = readJson(StageSpec, join(stageDir, 'stage.json'))
+      const spec = readJson(StagePack, join(stageDir, 'stage.json'))
       if (spec.id !== e.name) throw new Error(`${stageDir}: id "${spec.id}" must equal folder name`)
       return { spec, content: readLocales(StageContent, stageDir) }
     })
   const errors = stages.flatMap(crossCheck)
+  const stageIds = new Set(stages.map(({ spec }) => spec.id))
+  for (const { spec } of stages) {
+    for (const block of spec.storyBoard ?? []) {
+      if (block.stageId && !stageIds.has(block.stageId)) {
+        errors.push(`stage ${spec.id}, block ${block.id}: unknown stage ${block.stageId}`)
+      }
+    }
+  }
   const missingSource = stages.filter((s) => !s.content.th).map((s) => s.spec.id)
   if (missingSource.length) errors.push(`missing source locale th: ${missingSource.join(', ')}`)
   if (errors.length) throw new Error(errors.join('\n'))
