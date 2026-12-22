@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test'
 test.skip(!process.env.SHOTS, 'only with SHOTS=1')
 
 test('capture every stage', async ({ page }, info) => {
-  await page.goto('/')
+  await page.goto('/preview')
   for (let i = 0; i < 5; i++) {
     const images = page.locator('figure img')
     await expect(images).toHaveCount(3)

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 test('stage fits the viewport with no scrolling and every control on screen', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/preview')
   const overflow = await page.evaluate(() => ({
     x: document.documentElement.scrollWidth - window.innerWidth,
     y: document.documentElement.scrollHeight - window.innerHeight,
@@ -19,7 +19,7 @@ test('stage fits the viewport with no scrolling and every control on screen', as
 })
 
 test('controls work by touch-sized tap', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/preview')
   const title = page.getByRole('heading', { level: 1 })
   const before = await title.textContent()
   await page.getByRole('button', { name: 'ฉากถัดไป' }).click()
