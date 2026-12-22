@@ -5,7 +5,10 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { useTranslation } from 'react-i18next'
 import { useParams, useSearch } from 'wouter'
 import { stages } from '../content.ts'
+import { HostControlPanel } from '../features/host-panel/HostControlPanel.tsx'
 import { HostLobbyView } from '../features/lobby/HostLobbyView.tsx'
+import { ResultsStage } from '../features/results/ResultsStage.tsx'
+import { RunoffStage } from '../features/results/RunoffStage.tsx'
 import { StageShell } from '../features/showtime/BroadcastChrome.tsx'
 import { ChallengeStage } from '../features/showtime/Challenge.tsx'
 import { Eyecatch } from '../features/showtime/Eyecatch.tsx'
@@ -102,8 +105,70 @@ export function HostRoomPage() {
   const [audioMuted, setAudioMuted] = useState(() => isMuted())
   const [livePlaybackMs, setLivePlaybackMs] = useState(0)
   const [liveCastSpeaking, setLiveCastSpeaking] = useState(false)
+  const [textModeForced, setTextModeForced] = useState(false)
+  const [replayNonce, setReplayNonce] = useState(0)
   const playedTurnIdRef = useRef<string | null>(null)
   const getVoiceRmsLevel = useCallback(() => mixer.getVoiceRmsLevel(), [mixer])
+
+  const sendHostPhaseAction = useCallback(
+    async (
+      action:
+        | { kind: 'advance'; targetPhase?: FakeDisplayPhase | 'TWIST' | 'CLOSED' }
+        | { kind: 'pause' }
+        | { kind: 'extend'; extraSeconds: number }
+        | { kind: 'close'; reason?: 'host_closed' | 'finished' },
+    ): Promise<boolean> => {
+      if (fakeMode) {
+        if (action.kind === 'advance') {
+          if (
+            action.targetPhase &&
+            FAKE_PHASE_ORDER.includes(action.targetPhase as FakeDisplayPhase)
+          ) {
+            setFakePhase(action.targetPhase as FakeDisplayPhase)
+          } else {
+            const idx = FAKE_PHASE_ORDER.indexOf(fakePhase)
+            setFakePhase(FAKE_PHASE_ORDER[(idx + 1) % FAKE_PHASE_ORDER.length] ?? 'LOBBY')
+          }
+        } else if (action.kind === 'close') {
+          setFakePhase('LOBBY')
+        }
+        return true
+      }
+      try {
+        const res = await fetch(`/api/rooms/${encodeURIComponent(roomCode)}/phase`, {
+          method: 'POST',
+          credentials: 'include',
+          headers: {
+            'content-type': 'application/json',
+            'x-idempotency-key': crypto.randomUUID().replaceAll('-', ''),
+          },
+          body: JSON.stringify(action),
+        })
+        return res.ok
+      } catch {
+        return false
+      }
+    },
+    [fakeMode, fakePhase, roomCode],
+  )
+
+  const sendKickPlayer = useCallback(
+    async (playerId: string): Promise<boolean> => {
+      if (fakeMode) return true
+      try {
+        const res = await fetch(`/api/rooms/${encodeURIComponent(roomCode)}/kick`, {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ playerId }),
+        })
+        return res.ok
+      } catch {
+        return false
+      }
+    },
+    [fakeMode, roomCode],
+  )
 
   useEffect(() => {
     if (fakeMode || activePhase !== 'SHOWTIME' || snapshot?.recordingWindow || !turnResult) {
@@ -111,7 +176,7 @@ export function HostRoomPage() {
       setLiveCastSpeaking(false)
       return
     }
-    const startedAt = performance.now()
+    const startedAt = performance.now() + replayNonce * 0
     let rafId = 0
     const step = (now: number) => {
       setLivePlaybackMs(Math.max(0, Math.round(now - startedAt)))
@@ -119,7 +184,7 @@ export function HostRoomPage() {
     }
     rafId = requestAnimationFrame(step)
     return () => cancelAnimationFrame(rafId)
-  }, [activePhase, fakeMode, snapshot?.recordingWindow, turnResult])
+  }, [activePhase, fakeMode, replayNonce, snapshot?.recordingWindow, turnResult])
 
   useEffect(() => {
     if (
@@ -132,8 +197,9 @@ export function HostRoomPage() {
     ) {
       return
     }
-    if (playedTurnIdRef.current === turnResult.turnId) return
-    playedTurnIdRef.current = turnResult.turnId
+    const playKey = `${turnResult.turnId}:${replayNonce}`
+    if (playedTurnIdRef.current === playKey) return
+    playedTurnIdRef.current = playKey
     const filename = turnResult.leadTtsAudioKey.split('/').at(-1)
     if (!filename) return
     let cancelled = false
@@ -158,6 +224,7 @@ export function HostRoomPage() {
     roomCode,
     snapshot?.recordingWindow,
     turnResult,
+    replayNonce,
   ])
 
   const heardSerial = useRef<number | null>(null)
@@ -362,6 +429,26 @@ export function HostRoomPage() {
             clockOffsetMs={fakeMode ? 0 : liveStream.clockOffsetMs}
             onNextFake={fakeMode ? () => setFakePhase('RECORD') : undefined}
           />
+        ) : snapshot && activePhase === 'RUNOFF' ? (
+          <RunoffStage
+            snapshot={snapshot}
+            stageTitle={stageView?.text.title ?? t('app.name')}
+            turnResultsBySeat={liveStream.turnResultsBySeat}
+            onAdvanceToResults={() =>
+              void sendHostPhaseAction({ kind: 'advance', targetPhase: 'RESULTS' })
+            }
+          />
+        ) : snapshot && activePhase === 'RESULTS' ? (
+          <ResultsStage
+            snapshot={snapshot}
+            stageTitle={stageView?.text.title ?? t('app.name')}
+            onPlayAgain={async () => {
+              await sendHostPhaseAction({ kind: 'advance', targetPhase: 'LOBBY' })
+            }}
+            onCloseRoom={async () => {
+              await sendHostPhaseAction({ kind: 'close', reason: 'finished' })
+            }}
+          />
         ) : activePhase === 'EYECATCH' ? (
           <StageShell stageTitle={stageView?.text.title ?? t('app.name')} showBackdrop>
             <div className="mx-auto flex max-w-3xl flex-col items-center gap-3 text-center">
@@ -410,6 +497,31 @@ export function HostRoomPage() {
             </Card>
           </div>
         )}
+
+        <HostControlPanel
+          roomCode={roomCode}
+          snapshot={snapshot}
+          fakeMode={fakeMode}
+          audioMuted={audioMuted}
+          textModeForced={textModeForced}
+          onUnlockAudio={() => {
+            mixer.setMuted(false)
+            setAudioMuted(false)
+            setAudioEnabled(mixer.enablePhaseMusic())
+          }}
+          onToggleMute={() => setAudioMuted(mixer.toggleMute())}
+          onToggleTextMode={() => setTextModeForced((prev) => !prev)}
+          onReplaySegment={() => {
+            playedTurnIdRef.current = null
+            setReplayNonce((n) => n + 1)
+          }}
+          onLoadSampleClip={() => {
+            playedTurnIdRef.current = null
+            setReplayNonce((n) => n + 1)
+          }}
+          onPhaseAction={(action) => sendHostPhaseAction(action)}
+          onKickPlayer={(playerId) => sendKickPlayer(playerId)}
+        />
 
         {/* Dev-only ?fake=1 Phase Switcher Bar for instant UI preview & E2E */}
         {fakeMode && (

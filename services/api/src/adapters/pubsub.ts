@@ -916,6 +916,12 @@ export class RedisRoomStore {
     return (await this.redis.sismember(roomKickedKey(code), playerId)) === 1
   }
 
+  async kickPlayer(code: string, playerId: string): Promise<void> {
+    const key = roomKickedKey(code)
+    await this.redis.sadd(key, playerId)
+    await this.redis.expire(key, ttlWithJitter())
+  }
+
   async enqueueTurnRequest(request: TurnRequest, queueKey = 'ep:turns:queue'): Promise<number> {
     const valid = TurnRequest.parse(request)
     return this.redis.rpush(queueKey, JSON.stringify(valid))
