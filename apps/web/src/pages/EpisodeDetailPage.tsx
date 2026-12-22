@@ -9,6 +9,8 @@ import {
   SupportingCastPanel,
 } from '../components/StageLorePanels.tsx'
 import { stages } from '../content.ts'
+import { EpisodeFacts } from '../features/episodes/EpisodeFacts.tsx'
+import { RoomSetup } from '../features/room-setup/RoomSetup.tsx'
 import {
   PLAYER_NAME_MAX_CHARS,
   readSavedPlayerName,
@@ -20,6 +22,7 @@ import { BgmPlayerCard } from '../sfx/BgmPlayerCard.tsx'
 import { HybridBgmController } from '../sfx/bgmController.ts'
 import { createWebAudioPresetBgmDriver, resolveStageBgmTrack } from '../sfx/webAudioBgmDriver.ts'
 import { Button, Card, Pill, StageFrame } from '../ui/index.ts'
+import { Modal } from '../ui/Modal.tsx'
 
 const LORE_TIMEOUT_MS = 6_000
 
@@ -53,7 +56,8 @@ function useStageLore(stageId: string | undefined): LoreState {
 export function EpisodeDetailPage() {
   const { t, i18n } = useTranslation()
   const params = useParams<{ id: string }>()
-  const stage = stages.find((s) => s.spec.id === params.id) ?? stages[0]
+  const stage = stages.find((s) => s.spec.id === params.id)
+  const [setupOpen, setSetupOpen] = useState(false)
   const loreState = useStageLore(stage?.spec.id)
   const lore = loreState.status === 'ready' ? loreState.lore : null
   const [playerName, setPlayerName] = useState(readSavedPlayerName)
@@ -91,7 +95,13 @@ export function EpisodeDetailPage() {
 
   useEffect(() => () => bgm.dispose(), [bgm])
 
-  if (!stage) return null
+  if (!stage)
+    return (
+      <StageFrame>
+        <h1>{t('episodes.notFound', { ns: 'entry' })}</h1>
+        <Link href="/episodes">{t('pages.detail.backToCatalog')}</Link>
+      </StageFrame>
+    )
   const bgId = stage.spec.backdrop as AssetId
   const bgUrl = hasAsset(bgId) ? assetUrl(bgId, 1536) : null
 
@@ -120,11 +130,7 @@ export function EpisodeDetailPage() {
                   {t('pages.detail.castHeading')}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
-                  {stage.spec.cast.map((member) => (
-                    <Pill key={member.id} tone={member.role === 'lead' ? 'marquee' : 'ink'}>
-                      {stage.text.cast[member.id]?.name ?? member.id}
-                    </Pill>
-                  ))}
+                  <EpisodeFacts stage={stage} />
                 </div>
               </div>
             </Card>
@@ -143,16 +149,16 @@ export function EpisodeDetailPage() {
 
             {/* Primary CTAs + Anti-Spoiler Template Remix */}
             <div className="flex flex-wrap items-center gap-3">
-              <Link href={`/room/R327/setup?stage=${stage.spec.id}`}>
-                <Button variant="primary" size="lg">
-                  {t('pages.detail.hostPartyCta')}
-                </Button>
-              </Link>
-              <Link href={`/j/R327?fake=1&stage=${stage.spec.id}&phase=LIVE`}>
-                <Button variant="saved" size="lg">
-                  {t('pages.detail.soloLiveCta')}
-                </Button>
-              </Link>
+              <Button onClick={() => setSetupOpen(true)}>{t('pages.detail.hostPartyCta')}</Button>
+              <Modal
+                open={setupOpen}
+                onClose={() => setSetupOpen(false)}
+                title={t('pages.roomSetup.heading')}
+              >
+                <div className="max-h-[70dvh] overflow-y-auto">
+                  <RoomSetup initialStage={stage.spec.id} />
+                </div>
+              </Modal>
               <Link href={`/create?remixOf=${stage.spec.id}`}>
                 <Button variant="secondary" size="md">
                   {t('pages.detail.remixTemplateCta')}
