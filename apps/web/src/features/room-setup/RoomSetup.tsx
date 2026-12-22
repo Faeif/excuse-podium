@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'wouter'
 import { stages } from '../../content.ts'
 import { Button } from '../../ui/Button.tsx'
+import { FlowEditor } from './FlowEditor.tsx'
+import { defaultFlow } from './flow.ts'
 import { createRoom } from './setup.ts'
 import { usePlayModes } from './usePlayModes.ts'
 
@@ -62,6 +64,7 @@ export function RoomSetup({
   const { modes, configError } = usePlayModes()
   const [selectedMode, setMode] = useState<PlayMode>(initialMode)
   const mode = modes.includes(selectedMode) ? selectedMode : modes[0]
+  const [flow, setFlow] = useState(defaultFlow)
   const [status, setStatus] = useState<SubmitState>('idle')
   const busy = useRef(false)
   const active = useRef(false)
@@ -77,7 +80,7 @@ export function RoomSetup({
     busy.current = true
     setStatus('pending')
     try {
-      const result = await createRoom({ stageId, locale, mode })
+      const result = await createRoom({ stageId, locale, mode, flow })
       if (!active.current) return
       if (result.status === 'created') navigate(`/room/${result.roomCode}`)
       else setStatus(result.status)
@@ -109,6 +112,7 @@ export function RoomSetup({
           selected={mode}
           select={setMode}
         />
+        <FlowEditor flow={flow} onChange={setFlow} />
       </fieldset>
       {configError && <p role="status">{t('setup.configError', { ns: 'entry' })}</p>}
       {status === 'auth' && (

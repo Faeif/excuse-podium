@@ -55,6 +55,16 @@ function makeSnapshot(overrides: Partial<RoomSnapshot> = {}): RoomSnapshot {
 }
 
 describe('pure FSM transitions & rules.json durations', () => {
+  test('a round whose only step is skipped still reaches the stage', () => {
+    const reveal = makeSnapshot({
+      phase: 'EYECATCH',
+      mode: 'solo',
+      rules: { ...rules, flow: ['SABOTAGE'] },
+    })
+    const result = applyHostPhaseAction(reveal, { kind: 'advance' }, 1_767_580_000_000)
+    expect(result.ok && result.next.phase).toBe('SHOWTIME')
+  })
+
   test('a show cannot start until a defendant is in the room', () => {
     const start = (players: RoomSnapshot['players']) =>
       applyHostPhaseAction(makeSnapshot({ players }), { kind: 'advance' }, 1_767_580_000_000)

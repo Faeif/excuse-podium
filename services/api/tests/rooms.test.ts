@@ -153,6 +153,29 @@ describe('POST /api/rooms & POST /api/rooms/:code/join', () => {
     expect(await res.json()).toEqual({ error: 'UNAUTHORIZED' })
   })
 
+  test('a room plays the steps its host chose, in that order', async () => {
+    const { app } = makeTestApp()
+    const create = (flow: unknown) =>
+      app.request('/api/rooms', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ stageId: 'classroom-r301', flow }),
+      })
+
+    const response = await create(['TWIST', 'PREP'])
+    expect(response.status).toBe(201)
+    const { snapshot } = (await response.json()) as { snapshot: RoomSnapshot }
+    expect(snapshot.rules.flow).toEqual(['TWIST', 'PREP'])
+
+    for (const bad of [[], ['PREP', 'PREP'], ['RESULTS']]) {
+      expect((await create(bad)).status).toBe(400)
+    }
+    const { snapshot: standard } = (await (await create(undefined)).json()) as {
+      snapshot: RoomSnapshot
+    }
+    expect(standard.rules.flow).toEqual(['SABOTAGE', 'CHALLENGE', 'PREP', 'TWIST'])
+  })
+
   test('creates room, joins players with auto-suffix #2, enforces 3 defendants -> jury fallback, and verifies HMAC token', async () => {
     const { app, store } = makeTestApp()
     const createRes = await app.request('/api/rooms', {
