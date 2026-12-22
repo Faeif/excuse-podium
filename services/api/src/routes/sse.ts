@@ -48,7 +48,7 @@ const PhaseActionBody = z.discriminatedUnion('kind', [
 ])
 
 const IDEM_KEY_RE = /^[a-zA-Z0-9._:-]{1,64}$/
-const DEFAULT_MAX_SSE_PER_IP = 20
+const DEFAULT_MAX_SSE_PER_IP = 120
 
 function parseIdempotencyKey(raw: string | undefined): string | null {
   const trimmed = raw?.trim()

@@ -572,21 +572,36 @@ type BurstBucket = {
   timer: ReturnType<typeof setTimeout>
 }
 
+type VoteCoalesceBucket = {
+  roomCode: string
+  event: Extract<SSEEvent, { type: 'vote.updated' }>
+  timer: ReturnType<typeof setTimeout>
+}
+
 export class RoomPubSubHub {
   private readonly rooms = new Map<string, Set<SseSubscriber>>()
   private readonly roomLocks = new Map<string, Promise<void>>()
   private readonly bursts = new Map<string, BurstBucket>()
+  private readonly voteBuckets = new Map<string, VoteCoalesceBucket>()
   private readonly publisher: Redis
   private readonly subscriber: Redis
   private readonly logger?: Logger
   private readonly burstWindowMs: number
+  private readonly voteCoalesceMs: number
   private closed = false
 
-  constructor(publisher: Redis, subscriber: Redis, logger?: Logger, burstWindowMs = 300) {
+  constructor(
+    publisher: Redis,
+    subscriber: Redis,
+    logger?: Logger,
+    burstWindowMs = 300,
+    voteCoalesceMs = 0,
+  ) {
     this.publisher = publisher
     this.subscriber = subscriber
     this.logger = logger
     this.burstWindowMs = burstWindowMs
+    this.voteCoalesceMs = voteCoalesceMs
     this.subscriber.on('message', (channel, payload) => this.handleMessage(channel, payload))
   }
 
@@ -600,6 +615,47 @@ export class RoomPubSubHub {
     })
     this.roomLocks.set(roomCode, tracked)
     return next
+  }
+
+  private dispatchEvent(code: string, event: SSEEvent): void {
+    const listeners = this.rooms.get(code)
+    if (!listeners || listeners.size === 0) return
+
+    const frame = formatSseFrame(event)
+    const kickedPlayerId =
+      event.type === 'player.left' && event.reason === 'kicked' ? event.playerId : null
+
+    for (const sub of [...listeners]) {
+      if (kickedPlayerId && sub.playerId === kickedPlayerId) {
+        sub.close()
+        void this.unsubscribe(code, sub)
+        continue
+      }
+      let ok = false
+      try {
+        ok = sub.write(event, frame)
+      } catch {
+        ok = false
+      }
+      if (!ok) {
+        void this.unsubscribe(code, sub)
+      }
+    }
+  }
+
+  private flushRoomVoteBuckets(code: string): void {
+    const prefix = `${code}:`
+    const ready: Array<Extract<SSEEvent, { type: 'vote.updated' }>> = []
+    for (const [key, bucket] of [...this.voteBuckets.entries()]) {
+      if (!key.startsWith(prefix)) continue
+      clearTimeout(bucket.timer)
+      this.voteBuckets.delete(key)
+      ready.push(bucket.event)
+    }
+    ready.sort((a, b) => a.seq - b.seq)
+    for (const event of ready) {
+      this.dispatchEvent(code, event)
+    }
   }
 
   private handleMessage(channel: string, payload: string): void {
@@ -623,26 +679,27 @@ export class RoomPubSubHub {
     }
 
     const event = parsed.data
-    const frame = formatSseFrame(event)
-    const kickedPlayerId =
-      event.type === 'player.left' && event.reason === 'kicked' ? event.playerId : null
-
-    for (const sub of [...listeners]) {
-      if (kickedPlayerId && sub.playerId === kickedPlayerId) {
-        sub.close()
-        void this.unsubscribe(code, sub)
-        continue
+    if (event.type === 'vote.updated' && this.voteCoalesceMs > 0) {
+      const bucketKey = `${code}:${event.seat}`
+      const existing = this.voteBuckets.get(bucketKey)
+      if (existing) {
+        if (event.seq >= existing.event.seq) existing.event = event
+        return
       }
-      let ok = false
-      try {
-        ok = sub.write(event, frame)
-      } catch {
-        ok = false
-      }
-      if (!ok) {
-        void this.unsubscribe(code, sub)
-      }
+      const timer = setTimeout(() => {
+        const pending = this.voteBuckets.get(bucketKey)
+        if (!pending) return
+        this.voteBuckets.delete(bucketKey)
+        if (!this.closed) this.dispatchEvent(code, pending.event)
+      }, this.voteCoalesceMs)
+      this.voteBuckets.set(bucketKey, { roomCode: code, event, timer })
+      return
     }
+
+    if (event.type === 'phase.changed' || event.type === 'room.closed') {
+      this.flushRoomVoteBuckets(code)
+    }
+    this.dispatchEvent(code, event)
   }
 
   async subscribe(roomCode: string, sub: SseSubscriber): Promise<void> {
@@ -727,12 +784,24 @@ export class RoomPubSubHub {
     return this.rooms.size
   }
 
+  activeSubscriberCount(): number {
+    let total = 0
+    for (const listeners of this.rooms.values()) {
+      total += listeners.size
+    }
+    return total
+  }
+
   async close(): Promise<void> {
     this.closed = true
     for (const bucket of this.bursts.values()) {
       clearTimeout(bucket.timer)
     }
     this.bursts.clear()
+    for (const bucket of this.voteBuckets.values()) {
+      clearTimeout(bucket.timer)
+    }
+    this.voteBuckets.clear()
     for (const listeners of this.rooms.values()) {
       for (const sub of [...listeners]) {
         try {

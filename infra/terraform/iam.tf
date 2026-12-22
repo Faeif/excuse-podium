@@ -34,8 +34,16 @@ locals {
     "REDIS_URL",
     "BETTER_AUTH_SECRET",
     "ROOM_TOKEN_SECRET",
+    "GOOGLE_CLIENT_ID",
     "GOOGLE_CLIENT_SECRET",
+    "STRIPE_SECRET_KEY",
+    "STRIPE_WEBHOOK_SECRET",
+    "STRIPE_LIVE_SECRET_KEY",
+    "STRIPE_LIVE_WEBHOOK_SECRET",
+    "GEMINI_API_KEY",
+    "OPENROUTER_API_KEY",
     "SONIOX_API_KEY",
+    "LIVEKIT_URL",
     "LIVEKIT_API_KEY",
     "LIVEKIT_API_SECRET",
   ])
@@ -209,4 +217,11 @@ resource "google_service_account_iam_member" "cloudbuild_act_as_web" {
   service_account_id = google_service_account.web.name
   role               = "roles/iam.serviceAccountUser"
   member             = "serviceAccount:${data.google_project.current.number}@cloudbuild.gserviceaccount.com"
+}
+
+resource "google_project_iam_member" "cloudbuild_secret_viewer" {
+  project    = var.project_id
+  role       = "roles/secretmanager.viewer"
+  member     = "serviceAccount:${data.google_project.current.number}@cloudbuild.gserviceaccount.com"
+  depends_on = [google_project_service.apis]
 }

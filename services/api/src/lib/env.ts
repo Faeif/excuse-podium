@@ -65,6 +65,9 @@ const RawEnv = z
     STRIPE_PRICE_SHOWRUNNER_299: z.string().trim().optional(),
     STRIPE_PRICE_MOGUL_599: z.string().trim().optional(),
     STRIPE_PRICE_PASS_99: z.string().trim().optional(),
+    MAX_SSE_PER_IP: z.coerce.number().int().min(1).max(2000).default(120),
+    SSE_VOTE_COALESCE_MS: z.coerce.number().int().min(0).max(2000).default(250),
+    SSE_SHED_REACT_THRESHOLD: z.coerce.number().int().min(1).max(5000).default(400),
   })
   .superRefine((data, ctx) => {
     if (data.VOICE_MODE === 'soniox' && !data.SONIOX_API_KEY) {

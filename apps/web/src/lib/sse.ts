@@ -312,6 +312,15 @@ export function computeReconnectDelayMs(attempt: number): number {
   return Math.min(10_000, 500 * 2 ** safeAttempt)
 }
 
+export function computeJitteredReconnectDelayMs(
+  attempt: number,
+  random: () => number = Math.random,
+): number {
+  const base = computeReconnectDelayMs(attempt)
+  const jitter = Math.round(base * 0.25 * (random() * 2 - 1))
+  return Math.max(250, Math.min(12_500, base + jitter))
+}
+
 export function useRoomStream(params: {
   roomCode: string | null
   token?: string | null
@@ -391,7 +400,7 @@ export function useRoomStream(params: {
         if (!active) return
         es?.close()
         es = null
-        const delay = computeReconnectDelayMs(attempt)
+        const delay = computeJitteredReconnectDelayMs(attempt)
         attempt += 1
         dispatch({
           type: 'status',

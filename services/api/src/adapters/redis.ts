@@ -3,9 +3,11 @@ import type { Logger } from '../lib/logger.ts'
 
 export function createRedisClient(url: string, logger?: Logger) {
   const redis = new Redis(url, {
+    family: 4,
     maxRetriesPerRequest: 2,
-    connectTimeout: 3_000,
+    connectTimeout: 8_000,
     commandTimeout: 3_000,
+    keepAlive: 15_000,
     enableOfflineQueue: false,
     retryStrategy: (attempt) => Math.min(attempt * 250, 5_000),
   })
@@ -18,8 +20,10 @@ export function createRedisClient(url: string, logger?: Logger) {
 /** Dedicated Redis client for Pub/Sub SUBSCRIBE connections (requires offline queue & no request cap). */
 export function createRedisSubscriberClient(url: string, logger?: Logger) {
   const redis = new Redis(url, {
+    family: 4,
     maxRetriesPerRequest: null,
-    connectTimeout: 3_000,
+    connectTimeout: 8_000,
+    keepAlive: 15_000,
     enableOfflineQueue: true,
     retryStrategy: (attempt) => Math.min(attempt * 250, 5_000),
   })
