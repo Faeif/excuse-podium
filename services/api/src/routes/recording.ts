@@ -1,5 +1,3 @@
-import { existsSync, readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
 import {
   RecordingStatusRequest,
   RoomCode,
@@ -18,6 +16,7 @@ import {
   verifyMediaToken,
 } from '../domain/mediaToken.ts'
 import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
+import { loadSituationIds } from '../domain/situations.ts'
 import {
   buildGcsV4SignedUrl,
   createAudioUploadPlan,
@@ -28,29 +27,6 @@ import {
 import { AppError } from '../lib/errors.ts'
 import type { HostSession } from './sse.ts'
 
-const stageSituationCache = new Map<string, string>()
-
-function resolveDefaultSituationId(stageId: string): string {
-  const cached = stageSituationCache.get(stageId)
-  if (cached) return cached
-  try {
-    const stagePath = fileURLToPath(
-      new URL(`../../../../packages/scenarios/stages/${stageId}/stage.json`, import.meta.url),
-    )
-    if (existsSync(stagePath)) {
-      const parsed = JSON.parse(readFileSync(stagePath, 'utf8')) as { situations?: string[] }
-      const first = parsed.situations?.[0]
-      if (typeof first === 'string' && first.length > 0) {
-        stageSituationCache.set(stageId, first)
-        return first
-      }
-    }
-  } catch {
-    // Fall back to canonical default situation id
-  }
-  return 's1'
-}
-
 function buildTurnRequestForRecording(input: {
   snapshot: RoomSnapshot
   player: RoomSnapshot['players'][number]
@@ -58,6 +34,7 @@ function buildTurnRequestForRecording(input: {
   status: 'uploaded' | 'typed' | 'failed'
   transcript?: string
   objectKey?: string
+  audioClipUrl?: string
 }): TurnRequest {
   const { snapshot, player, recordingId, status, transcript, objectKey } = input
   const seatCards = snapshot.sabotageCards.filter((card) => card.targetSeat === player.seat)
@@ -90,14 +67,16 @@ function buildTurnRequestForRecording(input: {
     turnId: `rec-${recordingId}-s${player.seat}`,
     roomCode: snapshot.code,
     stageId: snapshot.stageId,
-    situationId: resolveDefaultSituationId(snapshot.stageId),
+    situationId: snapshot.situationId ?? loadSituationIds(snapshot.stageId)[0] ?? 's1',
+    ...(snapshot.twistId ? { twistId: snapshot.twistId } : {}),
     locale: snapshot.locale,
     seat: player.seat,
     playerId: player.id,
     displayName: player.displayName,
     inputMethod: status === 'typed' ? 'text' : 'voice',
-    transcript: status === 'typed' ? (transcript ?? '') : '',
+    transcript: transcript ?? '',
     audioClipKey: status === 'uploaded' && objectKey ? objectKey : null,
+    ...(input.audioClipUrl ? { audioClipUrl: input.audioClipUrl } : {}),
     durationSeconds: status === 'failed' ? 0 : Math.max(1, Math.round(elapsedSec * 10) / 10),
     mustWords,
     bannedWords,
@@ -408,13 +387,23 @@ export function registerRecordingRoutes<E extends { Variables: { requestId: stri
         },
       )
       if (result.status === 'ok') {
+        const { objectKey, transcript } = request.data
+        const audioClipUrl =
+          objectKey && !transcript && deps.gcsUpload
+            ? await deps.store.recordingUploads.signGcsRead(
+                roomCode.data,
+                objectKey,
+                deps.gcsUpload,
+              )
+            : undefined
         const turnRequest = buildTurnRequestForRecording({
           snapshot: result.snapshot,
           player,
           recordingId: request.data.recordingId,
           status: request.data.status,
-          transcript: request.data.transcript,
-          objectKey: request.data.objectKey,
+          transcript,
+          objectKey,
+          audioClipUrl,
         })
         if (typeof deps.store.enqueueTurnRequest === 'function') {
           await deps.store.enqueueTurnRequest(turnRequest)

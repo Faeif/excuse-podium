@@ -130,6 +130,15 @@ class ScenarioLoader:
             situations=dict(content["situations"]),
         )
 
+    def _round_rules(self, req: TurnRequestContract) -> list[str]:
+        deck = self.load_deck()
+        twist = next((t for t in deck.twists if t.id == req.twistId), None)
+        challenge = next((c for c in deck.challenges if c.id == req.challengeId), None)
+        return [
+            *([f"Plot twist just revealed: {twist.text}"] if twist else []),
+            *([f"Player's challenge: {challenge.title} ({challenge.rule})"] if challenge else []),
+        ]
+
     def build_cast_prompts(
         self,
         req: TurnRequestContract,
@@ -138,6 +147,8 @@ class ScenarioLoader:
     ) -> list[CastPromptInput]:
         stage = custom_stage or self.load_stage(req.stageId, req.locale)
         situation_text = stage.situations.get(req.situationId, f"{stage.title}: {stage.tagline}")
+
+        situation_text = "\n".join([situation_text, *self._round_rules(req)])
 
         prompts: list[CastPromptInput] = []
         for member in stage.cast:

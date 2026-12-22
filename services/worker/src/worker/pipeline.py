@@ -14,14 +14,16 @@ from worker.contracts import (
 )
 from worker.llm.adapters import LLMClient, create_llm_client
 from worker.llm.fanout import run_cast_fanout
-from worker.llm.schema import sanitize_cast_line
+from worker.llm.schema import CastPromptInput, CastReply, sanitize_cast_line
 from worker.scenarios import LoadedStage, ScenarioLoader
 from worker.scoring.deterministic import (
     TurnCpuEvaluation,
     compute_ai_integer_score,
     compute_turn_stamp,
     evaluate_turn_cpu_job,
+    normalize_transcript,
 )
+from worker.stt import ClipTranscriber
 from worker.tts import (
     AudioStorageUploader,
     TTSClient,
@@ -30,6 +32,30 @@ from worker.tts import (
 )
 
 logger = logging.getLogger("worker.pipeline")
+
+TRANSCRIPT_MAX_CHARS = 600
+
+
+def _is_unheard(req: TurnRequestContract) -> bool:
+    return (
+        req.inputMethod == "voice" and req.audioClipKey is not None and not req.transcript.strip()
+    )
+
+
+def _unheard_reply(prompt: CastPromptInput, locale: str) -> CastReply:
+    line = (
+        "เสียงไม่เข้าเลย กรรมการไม่ได้ยินที่คุณพูด รอบหน้าลองพิมพ์แทนนะ"
+        if locale == "th"
+        else "Your mic didn't reach us, so we couldn't hear that one. Try typing next time."
+    )
+    return CastReply(
+        cast_id=prompt.cast_id,
+        line=line,
+        score=5.0,
+        score_delta=0,
+        provider="unheard-fallback",
+        fallback=True,
+    )
 
 
 class TurnPipeline:
@@ -42,6 +68,7 @@ class TurnPipeline:
         scenario_loader: ScenarioLoader | None = None,
         tts_client: TTSClient | None = None,
         audio_uploader: AudioStorageUploader | None = None,
+        transcriber: ClipTranscriber | None = None,
         *,
         use_process_pool: bool = True,
         max_cpu_workers: int = 2,
@@ -51,6 +78,7 @@ class TurnPipeline:
         self._scenarios = scenario_loader or ScenarioLoader()
         self._tts = tts_client or create_tts_client(settings)
         self._audio_uploader = audio_uploader
+        self._transcriber = transcriber
         self._use_process_pool = use_process_pool
         self._max_cpu_workers = max_cpu_workers
         self._pool: ProcessPoolExecutor | None = None
@@ -77,6 +105,8 @@ class TurnPipeline:
         if hasattr(self._llm, "close"):
             self._llm.close()  # type: ignore[misc]
         self._tts.close()
+        if self._transcriber is not None:
+            self._transcriber.close()
 
     def __enter__(self) -> Self:
         return self
@@ -84,12 +114,21 @@ class TurnPipeline:
     def __exit__(self, *_: object) -> None:
         self.close()
 
+    def _with_transcript(self, req: TurnRequestContract) -> TurnRequestContract:
+        if not _is_unheard(req) or self._transcriber is None:
+            return req
+        text = normalize_transcript(
+            self._transcriber.transcribe(req) or "", max_chars=TRANSCRIPT_MAX_CHARS
+        )
+        return req.model_copy(update={"transcript": text})
+
     def process_turn(
         self,
         req: TurnRequestContract,
         *,
         custom_stage: LoadedStage | None = None,
     ) -> TurnResponseContract:
+        req = self._with_transcript(req)
         rules = self._scenarios.load_rules()
         prompts = self._scenarios.build_cast_prompts(req, custom_stage=custom_stage)
         banned_pairs = [(c.word, c.thrownByPlayerId) for c in req.bannedCards]
@@ -116,10 +155,14 @@ class TurnPipeline:
                 cpu_future = None
 
         try:
-            cast_replies = run_cast_fanout(
-                self._llm,
-                prompts,
-                timeout_s=self._settings.llm_timeout_seconds,
+            cast_replies = (
+                [_unheard_reply(prompt, req.locale) for prompt in prompts]
+                if _is_unheard(req)
+                else run_cast_fanout(
+                    self._llm,
+                    prompts,
+                    timeout_s=self._settings.llm_timeout_seconds,
+                )
             )
         except Exception:
             if cpu_future is not None:

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { GameRules, type RoomSnapshot, type SSEEvent } from '@ep/contracts'
+import { GameRules, type RoomSnapshot, type SSEEvent, type TurnRequest } from '@ep/contracts'
 import { Hono } from 'hono'
 import { describe, expect, test } from 'vitest'
 import type { RedisRoomStore } from '../src/adapters/pubsub.ts'
@@ -46,7 +46,9 @@ function testApp(
   }
   let privatePayload: unknown = null
   let publishedEvent: SSEEvent | null = null
+  const queued: TurnRequest[] = []
   const store = {
+    enqueueTurnRequest: async (request: TurnRequest) => queued.push(request),
     getSnapshot: async () => snapshot,
     isPlayerKicked: async () => revoked,
     getRecordingTranscript: async () =>
@@ -93,6 +95,7 @@ function testApp(
     getSnapshot: () => snapshot,
     getPrivatePayload: () => privatePayload,
     getEvent: () => publishedEvent,
+    queued,
     token,
   }
 }
@@ -229,6 +232,38 @@ describe('Recording status route', () => {
     expect(response.status).toBe(200)
     expect(getSnapshot().recordingSeats).toEqual([{ seat: 1, status: 'uploaded' }])
   })
+
+  test.each([
+    { heard: 'หมากินการบ้านครับ', expected: 'หมากินการบ้านครับ' },
+    { heard: undefined, expected: '' },
+  ])(
+    'judges receive the words spoken in a voice recording: $heard',
+    async ({ heard, expected }) => {
+      const { app, queued, getEvent, token } = testApp('defendant', 'capturing', false, true)
+      const response = await app.request('/api/rooms/R327/recording-status', {
+        method: 'POST',
+        headers: {
+          authorization: `Bearer ${token}`,
+          'content-type': 'application/json',
+          'x-idempotency-key': 'spoken',
+        },
+        body: JSON.stringify({
+          recordingId: 1,
+          status: 'uploaded',
+          objectKey: 'rooms/R327/s1-turn123.webm',
+          transcript: heard,
+        }),
+      })
+      expect(response.status).toBe(200)
+      expect(queued).toHaveLength(1)
+      expect(queued[0]).toMatchObject({
+        inputMethod: 'voice',
+        transcript: expected,
+        audioClipKey: 'rooms/R327/s1-turn123.webm',
+      })
+      expect(JSON.stringify(getEvent())).not.toContain('หมากินการบ้าน')
+    },
+  )
 
   test('rejects jury status writes', async () => {
     const { app, getSnapshot, token } = testApp('jury')

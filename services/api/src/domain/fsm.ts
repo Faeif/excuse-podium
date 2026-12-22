@@ -1,15 +1,17 @@
 import {
   canTransitionPhase,
+  type FlowStep,
   type GameRules,
   type RoomPhase,
   type RoomSnapshot,
   type ScoreEntry,
   type SSEEvent,
 } from '@ep/contracts'
+import { nextWithoutRepeat } from './situations.ts'
 
 export type FsmOptions = {
-  includeTwist?: boolean
-  includeChallenge?: boolean
+  situationIds?: readonly string[]
+  twistIds?: readonly string[]
 }
 
 export type HostPhaseAction =
@@ -66,29 +68,33 @@ function nextShowtimeSeat(snapshot: RoomSnapshot): number | null {
   return seats.find((seat) => seat > (snapshot.activeDefendantSeat ?? 0)) ?? null
 }
 
+function isStepPlayed(step: FlowStep, snapshot: RoomSnapshot): boolean {
+  if (step === 'SABOTAGE') return snapshot.mode !== 'solo'
+  if (step === 'TWIST') return snapshot.rules.limits.twistsPerRound > 0
+  return true
+}
+
+function nextFlowStep(snapshot: RoomSnapshot): FlowStep | null {
+  const { flow } = snapshot.rules
+  const from = (flow as readonly RoomPhase[]).indexOf(snapshot.phase) + 1
+  return flow.slice(from).find((step) => isStepPlayed(step, snapshot)) ?? null
+}
+
 function resolveNextStep(
   snapshot: RoomSnapshot,
-  opts: FsmOptions = {},
 ): { phase: RoomPhase; activeDefendantSeat: number | null } | null {
-  const includeTwist = opts.includeTwist ?? snapshot.rules.limits.twistsPerRound > 0
-  const includeChallenge = opts.includeChallenge ?? true
-
   switch (snapshot.phase) {
     case 'LOBBY':
       return { phase: 'EYECATCH', activeDefendantSeat: null }
     case 'EYECATCH':
-      return { phase: snapshot.mode === 'solo' ? 'PREP' : 'SABOTAGE', activeDefendantSeat: null }
     case 'SABOTAGE':
-      return { phase: 'PREP', activeDefendantSeat: null }
-    case 'PREP':
-      if (includeTwist) return { phase: 'TWIST', activeDefendantSeat: null }
-      if (includeChallenge) return { phase: 'CHALLENGE', activeDefendantSeat: null }
-      return { phase: 'SHOWTIME', activeDefendantSeat: activeDefendantSeats(snapshot)[0] ?? 1 }
-    case 'TWIST':
-      if (includeChallenge) return { phase: 'CHALLENGE', activeDefendantSeat: null }
-      return { phase: 'SHOWTIME', activeDefendantSeat: activeDefendantSeats(snapshot)[0] ?? 1 }
     case 'CHALLENGE':
+    case 'PREP':
+    case 'TWIST': {
+      const step = nextFlowStep(snapshot)
+      if (step) return { phase: step, activeDefendantSeat: null }
       return { phase: 'SHOWTIME', activeDefendantSeat: activeDefendantSeats(snapshot)[0] ?? 1 }
+    }
     case 'SHOWTIME': {
       const nextSeat = nextShowtimeSeat(snapshot)
       if (nextSeat !== null) return { phase: 'SHOWTIME', activeDefendantSeat: nextSeat }
@@ -111,6 +117,7 @@ function commitPhase(
   targetPhase: RoomPhase,
   activeDefendantSeat: number | null,
   nowMs: number,
+  opts: FsmOptions,
   readyPlayerIds?: string[],
 ): FsmTransitionResult {
   if (!canTransitionPhase(snapshot.phase, targetPhase)) {
@@ -124,8 +131,21 @@ function commitPhase(
       ? []
       : (readyPlayerIds ?? snapshot.readyPlayerIds)
 
+  const isNewRound = targetPhase === 'EYECATCH'
+  const situationId =
+    isNewRound && opts.situationIds
+      ? nextWithoutRepeat(opts.situationIds, snapshot.code, snapshot.situationId)
+      : snapshot.situationId
+  const hasTwist = snapshot.rules.flow.includes('TWIST') && isStepPlayed('TWIST', snapshot)
+  const twistId =
+    isNewRound && hasTwist && opts.twistIds
+      ? nextWithoutRepeat(opts.twistIds, snapshot.code, snapshot.twistId)
+      : snapshot.twistId
+  const roundContent = { ...(situationId && { situationId }), ...(twistId && { twistId }) }
+
   const next: RoomSnapshot = {
     ...snapshot,
+    ...roundContent,
     phase: targetPhase,
     seq,
     serverNow: nowMs,
@@ -164,6 +184,7 @@ function commitPhase(
     seq,
     serverNow: nowMs,
     phase: targetPhase,
+    ...roundContent,
     phaseEndsAt,
     activeDefendantSeat,
     sabotageRound: next.sabotageRound,
@@ -222,9 +243,9 @@ export function advanceOnTimeout(
     }
     return { ok: true, next, event, deadlineMs: phaseEndsAt }
   }
-  const step = resolveNextStep(snapshot, opts)
+  const step = resolveNextStep(snapshot)
   if (!step) return { ok: false, code: 'INVALID_PHASE' }
-  return commitPhase(snapshot, step.phase, step.activeDefendantSeat, nowMs)
+  return commitPhase(snapshot, step.phase, step.activeDefendantSeat, nowMs, opts)
 }
 
 export function applyHostPhaseAction(
@@ -315,12 +336,12 @@ export function applyHostPhaseAction(
         nextSeat = activeDefendantSeats(snapshot)[0] ?? 1
       }
     }
-    return commitPhase(snapshot, action.targetPhase, nextSeat, nowMs)
+    return commitPhase(snapshot, action.targetPhase, nextSeat, nowMs, opts)
   }
 
-  const step = resolveNextStep(snapshot, opts)
+  const step = resolveNextStep(snapshot)
   if (!step) return { ok: false, code: 'INVALID_PHASE' }
-  return commitPhase(snapshot, step.phase, step.activeDefendantSeat, nowMs)
+  return commitPhase(snapshot, step.phase, step.activeDefendantSeat, nowMs, opts)
 }
 
 export function markDefendantReady(
@@ -365,9 +386,9 @@ export function markDefendantReady(
   const allReady = activeHumans.length > 0 && activeHumans.every((p) => readySet.has(p.id))
 
   if (allReady) {
-    const step = resolveNextStep(snapshot, opts)
+    const step = resolveNextStep(snapshot)
     if (!step) return { ok: false, code: 'INVALID_PHASE' }
-    return commitPhase(snapshot, step.phase, step.activeDefendantSeat, nowMs, readyPlayerIds)
+    return commitPhase(snapshot, step.phase, step.activeDefendantSeat, nowMs, opts, readyPlayerIds)
   }
 
   const seq = snapshot.seq + 1

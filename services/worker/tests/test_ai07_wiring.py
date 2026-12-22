@@ -59,6 +59,7 @@ def test_fsm_ticker_enqueues_silent_fallback_turn_when_finalizing_fails() -> Non
         sabotageRound=1,
         challengeRound=1,
         challengeSelections=[],
+        situationId="s4",
         recordingSeats=[RecordingSeatContract(seat=1, status="recording")],
         recordingWindow=RecordingWindowContract(
             id=10, stage="finalizing", captureEndsAt=now_ms - 6_000
@@ -100,6 +101,7 @@ def test_fsm_ticker_enqueues_silent_fallback_turn_when_finalizing_fails() -> Non
     assert queue_key == "ep:turns:queue"
     req = TurnRequestContract.model_validate_json(raw)
     assert req.turnId == "rec-10-s1"
+    assert req.situationId == "s4"
     assert req.transcript == ""
     assert req.durationSeconds == 0.0
 

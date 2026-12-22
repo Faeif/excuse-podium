@@ -58,13 +58,49 @@ export function formatBroadcastClock(seconds: number): string {
   return `${mins}:${rem}`
 }
 
+export function SituationCard({
+  text,
+  twist,
+  compact = false,
+}: {
+  text: string
+  twist?: string
+  compact?: boolean
+}) {
+  const { t } = useTranslation('cards')
+  return (
+    <Card
+      variant="paper"
+      className={`flex w-full flex-col gap-1 rounded-card border-3 border-ink bg-cream text-ink shadow-offset-marquee ${compact ? 'px-4 py-3' : 'px-6 py-3'}`}
+    >
+      <p className="font-display text-caption font-bold text-muted-on-cream">
+        {t('chrome.situationLabel')}
+      </p>
+      <p
+        className={`break-words font-display leading-snug font-black ${compact ? 'text-body' : 'text-title'}`}
+      >
+        {text}
+      </p>
+      {twist && (
+        <p className="break-words font-display text-body leading-snug font-bold text-onair">
+          {t('twist.line', { text: twist })}
+        </p>
+      )}
+    </Card>
+  )
+}
+
 export function StageShell({
   stageTitle,
+  situation,
+  twist,
   showBackdrop = false,
   footer,
   children,
 }: {
   stageTitle?: string
+  situation?: string
+  twist?: string
   showBackdrop?: boolean
   footer?: ReactNode
   children: ReactNode
@@ -120,7 +156,8 @@ export function StageShell({
         </div>
       </header>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center gap-6 px-8 py-5">
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center gap-4 px-8 py-3">
+        {situation && <SituationCard text={situation} twist={twist} />}
         {children}
       </div>
 
@@ -171,7 +208,7 @@ export function SabotagePlayingCard({
   return (
     <Card
       variant="paper"
-      className={`flex min-h-44 w-full flex-col justify-between overflow-hidden rounded-card border-3 bg-cream! p-0! text-ink shadow-stage sm:min-h-60 ${borderClass} ${tiltClass}`}
+      className={`flex min-h-44 w-full flex-col justify-between overflow-hidden rounded-card border-3 bg-cream! p-0! text-ink shadow-stage ${borderClass} ${tiltClass}`}
     >
       <div className={`px-3.5 py-2 font-display text-caption font-black ${headerClass}`}>
         {isMust ? t('sabotage.mustPoints', { points }) : t('sabotage.bannedPoints', { points })}

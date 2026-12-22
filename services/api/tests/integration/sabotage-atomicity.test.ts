@@ -2,7 +2,7 @@ import { generateKeyPairSync } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { createConnection } from 'node:net'
 import { fileURLToPath } from 'node:url'
-import { GameRules, RoomSnapshot } from '@ep/contracts'
+import { GameRules, RoomSnapshot, TurnRequest } from '@ep/contracts'
 import { Hono } from 'hono'
 import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest'
 import {
@@ -830,6 +830,10 @@ describe.runIf(shouldRun)('Sabotage Redis atomicity', () => {
     expect(published[0]).not.toContain(stored.objectKey)
     sub.off('message', listener)
     await sub.unsubscribe(channel)
+    const turn = TurnRequest.parse(JSON.parse((await pub.lindex('ep:turns:queue', -1)) ?? '{}'))
+    expect(turn).toMatchObject({ roomCode, audioClipKey: payload.uploadId, transcript: '' })
+    expect(new URL(turn.audioClipUrl ?? '').pathname).toBe(`/test-bucket/${stored.objectKey}`)
+    await pub.rpop('ep:turns:queue')
     expect(fetchFn).toHaveBeenCalledTimes(3)
     expect(fetchFn.mock.calls[0]?.[1]?.method).toBe('HEAD')
     expect(fetchFn.mock.calls[0]?.[1]?.signal).toBeInstanceOf(AbortSignal)

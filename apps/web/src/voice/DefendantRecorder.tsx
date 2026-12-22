@@ -35,6 +35,7 @@ export interface DefendantRecorderProps {
   displayName: string
   seat: number
   situation?: string
+  twist?: string
   challenge?: { title: string; rule: string } | null
   maxSeconds?: number
   mustWords: readonly string[]
@@ -52,6 +53,7 @@ export interface DefendantRecorderProps {
   onSubmit: (submission: RecorderSubmission) => unknown
 }
 
+const MAX_TRANSCRIPT_CHARS = 600
 const MAX_TYPING_CHARS = 140
 
 export function sanitizeTypedTranscript(raw: string, maxCodePoints = MAX_TYPING_CHARS): string {
@@ -68,6 +70,7 @@ export function DefendantRecorder({
   displayName,
   seat,
   situation,
+  twist,
   challenge = null,
   maxSeconds = 15,
   mustWords,
@@ -278,7 +281,10 @@ export function DefendantRecorder({
           )
           const finalSnap = sonioxRef.current ? await sonioxRef.current.finishAndFlush(1200) : null
           if (!mountedRef.current || sessionIdRef.current !== sessionId) return
-          const finalTranscript = finalSnap?.fullText || transcriptRef.current
+          const finalTranscript = sanitizeTypedTranscript(
+            finalSnap?.fullText || transcriptRef.current,
+            MAX_TRANSCRIPT_CHARS,
+          )
           const finalLangs = finalSnap?.detectedLanguages ?? languagesRef.current
           const finalTokens = finalSnap?.tokens ?? tokensRef.current
           const audioBlob = new Blob(chunksRef.current, { type: mimeType })
@@ -438,6 +444,11 @@ export function DefendantRecorder({
             {t('voice.recorder.promptLabel')}
           </p>
           <p className="mt-1 text-small text-cream">{situation}</p>
+          {twist && (
+            <p className="mt-1 text-small font-bold text-marquee">
+              {t('twist.line', { ns: 'cards', text: twist })}
+            </p>
+          )}
           {challenge && (
             <p className="mt-2 rounded-sm bg-chaos px-2 py-1 font-display text-micro font-bold text-ink">
               {t('voice.recorder.challengeLine', {
