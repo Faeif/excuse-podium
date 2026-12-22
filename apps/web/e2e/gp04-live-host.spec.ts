@@ -21,3 +21,31 @@ test('live host waits for a real result instead of showing preview verdict', asy
   await expect(page.getByRole('heading', { name: 'กำลังรอผลการแสดง' })).toBeVisible()
   await expect(page.getByLabel('Showtime Stage')).toHaveCount(0)
 })
+
+test('live host renders ShowtimeStage when a real turn.scored SSE event arrives', async ({
+  page,
+}) => {
+  const first = events[0]
+  const scored = events.find((ev) => ev.type === 'turn.scored')
+  if (first.type !== 'room.snapshot' || !('snapshot' in first) || !scored) {
+    throw new Error('missing fixture')
+  }
+  const snapshot = {
+    ...first,
+    snapshot: {
+      ...first.snapshot,
+      phase: 'SHOWTIME',
+      recordingWindow: null,
+      activeDefendantSeat: 1,
+    },
+  }
+  await page.route('**/api/rooms/R327/stream', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'text/event-stream',
+      body: `event: room.snapshot\ndata: ${JSON.stringify(snapshot)}\n\nevent: turn.scored\ndata: ${JSON.stringify({ ...scored, seq: snapshot.seq + 1 })}\n\n`,
+    }),
+  )
+  await page.goto('/room/R327')
+  await expect(page.getByLabel('Showtime Stage')).toBeVisible()
+})

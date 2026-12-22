@@ -56,9 +56,23 @@ export function poleToSavedPercent(believabilityPole: number): number {
 }
 
 export function getActiveTokenIndex(tokens: readonly SonioxToken[], playbackMs: number): number {
-  for (let i = 0; i < tokens.length; i++) {
-    const t = tokens[i]
-    if (t && playbackMs >= t.startMs && playbackMs <= Math.max(t.endMs, t.startMs + 250)) {
+  let lo = 0
+  let hi = tokens.length - 1
+  let candidate = -1
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1
+    const tok = tokens[mid]
+    if (tok && tok.startMs <= playbackMs) {
+      candidate = mid
+      lo = mid + 1
+    } else {
+      hi = mid - 1
+    }
+  }
+  if (candidate < 0) return -1
+  for (let i = candidate; i >= Math.max(0, candidate - 1); i--) {
+    const tok = tokens[i]
+    if (tok && playbackMs >= tok.startMs && playbackMs <= Math.max(tok.endMs, tok.startMs + 250)) {
       return i
     }
   }

@@ -14,6 +14,7 @@ from pydantic import ValidationError
 
 from .challenges import auto_pick_missing_challenges
 from .contracts import (
+    BannedCardRefContract,
     ChallengePickedEvent,
     GameRulesContract,
     PhaseChangedEvent,
@@ -21,6 +22,7 @@ from .contracts import (
     RecordingWindowContract,
     RoomPhase,
     RoomSnapshotContract,
+    TurnRequestContract,
 )
 from .scenarios import ScenarioLoader
 
@@ -134,6 +136,9 @@ class RedisTickerClient(Protocol):
     def get(self, name: str) -> str | bytes | None: ...
     def set(self, name: str, value: str, *, nx: bool = False, px: int | None = None) -> object: ...
     def eval(self, script: str, numkeys: int, *keys_and_args: str | int) -> object: ...
+
+
+DEFAULT_TURNS_QUEUE_KEY = "ep:turns:queue"
 
 
 def room_state_key(code: str) -> str:
@@ -398,6 +403,74 @@ class FsmDeadlineTicker:
                 emitted.append(event)
         return emitted
 
+    def _enqueue_failed_recording_turns(
+        self,
+        prev_snapshot: RoomSnapshotContract,
+        next_snapshot: RoomSnapshotContract,
+    ) -> None:
+        if (
+            prev_snapshot.phase != "SHOWTIME"
+            or prev_snapshot.recordingWindow is None
+            or next_snapshot.recordingWindow is not None
+            or not hasattr(self._redis, "rpush")
+        ):
+            return
+        recording_id = prev_snapshot.recordingWindow.id
+        prev_status = {item.seat: item.status for item in prev_snapshot.recordingSeats}
+        try:
+            stage = self._scenarios.load_stage(prev_snapshot.stageId, prev_snapshot.locale)
+            situation_id = next(iter(stage.situations.keys()), "s1")
+        except Exception:
+            situation_id = "s1"
+
+        for seat_entry in next_snapshot.recordingSeats:
+            if seat_entry.status != "failed" or prev_status.get(seat_entry.seat) == "failed":
+                continue
+            player = next(
+                (
+                    p
+                    for p in next_snapshot.players
+                    if p.seat == seat_entry.seat and p.role in ("defendant", "bot")
+                ),
+                None,
+            )
+            if player is None:
+                continue
+            seat_cards = [c for c in next_snapshot.sabotageCards if c.targetSeat == player.seat]
+            must_words = [c.word for c in seat_cards if c.kind == "must"][:6]
+            banned_entries = [c for c in seat_cards if c.kind == "banned"][:6]
+            challenge_id = next(
+                (
+                    sel.challengeId
+                    for sel in next_snapshot.challengeSelections
+                    if sel.seat == player.seat
+                ),
+                None,
+            )
+            req = TurnRequestContract(
+                turnId=f"rec-{recording_id}-s{player.seat}",
+                roomCode=next_snapshot.code,
+                stageId=next_snapshot.stageId,
+                situationId=situation_id,
+                locale=next_snapshot.locale,
+                seat=player.seat,
+                playerId=player.id,
+                displayName=player.displayName,
+                inputMethod="voice",
+                transcript="",
+                audioClipKey=None,
+                durationSeconds=0.0,
+                mustWords=must_words,
+                bannedWords=[c.word for c in banned_entries],
+                bannedCards=[
+                    BannedCardRefContract(word=c.word, thrownByPlayerId=c.thrownByPlayerId)
+                    for c in banned_entries
+                ],
+                previousTurnsSummary=[],
+                challengeId=challenge_id,
+            )
+            self._redis.rpush(DEFAULT_TURNS_QUEUE_KEY, req.model_dump_json())  # type: ignore[attr-defined]
+
     def _process_room(self, code: str, now_ms: int) -> PhaseChangedEvent | None:
         raw_state = self._redis.get(room_state_key(code))
         if not raw_state:
@@ -481,6 +554,7 @@ class FsmDeadlineTicker:
 
         committed_seq = int(raw_committed) if isinstance(raw_committed, (int, str)) else 0
         if committed_seq > 0:
+            self._enqueue_failed_recording_turns(snapshot, next_snap)
             return event.model_copy(update={"seq": committed_seq - len(auto_events)})
         logger.debug(
             "fsm transition skipped due to CAS conflict or missing room",
