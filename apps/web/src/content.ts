@@ -1,4 +1,5 @@
-import { StageContent, StageSpec } from '@ep/contracts'
+import { DeckContent, StageContent, StageSpec } from '@ep/contracts'
+import deckJson from '../../../packages/scenarios/deck/th.json' with { type: 'json' }
 
 const specs = import.meta.glob('../../../packages/scenarios/stages/*/stage.json', {
   eager: true,
@@ -10,6 +11,9 @@ const texts = import.meta.glob('../../../packages/scenarios/stages/*/th.json', {
 })
 
 export type StageView = { spec: StageSpec; text: StageContent }
+
+export const gameDeck = DeckContent.parse(deckJson)
+export const challengeDeck = gameDeck.challenges
 
 const DEFAULT_STAGE_ID = 'classroom-r301'
 

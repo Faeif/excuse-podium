@@ -1,8 +1,18 @@
-import { useMemo, useState } from 'react'
+import { hasAsset } from '@ep/assets'
+import { motion as motionTokens, space } from '@ep/tokens'
+import { motion, useReducedMotion } from 'motion/react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams, useSearch } from 'wouter'
 import { stages } from '../content.ts'
 import { HostLobbyView } from '../features/lobby/HostLobbyView.tsx'
+import { StageShell } from '../features/showtime/BroadcastChrome.tsx'
+import { ChallengeStage } from '../features/showtime/Challenge.tsx'
+import { Eyecatch } from '../features/showtime/Eyecatch.tsx'
+import { PrepStage } from '../features/showtime/Prep.tsx'
+import { RecordingStage } from '../features/showtime/RecordingStage.tsx'
+import { SabotageStage } from '../features/showtime/Sabotage.tsx'
+import { Director, type DirectorState } from '../lib/director.ts'
 import {
   buildFakeRoomSnapshot,
   buildFakeTurnResult,
@@ -11,46 +21,104 @@ import {
   isFakeRoomEnabled,
 } from '../lib/fakeRoom.ts'
 import { useRoomStream } from '../lib/sse.ts'
-import { PackTransition } from '../stage/PackTransition.tsx'
+import { bindHostAudioShortcuts, HostAudioMixer } from '../sfx/mixer.ts'
+import { isMuted } from '../sfx/sfx.ts'
 import { ShowtimeStage } from '../stage/ShowtimeStage.tsx'
-import { Button, Card, Pill, StageFrame } from '../ui/index.ts'
+import { Button } from '../ui/Button.tsx'
+import { Card } from '../ui/Card.tsx'
+import { Pill } from '../ui/Pill.tsx'
+import { StageFrame } from '../ui/StageFrame.tsx'
+import { Sticker } from '../ui/Sticker.tsx'
 
 export function HostRoomPage() {
   const { t } = useTranslation()
+  const { t: tCards } = useTranslation('cards')
   const params = useParams<{ code: string }>()
   const search = useSearch()
   const qs = new URLSearchParams(search)
   const roomCode = (params.code ?? 'R327').toUpperCase()
   const stageId = qs.get('stage') ?? stages[0]?.spec.id ?? 'classroom-r301'
   const fakeMode = isFakeRoomEnabled(search)
+  const reducedMotion = useReducedMotion()
+  const [cues, setCues] = useState<DirectorState>({ serial: null, parallel: [] })
+  const director = useMemo(() => new Director(setCues), [])
+  useEffect(() => {
+    director.reset(roomCode)
+  }, [director, roomCode])
+  const onEvent = useCallback(
+    (event: Parameters<Director['accept']>[0]) => director.accept(event),
+    [director],
+  )
+  const onSerialComplete = useCallback(() => {
+    if (cues.serial) director.finishSerial(cues.serial.event.seq)
+  }, [cues.serial, director])
 
   const initialFakePhase = (qs.get('phase') as FakeDisplayPhase | null) ?? 'LOBBY'
   const [fakePhase, setFakePhase] = useState<FakeDisplayPhase>(
     FAKE_PHASE_ORDER.includes(initialFakePhase) ? initialFakePhase : 'LOBBY',
   )
 
+  useEffect(() => {
+    const requestedPhase = new URLSearchParams(search).get('phase') as FakeDisplayPhase | null
+    if (requestedPhase && FAKE_PHASE_ORDER.includes(requestedPhase)) setFakePhase(requestedPhase)
+  }, [search])
+
   const { state: liveStream } = useRoomStream({
     roomCode,
     enabled: !fakeMode,
+    onEvent,
   })
 
-  const fakeSnapshot = useMemo(
-    () =>
-      buildFakeRoomSnapshot(
-        roomCode,
-        stageId,
-        fakePhase === 'RECORD' || fakePhase === 'LIVE' ? 'PREP' : fakePhase,
-      ),
-    [roomCode, stageId, fakePhase],
-  )
+  const fakeSnapshot = useMemo(() => {
+    const snapshot = buildFakeRoomSnapshot(
+      roomCode,
+      stageId,
+      fakePhase === 'RECORD' ? 'SHOWTIME' : fakePhase === 'LIVE' ? 'PREP' : fakePhase,
+    )
+    return fakePhase === 'SHOWTIME' ? { ...snapshot, recordingWindow: null } : snapshot
+  }, [roomCode, stageId, fakePhase])
 
   const snapshot = fakeMode ? fakeSnapshot : liveStream.snapshot
   const activePhase: FakeDisplayPhase = fakeMode ? fakePhase : (snapshot?.phase ?? 'LOBBY')
   const stageView = stages.find((s) => s.spec.id === (snapshot?.stageId ?? stageId)) ?? stages[0]
   const turnResult = useMemo(
-    () => liveStream.lastTurnResult ?? buildFakeTurnResult(roomCode, stageView?.spec.id),
-    [liveStream.lastTurnResult, roomCode, stageView?.spec.id],
+    () =>
+      fakeMode ? buildFakeTurnResult(roomCode, stageView?.spec.id) : liveStream.lastTurnResult,
+    [fakeMode, liveStream.lastTurnResult, roomCode, stageView?.spec.id],
   )
+
+  const [mixer] = useState(() => new HostAudioMixer())
+  const [audioEnabled, setAudioEnabled] = useState(false)
+  const [audioMuted, setAudioMuted] = useState(() => isMuted())
+  const heardSerial = useRef<number | null>(null)
+  const heardParallel = useRef(new Set<number>())
+  const recording = Boolean(snapshot?.recordingWindow)
+  useLayoutEffect(() => {
+    mixer.setPhase(recording ? 'RECORD' : activePhase === 'LIVE' ? 'SHOWTIME' : activePhase)
+  }, [activePhase, mixer, recording])
+  useEffect(() => {
+    if (fakeMode) return
+    const initialMuted = isMuted()
+    mixer.setMuted(initialMuted)
+    setAudioMuted(initialMuted)
+    const unbind = bindHostAudioShortcuts(mixer)
+    return () => {
+      unbind()
+      mixer.dispose()
+    }
+  }, [fakeMode, mixer])
+  useEffect(() => {
+    if (!audioEnabled || fakeMode) return
+    const seq = cues.serial?.event.seq ?? null
+    if (seq !== null && seq !== heardSerial.current) {
+      mixer.playSfx(cues.serial?.kind === 'score' ? 'sting' : 'whoosh')
+    }
+    heardSerial.current = seq
+    for (const cue of cues.parallel) {
+      if (!heardParallel.current.has(cue.event.seq) && cue.kind === 'card') mixer.playSfx('whoosh')
+    }
+    heardParallel.current = new Set(cues.parallel.map((cue) => cue.event.seq))
+  }, [audioEnabled, cues, fakeMode, mixer])
 
   const phaseDesc =
     activePhase === 'LOBBY'
@@ -72,42 +140,135 @@ export function HostRoomPage() {
   return (
     <StageFrame fullBleed hideNav>
       <div className="relative flex min-h-dvh flex-1 flex-col bg-ink text-cream">
-        <PackTransition
-          visible={activePhase === 'EYECATCH'}
+        {snapshot && !fakeMode && !recording && activePhase !== 'CLOSED' && (
+          <Button
+            size="sm"
+            variant="secondary"
+            className="absolute bottom-4 right-4 z-30"
+            onClick={() => {
+              if (!audioEnabled) {
+                mixer.setMuted(false)
+                setAudioMuted(false)
+                setAudioEnabled(mixer.enablePhaseMusic())
+              } else {
+                setAudioMuted(mixer.toggleMute())
+              }
+            }}
+          >
+            {!audioEnabled || audioMuted ? t('preview.unmute') : t('preview.mute')}
+          </Button>
+        )}
+        <Eyecatch
+          key={fakeMode ? 'fake' : cues.serial?.event.seq}
+          visible={
+            fakeMode
+              ? activePhase === 'EYECATCH'
+              : !snapshot?.recordingWindow && cues.serial?.kind === 'phase'
+          }
           stageId={stageView?.spec.id ?? stageId}
           title={stageView?.text.title ?? t('app.name')}
           subtitle={stageView?.text.tagline}
-          onComplete={fakeMode ? () => setFakePhase('SABOTAGE') : undefined}
+          onComplete={fakeMode ? () => setFakePhase('SABOTAGE') : onSerialComplete}
         />
 
-        {activePhase === 'SHOWTIME' ? (
+        {!snapshot?.recordingWindow && cues.serial?.kind === 'score' && (
+          <motion.div
+            key={cues.serial.event.seq}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: [0, 1, 0] }}
+            transition={{ duration: Number.parseFloat(motionTokens.normal) / 1000 }}
+            onAnimationComplete={onSerialComplete}
+          >
+            <Card variant="stage">{cues.serial.event.result.aiScore}</Card>
+          </motion.div>
+        )}
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-20 flex flex-wrap items-center justify-center gap-3 overflow-hidden"
+        >
+          {!snapshot?.recordingWindow &&
+            cues.parallel.map((cue) => (
+              <motion.div
+                key={cue.event.seq}
+                initial={{ opacity: 0 }}
+                animate={
+                  reducedMotion
+                    ? { opacity: [0, 1, 0] }
+                    : { opacity: [0, 1, 0], y: [space.press, 0, `-${space.press}`] }
+                }
+                transition={{ duration: Number.parseFloat(motionTokens.normal) / 1000 }}
+                onAnimationComplete={() => director.finishParallel(cue.event.seq)}
+              >
+                {cue.kind === 'card' ? (
+                  <Card variant="paper">{cue.event.card.word}</Card>
+                ) : hasAsset(cue.event.stickerId) ? (
+                  <Sticker id={cue.event.stickerId} size="lg" />
+                ) : null}
+              </motion.div>
+            ))}
+        </div>
+
+        {activePhase === 'SHOWTIME' || (fakeMode && activePhase === 'RECORD') ? (
           <div className="flex flex-1">
-            <ShowtimeStage
-              stageId={stageView?.spec.id}
-              stageTitle={stageView?.text.title ?? t('app.name')}
-              defendantName={
-                snapshot?.players[1]?.displayName ?? t('pages.hostRoom.defaultDefendant')
-              }
-              defendantSeat={snapshot?.activeDefendantSeat ?? 1}
-              durationSeconds={14.2}
-              believabilityPole={snapshot?.believabilityPole ?? 24}
-              playbackMs={4000}
-              phase="verdict"
-              tokens={[]}
-              result={turnResult}
-              isCastSpeaking
-              scoreChips={(snapshot?.scores ?? []).map((s, idx) => ({
-                playerId: s.playerId,
-                displayName:
-                  snapshot?.players.find((p) => p.id === s.playerId)?.displayName ??
-                  t('pages.hostRoom.defaultPlayer', { index: idx + 1 }),
-                totalScore: s.totalScore,
-                mysteryHidden: s.mysteryHidden,
-                active: idx === 0,
-              }))}
-              reactions={liveStream.reactions}
-              onNext={fakeMode ? () => setFakePhase('RESULTS') : undefined}
-            />
+            {!snapshot?.recordingWindow && fakeMode && turnResult && (
+              <ShowtimeStage
+                stageId={stageView?.spec.id}
+                stageTitle={stageView?.text.title ?? t('app.name')}
+                defendantName={
+                  snapshot?.players[1]?.displayName ?? t('pages.hostRoom.defaultDefendant')
+                }
+                defendantSeat={snapshot?.activeDefendantSeat ?? 1}
+                durationSeconds={14.2}
+                believabilityPole={snapshot?.believabilityPole ?? 24}
+                playbackMs={4000}
+                phase="verdict"
+                tokens={[]}
+                result={turnResult}
+                isCastSpeaking
+                scoreChips={(snapshot?.scores ?? []).map((s, idx) => ({
+                  playerId: s.playerId,
+                  displayName:
+                    snapshot?.players.find((p) => p.id === s.playerId)?.displayName ??
+                    t('pages.hostRoom.defaultPlayer', { index: idx + 1 }),
+                  totalScore: s.totalScore,
+                  mysteryHidden: s.mysteryHidden,
+                  active: idx === 0,
+                }))}
+                reactions={liveStream.reactions}
+                onNext={fakeMode ? () => setFakePhase('RESULTS') : undefined}
+              />
+            )}
+            {!snapshot?.recordingWindow && !fakeMode && (
+              <Card
+                variant="stage"
+                className="mx-auto my-auto flex w-full max-w-5xl flex-col items-center gap-3 text-center"
+              >
+                {turnResult ? (
+                  <>
+                    <h2 className="font-display text-title font-bold text-cream">
+                      {tCards('record.result')}
+                    </h2>
+                    <p className="font-display text-display font-black text-marquee">
+                      {turnResult.aiScore}
+                    </p>
+                  </>
+                ) : (
+                  <h2 className="font-display text-title font-bold text-cream">
+                    {tCards('record.awaitingResult')}
+                  </h2>
+                )}
+              </Card>
+            )}
+            {snapshot?.recordingWindow && (
+              <RecordingStage
+                snapshot={{ ...snapshot, recordingWindow: snapshot.recordingWindow }}
+                stageTitle={stageView?.text.title ?? t('app.name')}
+                clockOffsetMs={fakeMode ? 0 : liveStream.clockOffsetMs}
+              />
+            )}
           </div>
         ) : activePhase === 'LOBBY' ? (
           <HostLobbyView
@@ -117,6 +278,39 @@ export function HostRoomPage() {
             fakeMode={fakeMode}
             onStartFake={() => setFakePhase('EYECATCH')}
           />
+        ) : snapshot && activePhase === 'SABOTAGE' ? (
+          <SabotageStage
+            snapshot={snapshot}
+            stageTitle={stageView?.text.title ?? t('app.name')}
+            clockOffsetMs={fakeMode ? 0 : liveStream.clockOffsetMs}
+            onNextFake={fakeMode ? () => setFakePhase('PREP') : undefined}
+          />
+        ) : snapshot && activePhase === 'PREP' ? (
+          <PrepStage
+            snapshot={snapshot}
+            stageTitle={stageView?.text.title ?? t('app.name')}
+            clockOffsetMs={fakeMode ? 0 : liveStream.clockOffsetMs}
+            onNextFake={fakeMode ? () => setFakePhase('CHALLENGE') : undefined}
+          />
+        ) : snapshot && activePhase === 'CHALLENGE' ? (
+          <ChallengeStage
+            snapshot={snapshot}
+            stageTitle={stageView?.text.title ?? t('app.name')}
+            clockOffsetMs={fakeMode ? 0 : liveStream.clockOffsetMs}
+            onNextFake={fakeMode ? () => setFakePhase('RECORD') : undefined}
+          />
+        ) : activePhase === 'EYECATCH' ? (
+          <StageShell stageTitle={stageView?.text.title ?? t('app.name')} showBackdrop>
+            <div className="mx-auto flex max-w-3xl flex-col items-center gap-3 text-center">
+              <Pill tone="marquee">{stageView?.text.title ?? t('app.name')}</Pill>
+              <h1 className="font-display text-display font-black italic text-cream md:text-heading">
+                {stageView?.text.title ?? t('app.name')}
+              </h1>
+              {stageView?.text.tagline && (
+                <p className="text-lead text-cream-dim">{stageView.text.tagline}</p>
+              )}
+            </div>
+          </StageShell>
         ) : (
           <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-between gap-6 p-6">
             <header className="flex flex-wrap items-center justify-between gap-3">
@@ -134,7 +328,6 @@ export function HostRoomPage() {
               </Pill>
             </header>
 
-            {/* Teammate phase slots: [GP-04] SABOTAGE/PREP/CHALLENGE, [OPS-03] RUNOFF/RESULTS */}
             <Card
               variant="stage"
               className="my-auto flex flex-col items-center gap-4 p-8 text-center"

@@ -1,9 +1,14 @@
 import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
+import { JoinRoomResponse, type Player } from '@ep/contracts'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams, useSearch } from 'wouter'
-import { stages } from '../content.ts'
+import { z } from 'zod'
+import { challengeDeck, stages } from '../content.ts'
 import { getRoomTokenStorageKey, PhoneJoinView } from '../features/phone-join/PhoneJoinView.tsx'
+import { ChallengePhone } from '../features/showtime/Challenge.tsx'
+import { PrepPhone } from '../features/showtime/Prep.tsx'
+import { SabotagePhone } from '../features/showtime/Sabotage.tsx'
 import {
   buildFakeLiveDemoPayload,
   buildFakeRoomSnapshot,
@@ -14,13 +19,17 @@ import {
 import { useRoomStream } from '../lib/sse.ts'
 import { readSavedPlayerName } from '../lib/storyFormat.ts'
 import { detectInAppBrowser, getInAppBrowserBannerText } from '../lib/ua.ts'
-import { Button, Card, PhoneShell, Pill } from '../ui/index.ts'
-import { DefendantRecorder } from '../voice/DefendantRecorder.tsx'
+import { Button } from '../ui/Button.tsx'
+import { Card } from '../ui/Card.tsx'
+import { PhoneShell } from '../ui/PhoneShell.tsx'
+import { Pill } from '../ui/Pill.tsx'
+import { DefendantRecorder, type RecorderSubmission } from '../voice/DefendantRecorder.tsx'
 import { type LiveTalkBilling, LiveTalkStage } from '../voice/LiveTalkStage.tsx'
 import { MAX_WHISPERS_PER_SCENE, useLiveTalkSession } from '../voice/useLiveTalkSession.ts'
 
 export function PhoneJoinPage() {
   const { t, i18n } = useTranslation()
+  const { t: tCards } = useTranslation('cards')
   const params = useParams<{ code: string }>()
   const search = useSearch()
   const qs = new URLSearchParams(search)
@@ -32,7 +41,15 @@ export function PhoneJoinPage() {
   const [fakePhase, setFakePhase] = useState<FakeDisplayPhase>(
     FAKE_PHASE_ORDER.includes(initialFakePhase) ? initialFakePhase : 'RECORD',
   )
+
+  useEffect(() => {
+    const requestedPhase = new URLSearchParams(search).get('phase') as FakeDisplayPhase | null
+    if (requestedPhase && FAKE_PHASE_ORDER.includes(requestedPhase)) setFakePhase(requestedPhase)
+  }, [search])
   const [lastSubmitText, setLastSubmitText] = useState<string | null>(null)
+  const [joinedPlayer, setJoinedPlayer] = useState<Player | null>(null)
+  const [reconnecting, setReconnecting] = useState(false)
+  const [reconnectError, setReconnectError] = useState<string | null>(null)
   const [savedPlayerName] = useState(readSavedPlayerName)
 
   const queryToken = qs.get('token')
@@ -47,6 +64,139 @@ export function PhoneJoinPage() {
     }
   })
   const playerToken = queryToken ?? joinedToken
+
+  const uploadRecording = useCallback(
+    async (submission: RecorderSubmission, recordingId: number): Promise<boolean> => {
+      if (!playerToken) {
+        setLastSubmitText(tCards('record.failed'))
+        return false
+      }
+      const reportStatus = async (
+        status: 'uploaded' | 'typed' | 'failed',
+        objectKey?: string,
+        transcript?: string,
+      ) => {
+        const response = await fetch(`/api/rooms/${roomCode}/recording-status`, {
+          method: 'POST',
+          headers: {
+            authorization: `Bearer ${playerToken}`,
+            'content-type': 'application/json',
+            'x-idempotency-key': crypto.randomUUID().replaceAll('-', ''),
+          },
+          body: JSON.stringify({
+            recordingId,
+            status,
+            ...(objectKey ? { objectKey } : {}),
+            ...(transcript ? { transcript } : {}),
+          }),
+          signal: AbortSignal.timeout(10_000),
+        })
+        if (!response.ok) throw new Error('recording status update failed')
+      }
+      if (!submission.audioBlob || !submission.mimeType || submission.audioBlob.size === 0) {
+        if (!submission.transcript) {
+          setLastSubmitText(tCards('record.uploadFailed'))
+          return false
+        }
+        try {
+          await reportStatus('typed', undefined, submission.transcript)
+          setLastSubmitText(tCards('record.statusTyped'))
+          return true
+        } catch {
+          setLastSubmitText(tCards('record.uploadFailed'))
+          return false
+        }
+      }
+      setLastSubmitText(tCards('record.uploading'))
+      try {
+        const planResponse = await fetch(`/api/rooms/${roomCode}/recording-upload`, {
+          method: 'POST',
+          headers: {
+            authorization: `Bearer ${playerToken}`,
+            'content-type': 'application/json',
+            'x-idempotency-key': crypto.randomUUID().replaceAll('-', ''),
+          },
+          body: JSON.stringify({
+            recordingId,
+            contentType: submission.mimeType,
+            sizeBytes: submission.audioBlob.size,
+          }),
+          signal: AbortSignal.timeout(10_000),
+        })
+        if (!planResponse.ok) throw new Error('recording upload plan failed')
+        const plan = z
+          .discriminatedUnion('storageMode', [
+            z
+              .object({
+                storageMode: z.literal('local'),
+                uploadId: z.string().uuid(),
+                putUrl: z.string(),
+                headers: z.object({ 'Content-Type': z.string() }).strict().optional(),
+              })
+              .strict(),
+            z
+              .object({
+                storageMode: z.literal('gcs-v4'),
+                uploadId: z.string().uuid(),
+                putUrl: z.url(),
+                headers: z
+                  .object({
+                    'Content-Type': z.string(),
+                    'x-goog-content-length-range': z.string(),
+                    'x-goog-if-generation-match': z.literal('0'),
+                  })
+                  .strict(),
+              })
+              .strict(),
+          ])
+          .parse(await planResponse.json())
+        if (
+          plan.storageMode === 'local' &&
+          plan.putUrl !== `/api/rooms/${roomCode}/recording-upload/${plan.uploadId}`
+        )
+          throw new Error('invalid upload plan')
+        if (
+          plan.storageMode === 'gcs-v4' &&
+          new URL(plan.putUrl).origin !== 'https://storage.googleapis.com'
+        )
+          throw new Error('invalid upload plan')
+
+        const putHeaders =
+          plan.storageMode === 'local'
+            ? {
+                authorization: `Bearer ${playerToken}`,
+                'content-type': plan.headers?.['Content-Type'] ?? submission.mimeType,
+              }
+            : plan.headers
+        let uploaded = false
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            const uploadResponse = await fetch(plan.putUrl, {
+              method: 'PUT',
+              headers: putHeaders,
+              body: submission.audioBlob,
+              signal: AbortSignal.timeout(25_000),
+            })
+            if (uploadResponse.ok) {
+              uploaded = true
+              break
+            }
+            if (uploadResponse.status >= 400 && uploadResponse.status < 500) break
+          } catch {
+            // Retry transient network timeout once before falling back to typed excuse
+          }
+        }
+        if (!uploaded) throw new Error('recording upload failed')
+        await reportStatus('uploaded', plan.uploadId)
+        setLastSubmitText(tCards('record.uploaded'))
+        return true
+      } catch {
+        setLastSubmitText(tCards('record.uploadFailed'))
+        return false
+      }
+    },
+    [playerToken, roomCode, tCards],
+  )
 
   useEffect(() => {
     if (!queryToken || typeof window === 'undefined') return
@@ -66,12 +216,81 @@ export function PhoneJoinPage() {
     enabled: !fakeMode && !directLiveMode && Boolean(playerToken),
   })
 
-  const handleJoined = useCallback((result: { playerToken: string }) => {
+  useEffect(() => {
+    if (fakeMode || directLiveMode || !playerToken || joinedPlayer) return
+    const controller = new AbortController()
+    setReconnecting(true)
+    setReconnectError(null)
+    void fetch(`/api/rooms/${roomCode}/join`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${playerToken}` },
+      signal: AbortSignal.any([controller.signal, AbortSignal.timeout(5000)]),
+    })
+      .then(async (response) => {
+        if (controller.signal.aborted) return
+        if (!response.ok) {
+          if (response.status === 401 || response.status === 403 || response.status === 404) {
+            try {
+              window.sessionStorage.removeItem(tokenStorageKey)
+            } catch {
+              // Ignore storage restrictions
+            }
+            setJoinedToken(null)
+          }
+          const body = (await response.json().catch(() => ({}))) as { error?: string }
+          setReconnectError(body.error ?? 'INVALID_ROOM_TOKEN')
+          return
+        }
+        const result = JoinRoomResponse.parse(await response.json())
+        if (controller.signal.aborted) return
+        try {
+          window.sessionStorage.setItem(tokenStorageKey, result.playerToken)
+        } catch {
+          // Ignore storage restrictions
+        }
+        setJoinedToken(result.playerToken)
+        setJoinedPlayer(result.player)
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setReconnectError('UNKNOWN')
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setReconnecting(false)
+      })
+    return () => controller.abort()
+  }, [directLiveMode, fakeMode, joinedPlayer, playerToken, roomCode, tokenStorageKey])
+
+  const requestSttConfig = useCallback(async () => {
+    if (!playerToken) return null
+    try {
+      const response = await fetch(`/api/rooms/${roomCode}/stt-token`, {
+        method: 'POST',
+        headers: {
+          authorization: `Bearer ${playerToken}`,
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({
+          stageId,
+          languageHints: i18n.language.startsWith('th') ? ['th', 'en'] : ['en', 'th'],
+        }),
+        signal: AbortSignal.timeout(3000),
+      })
+      if (!response.ok) return null
+      return await response.json()
+    } catch {
+      return null
+    }
+  }, [i18n.language, playerToken, roomCode, stageId])
+
+  const handleJoined = useCallback((result: { player: Player; playerToken: string }) => {
+    setReconnectError(null)
     setJoinedToken(result.playerToken)
+    setJoinedPlayer(result.player)
   }, [])
 
   const handleLeave = useCallback(() => {
     setJoinedToken(null)
+    setJoinedPlayer(null)
   }, [])
 
   const snapshot = useMemo(
@@ -85,6 +304,32 @@ export function PhoneJoinPage() {
         : liveStream.snapshot,
     [fakeMode, roomCode, stageId, fakePhase, liveStream.snapshot],
   )
+
+  const phonePlayer = fakeMode
+    ? snapshot?.players.find(
+        (player) =>
+          player.role === (qs.get('role') === 'jury' ? 'jury' : 'defendant') &&
+          player.seat === Number(qs.get('seat') ?? (qs.get('role') === 'jury' ? 4 : 1)),
+      )
+    : joinedPlayer
+
+  const displayPhonePlayer =
+    fakeMode && phonePlayer?.role === 'jury' ? { ...phonePlayer, id: 'jury-preview' } : phonePlayer
+  const recordingWindow = snapshot?.recordingWindow
+  const selectedChallenge = challengeDeck.find(
+    (item) =>
+      item.id ===
+      snapshot?.challengeSelections.find((selection) => selection.seat === phonePlayer?.seat)
+        ?.challengeId,
+  )
+  const recordSecondsRemaining = snapshot?.recordingWindow?.captureEndsAt
+    ? Math.max(
+        1,
+        Math.ceil(
+          (snapshot.recordingWindow.captureEndsAt - Date.now() - liveStream.clockOffsetMs) / 1000,
+        ),
+      )
+    : snapshot?.rules.seconds.record
 
   const activePhase: FakeDisplayPhase = fakeMode
     ? fakePhase
@@ -184,9 +429,15 @@ export function PhoneJoinPage() {
     )
   }
 
+  const darkSolidPhase =
+    activePhase === 'LOBBY' ||
+    activePhase === 'SABOTAGE' ||
+    activePhase === 'PREP' ||
+    activePhase === 'CHALLENGE'
+
   return (
     <PhoneShell
-      backgroundUrl={activePhase === 'LOBBY' ? null : bgUrl}
+      backgroundUrl={darkSolidPhase ? null : bgUrl}
       topBanner={
         uaBanner ? (
           <div className="rounded-md border-2 border-ink bg-marquee px-3 py-2 font-display text-caption font-bold text-ink">
@@ -216,14 +467,126 @@ export function PhoneJoinPage() {
               setLastSubmitText(sub.transcript || t('pages.phoneJoin.voiceSubmittedFallback'))
             }
           />
+        ) : !fakeMode &&
+          snapshot &&
+          phonePlayer?.role === 'defendant' &&
+          recordingWindow &&
+          snapshot.recordingSeats.some(
+            (item) => item.seat === phonePlayer.seat && item.status === 'recording',
+          ) &&
+          activePhase === 'SHOWTIME' ? (
+          <div className="flex flex-col gap-3">
+            <DefendantRecorder
+              displayName={phonePlayer.displayName}
+              seat={phonePlayer.seat}
+              situation={stageView?.text.tagline}
+              challenge={
+                selectedChallenge
+                  ? { title: selectedChallenge.title, rule: selectedChallenge.rule }
+                  : null
+              }
+              maxSeconds={recordSecondsRemaining}
+              mustWords={snapshot.sabotageCards
+                .filter((card) => card.targetSeat === phonePlayer.seat && card.kind === 'must')
+                .map((card) => card.word)}
+              bannedWords={snapshot.sabotageCards
+                .filter((card) => card.targetSeat === phonePlayer.seat && card.kind === 'banned')
+                .map((card) => card.word)}
+              readyCount={snapshot.readyPlayerIds.length}
+              totalDefendants={
+                snapshot.players.filter((player) => player.role === 'defendant' && player.connected)
+                  .length
+              }
+              isRecordingPhase={
+                recordingWindow.stage === 'capturing' &&
+                Date.now() + liveStream.clockOffsetMs < recordingWindow.captureEndsAt
+              }
+              captureDeadlineMs={recordingWindow.captureEndsAt - liveStream.clockOffsetMs}
+              resumeAsText={recordingWindow.stage !== 'capturing'}
+              requestSttConfig={requestSttConfig}
+              onLevel={(level) => {
+                if (!playerToken) return
+                void fetch(`/api/rooms/${roomCode}/recording-level`, {
+                  method: 'POST',
+                  headers: {
+                    authorization: `Bearer ${playerToken}`,
+                    'content-type': 'application/json',
+                    'x-idempotency-key': crypto.randomUUID().replaceAll('-', ''),
+                  },
+                  body: JSON.stringify({ recordingId: recordingWindow.id, level }),
+                  signal: AbortSignal.timeout(5000),
+                }).catch(() => undefined)
+              }}
+              onSubmit={(sub) => uploadRecording(sub, recordingWindow.id)}
+            />
+            {lastSubmitText && (
+              <p role="status" className="rounded-md bg-ink p-2 text-caption text-saved">
+                {lastSubmitText}
+              </p>
+            )}
+          </div>
         ) : activePhase === 'LOBBY' ? (
           <PhoneJoinView
             roomCode={roomCode}
             stageTitle={stageView?.text.title ?? t('app.name')}
             snapshot={snapshot}
             fakeMode={fakeMode}
+            externalManagedReconnect
+            externalPlayer={joinedPlayer}
+            externalReconnecting={reconnecting}
+            externalErrorCode={reconnectError}
             onJoined={handleJoined}
             onLeave={handleLeave}
+          />
+        ) : fakeMode &&
+          snapshot &&
+          displayPhonePlayer?.role === 'defendant' &&
+          activePhase === 'SHOWTIME' ? (
+          <Card variant="stage" className="flex flex-col gap-3 text-center">
+            <h1 className="font-display text-title font-black text-marquee">
+              {tCards('record.title')}
+            </h1>
+            <Pill tone="logic">{tCards('record.statusRecording')}</Pill>
+            <p className="text-small text-cream-dim">
+              {tCards('record.seatStatus', { seat: displayPhonePlayer.seat })}
+            </p>
+          </Card>
+        ) : snapshot &&
+          displayPhonePlayer &&
+          activePhase === 'SABOTAGE' &&
+          displayPhonePlayer.role === 'jury' ? (
+          <SabotagePhone
+            key={snapshot.sabotageRound}
+            roomCode={roomCode}
+            snapshot={snapshot}
+            player={displayPhonePlayer}
+            playerToken={playerToken}
+            fakeMode={fakeMode}
+          />
+        ) : snapshot &&
+          displayPhonePlayer &&
+          activePhase === 'PREP' &&
+          displayPhonePlayer.role === 'defendant' ? (
+          <PrepPhone
+            roomCode={roomCode}
+            snapshot={snapshot}
+            player={displayPhonePlayer}
+            playerToken={playerToken}
+            clockOffsetMs={liveStream.clockOffsetMs}
+            fakeMode={fakeMode}
+          />
+        ) : snapshot &&
+          displayPhonePlayer &&
+          activePhase === 'CHALLENGE' &&
+          displayPhonePlayer.role === 'defendant' ? (
+          <ChallengePhone
+            key={snapshot.challengeRound}
+            roomCode={roomCode}
+            snapshot={snapshot}
+            player={displayPhonePlayer}
+            playerToken={playerToken}
+            clockOffsetMs={liveStream.clockOffsetMs}
+            fakeMode={fakeMode}
           />
         ) : (
           /* Teammate phone slots: [GP-04] SABOTAGE, [GP-05] VOTE/JURY */

@@ -16,6 +16,8 @@ export const FAKE_PHASE_ORDER: readonly FakeDisplayPhase[] = [
   'EYECATCH',
   'SABOTAGE',
   'PREP',
+  'TWIST',
+  'CHALLENGE',
   'RECORD',
   'SHOWTIME',
   'LIVE',
@@ -26,6 +28,20 @@ export const FAKE_PHASE_ORDER: readonly FakeDisplayPhase[] = [
 export function isFakeRoomEnabled(search: string): boolean {
   const params = new URLSearchParams(search)
   return params.get('fake') === '1'
+}
+
+function fakePhaseDeadline(phase: RoomPhase, rules: GameRules, now: number): number | null {
+  const seconds: Partial<Record<RoomPhase, number>> = {
+    EYECATCH: rules.seconds.eyecatch,
+    SABOTAGE: rules.seconds.sabotage,
+    PREP: rules.seconds.prep,
+    TWIST: rules.seconds.twist,
+    CHALLENGE: rules.seconds.challengePick,
+    SHOWTIME: rules.seconds.record,
+    RUNOFF: rules.seconds.sabotage,
+  }
+  const duration = seconds[phase]
+  return duration === undefined ? null : now + duration * 1000
 }
 
 export function buildFakeRoomSnapshot(
@@ -45,7 +61,7 @@ export function buildFakeRoomSnapshot(
     phase,
     seq: 1,
     serverNow: now,
-    phaseEndsAt: phase === 'LOBBY' || phase === 'RESULTS' ? null : now + 30_000,
+    phaseEndsAt: fakePhaseDeadline(phase, rules, now),
     players: [
       { id: 'host-1', seat: 0, role: 'host', displayName: 'โฮสต์', connected: true },
       { id: 'def-1', seat: 1, role: 'defendant', displayName: 'บอส', connected: true },
@@ -55,10 +71,21 @@ export function buildFakeRoomSnapshot(
     ],
     activeDefendantSeat: phase === 'SHOWTIME' ? 1 : null,
     readyPlayerIds: [],
-    sabotageRound: 0,
-    challengeRound: 0,
+    sabotageRound: 1,
+    challengeRound: 1,
     challengeSelections: [],
-    recordingSeats: [],
+    recordingSeats:
+      phase === 'SHOWTIME'
+        ? [
+            { seat: 1, status: 'recording' as const },
+            { seat: 2, status: 'recording' as const },
+            { seat: 3, status: 'uploaded' as const },
+          ]
+        : [],
+    recordingWindow:
+      phase === 'SHOWTIME'
+        ? { id: 1, stage: 'capturing', captureEndsAt: now + rules.seconds.record * 1000 }
+        : null,
     believabilityPole: 24,
     sabotageCards: [
       {
@@ -101,13 +128,14 @@ export function buildFakeRoomSnapshot(
 
 export function buildFakePhaseEvent(code: string, seq: number, phase: RoomPhase): SSEEvent {
   const now = Date.now()
+  const rules = GameRules.parse(rulesJson)
   return {
     type: 'phase.changed',
     roomCode: code,
     seq,
     serverNow: now,
     phase,
-    phaseEndsAt: phase === 'LOBBY' || phase === 'RESULTS' ? null : now + 30_000,
+    phaseEndsAt: fakePhaseDeadline(phase, rules, now),
     activeDefendantSeat: phase === 'SHOWTIME' ? 1 : null,
   }
 }
