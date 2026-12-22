@@ -55,7 +55,19 @@ export class Director {
     }
     if (event.seq <= this.lastSeq) return
     this.lastSeq = event.seq
+    if (event.type === 'room.closed') {
+      this.serial = null
+      this.waiting = []
+      this.parallel = []
+      this.waitingCards = []
+      this.phase = 'CLOSED'
+      this.recording = false
+      this.seat = null
+      this.emit()
+      return
+    }
     if (event.type === 'phase.changed') {
+      const prevPhase = this.phase
       const recording = Boolean(event.recordingWindow)
       const play =
         event.phase === 'EYECATCH' || event.phase === 'TWIST'
@@ -68,6 +80,27 @@ export class Director {
       this.phase = event.phase
       this.recording = recording
       this.seat = event.activeDefendantSeat
+      if (recording) {
+        const hadPending =
+          this.serial !== null ||
+          this.waiting.length > 0 ||
+          this.parallel.length > 0 ||
+          this.waitingCards.length > 0
+        this.serial = null
+        this.waiting = []
+        this.parallel = []
+        this.waitingCards = []
+        if (hadPending) this.emit()
+        return
+      }
+      if (prevPhase === 'SABOTAGE' && event.phase !== 'SABOTAGE') {
+        this.waitingCards = []
+        const remaining = this.parallel.filter((cue) => cue.kind !== 'card')
+        if (remaining.length !== this.parallel.length) {
+          this.parallel = remaining
+          if (!play) this.emit()
+        }
+      }
       if (!play) return
       const cue: SerialCue = { kind: 'phase', event }
       if (this.serial) this.waiting.push(cue)

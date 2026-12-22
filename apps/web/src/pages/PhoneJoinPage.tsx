@@ -48,6 +48,8 @@ export function PhoneJoinPage() {
   }, [search])
   const [lastSubmitText, setLastSubmitText] = useState<string | null>(null)
   const [joinedPlayer, setJoinedPlayer] = useState<Player | null>(null)
+  const [reconnecting, setReconnecting] = useState(false)
+  const [reconnectError, setReconnectError] = useState<string | null>(null)
   const [savedPlayerName] = useState(readSavedPlayerName)
 
   const queryToken = qs.get('token')
@@ -64,10 +66,10 @@ export function PhoneJoinPage() {
   const playerToken = queryToken ?? joinedToken
 
   const uploadRecording = useCallback(
-    async (submission: RecorderSubmission, recordingId: number) => {
+    async (submission: RecorderSubmission, recordingId: number): Promise<boolean> => {
       if (!playerToken) {
         setLastSubmitText(tCards('record.failed'))
-        return
+        return false
       }
       const reportStatus = async (
         status: 'uploaded' | 'typed' | 'failed',
@@ -87,18 +89,23 @@ export function PhoneJoinPage() {
             ...(objectKey ? { objectKey } : {}),
             ...(transcript ? { transcript } : {}),
           }),
-          signal: AbortSignal.timeout(5000),
+          signal: AbortSignal.timeout(10_000),
         })
         if (!response.ok) throw new Error('recording status update failed')
       }
-      if (!submission.audioBlob || !submission.mimeType) {
+      if (!submission.audioBlob || !submission.mimeType || submission.audioBlob.size === 0) {
+        if (!submission.transcript) {
+          setLastSubmitText(tCards('record.uploadFailed'))
+          return false
+        }
         try {
           await reportStatus('typed', undefined, submission.transcript)
           setLastSubmitText(tCards('record.statusTyped'))
+          return true
         } catch {
           setLastSubmitText(tCards('record.uploadFailed'))
+          return false
         }
-        return
       }
       setLastSubmitText(tCards('record.uploading'))
       try {
@@ -114,7 +121,7 @@ export function PhoneJoinPage() {
             contentType: submission.mimeType,
             sizeBytes: submission.audioBlob.size,
           }),
-          signal: AbortSignal.timeout(5000),
+          signal: AbortSignal.timeout(10_000),
         })
         if (!planResponse.ok) throw new Error('recording upload plan failed')
         const plan = z
@@ -124,6 +131,7 @@ export function PhoneJoinPage() {
                 storageMode: z.literal('local'),
                 uploadId: z.string().uuid(),
                 putUrl: z.string(),
+                headers: z.object({ 'Content-Type': z.string() }).strict().optional(),
               })
               .strict(),
             z
@@ -152,26 +160,39 @@ export function PhoneJoinPage() {
           new URL(plan.putUrl).origin !== 'https://storage.googleapis.com'
         )
           throw new Error('invalid upload plan')
-        const uploadResponse = await fetch(plan.putUrl, {
-          method: 'PUT',
-          headers:
-            plan.storageMode === 'local'
-              ? { authorization: `Bearer ${playerToken}`, 'content-type': submission.mimeType }
-              : plan.headers,
-          body: submission.audioBlob,
-          signal: AbortSignal.timeout(5000),
-        })
-        if (!uploadResponse.ok) throw new Error('recording upload failed')
+
+        const putHeaders =
+          plan.storageMode === 'local'
+            ? {
+                authorization: `Bearer ${playerToken}`,
+                'content-type': plan.headers?.['Content-Type'] ?? submission.mimeType,
+              }
+            : plan.headers
+        let uploaded = false
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            const uploadResponse = await fetch(plan.putUrl, {
+              method: 'PUT',
+              headers: putHeaders,
+              body: submission.audioBlob,
+              signal: AbortSignal.timeout(25_000),
+            })
+            if (uploadResponse.ok) {
+              uploaded = true
+              break
+            }
+            if (uploadResponse.status >= 400 && uploadResponse.status < 500) break
+          } catch {
+            // Retry transient network timeout once before falling back to typed excuse
+          }
+        }
+        if (!uploaded) throw new Error('recording upload failed')
         await reportStatus('uploaded', plan.uploadId)
         setLastSubmitText(tCards('record.uploaded'))
+        return true
       } catch {
-        try {
-          await reportStatus('failed')
-        } catch {
-          setLastSubmitText(tCards('record.fallback'))
-          return
-        }
         setLastSubmitText(tCards('record.uploadFailed'))
+        return false
       }
     },
     [playerToken, roomCode, tCards],
@@ -198,23 +219,71 @@ export function PhoneJoinPage() {
   useEffect(() => {
     if (fakeMode || directLiveMode || !playerToken || joinedPlayer) return
     const controller = new AbortController()
+    setReconnecting(true)
+    setReconnectError(null)
     void fetch(`/api/rooms/${roomCode}/join`, {
       method: 'POST',
       headers: { authorization: `Bearer ${playerToken}` },
       signal: AbortSignal.any([controller.signal, AbortSignal.timeout(5000)]),
     })
       .then(async (response) => {
-        if (!response.ok) throw new Error('player reconnect failed')
+        if (controller.signal.aborted) return
+        if (!response.ok) {
+          if (response.status === 401 || response.status === 403 || response.status === 404) {
+            try {
+              window.sessionStorage.removeItem(tokenStorageKey)
+            } catch {
+              // Ignore storage restrictions
+            }
+            setJoinedToken(null)
+          }
+          const body = (await response.json().catch(() => ({}))) as { error?: string }
+          setReconnectError(body.error ?? 'INVALID_ROOM_TOKEN')
+          return
+        }
         const result = JoinRoomResponse.parse(await response.json())
+        if (controller.signal.aborted) return
+        try {
+          window.sessionStorage.setItem(tokenStorageKey, result.playerToken)
+        } catch {
+          // Ignore storage restrictions
+        }
+        setJoinedToken(result.playerToken)
         setJoinedPlayer(result.player)
       })
       .catch(() => {
-        if (!controller.signal.aborted) setLastSubmitText(tCards('record.fallback'))
+        if (!controller.signal.aborted) setReconnectError('UNKNOWN')
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setReconnecting(false)
       })
     return () => controller.abort()
-  }, [directLiveMode, fakeMode, joinedPlayer, playerToken, roomCode, tCards])
+  }, [directLiveMode, fakeMode, joinedPlayer, playerToken, roomCode, tokenStorageKey])
+
+  const requestSttConfig = useCallback(async () => {
+    if (!playerToken) return null
+    try {
+      const response = await fetch(`/api/rooms/${roomCode}/stt-token`, {
+        method: 'POST',
+        headers: {
+          authorization: `Bearer ${playerToken}`,
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({
+          stageId,
+          languageHints: i18n.language.startsWith('th') ? ['th', 'en'] : ['en', 'th'],
+        }),
+        signal: AbortSignal.timeout(3000),
+      })
+      if (!response.ok) return null
+      return await response.json()
+    } catch {
+      return null
+    }
+  }, [i18n.language, playerToken, roomCode, stageId])
 
   const handleJoined = useCallback((result: { player: Player; playerToken: string }) => {
+    setReconnectError(null)
     setJoinedToken(result.playerToken)
     setJoinedPlayer(result.player)
   }, [])
@@ -433,6 +502,8 @@ export function PhoneJoinPage() {
                 Date.now() + liveStream.clockOffsetMs < recordingWindow.captureEndsAt
               }
               captureDeadlineMs={recordingWindow.captureEndsAt - liveStream.clockOffsetMs}
+              resumeAsText={recordingWindow.stage !== 'capturing'}
+              requestSttConfig={requestSttConfig}
               onLevel={(level) => {
                 if (!playerToken) return
                 void fetch(`/api/rooms/${roomCode}/recording-level`, {
@@ -446,7 +517,7 @@ export function PhoneJoinPage() {
                   signal: AbortSignal.timeout(5000),
                 }).catch(() => undefined)
               }}
-              onSubmit={(sub) => void uploadRecording(sub, recordingWindow.id)}
+              onSubmit={(sub) => uploadRecording(sub, recordingWindow.id)}
             />
             {lastSubmitText && (
               <p role="status" className="rounded-md bg-ink p-2 text-caption text-saved">
@@ -460,6 +531,10 @@ export function PhoneJoinPage() {
             stageTitle={stageView?.text.title ?? t('app.name')}
             snapshot={snapshot}
             fakeMode={fakeMode}
+            externalManagedReconnect
+            externalPlayer={joinedPlayer}
+            externalReconnecting={reconnecting}
+            externalErrorCode={reconnectError}
             onJoined={handleJoined}
             onLeave={handleLeave}
           />
@@ -481,6 +556,7 @@ export function PhoneJoinPage() {
           activePhase === 'SABOTAGE' &&
           displayPhonePlayer.role === 'jury' ? (
           <SabotagePhone
+            key={snapshot.sabotageRound}
             roomCode={roomCode}
             snapshot={snapshot}
             player={displayPhonePlayer}

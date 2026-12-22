@@ -94,4 +94,42 @@ describe('Phase audio mix table (ADR-008)', () => {
     unbind()
     mixer.dispose()
   })
+
+  test('resets musicTrack on failed loadBuffer and tolerates stop() errors during teardown', async () => {
+    const buffer = {} as AudioBuffer
+    const musicSource = {
+      loop: false,
+      connect: vi.fn(),
+      start: vi.fn(),
+      stop: vi.fn(() => {
+        throw new Error('already stopped')
+      }),
+      disconnect: vi.fn(),
+    }
+    const gainParam = () => ({
+      value: 1,
+      cancelScheduledValues: vi.fn(),
+      setTargetAtTime: vi.fn(),
+      setValueAtTime: vi.fn(),
+    })
+    const ctx = {
+      currentTime: 1,
+      destination: {},
+      createGain: () => ({ gain: gainParam(), connect: vi.fn() }),
+      createAnalyser: () => ({ connect: vi.fn() }),
+      createBufferSource: () => musicSource,
+      close: vi.fn().mockResolvedValue(undefined),
+    } as unknown as AudioContext
+    const loadBuffer = vi.fn().mockResolvedValueOnce(null).mockResolvedValueOnce(buffer)
+    const mixer = new HostAudioMixer(() => ctx, { loadBuffer })
+    expect(mixer.enablePhaseMusic()).toBe(true)
+    await Promise.resolve()
+    expect(musicSource.start).not.toHaveBeenCalled()
+
+    // Retry on same phase succeeds because failed load reset musicTrack
+    mixer.setPhase('LOBBY')
+    await Promise.resolve()
+    expect(musicSource.start).toHaveBeenCalledOnce()
+    expect(() => mixer.dispose()).not.toThrow()
+  })
 })

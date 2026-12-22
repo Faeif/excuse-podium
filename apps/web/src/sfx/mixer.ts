@@ -157,6 +157,9 @@ export class HostAudioMixer {
 
   playSfx(cue: Cue): void {
     if (!this.ctx || !this.sfxGain || !this.canPlaySfx()) return
+    if (this.ctx.state === 'suspended') {
+      void this.ctx.resume().catch(() => {})
+    }
     playSfxOnBus(cue, this.ctx, this.sfxGain)
   }
 
@@ -170,8 +173,11 @@ export class HostAudioMixer {
     const generation = this.musicGeneration
     const ctx = this.ctx
     const buffer = await this.audioBank.loadBuffer(ctx, resolveBgmUrl(track))
-    if (!buffer || this.musicGeneration !== generation || this.ctx !== ctx || !this.musicGain)
+    if (!buffer) {
+      if (this.musicGeneration === generation) this.musicTrack = null
       return
+    }
+    if (this.musicGeneration !== generation || this.ctx !== ctx || !this.musicGain) return
     const loop = ctx.createBufferSource()
     loop.buffer = buffer
     loop.loop = true
@@ -183,9 +189,19 @@ export class HostAudioMixer {
   private stopMusic(): void {
     this.musicGeneration += 1
     this.musicTrack = null
-    this.musicSource?.stop()
-    this.musicSource?.disconnect()
-    this.musicSource = null
+    if (this.musicSource) {
+      try {
+        this.musicSource.stop()
+      } catch {
+        // Ignore already-stopped source
+      }
+      try {
+        this.musicSource.disconnect()
+      } catch {
+        // Ignore disconnect error
+      }
+      this.musicSource = null
+    }
   }
 
   setMuted(muted: boolean): void {
@@ -450,7 +466,10 @@ export function bindHostAudioShortcuts(
 
 function defaultCreateContext(): AudioContext | null {
   try {
-    return typeof AudioContext !== 'undefined' ? new AudioContext() : null
+    if (typeof AudioContext !== 'undefined') return new AudioContext()
+    const WebkitCtx = (globalThis as { webkitAudioContext?: new () => AudioContext })
+      .webkitAudioContext
+    return WebkitCtx ? new WebkitCtx() : null
   } catch {
     return null
   }

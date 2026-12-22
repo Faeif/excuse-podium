@@ -126,4 +126,38 @@ describe('Director', () => {
     director.finishSerial(1)
     expect(view.serial?.kind).toBe('score')
   })
+
+  test('clears pending serial and parallel cues when entering recording or room.closed', () => {
+    let view: DirectorState = { serial: null, parallel: [] }
+    const director = new Director((next) => {
+      view = next
+    }, 1)
+    director.accept(phase(1, 'EYECATCH'))
+    director.accept(card(2))
+    director.accept(card(3))
+    expect(view.serial?.event.seq).toBe(1)
+    expect(view.parallel.map((cue) => cue.event.seq)).toEqual([2])
+
+    const showtime = phase(4, 'SHOWTIME')
+    if (showtime.type !== 'phase.changed') throw new Error('expected phase')
+    director.accept({
+      ...showtime,
+      activeDefendantSeat: 1,
+      recordingWindow: { id: 4, stage: 'capturing', captureEndsAt: 100 },
+    })
+    expect(view.serial).toBeNull()
+    expect(view.parallel).toEqual([])
+
+    director.accept(phase(5, 'TWIST'))
+    expect(view.serial?.event.seq).toBe(5)
+    director.accept({
+      type: 'room.closed',
+      roomCode: 'R327',
+      seq: 6,
+      serverNow: 6,
+      reason: 'host_closed',
+    })
+    expect(view.serial).toBeNull()
+    expect(view.parallel).toEqual([])
+  })
 })

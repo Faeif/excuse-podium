@@ -49,7 +49,7 @@ export interface DefendantRecorderProps {
   resumeAsText?: boolean
   onCaptureStart?: () => void
   requestSttConfig?: () => Promise<SonioxSttSessionConfig | null>
-  onSubmit: (submission: RecorderSubmission) => void
+  onSubmit: (submission: RecorderSubmission) => unknown
 }
 
 const MAX_TYPING_CHARS = 140
@@ -283,13 +283,14 @@ export function DefendantRecorder({
           const finalTokens = finalSnap?.tokens ?? tokensRef.current
           const audioBlob = new Blob(chunksRef.current, { type: mimeType })
           cleanupCapture()
-          play('boing')
+          // ADR-008: never play speaker SFX while synchronized multiplayer capture may be active
+          if (captureDeadlineMs === undefined) play('boing')
           setSubmittedQuote(finalTranscript || t('voice.recorder.submittedVoiceQuoteFallback'))
           setSubmittedLabel(
             t('voice.recorder.submittedVoiceLabel', { seconds: elapsedSec.toFixed(1) }),
           )
           setMode('submitted')
-          onSubmit({
+          const outcome = await onSubmit({
             inputMethod: 'voice',
             transcript: finalTranscript,
             durationSeconds: elapsedSec,
@@ -299,12 +300,22 @@ export function DefendantRecorder({
             detectedLanguages: finalLangs,
             tokens: finalTokens,
           })
+          if (outcome === false && mountedRef.current) {
+            if (finalTranscript) setTypedText(finalTranscript.slice(0, MAX_TYPING_CHARS))
+            setMode('typing')
+          }
         })()
       }
 
       recorder.start(250)
       onCaptureStartRef.current?.()
-      if (onLevelRef.current) meterRef.current = createCaptureMeter(stream)
+      if (onLevelRef.current) {
+        try {
+          meterRef.current = createCaptureMeter(stream)
+        } catch {
+          meterRef.current = null
+        }
+      }
       let lastSampleAt = 0
       timerRef.current = setInterval(() => {
         const now = Date.now()
@@ -357,19 +368,23 @@ export function DefendantRecorder({
     const clean = sanitizeTypedTranscript(typedText, MAX_TYPING_CHARS)
     if (!clean) return
     cleanupCapture()
-    play('boing')
+    if (captureDeadlineMs === undefined) play('boing')
     setSubmittedQuote(clean)
     setSubmittedLabel(t('voice.recorder.submittedTypedLabel'))
     setMode('submitted')
-    onSubmit({
-      inputMethod: 'text',
-      transcript: clean,
-      durationSeconds: 0,
-      audioBlob: null,
-      mimeType: null,
-      fileExtension: null,
-      detectedLanguages: [],
-      tokens: [],
+    void Promise.resolve(
+      onSubmit({
+        inputMethod: 'text',
+        transcript: clean,
+        durationSeconds: 0,
+        audioBlob: null,
+        mimeType: null,
+        fileExtension: null,
+        detectedLanguages: [],
+        tokens: [],
+      }),
+    ).then((outcome) => {
+      if (outcome === false && mountedRef.current) setMode('typing')
     })
   }
 

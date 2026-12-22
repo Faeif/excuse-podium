@@ -171,14 +171,14 @@ export function SabotagePlayingCard({
   return (
     <Card
       variant="paper"
-      className={`flex min-h-60 w-full flex-col justify-between overflow-hidden rounded-card border-3 bg-cream! p-0! text-ink shadow-stage ${borderClass} ${tiltClass}`}
+      className={`flex min-h-44 w-full flex-col justify-between overflow-hidden rounded-card border-3 bg-cream! p-0! text-ink shadow-stage sm:min-h-60 ${borderClass} ${tiltClass}`}
     >
       <div className={`px-3.5 py-2 font-display text-caption font-black ${headerClass}`}>
         {isMust ? t('sabotage.mustPoints', { points }) : t('sabotage.bannedPoints', { points })}
       </div>
 
-      <div className="flex flex-1 items-center justify-center px-3 py-6 text-center">
-        <p className="font-display text-heading leading-snug font-black italic text-ink">
+      <div className="flex flex-1 items-center justify-center px-3 py-5 text-center sm:py-6">
+        <p className="break-words font-display text-title leading-snug font-black italic text-ink sm:text-heading">
           “{card.word}”
         </p>
       </div>

@@ -33,8 +33,11 @@ export function RecordingStage({
   )
   const doneCount = snapshot.recordingSeats.filter((s) => s.status !== 'recording').length
   const totalCount = snapshot.recordingSeats.length
+  const recordingSeatNumbers = new Set(snapshot.recordingSeats.map((s) => s.seat))
   const readyCount = snapshot.players.filter(
-    (p) => (p.role === 'defendant' && snapshot.readyPlayerIds.includes(p.id)) || p.role === 'bot',
+    (p) =>
+      recordingSeatNumbers.has(p.seat) &&
+      ((p.role === 'defendant' && snapshot.readyPlayerIds.includes(p.id)) || p.role === 'bot'),
   ).length
   const gridCols = totalCount === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'
 
@@ -115,7 +118,7 @@ function RecordingSeatCard({
   const mustPts = snapshot.rules.points.mustSay
   const bannedPts = snapshot.rules.points.banned
   const getPlayerName = (id: string) => snapshot.players.find((p) => p.id === id)?.displayName ?? ''
-  const bars = seat.levels?.map((level, slot) => ({ level, id: (seat.levelAt ?? 0) + slot })) ?? []
+  const bars = seat.levels?.map((level, slot) => ({ level, id: `${seat.seat}-bar-${slot}` })) ?? []
   const status = {
     recording: 'record.statusRecording',
     uploaded: 'record.statusUploaded',

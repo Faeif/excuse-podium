@@ -180,11 +180,15 @@ export function SabotagePhone({
   const [kind, setKind] = useState<'must' | 'banned'>('must')
   const [word, setWord] = useState(gameDeck.sabotage.must[0] ?? '')
   const [state, setState] = useState<ThrowState>({ status: 'idle' })
-  const [submitted, setSubmitted] = useState(0)
+  const [sentCardIds, setSentCardIds] = useState<string[]>([])
   const retry = useRef<{ body: string; key: string } | null>(null)
-  const ownCount = snapshot.sabotageCards.filter(
-    (card) => card.thrownByPlayerId === player.id,
-  ).length
+  const ownCardIds = new Set(
+    snapshot.sabotageCards
+      .filter((card) => card.thrownByPlayerId === player.id)
+      .map((card) => card.id),
+  )
+  for (const id of sentCardIds) ownCardIds.add(id)
+  const ownCount = ownCardIds.size
   const perDefLimit = snapshot.rules.limits.sabotagePerDefendant
   const perJurorLimit = snapshot.rules.limits.sabotagePerJuror
   const targetPlayers = snapshot.players
@@ -199,26 +203,37 @@ export function SabotagePhone({
       snapshot.sabotageCards.filter((card) => card.targetSeat === candidate.seat).length,
     ]),
   )
+  const connectedDefendants = targetPlayers.filter((p) => p.role === 'defendant')
   const [targetSeat, setTargetSeat] = useState(
     () =>
-      targetPlayers.find(
-        (p) => p.role === 'defendant' && (targetCounts.get(p.seat) ?? 0) < perDefLimit,
-      )?.seat ??
-      targetPlayers.find((p) => p.role === 'defendant')?.seat ??
+      connectedDefendants.find((p) => (targetCounts.get(p.seat) ?? 0) < perDefLimit)?.seat ??
+      connectedDefendants[0]?.seat ??
       1,
   )
+  const effectiveTargetSeat = connectedDefendants.some((p) => p.seat === targetSeat)
+    ? targetSeat
+    : (connectedDefendants.find((p) => (targetCounts.get(p.seat) ?? 0) < perDefLimit)?.seat ??
+      connectedDefendants[0]?.seat ??
+      null)
   const currentWordList = kind === 'must' ? gameDeck.sabotage.must : gameDeck.sabotage.banned
   const selectedWord = currentWordList.includes(word) ? word : (currentWordList[0] ?? '')
 
   const onThrow = async (selected: string) => {
-    if (state.status === 'pending' || (!playerToken && !fakeMode)) return
+    if (
+      state.status === 'pending' ||
+      effectiveTargetSeat === null ||
+      ownCount >= perJurorLimit ||
+      (!playerToken && !fakeMode)
+    )
+      return
     setState({ status: 'pending' })
     if (fakeMode) {
+      setSentCardIds((prev) => [...prev, `fake-${prev.length + 1}`])
       setState({ status: 'sent', notice: t('sabotage.sent') })
       return
     }
     try {
-      const body = JSON.stringify({ kind, word: selected, targetSeat })
+      const body = JSON.stringify({ kind, word: selected, targetSeat: effectiveTargetSeat })
       if (retry.current?.body !== body) {
         retry.current = { body, key: crypto.randomUUID().replaceAll('-', '') }
       }
@@ -235,7 +250,7 @@ export function SabotagePhone({
       if (!response.ok) throw new Error('sabotage request failed')
       const result = SabotageThrowResponse.parse(await response.json())
       retry.current = null
-      setSubmitted((count) => count + 1)
+      setSentCardIds((prev) => (prev.includes(result.card.id) ? prev : [...prev, result.card.id]))
       const target = result.snapshot.players.find(
         (candidate) => candidate.seat === result.card.targetSeat,
       )
@@ -333,7 +348,7 @@ export function SabotagePhone({
           {targetPlayers.map((defendant) => {
             const count = targetCounts.get(defendant.seat) ?? 0
             const isBot = defendant.role === 'bot'
-            const selected = !isBot && targetSeat === defendant.seat
+            const selected = !isBot && effectiveTargetSeat === defendant.seat
             const full = count >= perDefLimit || isBot
             return (
               <button
@@ -390,7 +405,9 @@ export function SabotagePhone({
       <Button
         size="lg"
         className="w-full"
-        disabled={state.status === 'pending' || ownCount + submitted >= perJurorLimit}
+        disabled={
+          state.status === 'pending' || ownCount >= perJurorLimit || effectiveTargetSeat === null
+        }
         onClick={() => void onThrow(selectedWord)}
       >
         {t('sabotage.throw')}

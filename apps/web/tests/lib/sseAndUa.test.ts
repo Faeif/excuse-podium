@@ -53,6 +53,69 @@ describe('SSE useReducer, clock offset, monotonic seq dedupe, & reconnect backof
     expect(computeReconnectDelayMs(10)).toBe(10_000)
   })
 
+  test('preserves challengeRound, challengeSelections, and recordingWindow across same-phase pause/extend', () => {
+    const snap = buildFakeRoomSnapshot('R327', 'classroom-r301', 'CHALLENGE')
+    const hydrated = roomStreamReducer(INITIAL_ROOM_STREAM_STATE, {
+      type: 'event',
+      receivedAtMs: snap.serverNow,
+      event: {
+        type: 'room.snapshot',
+        roomCode: 'R327',
+        seq: 10,
+        serverNow: snap.serverNow,
+        snapshot: {
+          ...snap,
+          challengeRound: 2,
+          challengeSelections: [{ seat: 1, challengeId: 'c1', autoPicked: false }],
+        },
+      },
+    })
+    const extended = roomStreamReducer(hydrated, {
+      type: 'event',
+      receivedAtMs: snap.serverNow + 100,
+      event: {
+        type: 'phase.changed',
+        roomCode: 'R327',
+        seq: 11,
+        serverNow: snap.serverNow + 100,
+        phase: 'CHALLENGE',
+        phaseEndsAt: snap.serverNow + 60_000,
+        activeDefendantSeat: null,
+      },
+    })
+    expect(extended.snapshot?.challengeRound).toBe(2)
+    expect(extended.snapshot?.challengeSelections).toEqual([
+      { seat: 1, challengeId: 'c1', autoPicked: false },
+    ])
+
+    const showSnap = buildFakeRoomSnapshot('R327', 'classroom-r301', 'SHOWTIME')
+    const recHydrated = roomStreamReducer(INITIAL_ROOM_STREAM_STATE, {
+      type: 'event',
+      receivedAtMs: showSnap.serverNow,
+      event: {
+        type: 'room.snapshot',
+        roomCode: 'R327',
+        seq: 20,
+        serverNow: showSnap.serverNow,
+        snapshot: showSnap,
+      },
+    })
+    const recExtended = roomStreamReducer(recHydrated, {
+      type: 'event',
+      receivedAtMs: showSnap.serverNow + 50,
+      event: {
+        type: 'phase.changed',
+        roomCode: 'R327',
+        seq: 21,
+        serverNow: showSnap.serverNow + 50,
+        phase: 'SHOWTIME',
+        phaseEndsAt: showSnap.serverNow + 60_000,
+        activeDefendantSeat: 1,
+      },
+    })
+    expect(recExtended.snapshot?.recordingWindow).toEqual(showSnap.recordingWindow)
+  })
+
   test('detects LINE/Instagram/Facebook/TikTok in-app WebViews and ?fake=1 query flag', () => {
     expect(detectInAppBrowser('Mozilla/5.0 (iPhone) Mobile/15E148 Line/14.1.0')).toBe('line')
     expect(detectInAppBrowser('Mozilla/5.0 Instagram 312.0.0')).toBe('instagram')

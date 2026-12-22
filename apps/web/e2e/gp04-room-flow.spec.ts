@@ -1,9 +1,5 @@
 import { JoinRoomResponse } from '@ep/contracts'
 import { type BrowserContext, expect, test } from '@playwright/test'
-import {
-  gp04HostCookie,
-  startGp04BrowserFixture,
-} from '../../../services/api/tests/gp04BrowserFixture.ts'
 import { getRoomTokenStorageKey } from '../src/features/phone-join/PhoneJoinView.tsx'
 
 test.skip(process.env.GP04_LIVE !== '1', 'requires the local Redis-backed GP04 fixture')
@@ -23,6 +19,9 @@ test('runs the same room on the host and three phones through upload finalizatio
 }) => {
   test.setTimeout(90_000)
   if (!baseURL) throw new Error('missing app origin')
+  const { gp04HostCookie, startGp04BrowserFixture } = await import(
+    '../../../services/api/tests/gp04BrowserFixture.ts'
+  )
   const stop = await startGp04BrowserFixture(Number(process.env.GP04_API_PORT ?? 5204), baseURL)
   const contexts: BrowserContext[] = []
   const context = async (phone = false) => {
@@ -149,7 +148,9 @@ test('runs the same room on the host and three phones through upload finalizatio
     })
     await expect(stage.getByRole('img', { name: 'ระดับสัญญาณไมค์' })).toBeVisible()
     await expect.poll(outputPeak).toBe(0)
-    await stage.screenshot({ path: 'screenshots/gp04-host-live-record.png' })
+    if (process.env.SHOTS === '1') {
+      await stage.screenshot({ path: 'screenshots/gp04-host-live-record.png' })
+    }
     await second.getByRole('button', { name: 'พิมพ์ข้ออ้างแทน' }).click()
     await second.getByRole('textbox').fill('ขออธิบายเหตุการณ์ทดสอบ')
     await second.getByRole('button', { name: 'ส่งคำแก้ตัวเลย!' }).click()

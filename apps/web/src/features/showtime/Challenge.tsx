@@ -254,13 +254,15 @@ export function ChallengePhone({
   const challengeSeconds = snapshot.rules.seconds.challengePick
   const selectedFromSnapshot =
     snapshot.challengeSelections.find((selection) => selection.seat === player.seat) ?? null
+  const [pickError, setPickError] = useState(false)
 
   useEffect(() => {
+    setPickError(false)
     if (fakeMode) {
       setState({
         status: 'ready',
         options: challengeDeck.slice(0, snapshot.rules.limits.challengeChoices),
-        selected: selectedFromSnapshot,
+        selected: null,
       })
       return
     }
@@ -274,23 +276,27 @@ export function ChallengePhone({
       signal: AbortSignal.any([controller.signal, AbortSignal.timeout(5000)]),
     })
       .then(async (response) => {
+        if (controller.signal.aborted) return
         if (!response.ok) throw new Error('challenge options failed')
         const result = ChallengeOptionsResponse.parse(await response.json())
-        setState({ status: 'ready', options: result.options, selected: result.selected })
+        if (!controller.signal.aborted) {
+          setState({ status: 'ready', options: result.options, selected: result.selected })
+        }
       })
-      .catch(() => setState({ status: 'failed' }))
+      .catch(() => {
+        if (!controller.signal.aborted) setState({ status: 'failed' })
+      })
     return () => controller.abort()
-  }, [
-    fakeMode,
-    playerToken,
-    roomCode,
-    selectedFromSnapshot,
-    snapshot.rules.limits.challengeChoices,
-  ])
+  }, [fakeMode, playerToken, roomCode, snapshot.rules.limits.challengeChoices])
+
+  const effectiveSelected =
+    (state.status === 'ready' ? state.selected : null) ?? selectedFromSnapshot
 
   const pick = async (challengeId: string) => {
-    if (state.status !== 'ready' || state.selected || pending || (!playerToken && !fakeMode)) return
+    if (state.status !== 'ready' || effectiveSelected || pending || (!playerToken && !fakeMode))
+      return
     setPending(true)
+    setPickError(false)
     try {
       if (fakeMode) {
         setState({
@@ -309,12 +315,17 @@ export function ChallengePhone({
           body: JSON.stringify({ challengeId }),
           signal: AbortSignal.timeout(5000),
         })
+        if (response.status === 409) {
+          // Deadline or auto-pick race: keep card deck visible while SSE delivers final pick
+          setPickError(true)
+          return
+        }
         if (!response.ok) throw new Error('challenge pick failed')
         const result = ChallengePickResponse.parse(await response.json())
         setState({ status: 'ready', options: state.options, selected: result.selection })
       }
     } catch {
-      setState({ status: 'failed' })
+      setPickError(true)
     } finally {
       setPending(false)
     }
@@ -346,12 +357,13 @@ export function ChallengePhone({
       {state.status === 'ready' &&
         (() => {
           const safeIdx = state.options.length > 0 ? activeIndex % state.options.length : 0
-          const current = state.selected
-            ? (state.options.find((opt) => opt.id === state.selected?.challengeId) ??
+          const current = effectiveSelected
+            ? (state.options.find((opt) => opt.id === effectiveSelected.challengeId) ??
+              challengeDeck.find((opt) => opt.id === effectiveSelected.challengeId) ??
               state.options[0])
             : state.options[safeIdx]
           if (!current) return null
-          const picked = state.selected?.challengeId === current.id
+          const picked = effectiveSelected?.challengeId === current.id
           return (
             <div className="flex flex-col items-center gap-4">
               {/* Purist 7-12-card-pick featured yellow tilted card */}
@@ -383,7 +395,7 @@ export function ChallengePhone({
                 </Card>
               </div>
 
-              {!state.selected && state.options.length > 1 && (
+              {!effectiveSelected && state.options.length > 1 && (
                 <div className="flex items-center justify-center gap-3">
                   <Button
                     size="sm"
@@ -416,6 +428,12 @@ export function ChallengePhone({
                 </div>
               )}
 
+              {pickError && !effectiveSelected && (
+                <p role="alert" className="text-center text-small font-bold text-onair">
+                  {t('challenge.error')}
+                </p>
+              )}
+
               <p className="text-center text-micro text-cream-dim">
                 {t('challenge.autoPickHint', { seconds: challengeSeconds })}
               </p>
@@ -424,7 +442,7 @@ export function ChallengePhone({
                 variant={picked ? 'saved' : 'primary'}
                 size="lg"
                 className="w-full"
-                disabled={Boolean(state.selected) || pending}
+                disabled={Boolean(effectiveSelected) || pending}
                 aria-pressed={picked}
                 onClick={() => void pick(current.id)}
               >

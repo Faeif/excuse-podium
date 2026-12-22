@@ -11,6 +11,10 @@ export interface PhoneJoinViewProps {
   snapshot: RoomSnapshot | null
   fakeMode: boolean
   apiBaseUrl?: string
+  externalManagedReconnect?: boolean
+  externalPlayer?: Player | null
+  externalReconnecting?: boolean
+  externalErrorCode?: string | null
   onJoined: (result: { player: Player; playerToken: string; snapshot: RoomSnapshot }) => void
   onLeave?: () => void
 }
@@ -70,6 +74,10 @@ export function PhoneJoinView({
   snapshot,
   fakeMode,
   apiBaseUrl = '',
+  externalManagedReconnect = false,
+  externalPlayer = null,
+  externalReconnecting = false,
+  externalErrorCode = null,
   onJoined,
   onLeave,
 }: PhoneJoinViewProps) {
@@ -83,6 +91,10 @@ export function PhoneJoinView({
   const [reconnecting, setReconnecting] = useState(false)
   const [errorCode, setErrorCode] = useState<string | null>(null)
 
+  const activePlayer = externalManagedReconnect ? (externalPlayer ?? joinedPlayer) : joinedPlayer
+  const isReconnecting = externalManagedReconnect ? externalReconnecting : reconnecting
+  const activeErrorCode = errorCode ?? externalErrorCode
+
   const base = apiBaseUrl.replace(/\/$/, '')
   const selectedAvatarId = AVATAR_POOL[avatarIdx % AVATAR_POOL.length] ?? 'avatar.f1-creator'
   const selectedAvatarUrl = hasAsset(selectedAvatarId) ? assetUrl(selectedAvatarId, 256) : null
@@ -94,7 +106,7 @@ export function PhoneJoinView({
   ]
 
   useEffect(() => {
-    if (fakeMode) return
+    if (fakeMode || externalManagedReconnect) return
     const savedToken = readStoredToken(roomCode)
     if (!savedToken) return
 
@@ -128,7 +140,7 @@ export function PhoneJoinView({
     return () => {
       cancelled = true
     }
-  }, [roomCode, fakeMode, base, onJoined])
+  }, [roomCode, fakeMode, externalManagedReconnect, base, onJoined])
 
   const resolveErrorText = (code: string): string => {
     const safeCode = KNOWN_ERROR_CODES.has(code) ? code : 'UNKNOWN'
@@ -191,7 +203,7 @@ export function PhoneJoinView({
     onLeave?.()
   }
 
-  if (reconnecting) {
+  if (isReconnecting) {
     return (
       <Card variant="stage" className="flex flex-col items-center gap-3 p-6 text-center">
         <Sticker id="sticker.hourglass" size="md" />
@@ -200,13 +212,13 @@ export function PhoneJoinView({
     )
   }
 
-  if (joinedPlayer) {
+  if (activePlayer) {
     return (
       <PhoneWaitingView
         roomCode={roomCode}
         stageTitle={stageTitle}
         snapshot={snapshot}
-        player={joinedPlayer}
+        player={activePlayer}
         fallbackAvatarId={selectedAvatarId}
         onLeave={handleLeave}
       />
@@ -239,7 +251,7 @@ export function PhoneJoinView({
         </div>
 
         <Toast
-          message={errorCode ? resolveErrorText(errorCode) : null}
+          message={activeErrorCode ? resolveErrorText(activeErrorCode) : null}
           tone="error"
           onDismiss={() => setErrorCode(null)}
         />

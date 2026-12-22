@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { useParams, useSearch } from 'wouter'
 import { stages } from '../content.ts'
 import { HostLobbyView } from '../features/lobby/HostLobbyView.tsx'
+import { StageShell } from '../features/showtime/BroadcastChrome.tsx'
 import { ChallengeStage } from '../features/showtime/Challenge.tsx'
 import { Eyecatch } from '../features/showtime/Eyecatch.tsx'
 import { PrepStage } from '../features/showtime/Prep.tsx'
@@ -88,6 +89,7 @@ export function HostRoomPage() {
 
   const [mixer] = useState(() => new HostAudioMixer())
   const [audioEnabled, setAudioEnabled] = useState(false)
+  const [audioMuted, setAudioMuted] = useState(() => isMuted())
   const heardSerial = useRef<number | null>(null)
   const heardParallel = useRef(new Set<number>())
   const recording = Boolean(snapshot?.recordingWindow)
@@ -96,7 +98,9 @@ export function HostRoomPage() {
   }, [activePhase, mixer, recording])
   useEffect(() => {
     if (fakeMode) return
-    mixer.setMuted(isMuted())
+    const initialMuted = isMuted()
+    mixer.setMuted(initialMuted)
+    setAudioMuted(initialMuted)
     const unbind = bindHostAudioShortcuts(mixer)
     return () => {
       unbind()
@@ -136,17 +140,22 @@ export function HostRoomPage() {
   return (
     <StageFrame fullBleed hideNav>
       <div className="relative flex min-h-dvh flex-1 flex-col bg-ink text-cream">
-        {snapshot && !fakeMode && !recording && activePhase !== 'CLOSED' && !audioEnabled && (
+        {snapshot && !fakeMode && !recording && activePhase !== 'CLOSED' && (
           <Button
             size="sm"
             variant="secondary"
             className="absolute bottom-4 right-4 z-30"
             onClick={() => {
-              mixer.setMuted(false)
-              setAudioEnabled(mixer.enablePhaseMusic())
+              if (!audioEnabled) {
+                mixer.setMuted(false)
+                setAudioMuted(false)
+                setAudioEnabled(mixer.enablePhaseMusic())
+              } else {
+                setAudioMuted(mixer.toggleMute())
+              }
             }}
           >
-            {t('preview.unmute')}
+            {!audioEnabled || audioMuted ? t('preview.unmute') : t('preview.mute')}
           </Button>
         )}
         <Eyecatch
@@ -291,7 +300,17 @@ export function HostRoomPage() {
             onNextFake={fakeMode ? () => setFakePhase('RECORD') : undefined}
           />
         ) : activePhase === 'EYECATCH' ? (
-          <div className="flex flex-1 bg-ink" />
+          <StageShell stageTitle={stageView?.text.title ?? t('app.name')} showBackdrop>
+            <div className="mx-auto flex max-w-3xl flex-col items-center gap-3 text-center">
+              <Pill tone="marquee">{stageView?.text.title ?? t('app.name')}</Pill>
+              <h1 className="font-display text-display font-black italic text-cream md:text-heading">
+                {stageView?.text.title ?? t('app.name')}
+              </h1>
+              {stageView?.text.tagline && (
+                <p className="text-lead text-cream-dim">{stageView.text.tagline}</p>
+              )}
+            </div>
+          </StageShell>
         ) : (
           <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-between gap-6 p-6">
             <header className="flex flex-wrap items-center justify-between gap-3">
