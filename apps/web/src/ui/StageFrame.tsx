@@ -6,6 +6,7 @@ import { CoinEnergyBar } from '../components/CoinEnergyBar.tsx'
 import { CoinShopModal } from '../components/CoinShopModal.tsx'
 import { PromoCodeModal } from '../components/PromoCodeModal.tsx'
 import { VipClubModal } from '../components/VipClubModal.tsx'
+import { PhoneBottomNav } from '../features/phone-hub/PhoneBottomNav.tsx'
 import { signIn, useSession } from '../lib/auth-client.ts'
 import { findStoredRoomBearerToken } from '../lib/voiceClone.ts'
 import { useCoinWallet } from '../voice/useCoinWallet.ts'
@@ -64,7 +65,7 @@ export function StageFrame({ children, fullBleed = false, hideNav = false }: Sta
 
           <nav
             aria-label={t('nav.primaryLabel')}
-            className="flex items-center gap-1 rounded-pill border-2 border-ink-soft bg-ink-soft p-1"
+            className="hidden items-center gap-1 rounded-pill border-2 border-ink-soft bg-ink-soft p-1 md:flex"
           >
             {NAV_ITEMS.map((item) => {
               const active = location === item.href || location.startsWith(`${item.href}/`)
@@ -83,6 +84,13 @@ export function StageFrame({ children, fullBleed = false, hideNav = false }: Sta
           </nav>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={billing.openVipModal}
+              className="min-h-11 rounded-pill border-2 border-ink-soft bg-ink-soft px-3 py-1.5 font-display text-caption font-extrabold text-marquee transition-colors hover:border-marquee"
+            >
+              {t('phoneHub.vipBadge', { ns: 'settings' })}
+            </button>
             <CoinEnergyBar
               totalCoins={billing.wallet?.totalBalance ?? 100}
               liveMinutes={billing.wallet?.liveMinutesRemaining ?? 10}
@@ -115,9 +123,15 @@ export function StageFrame({ children, fullBleed = false, hideNav = false }: Sta
         </header>
       )}
 
-      <main className={fullBleed ? 'flex flex-1 flex-col' : 'mx-auto w-full max-w-6xl flex-1 p-5'}>
+      <main
+        className={
+          fullBleed ? 'flex flex-1 flex-col' : 'mx-auto w-full max-w-6xl flex-1 p-5 pb-24 md:pb-5'
+        }
+      >
         {children}
       </main>
+
+      {!hideNav && <PhoneBottomNav />}
 
       {!hideNav && (
         <CoinShopModal

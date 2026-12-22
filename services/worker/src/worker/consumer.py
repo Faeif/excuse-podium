@@ -194,11 +194,17 @@ class RedisTurnConsumer:
                         }
                     )
                 )
-            ttl = RESULT_TTL_SECONDS * 2
+            ttl = MEDIA_TTL_SECONDS
             jitter = ttl // 10
-            self._credit_snipes(
-                keys=keys, args=[ttl + secrets.randbelow(2 * jitter + 1) - jitter, *entries]
-            )
+            try:
+                self._credit_snipes(
+                    keys=keys, args=[ttl + secrets.randbelow(2 * jitter + 1) - jitter, *entries]
+                )
+            except redis.RedisError:
+                logger.warning(
+                    "failed to credit snipe hits",
+                    extra={"room_code": result.roomCode, "turn_id": result.turnId},
+                )
         self._upsert_room_score(result)
         seq = int(self._redis.incr(f"ep:room:{result.roomCode}:seq"))
         now_ms = int(time.time() * 1000)

@@ -397,6 +397,7 @@ local playerId = ARGV[1]
 local actorSeat = tonumber(ARGV[2])
 local targetSeat = tonumber(ARGV[3])
 local ttlSec = tonumber(ARGV[4])
+local expectedRound = tonumber(ARGV[5])
 
 local raw = redis.call('GET', stateKey)
 if not raw then return cjson.encode({ status = 'not_found' }) end
@@ -421,7 +422,8 @@ end
 local now = redis.call('TIME')
 local nowMs = tonumber(now[1]) * 1000 + math.floor(tonumber(now[2]) / 1000)
 local deadline = tonumber(snapshot.phaseEndsAt)
-if snapshot.phase ~= 'PREP' or (deadline and deadline <= nowMs) then
+local currentRound = tonumber(snapshot.sabotageRound) or 0
+if snapshot.phase ~= 'PREP' or currentRound ~= expectedRound or not deadline or deadline <= nowMs then
   return cjson.encode({ status = 'invalid_phase' })
 end
 if not targetValid then
@@ -476,8 +478,14 @@ local phase = snapshot.phase
 local now = redis.call('TIME')
 local nowMs = tonumber(now[1]) * 1000 + math.floor(tonumber(now[2]) / 1000)
 local deadline = tonumber(snapshot.phaseEndsAt)
-if phase ~= ARGV[6] or snapshot.sabotageRound ~= tonumber(ARGV[7]) then return cjson.encode({ status = 'invalid_phase' }) end
-if (phase ~= 'SHOWTIME' and phase ~= 'RUNOFF') or (deadline and deadline <= nowMs) then
+local currentRound = tonumber(snapshot.sabotageRound) or 0
+if phase ~= ARGV[6] or currentRound ~= tonumber(ARGV[7]) then
+  return cjson.encode({ status = 'invalid_phase' })
+end
+if (phase ~= 'SHOWTIME' and phase ~= 'RUNOFF') or not deadline or deadline <= nowMs then
+  return cjson.encode({ status = 'invalid_phase' })
+end
+if phase == 'SHOWTIME' and snapshot.recordingWindow ~= nil and snapshot.recordingWindow ~= cjson.null then
   return cjson.encode({ status = 'invalid_phase' })
 end
 if not targetValid then
@@ -485,14 +493,25 @@ if not targetValid then
 end
 if phase == 'RUNOFF' then
   local seats = {}
-  for _, p in ipairs(snapshot.players) do seats[p.id] = p.seat end
-  local scores = snapshot.scores
-  table.sort(scores, function(a, b)
-    if a.aiScore == b.aiScore then return seats[a.playerId] < seats[b.playerId] end
+  for _, p in ipairs(snapshot.players) do
+    if (p.role == 'defendant' or p.role == 'bot') and type(p.seat) == 'number' and p.seat >= 1 and p.seat <= 16 then
+      seats[p.id] = p.seat
+    end
+  end
+  local candidates = {}
+  if type(snapshot.scores) == 'table' then
+    for _, entry in ipairs(snapshot.scores) do
+      if type(entry) == 'table' and seats[entry.playerId] ~= nil then
+        table.insert(candidates, { seat = seats[entry.playerId], aiScore = tonumber(entry.aiScore) or 0 })
+      end
+    end
+  end
+  table.sort(candidates, function(a, b)
+    if a.aiScore == b.aiScore then return a.seat < b.seat end
     return a.aiScore > b.aiScore
   end)
-  if choice ~= 'saved' or #scores < 2 or
-    (seats[scores[1].playerId] ~= targetSeat and seats[scores[2].playerId] ~= targetSeat) then
+  if choice ~= 'saved' or #candidates < 2 or
+    (candidates[1].seat ~= targetSeat and candidates[2].seat ~= targetSeat) then
     return cjson.encode({ status = 'bad_request' })
   end
 end
@@ -1094,6 +1113,7 @@ export class RedisRoomStore {
       String(input.actorSeat),
       String(input.targetSeat),
       String(ttlWithJitter()),
+      String(round),
     )
     return z
       .object({
@@ -1237,7 +1257,13 @@ export class RedisRoomStore {
 
     const scoreCandidates = snapshot.scores
       .map((entry) => {
-        const player = snapshot.players.find((p) => p.id === entry.playerId)
+        const player = snapshot.players.find(
+          (p) =>
+            p.id === entry.playerId &&
+            (p.role === 'defendant' || p.role === 'bot') &&
+            p.seat >= 1 &&
+            p.seat <= 16,
+        )
         return player ? { seat: player.seat, score: entry.aiScore } : null
       })
       .filter((item): item is { seat: number; score: number } => item !== null)
@@ -1255,7 +1281,11 @@ export class RedisRoomStore {
     const snipesByPlayerId: Record<string, JurySnipeEntry[]> = {}
     await Promise.all(
       jurors.map(async (juror) => {
-        const items = await this.redis.lrange(`ep:room:${roomCode}:snipes:${juror.playerId}`, 0, 15)
+        const items = await this.redis.lrange(
+          `ep:room:${roomCode}:snipes:${juror.playerId}`,
+          -16,
+          -1,
+        )
         snipesByPlayerId[juror.playerId] = items.flatMap((raw) => {
           try {
             return [JurySnipeEntry.parse(JSON.parse(raw))]
@@ -1266,6 +1296,13 @@ export class RedisRoomStore {
       }),
     )
 
+    const revealPredictions = snapshot.phase === 'RESULTS' || snapshot.phase === 'CLOSED'
+    const visiblePredictions: Record<string, number> = revealPredictions
+      ? predictions
+      : viewerPlayerId && predictions[viewerPlayerId] !== undefined
+        ? { [viewerPlayerId]: predictions[viewerPlayerId] }
+        : {}
+
     return {
       phase: snapshot.phase,
       myPredictionSeat,
@@ -1275,8 +1312,8 @@ export class RedisRoomStore {
       mySnipes: viewerPlayerId ? (snipesByPlayerId[viewerPlayerId] ?? []) : [],
       juryStandings: computeJuryStandings({
         jurors,
-        predictions,
-        winnerSeat: snapshot.phase === 'RESULTS' || snapshot.phase === 'CLOSED' ? winnerSeat : null,
+        predictions: visiblePredictions,
+        winnerSeat: revealPredictions ? winnerSeat : null,
         snipesByPlayerId,
         predictCorrectBonus: snapshot.rules.points.predictCorrect,
       }),

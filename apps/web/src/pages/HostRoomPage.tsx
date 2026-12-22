@@ -9,6 +9,7 @@ import { HostControlPanel } from '../features/host-panel/HostControlPanel.tsx'
 import { HostLobbyView } from '../features/lobby/HostLobbyView.tsx'
 import { ResultsStage } from '../features/results/ResultsStage.tsx'
 import { RunoffStage } from '../features/results/RunoffStage.tsx'
+import { usePreferences } from '../features/settings/preferencesStore.ts'
 import { StageShell } from '../features/showtime/BroadcastChrome.tsx'
 import { ChallengeStage } from '../features/showtime/Challenge.tsx'
 import { Eyecatch } from '../features/showtime/Eyecatch.tsx'
@@ -102,8 +103,18 @@ export function HostRoomPage() {
   ])
 
   const [mixer] = useState(() => new HostAudioMixer())
+  const prefs = usePreferences()
   const [audioEnabled, setAudioEnabled] = useState(false)
   const [audioMuted, setAudioMuted] = useState(() => isMuted())
+
+  useEffect(() => {
+    mixer.setVolumes({
+      voice: prefs.voiceVolume,
+      sfx: prefs.sfxVolume,
+      music: prefs.musicVolume,
+    })
+    mixer.setClarityOptions({ autoDuckOnVoice: prefs.autoDuckOnVoice })
+  }, [mixer, prefs.autoDuckOnVoice, prefs.musicVolume, prefs.sfxVolume, prefs.voiceVolume])
   const [livePlaybackMs, setLivePlaybackMs] = useState(0)
   const [liveCastSpeaking, setLiveCastSpeaking] = useState(false)
   const [textModeForced, setTextModeForced] = useState(false)

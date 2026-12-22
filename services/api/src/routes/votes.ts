@@ -152,17 +152,27 @@ export function registerVoteRoutes<E extends { Variables: { requestId: string } 
   app.post('/api/rooms/:code/react', async (c) => {
     const roomCode = parseRoomCode(c.req.param('code'))
     const claims = requireJuryClaims(roomCode, c.req.header('authorization'), deps.roomTokenSecret)
-    if (!reactLimiter.allow(`${roomCode}:${claims.playerId}`)) {
-      throw new AppError(429, 'RATE_LIMITED')
-    }
     const parsed = ReactionRequest.safeParse(await readJsonBody(c.req.raw))
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+    const limiterKey = `${roomCode}:${claims.playerId}`
+    for (let i = 0; i < parsed.data.count; i++) {
+      if (!reactLimiter.allow(limiterKey)) {
+        throw new AppError(429, 'RATE_LIMITED')
+      }
+    }
     if (await deps.store.isPlayerKicked(roomCode, claims.playerId)) {
       throw new AppError(401, 'INVALID_ROOM_TOKEN')
     }
     const snapshot = await deps.store.getSnapshot(roomCode)
     if (!snapshot) throw new AppError(404, 'ROOM_NOT_FOUND')
-    if (snapshot.phase !== 'SHOWTIME') throw new AppError(409, 'INVALID_PHASE')
+    if (
+      snapshot.phase !== 'SHOWTIME' ||
+      snapshot.recordingWindow != null ||
+      snapshot.phaseEndsAt === null ||
+      snapshot.phaseEndsAt <= Date.now()
+    ) {
+      throw new AppError(409, 'INVALID_PHASE')
+    }
     const actor = snapshot.players.find((p) => p.id === claims.playerId)
     if (!actor?.connected || actor.role !== 'jury' || actor.seat !== claims.seat) {
       throw new AppError(403, 'FORBIDDEN')
@@ -184,19 +194,32 @@ export function registerVoteRoutes<E extends { Variables: { requestId: string } 
 
   app.get('/api/rooms/:code/votes', async (c) => {
     const roomCode = parseRoomCode(c.req.param('code'))
-    const token = extractBearerToken(c.req.header('authorization'))
-    const claims = token ? verifyPlayerToken(token, deps.roomTokenSecret) : null
+    const authHeader = c.req.header('authorization')
     let viewerPlayerId: string | null = null
-    if (claims && claims.roomCode === roomCode) {
+    let limiterKey: string
+
+    if (authHeader) {
+      const token = extractBearerToken(authHeader)
+      const claims = token ? verifyPlayerToken(token, deps.roomTokenSecret) : null
+      if (!claims || claims.roomCode !== roomCode) {
+        throw new AppError(401, 'INVALID_ROOM_TOKEN')
+      }
       if (await deps.store.isPlayerKicked(roomCode, claims.playerId)) {
         throw new AppError(401, 'INVALID_ROOM_TOKEN')
       }
       viewerPlayerId = claims.playerId
+      limiterKey = claims.playerId
     } else {
       const host = await deps.getHostSession(c.req.raw)
       if (!host) throw new AppError(401, 'INVALID_ROOM_TOKEN')
+      const snapshot = await deps.store.getSnapshot(roomCode)
+      if (!snapshot) throw new AppError(404, 'ROOM_NOT_FOUND')
+      if (!snapshot.players.some((p) => p.role === 'host' && p.id === host.userId)) {
+        throw new AppError(403, 'FORBIDDEN')
+      }
+      limiterKey = `host:${host.userId}`
     }
-    const limiterKey = viewerPlayerId ?? 'host'
+
     if (!statusLimiter.allow(`${roomCode}:${limiterKey}`)) {
       throw new AppError(429, 'RATE_LIMITED')
     }
