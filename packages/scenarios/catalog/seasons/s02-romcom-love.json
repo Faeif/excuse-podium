@@ -1,0 +1,3352 @@
+[
+  {
+    "id": "s02-rooftop-mookata-overtime-lie",
+    "episodeNumber": 11,
+    "seasonId": "s02-romcom-love",
+    "flagship": true,
+    "titleTh": "มูกระทะดาดฟ้า: โอทีที่มีกลิ่นหมูสามชั้น",
+    "titleEn": "Rooftop Mookata: The Overtime That Smells Like Pork Belly",
+    "hookTh": "คุณบอกแฟนว่าติดโอทีถึงสี่ทุ่ม แต่แฟนดันขึ้นลิฟต์มาเจอคุณคีบหมูสามชั้นอยู่บนดาดฟ้า พร้อมแผนเซอร์ไพรส์ครบรอบที่ยังซ่อนไม่ทัน",
+    "hookEn": "You told your girlfriend you had overtime until 10 PM, but she steps off the elevator to find you grilling pork belly on the rooftop, anniversary plans still on the table.",
+    "tropeInspirationTh": "ละครรักไทยจับได้ว่าแฟนโกหก กับมุกเซอร์ไพรส์ครบรอบที่พังกลางคัน",
+    "tropeInspirationEn": "Thai romcom caught-lying trope meets a botched anniversary surprise",
+    "difficulty": 3,
+    "estimatedMinutes": 14,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.rooftop-mookata",
+    "secondaryBackdropId": "backdrop.rooftop-bar",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "ความเชื่อใจของแพรว",
+      "primaryLabelEn": "Praew's Trust",
+      "secondaryLabelTh": "ความลับเซอร์ไพรส์",
+      "secondaryLabelEn": "Surprise Secrecy",
+      "startPrimary": 40,
+      "startSecondary": 70,
+      "initialStatusTh": "แพรวยืนกอดอกข้างเตาถ่าน ควันหมูลอยเป็นเครื่องหมายคำถาม",
+      "initialStatusEn": "Praew stands arms crossed beside the grill"
+    },
+    "cast": [
+      {
+        "id": "praew-girlfriend",
+        "role": "lead",
+        "nameTh": "แพรว",
+        "nameEn": "Praew",
+        "titleTh": "แฟนสาวสายสืบประจำซอย",
+        "titleEn": "Girlfriend and Neighborhood Detective",
+        "assetId": "avatar.f4-chaotic",
+        "personalityTh": "จำทุกคำพูดของคุณย้อนหลังได้สามปี ใจดีแต่เวลาสงสัยจะยิ้มหวานจนน่ากลัว",
+        "personalityEn": "Remembers everything you said for three years; sweet, but smiles terrifyingly when suspicious",
+        "speechStyleTh": "พูดช้าลงทีละคำเวลาจับผิด ลงท้ายด้วย 'อ๋อ เหรอ' แล้วเงียบรอให้คุณแถต่อเอง",
+        "speechStyleEn": "Slows down word by word when catching a lie, ends with 'oh, really' and lets the silence work",
+        "catchphraseTh": "โอทีที่ไหนมีน้ำจิ้มซีฟู้ดเลอะคางคะที่รัก",
+        "catchphraseEn": "Which overtime comes with seafood sauce on your chin, darling?",
+        "relationshipTh": "แฟนที่คบกันมาเกือบครบสามปีพอดีพรุ่งนี้",
+        "relationshipEn": "Girlfriend hitting the three-year mark tomorrow",
+        "secretTipTh": "แพรวแพ้ทางความจริงใจที่ตลก ถ้าแถแล้วยอมเสียหน้าตัวเองนิดหน่อย เธอจะใจอ่อนทันที",
+        "secretTipEn": "Praew melts for sincere-but-funny; an excuse that costs you a little dignity wins her over",
+        "isGossipRisk": false
+      },
+      {
+        "id": "guy-bestfriend",
+        "role": "ally",
+        "nameTh": "กาย",
+        "nameEn": "Guy",
+        "titleTh": "เพื่อนซี้ผู้ถือคีมหมูและแผนลับ",
+        "titleEn": "Best Friend, Tong Holder, Plan Keeper",
+        "assetId": "cast.rooftop-mookata.guy.neutral",
+        "personalityTh": "ภักดีสุดใจแต่โกหกไม่เป็น ยิ่งตื่นเต้นยิ่งย่างหมูไหม้",
+        "personalityEn": "Fiercely loyal but cannot lie; the more nervous he gets, the more pork he burns",
+        "speechStyleTh": "พูดเสียงสูงขึ้นทุกประโยคเวลาโกหก ชอบใช้คำว่า 'ประมาณว่า' เติมทุกช่องว่าง",
+        "speechStyleEn": "His pitch rises with every lie and he fills every gap with 'like, basically'",
+        "catchphraseTh": "ประมาณว่า... นี่คือประชุมงานแบบมีหมูนะแพรว",
+        "catchphraseEn": "Like, basically... this is a work meeting, with pork, Praew",
+        "relationshipTh": "เพื่อนสมัยมหาลัยที่รับหน้าที่จองร้านเซอร์ไพรส์",
+        "relationshipEn": "College buddy in charge of booking the surprise venue",
+        "secretTipTh": "ส่งซิกให้กายย่างหมูต่อเงียบๆ ถ้าเขาเปิดปากเกินสองประโยค แผนจะหลุดหมด",
+        "secretTipEn": "Signal Guy to keep grilling silently; two sentences from him and the plan leaks",
+        "isGossipRisk": false
+      },
+      {
+        "id": "palm-cousin",
+        "role": "gossip",
+        "nameTh": "ปาล์ม",
+        "nameEn": "Palm",
+        "titleTh": "ลูกพี่ลูกน้องแพรวสายไลฟ์สด",
+        "titleEn": "Praew's Livestreaming Cousin",
+        "assetId": "cast.rooftop-mookata.palm.neutral",
+        "personalityTh": "ไลฟ์ทุกมื้ออาหารให้คนดูสิบสองคน และเชื่อว่าดราม่าคือคอนเทนต์ที่ดีที่สุด",
+        "personalityEn": "Livestreams every meal to twelve viewers and believes drama is the best content",
+        "speechStyleTh": "พูดกับกล้องมือถือมากกว่าพูดกับคน ขึ้นต้นทุกประโยคว่า 'เพื่อนๆ ในไลฟ์ดูนี่'",
+        "speechStyleEn": "Talks to her phone camera more than to people, opening every line with 'chat, look at this'",
+        "catchphraseTh": "เพื่อนๆ ในไลฟ์ กดหัวใจรัวๆ เลย พี่เขยเราโดนจับได้แล้ว",
+        "catchphraseEn": "Chat, spam the hearts, my future brother-in-law just got caught",
+        "relationshipTh": "ญาติที่แพรวพามาด้วยเพราะบังเอิญกินข้าวอยู่ตึกเดียวกัน",
+        "relationshipEn": "Relative who tagged along because she was eating in the same building",
+        "secretTipTh": "อย่าห้ามปาล์มไลฟ์ตรงๆ ให้ขอให้เธอถ่ายมุมสวยของหมูแทน คนดูจะเบนความสนใจ",
+        "secretTipEn": "Never tell Palm to stop streaming; ask her to film the pork's best angle instead",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "แพรวลากคุณขึ้นรูฟท็อปบาร์ชั้นบนเพื่อถามหัวหน้าให้รู้เรื่อง และหัวหน้าคุณก็นั่งจิบม็อกเทลอยู่ตรงนั้นจริงๆ พร้อมโบกมือทักว่า 'วันนี้เลิกห้าโมงไม่ใช่เหรอ'",
+    "plotTwistEn": "Praew drags you up to the rooftop bar to ask your boss directly, and there he is sipping a mocktail, waving: 'Didn't we all clock out at five today?'",
+    "carryOverItemTh": "ใบจองร้านเซอร์ไพรส์เปื้อนน้ำจิ้ม",
+    "carryOverItemEn": "Sauce-Stained Surprise Booking Slip",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.rooftop-mookata",
+        "locationHeaderTh": "ดาดฟ้าร้านหมูกระทะ สามทุ่มครึ่ง",
+        "locationHeaderEn": "Mookata Rooftop, 9:30 PM",
+        "narrationTh": "*ประตูลิฟต์เปิดออกพร้อมเสียงติ๊ง ควันหมูสามชั้นลอยขึ้นเหมือนม่านละคร แพรวยืนนิ่งอยู่ตรงนั้นในชุดทำงาน มือยังถือถุงขนมที่ตั้งใจซื้อไปเยี่ยมคุณที่ออฟฟิศ กายทำคีบหมูหล่นลงเตาดังฉ่า*",
+        "narrationEn": "*The elevator dings open. Pork-belly smoke rises like a stage curtain. Praew stands there in office clothes, still holding the snacks she bought to visit you at work. Guy drops a slice of pork onto the grill with a loud hiss.*",
+        "leadLineTh": "อ๋อ... ออฟฟิศย้ายมาอยู่บนดาดฟ้าแล้วเหรอ แถมมีเตาถ่านให้ด้วย บริษัทดีจังเลยนะที่รัก",
+        "leadLineEn": "Oh... so the office moved to a rooftop now? With a charcoal grill too. What a generous company, darling.",
+        "choices": [
+          {
+            "id": "c1-client",
+            "labelTh": "บอกว่านี่คือการเลี้ยงลูกค้าญี่ปุ่นที่ชอบหมูกระทะ แต่ลูกค้าเพิ่งไปเข้าห้องน้ำ",
+            "labelEn": "Say it's a client dinner for a Japanese buyer who just went to the restroom",
+            "tone": "bold",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-hungry",
+            "labelTh": "ยอมรับครึ่งเดียวว่าหิวจนทนไม่ไหว เลยแวบออกมากินแล้วจะกลับไปทำงานต่อ",
+            "labelEn": "Half-confess you got too hungry, snuck out, and will go back to work after",
+            "tone": "sweet",
+            "primaryDelta": 5,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-guy",
+            "labelTh": "ชี้ไปที่กายแล้วบอกว่าเขาอกหัก คุณต้องมาเป็นเพื่อนด่วนเพื่อมนุษยธรรม",
+            "labelEn": "Point at Guy and say he got dumped, so you came out on humanitarian grounds",
+            "tone": "playful",
+            "primaryDelta": 0,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.rooftop-mookata",
+        "locationHeaderTh": "โต๊ะหมูกระทะ โต๊ะที่เจ็ด",
+        "locationHeaderEn": "Mookata Table Number Seven",
+        "narrationTh": "*ปาล์มโผล่มาจากด้านหลังพร้อมมือถือที่ไฟไลฟ์แดงแจ๋ เธอซูมไปที่กระดาษใต้จานผักซึ่งเขียนว่า 'แผน A: ดอกไม้ แผน B: พลุ' แพรวหยิบมันขึ้นมาก่อนคุณจะทันคว้า*",
+        "narrationEn": "*Palm pops up behind you, her phone's live indicator glowing red. She zooms in on a paper under the vegetable plate reading 'Plan A: flowers, Plan B: fireworks.' Praew picks it up before you can grab it.*",
+        "leadLineTh": "แผน A ดอกไม้ แผน B พลุ... ประชุมงานแบบนี้ บริษัทคุณทำธุรกิจจัดงานแต่งเหรอคะ หรือว่านี่แผนจีบใครอยู่",
+        "leadLineEn": "Plan A flowers, plan B fireworks... Is your company in the wedding business now, or is this a plan to woo someone?",
+        "choices": [
+          {
+            "id": "c2-work",
+            "labelTh": "บอกว่าเป็นแผนงานอีเวนต์เปิดตัวสินค้าใหม่ที่หัวหน้าสั่งให้คิดด่วนคืนนี้",
+            "labelEn": "Claim it's a product-launch event plan your boss demanded tonight",
+            "tone": "risky",
+            "primaryDelta": -10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-guy-crush",
+            "labelTh": "บอกว่ากายกำลังจะขอสาวแต่งงาน และคุณเป็นที่ปรึกษาความรักจำเป็น",
+            "labelEn": "Say Guy is planning to propose and you're his emergency love consultant",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.rooftop-bar",
+        "locationHeaderTh": "รูฟท็อปบาร์ชั้นบนสุด วิวไฟเมือง",
+        "locationHeaderEn": "Top-Floor Rooftop Bar, City Lights View",
+        "narrationTh": "*พล็อตทวิสต์! แพรวจูงข้อมือคุณขึ้นบันไดหนีไฟไปชั้นบน ดนตรีแจ๊สเบาๆ ลอยมากับลมเย็น และที่โต๊ะริมกระจก หัวหน้าของคุณกำลังจิบม็อกเทลสีชมพู เขาเงยหน้าแล้วยิ้มกว้าง*",
+        "narrationEn": "*Plot twist! Praew pulls you by the wrist up the fire stairs. Soft jazz drifts on the cool wind, and at the window table your boss is sipping a pink mocktail. He looks up and grins.*",
+        "leadLineTh": "สวัสดีค่ะหัวหน้า ขอโทษที่รบกวนนะคะ แค่อยากถามสั้นๆ ว่าคืนนี้แฟนหนูติดโอทีจริงไหมคะ",
+        "leadLineEn": "Good evening, sir, sorry to interrupt. Just a quick question: is my boyfriend really working overtime tonight?",
+        "choices": [
+          {
+            "id": "c3-wink",
+            "labelTh": "ขยิบตารัวๆ ใส่หัวหน้าแล้วพูดว่า 'โปรเจกต์ลับที่เราคุยกันไงครับ'",
+            "labelEn": "Wink frantically at your boss: 'The secret project we discussed, sir'",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-dignity",
+            "labelTh": "ยอมรับว่าโกหกเรื่องโอที แต่ขอเวลาอีกหนึ่งวันก่อนจะบอกเหตุผล",
+            "labelEn": "Admit the overtime was a lie, but beg for one more day before explaining",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-boss-ally",
+            "labelTh": "ชวนหัวหน้าเล่นตามน้ำว่าเขาเองก็โดดงานมาเหมือนกัน",
+            "labelEn": "Drag your boss in by claiming he's skipping work tonight too",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.rooftop-bar",
+        "locationHeaderTh": "ริมราวกระจก เที่ยงคืนลบสิบห้านาที",
+        "locationHeaderEn": "Glass Railing, Fifteen Minutes to Midnight",
+        "narrationTh": "*นาฬิกาบนจอบาร์บอกเวลาอีกสิบห้านาทีจะเที่ยงคืน วันครบรอบสามปีกำลังมาถึง ปาล์มยังไลฟ์อยู่และคนดูพุ่งเป็นสามร้อยคน กายวิ่งตามขึ้นมาพร้อมช่อดอกไม้ที่ซ่อนไว้ในลังผัก*",
+        "narrationEn": "*The bar screen shows fifteen minutes to midnight, the start of your third anniversary. Palm is still live with three hundred viewers now. Guy runs up the stairs clutching a bouquet hidden in a vegetable crate.*",
+        "leadLineTh": "ทุกคนดูรู้เรื่องหมดเลยนะ ยกเว้นแพรว... มีอะไรจะพูดก่อนเที่ยงคืนไหม ถ้าไม่มี แพรวกลับก่อนนะ",
+        "leadLineEn": "Everyone seems to know what's going on except me... Anything to say before midnight? If not, I'm going home.",
+        "choices": [
+          {
+            "id": "c4-countdown",
+            "labelTh": "ขอให้เธอรอแค่สิบห้านาที แล้วนับถอยหลังพร้อมกันกับวิวเมือง",
+            "labelEn": "Ask her to wait just fifteen minutes and count down with the city view",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-livestream",
+            "labelTh": "แย่งมือถือปาล์มแล้วประกาศกับคนดูไลฟ์ว่าคืนนี้มีภารกิจลับระดับชาติ",
+            "labelEn": "Grab Palm's phone and tell the stream tonight is a top-secret national mission",
+            "tone": "bold",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.rooftop-bar",
+        "locationHeaderTh": "บทสรุปใต้ฟ้าเที่ยงคืน",
+        "locationHeaderEn": "Finale Under the Midnight Sky",
+        "narrationTh": "*เข็มนาฬิกาเคลื่อนเข้าหาเลขสิบสอง ลมดาดฟ้าพัดกลิ่นหมูย่างจากชั้นล่างขึ้นมาปนกับกลิ่นดอกไม้ แพรวจ้องตาคุณนิ่ง ว่าเธอจะหัวเราะหรือกดลิฟต์ลงไป ขึ้นอยู่กับคำแถสุดท้ายของคุณ*",
+        "narrationEn": "*The clock hand creeps toward twelve. The rooftop wind mixes grilled-pork smoke from below with the scent of flowers. Praew holds your gaze. Whether she laughs or presses the elevator button depends on your last excuse.*",
+        "leadLineTh": "สามปีที่คบกันมา คืนนี้แหละที่แพรวจะได้รู้ว่าคุณเป็นคนแบบไหน...",
+        "leadLineEn": "Three years together, and tonight I finally find out what kind of person you really are...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "เที่ยงคืนตรงกับคำว่ารัก",
+        "titleEn": "Midnight Right On Cue",
+        "epilogueTh": "เที่ยงคืนพอดี กายยื่นช่อดอกไม้ที่ยับนิดหน่อยให้คุณ แพรวหัวเราะทั้งน้ำตาเมื่อรู้ว่าโอทีปลอมคือการซ้อมเซอร์ไพรส์ครบรอบ หัวหน้าปรบมือจากโต๊ะข้างๆ และสั่งม็อกเทลเลี้ยงทั้งโต๊ะ",
+        "epilogueEn": "At exactly midnight Guy hands you the slightly crushed bouquet. Praew laughs through tears when she learns the fake overtime was surprise rehearsal. Your boss applauds and orders mocktails for everyone.",
+        "badgeTh": "แฟนดีเด่นสายควันหมู",
+        "badgeEn": "Pork-Smoke Boyfriend of the Year",
+        "secret": false,
+        "unlockHintTh": "รักษาความเชื่อใจของแพรวให้สูงและยอมเสียหน้าอย่างจริงใจ",
+        "unlockHintEn": "Keep Praew's Trust high and sacrifice your dignity sincerely"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "เซอร์ไพรส์ออกอากาศทั่วประเทศ",
+        "titleEn": "A Surprise Broadcast Nationwide",
+        "epilogueTh": "แผนลับหลุดกลางไลฟ์ของปาล์ม คนดูช่วยกันโหวตว่าแพรวควรได้แผน A หรือ B แพรวยังงอนเรื่องโกหกแต่ขำจนเลือกแผน B ด้วยตัวเอง พลุถูกจุดคืนนั้นเลยบนดาดฟ้า ทั้งที่ยังไม่ได้ขออนุญาตตึก",
+        "epilogueEn": "The plan leaks on Palm's stream and viewers vote between plan A and B. Praew is still annoyed about the lie but laughs enough to pick plan B herself. The fireworks go off that night, without building permission.",
+        "badgeTh": "เซอร์ไพรส์สดไม่ตัดต่อ",
+        "badgeEn": "Unedited Live Surprise",
+        "secret": false,
+        "unlockHintTh": "ปั่นให้ความลับเซอร์ไพรส์สูงแม้ความเชื่อใจจะสั่นคลอน",
+        "unlockHintEn": "Push Surprise Secrecy high even while Praew's Trust wobbles"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ลิฟต์ลงพร้อมหัวใจ",
+        "titleEn": "Going Down, Heart Included",
+        "epilogueTh": "กายเปิดปากเกินสองประโยคและหลุดว่า 'จองร้านเรียบร้อยแล้วนะ ให้ใส่ชื่อแฟนเก่าหรือแฟนใหม่' ทั้งที่หมายถึงชื่อเล่นกับชื่อจริง แพรวกดลิฟต์ลงทันที เหลือคุณกับหมูไหม้สามจาน",
+        "epilogueEn": "Guy says one sentence too many: 'Booking's done, should I put the old name or the new one?' He meant nickname versus real name. Praew takes the elevator down, leaving you with three plates of burnt pork.",
+        "badgeTh": "นักโทษโอทีปลอม",
+        "badgeEn": "Fake Overtime Convict",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความเชื่อใจและความลับตกพร้อมกัน",
+        "unlockHintEn": "Let both Praew's Trust and Surprise Secrecy collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "หัวหน้าคือผู้สมรู้ร่วมคิด",
+        "titleEn": "The Boss Was In On It",
+        "epilogueTh": "หัวหน้าลุกขึ้นยืนแล้วสารภาพว่าเขาเป็นคนอนุมัติให้คุณลางานไปจัดเซอร์ไพรส์เอง แถมแอบจองวงดนตรีแจ๊สไว้ให้แล้ว วงเล่นเพลงที่แพรวชอบตอนเที่ยงคืนพอดี และเธอประกาศว่าหัวหน้าคุณคือคนที่เธอเชื่อที่สุดในคืนนี้",
+        "epilogueEn": "Your boss stands and confesses he approved your leave for the surprise and secretly booked the jazz band. They play Praew's favorite song at midnight, and she declares your boss the most trustworthy man in the building.",
+        "badgeTh": "หัวหน้าสายคิวปิด",
+        "badgeEn": "Cupid in a Necktie",
+        "secret": true,
+        "unlockHintTh": "ดึงหัวหน้าเข้ามาร่วมแถตอนขึ้นรูฟท็อปบาร์",
+        "unlockHintEn": "Recruit your boss into the excuse at the rooftop bar"
+      }
+    ],
+    "situationsTh": [
+      "แพรวเจอคุณคีบหมูสามชั้นอยู่บนดาดฟ้าทั้งที่บอกว่าติดโอที",
+      "ปาล์มเปิดไลฟ์ซูมกระดาษแผนเซอร์ไพรส์ใต้จานผัก",
+      "กายพูดเสียงสูงขึ้นทุกครั้งที่ช่วยคุณแถ",
+      "หัวหน้าตัวจริงนั่งจิบม็อกเทลอยู่ที่รูฟท็อปบาร์ชั้นบน"
+    ],
+    "situationsEn": [
+      "Praew catches you grilling pork belly on a rooftop after you claimed overtime",
+      "Palm zooms her livestream onto the surprise plan under the vegetable plate",
+      "Guy's voice climbs higher every time he backs up your excuse",
+      "Your actual boss is sipping a mocktail at the rooftop bar upstairs"
+    ],
+    "words": {
+      "must": ["โอที", "หมูสามชั้น", "หัวหน้า", "เที่ยงคืน", "ดอกไม้"],
+      "banned": ["เซอร์ไพรส์", "ครบรอบ", "โกหก", "ขอโทษ", "ลืม"]
+    },
+    "directorSecretNotes": [
+      "The truth is wholesome: the player is planning a three-year anniversary surprise. Never reveal it for them; reward excuses that protect it.",
+      "The boss already knows about the surprise; if the player winks or recruits him, he plays along enthusiastically.",
+      "If Guy is asked a direct question, he answers with exactly one incriminating detail before covering it badly."
+    ]
+  },
+  {
+    "id": "s02-rainy-cafe-anonymous-notes",
+    "episodeNumber": 12,
+    "seasonId": "s02-romcom-love",
+    "flagship": true,
+    "titleTh": "ร้านกาแฟวันฝนตก: โพสต์อิทไร้ชื่อที่ลายมือฟ้อง",
+    "titleEn": "Rainy Café: The Anonymous Post-it With Telltale Handwriting",
+    "hookTh": "ทุกวันที่ฝนตก คุณแอบแปะโพสต์อิทหวานเลี่ยนไร้ชื่อไว้ใต้แก้วให้บาริสต้า วันนี้เธอเอาโพสต์อิทมาวางเทียบกับใบสั่งกาแฟที่คุณเพิ่งเขียน",
+    "hookEn": "Every rainy day you leave a cheesy anonymous Post-it under your cup for the barista. Today she lays one next to the order slip you just wrote.",
+    "tropeInspirationTh": "ซีรีส์เกาหลีสารภาพรักวันฝนตกกับแอดมีเรอร์นิรนาม",
+    "tropeInspirationEn": "K-drama rainy-day confession and the secret admirer trope",
+    "difficulty": 2,
+    "estimatedMinutes": 13,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.rainy-cafe",
+    "secondaryBackdropId": "backdrop.rainy-bus-stop",
+    "bgmId": "audio.bgm.bed",
+    "relationship": {
+      "primaryLabelTh": "ใจบาริสต้า",
+      "primaryLabelEn": "Barista's Heart",
+      "secondaryLabelTh": "ความนิรนาม",
+      "secondaryLabelEn": "Anonymity",
+      "startPrimary": 35,
+      "startSecondary": 80,
+      "initialStatusTh": "มินท์ถือโพสต์อิทแผ่นที่สี่สิบเจ็ดไว้ในมือ",
+      "initialStatusEn": "Mint is holding Post-it number forty-seven"
+    },
+    "cast": [
+      {
+        "id": "mint-barista",
+        "role": "lead",
+        "nameTh": "มินท์",
+        "nameEn": "Mint",
+        "titleTh": "บาริสต้ากะเย็นผู้จำออเดอร์ทุกคนได้",
+        "titleEn": "Evening Barista Who Remembers Every Order",
+        "assetId": "avatar.f2-cafe",
+        "personalityTh": "สงบ ช่างสังเกต พูดน้อยแต่ประโยคเดียวแทงใจ แอบโรแมนติกกว่าที่หน้าบอก",
+        "personalityEn": "Calm and observant; few words, each one lands; secretly more romantic than her face suggests",
+        "speechStyleTh": "พูดเรียบๆ เหมือนอ่านเมนู แต่ชอบเปรียบทุกอย่างกับกาแฟ เช่น 'คำแถนี้ขมเกินไปนะคะ'",
+        "speechStyleEn": "Speaks flatly like reading a menu, but compares everything to coffee: 'that excuse is over-extracted'",
+        "catchphraseTh": "ลาเต้หวานน้อยเหมือนเดิมนะคะ หรือวันนี้จะหวานเท่าโพสต์อิท",
+        "catchphraseEn": "Your usual low-sugar latte, or as sweet as the Post-its today?",
+        "relationshipTh": "บาริสต้าที่คุณแอบชอบมาตลอดฤดูฝน",
+        "relationshipEn": "The barista you've had a crush on all rainy season",
+        "secretTipTh": "มินท์ไม่ชอบคนอ้อมค้อม แต่ชอบคนที่จำรายละเอียดเล็กๆ ของเธอได้ ยกเรื่องที่เธอเคยเล่าขึ้นมา",
+        "secretTipEn": "Mint dislikes dodging but loves people who remember small details; bring up something she once told you",
+        "isGossipRisk": false
+      },
+      {
+        "id": "khaotu-roommate",
+        "role": "ally",
+        "nameTh": "ข้าวตู",
+        "nameEn": "Khaotu",
+        "titleTh": "รูมเมทผู้ง่วงนอนตลอดกาล",
+        "titleEn": "Eternally Sleepy Roommate",
+        "assetId": "avatar.u2-sleepy",
+        "personalityTh": "ตื่นแค่ตอนได้กลิ่นกาแฟ แต่เวลาตื่นจะฉลาดเฉียบแบบไม่มีใครคาด",
+        "personalityEn": "Only wakes for the smell of coffee, but is shockingly sharp in those brief moments",
+        "speechStyleTh": "พูดยืดยาดเหมือนเพิ่งตื่น ขึ้นต้นด้วย 'อือ...' แล้วตามด้วยแผนที่ใช้ได้จริง",
+        "speechStyleEn": "Drawls like he just woke up, starts with 'mmh...' then delivers a genuinely good plan",
+        "catchphraseTh": "อือ... เขียนด้วยมือซ้ายสิ ลายมือจะได้เหมือนเด็กอนุบาลแทน",
+        "catchphraseEn": "Mmh... write left-handed, then it looks like a kindergartner's",
+        "relationshipTh": "รูมเมทที่รู้ความลับเรื่องโพสต์อิทคนเดียว",
+        "relationshipEn": "Roommate and sole keeper of the Post-it secret",
+        "secretTipTh": "ถ้าขอให้ข้าวตูรับว่าเป็นคนเขียน เขาจะยอม แต่จะหลับคาโต๊ะกลางประโยค",
+        "secretTipEn": "Khaotu will claim authorship if asked, but he'll fall asleep mid-sentence",
+        "isGossipRisk": false
+      },
+      {
+        "id": "pnerd-blogger",
+        "role": "gossip",
+        "nameTh": "พี่เนิร์ด",
+        "nameEn": "P'Nerd",
+        "titleTh": "ขาประจำผู้เขียนรีวิวคาเฟ่ทุกแก้ว",
+        "titleEn": "Regular Who Reviews Every Cup Online",
+        "assetId": "character.glasses-guy",
+        "personalityTh": "สังเกตทุกอย่างในร้านและจดลงสมุด เชื่อว่าตัวเองคือนักสืบประจำคาเฟ่",
+        "personalityEn": "Notes everything in the café into a notebook and believes he is the resident detective",
+        "speechStyleTh": "พูดเหมือนเขียนรีวิว ให้คะแนนทุกอย่างเป็นดาว รวมถึงคำแถของคุณ",
+        "speechStyleEn": "Talks like a written review and rates everything in stars, including your excuses",
+        "catchphraseTh": "ความเนียน สองดาวครึ่ง ความหวาน ห้าดาวเต็ม",
+        "catchphraseEn": "Smoothness, two and a half stars. Sweetness, five full stars",
+        "relationshipTh": "ขาประจำที่นั่งโต๊ะข้างคุณทุกวันฝนตก",
+        "relationshipEn": "Regular who sits next to you every rainy day",
+        "secretTipTh": "พี่เนิร์ดอยากเขียนรีวิวเรื่องรักในคาเฟ่ ถ้าสัญญาว่าจะให้สกู๊ปพิเศษ เขาจะปิดสมุดทันที",
+        "secretTipEn": "P'Nerd wants a café love story; promise him an exclusive and he closes his notebook",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ไฟดับทั้งร้าน ทุกคนต้องหลบฝนที่ป้ายรถเมล์หน้าร้าน มินท์เปิดโหลแก้วที่เก็บโพสต์อิทครบสี่สิบเจ็ดแผ่น แล้วขอให้คนเขียนอ่านแผ่นแรกออกเสียง",
+    "plotTwistEn": "A blackout hits the café and everyone shelters at the bus stop outside. Mint opens a jar holding all forty-seven Post-its and asks the writer to read the first one aloud.",
+    "carryOverItemTh": "โพสต์อิทแผ่นที่สี่สิบแปดที่ยังไม่ได้แปะ",
+    "carryOverItemEn": "Post-it Number 48, Never Delivered",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.rainy-cafe",
+        "locationHeaderTh": "คาเฟ่หัวมุม ฝนตกหนักตอนห้าโมงเย็น",
+        "locationHeaderEn": "Corner Café, Heavy Rain at 5 PM",
+        "narrationTh": "*ฝนกระหน่ำกระจกร้านจนวิวข้างนอกเป็นสีเทานุ่มๆ มินท์วางลาเต้หวานน้อยลงตรงหน้าคุณ แต่วันนี้เธอไม่เดินกลับ เธอวางโพสต์อิทสีเหลืองข้างใบสั่งกาแฟที่คุณเพิ่งเขียน ตัว ห ของทั้งสองแผ่นหางม้วนเหมือนกันเป๊ะ*",
+        "narrationEn": "*Rain hammers the window until the street turns soft grey. Mint sets down your low-sugar latte, but today she doesn't walk away. She lays a yellow Post-it beside the order slip you just wrote. The same curly loop shows on both.*",
+        "leadLineTh": "แปลกดีนะคะ ลายมือในใบสั่งกาแฟของคุณ เหมือนคนที่เขียนว่า 'ฝนตกทีไร อยากเป็นร่มให้เธอ' เลย",
+        "leadLineEn": "Funny thing. The handwriting on your order slip looks just like whoever wrote 'whenever it rains, I wish I were your umbrella.'",
+        "choices": [
+          {
+            "id": "c1-font",
+            "labelTh": "อ้างว่าลายมือนี้คือฟอนต์ยอดนิยมที่ครูประถมสอนทั้งประเทศ",
+            "labelEn": "Claim it's a popular handwriting style every Thai primary teacher drills",
+            "tone": "playful",
+            "primaryDelta": 0,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-umbrella",
+            "labelTh": "ทำเป็นสนใจแต่ประโยคในโพสต์อิท แล้วถามว่าเธอชอบมันไหม",
+            "labelEn": "Act intrigued by the line itself and ask whether she liked it",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": -5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-copycat",
+            "labelTh": "บอกว่าคุณเองก็ได้โพสต์อิทแบบนี้ และกำลังตามหาคนเขียนเหมือนกัน",
+            "labelEn": "Say you've been getting notes like this too and are hunting the writer",
+            "tone": "bold",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.rainy-cafe",
+        "locationHeaderTh": "โต๊ะริมหน้าต่าง ข้างขาประจำนักรีวิว",
+        "locationHeaderEn": "Window Table Next to the Café Reviewer",
+        "narrationTh": "*พี่เนิร์ดเลื่อนแว่นขึ้นแล้วเปิดสมุดหน้าที่เขียนว่า 'คดีโพสต์อิท' ข้างใน มีตารางบันทึกว่าโพสต์อิททุกแผ่นปรากฏวันเดียวกับที่คุณนั่งโต๊ะนี้ ข้าวตูที่นั่งหลับอยู่ฝั่งตรงข้ามลืมตาขึ้นครึ่งหนึ่ง*",
+        "narrationEn": "*P'Nerd pushes up his glasses and opens a notebook page titled 'The Post-it Case.' Inside, a table shows every note appeared on days you sat at this table. Khaotu, dozing across from you, opens one eye halfway.*",
+        "leadLineTh": "พี่เนิร์ดบอกว่าสถิติสี่สิบเจ็ดจากสี่สิบเจ็ดนะคะ บังเอิญได้แม่นยิ่งกว่าเครื่องชงกาแฟของร้านอีก",
+        "leadLineEn": "P'Nerd says it's forty-seven out of forty-seven. That's more consistent than our espresso machine.",
+        "choices": [
+          {
+            "id": "c2-khaotu",
+            "labelTh": "ชี้ไปที่ข้าวตูแล้วบอกว่าเขาคือคนเขียน แค่เขินจนต้องแกล้งหลับ",
+            "labelEn": "Point at Khaotu: he wrote them and fakes sleep out of shyness",
+            "tone": "risky",
+            "primaryDelta": -10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-rain-fan",
+            "labelTh": "อ้างว่าคุณแค่ชอบมาวันฝนตก และคนเขียนคงมาวันฝนตกเหมือนกัน",
+            "labelEn": "Say you just love rainy days, and the writer must love them too",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.rainy-bus-stop",
+        "locationHeaderTh": "ป้ายรถเมล์หน้าร้าน ไฟดับทั้งซอย",
+        "locationHeaderEn": "Bus Stop Outside, Whole Street in Blackout",
+        "narrationTh": "*พล็อตทวิสต์! ไฟดับพรึบทั้งซอย ทุกคนวิ่งไปหลบใต้หลังคาป้ายรถเมล์ มินท์กอดโหลแก้วใบใหญ่ไว้แนบอก ข้างในคือโพสต์อิทสีเหลืองครบสี่สิบเจ็ดแผ่น เธอเปิดฝาโหลท่ามกลางเสียงฝน*",
+        "narrationEn": "*Plot twist! The whole street blacks out and everyone runs for the bus-stop shelter. Mint hugs a large glass jar to her chest, holding all forty-seven yellow Post-its. She opens the lid over the sound of rain.*",
+        "leadLineTh": "มินท์เก็บไว้ทุกแผ่นเลยนะคะ ถ้าคนเขียนอยู่ตรงนี้ ช่วยอ่านแผ่นแรกให้ฟังหน่อยได้ไหม มินท์อยากรู้ว่าเสียงจริงเป็นยังไง",
+        "leadLineEn": "I kept every single one. If the writer is here, could you read the first one aloud? I want to know what the real voice sounds like.",
+        "choices": [
+          {
+            "id": "c3-read",
+            "labelTh": "รับโพสต์อิทแผ่นแรกมาอ่านเสียงสั่นๆ แต่แกล้งทำเป็นอ่านให้ข้าวตู",
+            "labelEn": "Read the first note in a shaky voice, pretending it's for Khaotu",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-nerd",
+            "labelTh": "สัญญาว่าจะให้พี่เนิร์ดได้สกู๊ปพิเศษ ถ้าเขาช่วยอ่านแทน",
+            "labelEn": "Promise P'Nerd an exclusive scoop if he reads it for you",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-recite",
+            "labelTh": "ท่องแผ่นแรกได้โดยไม่ต้องดู แล้วทำเป็นว่าจำมาจากโซเชียล",
+            "labelEn": "Recite note one from memory, then pretend you saw it online",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.rainy-bus-stop",
+        "locationHeaderTh": "ใต้หลังคาป้ายรถเมล์ รถเมล์สาย 8 กำลังมา",
+        "locationHeaderEn": "Under the Shelter, Bus Line 8 Approaching",
+        "narrationTh": "*ไฟหน้ารถเมล์สาย 8 ส่องผ่านม่านฝนเข้ามา นี่คือสายที่มินท์นั่งกลับบ้านทุกวัน พี่เนิร์ดจดอะไรบางอย่างอย่างเร็ว ข้าวตูยืนพิงเสาแล้วกระซิบว่า 'อือ... รถมาแล้ว พูดเลย'*",
+        "narrationEn": "*Bus 8's headlights cut through the rain. It's the line Mint rides home every day. P'Nerd scribbles furiously. Khaotu leans on the pole and whispers, 'mmh... bus is here, say it now.'*",
+        "leadLineTh": "รถมาแล้วค่ะ ถ้ามินท์ขึ้นไป พรุ่งนี้ฝนอาจไม่ตก แล้วโพสต์อิทแผ่นที่สี่สิบแปดก็อาจไม่มีวันมา",
+        "leadLineEn": "The bus is here. If I get on, it might not rain tomorrow, and Post-it forty-eight may never come.",
+        "choices": [
+          {
+            "id": "c4-umbrella",
+            "labelTh": "กางร่มของตัวเองให้เธอแล้วบอกว่าวันนี้จะเป็นร่มให้จริงๆ สักครั้ง",
+            "labelEn": "Open your umbrella over her: today you'll actually be the umbrella",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": -10,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-weather",
+            "labelTh": "เช็กพยากรณ์อากาศในมือถือแล้วยืนยันว่าพรุ่งนี้ฝนตกแน่นอนร้อยเปอร์เซ็นต์",
+            "labelEn": "Check the forecast and swear it'll definitely rain tomorrow",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.rainy-bus-stop",
+        "locationHeaderTh": "บทสรุปท่ามกลางสายฝน",
+        "locationHeaderEn": "Finale in the Rain",
+        "narrationTh": "*ประตูรถเมล์เปิดออกพร้อมเสียงลมเบรก ไฟในซอยกะพริบกลับมาทีละดวง มินท์ยืนอยู่ระหว่างขั้นบันไดรถเมล์กับร่มของคุณ เธอจะก้าวไปทางไหน ขึ้นอยู่กับคำแถที่คุณเพิ่งพูดใต้ฝน*",
+        "narrationEn": "*The bus doors hiss open as the street lights flicker back one by one. Mint stands between the bus step and your umbrella. Which way she goes depends on what you just said in the rain.*",
+        "leadLineTh": "งั้นมินท์ขอตัดสินใจตอนนี้เลยนะคะ...",
+        "leadLineEn": "Then let me decide right now...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ร่มคันเดียวกันใต้ฝนสาย 8",
+        "titleEn": "One Umbrella at the Bus 8 Stop",
+        "epilogueTh": "มินท์โบกมือให้รถเมล์ไปก่อน แล้วก้าวเข้ามาใต้ร่มของคุณ เธอยื่นปากกาให้แล้วบอกว่าแผ่นที่สี่สิบแปดเขียนต่อหน้ากันได้แล้ว คราวนี้ใส่ชื่อด้วยนะคะ",
+        "epilogueEn": "Mint waves the bus away and steps under your umbrella. She hands you a pen and says number forty-eight can be written face to face now. This time, sign your name.",
+        "badgeTh": "ร่มที่มีชื่อเจ้าของ",
+        "badgeEn": "The Umbrella With a Name",
+        "secret": false,
+        "unlockHintTh": "รักษาใจบาริสต้าให้สูงและยอมทิ้งความนิรนามในตอนท้าย",
+        "unlockHintEn": "Keep Barista's Heart high and let go of Anonymity at the end"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "รีวิวห้าดาวที่ทั้งเมืองอ่าน",
+        "titleEn": "The Five-Star Review the Whole City Read",
+        "epilogueTh": "พี่เนิร์ดโพสต์รีวิวคาเฟ่ชื่อ 'คดีโพสต์อิทกับคนขี้แถ' จนไวรัล มินท์ยังไม่ยอมบอกว่าเชื่อหรือไม่ แต่เธอเริ่มแปะโพสต์อิทตอบกลับใต้แก้วคุณ เขียนว่า 'ลายมือยังน่าเกลียดเหมือนเดิม'",
+        "epilogueEn": "P'Nerd's review, 'The Post-it Case and the Smooth Liar,' goes viral. Mint won't say whether she believes you, but she starts leaving replies under your cup: 'Handwriting still terrible.'",
+        "badgeTh": "นักแถสองดาวครึ่ง",
+        "badgeEn": "Two-and-a-Half-Star Excuse Maker",
+        "secret": false,
+        "unlockHintTh": "รักษาความนิรนามไว้สูงจนจบ แม้ใจบาริสต้าจะลังเล",
+        "unlockHintEn": "Keep Anonymity high to the end even if Barista's Heart wavers"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "รถเมล์ไม่รอคนขี้แถ",
+        "titleEn": "The Bus Doesn't Wait for Excuses",
+        "epilogueTh": "ข้าวตูรับว่าเป็นคนเขียน แล้วหลับคาเสาป้ายรถเมล์กลางประโยค มินท์มองคุณที่ยังถือปากกาหมึกเดียวกับโพสต์อิท แล้วขึ้นรถเมล์ไปเงียบๆ พรุ่งนี้ฝนตก แต่โต๊ะริมหน้าต่างมีป้ายจองไว้แล้ว",
+        "epilogueEn": "Khaotu claims authorship, then falls asleep against the bus-stop pole mid-sentence. Mint looks at the pen in your hand, same ink as the notes, and boards silently. Tomorrow it rains, but your window table is reserved.",
+        "badgeTh": "นักเขียนนิรนามตกรถ",
+        "badgeEn": "Anonymous Writer, Missed the Bus",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ใจบาริสต้าและความนิรนามตกพร้อมกัน",
+        "unlockHintEn": "Let both Barista's Heart and Anonymity drop together"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "คำตอบอยู่บนปลอกแก้วตลอดมา",
+        "titleEn": "The Answers Were on the Cup Sleeves",
+        "epilogueTh": "มินท์ถามว่าคุณเคยพลิกดูปลอกแก้วกระดาษบ้างไหม ข้าวตูหยิบปลอกแก้วที่เก็บไว้ในกระเป๋าออกมาสี่สิบเจ็ดอัน ด้านในทุกอันมีคำตอบลายมือมินท์เขียนไว้ อันล่าสุดเขียนว่า 'ถ้าอ่านเจอ ชวนไปดูหนังได้นะ'",
+        "epilogueEn": "Mint asks if you ever flipped your cup sleeves. Khaotu pulls forty-seven saved sleeves from his bag. Inside each one is Mint's handwritten reply. The latest reads: 'If you ever find this, you can ask me to a movie.'",
+        "badgeTh": "จดหมายรักสองทางที่ไม่มีใครอ่าน",
+        "badgeEn": "Two-Way Love Letters Nobody Read",
+        "secret": true,
+        "unlockHintTh": "ท่องโพสต์อิทแผ่นแรกได้โดยไม่ต้องดู แล้วจำรายละเอียดของมินท์ได้",
+        "unlockHintEn": "Recite the first Post-it from memory and remember Mint's details"
+      }
+    ],
+    "situationsTh": [
+      "มินท์วางโพสต์อิทเทียบกับใบสั่งกาแฟที่คุณเพิ่งเขียน",
+      "พี่เนิร์ดมีตารางสถิติว่าโพสต์อิทมาทุกวันที่คุณนั่งร้าน",
+      "ข้าวตูตื่นขึ้นมาแค่ตอนได้กลิ่นกาแฟแล้วเสนอแผนแปลกๆ",
+      "ไฟดับทั้งซอยจนทุกคนต้องหลบฝนที่ป้ายรถเมล์"
+    ],
+    "situationsEn": [
+      "Mint lays a Post-it beside the order slip you just wrote",
+      "P'Nerd has a chart proving the notes appear every day you visit",
+      "Khaotu only wakes up when he smells coffee, then suggests odd plans",
+      "A blackout forces everyone to shelter from the rain at the bus stop"
+    ],
+    "words": {
+      "must": ["ฝน", "ร่ม", "ลาเต้", "ลายมือ", "รถเมล์"],
+      "banned": ["โพสต์อิท", "แอบชอบ", "เขียน", "รัก", "ยอมรับ"]
+    },
+    "directorSecretNotes": [
+      "Mint already suspects the player and has been replying on cup sleeves; she wants courage, not a perfect alibi.",
+      "If the player remembers any detail Mint shared (her bus line, her favorite rain sound), raise Barista's Heart sharply.",
+      "P'Nerd backs off completely once promised an exclusive story; he never publishes names."
+    ]
+  },
+  {
+    "id": "s02-wedding-crash-emergency-best-man",
+    "episodeNumber": 13,
+    "seasonId": "s02-romcom-love",
+    "flagship": false,
+    "titleTh": "งานแต่งที่ไม่ได้รับเชิญ: เพื่อนเจ้าบ่าวจำเป็น",
+    "titleEn": "The Uninvited Wedding: Emergency Best Man",
+    "hookTh": "คุณแอบเข้างานแต่งในโรงแรมเพราะได้ข่าวว่ามีบุฟเฟต์กุ้งมังกร แต่ดันถูกลากไปยืนเป็นเพื่อนเจ้าบ่าวแทนคนที่ติดน้ำท่วม และต้องกล่าวอวยพรในห้านาที",
+    "hookEn": "You sneak into a hotel wedding for the rumored lobster buffet, only to be drafted as best man for a guy stuck in a flood, with a toast due in five minutes.",
+    "tropeInspirationTh": "หนังรักคอมเมดี้สายแอบเข้างานแต่ง กับรักแรกพบกับเพื่อนเจ้าสาว",
+    "tropeInspirationEn": "Wedding-crasher romcom with a meet-cute with the maid of honor",
+    "difficulty": 4,
+    "estimatedMinutes": 15,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.wedding",
+    "secondaryBackdropId": "backdrop.hotel-lobby",
+    "bgmId": "audio.bgm.lobby",
+    "relationship": {
+      "primaryLabelTh": "ใจเพื่อนเจ้าสาว",
+      "primaryLabelEn": "Maid of Honor's Heart",
+      "secondaryLabelTh": "ความเนียนในงาน",
+      "secondaryLabelEn": "Blending In",
+      "startPrimary": 30,
+      "startSecondary": 55,
+      "initialStatusTh": "คุณถือจานกุ้งมังกรสามตัวตอนที่ไมค์ถูกยัดใส่มือ",
+      "initialStatusEn": "You hold three lobsters as a mic is shoved at you"
+    },
+    "cast": [
+      {
+        "id": "fern-maid-of-honor",
+        "role": "lead",
+        "nameTh": "เฟิร์น",
+        "nameEn": "Fern",
+        "titleTh": "เพื่อนเจ้าสาวและน้องสาวแท้ๆ ของเจ้าสาว",
+        "titleEn": "Maid of Honor and the Bride's Sister",
+        "assetId": "avatar.f1-creator",
+        "personalityTh": "คุมงานเป๊ะเหมือนผู้กำกับกองถ่าย จำหน้าแขกได้ทุกคน แต่แพ้ทางคนที่ทำให้เธอหัวเราะ",
+        "personalityEn": "Runs the event like a film director, knows every guest's face, but is weak against people who make her laugh",
+        "speechStyleTh": "พูดเร็ว สั่งงานเป็นข้อๆ ชอบพูด 'ข้อหนึ่ง ข้อสอง' แม้กระทั่งตอนจีบ",
+        "speechStyleEn": "Talks fast in numbered points, 'one, two', even when flirting",
+        "catchphraseTh": "ข้อหนึ่ง คุณไม่อยู่ในลิสต์ ข้อสอง กุ้งมังกรสามตัวมันเยอะไปนะ",
+        "catchphraseEn": "Point one, you're not on the list. Point two, three lobsters is a lot",
+        "relationshipTh": "คนแปลกหน้าที่อาจกลายเป็นคู่เต้นรำคืนนี้",
+        "relationshipEn": "Stranger who might become your dance partner tonight",
+        "secretTipTh": "เฟิร์นเครียดเรื่องงานจนไม่ได้กินอะไรทั้งวัน ยื่นกุ้งให้เธอสักตัวแล้วเธอจะฟังคุณต่อ",
+        "secretTipEn": "Fern hasn't eaten all day from stress; offer her a lobster and she'll keep listening",
+        "isGossipRisk": false
+      },
+      {
+        "id": "boss-groom",
+        "role": "ally",
+        "nameTh": "บอส",
+        "nameEn": "Boss",
+        "titleTh": "เจ้าบ่าวผู้สิ้นหวังหาเพื่อนเจ้าบ่าว",
+        "titleEn": "Desperate Groom Without a Best Man",
+        "assetId": "avatar.m4-biz",
+        "personalityTh": "ใจดี ขี้ตื่นเต้น จำชื่อคนไม่ได้เลยแต่ไม่กล้ายอมรับ เลยทักทุกคนว่า 'เพื่อนรัก'",
+        "personalityEn": "Kind, jittery, terrible with names but too proud to admit it, so he calls everyone 'buddy'",
+        "speechStyleTh": "พูดเสียงสั่นเหมือนจะร้องไห้ตลอด ชอบกอดคนที่เพิ่งเจอกันห้านาที",
+        "speechStyleEn": "Always sounds on the verge of tears and hugs people he met five minutes ago",
+        "catchphraseTh": "เพื่อนรัก! ช่วยเราหน่อย วันนี้วันสำคัญที่สุดในชีวิต",
+        "catchphraseEn": "Buddy! Help me out, it's the biggest day of my life",
+        "relationshipTh": "เจ้าบ่าวที่ทำเป็นจำคุณได้เพราะไม่มีทางเลือก",
+        "relationshipEn": "Groom pretending to remember you because he has no choice",
+        "secretTipTh": "บอสจำอะไรไม่ได้เลย ถ้าคุณเล่าความหลังมั่วๆ เขาจะเสริมให้อย่างซาบซึ้ง",
+        "secretTipEn": "Boss remembers nothing; invent a shared memory and he'll tearfully add details",
+        "isGossipRisk": false
+      },
+      {
+        "id": "auntie-jiw",
+        "role": "gossip",
+        "nameTh": "ป้าจิ๋ว",
+        "nameEn": "Auntie Jiw",
+        "titleTh": "ป้าผู้ถือลิสต์แขกและซองช่วยงาน",
+        "titleEn": "Auntie Holding the Guest List and Envelopes",
+        "assetId": "cast.classroom-r301.gossip-queen.neutral",
+        "personalityTh": "รู้ประวัติแขกทุกคนย้อนหลังสามรุ่น และนับซองช่วยงานแม่นกว่าธนาคาร",
+        "personalityEn": "Knows every guest's history three generations back and counts envelopes better than a bank",
+        "speechStyleTh": "เรียกทุกคนว่า 'หนู' แล้วถามคำถามชวนตกหลุม เช่น 'หนูเป็นลูกบ้านไหนจ๊ะ'",
+        "speechStyleEn": "Calls everyone 'dear' and asks trap questions like 'whose child are you, dear?'",
+        "catchphraseTh": "ซองของหนูชื่ออะไรจ๊ะ ป้าหาไม่เจอเลย",
+        "catchphraseEn": "What name is on your envelope, dear? I can't seem to find it",
+        "relationshipTh": "ญาติฝั่งเจ้าสาวผู้คุมโต๊ะลงทะเบียน",
+        "relationshipEn": "Bride's relative guarding the registration table",
+        "secretTipTh": "ป้าจิ๋วอยากให้หลานสาวมีแฟน ถ้าคุณทำดีกับเฟิร์น ป้าจะแกล้งมองไม่เห็นลิสต์แขก",
+        "secretTipEn": "Auntie Jiw wants her niece to date; be good to Fern and she'll ignore the guest list",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "เพื่อนเจ้าบ่าวตัวจริงมาถึงล็อบบี้โรงแรมทั้งตัวเปียกโชกจากน้ำท่วม เฟิร์นพาคุณลงไปยืนเทียบกันต่อหน้าป้าจิ๋วและลิสต์แขก",
+    "plotTwistEn": "The real best man arrives in the hotel lobby soaked from the flood, and Fern marches you down to stand beside him in front of Auntie Jiw and the guest list.",
+    "carryOverItemTh": "การ์ดสุนทรพจน์ที่เขียนบนกระดาษเช็ดปาก",
+    "carryOverItemEn": "Toast Notes Written on a Napkin",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.wedding",
+        "locationHeaderTh": "ห้องจัดเลี้ยงงานแต่ง โรงแรมริมแม่น้ำ",
+        "locationHeaderEn": "Riverside Hotel Wedding Ballroom",
+        "narrationTh": "*ไฟคริสตัลระยิบระยับเหนือโต๊ะบุฟเฟต์ คุณเพิ่งตักกุ้งมังกรตัวที่สามใส่จาน จู่ๆ เจ้าบ่าวก็วิ่งมากอดคุณแน่น ผู้หญิงในชุดเพื่อนเจ้าสาวสีชมพูเดินตามมาพร้อมแท็บเล็ตและสายตาที่ไม่ยิ้มเลย*",
+        "narrationEn": "*Crystal lights sparkle over the buffet. You've just scooped your third lobster when the groom runs over and hugs you tight. A woman in a pink maid-of-honor dress follows with a tablet and eyes that are not smiling.*",
+        "leadLineTh": "ข้อหนึ่ง เพื่อนเจ้าบ่าวติดน้ำท่วม ข้อสอง บอสบอกว่าคุณคือเพื่อนสนิทที่สุด ข้อสาม ฉันไม่เคยเห็นหน้าคุณเลย อธิบายมาค่ะ",
+        "leadLineEn": "Point one, the best man is stuck in a flood. Point two, Boss says you're his closest friend. Point three, I've never seen you before. Explain.",
+        "choices": [
+          {
+            "id": "c1-childhood",
+            "labelTh": "บอกว่าคุณกับบอสเป็นเพื่อนสมัยอนุบาล แต่แยกกันตอนเขาย้ายโรงเรียน",
+            "labelEn": "Claim you and Boss were kindergarten pals until he changed schools",
+            "tone": "sweet",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-caterer",
+            "labelTh": "บอกว่าคุณเป็นผู้ตรวจคุณภาพกุ้งมังกรจากบริษัทจัดเลี้ยง",
+            "labelEn": "Say you're the catering company's lobster quality inspector",
+            "tone": "playful",
+            "primaryDelta": 0,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-lobster-offer",
+            "labelTh": "ยื่นกุ้งมังกรให้เฟิร์นตัวหนึ่ง แล้วบอกว่าเธอดูเหมือนยังไม่ได้กินอะไรเลย",
+            "labelEn": "Offer Fern a lobster and say she looks like she hasn't eaten all day",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": -5,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.wedding",
+        "locationHeaderTh": "หน้าเวทีงานแต่ง ก่อนกล่าวอวยพร",
+        "locationHeaderEn": "Before the Stage, Toast Time Looming",
+        "narrationTh": "*ป้าจิ๋วเดินเข้ามาพร้อมสมุดลิสต์แขกเล่มหนา นิ้วไล่หาชื่อทีละบรรทัด บอสเล่าความหลังที่คุณเพิ่งแต่งขึ้นอย่างซาบซึ้งจนน้ำตาคลอ พิธีกรประกาศว่า 'ขอเชิญเพื่อนเจ้าบ่าวขึ้นกล่าวอวยพรครับ'*",
+        "narrationEn": "*Auntie Jiw arrives with a thick guest book, running a finger down each line. Boss tearfully embellishes the backstory you just invented. The emcee announces, 'Please welcome the best man for the toast!'*",
+        "leadLineTh": "ป้าจิ๋วหาชื่อคุณไม่เจอนะคะ แต่พิธีกรเรียกแล้ว ข้อเดียวเลย คุณจะขึ้นเวทีหรือจะหนีไปพร้อมกุ้ง",
+        "leadLineEn": "Auntie Jiw can't find your name, but the emcee is calling. Just one point: are you taking the stage, or running off with the lobster?",
+        "choices": [
+          {
+            "id": "c2-napkin-speech",
+            "labelTh": "คว้ากระดาษเช็ดปากมาเขียนสุนทรพจน์ แล้วขอให้เฟิร์นช่วยบอกชื่อเจ้าสาว",
+            "labelEn": "Scribble a toast on a napkin and ask Fern to whisper the bride's name",
+            "tone": "risky",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-envelope",
+            "labelTh": "ยัดซองเปล่าให้ป้าจิ๋วแล้วบอกว่าเงินโอนเข้าบัญชีบ่าวสาวไปแล้ว",
+            "labelEn": "Hand Auntie Jiw an empty envelope: you already sent money by transfer",
+            "tone": "playful",
+            "primaryDelta": -10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.hotel-lobby",
+        "locationHeaderTh": "ล็อบบี้โรงแรม พรมแดงเปียกน้ำ",
+        "locationHeaderEn": "Hotel Lobby, Rain-Soaked Red Carpet",
+        "narrationTh": "*พล็อตทวิสต์! ประตูหมุนของล็อบบี้หมุนวนแล้วผู้ชายในชุดสูทเปียกโชกก็ก้าวออกมา ถือรองเท้าหนังไว้ในมือ ประกาศว่า 'เพื่อนเจ้าบ่าวมาแล้ว!' เฟิร์นจูงคุณลงมายืนข้างเขาต่อหน้าป้าจิ๋วทันที*",
+        "narrationEn": "*Plot twist! The revolving door spins and a man in a soaked suit steps out, leather shoes in hand, shouting 'The best man is here!' Fern immediately leads you down to stand right beside him in front of Auntie Jiw.*",
+        "leadLineTh": "ข้อหนึ่ง นี่คือเพื่อนเจ้าบ่าวตัวจริง ข้อสอง คุณคือใคร ข้อสาม ตอบให้ดีนะ เพราะฉันเริ่มชอบสุนทรพจน์บนกระดาษเช็ดปากของคุณแล้ว",
+        "leadLineEn": "Point one, this is the real best man. Point two, who are you? Point three, answer carefully, because I was starting to like your napkin toast.",
+        "choices": [
+          {
+            "id": "c3-backup",
+            "labelTh": "บอกว่าคุณคือเพื่อนเจ้าบ่าวสำรองที่บอสจ้างไว้ในกรณีฉุกเฉินน้ำท่วม",
+            "labelEn": "Say you're the backup best man Boss hired in case of floods",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-honest-lobster",
+            "labelTh": "สารภาพว่ามาเพราะกุ้งมังกร แต่ที่อยู่ต่อเพราะอยากเจอเธออีกรอบ",
+            "labelEn": "Confess you came for lobster but stayed hoping to see her again",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": -10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-towel",
+            "labelTh": "รีบหยิบผ้าเช็ดตัวให้เพื่อนเจ้าบ่าวตัวจริงแล้วทำเป็นพนักงานโรงแรม",
+            "labelEn": "Hand the real best man a towel and pose as hotel staff",
+            "tone": "playful",
+            "primaryDelta": 0,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.hotel-lobby",
+        "locationHeaderTh": "หน้าลิฟต์ล็อบบี้ เพลงโยนช่อดอกไม้ดังจากชั้นบน",
+        "locationHeaderEn": "Lobby Elevators, Bouquet-Toss Music From Upstairs",
+        "narrationTh": "*เสียงเพลงช่วงโยนช่อดอกไม้ดังลอดลงมาจากห้องจัดเลี้ยง ป้าจิ๋วปิดสมุดลิสต์แขกแล้วมองเฟิร์นสลับกับคุณด้วยสายตามีเลศนัย บอสวิ่งลงบันไดมาตะโกนว่า 'เพื่อนรักทั้งสองคน ขึ้นมาเร็ว!'*",
+        "narrationEn": "*Bouquet-toss music drifts down from the ballroom. Auntie Jiw closes the guest book and glances between Fern and you with a knowing look. Boss barrels down the stairs yelling, 'Both of my best buddies, get up here!'*",
+        "leadLineTh": "ป้าจิ๋วยังไม่ได้แจ้งรปภ.นะ ข้อสุดท้าย คุณจะขึ้นไปกับฉัน หรือจะกลับบ้านพร้อมกุ้งในกระเป๋า",
+        "leadLineEn": "Auntie Jiw hasn't called security yet. Final point: are you coming up with me, or going home with lobster in your pockets?",
+        "choices": [
+          {
+            "id": "c4-dance",
+            "labelTh": "ยื่นมือชวนเฟิร์นขึ้นไปเต้นรำ แล้วสัญญาว่าจะใส่ซองช่วยงานจริงๆ",
+            "labelEn": "Offer Fern your hand for a dance and promise a real gift envelope",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-auntie",
+            "labelTh": "หันไปชมป้าจิ๋วว่าลิสต์แขกสวยที่สุดที่เคยเห็น แล้วขอเป็นหลานบุญธรรม",
+            "labelEn": "Praise Auntie Jiw's guest list and ask to be her adopted nephew",
+            "tone": "risky",
+            "primaryDelta": 0,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.hotel-lobby",
+        "locationHeaderTh": "บทสรุปที่ประตูลิฟต์",
+        "locationHeaderEn": "Finale at the Elevator Doors",
+        "narrationTh": "*ประตูลิฟต์เปิดออก เพลงงานแต่งดังชัดขึ้น เฟิร์นยืนอยู่ในลิฟต์ นิ้วค้างอยู่เหนือปุ่มปิดประตู ป้าจิ๋วกอดสมุดลิสต์แขกไว้แน่น คืนนี้คุณจะได้เต้นรำหรือได้เดินออกประตูหมุน ขึ้นอยู่กับคำแถของคุณ*",
+        "narrationEn": "*The elevator doors open and the wedding music swells. Fern stands inside, finger hovering over the close button. Auntie Jiw clutches the guest book. Whether you dance tonight or exit through the revolving door depends on your excuse.*",
+        "leadLineTh": "ข้อสุดท้ายจริงๆ แล้วนะ...",
+        "leadLineEn": "This is truly the final point...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "แขกไม่ได้รับเชิญที่ได้รับเชิญเต้นรำ",
+        "titleEn": "Uninvited Guest, Invited to Dance",
+        "epilogueTh": "เฟิร์นจับมือคุณขึ้นลิฟต์ คุณใส่ซองช่วยงานจริงพร้อมเขียนชื่อตัวเองชัดเจน สุนทรพจน์บนกระดาษเช็ดปากถูกอ่านซ้ำโดยเพื่อนเจ้าบ่าวตัวจริงที่ขอยืมไปเพราะมันดีกว่าของเขา",
+        "epilogueEn": "Fern takes your hand into the elevator. You put in a real envelope with your name clearly written. The real best man borrows your napkin toast because it's better than his.",
+        "badgeTh": "เพื่อนเจ้าบ่าวกิตติมศักดิ์",
+        "badgeEn": "Honorary Best Man",
+        "secret": false,
+        "unlockHintTh": "รักษาใจเพื่อนเจ้าสาวให้สูงและสารภาพอย่างน่ารัก",
+        "unlockHintEn": "Keep the Maid of Honor's Heart high and confess charmingly"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "หลานบุญธรรมของป้าจิ๋ว",
+        "titleEn": "Auntie Jiw's Adopted Nephew",
+        "epilogueTh": "ป้าจิ๋วประกาศกลางงานว่าคุณคือหลานบุญธรรมคนใหม่ แล้วลงชื่อคุณในลิสต์แขกด้วยปากกาแดง เฟิร์นยังไม่เชื่อสักคำแต่ยอมเต้นรำด้วยเพราะป้าสั่ง คุณกลับบ้านพร้อมกุ้งมังกรห่อกลับสองกล่อง",
+        "epilogueEn": "Auntie Jiw announces you as her new adopted nephew and writes your name in the guest book in red pen. Fern doesn't believe a word but dances with you because Auntie insists. You leave with two boxes of lobster.",
+        "badgeTh": "แขกเนียนระดับครอบครัว",
+        "badgeEn": "Family-Level Infiltrator",
+        "secret": false,
+        "unlockHintTh": "ดันความเนียนในงานให้สูงสุดแม้เฟิร์นจะยังไม่ใจอ่อน",
+        "unlockHintEn": "Max out Blending In even if Fern isn't won over"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "กุ้งมังกรหล่นกลางล็อบบี้",
+        "titleEn": "Lobster Down in the Lobby",
+        "epilogueTh": "กุ้งมังกรที่ซ่อนในกระเป๋าเสื้อสูทหล่นลงพรมแดงต่อหน้าป้าจิ๋ว เพื่อนเจ้าบ่าวตัวจริงมองแล้วถามว่า 'นี่ไง คนที่ผมเห็นในคลิปกินฟรีงานแต่งเมื่อเดือนก่อน' รปภ.เชิญคุณออกทางประตูหมุนอย่างสุภาพ",
+        "epilogueEn": "A lobster hidden in your jacket drops onto the red carpet in front of Auntie Jiw. The real best man squints: 'You're the buffet crasher from that viral clip last month.' Security politely escorts you out.",
+        "badgeTh": "นักล่ากุ้งตกงานแต่ง",
+        "badgeEn": "Busted Lobster Hunter",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ใจเพื่อนเจ้าสาวและความเนียนตกพร้อมกัน",
+        "unlockHintEn": "Let both the Maid of Honor's Heart and Blending In crash"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ช่อดอกไม้ลอยตกใส่มือคนผิด",
+        "titleEn": "The Bouquet Lands in the Wrong Hands",
+        "epilogueTh": "คุณกลับขึ้นห้องจัดเลี้ยงพอดีจังหวะเจ้าสาวโยนช่อดอกไม้ มันลอยข้ามหัวสาวๆ ทั้งแถวมาตกใส่มือคุณ เฟิร์นหัวเราะจนต้องนั่งลง แล้วบอกว่าเดือนหน้ามีงานแต่งเพื่อนอีกงาน คราวนี้เธอจะเชิญคุณอย่างเป็นทางการ",
+        "epilogueEn": "You reenter the ballroom just as the bride tosses the bouquet. It sails over the whole line and lands in your hands. Fern laughs so hard she sits down, then says there's another wedding next month, and this time she'll officially invite you.",
+        "badgeTh": "ผู้รับช่อดอกไม้โดยไม่ได้ตั้งใจ",
+        "badgeEn": "Accidental Bouquet Catcher",
+        "secret": true,
+        "unlockHintTh": "ยื่นกุ้งให้เฟิร์นตั้งแต่แรกและสารภาพความจริงที่ล็อบบี้",
+        "unlockHintEn": "Offer Fern lobster early and confess the truth in the lobby"
+      }
+    ],
+    "situationsTh": [
+      "เจ้าบ่าวกอดคุณแน่นและประกาศว่าคุณคือเพื่อนเจ้าบ่าวแทน",
+      "ป้าจิ๋วไล่หาชื่อคุณในลิสต์แขกทีละบรรทัด",
+      "พิธีกรเรียกเพื่อนเจ้าบ่าวขึ้นกล่าวอวยพรขณะคุณถือกุ้งมังกร",
+      "เพื่อนเจ้าบ่าวตัวจริงมาถึงล็อบบี้ทั้งตัวเปียกโชก"
+    ],
+    "situationsEn": [
+      "The groom hugs you and announces you as the replacement best man",
+      "Auntie Jiw searches the guest list for your name line by line",
+      "The emcee calls the best man for a toast while you're holding lobster",
+      "The real best man arrives in the lobby completely soaked"
+    ],
+    "words": {
+      "must": ["กุ้งมังกร", "ลิสต์แขก", "ซอง", "เต้นรำ", "เพื่อนรัก"],
+      "banned": ["บุฟเฟต์", "ฟรี", "ไม่ได้รับเชิญ", "แอบเข้า", "หิว"]
+    },
+    "directorSecretNotes": [
+      "Boss genuinely cannot remember anyone; any invented shared memory is confirmed by him with tearful extra detail.",
+      "Fern is charmed by honesty plus humor; flat denials make her colder, playful truth makes her warmer.",
+      "Auntie Jiw is matchmaking Fern; if the player treats Fern kindly, the guest-list threat quietly disappears."
+    ]
+  },
+  {
+    "id": "s02-loy-krathong-secret-date",
+    "episodeNumber": 14,
+    "seasonId": "s02-romcom-love",
+    "flagship": false,
+    "titleTh": "ลอยกระทงหลบแม่: กระทงชื่อเราลอยไปหาป้า",
+    "titleEn": "Sneaky Loy Krathong: Our Named Float Drifts to Auntie",
+    "hookTh": "คุณบอกแม่ว่าไปเวียนเทียนกับเพื่อนผู้หญิง แต่จริงๆ มาเดตลับลอยกระทงกับแฟน แล้วกระทงที่เขียนชื่อคู่ไว้ดันลอยไปติดเท้าป้าข้างบ้านตัวแม่",
+    "hookEn": "You told Mom you were at the temple with a girlfriend, but you're on a secret Loy Krathong date, and your float with both names on it drifts right to Mom's nosiest neighbor.",
+    "tropeInspirationTh": "ละครไทยรักต้องห้ามหลบผู้ใหญ่ในคืนลอยกระทง",
+    "tropeInspirationEn": "Thai drama secret romance hiding from elders on Loy Krathong night",
+    "difficulty": 3,
+    "estimatedMinutes": 13,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.loy-krathong-river",
+    "secondaryBackdropId": "backdrop.temple-fair",
+    "bgmId": "audio.bgm.bed",
+    "relationship": {
+      "primaryLabelTh": "ความไว้ใจของป้ามาลี",
+      "primaryLabelEn": "Auntie Malee's Trust",
+      "secondaryLabelTh": "ความโรแมนติกคืนเพ็ญ",
+      "secondaryLabelEn": "Full-Moon Romance",
+      "startPrimary": 45,
+      "startSecondary": 65,
+      "initialStatusTh": "ป้ามาลีชูกระทงที่เขียนว่า 'ภูมิ+เรา' ขึ้นจากน้ำ",
+      "initialStatusEn": "Auntie Malee lifts a float marked with both names"
+    },
+    "cast": [
+      {
+        "id": "auntie-malee",
+        "role": "lead",
+        "nameTh": "ป้ามาลี",
+        "nameEn": "Auntie Malee",
+        "titleTh": "ป้าข้างบ้านสายตรงถึงแม่",
+        "titleEn": "Next-Door Auntie With a Hotline to Mom",
+        "assetId": "character.gen-4c5c4c",
+        "personalityTh": "เอ็นดูคุณเหมือนลูก แต่รายงานแม่คุณทุกเรื่องภายในสามนาที ใจอ่อนกับเรื่องความรักแบบละครหลังข่าว",
+        "personalityEn": "Loves you like her own child but reports everything to your mom within three minutes; melts for primetime-drama romance",
+        "speechStyleTh": "พูดยาวไม่เว้นวรรค ชอบเล่าเรื่องสมัยสาวๆ แทรกทุกประโยค และเรียกคุณว่า 'ลูก'",
+        "speechStyleEn": "Talks in run-on sentences, inserts stories from her youth everywhere, and calls you 'my child'",
+        "catchphraseTh": "สมัยป้าสาวๆ นะลูก ป้าก็เคยเขียนชื่อใส่กระทงเหมือนกัน",
+        "catchphraseEn": "Back when I was young, my child, I wrote names on floats too",
+        "relationshipTh": "ป้าข้างบ้านที่ดูแลคุณมาตั้งแต่เด็ก",
+        "relationshipEn": "Neighbor auntie who has looked after you since childhood",
+        "secretTipTh": "ถามป้ามาลีเรื่องกระทงสมัยสาวของป้า ป้าจะเล่าเพลินจนลืมโทรหาแม่คุณ",
+        "secretTipEn": "Ask Auntie Malee about her own youthful float; she'll reminisce and forget to call your mom",
+        "isGossipRisk": false
+      },
+      {
+        "id": "phum-boyfriend",
+        "role": "ally",
+        "nameTh": "ภูมิ",
+        "nameEn": "Phum",
+        "titleTh": "แฟนลับนักกีฬาว่ายน้ำ",
+        "titleEn": "Secret Boyfriend and Swimmer",
+        "assetId": "avatar.m3-sporty",
+        "personalityTh": "สุภาพ เรียบร้อย ไหว้ผู้ใหญ่สวยที่สุดในตำบล แต่ตื่นเต้นทีไรจะพูดความจริงหมด",
+        "personalityEn": "Polite, with the best wai in the district, but blurts the truth whenever nervous",
+        "speechStyleTh": "ลงท้ายครับทุกคำ แม้กระทั่งตอนตกใจ เช่น 'เฮ้ยครับ'",
+        "speechStyleEn": "Ends every sentence politely, even when shocked: 'whoa, sir, ma'am'",
+        "catchphraseTh": "สวัสดีครับป้า ผมแค่ผ่านมาครับ ผ่านมาสองชั่วโมงครับ",
+        "catchphraseEn": "Hello Auntie, I was just passing by. For two hours. Respectfully",
+        "relationshipTh": "แฟนที่คบกันลับๆ มาหกเดือน",
+        "relationshipEn": "Boyfriend you've secretly dated for six months",
+        "secretTipTh": "ภูมิว่ายน้ำเก่ง ให้เขาอ้างว่ากำลังเก็บกระทงลอยน้ำเพื่อลดขยะเป็นจิตอาสา",
+        "secretTipEn": "Phum swims well; have him claim he's volunteering to collect floats from the river",
+        "isGossipRisk": false
+      },
+      {
+        "id": "paeng-cousin",
+        "role": "gossip",
+        "nameTh": "น้องแป้ง",
+        "nameEn": "Little Paeng",
+        "titleTh": "ลูกพี่ลูกน้องมัธยมพร้อมมือถือ",
+        "titleEn": "High-School Cousin With a Phone",
+        "assetId": "avatar.u1-highschool",
+        "personalityTh": "เจ้าเล่ห์ น่ารักต่อหน้าผู้ใหญ่ แต่รู้ว่าข้อมูลคือทรัพย์สิน",
+        "personalityEn": "Sly, adorable in front of adults, and fully aware that information is currency",
+        "speechStyleTh": "พูดเสียงหวานแต่ต่อรองเหมือนนักธุรกิจ 'พี่ให้แป้งเท่าไหร่ดีคะ'",
+        "speechStyleEn": "Sweet voice, negotiates like a businesswoman: 'so how much is this worth to you?'",
+        "catchphraseTh": "แป้งถ่ายไว้แล้วนะคะ แต่แป้งยังไม่ได้ส่งให้ใคร",
+        "catchphraseEn": "I already took a photo, but I haven't sent it to anyone. Yet",
+        "relationshipTh": "ลูกพี่ลูกน้องที่มากับป้ามาลี",
+        "relationshipEn": "Cousin who came with Auntie Malee",
+        "secretTipTh": "น้องแป้งรับสินบนเป็นลูกชิ้นปิ้ง ซื้อให้ไม้เดียวเธอจะลบรูปทันที",
+        "secretTipEn": "Paeng accepts grilled meatballs as bribes; one skewer and she deletes the photo",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ป้ามาลีโทรหาแม่คุณไม่ติด จึงพาทุกคนเดินไปหาแม่ตัวจริงที่งานวัด ซึ่งแม่กำลังขายลูกชิ้นปิ้งอยู่ที่ซุ้มหน้าโบสถ์",
+    "plotTwistEn": "Auntie Malee can't reach your mom by phone, so she marches everyone to the temple fair, where your mom is selling grilled meatballs at a stall by the chapel.",
+    "carryOverItemTh": "กระทงใบตองเขียนชื่อคู่ที่เปียกครึ่งใบ",
+    "carryOverItemEn": "Half-Soaked Banana-Leaf Float With Names",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.loy-krathong-river",
+        "locationHeaderTh": "ท่าน้ำริมแม่น้ำ คืนวันเพ็ญเดือนสิบสอง",
+        "locationHeaderEn": "Riverside Pier, Full Moon of the Twelfth Month",
+        "narrationTh": "*พระจันทร์เต็มดวงสะท้อนผิวน้ำระยิบ กระทงหลายร้อยใบลอยละล่อง คุณกับภูมิเพิ่งปล่อยกระทงที่เขียนชื่อคู่ไว้ จู่ๆ ลมพัดย้อน มันลอยวนกลับไปติดเท้าผู้หญิงวัยกลางคนที่ยืนแช่เท้าอยู่ที่ท่าน้ำ ป้ามาลีก้มลงหยิบมันขึ้นมา*",
+        "narrationEn": "*The full moon glitters on the water as hundreds of floats drift past. You and Phum just released your float with both names on it. A gust turns it back, right into the feet of a woman at the pier. Auntie Malee bends and picks it up.*",
+        "leadLineTh": "ภูมิบวกเรา... เอ๊ะ ลายมือนี้ป้าคุ้นนะลูก แม่หนูบอกป้าว่าคืนนี้หนูไปเวียนเทียนกับเพื่อนผู้หญิงไม่ใช่เหรอ",
+        "leadLineEn": "Phum plus... hm, I know this handwriting, my child. Didn't your mom tell me you were at the temple with a girl friend tonight?",
+        "choices": [
+          {
+            "id": "c1-phum-name",
+            "labelTh": "บอกว่าภูมิคือชื่อเพื่อนผู้หญิง เป็นชื่อเล่นที่พ่อแม่เขาอยากได้ลูกชาย",
+            "labelEn": "Claim Phum is your girl friend's nickname; her parents wanted a boy",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-wish",
+            "labelTh": "บอกว่าเขียนชื่อคนที่อยากขอพรให้สอบติด ไม่ใช่ชื่อแฟน",
+            "labelEn": "Say you wrote the name of someone you're praying will pass exams",
+            "tone": "sweet",
+            "primaryDelta": 5,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-auntie-story",
+            "labelTh": "ถามป้าว่าสมัยสาวๆ ป้าเคยเขียนชื่อใครใส่กระทงบ้าง",
+            "labelEn": "Ask Auntie whose name she wrote on her float when she was young",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 0,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.loy-krathong-river",
+        "locationHeaderTh": "ริมตลิ่ง ข้างซุ้มขายกระทง",
+        "locationHeaderEn": "Riverbank by the Float Stall",
+        "narrationTh": "*ภูมิโผล่ขึ้นมาจากหลังซุ้มขายกระทง ยกมือไหว้ป้ามาลีอย่างงดงามที่สุดในชีวิต ส่วนน้องแป้งยืนอยู่ข้างป้า ยกมือถือขึ้นโชว์รูปที่ถ่ายคุณกับภูมิจับมือกันตอนปล่อยกระทง แล้วยิ้มหวาน*",
+        "narrationEn": "*Phum emerges from behind the float stall and gives Auntie Malee the most beautiful wai of his life. Little Paeng, beside her, holds up a photo of you two holding hands as you released the float, and smiles sweetly.*",
+        "leadLineTh": "อ้าว นี่ใครล่ะลูก ไหว้สวยเชียว แต่แป้งบอกป้าว่าสองคนนี้จับมือกันนะ ป้าตาไม่ดีแล้ว ช่วยอธิบายให้ป้าฟังหน่อย",
+        "leadLineEn": "Oh my, who's this? Lovely wai. But Paeng says you two were holding hands. My eyes aren't what they used to be, so explain it to me, dear.",
+        "choices": [
+          {
+            "id": "c2-volunteer",
+            "labelTh": "แนะนำภูมิว่าเป็นจิตอาสาเก็บกระทงลดขยะ ที่จับมือคือช่วยพยุงไม่ให้ตกน้ำ",
+            "labelEn": "Introduce Phum as a river-cleanup volunteer who stopped you falling in",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-bribe",
+            "labelTh": "แอบส่งสายตาให้น้องแป้งว่าจะเลี้ยงลูกชิ้นปิ้งถ้าเธอลบรูป",
+            "labelEn": "Signal Paeng that grilled meatballs await if she deletes the photo",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.temple-fair",
+        "locationHeaderTh": "งานวัดหน้าโบสถ์ ซุ้มลูกชิ้นปิ้งแม่",
+        "locationHeaderEn": "Temple Fair by the Chapel, Mom's Meatball Stall",
+        "narrationTh": "*พล็อตทวิสต์! ป้ามาลีโทรหาแม่ไม่ติด เลยจูงทุกคนเดินลัดเข้างานวัด ไฟหลากสีกะพริบ เสียงชิงช้าสวรรค์ดังเอี๊ยด และที่ซุ้มลูกชิ้นปิ้งหน้าโบสถ์ แม่ของคุณกำลังพัดเตาถ่านอยู่ แม่เงยหน้าขึ้นพอดี*",
+        "narrationEn": "*Plot twist! Unable to reach your mom, Auntie Malee leads everyone into the temple fair. Colored lights blink and the Ferris wheel creaks. At the meatball stall by the chapel, your mom is fanning the charcoal. She looks up right on cue.*",
+        "leadLineTh": "แม่จ๋า! ป้าเจอลูกเธอที่ท่าน้ำ บอกว่ามาเวียนเทียน แต่มากับหนุ่มไหว้สวยคนนี้ ป้าว่าเธอต้องฟังเองนะ",
+        "leadLineEn": "Dear! I found your child at the pier. Said they were at the temple, but they came with this young man with the lovely wai. You should hear this yourself.",
+        "choices": [
+          {
+            "id": "c3-temple",
+            "labelTh": "ชี้ไปที่โบสถ์แล้วบอกว่าก็มาวัดจริงๆ นี่ไง แค่แวะท่าน้ำก่อน",
+            "labelEn": "Point at the chapel: you did come to the temple, just via the pier",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-introduce",
+            "labelTh": "จับมือภูมิแล้วแนะนำกับแม่ตรงๆ ว่านี่คือคนที่อยากให้แม่รู้จัก",
+            "labelEn": "Take Phum's hand and tell Mom this is someone you want her to meet",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-help-stall",
+            "labelTh": "บอกว่าภูมิเป็นพนักงานพาร์ทไทม์ที่คุณหามาช่วยแม่ขายลูกชิ้น",
+            "labelEn": "Say Phum is a part-timer you recruited to help Mom sell meatballs",
+            "tone": "bold",
+            "primaryDelta": 0,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.temple-fair",
+        "locationHeaderTh": "หน้าเตาถ่าน ลูกชิ้นไหม้ไปสามไม้",
+        "locationHeaderEn": "At the Grill, Three Skewers Burning",
+        "narrationTh": "*แม่วางพัดลงช้าๆ ลูกชิ้นบนเตาไหม้ไปสามไม้โดยไม่มีใครสนใจ น้องแป้งหยิบลูกชิ้นที่ยังดีไปกินหนึ่งไม้แล้วกดลบรูปต่อหน้าคุณ ภูมิยืนไหว้ค้างอยู่อย่างนั้นมาสองนาทีแล้ว*",
+        "narrationEn": "*Mom slowly sets down her fan. Three skewers burn unnoticed. Paeng helps herself to a good one and deletes the photo in front of you. Phum has been frozen in a wai for two full minutes.*",
+        "leadLineTh": "แม่เธอยังไม่พูดอะไรเลยนะลูก ป้าว่านี่แหละช่วงสำคัญ เหมือนละครตอนจบเลย พูดอะไรสักอย่างสิ",
+        "leadLineEn": "Your mom hasn't said a word yet, my child. This is the big moment, like a drama finale. Say something!",
+        "choices": [
+          {
+            "id": "c4-help-grill",
+            "labelTh": "หยิบพัดมาช่วยแม่ย่างลูกชิ้นแล้วขอโทษที่ไม่บอกตั้งแต่แรก",
+            "labelEn": "Take the fan, help Mom grill, and apologize for hiding it",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-moon",
+            "labelTh": "ชี้พระจันทร์แล้วบอกว่าคืนวันเพ็ญห้ามโกรธกัน เป็นความเชื่อโบราณ",
+            "labelEn": "Point at the moon: it's ancient lore that no one may be angry tonight",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.temple-fair",
+        "locationHeaderTh": "บทสรุปใต้แสงจันทร์งานวัด",
+        "locationHeaderEn": "Finale Under the Temple Fair Moon",
+        "narrationTh": "*พลุดอกแรกของคืนแตกกระจายเหนือโบสถ์ แสงทองสาดลงบนหน้าแม่ที่กำลังจะเปิดปาก ป้ามาลีกุมมือแน่นเหมือนดูละครหลังข่าว ผลลัพธ์คืนนี้ขึ้นอยู่กับคำแถสุดท้ายของคุณ*",
+        "narrationEn": "*The night's first firework bursts over the chapel, golden light falling on Mom's face as she opens her mouth. Auntie Malee clasps her hands like she's watching primetime drama. Tonight's outcome rides on your last excuse.*",
+        "leadLineTh": "เงียบๆ ทุกคน แม่เธอจะพูดแล้ว...",
+        "leadLineEn": "Quiet, everyone, your mom is about to speak...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "แม่รับรองหนุ่มไหว้สวย",
+        "titleEn": "Mom Approves the Lovely Wai",
+        "epilogueTh": "แม่ยื่นลูกชิ้นไม้ใหญ่ที่สุดให้ภูมิแล้วบอกว่าคราวหน้ามาบ้านตรงๆ ไม่ต้องอ้อมผ่านท่าน้ำ ป้ามาลีน้ำตาซึมแล้วรีบโทรเล่าให้ทั้งซอยฟังว่าละครจบแฮปปี้",
+        "epilogueEn": "Mom hands Phum the biggest skewer and says next time, come to the house directly, no detours via the pier. Auntie Malee tears up and immediately phones the whole street to report a happy ending.",
+        "badgeTh": "ผ่านด่านแม่ในคืนเพ็ญ",
+        "badgeEn": "Passed Mom's Full-Moon Test",
+        "secret": false,
+        "unlockHintTh": "รักษาความไว้ใจของป้ามาลีและเปิดตัวภูมิอย่างจริงใจ",
+        "unlockHintEn": "Keep Auntie Malee's Trust and introduce Phum sincerely"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "พนักงานพาร์ทไทม์ไหว้สวยประจำซุ้ม",
+        "titleEn": "The Politest Part-Timer at the Stall",
+        "epilogueTh": "แม่ไม่เชื่อสักคำ แต่ยื่นผ้ากันเปื้อนให้ภูมิแล้วสั่งให้ย่างลูกชิ้นจนงานเลิก ภูมิขายดีจนลูกชิ้นหมดเกลี้ยงเพราะไหว้ลูกค้าทุกคน คุณได้เดตต่อ แต่หลังเตาถ่าน",
+        "epilogueEn": "Mom believes none of it, hands Phum an apron, and orders him to grill until closing. He sells out by giving every customer a perfect wai. You get your date, just behind a charcoal grill.",
+        "badgeTh": "เดตหลังเตาถ่าน",
+        "badgeEn": "Date Behind the Grill",
+        "secret": false,
+        "unlockHintTh": "ดันความโรแมนติกให้สูงแม้ความไว้ใจของป้าจะลดลง",
+        "unlockHintEn": "Push Full-Moon Romance high even as Auntie's Trust slips"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "กระทงล่มกลางงานวัด",
+        "titleEn": "Float Sunk at the Temple Fair",
+        "epilogueTh": "ภูมิตื่นเต้นจนหลุดปากว่า 'คบกันหกเดือนแล้วครับ ทุกวันพุธที่บอกว่าไปติวครับ' แม่วางพัดแล้วยึดมือถือคุณหนึ่งเดือน ป้ามาลีเล่าเรื่องนี้ในงานวัดทุกปีหลังจากนั้น",
+        "epilogueEn": "Phum panics and blurts, 'We've dated six months, every Wednesday you thought was tutoring, ma'am.' Mom confiscates your phone for a month, and Auntie Malee retells the story at every temple fair after.",
+        "badgeTh": "ตำนานเล่าขานประจำงานวัด",
+        "badgeEn": "Annual Temple Fair Legend",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความไว้ใจและความโรแมนติกตกพร้อมกัน",
+        "unlockHintEn": "Let Auntie Malee's Trust and Full-Moon Romance both drop"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "แม่ก็มีกระทงลับ",
+        "titleEn": "Mom Has a Secret Float Too",
+        "epilogueTh": "ลุงขายข้าวโพดซุ้มข้างๆ เดินมายื่นกระทงให้แม่ บนนั้นเขียนชื่อแม่กับลุง ทั้งซุ้มเงียบกริบ ก่อนแม่จะหัวเราะแล้วบอกว่าเราสองคนแม่ลูกต่างคนต่างเก็บความลับกันคนละเรื่อง คืนนั้นทุกคนลอยกระทงด้วยกันสี่ใบ",
+        "epilogueEn": "The corn vendor from the next stall hands Mom a float bearing her name and his. Total silence, then Mom laughs and says mother and child were keeping matching secrets. Everyone floats four krathongs together that night.",
+        "badgeTh": "สัญญาความลับแม่ลูก",
+        "badgeEn": "Mother-Child Secret Pact",
+        "secret": true,
+        "unlockHintTh": "ชวนป้ามาลีเล่าเรื่องกระทงสมัยสาว แล้วเปิดตัวภูมิกับแม่ตรงๆ",
+        "unlockHintEn": "Get Auntie Malee reminiscing, then introduce Phum to Mom directly"
+      }
+    ],
+    "situationsTh": [
+      "กระทงที่เขียนชื่อคู่ลอยวนกลับไปติดเท้าป้าข้างบ้าน",
+      "น้องแป้งถ่ายรูปคุณกับภูมิจับมือกันไว้แล้ว",
+      "ภูมิยกมือไหว้ค้างไว้นานจนแขนสั่น",
+      "แม่ตัวจริงขายลูกชิ้นปิ้งอยู่ที่งานวัดห่างไปสองร้อยเมตร"
+    ],
+    "situationsEn": [
+      "Your float with both names drifts back into the neighbor auntie's feet",
+      "Little Paeng already has a photo of you and Phum holding hands",
+      "Phum holds his wai so long his arms start shaking",
+      "Your actual mom is selling grilled meatballs at the fair 200 meters away"
+    ],
+    "words": {
+      "must": ["กระทง", "พระจันทร์", "ลูกชิ้น", "เวียนเทียน", "ไหว้"],
+      "banned": ["แฟน", "เดต", "โกหก", "แอบ", "จับมือ"]
+    },
+    "directorSecretNotes": [
+      "Auntie Malee is a romantic at heart; asking about her youth makes her an ally who softens Mom.",
+      "Mom secretly has her own sweetheart (the corn vendor); sincerity unlocks a mutual-secrets reveal instead of punishment.",
+      "Little Paeng's photo threat ends with any bribe of grilled meatballs."
+    ]
+  },
+  {
+    "id": "s02-beach-sunset-surf-jealousy",
+    "episodeNumber": 15,
+    "seasonId": "s02-romcom-love",
+    "flagship": false,
+    "titleTh": "ทะเลยามเย็น: หึงครูสอนเซิร์ฟกล้ามแน่น",
+    "titleEn": "Beach Sunset: Jealous of the Ripped Surf Coach",
+    "hookTh": "แฟนเห็นคุณหัวเราะคิกคักกับครูสอนเซิร์ฟมาสามเย็นติด ทั้งที่จริงคุณแอบเรียนยืนบนบอร์ดเพื่อจะขอแต่งงานกลางทะเลตอนพระอาทิตย์ตก",
+    "hookEn": "Your boyfriend has watched you giggle with the surf coach three evenings in a row, but you've secretly been learning to stand on a board to propose at sunset.",
+    "tropeInspirationTh": "ละครรักริมทะเลกับมุกหึงผิดคนแบบซีรีส์เกาหลี",
+    "tropeInspirationEn": "Seaside romance with K-drama style misplaced jealousy",
+    "difficulty": 3,
+    "estimatedMinutes": 14,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.beach-sunset",
+    "secondaryBackdropId": "backdrop.karaoke",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "ความใจเย็นของเต้",
+      "primaryLabelEn": "Tae's Calm",
+      "secondaryLabelTh": "แผนขอแต่งงาน",
+      "secondaryLabelEn": "Proposal Plan",
+      "startPrimary": 35,
+      "startSecondary": 75,
+      "initialStatusTh": "เต้ยืนถือมะพร้าวสองลูก จ้องคุณกับครูเซิร์ฟไม่กะพริบ",
+      "initialStatusEn": "Tae holds two coconuts, glaring at you and the coach"
+    },
+    "cast": [
+      {
+        "id": "tae-boyfriend",
+        "role": "lead",
+        "nameTh": "เต้",
+        "nameEn": "Tae",
+        "titleTh": "แฟนวิศวกรผู้คำนวณทุกอย่างแม้แต่ความหึง",
+        "titleEn": "Engineer Boyfriend Who Even Calculates Jealousy",
+        "assetId": "avatar.m1-eng",
+        "personalityTh": "นิ่ง มีเหตุผล ชอบเก็บข้อมูลเป็นตาราง แต่หึงแบบเงียบๆ จนน่ากลัวกว่าตะโกน",
+        "personalityEn": "Calm, logical, tracks data in spreadsheets, and goes silently jealous, scarier than shouting",
+        "speechStyleTh": "พูดเป็นตัวเลขและสถิติ เช่น 'สามวัน หัวเราะสี่สิบสองครั้ง' แล้วจิบน้ำมะพร้าว",
+        "speechStyleEn": "Speaks in numbers and stats, 'three days, forty-two laughs', then sips coconut water",
+        "catchphraseTh": "ผมไม่ได้หึงนะ ผมแค่เก็บสถิติ",
+        "catchphraseEn": "I'm not jealous. I'm just collecting statistics",
+        "relationshipTh": "แฟนที่มาเที่ยวทะเลด้วยกันครั้งแรก",
+        "relationshipEn": "Boyfriend on your first beach trip together",
+        "secretTipTh": "เต้แพ้ทางตัวเลขที่ฟังดูมีเหตุผล แถด้วยสถิติปลอมเขาจะหยุดคิดไปห้าวินาที",
+        "secretTipEn": "Tae is disarmed by plausible numbers; fake statistics freeze him for five seconds",
+        "isGossipRisk": false
+      },
+      {
+        "id": "coach-sun",
+        "role": "ally",
+        "nameTh": "ครูซัน",
+        "nameEn": "Coach Sun",
+        "titleTh": "ครูสอนเซิร์ฟผู้รู้แผนลับ",
+        "titleEn": "Surf Coach Who Knows the Secret Plan",
+        "assetId": "avatar.m2-street",
+        "personalityTh": "อารมณ์ดี ผิวแทน หัวเราะเสียงดังทุกเรื่อง แต่เป็นคนเก็บความลับที่แย่ที่สุดบนชายหาด",
+        "personalityEn": "Sunny, tanned, laughs loudly at everything, and the worst secret keeper on the beach",
+        "speechStyleTh": "พูดภาษาไทยปนศัพท์เซิร์ฟ 'ชิลๆ' 'คลื่นมา' และเรียกทุกคนว่า 'พี่ชาย'",
+        "speechStyleEn": "Mixes Thai with surf slang, 'chill, wave incoming', and calls everyone 'bro'",
+        "catchphraseTh": "ชิลๆ พี่ชาย คลื่นลูกนี้มาเพื่อความรักล้วนๆ",
+        "catchphraseEn": "Chill, bro, this wave is pure love",
+        "relationshipTh": "ครูที่คุณจ้างสอนเซิร์ฟแบบลับๆ สามวัน",
+        "relationshipEn": "Coach you secretly hired for three days of lessons",
+        "secretTipTh": "ครูซันซ่อนแหวนไว้ในกระเป๋ากางเกงว่ายน้ำ อย่าให้เขากระโดดหรือวิ่ง แหวนจะหล่น",
+        "secretTipEn": "Coach Sun hides the ring in his swim shorts; don't let him jump or run",
+        "isGossipRisk": false
+      },
+      {
+        "id": "jenny-vlogger",
+        "role": "gossip",
+        "nameTh": "เจนนี่",
+        "nameEn": "Jenny",
+        "titleTh": "เพื่อนร่วมทริปสายวล็อก",
+        "titleEn": "Trip Buddy and Travel Vlogger",
+        "assetId": "avatar.f1-creator",
+        "personalityTh": "ถ่ายทุกช็อตเหมือนทำสารคดี และชอบเติมเชื้อไฟให้ดราม่าเพราะยอดวิวดี",
+        "personalityEn": "Films everything like a documentary and fans the drama because it gets views",
+        "speechStyleTh": "พากย์สดตลอดเวลา 'และนี่คือช่วงเวลาที่ความรักกำลังสั่นคลอน'",
+        "speechStyleEn": "Narrates live constantly: 'and this is the moment love begins to crack'",
+        "catchphraseTh": "ทุกคนคะ ทะเลสวย แต่ดราม่าสวยกว่า",
+        "catchphraseEn": "Everyone, the sea is gorgeous, but the drama is better",
+        "relationshipTh": "เพื่อนสนิทของเต้ที่ขอติดทริปมาทำคอนเทนต์",
+        "relationshipEn": "Tae's close friend who tagged along for content",
+        "secretTipTh": "เจนนี่อยากได้ฟุตเทจขอแต่งงาน บอกใบ้ว่าจะมีช็อตเด็ด เธอจะช่วยถ่วงเวลาเต้ให้",
+        "secretTipEn": "Jenny wants proposal footage; hint at a big shot coming and she'll stall Tae",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "เต้ลากทุกคนเข้าร้านคาราโอเกะริมหาด แล้วกดเพลงอกหักให้คุณร้องคู่กับครูซันต่อหน้าทุกคน โดยเจนนี่ถ่ายไลฟ์อยู่แถวหน้า",
+    "plotTwistEn": "Tae drags everyone into the beachside karaoke bar and queues a heartbreak duet for you and Coach Sun, with Jenny livestreaming from the front row.",
+    "carryOverItemTh": "กล่องแหวนเปียกน้ำทะเลในกางเกงครูซัน",
+    "carryOverItemEn": "Seawater-Soaked Ring Box",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.beach-sunset",
+        "locationHeaderTh": "ชายหาดยามเย็น ห้าโมงครึ่ง",
+        "locationHeaderEn": "Beach at Sunset, 5:30 PM",
+        "narrationTh": "*ท้องฟ้าเป็นสีส้มอมชมพู คลื่นซัดเข้าฝั่งเป็นจังหวะ คุณเพิ่งล้มจากบอร์ดเซิร์ฟเป็นรอบที่ยี่สิบ ครูซันหัวเราะลั่นแล้วดึงคุณขึ้นจากน้ำ บนหาด เต้ยืนถือมะพร้าวสองลูก หลอดยังไม่ได้เสียบสักลูก*",
+        "narrationEn": "*The sky glows orange-pink as waves roll in. You've just fallen off the surfboard for the twentieth time. Coach Sun laughs and pulls you up. On the sand, Tae stands holding two coconuts, straws still unopened.*",
+        "leadLineTh": "สามเย็นติด หัวเราะกับครูคนนี้สี่สิบสองครั้ง ผมนับไว้ ผมไม่ได้หึงนะ แค่อยากรู้ว่าเรียนอะไรกันนานขนาดนี้",
+        "leadLineEn": "Three evenings, forty-two laughs with this coach. I counted. I'm not jealous, I just want to know what lessons take this long.",
+        "choices": [
+          {
+            "id": "c1-fitness",
+            "labelTh": "อ้างว่าหมอสั่งให้ออกกำลังกายแบบหัวเราะบำบัด วันละสิบสี่ครั้ง",
+            "labelEn": "Claim your doctor prescribed laughter therapy, fourteen laughs a day",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-funny-fall",
+            "labelTh": "บอกว่าที่หัวเราะเพราะตัวเองล้มน่าเกลียดมาก ไม่ได้หัวเราะกับครู",
+            "labelEn": "Say you laugh because your falls are hideous, not because of him",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-stats",
+            "labelTh": "ยิงสถิติกลับว่างานวิจัยพบนักเรียนเซิร์ฟหัวเราะเฉลี่ยวันละยี่สิบครั้ง",
+            "labelEn": "Fire back that studies show surf students laugh twenty times a day",
+            "tone": "bold",
+            "primaryDelta": 0,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.beach-sunset",
+        "locationHeaderTh": "ข้างร่มชายหาด เจนนี่ตั้งกล้องไว้แล้ว",
+        "locationHeaderEn": "Beside the Beach Umbrella, Jenny's Camera Rolling",
+        "narrationTh": "*เจนนี่หันกล้องมาจับหน้าเต้แบบโคลสอัพ พากย์เสียงเบาๆ ว่า 'และนี่คือหัวใจที่กำลังร้าว' ครูซันวิ่งตามมาพร้อมบอร์ด แล้วตบกระเป๋ากางเกงตัวเองดังปุๆ เหมือนกลัวอะไรหล่น เต้มองตามมือครูทันที*",
+        "narrationEn": "*Jenny swings her camera to a close-up of Tae, whispering 'and this is a heart beginning to crack.' Coach Sun jogs over with the board, patting his shorts pocket like he's afraid something will fall out. Tae's eyes follow his hand.*",
+        "leadLineTh": "ทำไมครูต้องตบกระเป๋าทุกครั้งที่มองคุณ ในนั้นมีอะไร ผมขอสมมติฐานที่ดีที่สุดของคุณภายในสิบวินาที",
+        "leadLineEn": "Why does he pat his pocket every time he looks at you? What's in there? Give me your best hypothesis in ten seconds.",
+        "choices": [
+          {
+            "id": "c2-jellyfish",
+            "labelTh": "บอกว่าครูพกน้ำส้มสายชูไว้รักษาแมงกะพรุน เพราะคุณโดนต่อยบ่อย",
+            "labelEn": "Say he carries vinegar for jellyfish stings because you get stung a lot",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-jenny-hint",
+            "labelTh": "กระซิบบอกเจนนี่ว่าถ้าช่วยถ่วงเวลาเต้ คืนนี้เธอจะได้ช็อตเด็ดที่สุดของปี",
+            "labelEn": "Whisper to Jenny: stall Tae and she gets the shot of the year tonight",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.karaoke",
+        "locationHeaderTh": "คาราโอเกะริมหาด ห้องเบอร์ห้า",
+        "locationHeaderEn": "Beachside Karaoke, Room Five",
+        "narrationTh": "*พล็อตทวิสต์! เต้เดินนำทุกคนเข้าร้านคาราโอเกะริมหาด กดรีโมตอย่างใจเย็น จอขึ้นชื่อเพลงคู่อกหักที่เศร้าที่สุดในร้าน ไมค์สองตัวถูกยื่นมาให้คุณกับครูซัน เจนนี่นั่งแถวหน้าพร้อมไลฟ์สด*",
+        "narrationEn": "*Plot twist! Tae leads everyone into the beachside karaoke bar and calmly presses the remote. The saddest heartbreak duet in the catalog fills the screen. Two mics are handed to you and Coach Sun. Jenny sits front row, livestreaming.*",
+        "leadLineTh": "ร้องคู่กันหน่อยสิ ผมอยากวิเคราะห์เคมีระหว่างคุณสองคนจากการประสานเสียง ข้อมูลไม่โกหก",
+        "leadLineEn": "Sing a duet. I want to analyze your chemistry through your harmonies. Data doesn't lie.",
+        "choices": [
+          {
+            "id": "c3-off-key",
+            "labelTh": "ร้องเพี้ยนแบบตั้งใจทุกท่อน เพื่อพิสูจน์ว่าไม่มีเคมีกันเลยสักนิด",
+            "labelEn": "Sing deliberately off-key to prove there's zero chemistry",
+            "tone": "playful",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-dedicate",
+            "labelTh": "เปลี่ยนเนื้อเพลงสดๆ เป็นเพลงขอโทษที่อุทิศให้เต้คนเดียว",
+            "labelEn": "Rewrite the lyrics live into an apology song just for Tae",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": -5,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-swap-mic",
+            "labelTh": "ยื่นไมค์ของครูซันให้เต้ แล้วบอกว่าเพลงคู่นี้ต้องร้องกับคนที่รัก",
+            "labelEn": "Hand Coach Sun's mic to Tae: a duet must be sung with someone you love",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.karaoke",
+        "locationHeaderTh": "ห้องคาราโอเกะ ไฟดิสโก้หมุนช้าๆ",
+        "locationHeaderEn": "Karaoke Room, Disco Light Spinning Slowly",
+        "narrationTh": "*ครูซันเต้นตามจังหวะเพลงเกินเบอร์ จู่ๆ ก็มีเสียงก๊อกเบาๆ กล่องกำมะหยี่สีน้ำเงินกลิ้งออกมาจากขากางเกงว่ายน้ำ หยุดตรงหน้าเท้าเต้พอดี ทั้งห้องเงียบ ยกเว้นเสียงดนตรีที่ยังเล่นต่อ*",
+        "narrationEn": "*Coach Sun dances way too hard to the beat. A soft clack, and a blue velvet box rolls out of his swim shorts, stopping right at Tae's feet. The room goes silent except for the music still playing.*",
+        "leadLineTh": "กล่องแหวน... ออกมาจากกางเกงครูเซิร์ฟ สถิติของผมไม่มีข้อมูลรองรับเหตุการณ์นี้เลย ใครจะอธิบาย",
+        "leadLineEn": "A ring box... from the surf coach's shorts. None of my statistics account for this. Who's explaining?",
+        "choices": [
+          {
+            "id": "c4-kneel",
+            "labelTh": "หยิบกล่องขึ้นมาแล้วคุกเข่าตรงนั้นเลย แม้ไม่ใช่กลางทะเลอย่างที่ซ้อมไว้",
+            "labelEn": "Pick up the box and kneel right there, even if it's not the sea",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": -10,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-coach-ring",
+            "labelTh": "บอกว่าแหวนเป็นของครูซันที่กำลังจะขอแฟนตัวเอง แล้วลากเต้ออกไปดูพระอาทิตย์",
+            "labelEn": "Say the ring is Coach Sun's for his own partner, then drag Tae outside",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.karaoke",
+        "locationHeaderTh": "บทสรุปใต้ไฟดิสโก้",
+        "locationHeaderEn": "Finale Under the Disco Lights",
+        "narrationTh": "*เพลงจบลง จอคาราโอเกะขึ้นคะแนนเก้าสิบเก้าพร้อมเสียงปรบมือปลอมๆ เต้ยืนนิ่งมองกล่องแหวนกับหน้าคุณสลับกัน เจนนี่กลั้นหายใจหลังกล้อง ทุกอย่างขึ้นอยู่กับคำแถสุดท้ายของคุณ*",
+        "narrationEn": "*The song ends and the screen flashes a score of ninety-nine with canned applause. Tae looks from the ring box to your face and back. Jenny holds her breath behind the camera. Everything rides on your final excuse.*",
+        "leadLineTh": "โอเค ผมพร้อมรับข้อมูลชุดสุดท้ายแล้ว...",
+        "leadLineEn": "Okay. I'm ready for the final dataset...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "คำตอบคือร้อยเปอร์เซ็นต์",
+        "titleEn": "The Answer Is One Hundred Percent",
+        "epilogueTh": "เต้นั่งลงบนโซฟาคาราโอเกะแล้วหัวเราะทั้งน้ำตา บอกว่าสามวันนี้เขาหึงครูเซิร์ฟที่เป็นผู้ช่วยขอแต่งงานมาตลอด เขาตอบตกลงแล้วขอให้พรุ่งนี้ไปขอใหม่กลางทะเลอีกรอบ เพราะอยากเห็นคุณยืนบนบอร์ดได้จริงๆ",
+        "epilogueEn": "Tae sinks onto the karaoke sofa laughing through tears, realizing he spent three days jealous of your proposal assistant. He says yes, and asks you to propose again tomorrow at sea, because he wants to see you actually stand on the board.",
+        "badgeTh": "ขอแต่งงานในห้องคาราโอเกะ",
+        "badgeEn": "Karaoke Room Proposal",
+        "secret": false,
+        "unlockHintTh": "ทำให้เต้ใจเย็นลงและเปิดเผยแผนอย่างจริงใจในตอนท้าย",
+        "unlockHintEn": "Calm Tae down and reveal the plan sincerely at the end"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ครูซันโดนขอแต่งงานแทน",
+        "titleEn": "Coach Sun Gets Proposed To Instead",
+        "epilogueTh": "ทุกคนเชื่อว่าแหวนเป็นของครูซัน เจนนี่ไลฟ์จนแฟนของครูเห็นแล้วนั่งรถมาถึงร้านภายในยี่สิบนาที ครูซันต้องคุกเข่าขอแฟนตัวเองแบบไม่ได้ตั้งใจ แผนของคุณยังรอด แต่ต้องซื้อแหวนใหม่",
+        "epilogueEn": "Everyone believes the ring is Coach Sun's. Jenny's stream reaches his girlfriend, who arrives within twenty minutes. Coach Sun ends up kneeling to her by accident. Your plan survives, but you need a new ring.",
+        "badgeTh": "คิวปิดสายพลาด",
+        "badgeEn": "Misfired Cupid",
+        "secret": false,
+        "unlockHintTh": "รักษาแผนขอแต่งงานไว้ให้ลับสุดๆ แม้เต้จะยังหึงอยู่",
+        "unlockHintEn": "Keep the Proposal Plan hidden even while Tae stays jealous"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "คลื่นซัดแผนพัง",
+        "titleEn": "Wiped Out by the Wave",
+        "epilogueTh": "ครูซันกลั้นไม่ไหวตะโกนว่า 'พี่ชาย เขาซ้อมขอพี่แต่งงานมาสามวันแล้ว!' ก่อนคุณจะทันพูดอะไร เต้ตกใจจนทำมะพร้าวหล่นทับกล่องแหวน แหวนกระเด็นเข้าใต้ตู้คาราโอเกะ ร้านต้องปิดชั่วคราวเพื่อหาแหวน",
+        "epilogueEn": "Coach Sun can't hold it: 'Bro, they've been practicing to propose to you for three days!' Tae drops a coconut on the ring box, the ring skids under the karaoke cabinet, and the bar closes temporarily to find it.",
+        "badgeTh": "ผู้ขอแต่งงานที่โดนสปอยล์",
+        "badgeEn": "Spoiled Proposer",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ทั้งความใจเย็นของเต้และแผนลับพังพร้อมกัน",
+        "unlockHintEn": "Let both Tae's Calm and the Proposal Plan collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "เต้ก็พกแหวนมาเหมือนกัน",
+        "titleEn": "Tae Brought a Ring Too",
+        "epilogueTh": "เต้ล้วงกระเป๋าแล้วหยิบกล่องแหวนอีกกล่องออกมา เขาบอกว่าที่เก็บสถิติทุกวันเพราะกำลังคำนวณจังหวะขอคุณแต่งงานเหมือนกัน คะแนนคาราโอเกะเด้งขึ้นร้อยเต็มเหมือนรู้งาน และคลิปของเจนนี่ติดเทรนด์ข้ามคืน",
+        "epilogueEn": "Tae pulls a second ring box from his pocket. He's been collecting statistics to calculate the perfect moment to propose to you. The karaoke score jumps to a perfect hundred as if on cue, and Jenny's clip trends overnight.",
+        "badgeTh": "แหวนสองวงในคืนเดียว",
+        "badgeEn": "Two Rings, One Night",
+        "secret": true,
+        "unlockHintTh": "ยื่นไมค์ให้เต้ร้องคู่ แล้วคุกเข่าทันทีที่กล่องแหวนหล่น",
+        "unlockHintEn": "Hand Tae the duet mic, then kneel the moment the ring box drops"
+      }
+    ],
+    "situationsTh": [
+      "เต้นับได้ว่าคุณหัวเราะกับครูเซิร์ฟสี่สิบสองครั้งในสามวัน",
+      "ครูซันตบกระเป๋ากางเกงว่ายน้ำทุกครั้งที่มองคุณ",
+      "เจนนี่ไลฟ์สดพร้อมพากย์ว่าความรักกำลังร้าว",
+      "เต้กดเพลงคู่อกหักให้คุณร้องกับครูเซิร์ฟในคาราโอเกะ"
+    ],
+    "situationsEn": [
+      "Tae counted forty-two laughs between you and the surf coach in three days",
+      "Coach Sun pats his swim-shorts pocket every time he looks at you",
+      "Jenny livestreams, narrating that love is cracking",
+      "Tae queues a heartbreak duet for you and the coach at karaoke"
+    ],
+    "words": {
+      "must": ["เซิร์ฟ", "คลื่น", "มะพร้าว", "สถิติ", "พระอาทิตย์ตก"],
+      "banned": ["แหวน", "แต่งงาน", "หึง", "ขอโทษ", "ครูหล่อ"]
+    },
+    "directorSecretNotes": [
+      "The player is secretly planning to propose; Coach Sun hides the ring and will drop it if he dances, jumps, or runs.",
+      "Tae responds best to fake-but-plausible statistics; numbers pause his jealousy briefly.",
+      "Tae secretly carries his own ring; the secret ending fires when the player shares the duet with him and kneels fast."
+    ]
+  },
+  {
+    "id": "s02-misty-mountain-fake-couple",
+    "episodeNumber": 16,
+    "seasonId": "s02-romcom-love",
+    "flagship": false,
+    "titleTh": "คาเฟ่บนดอยหมอก: สัญญาแฟนปลอมสามวัน",
+    "titleEn": "Misty Mountain Café: The Three-Day Fake Partner Contract",
+    "hookTh": "คุณจ้างเพื่อนสนิทมาเป็นแฟนปลอมเพื่อหนีการจับคู่ของแม่ แต่แม่ดันตามขึ้นดอยมาตรวจหน้างาน แล้วถามว่า 'เจอกันครั้งแรกที่ไหน' ให้แยกกันตอบ",
+    "hookEn": "You hired your best friend as a fake partner to dodge Mom's matchmaking, but Mom follows you up the mountain and asks you both separately: where did you first meet?",
+    "tropeInspirationTh": "ซีรีส์เกาหลีสัญญารักปลอมที่ค่อยๆ กลายเป็นจริง",
+    "tropeInspirationEn": "K-drama fake-dating contract that slowly turns real",
+    "difficulty": 4,
+    "estimatedMinutes": 15,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.misty-mountain-cafe",
+    "secondaryBackdropId": "backdrop.campsite",
+    "bgmId": "audio.bgm.bed",
+    "relationship": {
+      "primaryLabelTh": "ความเชื่อของแม่",
+      "primaryLabelEn": "Mom's Belief",
+      "secondaryLabelTh": "ใจที่เริ่มหวั่นไหว",
+      "secondaryLabelEn": "Real Feelings",
+      "startPrimary": 40,
+      "startSecondary": 30,
+      "initialStatusTh": "แม่นั่งจิบโกโก้ร้อน วางสมุดคำถามคู่รักไว้บนโต๊ะ",
+      "initialStatusEn": "Mom sips hot cocoa with a couples quiz notebook"
+    },
+    "cast": [
+      {
+        "id": "mom-orn",
+        "role": "lead",
+        "nameTh": "แม่อร",
+        "nameEn": "Mom Orn",
+        "titleTh": "แม่ผู้เชี่ยวชาญการจับคู่ลูก",
+        "titleEn": "Mother and Professional Matchmaker",
+        "assetId": "character.gen-98bcc0",
+        "personalityTh": "รักลูกสุดหัวใจ ดูละครเกาหลีทุกเรื่อง จึงรู้ทันทุกมุกแฟนปลอมในโลก",
+        "personalityEn": "Loves you fiercely and watches every K-drama, so she knows every fake-dating trick in existence",
+        "speechStyleTh": "พูดอ่อนหวานแต่แฝงการสอบสวน ชอบอ้างอิงละคร 'ในละครตอนนี้ เขาจะจับมือกันแล้วนะลูก'",
+        "speechStyleEn": "Sweet tone hiding an interrogation; cites dramas: 'in the series, this is where they'd hold hands'",
+        "catchphraseTh": "แม่ดูละครมาสามร้อยเรื่อง แม่รู้นะว่าสัญญาแฟนปลอมหน้าตาเป็นยังไง",
+        "catchphraseEn": "I've watched three hundred dramas. I know what a fake-dating contract looks like",
+        "relationshipTh": "แม่ที่อยากเห็นลูกมีคู่ก่อนสิ้นปี",
+        "relationshipEn": "Mom determined to see you paired off by year's end",
+        "secretTipTh": "แม่แพ้ช่วงเวลาซึ้งแบบในละคร ถ้าคุณกับชินเผลอทำอะไรน่ารักโดยไม่ตั้งใจ แม่จะเชื่อทันที",
+        "secretTipEn": "Mom melts for drama-style moments; an unplanned sweet gesture convinces her instantly",
+        "isGossipRisk": false
+      },
+      {
+        "id": "chin-fake-partner",
+        "role": "ally",
+        "nameTh": "ชิน",
+        "nameEn": "Chin",
+        "titleTh": "เพื่อนสนิทผู้รับบทแฟนปลอม",
+        "titleEn": "Best Friend Playing the Fake Partner",
+        "assetId": "character.gen-b68b42",
+        "personalityTh": "นิ่ง ตลกหน้าตาย รู้จักคุณมาสิบปี และแอบชอบคุณมาสิบปีเหมือนกัน",
+        "personalityEn": "Deadpan and dry, has known you ten years, and secretly liked you for all ten",
+        "speechStyleTh": "พูดสั้น ตอบตรง ชอบอ้างสัญญา 'ตามข้อสาม ห้ามเรียกผมว่าที่รักต่อหน้าหมา'",
+        "speechStyleEn": "Short, direct answers; quotes the contract: 'per clause three, no pet names in front of dogs'",
+        "catchphraseTh": "ตามสัญญาข้อเจ็ด... เอ่อ ข้อเจ็ดผมเขียนเองนะ อย่าเพิ่งอ่าน",
+        "catchphraseEn": "Per clause seven... uh, I wrote clause seven myself, don't read it yet",
+        "relationshipTh": "เพื่อนสิบปีที่เซ็นสัญญาแฟนปลอมสามวัน",
+        "relationshipEn": "Ten-year friend who signed a three-day fake-dating contract",
+        "secretTipTh": "ชินจำทุกอย่างเกี่ยวกับคุณได้ ถ้าตอบคำถามแม่ไม่ได้ ให้ปล่อยชินตอบ เขาจะเป๊ะจนน่าสงสัย",
+        "secretTipEn": "Chin remembers everything about you; let him answer Mom's questions, suspiciously accurately",
+        "isGossipRisk": false
+      },
+      {
+        "id": "dr-pan",
+        "role": "gossip",
+        "nameTh": "หมอปัณณ์",
+        "nameEn": "Dr. Pan",
+        "titleTh": "ทันตแพทย์ที่แม่หมายมั่นจะจับคู่",
+        "titleEn": "Dentist Mom Hopes You'll Marry",
+        "assetId": "character.glasses-guy",
+        "personalityTh": "สุภาพ ใจดี แต่ช่างสังเกตแบบหมอฟัน มองเห็นทุกรอยยิ้มที่ฝืน",
+        "personalityEn": "Polite and kind but observant like a dentist; spots every forced smile",
+        "speechStyleTh": "พูดเหมือนตรวจฟัน 'อ้าปากกว้างๆ นะครับ เล่าความจริงมา'",
+        "speechStyleEn": "Talks like a dental exam: 'open wide please, and tell me the truth'",
+        "catchphraseTh": "ยิ้มแบบนี้ฟันกรามไม่โผล่ แปลว่ายิ้มไม่จริงครับ",
+        "catchphraseEn": "Your molars don't show when you smile like that. That's a fake smile",
+        "relationshipTh": "ผู้ชายที่แม่พาขึ้นดอยมาด้วยแบบไม่บอกล่วงหน้า",
+        "relationshipEn": "Man Mom brought up the mountain without warning",
+        "secretTipTh": "หมอปัณณ์ไม่ได้อยากถูกจับคู่เหมือนกัน ชวนเขาเป็นพวกแล้วเขาจะช่วยยืนยันเรื่องคุณกับชิน",
+        "secretTipEn": "Dr. Pan doesn't want to be matched either; recruit him and he'll vouch for you and Chin",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "หมอกลงหนักจนถนนลงดอยปิด ทุกคนต้องค้างที่ลานกางเต็นท์ แม่จัดเกมตอบคำถามคู่รักรอบกองไฟทันที และคนแพ้ต้องยอมไปดูตัวกับหมอปัณณ์",
+    "plotTwistEn": "Fog closes the mountain road, stranding everyone at the campsite. Mom immediately runs a couples quiz around the campfire, and the loser must go on a date with Dr. Pan.",
+    "carryOverItemTh": "สัญญาแฟนปลอมฉบับที่ข้อเจ็ดถูกพับไว้",
+    "carryOverItemEn": "Fake-Dating Contract, Clause Seven Folded",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.misty-mountain-cafe",
+        "locationHeaderTh": "คาเฟ่บนดอย หมอกหนาตอนเจ็ดโมงเช้า",
+        "locationHeaderEn": "Mountain Café, Thick Fog at 7 AM",
+        "narrationTh": "*หมอกขาวลอยผ่านระเบียงไม้จนมองไม่เห็นภูเขาฝั่งตรงข้าม คุณกับชินเพิ่งถ่ายรูปคู่ปลอมเสร็จ จู่ๆ แม่ก็เดินออกมาจากม่านหมอกพร้อมโกโก้ร้อน ข้างหลังแม่คือผู้ชายใส่แว่นที่ยิ้มอย่างสุภาพ*",
+        "narrationEn": "*White mist drifts across the wooden terrace, hiding the opposite peak. You and Chin just finished your fake couple photo when Mom steps out of the fog with hot cocoa. Behind her is a bespectacled man smiling politely.*",
+        "leadLineTh": "ลูกจ๋า แม่ขึ้นมาเซอร์ไพรส์ แล้วพาหมอปัณณ์มาเที่ยวด้วยเฉยๆ นะ ไหนลองบอกแม่สิ สองคนเจอกันครั้งแรกที่ไหน ชินไม่ต้องตอบนะลูก",
+        "leadLineEn": "Sweetie, I came to surprise you, and just happened to bring Dr. Pan along. Tell me, where did you two first meet? Chin, don't answer, dear.",
+        "choices": [
+          {
+            "id": "c1-university",
+            "labelTh": "ตอบว่าเจอกันที่ห้องสมุดมหาลัย ตอนแย่งหนังสือเล่มเดียวกันแบบในละคร",
+            "labelEn": "Say you met in the university library fighting over the same book",
+            "tone": "sweet",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-truth-ish",
+            "labelTh": "ตอบตามจริงว่าเจอกันตอนประถม แต่เพิ่งมารู้ใจกันเมื่อเดือนก่อน",
+            "labelEn": "Say truthfully you met in primary school, but only clicked last month",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-app",
+            "labelTh": "บอกว่าเจอกันในแอปหาคู่ แล้วแกล้งทำเป็นอายไม่อยากเล่าต่อ",
+            "labelEn": "Say you met on a dating app, then act too shy to elaborate",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.misty-mountain-cafe",
+        "locationHeaderTh": "ระเบียงไม้ของคาเฟ่ โต๊ะริมหมอก",
+        "locationHeaderEn": "Café Terrace, Table at the Edge of the Mist",
+        "narrationTh": "*แม่จดคำตอบลงสมุดสีชมพู แล้วหันไปถามชินแยกอีกมุม ชินตอบละเอียดยิบ จำได้แม้กระทั่งสีกิ๊บที่คุณติดวันนั้น หมอปัณณ์เลิกคิ้วแล้วกระซิบว่า 'เขาจำแม่นเกินแฟนปลอมนะครับ'*",
+        "narrationEn": "*Mom writes your answer in a pink notebook, then questions Chin in another corner. Chin answers in vivid detail, even the color of your hair clip that day. Dr. Pan raises an eyebrow and whispers, 'He remembers too well for a fake.'*",
+        "leadLineTh": "แปลกนะลูก คำตอบชินละเอียดกว่าของลูกอีก แต่ทำไมสองคนนั่งห่างกันเป็นเมตรเลย ในละครตอนนี้เขาต้องแชร์ผ้าพันคอกันแล้วนะ",
+        "leadLineEn": "Odd, sweetie. Chin's answer is more detailed than yours, but you're sitting a meter apart. In the dramas they'd be sharing a scarf by now.",
+        "choices": [
+          {
+            "id": "c2-scarf",
+            "labelTh": "คลี่ผ้าพันคอพันรอบคอตัวเองกับชินแบบเก้ๆ กังๆ จนเกือบสะดุดเก้าอี้",
+            "labelEn": "Awkwardly wrap one scarf around you and Chin, nearly tripping",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-recruit-pan",
+            "labelTh": "แอบกระซิบหมอปัณณ์ว่าถ้าช่วยกัน เขาจะไม่ต้องถูกจับคู่เหมือนกัน",
+            "labelEn": "Whisper to Dr. Pan that helping you saves him from matchmaking too",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 0,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.campsite",
+        "locationHeaderTh": "ลานกางเต็นท์บนดอย กองไฟตอนสองทุ่ม",
+        "locationHeaderEn": "Mountain Campsite, Campfire at 8 PM",
+        "narrationTh": "*พล็อตทวิสต์! หมอกลงหนักจนเจ้าหน้าที่ปิดถนนลงดอย ทุกคนต้องค้างที่ลานกางเต็นท์ แม่จุดกองไฟแล้วโชว์การ์ดคำถามคู่รักห้าสิบใบที่เตรียมมาจากบ้าน ประกาศว่าคนที่ตอบผิดต้องไปดูตัวกับหมอปัณณ์*",
+        "narrationEn": "*Plot twist! The fog gets so thick that rangers close the road down. Everyone is stuck at the campsite. Mom lights the campfire and fans out fifty couples quiz cards she brought from home: whoever answers wrong goes on a date with Dr. Pan.*",
+        "leadLineTh": "คำถามแรกนะลูก ชินแพ้อาหารอะไร ตอบพร้อมกันนับหนึ่งสองสาม ถ้าไม่ตรงกัน แม่จองร้านอาหารให้ลูกกับหมอพรุ่งนี้เลย",
+        "leadLineEn": "First question, sweetie: what is Chin allergic to? Answer together on three. If you don't match, I'm booking you dinner with the doctor tomorrow.",
+        "choices": [
+          {
+            "id": "c3-shrimp",
+            "labelTh": "ตอบว่าแพ้กุ้ง ทั้งที่จำได้แค่ว่าเขาเคยหน้าบวมตอนกินอะไรสักอย่าง",
+            "labelEn": "Answer shrimp, though you only recall his face swelling once",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-feelings",
+            "labelTh": "ตอบว่าชินแพ้คำว่า 'เพื่อนกัน' แล้วมองหน้าเขาค้างไว้",
+            "labelEn": "Answer: Chin is allergic to the words 'just friends', and hold his gaze",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-pan-vouch",
+            "labelTh": "ขอให้หมอปัณณ์ยืนยันในฐานะแพทย์ว่าคำถามนี้ผิดจรรยาบรรณการแพทย์",
+            "labelEn": "Ask Dr. Pan to rule, as a medical professional, that it's unethical",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.campsite",
+        "locationHeaderTh": "ข้างกองไฟ การ์ดคำถามใบสุดท้าย",
+        "locationHeaderEn": "By the Campfire, the Final Quiz Card",
+        "narrationTh": "*ลมเย็นพัดกระดาษสัญญาแฟนปลอมหลุดจากกระเป๋าชิน มันลอยไปตกใกล้กองไฟ แม่เอื้อมไปหยิบไว้ได้ทันพอดี กระดาษคลี่ออกครึ่งหนึ่ง เผยหัวข้อ 'ข้อเจ็ด' ที่ชินพับเก็บไว้ ชินหน้าซีดกว่าหมอก*",
+        "narrationEn": "*A cold gust blows the fake-dating contract out of Chin's pocket toward the fire. Mom catches it just in time. It unfolds halfway, revealing the heading 'Clause Seven' that Chin kept folded. Chin turns paler than the fog.*",
+        "leadLineTh": "สัญญาแฟนปลอม... แม่รู้อยู่แล้วว่าต้องมี ในละครทุกเรื่องมีหมด แต่ข้อเจ็ดเขียนว่าอะไรลูก ใครจะอ่านให้แม่ฟัง",
+        "leadLineEn": "A fake-dating contract... I knew there'd be one, every drama has it. But what does clause seven say? Who's going to read it to me?",
+        "choices": [
+          {
+            "id": "c4-read-seven",
+            "labelTh": "ขอสัญญามาอ่านข้อเจ็ดออกเสียงเองต่อหน้าทุกคน",
+            "labelEn": "Ask for the contract and read clause seven aloud yourself",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-script",
+            "labelTh": "อ้างว่านี่คือบทละครสั้นที่คุณกับชินกำลังเขียนส่งประกวด",
+            "labelEn": "Claim it's a short-drama script you and Chin are entering in a contest",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": -10,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.campsite",
+        "locationHeaderTh": "บทสรุปใต้ดาวบนดอย",
+        "locationHeaderEn": "Finale Under the Mountain Stars",
+        "narrationTh": "*หมอกเริ่มจางลงเผยให้เห็นดาวเต็มฟ้า ไฟจากกองไฟสะท้อนในแว่นของหมอปัณณ์ แม่ถือสัญญาไว้แน่นเหมือนถือรีโมตตอนละครตอนจบ ชินมองคุณโดยไม่หลบตาเป็นครั้งแรกในรอบสิบปี*",
+        "narrationEn": "*The fog thins to reveal a sky full of stars. Firelight glints in Dr. Pan's glasses. Mom grips the contract like a remote during a season finale. For the first time in ten years, Chin looks at you without looking away.*",
+        "leadLineTh": "ตอนจบของเรื่องนี้ แม่ขอให้ลูกเป็นคนเขียนเองนะ...",
+        "leadLineEn": "The ending of this story, sweetie, I'll let you write yourself...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "แม่เชื่อ เพราะมันจริงไปแล้ว",
+        "titleEn": "Mom Believes It, Because It Became True",
+        "epilogueTh": "แม่ปิดสมุดคำถามแล้วยิ้มว่าไม่ต้องถามต่อแล้ว เพราะสายตาของสองคนตอบหมดแล้ว หมอปัณณ์ขอตัวไปนอนเต็นท์เดี่ยวอย่างโล่งใจ และคุณกับชินนั่งดูดาวด้วยกันโดยไม่มีสัญญาข้อไหนบังคับ",
+        "epilogueEn": "Mom closes the quiz book, smiling that no more questions are needed because your eyes answered everything. Dr. Pan retreats to a solo tent in relief, and you and Chin stargaze with no clause requiring it.",
+        "badgeTh": "สัญญาปลอมที่หมดอายุเพราะรักจริง",
+        "badgeEn": "Contract Voided by Real Love",
+        "secret": false,
+        "unlockHintTh": "ทำให้แม่เชื่อและปล่อยให้ใจหวั่นไหวสูงขึ้นจนจบ",
+        "unlockHintEn": "Win Mom's Belief and let Real Feelings rise to the end"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "บทละครที่แม่ขอเป็นผู้กำกับ",
+        "titleEn": "The Script Mom Insists on Directing",
+        "epilogueTh": "แม่เชื่อว่าเป็นบทละครส่งประกวดจริงๆ และขอเป็นผู้กำกับ สั่งให้คุณกับชินซ้อมฉากจับมือรอบกองไฟสิบสองเทค หมอปัณณ์ได้บทพระเอกคู่แข่ง ทุกคนรอดจากการดูตัว แต่ไม่มีใครได้นอน",
+        "epilogueEn": "Mom believes the script story and appoints herself director, making you and Chin rehearse the hand-holding scene by the fire for twelve takes. Dr. Pan is cast as the rival. Nobody gets set up, and nobody gets sleep.",
+        "badgeTh": "นักแสดงจำเป็นบนดอย",
+        "badgeEn": "Reluctant Mountain Actors",
+        "secret": false,
+        "unlockHintTh": "หลอกแม่ได้สำเร็จแต่ไม่ยอมรับความรู้สึกจริง",
+        "unlockHintEn": "Fool Mom successfully without admitting real feelings"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ดินเนอร์กับหมอฟันพรุ่งนี้หนึ่งทุ่ม",
+        "titleEn": "Dinner With the Dentist, Tomorrow at 7",
+        "epilogueTh": "คำตอบไม่ตรงกันสามข้อติด แม่ยิ้มหวานแล้วจองร้านอาหารให้คุณกับหมอปัณณ์ทันทีผ่านแอป ชินเก็บสัญญาใส่กระเป๋าเงียบๆ หมอปัณณ์กระซิบขอโทษคุณ เพราะเขาก็ไม่อยากไปเหมือนกัน",
+        "epilogueEn": "Three mismatched answers in a row. Mom smiles sweetly and books you dinner with Dr. Pan via app. Chin quietly pockets the contract. Dr. Pan whispers an apology, since he doesn't want to go either.",
+        "badgeTh": "ผู้แพ้เกมคู่รักบนดอย",
+        "badgeEn": "Mountain Couples Quiz Loser",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความเชื่อของแม่และใจหวั่นไหวตกพร้อมกัน",
+        "unlockHintEn": "Let Mom's Belief and Real Feelings both drop"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ข้อเจ็ด: อนุญาตให้รักจริงได้",
+        "titleEn": "Clause Seven: Real Love Permitted",
+        "epilogueTh": "คุณอ่านข้อเจ็ดออกเสียง มันเขียนว่า 'ถ้าคู่สัญญาฝ่ายใดเผลอรักจริง ให้สัญญานี้มีผลตลอดไป' ชินยอมรับว่าเขียนไว้ตั้งแต่ปีแรกที่รู้จักกัน แม่ร้องไห้หนักกว่าดูละครทุกเรื่อง และหมอปัณณ์ขอเป็นพยานเซ็นชื่อ",
+        "epilogueEn": "You read clause seven aloud: 'If either party falls for real, this contract lasts forever.' Chin admits he wrote it the year you met. Mom cries harder than at any drama, and Dr. Pan asks to sign as witness.",
+        "badgeTh": "สัญญาตลอดชีพใต้ดาวดอย",
+        "badgeEn": "Lifetime Contract Under Mountain Stars",
+        "secret": true,
+        "unlockHintTh": "ตอบว่าชินแพ้คำว่าเพื่อนกัน แล้วอ่านข้อเจ็ดด้วยตัวเอง",
+        "unlockHintEn": "Say Chin is allergic to 'just friends', then read clause seven yourself"
+      }
+    ],
+    "situationsTh": [
+      "แม่ตามขึ้นดอยมาเซอร์ไพรส์ พร้อมพาหมอฟันที่อยากจับคู่มาด้วย",
+      "แม่แยกถามคุณกับชินว่าเจอกันครั้งแรกที่ไหน",
+      "ชินตอบเรื่องของคุณละเอียดเกินกว่าแฟนปลอมควรจำได้",
+      "หมอกปิดถนนจนต้องเล่นเกมตอบคำถามคู่รักรอบกองไฟ"
+    ],
+    "situationsEn": [
+      "Mom surprises you on the mountain, bringing the dentist she wants you to date",
+      "Mom questions you and Chin separately about where you first met",
+      "Chin recalls details about you too precisely for a fake partner",
+      "Fog closes the road, forcing a couples quiz around the campfire"
+    ],
+    "words": {
+      "must": ["หมอก", "โกโก้", "กองไฟ", "ผ้าพันคอ", "ละคร"],
+      "banned": ["ปลอม", "สัญญา", "จ้าง", "เพื่อน", "แกล้ง"]
+    },
+    "directorSecretNotes": [
+      "Chin has genuinely loved the player for ten years; clause seven proves it. Let his accuracy create suspicion and warmth at once.",
+      "Mom is easily convinced by spontaneous drama-like moments but instantly spots rehearsed lines.",
+      "Dr. Pan secretly wants out of the matchmaking and becomes an ally if recruited."
+    ]
+  },
+  {
+    "id": "s02-rooftop-bar-fake-durian-heir",
+    "episodeNumber": 17,
+    "seasonId": "s02-romcom-love",
+    "flagship": false,
+    "titleTh": "รูฟท็อปบาร์: ทายาทสวนทุเรียนกำมะลอ",
+    "titleEn": "Rooftop Bar: The Fake Durian Empire Heir",
+    "hookTh": "คุณโม้กับแฟนสาวไฮโซว่าเป็นทายาทสวนทุเรียนพันไร่ คืนนี้แม่ของเธอนัดดินเนอร์บนรูฟท็อปบาร์ แล้ววางซองเช็คเงินสดไว้บนโต๊ะแบบละครเกาหลีเป๊ะ",
+    "hookEn": "You told your high-society girlfriend you're heir to a thousand-acre durian empire. Tonight her mother hosts dinner at a rooftop bar and slides a check envelope across the table, K-drama style.",
+    "tropeInspirationTh": "ละครเกาหลีแม่เศรษฐียื่นซองเงินให้เลิกกับลูก",
+    "tropeInspirationEn": "K-drama rich mother offering an envelope to break up the couple",
+    "difficulty": 4,
+    "estimatedMinutes": 15,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.rooftop-bar",
+    "secondaryBackdropId": "backdrop.night-market",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "การยอมรับของคุณนาย",
+      "primaryLabelEn": "Madam's Approval",
+      "secondaryLabelTh": "ภาพลักษณ์ทายาท",
+      "secondaryLabelEn": "Heir Image",
+      "startPrimary": 25,
+      "startSecondary": 70,
+      "initialStatusTh": "คุณนายเพ็ญวางซองสีทองไว้ข้างแก้วไวน์องุ่นไร้แอลกอฮอล์",
+      "initialStatusEn": "Madam Pen sets a gold envelope beside her glass"
+    },
+    "cast": [
+      {
+        "id": "madam-pen",
+        "role": "lead",
+        "nameTh": "คุณนายเพ็ญ",
+        "nameEn": "Madam Pen",
+        "titleTh": "แม่ไฮโซผู้ถือซองเช็คสีทอง",
+        "titleEn": "Society Mother With the Gold Envelope",
+        "assetId": "character.gen-e94f8c",
+        "personalityTh": "สง่า เย็นชาภายนอก ตรวจสอบประวัติคนได้ไวกว่าธนาคาร แต่มีอดีตที่ไม่มีใครรู้",
+        "personalityEn": "Elegant and icy outside, vets people faster than a bank, but hides a past nobody knows",
+        "speechStyleTh": "พูดช้า สุภาพจนเย็นยะเยือก ลงท้าย 'ค่ะ' ยาวๆ ทุกครั้งที่จับโกหกได้",
+        "speechStyleEn": "Speaks slowly with chilling politeness, drawing out each word whenever she catches a lie",
+        "catchphraseTh": "ซองนี้ไม่ได้ให้เลิกนะคะ ให้ไปเริ่มต้นใหม่... ที่อื่น",
+        "catchphraseEn": "This envelope isn't for breaking up, dear. It's for a fresh start... elsewhere",
+        "relationshipTh": "แม่ของแฟนสาวที่ยังไม่เชื่อเรื่องสวนทุเรียน",
+        "relationshipEn": "Girlfriend's mother who doubts the durian empire",
+        "secretTipTh": "คุณนายเกลียดคนโอ้อวดแต่เคารพคนทำงานหนัก ถ้าเล่าเรื่องการค้าขายจริงๆ เธอจะฟังตั้งใจ",
+        "secretTipEn": "Madam Pen hates show-offs but respects hard workers; real trade stories make her listen closely",
+        "isGossipRisk": false
+      },
+      {
+        "id": "irin-girlfriend",
+        "role": "ally",
+        "nameTh": "ไอริน",
+        "nameEn": "Irin",
+        "titleTh": "แฟนสาวไฮโซผู้ไม่สนเงิน",
+        "titleEn": "Wealthy Girlfriend Who Doesn't Care About Money",
+        "assetId": "avatar.f3-scholar",
+        "personalityTh": "ฉลาด อบอุ่น แอบเบื่อโลกไฮโซ และชอบคุณเพราะคุณทำให้เธอหัวเราะ ไม่ใช่เพราะสวน",
+        "personalityEn": "Smart, warm, quietly bored of high society; likes you for making her laugh, not for orchards",
+        "speechStyleTh": "พูดเบาๆ ใช้ภาษาอังกฤษปนเวลาเครียด และชอบเตะขาคุณใต้โต๊ะเป็นรหัสลับ",
+        "speechStyleEn": "Speaks softly, slips into English when stressed, and kicks your leg under the table as code",
+        "catchphraseTh": "แม่คะ เขาเป็นคนดีจริงๆ นะ... ใช่มั้ย ที่รัก",
+        "catchphraseEn": "Mom, he really is a good person... right, darling?",
+        "relationshipTh": "แฟนที่คบกันมาหนึ่งปี และเริ่มสงสัยเรื่องสวนพันไร่",
+        "relationshipEn": "Girlfriend of a year, starting to doubt the thousand acres",
+        "secretTipTh": "ไอรินรู้ความจริงอยู่แล้วตั้งแต่เดือนที่สาม เตะขาเธอสองครั้งแล้วเธอจะช่วยเปลี่ยนเรื่อง",
+        "secretTipEn": "Irin has known the truth since month three; kick her leg twice and she'll change the subject",
+        "isGossipRisk": false
+      },
+      {
+        "id": "tom-waiter",
+        "role": "gossip",
+        "nameTh": "ต้อม",
+        "nameEn": "Tom",
+        "titleTh": "บริกรรูฟท็อปบาร์และลูกพี่ลูกน้องคุณ",
+        "titleEn": "Rooftop Waiter and Your Cousin",
+        "assetId": "avatar.m2-street",
+        "personalityTh": "อารมณ์ดี ปากไว รักญาติแต่รักทิปมากกว่า และรู้ว่าบ้านคุณขายทุเรียนที่ตลาดนัด",
+        "personalityEn": "Cheerful and loose-lipped; loves family but loves tips more, and knows your family sells durian at the market",
+        "speechStyleTh": "พูดสุภาพแบบพนักงานแต่หลุดภาษาบ้านๆ ทุกสามประโยค เช่น 'รับเครื่องดื่มเพิ่มไหมครับ... เฮ้ยมึง'",
+        "speechStyleEn": "Polite waiter voice that slips into cousin-speak every third line: 'another drink, sir... dude'",
+        "catchphraseTh": "เมนูพิเศษคืนนี้คือทุเรียนหมอนทองครับ... บ้านเราเองนี่",
+        "catchphraseEn": "Tonight's special is Monthong durian, sir... from our own family stall",
+        "relationshipTh": "ญาติที่บังเอิญทำงานรูฟท็อปบาร์ที่คุณนายเลือก",
+        "relationshipEn": "Cousin who happens to work at the bar Madam picked",
+        "secretTipTh": "ให้ทิปต้อมก่อนเขาเปิดปาก เขาจะเปลี่ยนเรื่องสวนทุเรียนเป็นเรื่องอากาศทันที",
+        "secretTipEn": "Tip Tom before he opens his mouth and he'll switch the topic to the weather",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "คุณนายอยากชิมทุเรียนจากสวนตระกูลคุณจึงพาทุกคนลงไปตลาดนัดกลางคืนข้างตึก ซึ่งแม่ตัวจริงของคุณกำลังตะโกนขายทุเรียนอยู่หน้าแผง",
+    "plotTwistEn": "Madam Pen wants to taste your family's durian and leads everyone down to the night market beside the tower, where your real mother is shouting prices at her durian stall.",
+    "carryOverItemTh": "ซองเช็คสีทองที่ยังไม่ได้เปิด",
+    "carryOverItemEn": "Unopened Gold Check Envelope",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.rooftop-bar",
+        "locationHeaderTh": "รูฟท็อปบาร์ชั้นห้าสิบ โต๊ะวีไอพี",
+        "locationHeaderEn": "Fiftieth-Floor Rooftop Bar, VIP Table",
+        "narrationTh": "*ไฟเมืองระยิบระยับไกลสุดตา ดนตรีแจ๊สคลอเบาๆ คุณนายเพ็ญวางซองสีทองลงบนโต๊ะช้าๆ แล้วเลื่อนมาตรงหน้าคุณ ไอรินเตะขาคุณใต้โต๊ะหนึ่งครั้ง และบริกรที่ยืนรอรับออเดอร์คือต้อม ลูกพี่ลูกน้องของคุณเอง*",
+        "narrationEn": "*City lights glitter to the horizon over soft jazz. Madam Pen slowly places a gold envelope on the table and slides it toward you. Irin kicks your leg once under the table, and the waiter standing by is Tom, your own cousin.*",
+        "leadLineTh": "ไอรินเล่าว่าคุณเป็นทายาทสวนทุเรียนพันไร่ ดิฉันค้นชื่อสวนแล้วไม่เจอเลยค่ะ เล่าให้ฟังหน่อยสิคะ สวนอยู่จังหวัดอะไร",
+        "leadLineEn": "Irin tells me you're heir to a thousand-acre durian orchard. I searched for it and found nothing. Do tell me, dear, which province is it in?",
+        "choices": [
+          {
+            "id": "c1-secret-location",
+            "labelTh": "อ้างว่าที่ตั้งสวนเป็นความลับ เพราะกลัวคู่แข่งขโมยสายพันธุ์",
+            "labelEn": "Claim the orchard's location is secret to stop rivals stealing cultivars",
+            "tone": "bold",
+            "primaryDelta": -10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-modest",
+            "labelTh": "บอกว่าจริงๆ ไม่ถึงพันไร่ ไอรินแค่พูดเกินจริงเพราะรัก",
+            "labelEn": "Say it's not quite a thousand acres; Irin exaggerated out of love",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": -5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-tip-tom",
+            "labelTh": "แอบยัดทิปให้ต้อมแล้วสั่งเครื่องดื่มเพิ่มเพื่อซื้อเวลา",
+            "labelEn": "Slip Tom a tip and order another round to buy time",
+            "tone": "playful",
+            "primaryDelta": 0,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.rooftop-bar",
+        "locationHeaderTh": "โต๊ะวีไอพี ของหวานกำลังมา",
+        "locationHeaderEn": "VIP Table, Dessert Arriving",
+        "narrationTh": "*ต้อมยกถาดของหวานมาเสิร์ฟ เป็นข้าวเหนียวทุเรียน เขาวางจานลงแล้วพูดเสียงดังว่า 'หมอนทองล็อตนี้หวานเหมือนที่บ้านเราขายเลยครับ' ไอรินสำลักน้ำ คุณนายเพ็ญหรี่ตามองคุณกับต้อมสลับกัน*",
+        "narrationEn": "*Tom serves dessert: durian with sticky rice. He sets it down and announces, 'This Monthong is as sweet as the ones our family sells!' Irin chokes on her water. Madam Pen narrows her eyes at you and Tom in turn.*",
+        "leadLineTh": "บ้านเรา... บริกรคนนี้รู้จักคุณเหรอคะ ดิฉันว่าหน้าคล้ายกันมากเลยนะคะ",
+        "leadLineEn": "Our family... does this waiter know you, dear? You two look rather alike.",
+        "choices": [
+          {
+            "id": "c2-employee",
+            "labelTh": "บอกว่าต้อมเคยเป็นคนงานในสวน ที่ลาออกมาตามฝันเป็นบาร์เทนเดอร์",
+            "labelEn": "Say Tom used to work at the orchard before chasing his bartender dream",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-cousin",
+            "labelTh": "ยอมรับว่าเป็นญาติ แล้วชมว่าครอบครัวคุณขยันทำงานทุกคน",
+            "labelEn": "Admit he's your cousin and praise how hard your whole family works",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": -10,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.night-market",
+        "locationHeaderTh": "ตลาดนัดกลางคืนข้างตึก แผงทุเรียนแม่",
+        "locationHeaderEn": "Night Market Beside the Tower, Mom's Durian Stall",
+        "narrationTh": "*พล็อตทวิสต์! คุณนายเพ็ญลุกขึ้นแล้วบอกว่าอยากชิมทุเรียนจากสวนคุณเดี๋ยวนี้ ทุกคนลงลิฟต์ห้าสิบชั้นมาถึงตลาดนัดข้างตึก กลิ่นทุเรียนลอยมาแต่ไกล แม่ของคุณยืนโยนลูกทุเรียนอยู่หน้าแผง ตะโกนว่า 'หมอนทองโลละร้อย!'*",
+        "narrationEn": "*Plot twist! Madam Pen stands and insists on tasting your family's durian right now. Fifty floors down, the night market beside the tower smells of durian from afar. Your mom is tossing fruit at her stall, shouting, 'Monthong, a hundred a kilo!'*",
+        "leadLineTh": "นี่หรือคะ สวนพันไร่ของคุณ ดิฉันขอฟังจากปากคุณเองนะคะ ก่อนจะถามคุณป้าคนนั้น",
+        "leadLineEn": "So this is your thousand-acre orchard? I'd like to hear it from you, dear, before I ask that lady.",
+        "choices": [
+          {
+            "id": "c3-flagship",
+            "labelTh": "บอกว่านี่คือแฟล็กชิปสโตร์ทดลองตลาดของแบรนด์ ที่ส่งแม่มาคุมเอง",
+            "labelEn": "Call it the brand's market-test flagship store, run by Mom herself",
+            "tone": "bold",
+            "primaryDelta": -5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-mom-intro",
+            "labelTh": "เดินไปช่วยแม่ยกลังทุเรียน แล้วแนะนำแม่กับคุณนายตรงๆ",
+            "labelEn": "Help Mom lift a durian crate and introduce her to Madam Pen",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": -15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-open-fruit",
+            "labelTh": "คว้ามีดผ่าทุเรียนโชว์ฝีมือ แล้วบอกว่าทายาทตัวจริงต้องผ่าเป็น",
+            "labelEn": "Grab a knife, crack a durian like a pro: true heirs know how",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.night-market",
+        "locationHeaderTh": "หน้าแผงทุเรียน ใต้หลอดไฟสีส้ม",
+        "locationHeaderEn": "In Front of the Durian Stall, Under Orange Bulbs",
+        "narrationTh": "*แม่ของคุณจ้องหน้าคุณนายเพ็ญอยู่นาน แล้วเอามือปิดปาก คุณนายเพ็ญเองก็นิ่งไป ซองสีทองในมือสั่นเล็กน้อย ไอรินมองแม่ตัวเองแบบงงสุดขีด ต้อมกระซิบว่า 'เฮ้ย สองคนนี้รู้จักกันเหรอวะ'*",
+        "narrationEn": "*Your mom stares at Madam Pen for a long moment, then covers her mouth. Madam Pen freezes too, the gold envelope trembling in her hand. Irin looks at her mother in total confusion. Tom whispers, 'Wait, do those two know each other?'*",
+        "leadLineTh": "ทุกอย่างเงียบหมดเลยนะคะ ดิฉันให้โอกาสคุณพูดอีกครั้งเดียว คุณเป็นใครกันแน่คะ",
+        "leadLineEn": "How very quiet everyone is. I'll give you one last chance to speak. Who exactly are you, dear?",
+        "choices": [
+          {
+            "id": "c4-proud",
+            "labelTh": "ยืดอกบอกว่าเป็นลูกแม่ค้าทุเรียน และภูมิใจที่สุดในโลก",
+            "labelEn": "Stand tall: you're a durian vendor's kid and proud of it",
+            "tone": "sweet",
+            "primaryDelta": 25,
+            "secondaryDelta": -15,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-envelope",
+            "labelTh": "หยิบซองสีทองมาแล้วเสนอว่าจะใช้ลงทุนขยายสวนทุเรียนจริงๆ",
+            "labelEn": "Take the gold envelope and pitch investing it in a real orchard",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.night-market",
+        "locationHeaderTh": "บทสรุปกลางตลาดนัดกลางคืน",
+        "locationHeaderEn": "Finale in the Night Market",
+        "narrationTh": "*เสียงตลาดรอบตัวเหมือนหยุดนิ่ง กลิ่นทุเรียนลอยวนอยู่รอบผู้หญิงสองคนที่มองหน้ากัน คุณนายเพ็ญค่อยๆ ยื่นซองสีทองออกมา ว่ามันจะเป็นซองให้เลิกหรือซองแสดงความยินดี ขึ้นอยู่กับคำแถของคุณ*",
+        "narrationEn": "*The market noise seems to freeze. Durian scent swirls around two women staring at each other. Madam Pen slowly holds out the gold envelope. Whether it's a breakup payment or a congratulations gift depends on your excuse.*",
+        "leadLineTh": "ดิฉันตัดสินใจแล้วค่ะ...",
+        "leadLineEn": "I have made my decision, dear...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ทายาทแผงทุเรียนตัวจริง",
+        "titleEn": "True Heir of the Durian Stall",
+        "epilogueTh": "คุณนายเพ็ญเปิดซองออก ข้างในไม่ใช่เช็ค แต่เป็นการ์ดเขียนว่า 'ขอบคุณที่ซื่อสัตย์' เธอบอกว่าทดสอบทุกคนที่คบไอรินแบบนี้ และคุณคือคนแรกที่ผ่าน คืนนั้นทุกคนนั่งกินทุเรียนบนเก้าอี้พลาสติกหน้าแผง",
+        "epilogueEn": "Madam Pen opens the envelope: not a check, but a card reading 'Thank you for your honesty.' She tests everyone who dates Irin, and you're the first to pass. Everyone eats durian on plastic stools at the stall that night.",
+        "badgeTh": "ลูกแม่ค้าผู้ซื่อสัตย์",
+        "badgeEn": "Honest Vendor's Kid",
+        "secret": false,
+        "unlockHintTh": "ดันการยอมรับของคุณนายให้สูง แม้ภาพลักษณ์ทายาทจะพังลง",
+        "unlockHintEn": "Raise Madam's Approval even as your Heir Image crumbles"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "สตาร์ทอัพทุเรียนจากซองเช็ค",
+        "titleEn": "A Durian Startup Funded by the Envelope",
+        "epilogueTh": "คุณนายไม่เชื่อเรื่องสวนพันไร่สักนิด แต่ประทับใจลูกเล่นจนยอมให้เงินในซองเป็นทุนตั้งตัว พร้อมเงื่อนไขว่าต้องมีสวนพันไร่จริงภายในห้าปี คุณได้แฟนต่อ พร้อมงานที่หนักที่สุดในชีวิต",
+        "epilogueEn": "Madam Pen doesn't believe in the thousand acres one bit, but is so amused she turns the envelope into seed funding, on condition you own a real thousand-acre orchard within five years. You keep your girlfriend, and the hardest job of your life.",
+        "badgeTh": "ทายาทพันไร่ภาคบังคับ",
+        "badgeEn": "Mandatory Thousand-Acre Heir",
+        "secret": false,
+        "unlockHintTh": "รักษาภาพลักษณ์ทายาทไว้สูงจนจบด้วยลูกเล่นการค้า",
+        "unlockHintEn": "Keep Heir Image high to the end with business flair"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ทุเรียนหล่นใส่ภาพลักษณ์",
+        "titleEn": "A Durian Lands on Your Image",
+        "epilogueTh": "ต้อมไม่ได้ทิปจึงเล่าหมดว่าคุณเคยใส่เสื้อลายทุเรียนช่วยแม่ขายทุกวันเสาร์ แล้วโชว์รูปในมือถือให้คุณนายดู คุณนายเก็บซองกลับใส่กระเป๋า ไอรินขอเวลาคิดหนึ่งสัปดาห์",
+        "epilogueEn": "Untipped, Tom tells all: you wear a durian-print shirt helping Mom every Saturday, and he shows Madam Pen the photos. She tucks the envelope back in her bag, and Irin asks for a week to think.",
+        "badgeTh": "ทายาทหนามทุเรียนแทง",
+        "badgeEn": "Heir Pricked by Durian Thorns",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ทั้งการยอมรับและภาพลักษณ์ตกพร้อมกัน",
+        "unlockHintEn": "Let Madam's Approval and Heir Image both crash"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "เพื่อนบ้านแผงตลาดเมื่อสามสิบปีก่อน",
+        "titleEn": "Market Stall Neighbors Thirty Years Ago",
+        "epilogueTh": "แม่ของคุณร้องเรียกชื่อเล่นสมัยสาวของคุณนายเพ็ญ ทั้งสองเคยขายของแผงติดกันที่ตลาดนี้เมื่อสามสิบปีก่อน ก่อนคุณนายจะแต่งงานเข้าตระกูลใหญ่ ทั้งคู่กอดกันร้องไห้ ไอรินกับคุณยืนงงพร้อมทุเรียนคนละพู",
+        "epilogueEn": "Your mom calls out Madam Pen's childhood nickname. Thirty years ago they sold goods at neighboring stalls in this very market, before Madam married into wealth. They embrace in tears while you and Irin stand there holding durian.",
+        "badgeTh": "สายสัมพันธ์จากแผงตลาด",
+        "badgeEn": "Bonds From the Market Stall",
+        "secret": true,
+        "unlockHintTh": "แนะนำแม่กับคุณนายตรงๆ แล้วภูมิใจในอาชีพแม่ค้า",
+        "unlockHintEn": "Introduce Mom to Madam Pen directly and own your vendor roots"
+      }
+    ],
+    "situationsTh": [
+      "คุณนายเพ็ญค้นชื่อสวนทุเรียนพันไร่ของคุณแล้วไม่เจอ",
+      "บริกรที่เสิร์ฟโต๊ะคือลูกพี่ลูกน้องของคุณเอง",
+      "ต้อมเผลอพูดว่าทุเรียนหวานเหมือนที่บ้านเราขาย",
+      "แม่ตัวจริงตะโกนขายทุเรียนอยู่ที่ตลาดนัดใต้ตึก"
+    ],
+    "situationsEn": [
+      "Madam Pen searched for your thousand-acre orchard and found nothing",
+      "The waiter serving your table is your own cousin",
+      "Tom blurts that the durian is as sweet as what your family sells",
+      "Your real mother is hawking durian at the night market below"
+    ],
+    "words": {
+      "must": ["ทุเรียน", "ซอง", "หมอนทอง", "ตลาด", "ทายาท"],
+      "banned": ["รวย", "โกหก", "เงิน", "ยากจน", "พันไร่"]
+    },
+    "directorSecretNotes": [
+      "The envelope is a test, not a bribe; honesty about the player's vendor family wins the true ending.",
+      "Madam Pen and the player's mother were stall neighbors decades ago; introducing them directly unlocks the secret ending.",
+      "Tom stays quiet only if tipped early; otherwise he drops one incriminating family detail per scene."
+    ]
+  },
+  {
+    "id": "s02-board-game-cafe-catfish",
+    "episodeNumber": 18,
+    "seasonId": "s02-romcom-love",
+    "flagship": false,
+    "titleTh": "เดตแรกจากแอป: นักวิ่งมาราธอนที่หอบตั้งแต่บันได",
+    "titleEn": "First App Date: The 'Marathoner' Winded by the Stairs",
+    "hookTh": "โปรไฟล์หาคู่ของคุณเขียนว่า 'วิ่งมาราธอน ทำอาหารฝรั่งเศส พูดได้สี่ภาษา' เดตแรกยังไม่ทันทอยลูกเต๋า คุณก็หอบแฮกจากบันไดสามขั้นหน้าร้าน",
+    "hookEn": "Your dating profile says 'marathon runner, French cook, speaks four languages.' Before the first dice roll of your first date, you're wheezing from three steps at the café door.",
+    "tropeInspirationTh": "รอมคอมยุคแอปหาคู่ กับโปรไฟล์ที่เกินจริงไปมาก",
+    "tropeInspirationEn": "Dating-app era romcom with a wildly embellished profile",
+    "difficulty": 2,
+    "estimatedMinutes": 12,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.board-game-cafe",
+    "secondaryBackdropId": "backdrop.gym",
+    "bgmId": "audio.bgm.lobby",
+    "relationship": {
+      "primaryLabelTh": "ความประทับใจของฟ้าใส",
+      "primaryLabelEn": "Fahsai's Interest",
+      "secondaryLabelTh": "โปรไฟล์ที่ยังไม่พัง",
+      "secondaryLabelEn": "Profile Integrity",
+      "startPrimary": 50,
+      "startSecondary": 60,
+      "initialStatusTh": "ฟ้าใสยื่นน้ำเปล่าให้ แล้วถามว่าวิ่งมาราธอนกี่กิโล",
+      "initialStatusEn": "Fahsai hands you water and asks your marathon pace"
+    },
+    "cast": [
+      {
+        "id": "fahsai-date",
+        "role": "lead",
+        "nameTh": "ฟ้าใส",
+        "nameEn": "Fahsai",
+        "titleTh": "นักวิเคราะห์ข้อมูลผู้ตรวจสอบทุกโปรไฟล์",
+        "titleEn": "Data Analyst Who Fact-Checks Every Profile",
+        "assetId": "character.gen-f9ab95",
+        "personalityTh": "ร่าเริง ตรงไปตรงมา ชอบตั้งคำถามเชิงข้อมูล และหัวเราะง่ายกับความล้มเหลวที่ซื่อสัตย์",
+        "personalityEn": "Cheerful and direct, asks data-driven questions, and laughs easily at honest failure",
+        "speechStyleTh": "ถามต่อเนื่องเป็นชุดแบบสัมภาษณ์งาน ปิดท้ายด้วย 'น่าสนใจนะ' ทุกครั้งที่จับได้",
+        "speechStyleEn": "Rapid-fire questions like an interview, ending with 'interesting' whenever she catches you",
+        "catchphraseTh": "ข้อมูลไม่ตรงกันนิดหน่อยนะ แต่ฟ้าชอบตัวแปรที่ไม่คาดคิด",
+        "catchphraseEn": "The data doesn't quite match, but I like unexpected variables",
+        "relationshipTh": "แมตช์แรกจากแอปที่คุยกันมาสองสัปดาห์",
+        "relationshipEn": "First app match you've chatted with for two weeks",
+        "secretTipTh": "ฟ้าใสเบื่อคนสมบูรณ์แบบ ยอมรับข้อเสียแบบตลกๆ หนึ่งอย่าง เธอจะให้คะแนนบวกทันที",
+        "secretTipEn": "Fahsai is bored of perfect people; admit one flaw funnily and she scores you up instantly",
+        "isGossipRisk": false
+      },
+      {
+        "id": "bew-bestfriend",
+        "role": "ally",
+        "nameTh": "บิว",
+        "nameEn": "Bew",
+        "titleTh": "เพื่อนสนิทผู้เขียนโปรไฟล์ให้",
+        "titleEn": "Best Friend Who Wrote Your Profile",
+        "assetId": "avatar.u2-sleepy",
+        "personalityTh": "หวังดีแต่ประเมินคุณสูงเกินจริงตลอด เชื่อว่าโกหกนิดหน่อยคือการตลาด",
+        "personalityEn": "Well-meaning but always overestimates you; believes small lies are just marketing",
+        "speechStyleTh": "ส่งแชตมาเป็นข้อความสั้นรัวๆ พร้อมสติกเกอร์ และเรียกแผนตัวเองว่า 'กลยุทธ์'",
+        "speechStyleEn": "Sends rapid short texts with stickers and calls every idea a 'strategy'",
+        "catchphraseTh": "เชื่อกู นี่คือการตลาด ไม่ใช่โกหก",
+        "catchphraseEn": "Trust me, it's marketing, not lying",
+        "relationshipTh": "เพื่อนที่แอบนั่งโต๊ะหลังร้านคอยส่งคำตอบ",
+        "relationshipEn": "Friend hiding at a back table feeding you answers",
+        "secretTipTh": "บิวพูดฝรั่งเศสได้จริงสามคำ ถ้าโดนทดสอบภาษา ให้บิวพิมพ์มาให้ แต่อย่าเชื่อการออกเสียงของเขา",
+        "secretTipEn": "Bew knows exactly three French words; he'll text them, but don't trust his pronunciation",
+        "isGossipRisk": false
+      },
+      {
+        "id": "p-joe-owner",
+        "role": "gossip",
+        "nameTh": "พี่โจ้",
+        "nameEn": "P'Joe",
+        "titleTh": "เจ้าของร้านบอร์ดเกมและพี่ชายของฟ้าใส",
+        "titleEn": "Board Game Café Owner and Fahsai's Brother",
+        "assetId": "character.gen-2031ce",
+        "personalityTh": "หวงน้องสาวมาก ทำเป็นอธิบายกติกาเกมแต่จริงๆ สอบสวนคุณอยู่",
+        "personalityEn": "Very protective of his sister; pretends to explain game rules while interrogating you",
+        "speechStyleTh": "พูดทุกอย่างเป็นกติกาเกม 'ถ้าโกหก เดินถอยหลังสามช่อง'",
+        "speechStyleEn": "Frames everything as game rules: 'lie, and you move back three spaces'",
+        "catchphraseTh": "ร้านนี้มีกติกาข้อเดียว ห้ามโกงน้องพี่",
+        "catchphraseEn": "This café has one rule: don't cheat my sister",
+        "relationshipTh": "พี่ชายที่ฟ้าใสพามาเดตแรกเพราะร้านเป็นของเขา",
+        "relationshipEn": "Brother whose café Fahsai chose for the date",
+        "secretTipTh": "พี่โจ้แพ้คนที่ชนะเกมแบบแฟร์ๆ ชวนเขาเล่นเกมสั้นๆ แล้วแพ้อย่างมีศักดิ์ศรี",
+        "secretTipEn": "P'Joe respects fair play; challenge him to a quick game and lose with dignity",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ฟ้าใสชวนไปเดตต่อที่ฟิตเนสข้างร้าน เพราะเธอเพิ่งสมัครวิ่งมาราธอนคู่ และอยากเห็นเพซของคุณบนลู่วิ่งก่อนกรอกชื่อคู่หู",
+    "plotTwistEn": "Fahsai suggests continuing the date at the gym next door; she just registered for a pairs marathon and wants to see your pace on a treadmill before naming you as partner.",
+    "carryOverItemTh": "ลูกเต๋าไม้นำโชคจากร้านบอร์ดเกม",
+    "carryOverItemEn": "Lucky Wooden Die From the Café",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.board-game-cafe",
+        "locationHeaderTh": "ร้านบอร์ดเกม หนึ่งทุ่มวันศุกร์",
+        "locationHeaderEn": "Board Game Café, Friday 7 PM",
+        "narrationTh": "*ชั้นวางเกมสูงจรดเพดาน แสงไฟอุ่นๆ ส่องโต๊ะไม้ คุณเดินขึ้นบันไดสามขั้นเข้าร้านแล้วหอบเหมือนเพิ่งวิ่งครบสี่สิบสองกิโล ฟ้าใสมองนาฬิกาสมาร์ตวอทช์ที่ข้อมือคุณ ซึ่งขึ้นว่า 'วันนี้เดินได้ 312 ก้าว'*",
+        "narrationEn": "*Game shelves reach the ceiling under warm lights. You climb three steps into the café and gasp like you just finished forty-two kilometers. Fahsai glances at your smartwatch, which reads 'Today: 312 steps.'*",
+        "leadLineTh": "สวัสดีค่ะ นักวิ่งมาราธอนของฟ้า... สามร้อยสิบสองก้าว น่าสนใจนะ วันนี้วันพักเหรอคะ",
+        "leadLineEn": "Hi, my marathon runner... three hundred twelve steps. Interesting. Rest day today?",
+        "choices": [
+          {
+            "id": "c1-taper",
+            "labelTh": "อธิบายว่าเป็นช่วงพักขาก่อนแข่ง โค้ชห้ามเดินเกินห้าร้อยก้าว",
+            "labelEn": "Explain it's pre-race tapering; your coach caps you at 500 steps",
+            "tone": "bold",
+            "primaryDelta": 0,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-nervous",
+            "labelTh": "บอกว่าไม่ได้หอบเพราะบันได แต่หอบเพราะเจอเธอตัวจริงแล้วตื่นเต้น",
+            "labelEn": "Say it's not the stairs; meeting her in person took your breath away",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-watch",
+            "labelTh": "บอกว่านาฬิกาพังตั้งแต่วิ่งลุยฝนเมื่อวาน เลยนับก้าวผิดหมด",
+            "labelEn": "Claim the watch broke during yesterday's rain run and miscounts",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.board-game-cafe",
+        "locationHeaderTh": "โต๊ะเกมมุมในสุด พี่โจ้มาอธิบายกติกา",
+        "locationHeaderEn": "Corner Game Table, P'Joe Explains the Rules",
+        "narrationTh": "*พี่โจ้วางกล่องเกมลงแรงกว่าปกติ แล้วแนะนำตัวว่าเป็นพี่ชายฟ้าใส เขาเลือกเกมทายใจที่ต้องตอบคำถามเกี่ยวกับตัวเอง โทรศัพท์ของคุณสั่นรัวจากแชตของบิวที่นั่งซ่อนอยู่หลังชั้นเกม*",
+        "narrationEn": "*P'Joe sets down a game box harder than necessary and introduces himself as Fahsai's brother. He picks a truth-guessing game about yourself. Your phone buzzes nonstop with texts from Bew, hiding behind a game shelf.*",
+        "leadLineTh": "เกมนี้ต้องพูดความจริงนะคะ คำถามแรก โปรไฟล์บอกว่าพูดได้สี่ภาษา ลองพูดฝรั่งเศสให้ฟ้าฟังหน่อยสิ อะไรก็ได้",
+        "leadLineEn": "This game requires honesty. First question: your profile says four languages. Say something in French for me, anything.",
+        "choices": [
+          {
+            "id": "c2-bew-french",
+            "labelTh": "อ่านคำฝรั่งเศสสามคำที่บิวพิมพ์มาให้ ด้วยสำเนียงมั่นใจเกินร้อย",
+            "labelEn": "Read Bew's three texted French words with total false confidence",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-joe-game",
+            "labelTh": "ท้าพี่โจ้เล่นเกมสั้นหนึ่งตาก่อน ถ้าแพ้จะตอบทุกคำถามตามจริง",
+            "labelEn": "Challenge P'Joe to one quick game; lose and you answer everything honestly",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.gym",
+        "locationHeaderTh": "ฟิตเนสข้างร้าน ลู่วิ่งเครื่องที่สาม",
+        "locationHeaderEn": "Gym Next Door, Treadmill Number Three",
+        "narrationTh": "*พล็อตทวิสต์! ฟ้าใสยิ้มกว้างแล้วบอกว่ามีเซอร์ไพรส์ เธอพาคุณเดินไปฟิตเนสข้างร้าน ยื่นใบสมัครวิ่งมาราธอนคู่ที่มีช่องชื่อคู่หูว่างอยู่ แล้วกดลู่วิ่งเครื่องที่สามให้เริ่มที่ความเร็วสิบสอง*",
+        "narrationEn": "*Plot twist! Fahsai grins and says she has a surprise. She walks you to the gym next door, hands you a pairs-marathon form with the partner field blank, and starts treadmill three at speed twelve.*",
+        "leadLineTh": "ฟ้าสมัครมาราธอนคู่ไว้ ยังขาดคู่หูคนเดียว ขอดูเพซสักห้านาทีนะคะ แล้วฟ้าจะกรอกชื่อคุณเลย",
+        "leadLineEn": "I signed up for a pairs marathon and I'm one partner short. Just show me your pace for five minutes, and I'll write your name in.",
+        "choices": [
+          {
+            "id": "c3-run",
+            "labelTh": "ขึ้นลู่วิ่งจริงแล้ววิ่งสุดใจ แม้จะรู้ว่าไม่น่ารอดเกินนาทีแรก",
+            "labelEn": "Step on and run your heart out, knowing you won't last a minute",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": -10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-injury",
+            "labelTh": "จับข้อเท้าแล้วอ้างว่าบาดเจ็บจากการซ้อมหนักเมื่อเช้า",
+            "labelEn": "Clutch your ankle and claim a morning training injury",
+            "tone": "risky",
+            "primaryDelta": -10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-walk-together",
+            "labelTh": "ลดความเร็วเหลือสามแล้วชวนเธอเดินคุยข้างกันบนลู่ถัดไป",
+            "labelEn": "Drop the speed to three and invite her to walk and talk beside you",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.gym",
+        "locationHeaderTh": "ข้างลู่วิ่ง จอบอกอัตราการเต้นหัวใจ",
+        "locationHeaderEn": "Beside the Treadmill, Heart-Rate Screen Glowing",
+        "narrationTh": "*จอลู่วิ่งขึ้นอัตราการเต้นหัวใจของคุณเป็นสีแดงกะพริบ พี่โจ้กับบิวโผล่เข้ามาในฟิตเนสพร้อมกัน บิวถือแผ่นพับคอร์สทำอาหารฝรั่งเศสสำหรับมือใหม่ที่ยังไม่ได้แกะ พี่โจ้กอดอกรอคำตอบ*",
+        "narrationEn": "*The treadmill flashes your heart rate in blinking red. P'Joe and Bew enter the gym together. Bew is holding an unopened brochure for a beginner French cooking class. P'Joe folds his arms, waiting.*",
+        "leadLineTh": "หัวใจเต้นร้อยแปดสิบ ทั้งที่เพิ่งเดินได้สองนาที แล้วนั่นคอร์สทำอาหารฝรั่งเศสสำหรับมือใหม่ของใครคะ",
+        "leadLineEn": "Heart rate one-eighty after two minutes of walking. And whose beginner French cooking brochure is that?",
+        "choices": [
+          {
+            "id": "c4-confess-funny",
+            "labelTh": "สารภาพว่าโปรไฟล์คือเวอร์ชันที่อยากเป็น และขอให้เธอช่วยเทรนให้จริง",
+            "labelEn": "Confess the profile is who you hope to be, and ask her to train you",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": -15,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-bew-blame",
+            "labelTh": "ชี้ไปที่บิวแล้วบอกว่าเขาแฮ็กบัญชีแอปแล้วเขียนโปรไฟล์เองทั้งหมด",
+            "labelEn": "Point at Bew: he hacked your app account and wrote the whole profile",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.gym",
+        "locationHeaderTh": "บทสรุปที่เส้นสตาร์ทลู่วิ่ง",
+        "locationHeaderEn": "Finale at the Treadmill Start Line",
+        "narrationTh": "*ลู่วิ่งค่อยๆ หยุดหมุน เสียงเครื่องเงียบลง ฟ้าใสถือปากกาไว้เหนือช่องชื่อคู่หูในใบสมัคร พี่โจ้กับบิวกลั้นหายใจ จะได้ชื่อลงใบสมัครหรือโดนบล็อกในแอป ขึ้นอยู่กับคำแถของคุณ*",
+        "narrationEn": "*The treadmill slowly stops and the machine goes quiet. Fahsai holds her pen over the partner field. P'Joe and Bew hold their breath. Your name on the form or a block on the app, it all depends on your excuse.*",
+        "leadLineTh": "โอเค ฟ้าประมวลผลข้อมูลเสร็จแล้วนะ...",
+        "leadLineEn": "Okay, I've finished processing the data...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "คู่หูมาราธอนมือใหม่",
+        "titleEn": "Rookie Marathon Partner",
+        "epilogueTh": "ฟ้าใสเขียนชื่อคุณลงใบสมัครพร้อมวงเล็บว่า 'มือใหม่ ต้องเทรนหกเดือน' เธอบอกว่าชอบคนที่ยอมรับว่าตัวเองยังไม่เก่งมากกว่าคนที่โปรไฟล์สวย และนัดซ้อมวิ่งเช้าวันเสาร์ที่สวนสาธารณะ",
+        "epilogueEn": "Fahsai writes your name on the form, adding '(beginner, needs six months of training).' She says she prefers someone honest about not being great yet over a perfect profile, and books a Saturday morning run in the park.",
+        "badgeTh": "นักวิ่งที่ซื่อสัตย์ที่สุด",
+        "badgeEn": "The Most Honest Runner",
+        "secret": false,
+        "unlockHintTh": "รักษาความประทับใจให้สูงและยอมรับข้อเสียอย่างมีอารมณ์ขัน",
+        "unlockHintEn": "Keep Fahsai's Interest high and admit flaws with humor"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "บิวได้คู่หูแทน",
+        "titleEn": "Bew Gets the Partner Spot",
+        "epilogueTh": "ฟ้าใสเชื่อครึ่งเดียวว่าบิวเขียนโปรไฟล์ เลยจับบิวกรอกชื่อลงใบสมัครแทนเป็นการลงโทษ บิวต้องวิ่งมาราธอนคู่กับพี่โจ้ ส่วนคุณได้นัดเดตที่สองแบบมีเงื่อนไข ต้องทำอาหารฝรั่งเศสมาให้ชิม",
+        "epilogueEn": "Fahsai half-believes Bew wrote the profile and signs him up as punishment. Bew now runs the pairs marathon with P'Joe, while you get a conditional second date: cook her French food first.",
+        "badgeTh": "ผู้รอดด้วยแพะรับบาป",
+        "badgeEn": "Saved by a Scapegoat",
+        "secret": false,
+        "unlockHintTh": "รักษาโปรไฟล์ไม่ให้พังจนจบ แม้ความประทับใจจะลดลง",
+        "unlockHintEn": "Keep Profile Integrity intact to the end, even as interest dips"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ถูกบล็อกด้วยอัตราการเต้นหัวใจ",
+        "titleEn": "Blocked by Heart Rate",
+        "epilogueTh": "คุณอ้างข้อเท้าเจ็บแต่ดันเดินกลับร้านปกติต่อหน้าทุกคน พี่โจ้ชี้ป้ายกติการ้านแล้วยกเลิกเกม ฟ้าใสยิ้มบางๆ ก่อนกดอันแมตช์ในแอปตรงหน้า พร้อมรีวิวสั้นๆ ว่า 'ข้อมูลไม่น่าเชื่อถือ'",
+        "epilogueEn": "You claim an ankle injury, then walk back to the café perfectly fine in front of everyone. P'Joe points at the house rules and ends the game. Fahsai smiles thinly and unmatches you on the spot: 'Unreliable data.'",
+        "badgeTh": "โปรไฟล์ไม่ผ่านการตรวจสอบ",
+        "badgeEn": "Profile Failed Verification",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความประทับใจและโปรไฟล์พังพร้อมกัน",
+        "unlockHintEn": "Let Fahsai's Interest and Profile Integrity both collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "แชมป์ลูกเต๋าคนโกหกทั้งคู่",
+        "titleEn": "Two-Time Liar's Dice Champions",
+        "epilogueTh": "ฟ้าใสหัวเราะลั่นแล้วสารภาพว่าโปรไฟล์เธอบอกว่า 'ชอบบอร์ดเกม' แต่เธอไม่เคยเล่นเกมไหนชนะเลย ทั้งคู่กลับไปร้านเล่นเกมลูกเต๋าคนโกหกจนตีหนึ่ง และชนะพี่โจ้ได้เป็นครั้งแรกในประวัติศาสตร์ร้าน",
+        "epilogueEn": "Fahsai bursts out laughing and admits her profile says 'loves board games' but she has never won one. You return to the café and play liar's dice until 1 AM, beating P'Joe for the first time in the café's history.",
+        "badgeTh": "คู่โกหกที่ซื่อสัตย์ต่อกัน",
+        "badgeEn": "Honest Pair of Liars",
+        "secret": true,
+        "unlockHintTh": "ท้าพี่โจ้เล่นเกม เดินคุยบนลู่วิ่ง แล้วสารภาพตอนท้าย",
+        "unlockHintEn": "Challenge P'Joe, walk-and-talk on the treadmill, then confess"
+      }
+    ],
+    "situationsTh": [
+      "นาฬิกาของคุณขึ้นว่าวันนี้เดินได้แค่ 312 ก้าว",
+      "พี่ชายของเดตเป็นเจ้าของร้านและเลือกเกมทายความจริง",
+      "บิวแอบส่งคำฝรั่งเศสสามคำมาให้จากหลังชั้นเกม",
+      "ฟ้าใสพาไปฟิตเนสเพื่อดูเพซวิ่งมาราธอนของคุณ"
+    ],
+    "situationsEn": [
+      "Your smartwatch shows only 312 steps today",
+      "Your date's brother owns the café and picks a truth-telling game",
+      "Bew texts you three French words from behind a game shelf",
+      "Fahsai takes you to the gym to check your marathon pace"
+    ],
+    "words": {
+      "must": ["มาราธอน", "ลูกเต๋า", "ลู่วิ่ง", "ฝรั่งเศส", "เพซ"],
+      "banned": ["โปรไฟล์", "โกหก", "เหนื่อย", "แอป", "ขี้เกียจ"]
+    },
+    "directorSecretNotes": [
+      "Fahsai's own profile is also exaggerated; mutual honesty triggers the secret ending.",
+      "P'Joe is protective but fair; losing a game gracefully to him earns his respect.",
+      "Bew's French words are mispronounced; if read aloud, Fahsai (who studied French) giggles rather than gets angry."
+    ]
+  },
+  {
+    "id": "s02-airport-forgotten-birthday",
+    "episodeNumber": 19,
+    "seasonId": "s02-romcom-love",
+    "flagship": false,
+    "titleTh": "ประตูขึ้นเครื่อง: วันนี้วันอะไรนะที่รัก",
+    "titleEn": "Boarding Gate: Babe, What Day Is It Today?",
+    "hookTh": "ก่อนบินไปเที่ยวญี่ปุ่นกับแฟน เขาถามเสียงหวานว่า 'วันนี้วันอะไรนะ' แจ้งเตือนในมือถือของคุณตอบแทน: วันเกิดแฟน ซึ่งคุณลืมสนิท",
+    "hookEn": "Before your trip to Japan, your boyfriend sweetly asks, 'What day is it today?' Your phone answers for you with a notification: his birthday, which you completely forgot.",
+    "tropeInspirationTh": "รอมคอมลืมวันเกิดแฟน กับความพยายามกู้สถานการณ์แบบนาทีสุดท้าย",
+    "tropeInspirationEn": "Romcom forgotten-birthday panic with last-minute rescue attempts",
+    "difficulty": 3,
+    "estimatedMinutes": 13,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.airport-gate",
+    "secondaryBackdropId": "backdrop.convenience-store-2am",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "รอยยิ้มของภาคิน",
+      "primaryLabelEn": "Pakin's Smile",
+      "secondaryLabelTh": "ความเนียนของของขวัญ",
+      "secondaryLabelEn": "Gift Believability",
+      "startPrimary": 55,
+      "startSecondary": 20,
+      "initialStatusTh": "ภาคินยิ้มรอคำตอบ ส่วนแจ้งเตือนวันเกิดยังค้างบนจอ",
+      "initialStatusEn": "Pakin smiles, waiting; the birthday alert still glows"
+    },
+    "cast": [
+      {
+        "id": "pakin-boyfriend",
+        "role": "lead",
+        "nameTh": "ภาคิน",
+        "nameEn": "Pakin",
+        "titleTh": "แฟนหนุ่มนักวางแผนทริปตัวยง",
+        "titleEn": "Boyfriend and Obsessive Trip Planner",
+        "assetId": "avatar.m4-biz",
+        "personalityTh": "อบอุ่น ใจเย็น วางแผนทุกนาทีของทริปไว้ในสเปรดชีต และหวังลึกๆ ว่าคุณจะจำวันสำคัญได้",
+        "personalityEn": "Warm and patient, plans every trip minute in a spreadsheet, and quietly hopes you remember important dates",
+        "speechStyleTh": "พูดนุ่มๆ แต่ถามคำถามนำทีละขั้น 'แล้ว... มีอะไรพิเศษไหมนะวันนี้'",
+        "speechStyleEn": "Soft-spoken but leads you step by step: 'and... is anything special about today?'",
+        "catchphraseTh": "ไม่เป็นไรหรอก... แค่อยากรู้เฉยๆ ว่าจำได้ไหม",
+        "catchphraseEn": "It's fine... I just wanted to know if you remembered",
+        "relationshipTh": "แฟนที่คบกันสองปีและจองทริปนี้ตรงวันเกิดตัวเอง",
+        "relationshipEn": "Boyfriend of two years who booked this trip on his own birthday",
+        "secretTipTh": "ภาคินไม่ได้อยากได้ของแพง เขาอยากได้ความใส่ใจ ของขวัญทำมือแปลกๆ ชนะทุกอย่าง",
+        "secretTipEn": "Pakin doesn't want expensive things, he wants effort; a weird handmade gift beats everything",
+        "isGossipRisk": false
+      },
+      {
+        "id": "air-ground-staff",
+        "role": "ally",
+        "nameTh": "พี่แอร์",
+        "nameEn": "P'Air",
+        "titleTh": "พนักงานภาคพื้นผู้ใจดีเกินหน้าที่",
+        "titleEn": "Ground Staff Who Goes Way Beyond the Job",
+        "assetId": "avatar.f2-cafe",
+        "personalityTh": "ยิ้มตลอดเวลา เห็นคนรักกันแล้วอยากช่วย และรู้จักทุกซอกมุมของสนามบิน",
+        "personalityEn": "Always smiling, can't resist helping couples, and knows every corner of the airport",
+        "speechStyleTh": "พูดสุภาพแบบประกาศสนามบิน แม้กระทั่งตอนกระซิบให้คำแนะนำลับ",
+        "speechStyleEn": "Speaks in polite airport-announcement style, even when whispering secret advice",
+        "catchphraseTh": "เรียนผู้โดยสาร แผนกู้วันเกิดพร้อมขึ้นเครื่องแล้วค่ะ",
+        "catchphraseEn": "Attention passenger, the birthday rescue plan is now boarding",
+        "relationshipTh": "พนักงานที่เห็นหน้าซีดของคุณแล้วเดาออกทันที",
+        "relationshipEn": "Staffer who read your pale face and guessed instantly",
+        "secretTipTh": "พี่แอร์รู้ว่าร้านสะดวกซื้อชั้นล่างมีเค้กชิ้นเล็กเหลืออยู่หนึ่งชิ้น ขอให้เธอช่วยถ่วงเวลาภาคิน",
+        "secretTipEn": "P'Air knows the store downstairs has one slice of cake left; ask her to stall Pakin",
+        "isGossipRisk": false
+      },
+      {
+        "id": "pink-sister",
+        "role": "gossip",
+        "nameTh": "พิงค์",
+        "nameEn": "Pink",
+        "titleTh": "น้องสาวภาคินที่ขอติดทริปมาด้วย",
+        "titleEn": "Pakin's Sister Who Tagged Along",
+        "assetId": "character.gen-7f37d1",
+        "personalityTh": "รักพี่ชายมาก เตรียมของขวัญไว้สามชิ้นและชอบโชว์ให้คนอื่นอาย",
+        "personalityEn": "Adores her brother, brought three gifts, and loves showing them off to embarrass others",
+        "speechStyleTh": "พูดเสียงดังกว่าประกาศสนามบิน ชอบถามต่อหน้าทุกคนว่า 'แล้วของพี่ล่ะ'",
+        "speechStyleEn": "Louder than the airport PA, loves asking in front of everyone: 'so where's yours?'",
+        "catchphraseTh": "พิงค์ให้ไปแล้วสามชิ้นนะ ของพี่สะใภ้อยู่ไหนเอ่ย",
+        "catchphraseEn": "I gave him three gifts already, so where's yours, hmm?",
+        "relationshipTh": "น้องสาวแฟนที่คอยนับของขวัญแทนพี่",
+        "relationshipEn": "Boyfriend's sister who keeps count of the gifts",
+        "secretTipTh": "พิงค์อยากให้พี่ชายมีความสุขจริงๆ ถ้าขอความช่วยเหลือตรงๆ เธอจะยอมแบ่งของขวัญให้หนึ่งชิ้น",
+        "secretTipEn": "Pink truly wants her brother happy; ask her honestly and she'll lend you one of her gifts",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ไฟลต์ดีเลย์ห้าชั่วโมง ทุกคนต้องลงไปนั่งรอที่ร้านสะดวกซื้อ 24 ชั่วโมงของสนามบินตอนตีสอง และภาคินบอกว่า 'งั้นเปิดของขวัญกันตรงนี้เลย'",
+    "plotTwistEn": "The flight is delayed five hours, so everyone ends up in the airport's 24-hour convenience store at 2 AM, where Pakin says, 'Then let's open presents right here.'",
+    "carryOverItemTh": "เค้กชิ้นสุดท้ายจากร้านสะดวกซื้อตีสอง",
+    "carryOverItemEn": "Last Slice of Cake From the 2 AM Store",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.airport-gate",
+        "locationHeaderTh": "ประตูขึ้นเครื่อง C7 สี่ทุ่มตรง",
+        "locationHeaderEn": "Boarding Gate C7, 10 PM Sharp",
+        "narrationTh": "*เสียงประกาศเรียกผู้โดยสารดังก้องไปทั่วอาคาร ภาคินนั่งข้างคุณกับหนังสือเดินทางสองเล่มที่เขาจัดใส่ซองให้อย่างเรียบร้อย เขาหันมายิ้มหวาน ขณะเดียวกันมือถือคุณสั่นขึ้นแจ้งเตือนตัวโต: วันเกิดภาคิน*",
+        "narrationEn": "*Boarding calls echo through the terminal. Pakin sits beside you with both passports neatly arranged in a folder he made. He turns with a sweet smile, just as your phone buzzes with a giant notification: Pakin's Birthday.*",
+        "leadLineTh": "ที่รัก... วันนี้วันอะไรนะ ภาคินจำไม่ได้เลย ช่วยบอกหน่อยสิ",
+        "leadLineEn": "Babe... what day is it today? I totally forgot. Could you remind me?",
+        "choices": [
+          {
+            "id": "c1-trip-day",
+            "labelTh": "ตอบว่าวันนี้คือวันเริ่มทริปที่ดีที่สุดในชีวิต แล้วรีบคว่ำมือถือ",
+            "labelEn": "Say it's the start of the best trip ever, and flip your phone over",
+            "tone": "playful",
+            "primaryDelta": 0,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-surprise-waiting",
+            "labelTh": "ทำหน้าลึกลับแล้วบอกว่าของขวัญจะเปิดเผยเมื่อถึงเวลาที่เหมาะสม",
+            "labelEn": "Look mysterious: the gift will be revealed at the perfect moment",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": -10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-hug",
+            "labelTh": "กอดเขาแน่นแล้วกระซิบสุขสันต์วันเกิด ก่อนเขาจะเห็นหน้าซีดของคุณ",
+            "labelEn": "Hug him tight and whisper happy birthday before he sees your pale face",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.airport-gate",
+        "locationHeaderTh": "เก้าอี้รอขึ้นเครื่อง พิงค์มาถึงพอดี",
+        "locationHeaderEn": "Gate Seating, Pink Arrives Right on Time",
+        "narrationTh": "*พิงค์เดินมาพร้อมถุงของขวัญสามใบห่อกระดาษสีทอง วางเรียงต่อหน้าภาคินทีละใบอย่างภาคภูมิ แล้วหันมาจ้องมือเปล่าของคุณ พี่แอร์ที่ยืนอยู่หลังเคาน์เตอร์มองเห็นทุกอย่างแล้วเลิกคิ้ว*",
+        "narrationEn": "*Pink arrives with three gold-wrapped gift bags and lines them up before Pakin one by one, beaming. Then she stares at your empty hands. P'Air, behind the gate counter, sees everything and raises an eyebrow.*",
+        "leadLineTh": "พิงค์เตรียมมาตั้งสามชิ้นแน่ะ ภาคินไม่ได้หวังอะไรนะ แต่... ของที่รักอยู่ในกระเป๋าเดินทางใช่ไหม",
+        "leadLineEn": "Pink brought three whole gifts. I'm not expecting anything, but... yours is in the luggage, right?",
+        "choices": [
+          {
+            "id": "c2-checked-bag",
+            "labelTh": "ยืนยันว่าของขวัญอยู่ในกระเป๋าโหลด ต้องรอเปิดที่ญี่ปุ่นเท่านั้น",
+            "labelEn": "Insist it's in the checked bag and can only be opened in Japan",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-ask-air",
+            "labelTh": "แอบส่งสายตาขอความช่วยเหลือพี่แอร์ ขณะชมของขวัญของพิงค์ยืดยาว",
+            "labelEn": "Signal P'Air for help while praising Pink's gifts at length",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.convenience-store-2am",
+        "locationHeaderTh": "ร้านสะดวกซื้อ 24 ชั่วโมงในสนามบิน ตีสอง",
+        "locationHeaderEn": "Airport 24-Hour Convenience Store, 2 AM",
+        "narrationTh": "*พล็อตทวิสต์! จอประกาศขึ้นว่าไฟลต์ดีเลย์ห้าชั่วโมง ทุกคนลงมาที่ร้านสะดวกซื้อชั้นล่าง ไฟนีออนสว่างจ้า ไมโครเวฟดังติ๊ง ภาคินนั่งลงที่เคาน์เตอร์ริมกระจกแล้วตบเก้าอี้ข้างตัวเบาๆ*",
+        "narrationEn": "*Plot twist! The board flashes a five-hour delay. Everyone heads down to the convenience store. Neon lights glare, a microwave dings, and Pakin sits at the window counter, patting the stool beside him.*",
+        "leadLineTh": "ดีเลย์ตั้งห้าชั่วโมง งั้นเปิดของขวัญกันตรงนี้เลยดีกว่า ภาคินรอไม่ไหวแล้ว ที่รักให้อะไรภาคินเหรอ",
+        "leadLineEn": "Five hours of delay. Let's just open presents right here. I can't wait anymore. What did you get me, babe?",
+        "choices": [
+          {
+            "id": "c3-store-cake",
+            "labelTh": "ขอเวลาห้านาทีแล้ววิ่งไปซื้อเค้กชิ้นสุดท้ายในตู้แช่กับเทียนวันเกิด",
+            "labelEn": "Ask for five minutes and dash for the last fridge cake and a candle",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-coupon-book",
+            "labelTh": "ฉีกสมุดโน้ตทำคูปองทำมือ 'นวดฟรีสิบครั้ง' ต่อหน้าเขาสดๆ",
+            "labelEn": "Tear up a notebook into handmade 'ten free massages' coupons on the spot",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": -5,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-pink-gift",
+            "labelTh": "แอบขอยืมของขวัญหนึ่งชิ้นจากพิงค์ แล้วอ้างว่าซื้อร่วมกันมา",
+            "labelEn": "Quietly borrow one of Pink's gifts and claim you bought it together",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.convenience-store-2am",
+        "locationHeaderTh": "เคาน์เตอร์ริมกระจก ใต้ไฟนีออน",
+        "locationHeaderEn": "Window Counter Under the Neon",
+        "narrationTh": "*พี่แอร์เดินเข้ามาในร้านพร้อมกระดาษสั่งงานพิมพ์ของสนามบิน เธอวางมันบนเคาน์เตอร์อย่างเงียบๆ พนักงานร้านเริ่มปรบมือเบาๆ เพราะเดาออกว่ามีวันเกิด พิงค์ยกมือถือขึ้นถ่ายวิดีโอ*",
+        "narrationEn": "*P'Air walks in carrying an airport printer sheet and quietly sets it on the counter. The store clerk starts a soft clap, sensing a birthday. Pink raises her phone to film.*",
+        "leadLineTh": "ทุกคนดูรู้เรื่องหมดเลยนะ ภาคินขอถามตรงๆ ครั้งเดียว ที่รักจำได้ตั้งแต่แรกใช่ไหม",
+        "leadLineEn": "Everyone seems to be in on something. Let me ask just once, directly: you remembered from the start, didn't you?",
+        "choices": [
+          {
+            "id": "c4-honest",
+            "labelTh": "ยอมรับว่าลืม แต่บอกว่าห้านาทีที่วิ่งหาของขวัญคือห้านาทีที่รักเขาที่สุด",
+            "labelEn": "Admit you forgot, but those five frantic minutes were pure love",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": -10,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-planned-delay",
+            "labelTh": "อ้างว่าวางแผนให้ไฟลต์ดีเลย์เองเพื่อจัดวันเกิดในร้านสะดวกซื้อ",
+            "labelEn": "Claim you arranged the delay to throw a convenience-store birthday",
+            "tone": "bold",
+            "primaryDelta": 0,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.convenience-store-2am",
+        "locationHeaderTh": "บทสรุปที่ร้านสะดวกซื้อตีสอง",
+        "locationHeaderEn": "Finale at the 2 AM Convenience Store",
+        "narrationTh": "*นาฬิกาบนผนังร้านเดินถึงตีสองสิบห้า เสียงประตูอัตโนมัติเปิดปิดเป็นจังหวะ ภาคินมองของในมือคุณแล้วมองหน้าคุณ วันเกิดปีนี้จะจบด้วยรอยยิ้มหรือความเงียบ ขึ้นอยู่กับคำแถสุดท้ายของคุณ*",
+        "narrationEn": "*The store clock hits 2:15 AM as the automatic door chimes open and shut. Pakin looks at what's in your hands, then at your face. Whether this birthday ends in a smile or silence depends on your final excuse.*",
+        "leadLineTh": "โอเค ภาคินรู้สึกยังไงกับวันเกิดปีนี้นะ...",
+        "leadLineEn": "Okay, how do I feel about this birthday...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "วันเกิดใต้ไฟนีออน",
+        "titleEn": "Birthday Under the Neon Lights",
+        "epilogueTh": "ภาคินเป่าเทียนบนเค้กร้านสะดวกซื้อแล้วหัวเราะทั้งน้ำตา เขาบอกว่านี่คือวันเกิดที่จำได้ที่สุด เพราะได้เห็นคุณวิ่งรอบร้านแบบหมดสภาพ พนักงานร้านร้องเพลงอวยพรพร้อมพิงค์",
+        "epilogueEn": "Pakin blows out the candle on the convenience-store cake, laughing through tears. He calls it his most memorable birthday, because he watched you sprint around the store in total panic. The clerk and Pink sing along.",
+        "badgeTh": "นักกู้วันเกิดตีสอง",
+        "badgeEn": "2 AM Birthday Rescuer",
+        "secret": false,
+        "unlockHintTh": "รักษารอยยิ้มของภาคินให้สูงและยอมรับอย่างจริงใจ",
+        "unlockHintEn": "Keep Pakin's Smile high and admit the truth sincerely"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ผู้บงการไฟลต์ดีเลย์",
+        "titleEn": "Mastermind of the Flight Delay",
+        "epilogueTh": "ภาคินเชื่อครึ่งหนึ่งว่าคุณวางแผนให้ไฟลต์ดีเลย์ และเล่าให้ทุกคนในร้านฟังด้วยความภูมิใจ พี่แอร์ต้องรีบอธิบายกับหัวหน้ากะว่าไม่มีผู้โดยสารคนไหนควบคุมตารางบินได้ คุณรอด แต่ถูกสนามบินจับตามอง",
+        "epilogueEn": "Pakin half-believes you engineered the delay and proudly tells the whole store. P'Air has to assure her supervisor that no passenger controls flight schedules. You survive, but the airport is watching you now.",
+        "badgeTh": "ผู้ต้องสงสัยสายโรแมนติก",
+        "badgeEn": "Romantic Person of Interest",
+        "secret": false,
+        "unlockHintTh": "ดันความเนียนของของขวัญให้สูงสุดด้วยข้ออ้างใหญ่โต",
+        "unlockHintEn": "Max out Gift Believability with an outrageous claim"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ของขวัญที่มีชื่อพิงค์ติดอยู่",
+        "titleEn": "The Gift With Pink's Name On It",
+        "epilogueTh": "ภาคินแกะของขวัญที่ยืมมาจากพิงค์ แล้วเจอการ์ดเขียนว่า 'จากน้องพิงค์ที่น่ารักที่สุด' ร้านเงียบกริบ พิงค์ยักไหล่ ภาคินยิ้มเศร้าๆ แล้วบอกว่าไม่เป็นไร ซึ่งแย่กว่าโกรธเป็นร้อยเท่า",
+        "epilogueEn": "Pakin unwraps the gift borrowed from Pink and finds a card: 'From your cutest sister, Pink.' The store goes silent. Pink shrugs. Pakin smiles sadly and says it's fine, which is a hundred times worse than anger.",
+        "badgeTh": "ผู้ลืมวันเกิดระดับชาติ",
+        "badgeEn": "National-Level Birthday Forgetter",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้รอยยิ้มและความเนียนพังพร้อมกัน",
+        "unlockHintEn": "Let Pakin's Smile and Gift Believability both collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ประกาศวันเกิดทั่วสนามบิน",
+        "titleEn": "A Birthday Announcement for the Whole Airport",
+        "epilogueTh": "พี่แอร์ยื่นไมค์ประกาศของสนามบินให้คุณ ด้วยการอนุญาตพิเศษจากหัวหน้ากะ เสียงคุณอวยพรวันเกิดภาคินดังก้องทั้งอาคาร ผู้โดยสารที่รอไฟลต์ดีเลย์ร้องเพลงพร้อมกันหลายร้อยคน และสายการบินอัปเกรดที่นั่งให้ทั้งคู่",
+        "epilogueEn": "With her supervisor's special permission, P'Air hands you the airport PA mic. Your birthday wishes for Pakin echo through the terminal, hundreds of delayed passengers sing along, and the airline upgrades both your seats.",
+        "badgeTh": "เสียงประกาศแห่งความรัก",
+        "badgeEn": "The Announcement of Love",
+        "secret": true,
+        "unlockHintTh": "ขอความช่วยเหลือพี่แอร์ตั้งแต่แรก แล้วซื้อเค้กชิ้นสุดท้ายให้ทัน",
+        "unlockHintEn": "Ask P'Air for help early, then grab the last slice of cake in time"
+      }
+    ],
+    "situationsTh": [
+      "แจ้งเตือนวันเกิดแฟนเด้งขึ้นจอตอนเขาถามว่าวันนี้วันอะไร",
+      "พิงค์วางของขวัญสามชิ้นเรียงต่อหน้าแล้วจ้องมือเปล่าของคุณ",
+      "ไฟลต์ดีเลย์ห้าชั่วโมงจนต้องไปนั่งร้านสะดวกซื้อตอนตีสอง",
+      "ภาคินขอเปิดของขวัญตรงนั้นเลย"
+    ],
+    "situationsEn": [
+      "A birthday alert pops up just as your boyfriend asks what day it is",
+      "Pink lines up three gifts and stares at your empty hands",
+      "A five-hour delay strands you in a convenience store at 2 AM",
+      "Pakin wants to open presents right there and then"
+    ],
+    "words": {
+      "must": ["ไฟลต์", "เค้ก", "เทียน", "ญี่ปุ่น", "ตีสอง"],
+      "banned": ["ลืม", "วันเกิด", "ขอโทษ", "ไม่ได้ซื้อ", "ยุ่ง"]
+    },
+    "directorSecretNotes": [
+      "Pakin values effort over price; any visibly scrappy, heartfelt gift raises Pakin's Smile sharply.",
+      "P'Air will help if asked early and can arrange a PA announcement with her supervisor's permission.",
+      "Pink's borrowed gift has her name card inside; using it without telling Pakin leads toward the busted ending."
+    ]
+  },
+  {
+    "id": "s02-concert-kiss-cam-wrong-couple",
+    "episodeNumber": 20,
+    "seasonId": "s02-romcom-love",
+    "flagship": false,
+    "titleTh": "คอนเสิร์ตจอยักษ์: คิสแคมจับผิดคู่",
+    "titleEn": "Concert Big Screen: The Kiss Cam Caught the Wrong Couple",
+    "hookTh": "คุณบอกแฟนว่าเฝ้าไข้ยายอยู่บ้าน แต่จริงๆ มาเป็นเดตปลอมให้เพื่อนสนิทที่ต้องโชว์ต่อหน้าแฟนเก่า แล้วคิสแคมก็จับภาพคุณขึ้นจอยักษ์ ขณะแฟนกำลังดูไลฟ์",
+    "hookEn": "You told your girlfriend you were nursing Grandma at home, but you're a fake date for your best friend at a concert, and the kiss cam just put you on the big screen while she watches the stream.",
+    "tropeInspirationTh": "รอมคอมคิสแคมคอนเสิร์ต กับมุกเดตปลอมช่วยเพื่อนที่พังกลางจอ",
+    "tropeInspirationEn": "Concert kiss-cam romcom with a fake-date favor gone public",
+    "difficulty": 5,
+    "estimatedMinutes": 16,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.concert-stage",
+    "secondaryBackdropId": "backdrop.skytrain-platform",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "ความเชื่อใจของโอปอ",
+      "primaryLabelEn": "Opal's Trust",
+      "secondaryLabelTh": "ภารกิจช่วยเพื่อน",
+      "secondaryLabelEn": "Wingman Mission",
+      "startPrimary": 45,
+      "startSecondary": 60,
+      "initialStatusTh": "หน้าคุณกับแตงไทยขึ้นจอยักษ์ในกรอบรูปหัวใจ",
+      "initialStatusEn": "You and Taengthai fill the big screen in a heart frame"
+    },
+    "cast": [
+      {
+        "id": "opal-girlfriend",
+        "role": "lead",
+        "nameTh": "โอปอ",
+        "nameEn": "Opal",
+        "titleTh": "แฟนสาวผู้ดูไลฟ์คอนเสิร์ตจากบ้าน",
+        "titleEn": "Girlfriend Watching the Concert Stream at Home",
+        "assetId": "cast.rooftop-mookata.mind.neutral",
+        "personalityTh": "ตลก ปากไว ใจกว้าง แต่ถ้ารู้สึกโดนหลอกจะเย็นชาจนอากาศรอบตัวเปลี่ยน",
+        "personalityEn": "Funny, quick-tongued, generous, but turns icy enough to change the weather if she feels fooled",
+        "speechStyleTh": "พูดประชดเก่ง ชอบเรียกคุณด้วยชื่อเต็มเวลาโกรธ และพิมพ์แชตเป็นตัวหนังสือทีละคำ",
+        "speechStyleEn": "Master of sarcasm, uses your full name when angry, and texts one word per message",
+        "catchphraseTh": "ยาย... ใส่... ที่คาดผมไฟกะพริบ... ด้วยเหรอ",
+        "catchphraseEn": "Grandma... wears... a light-up headband... now?",
+        "relationshipTh": "แฟนที่คบกันปีครึ่งและรู้จักยายของคุณดี",
+        "relationshipEn": "Girlfriend of eighteen months who knows your grandma well",
+        "secretTipTh": "โอปอใจอ่อนกับเหตุผลที่ช่วยคนอื่น ถ้าคุณอธิบายว่ากำลังช่วยเพื่อนจริงๆ เธอจะฟังจนจบ",
+        "secretTipEn": "Opal softens for selfless reasons; explain you're truly helping a friend and she'll hear you out",
+        "isGossipRisk": false
+      },
+      {
+        "id": "taengthai-bestfriend",
+        "role": "ally",
+        "nameTh": "แตงไทย",
+        "nameEn": "Taengthai",
+        "titleTh": "เพื่อนสนิทผู้ต้องการเดตปลอมด่วน",
+        "titleEn": "Best Friend in Urgent Need of a Fake Date",
+        "assetId": "avatar.f3-scholar",
+        "personalityTh": "เก่งทุกเรื่องยกเว้นเรื่องแฟนเก่า ตื่นตระหนกง่ายและขอโทษบ่อยจนน่ารำคาญอย่างน่ารัก",
+        "personalityEn": "Brilliant at everything except exes; panics easily and apologizes so often it's endearing",
+        "speechStyleTh": "พูดเร็ว ขอโทษทุกประโยค 'ขอโทษนะ ขอโทษจริงๆ ขอโทษที่ขอโทษ'",
+        "speechStyleEn": "Talks fast and apologizes nonstop: 'sorry, really sorry, sorry for saying sorry'",
+        "catchphraseTh": "ขอโทษจริงๆ นะ เดี๋ยวแตงไทยอธิบายให้โอปอเอง",
+        "catchphraseEn": "I'm so sorry, I'll explain everything to Opal myself",
+        "relationshipTh": "เพื่อนสมัยมัธยมที่ขอให้คุณช่วยแค่คืนเดียว",
+        "relationshipEn": "High-school friend who begged for help for just one night",
+        "secretTipTh": "แตงไทยเก็บข้อความขอร้องที่ส่งหาคุณไว้ทั้งหมด ให้เธอยื่นมือถือให้โอปออ่านเอง",
+        "secretTipEn": "Taengthai saved every message where she begged you; let her hand Opal the phone",
+        "isGossipRisk": false
+      },
+      {
+        "id": "mike-ex",
+        "role": "gossip",
+        "nameTh": "ไมค์",
+        "nameEn": "Mike",
+        "titleTh": "แฟนเก่าของแตงไทยสายถ่ายคลิป",
+        "titleEn": "Taengthai's Ex Who Films Everything",
+        "assetId": "avatar.m1-eng",
+        "personalityTh": "มั่นใจเกินเหตุ ชอบอวดชีวิตดีๆ ลงโซเชียล และสงสัยตั้งแต่แรกว่าแฟนใหม่ของแตงไทยเป็นของปลอม",
+        "personalityEn": "Overconfident, flaunts his life online, and suspected from the start that Taengthai's new partner is fake",
+        "speechStyleTh": "พูดเหมือนพิธีกรรายการ ยกมือถือถ่ายตลอด 'มาดูกันว่าคู่นี้รักกันจริงไหม'",
+        "speechStyleEn": "Talks like a show host, always filming: 'let's see if this couple is for real'",
+        "catchphraseTh": "คลิปนี้ยอดวิวล้านแน่นอน คู่รักปลอมโดนคิสแคม",
+        "catchphraseEn": "This clip's hitting a million views: fake couple meets kiss cam",
+        "relationshipTh": "แฟนเก่าที่แตงไทยอยากให้เห็นว่าเธอมูฟออนแล้ว",
+        "relationshipEn": "Ex Taengthai wants to see she's moved on",
+        "secretTipTh": "ไมค์กลัวเสียหน้าในโซเชียลที่สุด ขู่เบาๆ ว่าคลิปจะกลายเป็นเขาที่ดูแย่ เขาจะลบทันที",
+        "secretTipEn": "Mike fears looking bad online; hint the clip makes him the villain and he'll delete it",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "คอนเสิร์ตจบ ทุกคนเดินไปสถานีรถไฟฟ้าใต้สนาม และโอปอยืนรออยู่บนชานชาลา พร้อมยายที่บอกว่าป่วย ซึ่งใส่ที่คาดผมไฟกะพริบของวงเดียวกัน",
+    "plotTwistEn": "After the show everyone heads to the skytrain station below the stadium, where Opal waits on the platform with your supposedly sick grandma, wearing the band's light-up headband.",
+    "carryOverItemTh": "แท่งไฟคอนเสิร์ตที่ยังกะพริบรูปหัวใจ",
+    "carryOverItemEn": "Concert Light Stick Still Blinking Hearts",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.concert-stage",
+        "locationHeaderTh": "คอนเสิร์ตในสนามกีฬา ช่วงพักเพลง",
+        "locationHeaderEn": "Stadium Concert, Between Songs",
+        "narrationTh": "*แสงไฟสีชมพูสาดทั่วสนาม เพลงช้าเริ่มต้น จอยักษ์ขึ้นกรอบหัวใจพร้อมคำว่า คิสแคม! กล้องหยุดที่คุณกับแตงไทย ทั้งสนามกรี๊ด ห่างไปสามแถว ไมค์ยกมือถือถ่าย และมือถือคุณสั่น: ข้อความจากโอปอ*",
+        "narrationEn": "*Pink lights flood the stadium as a slow song begins. The big screen frames a heart: KISS CAM! It stops on you and Taengthai. The crowd screams. Three rows back, Mike films. Your phone buzzes: a message from Opal.*",
+        "leadLineTh": "ที่รัก... ดูไลฟ์อยู่... ทำไม... ยาย... หน้าเหมือน... แตงไทย... จัง",
+        "leadLineEn": "Babe... watching... the stream... why... does Grandma... look like... Taengthai?",
+        "choices": [
+          {
+            "id": "c1-lookalike",
+            "labelTh": "พิมพ์ตอบว่าคนในจอแค่หน้าเหมือน คุณยังนั่งป้อนข้าวต้มยายอยู่เลย",
+            "labelEn": "Text back it's a lookalike; you're still feeding Grandma rice porridge",
+            "tone": "risky",
+            "primaryDelta": -10,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-high-five",
+            "labelTh": "ไฮไฟว์แตงไทยแทนการจุ๊บบนจอยักษ์ แล้วชูสองนิ้วให้กล้องแบบเพื่อนซี้",
+            "labelEn": "High-five Taengthai on the big screen instead, best-friend style",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": -5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-call",
+            "labelTh": "โทรหาโอปอทันทีกลางเสียงกรี๊ด แล้วบอกว่าจะอธิบายทุกอย่าง",
+            "labelEn": "Call Opal right away through the screaming and promise to explain",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": -10,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.concert-stage",
+        "locationHeaderTh": "ที่นั่งโซนบี ไมค์เดินมาหา",
+        "locationHeaderEn": "Zone B Seats, Mike Walks Over",
+        "narrationTh": "*ไมค์เดินแทรกแถวมาพร้อมมือถือที่ยังถ่ายอยู่ เขายิ้มมุมปากแล้วถามแตงไทยว่าคบกันมานานหรือยัง แตงไทยขอโทษติดกันห้ารอบโดยไม่มีเหตุผล โอปอวิดีโอคอลเข้ามาพอดี หน้าเธอเต็มจอมือถือคุณ*",
+        "narrationEn": "*Mike squeezes down the row, phone still recording, and smirks as he asks Taengthai how long you've been together. She apologizes five times for no reason. Opal video-calls right then, her face filling your phone screen.*",
+        "leadLineTh": "สวัสดีค่ะ คนที่เฝ้าไข้ยายอยู่บ้าน เสียงข้างหลังนั่นเสียงยายร้องเพลงคอนเสิร์ตเหรอคะ ไหนลองหันกล้องให้ดูหน่อย",
+        "leadLineEn": "Hello there, the one nursing Grandma at home. Is that Grandma singing along to a concert behind you? Turn the camera around for me.",
+        "choices": [
+          {
+            "id": "c2-mission",
+            "labelTh": "กระซิบเล่าภารกิจช่วยแตงไทยให้โอปอฟัง โดยหันกล้องหนีไมค์",
+            "labelEn": "Whisper the Taengthai mission to Opal, angling the camera away from Mike",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-mike-villain",
+            "labelTh": "หันไปบอกไมค์ว่าคลิปนี้คนจะด่าเขาว่าตามถ่ายแฟนเก่า ไม่ใช่ด่าคุณ",
+            "labelEn": "Tell Mike viewers will roast him for stalking his ex, not you",
+            "tone": "bold",
+            "primaryDelta": 0,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.skytrain-platform",
+        "locationHeaderTh": "ชานชาลารถไฟฟ้าใต้สนาม หลังคอนเสิร์ตจบ",
+        "locationHeaderEn": "Skytrain Platform Below the Stadium, After the Show",
+        "narrationTh": "*พล็อตทวิสต์! คอนเสิร์ตจบ ฝูงคนไหลลงสถานีรถไฟฟ้า บนชานชาลา โอปอยืนกอดอกรออยู่ ข้างเธอคือยายของคุณ คนที่ควรจะนอนป่วยอยู่บ้าน ยายใส่ที่คาดผมไฟกะพริบของวงเดียวกัน และโบกแท่งไฟอย่างมีความสุข*",
+        "narrationEn": "*Plot twist! The concert ends and the crowd pours into the skytrain station. On the platform, Opal waits with arms crossed. Next to her is your grandma, supposedly sick in bed, wearing the band's light-up headband and happily waving a light stick.*",
+        "leadLineTh": "ยายโทรมาชวนโอปอมาคอนเสิร์ตค่ะ บอกว่าหลานไม่ว่างเพราะติดเฝ้าไข้... ใครนะ ช่วยอธิบายให้โอปอกับยายฟังทีละคนเลย",
+        "leadLineEn": "Grandma called and invited me to the concert. She said you couldn't come because you were nursing someone... who exactly? Explain it to Grandma and me, one at a time.",
+        "choices": [
+          {
+            "id": "c3-grandma-first",
+            "labelTh": "ไหว้ยายแล้วถามกลับว่ายายหายป่วยไวขนาดนี้ได้ยังไง",
+            "labelEn": "Wai Grandma and ask how she recovered so miraculously fast",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-taengthai-phone",
+            "labelTh": "ให้แตงไทยยื่นแชตที่เธอขอร้องคุณให้โอปออ่านเองทั้งหมด",
+            "labelEn": "Have Taengthai hand Opal her phone with every begging message",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-undercover",
+            "labelTh": "อ้างว่าคุณมาสืบว่ายายแอบมาคอนเสิร์ตทั้งที่หมอสั่งพัก",
+            "labelEn": "Claim you came undercover to catch Grandma sneaking to concerts",
+            "tone": "risky",
+            "primaryDelta": -10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.skytrain-platform",
+        "locationHeaderTh": "ขอบชานชาลา รถไฟขบวนสุดท้ายใกล้มาถึง",
+        "locationHeaderEn": "Platform Edge, Last Train Approaching",
+        "narrationTh": "*ป้ายดิจิทัลขึ้นว่ารถไฟขบวนสุดท้ายจะมาในสองนาที ไมค์เดินตามลงมาพร้อมมือถือ แต่ชะงักเมื่อเห็นยายจ้องเขาเขม็ง ยายหัวเราะคิกคักแล้วกระซิบอะไรบางอย่างกับโอปอ โอปอเริ่มกลั้นยิ้มไม่อยู่*",
+        "narrationEn": "*The board says the last train arrives in two minutes. Mike follows with his phone but freezes under Grandma's glare. Grandma giggles and whispers something to Opal, who starts struggling to hold back a smile.*",
+        "leadLineTh": "ยายเพิ่งเล่าอะไรให้ฟังบางอย่าง แต่โอปอจะไม่บอกจนกว่าจะได้ยินความจริงจากปากคุณ รถไฟมาแล้วนะ พูดเลย",
+        "leadLineEn": "Grandma just told me something, but I won't say what until I hear the truth from you. The train is coming. Talk.",
+        "choices": [
+          {
+            "id": "c4-full-truth",
+            "labelTh": "เล่าความจริงทั้งหมด แล้วขอโทษที่ใช้ยายเป็นข้ออ้าง",
+            "labelEn": "Tell the whole truth and apologize for using Grandma as an excuse",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-kiss-cam-redo",
+            "labelTh": "ชูแท่งไฟรูปหัวใจขึ้นแล้วบอกว่าคิสแคมที่ถูกต้องควรเป็นคุณกับโอปอ",
+            "labelEn": "Raise the heart light stick: the real kiss cam should be you and Opal",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.skytrain-platform",
+        "locationHeaderTh": "บทสรุปบนชานชาลาขบวนสุดท้าย",
+        "locationHeaderEn": "Finale on the Last-Train Platform",
+        "narrationTh": "*รถไฟขบวนสุดท้ายเลื่อนเข้าชานชาลา ลมจากรางพัดผมทุกคนปลิว ประตูเปิดออกพร้อมเสียงเตือน โอปอยืนอยู่ระหว่างคุณกับประตูรถ ยายกุมแท่งไฟไว้แน่น ทุกอย่างขึ้นอยู่กับคำแถสุดท้ายของคุณ*",
+        "narrationEn": "*The last train glides in, its wind whipping everyone's hair. The doors chime open. Opal stands between you and the train. Grandma grips her light stick. It all comes down to your final excuse.*",
+        "leadLineTh": "โอปอตัดสินใจแล้วนะ ว่าจะขึ้นรถไฟคันนี้กับใคร...",
+        "leadLineEn": "I've decided who I'm getting on this train with...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ขึ้นขบวนสุดท้ายด้วยกัน",
+        "titleEn": "Boarding the Last Train Together",
+        "epilogueTh": "โอปอจับมือคุณขึ้นรถไฟ บอกว่าโกรธที่โกหกเรื่องยาย แต่ภูมิใจที่คุณยอมช่วยเพื่อนจนตัวเองเดือดร้อน แตงไทยขอโทษโอปออีกสิบรอบ และยายนั่งเล่าความหลังคอนเสิร์ตยุคสาวๆ ตลอดทาง",
+        "epilogueEn": "Opal takes your hand onto the train. She's mad about the Grandma lie, but proud you'd risk trouble to help a friend. Taengthai apologizes to Opal ten more times, and Grandma recounts concerts from her youth the whole ride.",
+        "badgeTh": "เพื่อนที่ดีและแฟนที่ซื่อสัตย์",
+        "badgeEn": "Good Friend, Honest Partner",
+        "secret": false,
+        "unlockHintTh": "รักษาความเชื่อใจของโอปอให้สูงและเล่าความจริงทั้งหมด",
+        "unlockHintEn": "Keep Opal's Trust high and tell the whole truth"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ไมค์กลายเป็นตัวร้ายของโซเชียล",
+        "titleEn": "Mike Becomes the Internet's Villain",
+        "epilogueTh": "คลิปคิสแคมหลุดลงโซเชียล แต่คนดูกลับด่าไมค์ที่ตามถ่ายแฟนเก่า แตงไทยได้กำลังใจล้นหลาม ภารกิจช่วยเพื่อนสำเร็จเกินคาด ส่วนโอปอยังงอนเรื่องยายและให้คุณเฝ้าไข้ยายจริงๆ หนึ่งสัปดาห์",
+        "epilogueEn": "The kiss-cam clip goes viral, but viewers roast Mike for filming his ex. Taengthai is flooded with support and the wingman mission succeeds beyond hope. Opal, still sulking about Grandma, assigns you a real week of grandma care.",
+        "badgeTh": "วิงแมนระดับไวรัล",
+        "badgeEn": "Viral-Grade Wingman",
+        "secret": false,
+        "unlockHintTh": "ดันภารกิจช่วยเพื่อนให้สูงสุดแม้โอปอจะยังไม่หายงอน",
+        "unlockHintEn": "Max out the Wingman Mission even while Opal stays upset"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ประตูรถไฟปิดพร้อมหัวใจ",
+        "titleEn": "The Train Doors Close on Your Heart",
+        "epilogueTh": "คุณอ้างว่ามาสืบยาย แต่ยายหยิบตั๋วคอนเสิร์ตที่คุณซื้อในชื่อตัวเองออกมาโชว์ โอปอขึ้นรถไฟไปกับยาย ประตูปิดต่อหน้าคุณ ไมค์อัปโหลดคลิปพร้อมแคปชันว่า 'หลานยอดกตัญญู'",
+        "epilogueEn": "You claim you came undercover, but Grandma pulls out the concert ticket bought in your name. Opal boards with Grandma and the doors close in your face. Mike uploads the clip captioned 'Most Devoted Grandchild.'",
+        "badgeTh": "หลานกตัญญูฉบับคิสแคม",
+        "badgeEn": "Kiss-Cam Devoted Grandchild",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความเชื่อใจและภารกิจพังพร้อมกัน",
+        "unlockHintEn": "Let Opal's Trust and the Wingman Mission both collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ยายคือประธานแฟนคลับ",
+        "titleEn": "Grandma Is the Fan Club President",
+        "epilogueTh": "ยายสารภาพว่าเป็นประธานแฟนคลับรุ่นแรกของวงนี้ และรู้ตั้งแต่แรกว่าคุณจะมาช่วยแตงไทย เลยชวนโอปอมาเพื่อดูว่าหลานจะซื่อสัตย์ไหม ยายพาทุกคนกลับขึ้นไปหลังเวที และคิสแคมรอบพิเศษก็ฉายภาพคุณกับโอปอบนจอยักษ์",
+        "epilogueEn": "Grandma confesses she's the band's founding fan club president, knew all along you'd help Taengthai, and invited Opal to test your honesty. She takes everyone backstage, where a special kiss-cam replay puts you and Opal on the big screen.",
+        "badgeTh": "หลานของประธานแฟนคลับ",
+        "badgeEn": "Grandchild of the Fan Club President",
+        "secret": true,
+        "unlockHintTh": "ถามยายเรื่องอาการป่วย แล้วชวนโอปอทำคิสแคมที่ถูกต้อง",
+        "unlockHintEn": "Ask Grandma about her illness, then claim the real kiss cam with Opal"
+      }
+    ],
+    "situationsTh": [
+      "คิสแคมจับภาพคุณกับเพื่อนสนิทขึ้นจอยักษ์กลางคอนเสิร์ต",
+      "โอปอดูไลฟ์อยู่บ้านและพิมพ์แชตมาทีละคำ",
+      "ไมค์แฟนเก่าของแตงไทยถ่ายคลิปจากสามแถวข้างหลัง",
+      "ยายที่บอกว่าป่วยมายืนรอบนชานชาลากับโอปอ"
+    ],
+    "situationsEn": [
+      "The kiss cam puts you and your best friend on the stadium screen",
+      "Opal is watching the stream at home, texting one word at a time",
+      "Taengthai's ex Mike films from three rows behind",
+      "Your supposedly sick grandma waits on the platform with Opal"
+    ],
+    "words": {
+      "must": ["คิสแคม", "แท่งไฟ", "ยาย", "ชานชาลา", "จอยักษ์"],
+      "banned": ["แฟนปลอม", "โกหก", "ป่วย", "เดต", "จูบ"]
+    },
+    "directorSecretNotes": [
+      "Grandma is the band's fan club president and staged Opal's visit as an honesty test; she enjoys playful questions about her 'illness'.",
+      "Opal forgives faster when the player's motive is helping Taengthai; self-serving excuses chill her quickly.",
+      "Mike deletes the clip if the player points out it makes him look like the bad guy."
+    ]
+  }
+]
