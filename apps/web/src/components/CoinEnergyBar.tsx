@@ -70,7 +70,7 @@ export function CoinEnergyBar({
           {t('voice.billing.minutesLeft', { minutes: liveMinutes })}
         </span>
       </span>
-      <span aria-hidden="true" className="flex w-12 gap-px sm:w-20">
+      <span aria-hidden="true" className="hidden w-20 gap-px lg:flex">
         {Array.from({ length: SEGMENTS }, (_, i) => (
           <span
             // biome-ignore lint/suspicious/noArrayIndexKey: fixed-length static segment list

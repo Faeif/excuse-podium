@@ -14,7 +14,7 @@ export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
   return (
     <fieldset
       aria-label={t('lang.switcherAria')}
-      className="inline-flex items-center gap-1 rounded-pill border-2 border-ink-soft bg-ink-soft p-1"
+      className="inline-flex items-center gap-1 rounded-pill border-2 border-ink-soft bg-ink-soft p-0.5"
     >
       {SUPPORTED_LOCALES.map((loc) => {
         const active = current === loc
@@ -27,7 +27,7 @@ export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
             onClick={() => setAppLocale(loc)}
             variant={active ? 'primary' : 'ghost'}
             size="sm"
-            className="min-w-11"
+            className={compact ? 'min-w-11 px-1!' : 'min-w-11'}
           >
             {label}
           </Button>

@@ -1,4 +1,10 @@
-export { Button, type ButtonProps, type ButtonSize, type ButtonVariant } from './Button.tsx'
+export {
+  Button,
+  type ButtonProps,
+  type ButtonSize,
+  type ButtonVariant,
+  buttonClass,
+} from './Button.tsx'
 export { Card, type CardProps, type CardVariant } from './Card.tsx'
 export { LanguageSwitcher, type LanguageSwitcherProps } from './LanguageSwitcher.tsx'
 export { Meter, type MeterProps, type MeterTone } from './Meter.tsx'

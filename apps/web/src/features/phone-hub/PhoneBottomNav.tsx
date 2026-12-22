@@ -1,3 +1,4 @@
+import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'wouter'
 
@@ -13,11 +14,12 @@ export function PhoneBottomNav() {
   const { t } = useTranslation('settings')
 
   return (
-    <nav
+    <motion.nav
+      layoutRoot
       aria-label={t('phoneHub.navAria')}
-      className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink-soft bg-ink/95 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-sm md:hidden"
+      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 mx-auto max-w-md rounded-pill border-2 border-cream/15 bg-ink/90 p-1.5 shadow-float backdrop-blur-md md:hidden"
     >
-      <ul className="mx-auto grid max-w-md grid-cols-4 gap-1">
+      <ul className="grid grid-cols-4 gap-1">
         {PHONE_TABS.map((item) => {
           const active =
             item.href === '/'
@@ -28,18 +30,23 @@ export function PhoneBottomNav() {
               <Link
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className={`flex min-h-11 items-center justify-center rounded-pill px-2 py-2 font-display text-caption font-extrabold transition-colors ${
-                  active
-                    ? 'bg-marquee text-ink'
-                    : 'text-cream-dim hover:bg-ink-soft hover:text-cream'
+                className={`relative flex min-h-12 items-center justify-center rounded-pill px-1 font-display text-label font-bold transition-colors focus-visible:outline-3 focus-visible:outline-cream ${
+                  active ? 'text-ink' : 'text-cream-dim hover:text-cream active:text-cream'
                 }`}
               >
-                {t(item.labelKey)}
+                {active && (
+                  <motion.span
+                    layoutId="phone-tab-indicator"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-pill bg-marquee"
+                  />
+                )}
+                <span className="relative">{t(item.labelKey)}</span>
               </Link>
             </li>
           )
         })}
       </ul>
-    </nav>
+    </motion.nav>
   )
 }

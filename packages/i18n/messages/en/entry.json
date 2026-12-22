@@ -1,6 +1,6 @@
 {
   "home": {
-    "heading": "Host or join a game",
+    "heading": "Talk your way out",
     "hostHeading": "For hosts",
     "email": "Email",
     "password": "Password",
@@ -12,7 +12,13 @@
     "joinHeading": "For players",
     "code": "Room code",
     "join": "Join a room",
-    "invalidCode": "Enter the 4-character room code from your host."
+    "invalidCode": "Enter the 4-character room code from your host.",
+    "onAir": "ON AIR",
+    "pitch": "Caught red-handed? Grab the mic and sell your excuse live to the whole room.",
+    "joinHint": "Find the 4-character code on the host’s big screen.",
+    "codePlaceholder": "R327",
+    "hostHint": "Put the stage on a big screen and let friends join from their phones.",
+    "useEmail": "Use email and password"
   },
   "episodes": {
     "situations": "{{count}} situations",
