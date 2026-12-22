@@ -1,19 +1,116 @@
-import { RecordingStatusRequest, RoomCode, RoomSnapshot, type SSEEvent } from '@ep/contracts'
+import { existsSync, readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import {
+  RecordingStatusRequest,
+  RoomCode,
+  RoomSnapshot,
+  type SSEEvent,
+  TurnRequest,
+} from '@ep/contracts'
 import type { Hono } from 'hono'
 import { z } from 'zod'
 import type { RedisRoomStore } from '../adapters/pubsub.ts'
+import {
+  isValidMediaKey,
+  type MediaKind,
+  parseByteRange,
+  signMediaToken,
+  verifyMediaToken,
+} from '../domain/mediaToken.ts'
 import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
 import {
+  buildGcsV4SignedUrl,
   createAudioUploadPlan,
   MAX_AUDIO_CLIP_BYTES,
   SlidingWindowLimiter,
   UploadUrlRequest,
 } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
+import type { HostSession } from './sse.ts'
+
+const stageSituationCache = new Map<string, string>()
+
+function resolveDefaultSituationId(stageId: string): string {
+  const cached = stageSituationCache.get(stageId)
+  if (cached) return cached
+  try {
+    const stagePath = fileURLToPath(
+      new URL(`../../../../packages/scenarios/stages/${stageId}/stage.json`, import.meta.url),
+    )
+    if (existsSync(stagePath)) {
+      const parsed = JSON.parse(readFileSync(stagePath, 'utf8')) as { situations?: string[] }
+      const first = parsed.situations?.[0]
+      if (typeof first === 'string' && first.length > 0) {
+        stageSituationCache.set(stageId, first)
+        return first
+      }
+    }
+  } catch {
+    // Fall back to canonical default situation id
+  }
+  return 's1'
+}
+
+function buildTurnRequestForRecording(input: {
+  snapshot: RoomSnapshot
+  player: RoomSnapshot['players'][number]
+  recordingId: number
+  status: 'uploaded' | 'typed' | 'failed'
+  transcript?: string
+  objectKey?: string
+}): TurnRequest {
+  const { snapshot, player, recordingId, status, transcript, objectKey } = input
+  const seatCards = snapshot.sabotageCards.filter((card) => card.targetSeat === player.seat)
+  const mustWords = seatCards
+    .filter((card) => card.kind === 'must')
+    .map((card) => card.word)
+    .slice(0, 6)
+  const bannedCardEntries = seatCards.filter((card) => card.kind === 'banned').slice(0, 6)
+  const bannedWords = bannedCardEntries.map((card) => card.word)
+  const bannedCards = bannedCardEntries.map((card) => ({
+    word: card.word,
+    thrownByPlayerId: card.thrownByPlayerId,
+  }))
+  const challengeId =
+    snapshot.challengeSelections.find((selection) => selection.seat === player.seat)?.challengeId ??
+    null
+  const elapsedSec =
+    snapshot.recordingWindow != null
+      ? Math.max(
+          0,
+          Math.min(
+            60,
+            snapshot.rules.seconds.record -
+              Math.max(0, (snapshot.recordingWindow.captureEndsAt - Date.now()) / 1000),
+          ),
+        )
+      : snapshot.rules.seconds.record
+
+  return TurnRequest.parse({
+    turnId: `rec-${recordingId}-s${player.seat}`,
+    roomCode: snapshot.code,
+    stageId: snapshot.stageId,
+    situationId: resolveDefaultSituationId(snapshot.stageId),
+    locale: snapshot.locale,
+    seat: player.seat,
+    playerId: player.id,
+    displayName: player.displayName,
+    inputMethod: status === 'typed' ? 'text' : 'voice',
+    transcript: status === 'typed' ? (transcript ?? '') : '',
+    audioClipKey: status === 'uploaded' && objectKey ? objectKey : null,
+    durationSeconds: status === 'failed' ? 0 : Math.max(1, Math.round(elapsedSec * 10) / 10),
+    mustWords,
+    bannedWords,
+    bannedCards,
+    previousTurnsSummary: [],
+    challengeId,
+  })
+}
 
 type RecordingRouteDeps = {
   store: RedisRoomStore
   roomTokenSecret: string
+  getHostSession?: (req: Request) => Promise<HostSession | null>
   localUploadsEnabled?: boolean
   gcsUpload?: {
     bucket: string
@@ -310,7 +407,20 @@ export function registerRecordingRoutes<E extends { Variables: { requestId: stri
           recordingId: request.data.recordingId,
         },
       )
-      if (result.status === 'ok') return c.json({ status: request.data.status })
+      if (result.status === 'ok') {
+        const turnRequest = buildTurnRequestForRecording({
+          snapshot: result.snapshot,
+          player,
+          recordingId: request.data.recordingId,
+          status: request.data.status,
+          transcript: request.data.transcript,
+          objectKey: request.data.objectKey,
+        })
+        if (typeof deps.store.enqueueTurnRequest === 'function') {
+          await deps.store.enqueueTurnRequest(turnRequest)
+        }
+        return c.json({ status: request.data.status, turnId: turnRequest.turnId })
+      }
       if (result.status === 'not_found') throw new AppError(404, 'ROOM_NOT_FOUND')
       if (result.status === 'revoked') throw new AppError(401, 'INVALID_ROOM_TOKEN')
       if (result.status === 'forbidden') throw new AppError(403, 'FORBIDDEN')
@@ -336,5 +446,111 @@ export function registerRecordingRoutes<E extends { Variables: { requestId: stri
       }
     }
     throw new AppError(409, 'INVALID_PHASE')
+  })
+
+  app.get('/api/rooms/:code/media/token', async (c) => {
+    const parsedCode = RoomCode.safeParse(c.req.param('code').toUpperCase())
+    if (!parsedCode.success) throw new AppError(404, 'ROOM_NOT_FOUND')
+    const kind = c.req.query('kind')
+    const key = c.req.query('key')?.trim() ?? ''
+    if ((kind !== 'clip' && kind !== 'tts') || !isValidMediaKey(key)) {
+      throw new AppError(400, 'BAD_REQUEST')
+    }
+    const snapshot = await deps.store.getSnapshot(parsedCode.data)
+    if (!snapshot) throw new AppError(404, 'ROOM_NOT_FOUND')
+
+    const hostSession = deps.getHostSession ? await deps.getHostSession(c.req.raw) : null
+    const isHost = Boolean(
+      hostSession && snapshot.players.some((p) => p.role === 'host' && p.id === hostSession.userId),
+    )
+    if (!isHost) {
+      const token = extractBearerToken(c.req.header('authorization'))
+      const claims = token ? verifyPlayerToken(token, deps.roomTokenSecret) : null
+      if (!claims || claims.roomCode !== parsedCode.data) {
+        throw new AppError(401, 'UNAUTHORIZED')
+      }
+      if (await deps.store.isPlayerKicked(parsedCode.data, claims.playerId)) {
+        throw new AppError(401, 'INVALID_ROOM_TOKEN')
+      }
+    }
+
+    const expMs = Date.now() + 5 * 60_000
+    const sig = signMediaToken(
+      { roomCode: parsedCode.data, kind, key, expMs },
+      deps.roomTokenSecret,
+    )
+    const url = `/api/rooms/${parsedCode.data}/media/${kind}/${encodeURIComponent(key)}?exp=${expMs}&sig=${encodeURIComponent(sig)}`
+    return c.json({ url, expMs })
+  })
+
+  app.get('/api/rooms/:code/media/:kind/:key', async (c) => {
+    const parsedCode = RoomCode.safeParse(c.req.param('code').toUpperCase())
+    if (!parsedCode.success) throw new AppError(404, 'ROOM_NOT_FOUND')
+    const kindRaw = c.req.param('kind')
+    const key = c.req.param('key')
+    if ((kindRaw !== 'clip' && kindRaw !== 'tts') || !isValidMediaKey(key)) {
+      throw new AppError(400, 'BAD_REQUEST')
+    }
+    const kind: MediaKind = kindRaw
+
+    const expRaw = Number(c.req.query('exp'))
+    const sig = c.req.query('sig') ?? ''
+    const hasValidSig =
+      Boolean(sig) &&
+      verifyMediaToken(
+        { roomCode: parsedCode.data, kind, key, expMs: expRaw, sig },
+        deps.roomTokenSecret,
+      )
+    if (!hasValidSig) {
+      const snapshot = await deps.store.getSnapshot(parsedCode.data)
+      if (!snapshot) throw new AppError(404, 'ROOM_NOT_FOUND')
+      const hostSession = deps.getHostSession ? await deps.getHostSession(c.req.raw) : null
+      const isHost = Boolean(
+        hostSession &&
+          snapshot.players.some((p) => p.role === 'host' && p.id === hostSession.userId),
+      )
+      if (!isHost) throw new AppError(401, 'UNAUTHORIZED')
+    }
+
+    const media =
+      kind === 'clip'
+        ? await deps.store.getLocalRecordingClip(parsedCode.data, key)
+        : await deps.store.getLocalTtsAudio(parsedCode.data, key)
+
+    if (!media && deps.gcsUpload) {
+      const gcsObjectKey =
+        kind === 'tts' ? `rooms/${parsedCode.data}/tts/${key}` : `rooms/${parsedCode.data}/${key}`
+      const signedGetUrl = buildGcsV4SignedUrl({
+        method: 'GET',
+        bucket: deps.gcsUpload.bucket,
+        objectKey: gcsObjectKey,
+        signerEmail: deps.gcsUpload.signerEmail,
+        privateKeyPem: deps.gcsUpload.privateKeyPem.replace(/\\n/g, '\n'),
+        expiresSeconds: 120,
+      })
+      return c.redirect(signedGetUrl, 302)
+    }
+
+    if (!media) throw new AppError(404, 'NOT_FOUND')
+
+    const total = media.body.length
+    const range = parseByteRange(c.req.header('range'), total)
+    if (range.status === 416) {
+      return c.newResponse(null, 416, {
+        'Content-Range': `bytes */${total}`,
+        'Accept-Ranges': 'bytes',
+      })
+    }
+    const slice = media.body.subarray(range.start, range.end + 1)
+    const headers: Record<string, string> = {
+      'Content-Type': media.contentType,
+      'Accept-Ranges': 'bytes',
+      'Content-Length': String(slice.length),
+      'Cache-Control': 'private, max-age=300',
+    }
+    if (range.status === 206) {
+      headers['Content-Range'] = `bytes ${range.start}-${range.end}/${total}`
+    }
+    return c.newResponse(new Uint8Array(slice), range.status, headers)
   })
 }

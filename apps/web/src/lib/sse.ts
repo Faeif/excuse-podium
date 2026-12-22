@@ -10,6 +10,7 @@ export interface RoomStreamState {
   lastSeq: number
   clockOffsetMs: number
   lastTurnResult: TurnResponse | null
+  turnResultsBySeat: Record<number, TurnResponse>
   reactions: Array<{ id: string; label: string; count: number }>
   error: string | null
 }
@@ -25,6 +26,7 @@ export const INITIAL_ROOM_STREAM_STATE: RoomStreamState = {
   lastSeq: 0,
   clockOffsetMs: 0,
   lastTurnResult: null,
+  turnResultsBySeat: {},
   reactions: [],
   error: null,
 }
@@ -82,10 +84,12 @@ export function roomStreamReducer(
       const enteringSabotage = ev.phase === 'SABOTAGE' && prevSnap.phase !== 'SABOTAGE'
       const enteringShowtime = ev.phase === 'SHOWTIME' && prevSnap.phase !== 'SHOWTIME'
       const samePhase = ev.phase === prevSnap.phase
+      const resetTurnResults = ev.phase === 'LOBBY' || enteringSabotage || enteringChallenge
       return {
         ...state,
         lastSeq: ev.seq,
         clockOffsetMs,
+        ...(resetTurnResults ? { lastTurnResult: null, turnResultsBySeat: {} } : {}),
         snapshot: {
           ...prevSnap,
           phase: ev.phase,
@@ -209,14 +213,46 @@ export function roomStreamReducer(
           sabotageCards: [...prevSnap.sabotageCards.filter((c) => c.id !== ev.card.id), ev.card],
         },
       }
-    case 'turn.scored':
+    case 'turn.scored': {
+      const defendant = prevSnap.players.find(
+        (p) => p.seat === ev.result.seat && (p.role === 'defendant' || p.role === 'bot'),
+      )
+      const nextScores = defendant
+        ? (() => {
+            const existing = prevSnap.scores.find((s) => s.playerId === defendant.id)
+            if (existing) {
+              return prevSnap.scores.map((s) =>
+                s.playerId === defendant.id
+                  ? {
+                      ...s,
+                      aiScore: ev.result.aiScore,
+                      totalScore: Math.min(1000, ev.result.aiScore + s.crowdScore),
+                    }
+                  : s,
+              )
+            }
+            return [
+              ...prevSnap.scores,
+              {
+                playerId: defendant.id,
+                aiScore: ev.result.aiScore,
+                crowdScore: 0,
+                totalScore: ev.result.aiScore,
+                mysteryHidden: false,
+                titles: [],
+              },
+            ]
+          })()
+        : prevSnap.scores
       return {
         ...state,
         lastSeq: ev.seq,
         clockOffsetMs,
         lastTurnResult: ev.result,
-        snapshot: { ...prevSnap, seq: ev.seq },
+        turnResultsBySeat: { ...state.turnResultsBySeat, [ev.result.seat]: ev.result },
+        snapshot: { ...prevSnap, seq: ev.seq, scores: nextScores },
       }
+    }
     case 'reaction.burst': {
       const nextPole = Math.max(-100, Math.min(100, prevSnap.believabilityPole + ev.poleDelta))
       const existing = state.reactions.find((r) => r.id === ev.stickerId)
