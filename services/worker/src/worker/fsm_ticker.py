@@ -56,6 +56,13 @@ if not ok or type(current) ~= 'table' or tonumber(current['seq']) ~= expectedSeq
   return 0
 end
 
+if not string.find(nextJson, '"seq":%-999999') or not string.find(eventJson, '"seq":%-999999') then
+  return 0
+end
+for _, extraEventJson in ipairs(extraEvents) do
+  if not string.find(extraEventJson, '"seq":%-999999') then return 0 end
+end
+
 local incremented = redis.call('INCR', seqKey)
 local nextSeq = incremented
 if nextSeq <= expectedSeq then
@@ -64,23 +71,14 @@ if nextSeq <= expectedSeq then
 end
 redis.call('EXPIRE', seqKey, ttlSec)
 
-local finalNextJson, n1 = string.gsub(nextJson, '"seq":%-999999', '"seq":' .. tostring(nextSeq), 1)
+local finalSeq = nextSeq + #extraEvents
+local finalNextJson, n1 = string.gsub(nextJson, '"seq":%-999999', '"seq":' .. tostring(finalSeq), 1)
 local finalEventJson, n2 = string.gsub(
   eventJson, '"seq":%-999999', '"seq":' .. tostring(nextSeq), 1
 )
 if n1 ~= 1 or n2 ~= 1 then
   return 0
 end
-
-for _, extraEventJson in ipairs(extraEvents) do
-  if not string.find(extraEventJson, '"seq":%-999999') then return 0 end
-end
-
-local finalSeq = nextSeq + #extraEvents
-local finalNextJson, n3 = string.gsub(
-  finalNextJson, '"seq":' .. tostring(nextSeq), '"seq":' .. tostring(finalSeq), 1
-)
-if n3 ~= 1 then return 0 end
 
 redis.call('SET', stateKey, finalNextJson, 'EX', ttlSec)
 redis.call('SET', seqKey, tostring(finalSeq), 'EX', ttlSec)
@@ -291,6 +289,7 @@ def compute_timeout_transition(
         updates["challengeSelections"] = []
     elif target_phase == "LOBBY":
         updates["challengeSelections"] = []
+        updates["recordingSeats"] = []
     if target_phase == "SHOWTIME" and snapshot.phase != "SHOWTIME":
         if deadline_ms is None:
             raise ValueError("SHOWTIME requires a capture deadline")

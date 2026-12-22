@@ -22,15 +22,17 @@ const Intent = z
   .strict()
 type Intent = z.infer<typeof Intent>
 
+// All touched keys declared in KEYS[1..4] (Upstash & Redis Cluster Lua-safe)
 const CREATE = `
 local raw = redis.call('GET', KEYS[1])
 if not raw then return 'not_found' end
 local ok, room = pcall(cjson.decode, raw)
 if not ok or type(room) ~= 'table' then return 'invalid' end
-local payload = cjson.decode(ARGV[1])
-if redis.call('SISMEMBER', KEYS[2], payload.playerId) == 1 then return 'forbidden' end
+local okPayload, payload = pcall(cjson.decode, ARGV[1])
+if not okPayload or type(payload) ~= 'table' then return 'invalid' end
+if redis.call('SISMEMBER', KEYS[2], payload.playerId) == 1 then return 'revoked' end
 local actor
-for _, player in ipairs(room.players) do
+for _, player in ipairs(room.players or {}) do
   if player.id == payload.playerId then actor = player break end
 end
 if not actor or not actor.connected or actor.role ~= 'defendant' or actor.seat ~= payload.seat then return 'forbidden' end
@@ -42,34 +44,34 @@ local nowMs = tonumber(now[1]) * 1000 + math.floor(tonumber(now[2]) / 1000)
 if window.stage == 'capturing' then deadline = tonumber(window.captureEndsAt) + (tonumber(room.rules.seconds.recordUpload) or tonumber(room.rules.seconds.reconnect)) * 1000 end
 if not deadline or nowMs >= deadline then return 'invalid' end
 local seat
-for _, entry in ipairs(room.recordingSeats) do if entry.seat == payload.seat then seat = entry break end end
+for _, entry in ipairs(room.recordingSeats or {}) do if entry.seat == payload.seat then seat = entry break end end
 if not seat or seat.status ~= 'recording' then return 'invalid' end
 local previous = redis.call('GET', KEYS[3])
 if previous then
-  local previousIntent = redis.call('GET', KEYS[4] .. previous)
-  if not previousIntent then return 'invalid' end
-  local saved = cjson.decode(previousIntent)
+  local okSaved, saved = pcall(cjson.decode, previous)
+  if not okSaved or type(saved) ~= 'table' or not saved.id then return 'invalid' end
   if saved.playerId ~= payload.playerId or saved.contentType ~= payload.contentType or saved.sizeBytes ~= payload.sizeBytes or saved.provider ~= payload.provider then return 'conflict' end
-  return previous
+  return saved.id
 end
-redis.call('SET', KEYS[4] .. payload.id, ARGV[1], 'EX', ARGV[2])
-redis.call('SET', KEYS[3], payload.id, 'EX', ARGV[2])
+redis.call('SET', KEYS[4], ARGV[1], 'EX', ARGV[2])
+redis.call('SET', KEYS[3], ARGV[1], 'EX', ARGV[2])
 return payload.id
 `
 
 const PUT = `
 local raw = redis.call('GET', KEYS[1])
 if not raw then return 'invalid' end
-local intent = cjson.decode(raw)
-if intent.provider ~= 'local' then return 'invalid' end
+local okIntent, intent = pcall(cjson.decode, raw)
+if not okIntent or type(intent) ~= 'table' or intent.provider ~= 'local' then return 'invalid' end
 if intent.playerId ~= ARGV[1] or intent.seat ~= tonumber(ARGV[2]) or intent.contentType ~= ARGV[3] or intent.sizeBytes ~= string.len(ARGV[4]) then return 'invalid' end
-if redis.call('SISMEMBER', KEYS[3], intent.playerId) == 1 then return 'forbidden' end
+if redis.call('SISMEMBER', KEYS[3], intent.playerId) == 1 then return 'revoked' end
 local roomRaw = redis.call('GET', KEYS[4])
 if not roomRaw then return 'invalid' end
-local room = cjson.decode(roomRaw)
+local okRoom, room = pcall(cjson.decode, roomRaw)
+if not okRoom or type(room) ~= 'table' then return 'invalid' end
 if room.phase ~= 'SHOWTIME' or type(room.recordingWindow) ~= 'table' or room.recordingWindow.id ~= intent.recordingId then return 'invalid' end
 local actor
-for _, player in ipairs(room.players) do if player.id == intent.playerId then actor = player break end end
+for _, player in ipairs(room.players or {}) do if player.id == intent.playerId then actor = player break end end
 if not actor or not actor.connected or actor.role ~= 'defendant' or actor.seat ~= intent.seat then return 'forbidden' end
 local deadline = tonumber(room.phaseEndsAt)
 if room.recordingWindow.stage == 'capturing' then deadline = tonumber(room.recordingWindow.captureEndsAt) + (tonumber(room.rules.seconds.recordUpload) or tonumber(room.rules.seconds.reconnect)) * 1000 end
@@ -93,7 +95,8 @@ export class RecordingUploadStorage {
     const intent = Intent.parse({ ...input, id: randomUUID() })
     const prefix = `ep:room:${intent.roomCode}:recording-upload:`
     const idem = `${prefix}idem:${intent.recordingId}:${intent.seat}:${idempotencyKey}`
-    const ttl = Math.max(1, Math.floor(UPLOAD_PUT_TTL_SECONDS * (0.9 + Math.random() * 0.1)))
+    // Strictly exceed the 60s signed URL window so late uploads never fail Redis eviction early
+    const ttl = UPLOAD_PUT_TTL_SECONDS + 30 + Math.floor(Math.random() * 10)
     return String(
       await this.redis.eval(
         CREATE,
@@ -101,7 +104,7 @@ export class RecordingUploadStorage {
         `ep:room:${intent.roomCode}:state`,
         `ep:room:${intent.roomCode}:kicked`,
         idem,
-        `${prefix}intent:`,
+        `${prefix}intent:${intent.id}`,
         JSON.stringify(intent),
         String(ttl),
       ),
@@ -167,7 +170,7 @@ export class RecordingUploadStorage {
       return false
     const prefix = `ep:room:${input.roomCode}:recording-upload:`
     const proof = JSON.stringify({ id: intent.id, objectKey: storageObjectKey, generation })
-    const script = `local raw = redis.call('GET', KEYS[1]); if not raw then return 0 end; local value = cjson.decode(raw); if value.id ~= ARGV[1] then return 0 end; local ttl = redis.call('PTTL', KEYS[1]); if ttl <= 0 then return 0 end; redis.call('SET', KEYS[2], ARGV[2], 'PX', ttl); return 1`
+    const script = `local raw = redis.call('GET', KEYS[1]); if not raw then return 0 end; local ok, value = pcall(cjson.decode, raw); if not ok or type(value) ~= 'table' or value.id ~= ARGV[1] then return 0 end; local ttl = redis.call('PTTL', KEYS[1]); if ttl <= 0 then return 0 end; redis.call('SET', KEYS[2], ARGV[2], 'PX', ttl); return 1`
     return (
       Number(
         await this.redis.eval(
@@ -192,6 +195,7 @@ export class RecordingUploadStorage {
   ): Promise<string> {
     if (!z.string().uuid().safeParse(id).success || body.length > MAX_AUDIO_CLIP_BYTES)
       return 'invalid'
+    const normalizedMime = contentType.trim().toLowerCase().replace(/\s+/g, '')
     const prefix = `ep:room:${roomCode}:recording-upload:`
     return String(
       await this.redis.eval(
@@ -203,7 +207,7 @@ export class RecordingUploadStorage {
         `ep:room:${roomCode}:state`,
         playerId,
         String(seat),
-        contentType,
+        normalizedMime,
         body,
       ),
     )

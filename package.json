@@ -16,6 +16,7 @@
     "hooks:install": "git config core.hooksPath .githooks",
     "tokens:build": "node packages/tokens/scripts/build-theme.ts",
     "assets:sync": "node scripts/assets-sync.mjs",
+    "db:migrate": "pnpm --filter @ep/api exec tsx src/db/migrate.ts",
     "ci": "scripts/ci-local.sh",
     "dev": "pnpm --parallel --filter @ep/api --filter @ep/web dev"
   },

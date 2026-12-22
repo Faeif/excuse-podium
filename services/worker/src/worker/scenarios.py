@@ -44,9 +44,15 @@ class ScenarioLoader:
         raw = json.loads((self._dir / "rules.json").read_text(encoding="utf-8"))
         return GameRulesContract.model_validate(raw)
 
-    @lru_cache(maxsize=1)  # noqa: B019
+    @lru_cache(maxsize=8)  # noqa: B019
     def load_deck(self, locale: str = "th") -> DeckContentContract:
-        raw = json.loads((self._dir / "deck" / f"{locale}.json").read_text(encoding="utf-8"))
+        if not _LOCALE_RE.match(locale):
+            raise ValueError(f"Unsupported locale: {locale!r}")
+        deck_root = (self._dir / "deck").resolve()
+        deck_path = (deck_root / f"{locale.lower()}.json").resolve()
+        if not deck_path.is_relative_to(deck_root) or not deck_path.exists():
+            raise FileNotFoundError(f"Missing deck for locale: {locale}")
+        raw = json.loads(deck_path.read_text(encoding="utf-8"))
         return DeckContentContract.model_validate(raw)
 
     @lru_cache(maxsize=64)  # noqa: B019
