@@ -124,6 +124,7 @@ export function PhoneJoinPage() {
                 storageMode: z.literal('local'),
                 uploadId: z.string().uuid(),
                 putUrl: z.string(),
+                headers: z.object({ 'Content-Type': z.string() }).strict(),
               })
               .strict(),
             z
@@ -156,7 +157,7 @@ export function PhoneJoinPage() {
           method: 'PUT',
           headers:
             plan.storageMode === 'local'
-              ? { authorization: `Bearer ${playerToken}`, 'content-type': submission.mimeType }
+              ? { ...plan.headers, authorization: `Bearer ${playerToken}` }
               : plan.headers,
           body: submission.audioBlob,
           signal: AbortSignal.timeout(5000),
