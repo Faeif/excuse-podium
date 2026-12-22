@@ -53,6 +53,7 @@ export interface DefendantRecorderProps {
   onSubmit: (submission: RecorderSubmission) => unknown
 }
 
+const MAX_TRANSCRIPT_CHARS = 600
 const MAX_TYPING_CHARS = 140
 
 export function sanitizeTypedTranscript(raw: string, maxCodePoints = MAX_TYPING_CHARS): string {
@@ -280,7 +281,10 @@ export function DefendantRecorder({
           )
           const finalSnap = sonioxRef.current ? await sonioxRef.current.finishAndFlush(1200) : null
           if (!mountedRef.current || sessionIdRef.current !== sessionId) return
-          const finalTranscript = finalSnap?.fullText || transcriptRef.current
+          const finalTranscript = sanitizeTypedTranscript(
+            finalSnap?.fullText || transcriptRef.current,
+            MAX_TRANSCRIPT_CHARS,
+          )
           const finalLangs = finalSnap?.detectedLanguages ?? languagesRef.current
           const finalTokens = finalSnap?.tokens ?? tokensRef.current
           const audioBlob = new Blob(chunksRef.current, { type: mimeType })

@@ -53,6 +53,7 @@ export const TurnRequest = z
     inputMethod: TurnInputMethod,
     transcript: TranscriptText,
     audioClipKey: StorageObjectKey.nullable(),
+    audioClipUrl: z.url().startsWith('https://storage.googleapis.com/').max(2048).optional(),
     durationSeconds: z.number().min(0).max(60),
     mustWords: z.array(WordEntry).max(6),
     bannedWords: z.array(WordEntry).max(6),

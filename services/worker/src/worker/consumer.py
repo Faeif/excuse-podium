@@ -14,6 +14,7 @@ from pydantic import ValidationError
 from worker.config import WorkerSettings
 from worker.contracts import TurnRequestContract, TurnResponseContract, TurnScoredEvent
 from worker.pipeline import TurnPipeline
+from worker.stt import SonioxClipTranscriber
 
 logger = logging.getLogger("worker.consumer")
 
@@ -112,6 +113,19 @@ class RedisAudioUploader:
             return False
         self._redis.set(f"ep:room:{room_code}:media:tts:{filename}", data, ex=self._ttl_s)
         return True
+
+
+def _create_transcriber(
+    settings: WorkerSettings, redis_binary: redis.Redis
+) -> SonioxClipTranscriber | None:
+    if settings.voice_mode == "mock" or settings.soniox_api_key is None:
+        return None
+
+    def load_clip(room_code: str, clip_key: str) -> bytes | None:
+        clip = redis_binary.get(f"ep:room:{room_code}:recording-upload:object:{clip_key}")
+        return clip if isinstance(clip, bytes) else None
+
+    return SonioxClipTranscriber(settings.soniox_api_key.get_secret_value(), load_clip)
 
 
 class RedisTurnConsumer:
@@ -327,6 +341,7 @@ def run_worker() -> None:
     with TurnPipeline(
         settings=settings,
         audio_uploader=uploader,
+        transcriber=_create_transcriber(settings, redis_binary),
         use_process_pool=True,
     ) as pipeline:
         consumer = RedisTurnConsumer(redis_client=redis_client, pipeline=pipeline)

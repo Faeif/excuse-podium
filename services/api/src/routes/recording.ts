@@ -34,6 +34,7 @@ function buildTurnRequestForRecording(input: {
   status: 'uploaded' | 'typed' | 'failed'
   transcript?: string
   objectKey?: string
+  audioClipUrl?: string
 }): TurnRequest {
   const { snapshot, player, recordingId, status, transcript, objectKey } = input
   const seatCards = snapshot.sabotageCards.filter((card) => card.targetSeat === player.seat)
@@ -73,8 +74,9 @@ function buildTurnRequestForRecording(input: {
     playerId: player.id,
     displayName: player.displayName,
     inputMethod: status === 'typed' ? 'text' : 'voice',
-    transcript: status === 'typed' ? (transcript ?? '') : '',
+    transcript: transcript ?? '',
     audioClipKey: status === 'uploaded' && objectKey ? objectKey : null,
+    ...(input.audioClipUrl ? { audioClipUrl: input.audioClipUrl } : {}),
     durationSeconds: status === 'failed' ? 0 : Math.max(1, Math.round(elapsedSec * 10) / 10),
     mustWords,
     bannedWords,
@@ -385,13 +387,23 @@ export function registerRecordingRoutes<E extends { Variables: { requestId: stri
         },
       )
       if (result.status === 'ok') {
+        const { objectKey, transcript } = request.data
+        const audioClipUrl =
+          objectKey && !transcript && deps.gcsUpload
+            ? await deps.store.recordingUploads.signGcsRead(
+                roomCode.data,
+                objectKey,
+                deps.gcsUpload,
+              )
+            : undefined
         const turnRequest = buildTurnRequestForRecording({
           snapshot: result.snapshot,
           player,
           recordingId: request.data.recordingId,
           status: request.data.status,
-          transcript: request.data.transcript,
-          objectKey: request.data.objectKey,
+          transcript,
+          objectKey,
+          audioClipUrl,
         })
         if (typeof deps.store.enqueueTurnRequest === 'function') {
           await deps.store.enqueueTurnRequest(turnRequest)
