@@ -1,0 +1,82 @@
+{
+  "jury": {
+    "predict": {
+      "eyebrow": "Predict the Winner · Pre-Show",
+      "title": "Who survives?",
+      "subtitle": "Pick 1 defendant to earn +{{points}} bonus if right",
+      "seatLabel": "Seat {{seat}}",
+      "submit": "Lock Prediction",
+      "locked": "Picked: {{name}}",
+      "waiting": "Prediction locked — get ready for the show!",
+      "alreadyVoted": "You already locked your prediction",
+      "error": "Could not send prediction. Please retry."
+    },
+    "vote": {
+      "eyebrow": "Live Vote · Replay",
+      "title": "Buy it or call cap?",
+      "defendantLabel": "On stage: {{name}}",
+      "cap": "CAP!",
+      "capSub": "Not buying it",
+      "saved": "SAVED!",
+      "savedSub": "Smooth escape",
+      "votedCap": "You voted CAP!",
+      "votedSaved": "You voted SAVED!",
+      "tally": "CAP {{cap}} · SAVED {{saved}}",
+      "alreadyVoted": "You already voted on this turn",
+      "waiting": "Waiting for the next defendant",
+      "error": "Could not submit vote. Please retry."
+    },
+    "react": {
+      "title": "Tap to react",
+      "cap": "CAP!",
+      "saved": "Saved!",
+      "fire": "Fire!",
+      "shameless": "Bold!",
+      "sentCount": "Sent {{count}}×",
+      "rateLimited": "Easy on the taps — short cooldown!"
+    },
+    "snipe": {
+      "toastTitle": "SNIPED! +{{points}}",
+      "toastBody": "{{name}} slipped and said “{{word}}” that you threw!",
+      "dismiss": "Dismiss"
+    },
+    "runoff": {
+      "eyebrow": "Tie-Break · Close Call",
+      "title": "Decide the Winner!",
+      "subtitle": "Top 2 are within {{gap}} points — cast the deciding vote!",
+      "voteFor": "Back {{name}}",
+      "locked": "Voted for {{name}}",
+      "waiting": "Waiting for final tally",
+      "alreadyVoted": "You already voted in the runoff",
+      "error": "Could not submit runoff vote. Please retry."
+    },
+    "result": {
+      "eyebrow": "Juror Recap",
+      "title": "Show Wrapped!",
+      "rankLabel": "Rank #{{rank}}",
+      "totalBonus": "Total Bonus +{{points}}",
+      "predictHit": "Correct winner pick (+{{points}})",
+      "predictMiss": "Missed prediction (0)",
+      "predictNone": "No prediction sent (0)",
+      "snipeSummary": "{{count}} snipes landed (+{{points}})",
+      "leaderboardTitle": "Jury Leaderboard",
+      "emptyLeaderboard": "No jury scores recorded yet",
+      "loading": "Tallying final jury scores...",
+      "retry": "Retry loading results",
+      "backToEpisodes": "Back to Episodes"
+    },
+    "closed": {
+      "title": "Room Closed",
+      "subtitle": "Thanks for crashing the podium with us — see you next round!",
+      "backHome": "Back to Episodes"
+    },
+    "reconnect": {
+      "banner": "Signal dropped — reconnecting automatically...",
+      "error": "Could not reconnect. Please refresh."
+    },
+    "preview": {
+      "simulateSnipe": "Preview snipe alert (+{{points}})",
+      "defaultSnipeWord": "forgot"
+    }
+  }
+}

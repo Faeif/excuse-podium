@@ -11,6 +11,7 @@ export interface RoomStreamState {
   clockOffsetMs: number
   lastTurnResult: TurnResponse | null
   turnResultsBySeat: Record<number, TurnResponse>
+  voteTalliesBySeat: Record<string, { capCount: number; savedCount: number }>
   reactions: Array<{ id: string; label: string; count: number }>
   error: string | null
 }
@@ -27,6 +28,7 @@ export const INITIAL_ROOM_STREAM_STATE: RoomStreamState = {
   clockOffsetMs: 0,
   lastTurnResult: null,
   turnResultsBySeat: {},
+  voteTalliesBySeat: {},
   reactions: [],
   error: null,
 }
@@ -83,13 +85,16 @@ export function roomStreamReducer(
       const enteringChallenge = ev.phase === 'CHALLENGE' && prevSnap.phase !== 'CHALLENGE'
       const enteringSabotage = ev.phase === 'SABOTAGE' && prevSnap.phase !== 'SABOTAGE'
       const enteringShowtime = ev.phase === 'SHOWTIME' && prevSnap.phase !== 'SHOWTIME'
+      const enteringRunoff = ev.phase === 'RUNOFF' && prevSnap.phase !== 'RUNOFF'
       const samePhase = ev.phase === prevSnap.phase
       const resetTurnResults = ev.phase === 'LOBBY' || enteringSabotage || enteringChallenge
+      const resetVoteTallies = resetTurnResults || enteringRunoff
       return {
         ...state,
         lastSeq: ev.seq,
         clockOffsetMs,
         ...(resetTurnResults ? { lastTurnResult: null, turnResultsBySeat: {} } : {}),
+        ...(resetVoteTallies ? { voteTalliesBySeat: {} } : {}),
         snapshot: {
           ...prevSnap,
           phase: ev.phase,
@@ -253,6 +258,16 @@ export function roomStreamReducer(
         snapshot: { ...prevSnap, seq: ev.seq, scores: nextScores },
       }
     }
+    case 'vote.updated':
+      return {
+        ...state,
+        lastSeq: ev.seq,
+        clockOffsetMs,
+        voteTalliesBySeat: {
+          ...state.voteTalliesBySeat,
+          [String(ev.seat)]: { capCount: ev.capCount, savedCount: ev.savedCount },
+        },
+      }
     case 'reaction.burst': {
       const nextPole = Math.max(-100, Math.min(100, prevSnap.believabilityPole + ev.poleDelta))
       const existing = state.reactions.find((r) => r.id === ev.stickerId)
@@ -288,7 +303,7 @@ export function roomStreamReducer(
         snapshot: { ...prevSnap, phase: 'CLOSED', seq: ev.seq, phaseEndsAt: null },
       }
     default:
-      return { ...state, lastSeq: ev.seq, clockOffsetMs }
+      return state
   }
 }
 
