@@ -61,7 +61,10 @@ function makeSnapshot(phase: RoomSnapshot['phase'] = 'SHOWTIME'): RoomSnapshot {
   }
 }
 
-function makeTestApp(snapshot: RoomSnapshot) {
+function makeTestApp(
+  snapshot: RoomSnapshot,
+  opts?: { getHostSession?: () => Promise<{ userId: string } | null> },
+) {
   const submitPrediction = vi.fn(async () => ({
     status: 'ok' as const,
     targetSeat: 1,
@@ -100,7 +103,7 @@ function makeTestApp(snapshot: RoomSnapshot) {
     store,
     hub,
     roomTokenSecret: ROOM_TOKEN_SECRET,
-    getHostSession: async () => null,
+    getHostSession: opts?.getHostSession ?? (async () => null),
   })
   return { app, submitPrediction, submitVote, enqueueReaction }
 }
@@ -171,9 +174,15 @@ describe('votes routes (unit)', () => {
     expect(enqueueReaction).toHaveBeenCalledWith('R327', 'sticker.cross', -4)
   })
 
-  it('returns 401 without a valid room token on GET /votes', async () => {
+  it('returns 401 without a valid room token on GET /votes and 403 for non-host signed-in users', async () => {
     const { app } = makeTestApp(makeSnapshot('SHOWTIME'))
     const res = await app.request('/api/rooms/R327/votes')
     expect(res.status).toBe(401)
+
+    const { app: foreignHostApp } = makeTestApp(makeSnapshot('SHOWTIME'), {
+      getHostSession: async () => ({ userId: 'other-user-not-host' }),
+    })
+    const idor = await foreignHostApp.request('/api/rooms/R327/votes')
+    expect(idor.status).toBe(403)
   })
 })

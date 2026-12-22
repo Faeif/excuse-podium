@@ -1,6 +1,7 @@
 import { z } from 'zod'
+import { RoomPhase } from './phase.ts'
 import { DisplayName } from './player.ts'
-import { AssetId, Slug } from './scenario.ts'
+import { Slug } from './scenario.ts'
 
 export const VOTE_CHOICES = ['cap', 'saved'] as const
 export const VoteChoice = z.enum(VOTE_CHOICES)
@@ -67,7 +68,7 @@ export type ReactionRequest = z.infer<typeof ReactionRequest>
 export const ReactionResponse = z
   .object({
     accepted: z.number().int().nonnegative(),
-    stickerId: AssetId,
+    stickerId: ReactionStickerId,
     poleDelta: z.number().int().min(-50).max(50),
   })
   .strict()
@@ -110,15 +111,17 @@ export type RunoffDecision = z.infer<typeof RunoffDecision>
 
 export const VoteStatusResponse = z
   .object({
-    phase: z.string().min(1).max(32),
+    phase: RoomPhase,
     myPredictionSeat: z.number().int().min(1).max(16).nullable(),
     myVoteBySeat: z.record(z.string(), VoteChoice),
     tallies: z.record(
       z.string(),
-      z.object({
-        capCount: z.number().int().nonnegative(),
-        savedCount: z.number().int().nonnegative(),
-      }),
+      z
+        .object({
+          capCount: z.number().int().nonnegative(),
+          savedCount: z.number().int().nonnegative(),
+        })
+        .strict(),
     ),
     runoff: RunoffDecision,
     mySnipes: z.array(JurySnipeEntry).max(16),

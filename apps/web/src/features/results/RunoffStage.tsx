@@ -27,11 +27,12 @@ export function RunoffStage({
       const turn = turnResultsBySeat[p.seat]
       return {
         player: p,
+        aiScore: score?.aiScore ?? 0,
         totalScore: score?.totalScore ?? 0,
         quote: turn?.transcript?.trim() || t('runoff.quoteFallback'),
       }
     })
-    .sort((a, b) => b.totalScore - a.totalScore || a.player.seat - b.player.seat)
+    .sort((a, b) => b.aiScore - a.aiScore || a.player.seat - b.player.seat)
     .slice(0, 2)
 
   return (
