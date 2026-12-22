@@ -10,7 +10,7 @@ test('GP-09 Phone Hub bottom nav and all 6 Settings tabs work with persistence a
   await expect(page.getByRole('navigation', { name: 'แถบนำทางมือถือ' })).toBeVisible()
 
   // Audio tab persists preferences across reload
-  const duckToggle = page.getByRole('checkbox')
+  const duckToggle = page.getByRole('checkbox', { name: /ลดเสียงเพลงตอนมีคนพูด/ })
   await expect(duckToggle).toBeChecked()
   await duckToggle.uncheck()
   await expect(duckToggle).not.toBeChecked()
