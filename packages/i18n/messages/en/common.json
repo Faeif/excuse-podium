@@ -422,6 +422,26 @@
       "s2Body": "Players joining via QR code only use a nickname and a temporary room token (auto-expires after 4 hours). Only hosts who create and save episodes use a host account.",
       "s3Title": "3. Deleting your data",
       "s3Body": "Hosts can delete their account and all created episodes anytime from Settings → Data & Privacy."
+    },
+    "catalog": {
+      "heading": "What are we playing tonight?",
+      "subtitle": "Short survive-the-excuse stories, grouped by season. Pick a scene and meet the cast before you play.",
+      "loading": "Loading stories…",
+      "error": "Couldn't load the story library. Try refreshing.",
+      "empty": "No stories match that search. Try another word.",
+      "searchPlaceholder": "Search stories, e.g. \"last noodle pot\"",
+      "seasonFilter": "Filter by season",
+      "allSeasons": "All ({{count}})",
+      "minutes": "≈ {{count}} min",
+      "back": "← Back to episodes",
+      "notFound": "This story isn't in the library.",
+      "episodeNumber": "Episode {{count}}",
+      "difficulty": "Difficulty {{count}}/5",
+      "notPlayableYet": "This story isn't playable yet. The stage is being set up; meet the cast and endings for now.",
+      "castHeading": "Cast",
+      "situationsHeading": "Situations to talk your way out of",
+      "endingsHeading": "{{count}} endings",
+      "secretEnding": "??? Secret ending"
     }
   },
   "story": {
