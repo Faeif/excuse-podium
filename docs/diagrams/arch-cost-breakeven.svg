@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 444" width="1180" height="444">
+  <title>Infrastructure Cost Break-Even Curve and Four-Tier Budget Controls</title>
+  <defs>
+    <style>
+  .f-zone   { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; }
+  .f-loc    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 500; fill: #64748B; }
+  .f-title  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0F172A; }
+  .f-sub    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9.8px; font-weight: 500; fill: #475569; }
+  .f-sub2   { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 400; fill: #64748B; }
+  .f-pill   { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9.2px; font-weight: 700; fill: #FFFFFF; }
+  .f-pill-d { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9.2px; font-weight: 700; fill: #334155; }
+  .f-ext    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 8.2px; font-weight: 700; fill: #64748B; letter-spacing: 0.05em; }
+  .f-leg    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.2px; font-weight: 500; fill: #334155; }
+  .f-leg-b  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.2px; font-weight: 700; fill: #0F172A; }
+  .f-hdr    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #0F172A; }
+  .f-bar-w  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.8px; font-weight: 700; fill: #FFFFFF; }
+  .f-bar-d  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.8px; font-weight: 700; fill: #0F172A; }
+  .f-sub-w  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9.5px; font-weight: 400; fill: #CBD5E1; }
+  .f-sec    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #64748B; letter-spacing: 0.07em; }
+</style>
+    
+  <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#64748B"/>
+  </marker>
+  <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#2563EB"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#DC2626"/>
+  </marker>
+  <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#94A3B8"/>
+  </marker>
+
+  </defs>
+  <rect width="1180" height="444" fill="#FFFFFF"/>
+  <rect x="20" y="20" width="560" height="404" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <svg x="34.0" y="32.0" width="16.0" height="16.0" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet"><title>Coins</title><g fill="none" stroke="#D97706" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48M15 6h1v4"/><path d="m6.134 14.768l.866-.5l2 3.464"/><circle cx="16" cy="8" r="6"/></g></svg>
+  <text x="56" y="44" class="f-zone" fill="#334155">INFRASTRUCTURE COST BREAK-EVEN ANALYSIS</text>
+  <text x="564" y="44" text-anchor="end" class="f-loc">THB / Month</text>
+  <line x1="34" y1="56" x2="566" y2="56" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="76" y="348.0" text-anchor="end" class="f-sub2">0</text>
+  <line x1="86" y1="284.5" x2="540" y2="284.5" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="76" y="288.5" text-anchor="end" class="f-sub2">5k</text>
+  <line x1="86" y1="225.0" x2="540" y2="225.0" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="76" y="229.0" text-anchor="end" class="f-sub2">10k</text>
+  <line x1="86" y1="165.4" x2="540" y2="165.4" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="76" y="169.4" text-anchor="end" class="f-sub2">15k</text>
+  <line x1="86" y1="105.9" x2="540" y2="105.9" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="76" y="109.9" text-anchor="end" class="f-sub2">20k</text>
+  <text x="86.0" y="362" text-anchor="middle" class="f-sub2">0</text>
+  <text x="199.5" y="362" text-anchor="middle" class="f-sub2">500</text>
+  <text x="313.0" y="362" text-anchor="middle" class="f-sub2">1,000</text>
+  <text x="426.5" y="362" text-anchor="middle" class="f-sub2">1,500</text>
+  <text x="540.0" y="362" text-anchor="middle" class="f-sub2">2,000</text>
+  <text x="313.0" y="384" text-anchor="middle" class="f-sub">Daily Active Rooms (rooms / day)</text>
+  <line x1="86" y1="88" x2="86" y2="344" stroke="#334155" stroke-width="1.4"/>
+  <line x1="86" y1="344" x2="540" y2="344" stroke="#334155" stroke-width="1.4"/>
+  <path d="M 86 342 C 142 340, 186 300, 258 240 S 421 148, 530 114" stroke="#DC2626" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 86 314 L 530 296" stroke="#2563EB" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+  <line x1="174" y1="302" x2="174" y2="206" stroke="#64748B" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <circle cx="174" cy="310" r="6" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.2"/>
+  <rect x="110" y="160" width="184" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="202" y="180" text-anchor="middle" class="f-title">Break-Even (~300–500/d)</text>
+  <text x="202" y="196" text-anchor="middle" class="f-sub2">Left: Serverless · Right: Hybrid</text>
+  <text x="318" y="118" class="f-title" fill="#DC2626">Managed Cloud</text>
+  <text x="318" y="133" class="f-sub2">Cloud SQL + Redis + NAT</text>
+  <text x="408" y="272" class="f-title" fill="#2563EB">Hybrid On-Premises</text>
+  <text x="408" y="287" class="f-sub2">Fixed Bare-Metal / VM</text>
+  <rect x="604" y="20" width="556" height="404" rx="14" fill="#F4F8FF" stroke="#BFDBFE" stroke-width="1.2"/>
+  <svg x="618.0" y="32.0" width="16.0" height="16.0" viewBox="0 0 256 291" preserveAspectRatio="xMidYMid meet"><title>Terraform</title><path fill="#4040b2" d="M176.485 188.994L256 143.127V51.249l-79.515 45.963z"/><path fill="#5c4ee5" d="m88.243 51.249l79.515 45.963v91.782L88.243 143.08M0 91.83l79.515 45.916v-91.83L0 0m88.243 244.994l79.515 45.915v-91.83l-79.515-45.915"/></svg>
+  <text x="640" y="44" class="f-zone" fill="#1D4ED8">4-TIER COST OPTIMIZATION &amp; BUDGET CONTROLS</text>
+  <text x="1144" y="44" text-anchor="end" class="f-loc">Hard Cap &lt;= ฿1,000</text>
+  <line x1="618" y1="56" x2="1146" y2="56" stroke="#BFDBFE" stroke-width="0.9"/>
+  <rect x="622" y="74.5" width="520" height="58" rx="10" fill="#0F172A" fill-opacity="0.055"/>
+  <rect x="622" y="72" width="520" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
+  <rect x="622" y="80" width="3.5" height="42" rx="1.75" fill="#0F172A"/>
+  <rect x="634.0" y="85.0" width="32" height="32" rx="8" fill="#F1F5F9"/>
+  <svg x="640.0" y="91.0" width="20.0" height="20.0" viewBox="0 0 256 255" preserveAspectRatio="xMidYMid meet"><title>Python</title><defs><linearGradient id="ic74_SVGg39WleeP" x1="12.959%" x2="79.639%" y1="12.039%" y2="78.201%"><stop offset="0%" stop-color="#387eb8"/><stop offset="100%" stop-color="#366994"/></linearGradient><linearGradient id="ic74_SVGlXoRkc4T" x1="19.128%" x2="90.742%" y1="20.579%" y2="88.429%"><stop offset="0%" stop-color="#ffe052"/><stop offset="100%" stop-color="#ffc331"/></linearGradient></defs><path fill="url(#ic74_SVGg39WleeP)" d="M126.916.072c-64.832 0-60.784 28.115-60.784 28.115l.072 29.128h61.868v8.745H41.631S.145 61.355.145 126.77c0 65.417 36.21 63.097 36.21 63.097h21.61v-30.356s-1.165-36.21 35.632-36.21h61.362s34.475.557 34.475-33.319V33.97S194.67.072 126.916.072M92.802 19.66a11.12 11.12 0 0 1 11.13 11.13a11.12 11.12 0 0 1-11.13 11.13a11.12 11.12 0 0 1-11.13-11.13a11.12 11.12 0 0 1 11.13-11.13"/><path fill="url(#ic74_SVGlXoRkc4T)" d="M128.757 254.126c64.832 0 60.784-28.115 60.784-28.115l-.072-29.127H127.6v-8.745h86.441s41.486 4.705 41.486-60.712c0-65.416-36.21-63.096-36.21-63.096h-21.61v30.355s1.165 36.21-35.632 36.21h-61.362s-34.475-.557-34.475 33.32v56.013s-5.235 33.897 62.518 33.897m34.114-19.586a11.12 11.12 0 0 1-11.13-11.13a11.12 11.12 0 0 1 11.13-11.131a11.12 11.12 0 0 1 11.13 11.13a11.12 11.12 0 0 1-11.13 11.13"/></svg>
+  <text x="676.0" y="98.0" class="f-title">T0 · Local Deterministic Logic</text>
+  <text x="676.0" y="112.5" class="f-sub">FSM · Thai M_det · Stock Fallbacks</text>
+  <rect x="1052" y="90" width="78" height="22" rx="11" fill="#0F172A"/>
+  <text x="1091.0" y="104.5" text-anchor="middle" class="f-pill">฿0</text>
+  <rect x="622" y="142.5" width="520" height="58" rx="10" fill="#0F172A" fill-opacity="0.055"/>
+  <rect x="622" y="140" width="520" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
+  <rect x="622" y="148" width="3.5" height="42" rx="1.75" fill="#047857"/>
+  <rect x="634.0" y="153.0" width="32" height="32" rx="8" fill="#F1F5F9"/>
+  <svg x="640.0" y="159.0" width="20.0" height="20.0" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet"><title>Upstash</title><path fill="#00E9A3" d="M13.803 0c-2.61 0-5.22.995-7.211 2.986c-3.982 3.983-3.982 10.44 0 14.422a5.1 5.1 0 0 0 7.21-7.21L12 12a2.55 2.55 0 0 1-3.605 3.605A7.649 7.649 0 0 1 19.21 4.79l1.803-1.803A10.17 10.17 0 0 0 13.803 0M12 12a2.55 2.55 0 0 1 3.605-3.605A7.649 7.649 0 0 1 4.79 19.21l-1.803 1.803c3.983 3.982 10.44 3.982 14.422 0s3.982-10.44 0-14.422A5.08 5.08 0 0 0 13.803 5.1a5.1 5.1 0 0 0-3.605 8.703z"/></svg>
+  <text x="676.0" y="166.0" class="f-title">T1 · Datastore Tier (Env Switch)</text>
+  <text x="676.0" y="180.5" class="f-sub">Free Serverless / On-Premises PG</text>
+  <rect x="1052" y="158" width="78" height="22" rx="11" fill="#047857"/>
+  <text x="1091.0" y="172.5" text-anchor="middle" class="f-pill">฿0 Idle</text>
+  <rect x="622" y="210.5" width="520" height="58" rx="10" fill="#0F172A" fill-opacity="0.055"/>
+  <rect x="622" y="208" width="520" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
+  <rect x="622" y="216" width="3.5" height="42" rx="1.75" fill="#2563EB"/>
+  <rect x="634.0" y="221.0" width="32" height="32" rx="8" fill="#F1F5F9"/>
+  <svg x="640.0" y="227.0" width="20.0" height="20.0" viewBox="0 0 256 231" preserveAspectRatio="xMidYMid meet"><title>Gcp Run</title><path fill="#4285f4" d="M75.39 0a23.1 23.1 0 0 0-19.72 11.76L3.054 102.995a22.96 22.96 0 0 0 0 22.879l52.598 91.997a23.54 23.54 0 0 0 19.719 12.18h105.216a23.46 23.46 0 0 0 19.74-12.12l52.598-91.477a23.44 23.44 0 0 0 3.074-11.61c0-4.004-1.025-8.01-3.074-11.61L200.326 11.76A23.12 23.12 0 0 0 180.606 0z"/><path fill-opacity=".07" d="m236.495 155.027l-36.17 62.905a23.46 23.46 0 0 1-19.739 12.12H140.51l-58.472-58.995l17.238-55.583l-17.238-56.22l17.705 11.893l23.806 24.019l-11.12-35.912l83.375 56.008z"/><path fill="#fff" d="m82.038 59.254l17.705 11.893l13.88 44.618l-13.633 43.278l-17.952 12.014l17.343-55.796zm45.347 19.836l8.593 27.792h32.989zm68.42 36.172l-83.376 55.795l17.343-55.795l-17.343-56.008z"/></svg>
+  <text x="676.0" y="234.0" class="f-title">T2 · Stateless Edge Compute</text>
+  <text x="676.0" y="248.5" class="f-sub">Cloud Run 0..N · Built-in GFE (No GLB)</text>
+  <rect x="1052" y="226" width="78" height="22" rx="11" fill="#2563EB"/>
+  <text x="1091.0" y="240.5" text-anchor="middle" class="f-pill">-฿630/mo</text>
+  <rect x="622" y="278.5" width="520" height="58" rx="10" fill="#0F172A" fill-opacity="0.055"/>
+  <rect x="622" y="276" width="520" height="58" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
+  <rect x="622" y="284" width="3.5" height="42" rx="1.75" fill="#DC2626"/>
+  <rect x="634.0" y="289.0" width="32" height="32" rx="8" fill="#F1F5F9"/>
+  <svg x="640.0" y="295.0" width="20.0" height="20.0" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet"><title>Openrouter</title><path fill="#6366F1" d="M16.778 1.844v1.919q-.569-.026-1.138-.032q-.708-.008-1.415.037c-1.93.126-4.023.728-6.149 2.237c-2.911 2.066-2.731 1.95-4.14 2.75c-.396.223-1.342.574-2.185.798c-.841.225-1.753.333-1.751.333v4.229s.768.108 1.61.333c.842.224 1.789.575 2.185.799c1.41.798 1.228.683 4.14 2.75c2.126 1.509 4.22 2.11 6.148 2.236c.88.058 1.716.041 2.555.005v1.918l7.222-4.168l-7.222-4.17v2.176c-.86.038-1.611.065-2.278.021c-1.364-.09-2.417-.357-3.979-1.465c-2.244-1.593-2.866-2.027-3.68-2.508c.889-.518 1.449-.906 3.822-2.59c1.56-1.109 2.614-1.377 3.978-1.466c.667-.044 1.418-.017 2.278.02v2.176L24 6.014Z"/></svg>
+  <text x="676.0" y="302.0" class="f-title">T3 · Targeted AI &amp; Voice Calls</text>
+  <text x="676.0" y="316.5" class="f-sub">3x Flash-Lite · 1x Lead TTS Only</text>
+  <rect x="1052" y="294" width="78" height="22" rx="11" fill="#DC2626"/>
+  <text x="1091.0" y="308.5" text-anchor="middle" class="f-pill">-67% TTS</text>
+  <rect x="622" y="352" width="520" height="56" rx="10" fill="#0F172A"/>
+  <svg x="638.0" y="369.0" width="22.0" height="22.0" viewBox="0 0 256 231" preserveAspectRatio="xMidYMid meet"><title>Gcp Fn</title><defs><path id="ic78_SVGfPJppcvW" d="M252.926 103.237L200.327 11.76A23.12 23.12 0 0 0 180.607 0H75.392a23.1 23.1 0 0 0-19.72 11.76L3.053 102.997a22.96 22.96 0 0 0 0 22.88l52.598 91.997a23.54 23.54 0 0 0 19.72 12.18h105.217a23.46 23.46 0 0 0 19.74-12.12l52.598-91.478a23.46 23.46 0 0 0 0-23.219"/></defs><mask id="ic78_SVG8fZmmc4S" fill="#fff"><use href="#ic78_SVGfPJppcvW"/></mask><path fill="#4285f4" d="M252.926 103.237L200.327 11.76A23.12 23.12 0 0 0 180.607 0H75.392a23.1 23.1 0 0 0-19.72 11.76L3.053 102.997a22.96 22.96 0 0 0 0 22.88l52.598 91.997a23.54 23.54 0 0 0 19.72 12.18h105.217a23.46 23.46 0 0 0 19.74-12.12l52.598-91.478a23.46 23.46 0 0 0 0-23.219" mask="url(#ic78_SVG8fZmmc4S)"/><path d="m187.168 84.732l-7.252 7.909l1.633 46.998l-6.873 9.961l-3.985-3.984h3.666v-16.297l-17.592-17.592l-13.296 6.646l-44.101-44.2L78.13 85.548l-2.63 22.035l7.452 40.324l10.798 10.579l-4.921 6.993l64.247 65.758h26.84c8.223-.282 17.128-5.671 21.1-12.877l43.78-76.003z" mask="url(#ic78_SVG8fZmmc4S)" opacity=".07"/><path fill="#fff" d="m88.829 165.479l10.539-10.54l-15.799-15.798v-49.17l15.799-15.798l-10.539-10.54l-21.098 21.099v59.648z" mask="url(#ic78_SVG8fZmmc4S)"/><circle cx="105.145" cy="114.556" r="7.471" fill="#fff" mask="url(#ic78_SVG8fZmmc4S)"/><circle cx="127.499" cy="114.556" r="7.471" fill="#fff" mask="url(#ic78_SVG8fZmmc4S)"/><circle cx="149.852" cy="114.556" r="7.471" fill="#fff" mask="url(#ic78_SVG8fZmmc4S)"/><path fill="#fff" d="m166.069 63.633l-10.539 10.54l15.799 15.798v49.17l-15.799 15.798l10.539 10.54l21.099-21.099V84.732z" mask="url(#ic78_SVG8fZmmc4S)"/></svg>
+  <text x="670" y="376" class="f-bar-w">Automated Budget Guardrails (Terraform + Cloud Function + CI)</text>
+  <text x="670" y="394" class="f-sub-w">22:00 Nightly VM Stop · ฿1,000 Auto-Shutdown · Mock AI Lock in CI/k6</text>
+</svg>

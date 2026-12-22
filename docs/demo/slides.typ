@@ -1,0 +1,694 @@
+#set document(
+  title: "Excuse Podium V3 — 240-229 SDA Presentation (10 Min + 5 Min Q&A)",
+  author: "กลุ่ม 4 แฮกกาตุ๋ยเทมเพลส (6810110498, 6810110275, 6810110318)",
+)
+
+// Exact 16:9 Widescreen (29.7cm x 16.706cm)
+#set page(
+  width: 29.7cm,
+  height: 16.706cm,
+  margin: 0pt,
+  fill: rgb("#FFFFFF"),
+)
+
+#set text(
+  font: ("IBM Plex Sans Thai", "Helvetica", "Arial"),
+  size: 16pt,
+  fill: rgb("#0F172A"),
+  lang: "th",
+)
+
+#show math.equation: set text(size: 14pt, weight: "regular")
+#show raw: set text(font: ("Menlo", "IBM Plex Sans Thai"), size: 11.5pt)
+
+// Cohesive Style B Staff SWE Palette (matching Official Full-Color Brand Cards)
+#let c_ink     = rgb("#0F172A")
+#let c_slate   = rgb("#1E293B")
+#let c_blue    = rgb("#2563EB")
+#let c_red     = rgb("#DC2626")
+#let c_gold    = rgb("#FACC15")
+#let c_surface = rgb("#F8FAFC")
+#let c_border  = rgb("#CBD5E1")
+#let c_muted   = rgb("#475569")
+
+#let hfont(size: 24pt, weight: "bold", fill: c_ink, body) = text(
+  font: ("Kanit", "IBM Plex Sans Thai"),
+  size: size,
+  weight: weight,
+  fill: fill,
+  body,
+)
+
+#let tag(bg: c_ink, fg: rgb("#FFFFFF"), size: 10pt, body) = box(
+  fill: bg,
+  inset: (x: 9pt, y: 3pt),
+  radius: 10pt,
+)[#text(size: size, weight: "bold", fill: fg)[#body]]
+
+#let qr_dock() = box(
+  fill: c_surface,
+  stroke: 1.2pt + c_blue,
+  radius: 8pt,
+  inset: (x: 8pt, y: 5pt),
+)[
+  #grid(
+    columns: (auto, auto),
+    gutter: 7pt,
+    align: horizon,
+    box(
+      width: 30pt,
+      height: 30pt,
+      fill: rgb("#FFFFFF"),
+      stroke: (paint: c_blue, thickness: 1pt, dash: "dashed"),
+      radius: 5pt,
+    )[#align(center + horizon)[#text(size: 7.5pt, weight: "bold", fill: c_blue)[QR\ R301]]],
+    [
+      #text(size: 9.5pt, weight: "bold", fill: c_ink)[สแกนเข้า Lobby] \
+      #text(size: 8.5pt, fill: c_muted)[พร้อมเล่นนาที 3:00]
+    ]
+  )
+]
+
+// Assertion-Evidence Light Slide Frame (Generous Whitespace · Readable at 10m!)
+#let slide(
+  kicker: "",
+  assertion: "",
+  slot: "",
+  num: "",
+  show_qr: false,
+  body,
+) = page(fill: rgb("#FFFFFF"), margin: 0pt)[
+  #set block(spacing: 0pt)
+  #rect(width: 100%, height: 4pt, fill: c_ink)
+  #place(top + left)[#rect(width: 24%, height: 4pt, fill: c_blue)]
+
+  // Header: Single concise assertion headline (18.5pt Kanit Bold · crisp at 10m)
+  #pad(left: 1.1cm, right: 1.1cm, top: 0.34cm, bottom: 0.12cm)[
+    #grid(
+      columns: if show_qr { (1fr, auto) } else { (1fr,) },
+      align: horizon,
+      gutter: 12pt,
+      [
+        #text(size: 9.5pt, weight: "bold", fill: c_blue, tracking: 0.06em)[#kicker]
+        #v(2pt)
+        #hfont(size: 18.5pt, fill: c_ink)[#assertion]
+      ],
+      ..if show_qr { (qr_dock(),) } else { () }
+    )
+  ]
+
+  // Body (Visual Evidence Area · ~13.7cm clear height above bottom bar)
+  #pad(left: 1.1cm, right: 1.1cm, top: 0.1cm, bottom: 0.85cm)[
+    #body
+  ]
+
+  // Minimal Bottom Bar
+  #place(bottom + left)[
+    #rect(width: 100%, height: 0.72cm, fill: c_surface, stroke: (top: 0.7pt + c_border))[
+      #pad(x: 1.1cm, y: 0pt)[
+        #align(horizon)[
+          #grid(
+            columns: (1fr, auto, auto),
+            align: (left + horizon, center + horizon, right + horizon),
+            gutter: 14pt,
+            [#text(size: 9.5pt, weight: "semibold", fill: c_muted)[Excuse Podium V3 · 240-229 Software Defined Architecture · กลุ่ม 4]],
+            [#text(size: 9.5pt, weight: "semibold", fill: c_ink)[#slot]],
+            [#tag(bg: c_ink, fg: rgb("#FFFFFF"), size: 9pt)[#num]],
+          )
+        ]
+      ]
+    ]
+  ]
+]
+
+#let appendix_table(columns: auto, align: left + horizon, ..args) = text(size: 11.5pt)[
+  #table(
+    columns: columns,
+    align: align,
+    stroke: (x, y) => (
+      top: if y == 0 { 1.3pt + c_ink } else { none },
+      bottom: if y == 0 { 0.8pt + c_muted } else { 0.4pt + c_border },
+    ),
+    fill: (x, y) => if y == 0 { c_surface } else { rgb("#FFFFFF") },
+    inset: 6.5pt,
+    ..args
+  )
+]
+
+// ==================== SLIDE 1: DARK COVER ====================
+#page(fill: c_ink, margin: 0pt)[
+  #rect(width: 100%, height: 5pt, fill: c_blue)
+  #pad(left: 1.4cm, right: 1.4cm, top: 1.1cm, bottom: 0.9cm)[
+    #grid(
+      columns: (1.3fr, 0.95fr),
+      gutter: 1.0cm,
+      align: horizon,
+      [
+        #tag(bg: c_blue, fg: rgb("#FFFFFF"), size: 10.5pt)[240-229 SOFTWARE DEFINED ARCHITECTURE · SECTION 02]
+        #v(0.4cm)
+        #hfont(size: 40pt, fill: rgb("#F8FAFC"))[EXCUSE PODIUM V3]
+        #v(0.15cm)
+        #hfont(size: 20pt, weight: "medium", fill: c_gold)[
+          สถาปัตยกรรมเกมปาร์ตี้บทบาทสมมติด้วย AI\
+          บนคลาวด์แบบผสมผสานและไปป์ไลน์ซ้อนทับ
+        ]
+        #v(0.65cm)
+        #block(
+          fill: c_slate,
+          stroke: 1pt + rgb("#334155"),
+          radius: 10pt,
+          inset: 14pt,
+          width: 100%,
+        )[
+          #text(size: 12pt, weight: "bold", fill: c_gold)[กลุ่ม 4 แฮกกาตุ๋ยเทมเพลส · ภาควิชาวิศวกรรมคอมพิวเตอร์ ม.อ.]
+          #v(8pt)
+          #grid(
+            columns: (1fr, 1fr, 1fr),
+            gutter: 10pt,
+            [#text(size: 12pt, fill: rgb("#F8FAFC"))[*มูฮัมหมัดฟาอีฟ ยามา*\ #text(size: 10.5pt, fill: rgb("#94A3B8"))[6810110498]]],
+            [#text(size: 12pt, fill: rgb("#F8FAFC"))[*Manattee Vilairat*\ #text(size: 10.5pt, fill: rgb("#94A3B8"))[6810110275]]],
+            [#text(size: 12pt, fill: rgb("#F8FAFC"))[*Warit Phetkaeo*\ #text(size: 10.5pt, fill: rgb("#94A3B8"))[6810110318]]],
+          )
+        ]
+      ],
+      [
+        #block(
+          fill: c_slate,
+          stroke: 1.5pt + rgb("#334155"),
+          radius: 12pt,
+          inset: 7pt,
+        )[
+          #image("../report/assets/classroom-r301.jpg", width: 100%)
+          #v(7pt)
+          #grid(
+            columns: (1fr, auto),
+            align: horizon,
+            [#text(size: 11pt, weight: "bold", fill: rgb("#F8FAFC"))[ห้อง R301 · 5 มกราคม 2570]],
+            [#tag(bg: c_blue, fg: rgb("#FFFFFF"), size: 9.5pt)[10 MIN + 5 MIN Q&A]],
+          )
+        ]
+        #v(0.35cm)
+        #text(size: 10.5pt, fill: rgb("#94A3B8"))[
+          เสนอต่อ: #box[ผศ.ดร.พิชญา ตัณฑัยย์] · #box[รศ.ดร.แสงสุรีย์ วสุพงศ์อัยยะ] · #box[ผศ.ดร.ปัญญยศ ฉายกาญจน์]
+        ]
+      ]
+    )
+  ]
+]
+
+// ==================== SLIDE 2: CONSTRAINTS & CONCEPT (0:00 - 0:50) ====================
+#slide(
+  kicker: "01 · PROBLEM & SYSTEM CONSTRAINTS",
+  assertion: "AI Roleplay ในห้องเรียนต้องแก้ 3 ข้อจำกัด: ความหน่วง ภาวะพร้อมกัน และงบ",
+  slot: "0:00–0:50 · Problem",
+  num: "2 / 10",
+  show_qr: true,
+)[
+  #v(0.5cm)
+  #grid(
+    columns: (1.05fr, 1.15fr),
+    gutter: 0.85cm,
+    align: horizon,
+    [
+      #block(fill: c_surface, stroke: (left: 4pt + c_blue), radius: (right: 10pt), inset: 13pt, width: 100%)[
+        #hfont(size: 16.5pt, fill: c_ink)[1. ความหน่วงสะสม (8–15 วินาที)] \
+        #v(3pt)
+        #text(size: 14pt, fill: c_muted)[รอถอดเสียง + เรียก AI 3 ตัวเรียงกัน + พากย์ทุกตัว]
+      ]
+      #v(0.35cm)
+      #block(fill: c_surface, stroke: (left: 4pt + c_red), radius: (right: 10pt), inset: 13pt, width: 100%)[
+        #hfont(size: 16.5pt, fill: c_ink)[2. Race Condition & Public Input] \
+        #v(3pt)
+        #text(size: 14pt, fill: c_muted)[ผู้ชม 30–200 คนกดพร้อมกัน + เสี่ยง Prompt Injection]
+      ]
+      #v(0.35cm)
+      #block(fill: c_surface, stroke: (left: 4pt + c_slate), radius: (right: 10pt), inset: 13pt, width: 100%)[
+        #hfont(size: 16.5pt, fill: c_ink)[3. ข้อจำกัดงบประมาณคลาวด์ ($<=$ ฿1,000)] \
+        #v(3pt)
+        #text(size: 14pt, fill: c_muted)[คุมค่า DB / Load Balancer / API เสียงให้อยู่ในกรอบ]
+      ]
+    ],
+    [
+      #grid(
+        columns: (1.55fr, 0.78fr),
+        gutter: 10pt,
+        box(stroke: 1pt + c_border, radius: 10pt, inset: 6pt, fill: rgb("#FFFFFF"))[
+          #image("../report/assets/screen-showtime.jpg", width: 100%, height: 7.4cm, fit: "contain")
+          #v(4pt)
+          #align(center)[#text(size: 11.5pt, weight: "bold", fill: c_ink)[Host Projector · เวทีและลำโพงเดียว]]
+        ],
+        box(stroke: 1pt + c_border, radius: 10pt, inset: 6pt, fill: rgb("#FFFFFF"))[
+          #image("../report/assets/screen-join.jpg", width: 100%, height: 7.4cm, fit: "contain")
+          #v(4pt)
+          #align(center)[#text(size: 11.5pt, weight: "bold", fill: c_ink)[Mobile Controller]]
+        ],
+      )
+      #v(0.4cm)
+      #align(center)[
+        #text(size: 12.5pt, weight: "bold", fill: c_ink)[Dual-Screen Party: ]
+        #text(size: 12.5pt, fill: c_muted)[1 จอโฮสต์ · 3 จำเลย · 30 ลูกขุน · จบใน \~2:51 นาที]
+      ]
+    ]
+  )
+]
+
+// ==================== SLIDE 3: VIEW 1 — FULL-REPO SOFTWARE & ENGINES (0:50 - 1:40) ====================
+#slide(
+  kicker: "02 · SOFTWARE & ENGINE ARCHITECTURE (C4 CONTAINER VIEW)",
+  assertion: "สถาปัตยกรรม 4 ชั้นทั้ง Repo แยก Core Demo ออกจาก Extension",
+  slot: "0:50–1:40 · Engines",
+  num: "3 / 10",
+  show_qr: true,
+)[
+  #v(0.15cm)
+  #align(center)[
+    #image("../diagrams/arch-software-engines.svg", width: 100%, height: 12.4cm, fit: "contain")
+  ]
+]
+
+// ==================== SLIDE 4: VIEW 2 — HYBRID CLOUD DEPLOYMENT (1:40 - 2:20) ====================
+#slide(
+  kicker: "03 · HYBRID CLOUD DEPLOYMENT & NETWORK BOUNDARIES (C4 DEPLOYMENT VIEW)",
+  assertion: "วางโหลดตามลักษณะงาน: Cloud Run + Managed State + Proxmox ขาออก",
+  slot: "1:40–2:20 · Cloud",
+  num: "4 / 10",
+  show_qr: true,
+)[
+  #v(0.45cm)
+  #align(center)[
+    #image("../diagrams/arch-cloud-deployment.svg", width: 100%, height: 11.8cm, fit: "contain")
+  ]
+]
+
+// ==================== SLIDE 5: OVERLAPPED PIPELINE & CONCURRENCY (2:20 - 3:00) ====================
+#slide(
+  kicker: "04 · CONCURRENCY & LATENCY HIDING",
+  assertion: "ซ่อนเวลา AI (~3.7s) ใต้คลิป 15s และแยก ThreadPool ออกจาก ProcessPool",
+  slot: "2:20–3:00 · Concurrency",
+  num: "5 / 10",
+  show_qr: true,
+)[
+  #v(0.45cm)
+  #align(center)[
+    #image("../diagrams/arch-concurrency-pipeline.svg", width: 100%, height: 11.8cm, fit: "contain")
+  ]
+]
+
+// ==================== SLIDE 6: LIVE DEMO TRANSITION (3:00 - 6:00) ====================
+#page(fill: c_ink, margin: 0pt)[
+  #rect(width: 100%, height: 5pt, fill: c_blue)
+  #pad(left: 1.4cm, right: 1.4cm, top: 1.0cm, bottom: 0.85cm)[
+    #grid(
+      columns: (1.3fr, 0.9fr),
+      gutter: 1.0cm,
+      align: horizon,
+      [
+        #tag(bg: c_blue, fg: rgb("#FFFFFF"), size: 11pt)[LIVE DEMO · 3:00 – 6:00 (1 FULL ROUND · \~2:50 MIN)]
+        #v(0.35cm)
+        #hfont(size: 38pt, fill: rgb("#F8FAFC"))[สาธิตระบบจริง ห้อง R301]
+        #v(0.15cm)
+        #hfont(size: 19pt, weight: "medium", fill: c_gold)[
+          โจทย์: "ไฟล์งานกลุ่มหายก่อนพรีเซนต์ 1 ชั่วโมง"
+        ]
+        #v(0.5cm)
+        #text(size: 16.5pt, fill: rgb("#F8FAFC"))[
+          1. *Lobby:* จำเลย 3 คน (อาสา 2 + สด 1) · ทั้งห้องเป็นลูกขุน \
+          #v(4pt)
+          2. *Sabotage (15s):* ลูกขุนโยนการ์ดผ่าน Redis Lua Lock \
+          #v(4pt)
+          3. *Record (15s):* จำเลยอัดเสียงหรือพิมพ์แก้ตัว \
+          #v(4pt)
+          4. *Showtime:* Replay เสียงจริง + AI 3 ตัวตัดสินทันที
+        ]
+        #v(0.55cm)
+        #block(fill: c_slate, stroke: (left: 3.5pt + c_blue), radius: (right: 8pt), inset: 10pt, width: 100%)[
+          #text(size: 12.5pt, fill: rgb("#E2E8F0"))[
+            *แผนรองรับการทำงานแบบลดระดับ:* ไมค์ขัดข้อง $->$ พิมพ์แทน · เครือข่ายช้า $->$ Hotkey `S / F / M / K` · Wi-Fi ล่ม $->$ Hotspot 5G / วิดีโอสำรอง
+          ]
+        ]
+      ],
+      [
+        #align(center)[
+          #block(
+            width: 90%,
+            fill: rgb("#FFFFFF"),
+            stroke: 3pt + c_gold,
+            radius: 16pt,
+            inset: 16pt,
+          )[
+            #box(
+              width: 100%,
+              height: 6.8cm,
+              stroke: (paint: c_ink, thickness: 1.5pt, dash: "dashed"),
+              radius: 10pt,
+              fill: c_surface,
+            )[
+              #align(center + horizon)[
+                #hfont(size: 21pt, fill: c_ink)[LIVE ROOM QR] \
+                #v(6pt)
+                #text(size: 13pt, fill: c_muted)[ใส่ QR ของ URL จริง\ ก่อนขึ้นพรีเซนต์]
+              ]
+            ]
+            #v(9pt)
+            #text(size: 13.5pt, weight: "bold", fill: c_ink)[เปิดด้วย Safari หรือ Chrome]
+          ]
+        ]
+      ]
+    )
+  ]
+]
+
+// ==================== SLIDE 7: EMPIRICAL CLOUD BENCHMARK (6:00 - 6:50) ====================
+#slide(
+  kicker: "05 · EMPIRICAL CLOUD EXPERIMENT & ARCHITECTURE PIVOT",
+  assertion: "ผลวัดจริงบน Cloud Run เผยปัญหา gVisor MTU 1360 — สลับฐานข้อมูลผ่าน env โดยไม่แก้โค้ด",
+  slot: "6:00–6:50 · Benchmark",
+  num: "7 / 10",
+)[
+  #v(0.55cm)
+  #align(center)[
+    #image("../diagrams/arch-tailscale-experiment.svg", width: 100%, height: 11.4cm, fit: "contain")
+  ]
+]
+
+// ==================== SLIDE 8: SECURITY & LOAD VERIFICATION (6:50 - 7:40) ====================
+#slide(
+  kicker: "06 · PUBLIC-ROOM SECURITY & SCALE VERIFICATION",
+  assertion: "ป้องกันอินพุตสาธารณะ 5 ชั้น ควบคู่การทดสอบโหลด 200 ผู้ใช้และแผนกู้คืนข้อมูล",
+  slot: "6:50–7:40 · Security",
+  num: "8 / 10",
+)[
+  #v(0.2cm)
+  #align(center)[
+    #image("../diagrams/arch-security-flow.svg", width: 100%, height: 6.1cm, fit: "contain")
+  ]
+  #v(0.4cm)
+  #grid(
+    columns: (1.45fr, 1fr),
+    gutter: 0.65cm,
+    align: horizon,
+    [
+      #box(
+        width: 100%,
+        height: 5.2cm,
+        fill: c_surface,
+        stroke: (paint: c_blue, thickness: 1.4pt, dash: "dashed"),
+        radius: 12pt,
+      )[
+        #align(center + horizon)[
+          #hfont(size: 16pt, fill: c_blue)[ช่องใส่กราฟทดสอบจริง (Production Verification · 30–31 ธ.ค.)] \
+          #v(5pt)
+          #text(size: 13pt, fill: c_muted)[k6 200 VU (โหมด mock) · K3s HPA / Cloud Run Scaling · Discord Alert]
+        ]
+      ]
+    ],
+    [
+      #grid(
+        columns: (1fr,),
+        row-gutter: 11pt,
+        block(fill: c_ink, radius: 10pt, inset: 12pt, width: 100%)[
+          #grid(columns: (auto, 1fr), gutter: 12pt, align: horizon,
+            [#hfont(size: 22pt, fill: c_gold)[< 500 ms]],
+            [#text(size: 13.5pt, fill: rgb("#F8FAFC"))[เป้าหมาย p95 Latency ที่ 200 VU]]
+          )
+        ],
+        block(fill: c_ink, radius: 10pt, inset: 12pt, width: 100%)[
+          #grid(columns: (auto, 1fr), gutter: 12pt, align: horizon,
+            [#hfont(size: 22pt, fill: c_gold)[0% Race]],
+            [#text(size: 13.5pt, fill: rgb("#F8FAFC"))[Atomic Lua Lock & Idempotency]]
+          )
+        ],
+        block(fill: c_ink, radius: 10pt, inset: 12pt, width: 100%)[
+          #grid(columns: (auto, 1fr), gutter: 12pt, align: horizon,
+            [#hfont(size: 22pt, fill: c_gold)[11 / 12]],
+            [#text(size: 13.5pt, fill: rgb("#F8FAFC"))[Automated Local CI Gates (\~9s)]]
+          )
+        ],
+      )
+    ]
+  )
+]
+
+// ==================== SLIDE 9: COST BREAK-EVEN & BUDGET CONTROLS (7:40 - 8:35) ====================
+#slide(
+  kicker: "07 · COST ANALYSIS & BREAK-EVEN TRADE-OFF",
+  assertion: "Serverless ถูกสุดช่วงเริ่ม ส่วน Proxmox คุ้มเมื่อเกิน 300–500 ห้อง/วัน พร้อมตัดงบ ฿1,000",
+  slot: "7:40–8:35 · Cost",
+  num: "9 / 10",
+)[
+  #v(0.4cm)
+  #align(center)[
+    #image("../diagrams/arch-cost-breakeven.svg", width: 100%, height: 10.6cm, fit: "contain")
+  ]
+  #v(0.35cm)
+  #align(center)[
+    #text(size: 11.5pt, fill: c_muted)[
+      *หมายเหตุความโปร่งใส:* Proxmox บน GCE Nested VM มีค่าเครดิตรายชั่วโมง (คุมด้วย Auto-Stop 22:00 น.) · ปิด External Cloud LB (\~฿630/ด.) และใช้ Built-in GFE แทน
+    ]
+  ]
+]
+
+// ==================== SLIDE 10: 3-LENS SUMMARY & Q&A (8:35 - 9:30) ====================
+#slide(
+  kicker: "08 · ARCHITECTURE SUMMARY · 240-229 SDA",
+  assertion: "บูรณาการครบ 3 แกน: Cloud Architecture, Operating Systems และ Computer Architecture",
+  slot: "8:35–9:30 · Summary",
+  num: "10 / 10",
+)[
+  #v(0.45cm)
+  #grid(
+    columns: (1fr, 1fr, 1fr),
+    gutter: 0.6cm,
+    block(fill: c_surface, stroke: (top: 4pt + c_blue, rest: 1pt + c_border), radius: 12pt, inset: 16pt, height: 8.6cm)[
+      #hfont(size: 20pt, fill: c_ink)[Cloud Technology]
+      #v(0.3cm)
+      #text(size: 14.5pt, fill: c_muted)[
+        • Hybrid Cloud Run + Proxmox K3s\
+        #v(8pt)
+        • Terraform IaC & Least-Privilege IAM\
+        #v(8pt)
+        • Managed Failover จากผลวัดจริง\
+        #v(8pt)
+        • 4-Tier Cost Control & งบ ฿1,000
+      ]
+    ],
+    block(fill: c_surface, stroke: (top: 4pt + c_slate, rest: 1pt + c_border), radius: 12pt, inset: 16pt, height: 8.6cm)[
+      #hfont(size: 20pt, fill: c_ink)[Operating Systems]
+      #v(0.3cm)
+      #text(size: 14.5pt, fill: c_muted)[
+        • Distributed ZSET FSM Timer\
+        #v(8pt)
+        • 1-RTT Atomic Redis Lua Locks\
+        #v(8pt)
+        • ThreadPool vs ProcessPool (GIL)\
+        #v(8pt)
+        • gVisor MTU 1360 Root-Cause
+      ]
+    ],
+    block(fill: c_surface, stroke: (top: 4pt + c_red, rest: 1pt + c_border), radius: 12pt, inset: 16pt, height: 8.6cm)[
+      #hfont(size: 20pt, fill: c_ink)[Computer Architecture]
+      #v(0.3cm)
+      #text(size: 14.5pt, fill: c_muted)[
+        • Overlapped Replay-Scoring Pipeline\
+        #v(8pt)
+        • 3x Parallel LLM Speedup (2.5–3x)\
+        #v(8pt)
+        • 1x Lead TTS ลดค่าเสียง 67%\
+        #v(8pt)
+        • Shared 4.5s Circuit Breaker
+      ]
+    ],
+  )
+  #v(0.55cm)
+  #block(fill: c_ink, radius: 10pt, inset: 13pt, width: 100%)[
+    #grid(
+      columns: (1fr, auto),
+      align: horizon,
+      [#hfont(size: 18pt, fill: c_gold)[ขอบคุณครับ · พร้อมรับคำถาม (Q&A 5 นาที)]],
+      [#text(size: 12.5pt, fill: rgb("#CBD5E1"))[Appendix A1–A5: Decisions · Concurrency · Eval · Extensions · SDA Map]],
+    )
+  ]
+]
+
+// ==================== APPENDIX A1: KEY DESIGN DECISIONS & TRADE-OFFS ====================
+#slide(
+  kicker: "APPENDIX A1 · Q&A REFERENCE",
+  assertion: "การตัดสินใจออกแบบหลัก ทางเลือกที่ตัดออก และข้อแลกเปลี่ยน (ADRs)",
+  slot: "Q&A · Cloud Architecture",
+  num: "A1",
+)[
+  #v(0.15cm)
+  #appendix_table(
+    columns: (1.1fr, 1.55fr, 1.35fr, 1.5fr),
+    [*ประเด็น*], [*แนวทางที่เลือก*], [*ทางเลือกที่ตัดออก*], [*เหตุผลและข้อแลกเปลี่ยน*],
+    [Hybrid Placement], [Cloud Run + Neon/Upstash Free Tier + Outbound Proxmox Worker], [Cloud SQL + Memorystore + VPC (\~฿2,100+/ด.) หรือ Tailscale Sidecar], [ประหยัดค่าฐานข้อมูลคงที่กว่า ฿2,100/ด. (โปรโตคอลมาตรฐานไม่ผูกติดค่าย) และหนีปัญหา gVisor MTU 1360],
+    [Load Balancer], [Built-in GFE ฟรี + Terraform flag `enable_cloud_lb`], [เปิด External Cloud LB ตลอดช่วงพัฒนา], [ประหยัดค่าคงที่ \~฿630/เดือน เปิดใช้เฉพาะเมื่อต้องการ Same-Origin/WAF],
+    [Queue Tiering], [Redis Queue (Hot Path `<10ms`) + Pub/Sub (Ops)], [ส่งทุกเทิร์นเกมผ่าน Cloud Pub/Sub], [ลด RTT ระหว่างรอบเกม แต่ยังแยกสิทธิ์ IAM งานสั่งหยุด VM ได้],
+    [Authentication], [Better Auth เฉพาะ Host · ผู้เล่นใช้ HMAC Token], [บังคับ OAuth ทุกคน], [นศ. 30 คนเข้าเล่นทันที ไม่สร้างบัญชีขยะ + เตะออกได้ผ่าน Redis set],
+    [Audio Topology], [MediaRecorder 15s + ลำโพงเฉพาะจอโฮสต์], [WebRTC 2 ทาง 30 เครื่องในห้อง], [กันเสียงหอนในห้องเรียนและกันไฟร์วอลล์ UDP ของมหาวิทยาลัย],
+  )
+]
+
+// ==================== APPENDIX A2: DISTRIBUTED CONCURRENCY & GIL TRADE-OFF ====================
+#slide(
+  kicker: "APPENDIX A2 · Q&A REFERENCE",
+  assertion: "กลไก Distributed Timer, 1-RTT Lua Lock และข้อแลกเปลี่ยนเรื่อง Python GIL",
+  slot: "Q&A · Operating Systems",
+  num: "A2",
+)[
+  #v(0.2cm)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 0.7cm,
+    block(fill: c_surface, stroke: 1pt + c_border, radius: 12pt, inset: 16pt)[
+      #hfont(size: 17pt, fill: c_ink)[1. Distributed State & SSE Fan-out]
+      #v(0.25cm)
+      #text(size: 13.5pt, fill: c_muted)[
+        • *เหตุผลที่ไม่ใช้ `setTimeout()`* บน Cloud Run: คอนเทนเนอร์ถูก scale-down ได้ตลอด $->$ ย้ายเวลาหมดเขตลง Redis `ZSET` + Worker จองสิทธิ์ด้วย `SET NX PX`\
+        #v(6pt)
+        • *1-RTT Atomic Lua:* สร้างรหัสห้อง, โควตาการ์ดป่วน 2/2, กันโหวตซ้ำ และปล่อยล็อกเวิร์กเกอร์แบบตรวจสอบเจ้าของ\
+        #v(6pt)
+        • *1 Shared Pub/Sub Subscriber:* ลดการเชื่อมต่อ Redis จาก $O(N)$ เหลือ $O(1)$ ต่ออินสแตนซ์ + ส่ง `room.snapshot` พร้อม `seq` ตอนเชื่อมต่อใหม่
+      ]
+    ],
+    block(fill: c_surface, stroke: 1pt + c_border, radius: 12pt, inset: 16pt)[
+      #hfont(size: 17pt, fill: c_ink)[2. Honest OS Trade-Off: ProcessPool vs GIL]
+      #v(0.25cm)
+      #text(size: 13.5pt, fill: c_muted)[
+        • *ThreadPool (I/O):* ยิง 3 LLM พร้อมกันปล่อย GIL ลดเวลาจาก \~6s เหลือ \~2s (deadline ร่วม 4.5s)\
+        #v(6pt)
+        • *ProcessPool (CPU):* แยกการตัดคำไทย `M_det` และ Bayesian 85/15 ออกอีกโพรเซส (+ Auto-Reset เมื่อ `BrokenProcessPool`)\
+        #v(6pt)
+        • *ยอมรับข้อจำกัดตรงๆ:* สำหรับ 1 ห้องเดี่ยว IPC (\~1–2ms) ใกล้เคียงรันตรง แต่ถูกซ่อนหลังเวลา LLM 2s และคุ้มค่าจริงเมื่อหลายสิบห้องจบพร้อมกัน
+      ]
+    ],
+  )
+]
+
+// ==================== APPENDIX A3: MULTI-PROVIDER LLM & 5-AXIS EVAL ====================
+#slide(
+  kicker: "APPENDIX A3 · Q&A REFERENCE",
+  assertion: "สายโซ่สลับผู้ให้บริการ LLM 4 ชั้น และชุดทดสอบเปรียบเทียบ 5 แกน",
+  slot: "Q&A · Computer Architecture & AI",
+  num: "A3",
+)[
+  #v(0.2cm)
+  #grid(
+    columns: (0.95fr, 1.25fr),
+    gutter: 0.7cm,
+    [
+      #block(fill: c_surface, stroke: 1pt + c_border, radius: 12pt, inset: 13pt, width: 100%)[
+        #hfont(size: 16pt, fill: c_ink)[4-Level Failover Chain]
+        #v(0.2cm)
+        #text(size: 13pt, fill: c_muted)[
+          1. *Primary:* OpenRouter `gemini-3.1-flash-lite`\
+          #v(4pt)
+          2. *Cross-Vendor:* OpenRouter `claude-haiku-5.5`\
+          #v(4pt)
+          3. *Direct Backup:* Google `gemini-3.5-flash-lite`\
+          #v(4pt)
+          4. *Local Fallback:* บทพูดสำรองในเครื่อง (4.5s timeout)
+        ]
+      ]
+      #v(0.35cm)
+      #block(fill: c_ink, radius: 12pt, inset: 13pt, width: 100%)[
+        #hfont(size: 15.5pt, fill: c_gold)[การคำนวณความเร่งไปป์ไลน์]
+        #v(5pt)
+        #text(size: 12.5pt, fill: rgb("#F8FAFC"))[
+          • Sequential: $3 times 2.0"s" + 3 times 1.2"s" = 9.6"s"$\
+          #v(3pt)
+          • Overlapped: $approx 3.7"s"$ ใต้คลิป 15s (เหลือ margin $> 10"s"$)\
+          #v(3pt)
+          • LLM Speedup: $approx 2.5$--$3.0times$ · ลดค่า TTS 67%
+        ]
+      ]
+    ],
+    [
+      #appendix_table(
+        columns: (0.9fr, 1.8fr),
+        [*แกนประเมิน*], [*ชุดทดสอบจริงผ่าน Nonce Pipeline*],
+        [1. Security], [Prompt injection ไทย/อังกฤษ, XML breakout, System-prompt leak],
+        [2. Latency], [p50 / p90 เทียบงบ `2.5s` และความถูกต้องของ JSON Schema],
+        [3. Multilingual], [ไทยกลาง, ภาษาถิ่นใต้, ไทย-อังกฤษผสม, อังกฤษ, ญี่ปุ่น],
+        [4. TTS Clean], [ไร้อีโมจิ/สัญลักษณ์มาร์กดาวน์ และความยาว $<=$ 120 ตัวอักษร],
+        [5. Unit Cost], [คำนวณต้นทุนจริงจากฟิลด์ `usage.cost` ต่อเกม 9 เทิร์น],
+      )
+    ]
+  )
+]
+
+// ==================== APPENDIX A4: PRODUCTION EXTENSIONS ====================
+#slide(
+  kicker: "APPENDIX A4 · Q&A REFERENCE",
+  assertion: "ส่วนขยายที่พัฒนาพร้อมใช้งานจริง: LiveKit, Voice Cloning และ Stripe Billing",
+  slot: "Q&A · Production Readiness",
+  num: "A4",
+)[
+  #v(0.25cm)
+  #grid(
+    columns: (1fr, 1fr, 1fr),
+    gutter: 0.6cm,
+    block(fill: c_surface, stroke: 1pt + c_border, radius: 12pt, inset: 15pt, height: 9.0cm)[
+      #hfont(size: 17pt, fill: c_ink)[1. LiveKit Full-Duplex]
+      #v(0.2cm)
+      #text(size: 13.5pt, fill: c_muted)[
+        • LiveKit Cloud SFU + Python Agent บน Worker\
+        #v(5pt)
+        • กำหนด `model="stt-rt-v6"` ชัดเจน\
+        #v(5pt)
+        • เชื่อมต่อขาออกทางเดียว (Outbound WSS)\
+        #v(5pt)
+        • ควบคุมแยกผ่าน feature flag `LIVE_MODE`
+      ]
+    ],
+    block(fill: c_surface, stroke: 1pt + c_border, radius: 12pt, inset: 15pt, height: 9.0cm)[
+      #hfont(size: 17pt, fill: c_ink)[2. Soniox Voice Cloning]
+      #v(0.2cm)
+      #text(size: 13.5pt, fill: c_muted)[
+        • เชื่อม API จริง (Create / Poll / Preview / Delete)\
+        #v(5pt)
+        • บังคับ Consent Gate ก่อนสร้างเสียงทุกครั้ง\
+        #v(5pt)
+        • ตัด 50 เหรียญแบบ Atomic และคืนตามสัดส่วน paid/promo หากล้มเหลว
+      ]
+    ],
+    block(fill: c_surface, stroke: 1pt + c_border, radius: 12pt, inset: 15pt, height: 9.0cm)[
+      #hfont(size: 17pt, fill: c_ink)[3. Stripe Coin & VIP]
+      #v(0.2cm)
+      #text(size: 13.5pt, fill: c_muted)[
+        • 7 แพ็ก THB+USD (PromptPay $<=$ ฿79) + VIP 6 ระดับบน Neon PG\
+        #v(5pt)
+        • บังคับ Webhook Idempotency กันเติมซ้ำ\
+        #v(5pt)
+        • แพ็กรายเดือนจ่ายแบบทยอยรายวันเพื่อรักษาเศรษฐศาสตร์ต่อหน่วย
+      ]
+    ],
+  )
+]
+
+// ==================== APPENDIX A5: SDA RUBRIC MAPPING & VERIFICATION PLAN ====================
+#slide(
+  kicker: "APPENDIX A5 · Q&A REFERENCE",
+  assertion: "การเชื่อมโยงองค์ประกอบระบบกับเกณฑ์รายวิชา 240-229 SDA และแผนยืนยันผลจริง",
+  slot: "Q&A · Course Alignment",
+  num: "A5",
+)[
+  #v(0.1cm)
+  #appendix_table(
+    columns: (1.05fr, 2.25fr, 1.35fr),
+    align: (left, left, center),
+    [*หมวดเกณฑ์ SDA*], [*องค์ประกอบที่ส่งมอบจริงในคลังโค้ด*], [*สถานะหลักฐาน*],
+    [Cat I · Cloud & Serverless], [Cloud Run (0..N), GCS Signed PUT (24h TTL), Cloud Function Gen 2], [โค้ดพร้อม · Deploy ปลาย ธ.ค.],
+    [Cat II · IaC & Hybrid], [Terraform 3 Modules, Docker, Proxmox K3s, Tailscale Benchmark], [มีผลทดลองจริง · K3s รอ Prod],
+    [Cat III · Event-Driven], [1-Sub Redis Pub/Sub SSE, Redis Turn Queue, Cloud Pub/Sub], [ผ่านทดสอบอัตโนมัติ (CI)],
+    [Cat IV · Security], [PostgreSQL FORCE RLS (8 ตาราง), 3 SAs, Nonce Guard, Clamping, CSP, gitleaks, Trivy], [ผ่าน CI + PG16 Test · Trivy รอ Prod],
+    [Cat V · Parallel & Cost], [Redis Lua Lock, ZSET FSM, ThreadPool/ProcessPool, 4-Tier Cost], [ผ่านทดสอบอัตโนมัติ (CI)],
+    [Cat VI · Ops & Scale], [k6 200 VU (mock), /readyz, Discord Alert, PG vzdump Drill], [สคริปต์พร้อม · รอผล Prod],
+  )
+  #v(0.32cm)
+  #block(fill: c_surface, stroke: (left: 4pt + c_blue), radius: (right: 10pt), inset: 11pt, width: 100%)[
+    #text(size: 13pt, fill: c_ink)[
+      *กำหนดการก่อนวันนำเสนอ:* Deploy Production & รัน k6 200 VU (`30–31 ธ.ค.`) $->$ เติมกราฟผลจริงลงรายงานและสไลด์ (`1–2 ม.ค.`) $->$ Code Freeze (`3 ม.ค.`) $->$ ซ้อมห้อง R301 (`4 ม.ค.`)
+    ]
+  ]
+]

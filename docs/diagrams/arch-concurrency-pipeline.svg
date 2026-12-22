@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 510" width="1200" height="510">
+  <title>Overlapped Audio-Replay Pipeline and Python Worker Concurrency Model</title>
+  <defs>
+    <style>
+  .f-zone   { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; }
+  .f-loc    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 500; fill: #64748B; }
+  .f-title  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; fill: #0F172A; }
+  .f-sub    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9.8px; font-weight: 500; fill: #475569; }
+  .f-sub2   { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 400; fill: #64748B; }
+  .f-pill   { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9.2px; font-weight: 700; fill: #FFFFFF; }
+  .f-pill-d { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9.2px; font-weight: 700; fill: #334155; }
+  .f-ext    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 8.2px; font-weight: 700; fill: #64748B; letter-spacing: 0.05em; }
+  .f-leg    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.2px; font-weight: 500; fill: #334155; }
+  .f-leg-b  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.2px; font-weight: 700; fill: #0F172A; }
+  .f-hdr    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #0F172A; }
+  .f-bar-w  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.8px; font-weight: 700; fill: #FFFFFF; }
+  .f-bar-d  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 10.8px; font-weight: 700; fill: #0F172A; }
+  .f-sub-w  { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9.5px; font-weight: 400; fill: #CBD5E1; }
+  .f-sec    { font-family: "IBM Plex Sans Thai", Helvetica, Arial, sans-serif; font-size: 9px; font-weight: 700; fill: #64748B; letter-spacing: 0.07em; }
+</style>
+    
+  <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#64748B"/>
+  </marker>
+  <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#2563EB"/>
+  </marker>
+  <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#DC2626"/>
+  </marker>
+  <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto-start-reverse">
+    <path d="M 0 1.4 L 8.8 5 L 0 8.6 z" fill="#94A3B8"/>
+  </marker>
+
+  </defs>
+  <rect width="1200" height="510" fill="#FFFFFF"/>
+  <rect x="20" y="18" width="1160" height="198" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <svg x="34.0" y="30.0" width="16.0" height="16.0" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet"><title>Clock</title><g fill="none" stroke="#D97706" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></svg>
+  <text x="56" y="42" class="f-zone" fill="#334155">A. OVERLAPPED AUDIO-REPLAY &amp; SCORING PIPELINE (LATENCY HIDING)</text>
+  <text x="1164" y="42" text-anchor="end" class="f-loc">Showtime Stage</text>
+  <line x1="34" y1="54" x2="1166" y2="54" stroke="#CBD5E1" stroke-width="0.9"/>
+  <text x="42" y="98" class="f-title">Host Projector</text>
+  <text x="42" y="113" class="f-sub">Audio &amp; Verdict</text>
+  <text x="42" y="158" class="f-title">Python Worker</text>
+  <text x="42" y="173" class="f-sub">Hidden Compute</text>
+  <line x1="196" y1="74" x2="196" y2="202" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="196" y="70" text-anchor="middle" class="f-sub2">0s</text>
+  <line x1="304" y1="74" x2="304" y2="202" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="304" y="70" text-anchor="middle" class="f-sub2">5s</text>
+  <line x1="522" y1="74" x2="522" y2="202" stroke="#DC2626" stroke-width="1.7" stroke-dasharray="3,3"/>
+  <text x="522" y="70" text-anchor="middle" class="f-bar-d">15s (No Wait)</text>
+  <line x1="654" y1="74" x2="654" y2="202" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="654" y="70" text-anchor="middle" class="f-sub2">21s</text>
+  <line x1="982" y1="74" x2="982" y2="202" stroke="#DC2626" stroke-width="1.7" stroke-dasharray="3,3"/>
+  <text x="982" y="70" text-anchor="middle" class="f-bar-d">36s (No Wait)</text>
+  <line x1="1114" y1="74" x2="1114" y2="202" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="1114" y="70" text-anchor="middle" class="f-sub2">42s</text>
+  <rect x="196" y="84" width="324" height="36" rx="8" fill="#0F172A"/>
+  <text x="358" y="106" text-anchor="middle" class="f-bar-w">D1 Voice Replay (15s) + Live CAP! Votes</text>
+  <rect x="524" y="84" width="128" height="36" rx="8" fill="#2563EB"/>
+  <text x="588" y="106" text-anchor="middle" class="f-bar-w">D1 Verdict (6s)</text>
+  <rect x="656" y="84" width="324" height="36" rx="8" fill="#0F172A"/>
+  <text x="818" y="106" text-anchor="middle" class="f-bar-w">D2 Voice Replay (15s)</text>
+  <rect x="984" y="84" width="128" height="36" rx="8" fill="#2563EB"/>
+  <text x="1048" y="106" text-anchor="middle" class="f-bar-w">D2 Verdict (6s)</text>
+  <rect x="196" y="136" width="38" height="28" rx="6" fill="#475569"/>
+  <text x="215" y="154" text-anchor="middle" class="f-pill">STT</text>
+  <rect x="238" y="136" width="108" height="28" rx="6" fill="#2563EB"/>
+  <text x="292" y="154" text-anchor="middle" class="f-pill">3x LLM (~2.0s)</text>
+  <rect x="238" y="168" width="108" height="21" rx="5" fill="#7C3AED"/>
+  <text x="292" y="182" text-anchor="middle" class="f-pill">M_det (&lt;5ms)</text>
+  <rect x="350" y="136" width="66" height="28" rx="6" fill="#0F172A"/>
+  <text x="383" y="154" text-anchor="middle" class="f-pill">1x TTS</text>
+  <rect x="422" y="136" width="94" height="53" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="469" y="159" text-anchor="middle" class="f-bar-d">Cached Ready</text>
+  <text x="469" y="175" text-anchor="middle" class="f-sub2">~10.5s Margin</text>
+  <rect x="534" y="140" width="214" height="36" rx="8" fill="#334155"/>
+  <text x="641" y="162" text-anchor="middle" class="f-bar-w">Pre-Score D2 (Ready Early)</text>
+  <rect x="760" y="140" width="214" height="36" rx="8" fill="#475569"/>
+  <text x="867" y="162" text-anchor="middle" class="f-bar-w">Pre-Score D3 (Ready Early)</text>
+  <rect x="20" y="232" width="1160" height="260" rx="14" fill="#FFFBF5" stroke="#FCD9B6" stroke-width="1.2"/>
+  <svg x="34.0" y="244.0" width="16.0" height="16.0" viewBox="0 0 256 255" preserveAspectRatio="xMidYMid meet"><title>Python</title><defs><linearGradient id="ic48_SVGg39WleeP" x1="12.959%" x2="79.639%" y1="12.039%" y2="78.201%"><stop offset="0%" stop-color="#387eb8"/><stop offset="100%" stop-color="#366994"/></linearGradient><linearGradient id="ic48_SVGlXoRkc4T" x1="19.128%" x2="90.742%" y1="20.579%" y2="88.429%"><stop offset="0%" stop-color="#ffe052"/><stop offset="100%" stop-color="#ffc331"/></linearGradient></defs><path fill="url(#ic48_SVGg39WleeP)" d="M126.916.072c-64.832 0-60.784 28.115-60.784 28.115l.072 29.128h61.868v8.745H41.631S.145 61.355.145 126.77c0 65.417 36.21 63.097 36.21 63.097h21.61v-30.356s-1.165-36.21 35.632-36.21h61.362s34.475.557 34.475-33.319V33.97S194.67.072 126.916.072M92.802 19.66a11.12 11.12 0 0 1 11.13 11.13a11.12 11.12 0 0 1-11.13 11.13a11.12 11.12 0 0 1-11.13-11.13a11.12 11.12 0 0 1 11.13-11.13"/><path fill="url(#ic48_SVGlXoRkc4T)" d="M128.757 254.126c64.832 0 60.784-28.115 60.784-28.115l-.072-29.127H127.6v-8.745h86.441s41.486 4.705 41.486-60.712c0-65.416-36.21-63.096-36.21-63.096h-21.61v30.355s1.165 36.21-35.632 36.21h-61.362s-34.475-.557-34.475 33.32v56.013s-5.235 33.897 62.518 33.897m34.114-19.586a11.12 11.12 0 0 1-11.13-11.13a11.12 11.12 0 0 1 11.13-11.131a11.12 11.12 0 0 1 11.13 11.13a11.12 11.12 0 0 1-11.13 11.13"/></svg>
+  <text x="56" y="256" class="f-zone" fill="#C2410C">B. WORKER CONCURRENCY MODEL (I/O THREADPOOL VS CPU PROCESSPOOL)</text>
+  <text x="1164" y="256" text-anchor="end" class="f-loc">Python 3.12 · GIL Isolation</text>
+  <line x1="34" y1="268" x2="1166" y2="268" stroke="#FCD9B6" stroke-width="0.9"/>
+  <rect x="42" y="346.5" width="174" height="76" rx="10" fill="#0F172A" fill-opacity="0.055"/>
+  <rect x="42" y="344" width="174" height="76" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
+  <rect x="53.0" y="364.0" width="36" height="36" rx="8" fill="#F1F5F9"/>
+  <svg x="60.0" y="371.0" width="22.0" height="22.0" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet"><title>Upstash</title><path fill="#00E9A3" d="M13.803 0c-2.61 0-5.22.995-7.211 2.986c-3.982 3.983-3.982 10.44 0 14.422a5.1 5.1 0 0 0 7.21-7.21L12 12a2.55 2.55 0 0 1-3.605 3.605A7.649 7.649 0 0 1 19.21 4.79l1.803-1.803A10.17 10.17 0 0 0 13.803 0M12 12a2.55 2.55 0 0 1 3.605-3.605A7.649 7.649 0 0 1 4.79 19.21l-1.803 1.803c3.983 3.982 10.44 3.982 14.422 0s3.982-10.44 0-14.422A5.08 5.08 0 0 0 13.803 5.1a5.1 5.1 0 0 0-3.605 8.703z"/></svg>
+  <text x="99.0" y="371.0" class="f-title">Redis Queue</text>
+  <text x="99.0" y="385.5" class="f-sub">Lua Owner Lock</text>
+  <text x="99.0" y="398.5" class="f-sub2">Idempotent</text>
+  <rect x="294" y="288.5" width="206" height="76" rx="10" fill="#0F172A" fill-opacity="0.055"/>
+  <rect x="294" y="286" width="206" height="76" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
+  <rect x="294" y="294" width="3.5" height="60" rx="1.75" fill="#2563EB"/>
+  <rect x="306.0" y="306.0" width="36" height="36" rx="8" fill="#F1F5F9"/>
+  <svg x="313.0" y="313.0" width="22.0" height="22.0" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet"><title>Openrouter</title><path fill="#6366F1" d="M16.778 1.844v1.919q-.569-.026-1.138-.032q-.708-.008-1.415.037c-1.93.126-4.023.728-6.149 2.237c-2.911 2.066-2.731 1.95-4.14 2.75c-.396.223-1.342.574-2.185.798c-.841.225-1.753.333-1.751.333v4.229s.768.108 1.61.333c.842.224 1.789.575 2.185.799c1.41.798 1.228.683 4.14 2.75c2.126 1.509 4.22 2.11 6.148 2.236c.88.058 1.716.041 2.555.005v1.918l7.222-4.168l-7.222-4.17v2.176c-.86.038-1.611.065-2.278.021c-1.364-.09-2.417-.357-3.979-1.465c-2.244-1.593-2.866-2.027-3.68-2.508c.889-.518 1.449-.906 3.822-2.59c1.56-1.109 2.614-1.377 3.978-1.466c.667-.044 1.418-.017 2.278.02v2.176L24 6.014Z"/></svg>
+  <text x="352.0" y="313.0" class="f-title">ThreadPool (x3)</text>
+  <text x="352.0" y="327.5" class="f-sub">I/O-Bound 3x LLM</text>
+  <text x="352.0" y="340.5" class="f-sub2">4.5s Shared Deadline</text>
+  <rect x="294" y="398.5" width="206" height="76" rx="10" fill="#0F172A" fill-opacity="0.055"/>
+  <rect x="294" y="396" width="206" height="76" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
+  <rect x="294" y="404" width="3.5" height="60" rx="1.75" fill="#7C3AED"/>
+  <rect x="306.0" y="416.0" width="36" height="36" rx="8" fill="#F1F5F9"/>
+  <svg x="313.0" y="423.0" width="22.0" height="22.0" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet"><title>Cpu</title><g fill="none" stroke="#7C3AED" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M12 20v2m0-20v2m5 16v2m0-20v2M2 12h2m-2 5h2M2 7h2m16 5h2m-2 5h2M20 7h2M7 20v2M7 2v2"/><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="8" height="8" x="8" y="8" rx="1"/></g></svg>
+  <text x="352.0" y="423.0" class="f-title">ProcessPool (x2)</text>
+  <text x="352.0" y="437.5" class="f-sub">CPU Thai M_det + Score</text>
+  <text x="352.0" y="450.5" class="f-sub2">Bypasses Python GIL</text>
+  <rect x="580" y="346.5" width="182" height="76" rx="10" fill="#0F172A" fill-opacity="0.055"/>
+  <rect x="580" y="344" width="182" height="76" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
+  <rect x="580" y="352" width="3.5" height="60" rx="1.75" fill="#DC2626"/>
+  <rect x="592.0" y="364.0" width="36" height="36" rx="8" fill="#F1F5F9"/>
+  <svg x="599.0" y="371.0" width="22.0" height="22.0" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet"><title>Shield</title><g fill="none" stroke="#DC2626" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12l2 2l4-4"/></g></svg>
+  <text x="638.0" y="371.0" class="f-title">Schema &amp; Clamp</text>
+  <text x="638.0" y="385.5" class="f-sub">[-30,+30] · -3.0 Pen</text>
+  <text x="638.0" y="398.5" class="f-sub2">PG Moderation</text>
+  <rect x="788" y="346.5" width="176" height="76" rx="10" fill="#0F172A" fill-opacity="0.055"/>
+  <rect x="788" y="344" width="176" height="76" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
+  <rect x="799.0" y="364.0" width="36" height="36" rx="8" fill="#F1F5F9"/>
+  <svg x="806.0" y="371.0" width="22.0" height="22.0" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet"><title>Volume</title><path fill="none" stroke="#EA580C" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6m3.364 3.364a9 9 0 0 0 0-12.728"/></svg>
+  <text x="845.0" y="371.0" class="f-title">1x Lead TTS</text>
+  <text x="845.0" y="385.5" class="f-sub">Soniox tts-rt-v2</text>
+  <text x="845.0" y="398.5" class="f-sub2">-67% Voice Cost</text>
+  <rect x="990" y="346.5" width="170" height="76" rx="10" fill="#0F172A" fill-opacity="0.055"/>
+  <rect x="990" y="344" width="170" height="76" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.15"/>
+  <rect x="990" y="352" width="3.5" height="60" rx="1.75" fill="#2563EB"/>
+  <rect x="1002.0" y="364.0" width="36" height="36" rx="8" fill="#F1F5F9"/>
+  <svg x="1009.0" y="371.0" width="22.0" height="22.0" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet"><title>Radio</title><g fill="none" stroke="#0284C7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M16.247 7.761a6 6 0 0 1 0 8.478m2.828-11.306a10 10 0 0 1 0 14.134m-14.15 0a10 10 0 0 1 0-14.134m2.828 11.306a6 6 0 0 1 0-8.478"/><circle cx="12" cy="12" r="2"/></g></svg>
+  <text x="1048.0" y="371.0" class="f-title">SSE Broadcast</text>
+  <text x="1048.0" y="385.5" class="f-sub">1 Sub / Instance</text>
+  <text x="1048.0" y="398.5" class="f-sub2">Snapshot + seq</text>
+  <path d="M 216.0 382.0 L 246.0 382.0 Q 254.0 382.0 254.0 374.0 L 254.0 332.0 Q 254.0 324.0 262.0 324.0 L 292.0 324.0" stroke="#2563EB" stroke-width="1.8" fill="none" stroke-linecap="round" marker-end="url(#arr-c)"/>
+  <path d="M 254.0 382.0 L 254.0 426.0 Q 254.0 434.0 262.0 434.0 L 292.0 434.0" stroke="#7C3AED" stroke-width="1.8" fill="none" stroke-linecap="round" marker-end="url(#arr-s)"/>
+  <rect x="231.0" y="372.5" width="46.0" height="19" rx="9.5" fill="#0F172A"/><text x="254.0" y="385.2" text-anchor="middle" class="f-pill">Fork</text>
+  <path d="M 500.0 324.0 L 532.0 324.0 Q 540.0 324.0 540.0 332.0 L 540.0 374.0 Q 540.0 382.0 548.0 382.0 L 578.0 382.0" stroke="#2563EB" stroke-width="1.8" fill="none" stroke-linecap="round" marker-end="url(#arr-c)"/>
+  <path d="M 500.0 434.0 L 532.0 434.0 Q 540.0 434.0 540.0 426.0 L 540.0 382.0" stroke="#7C3AED" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <rect x="517.0" y="372.5" width="46.0" height="19" rx="9.5" fill="#0F172A"/><text x="540.0" y="385.2" text-anchor="middle" class="f-pill">Join</text>
+  <path d="M 762.0 382.0 L 786.0 382.0" stroke="#64748B" stroke-width="1.6" fill="none" stroke-linecap="round" marker-end="url(#arr-s)"/>
+  <path d="M 964.0 382.0 L 988.0 382.0" stroke="#2563EB" stroke-width="1.8" fill="none" stroke-linecap="round" marker-end="url(#arr-c)"/>
+</svg>
