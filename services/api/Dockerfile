@@ -8,6 +8,7 @@ RUN corepack enable && corepack prepare pnpm@10.25.0 --activate
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
 COPY packages/contracts/package.json ./packages/contracts/package.json
+COPY packages/scenarios/package.json ./packages/scenarios/package.json
 COPY services/api/package.json ./services/api/package.json
 
 RUN pnpm install --frozen-lockfile --filter @ep/api...
@@ -27,6 +28,8 @@ COPY package.json pnpm-workspace.yaml tsconfig.base.json ./
 COPY packages/contracts/package.json ./packages/contracts/package.json
 COPY packages/contracts/src ./packages/contracts/src
 COPY packages/scenarios/package.json ./packages/scenarios/package.json
+COPY packages/scenarios/src ./packages/scenarios/src
+COPY packages/scenarios/catalog ./packages/scenarios/catalog
 COPY packages/scenarios/rules.json ./packages/scenarios/rules.json
 COPY packages/scenarios/deck ./packages/scenarios/deck
 COPY packages/scenarios/stages ./packages/scenarios/stages
@@ -35,6 +38,7 @@ COPY services/api/src ./services/api/src
 
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=deps /app/packages/contracts/node_modules ./packages/contracts/node_modules
+COPY --from=deps /app/packages/scenarios/node_modules ./packages/scenarios/node_modules
 COPY --from=deps /app/services/api/node_modules ./services/api/node_modules
 
 USER node

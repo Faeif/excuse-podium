@@ -1,7 +1,14 @@
 import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
-import { JoinRoomResponse, type Player, type RoomSnapshot } from '@ep/contracts'
+import {
+  DISPLAY_NAME_MAX_CHARS,
+  DISPLAY_NAME_MIN_CHARS,
+  JoinRoomResponse,
+  type Player,
+  type RoomSnapshot,
+} from '@ep/contracts'
 import { type FormEvent, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { BrandLogo } from '../../ui/BrandLogo.tsx'
 import { Input } from '../../ui/Field.tsx'
 import { Button, Card, Sticker, Toast } from '../../ui/index.ts'
 import { PhoneWaitingView } from './PhoneWaitingView.tsx'
@@ -230,10 +237,7 @@ export function PhoneJoinView({
     <div className="flex flex-1 flex-col justify-between gap-6 py-3">
       <div className="flex flex-col gap-5">
         <div className="flex flex-col gap-1.5">
-          <p className="font-display text-lead font-black italic">
-            <span className="text-marquee">EXCUSE </span>
-            <span className="text-cream">PODIUM</span>
-          </p>
+          <BrandLogo size="sm" />
           <h1 className="font-display text-display leading-none font-black italic text-cream">
             {t('phone.joinTitle')}
           </h1>
@@ -272,8 +276,8 @@ export function PhoneJoinView({
               value={nickname}
               onChange={(e) => setNickname(e.target.value)}
               placeholder={t('phone.nicknamePlaceholder')}
-              minLength={2}
-              maxLength={16}
+              minLength={DISPLAY_NAME_MIN_CHARS}
+              maxLength={DISPLAY_NAME_MAX_CHARS}
               required
               autoComplete="nickname"
               data-testid="phone-nickname-input"
@@ -354,7 +358,9 @@ export function PhoneJoinView({
             variant="primary"
             size="lg"
             className="mt-2 w-full"
-            disabled={submitting || !consentChecked || nickname.trim().length < 2}
+            disabled={
+              submitting || !consentChecked || nickname.trim().length < DISPLAY_NAME_MIN_CHARS
+            }
             data-testid="phone-join-submit"
           >
             {submitting ? t('phone.joining') : t('phone.joinCta')}

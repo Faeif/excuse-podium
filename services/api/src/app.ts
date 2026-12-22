@@ -8,7 +8,9 @@ import type { Logger } from './lib/logger.ts'
 import { type AccountRouteDeps, registerAccountRoutes } from './routes/account.ts'
 import { type BillingRouteDeps, registerBillingRoutes } from './routes/billing.ts'
 import { registerCardRoutes } from './routes/cards.ts'
+import { registerCatalogRoutes } from './routes/catalog.ts'
 import { type CreateRouteDeps, registerCreateRoutes } from './routes/create.ts'
+import { registerEpisodeRoutes } from './routes/episodes.ts'
 import { type LiveTalkRouteDeps, registerLiveTalkRoutes } from './routes/liveTalk.ts'
 import { registerRecordingRoutes } from './routes/recording.ts'
 import { registerRecordingLevelRoute } from './routes/recordingLevel.ts'
@@ -145,11 +147,13 @@ export function createApp(deps: AppDeps) {
     fetchFn: deps.fetchFn,
     ...deps.billing,
   })
+  registerCatalogRoutes(app)
   registerCreateRoutes(app, {
     env: deps.env,
     getAuthUserId: deps.billing?.getAuthUserId,
     ...deps.create,
   })
+  registerEpisodeRoutes(app, { pool: deps.pool, getAuthUserId: deps.billing?.getAuthUserId })
   registerAccountRoutes(app, {
     pool: deps.pool,
     getAuthUserId: deps.billing?.getAuthUserId,
