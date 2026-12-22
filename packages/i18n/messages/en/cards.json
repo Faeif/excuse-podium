@@ -4,7 +4,8 @@
     "onAir": "ON AIR",
     "previewBadge": "Preview",
     "roomBadge": "Room {{code}}",
-    "secondsUnit": "s"
+    "secondsUnit": "s",
+    "situationLabel": "This round, you got caught..."
   },
   "sabotage": {
     "title": "Sabotage cards",
@@ -99,11 +100,24 @@
     "awaitingResult": "Waiting for the result",
     "uploadFailed": "Could not upload the clip. Reconnect and try again.",
     "failed": "Use text mode instead of voice",
-    "quiet": "Music and effects are muted while recording",
     "quietBadge": "Big screen muted while recording (no feedback)",
     "submittedCount": "{{done}} / {{total}} submitted",
     "footerTipTitle": "Jury: get ready to predict who survives!",
     "footerTipBody": "Correct picks earn bonus points for Top 3 Jury",
     "fallback": "Microphone unavailable. Text mode is ready"
+  },
+  "phase": {
+    "LOBBY": "Waiting",
+    "EYECATCH": "The situation",
+    "SABOTAGE": "Sabotage",
+    "PREP": "Get ready",
+    "TWIST": "Plot twist",
+    "CHALLENGE": "Pick a challenge",
+    "RECORD": "Recording",
+    "LIVE": "Live",
+    "SHOWTIME": "On stage",
+    "RUNOFF": "Tiebreaker",
+    "RESULTS": "Results",
+    "CLOSED": "Room closed"
   }
 }

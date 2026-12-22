@@ -6,10 +6,12 @@ import {
   type ScoreEntry,
   type SSEEvent,
 } from '@ep/contracts'
+import { nextSituationId } from './situations.ts'
 
 export type FsmOptions = {
   includeTwist?: boolean
   includeChallenge?: boolean
+  situationIds?: readonly string[]
 }
 
 export type HostPhaseAction =
@@ -111,6 +113,7 @@ function commitPhase(
   targetPhase: RoomPhase,
   activeDefendantSeat: number | null,
   nowMs: number,
+  opts: FsmOptions,
   readyPlayerIds?: string[],
 ): FsmTransitionResult {
   if (!canTransitionPhase(snapshot.phase, targetPhase)) {
@@ -124,8 +127,14 @@ function commitPhase(
       ? []
       : (readyPlayerIds ?? snapshot.readyPlayerIds)
 
+  const situationId =
+    targetPhase === 'EYECATCH' && opts.situationIds
+      ? nextSituationId(opts.situationIds, snapshot.code, snapshot.situationId)
+      : snapshot.situationId
+
   const next: RoomSnapshot = {
     ...snapshot,
+    ...(situationId ? { situationId } : {}),
     phase: targetPhase,
     seq,
     serverNow: nowMs,
@@ -164,6 +173,7 @@ function commitPhase(
     seq,
     serverNow: nowMs,
     phase: targetPhase,
+    ...(situationId ? { situationId } : {}),
     phaseEndsAt,
     activeDefendantSeat,
     sabotageRound: next.sabotageRound,
@@ -224,7 +234,7 @@ export function advanceOnTimeout(
   }
   const step = resolveNextStep(snapshot, opts)
   if (!step) return { ok: false, code: 'INVALID_PHASE' }
-  return commitPhase(snapshot, step.phase, step.activeDefendantSeat, nowMs)
+  return commitPhase(snapshot, step.phase, step.activeDefendantSeat, nowMs, opts)
 }
 
 export function applyHostPhaseAction(
@@ -315,12 +325,12 @@ export function applyHostPhaseAction(
         nextSeat = activeDefendantSeats(snapshot)[0] ?? 1
       }
     }
-    return commitPhase(snapshot, action.targetPhase, nextSeat, nowMs)
+    return commitPhase(snapshot, action.targetPhase, nextSeat, nowMs, opts)
   }
 
   const step = resolveNextStep(snapshot, opts)
   if (!step) return { ok: false, code: 'INVALID_PHASE' }
-  return commitPhase(snapshot, step.phase, step.activeDefendantSeat, nowMs)
+  return commitPhase(snapshot, step.phase, step.activeDefendantSeat, nowMs, opts)
 }
 
 export function markDefendantReady(
@@ -367,7 +377,7 @@ export function markDefendantReady(
   if (allReady) {
     const step = resolveNextStep(snapshot, opts)
     if (!step) return { ok: false, code: 'INVALID_PHASE' }
-    return commitPhase(snapshot, step.phase, step.activeDefendantSeat, nowMs, readyPlayerIds)
+    return commitPhase(snapshot, step.phase, step.activeDefendantSeat, nowMs, opts, readyPlayerIds)
   }
 
   const seq = snapshot.seq + 1

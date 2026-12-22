@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams, useSearch } from 'wouter'
-import { stages } from '../content.ts'
+import { situationText, stages } from '../content.ts'
 import { HostControlPanel } from '../features/host-panel/HostControlPanel.tsx'
 import { HostLobbyView } from '../features/lobby/HostLobbyView.tsx'
 import { ResultsStage } from '../features/results/ResultsStage.tsx'
@@ -86,6 +86,7 @@ export function HostRoomPage() {
   const snapshot = fakeMode ? fakeSnapshot : liveStream.snapshot
   const activePhase: FakeDisplayPhase = fakeMode ? fakePhase : (snapshot?.phase ?? 'LOBBY')
   const stageView = stages.find((s) => s.spec.id === (snapshot?.stageId ?? stageId)) ?? stages[0]
+  const situation = snapshot ? situationText(snapshot) : undefined
   const activeSeat = snapshot?.activeDefendantSeat ?? null
   const turnResult = useMemo(() => {
     if (fakeMode) return buildFakeTurnResult(roomCode, stageView?.spec.id)
@@ -316,7 +317,7 @@ export function HostRoomPage() {
           }
           stageId={stageView?.spec.id ?? stageId}
           title={stageView?.text.title ?? t('app.name')}
-          subtitle={stageView?.text.tagline}
+          subtitle={situation ?? stageView?.text.tagline}
           onComplete={fakeMode ? () => setFakePhase('SABOTAGE') : onSerialComplete}
         />
 
@@ -469,13 +470,17 @@ export function HostRoomPage() {
             }}
           />
         ) : activePhase === 'EYECATCH' ? (
-          <StageShell stageTitle={stageView?.text.title ?? t('app.name')} showBackdrop>
+          <StageShell
+            stageTitle={stageView?.text.title ?? t('app.name')}
+            situation={situation}
+            showBackdrop
+          >
             <div className="mx-auto flex max-w-3xl flex-col items-center gap-3 text-center">
               <Pill tone="marquee">{stageView?.text.title ?? t('app.name')}</Pill>
               <h1 className="font-display text-display font-black italic text-cream md:text-heading">
                 {stageView?.text.title ?? t('app.name')}
               </h1>
-              {stageView?.text.tagline && (
+              {!situation && stageView?.text.tagline && (
                 <p className="text-lead text-cream-dim">{stageView.text.tagline}</p>
               )}
             </div>
@@ -488,7 +493,7 @@ export function HostRoomPage() {
                   {t('app.wordmark')}
                 </span>
                 <Pill tone="marquee">{t('pages.hostRoom.roomBadge', { code: roomCode })}</Pill>
-                <Pill tone="logic">{activePhase}</Pill>
+                <Pill tone="logic">{tCards(`phase.${activePhase}`)}</Pill>
               </div>
               <Pill
                 tone={fakeMode ? 'chaos' : liveStream.status === 'connected' ? 'saved' : 'onair'}
@@ -503,7 +508,7 @@ export function HostRoomPage() {
             >
               <Pill tone="marquee">{stageView?.text.title}</Pill>
               <h1 className="font-display text-display font-black text-cream">
-                {t('pages.hostRoom.phaseHeading', { phase: activePhase })}
+                {tCards(`phase.${activePhase}`)}
               </h1>
               {phaseDesc && <p className="max-w-xl text-lead text-cream-dim">{phaseDesc}</p>}
               <div className="flex flex-wrap justify-center gap-2 pt-2">

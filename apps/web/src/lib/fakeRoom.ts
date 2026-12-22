@@ -59,6 +59,7 @@ export function buildFakeRoomSnapshot(
     mode: 'party',
     locale: 'th',
     stageId,
+    situationId: 's1',
     phase,
     seq: 1,
     serverNow: now,

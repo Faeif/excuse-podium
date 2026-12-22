@@ -417,11 +417,13 @@ class FsmDeadlineTicker:
             return
         recording_id = prev_snapshot.recordingWindow.id
         prev_status = {item.seat: item.status for item in prev_snapshot.recordingSeats}
-        try:
-            stage = self._scenarios.load_stage(prev_snapshot.stageId, prev_snapshot.locale)
-            situation_id = next(iter(stage.situations.keys()), "s1")
-        except Exception:
-            situation_id = "s1"
+        situation_id = prev_snapshot.situationId
+        if situation_id is None:
+            try:
+                stage = self._scenarios.load_stage(prev_snapshot.stageId, prev_snapshot.locale)
+                situation_id = next(iter(stage.situations.keys()), "s1")
+            except Exception:
+                situation_id = "s1"
 
         for seat_entry in next_snapshot.recordingSeats:
             if seat_entry.status != "failed" or prev_status.get(seat_entry.seat) == "failed":

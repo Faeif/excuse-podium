@@ -1,4 +1,4 @@
-import { DeckContent, StageContent, StageSpec } from '@ep/contracts'
+import { DeckContent, type RoomSnapshot, StageContent, StageSpec } from '@ep/contracts'
 import deckJson from '../../../packages/scenarios/deck/th.json' with { type: 'json' }
 
 const specs = import.meta.glob('../../../packages/scenarios/stages/*/stage.json', {
@@ -27,3 +27,10 @@ export const stages: StageView[] = Object.entries(specs)
     if (b.spec.id === DEFAULT_STAGE_ID) return 1
     return a.spec.id.localeCompare(b.spec.id)
   })
+
+export function situationText(
+  room: Pick<RoomSnapshot, 'stageId' | 'situationId'>,
+): string | undefined {
+  if (!room.situationId) return undefined
+  return stages.find((stage) => stage.spec.id === room.stageId)?.text.situations[room.situationId]
+}

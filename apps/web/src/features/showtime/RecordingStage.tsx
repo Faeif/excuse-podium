@@ -1,5 +1,6 @@
 import type { RoomSnapshot } from '@ep/contracts'
 import { useTranslation } from 'react-i18next'
+import { situationText } from '../../content.ts'
 import { useServerCountdown } from '../../lib/useServerCountdown.ts'
 import { Card } from '../../ui/Card.tsx'
 import { Pill } from '../../ui/Pill.tsx'
@@ -33,17 +34,12 @@ export function RecordingStage({
   )
   const doneCount = snapshot.recordingSeats.filter((s) => s.status !== 'recording').length
   const totalCount = snapshot.recordingSeats.length
-  const recordingSeatNumbers = new Set(snapshot.recordingSeats.map((s) => s.seat))
-  const readyCount = snapshot.players.filter(
-    (p) =>
-      recordingSeatNumbers.has(p.seat) &&
-      ((p.role === 'defendant' && snapshot.readyPlayerIds.includes(p.id)) || p.role === 'bot'),
-  ).length
   const gridCols = totalCount === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'
 
   return (
     <StageShell
       stageTitle={stageTitle}
+      situation={situationText(snapshot)}
       footer={
         <Card
           variant="paper"
@@ -73,21 +69,15 @@ export function RecordingStage({
             <h2 className="font-display text-display leading-none font-black italic text-cream md:text-heading">
               {t(capturing ? 'record.title' : 'record.finalizing')}
             </h2>
-            <p className="text-small text-cream-dim">{t('record.quiet')}</p>
           </div>
-          <div className="flex flex-col items-end gap-2">
-            <div className="flex flex-wrap items-center justify-end gap-2.5">
-              <Pill tone="onair" className="px-4 py-1.5 text-small">
-                <Sticker id="sticker.micoff" size="xs" />
-                <span>{t('record.quietBadge')}</span>
-              </Pill>
-              {seconds !== null && (
-                <CountdownBox seconds={seconds} srLabel={t('prep.seconds', { seconds })} />
-              )}
-            </div>
-            <Pill tone="saved" className="px-3 py-1 text-caption">
-              {t('prep.readyCount', { ready: readyCount, total: totalCount })}
+          <div className="flex flex-wrap items-center justify-end gap-2.5">
+            <Pill tone="onair" className="px-4 py-1.5 text-small">
+              <Sticker id="sticker.micoff" size="xs" />
+              <span>{t('record.quietBadge')}</span>
             </Pill>
+            {seconds !== null && (
+              <CountdownBox seconds={seconds} srLabel={t('prep.seconds', { seconds })} />
+            )}
           </div>
         </header>
 
@@ -172,7 +162,7 @@ function RecordingSeatCard({
             ) : (
               <div
                 key={slotKey}
-                className="flex min-h-60 items-center justify-center rounded-card border-2 border-dashed border-cream/30 bg-ink/50 px-3 text-center font-display text-small font-bold text-cream-dim"
+                className="flex min-h-44 items-center justify-center rounded-card border-2 border-dashed border-cream/30 bg-ink/50 px-3 text-center font-display text-small font-bold text-cream-dim"
               >
                 {t('sabotage.emptySlot')}
               </div>

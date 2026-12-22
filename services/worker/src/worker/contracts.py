@@ -331,6 +331,7 @@ class RoomSnapshotContract(_StrictContractModel):
     mode: RoomMode
     locale: Locale
     stageId: SlugText
+    situationId: SlugText | None = None
     phase: RoomPhase
     seq: StrictInt = Field(ge=0)
     serverNow: StrictInt = Field(ge=0)
@@ -350,6 +351,13 @@ class RoomSnapshotContract(_StrictContractModel):
     scores: list[ScoreEntryContract] = Field(max_length=16)
     episodeRun: EpisodeRunStateContract | None
     rules: GameRulesContract
+
+    @field_validator("situationId", mode="before")
+    @classmethod
+    def reject_explicit_null_situation(cls, value: object) -> object:
+        if value is None:
+            raise ValueError("situationId must be omitted rather than null")
+        return value
 
     @field_validator("code")
     @classmethod
@@ -485,6 +493,7 @@ class RoomSnapshotEvent(_BaseSseEvent):
 class PhaseChangedEvent(_BaseSseEvent):
     type: Literal["phase.changed"]
     phase: RoomPhase
+    situationId: SlugText | None = None
     phaseEndsAt: StrictInt | None = Field(ge=0)
     activeDefendantSeat: StrictInt | None = Field(ge=1, le=16)
     sabotageRound: StrictInt | None = Field(default=None, ge=0)

@@ -233,6 +233,27 @@ describe('pure FSM transitions & rules.json durations', () => {
     expect(extended.ok && extended.next.sabotageRound).toBe(3)
   })
 
+  test('picks the round situation when the show starts and keeps it until the next round', () => {
+    const opts = { situationIds: ['s1', 's2', 's3'] }
+    const start = applyHostPhaseAction(makeSnapshot(), { kind: 'advance' }, 1_000, opts)
+    if (!start.ok) throw new Error('expected ok')
+    expect(opts.situationIds).toContain(start.next.situationId)
+    expect(start.event).toMatchObject({ situationId: start.next.situationId })
+
+    const later = applyHostPhaseAction(start.next, { kind: 'advance' }, 2_000, opts)
+    if (!later.ok) throw new Error('expected ok')
+    expect(later.next.situationId).toBe(start.next.situationId)
+
+    const again = applyHostPhaseAction(
+      { ...start.next, phase: 'LOBBY', phaseEndsAt: null },
+      { kind: 'advance' },
+      3_000,
+      opts,
+    )
+    if (!again.ok) throw new Error('expected ok')
+    expect(again.next.situationId).not.toBe(start.next.situationId)
+  })
+
   test('rejects a new ready submission at the prep deadline', () => {
     const deadline = 1_767_580_030_000
     const prep = makeSnapshot({ phase: 'PREP', phaseEndsAt: deadline })

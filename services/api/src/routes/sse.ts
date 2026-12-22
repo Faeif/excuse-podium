@@ -19,6 +19,7 @@ import {
   type PlayerTokenClaims,
   verifyPlayerToken,
 } from '../domain/roomToken.ts'
+import { loadSituationIds } from '../domain/situations.ts'
 import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
 import { challengeOptions, loadGameContent } from './cards.ts'
@@ -344,7 +345,10 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
     const committed = await commitWithRetry(
       code,
       deps,
-      (snap, now) => applyHostPhaseAction(snap, action, now),
+      (snap, now) =>
+        applyHostPhaseAction(snap, action, now, {
+          situationIds: loadSituationIds(snap.stageId),
+        }),
       {
         idempotencyScopeKey: idemKey ? `phase:${idemKey}` : null,
         challengeDeck,

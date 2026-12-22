@@ -1,5 +1,3 @@
-import { existsSync, readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
 import {
   RecordingStatusRequest,
   RoomCode,
@@ -18,6 +16,7 @@ import {
   verifyMediaToken,
 } from '../domain/mediaToken.ts'
 import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
+import { loadSituationIds } from '../domain/situations.ts'
 import {
   buildGcsV4SignedUrl,
   createAudioUploadPlan,
@@ -27,29 +26,6 @@ import {
 } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
 import type { HostSession } from './sse.ts'
-
-const stageSituationCache = new Map<string, string>()
-
-function resolveDefaultSituationId(stageId: string): string {
-  const cached = stageSituationCache.get(stageId)
-  if (cached) return cached
-  try {
-    const stagePath = fileURLToPath(
-      new URL(`../../../../packages/scenarios/stages/${stageId}/stage.json`, import.meta.url),
-    )
-    if (existsSync(stagePath)) {
-      const parsed = JSON.parse(readFileSync(stagePath, 'utf8')) as { situations?: string[] }
-      const first = parsed.situations?.[0]
-      if (typeof first === 'string' && first.length > 0) {
-        stageSituationCache.set(stageId, first)
-        return first
-      }
-    }
-  } catch {
-    // Fall back to canonical default situation id
-  }
-  return 's1'
-}
 
 function buildTurnRequestForRecording(input: {
   snapshot: RoomSnapshot
@@ -90,7 +66,7 @@ function buildTurnRequestForRecording(input: {
     turnId: `rec-${recordingId}-s${player.seat}`,
     roomCode: snapshot.code,
     stageId: snapshot.stageId,
-    situationId: resolveDefaultSituationId(snapshot.stageId),
+    situationId: snapshot.situationId ?? loadSituationIds(snapshot.stageId)[0] ?? 's1',
     locale: snapshot.locale,
     seat: player.seat,
     playerId: player.id,

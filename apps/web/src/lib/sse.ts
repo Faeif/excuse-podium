@@ -98,6 +98,7 @@ export function roomStreamReducer(
         snapshot: {
           ...prevSnap,
           phase: ev.phase,
+          situationId: ev.situationId ?? prevSnap.situationId,
           seq: ev.seq,
           serverNow: ev.serverNow,
           phaseEndsAt: ev.phaseEndsAt,

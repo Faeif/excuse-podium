@@ -1,7 +1,7 @@
 import { type Player, type RoomSnapshot, SabotageThrowResponse } from '@ep/contracts'
 import { useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { gameDeck } from '../../content.ts'
+import { gameDeck, situationText } from '../../content.ts'
 import { useServerCountdown } from '../../lib/useServerCountdown.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
@@ -42,6 +42,7 @@ export function SabotageStage({
   return (
     <StageShell
       stageTitle={stageTitle}
+      situation={situationText(snapshot)}
       footer={
         <>
           <Card
@@ -141,7 +142,7 @@ export function SabotageStage({
                     ) : (
                       <div
                         key={slotKey}
-                        className="flex min-h-60 items-center justify-center rounded-card border-2 border-dashed border-cream/30 bg-ink/50 px-3 text-center font-display text-small font-bold text-cream-dim"
+                        className="flex min-h-44 items-center justify-center rounded-card border-2 border-dashed border-cream/30 bg-ink/50 px-3 text-center font-display text-small font-bold text-cream-dim"
                       >
                         {t('sabotage.emptySlot')}
                       </div>

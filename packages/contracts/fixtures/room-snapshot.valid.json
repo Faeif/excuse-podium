@@ -3,6 +3,7 @@
   "mode": "party",
   "locale": "th",
   "stageId": "classroom-r301",
+  "situationId": "s3",
   "phase": "LOBBY",
   "seq": 1,
   "serverNow": 1797768000000,

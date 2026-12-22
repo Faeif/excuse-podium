@@ -1,6 +1,7 @@
 import type { Player, RoomSnapshot } from '@ep/contracts'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { situationText } from '../../content.ts'
 import { useServerCountdown } from '../../lib/useServerCountdown.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
@@ -34,6 +35,7 @@ export function PrepStage({
   return (
     <StageShell
       stageTitle={stageTitle}
+      situation={situationText(snapshot)}
       footer={
         <>
           <Card

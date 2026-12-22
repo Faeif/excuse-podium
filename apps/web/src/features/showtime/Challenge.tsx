@@ -9,7 +9,7 @@ import { motion as motionTokens } from '@ep/tokens'
 import { motion, useReducedMotion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { challengeDeck } from '../../content.ts'
+import { challengeDeck, situationText } from '../../content.ts'
 import { useServerCountdown } from '../../lib/useServerCountdown.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
@@ -44,7 +44,7 @@ export function ChallengeStage({
   const bonusPts = snapshot.rules.points.challenge
 
   return (
-    <StageShell stageTitle={stageTitle} showBackdrop>
+    <StageShell stageTitle={stageTitle} situation={situationText(snapshot)} showBackdrop>
       <section aria-label={t('challenge.title')} className="flex w-full flex-col gap-6">
         <div className="grid items-center gap-10 lg:grid-cols-12">
           {/* Left: Purist 5-05 fanned 3-card deck stack (face-down until confirmed — never leaks titles) */}
