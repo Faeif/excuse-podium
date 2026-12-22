@@ -251,6 +251,7 @@ describe.skipIf(!shouldRun)('GP-05 Redis atomic voting & dedupe integration', ()
 
     // Move room to RUNOFF and confirm juror can cast a fresh runoff vote
     await redis.set(roomStateKey(code), JSON.stringify(makeRoom(code, 'RUNOFF', scores)))
+    expect((await store.getVoteStatus(code, 'jury-1'))?.myVoteBySeat).toEqual({})
     const runoffVote = await app.request(`/api/rooms/${code}/vote`, {
       method: 'POST',
       headers: { authorization: `Bearer ${jury1}`, 'content-type': 'application/json' },

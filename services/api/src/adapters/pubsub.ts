@@ -1206,8 +1206,9 @@ export class RedisRoomStore {
     const myPredictionSeat = viewerPlayerId ? (predictions[viewerPlayerId] ?? null) : null
 
     const votePhase: 'SHOWTIME' | 'RUNOFF' =
-      ['RUNOFF', 'RESULTS', 'CLOSED'].includes(snapshot.phase) &&
-      (await this.redis.exists(`ep:room:${roomCode}:vote:RUNOFF:${round}:voters`))
+      snapshot.phase === 'RUNOFF' ||
+      (['RESULTS', 'CLOSED'].includes(snapshot.phase) &&
+        (await this.redis.exists(`ep:room:${roomCode}:vote:RUNOFF:${round}:voters`)))
         ? 'RUNOFF'
         : 'SHOWTIME'
     const contestants = snapshot.players.filter((p) => p.role === 'defendant' || p.role === 'bot')
