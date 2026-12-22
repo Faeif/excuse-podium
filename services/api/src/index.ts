@@ -54,6 +54,7 @@ const getAuthUserId = async (req: Request): Promise<string | null> => {
 const app = createApp({
   env,
   logger,
+  pool,
   checkPostgres: () => checkPostgres(pool, logger),
   checkRedis: () => checkRedis(redis, logger),
   authHandler: (req) => auth.handler(req),
