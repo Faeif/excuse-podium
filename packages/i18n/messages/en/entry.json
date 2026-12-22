@@ -1,0 +1,29 @@
+{
+  "home": {
+    "heading": "Host or join a game",
+    "hostHeading": "For hosts",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign in",
+    "google": "Sign in with Google",
+    "signingIn": "Signing in…",
+    "signInError": "Could not sign in. Check your details and try again.",
+    "browseEpisodes": "Choose an episode",
+    "joinHeading": "For players",
+    "code": "Room code",
+    "join": "Join a room",
+    "invalidCode": "Enter the 4-character room code from your host."
+  },
+  "episodes": {
+    "situations": "{{count}} situations",
+    "lead": "Lead",
+    "bubble": "Supporting cast",
+    "notFound": "Episode not found"
+  },
+  "setup": {
+    "timeout": "Room creation could not be confirmed.",
+    "rateLimit": "Please wait before creating another room.",
+    "configError": "Play modes could not be loaded.",
+    "locale": "Room language"
+  }
+}
