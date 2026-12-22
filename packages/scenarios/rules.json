@@ -24,6 +24,7 @@
     "challengeChoices": 3,
     "heckleMaxChars": 30,
     "heckleCooldownSeconds": 5,
+    "reaction": { "batchMs": 300, "cooldownMs": 1500 },
     "createCardMaxChars": 40,
     "twistsPerRound": 1
   },

@@ -2,6 +2,7 @@ import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
 import { JoinRoomResponse, type Player, type RoomSnapshot } from '@ep/contracts'
 import { type FormEvent, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Input } from '../../ui/Field.tsx'
 import { Button, Card, Sticker, Toast } from '../../ui/index.ts'
 import { PhoneWaitingView } from './PhoneWaitingView.tsx'
 
@@ -261,11 +262,12 @@ export function PhoneJoinView({
           onSubmit={(e) => void handleSubmit(e)}
           className="flex flex-col gap-4"
         >
-          <label className="flex flex-col gap-2">
+          <label htmlFor="join-name" className="flex flex-col gap-2">
             <span className="font-display text-label font-bold text-cream-dim">
               {t('phone.nicknameLabel')}
             </span>
-            <input
+            <Input
+              id="join-name"
               type="text"
               value={nickname}
               onChange={(e) => setNickname(e.target.value)}
@@ -275,16 +277,15 @@ export function PhoneJoinView({
               required
               autoComplete="nickname"
               data-testid="phone-nickname-input"
-              className="h-14 rounded-card border-2 border-cream/20 bg-ink-soft px-4 py-3 font-body text-lead font-bold leading-normal text-cream placeholder:text-cream-dim/50 focus:border-marquee focus:outline-none"
             />
           </label>
 
-          <label className="flex cursor-pointer items-start gap-3">
-            <input
+          <label htmlFor="join-consent" className="flex min-h-11 cursor-pointer items-start gap-3">
+            <Input
+              id="join-consent"
               type="checkbox"
               checked={consentChecked}
               onChange={(e) => setConsentChecked(e.target.checked)}
-              className="mt-0.5 h-5 w-5 shrink-0 accent-saved"
             />
             <span className="text-caption leading-relaxed text-cream-dim">
               {t('phone.consentText')}
@@ -313,15 +314,16 @@ export function PhoneJoinView({
                 <p className="text-caption text-cream-dim">{t('phone.avatarSub')}</p>
               </div>
             </div>
-            <button
+            <Button
               type="button"
               onClick={() => setAvatarIdx((i) => (i + 1) % AVATAR_POOL.length)}
               data-testid="phone-avatar-random"
-              className="inline-flex min-h-11 min-w-11 cursor-pointer items-center gap-1.5 rounded-pill border-2 border-marquee bg-ink px-4 py-2 font-display text-label font-bold text-marquee transition-colors hover:bg-marquee hover:text-ink"
+              variant="secondary"
+              size="sm"
             >
               <Sticker id="sticker.dice" size="sm" />
               <span>{t('phone.avatarRandom')}</span>
-            </button>
+            </Button>
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">

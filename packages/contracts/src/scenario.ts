@@ -103,6 +103,9 @@ export const GameRules = z
         challengeChoices: z.number().int().positive(),
         heckleMaxChars: z.number().int().positive(),
         heckleCooldownSeconds: Seconds,
+        reaction: z
+          .strictObject({ batchMs: z.int().positive(), cooldownMs: z.int().positive() })
+          .optional(),
         createCardMaxChars: z.number().int().positive(),
         twistsPerRound: z.number().int().nonnegative(),
       })

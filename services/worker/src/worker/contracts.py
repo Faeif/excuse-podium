@@ -283,7 +283,13 @@ class RulesPointsContract(_StrictContractModel):
     juryTop: list[StrictInt] = Field(min_length=1)
 
 
+class ReactionTimingContract(_StrictContractModel):
+    batchMs: StrictInt = Field(gt=0)
+    cooldownMs: StrictInt = Field(gt=0)
+
+
 class RulesLimitsContract(_StrictContractModel):
+    reaction: ReactionTimingContract | None = None
     sabotagePerJuror: StrictInt = Field(gt=0)
     sabotagePerDefendant: StrictInt = Field(gt=0)
     challengeChoices: StrictInt = Field(gt=0)

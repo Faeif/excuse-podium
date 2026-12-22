@@ -1,6 +1,7 @@
 import { normalizeLocale, SUPPORTED_LOCALES, type SupportedLocale } from '@ep/i18n'
 import { useTranslation } from 'react-i18next'
 import { setAppLocale } from '../app/i18n.ts'
+import { Button } from './Button.tsx'
 
 export interface LanguageSwitcherProps {
   compact?: boolean
@@ -19,17 +20,17 @@ export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
         const active = current === loc
         const label = compact ? t(`lang.${loc}Short`) : t(`lang.${loc}`)
         return (
-          <button
+          <Button
             key={loc}
             type="button"
             aria-pressed={active}
             onClick={() => setAppLocale(loc)}
-            className={`min-h-11 min-w-11 cursor-pointer rounded-pill px-3 py-1 font-display text-caption font-extrabold transition-colors focus-visible:outline-3 focus-visible:outline-cream ${
-              active ? 'bg-marquee text-ink' : 'text-cream-dim hover:text-cream'
-            }`}
+            variant={active ? 'primary' : 'ghost'}
+            size="sm"
+            className={compact ? 'min-w-11 px-1!' : 'min-w-11'}
           >
             {label}
-          </button>
+          </Button>
         )
       })}
     </fieldset>

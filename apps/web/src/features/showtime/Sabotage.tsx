@@ -297,18 +297,13 @@ export function SabotagePhone({
             const isMust = choice === 'must'
             const previewWord = isMust ? mustPreview : bannedPreview
             return (
-              <button
+              <Button
                 key={choice}
-                type="button"
                 aria-pressed={active}
                 onClick={() => setKind(choice)}
-                className={`flex min-h-36 cursor-pointer flex-col items-start justify-between gap-2.5 rounded-card border-3 p-3.5 text-left transition-transform duration-fast motion-reduce:transition-none ${
-                  active
-                    ? isMust
-                      ? '-rotate-2 border-ink bg-marquee text-ink shadow-offset-onair'
-                      : 'rotate-2 border-ink bg-onair text-cream shadow-offset-marquee'
-                    : 'border-cream/20 bg-ink-soft text-cream hover:border-marquee'
-                }`}
+                variant={active ? (isMust ? 'primary' : 'danger') : 'secondary'}
+                size="tile"
+                className="min-w-0 flex-col text-left"
               >
                 <div className="flex w-full items-center justify-between gap-2">
                   <Sticker id={isMust ? 'sticker.fire' : 'sticker.cross'} size="md" />
@@ -324,7 +319,7 @@ export function SabotagePhone({
                     {previewWord}
                   </span>
                 </div>
-              </button>
+              </Button>
             )
           })}
         </div>
@@ -351,19 +346,14 @@ export function SabotagePhone({
             const selected = !isBot && effectiveTargetSeat === defendant.seat
             const full = count >= perDefLimit || isBot
             return (
-              <button
+              <Button
                 key={defendant.id}
-                type="button"
                 disabled={isBot}
                 aria-pressed={selected}
                 onClick={() => setTargetSeat(defendant.seat)}
-                className={`flex cursor-pointer flex-col items-center gap-2 rounded-card border-3 p-3 text-center transition-colors disabled:cursor-not-allowed ${
-                  selected
-                    ? 'border-ink bg-cream text-ink shadow-stage'
-                    : full
-                      ? 'border-cream/15 bg-ink-soft/60 text-cream-dim opacity-70'
-                      : 'border-cream/20 bg-ink-soft text-cream hover:border-marquee'
-                }`}
+                variant={selected ? 'primary' : 'secondary'}
+                size="tile"
+                className={full && !selected ? 'min-w-0 flex-col opacity-70' : 'min-w-0 flex-col'}
               >
                 <DefendantAvatar
                   name={defendant.displayName}
@@ -385,7 +375,7 @@ export function SabotagePhone({
                 >
                   {t('sabotage.hitCount', { count, limit: perDefLimit })}
                 </span>
-              </button>
+              </Button>
             )
           })}
         </div>
@@ -455,17 +445,15 @@ function WordPicker({
       <span id={labelId} className="font-display text-small font-bold text-cream-dim">
         {label}
       </span>
-      <button
-        type="button"
+      <Button
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-labelledby={labelId}
         onClick={() => setOpen((prev) => !prev)}
-        className={`flex h-12 w-full cursor-pointer items-center justify-between rounded-card border-2 bg-ink-soft px-4 text-left transition-colors focus:border-marquee focus:outline-none ${
-          open ? 'border-marquee' : 'border-cream/25 hover:border-cream/45'
-        }`}
+        variant="secondary"
+        className="w-full text-left"
       >
-        <span className="truncate pr-3 font-body text-body leading-normal font-semibold text-cream">
+        <span className="flex-1 truncate pr-3 font-body text-body leading-normal font-semibold text-cream">
           {value}
         </span>
         <svg
@@ -484,7 +472,7 @@ function WordPicker({
         >
           <path d="m6 9 6 6 6-6" />
         </svg>
-      </button>
+      </Button>
 
       {open && (
         <div className="absolute right-0 left-0 top-full z-30 mt-2 overflow-hidden rounded-card border-2 border-marquee bg-ink-soft shadow-float">
@@ -496,22 +484,19 @@ function WordPicker({
             {options.map((choice) => {
               const active = choice === value
               return (
-                <button
+                <Button
                   key={choice}
-                  type="button"
                   role="option"
                   aria-selected={active}
                   onClick={() => {
                     onChange(choice)
                     setOpen(false)
                   }}
-                  className={`flex min-h-10 w-full shrink-0 cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left font-body text-body leading-normal transition-colors ${
-                    active
-                      ? 'bg-marquee font-black text-ink'
-                      : 'font-semibold text-cream hover:bg-cream/10'
-                  }`}
+                  variant={active ? 'primary' : 'ghost'}
+                  size="sm"
+                  className="w-full shrink-0 text-left"
                 >
-                  <span className="truncate pr-2">{choice}</span>
+                  <span className="flex-1 truncate pr-2">{choice}</span>
                   {active && (
                     <svg
                       width="16"
@@ -528,7 +513,7 @@ function WordPicker({
                       <path d="m5 12 5 5L20 7" />
                     </svg>
                   )}
-                </button>
+                </Button>
               )
             })}
           </div>
