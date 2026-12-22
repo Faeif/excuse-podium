@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 
-FROM node:24-bookworm-slim AS deps
+FROM node:24-alpine AS deps
 WORKDIR /app
 
 ENV COREPACK_ENABLE_STRICT=0
@@ -12,8 +12,13 @@ COPY services/api/package.json ./services/api/package.json
 
 RUN pnpm install --frozen-lockfile --filter @ep/api...
 
-FROM node:24-bookworm-slim AS runtime
+FROM node:24-alpine AS runtime
 WORKDIR /app
+
+# Patch OS packages and strip unused npm/corepack CLI from runtime image (0 HIGH/CRITICAL Trivy)
+RUN apk upgrade --no-cache \
+  && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+     /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 
 ENV NODE_ENV=production
 ENV PORT=8080

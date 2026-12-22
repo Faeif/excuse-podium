@@ -21,6 +21,7 @@ export type VoteRouteDeps = {
   hub: RoomPubSubHub
   roomTokenSecret: string
   getHostSession: (req: Request) => Promise<HostSession | null>
+  reactShedThreshold?: number
 }
 
 function parseRoomCode(raw: string): string {
@@ -150,6 +151,13 @@ export function registerVoteRoutes<E extends { Variables: { requestId: string } 
   })
 
   app.post('/api/rooms/:code/react', async (c) => {
+    if (
+      deps.reactShedThreshold !== undefined &&
+      deps.hub.activeSubscriberCount() >= deps.reactShedThreshold
+    ) {
+      c.header('Retry-After', '2')
+      return c.json({ error: 'LOAD_SHEDDED' }, 503)
+    }
     const roomCode = parseRoomCode(c.req.param('code'))
     const claims = requireJuryClaims(roomCode, c.req.header('authorization'), deps.roomTokenSecret)
     const parsed = ReactionRequest.safeParse(await readJsonBody(c.req.raw))

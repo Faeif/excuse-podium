@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 
-FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim AS builder
+FROM ghcr.io/astral-sh/uv:python3.12-alpine AS builder
 WORKDIR /app/services/worker
 
 ENV UV_COMPILE_BYTECODE=1
@@ -12,9 +12,11 @@ RUN uv sync --frozen --no-dev --no-install-project
 COPY services/worker/src ./src
 RUN uv sync --frozen --no-dev
 
-FROM python:3.12-slim-bookworm AS runtime
+FROM python:3.12-alpine AS runtime
 
-RUN useradd --create-home --uid 10001 worker
+RUN apk upgrade --no-cache \
+  && adduser -D -u 10001 worker \
+  && rm -rf /usr/local/lib/python3.12/site-packages/pip* /usr/local/bin/pip*
 WORKDIR /app/services/worker
 
 # Preserve /app/services/worker/src layout so scenarios.py resolves parents[4]/packages/scenarios

@@ -7,10 +7,19 @@ substitutions:
   _API_SA: sa-ep-api
   _WEB_SA: sa-ep-web
   _MIN_INSTANCES: "0"
+  _MAX_INSTANCES: "4"
   _LLM_MODE: mock
   _VOICE_MODE: mock
+  _LIVE_MODE: "off"
+  _CREATE_MODE: "on"
+  _PLAY_MODES: party
   _DATABASE_SECRET: DATABASE_URL
   _REDIS_SECRET: REDIS_URL
+  _STRIPE_SECRET: STRIPE_SECRET_KEY
+  _STRIPE_WEBHOOK_SECRET: STRIPE_WEBHOOK_SECRET
+  _MAX_SSE_PER_IP: "120"
+  _SSE_VOTE_COALESCE_MS: "250"
+  _SSE_SHED_REACT_THRESHOLD: "400"
 
 options:
   logging: CLOUD_LOGGING_ONLY
@@ -92,9 +101,36 @@ steps:
       - |
         EXISTING_WEB_URL=$$(gcloud run services describe "${_WEB_SERVICE}" --region="${_REGION}" --format='value(status.url)' 2>/dev/null || true)
         ORIGIN="$${EXISTING_WEB_URL:-https://placeholder.invalid}"
+        has_secret() {
+          gcloud secrets versions describe latest --secret="$$1" --format='value(state)' 2>/dev/null | grep -qx 'ENABLED'
+        }
         SECRETS="DATABASE_URL=${_DATABASE_SECRET}:latest,REDIS_URL=${_REDIS_SECRET}:latest,BETTER_AUTH_SECRET=BETTER_AUTH_SECRET:latest,ROOM_TOKEN_SECRET=ROOM_TOKEN_SECRET:latest"
-        if [ "${_VOICE_MODE}" = "soniox" ]; then
-          SECRETS="$${SECRETS},SONIOX_API_KEY=SONIOX_API_KEY:latest"
+        ENV_VARS="NODE_ENV=production,GCP_PROJECT_ID=${PROJECT_ID},APP_ORIGIN=$${ORIGIN},BETTER_AUTH_URL=$${ORIGIN},LLM_MODE=${_LLM_MODE},VOICE_MODE=${_VOICE_MODE},LIVE_MODE=${_LIVE_MODE},CREATE_MODE=${_CREATE_MODE},PLAY_MODES=${_PLAY_MODES},MAX_SSE_PER_IP=${_MAX_SSE_PER_IP},SSE_VOTE_COALESCE_MS=${_SSE_VOTE_COALESCE_MS},SSE_SHED_REACT_THRESHOLD=${_SSE_SHED_REACT_THRESHOLD}"
+        if has_secret "GOOGLE_CLIENT_ID" && has_secret "GOOGLE_CLIENT_SECRET"; then
+          SECRETS="$${SECRETS},GOOGLE_CLIENT_ID=GOOGLE_CLIENT_ID:latest,GOOGLE_CLIENT_SECRET=GOOGLE_CLIENT_SECRET:latest"
+        fi
+        if has_secret "${_STRIPE_SECRET}"; then
+          SECRETS="$${SECRETS},STRIPE_SECRET_KEY=${_STRIPE_SECRET}:latest"
+        fi
+        if has_secret "${_STRIPE_WEBHOOK_SECRET}"; then
+          SECRETS="$${SECRETS},STRIPE_WEBHOOK_SECRET=${_STRIPE_WEBHOOK_SECRET}:latest"
+        fi
+        if [ "${_VOICE_MODE}" = "soniox" ] || has_secret "SONIOX_API_KEY"; then
+          if has_secret "SONIOX_API_KEY"; then
+            SECRETS="$${SECRETS},SONIOX_API_KEY=SONIOX_API_KEY:latest"
+          fi
+        fi
+        if has_secret "GEMINI_API_KEY"; then
+          SECRETS="$${SECRETS},GEMINI_API_KEY=GEMINI_API_KEY:latest"
+        fi
+        if has_secret "OPENROUTER_API_KEY"; then
+          SECRETS="$${SECRETS},OPENROUTER_API_KEY=OPENROUTER_API_KEY:latest"
+        fi
+        if has_secret "LIVEKIT_URL" && has_secret "LIVEKIT_API_KEY" && has_secret "LIVEKIT_API_SECRET"; then
+          SECRETS="$${SECRETS},LIVEKIT_URL=LIVEKIT_URL:latest,LIVEKIT_API_KEY=LIVEKIT_API_KEY:latest,LIVEKIT_API_SECRET=LIVEKIT_API_SECRET:latest"
+        fi
+        if has_secret "GCS_AUDIO_BUCKET" && has_secret "GCS_SIGNER_EMAIL" && has_secret "GCS_SIGNER_PRIVATE_KEY"; then
+          SECRETS="$${SECRETS},GCS_AUDIO_BUCKET=GCS_AUDIO_BUCKET:latest,GCS_SIGNER_EMAIL=GCS_SIGNER_EMAIL:latest,GCS_SIGNER_PRIVATE_KEY=GCS_SIGNER_PRIVATE_KEY:latest"
         fi
         gcloud run deploy "${_API_SERVICE}" \
           --image="${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/api:${_TAG}" \
@@ -105,12 +141,13 @@ steps:
           --port=8080 \
           --cpu=1 \
           --memory=512Mi \
+          --cpu-throttling \
           --timeout=3600 \
           --concurrency=250 \
           --min-instances="${_MIN_INSTANCES}" \
-          --max-instances=4 \
+          --max-instances="${_MAX_INSTANCES}" \
           --cpu-boost \
-          --update-env-vars="NODE_ENV=production,GCP_PROJECT_ID=${PROJECT_ID},APP_ORIGIN=$${ORIGIN},BETTER_AUTH_URL=$${ORIGIN},LLM_MODE=${_LLM_MODE},VOICE_MODE=${_VOICE_MODE}" \
+          --update-env-vars="$${ENV_VARS}" \
           --update-secrets="$${SECRETS}"
     waitFor: [push-api]
 
@@ -132,10 +169,11 @@ steps:
           --port=8080 \
           --cpu=1 \
           --memory=256Mi \
+          --cpu-throttling \
           --concurrency=250 \
           --timeout=3600 \
           --min-instances="${_MIN_INSTANCES}" \
-          --max-instances=4 \
+          --max-instances="${_MAX_INSTANCES}" \
           --update-env-vars="API_UPSTREAM=$${API_URL}"
         WEB_URL=$$(gcloud run services describe "${_WEB_SERVICE}" --region="${_REGION}" --format='value(status.url)')
         gcloud run services update "${_API_SERVICE}" \

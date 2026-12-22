@@ -90,6 +90,7 @@ export function createApp(deps: AppDeps) {
   })
 
   app.get('/healthz', (c) => c.json({ ok: true, ts: new Date().toISOString() }))
+  app.get('/api/healthz', (c) => c.json({ ok: true, ts: new Date().toISOString() }))
 
   app.get('/readyz', async (c) => {
     const [postgres, redis] = await Promise.all([deps.checkPostgres(), deps.checkRedis()])
@@ -182,7 +183,10 @@ export function createApp(deps: AppDeps) {
       gcsUpload,
     })
     registerRecordingLevelRoute(app, deps.roomRealtime)
-    registerVoteRoutes(app, deps.roomRealtime)
+    registerVoteRoutes(app, {
+      ...deps.roomRealtime,
+      reactShedThreshold: deps.env.SSE_SHED_REACT_THRESHOLD,
+    })
     registerResultsRoutes(app, {
       store: deps.roomRealtime.store,
       pool: deps.pool,
@@ -194,6 +198,7 @@ export function createApp(deps: AppDeps) {
     })
     registerRoomSseRoutes(app, {
       ...deps.roomRealtime,
+      maxConnectionsPerIp: deps.roomRealtime.maxConnectionsPerIp ?? env.MAX_SSE_PER_IP,
       onResultsReached:
         deps.roomRealtime.onResultsReached ??
         (async (snapshot, hostUserId) => {
