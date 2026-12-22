@@ -8,6 +8,7 @@ import {
   EpochMs,
   GameRules,
   Locale,
+  RoundFlow,
   Slug,
   StorageObjectKey,
 } from './scenario.ts'
@@ -122,6 +123,7 @@ export const CreateRoomRequest = z
     stageId: Slug,
     locale: Locale.default('th'),
     mode: RoomMode.default('party'),
+    flow: RoundFlow.optional(),
   })
   .strict()
 export type CreateRoomRequest = z.infer<typeof CreateRoomRequest>
