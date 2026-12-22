@@ -21,6 +21,7 @@ import {
 import { BgmPlayerCard } from '../sfx/BgmPlayerCard.tsx'
 import { HybridBgmController } from '../sfx/bgmController.ts'
 import { createWebAudioPresetBgmDriver, resolveStageBgmTrack } from '../sfx/webAudioBgmDriver.ts'
+import { Input } from '../ui/Field.tsx'
 import { Button, Card, Pill, StageFrame } from '../ui/index.ts'
 import { Modal } from '../ui/Modal.tsx'
 
@@ -178,11 +179,12 @@ export function EpisodeDetailPage() {
               onVolumeChange={(vol) => setBgmSnap(bgm.setUserVolume(vol))}
             />
 
-            <label className="flex flex-col gap-1.5">
+            <label htmlFor="episode-player-name" className="flex flex-col gap-1.5">
               <span className="font-display text-label font-extrabold text-marquee">
                 {t('pages.detail.nameLabel')}
               </span>
-              <input
+              <Input
+                id="episode-player-name"
                 value={playerName}
                 maxLength={PLAYER_NAME_MAX_CHARS}
                 placeholder={t('pages.detail.namePlaceholder')}
@@ -190,7 +192,6 @@ export function EpisodeDetailPage() {
                   setPlayerName(e.target.value)
                   savePlayerName(e.target.value)
                 }}
-                className="min-h-11 rounded-md border-2 border-ink-soft bg-ink-soft px-3 py-2 font-display text-label font-bold text-cream placeholder:text-cream-dim focus-visible:border-marquee focus-visible:outline-none"
               />
               <span className="text-micro text-cream-dim">{t('pages.detail.nameHint')}</span>
             </label>

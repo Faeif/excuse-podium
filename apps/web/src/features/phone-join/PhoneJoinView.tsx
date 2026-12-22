@@ -1,7 +1,15 @@
 import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
-import { JoinRoomResponse, type Player, type RoomSnapshot } from '@ep/contracts'
+import {
+  DISPLAY_NAME_MAX_CHARS,
+  DISPLAY_NAME_MIN_CHARS,
+  JoinRoomResponse,
+  type Player,
+  type RoomSnapshot,
+} from '@ep/contracts'
 import { type FormEvent, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { BrandLogo } from '../../ui/BrandLogo.tsx'
+import { Input } from '../../ui/Field.tsx'
 import { Button, Card, Sticker, Toast } from '../../ui/index.ts'
 import { PhoneWaitingView } from './PhoneWaitingView.tsx'
 
@@ -229,10 +237,7 @@ export function PhoneJoinView({
     <div className="flex flex-1 flex-col justify-between gap-6 py-3">
       <div className="flex flex-col gap-5">
         <div className="flex flex-col gap-1.5">
-          <p className="font-display text-lead font-black italic">
-            <span className="text-marquee">EXCUSE </span>
-            <span className="text-cream">PODIUM</span>
-          </p>
+          <BrandLogo size="sm" />
           <h1 className="font-display text-display leading-none font-black italic text-cream">
             {t('phone.joinTitle')}
           </h1>
@@ -261,30 +266,30 @@ export function PhoneJoinView({
           onSubmit={(e) => void handleSubmit(e)}
           className="flex flex-col gap-4"
         >
-          <label className="flex flex-col gap-2">
+          <label htmlFor="join-name" className="flex flex-col gap-2">
             <span className="font-display text-label font-bold text-cream-dim">
               {t('phone.nicknameLabel')}
             </span>
-            <input
+            <Input
+              id="join-name"
               type="text"
               value={nickname}
               onChange={(e) => setNickname(e.target.value)}
               placeholder={t('phone.nicknamePlaceholder')}
-              minLength={2}
-              maxLength={16}
+              minLength={DISPLAY_NAME_MIN_CHARS}
+              maxLength={DISPLAY_NAME_MAX_CHARS}
               required
               autoComplete="nickname"
               data-testid="phone-nickname-input"
-              className="h-14 rounded-card border-2 border-cream/20 bg-ink-soft px-4 py-3 font-body text-lead font-bold leading-normal text-cream placeholder:text-cream-dim/50 focus:border-marquee focus:outline-none"
             />
           </label>
 
-          <label className="flex cursor-pointer items-start gap-3">
-            <input
+          <label htmlFor="join-consent" className="flex min-h-11 cursor-pointer items-start gap-3">
+            <Input
+              id="join-consent"
               type="checkbox"
               checked={consentChecked}
               onChange={(e) => setConsentChecked(e.target.checked)}
-              className="mt-0.5 h-5 w-5 shrink-0 accent-saved"
             />
             <span className="text-caption leading-relaxed text-cream-dim">
               {t('phone.consentText')}
@@ -313,15 +318,16 @@ export function PhoneJoinView({
                 <p className="text-caption text-cream-dim">{t('phone.avatarSub')}</p>
               </div>
             </div>
-            <button
+            <Button
               type="button"
               onClick={() => setAvatarIdx((i) => (i + 1) % AVATAR_POOL.length)}
               data-testid="phone-avatar-random"
-              className="inline-flex min-h-11 min-w-11 cursor-pointer items-center gap-1.5 rounded-pill border-2 border-marquee bg-ink px-4 py-2 font-display text-label font-bold text-marquee transition-colors hover:bg-marquee hover:text-ink"
+              variant="secondary"
+              size="sm"
             >
               <Sticker id="sticker.dice" size="sm" />
               <span>{t('phone.avatarRandom')}</span>
-            </button>
+            </Button>
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">
@@ -352,7 +358,9 @@ export function PhoneJoinView({
             variant="primary"
             size="lg"
             className="mt-2 w-full"
-            disabled={submitting || !consentChecked || nickname.trim().length < 2}
+            disabled={
+              submitting || !consentChecked || nickname.trim().length < DISPLAY_NAME_MIN_CHARS
+            }
             data-testid="phone-join-submit"
           >
             {submitting ? t('phone.joining') : t('phone.joinCta')}

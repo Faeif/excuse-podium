@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useSearch } from 'wouter'
 import { stages } from '../content.ts'
 import { EpisodeCreateWizard } from '../features/create/EpisodeCreateWizard.tsx'
+import { Input } from '../ui/Field.tsx'
 import { Button, Card, Pill, StageFrame } from '../ui/index.ts'
 import { VoiceCloneStudio } from '../voice/VoiceCloneStudio.tsx'
 
@@ -49,22 +50,23 @@ function DirectorNotesSection() {
             <span className="flex size-11 shrink-0 items-center justify-center rounded-pill border-2 border-ink bg-logic font-display text-label font-black text-cream">
               {index + 1}
             </span>
-            <input
+            <Input
               value={note.text}
               maxLength={MAX_DIRECTOR_NOTE_CHARS}
               aria-label={t('pages.create.directorNoteLabel', { n: index + 1 })}
               placeholder={t('pages.create.directorNotePlaceholder')}
               onChange={(e) => update(note.id, e.target.value)}
-              className="min-h-11 flex-1 rounded-md border-2 border-ink-soft bg-ink px-3 py-2 text-small text-cream placeholder:text-cream-dim focus-visible:border-logic focus-visible:outline-none"
+              className="flex-1"
             />
-            <button
+            <Button
               type="button"
               aria-label={t('pages.create.directorNoteRemove', { n: index + 1 })}
               onClick={() => remove(note.id)}
-              className="flex size-11 shrink-0 items-center justify-center rounded-pill border-2 border-ink-soft font-display text-label font-bold text-cream-dim hover:border-onair hover:text-onair"
+              variant="secondary"
+              size="sm"
             >
               ✕
-            </button>
+            </Button>
           </li>
         ))}
       </ol>
