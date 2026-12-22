@@ -16,6 +16,7 @@
     "noJuryYet": "Waiting for friends to scan in as Jury",
     "tickerText": "★ TONIGHT: {{stage}} ★ Each juror gets {{limit}} sabotage cards ★",
     "startGame": "Start Show →",
+    "needDefendant": "Waiting for 1 defendant",
     "startingGame": "Opening curtain...",
     "startFailed": "Could not start the show. Please try again.",
     "offlineBadge": "Offline",
