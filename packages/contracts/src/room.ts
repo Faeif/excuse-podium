@@ -165,9 +165,9 @@ export const RecordingStatusRequest = z
     if (
       recording.status === 'typed'
         ? !recording.transcript?.trim()
-        : recording.transcript !== undefined
+        : recording.status === 'failed' && recording.transcript !== undefined
     ) {
-      ctx.addIssue({ code: 'custom', message: 'typed recordings require a transcript' })
+      ctx.addIssue({ code: 'custom', message: 'transcript does not match the recording status' })
     }
   })
 export type RecordingStatusRequest = z.infer<typeof RecordingStatusRequest>

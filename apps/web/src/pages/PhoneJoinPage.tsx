@@ -199,7 +199,7 @@ export function PhoneJoinPage() {
           }
         }
         if (!uploaded) throw new Error('recording upload failed')
-        await reportStatus('uploaded', plan.uploadId)
+        await reportStatus('uploaded', plan.uploadId, submission.transcript)
         setLastSubmitText(tCards('record.uploaded'))
         return true
       } catch {

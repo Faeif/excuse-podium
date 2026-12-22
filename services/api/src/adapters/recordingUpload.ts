@@ -22,6 +22,14 @@ const Intent = z
   .strict()
 type Intent = z.infer<typeof Intent>
 
+// Long enough for the judging queue to drain, short enough that a leaked link soon dies.
+const CLIP_READ_TTL_SECONDS = 600
+
+function gcsClipKey(intent: Intent): string | null {
+  const ext = ALLOWED_AUDIO_MIMES[intent.contentType as keyof typeof ALLOWED_AUDIO_MIMES]
+  return ext ? `rooms/${intent.roomCode}/s${intent.seat}-${intent.id}.${ext}` : null
+}
+
 // All touched keys declared in KEYS[1..4] (Upstash & Redis Cluster Lua-safe)
 const CREATE = `
 local raw = redis.call('GET', KEYS[1])
@@ -123,6 +131,24 @@ export class RecordingUploadStorage {
     }
   }
 
+  async signGcsRead(
+    roomCode: string,
+    id: string,
+    config: { bucket: string; signerEmail: string; privateKeyPem: string },
+  ): Promise<string | undefined> {
+    const intent = await this.getIntent(roomCode, id)
+    const objectKey = intent?.provider === 'gcs' ? gcsClipKey(intent) : null
+    if (!objectKey) return undefined
+    return buildGcsV4SignedUrl({
+      method: 'GET',
+      bucket: config.bucket,
+      objectKey,
+      signerEmail: config.signerEmail,
+      privateKeyPem: config.privateKeyPem.replace(/\\n/g, '\n'),
+      expiresSeconds: CLIP_READ_TTL_SECONDS,
+    })
+  }
+
   async verifyGcs(
     input: {
       roomCode: string
@@ -141,9 +167,8 @@ export class RecordingUploadStorage {
       intent.seat !== input.seat
     )
       return false
-    const ext = ALLOWED_AUDIO_MIMES[intent.contentType as keyof typeof ALLOWED_AUDIO_MIMES]
-    if (!ext) return false
-    const storageObjectKey = `rooms/${input.roomCode}/s${input.seat}-${intent.id}.${ext}`
+    const storageObjectKey = gcsClipKey(intent)
+    if (!storageObjectKey) return false
     let response: Response
     try {
       const url = buildGcsV4SignedUrl({

@@ -427,6 +427,9 @@ class TurnRequestContract(_StrictContractModel):
     inputMethod: TurnInputMethod
     transcript: TranscriptText
     audioClipKey: str | None
+    audioClipUrl: str | None = Field(
+        default=None, max_length=2048, pattern=r"^https://storage\.googleapis\.com/"
+    )
     durationSeconds: FiniteNumber = Field(ge=0.0, le=60.0)
     mustWords: list[WordText] = Field(max_length=6)
     bannedWords: list[WordText] = Field(max_length=6)
