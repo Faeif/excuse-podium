@@ -23,6 +23,7 @@ export const FAKE_PHASE_ORDER: readonly FakeDisplayPhase[] = [
   'LIVE',
   'RUNOFF',
   'RESULTS',
+  'CLOSED',
 ]
 
 export function isFakeRoomEnabled(search: string): boolean {
