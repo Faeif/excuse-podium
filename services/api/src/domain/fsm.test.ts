@@ -55,6 +55,21 @@ function makeSnapshot(overrides: Partial<RoomSnapshot> = {}): RoomSnapshot {
 }
 
 describe('pure FSM transitions & rules.json durations', () => {
+  test('a show cannot start until a defendant is in the room', () => {
+    const start = (players: RoomSnapshot['players']) =>
+      applyHostPhaseAction(makeSnapshot({ players }), { kind: 'advance' }, 1_767_580_000_000)
+    const [host, defendant, , jury] = makeSnapshot().players
+    if (!host || !defendant || !jury) throw new Error('missing fixture players')
+
+    expect(start([host])).toEqual({ ok: false, code: 'INVALID_PHASE' })
+    expect(start([host, jury])).toEqual({ ok: false, code: 'INVALID_PHASE' })
+    expect(start([host, { ...defendant, connected: false }])).toEqual({
+      ok: false,
+      code: 'INVALID_PHASE',
+    })
+    expect(start([host, defendant]).ok).toBe(true)
+  })
+
   test('walks full happy-path loop using rules.json durations and seats 1..N', () => {
     const t0 = 1_767_580_000_000
     let snap = makeSnapshot({ phase: 'LOBBY', serverNow: t0 })

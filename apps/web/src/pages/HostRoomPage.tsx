@@ -288,27 +288,19 @@ export function HostRoomPage() {
                   ? t('pages.hostRoom.phaseResultsDesc')
                   : null
 
+  const toggleSound = () => {
+    if (audioEnabled) {
+      setAudioMuted(mixer.toggleMute())
+      return
+    }
+    mixer.setMuted(false)
+    setAudioMuted(false)
+    setAudioEnabled(mixer.enablePhaseMusic())
+  }
+
   return (
     <StageFrame fullBleed hideNav>
       <div className="relative flex min-h-dvh flex-1 flex-col bg-ink text-cream">
-        {snapshot && !fakeMode && !recording && activePhase !== 'CLOSED' && (
-          <Button
-            size="sm"
-            variant="secondary"
-            className="absolute bottom-4 right-4 z-30"
-            onClick={() => {
-              if (!audioEnabled) {
-                mixer.setMuted(false)
-                setAudioMuted(false)
-                setAudioEnabled(mixer.enablePhaseMusic())
-              } else {
-                setAudioMuted(mixer.toggleMute())
-              }
-            }}
-          >
-            {!audioEnabled || audioMuted ? t('preview.unmute') : t('preview.mute')}
-          </Button>
-        )}
         <Eyecatch
           key={fakeMode ? 'fake' : cues.serial?.event.seq}
           visible={
@@ -535,6 +527,9 @@ export function HostRoomPage() {
           roomCode={roomCode}
           snapshot={snapshot}
           fakeMode={fakeMode}
+          soundOn={audioEnabled && !audioMuted}
+          showSoundButton={Boolean(snapshot) && !recording && activePhase !== 'CLOSED'}
+          onToggleSound={toggleSound}
           audioMuted={audioMuted}
           textModeForced={textModeForced}
           onUnlockAudio={() => {

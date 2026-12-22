@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
 import { Pill } from '../../ui/Pill.tsx'
+import { Sticker } from '../../ui/Sticker.tsx'
 
 export interface ReadinessStripData {
   ok: boolean
@@ -15,6 +16,9 @@ export interface HostControlPanelProps {
   roomCode: string
   snapshot: RoomSnapshot | null
   fakeMode: boolean
+  soundOn: boolean
+  showSoundButton: boolean
+  onToggleSound: () => void
   audioMuted: boolean
   textModeForced: boolean
   onUnlockAudio: () => void
@@ -32,9 +36,17 @@ export interface HostControlPanelProps {
   onKickPlayer: (playerId: string) => Promise<boolean>
 }
 
+const CONTROL_CLASS =
+  'flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-l-pill border-2 border-r-0 px-2 font-display text-caption font-bold transition-opacity'
+const QUIET_CONTROL = `${CONTROL_CLASS} border-ink-soft bg-ink/80 text-cream opacity-70 hover:border-marquee hover:opacity-100 focus-visible:opacity-100`
+const LOUD_CONTROL = `${CONTROL_CLASS} border-marquee bg-marquee text-ink`
+
 export function HostControlPanel({
   snapshot,
   fakeMode,
+  soundOn,
+  showSoundButton,
+  onToggleSound,
   audioMuted,
   textModeForced,
   onUnlockAudio,
@@ -46,6 +58,7 @@ export function HostControlPanel({
   onKickPlayer,
 }: HostControlPanelProps) {
   const { t } = useTranslation('host')
+  const { t: tCommon } = useTranslation('common')
   const [open, setOpen] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
   const [health, setHealth] = useState<ReadinessStripData | null>(null)
@@ -161,14 +174,31 @@ export function HostControlPanel({
 
   return (
     <>
-      <button
-        type="button"
-        aria-expanded={open}
-        onClick={() => setOpen((prev) => !prev)}
-        className="fixed bottom-4 left-4 z-40 min-h-11 cursor-pointer rounded-pill border-2 border-ink-soft bg-ink/80 px-3 py-1.5 font-display text-caption font-bold text-cream-dim opacity-45 transition-opacity hover:border-marquee hover:text-cream hover:opacity-100"
+      <div
+        data-host-controls
+        className="fixed top-1/2 right-0 z-40 flex -translate-y-1/2 flex-col items-end gap-2"
       >
-        {t('panel.toggleButton')} (H)
-      </button>
+        {showSoundButton && (
+          <button
+            type="button"
+            aria-label={soundOn ? tCommon('preview.mute') : tCommon('preview.unmute')}
+            onClick={onToggleSound}
+            className={soundOn ? QUIET_CONTROL : LOUD_CONTROL}
+          >
+            <Sticker id="sticker.megaphone" size="sm" />
+            {!soundOn && <span>{tCommon('preview.unmute')}</span>}
+          </button>
+        )}
+        <button
+          type="button"
+          aria-label={`${t('panel.toggleButton')} (H)`}
+          aria-expanded={open}
+          onClick={() => setOpen((prev) => !prev)}
+          className={QUIET_CONTROL}
+        >
+          <Sticker id="sticker.sliders" size="sm" />
+        </button>
+      </div>
 
       {open && (
         <aside

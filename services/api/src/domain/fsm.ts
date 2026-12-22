@@ -60,6 +60,10 @@ function activeDefendantSeats(snapshot: RoomSnapshot): number[] {
     .sort((a, b) => a - b)
 }
 
+function hasConnectedDefendant(snapshot: RoomSnapshot): boolean {
+  return snapshot.players.some((player) => player.role === 'defendant' && player.connected)
+}
+
 function nextShowtimeSeat(snapshot: RoomSnapshot): number | null {
   const seats = activeDefendantSeats(snapshot)
   const firstSeat = seats[0]
@@ -121,6 +125,13 @@ function commitPhase(
   readyPlayerIds?: string[],
 ): FsmTransitionResult {
   if (!canTransitionPhase(snapshot.phase, targetPhase)) {
+    return { ok: false, code: 'INVALID_PHASE' }
+  }
+  if (
+    snapshot.phase === 'LOBBY' &&
+    targetPhase === 'EYECATCH' &&
+    !hasConnectedDefendant(snapshot)
+  ) {
     return { ok: false, code: 'INVALID_PHASE' }
   }
   const duration = phaseDurationMs(targetPhase, snapshot.rules)

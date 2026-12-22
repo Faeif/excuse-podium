@@ -88,6 +88,7 @@ export function HostLobbyView({
   const defendants = players
     .filter((p) => p.role === 'defendant' || p.role === 'bot')
     .sort((a, b) => a.seat - b.seat)
+  const canStart = fakeMode || defendants.some((p) => p.role === 'defendant' && p.connected)
   const jury = players.filter((p) => p.role === 'jury').sort((a, b) => a.seat - b.seat)
   const maxDefendants = snapshot?.rules.defendantsPerRound ?? 3
   const sabotageLimit = snapshot?.rules.limits.sabotagePerJuror ?? 2
@@ -338,12 +339,14 @@ export function HostLobbyView({
         </p>
         <button
           type="button"
-          disabled={starting}
+          disabled={starting || !canStart}
           onClick={() => void handleStart()}
           data-testid="lobby-start-btn"
           className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-pill bg-ink px-7 py-2.5 font-display text-lead font-black text-marquee transition-transform hover:-translate-y-0.5 active:translate-y-press disabled:opacity-50"
         >
-          {starting ? t('host.startingGame') : t('host.startGame')}
+          {starting
+            ? t('host.startingGame')
+            : t(canStart ? 'host.startGame' : 'host.needDefendant')}
         </button>
       </footer>
 
