@@ -1,0 +1,61 @@
+{
+  "account": {
+    "heading": "Account & Podium Club",
+    "signedInAs": "Signed in as",
+    "guestTitle": "Not signed in",
+    "guestDesc": "Sign in to host rooms, publish custom episodes, and unlock permanent Podium Club ranks.",
+    "signInCta": "Go to Sign In",
+    "signOutCta": "Sign Out",
+    "economyTitle": "Coins & Membership Rank",
+    "openShopCta": "Open Coin Shop",
+    "openVipCta": "View Podium Club"
+  },
+  "display": {
+    "motionHeading": "Motion & Animations",
+    "reducedMotionTitle": "Reduce screen motion",
+    "reducedMotionDesc": "Calms screen shakes and bounce transitions for comfortable viewing on projectors and phones.",
+    "themeNote": "Our dark broadcast stage theme is calibrated specifically for classrooms and projectors."
+  },
+  "safety": {
+    "heading": "Safety & Content Standards",
+    "pgTitle": "Family-Friendly PG Guardrails",
+    "pgDesc": "Explicit content, harmful language, and prompt tampering are automatically filtered in both live rounds and custom episodes.",
+    "voiceTitle": "Audio Retention & Control",
+    "voiceDesc": "Live round audio clips expire automatically on schedule, and cloned voices can be permanently deleted at any time.",
+    "privacyLink": "Read full Privacy Policy"
+  },
+  "data": {
+    "heading": "Personal Data & Erasure",
+    "summaryTitle": "Records linked to your account",
+    "summaryVoices": "Saved cloned voices: {{count}}",
+    "summaryUnlocks": "Unlocked endings: {{count}}",
+    "summaryMatches": "Hosted matches: {{count}}",
+    "summarySignInHint": "Sign in to review or erase your account records.",
+    "dangerTitle": "Permanently delete my data",
+    "dangerDesc": "This immediately removes your account, coin history, cloned voices, and unlocked endings from the database. This cannot be undone.",
+    "confirmPrompt": "Type DELETE to confirm permanent erasure",
+    "confirmPlaceholder": "DELETE",
+    "deleteCta": "Delete My Data Permanently",
+    "deleting": "Deleting all data…",
+    "deletedToast": "Your account data has been permanently deleted.",
+    "deleteError": "Unable to delete data right now. Please try again."
+  },
+  "about": {
+    "heading": "About Excuse Podium",
+    "tagline": "A live variety-show excuse & roleplay party game designed for one shared stage screen and every phone in the room.",
+    "versionLabel": "Current Edition",
+    "versionValue": "V3 Broadcast Edition",
+    "highlightsTitle": "Highlights",
+    "highlight1": "Three in-scene cast characters react, banter, and score simultaneously",
+    "highlight2": "Seamless voice capture, accessible typing fallback, and interactive audience sabotage",
+    "highlight3": "Full Thai and English language support across every screen"
+  },
+  "phoneHub": {
+    "navAria": "Mobile navigation",
+    "home": "Home",
+    "episodes": "Episodes",
+    "create": "Create",
+    "settings": "Settings",
+    "vipBadge": "Club"
+  }
+}

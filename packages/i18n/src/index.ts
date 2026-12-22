@@ -4,12 +4,14 @@ import enCreate from '../messages/en/create.json' with { type: 'json' }
 import enEntry from '../messages/en/entry.json' with { type: 'json' }
 import enHost from '../messages/en/host.json' with { type: 'json' }
 import enLobby from '../messages/en/lobby.json' with { type: 'json' }
+import enSettings from '../messages/en/settings.json' with { type: 'json' }
 import thCards from '../messages/th/cards.json' with { type: 'json' }
 import thCommon from '../messages/th/common.json' with { type: 'json' }
 import thCreate from '../messages/th/create.json' with { type: 'json' }
 import thEntry from '../messages/th/entry.json' with { type: 'json' }
 import thHost from '../messages/th/host.json' with { type: 'json' }
 import thLobby from '../messages/th/lobby.json' with { type: 'json' }
+import thSettings from '../messages/th/settings.json' with { type: 'json' }
 
 export { matchesLiveWord } from './wordMatch.ts'
 
@@ -32,6 +34,7 @@ type Messages = {
   entry: typeof thEntry
   host: typeof thHost
   create: typeof thCreate
+  settings: typeof thSettings
 }
 
 // Every locale must satisfy the shape of the source locale, so a missing key is a type error.
@@ -43,6 +46,7 @@ export const resources: Record<SupportedLocale, Messages> = {
     entry: thEntry,
     host: thHost,
     create: thCreate,
+    settings: thSettings,
   },
   en: {
     common: enCommon,
@@ -51,6 +55,7 @@ export const resources: Record<SupportedLocale, Messages> = {
     entry: enEntry,
     host: enHost,
     create: enCreate,
+    settings: enSettings,
   },
 }
 
