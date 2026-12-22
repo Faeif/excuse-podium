@@ -1,0 +1,450 @@
+{
+  "id": "time-loop-exam",
+  "genre": "time-travel",
+  "title": "เช้าวันสอบที่ไม่ยอมจบ",
+  "hook": "ตื่นสายวันสอบไฟนอลเป็นครั้งที่สี่สิบเจ็ด และมีคุณคนเดียวที่จำได้",
+  "premise": "ทุกครั้งที่ออดหมดเวลาดัง ฟ้าจะตื่นบนเตียงตอนแปดโมงสิบเหมือนเดิม คนอื่นจำอะไรไม่ได้ ข้ออ้างของเมื่อวานใช้ซ้ำได้ แต่เบื่อเต็มที",
+  "you": {
+    "name": "ฟ้า",
+    "role": "คนที่ใช้ข้ออ้างหมดแล้ว",
+    "goal": "หาให้เจอว่าทำไมวันนี้ถึงไม่จบ"
+  },
+  "cast": [
+    {
+      "id": "kru",
+      "name": "อ.ธีร์",
+      "relation": "อาจารย์คุมสอบ",
+      "want": "อยากให้ใครสักคนถามว่าเป็นอะไร",
+      "secret": "วันนี้เป็นวันสอนวันสุดท้าย",
+      "bond": 0,
+      "portrait": "character.shark-vc"
+    },
+    {
+      "id": "win",
+      "name": "พี่วิน",
+      "relation": "วินมอเตอร์ไซค์หน้าปากซอย",
+      "want": "อยากส่งผู้โดยสารให้ทันสักคน",
+      "secret": "จำวันวานได้เหมือนกัน",
+      "bond": 0,
+      "portrait": "character.gen-7f37d1"
+    }
+  ],
+  "places": [
+    {
+      "id": "bed",
+      "name": "ห้องนอน",
+      "backdrop": "backdrop.dorm-night"
+    },
+    {
+      "id": "soi",
+      "name": "วินหน้าปากซอย",
+      "backdrop": "backdrop.moto-taxi-alley"
+    },
+    {
+      "id": "exam",
+      "name": "ห้องสอบ",
+      "backdrop": "backdrop.exam-hall"
+    },
+    {
+      "id": "roof",
+      "name": "ดาดฟ้าตึกห้า",
+      "backdrop": "backdrop.rooftop-building-5"
+    }
+  ],
+  "clues": [
+    {
+      "id": "watch",
+      "text": "นาฬิกาของอาจารย์หยุดที่เวลาออดดังพอดี"
+    },
+    {
+      "id": "win-knows",
+      "text": "พี่วินพูดประโยคที่ฟ้าเคยพูดเมื่อรอบก่อน"
+    },
+    {
+      "id": "letter",
+      "text": "จดหมายลาออกของอาจารย์ ลงวันที่วันนี้"
+    }
+  ],
+  "start": "wake",
+  "nodes": [
+    {
+      "id": "wake",
+      "kind": "scene",
+      "place": "bed",
+      "lines": [
+        {
+          "say": "แปดโมงสิบ นกตัวเดิมร้องสามครั้ง สอบเริ่มไปแล้วสิบนาที"
+        },
+        {
+          "who": "you",
+          "say": "อีกแล้วเหรอ"
+        }
+      ],
+      "next": "morning"
+    },
+    {
+      "id": "g-wake",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "clue": "letter"
+          },
+          "next": "wake-letter"
+        },
+        {
+          "when": {
+            "clue": "win-knows"
+          },
+          "next": "wake-win"
+        },
+        {
+          "when": {
+            "clue": "watch"
+          },
+          "next": "wake-watch"
+        }
+      ],
+      "otherwise": "wake-plain"
+    },
+    {
+      "id": "wake-plain",
+      "kind": "scene",
+      "place": "bed",
+      "lines": [
+        {
+          "say": "แปดโมงสิบ นกร้องสามครั้ง ฟ้าร้องตอบมันไปอีกครั้งให้ครบสี่"
+        }
+      ],
+      "next": "morning"
+    },
+    {
+      "id": "wake-watch",
+      "kind": "scene",
+      "place": "bed",
+      "lines": [
+        {
+          "say": "แปดโมงสิบ นกร้องสามครั้ง"
+        },
+        {
+          "who": "you",
+          "say": "นาฬิกาเรือนนั้นหยุดตอนออดดังพอดี ไม่ใช่เรื่องบังเอิญแน่"
+        }
+      ],
+      "next": "morning"
+    },
+    {
+      "id": "wake-win",
+      "kind": "scene",
+      "place": "bed",
+      "lines": [
+        {
+          "say": "แปดโมงสิบ นกร้องสามครั้ง ครั้งนี้ฟ้ายิ้ม"
+        },
+        {
+          "who": "you",
+          "say": "อย่างน้อยก็มีคนจำเมื่อวานได้อีกคน"
+        }
+      ],
+      "next": "morning"
+    },
+    {
+      "id": "wake-letter",
+      "kind": "scene",
+      "place": "bed",
+      "lines": [
+        {
+          "say": "แปดโมงสิบ ฟ้าลุกก่อนนกจะร้อง ในหัวมีแต่จดหมายฉบับนั้น"
+        },
+        {
+          "who": "you",
+          "say": "ถ้าวันนี้จบไม่ได้ อาจเพราะมีคนไม่อยากให้มันจบ"
+        }
+      ],
+      "next": "morning"
+    },
+    {
+      "id": "morning",
+      "kind": "choice",
+      "prompt": "รอบนี้จะทำอะไร",
+      "options": [
+        {
+          "label": "วิ่งไปห้องสอบ",
+          "next": "door"
+        },
+        {
+          "label": "นั่งคุยกับพี่วินก่อน",
+          "next": "win-chat"
+        },
+        {
+          "label": "ไม่ไปสอบ ขึ้นดาดฟ้า",
+          "next": "roof"
+        },
+        {
+          "label": "พกทุกอย่างที่รู้ไปถามอาจารย์",
+          "needs": {
+            "clue": "letter"
+          },
+          "next": "final"
+        }
+      ]
+    },
+    {
+      "id": "door",
+      "kind": "scene",
+      "place": "exam",
+      "lines": [
+        {
+          "who": "kru",
+          "say": "สายสิบสองนาที เหตุผลครับ"
+        }
+      ],
+      "next": "door-say"
+    },
+    {
+      "id": "door-say",
+      "kind": "speak",
+      "to": "kru",
+      "prompt": "แต่งเหตุผลที่ยังไม่เคยใช้ ในสี่สิบเจ็ดรอบที่ผ่านมา",
+      "believed": {
+        "next": "inside"
+      },
+      "doubted": {
+        "next": "outside"
+      }
+    },
+    {
+      "id": "inside",
+      "kind": "scene",
+      "place": "exam",
+      "lines": [
+        {
+          "who": "kru",
+          "say": "เข้าใจแล้ว นั่งเลยครับ"
+        },
+        {
+          "say": "ข้อสอบเหมือนเดิมทุกข้อ แต่วันนี้ฟ้าเงยหน้าขึ้นมอง นาฬิกาของอาจารย์ไม่เดิน"
+        }
+      ],
+      "effect": {
+        "clue": "watch"
+      },
+      "next": "bell"
+    },
+    {
+      "id": "outside",
+      "kind": "scene",
+      "place": "exam",
+      "lines": [
+        {
+          "who": "kru",
+          "say": "ข้ออ้างนี้ผมเหมือนเคยฟังแล้ว"
+        },
+        {
+          "say": "ฟ้านั่งหน้าห้องจนออดดัง"
+        }
+      ],
+      "next": "bell"
+    },
+    {
+      "id": "win-chat",
+      "kind": "scene",
+      "place": "soi",
+      "lines": [
+        {
+          "who": "win",
+          "say": "วันนี้ไม่รีบเหรอ ปกติวิ่งมาเลย"
+        },
+        {
+          "say": "ปกติงั้นเหรอ สำหรับเขา วันนี้ควรเป็นวันแรก"
+        }
+      ],
+      "next": "win-say"
+    },
+    {
+      "id": "win-say",
+      "kind": "speak",
+      "to": "win",
+      "prompt": "หลอกถามพี่วินว่าเขาจำเมื่อวานได้หรือเปล่า",
+      "believed": {
+        "effect": {
+          "clue": "win-knows"
+        },
+        "next": "win-yes"
+      },
+      "doubted": {
+        "next": "win-no"
+      }
+    },
+    {
+      "id": "win-yes",
+      "kind": "scene",
+      "place": "soi",
+      "lines": [
+        {
+          "who": "win",
+          "say": "สี่สิบเจ็ดรอบ พี่ส่งน้องไม่ทันสักรอบ พี่ขอโทษนะ"
+        },
+        {
+          "who": "win",
+          "say": "อาจารย์คนนั้น ทุกเย็นเขานั่งบนดาดฟ้าคนเดียว"
+        }
+      ],
+      "next": "bell"
+    },
+    {
+      "id": "win-no",
+      "kind": "scene",
+      "place": "soi",
+      "lines": [
+        {
+          "who": "win",
+          "say": "พูดอะไรแปลกๆ รีบไปสอบเถอะ"
+        }
+      ],
+      "next": "bell"
+    },
+    {
+      "id": "roof",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "clue": "win-knows"
+          },
+          "next": "roof-open"
+        }
+      ],
+      "otherwise": "roof-locked"
+    },
+    {
+      "id": "roof-locked",
+      "kind": "scene",
+      "place": "roof",
+      "lines": [
+        {
+          "say": "ประตูดาดฟ้าล็อก หน้าประตูมีแก้วกาแฟกับปากกาแดงของใครบางคนวางทิ้งไว้"
+        }
+      ],
+      "next": "bell"
+    },
+    {
+      "id": "roof-open",
+      "kind": "scene",
+      "place": "roof",
+      "lines": [
+        {
+          "say": "พี่วินบอกว่ากุญแจอยู่ใต้กระถาง บนม้านั่งมีจดหมายลาออก ลงวันที่วันนี้"
+        },
+        {
+          "who": "you",
+          "say": "วันสอนวันสุดท้ายของอาจารย์"
+        }
+      ],
+      "effect": {
+        "clue": "letter"
+      },
+      "next": "bell"
+    },
+    {
+      "id": "bell",
+      "kind": "choice",
+      "prompt": "ออดหมดเวลากำลังจะดัง",
+      "options": [
+        {
+          "label": "หลับตา เริ่มใหม่",
+          "next": "g-wake"
+        },
+        {
+          "label": "ยอมแพ้ อยู่กับวันนี้ตลอดไป",
+          "needs": {
+            "clue": "watch"
+          },
+          "next": "end-forever"
+        },
+        {
+          "label": "จับมือพี่วินตอนออดดัง",
+          "needs": {
+            "clue": "win-knows"
+          },
+          "next": "end-two"
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "kind": "scene",
+      "place": "exam",
+      "lines": [
+        {
+          "who": "kru",
+          "say": "สายสิบสองนาที เหตุผลครับ"
+        },
+        {
+          "say": "ครั้งนี้ฟ้าไม่ได้เตรียมข้ออ้างมา"
+        }
+      ],
+      "next": "final-say"
+    },
+    {
+      "id": "final-say",
+      "kind": "speak",
+      "to": "kru",
+      "prompt": "ไม่ต้องอ้างแล้ว พูดกับอาจารย์ที่กำลังจะลาออกวันนี้",
+      "believed": {
+        "next": "g-final"
+      },
+      "doubted": {
+        "next": "end-tomorrow"
+      }
+    },
+    {
+      "id": "g-final",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "clue": "watch"
+          },
+          "next": "end-tick"
+        }
+      ],
+      "otherwise": "end-thanks"
+    },
+    {
+      "id": "end-tick",
+      "kind": "ending",
+      "tone": "secret",
+      "title": "เข็มวินาที",
+      "text": "นาฬิกาของอาจารย์เดินอีกครั้ง ออดดัง ทุกคนลุกขึ้น และนกตัวเดิมร้องเป็นครั้งที่สี่"
+    },
+    {
+      "id": "end-thanks",
+      "kind": "ending",
+      "tone": "good",
+      "title": "วันถัดไป",
+      "text": "อาจารย์ฉีกจดหมาย ฟ้าสอบตก แต่พรุ่งนี้เป็นวันพรุ่งนี้จริงๆ"
+    },
+    {
+      "id": "end-tomorrow",
+      "kind": "ending",
+      "tone": "bad",
+      "title": "วันสุดท้ายของคนอื่น",
+      "text": "วันเดินต่อแล้ว แต่เก้าอี้อาจารย์ว่าง ฟ้ามีคำพูดดีๆ ที่คิดออกช้าไปหนึ่งวัน"
+    },
+    {
+      "id": "end-two",
+      "kind": "ending",
+      "tone": "funny",
+      "title": "สองคนในวันเดิม",
+      "text": "ทั้งคู่ตื่นที่ปากซอย ไม่ต้องแกล้งจำไม่ได้อีก รอบถัดมาพวกเขาไปทะเล"
+    },
+    {
+      "id": "end-forever",
+      "kind": "ending",
+      "tone": "funny",
+      "title": "ผู้เชี่ยวชาญวันพุธ",
+      "text": "รอบที่หนึ่งพัน ฟ้ารู้จักทุกคนในซอย ชงกาแฟเก่ง และไม่เคยสอบเสร็จ"
+    }
+  ]
+}

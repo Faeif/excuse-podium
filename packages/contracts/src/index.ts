@@ -1,3 +1,4 @@
+export * from './branchingStory.ts'
 export * from './catalog.ts'
 export * from './episode.ts'
 export * from './episodeV2.ts'

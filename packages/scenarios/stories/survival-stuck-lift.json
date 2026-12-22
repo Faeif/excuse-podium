@@ -1,0 +1,510 @@
+{
+  "id": "survival-stuck-lift",
+  "genre": "survival",
+  "title": "ลิฟต์ค้างกับคนร้าย",
+  "hook": "ลิฟต์ค้างกับคนแปลกหน้าสามคน และคุณเป็นคนกดปุ่มผิด",
+  "premise": "ลิฟต์คอนโดค้างระหว่างชั้นสิบสามกับสิบสี่ น้ำท่วมชั้นล่าง โทรศัพท์เหลือแบตสี่เปอร์เซ็นต์ และก่อนลิฟต์ค้าง มีใครบางคนกระซิบว่า ได้ของมาแล้ว",
+  "you": {
+    "name": "นิว",
+    "role": "คนส่งอาหารที่ถือข้าวมันไก่สี่กล่อง",
+    "goal": "ออกไปให้ได้โดยข้าวยังอุ่น"
+  },
+  "cast": [
+    {
+      "id": "doc",
+      "name": "หมอแก้ว",
+      "relation": "หมอที่เพิ่งออกเวร",
+      "want": "อยากกลับไปหาลูก",
+      "secret": "กลัวที่แคบจนหายใจไม่ออก",
+      "bond": 0,
+      "portrait": "cast.office-meeting.hr-head.neutral"
+    },
+    {
+      "id": "man",
+      "name": "คุณชาติ",
+      "relation": "ชายใส่สูทถือกระเป๋า",
+      "want": "อยากออกก่อนตำรวจมา",
+      "secret": "ขโมยเงินกองกลางคอนโด",
+      "bond": 0,
+      "portrait": "character.glasses-guy"
+    },
+    {
+      "id": "kid",
+      "name": "น้องกาย",
+      "relation": "เด็กเจ็ดขวบที่ขึ้นมาคนเดียว",
+      "want": "อยากเล่นเกม",
+      "secret": "กดปุ่มทุกชั้นก่อนนิวเข้ามา",
+      "bond": 1
+    }
+  ],
+  "places": [
+    {
+      "id": "lift",
+      "name": "ในลิฟต์",
+      "backdrop": "backdrop.condo-elevator-lobby"
+    },
+    {
+      "id": "flood",
+      "name": "โถงชั้นล่างที่น้ำท่วม",
+      "backdrop": "backdrop.flooded-street"
+    }
+  ],
+  "clues": [
+    {
+      "id": "cash",
+      "text": "ซองเงินกองกลางคอนโดในกระเป๋าคุณชาติ"
+    },
+    {
+      "id": "hatch",
+      "text": "ช่องระบายอากาศบนเพดานเปิดอยู่ เสียงลอดออกไปได้"
+    },
+    {
+      "id": "buttons",
+      "text": "รอยนิ้วเปื้อนช็อกโกแลตบนปุ่มทุกชั้น"
+    }
+  ],
+  "start": "open",
+  "nodes": [
+    {
+      "id": "open",
+      "kind": "scene",
+      "place": "lift",
+      "lines": [
+        {
+          "say": "ลิฟต์กระตุก ไฟเหลือดวงเดียว"
+        },
+        {
+          "who": "man",
+          "say": "ใครกดปุ่มฉุกเฉิน",
+          "pose": "shocked-rage"
+        },
+        {
+          "say": "นิ้วของนิวยังอยู่บนปุ่มนั้น"
+        }
+      ],
+      "next": "blame"
+    },
+    {
+      "id": "blame",
+      "kind": "speak",
+      "to": "man",
+      "prompt": "อธิบายว่าทำไมนิ้วถึงอยู่บนปุ่มฉุกเฉิน",
+      "believed": {
+        "effect": {
+          "bond": {
+            "man": 2,
+            "doc": 1
+          }
+        },
+        "next": "h1"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "man": -2,
+            "doc": -1
+          }
+        },
+        "next": "h1"
+      }
+    },
+    {
+      "id": "h1",
+      "kind": "scene",
+      "place": "lift",
+      "lines": [
+        {
+          "say": "ผ่านไปยี่สิบนาที อากาศเริ่มอุ่น"
+        },
+        {
+          "who": "doc",
+          "say": "ขอนั่งก่อนนะ ไม่เป็นไร แค่เหนื่อย"
+        },
+        {
+          "say": "มือหมอสั่น"
+        }
+      ],
+      "next": "h1-pick"
+    },
+    {
+      "id": "h1-pick",
+      "kind": "choice",
+      "prompt": "แบตเหลือสี่เปอร์เซ็นต์ ใช้ได้ครั้งเดียว",
+      "options": [
+        {
+          "label": "โทรหานิติบุคคล",
+          "next": "call"
+        },
+        {
+          "label": "เปิดไฟฉายให้หมอมองเห็น",
+          "effect": {
+            "bond": {
+              "doc": 3
+            }
+          },
+          "next": "light"
+        },
+        {
+          "label": "ให้กายเล่นเกมจะได้ไม่กลัว",
+          "effect": {
+            "bond": {
+              "kid": 3
+            }
+          },
+          "next": "game"
+        }
+      ]
+    },
+    {
+      "id": "call",
+      "kind": "speak",
+      "to": "man",
+      "prompt": "มีเวลาสิบห้าวินาทีก่อนเครื่องดับ บอกที่อยู่และสถานการณ์ให้คนในสายส่งคนมา",
+      "believed": {
+        "effect": {
+          "flag": "rescue"
+        },
+        "next": "call-ok"
+      },
+      "doubted": {
+        "next": "call-bad"
+      }
+    },
+    {
+      "id": "call-ok",
+      "kind": "scene",
+      "place": "lift",
+      "lines": [
+        {
+          "say": "เสียงปลายสายบอกว่าอีกสี่สิบนาที แล้วจอก็ดับ"
+        },
+        {
+          "who": "man",
+          "say": "เรียกใครมา ตำรวจด้วยหรือเปล่า"
+        },
+        {
+          "say": "ทำไมเขาต้องถามเรื่องตำรวจ"
+        }
+      ],
+      "next": "food"
+    },
+    {
+      "id": "call-bad",
+      "kind": "scene",
+      "place": "lift",
+      "lines": [
+        {
+          "say": "ปลายสายบอกว่าไม่รับซื้อประกัน แล้วจอก็ดับ"
+        }
+      ],
+      "next": "food"
+    },
+    {
+      "id": "light",
+      "kind": "scene",
+      "place": "lift",
+      "lines": [
+        {
+          "who": "doc",
+          "say": "ขอบคุณ หมอกลัวที่แคบ น่าอายเนอะ"
+        },
+        {
+          "say": "ไฟฉายส่องไปโดนเพดาน มีช่องระบายอากาศเปิดอยู่ ได้ยินเสียงคนเดินข้างบน"
+        }
+      ],
+      "effect": {
+        "clue": "hatch"
+      },
+      "next": "food"
+    },
+    {
+      "id": "game",
+      "kind": "scene",
+      "place": "lift",
+      "lines": [
+        {
+          "who": "kid",
+          "say": "พี่ใจดี งั้นบอกความลับ ผมกดทุกชั้นเลย ก่อนพี่เข้ามาอีก",
+          "pose": "roast-laugh"
+        },
+        {
+          "say": "บนปุ่มทุกชั้นมีรอยช็อกโกแลต"
+        }
+      ],
+      "effect": {
+        "clue": "buttons"
+      },
+      "next": "food"
+    },
+    {
+      "id": "food",
+      "kind": "choice",
+      "prompt": "ผ่านไปอีกยี่สิบนาที ทุกคนมองถุงข้าวมันไก่",
+      "options": [
+        {
+          "label": "แบ่งให้ทุกคนเท่ากัน",
+          "effect": {
+            "bond": {
+              "doc": 1,
+              "man": 1,
+              "kid": 1
+            }
+          },
+          "next": "share"
+        },
+        {
+          "label": "ขอดูกระเป๋าคุณชาติแลกกับข้าว",
+          "next": "bag"
+        },
+        {
+          "label": "ไม่แบ่ง ลูกค้าสั่งไว้",
+          "effect": {
+            "bond": {
+              "doc": -2,
+              "man": -2,
+              "kid": -2
+            }
+          },
+          "next": "selfish"
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "kind": "scene",
+      "place": "lift",
+      "lines": [
+        {
+          "say": "ข้าวมันไก่สี่กล่อง คนสี่คน พอดีเหมือนมีคนสั่งไว้ให้"
+        }
+      ],
+      "next": "h2"
+    },
+    {
+      "id": "selfish",
+      "kind": "scene",
+      "place": "lift",
+      "lines": [
+        {
+          "who": "kid",
+          "say": "พี่ครับ ผมหิว"
+        },
+        {
+          "say": "ไม่มีใครพูดกับนิวอีกสิบนาที"
+        }
+      ],
+      "next": "h2"
+    },
+    {
+      "id": "bag",
+      "kind": "speak",
+      "to": "man",
+      "prompt": "พูดให้คุณชาติเปิดกระเป๋าเอง",
+      "believed": {
+        "effect": {
+          "clue": "cash"
+        },
+        "next": "bag-open"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "man": -2
+          }
+        },
+        "next": "bag-no"
+      }
+    },
+    {
+      "id": "bag-open",
+      "kind": "scene",
+      "place": "lift",
+      "lines": [
+        {
+          "say": "ซองสีน้ำตาลเขียนว่าเงินกองกลาง ค่าซ่อมลิฟต์"
+        },
+        {
+          "who": "man",
+          "say": "ชู่ว อย่าบอกใคร ลิฟต์มันค้างเพราะผมเอาค่าซ่อมไป",
+          "pose": "facepalm-done"
+        }
+      ],
+      "next": "h2"
+    },
+    {
+      "id": "bag-no",
+      "kind": "scene",
+      "place": "lift",
+      "lines": [
+        {
+          "who": "man",
+          "say": "เอกสารบริษัท ไม่เกี่ยวกับคุณ"
+        },
+        {
+          "say": "เขากอดกระเป๋าแน่นกว่าเดิม"
+        }
+      ],
+      "next": "h2"
+    },
+    {
+      "id": "h2",
+      "kind": "scene",
+      "place": "lift",
+      "lines": [
+        {
+          "say": "น้ำขึ้นถึงชั้นสาม ลิฟต์ส่งเสียงครืด"
+        },
+        {
+          "who": "doc",
+          "say": "ต้องมีคนตัดสินใจแล้วล่ะ"
+        }
+      ],
+      "next": "h2-pick"
+    },
+    {
+      "id": "h2-pick",
+      "kind": "choice",
+      "prompt": "จะเอายังไง",
+      "options": [
+        {
+          "label": "อุ้มกายขึ้นไปตะโกนผ่านช่องเพดาน",
+          "needs": {
+            "clue": "hatch"
+          },
+          "next": "kid-go"
+        },
+        {
+          "label": "แฉคุณชาติเรื่องเงินค่าซ่อมลิฟต์",
+          "needs": {
+            "clue": "cash"
+          },
+          "next": "accuse"
+        },
+        {
+          "label": "บอกทุกคนว่ากายกดทุกปุ่ม",
+          "needs": {
+            "clue": "buttons"
+          },
+          "next": "end-kid"
+        },
+        {
+          "label": "รอด้วยกัน เล่าเรื่องให้ทุกคนฟัง",
+          "next": "wait"
+        }
+      ]
+    },
+    {
+      "id": "kid-go",
+      "kind": "speak",
+      "to": "kid",
+      "prompt": "พูดให้กายกล้าตะโกนเรียกคนให้ดังที่สุดในชีวิต",
+      "believed": {
+        "next": "end-hero-kid"
+      },
+      "doubted": {
+        "next": "wait"
+      }
+    },
+    {
+      "id": "accuse",
+      "kind": "speak",
+      "to": "doc",
+      "prompt": "แฉคุณชาติ โดยไม่ให้คนในลิฟต์ทำร้ายกัน",
+      "believed": {
+        "next": "end-returned"
+      },
+      "doubted": {
+        "next": "end-fight"
+      }
+    },
+    {
+      "id": "wait",
+      "kind": "speak",
+      "to": "doc",
+      "prompt": "เล่าอะไรก็ได้ให้หมอแก้วลืมว่าอยู่ในที่แคบ",
+      "believed": {
+        "next": "g-wait"
+      },
+      "doubted": {
+        "next": "g-wait-bad"
+      }
+    },
+    {
+      "id": "g-wait",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "flag": "rescue"
+          },
+          "next": "end-rescue"
+        }
+      ],
+      "otherwise": "end-morning"
+    },
+    {
+      "id": "g-wait-bad",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "flag": "rescue"
+          },
+          "next": "end-rescue"
+        },
+        {
+          "when": {
+            "bond": {
+              "who": "doc",
+              "min": 2
+            }
+          },
+          "next": "end-morning"
+        }
+      ],
+      "otherwise": "end-fight"
+    },
+    {
+      "id": "end-hero-kid",
+      "kind": "ending",
+      "tone": "good",
+      "title": "ฮีโร่เจ็ดขวบ",
+      "text": "กายตะโกนว่าข้าวมันไก่ดังไปสามชั้น ช่างกับแม่ตามเสียงมาเจอ เขาขอค่าจ้างเป็นข้าวมันไก่ไม่เอาหนัง"
+    },
+    {
+      "id": "end-rescue",
+      "kind": "ending",
+      "tone": "good",
+      "title": "สี่สิบนาทีพอดี",
+      "text": "ประตูเปิด หมอแก้วเดินออกคนแรกแล้วหันกลับมาจับมือทุกคน คุณชาติหายไปในฝูงชน"
+    },
+    {
+      "id": "end-returned",
+      "kind": "ending",
+      "tone": "good",
+      "title": "ค่าซ่อมลิฟต์",
+      "text": "คุณชาติวางเงินลงกลางลิฟต์แล้วร้องไห้ หนึ่งเดือนต่อมาลิฟต์ใหม่ติดป้ายขอบคุณคนส่งข้าวมันไก่"
+    },
+    {
+      "id": "end-morning",
+      "kind": "ending",
+      "tone": "funny",
+      "title": "กลุ่มไลน์คนลิฟต์ค้าง",
+      "text": "ติดกันจนเช้า ตอนนี้ทั้งสี่คนนัดกินข้าวทุกวันพุธ และขึ้นบันไดกันหมด"
+    },
+    {
+      "id": "end-kid",
+      "kind": "ending",
+      "tone": "bad",
+      "title": "ความลับของเด็ก",
+      "text": "ทุกคนหันไปมองกาย เขาไม่ร้องไห้ แค่ไม่บอกความลับกับใครอีกนาน"
+    },
+    {
+      "id": "end-fight",
+      "kind": "ending",
+      "tone": "bad",
+      "title": "สี่คนสี่มุม",
+      "text": "ประตูเปิดออก ไม่มีใครพูดลา ทุกคนเดินไปคนละทาง ทั้งที่ลงบันไดเดียวกัน"
+    }
+  ]
+}
