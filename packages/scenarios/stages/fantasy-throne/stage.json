@@ -18,5 +18,21 @@
       "asset": "cast.fantasy-throne.pawn-uncle"
     }
   ],
-  "situations": ["s1", "s2", "s3", "s4", "s5", "s6"]
+  "situations": ["s1", "s2", "s3", "s4", "s5", "s6"],
+  "status": "published",
+  "shareSlug": "fantasy-throne",
+  "storyBoard": [
+    {
+      "id": "scene",
+      "kind": "scene",
+      "stageId": "fantasy-throne",
+      "inputMode": "simultaneous_clip",
+      "nextBlockIds": ["ending"]
+    },
+    {
+      "id": "ending",
+      "kind": "ending",
+      "nextBlockIds": []
+    }
+  ]
 }
