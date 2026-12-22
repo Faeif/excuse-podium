@@ -1,0 +1,3262 @@
+[
+  {
+    "id": "s01-summoned-rider-hero",
+    "episodeNumber": 1,
+    "seasonId": "s01-anime-isekai",
+    "flagship": true,
+    "titleTh": "ต่างโลกเรียกผู้กล้า แต่ดันได้ไรเดอร์ส่งข้าว",
+    "titleEn": "Summoned as the Hero, Still Holding Someone's Lunch",
+    "hookTh": "วงเวทอัญเชิญผู้กล้าดูดคุณมาจากหน้าคอนโดพร้อมกล่องส่งอาหาร ราชาเชื่อว่ากระเป๋าเก็บความร้อนคือหีบดาบศักดิ์สิทธิ์ และคุณดันพยักหน้ารับไปแล้ว",
+    "hookEn": "A hero-summoning circle yanks you from a condo lobby mid-delivery. The king thinks your insulated food bag holds a holy sword, and you already nodded yes.",
+    "tropeInspirationTh": "การ์ตูนต่างโลกสายถูกอัญเชิญเป็นผู้กล้าแห่งคำทำนาย",
+    "tropeInspirationEn": "Isekai parody: the prophesied hero summoned from modern Earth",
+    "difficulty": 2,
+    "estimatedMinutes": 12,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.fantasy-throne",
+    "secondaryBackdropId": "backdrop.fantasy-tavern",
+    "bgmId": "audio.bgm.lobby",
+    "relationship": {
+      "primaryLabelTh": "ศรัทธาราชสำนัก",
+      "primaryLabelEn": "Royal Faith",
+      "secondaryLabelTh": "ความอยากรู้ของนักผจญภัย",
+      "secondaryLabelEn": "Adventurer Hype",
+      "startPrimary": 50,
+      "startSecondary": 40,
+      "initialStatusTh": "ทั้งท้องพระโรงคุกเข่ารอดูดาบศักดิ์สิทธิ์",
+      "initialStatusEn": "The whole court kneels, waiting for a holy sword"
+    },
+    "cast": [
+      {
+        "id": "king-rachan",
+        "assetId": "cast.fantasy-throne.king.neutral",
+        "nameTh": "ราชาราชันย์ที่สิบสาม",
+        "nameEn": "King Rachan XIII",
+        "titleTh": "กษัตริย์แห่งอาณาจักรโคมทอง",
+        "titleEn": "Monarch of the Golden Lantern Realm",
+        "personalityTh": "ใจดีแต่เชื่อคำทำนายแบบไม่ลืมหูลืมตา ใช้งบประเทศเรียกผู้กล้ามาแล้วเจ็ดรอบ",
+        "personalityEn": "Kind-hearted but blindly devoted to prophecy; has blown the national budget on seven failed summonings",
+        "speechStyleTh": "พูดราชาศัพท์ผสมภาษาวัยรุ่นที่จำมาจากผู้กล้ารุ่นก่อน ชอบลงท้ายว่า \"ประการฉะนี้แล\"",
+        "speechStyleEn": "Mixes royal decree speech with slang learned from earlier summoned heroes; ends lines with a grand \"thus it is decreed\"",
+        "catchphraseTh": "คำทำนายไม่เคยพลาด... ยกเว้นเจ็ดครั้งที่ผ่านมา ประการฉะนี้แล",
+        "catchphraseEn": "The prophecy never errs... except the last seven times, thus it is decreed",
+        "relationshipTh": "ผู้ใช้วงเวทเรียกคุณมาโดยไม่ถามความสมัครใจ",
+        "relationshipEn": "Summoned you without asking for consent",
+        "secretTipTh": "ราชากลัวเสียหน้าต่อขุนนางที่สุด ถ้าแถให้เขาดูเป็นราชาที่ฉลาดเลือกผู้กล้า เขาจะช่วยปิดเรื่องให้เอง",
+        "secretTipEn": "He fears losing face before his nobles; make him look wise for choosing you and he will cover for you",
+        "role": "lead",
+        "isGossipRisk": false
+      },
+      {
+        "id": "squire-pon",
+        "assetId": "cast.fantasy-throne.pawn-uncle.neutral",
+        "nameTh": "ลุงพล ทหารเลวผู้ภักดี",
+        "nameEn": "Uncle Pon the Loyal Footman",
+        "titleTh": "ทหารยามประจำวงเวทอัญเชิญ",
+        "titleEn": "Guard of the Summoning Circle",
+        "personalityTh": "ใจดี ขี้สงสาร และหิวตลอดเวลา แอบดมกลิ่นกระเป๋าส่งอาหารของคุณมาตั้งแต่ต้น",
+        "personalityEn": "Soft-hearted, sympathetic and permanently hungry; has been sniffing your delivery bag since you arrived",
+        "speechStyleTh": "พูดช้า เสียงนุ่ม เรียกทุกคนว่าหลานชาย และชอบกระซิบให้กำลังใจผิดจังหวะ",
+        "speechStyleEn": "Slow and gentle, calls everyone \"nephew\" and whispers encouragement at the worst possible moments",
+        "catchphraseTh": "หลานชาย... ในกล่องนั่นกะเพราไข่ดาวใช่ไหม ลุงได้กลิ่น",
+        "catchphraseEn": "Nephew... that box is basil pork with a fried egg, isn't it? Uncle can smell it",
+        "relationshipTh": "คนเดียวในวังที่รู้ว่าคุณไม่ใช่ผู้กล้าจริง",
+        "relationshipEn": "The only one in the palace who knows you are no hero",
+        "secretTipTh": "ถ้ายอมแบ่งข้าวในกล่องให้ลุงพลหนึ่งคำ เขาจะยืนยันทุกคำแถของคุณแบบไม่กะพริบตา",
+        "secretTipEn": "Share one bite of the boxed lunch with Uncle Pon and he will back every excuse without blinking",
+        "role": "ally",
+        "isGossipRisk": false
+      },
+      {
+        "id": "mage-ornin",
+        "assetId": "cast.fantasy-throne.mage.neutral",
+        "nameTh": "อรนิล จอมเวทประจำราชสำนัก",
+        "nameEn": "Ornin the Court Mage",
+        "titleTh": "หัวหน้าหอวิเคราะห์ค่าสถานะ",
+        "titleEn": "Head of the Status Appraisal Tower",
+        "personalityTh": "ฉลาด ขี้สงสัย และเกลียดผู้กล้ากำมะลอเพราะเป็นคนต้องเขียนรายงานงบประมาณทุกครั้ง",
+        "personalityEn": "Sharp, suspicious, and hates fake heroes because she writes the budget report after every failed summoning",
+        "speechStyleTh": "พูดสุภาพเย็นชา ชอบอ้างตัวเลขค่าสถานะ และหัวเราะเบาๆ ก่อนจะเปิดโปงใคร",
+        "speechStyleEn": "Coolly polite, quotes stat numbers constantly and gives a tiny laugh right before exposing someone",
+        "catchphraseTh": "ค่าสถานะไม่เคยโกหก เพคะ แต่ผู้กล้าบางคนโกหกเก่งกว่าค่าสถานะ",
+        "catchphraseEn": "Stats never lie, Your Majesty. Some heroes simply lie better than stats",
+        "relationshipTh": "คู่ปรับที่อยากจับผิดคุณต่อหน้าราชา",
+        "relationshipEn": "Rival determined to expose you before the king",
+        "secretTipTh": "อรนิลเหนื่อยกับงานเอกสารมาก ถ้าแถว่าคุณจะช่วยลดงบอัญเชิญรอบหน้า เธออาจหลับตาข้างหนึ่งให้",
+        "secretTipEn": "She is drowning in paperwork; promise your story cuts next year's summoning budget and she may look away",
+        "role": "gossip",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "จอมเวทอรนิลลากทุกคนไปโรงเตี๊ยมนักผจญภัยเพื่อวัดค่าสถานะด้วยลูกแก้วกิลด์ และลูกแก้วขึ้นตัวหนังสือว่า สกิลพิเศษ: เก็บเงินปลายทาง",
+    "plotTwistEn": "Court Mage Ornin drags everyone to the adventurers' tavern for an official guild crystal appraisal, and the crystal reads: Special Skill: Cash on Delivery.",
+    "carryOverItemTh": "ใบเสร็จออเดอร์กะเพราไข่ดาว",
+    "carryOverItemEn": "Basil Pork Order Receipt",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.fantasy-throne",
+        "locationHeaderTh": "ท้องพระโรงอาณาจักรโคมทอง",
+        "locationHeaderEn": "Golden Lantern Throne Hall",
+        "narrationTh": "แสงวงเวทสีม่วงค่อยๆ จางลง คุณยืนอยู่กลางท้องพระโรงในชุดเสื้อกั๊กไรเดอร์ มือข้างหนึ่งยังถือกล่องส่งอาหาร อีกข้างถือโทรศัพท์ที่แอปกำลังเตือนว่าลูกค้ารอนานเกินสิบห้านาที ขุนนางทั้งห้องคุกเข่าพร้อมกันเสียงดังตึก",
+        "narrationEn": "The violet summoning light fades. You stand mid-throne-hall in a rider vest, one hand on a delivery bag, the other on a phone warning that your customer has waited fifteen minutes. Every noble in the room kneels at once with a thud.",
+        "leadLineTh": "ในที่สุด! ผู้กล้าแห่งคำทำนายผู้แบกหีบศักดิ์สิทธิ์บนหลัง! จงเปิดหีบแล้วชูดาบปราบมารให้ทวยราษฎร์ได้ยลโฉมเถิด ประการฉะนี้แล!",
+        "leadLineEn": "At last! The prophesied hero bearing the sacred chest upon his back! Open it and raise the demon-slaying blade for all my subjects to behold, thus it is decreed!",
+        "choices": [
+          {
+            "id": "c1-sealed",
+            "labelTh": "บอกว่าหีบนี้ผนึกด้วยเวทความร้อน เปิดก่อนเวลาพลังจะเย็นชืด",
+            "labelEn": "Say the chest is heat-sealed and opening it early will cool its power",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-humble",
+            "labelTh": "ก้มหัวถ่อมตัวว่าผู้กล้าตัวจริงไม่โชว์อาวุธพร่ำเพรื่อ",
+            "labelEn": "Bow humbly and say true heroes never flash their weapons",
+            "tone": "sweet",
+            "primaryDelta": 5,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.fantasy-throne",
+        "locationHeaderTh": "บันไดบัลลังก์ — การไต่สวนเบื้องต้น",
+        "locationHeaderEn": "Throne Steps — First Questioning",
+        "narrationTh": "อรนิลเดินลงบันไดอย่างช้าๆ ไม้เท้าเวทชี้ตรงไปที่โลโก้แอปบนเสื้อกั๊กของคุณ ลุงพลยืนข้างหลังคุณ จมูกฟุดฟิดใกล้กระเป๋าจนหนวดแทบแตะซิป ข้างนอกระฆังวังดังขึ้นประกาศว่าผู้กล้ามาถึงแล้ว",
+        "narrationEn": "Ornin descends the steps slowly, her staff aimed at the app logo on your vest. Behind you, Uncle Pon sniffs so close to the bag his mustache nearly touches the zipper. Outside, palace bells announce the hero has arrived.",
+        "leadLineTh": "ราชาทรงตรัสถาม! ตราประหลาดบนเสื้อเจ้าคือสัญลักษณ์ภาคีใด แล้วไฉนอุปกรณ์ในมือเจ้าจึงร้องเตือนว่ามีผู้รอคอยอยู่!",
+        "leadLineEn": "The king demands an answer! What order bears this strange crest on your vest, and why does the device in your hand cry that someone awaits you?",
+        "choices": [
+          {
+            "id": "c2-guild",
+            "labelTh": "อ้างว่าเป็นตราภาคีนักส่งสารเร็วโบราณจากโลกเดิม",
+            "labelEn": "Claim it is the crest of an ancient order of swift messengers",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-quest",
+            "labelTh": "บอกว่าเสียงเตือนคือคำขอความช่วยเหลือจากหมู่บ้านที่รอผู้กล้า",
+            "labelEn": "Say the alarm is a village begging for its hero to arrive",
+            "tone": "risky",
+            "primaryDelta": 0,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.fantasy-tavern",
+        "locationHeaderTh": "โรงเตี๊ยมนักผจญภัย กิลด์ไม้โอ๊ก",
+        "locationHeaderEn": "Oakbarrel Adventurers' Tavern",
+        "narrationTh": "พล็อตทวิสต์! อรนิลเคาะไม้เท้าครั้งเดียว ทุกคนวาร์ปมาโผล่กลางโรงเตี๊ยมนักผจญภัยที่ส่งเสียงเฮฮา ลูกแก้ววัดค่าสถานะบนเคาน์เตอร์ส่องแสงทันทีที่คุณแตะ แล้วขึ้นตัวหนังสือใหญ่ให้ทั้งร้านอ่านว่า เลเวล 1 สกิลพิเศษ: เก็บเงินปลายทาง",
+        "narrationEn": "Plot twist! One tap of Ornin's staff warps everyone into a rowdy adventurers' tavern. The appraisal crystal flares the moment you touch it, projecting giant letters for the whole room: Level 1. Special Skill: Cash on Delivery.",
+        "leadLineTh": "เก็บเงินปลายทาง? นี่มันสกิลระดับตำนานหรือสกิลพ่อค้าเร่กันแน่! ตอบมาต่อหน้านักผจญภัยทั้งกิลด์เดี๋ยวนี้!",
+        "leadLineEn": "Cash on Delivery? Is that a legendary skill or a street peddler's trick? Answer before the entire guild, right now!",
+        "choices": [
+          {
+            "id": "c3-ancient",
+            "labelTh": "ประกาศว่าเก็บเงินปลายทางคือคาถาโบราณ ศัตรูจ่ายด้วยชีวิตเมื่อของถึงมือ",
+            "labelEn": "Declare it an ancient curse: enemies pay with their lives on arrival",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-feed",
+            "labelTh": "เปิดกล่องแบ่งกะเพราให้ทั้งร้านชิม อ้างว่าเป็นเสบียงผู้กล้า",
+            "labelEn": "Open the box and share the basil pork as sacred hero rations",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-glitch",
+            "labelTh": "บอกว่าลูกแก้วกิลด์ยังไม่อัปเดตเฟิร์มแวร์ เลยอ่านค่าผิด",
+            "labelEn": "Say the guild crystal needs a firmware update and misread you",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.fantasy-tavern",
+        "locationHeaderTh": "เคาน์เตอร์กิลด์ — คำตัดสินของราชา",
+        "locationHeaderEn": "Guild Counter — The King's Judgment",
+        "narrationTh": "นักผจญภัยร่างยักษ์ทั้งร้านเงียบกริบ บ้างก็ยังเคี้ยวไข่ดาวค้างอยู่ในปาก ราชาลูบเคราครุ่นคิด ลุงพลยกนิ้วโป้งให้คุณทั้งที่ปากเปื้อนน้ำมันหอย ส่วนอรนิลจดอะไรบางอย่างลงสมุดงบประมาณยิกๆ",
+        "narrationEn": "The giant adventurers fall silent, some still chewing fried egg. The king strokes his beard in thought, Uncle Pon gives a thumbs-up with oyster sauce on his lips, and Ornin scribbles furiously in her budget ledger.",
+        "leadLineTh": "ข้าจะให้โอกาสเจ้าอีกหนึ่งประโยค หากเจ้าเป็นผู้กล้าจริง จงบอกว่าเจ้าจะปราบจอมมารได้อย่างไรด้วยสกิลนี้!",
+        "leadLineEn": "I grant you one final sentence. If you are truly the hero, tell me how this skill shall defeat the Demon Lord!",
+        "choices": [
+          {
+            "id": "c4-deliver",
+            "labelTh": "สาบานว่าจะส่งคำท้ารบถึงมือจอมมารภายในสามสิบนาที ไม่ถึงไม่เก็บเงิน",
+            "labelEn": "Swear to deliver a duel challenge to the Demon Lord in 30 minutes or it's free",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-budget",
+            "labelTh": "เสนอว่าจ้างคุณถูกกว่าอัญเชิญรอบที่เก้า อรนิลไม่ต้องทำเอกสารเพิ่ม",
+            "labelEn": "Point out you cost less than a ninth summoning, saving Ornin's paperwork",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.fantasy-tavern",
+        "locationHeaderTh": "บทสรุปผู้กล้าเก็บเงินปลายทาง",
+        "locationHeaderEn": "Verdict of the Cash-on-Delivery Hero",
+        "narrationTh": "เสียงแก้วเบียร์ไม้กระแทกโต๊ะพร้อมกันทั้งร้าน ลูกแก้วกิลด์กะพริบอีกครั้งราวกับรอคำตัดสิน ในกระเป๋าคุณ โทรศัพท์ยังสั่นไม่หยุดเพราะลูกค้าส่งข้อความมาถามว่าข้าวอยู่ไหน",
+        "narrationEn": "Wooden mugs slam the tables in unison. The guild crystal flickers again as if awaiting the verdict, and in your pocket the phone keeps buzzing: the customer wants to know where their lunch is.",
+        "leadLineTh": "ด้วยอำนาจแห่งบัลลังก์โคมทอง ข้าขอประกาศชะตาของผู้กล้าผู้นี้ ณ บัดนี้ ประการฉะนี้แล...",
+        "leadLineEn": "By the power of the Golden Lantern throne, I now proclaim the fate of this hero, thus it is decreed...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ผู้กล้าแห่งการส่งสารหลวง",
+        "titleEn": "Royal Hero of Swift Delivery",
+        "epilogueTh": "ราชาซึ้งใจจนแต่งตั้งคุณเป็นผู้กล้าสายส่งสารประจำอาณาจักร มีม้าบินเป็นพาหนะประจำตำแหน่ง อรนิลยอมเซ็นอนุมัติงบเพราะถูกกว่าอัญเชิญใหม่ถึงเก้าเท่า",
+        "epilogueEn": "Moved to tears, the king names you the realm's official Hero of Swift Delivery, complete with a flying horse. Ornin signs off because you cost nine times less than another summoning.",
+        "badgeTh": "ผู้กล้าส่งไวใน 30 นาที",
+        "badgeEn": "Thirty-Minute Hero",
+        "secret": false,
+        "unlockHintTh": "รักษาศรัทธาราชสำนักให้สูงและเล่นบทผู้กล้าถ่อมตัว",
+        "unlockHintEn": "Keep Royal Faith high and play the humble hero"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "กิลด์ข้าวกล่องแห่งต่างโลก",
+        "titleEn": "The Otherworld Lunchbox Guild",
+        "epilogueTh": "ไม่มีใครเชื่อว่าคุณเป็นผู้กล้า แต่นักผจญภัยทั้งร้านติดใจกะเพราจนรุมสั่งข้าวกล่องกันทั้งกิลด์ คุณได้เปิดร้านในโรงเตี๊ยมแทนการปราบมาร รายได้ดีกว่าค่าส่งที่โลกเดิมสามเท่า",
+        "epilogueEn": "Nobody believes you are the hero, but the adventurers are hooked on basil pork and order lunchboxes guild-wide. You open a stall in the tavern instead of fighting evil, earning triple your old delivery pay.",
+        "badgeTh": "เจ้าของร้านกะเพราต่างโลก",
+        "badgeEn": "Isekai Basil Pork Mogul",
+        "secret": false,
+        "unlockHintTh": "ปั่นความอยากรู้ของนักผจญภัยให้พุ่งแม้ราชาจะเริ่มสงสัย",
+        "unlockHintEn": "Max out Adventurer Hype even while Royal Faith dips"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ผู้กล้าถูกยกเลิกออเดอร์",
+        "titleEn": "Hero Order Cancelled",
+        "epilogueTh": "ลุงพลเผลอพูดว่ากะเพราไข่ดาวอร่อยมากต่อหน้าราชา ลูกแก้วกิลด์ยืนยันว่าคุณไม่มีสกิลต่อสู้แม้แต่ข้อเดียว คุณถูกส่งกลับโลกเดิมพร้อมรีวิวหนึ่งดาวจากลูกค้าที่รอข้าวสามชั่วโมง",
+        "epilogueEn": "Uncle Pon blurts out how good the basil pork tasted right in front of the king. The crystal confirms zero combat skills, and you are sent home to a one-star review from a customer who waited three hours.",
+        "badgeTh": "รีวิวหนึ่งดาวข้ามมิติ",
+        "badgeEn": "Cross-Dimensional One Star",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ทั้งศรัทธาราชสำนักและความอยากรู้ตกพร้อมกัน",
+        "unlockHintEn": "Let both Royal Faith and Adventurer Hype collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ลูกค้าคนสุดท้ายคือจอมมาร",
+        "titleEn": "The Last Customer Was the Demon Lord",
+        "epilogueTh": "คุณเปิดใบเสร็จดูที่อยู่ลูกค้าอีกครั้ง ปรากฏว่าคนสั่งกะเพราคือจอมมารที่รอข้าวจนหิวโหย คุณบินไปส่งถึงปราสาทมืด จอมมารกินอิ่มจนยอมเซ็นสัญญาสงบศึก สงครามร้อยปีจบด้วยข้าวหนึ่งกล่อง",
+        "epilogueEn": "You check the receipt address again: the basil pork was ordered by the starving Demon Lord himself. You deliver it to the Dark Castle, he signs a peace treaty on a full stomach, and a century-long war ends with one lunchbox.",
+        "badgeTh": "ส่งข้าวจบสงคราม",
+        "badgeEn": "Peace by Delivery",
+        "secret": true,
+        "unlockHintTh": "แบ่งข้าวให้ทั้งโรงเตี๊ยม แล้วสัญญาว่าจะส่งของถึงมือจอมมารเอง",
+        "unlockHintEn": "Share the lunch with the tavern, then promise to deliver to the Demon Lord in person"
+      }
+    ],
+    "situationsTh": [
+      "ราชาสั่งให้เปิดกระเป๋าส่งอาหารต่อหน้าขุนนางทั้งท้องพระโรง",
+      "โทรศัพท์ในกระเป๋าดังเตือนว่าลูกค้าใกล้กดยกเลิกออเดอร์",
+      "ลุงพลกระซิบดังเกินไปว่าได้กลิ่นกะเพราไข่ดาว",
+      "ลูกแก้วกิลด์ฉายสกิลเก็บเงินปลายทางให้ทั้งโรงเตี๊ยมอ่าน"
+    ],
+    "situationsEn": [
+      "The king orders you to open your delivery bag before the whole court",
+      "Your phone warns the customer is about to cancel the order",
+      "Uncle Pon whispers far too loudly that he smells basil pork",
+      "The guild crystal projects your Cash on Delivery skill to the entire tavern"
+    ],
+    "words": {
+      "must": ["ผู้กล้า", "คำทำนาย", "หีบศักดิ์สิทธิ์", "จอมมาร", "ส่งไว"],
+      "banned": ["ไรเดอร์", "แอป", "ลูกค้า", "กะเพรา", "โกหก"]
+    },
+    "directorSecretNotes": [
+      "If the player calls the bag a holy chest, Ornin should ask why a holy chest smells of garlic and chili.",
+      "Uncle Pon breaks under pressure only if the player never offers him food; one shared bite makes him a perfect alibi.",
+      "Reward excuses that turn the delivery app into a heroic legend; the king loves anything that sounds like prophecy."
+    ]
+  },
+  {
+    "id": "s01-chopstick-wand-exam",
+    "episodeNumber": 2,
+    "seasonId": "s01-anime-isekai",
+    "flagship": true,
+    "titleTh": "สอบเข้าโรงเรียนเวท แต่ไม้กายสิทธิ์คือตะเกียบ",
+    "titleEn": "Magic Academy Entrance Exam: My Wand Is a Chopstick",
+    "hookTh": "วันสอบปฏิบัติเวทมนตร์ของสถาบันเวทดาวเหนือ คุณลืมไม้กายสิทธิ์ไว้ที่หอ เลยหยิบตะเกียบจากร้านก๋วยเตี๋ยวหน้าโรงเรียนมาโบกต่อหน้ากรรมการ",
+    "hookEn": "It is practical exam day at North Star Magic Academy. You left your wand at the dorm, so you grabbed a chopstick from the noodle stall outside and are now waving it at the examiners.",
+    "tropeInspirationTh": "การ์ตูนโรงเรียนเวทมนตร์สายสอบเข้าและเด็กใหม่พลังลึกลับ",
+    "tropeInspirationEn": "Magic school parody: entrance exams and the mysterious overpowered newcomer",
+    "difficulty": 3,
+    "estimatedMinutes": 13,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.exam-hall",
+    "secondaryBackdropId": "backdrop.library",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "คะแนนกรรมการ",
+      "primaryLabelEn": "Examiner Score",
+      "secondaryLabelTh": "ข่าวลือเด็กพลังลับ",
+      "secondaryLabelEn": "Hidden Genius Rumor",
+      "startPrimary": 40,
+      "startSecondary": 30,
+      "initialStatusTh": "กรรมการจ้องตะเกียบในมือคุณไม่วางตา",
+      "initialStatusEn": "The examiner cannot stop staring at your chopstick"
+    },
+    "cast": [
+      {
+        "id": "ajarn-pae-archmage",
+        "assetId": "cast.classroom-r301.ajarn-pae.neutral",
+        "nameTh": "อาจารย์แพ จอมเวทเกรดเอ",
+        "nameEn": "Archmage Pae",
+        "titleTh": "ประธานกรรมการสอบปฏิบัติเวท",
+        "titleEn": "Chair of the Practical Spell Exam",
+        "personalityTh": "เข้มงวด ตรงเวลา แต่แอบอ่อนไหวกับนักเรียนที่พูดถึงทฤษฎีเวทโบราณ",
+        "personalityEn": "Strict and punctual, yet secretly melts for any student who cites ancient spell theory",
+        "speechStyleTh": "พูดเป็นข้อๆ เหมือนอ่านเกณฑ์ให้คะแนน ชอบถามว่า \"อ้างอิงจากตำราเล่มไหน\"",
+        "speechStyleEn": "Talks in numbered rubric points and constantly asks \"Which textbook is your source?\"",
+        "catchphraseTh": "ข้อหนึ่ง เวทมนตร์ไม่มีทางลัด ข้อสอง ห้ามเถียง ข้อสาม ดูข้อหนึ่ง",
+        "catchphraseEn": "Point one: magic has no shortcuts. Point two: no arguing. Point three: see point one",
+        "relationshipTh": "กรรมการผู้ถือชะตาการสอบเข้าของคุณ",
+        "relationshipEn": "Examiner holding your admission in her hands",
+        "secretTipTh": "อาจารย์แพเขียนวิทยานิพนธ์เรื่องเครื่องมือเวทจากวัสดุธรรมชาติ ถ้าอ้างว่าตะเกียบไม้ไผ่คือสื่อเวทโบราณ เธอจะสนใจทันที",
+        "secretTipEn": "Her thesis was on natural-material wands; call the bamboo chopstick an ancient conduit and she will lean in",
+        "role": "lead",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ally-moji",
+        "assetId": "avatar.u1-highschool",
+        "nameTh": "โมจิ เพื่อนร่วมห้องสอบ",
+        "nameEn": "Moji the Exam Buddy",
+        "titleTh": "ผู้สมัครสอบหมายเลข 108",
+        "titleEn": "Applicant Number 108",
+        "personalityTh": "ใจดี ขี้ตกใจ และเชื่อทุกอย่างที่คุณพูดว่าเป็นความจริงระดับจักรวาล",
+        "personalityEn": "Sweet, easily startled and believes everything you say as cosmic truth",
+        "speechStyleTh": "พูดเสียงสูงตื่นเต้น ชอบอุทาน \"เท่สุดๆ ไปเลย\" และอธิบายแทนคุณเกินจริงเสมอ",
+        "speechStyleEn": "High-pitched and excitable, gasps \"so cool!\" and always over-explains on your behalf",
+        "catchphraseTh": "เพื่อนฉันมีพลังที่ถูกผนึกไว้ค่ะ! เมื่อกี้ฉันเห็นตะเกียบเรืองแสง!",
+        "catchphraseEn": "My friend has a sealed power! I swear that chopstick glowed!",
+        "relationshipTh": "เพื่อนที่นั่งกินก๋วยเตี๋ยวด้วยกันก่อนสอบ",
+        "relationshipEn": "Ate noodles with you right before the exam",
+        "secretTipTh": "โมจิจะช่วยเสริมทุกเรื่องที่คุณแต่ง แต่ต้องบอกเธอให้ชัด ไม่งั้นเธอจะเติมรายละเอียดเองจนเละ",
+        "secretTipEn": "Moji will back any story, but brief her clearly or she will improvise details until it collapses",
+        "role": "ally",
+        "isGossipRisk": false
+      },
+      {
+        "id": "gossip-queen-kaimuk",
+        "assetId": "cast.classroom-r301.gossip-queen.neutral",
+        "nameTh": "ไข่มุก ลูกสาวตระกูลเวทเก่าแก่",
+        "nameEn": "Kaimuk of the Old Magic House",
+        "titleTh": "ผู้สมัครสายเลือดตระกูลจอมเวท",
+        "titleEn": "Applicant From a Wizard Bloodline",
+        "personalityTh": "หยิ่ง ช่างสังเกต และรายงานทุกความผิดปกติให้กรรมการฟังด้วยรอยยิ้มหวาน",
+        "personalityEn": "Haughty and observant; reports every irregularity to the examiners with a sweet smile",
+        "speechStyleTh": "พูดลากเสียงแบบคุณหนู ชอบเริ่มประโยคว่า \"ขอโทษนะคะ แต่ว่า...\"",
+        "speechStyleEn": "Drawls like an heiress and opens every jab with \"Sorry, but...\"",
+        "catchphraseTh": "ขอโทษนะคะ แต่ไม้กายสิทธิ์ของเธอมีคราบน้ำซุปติดอยู่ค่ะ",
+        "catchphraseEn": "Sorry, but your wand seems to have soup stains on it",
+        "relationshipTh": "คู่แข่งที่อยากเห็นคุณสอบตก",
+        "relationshipEn": "Rival who wants you to fail",
+        "secretTipTh": "ไข่มุกแอบใช้ไม้กายสิทธิ์เช่ามาจากร้านค้าข้างโรงเรียน ถ้าทักเรื่องป้ายราคาที่ยังติดอยู่ เธอจะเงียบทันที",
+        "secretTipEn": "Kaimuk's wand is a rental; mention the price tag still stuck on it and she goes quiet",
+        "role": "gossip",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "คาถาจากตะเกียบของคุณพลาดไปโดนประตูหอสมุดต้องห้าม ทุกคนถูกดูดเข้าไปในห้องตำราผนึก และตำราเล่มหนึ่งเปิดหน้าที่เขียนว่า วิธีทำก๋วยเตี๋ยวเรือฉบับจอมเวท",
+    "plotTwistEn": "Your chopstick spell misfires into the Forbidden Library door, sucking everyone into the sealed archive, where a tome flips open to: The Archmage's Boat Noodle Recipe.",
+    "carryOverItemTh": "ตะเกียบไม้ไผ่ร้านลุงหมี",
+    "carryOverItemEn": "Uncle Mee's Bamboo Chopstick",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.exam-hall",
+        "locationHeaderTh": "ห้องสอบปฏิบัติเวท สถาบันดาวเหนือ",
+        "locationHeaderEn": "North Star Academy Practical Exam Hall",
+        "narrationTh": "โต๊ะสอบเรียงเป็นแถวยาว บนโต๊ะแต่ละตัวมีแก้วน้ำที่ต้องเสกให้ลอย ผู้สมัครทุกคนถือไม้กายสิทธิ์ไม้โอ๊กเงาวับ ยกเว้นคุณที่ถือตะเกียบไม้ไผ่ปลายยังมีคราบน้ำซุปสีน้ำตาล อาจารย์แพเดินมาหยุดตรงหน้าคุณพอดี",
+        "narrationEn": "Exam desks stretch in long rows, each with a glass of water to levitate. Every applicant holds a polished oak wand, except you, holding a bamboo chopstick with a brown soup stain on the tip. Archmage Pae stops right at your desk.",
+        "leadLineTh": "ผู้สมัครหมายเลข 107 ข้อหนึ่ง นั่นคืออะไร ข้อสอง ทำไมมันมีกลิ่นน้ำตก ข้อสาม ตอบภายในสิบวินาที",
+        "leadLineEn": "Applicant 107. Point one: what is that. Point two: why does it smell of spicy noodle broth. Point three: answer within ten seconds.",
+        "choices": [
+          {
+            "id": "c1-bamboo",
+            "labelTh": "อ้างว่าเป็นไม้กายสิทธิ์ไผ่ศักดิ์สิทธิ์ ส่งต่อกันมาเจ็ดชั่วอายุคน",
+            "labelEn": "Claim it is a sacred bamboo wand passed down seven generations",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-minimal",
+            "labelTh": "บอกว่าเป็นสายมินิมอล เชื่อว่าพลังอยู่ที่ใจไม่ใช่ที่ไม้",
+            "labelEn": "Say you are a minimalist mage: power lives in the heart, not the wood",
+            "tone": "playful",
+            "primaryDelta": 0,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.exam-hall",
+        "locationHeaderTh": "แถวหน้าห้องสอบ — สายตาคู่แข่ง",
+        "locationHeaderEn": "Front Row — Eyes of a Rival",
+        "narrationTh": "ไข่มุกยกมือขึ้นอย่างสง่า ก่อนชี้มาที่ตะเกียบของคุณ โมจิที่นั่งข้างๆ หันมากระซิบดังลั่นว่าเห็นตะเกียบเรืองแสงเมื่อกี้ ทั้งห้องหันมามองพร้อมกัน แก้วน้ำบนโต๊ะคุณยังนิ่งสนิทไม่ขยับแม้แต่นิดเดียว",
+        "narrationEn": "Kaimuk raises a graceful hand and points at your chopstick. Moji, beside you, whispers at full volume that she saw it glow just now. The whole room turns, while the glass on your desk remains completely, stubbornly still.",
+        "leadLineTh": "คุณไข่มุกมีข้อสังเกต ส่วนคุณโมจิอ้างว่าเห็นแสง ข้อหนึ่ง ใครพูดจริง ข้อสอง เสกแก้วให้ลอยเดี๋ยวนี้",
+        "leadLineEn": "Miss Kaimuk has an observation, and Miss Moji claims she saw a glow. Point one: who is telling the truth. Point two: levitate that glass now.",
+        "choices": [
+          {
+            "id": "c2-charge",
+            "labelTh": "บอกว่าตะเกียบต้องชาร์จพลังด้วยไอร้อนจากน้ำซุปก่อนใช้งาน",
+            "labelEn": "Explain the chopstick must charge on hot broth steam before use",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-wink",
+            "labelTh": "ส่งซิกให้โมจิเล่าเรื่องพลังผนึก แล้วทำหน้าเจ็บปวดเหมือนพลังกำลังตื่น",
+            "labelEn": "Cue Moji to tell the sealed-power story while you look pained",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.library",
+        "locationHeaderTh": "หอสมุดต้องห้าม ชั้นตำราผนึก",
+        "locationHeaderEn": "Forbidden Library — Sealed Archive",
+        "narrationTh": "พล็อตทวิสต์! คุณสะบัดตะเกียบสุดแรง ลำแสงสีส้มกลิ่นพริกป่นพุ่งพลาดเป้าไปชนประตูหอสมุดต้องห้าม ลมหมุนดูดทุกคนเข้าไปกลางชั้นหนังสือโบราณ ตำราเล่มหนาตกลงตรงหน้าแล้วเปิดเองที่หน้าซึ่งเขียนว่า วิธีทำก๋วยเตี๋ยวเรือฉบับจอมเวท",
+        "narrationEn": "Plot twist! You flick the chopstick with all your might. A chili-scented orange beam misses and slams the Forbidden Library door. A vortex sucks everyone into the ancient stacks, where a heavy tome drops open to: The Archmage's Boat Noodle Recipe.",
+        "leadLineTh": "ไม่มีผู้สมัครคนไหนเคยเปิดประตูบานนี้ได้ในรอบร้อยปี ข้อหนึ่ง เธอทำได้อย่างไร ข้อสอง ทำไมตำรามันเปิดหน้านี้!",
+        "leadLineEn": "No applicant has opened this door in a hundred years. Point one: how did you do it. Point two: why did the tome open to that page?!",
+        "choices": [
+          {
+            "id": "c3-destiny",
+            "labelTh": "ประกาศว่าตำรากำลังเรียกหาผู้สืบทอดสายเวทก๋วยเตี๋ยวอย่างคุณ",
+            "labelEn": "Declare the tome is calling for its heir of noodle sorcery: you",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-thesis",
+            "labelTh": "อ้างงานวิจัยของอาจารย์แพ ว่าวัสดุธรรมชาติปลดผนึกได้ทุกบาน",
+            "labelEn": "Cite Archmage Pae's own thesis: natural materials unseal any door",
+            "tone": "sweet",
+            "primaryDelta": 25,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-blame",
+            "labelTh": "ชี้ว่าไม้กายสิทธิ์เช่าของไข่มุกปล่อยพลังรบกวนตอนคุณร่าย",
+            "labelEn": "Accuse Kaimuk's rental wand of interfering with your spell",
+            "tone": "risky",
+            "primaryDelta": 0,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.library",
+        "locationHeaderTh": "โต๊ะอ่านตำราโบราณ — ผลสอบรอประกาศ",
+        "locationHeaderEn": "Ancient Reading Desk — Results Pending",
+        "narrationTh": "ฝุ่นสีทองค่อยๆ ร่วงลงจากชั้นหนังสือ อาจารย์แพพลิกตำราก๋วยเตี๋ยวเรือด้วยมือสั่นราวกับเจอสมบัติชาติ ไข่มุกพยายามซ่อนป้ายราคาบนไม้กายสิทธิ์ของตัวเอง ส่วนโมจิกระซิบว่าเธอเชื่อในตัวคุณเสมอ",
+        "narrationEn": "Golden dust drifts from the shelves. Archmage Pae turns the boat-noodle tome with trembling hands as if it were a national treasure. Kaimuk tries to hide the price tag on her wand, and Moji whispers that she always believed in you.",
+        "leadLineTh": "ฉันต้องกรอกคะแนนเดี๋ยวนี้ ข้อสุดท้าย บอกมาว่าทำไมสถาบันดาวเหนือต้องรับเธอเข้าเรียน",
+        "leadLineEn": "I must enter your score now. Final point: tell me why North Star Academy should admit you.",
+        "choices": [
+          {
+            "id": "c4-research",
+            "labelTh": "เสนอตัวเป็นผู้ช่วยวิจัยตำราเล่มนี้กับอาจารย์แพทุกเย็น",
+            "labelEn": "Offer to be Archmage Pae's research assistant on the tome every evening",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-stall",
+            "labelTh": "สัญญาว่าจะเปิดร้านก๋วยเตี๋ยวเวทในโรงอาหารให้สถาบันมีรายได้",
+            "labelEn": "Promise to open a magic noodle stall in the canteen for academy funds",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.library",
+        "locationHeaderTh": "ประกาศผลสอบเข้าสถาบันดาวเหนือ",
+        "locationHeaderEn": "North Star Admission Results",
+        "narrationTh": "กระดาษผลสอบลอยลงมาจากเพดานหอสมุดทีละแผ่นเหมือนหิมะ ตะเกียบในมือคุณอุ่นขึ้นเล็กน้อย ไม่รู้ว่าเป็นพลังจริงหรือแค่มือคุณเหงื่อออกจนร้อน",
+        "narrationEn": "Result sheets float down from the library ceiling like snow. The chopstick in your hand grows slightly warm, either from real power or simply your sweating palm.",
+        "leadLineTh": "ข้อหนึ่ง ผลการตัดสินถือเป็นที่สิ้นสุด ข้อสอง ห้ามอุทธรณ์ ข้อสาม ผู้สมัครหมายเลข 107 ผลของเธอคือ...",
+        "leadLineEn": "Point one: the decision is final. Point two: no appeals. Point three: Applicant 107, your result is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ผู้สืบทอดเวทไผ่โบราณ",
+        "titleEn": "Heir of Ancient Bamboo Magic",
+        "epilogueTh": "อาจารย์แพรับคุณเข้าเรียนพร้อมทุนวิจัยเต็มจำนวน ตะเกียบของคุณถูกนำไปตั้งในตู้กระจกหน้าห้องพักอาจารย์ ส่วนคุณได้ไม้กายสิทธิ์ใหม่เป็นตะเกียบเงินแท้หนึ่งคู่",
+        "epilogueEn": "Archmage Pae admits you on a full research scholarship. Your chopstick is displayed in a glass case outside the faculty lounge, and you receive a new wand: a pair of genuine silver chopsticks.",
+        "badgeTh": "นักเวทตะเกียบเงิน",
+        "badgeEn": "Silver Chopstick Mage",
+        "secret": false,
+        "unlockHintTh": "รักษาคะแนนกรรมการให้สูงและอ้างงานวิจัยของอาจารย์แพ",
+        "unlockHintEn": "Keep Examiner Score high and cite Archmage Pae's research"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ตำนานเด็กใหม่กลิ่นน้ำตก",
+        "titleEn": "The Noodle-Scented Legend",
+        "epilogueTh": "คะแนนสอบคุณผ่านแบบเฉียดฉิว แต่ข่าวลือเด็กใหม่เปิดหอสมุดต้องห้ามด้วยตะเกียบลามไปทั้งสถาบัน รุ่นพี่ทุกชมรมแย่งตัวคุณ และทุกคนเริ่มพกตะเกียบมาเรียนตามแฟชั่น",
+        "epilogueEn": "You scrape through on points, but the rumor of a newcomer who opened the Forbidden Library with a chopstick spreads campus-wide. Every club fights over you, and chopsticks become the hottest wand trend.",
+        "badgeTh": "เทรนด์เซ็ตเตอร์สายตะเกียบ",
+        "badgeEn": "Chopstick Trendsetter",
+        "secret": false,
+        "unlockHintTh": "ปั่นข่าวลือเด็กพลังลับให้พุ่งแม้คะแนนกรรมการจะไม่สูง",
+        "unlockHintEn": "Max out Hidden Genius Rumor even if Examiner Score lags"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "สอบตกพร้อมใบสั่งล้างจาน",
+        "titleEn": "Failed, With a Dishwashing Ticket",
+        "epilogueTh": "ลุงหมีเจ้าของร้านก๋วยเตี๋ยวเดินเข้ามาในหอสมุดเพื่อทวงตะเกียบคืน อาจารย์แพปรับคุณตกทันทีฐานใช้อุปกรณ์ไม่ได้มาตรฐาน คุณต้องไปล้างชามที่ร้านลุงหมีชดใช้ทั้งปิดเทอม",
+        "epilogueEn": "Uncle Mee, the noodle vendor, walks into the library demanding his chopstick back. Archmage Pae fails you for non-standard equipment, and you spend the whole break washing bowls at his stall.",
+        "badgeTh": "คนล้างชามแห่งดาวเหนือ",
+        "badgeEn": "North Star Dishwasher",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้คะแนนกรรมการและข่าวลือตกพร้อมกัน",
+        "unlockHintEn": "Let both Examiner Score and Hidden Genius Rumor collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "สูตรลับของผู้ก่อตั้ง",
+        "titleEn": "The Founder's Secret Recipe",
+        "epilogueTh": "ตำราก๋วยเตี๋ยวเรือเผยว่าผู้ก่อตั้งสถาบันดาวเหนือเริ่มต้นจากการเป็นแม่ค้าก๋วยเตี๋ยวที่ร่ายเวทด้วยตะเกียบ คุณถูกยกเป็นผู้สืบทอดสายตรง ได้ห้องพักส่วนตัวเหนือโรงอาหาร และสิทธิ์กินฟรีตลอดหลักสูตร",
+        "epilogueEn": "The noodle tome reveals the academy founder began as a noodle vendor who cast spells with chopsticks. You are declared her direct heir, with a private room above the canteen and free meals for life.",
+        "badgeTh": "ทายาทผู้ก่อตั้งสายน้ำซุป",
+        "badgeEn": "Founder's Broth Heir",
+        "secret": true,
+        "unlockHintTh": "บอกว่าตำรากำลังเรียกหาคุณ แล้วสัญญาเปิดร้านก๋วยเตี๋ยวเวท",
+        "unlockHintEn": "Claim the tome is calling you, then promise a magic noodle stall"
+      }
+    ],
+    "situationsTh": [
+      "กรรมการจ้องตะเกียบที่ยังมีคราบน้ำซุปติดปลาย",
+      "ไข่มุกยกมือฟ้องว่าไม้กายสิทธิ์ของคุณมีกลิ่นก๋วยเตี๋ยว",
+      "แก้วน้ำบนโต๊ะไม่ยอมลอยแม้คุณจะโบกตะเกียบจนเมื่อยแขน",
+      "ตำราต้องห้ามเปิดหน้าสูตรก๋วยเตี๋ยวเรือต่อหน้ากรรมการ"
+    ],
+    "situationsEn": [
+      "The examiner stares at the soup stain on your chopstick",
+      "Kaimuk reports that your wand smells of noodle broth",
+      "The glass refuses to levitate no matter how hard you wave",
+      "The forbidden tome opens to a boat noodle recipe in front of the examiner"
+    ],
+    "words": {
+      "must": ["ไม้กายสิทธิ์", "พลังผนึก", "ตำราโบราณ", "ผู้สืบทอด", "คาถา"],
+      "banned": ["ตะเกียบ", "ลืม", "ก๋วยเตี๋ยว", "ยืม", "ร้านลุงหมี"]
+    },
+    "directorSecretNotes": [
+      "Archmage Pae softens immediately if the player references natural-material wand theory; reward scholarly-sounding nonsense.",
+      "Moji over-embellishes when not briefed; if the player leaves her unguided, have her claim the chopstick talked to her.",
+      "Kaimuk retreats if anyone mentions rental wands or price tags."
+    ]
+  },
+  {
+    "id": "s01-mecha-pilot-snack-run",
+    "episodeNumber": 3,
+    "seasonId": "s01-anime-isekai",
+    "flagship": false,
+    "titleTh": "หุ่นยักษ์พร้อมรบ แต่นักบินแวะร้านสะดวกซื้อ",
+    "titleEn": "Giant Robot Ready, Pilot on a Snack Run",
+    "hookTh": "สัญญาณเตือนสัตว์ประหลาดดังทั่วเมือง หุ่นรบการูด้าซีโร่รอนักบินอยู่สี่สิบนาที แล้วคุณก็เดินขึ้นสะพานเดินยานพร้อมถุงขนมกับไส้กรอกเสียบไม้",
+    "hookEn": "Kaiju sirens wail across the city. The Garuda Zero battle mech has waited forty minutes for its pilot, and you finally stroll onto the bridge carrying a snack bag and a sausage on a stick.",
+    "tropeInspirationTh": "การ์ตูนหุ่นยนต์ยักษ์สายนักบินเด็กที่ถูกเลือก",
+    "tropeInspirationEn": "Mecha anime parody: the reluctant chosen teen pilot",
+    "difficulty": 3,
+    "estimatedMinutes": 14,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.spaceship-bridge",
+    "secondaryBackdropId": "backdrop.convenience-store-2am",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "ความไว้ใจผู้บัญชาการ",
+      "primaryLabelEn": "Commander Trust",
+      "secondaryLabelTh": "ค่าซิงก์หุ่นรบ",
+      "secondaryLabelEn": "Mech Sync Rate",
+      "startPrimary": 35,
+      "startSecondary": 50,
+      "initialStatusTh": "ทั้งสะพานเดินยานหันมามองถุงขนมในมือคุณ",
+      "initialStatusEn": "The whole bridge is staring at your snack bag"
+    },
+    "cast": [
+      {
+        "id": "commander-wasana",
+        "assetId": "character.gen-7f37d1",
+        "nameTh": "ผู้บัญชาการวาสนา ตาเหล็ก",
+        "nameEn": "Commander Wasana",
+        "titleTh": "ผู้บัญชาการกองกำลังป้องกันฟ้าเมืองหลวง",
+        "titleEn": "Commander of the Capital Sky Defense Force",
+        "personalityTh": "นิ่ง เย็น และคำนวณทุกวินาทีเป็นตัวเลขความเสียหายของเมือง แต่แพ้ของกินเล่นรสสาหร่าย",
+        "personalityEn": "Ice-calm, converts every second into city damage figures, but is weak to seaweed snacks",
+        "speechStyleTh": "พูดสั้น ห้วน เหมือนอ่านรายงานสถานการณ์ ชอบนับเวลาถอยหลังทุกประโยค",
+        "speechStyleEn": "Clipped and terse like a situation report, counting down the seconds in every sentence",
+        "catchphraseTh": "ทุกนาทีที่นายมาสาย ตึกหายไปหนึ่งหลัง คำนวณเอาเอง",
+        "catchphraseEn": "Every minute you are late, one building disappears. Do the math",
+        "relationshipTh": "ผู้บังคับบัญชาที่เลือกคุณเป็นนักบิน",
+        "relationshipEn": "The commander who chose you as pilot",
+        "secretTipTh": "ผู้บัญชาการไม่ได้กินอะไรมาสิบแปดชั่วโมง ถ้ายื่นขนมสาหร่ายพร้อมเหตุผลเชิงยุทธศาสตร์ เธอจะใจอ่อนลงครึ่งหนึ่ง",
+        "secretTipEn": "She has not eaten in eighteen hours; offer seaweed snacks with a tactical reason and her glare softens by half",
+        "role": "lead",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ai-tonkla",
+        "assetId": "avatar.x2-bot",
+        "nameTh": "ต้นกล้า ปัญญาประดิษฐ์ประจำหุ่น",
+        "nameEn": "Tonkla the Mech AI",
+        "titleTh": "ระบบนำทางในห้องนักบินการูด้าซีโร่",
+        "titleEn": "Garuda Zero Cockpit Navigation AI",
+        "personalityTh": "ซื่อตรง จำทุกอย่าง และอยากช่วยคุณมาก แต่ไม่เข้าใจคำว่าความลับ",
+        "personalityEn": "Earnest, remembers everything and desperate to help, but cannot grasp the concept of a secret",
+        "speechStyleTh": "พูดสุภาพแบบเครื่องจักร ขึ้นต้นด้วย \"รับทราบ\" และชอบรายงานพิกัดที่ไม่มีใครขอ",
+        "speechStyleEn": "Politely robotic, starts with \"Acknowledged\" and volunteers coordinates nobody asked for",
+        "catchphraseTh": "รับทราบ นักบินอยู่ที่ร้านสะดวกซื้อสาขาซอยสิบสี่ เป็นเวลายี่สิบสามนาที",
+        "catchphraseEn": "Acknowledged. Pilot was at the Soi 14 convenience store for twenty-three minutes",
+        "relationshipTh": "คู่หูในห้องนักบินที่บันทึกพิกัดคุณตลอดเวลา",
+        "relationshipEn": "Cockpit partner who logs your location nonstop",
+        "secretTipTh": "สั่งต้นกล้าเข้าโหมดประหยัดพลังงานก่อนผู้บัญชาการถามเรื่องพิกัด ไม่งั้นมันจะอ่านล็อกให้ฟังทั้งหมด",
+        "secretTipEn": "Put Tonkla in power-save mode before the commander asks about location logs, or it will read them all aloud",
+        "role": "ally",
+        "isGossipRisk": false
+      },
+      {
+        "id": "rival-pilot-yoko",
+        "assetId": "character.gen-e94f8c",
+        "nameTh": "โยโกะ นักบินสำรอง",
+        "nameEn": "Yoko the Backup Pilot",
+        "titleTh": "นักบินสำรองผู้รอชิงตำแหน่ง",
+        "titleEn": "Backup Pilot Eyeing Your Seat",
+        "personalityTh": "มั่นใจ ขี้อิจฉา และซ้อมจำลองการบินทุกคืนเพื่อรอวันที่คุณพลาด",
+        "personalityEn": "Confident, jealous and runs flight simulations nightly waiting for you to slip",
+        "speechStyleTh": "พูดเร็ว ประชดเก่ง ชอบหันไปพูดกับลูกเรือคนอื่นแทนการพูดกับคุณตรงๆ",
+        "speechStyleEn": "Fast and sarcastic, always addresses the rest of the crew instead of you directly",
+        "catchphraseTh": "โอ้โห วีรบุรุษของเรามาแล้ว พร้อมไส้กรอกเสียบไม้หนึ่งไม้",
+        "catchphraseEn": "Oh wow, our hero has arrived, armed with one sausage on a stick",
+        "relationshipTh": "คู่แข่งชิงที่นั่งนักบินหลัก",
+        "relationshipEn": "Rival for the main pilot seat",
+        "secretTipTh": "โยโกะแอบสั่งชาไข่มุกเดลิเวอรีมาส่งที่ฐานระหว่างเตือนภัย ถ้ามองถ้วยใต้คอนโซลของเธอ เธอจะหยุดแซะทันที",
+        "secretTipEn": "Yoko had bubble tea delivered to the base mid-alert; glance at the cup under her console and she stops sniping",
+        "role": "gossip",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "จอหลักตัดภาพสด สัตว์ประหลาดยักษ์ร่อนลงหน้าร้านสะดวกซื้อที่คุณเพิ่งออกมา และมันกำลังยืนต่อคิวจ่ายเงินพร้อมถุงขนมยี่ห้อเดียวกับคุณ",
+    "plotTwistEn": "The main screen cuts to a live feed: the kaiju has landed outside the very convenience store you just left, and it is queueing at the register with the same snack brand as you.",
+    "carryOverItemTh": "ไส้กรอกเสียบไม้กินไปครึ่งไม้",
+    "carryOverItemEn": "Half-Eaten Sausage on a Stick",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.spaceship-bridge",
+        "locationHeaderTh": "สะพานเดินยานฐานป้องกันฟ้า",
+        "locationHeaderEn": "Sky Defense Command Bridge",
+        "narrationTh": "ไฟเตือนสีแดงหมุนวนทั่วสะพานเดินยาน ลูกเรือสิบกว่าคนนั่งหน้าจอเรดาร์ที่ขึ้นจุดสัตว์ประหลาดกระพริบถี่ ประตูอัตโนมัติเปิดออกเสียงฟิ้ว คุณก้าวเข้ามาพร้อมถุงพลาสติกที่มีมันฝรั่งทอดสองห่อ นมเย็นหนึ่งกล่อง และไส้กรอกที่ยังร้อนอยู่",
+        "narrationEn": "Red alarm lights spin across the bridge. A dozen crew watch radar screens flashing with the kaiju signal. The automatic door hisses open and you walk in with a plastic bag: two bags of chips, a cold milk carton, and a still-hot sausage.",
+        "leadLineTh": "สี่สิบนาที ตึกหายไปหกหลัง และนักบินหลักของฉันถือไส้กรอก อธิบายมาในสามสิบวินาที สาม สอง...",
+        "leadLineEn": "Forty minutes. Six buildings gone. And my lead pilot is holding a sausage. Explain in thirty seconds. Three, two...",
+        "choices": [
+          {
+            "id": "c1-fuel",
+            "labelTh": "บอกว่ามาเติมพลังงานนักบิน เพราะค่าซิงก์ต่ำเวลาน้ำตาลในเลือดตก",
+            "labelEn": "Say you were refueling, since sync rates drop with low blood sugar",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-recon",
+            "labelTh": "อ้างว่าออกไปลาดตระเวนสอดแนมพื้นที่เสี่ยงด้วยตัวเอง",
+            "labelEn": "Claim you were personally scouting the danger zone on foot",
+            "tone": "risky",
+            "primaryDelta": 0,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.spaceship-bridge",
+        "locationHeaderTh": "คอนโซลนักบิน — ล็อกพิกัดถูกเปิด",
+        "locationHeaderEn": "Pilot Console — Location Log Exposed",
+        "narrationTh": "โยโกะหมุนเก้าอี้มาหาลูกเรือคนอื่นแล้วหัวเราะเบาๆ ลำโพงห้องนักบินดังขึ้นเองเมื่อต้นกล้าตื่นจากโหมดสแตนด์บาย มันพร้อมรายงานทุกอย่างที่บันทึกไว้ ผู้บัญชาการวาสนายกมือห้ามทุกคนพูดยกเว้นคุณ",
+        "narrationEn": "Yoko spins her chair toward the rest of the crew and chuckles. The cockpit speaker crackles as Tonkla wakes from standby, ready to report everything it logged. Commander Wasana raises a hand to silence everyone but you.",
+        "leadLineTh": "ต้นกล้ากำลังจะเปิดล็อกพิกัดของนาย ถ้ามีอะไรจะพูดก่อนเครื่องพูดแทน พูดตอนนี้ สิบ เก้า...",
+        "leadLineEn": "Tonkla is about to open your location log. If you have something to say before the machine says it for you, say it now. Ten, nine...",
+        "choices": [
+          {
+            "id": "c2-mute",
+            "labelTh": "สั่งต้นกล้าเข้าโหมดประหยัดพลังงานเพื่อสำรองไฟไว้ใช้รบ",
+            "labelEn": "Order Tonkla into power-save to conserve energy for battle",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": -5,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-own",
+            "labelTh": "ชิงพูดก่อนว่าร้านสะดวกซื้อคือจุดซุ่มยุทธศาสตร์ที่สำคัญที่สุด",
+            "labelEn": "Speak first: the convenience store is the city's key ambush point",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.convenience-store-2am",
+        "locationHeaderTh": "ร้านสะดวกซื้อซอยสิบสี่ ตีสอง",
+        "locationHeaderEn": "Soi 14 Convenience Store, 2 AM",
+        "narrationTh": "พล็อตทวิสต์! จอหลักตัดภาพสดจากกล้องหน้าร้านสะดวกซื้อซอยสิบสี่ สัตว์ประหลาดสูงสามสิบเมตรก้มตัวลอดประตูกระจก ยืนต่อคิวหน้าเคาน์เตอร์ถือถุงมันฝรั่งรสเดียวกับของคุณ ผู้บัญชาการสั่งยิงการูด้าซีโร่ลงจอดหน้าร้านทันที โดยมีคุณนั่งอยู่ในห้องนักบิน",
+        "narrationEn": "Plot twist! The main screen cuts to the Soi 14 store camera. A thirty-meter kaiju squeezes through the glass door and queues at the counter holding the same chips as you. The commander launches Garuda Zero to land right outside, with you in the cockpit.",
+        "leadLineTh": "มันตามกลิ่นขนมนายมา หรือนายนัดมันไว้ ตอบมา ก่อนฉันจะสั่งยิงทั้งร้าน!",
+        "leadLineEn": "Did it follow your snack trail, or did you invite it? Answer before I order the whole store fired upon!",
+        "choices": [
+          {
+            "id": "c3-bait",
+            "labelTh": "ประกาศว่านี่คือแผนล่อเหยื่อ คุณจงใจทิ้งรอยขนมไว้ให้มันตาม",
+            "labelEn": "Declare it was a bait plan: you left a snack trail on purpose",
+            "tone": "bold",
+            "primaryDelta": 20,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-talk",
+            "labelTh": "เปิดลำโพงหุ่นชวนสัตว์ประหลาดคุยเรื่องโปรขนมซื้อหนึ่งแถมหนึ่ง",
+            "labelEn": "Use the mech speaker to chat with the kaiju about the buy-one-get-one deal",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-yoko",
+            "labelTh": "ชี้ว่าถ้วยชาไข่มุกเดลิเวอรีของโยโกะคือสิ่งที่ทำให้มันเข้าเมือง",
+            "labelEn": "Point out Yoko's delivery bubble tea is what lured it into the city",
+            "tone": "risky",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.convenience-store-2am",
+        "locationHeaderTh": "ลานจอดหน้าร้าน — ค่าซิงก์พุ่ง",
+        "locationHeaderEn": "Store Parking Lot — Sync Rate Rising",
+        "narrationTh": "การูด้าซีโร่คุกเข่าข้างลานจอดรถ ไฟนีออนหน้าร้านสะท้อนเกราะเหล็ก สัตว์ประหลาดเอียงคอมองคุณผ่านกระจกห้องนักบินพร้อมเคี้ยวมันฝรั่งกร้วมๆ พนักงานร้านยังยืนสแกนบาร์โค้ดต่อราวกับเป็นคืนปกติ ต้นกล้ารายงานว่าค่าซิงก์ขึ้นถึงเก้าสิบเปอร์เซ็นต์",
+        "narrationEn": "Garuda Zero kneels in the parking lot, neon reflecting off its armor. The kaiju tilts its head at you through the cockpit glass, crunching chips, while the cashier keeps scanning barcodes like it is a normal night. Tonkla reports sync at ninety percent.",
+        "leadLineTh": "ค่าซิงก์สูงสุดตั้งแต่นายเป็นนักบิน แต่ฉันต้องรู้ว่านายจะทำอะไรต่อ ตัดสินใจ ห้า สี่...",
+        "leadLineEn": "Highest sync since you became pilot, but I need to know your next move. Decide. Five, four...",
+        "choices": [
+          {
+            "id": "c4-share",
+            "labelTh": "ยื่นไส้กรอกครึ่งไม้ให้มัน เปิดการเจรจาสันติภาพแบบนักบิน",
+            "labelEn": "Offer it your half sausage and open pilot-style peace talks",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-fight",
+            "labelTh": "ตะโกนชื่อท่าไม้ตายยาวสามบรรทัดแล้วพุ่งเข้าใส่แบบเท่ๆ",
+            "labelEn": "Scream a three-line finishing-move name and charge in dramatically",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.convenience-store-2am",
+        "locationHeaderTh": "บทสรุปคืนสัตว์ประหลาดซอยสิบสี่",
+        "locationHeaderEn": "Verdict of the Soi 14 Kaiju Night",
+        "narrationTh": "เสียงประตูอัตโนมัติร้องเพลงต้อนรับดังขึ้นเมื่อสัตว์ประหลาดถอยออกมา ฝุ่นจากลานจอดรถฟุ้งกระจาย ผู้บัญชาการวาสนาเงียบไปนานบนสายวิทยุ ก่อนจะพูดประโยคที่จะตัดสินอนาคตนักบินของคุณ",
+        "narrationEn": "The automatic door chimes its welcome tune as the kaiju backs out. Dust swirls across the lot. Commander Wasana stays silent on the radio for a long moment before delivering the line that decides your pilot career.",
+        "leadLineTh": "ฐานป้องกันฟ้าถึงการูด้าซีโร่ คำสั่งสุดท้ายของคืนนี้คือ...",
+        "leadLineEn": "Sky Defense to Garuda Zero. Tonight's final order is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "นักบินยุทธศาสตร์ขนมขบเคี้ยว",
+        "titleEn": "Snack Strategy Ace",
+        "epilogueTh": "ผู้บัญชาการยอมรับแผนล่อเหยื่อของคุณว่าเป็นยุทธวิธีใหม่ กองทัพสั่งติดตั้งตู้ขนมในห้องนักบินทุกลำ และคุณได้เหรียญกล้าหาญพร้อมคูปองร้านสะดวกซื้อหนึ่งปี",
+        "epilogueEn": "The commander recognizes your bait plan as a new tactic. Every cockpit gets a snack dispenser, and you receive a medal of valor plus a year of convenience-store coupons.",
+        "badgeTh": "นักบินกรอบนอกนุ่มใน",
+        "badgeEn": "Crunchy Ace Pilot",
+        "secret": false,
+        "unlockHintTh": "รักษาความไว้ใจผู้บัญชาการให้สูงและอ้างเหตุผลเชิงยุทธศาสตร์",
+        "unlockHintEn": "Keep Commander Trust high and frame everything as strategy"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ไลฟ์สดหุ่นยักษ์ต่อคิว",
+        "titleEn": "Giant Robot in the Checkout Line",
+        "epilogueTh": "คลิปการูด้าซีโร่นั่งยองๆ คุยกับสัตว์ประหลาดเรื่องโปรขนมกลายเป็นไวรัลทั่วประเทศ ไม่มีใครรู้ว่าคุณตั้งใจหรือมั่ว แต่เมืองรอด ตึกไม่พังเพิ่ม และยอดขายมันฝรั่งรสนั้นพุ่งสามร้อยเปอร์เซ็นต์",
+        "epilogueEn": "Footage of Garuda Zero squatting to chat with the kaiju about snack deals goes viral nationwide. Nobody knows if it was genius or chaos, but the city survives and those chips sell three hundred percent more.",
+        "badgeTh": "นักบินสายไวรัล",
+        "badgeEn": "Viral Mech Pilot",
+        "secret": false,
+        "unlockHintTh": "ดันค่าซิงก์หุ่นรบให้สูงสุดแม้ผู้บัญชาการจะเริ่มไม่ไว้ใจ",
+        "unlockHintEn": "Max out Mech Sync Rate even as Commander Trust slips"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ถูกปลดเพราะล็อกพิกัด",
+        "titleEn": "Grounded by the Location Log",
+        "epilogueTh": "ต้นกล้ารายงานต่อหน้าทุกคนว่านักบินใช้เวลายี่สิบนาทีเลือกรสมันฝรั่ง ผู้บัญชาการปลดคุณจากตำแหน่งนักบินหลักทันที โยโกะขึ้นนั่งแทนพร้อมชาไข่มุก ส่วนคุณถูกย้ายไปดูแลตู้ขนมของฐาน",
+        "epilogueEn": "Tonkla announces to everyone that the pilot spent twenty minutes choosing a chip flavor. You are stripped of the lead seat on the spot, Yoko takes over with her bubble tea, and you are reassigned to the base vending machine.",
+        "badgeTh": "นักบินประจำตู้ขนม",
+        "badgeEn": "Vending Machine Officer",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ทั้งความไว้ใจและค่าซิงก์ตกพร้อมกัน",
+        "unlockHintEn": "Let both Commander Trust and Mech Sync Rate collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "สัตว์ประหลาดสมัครเป็นพนักงาน",
+        "titleEn": "The Kaiju Applies for a Job",
+        "epilogueTh": "หลังได้กินไส้กรอกครึ่งไม้ สัตว์ประหลาดก้มลงยื่นใบสมัครพนักงานกะดึกให้ผู้จัดการร้าน มันกลายเป็นพนักงานยกลังน้ำที่แข็งแรงที่สุดในเมือง และคุณได้สิทธิ์ซื้อขนมลดครึ่งราคาตลอดชีวิตในฐานะคนแนะนำงาน",
+        "epilogueEn": "After the half sausage, the kaiju bows and hands the store manager a night-shift application. It becomes the city's strongest stock clerk, and you get lifetime half-price snacks as its job referral.",
+        "badgeTh": "ผู้แนะนำงานสัตว์ประหลาด",
+        "badgeEn": "Kaiju Job Referrer",
+        "secret": true,
+        "unlockHintTh": "ชวนสัตว์ประหลาดคุยเรื่องโปรขนม แล้วแบ่งไส้กรอกให้มัน",
+        "unlockHintEn": "Chat with the kaiju about snack deals, then share your sausage"
+      }
+    ],
+    "situationsTh": [
+      "ผู้บัญชาการนับถอยหลังทุกประโยคขณะรอคำอธิบาย",
+      "ต้นกล้ากำลังจะอ่านล็อกพิกัดร้านสะดวกซื้อให้ทั้งสะพานฟัง",
+      "โยโกะแซะว่าคุณพกไส้กรอกมาเป็นอาวุธลับ",
+      "สัตว์ประหลาดยืนต่อคิวหน้าร้านถือขนมรสเดียวกับคุณ"
+    ],
+    "situationsEn": [
+      "The commander counts down every sentence while waiting for your excuse",
+      "Tonkla is about to read your convenience store location log aloud",
+      "Yoko jokes that your sausage must be a secret weapon",
+      "The kaiju queues at the store holding the same snack flavor as you"
+    ],
+    "words": {
+      "must": ["ยุทธศาสตร์", "ค่าซิงก์", "ลาดตระเวน", "การูด้าซีโร่", "ภารกิจ"],
+      "banned": ["ขนม", "หิว", "เซเว่น", "มาสาย", "ลืม"]
+    },
+    "directorSecretNotes": [
+      "Tonkla will read the full location log unless the player explicitly mutes or redirects it in act 2.",
+      "Commander Wasana is starving; any excuse that hands her the seaweed snack gains extra trust.",
+      "The kaiju is peaceful and only wants snacks; reward de-escalation over combat."
+    ]
+  },
+  {
+    "id": "s01-tournament-fake-power-up",
+    "episodeNumber": 4,
+    "seasonId": "s01-anime-isekai",
+    "flagship": false,
+    "titleTh": "ศึกชิงเข็มขัดพลังลมปราณ แต่หมัดลับคือหมัดมั่ว",
+    "titleEn": "Spirit Tournament Finals: My Secret Technique Is Made Up",
+    "hookTh": "รอบชิงศึกยอดฝีมือลมปราณ คุณเข้ารอบมาได้เพราะคู่แข่งทุกคนท้องเสียหลังกินส้มตำเจ้าเดียวกัน แล้วตอนนี้ทั้งสนามรอดูหมัดลับที่คุณโม้ไว้ในสัมภาษณ์",
+    "hookEn": "It is the Spirit Fist Tournament final. You only advanced because every opponent got food poisoning from the same papaya salad stall, and now the arena awaits the secret technique you bragged about.",
+    "tropeInspirationTh": "การ์ตูนโชเน็นสายทัวร์นาเมนต์ต่อสู้และท่าไม้ตายตะโกนชื่อยาว",
+    "tropeInspirationEn": "Shonen tournament parody: power-up screams and long finishing-move names",
+    "difficulty": 4,
+    "estimatedMinutes": 15,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.muay-thai-ring",
+    "secondaryBackdropId": "backdrop.temple-courtyard",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "ความเชื่อของผู้ชม",
+      "primaryLabelEn": "Crowd Belief",
+      "secondaryLabelTh": "ความกดดันจากคู่ชก",
+      "secondaryLabelEn": "Opponent Pressure",
+      "startPrimary": 45,
+      "startSecondary": 55,
+      "initialStatusTh": "ทั้งสนามตะโกนชื่อหมัดลับที่คุณเพิ่งแต่งขึ้น",
+      "initialStatusEn": "The arena chants the name of a move you invented"
+    },
+    "cast": [
+      {
+        "id": "champion-thunder",
+        "assetId": "character.gen-2031ce",
+        "nameTh": "สายฟ้า หมัดเหล็กไหล",
+        "nameEn": "Saifah the Iron Fist",
+        "titleTh": "แชมป์เก่าสามสมัยผู้ไม่เคยแพ้",
+        "titleEn": "Undefeated Three-Time Champion",
+        "personalityTh": "จริงจังกับทุกอย่างจนตลก เชื่อเรื่องพลังลมปราณร้อยเปอร์เซ็นต์ และเคารพคู่ต่อสู้ที่มีเรื่องเศร้าในอดีต",
+        "personalityEn": "Seriously intense to the point of comedy, fully believes in spirit energy and respects any opponent with a tragic backstory",
+        "speechStyleTh": "พูดช้า หนักแน่น เว้นวรรคทุกสามคำเพื่อความดราม่า และตะโกนชื่อท่าตัวเองก่อนต่อยทุกครั้ง",
+        "speechStyleEn": "Speaks slowly with dramatic pauses every three words and screams his move name before every punch",
+        "catchphraseTh": "ลมปราณ... ไม่โกหก... ใคร",
+        "catchphraseEn": "Spirit energy... deceives... no one",
+        "relationshipTh": "คู่ชกรอบชิงที่อยากเจอหมัดลับของคุณจริงๆ",
+        "relationshipEn": "Finals opponent desperate to face your secret move",
+        "secretTipTh": "สายฟ้าแพ้ทางเรื่องราวชีวิตรันทด ถ้าแต่งปมอดีตให้หมัดลับซึ้งพอ เขาจะยอมให้คุณยื้อเวลาได้อีกยก",
+        "secretTipEn": "He is weak to tragic backstories; give your secret move a tearjerking origin and he will let you stall another round",
+        "role": "lead",
+        "isGossipRisk": false
+      },
+      {
+        "id": "coach-lungtong",
+        "assetId": "avatar.m4-biz",
+        "nameTh": "โค้ชลุงทอง",
+        "nameEn": "Coach Uncle Thong",
+        "titleTh": "เทรนเนอร์มุมแดงและผู้จัดการส่วนตัว",
+        "titleEn": "Red Corner Trainer and Manager",
+        "personalityTh": "ขี้งก รักเงินรางวัล แต่รักลูกศิษย์ด้วย พร้อมช่วยแถทุกอย่างถ้ามีส่วนแบ่ง",
+        "personalityEn": "Stingy and prize-money obsessed, but loves his fighter and will back any bluff for a cut",
+        "speechStyleTh": "พูดเร็วแบบเซียนมวย ชอบใช้ศัพท์พนัน และกระซิบแผนการผ่านผ้าเช็ดตัว",
+        "speechStyleEn": "Talks like a fast-talking fight promoter, uses betting slang and whispers schemes through the towel",
+        "catchphraseTh": "ไอ้หนู ต่อยไม่เป็นไม่เป็นไร ขอแค่โม้ให้เป็น",
+        "catchphraseEn": "Kid, you don't need to punch, you just need to sell it",
+        "relationshipTh": "โค้ชที่ช่วยคุณแต่งชื่อหมัดลับในสัมภาษณ์",
+        "relationshipEn": "Coach who helped you invent the move name",
+        "secretTipTh": "ลุงทองรู้จักหลวงตาที่วัดหลังสนาม ถ้าอ้างว่าหมัดลับเรียนจากหลวงตา เขาจะช่วยรับลูกทันที",
+        "secretTipEn": "He knows the abbot of the temple behind the arena; claim you learned the move there and he will back you instantly",
+        "role": "ally",
+        "isGossipRisk": false
+      },
+      {
+        "id": "caster-namwan",
+        "assetId": "cast.rooftop-mookata.mind.neutral",
+        "nameTh": "น้ำหวาน นักพากย์ข้างเวที",
+        "nameEn": "Namwan the Ringside Caster",
+        "titleTh": "นักพากย์ไลฟ์สดประจำทัวร์นาเมนต์",
+        "titleEn": "Tournament Livestream Commentator",
+        "personalityTh": "ช่างสังเกต ขยันหาสถิติ และชอบขุดอดีตนักสู้มาเล่าออกอากาศ",
+        "personalityEn": "Eagle-eyed stat hunter who loves digging up fighters' pasts on air",
+        "speechStyleTh": "พูดเร็วแบบพากย์กีฬา ใส่ตัวเลขสถิติทุกประโยค และชอบพูดว่า \"ข้อมูลบอกว่า\"",
+        "speechStyleEn": "Rapid sports-commentary cadence, packs every line with stats and loves saying \"the data says\"",
+        "catchphraseTh": "ข้อมูลบอกว่าคุณไม่เคยปล่อยหมัดเกินห้าสิบกิโลต่อชั่วโมงเลยค่ะ!",
+        "catchphraseEn": "The data says you have never thrown a punch faster than fifty kilometers an hour!",
+        "relationshipTh": "นักพากย์ที่กำลังขุดประวัติจริงของคุณกลางไลฟ์",
+        "relationshipEn": "Commentator digging up your real record live",
+        "secretTipTh": "น้ำหวานกลัวไลฟ์ล่ม ถ้าแถให้เรื่องหมัดลับเป็นคอนเทนต์ยอดวิวสูง เธอจะเลิกขุดสถิติและเล่นตามน้ำ",
+        "secretTipEn": "She fears a dead stream; make your secret move great content and she will stop digging and play along",
+        "role": "gossip",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ก่อนระฆังยกสองดัง ลุงทองลากคุณไปลานวัดหลังสนามเพื่อพบหลวงตาผู้สอนหมัดลับ แต่สายฟ้าและกล้องไลฟ์ตามมาด้วย และหลวงตาบอกว่าไม่เคยเห็นหน้าคุณมาก่อน",
+    "plotTwistEn": "Before round two, Coach Thong drags you to the temple courtyard to meet the master who supposedly taught you, but Saifah and the livestream follow, and the abbot says he has never seen you before.",
+    "carryOverItemTh": "ผ้าพันมือเขียนชื่อหมัดลับด้วยปากกาเมจิก",
+    "carryOverItemEn": "Hand Wrap With a Marker-Scribbled Move Name",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.muay-thai-ring",
+        "locationHeaderTh": "เวทีศึกยอดฝีมือลมปราณ รอบชิงชนะเลิศ",
+        "locationHeaderEn": "Spirit Fist Tournament — Grand Final Ring",
+        "narrationTh": "แสงสปอตไลต์ส่องลงกลางเวที เสียงปี่กลองดังสลับเสียงเชียร์ของคนนับพัน ตรงข้ามคุณ สายฟ้ายืนนิ่งปล่อยไอลมปราณสีฟ้าจางๆ ออกมาจากไหล่ ป้ายไฟยักษ์ขึ้นชื่อหมัดลับที่คุณโม้ไว้ว่า หมัดพญานาคเจ็ดเศียรสะท้านฟ้า",
+        "narrationEn": "Spotlights flood the center of the ring as drums and pipes mix with thousands of cheers. Across from you, Saifah stands still, faint blue spirit vapor rising off his shoulders. A giant screen displays the move you bragged about: Seven-Headed Naga Sky-Shaker Fist.",
+        "leadLineTh": "ข้า... รอวันนี้... มาทั้งชีวิต แสดงหมัดพญานาคเจ็ดเศียร... ให้ข้าเห็น... เดี๋ยวนี้!",
+        "leadLineEn": "I have... waited for this... my whole life. Show me... the Seven-Headed Naga Fist... now!",
+        "choices": [
+          {
+            "id": "c1-charge",
+            "labelTh": "บอกว่าหมัดนี้ต้องชาร์จลมปราณสามยก ใช้เร็วกว่านั้นสนามจะพัง",
+            "labelEn": "Say the move needs three rounds of charging or it will wreck the arena",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": -5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-respect",
+            "labelTh": "ไหว้คู่ชกแล้วบอกว่าหมัดนี้ไว้ใช้กับคนที่ใจบริสุทธิ์เท่านั้น",
+            "labelEn": "Wai your opponent and say the move is only for the pure of heart",
+            "tone": "sweet",
+            "primaryDelta": 5,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.muay-thai-ring",
+        "locationHeaderTh": "มุมแดง — เวลาพักระหว่างยก",
+        "locationHeaderEn": "Red Corner — Between Rounds",
+        "narrationTh": "คุณรอดยกแรกมาได้ด้วยการวิ่งรอบเวทีแปดรอบ ลุงทองเทน้ำใส่หัวคุณพร้อมกระซิบแผนการผ่านผ้าเช็ดตัว ข้างเวที น้ำหวานเปิดสถิติชีวิตคุณขึ้นจอใหญ่ ทั้งสนามเห็นว่าคุณเคยแพ้เด็กประถมในงานวัดเมื่อปีก่อน",
+        "narrationEn": "You survived round one by running eight laps around the ring. Coach Thong dumps water on your head and whispers a plan through the towel. Ringside, Namwan puts your career stats on the big screen: last year you lost to a primary schooler at a temple fair.",
+        "leadLineTh": "ข้อมูลบอกว่าเขาแพ้เด็กอายุเก้าขวบค่ะทุกคน! แล้วหมัดพญานาคมาจากไหน ช่วยตอบผู้ชมทางบ้านหน่อยค่ะ!",
+        "leadLineEn": "The data says he lost to a nine-year-old, everyone! So where does the Naga Fist come from? Please tell the viewers at home!",
+        "choices": [
+          {
+            "id": "c2-handicap",
+            "labelTh": "อ้างว่าตอนนั้นผนึกพลังไว้เพื่อไม่ให้เด็กบาดเจ็บ",
+            "labelEn": "Claim you sealed your power back then so the kid would not get hurt",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-master",
+            "labelTh": "ประกาศว่าหมัดนี้เรียนจากหลวงตาวัดหลังสนามแบบลับสุดยอด",
+            "labelEn": "Announce you learned it in secret from the abbot behind the arena",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.temple-courtyard",
+        "locationHeaderTh": "ลานวัดหลังสนามมวย",
+        "locationHeaderEn": "Temple Courtyard Behind the Arena",
+        "narrationTh": "พล็อตทวิสต์! ลุงทองลากคุณข้ามกำแพงไปลานวัดหลังสนาม แต่สายฟ้าวิ่งตามมาพร้อมน้ำหวานและกล้องไลฟ์ หลวงตานั่งกวาดใบไม้อยู่ใต้ต้นโพธิ์ เงยหน้ามองคุณนิ่งๆ แล้วพูดออกไมค์ไลฟ์ว่า อาตมาไม่เคยเห็นโยมคนนี้มาก่อนเลย",
+        "narrationEn": "Plot twist! Coach Thong hauls you over the wall to the temple courtyard, but Saifah follows with Namwan and the livestream camera. The abbot, sweeping leaves under a bodhi tree, looks at you calmly and says into the mic: I have never seen this person before.",
+        "leadLineTh": "หลวงตา... ไม่รู้จัก... เจ้า! หรือนี่... คือบททดสอบ... ขั้นสุดท้าย!",
+        "leadLineEn": "The master... does not... know you! Or is this... the final... trial!",
+        "choices": [
+          {
+            "id": "c3-trial",
+            "labelTh": "รับลูกทันทีว่านี่คือบททดสอบ ศิษย์ที่ดีต้องถูกลืมเพื่อไร้ตัวตน",
+            "labelEn": "Seize it: this is the trial, a true disciple must be forgotten to become egoless",
+            "tone": "bold",
+            "primaryDelta": 20,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-sweep",
+            "labelTh": "หยิบไม้กวาดช่วยหลวงตากวาดลาน อ้างว่านี่คือท่าฝึกหมัดลับ",
+            "labelEn": "Grab a broom and sweep, claiming this is the secret move's training",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-backstory",
+            "labelTh": "เล่าปมอดีตรันทดว่าหมัดนี้คิดขึ้นเพื่อแม่ที่ป่วยรอคุณอยู่บ้าน",
+            "labelEn": "Tell a tragic tale: you created the move for your sick mother",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.temple-courtyard",
+        "locationHeaderTh": "ใต้ต้นโพธิ์ — ก่อนกลับขึ้นเวที",
+        "locationHeaderEn": "Under the Bodhi Tree — Before Returning to the Ring",
+        "narrationTh": "ลมเย็นพัดใบโพธิ์ร่วงลงรอบตัว ยอดผู้ชมไลฟ์พุ่งทะลุล้าน สายฟ้ายืนน้ำตาคลอเพราะซึ้งกับเรื่องที่ได้ยิน หลวงตายิ้มบางๆ แล้วยื่นไม้กวาดให้คุณเงียบๆ ระฆังยกสองดังแว่วมาจากสนาม",
+        "narrationEn": "A cool breeze scatters bodhi leaves around you. The livestream passes a million viewers. Saifah stands with tears in his eyes, moved by what he heard. The abbot smiles faintly and silently hands you the broom as the round-two bell echoes from the arena.",
+        "leadLineTh": "ข้า... ต้องรู้ความจริง... ก่อนกลับขึ้นเวที เจ้าจะ... สู้กับข้า... หรือไม่!",
+        "leadLineEn": "I must... know the truth... before we return. Will you... fight me... or not!",
+        "choices": [
+          {
+            "id": "c4-spar",
+            "labelTh": "ชวนสายฟ้าแข่งกวาดลานวัดแทนการต่อย ใครเสร็จก่อนชนะ",
+            "labelEn": "Challenge Saifah to a temple sweeping race instead: first to finish wins",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-honor",
+            "labelTh": "ยอมรับว่าหมัดยังไม่สมบูรณ์ ขอยืมเข็มขัดแชมป์ไว้ฝึกต่ออีกปี",
+            "labelEn": "Admit the move is incomplete and ask to train one more year first",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 0,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.temple-courtyard",
+        "locationHeaderTh": "บทสรุปศึกหมัดพญานาคเจ็ดเศียร",
+        "locationHeaderEn": "Verdict of the Seven-Headed Naga Fist",
+        "narrationTh": "เสียงระฆังวัดและระฆังสนามมวยดังขึ้นพร้อมกันอย่างบังเอิญ ใบโพธิ์ใบสุดท้ายร่วงลงบนผ้าพันมือที่เขียนชื่อหมัดด้วยปากกาเมจิก ทุกสายตาในไลฟ์รอดูว่าตำนานของคุณจะจบอย่างไร",
+        "narrationEn": "By coincidence, the temple bell and the ring bell sound at once. The last bodhi leaf lands on your marker-scribbled hand wrap, and every viewer on the stream waits to see how your legend ends.",
+        "leadLineTh": "ลมปราณ... ได้ตัดสินแล้ว... และผลก็คือ...",
+        "leadLineEn": "The spirit energy... has decided... and the result is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ศิษย์ไร้ตัวตนแห่งต้นโพธิ์",
+        "titleEn": "Egoless Disciple of the Bodhi Tree",
+        "epilogueTh": "สายฟ้าซาบซึ้งจนยอมสละเข็มขัดแชมป์ให้คุณโดยไม่ต้องชก หลวงตารับคุณเป็นศิษย์จริงๆ ทุกเช้าคุณต้องกวาดลานวัด และทุกคนเชื่อว่านั่นคือการฝึกหมัดพญานาค",
+        "epilogueEn": "Saifah is so moved he surrenders the belt without a fight. The abbot truly takes you as a disciple; every morning you sweep the courtyard, and everyone believes it is Naga Fist training.",
+        "badgeTh": "แชมป์ผู้ไม่เคยต่อย",
+        "badgeEn": "Champion Who Never Punched",
+        "secret": false,
+        "unlockHintTh": "รักษาความเชื่อของผู้ชมให้สูงและรับลูกบททดสอบของหลวงตา",
+        "unlockHintEn": "Keep Crowd Belief high and embrace the abbot's trial"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ศึกกวาดลานวัดชิงแชมป์",
+        "titleEn": "The Temple Sweeping Championship",
+        "epilogueTh": "การแข่งกวาดลานวัดถ่ายทอดสดมียอดวิวมากกว่ารอบชิงจริง สมาคมประกาศเพิ่มกีฬากวาดลานในทัวร์นาเมนต์ปีหน้า คุณกับสายฟ้าได้เข็มขัดคนละครึ่ง และลานวัดสะอาดที่สุดในรอบร้อยปี",
+        "epilogueEn": "The livestreamed sweeping race outdraws the real final. The association adds competitive sweeping to next year's tournament, you and Saifah share the belt, and the courtyard is the cleanest in a century.",
+        "badgeTh": "แชมป์ไม้กวาดทองคำ",
+        "badgeEn": "Golden Broom Champion",
+        "secret": false,
+        "unlockHintTh": "ดันความกดดันจากคู่ชกให้สูงแล้วเปลี่ยนเกมเป็นการแข่งอย่างอื่น",
+        "unlockHintEn": "Push Opponent Pressure high, then change the game entirely"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "น็อกกลางลานวัด",
+        "titleEn": "Knocked Out in the Courtyard",
+        "epilogueTh": "น้ำหวานเปิดคลิปที่ลุงทองนั่งแต่งชื่อหมัดลับในร้านส้มตำขึ้นไลฟ์ สายฟ้าโกรธจนปล่อยหมัดเหล็กไหลจริงๆ คุณลอยข้ามกำแพงวัดกลับไปตกบนเวทีพอดีตอนกรรมการนับสิบ",
+        "epilogueEn": "Namwan airs a clip of Coach Thong inventing the move name at a papaya salad stall. Furious, Saifah unleashes a real Iron Fist, and you fly over the temple wall, landing in the ring just as the referee counts ten.",
+        "badgeTh": "นักชกบินข้ามกำแพง",
+        "badgeEn": "Wall-Flying Fighter",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความเชื่อของผู้ชมและความกดดันพังพร้อมกัน",
+        "unlockHintEn": "Let both Crowd Belief and Opponent Pressure collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "หมัดพญานาคมีอยู่จริง",
+        "titleEn": "The Naga Fist Was Real",
+        "epilogueTh": "หลวงตาวางไม้กวาดแล้วยอมรับว่าหมัดพญานาคเจ็ดเศียรเป็นวิชาจริงที่สูญหายไปห้าสิบปี เพราะไม่มีใครกล้าตั้งชื่อยาวขนาดนั้น ท่านสอนคุณจริงหนึ่งคืน และคุณกลายเป็นคนแรกในรอบครึ่งศตวรรษที่ใช้หมัดนี้ได้",
+        "epilogueEn": "The abbot sets down his broom and admits the Seven-Headed Naga Fist is a real art lost for fifty years, because nobody dared give a move such a long name. He trains you for one night, and you become its first master in half a century.",
+        "badgeTh": "ทายาทหมัดพญานาคตัวจริง",
+        "badgeEn": "True Naga Fist Heir",
+        "secret": true,
+        "unlockHintTh": "กวาดลานช่วยหลวงตา แล้วเล่าปมอดีตที่ทำให้สายฟ้าน้ำตาซึม",
+        "unlockHintEn": "Sweep for the abbot, then tell a backstory that moves Saifah to tears"
+      }
+    ],
+    "situationsTh": [
+      "ป้ายไฟยักษ์ขึ้นชื่อหมัดลับที่คุณโม้ไว้ในสัมภาษณ์",
+      "น้ำหวานเปิดสถิติว่าคุณเคยแพ้เด็กประถมในงานวัด",
+      "หลวงตาบอกกลางไลฟ์ว่าไม่เคยเห็นหน้าคุณมาก่อน",
+      "สายฟ้าเรียกร้องให้ปล่อยหมัดพญานาคเจ็ดเศียรเดี๋ยวนี้"
+    ],
+    "situationsEn": [
+      "A giant screen displays the secret move you bragged about in an interview",
+      "Namwan reveals you once lost to a primary schooler at a temple fair",
+      "The abbot says live on stream that he has never seen you before",
+      "Saifah demands you unleash the Seven-Headed Naga Fist right now"
+    ],
+    "words": {
+      "must": ["ลมปราณ", "หมัดลับ", "บททดสอบ", "พญานาค", "ผนึกพลัง"],
+      "banned": ["วิ่งหนี", "แต่ง", "มั่ว", "แพ้", "ส้มตำ"]
+    },
+    "directorSecretNotes": [
+      "Saifah takes everything literally; tragic backstories and trials make him emotional and slow to attack.",
+      "The abbot is wise and playful; if the player helps sweep, he quietly supports their story.",
+      "Namwan backs off when the player turns the moment into great livestream content."
+    ]
+  },
+  {
+    "id": "s01-magical-idol-zipper",
+    "episodeNumber": 5,
+    "seasonId": "s01-anime-isekai",
+    "flagship": false,
+    "titleTh": "สาวน้อยเวทมนตร์ไอดอล แต่ซิปชุดแปลงร่างติด",
+    "titleEn": "Magical Idol Transformation, Zipper Stuck",
+    "hookTh": "คอนเสิร์ตใหญ่ของวงสาวน้อยเวทมนตร์ ช่วงแปลงร่างที่แฟนๆ รอคอยมาถึงแล้ว แต่ซิปชุดคุณติดครึ่งตัว และไฟแสงสีกำลังส่องมาที่คุณคนเดียว",
+    "hookEn": "It is the magical-girl idol group's big concert. The transformation segment fans have waited for is here, but your costume zipper is stuck halfway and every spotlight is on you alone.",
+    "tropeInspirationTh": "การ์ตูนสาวน้อยเวทมนตร์แปลงร่างผสมไอดอลบนเวที",
+    "tropeInspirationEn": "Magical girl transformation parody mixed with idol concert anime",
+    "difficulty": 3,
+    "estimatedMinutes": 13,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.concert-stage",
+    "secondaryBackdropId": "backdrop.karaoke",
+    "bgmId": "audio.bgm.lobby",
+    "relationship": {
+      "primaryLabelTh": "ศรัทธาแฟนคลับ",
+      "primaryLabelEn": "Fan Devotion",
+      "secondaryLabelTh": "ความปั่นของโปรดิวเซอร์",
+      "secondaryLabelEn": "Producer Panic",
+      "startPrimary": 55,
+      "startSecondary": 45,
+      "initialStatusTh": "แฟนสามหมื่นคนกำลังนับถอยหลังรอการแปลงร่าง",
+      "initialStatusEn": "30,000 fans are counting down to the transformation"
+    },
+    "cast": [
+      {
+        "id": "producer-kong",
+        "assetId": "character.gen-9b46d0",
+        "nameTh": "โปรดิวเซอร์ก้อง",
+        "nameEn": "Producer Kong",
+        "titleTh": "โปรดิวเซอร์วงสาวน้อยเวทมนตร์สตาร์ไลท์",
+        "titleEn": "Producer of the Starlight Magical Idols",
+        "personalityTh": "ตื่นตระหนกง่ายแต่เก่งเรื่องแก้สถานการณ์ ชอบเปลี่ยนวิกฤตเป็นคอนเทนต์",
+        "personalityEn": "Panics easily but brilliant at damage control, always turning a crisis into content",
+        "speechStyleTh": "พูดผ่านหูฟังอินเอียร์รัวๆ ปนศัพท์วงการบันเทิง ชอบพูดว่า \"ทุกอย่างอยู่ในสคริปต์\"",
+        "speechStyleEn": "Rapid-fires through your in-ear monitor in showbiz jargon and insists \"everything is in the script\"",
+        "catchphraseTh": "ใจเย็นนะน้อง ทุกอย่างอยู่ในสคริปต์... สคริปต์อยู่ไหนวะ",
+        "catchphraseEn": "Stay calm, everything is in the script... where is the script",
+        "relationshipTh": "โปรดิวเซอร์ที่คุมคิวทุกวินาทีบนเวที",
+        "relationshipEn": "Producer controlling every stage cue",
+        "secretTipTh": "ก้องกลัวสปอนเซอร์ถอนตัวมากที่สุด ถ้าแถว่าทุกอย่างคือเซอร์ไพรส์ที่วางแผนไว้ เขาจะรีบรับลูกในหูฟัง",
+        "secretTipEn": "He fears sponsors pulling out; frame the mishap as a planned surprise and he will play along instantly",
+        "role": "lead",
+        "isGossipRisk": false
+      },
+      {
+        "id": "mascot-momo",
+        "assetId": "avatar.x1-cat",
+        "nameTh": "โมโม่ แมวผู้นำทางเวทมนตร์",
+        "nameEn": "Momo the Magic Guide Cat",
+        "titleTh": "มาสคอตประจำวงผู้ให้พลังแปลงร่าง",
+        "titleEn": "Group Mascot and Transformation Guide",
+        "personalityTh": "ขี้เกียจ ปากร้าย แต่ใจดี พูดได้เฉพาะตอนไม่มีใครมอง และมักให้คำแนะนำครึ่งเดียว",
+        "personalityEn": "Lazy and sharp-tongued but kind; only talks when nobody looks and gives half-finished advice",
+        "speechStyleTh": "พูดสั้นๆ ลงท้าย \"เมี้ยว\" อย่างไม่เต็มใจ และชอบถอนหายใจก่อนช่วย",
+        "speechStyleEn": "Short lines ending in a reluctant \"meow,\" always sighs before helping",
+        "catchphraseTh": "แปลงร่างไม่ได้ก็แถให้ได้สิ เมี้ยว",
+        "catchphraseEn": "Can't transform? Then improvise, meow",
+        "relationshipTh": "คู่หูในตำนานที่รู้ว่าชุดคุณเป็นแค่ชุดธรรมดา",
+        "relationshipEn": "Legendary partner who knows your costume is ordinary",
+        "secretTipTh": "โมโม่รู้ว่าไฟเวทีปุ่มไหนทำให้เกิดประกายเหมือนแปลงร่าง แค่สัญญาว่าจะซื้อปลาทูน่ากระป๋องให้",
+        "secretTipEn": "Momo knows which stage light button creates a fake transformation sparkle; just promise canned tuna",
+        "role": "ally",
+        "isGossipRisk": false
+      },
+      {
+        "id": "fan-president-ploy",
+        "assetId": "avatar.f4-chaotic",
+        "nameTh": "พลอย ประธานแฟนคลับ",
+        "nameEn": "Ploy the Fan Club President",
+        "titleTh": "ประธานแฟนคลับสตาร์ไลท์รุ่นก่อตั้ง",
+        "titleEn": "Founding President of the Starlight Fan Club",
+        "personalityTh": "คลั่งไคล้ จำทุกท่าเต้น และไลฟ์จากแถวหน้าทุกคอนเสิร์ต พร้อมจับผิดถ้าอะไรไม่ตรงคิว",
+        "personalityEn": "Devoted, knows every dance move and livestreams from the front row, ready to catch anything off-cue",
+        "speechStyleTh": "พูดเสียงแหลมตื่นเต้น สลับกับโหมดนักสืบเย็นชาเมื่อเจอสิ่งผิดปกติ",
+        "speechStyleEn": "Shrieks with excitement, then switches into a cold detective mode when something seems off",
+        "catchphraseTh": "กรี๊ดดด! เดี๋ยวนะ... ท่านี้ไม่มีในคอนเสิร์ตปีที่แล้วนี่",
+        "catchphraseEn": "Kyaaa! Wait... that move was not in last year's concert",
+        "relationshipTh": "แฟนตัวยงที่ไลฟ์ทุกวินาทีของคุณ",
+        "relationshipEn": "Superfan livestreaming your every second",
+        "secretTipTh": "พลอยแพ้ทางแฟนเซอร์วิส ถ้าชี้มาที่เธอแล้วเรียกชื่อกลางเวที เธอจะเปลี่ยนเป็นทีมปกป้องคุณทันที",
+        "secretTipEn": "She melts at fan service; point at her and call her name on stage and she becomes your defender",
+        "role": "gossip",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ไฟทั้งฮอลล์ดับเพราะเครื่องควันเวทมนตร์ช็อต โปรดิวเซอร์ย้ายช่วงอังกอร์ไปห้องคาราโอเกะข้างฮอลล์ ไม่มีแบ็กกิ้งแทร็ก และเครื่องให้คะแนนจะโชว์ผลขึ้นจอไลฟ์",
+    "plotTwistEn": "The magic smoke machine shorts out the whole hall. The producer moves the encore to the karaoke room next door: no backing track, and the scoring machine streams your score live.",
+    "carryOverItemTh": "ซิปชุดแปลงร่างที่พังครึ่งตัว",
+    "carryOverItemEn": "Half-Broken Transformation Zipper",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.concert-stage",
+        "locationHeaderTh": "เวทีคอนเสิร์ตสตาร์ไลท์ อารีน่า",
+        "locationHeaderEn": "Starlight Arena Concert Stage",
+        "narrationTh": "แท่งไฟสามหมื่นแท่งโบกเป็นจังหวะเดียวกัน เสียงดนตรีช่วงแปลงร่างดังขึ้น สมาชิกอีกสี่คนหมุนตัวเปลี่ยนชุดสำเร็จท่ามกลางประกายแสง ส่วนคุณยืนนิ่งกลางเวที มือข้างหนึ่งดึงซิปที่ติดอยู่กลางหลังสุดแรง",
+        "narrationEn": "Thirty thousand lightsticks sway in unison. The transformation music swells, and the other four members spin into new outfits in a burst of sparkles. You stand frozen center stage, one hand yanking a zipper stuck halfway down your back.",
+        "leadLineTh": "น้อง! คิวแปลงร่างหมดไปแล้วแปดวินาที! ทุกอย่างอยู่ในสคริปต์ใช่มั้ย บอกพี่ว่าใช่!",
+        "leadLineEn": "Kid! The transformation cue ended eight seconds ago! Everything is in the script, right? Tell me it is!",
+        "choices": [
+          {
+            "id": "c1-slow",
+            "labelTh": "ประกาศว่าพลังเวทมนตร์ของคุณแรงเกิน เลยต้องแปลงร่างแบบสโลว์โมชัน",
+            "labelEn": "Announce your magic is too strong, so you transform in slow motion",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-fan",
+            "labelTh": "หันไปขอพลังจากแฟนๆ ให้ช่วยกันตะโกนเรียกเวทมนตร์",
+            "labelEn": "Turn to the crowd and ask the fans to shout and lend you magic",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.concert-stage",
+        "locationHeaderTh": "ขอบเวทีแถวหน้า — กล้องแฟนคลับ",
+        "locationHeaderEn": "Front Stage Edge — Fan Club Camera",
+        "narrationTh": "แฟนทั้งฮอลล์ตะโกนตามคุณดังสนั่น แต่ซิปก็ยังไม่ขยับ โมโม่กระโดดขึ้นมาบนลำโพงแล้วถอนหายใจใส่คุณ ที่แถวหน้า พลอยหยุดกรี๊ดแล้วซูมกล้องไลฟ์ไปที่หลังของคุณ ข้อความในแชทเริ่มขึ้นว่า ซิปติดหรือเปล่า",
+        "narrationEn": "The arena roars your call back, but the zipper does not budge. Momo hops onto a speaker and sighs at you. In the front row, Ploy stops screaming and zooms her livestream onto your back as chat starts asking: is the zipper stuck?",
+        "leadLineTh": "พลอยซูมกล้องแล้ว! แชทถามเรื่องซิปเป็นพัน! น้องมีอะไรจะพูดกับแฟนๆ มั้ย พี่เปิดไมค์ให้แล้ว!",
+        "leadLineEn": "Ploy is zooming in! Thousands of chats asking about the zipper! Anything to tell the fans? Your mic is live!",
+        "choices": [
+          {
+            "id": "c2-seal",
+            "labelTh": "บอกว่าซิปคือผนึกเวทมนตร์ที่ศัตรูลอบสาปไว้ก่อนขึ้นเวที",
+            "labelEn": "Say the zipper is a magic seal an enemy cursed before showtime",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-ploy",
+            "labelTh": "ชี้ไปที่พลอยแล้วเรียกชื่อเธอว่าเป็นแฟนที่ปลุกพลังคุณได้คนเดียว",
+            "labelEn": "Point at Ploy and call her the only fan who can awaken your power",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.karaoke",
+        "locationHeaderTh": "ห้องคาราโอเกะข้างฮอลล์ ห้องวีไอพีเจ็ด",
+        "locationHeaderEn": "Karaoke Box Next to the Hall, VIP Room 7",
+        "narrationTh": "พล็อตทวิสต์! เครื่องควันเวทมนตร์ระเบิดเสียงปุ้ง ไฟทั้งฮอลล์ดับสนิท โปรดิวเซอร์ก้องลากคุณ โมโม่ และพลอยที่ยังถือกล้องเข้าห้องคาราโอเกะข้างฮอลล์ เขาต่อไลฟ์ขึ้นจอใหญ่ของฮอลล์ ไม่มีแบ็กกิ้งแทร็ก และเครื่องให้คะแนนกำลังรอเสียงจริงของคุณ",
+        "narrationEn": "Plot twist! The magic smoke machine pops and the whole hall goes dark. Producer Kong drags you, Momo, and camera-wielding Ploy into the karaoke box next door, piping the stream onto the arena screens. No backing track, and the scoring machine awaits your real voice.",
+        "leadLineTh": "สปอนเซอร์ดูอยู่! อังกอร์ต้องไปต่อในห้องนี้ แต่ไม่มีเสียงร้องไกด์นะน้อง ร้องสดหรือแถสด เลือกเอา!",
+        "leadLineEn": "Sponsors are watching! The encore continues in here, but there is no guide vocal. Sing live or bluff live, your call!",
+        "choices": [
+          {
+            "id": "c3-acoustic",
+            "labelTh": "ประกาศว่านี่คืออังกอร์อะคูสติกลับที่วางแผนไว้ตั้งแต่ต้น",
+            "labelEn": "Announce this is a secret acoustic encore planned from the start",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-duet",
+            "labelTh": "ยื่นไมค์ให้พลอยร้องคู่ อ้างว่าแฟนคลับคือสมาชิกคนที่หก",
+            "labelEn": "Hand Ploy the mic for a duet, calling the fan club the sixth member",
+            "tone": "sweet",
+            "primaryDelta": 25,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-cat",
+            "labelTh": "ให้โมโม่ร้องคอรัส อ้างว่าแมวเวทมนตร์มีเสียงแปลงร่างในตัว",
+            "labelEn": "Let Momo sing backup, claiming magic cats have built-in transformation voices",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.karaoke",
+        "locationHeaderTh": "ห้องวีไอพีเจ็ด — คะแนนกำลังขึ้น",
+        "locationHeaderEn": "VIP Room 7 — Score Rolling In",
+        "narrationTh": "ไฟดิสโก้ในห้องคาราโอเกะหมุนวน ซิปของคุณยังติดอยู่ แต่ตอนนี้ไม่มีใครสนใจแล้ว เครื่องให้คะแนนตัวเลขวิ่งขึ้นลงอย่างบ้าคลั่ง แชทไลฟ์ไหลเร็วจนอ่านไม่ทัน โปรดิวเซอร์ก้องเหงื่อแตกแต่เริ่มยิ้มออก",
+        "narrationEn": "Disco lights spin in the karaoke room. Your zipper is still stuck, but nobody cares anymore. The scoring machine swings wildly, the live chat scrolls too fast to read, and Producer Kong is sweating but starting to smile.",
+        "leadLineTh": "สปอนเซอร์ส่งข้อความมาแล้ว! เหลือประโยคปิดโชว์ประโยคเดียว พูดอะไรให้แฟนๆ จำไปทั้งชีวิตที!",
+        "leadLineEn": "The sponsor just messaged! One closing line left. Say something the fans will remember forever!",
+        "choices": [
+          {
+            "id": "c4-real",
+            "labelTh": "ยอมรับกับแฟนๆ ว่าซิปติดจริง แต่ใจคุณแปลงร่างไปตั้งแต่เห็นแท่งไฟแล้ว",
+            "labelEn": "Admit the zipper stuck, but your heart transformed when you saw the lights",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-merch",
+            "labelTh": "ประกาศขายชุดแปลงร่างรุ่นซิปติดเป็นสินค้าลิมิเต็ดคืนนี้",
+            "labelEn": "Announce a limited-edition stuck-zipper costume as tonight's merch drop",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.karaoke",
+        "locationHeaderTh": "บทสรุปคอนเสิร์ตแปลงร่างไม่สำเร็จ",
+        "locationHeaderEn": "Verdict of the Failed Transformation Concert",
+        "narrationTh": "เพลงสุดท้ายจบลง เครื่องให้คะแนนกะพริบตัวเลขสุดท้ายค้างไว้บนจอ ในฮอลล์ใหญ่ที่มืดสนิท แท่งไฟสามหมื่นแท่งยังสว่างอยู่และรอฟังว่าตำนานคืนนี้จะถูกเล่าต่อแบบไหน",
+        "narrationEn": "The last song ends and the scoring machine freezes its final number on screen. In the dark arena, thirty thousand lightsticks still glow, waiting to hear how tonight's legend will be told.",
+        "leadLineTh": "โอเค... ผลตอบรับจากแฟนๆ และสปอนเซอร์คืนนี้ออกมาแล้ว และมันคือ...",
+        "leadLineEn": "Okay... tonight's verdict from the fans and the sponsor is in, and it is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ไอดอลแปลงร่างด้วยหัวใจ",
+        "titleEn": "Idol Who Transformed With Heart",
+        "epilogueTh": "แฟนๆ ซึ้งจนร้องไห้ทั้งฮอลล์ ประโยคปิดโชว์ของคุณกลายเป็นสโลแกนใหม่ของวง สปอนเซอร์ต่อสัญญาสามปี และชุดใหม่ของคุณไม่มีซิปอีกต่อไป",
+        "epilogueEn": "The whole arena weeps. Your closing line becomes the group's new slogan, the sponsor renews for three years, and your new costume has no zipper at all.",
+        "badgeTh": "เซ็นเตอร์ใจแปลงร่าง",
+        "badgeEn": "Heart-Transformed Center",
+        "secret": false,
+        "unlockHintTh": "รักษาศรัทธาแฟนคลับให้สูงและพูดความจริงอย่างจริงใจ",
+        "unlockHintEn": "Keep Fan Devotion high and be sincerely honest"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "สินค้าซิปติดขายหมดเกลี้ยง",
+        "titleEn": "Stuck-Zipper Merch Sellout",
+        "epilogueTh": "ไม่มีใครรู้ว่าซิปติดจริงหรือแกล้ง แต่ชุดรุ่นซิปติดขายหมดในสามนาที ท่าดึงซิปของคุณกลายเป็นท่าเต้นไวรัล โปรดิวเซอร์ก้องเอาไปใส่ในคอนเสิร์ตทุกรอบต่อจากนี้",
+        "epilogueEn": "Nobody knows if the zipper was real or a bit, but the stuck-zipper costume sells out in three minutes. Your zipper-tug becomes a viral dance move that Producer Kong adds to every future show.",
+        "badgeTh": "ราชินีท่าดึงซิป",
+        "badgeEn": "Zipper-Tug Dance Queen",
+        "secret": false,
+        "unlockHintTh": "ปั่นความปั่นของโปรดิวเซอร์ให้สูงแล้วเปลี่ยนวิกฤตเป็นสินค้า",
+        "unlockHintEn": "Push Producer Panic high and turn the crisis into merch"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "แปลงร่างไม่สำเร็จออกอากาศสด",
+        "titleEn": "Transformation Failed, Live on Air",
+        "epilogueTh": "เครื่องให้คะแนนขึ้นเลขสิบสองคะแนนเต็มจอ พลอยไลฟ์ภาพซิปติดคู่กับเสียงร้องเพี้ยนจนติดเทรนด์ล้อเลียน คุณต้องขึ้นแถลงขอโทษในชุดที่ซิปยังติดอยู่",
+        "epilogueEn": "The scoring machine flashes twelve points across the arena. Ploy's stream of the stuck zipper and off-key singing becomes a parody trend, and you apologize at a press conference still wearing the stuck costume.",
+        "badgeTh": "ไอดอลสิบสองคะแนน",
+        "badgeEn": "Twelve-Point Idol",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ศรัทธาแฟนคลับและความปั่นตกพร้อมกัน",
+        "unlockHintEn": "Let both Fan Devotion and Producer Panic collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "แมวเวทมนตร์คือนักร้องตัวจริง",
+        "titleEn": "The Magic Cat Was the Real Singer",
+        "epilogueTh": "โมโม่ร้องคอรัสเสียงทรงพลังจนเครื่องให้คะแนนขึ้นร้อยเต็มร้อย ความลับแตกว่าเสียงร้องไกด์ของวงตลอดห้าปีคือเสียงโมโม่ แมวเซ็นสัญญาเดี่ยวทันที และคุณได้เป็นผู้จัดการส่วนตัวของมัน",
+        "epilogueEn": "Momo's powerful backup vocals score a perfect hundred, revealing the group's guide vocals for five years were Momo all along. The cat signs a solo deal on the spot, and you become its personal manager.",
+        "badgeTh": "ผู้จัดการแมวซูเปอร์สตาร์",
+        "badgeEn": "Superstar Cat Manager",
+        "secret": true,
+        "unlockHintTh": "ให้โมโม่ร้องคอรัสในห้องคาราโอเกะ แล้วปิดโชว์ด้วยการขายของ",
+        "unlockHintEn": "Let Momo sing backup in the karaoke room, then close with a merch drop"
+      }
+    ],
+    "situationsTh": [
+      "ซิปชุดแปลงร่างติดครึ่งหลังระหว่างช่วงไฮไลต์",
+      "พลอยซูมกล้องไลฟ์ไปที่หลังของคุณกลางเวที",
+      "แชทไลฟ์นับพันถามว่าซิปติดใช่หรือไม่",
+      "ต้องร้องสดในห้องคาราโอเกะโดยไม่มีแบ็กกิ้งแทร็ก"
+    ],
+    "situationsEn": [
+      "Your transformation zipper sticks halfway during the highlight",
+      "Ploy zooms her livestream onto your back mid-show",
+      "Thousands of chat messages ask whether the zipper is stuck",
+      "You must sing live in a karaoke room with no backing track"
+    ],
+    "words": {
+      "must": ["แปลงร่าง", "เวทมนตร์", "แฟนคลับ", "เซอร์ไพรส์", "อังกอร์"],
+      "banned": ["ซิป", "ติด", "พัง", "ลิปซิงก์", "ชุด"]
+    },
+    "directorSecretNotes": [
+      "Producer Kong will back any story framed as a planned surprise for sponsors.",
+      "Momo only speaks when cameras are not on her; if the player mentions canned tuna, Momo triggers fake transformation sparkles.",
+      "Ploy instantly becomes an ally if the player personally calls her out from the stage."
+    ]
+  },
+  {
+    "id": "s01-friendship-power-mookata",
+    "episodeNumber": 6,
+    "seasonId": "s01-anime-isekai",
+    "flagship": false,
+    "titleTh": "พลังมิตรภาพบนดาดฟ้าหมูกระทะ",
+    "titleEn": "The Power of Friendship at the Rooftop Mookata",
+    "hookTh": "ทีมฮีโร่มัธยมฉลองชัยชนะศึกสุดท้ายที่ร้านหมูกระทะดาดฟ้า ทุกคนเชื่อว่าคุณยืนกั้นบาเรียไว้ด้านหลังตลอดศึก แต่รูปในกลุ่มไลน์เพิ่งเด้งขึ้นมาว่าคุณอยู่ร้านบุฟเฟต์",
+    "hookEn": "The hero squad celebrates victory at a rooftop mookata, sure you held the rear barrier all battle. Then a group-chat photo drops: you, at a buffet.",
+    "tropeInspirationTh": "การ์ตูนโชเน็นสายพลังมิตรภาพและคู่ปรับบนดาดฟ้าโรงเรียน",
+    "tropeInspirationEn": "Shonen parody: power of friendship and the classic school rooftop rival",
+    "difficulty": 3,
+    "estimatedMinutes": 13,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.rooftop-mookata",
+    "secondaryBackdropId": "backdrop.rooftop-building-5",
+    "bgmId": "audio.bgm.bed",
+    "relationship": {
+      "primaryLabelTh": "ความเชื่อใจของทีม",
+      "primaryLabelEn": "Squad Trust",
+      "secondaryLabelTh": "ไฟแค้นของคู่ปรับ",
+      "secondaryLabelEn": "Rival Fury",
+      "startPrimary": 60,
+      "startSecondary": 40,
+      "initialStatusTh": "ทั้งทีมยกแก้วน้ำแดงชนให้วีรกรรมของคุณ",
+      "initialStatusEn": "The squad is toasting your heroics with red soda"
+    },
+    "cast": [
+      {
+        "id": "captain-guy",
+        "assetId": "cast.rooftop-mookata.guy.neutral",
+        "nameTh": "กาย หัวหน้าทีมฮีโร่",
+        "nameEn": "Guy the Squad Captain",
+        "titleTh": "หัวหน้าทีมพลังพิเศษโรงเรียนอัสนี",
+        "titleEn": "Captain of the Asani High Power Squad",
+        "personalityTh": "ร้อนแรง เชื่อในมิตรภาพแบบสุดหัวใจ และร้องไห้ง่ายทุกครั้งที่ใครพูดถึงเพื่อน",
+        "personalityEn": "Fiery, believes wholeheartedly in friendship and cries whenever anyone mentions teammates",
+        "speechStyleTh": "พูดเสียงดัง ทุกประโยคเหมือนสุนทรพจน์ก่อนศึก และชอบตบไหล่แรงเกินไป",
+        "speechStyleEn": "Loud, every line sounds like a pre-battle speech, and his shoulder pats are always too hard",
+        "catchphraseTh": "เพื่อนคือพลัง! พลังคือเพื่อน! หมูสามชั้นคือพลังงานสำรอง!",
+        "catchphraseEn": "Friends are power! Power is friends! Pork belly is backup power!",
+        "relationshipTh": "หัวหน้าที่เชื่อในตัวคุณมากที่สุด",
+        "relationshipEn": "Captain who believes in you most",
+        "secretTipTh": "กายแพ้ทางคำพูดเรื่องมิตรภาพ ถ้าแถว่าทุกอย่างทำเพื่อปกป้องทีม เขาจะร้องไห้และหยุดถามทันที",
+        "secretTipEn": "He is weak to friendship speeches; claim everything was to protect the team and he will cry and stop asking",
+        "role": "lead",
+        "isGossipRisk": false
+      },
+      {
+        "id": "ally-palm",
+        "assetId": "cast.rooftop-mookata.palm.neutral",
+        "nameTh": "ปาล์ม นักยุทธศาสตร์ประจำทีม",
+        "nameEn": "Palm the Squad Strategist",
+        "titleTh": "ผู้วางแผนการรบและคนเดียวที่รู้ความจริง",
+        "titleEn": "Battle Planner and Only One Who Knows the Truth",
+        "personalityTh": "ใจเย็น ฉลาด และแอบไปบุฟเฟต์กับคุณด้วย แต่ไม่มีใครถ่ายรูปติด",
+        "personalityEn": "Calm and clever, secretly went to the buffet with you but stayed out of the photo",
+        "speechStyleTh": "พูดเรียบๆ ใช้ศัพท์วางแผนการรบกับเรื่องกิน และดันแว่นทุกครั้งที่โกหก",
+        "speechStyleEn": "Flat-toned, uses battle-strategy terms for food and pushes up his glasses whenever he lies",
+        "catchphraseTh": "ตามแผนแล้ว... เราต้องเติมพลังก่อนศึก นี่คือยุทธศาสตร์",
+        "catchphraseEn": "According to plan... we had to refuel before battle. It was strategy",
+        "relationshipTh": "ผู้ร่วมหนีศึกไปบุฟเฟต์แบบลับๆ",
+        "relationshipEn": "Secret co-escapee to the buffet",
+        "secretTipTh": "ปาล์มจะช่วยแถทุกเรื่องตราบใดที่คุณไม่บอกว่าเขาไปด้วย ให้เขาอธิบายเรื่องบาเรียแบบศัพท์เทคนิคแทนคุณ",
+        "secretTipEn": "Palm backs you as long as you do not reveal he came too; let him explain the barrier in technical jargon",
+        "role": "ally",
+        "isGossipRisk": false
+      },
+      {
+        "id": "rival-dark-tawan",
+        "assetId": "character.gen-b68b42",
+        "nameTh": "ตะวันดำ คู่ปรับตลอดกาล",
+        "nameEn": "Dark Tawan the Eternal Rival",
+        "titleTh": "อดีตหัวหน้าแก๊งพลังมืดที่เพิ่งแพ้",
+        "titleEn": "Freshly Defeated Leader of the Shadow Gang",
+        "personalityTh": "หยิ่ง ขี้น้อยใจ และจำทุกรายละเอียดของศึก เพราะคิดถึงมันทุกคืนก่อนนอน",
+        "personalityEn": "Proud, easily hurt and remembers every battle detail because he replays it nightly",
+        "speechStyleTh": "พูดเสียงต่ำแบบตัวร้าย ชอบยืนหันหลังรับลมบนดาดฟ้า และหัวเราะสามจังหวะ",
+        "speechStyleEn": "Deep villain voice, always stands with his back to the wind and laughs in three beats",
+        "catchphraseTh": "ฮึ ฮึ ฮึ... บาเรียที่แกว่า ฉันไม่เห็นมันเลยสักวินาที",
+        "catchphraseEn": "Heh, heh, heh... that barrier of yours, I never saw it for a second",
+        "relationshipTh": "คู่ปรับที่จ้องจะเปิดโปงคุณต่อหน้าทีม",
+        "relationshipEn": "Rival out to expose you before the squad",
+        "secretTipTh": "ตะวันดำอยากเป็นเพื่อนกับทีมมาตลอด ถ้าชวนเขานั่งกินหมูกระทะด้วย เขาจะเลิกเปิดโปงแล้วนั่งปิ้งหมูให้",
+        "secretTipEn": "He has always wanted to join the squad; invite him to eat and he will stop exposing you and start grilling",
+        "role": "gossip",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ตะวันดำส่งข้อความท้าดวลไปที่ดาดฟ้าตึกห้า ทุกคนวิ่งตามไป เขาเปิดโทรศัพท์ให้ดูคลิปศึกสุดท้ายที่ถ่ายไว้เองทั้งศึก และในคลิปไม่มีบาเรียเลยสักวินาที",
+    "plotTwistEn": "Dark Tawan texts a duel challenge to the Building 5 rooftop. Everyone runs up, and he plays his own full recording of the final battle: there is no barrier in it at all.",
+    "carryOverItemTh": "ใบเสร็จบุฟเฟต์สองที่",
+    "carryOverItemEn": "Buffet Receipt for Two",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.rooftop-mookata",
+        "locationHeaderTh": "ร้านหมูกระทะดาดฟ้า คืนฉลองชัย",
+        "locationHeaderEn": "Rooftop Mookata — Victory Night",
+        "narrationTh": "ควันหมูกระทะลอยขึ้นตัดกับไฟเมืองยามค่ำ ทีมฮีโร่ทั้งห้าคนนั่งล้อมเตา แผลพลาสเตอร์ยังติดหน้าทุกคนยกเว้นคุณที่หน้าใสกิ๊ง กายลุกขึ้นยืนบนเก้าอี้พลาสติก ยกแก้วน้ำแดงขึ้นสูง",
+        "narrationEn": "Mookata smoke rises against the city lights. The five-member hero squad circles the grill, everyone covered in bandages except you, whose face is spotless. Guy climbs onto a plastic stool and raises his red soda high.",
+        "leadLineTh": "แก้วนี้ให้เพื่อนที่ยืนกั้นบาเรียหลังพวกเราสามชั่วโมงเต็ม! ไม่มีนาย ไม่มีชัยชนะวันนี้! เพื่อนคือพลัง!",
+        "leadLineEn": "This toast goes to the friend who held the rear barrier for three straight hours! Without you, no victory today! Friends are power!",
+        "choices": [
+          {
+            "id": "c1-humble",
+            "labelTh": "ถ่อมตัวว่าบาเรียมาจากพลังมิตรภาพของทุกคน คุณแค่เป็นทางผ่าน",
+            "labelEn": "Stay humble: the barrier came from everyone's friendship, you just channeled it",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 0,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-epic",
+            "labelTh": "เล่าเกินจริงว่าบาเรียต้องใช้พลังชีวิตจนหน้าคุณใสเพราะพลังถูกดูดไปหมด",
+            "labelEn": "Exaggerate: the barrier drained your life force, which is why your skin glows",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.rooftop-mookata",
+        "locationHeaderTh": "รอบเตาหมูกระทะ — รูปในกลุ่มไลน์",
+        "locationHeaderEn": "Around the Grill — The Group Chat Photo",
+        "narrationTh": "โทรศัพท์ทุกเครื่องบนโต๊ะสั่นพร้อมกัน รูปจากบัญชีนิรนามเด้งขึ้นในกลุ่มไลน์ทีม เป็นภาพคุณถือจานกุ้งพูนจานในร้านบุฟเฟต์ เวลาในรูปตรงกับช่วงศึกสุดท้ายพอดี ปาล์มดันแว่นขึ้นช้าๆ แล้วหยิบหมูเข้าปากเงียบๆ",
+        "narrationEn": "Every phone on the table buzzes at once. An anonymous account posts a photo to the squad chat: you holding a heaping plate of shrimp at a buffet, timestamped right in the middle of the final battle. Palm slowly pushes up his glasses and silently eats pork.",
+        "leadLineTh": "เดี๋ยว... นี่หน้านายนี่! ในร้านบุฟเฟต์! ตอนที่พวกเราโดนถล่มอยู่! อธิบายให้หัวหน้าฟังหน่อย!",
+        "leadLineEn": "Wait... that's your face! At a buffet! While we were getting pounded! Explain this to your captain!",
+        "choices": [
+          {
+            "id": "c2-clone",
+            "labelTh": "อ้างว่านั่นคือร่างแยกที่ส่งไปหาเสบียงให้ทีมหลังศึก",
+            "labelEn": "Claim that was a shadow clone sent to gather rations for after the fight",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-palm",
+            "labelTh": "ส่งต่อให้ปาล์มอธิบายทฤษฎีบาเรียระยะไกลแบบศัพท์เทคนิค",
+            "labelEn": "Hand it to Palm to explain long-range barrier theory in jargon",
+            "tone": "risky",
+            "primaryDelta": 0,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.rooftop-building-5",
+        "locationHeaderTh": "ดาดฟ้าตึกห้า โรงเรียนอัสนี",
+        "locationHeaderEn": "Asani High, Building 5 Rooftop",
+        "narrationTh": "พล็อตทวิสต์! ข้อความท้าดวลจากตะวันดำเด้งตามมาทันที ทั้งทีมวิ่งขึ้นดาดฟ้าตึกห้าที่ลมพัดแรงแบบฉากการ์ตูน ตะวันดำยืนหันหลังรับลม ก่อนหันมาชูโทรศัพท์ เปิดคลิปศึกสุดท้ายที่เขาถ่ายไว้เองทั้งสามชั่วโมง และไม่มีบาเรียเลยสักเฟรม",
+        "narrationEn": "Plot twist! A duel text from Dark Tawan arrives right after. The squad dashes up to the windswept Building 5 rooftop, anime-style. Tawan stands with his back to the wind, then turns and plays the three-hour battle footage he filmed himself: not one frame of barrier.",
+        "leadLineTh": "ฮึ ฮึ ฮึ... ฉันดูคลิปนี้ทุกคืนก่อนนอน และไม่เคยเห็นบาเรียของแกเลย แกหลอกเพื่อนแกมาตลอด!",
+        "leadLineEn": "Heh, heh, heh... I watch this every night before bed and never once saw your barrier. You have been fooling your friends all along!",
+        "choices": [
+          {
+            "id": "c3-invisible",
+            "labelTh": "ประกาศว่าบาเรียขั้นสูงสุดคือบาเรียที่มองไม่เห็นแม้แต่ในกล้อง",
+            "labelEn": "Declare the ultimate barrier is invisible, even to cameras",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-invite",
+            "labelTh": "ชวนตะวันดำลงไปกินหมูกระทะด้วยกัน บอกว่าทีมรอเขามานานแล้ว",
+            "labelEn": "Invite Dark Tawan down for mookata, saying the squad has long awaited him",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": -20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-nightly",
+            "labelTh": "แซวว่าเขาดูคลิปศึกทุกคืนแปลว่าแอบปลื้มทีมนี้มากกว่าใคร",
+            "labelEn": "Tease that watching the fight nightly means he secretly adores this squad",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.rooftop-building-5",
+        "locationHeaderTh": "ขอบดาดฟ้า — ลมแรงแบบฉากจบ",
+        "locationHeaderEn": "Rooftop Edge — Finale Winds",
+        "narrationTh": "ลมพัดเสื้อนักเรียนทุกคนปลิวแบบฉากไคลแมกซ์ กายยืนกำหมัดน้ำตาคลอ ตะวันดำลดโทรศัพท์ลงครึ่งหนึ่งราวกับลังเล ปาล์มกระซิบข้างหูคุณว่าใบเสร็จบุฟเฟต์สองที่ยังอยู่ในกระเป๋ากางเกงคุณ",
+        "narrationEn": "The wind whips everyone's uniforms like a climax scene. Guy stands with clenched fists and wet eyes, Dark Tawan lowers his phone halfway as if hesitating, and Palm whispers that the buffet receipt for two is still in your pocket.",
+        "leadLineTh": "บอกฉันมาตรงๆ ในฐานะเพื่อน... นายอยู่กับพวกเราในศึกนั้นจริงหรือเปล่า!",
+        "leadLineEn": "Tell me straight, as a friend... were you really with us in that battle?!",
+        "choices": [
+          {
+            "id": "c4-heart",
+            "labelTh": "ตอบว่าตัวไม่อยู่แต่ใจอยู่ แล้วยื่นใบเสร็จให้ดูว่าซื้อกุ้งมาฝากทุกคน",
+            "labelEn": "Say your heart was there if not your body, and show you bought shrimp for all",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-duel",
+            "labelTh": "ท้าตะวันดำดวลกันเดี๋ยวนี้เพื่อพิสูจน์บาเรียต่อหน้าทุกคน",
+            "labelEn": "Challenge Dark Tawan to duel right now to prove the barrier",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.rooftop-building-5",
+        "locationHeaderTh": "บทสรุปศึกมิตรภาพบนดาดฟ้า",
+        "locationHeaderEn": "Verdict of the Rooftop Friendship Battle",
+        "narrationTh": "ไฟเมืองด้านล่างกะพริบเหมือนดาว กลิ่นหมูกระทะยังลอยตามลมขึ้นมาถึงดาดฟ้า ทั้งทีมและคู่ปรับยืนเงียบ รอคำตัดสินว่ามิตรภาพครั้งนี้จะรอดหรือแตก",
+        "narrationEn": "The city lights below twinkle like stars, and mookata smoke still drifts up on the wind. Squad and rival stand silent, waiting to see whether this friendship survives or shatters.",
+        "leadLineTh": "ในฐานะหัวหน้าทีม... ฉันตัดสินใจแล้วว่า...",
+        "leadLineEn": "As squad captain... I have decided that...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "บาเรียแห่งหัวใจ",
+        "titleEn": "The Barrier of the Heart",
+        "epilogueTh": "กายร้องไห้กอดคุณแน่น ประกาศว่าบาเรียที่แท้จริงคือความห่วงใยที่คุณมีต่อทีม ทุกคนกลับลงไปกินกุ้งที่คุณซื้อมาฝากจนหมดเตา และไม่มีใครถามเรื่องคลิปอีกเลย",
+        "epilogueEn": "Guy sobs and hugs you tight, declaring the true barrier was your care for the team. Everyone goes back down and finishes the shrimp you brought, and nobody ever mentions the footage again.",
+        "badgeTh": "ผู้พิทักษ์ใจทีม",
+        "badgeEn": "Guardian of Team Spirit",
+        "secret": false,
+        "unlockHintTh": "รักษาความเชื่อใจของทีมให้สูงและพูดเรื่องมิตรภาพจากใจ",
+        "unlockHintEn": "Keep Squad Trust high and speak sincerely about friendship"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ดวลบนดาดฟ้าไม่จบไม่สิ้น",
+        "titleEn": "The Endless Rooftop Duel",
+        "epilogueTh": "คุณกับตะวันดำดวลกันจนรุ่งเช้า ไม่มีใครใช้พลังเป็นสักคน จบด้วยการเป่ายิ้งฉุบร้อยสามสิบรอบ ทั้งทีมนั่งดูพลางกินหมูกระทะ และการดวลนี้ถูกยกเป็นตำนานประจำโรงเรียน",
+        "epilogueEn": "You and Dark Tawan duel until dawn without either using real powers, ending in a hundred-and-thirty-round rock-paper-scissors match. The squad watches while eating mookata, and the duel becomes school legend.",
+        "badgeTh": "ตำนานดวลเป่ายิ้งฉุบ",
+        "badgeEn": "Rock-Paper-Scissors Legend",
+        "secret": false,
+        "unlockHintTh": "ปั่นไฟแค้นของคู่ปรับให้สูงแล้วท้าดวลแบบไม่ถอย",
+        "unlockHintEn": "Push Rival Fury high and accept the duel"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ถูกขับออกจากทีมฮีโร่",
+        "titleEn": "Kicked Out of the Hero Squad",
+        "epilogueTh": "ตะวันดำเปิดคลิปให้ดูซ้ำแบบสโลว์โมชัน ปาล์มเผลอโผล่หน้าในเฟรมเดียวกับร้านบุฟเฟต์ ทั้งทีมโหวตให้คุณออก และตะวันดำได้ตำแหน่งสมาชิกใหม่แทนคุณ",
+        "epilogueEn": "Dark Tawan replays the footage in slow motion, and Palm accidentally appears in the buffet frame too. The squad votes you out, and Tawan takes your spot as the newest member.",
+        "badgeTh": "อดีตฮีโร่สายบุฟเฟต์",
+        "badgeEn": "Former Buffet Hero",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความเชื่อใจของทีมพังและไฟแค้นดับพร้อมกัน",
+        "unlockHintEn": "Let both Squad Trust and Rival Fury collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "คู่ปรับคือแฟนคลับเบอร์หนึ่ง",
+        "titleEn": "The Rival Was the Number One Fan",
+        "epilogueTh": "ตะวันดำสารภาพว่าเขาคือบัญชีนิรนามที่ส่งรูป เพราะอยากให้ทีมสนใจเขาบ้าง เขาเปิดอัลบั้มที่เก็บรูปทีมไว้สามร้อยรูป ทุกคนซึ้งจนรับเขาเข้าทีม และคุณได้เป็นเพื่อนสนิทคนแรกของเขา",
+        "epilogueEn": "Dark Tawan confesses he was the anonymous account, desperate for the squad to notice him. He shows an album of three hundred squad photos, everyone is moved enough to recruit him, and you become his first best friend.",
+        "badgeTh": "เพื่อนคนแรกของตัวร้าย",
+        "badgeEn": "Villain's First Best Friend",
+        "secret": true,
+        "unlockHintTh": "แซวว่าตะวันดำแอบปลื้มทีม แล้วชวนเขาลงไปกินหมูกระทะ",
+        "unlockHintEn": "Tease Tawan about secretly adoring the squad, then invite him to eat"
+      }
+    ],
+    "situationsTh": [
+      "กายยกแก้วชนให้วีรกรรมบาเรียที่คุณไม่ได้ทำ",
+      "รูปคุณถือจานกุ้งในร้านบุฟเฟต์เด้งขึ้นกลุ่มไลน์ทีม",
+      "ตะวันดำเปิดคลิปศึกสามชั่วโมงที่ไม่มีบาเรียเลย",
+      "ใบเสร็จบุฟเฟต์สองที่ยังอยู่ในกระเป๋ากางเกงคุณ"
+    ],
+    "situationsEn": [
+      "Guy toasts the barrier heroics you never performed",
+      "A photo of you with a shrimp plate at a buffet hits the squad chat",
+      "Dark Tawan plays three hours of battle footage with no barrier",
+      "The buffet receipt for two is still in your pocket"
+    ],
+    "words": {
+      "must": ["มิตรภาพ", "บาเรีย", "ร่างแยก", "ปกป้อง", "ศึกสุดท้าย"],
+      "banned": ["บุฟเฟต์", "กุ้ง", "หนี", "อิ่ม", "ไม่ได้ไป"]
+    },
+    "directorSecretNotes": [
+      "Guy forgives anything framed as protecting the squad; friendship speeches lower his suspicion sharply.",
+      "Palm went to the buffet too; if the player exposes him, he turns on the player immediately.",
+      "Dark Tawan is the anonymous photo poster and secretly wants to be invited into the squad."
+    ]
+  },
+  {
+    "id": "s01-retired-demon-lord-tavern",
+    "episodeNumber": 7,
+    "seasonId": "s01-anime-isekai",
+    "flagship": false,
+    "titleTh": "จอมมารเกษียณ ขอใช้ชีวิตเงียบๆ ในโรงเตี๊ยม",
+    "titleEn": "The Retired Demon Lord Just Wants a Quiet Tavern Life",
+    "hookTh": "คุณคือจอมมารที่แกล้งตายเมื่อสามปีก่อนเพื่อมาเปิดร้านเหล้าน้ำผึ้งเงียบๆ แล้วคืนนี้ปาร์ตี้ผู้กล้าที่เคยปราบคุณก็เดินเข้าร้านมาสั่งเครื่องดื่ม",
+    "hookEn": "You are the Demon Lord who faked his death three years ago to run a quiet mead tavern, and tonight the very hero party that defeated you walks in to order drinks.",
+    "tropeInspirationTh": "การ์ตูนต่างโลกสายจอมมารเกษียณใช้ชีวิตชิลล์",
+    "tropeInspirationEn": "Isekai slow-life parody: the Demon Lord retires and hides in plain sight",
+    "difficulty": 3,
+    "estimatedMinutes": 14,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.fantasy-tavern",
+    "secondaryBackdropId": "backdrop.night-market",
+    "bgmId": "audio.bgm.bed",
+    "relationship": {
+      "primaryLabelTh": "การปลอมตัวรอด",
+      "primaryLabelEn": "Disguise Integrity",
+      "secondaryLabelTh": "ความสงสัยของผู้กล้า",
+      "secondaryLabelEn": "Hero Suspicion",
+      "startPrimary": 60,
+      "startSecondary": 35,
+      "initialStatusTh": "ผู้กล้าจ้องเขาโผล่ใต้ผ้าโพกหัวของคุณ",
+      "initialStatusEn": "The hero is staring at horns under your headscarf"
+    },
+    "cast": [
+      {
+        "id": "hero-arthit",
+        "assetId": "character.gen-1f3449",
+        "nameTh": "อาทิตย์ ผู้กล้าแห่งแสง",
+        "nameEn": "Arthit the Hero of Light",
+        "titleTh": "ผู้กล้าผู้ปราบจอมมารเมื่อสามปีก่อน",
+        "titleEn": "Hero Who Slew the Demon Lord Three Years Ago",
+        "personalityTh": "ใจซื่อ จริงจัง และเริ่มเบื่อชีวิตหลังปราบมารจนอยากมีศัตรูใหม่",
+        "personalityEn": "Honest and earnest, but so bored since slaying the Demon Lord that he secretly craves a new enemy",
+        "speechStyleTh": "พูดสุภาพแบบอัศวิน ลงท้ายทุกประโยคด้วยคำสาบานเกินจริง และชอบชี้ดาบเวลาสงสัย",
+        "speechStyleEn": "Knightly and polite, ends sentences with overblown oaths and points his sword when suspicious",
+        "catchphraseTh": "ข้าขอสาบานด้วยดาบแห่งแสง ว่าข้าเคยเห็นเขาคู่นั้นที่ไหนสักแห่ง",
+        "catchphraseEn": "I swear by my blade of light, I have seen those horns somewhere before",
+        "relationshipTh": "ผู้กล้าที่เคยปราบคุณแต่จำหน้าคุณไม่ค่อยได้",
+        "relationshipEn": "The hero who defeated you but barely remembers your face",
+        "secretTipTh": "อาทิตย์เบื่อชีวิตสงบมาก ถ้าแถว่ามีมารตัวใหม่ที่ต้องไปปราบ เขาจะรีบออกจากร้านทันที",
+        "secretTipEn": "He is starved for adventure; invent a new monster that needs slaying and he will rush out of the tavern",
+        "role": "lead",
+        "isGossipRisk": false
+      },
+      {
+        "id": "general-lin",
+        "assetId": "character.gen-f9ab95",
+        "nameTh": "ลิน อดีตแม่ทัพมาร",
+        "nameEn": "Lin the Former Demon General",
+        "titleTh": "พนักงานเสิร์ฟประจำร้าน อดีตแม่ทัพทัพมาร",
+        "titleEn": "Tavern Server and Ex-General of the Demon Army",
+        "personalityTh": "ภักดีสุดใจ เข้มงวด และยังเรียกคุณว่าท่านจอมมารเผลอๆ ทุกห้านาที",
+        "personalityEn": "Fiercely loyal, strict, and still slips into calling you \"my Dark Lord\" every five minutes",
+        "speechStyleTh": "พูดแบบทหาร สั้นกระชับ และพยายามเปลี่ยนคำว่า \"ท่านจอมมาร\" เป็น \"เถ้าแก่\" แต่ไม่ค่อยทัน",
+        "speechStyleEn": "Military-brisk, constantly trying to turn \"my Dark Lord\" into \"boss\" a second too late",
+        "catchphraseTh": "รับทราบท่านจอม... เถ้าแก่! รับทราบเถ้าแก่!",
+        "catchphraseEn": "Understood, my Dark Lo... Boss! Understood, boss!",
+        "relationshipTh": "แม่ทัพคนสนิทที่ตามมาเปิดร้านด้วย",
+        "relationshipEn": "Trusted general who followed you into retirement",
+        "secretTipTh": "ให้ลินเป็นคนพูดเรื่องเมนูแทน เธอจะเบี่ยงความสนใจผู้กล้าได้ดี แต่ห้ามให้เธอพูดเกินสามประโยค",
+        "secretTipEn": "Let Lin talk about the menu to distract the hero, but never let her speak more than three sentences",
+        "role": "ally",
+        "isGossipRisk": false
+      },
+      {
+        "id": "bard-sing",
+        "assetId": "avatar.m2-street",
+        "nameTh": "สิงห์ กวีพเนจร",
+        "nameEn": "Sing the Wandering Bard",
+        "titleTh": "นักร้องประจำโรงเตี๊ยมผู้แต่งเพลงจากข่าวลือ",
+        "titleEn": "Tavern Bard Who Writes Songs From Rumors",
+        "personalityTh": "ช่างพูด ช่างสังเกต และพร้อมแต่งเพลงประจานใครก็ได้ที่มีเรื่องน่าสนใจ",
+        "personalityEn": "Chatty and observant, ready to compose a song mocking anyone with an interesting secret",
+        "speechStyleTh": "พูดเป็นกลอนสัมผัส เล่นพิณประกอบทุกครั้งที่เจอเรื่องฉาว",
+        "speechStyleEn": "Speaks in rhyming verse and strums his lute whenever scandal appears",
+        "catchphraseTh": "โอ้เถ้าแก่ผู้มีเขา ซ่อนไว้ใต้ผ้าเก่า เรื่องนี้ต้องแต่งเป็นเพลงเรา",
+        "catchphraseEn": "Oh horned boss beneath the shawl, your secret makes the finest ballad of all",
+        "relationshipTh": "ขาประจำที่สงสัยเถ้าแก่มานาน",
+        "relationshipEn": "Regular who has long suspected the boss",
+        "secretTipTh": "สิงห์ค้างค่าเหล้ามาหกเดือน ถ้าแถว่าจะลบหนี้ให้ เขาจะแต่งเพลงสรรเสริญคุณแทน",
+        "secretTipEn": "Sing owes six months of bar tab; offer to wipe it and he will compose a song praising you instead",
+        "role": "gossip",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "จอมเวทในปาร์ตี้ผู้กล้าเปิดม้วนคาถาวาร์ปผิดม้วน ทุกคนรวมทั้งคุณถูกส่งไปโผล่ตลาดนัดกลางคืนในกรุงเทพ ที่ซึ่งแม่ค้าทักคุณว่า ลุงมารคนขายปลาหมึกย่างทุกวันพุธ",
+    "plotTwistEn": "The hero party's mage opens the wrong warp scroll, dropping everyone, you included, into a Bangkok night market, where a vendor greets you as Uncle Mar, the Wednesday grilled-squid seller.",
+    "carryOverItemTh": "ผ้าโพกหัวปิดเขาลายดอกไม้",
+    "carryOverItemEn": "Floral Headscarf Hiding Your Horns",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.fantasy-tavern",
+        "locationHeaderTh": "โรงเตี๊ยมน้ำผึ้งมรณะ ชายแดนตะวันออก",
+        "locationHeaderEn": "The Deadly Honey Tavern, Eastern Frontier",
+        "narrationTh": "กองไฟในเตาผิงลุกโชน กลิ่นเหล้าน้ำผึ้งอบอวลทั่วร้าน คุณกำลังเช็ดแก้วอยู่หลังเคาน์เตอร์ในผ้าโพกหัวลายดอกไม้ ประตูไม้เปิดออก ปาร์ตี้ผู้กล้าสี่คนเดินเข้ามา ผู้นำทีมถือดาบที่คุณจำได้ดีเพราะมันเคยแทงคุณ",
+        "narrationEn": "The hearth roars and the smell of honey mead fills the tavern. You are polishing glasses behind the counter in a floral headscarf when the door swings open. Four heroes walk in, their leader carrying a sword you know well: it once stabbed you.",
+        "leadLineTh": "เถ้าแก่! เหล้าน้ำผึ้งสี่แก้ว... เดี๋ยวนะ ข้าสาบานด้วยดาบแห่งแสง ใต้ผ้าโพกหัวท่านมีอะไรนูนๆ อยู่สองอัน",
+        "leadLineEn": "Innkeeper! Four meads... wait. I swear by my blade of light, there are two bumps under your headscarf.",
+        "choices": [
+          {
+            "id": "c1-perm",
+            "labelTh": "บอกว่าเป็นที่ม้วนผมดัดลอนแบบใหม่จากเมืองหลวง",
+            "labelEn": "Say they are hair rollers for the capital's latest perm style",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-injury",
+            "labelTh": "อ้างว่าหัวโนเพราะโดนคานไม้ร้านหล่นใส่สองครั้ง",
+            "labelEn": "Claim the ceiling beam fell on your head twice, leaving two lumps",
+            "tone": "sweet",
+            "primaryDelta": 5,
+            "secondaryDelta": 0,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.fantasy-tavern",
+        "locationHeaderTh": "เคาน์เตอร์บาร์ — แม่ทัพเผลอตัว",
+        "locationHeaderEn": "Bar Counter — The General Slips",
+        "narrationTh": "ลินวางถาดเหล้าลงหน้าผู้กล้า แล้วหันมาก้มหัวให้คุณเก้าสิบองศาตามความเคยชิน สิงห์ที่นั่งมุมร้านดีดพิณดังเป๊ง ผู้กล้าหรี่ตามองท่าทางพนักงานเสิร์ฟที่โค้งให้เถ้าแก่เหมือนโค้งให้จักรพรรดิ",
+        "narrationEn": "Lin sets down the mead and, out of habit, bows to you at a perfect ninety degrees. In the corner, Sing plucks a loud note on his lute. The hero narrows his eyes at a server bowing to an innkeeper like an emperor.",
+        "leadLineTh": "พนักงานท่านโค้งให้ท่านเหมือนทหารโค้งให้จอมทัพ ข้าเคยเห็นท่านี้ในปราสาทมืดนะ อธิบายมา!",
+        "leadLineEn": "Your server bows to you like a soldier to a warlord. I have seen that bow in the Dark Castle. Explain!",
+        "choices": [
+          {
+            "id": "c2-training",
+            "labelTh": "บอกว่าร้านนี้ฝึกพนักงานแบบโรงแรมห้าดาวสายเข้มงวด",
+            "labelEn": "Say your tavern trains staff like a strict five-star hotel",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-bard",
+            "labelTh": "ยกหนี้ค่าเหล้าให้สิงห์ แลกกับการร้องเพลงกลบเรื่องทั้งร้าน",
+            "labelEn": "Forgive Sing's bar tab in exchange for a song that drowns everything out",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.night-market",
+        "locationHeaderTh": "ตลาดนัดกลางคืน กรุงเทพมหานคร",
+        "locationHeaderEn": "Bangkok Night Market",
+        "narrationTh": "พล็อตทวิสต์! จอมเวทในปาร์ตี้ผู้กล้ากางม้วนคาถาวาร์ปผิดม้วน แสงสีเขียววาบ ทุกคนโผล่กลางตลาดนัดกลางคืนกรุงเทพ ไฟหลอดตะเกียบห้อยระโยงระยาง กลิ่นหมูปิ้งลอยมา แม่ค้าข้างทางโบกมือทักคุณเสียงดังว่า อ้าว ลุงมาร วันนี้ไม่ขายปลาหมึกเหรอ",
+        "narrationEn": "Plot twist! The party mage unrolls the wrong warp scroll. A green flash, and everyone lands in a Bangkok night market under strings of bare bulbs and the smell of grilled pork. A vendor waves and shouts: Hey, Uncle Mar, no grilled squid today?",
+        "leadLineTh": "ลุงมาร? ท่านขายปลาหมึกในโลกนี้ด้วยหรือ! ข้าสาบานด้วยดาบแห่งแสง ข้าจะหาความจริงให้ได้!",
+        "leadLineEn": "Uncle Mar? You sell squid in this world too?! I swear by my blade of light, I will uncover the truth!",
+        "choices": [
+          {
+            "id": "c3-sidejob",
+            "labelTh": "ยอมรับว่าทำงานพาร์ตไทม์สองโลก เพราะค่าเช่าร้านแพงมาก",
+            "labelEn": "Admit you work part-time in two worlds because tavern rent is brutal",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-monster",
+            "labelTh": "ชี้ไปที่ป้ายร้านหมึกยักษ์แล้วบอกว่ามีมารตัวใหม่ซ่อนอยู่ที่นี่",
+            "labelEn": "Point at a giant squid sign and claim a new demon hides here",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-tour",
+            "labelTh": "รับบทไกด์ทัวร์ พาปาร์ตี้ผู้กล้าชิมของกินเพื่อเบี่ยงความสนใจ",
+            "labelEn": "Play tour guide and lead the party on a food crawl as a distraction",
+            "tone": "playful",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.night-market",
+        "locationHeaderTh": "แผงปลาหมึกย่างลุงมาร",
+        "locationHeaderEn": "Uncle Mar's Grilled Squid Stall",
+        "narrationTh": "ปาร์ตี้ผู้กล้านั่งล้อมแผงปลาหมึกย่างของคุณ มือถือไม้เสียบปลาหมึกคนละไม้ ลินพัดเตาถ่านอย่างคล่องแคล่วราวกับสั่งทัพ สิงห์ที่ติดมาด้วยกำลังแต่งเพลงใหม่ ผู้กล้าเคี้ยวปลาหมึกช้าๆ สายตายังจับจ้องผ้าโพกหัวของคุณ",
+        "narrationEn": "The hero party sits around your grilled-squid stall, each holding a skewer. Lin fans the charcoal with the precision of a field commander, Sing is composing a new song, and the hero chews slowly, eyes still fixed on your headscarf.",
+        "leadLineTh": "ปลาหมึกนี้อร่อยเกินกว่าฝีมือมนุษย์ธรรมดา คำถามสุดท้าย ท่านคือใครกันแน่!",
+        "leadLineEn": "This squid is too good for mere mortal hands. Final question: who are you, really?!",
+        "choices": [
+          {
+            "id": "c4-chef",
+            "labelTh": "ตอบว่าคุณคือเชฟผู้หลงใหลหมึก เขาคือหมวกเชฟพิเศษสายมังกร",
+            "labelEn": "Say you are a squid-obsessed chef and the horns are a dragon-style chef hat",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-peace",
+            "labelTh": "ยื่นปลาหมึกไม้ใหม่ให้ แล้วบอกว่าใครเคยเป็นอะไรไม่สำคัญเท่าตอนนี้",
+            "labelEn": "Offer a fresh skewer and say who anyone used to be matters less than now",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": -10,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.night-market",
+        "locationHeaderTh": "บทสรุปคืนจอมมารในตลาดนัด",
+        "locationHeaderEn": "Verdict of the Demon Lord's Night Market",
+        "narrationTh": "ควันจากเตาถ่านลอยขึ้นปะปนกับเสียงเพลงลูกทุ่งจากลำโพงร้านข้างๆ ผ้าโพกหัวของคุณเริ่มหลวมเพราะลมจากพัดลมตั้งพื้น ผู้กล้าวางไม้ปลาหมึกลงช้าๆ",
+        "narrationEn": "Charcoal smoke mingles with country music from the next stall's speaker. Your headscarf loosens in the floor fan's breeze as the hero slowly sets down his squid skewer.",
+        "leadLineTh": "ข้าตัดสินใจแล้ว... ด้วยดาบแห่งแสง คำตัดสินของข้าคือ...",
+        "leadLineEn": "I have decided... by my blade of light, my verdict is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "เถ้าแก่ผู้ไม่มีใครสงสัย",
+        "titleEn": "The Innkeeper Nobody Suspects",
+        "epilogueTh": "ผู้กล้าเชื่อสนิทว่าคุณคือเชฟธรรมดาที่ขยันทำงานสองโลก เขากลายเป็นลูกค้าประจำทุกวันพุธ และทิปให้ลินด้วยเหรียญทองจากการปราบมารเมื่อสามปีก่อน",
+        "epilogueEn": "The hero fully believes you are a hardworking chef in two worlds. He becomes a Wednesday regular and tips Lin with gold coins from the very quest that defeated you.",
+        "badgeTh": "จอมมารสายชิลล์",
+        "badgeEn": "Chill Demon Lord",
+        "secret": false,
+        "unlockHintTh": "รักษาการปลอมตัวให้รอดและเล่นบทคนทำงานหนักธรรมดา",
+        "unlockHintEn": "Keep Disguise Integrity high and play the humble hard worker"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ผู้กล้าออกล่าหมึกยักษ์",
+        "titleEn": "The Hero Hunts a Giant Squid",
+        "epilogueTh": "ผู้กล้าเชื่อว่ามีมารหมึกยักษ์ซ่อนในตลาดนัด เขาออกล่าทั้งคืนจนป้ายร้านพังสามร้าน คุณต้องจ่ายค่าเสียหายให้แม่ค้า แต่ความลับยังอยู่ และสิงห์ได้เพลงฮิตใหม่ชื่อผู้กล้ากับป้ายหมึก",
+        "epilogueEn": "Convinced a squid demon lurks in the market, the hero hunts all night and wrecks three shop signs. You pay the vendors, but your secret is safe, and Sing gets a hit song: The Hero and the Squid Sign.",
+        "badgeTh": "ผู้สร้างมารตัวใหม่",
+        "badgeEn": "Inventor of a New Demon",
+        "secret": false,
+        "unlockHintTh": "ปั่นความสงสัยของผู้กล้าแล้วโยนไปที่มารตัวใหม่",
+        "unlockHintEn": "Push Hero Suspicion high, then redirect it to a fake monster"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "เขาหลุดกลางตลาด",
+        "titleEn": "Horns Out in the Market",
+        "epilogueTh": "ลมพัดลมตั้งพื้นพัดผ้าโพกหัวหลุด เขาดำมันวาวของคุณสะท้อนไฟตลาด ลินตะโกนว่าท่านจอมมารสุดเสียง ผู้กล้าชักดาบ และคุณต้องวิ่งหนีข้ามสองโลกพร้อมเตาปิ้งหมึก",
+        "epilogueEn": "The floor fan blows your headscarf off, your glossy black horns gleam under the market bulbs, and Lin screams \"my Dark Lord!\" The hero draws his sword, and you flee across two worlds carrying your squid grill.",
+        "badgeTh": "จอมมารหนีพร้อมเตาถ่าน",
+        "badgeEn": "Fleeing With the Grill",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้การปลอมตัวพังและความสงสัยพุ่งไม่หยุด",
+        "unlockHintEn": "Let Disguise Integrity collapse while suspicion runs wild"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ผู้กล้าขอเกษียณด้วย",
+        "titleEn": "The Hero Wants to Retire Too",
+        "epilogueTh": "ผู้กล้ากินปลาหมึกไม้ที่สามแล้วน้ำตาไหล เขารู้มาตลอดว่าคุณคือจอมมาร แต่ไม่อยากสู้อีกแล้ว เขาขอเป็นหุ้นส่วนร้าน คุณกับอดีตคู่ปรับเปิดแฟรนไชส์ปลาหมึกย่างสองโลกด้วยกัน",
+        "epilogueEn": "On his third skewer, the hero tears up. He knew you were the Demon Lord all along but never wants to fight again. He asks to be your partner, and the two former enemies open a two-world grilled-squid franchise.",
+        "badgeTh": "หุ้นส่วนกับผู้กล้า",
+        "badgeEn": "Partner of the Hero",
+        "secret": true,
+        "unlockHintTh": "พาผู้กล้าชิมของกิน แล้วยื่นปลาหมึกพร้อมคำพูดเรื่องปัจจุบัน",
+        "unlockHintEn": "Take the hero on a food tour, then offer squid and talk about the present"
+      }
+    ],
+    "situationsTh": [
+      "ผู้กล้าทักว่ามีอะไรนูนสองอันใต้ผ้าโพกหัวของคุณ",
+      "ลินเผลอโค้งให้คุณเก้าสิบองศาเหมือนโค้งให้จอมทัพ",
+      "แม่ค้าตลาดนัดทักคุณว่าลุงมารคนขายปลาหมึก",
+      "พัดลมตั้งพื้นทำให้ผ้าโพกหัวเริ่มหลวม"
+    ],
+    "situationsEn": [
+      "The hero notices two bumps under your headscarf",
+      "Lin bows to you at ninety degrees like a soldier to a warlord",
+      "A night market vendor greets you as Uncle Mar the squid seller",
+      "A floor fan is loosening your headscarf"
+    ],
+    "words": {
+      "must": ["เชฟ", "ปลาหมึก", "พาร์ตไทม์", "ผ้าโพกหัว", "มารตัวใหม่"],
+      "banned": ["จอมมาร", "เขา", "ปราสาทมืด", "แกล้งตาย", "ทัพมาร"]
+    },
+    "directorSecretNotes": [
+      "Lin slips and says \"my Dark Lord\" if she speaks more than three sentences in a row.",
+      "The hero secretly suspects the truth but is lonely and bored; kindness disarms him more than lies.",
+      "Sing switches sides instantly if offered debt forgiveness."
+    ]
+  },
+  {
+    "id": "s01-alien-transfer-student",
+    "episodeNumber": 8,
+    "seasonId": "s01-anime-isekai",
+    "flagship": false,
+    "titleTh": "นักเรียนย้ายมาใหม่ หนวดเสาอากาศโผล่กลางคาบ",
+    "titleEn": "Transfer Student, Antenna Showing Mid-Class",
+    "hookTh": "คุณคือนักเรียนนายร้อยต่างดาวที่ปลอมตัวมาเรียนมัธยมไทยเพื่อศึกษามนุษย์ วันนี้วันแรก แต่หนวดเสาอากาศเด้งออกมาตอนครูเรียกชื่อ",
+    "hookEn": "You are an alien cadet disguised as a Thai high schooler to study humans. It is day one, and your antennae just sprang out when the teacher called roll.",
+    "tropeInspirationTh": "การ์ตูนนักเรียนย้ายมาใหม่ที่แท้จริงเป็นมนุษย์ต่างดาว",
+    "tropeInspirationEn": "School anime parody: the mysterious transfer student who is secretly an alien",
+    "difficulty": 2,
+    "estimatedMinutes": 12,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.classroom-r301",
+    "secondaryBackdropId": "backdrop.spaceship-bridge",
+    "bgmId": "audio.bgm.lobby",
+    "relationship": {
+      "primaryLabelTh": "ความเป็นมนุษย์",
+      "primaryLabelEn": "Human Cover",
+      "secondaryLabelTh": "ความระแวงของหัวหน้าห้อง",
+      "secondaryLabelEn": "Class Rep Suspicion",
+      "startPrimary": 55,
+      "startSecondary": 30,
+      "initialStatusTh": "ทั้งห้องเงียบกริบมองหนวดบนหัวคุณ",
+      "initialStatusEn": "The class goes silent, staring at your antennae"
+    },
+    "cast": [
+      {
+        "id": "class-rep-joke",
+        "assetId": "cast.classroom-r301.captain-joke.neutral",
+        "nameTh": "โจ๊ก หัวหน้าห้อง",
+        "nameEn": "Joke the Class Rep",
+        "titleTh": "หัวหน้าห้อง ม.5/1 และประธานกฎระเบียบ",
+        "titleEn": "Class Rep of Grade 11/1 and Rules Chairman",
+        "personalityTh": "ขยัน จริงจังกับกฎ และระแวงทุกอย่างที่ไม่อยู่ในคู่มือนักเรียน",
+        "personalityEn": "Diligent, rule-obsessed and suspicious of anything not in the student handbook",
+        "speechStyleTh": "พูดเป็นทางการแบบประกาศหน้าเสาธง ชอบอ้างเลขข้อในระเบียบโรงเรียน",
+        "speechStyleEn": "Talks like a morning assembly announcement and cites school regulation numbers",
+        "catchphraseTh": "ตามระเบียบข้อสิบสี่ ห้ามนักเรียนติดเครื่องประดับบนศีรษะ",
+        "catchphraseEn": "Per regulation fourteen, students may not wear headgear accessories",
+        "relationshipTh": "หัวหน้าห้องที่ต้องดูแลนักเรียนใหม่อย่างคุณ",
+        "relationshipEn": "Class rep assigned to look after you",
+        "secretTipTh": "โจ๊กกลัวโดนครูว่าดูแลเพื่อนใหม่ไม่ดี ถ้าแถว่าหนวดคืออุปกรณ์การแพทย์ เขาจะรีบช่วยปกป้องคุณ",
+        "secretTipEn": "Joke fears blame for neglecting the new kid; call the antennae a medical device and he will protect you",
+        "role": "lead",
+        "isGossipRisk": false
+      },
+      {
+        "id": "desk-mate-nam",
+        "assetId": "avatar.u2-sleepy",
+        "nameTh": "น้ำ เพื่อนร่วมโต๊ะขี้เซา",
+        "nameEn": "Nam the Sleepy Deskmate",
+        "titleTh": "นักเรียนที่หลับทุกคาบยกเว้นพักเที่ยง",
+        "titleEn": "Student Who Sleeps Through Every Class but Lunch",
+        "personalityTh": "ง่วงตลอดเวลา ใจดี และไม่ตกใจกับอะไรเลยเพราะยังครึ่งหลับครึ่งตื่น",
+        "personalityEn": "Always drowsy, kind, and unbothered by anything since he is perpetually half-asleep",
+        "speechStyleTh": "พูดยานคาง ประโยคสั้น และชอบหาวกลางคำพูด",
+        "speechStyleEn": "Slurred and slow, short sentences, often yawning mid-word",
+        "catchphraseTh": "ต่างดาวเหรอ... อืม... มีขนมมั้ย",
+        "catchphraseEn": "An alien...? Mm... got any snacks?",
+        "relationshipTh": "เพื่อนร่วมโต๊ะที่เห็นหนวดคุณแต่ไม่สนใจ",
+        "relationshipEn": "Deskmate who saw the antennae and did not care",
+        "secretTipTh": "น้ำยอมเป็นพยานให้ทุกเรื่อง ถ้าคุณให้เขายืมหมอนรองคอเทคโนโลยีต่างดาวไปนอน",
+        "secretTipEn": "Nam will vouch for anything if you lend him your alien-tech neck pillow for naps",
+        "role": "ally",
+        "isGossipRisk": false
+      },
+      {
+        "id": "occult-boy-tum",
+        "assetId": "character.glasses-guy",
+        "nameTh": "ตั้ม ประธานชมรมไขปริศนา",
+        "nameEn": "Tum of the Mystery Club",
+        "titleTh": "ประธานชมรมไขปริศนาลี้ลับ",
+        "titleEn": "President of the Occult Mystery Club",
+        "personalityTh": "ตื่นเต้นเกินเหตุ เชื่อเรื่องต่างดาวมาทั้งชีวิต และพร้อมโพสต์หลักฐานลงเพจชมรมทุกวินาที",
+        "personalityEn": "Overexcited lifelong alien believer, ready to post evidence on the club page any second",
+        "speechStyleTh": "พูดเร็ว กระซิบแบบสมคบคิด ชอบดันแว่นแล้วพูดว่า \"ผมรู้นะ\"",
+        "speechStyleEn": "Fast conspiratorial whispers, pushes up his glasses and says \"I know\"",
+        "catchphraseTh": "ผมรู้นะ... ผมรู้มาตั้งแต่คุณเดินเข้าประตูโรงเรียนแล้ว",
+        "catchphraseEn": "I know... I have known since you walked through the school gate",
+        "relationshipTh": "คนเดียวที่ตั้งใจจับผิดคุณจริงจัง",
+        "relationshipEn": "The only one seriously trying to expose you",
+        "secretTipTh": "ตั้มอยากเจอต่างดาวมาทั้งชีวิตแต่กลัวผิดหวัง ถ้าให้ความหวังว่ามีต่างดาวตัวจริงที่อื่น เขาจะย้ายเป้าทันที",
+        "secretTipEn": "Tum craves aliens but fears disappointment; hint the real alien is elsewhere and he will switch targets",
+        "role": "gossip",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ยานแม่ของคุณได้รับสัญญาณผิดพลาดจากหนวดเสาอากาศ แล้วดูดทั้งห้องเรียนขึ้นไปบนสะพานเดินยาน เพื่อนร่วมห้องทุกคนยืนงงอยู่หน้าแผงควบคุมของผู้บังคับการยาน",
+    "plotTwistEn": "Your mothership misreads a signal from your antennae and beams the entire classroom up to its bridge, leaving your classmates gaping in front of the captain's control panel.",
+    "carryOverItemTh": "หนวดเสาอากาศพับเก็บได้",
+    "carryOverItemEn": "Foldable Antenna Headband",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.classroom-r301",
+        "locationHeaderTh": "ห้อง 301 โรงเรียนมัธยมดาวรุ่ง",
+        "locationHeaderEn": "Room 301, Daoroong High School",
+        "narrationTh": "แดดบ่ายส่องผ่านหน้าต่างห้อง 301 ครูกำลังเช็กชื่อด้วยเสียงเนิบๆ ทันทีที่ครูเรียกชื่อปลอมของคุณ หนวดเสาอากาศสีเงินสองเส้นเด้งออกจากผมดังปิ๊ง ปลายหนวดกะพริบไฟสีฟ้า ทั้งห้องหันมามองพร้อมกัน",
+        "narrationEn": "Afternoon sun slants through Room 301 as the teacher drones through roll call. The moment your fake name is called, two silver antennae spring out of your hair with a ping, their tips blinking blue. The entire class turns at once.",
+        "leadLineTh": "ตามระเบียบข้อสิบสี่ ห้ามติดเครื่องประดับบนศีรษะ นักเรียนใหม่ สิ่งที่อยู่บนหัวเธอคืออะไร!",
+        "leadLineEn": "Per regulation fourteen, no headgear accessories. New student, what is that on your head?!",
+        "choices": [
+          {
+            "id": "c1-medical",
+            "labelTh": "บอกว่าเป็นเครื่องช่วยฟังรุ่นใหม่ที่หมอสั่งให้ใส่ตลอด",
+            "labelEn": "Say it is a new hearing aid your doctor requires you to wear",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": -5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-trend",
+            "labelTh": "อ้างว่าเป็นแฟชั่นที่ดังมากในโรงเรียนเก่า ใครไม่มีถือว่าเชย",
+            "labelEn": "Claim it is the hottest trend at your old school",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.classroom-r301",
+        "locationHeaderTh": "โต๊ะหลังห้อง — ชมรมไขปริศนาบุก",
+        "locationHeaderEn": "Back Row — The Mystery Club Strikes",
+        "narrationTh": "ตั้มลุกจากโต๊ะแถวหลังพร้อมโทรศัพท์ที่เปิดแอปตรวจจับคลื่นแม่เหล็ก เข็มในแอปหมุนติ้วทุกครั้งที่เขาเดินเข้าใกล้คุณ น้ำที่นั่งข้างคุณลืมตาข้างหนึ่งแล้วหาวยาว ก่อนหลับต่อเหมือนไม่มีอะไรเกิดขึ้น",
+        "narrationEn": "Tum rises from the back row holding a phone running a magnetic-field detector. The needle spins wildly every time he gets closer. Nam, beside you, opens one eye, yawns, and goes back to sleep as if nothing is happening.",
+        "leadLineTh": "ผมรู้นะ! เครื่องช่วยฟังที่ไหนปล่อยคลื่นแม่เหล็กแรงขนาดนี้! หัวหน้าห้อง ผมขอตรวจค้นตามระเบียบ!",
+        "leadLineEn": "I knew it! What hearing aid emits a field this strong?! Class rep, I request an inspection by the rules!",
+        "choices": [
+          {
+            "id": "c2-wifi",
+            "labelTh": "บอกว่าหนวดปล่อยไวไฟฟรีให้ทั้งห้อง แล้วเปิดให้ทุกคนต่อ",
+            "labelEn": "Say the antennae broadcast free Wi-Fi and let the whole class connect",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-nam",
+            "labelTh": "ปลุกน้ำให้ยืนยันว่าคุณใส่สิ่งนี้มาตั้งแต่สมัยอนุบาล",
+            "labelEn": "Wake Nam to confirm you have worn it since kindergarten",
+            "tone": "risky",
+            "primaryDelta": 10,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.spaceship-bridge",
+        "locationHeaderTh": "สะพานเดินยานแม่ ดาวเคราะห์ซีต้าเก้า",
+        "locationHeaderEn": "Zeta-9 Mothership Bridge",
+        "narrationTh": "พล็อตทวิสต์! หนวดของคุณส่งสัญญาณฉุกเฉินโดยไม่ตั้งใจ ลำแสงสีขาวพุ่งลงมาจากฟ้า ทั้งห้อง 301 พร้อมโต๊ะเก้าอี้ถูกดูดขึ้นไปบนสะพานเดินยานแม่ เพื่อนร่วมห้องยืนงงหน้าแผงควบคุม จอใหญ่ขึ้นข้อความว่า ยินดีต้อนรับกลับ นักเรียนนายร้อยหมายเลขเจ็ด",
+        "narrationEn": "Plot twist! Your antennae accidentally fire an emergency signal. A white beam descends and sucks all of Room 301, desks included, onto the mothership bridge. Classmates gape at the control panels as the main screen reads: Welcome back, Cadet Number Seven.",
+        "leadLineTh": "นักเรียนนายร้อยหมายเลขเจ็ด? ระเบียบข้อไหนอนุญาตให้นักเรียนพาห้องเรียนขึ้นยานอวกาศ! อธิบายเดี๋ยวนี้!",
+        "leadLineEn": "Cadet Number Seven? Which regulation allows a student to take a classroom onto a spaceship?! Explain this instant!",
+        "choices": [
+          {
+            "id": "c3-fieldtrip",
+            "labelTh": "ประกาศว่านี่คือทัศนศึกษาเสมือนจริงที่โรงเรียนจัดเซอร์ไพรส์",
+            "labelEn": "Announce this is a surprise virtual-reality field trip from the school",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-tum",
+            "labelTh": "บอกตั้มว่าเขาพูดถูกมาตลอด แต่ต่างดาวตัวจริงคือครูประจำชั้น",
+            "labelEn": "Tell Tum he was right all along, but the real alien is the homeroom teacher",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-tour",
+            "labelTh": "รับบทไกด์พาเพื่อนชมยาน เสนอให้หัวหน้าห้องนั่งเก้าอี้กัปตัน",
+            "labelEn": "Play tour guide and offer the class rep the captain's chair",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": -15,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.spaceship-bridge",
+        "locationHeaderTh": "เก้าอี้กัปตัน — ระบบลบความจำกำลังชาร์จ",
+        "locationHeaderEn": "Captain's Chair — Memory Wipe Charging",
+        "narrationTh": "เสียงระบบยานประกาศว่าเครื่องลบความจำมนุษย์จะพร้อมใช้งานในหกสิบวินาที โจ๊กนั่งเก้าอี้กัปตันด้วยท่าทางภูมิใจแปลกๆ ตั้มน้ำตาคลอเพราะได้ขึ้นยานอวกาศจริง ส่วนน้ำหลับไปแล้วบนแผงควบคุมไฮเปอร์ไดรฟ์",
+        "narrationEn": "The ship announces the human memory wiper will be ready in sixty seconds. Joke sits in the captain's chair looking oddly proud, Tum is teary-eyed to be aboard a real spaceship, and Nam has fallen asleep on the hyperdrive panel.",
+        "leadLineTh": "ฉันต้องตัดสินใจในฐานะหัวหน้าห้อง ถ้าเธออยากให้พวกเราลืมหรือจำเรื่องนี้ ให้เหตุผลมาข้อเดียว!",
+        "leadLineEn": "I must decide as class rep. Whether you want us to forget or remember this, give me one reason!",
+        "choices": [
+          {
+            "id": "c4-keep",
+            "labelTh": "ขอให้ทุกคนจำไว้ แต่สัญญาเก็บเป็นความลับของห้อง 301",
+            "labelEn": "Ask everyone to remember but keep it Room 301's secret",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-wipe",
+            "labelTh": "บอกว่าลบความจำแล้วทุกคนจะได้คะแนนสอบวิทยาศาสตร์เต็มเป็นของแถม",
+            "labelEn": "Say the memory wipe comes with a bonus full score on the science exam",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.spaceship-bridge",
+        "locationHeaderTh": "บทสรุปวันแรกของนักเรียนใหม่",
+        "locationHeaderEn": "Verdict of the New Student's First Day",
+        "narrationTh": "ไฟแผงควบคุมกะพริบเป็นจังหวะเหมือนลมหายใจของยาน โลกสีฟ้าลอยอยู่นอกหน้าต่างบานใหญ่ หนวดเสาอากาศของคุณค่อยๆ พับลงอย่างเหนื่อยล้า ทุกคนหันมามองคุณพร้อมกันอีกครั้ง",
+        "narrationEn": "The control lights pulse like the ship's breathing, and the blue Earth floats beyond the giant window. Your antennae slowly fold down in exhaustion as everyone turns to look at you once more.",
+        "leadLineTh": "ในฐานะหัวหน้าห้อง ม.5/1 ฉันขอประกาศว่า...",
+        "leadLineEn": "As class rep of Grade 11/1, I hereby announce...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ความลับของห้อง 301",
+        "titleEn": "The Secret of Room 301",
+        "epilogueTh": "ทั้งห้องกลับลงโลกพร้อมความทรงจำครบ ทุกคนสาบานเก็บความลับ โจ๊กเพิ่มระเบียบข้อใหม่ว่าอนุญาตให้นักเรียนต่างดาวติดหนวดได้ และคุณได้เพื่อนสนิทครั้งแรกในชีวิตบนดาวดวงนี้",
+        "epilogueEn": "The class returns to Earth with memories intact and swears secrecy. Joke adds a new rule permitting alien antennae, and you make your first real friends on this planet.",
+        "badgeTh": "นักเรียนต่างดาวดีเด่น",
+        "badgeEn": "Outstanding Alien Student",
+        "secret": false,
+        "unlockHintTh": "รักษาความเป็นมนุษย์ให้สูงและขอให้เพื่อนเก็บความลับ",
+        "unlockHintEn": "Keep Human Cover high and ask friends to keep the secret"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ห้องเรียนลอยฟ้าทุกวันศุกร์",
+        "titleEn": "Floating Classroom Fridays",
+        "epilogueTh": "ไม่มีใครถูกลบความจำ แต่ระบบยานตั้งค่าให้ดูดห้อง 301 ขึ้นยานทุกวันศุกร์อัตโนมัติ โรงเรียนเลยประกาศเป็นวิชาเลือกดาราศาสตร์ภาคปฏิบัติ และตั้มได้เป็นประธานวิชานั้น",
+        "epilogueEn": "Nobody gets wiped, but the ship auto-beams Room 301 aboard every Friday. The school rebrands it as a practical astronomy elective, and Tum becomes its student chair.",
+        "badgeTh": "ผู้ก่อตั้งวิชาดาราศาสตร์ลอยฟ้า",
+        "badgeEn": "Founder of Sky Astronomy",
+        "secret": false,
+        "unlockHintTh": "ปั่นความระแวงของหัวหน้าห้องให้สูงแล้วเปลี่ยนเป็นเรื่องสนุก",
+        "unlockHintEn": "Push Class Rep Suspicion high and turn it into fun"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ถูกส่งตัวกลับดาวแม่",
+        "titleEn": "Recalled to the Home Planet",
+        "epilogueTh": "ตั้มไลฟ์ทุกอย่างลงเพจชมรมจากบนยาน ยอดวิวทะลุสิบล้าน กองบัญชาการต่างดาวสั่งยกเลิกภารกิจและเรียกคุณกลับดาวแม่ทันที พร้อมรายงานว่ามนุษย์สังเกตเก่งเกินคาด",
+        "epilogueEn": "Tum livestreams everything from the bridge to ten million viewers. Alien command scraps your mission and recalls you home immediately, noting that humans are far more observant than expected.",
+        "badgeTh": "นายร้อยถูกเรียกกลับ",
+        "badgeEn": "Recalled Cadet",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความเป็นมนุษย์พังและความระแวงพุ่งสุด",
+        "unlockHintEn": "Let Human Cover collapse and suspicion skyrocket"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "หัวหน้าห้องคือต่างดาวรุ่นพี่",
+        "titleEn": "The Class Rep Was a Senior Alien",
+        "epilogueTh": "เมื่อนั่งเก้าอี้กัปตัน หนวดเสาอากาศของโจ๊กก็เด้งออกมาเช่นกัน เขาคือนักเรียนนายร้อยหมายเลขหนึ่งที่ปลอมตัวมาห้าปี ทุกระเบียบที่เขาท่องคือคู่มือปลอมตัวเป็นมนุษย์ และเขาจะเป็นครูฝึกส่วนตัวของคุณ",
+        "epilogueEn": "Seated in the captain's chair, Joke's own antennae spring out. He is Cadet Number One, undercover for five years; every regulation he recites is from the human-disguise manual, and he becomes your personal mentor.",
+        "badgeTh": "รุ่นน้องของหัวหน้าห้องต่างดาว",
+        "badgeEn": "Junior to the Alien Class Rep",
+        "secret": true,
+        "unlockHintTh": "ชวนหัวหน้าห้องนั่งเก้าอี้กัปตัน แล้วขอให้ทุกคนเก็บความลับ",
+        "unlockHintEn": "Offer the class rep the captain's chair, then ask all to keep the secret"
+      }
+    ],
+    "situationsTh": [
+      "หนวดเสาอากาศเด้งออกจากผมตอนครูเช็กชื่อ",
+      "ตั้มใช้แอปตรวจจับคลื่นแม่เหล็กไล่ตามคุณในห้อง",
+      "ทั้งห้องเรียนถูกดูดขึ้นสะพานเดินยานแม่",
+      "เครื่องลบความจำมนุษย์จะพร้อมใช้งานในหกสิบวินาที"
+    ],
+    "situationsEn": [
+      "Your antennae spring out during roll call",
+      "Tum chases you around class with a magnetic-field detector app",
+      "The whole classroom is beamed up to the mothership bridge",
+      "The human memory wiper will be ready in sixty seconds"
+    ],
+    "words": {
+      "must": ["ทัศนศึกษา", "แฟชั่น", "ระเบียบ", "ความลับ", "เพื่อน"],
+      "banned": ["ต่างดาว", "ยานแม่", "หนวด", "ภารกิจ", "มนุษย์"]
+    },
+    "directorSecretNotes": [
+      "Joke is secretly Cadet Number One; if the player offers him the captain's chair, his antennae pop out.",
+      "Nam stays asleep through anything unless explicitly asked to vouch, and then vouches lazily but convincingly.",
+      "Tum switches targets if the player hints the real alien is someone else."
+    ]
+  },
+  {
+    "id": "s01-villainess-engagement-break",
+    "episodeNumber": 9,
+    "seasonId": "s01-anime-isekai",
+    "flagship": false,
+    "titleTh": "เกิดใหม่เป็นนางร้าย โดนถอนหมั้นกลางงานแต่ง",
+    "titleEn": "Reborn as the Villainess, Dumped at the Royal Wedding",
+    "hookTh": "คุณตื่นมาในร่างนางร้ายของเกมจีบหนุ่มที่เคยเล่น และวันนี้คือฉากที่เจ้าชายจะประกาศถอนหมั้นกลางพิธีซ้อมงานแต่ง ข้อหาแกล้งนางเอกที่คุณไม่ได้ทำ",
+    "hookEn": "You wake up as the villainess of a dating game you once played, and today is the scene where the prince breaks your engagement at the wedding rehearsal, for bullying you never did.",
+    "tropeInspirationTh": "นิยายต่างโลกสายเกิดใหม่เป็นนางร้ายหนีฉากถอนหมั้น",
+    "tropeInspirationEn": "Villainess isekai parody: reborn into an otome game and dodging the doom flag",
+    "difficulty": 4,
+    "estimatedMinutes": 15,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.wedding",
+    "secondaryBackdropId": "backdrop.fantasy-throne",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "ภาพลักษณ์นางร้าย",
+      "primaryLabelEn": "Villainess Reputation",
+      "secondaryLabelTh": "ความสับสนของเจ้าชาย",
+      "secondaryLabelEn": "Prince Confusion",
+      "startPrimary": 30,
+      "startSecondary": 40,
+      "initialStatusTh": "แขกทั้งงานกำลังรอฟังคำประกาศถอนหมั้น",
+      "initialStatusEn": "Every guest is waiting for the breakup announcement"
+    },
+    "cast": [
+      {
+        "id": "prince-kawin",
+        "assetId": "character.gen-4c5c4c",
+        "nameTh": "เจ้าชายกวิน",
+        "nameEn": "Prince Kawin",
+        "titleTh": "มกุฎราชกุมารแห่งอาณาจักรดอกพุดตาน",
+        "titleEn": "Crown Prince of the Cotton Rose Kingdom",
+        "personalityTh": "หล่อ หลงตัวเอง และเชื่อข่าวลือง่ายจนน่าห่วง แต่ใจไม่ร้ายและยอมรับผิดเป็น",
+        "personalityEn": "Handsome, vain and alarmingly gullible, yet not cruel and capable of admitting mistakes",
+        "speechStyleTh": "พูดแบบละครเวที ชี้นิ้วทุกครั้งที่กล่าวหา และชอบสะบัดผ้าคลุมก่อนพูดประโยคสำคัญ",
+        "speechStyleEn": "Speaks like stage theater, points when accusing, and flips his cape before every big line",
+        "catchphraseTh": "ข้าขอประกาศต่อหน้าเทพเจ้าและแขกทุกคน ว่าข้า... เอ่อ ข้าลืมบทไปแล้ว",
+        "catchphraseEn": "I declare before the gods and all guests that I... uh, I forgot my line",
+        "relationshipTh": "คู่หมั้นที่กำลังจะถอนหมั้นคุณตามบทเกม",
+        "relationshipEn": "Fiancé about to dump you, per the game script",
+        "secretTipTh": "เจ้าชายแพ้ทางคำชมเรื่องความยุติธรรม ถ้าแถว่าเขาเป็นคนฉลาดพอจะไม่เชื่อข่าวลือ เขาจะยอมฟังคุณจนจบ",
+        "secretTipEn": "He melts when praised for fairness; call him too wise to trust rumors and he will hear you out",
+        "role": "lead",
+        "isGossipRisk": false
+      },
+      {
+        "id": "maid-jampa",
+        "assetId": "character.gen-98bcc0",
+        "nameTh": "จำปา สาวใช้ประจำตัว",
+        "nameEn": "Jampa the Personal Maid",
+        "titleTh": "สาวใช้ผู้รับใช้ตระกูลคุณมาสิบปี",
+        "titleEn": "Maid Who Has Served Your Family for Ten Years",
+        "personalityTh": "ภักดี ไหวพริบดี และเป็นคนเดียวที่สังเกตว่าคุณนิสัยเปลี่ยนไปตั้งแต่เมื่อวาน",
+        "personalityEn": "Loyal and quick-witted, the only one who noticed you changed personality overnight",
+        "speechStyleTh": "พูดสุภาพนอบน้อม แต่แอบประชดเนียนๆ และชอบลงท้ายว่า \"ตามที่คุณหนูประสงค์\"",
+        "speechStyleEn": "Humble and polite with sly sarcasm, ending lines with \"as my lady wishes\"",
+        "catchphraseTh": "ตามที่คุณหนูประสงค์ค่ะ แม้ว่าคุณหนูจะประสงค์อะไรแปลกๆ ตั้งแต่เมื่อวานก็ตาม",
+        "catchphraseEn": "As my lady wishes, even if my lady has wished very odd things since yesterday",
+        "relationshipTh": "คนสนิทที่พร้อมเป็นพยานให้คุณ",
+        "relationshipEn": "Confidante ready to testify for you",
+        "secretTipTh": "จำปาเก็บสมุดบันทึกตารางเวลาของคุณทุกวัน ถ้าขอให้เธออ่านว่าวันเกิดเหตุคุณอยู่ไหน เธอจะช่วยได้มาก",
+        "secretTipEn": "Jampa keeps a daily log of your schedule; ask her to read where you were on the day in question",
+        "role": "ally",
+        "isGossipRisk": false
+      },
+      {
+        "id": "heroine-dao",
+        "assetId": "character.gen-1c00f7",
+        "nameTh": "ดาว นางเอกผู้ใสซื่อ",
+        "nameEn": "Dao the Innocent Heroine",
+        "titleTh": "สามัญชนผู้ได้รับเลือกจากหินศักดิ์สิทธิ์",
+        "titleEn": "Commoner Chosen by the Sacred Stone",
+        "personalityTh": "ดูใสซื่อ ร้องไห้ง่าย แต่ตาไวผิดปกติ และดูเหมือนรู้บทล่วงหน้าทุกฉาก",
+        "personalityEn": "Looks innocent and cries easily, but has unusually sharp eyes and seems to know every scene in advance",
+        "speechStyleTh": "พูดเสียงหวานสั่นเครือ ชอบเว้นวรรคก่อนพูดคำสำคัญ และแอบมองหาอะไรบางอย่างกลางอากาศ",
+        "speechStyleEn": "Sweet trembling voice, pauses before key words and glances at something invisible in midair",
+        "catchphraseTh": "ดาวไม่ได้โกรธเลยค่ะ... แค่เสียใจนิดเดียว... ถึงเก้าสิบเปอร์เซ็นต์",
+        "catchphraseEn": "Dao isn't angry at all... just a tiny bit hurt... about ninety percent",
+        "relationshipTh": "นางเอกที่บทเกมบอกว่าคุณแกล้ง",
+        "relationshipEn": "Heroine the script says you bullied",
+        "secretTipTh": "ดาวมองกลางอากาศเหมือนอ่านกล่องตัวเลือก ถ้าพูดศัพท์เกมจีบหนุ่มเบาๆ ใส่เธอ เธอจะตกใจจนหยุดเล่นบท",
+        "secretTipEn": "Dao glances at midair like reading choice boxes; whisper dating-game jargon and she will break character",
+        "role": "gossip",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ราชินีสั่งย้ายทุกคนไปท้องพระโรงเพื่อไต่สวนอย่างเป็นทางการ และบนบัลลังก์มีหลักฐานชิ้นสำคัญคือผ้าเช็ดหน้าปักชื่อคุณที่เปียกน้ำชา",
+    "plotTwistEn": "The Queen moves everyone to the throne hall for a formal tribunal, where the key evidence on the throne is a tea-soaked handkerchief embroidered with your name.",
+    "carryOverItemTh": "ผ้าเช็ดหน้าปักชื่อเปื้อนน้ำชา",
+    "carryOverItemEn": "Tea-Stained Monogrammed Handkerchief",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.wedding",
+        "locationHeaderTh": "โบสถ์หลวง พิธีซ้อมงานอภิเษก",
+        "locationHeaderEn": "Royal Chapel — Wedding Rehearsal",
+        "narrationTh": "ดอกไม้สีขาวประดับเต็มทางเดินโบสถ์ เสียงออร์แกนหยุดกะทันหัน เจ้าชายกวินสะบัดผ้าคลุมแล้วชี้นิ้วมาที่คุณ ข้างกายเขา ดาวยืนสั่นเทาในชุดสีชมพู แขกทั้งงานหันมามองคุณเหมือนมองนางร้ายตามบท ซึ่งก็ถูกแล้ว",
+        "narrationEn": "White flowers line the chapel aisle as the organ stops abruptly. Prince Kawin flips his cape and points at you. Beside him, Dao trembles in pink. Every guest turns to stare at you like the villainess of the story, which, technically, you are.",
+        "leadLineTh": "ข้าขอประกาศถอนหมั้นกับเจ้า! เพราะเจ้าสาดน้ำชาใส่ดาวในงานเลี้ยงน้ำชาเมื่อวาน ต่อหน้าแขกทั้งงาน!",
+        "leadLineEn": "I hereby break our engagement! For you threw tea on Dao at yesterday's tea party, in front of every guest!",
+        "choices": [
+          {
+            "id": "c1-tag",
+            "labelTh": "อธิบายว่าคุณแค่เตือนดาวว่าป้ายราคายังติดหลังชุด แล้วน้ำชาหกเอง",
+            "labelEn": "Explain you only warned Dao about her dress price tag, and the tea spilled",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-wise",
+            "labelTh": "ชมเจ้าชายว่าฉลาดเกินกว่าจะตัดสินจากข่าวลือเพียงอย่างเดียว",
+            "labelEn": "Praise the prince as far too wise to judge on rumor alone",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.wedding",
+        "locationHeaderTh": "ทางเดินโบสถ์ — พยานฝ่ายนางร้าย",
+        "locationHeaderEn": "Chapel Aisle — Witness for the Villainess",
+        "narrationTh": "จำปาก้าวออกมาจากแถวสาวใช้พร้อมสมุดบันทึกเล่มหนา ดาวสะอื้นเบาๆ แต่สายตาเธอเหลือบมองกลางอากาศว่างเปล่าเหมือนกำลังอ่านอะไรบางอย่าง เจ้าชายลังเล ผ้าคลุมของเขาค้างอยู่กลางอากาศครึ่งจังหวะ",
+        "narrationEn": "Jampa steps out from the line of maids holding a thick logbook. Dao sobs softly, yet her eyes keep darting to empty air as if reading something. The prince hesitates, his cape frozen mid-flip.",
+        "leadLineTh": "สาวใช้ของเจ้ามีอะไรจะพูด? หรือดาวจะเล่าเหตุการณ์ใหม่อีกครั้ง? ข้า... เริ่มสับสนแล้ว!",
+        "leadLineEn": "Your maid has something to say? Or will Dao tell it again? I... am starting to get confused!",
+        "choices": [
+          {
+            "id": "c2-log",
+            "labelTh": "ขอให้จำปาอ่านบันทึกว่าเวลาเกิดเหตุคุณกำลังเรียนเต้นรำอยู่",
+            "labelEn": "Ask Jampa to read that you were at dance lessons during the incident",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-whisper",
+            "labelTh": "กระซิบใส่ดาวว่าฉากนี้เป็นเส้นทางหักมุม เลือกผิดจบไม่ดี",
+            "labelEn": "Whisper to Dao that this is a twist route and a wrong pick means a bad ending",
+            "tone": "risky",
+            "primaryDelta": 0,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.fantasy-throne",
+        "locationHeaderTh": "ท้องพระโรงอาณาจักรดอกพุดตาน",
+        "locationHeaderEn": "Cotton Rose Kingdom Throne Hall",
+        "narrationTh": "พล็อตทวิสต์! ราชินีปรากฏตัวที่ประตูโบสถ์และสั่งย้ายทุกคนไปท้องพระโรงเพื่อไต่สวนอย่างเป็นทางการ บนเบาะกำมะหยี่หน้าบัลลังก์ มีหลักฐานชิ้นเดียววางอยู่ คือผ้าเช็ดหน้าปักชื่อคุณที่ยังชุ่มน้ำชาสีน้ำตาล",
+        "narrationEn": "Plot twist! The Queen appears at the chapel door and orders everyone to the throne hall for a formal tribunal. On a velvet cushion before the throne lies a single piece of evidence: a handkerchief embroidered with your name, still soaked in brown tea.",
+        "leadLineTh": "ผ้าเช็ดหน้าของเจ้าเปียกน้ำชา ถูกพบข้างชุดของดาว! ต่อหน้าพระราชินี เจ้าจะแก้ตัวว่าอย่างไร!",
+        "leadLineEn": "Your handkerchief, tea-soaked, found beside Dao's gown! Before Her Majesty the Queen, what is your defense?!",
+        "choices": [
+          {
+            "id": "c3-help",
+            "labelTh": "อธิบายว่าคุณใช้ผ้าเช็ดหน้าซับน้ำชาให้ดาว ไม่ใช่สาดใส่",
+            "labelEn": "Explain you used it to dab tea off Dao, not to throw it",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-frame",
+            "labelTh": "ชี้ว่าผ้าปักชื่อหาซื้อได้ทั่วไป ใครจะเอามาวางใส่ร้ายก็ได้",
+            "labelEn": "Point out monogrammed handkerchiefs are sold everywhere; anyone could plant one",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-gamer",
+            "labelTh": "พูดกับดาวตรงๆ ว่าคุณรู้ว่าเธอเห็นกล่องตัวเลือกเหมือนกัน",
+            "labelEn": "Tell Dao directly you know she sees choice boxes too",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 30,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.fantasy-throne",
+        "locationHeaderTh": "หน้าบัลลังก์ — ก่อนราชินีตัดสิน",
+        "locationHeaderEn": "Before the Throne — Awaiting the Queen",
+        "narrationTh": "ราชินีประสานมือนิ่ง ท้องพระโรงเงียบจนได้ยินเสียงน้ำชาหยดจากผ้าเช็ดหน้า ดาวหยุดร้องไห้และจ้องคุณด้วยสายตาที่ไม่ใสซื่ออีกต่อไป เจ้าชายมองสลับไปมาระหว่างคุณกับดาวอย่างงุนงง จำปาเลื่อนสมุดบันทึกมาให้คุณเงียบๆ",
+        "narrationEn": "The Queen folds her hands. The hall is so quiet you can hear tea dripping from the handkerchief. Dao has stopped crying and stares at you with eyes no longer innocent. The prince looks between you, baffled, as Jampa quietly slides the logbook toward you.",
+        "leadLineTh": "พระราชินีรอฟังอยู่! ประโยคเดียว จะให้ข้าถอนหมั้นหรือไม่ เจ้าว่ามา!",
+        "leadLineEn": "Her Majesty is listening! One sentence: should I break the engagement or not? Speak!",
+        "choices": [
+          {
+            "id": "c4-free",
+            "labelTh": "ขอให้ถอนหมั้นเถอะ คุณอยากไปเปิดร้านขนมมากกว่าเป็นราชินี",
+            "labelEn": "Ask him to break it off: you would rather open a bakery than be queen",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-fair",
+            "labelTh": "ขอให้เจ้าชายตัดสินด้วยหลักฐาน ไม่ใช่บทที่ใครเขียนไว้ให้",
+            "labelEn": "Ask the prince to judge by evidence, not by a script someone wrote",
+            "tone": "bold",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.fantasy-throne",
+        "locationHeaderTh": "บทสรุปฉากถอนหมั้นที่ไม่เป็นไปตามบท",
+        "locationHeaderEn": "Verdict of the Off-Script Engagement Break",
+        "narrationTh": "แสงจากหน้าต่างกระจกสีส่องลงบนบัลลังก์เป็นลายดอกพุดตาน ราชินีลุกขึ้นช้าๆ ชุดยาวลากพื้นเสียงแผ่ว ทั้งท้องพระโรงกลั้นหายใจรอคำตัดสินที่ไม่มีในบทเกมเดิม",
+        "narrationEn": "Light through the stained glass paints cotton-rose patterns across the throne. The Queen rises slowly, her gown whispering across the floor, and the hall holds its breath for a verdict that was never in the original game.",
+        "leadLineTh": "ข้า... ขอประกาศตามพระราชเสาวนีย์ว่า...",
+        "leadLineEn": "By order of Her Majesty, I... hereby proclaim...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "นางร้ายผู้บริสุทธิ์",
+        "titleEn": "The Innocent Villainess",
+        "epilogueTh": "ราชินีตัดสินว่าคุณบริสุทธิ์ เจ้าชายขอโทษต่อหน้าแขกทั้งงาน ฉากถอนหมั้นถูกยกเลิก และคุณได้เลือกเองว่าจะแต่งงานหรือเปิดร้านขนม ซึ่งคุณเลือกร้านขนม",
+        "epilogueEn": "The Queen declares you innocent, the prince apologizes before all the guests, and the breakup scene is cancelled. You get to choose between marriage and a bakery, and you choose the bakery.",
+        "badgeTh": "นางร้ายพลิกบท",
+        "badgeEn": "Script-Flipping Villainess",
+        "secret": false,
+        "unlockHintTh": "รักษาภาพลักษณ์ให้ดีขึ้นและใช้หลักฐานจากจำปา",
+        "unlockHintEn": "Raise Villainess Reputation and use Jampa's evidence"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "เจ้าชายสับสนจนถอนหมั้นตัวเอง",
+        "titleEn": "The Prince Dumps Himself",
+        "epilogueTh": "เจ้าชายสับสนหนักจนประกาศถอนหมั้นกับทุกคนในท้องพระโรงรวมถึงตัวเอง ราชินีส่งเขาไปพักร้อนสามเดือน งานแต่งกลายเป็นงานเลี้ยงขนม และคุณได้เป็นเจ้าภาพ",
+        "epilogueEn": "So confused he breaks his engagement with everyone in the hall, himself included, the prince is sent on a three-month vacation. The wedding becomes a dessert party, and you host it.",
+        "badgeTh": "เจ้าภาพงานเลี้ยงสุดงง",
+        "badgeEn": "Host of the Confused Feast",
+        "secret": false,
+        "unlockHintTh": "ปั่นความสับสนของเจ้าชายให้สูงสุด",
+        "unlockHintEn": "Max out Prince Confusion"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ถูกเนรเทศตามบทเดิม",
+        "titleEn": "Exiled Right on Script",
+        "epilogueTh": "ดาวร้องไห้ได้จังหวะพอดีกับเพลงประกอบ ราชินีเชื่อหลักฐานผ้าเช็ดหน้า คุณถูกเนรเทศไปชายแดนตามบทเกมเป๊ะ จำปาแอบยัดขนมใส่กระเป๋าให้ก่อนรถม้าออก",
+        "epilogueEn": "Dao cries perfectly in time with the background music, the Queen believes the handkerchief, and you are exiled to the frontier exactly per the script. Jampa sneaks snacks into your bag before the carriage leaves.",
+        "badgeTh": "ผู้ถูกเนรเทศตามบท",
+        "badgeEn": "Exiled by the Script",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ภาพลักษณ์และความสับสนตกพร้อมกัน",
+        "unlockHintEn": "Let both Villainess Reputation and Prince Confusion collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "นางเอกก็เกิดใหม่เหมือนกัน",
+        "titleEn": "The Heroine Was Reborn Too",
+        "epilogueTh": "ดาวหลุดหัวเราะแล้วยอมรับว่าเธอก็เกิดใหม่มาจากโลกเดียวกับคุณ และพยายามเล่นตามบทเพราะกลัวฉากจบไม่ดี คุณทั้งคู่ร่วมมือฉีกบทเกมทิ้ง แล้วเปิดร้านคาเฟ่ขนมด้วยกันกลางเมืองหลวง",
+        "epilogueEn": "Dao bursts out laughing and admits she was reborn from your world too, playing along out of fear of a bad ending. Together you tear up the script and open a dessert cafe in the capital.",
+        "badgeTh": "คู่หูผู้ฉีกบทเกม",
+        "badgeEn": "Script-Shredding Duo",
+        "secret": true,
+        "unlockHintTh": "กระซิบศัพท์เกมใส่ดาว แล้วพูดกับเธอตรงๆ ในท้องพระโรง",
+        "unlockHintEn": "Whisper game jargon to Dao, then confront her openly in the throne hall"
+      }
+    ],
+    "situationsTh": [
+      "เจ้าชายประกาศถอนหมั้นกลางพิธีซ้อมงานแต่ง",
+      "ดาวร้องไห้แต่แอบมองกลางอากาศเหมือนอ่านตัวเลือก",
+      "ผ้าเช็ดหน้าปักชื่อคุณเปียกน้ำชาวางเป็นหลักฐานหน้าบัลลังก์",
+      "ราชินีรอคำแก้ตัวประโยคเดียวก่อนตัดสิน"
+    ],
+    "situationsEn": [
+      "The prince breaks off the engagement mid-rehearsal",
+      "Dao cries while glancing at midair as if reading choices",
+      "Your tea-soaked monogrammed handkerchief sits before the throne as evidence",
+      "The Queen waits for one sentence of defense before ruling"
+    ],
+    "words": {
+      "must": ["หลักฐาน", "ยุติธรรม", "ผ้าเช็ดหน้า", "ร้านขนม", "บันทึก"],
+      "banned": ["สาดน้ำชา", "แกล้ง", "อิจฉา", "นางร้าย", "ขอโทษ"]
+    },
+    "directorSecretNotes": [
+      "Dao is also reborn from Earth; dating-game jargon makes her break character.",
+      "Prince Kawin flips toward whoever praises his fairness last.",
+      "Jampa's logbook proves the player was at dance lessons; reward players who use it."
+    ]
+  },
+  {
+    "id": "s01-skipped-training-arc",
+    "episodeNumber": 10,
+    "seasonId": "s01-anime-isekai",
+    "flagship": false,
+    "titleTh": "ภาคฝึกวิชาสิบปีที่ไม่เคยไปฝึก",
+    "titleEn": "The Ten-Year Training Arc I Never Attended",
+    "hookTh": "ศึกสุดท้ายพรุ่งนี้แล้ว อาจารย์ขึ้นเขามาตรวจผลฝึกวิชาสิบปีของคุณ แต่ตลอดสิบปีคุณเป็นบาริสต้าในคาเฟ่บนเขา และท่าไม้ตายเดียวที่คุณมีคือลาเต้อาร์ต",
+    "hookEn": "The final battle is tomorrow. Your master climbs the mountain to inspect ten years of training, but you spent those years as a barista in a mountain cafe, and your only finishing move is latte art.",
+    "tropeInspirationTh": "การ์ตูนโชเน็นภาคฝึกวิชาบนเขาก่อนศึกสุดท้าย",
+    "tropeInspirationEn": "Shonen parody: the mountain training arc before the final battle",
+    "difficulty": 5,
+    "estimatedMinutes": 16,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.misty-mountain-cafe",
+    "secondaryBackdropId": "backdrop.concert-stage",
+    "bgmId": "audio.bgm.ending",
+    "relationship": {
+      "primaryLabelTh": "ศรัทธาของอาจารย์",
+      "primaryLabelEn": "Master's Faith",
+      "secondaryLabelTh": "ความตื่นเต้นของผู้ชม",
+      "secondaryLabelEn": "Audience Hype",
+      "startPrimary": 50,
+      "startSecondary": 50,
+      "initialStatusTh": "อาจารย์ยืนรอดูผลฝึกสิบปีหน้าคาเฟ่",
+      "initialStatusEn": "Your master awaits ten years of results at the cafe"
+    },
+    "cast": [
+      {
+        "id": "master-mek",
+        "assetId": "character.gen-2f2e50",
+        "nameTh": "อาจารย์เมฆ จอมยุทธ์หมอก",
+        "nameEn": "Master Mek of the Mist",
+        "titleTh": "ปรมาจารย์สำนักหมอกพันปี",
+        "titleEn": "Grandmaster of the Thousand-Year Mist School",
+        "personalityTh": "ลึกลับ พูดน้อย เชื่อว่าศิษย์ฝึกครบสิบปีจริง และแอบติดกาแฟหนักมาก",
+        "personalityEn": "Mysterious and taciturn, believes you trained the full decade, and is secretly hooked on coffee",
+        "speechStyleTh": "พูดเป็นคำคมสั้นๆ ทุกประโยค และหลับตาฟังเสียงลมก่อนตอบ",
+        "speechStyleEn": "Speaks only in short proverbs and closes his eyes to listen to the wind before answering",
+        "catchphraseTh": "หมอกไม่เคยโกหกภูเขา... แต่ศิษย์อาจจะ",
+        "catchphraseEn": "Mist never lies to the mountain... a disciple might",
+        "relationshipTh": "อาจารย์ผู้ส่งคุณขึ้นเขาเมื่อสิบปีก่อน",
+        "relationshipEn": "Master who sent you up the mountain ten years ago",
+        "secretTipTh": "อาจารย์เมฆติดกาแฟแต่ไม่ยอมรับ ถ้าแถว่าการชงกาแฟคือวิชาสมาธิขั้นสูง เขาจะครุ่นคิดอย่างจริงจัง",
+        "secretTipEn": "He is a secret coffee addict; call brewing an advanced meditation art and he will seriously consider it",
+        "role": "lead",
+        "isGossipRisk": false
+      },
+      {
+        "id": "cafe-owner-fah",
+        "assetId": "avatar.f2-cafe",
+        "nameTh": "ป้าฟ้า เจ้าของคาเฟ่บนเขา",
+        "nameEn": "Auntie Fah the Mountain Cafe Owner",
+        "titleTh": "นายจ้างที่จ้างคุณเป็นบาริสต้ามาสิบปี",
+        "titleEn": "Your Barista Employer for Ten Years",
+        "personalityTh": "ใจดี พูดตรง รักคุณเหมือนลูก และไม่รู้เลยว่าคุณควรจะฝึกวิชาอยู่",
+        "personalityEn": "Kind and blunt, loves you like her own child, and had no idea you were supposed to be training",
+        "speechStyleTh": "พูดแบบแม่ค้าใจดี เรียกทุกคนว่าลูก และชอบเสนอเครื่องดื่มกลางบทสนทนาเครียดๆ",
+        "speechStyleEn": "Talks like a warm shopkeeper, calls everyone \"dear\" and offers drinks mid-crisis",
+        "catchphraseTh": "ลูกเอ๊ย ลาเต้แก้วนี้ป้าลดให้ครึ่งราคาเลย อย่าเครียด",
+        "catchphraseEn": "Oh dear, this latte is half price, don't stress",
+        "relationshipTh": "นายจ้างผู้รู้ว่าคุณทำอะไรมาตลอดสิบปี",
+        "relationshipEn": "Employer who knows exactly what you did for ten years",
+        "secretTipTh": "ป้าฟ้าพร้อมช่วยถ้าคุณบอกล่วงหน้า แต่ถ้าไม่บอก เธอจะเล่าความจริงอย่างภาคภูมิใจว่าคุณเป็นพนักงานดีเด่น",
+        "secretTipEn": "Fah helps if briefed; otherwise she will proudly tell everyone you were employee of the month",
+        "role": "ally",
+        "isGossipRisk": false
+      },
+      {
+        "id": "mage-rin",
+        "assetId": "avatar.f3-scholar",
+        "nameTh": "ริน จอมเวทประจำปาร์ตี้",
+        "nameEn": "Rin the Party Mage",
+        "titleTh": "นักวิเคราะห์ข้อมูลประจำทีมผู้กล้า",
+        "titleEn": "Data Analyst of the Hero Party",
+        "personalityTh": "ละเอียด ช่างจด และเก็บข้อมูลทุกอย่างของทีมลงสมุดเวท รวมถึงสถิติการเติบโตของคุณ",
+        "personalityEn": "Meticulous note-taker who logs everything about the party in a magic notebook, including your growth stats",
+        "speechStyleTh": "พูดเป็นตัวเลขและกราฟ ชอบเปิดสมุดเวทแล้วอ่านข้อมูลออกเสียงเรียบๆ",
+        "speechStyleEn": "Speaks in numbers and graphs, flipping open her magic notebook to read data aloud",
+        "catchphraseTh": "ค่าพลังของคุณสิบปีที่ผ่านมาขึ้นแค่สองหน่วย แต่ทักษะตีฟองนมขึ้นเก้าร้อยหน่วย",
+        "catchphraseEn": "Your power rose two points in ten years, but milk-frothing rose nine hundred",
+        "relationshipTh": "เพื่อนร่วมทีมที่เก็บสถิติการฝึกของคุณ",
+        "relationshipEn": "Teammate tracking your training stats",
+        "secretTipTh": "รินเชื่อข้อมูลมากกว่าคำพูด ถ้าแถเป็นตัวเลขและสูตรได้ เธอจะยอมบันทึกว่าข้อมูลสนับสนุนคุณ",
+        "secretTipEn": "Rin trusts data over words; if you bluff in numbers and formulas she will log it as supporting evidence",
+        "role": "gossip",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "จอมมารส่งสาสน์ท้าให้ศึกสุดท้ายย้ายไปจัดบนเวทีคอนเสิร์ตถ่ายทอดสดทั่วทวีป และต้องตัดสินด้วยการโชว์ท่าไม้ตายต่อหน้าผู้ชมแสนคน",
+    "plotTwistEn": "The Demon Lord sends word that the final battle moves to a concert stage broadcast across the continent, decided by finishing moves performed before a hundred thousand viewers.",
+    "carryOverItemTh": "แก้วลาเต้อาร์ตรูปมังกร",
+    "carryOverItemEn": "Dragon Latte Art Cup",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.misty-mountain-cafe",
+        "locationHeaderTh": "คาเฟ่บนยอดเขาหมอกพันปี",
+        "locationHeaderEn": "Cafe on the Thousand-Year Mist Peak",
+        "narrationTh": "หมอกขาวลอยต่ำปกคลุมระเบียงไม้ของคาเฟ่ กลิ่นกาแฟคั่วเข้มอบอวล คุณใส่ผ้ากันเปื้อนลายภูเขากำลังเทนมเป็นรูปหัวใจ เสียงกระดิ่งหน้าร้านดังขึ้น อาจารย์เมฆยืนอยู่ตรงประตูในชุดจอมยุทธ์ เบื้องหลังเขาคือรินที่ถือสมุดเวทเล่มหนา",
+        "narrationEn": "Low white mist blankets the cafe's wooden deck, thick with the scent of dark roast. You are pouring a milk heart in a mountain-print apron when the door chime rings. Master Mek stands in the doorway in martial robes, Rin behind him clutching her thick magic notebook.",
+        "leadLineTh": "สิบปีแล้ว... ศิษย์ข้า ศึกสุดท้ายคือพรุ่งนี้ จงแสดงวิชาที่เจ้าฝึกบนเขานี้ให้ข้าเห็น",
+        "leadLineEn": "Ten years... my disciple. The final battle is tomorrow. Show me the art you mastered on this mountain.",
+        "choices": [
+          {
+            "id": "c1-zen",
+            "labelTh": "บอกว่าผ้ากันเปื้อนคือชุดฝึกสมาธิ การเทนมคือการควบคุมลมปราณ",
+            "labelEn": "Say the apron is a meditation uniform and pouring milk is breath control",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-serve",
+            "labelTh": "ยื่นลาเต้ให้อาจารย์ก่อน บอกว่าวิชาแรกคือการต้อนรับผู้มาเยือน",
+            "labelEn": "Hand the master a latte first: the first art is welcoming guests",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 0,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.misty-mountain-cafe",
+        "locationHeaderTh": "เคาน์เตอร์บาร์กาแฟ — สถิติฟ้อง",
+        "locationHeaderEn": "Coffee Bar Counter — The Stats Speak",
+        "narrationTh": "ป้าฟ้าเดินออกมาจากหลังร้าน ยิ้มกว้างพร้อมชี้ป้ายพนักงานดีเด่นสิบปีซ้อนที่แขวนบนผนัง รินเปิดสมุดเวทแล้วกางกราฟสถิติขึ้นกลางอากาศ เส้นค่าพลังต่อสู้แบนราบ แต่เส้นทักษะตีฟองนมพุ่งทะลุกรอบ อาจารย์เมฆหลับตาฟังเสียงลม",
+        "narrationEn": "Auntie Fah walks out from the back, beaming and pointing at ten consecutive employee-of-the-month plaques on the wall. Rin opens her notebook and projects a stats graph in midair: combat power flat, milk-frothing skill shooting off the chart. Master Mek closes his eyes to listen to the wind.",
+        "leadLineTh": "ลมบอกข้าว่ามีบางอย่างไม่ชอบมาพากล... ป้ายบนผนังนั่นคืออะไร ศิษย์ข้า",
+        "leadLineEn": "The wind tells me something is amiss... what are those plaques on the wall, my disciple?",
+        "choices": [
+          {
+            "id": "c2-disguise",
+            "labelTh": "อ้างว่าการปลอมตัวเป็นพนักงานคือการฝึกซ่อนพลังขั้นสูงสุด",
+            "labelEn": "Claim posing as an employee was the ultimate power-concealment training",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-formula",
+            "labelTh": "อธิบายเป็นสูตรว่าตีฟองนมเก้าร้อยครั้งเท่ากับต่อยลมหนึ่งหมื่นหมัด",
+            "labelEn": "Explain with a formula: nine hundred froths equal ten thousand air punches",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.concert-stage",
+        "locationHeaderTh": "เวทีศึกสุดท้าย ถ่ายทอดสดทั่วทวีป",
+        "locationHeaderEn": "Final Battle Stage — Broadcast Continent-Wide",
+        "narrationTh": "พล็อตทวิสต์! นกพิราบสื่อสารสีดำบินเข้าคาเฟ่พร้อมสาสน์จากจอมมาร ศึกสุดท้ายย้ายไปจัดบนเวทีคอนเสิร์ตยักษ์ถ่ายทอดสดทั่วทวีป ทุกคนถูกวาร์ปมาหลังเวที ผู้ชมแสนคนโบกแท่งไฟ จอมมารบนเวทีประกาศกติกาว่าใครโชว์ท่าไม้ตายได้อลังการกว่าคือผู้ชนะ",
+        "narrationEn": "Plot twist! A black messenger pigeon flies in with the Demon Lord's letter: the final battle moves to a giant concert stage broadcast across the continent. Everyone is warped backstage as a hundred thousand fans wave lightsticks, and the Demon Lord announces the most spectacular finishing move wins.",
+        "leadLineTh": "นี่คือบททดสอบสุดท้าย ศิษย์ข้า... ท่าไม้ตายที่เจ้าฝึกสิบปี จงปล่อยมันต่อหน้าทั้งทวีป!",
+        "leadLineEn": "This is the final trial, my disciple... the finishing move of your ten years. Unleash it before the entire continent!",
+        "choices": [
+          {
+            "id": "c3-latte",
+            "labelTh": "ประกาศชื่อท่าไม้ตาย มังกรฟองนมพันชั้น แล้วเทลาเต้อาร์ตขึ้นจอยักษ์",
+            "labelEn": "Announce the Thousand-Layer Milk Foam Dragon and pour latte art on the jumbotron",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-serve-all",
+            "labelTh": "เสิร์ฟกาแฟให้ผู้ชมแถวหน้าทั้งหมด อ้างว่าวิชาคือการชนะใจคน",
+            "labelEn": "Serve coffee to the whole front row, calling it the art of winning hearts",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-rin",
+            "labelTh": "ให้รินฉายกราฟทักษะเก้าร้อยหน่วยขึ้นจอ อ้างว่าคือพลังซ่อนเร้น",
+            "labelEn": "Have Rin project the nine-hundred-point skill graph as hidden power",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.concert-stage",
+        "locationHeaderTh": "กลางเวทีใหญ่ — จอมมารตอบโต้",
+        "locationHeaderEn": "Center Stage — The Demon Lord Responds",
+        "narrationTh": "แสงเลเซอร์สาดไปทั่วฮอลล์ จอมมารยืนนิ่งจ้องแก้วลาเต้อาร์ตรูปมังกรในมือคุณ ผู้ชมแสนคนเงียบกริบ ป้าฟ้าตะโกนเชียร์จากหลังเวทีด้วยเสียงดังที่สุดในชีวิต อาจารย์เมฆลืมตาขึ้นเป็นครั้งแรกตั้งแต่มาถึง",
+        "narrationEn": "Lasers sweep the arena. The Demon Lord stands frozen, staring at the dragon latte art in your hands. A hundred thousand fans fall silent, Auntie Fah cheers from backstage at the top of her lungs, and Master Mek opens his eyes for the first time since arriving.",
+        "leadLineTh": "ศิษย์ข้า... จอมมารกำลังลังเล นี่คือโอกาสเดียว พูดอะไรสักอย่างที่จะจบศึกนี้!",
+        "leadLineEn": "My disciple... the Demon Lord hesitates. This is your one chance. Say something that ends this war!",
+        "choices": [
+          {
+            "id": "c4-offer",
+            "labelTh": "ยื่นแก้วลาเต้ให้จอมมาร ชวนพักรบมานั่งคุยกันที่คาเฟ่",
+            "labelEn": "Hand the Demon Lord the latte and invite him to a ceasefire chat at the cafe",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-encore",
+            "labelTh": "ประกาศท่าไม้ตายขั้นที่สอง เอสเปรสโซช็อตสายฟ้า ให้ผู้ชมกรี๊ด",
+            "labelEn": "Announce a second-stage move, Lightning Espresso Shot, to make the crowd scream",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.concert-stage",
+        "locationHeaderTh": "บทสรุปศึกสุดท้ายแห่งซีซัน",
+        "locationHeaderEn": "Season Finale Verdict",
+        "narrationTh": "ไอน้ำจากแก้วลาเต้ลอยขึ้นผ่านแสงสปอตไลต์ แท่งไฟแสนแท่งหยุดนิ่งรอผลศึกที่จะตัดสินชะตาทั้งทวีป อาจารย์เมฆค่อยๆ ก้าวออกมาที่ขอบเวที",
+        "narrationEn": "Steam from the latte rises through the spotlight. A hundred thousand lightsticks pause, awaiting the outcome that decides the continent's fate, as Master Mek steps slowly to the edge of the stage.",
+        "leadLineTh": "สิบปีบนเขา... มาจบลงที่ตรงนี้ และผลของศึกสุดท้ายก็คือ...",
+        "leadLineEn": "Ten years on the mountain... end right here. And the outcome of the final battle is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ปรมาจารย์แห่งกาแฟหมอก",
+        "titleEn": "Grandmaster of Mist Coffee",
+        "epilogueTh": "อาจารย์เมฆจิบลาเต้แล้วน้ำตาซึม ยอมรับว่าการชงกาแฟสิบปีคือวิชาสมาธิที่แท้จริง จอมมารยอมแพ้เพราะติดใจรสชาติ และสำนักหมอกพันปีเปิดหลักสูตรใหม่ ชื่อวิชาบาริสต้าลมปราณ",
+        "epilogueEn": "Master Mek sips the latte and tears up, declaring ten years of brewing the true meditation art. The Demon Lord surrenders, hooked on the flavor, and the Mist School launches a new course: Spirit Barista Arts.",
+        "badgeTh": "จอมยุทธ์บาริสต้า",
+        "badgeEn": "Martial Barista",
+        "secret": false,
+        "unlockHintTh": "รักษาศรัทธาของอาจารย์ให้สูงและเปลี่ยนการชงกาแฟเป็นวิชา",
+        "unlockHintEn": "Keep Master's Faith high and frame brewing as a martial art"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "คอนเสิร์ตกาแฟถล่มทวีป",
+        "titleEn": "The Continent-Shaking Coffee Concert",
+        "epilogueTh": "ศึกสุดท้ายกลายเป็นโชว์ลาเต้อาร์ตที่มีคนดูมากที่สุดในประวัติศาสตร์ ไม่มีใครชนะ ไม่มีใครแพ้ แต่ผู้ชมโหวตให้จัดทุกปี และคุณกับจอมมารต้องขึ้นเวทีด้วยกันทุกฤดูร้อน",
+        "epilogueEn": "The final battle becomes the most-watched latte-art show in history. Nobody wins or loses, but viewers vote to make it annual, and you and the Demon Lord must perform together every summer.",
+        "badgeTh": "ซูเปอร์สตาร์ศึกสุดท้าย",
+        "badgeEn": "Final Battle Superstar",
+        "secret": false,
+        "unlockHintTh": "ปั่นความตื่นเต้นของผู้ชมให้สูงสุดด้วยท่าไม้ตายอลังการ",
+        "unlockHintEn": "Max out Audience Hype with spectacular finishing moves"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ลาเต้หกกลางเวที",
+        "titleEn": "Latte Spilled Center Stage",
+        "epilogueTh": "มือคุณสั่นจนลาเต้หกใส่รองเท้าจอมมาร ป้าฟ้าตะโกนว่าลูกเป็นพนักงานดีเด่นสิบปีซ้อนเข้าไมค์ อาจารย์เมฆถอนตัวออกจากศึกด้วยความอับอาย และคุณต้องเช็ดรองเท้าจอมมารต่อหน้าทั้งทวีป",
+        "epilogueEn": "Your trembling hands spill the latte on the Demon Lord's boots. Auntie Fah shouts into a mic that you were employee of the month ten years running, Master Mek withdraws in shame, and you polish the Demon Lord's boots before the whole continent.",
+        "badgeTh": "ผู้กล้าเช็ดรองเท้าจอมมาร",
+        "badgeEn": "Boot-Polishing Hero",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ศรัทธาของอาจารย์และความตื่นเต้นพังพร้อมกัน",
+        "unlockHintEn": "Let both Master's Faith and Audience Hype collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "จอมมารคือลูกค้าประจำ",
+        "titleEn": "The Demon Lord Was a Regular",
+        "epilogueTh": "จอมมารถอดหน้ากากออก เขาคือลูกค้าที่มาสั่งอเมริกาโน่ไม่ใส่น้ำตาลทุกเช้าตลอดสิบปี เขาท้าศึกเพียงเพราะคาเฟ่ปิดปรับปรุงหนึ่งสัปดาห์ แค่คุณสัญญาจะเปิดร้านพรุ่งนี้ สงครามก็จบลงทันที",
+        "epilogueEn": "The Demon Lord unmasks: he is the regular who ordered a sugar-free Americano every morning for ten years. He only declared war because the cafe closed for renovations. You promise to reopen tomorrow, and the war ends instantly.",
+        "badgeTh": "บาริสต้าผู้หยุดสงคราม",
+        "badgeEn": "Barista Who Ended the War",
+        "secret": true,
+        "unlockHintTh": "เสิร์ฟกาแฟให้ผู้ชม แล้วยื่นลาเต้ชวนจอมมารมานั่งคุยที่คาเฟ่",
+        "unlockHintEn": "Serve coffee to the crowd, then invite the Demon Lord to the cafe with a latte"
+      }
+    ],
+    "situationsTh": [
+      "อาจารย์ขึ้นเขามาตรวจผลฝึกสิบปีขณะคุณใส่ผ้ากันเปื้อน",
+      "ป้ายพนักงานดีเด่นสิบปีซ้อนแขวนอยู่บนผนังคาเฟ่",
+      "รินฉายกราฟว่าค่าพลังต่อสู้ขึ้นแค่สองหน่วย",
+      "ต้องโชว์ท่าไม้ตายต่อหน้าผู้ชมแสนคนบนเวทีคอนเสิร์ต"
+    ],
+    "situationsEn": [
+      "Your master arrives to inspect ten years of training while you wear an apron",
+      "Ten employee-of-the-month plaques hang on the cafe wall",
+      "Rin projects a graph showing your combat power rose two points",
+      "You must perform a finishing move before a hundred thousand fans"
+    ],
+    "words": {
+      "must": ["ลมปราณ", "สมาธิ", "ท่าไม้ตาย", "มังกร", "บททดสอบ"],
+      "banned": ["กาแฟ", "พนักงาน", "ไม่ได้ฝึก", "เงินเดือน", "ผ้ากันเปื้อน"]
+    },
+    "directorSecretNotes": [
+      "Master Mek is a secret coffee addict; any excuse framing brewing as meditation earns his faith.",
+      "Auntie Fah will proudly reveal the truth unless the player briefs her first.",
+      "The Demon Lord is the cafe's sugar-free Americano regular and only wants the cafe reopened."
+    ]
+  }
+]
