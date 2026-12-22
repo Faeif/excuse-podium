@@ -41,6 +41,17 @@ export const StageSpec = z
   })
 export type StageSpec = z.infer<typeof StageSpec>
 
+const PersonaText = cleanSingleLineText(1, 160)
+export const CastPersona = z
+  .object({
+    want: PersonaText,
+    secret: PersonaText,
+    softSpot: PersonaText,
+    bonds: z.record(Slug, PersonaText),
+  })
+  .strict()
+export type CastPersona = z.infer<typeof CastPersona>
+
 export const StageContent = z.object({
   title: Text,
   tagline: Text,

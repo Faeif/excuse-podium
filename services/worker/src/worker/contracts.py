@@ -102,6 +102,7 @@ def _validate_slug(value: str) -> str:
     return value
 
 
+PersonaText = Annotated[str, AfterValidator(_clean_single_line(1, 160))]
 WordText = Annotated[str, AfterValidator(_clean_single_line(1, 40))]
 CastLineText = Annotated[str, AfterValidator(_clean_single_line(1, 140))]
 TranscriptText = Annotated[str, AfterValidator(_validate_transcript)]
@@ -225,6 +226,13 @@ class ChallengePromptContract(_StrictContractModel):
 class SabotageWordsContract(_StrictContractModel):
     must: list[WordText] = Field(min_length=1)
     banned: list[WordText] = Field(min_length=1)
+
+
+class CastPersonaContract(_StrictContractModel):
+    want: PersonaText
+    secret: PersonaText
+    softSpot: PersonaText
+    bonds: dict[SlugText, PersonaText]
 
 
 class TwistPromptContract(_StrictContractModel):

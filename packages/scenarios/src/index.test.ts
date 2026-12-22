@@ -69,3 +69,15 @@ test('a W1 pack remains readable and a broken story graph is rejected', () => {
   writeFileSync(path, JSON.stringify(pack))
   expect(() => loadScenarios(dir)).toThrow(/unknown target|ending/)
 })
+
+test('every character has a goal, a secret and an opinion of each castmate', () => {
+  for (const { spec, personas } of loadScenarios().stages) {
+    const ids = spec.cast.map((member) => member.id)
+    expect(Object.keys(personas).sort()).toEqual([...ids].sort())
+    for (const id of ids) {
+      expect(Object.keys(personas[id]?.bonds ?? {}).sort()).toEqual(
+        ids.filter((other) => other !== id).sort(),
+      )
+    }
+  }
+})

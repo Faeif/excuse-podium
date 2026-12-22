@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
+  CastPersona,
   DeckContent,
   EpisodeV2,
   GameRules,
@@ -25,6 +26,8 @@ const StagePack = z.union([EpisodeV2, legacyStage])
 export type Stage = {
   spec: z.infer<typeof StagePack>
   content: Partial<Record<Locale, StageContent>>
+  /** Server only: the web app must never bundle these, they hold the secrets players dig for. */
+  personas: Record<string, CastPersona>
 }
 
 export type Scenarios = {
@@ -70,7 +73,11 @@ export function loadScenarios(dir = SCENARIOS_DIR): Scenarios {
       const stageDir = join(stagesDir, e.name)
       const spec = readJson(StagePack, join(stageDir, 'stage.json'))
       if (spec.id !== e.name) throw new Error(`${stageDir}: id "${spec.id}" must equal folder name`)
-      return { spec, content: readLocales(StageContent, stageDir) }
+      return {
+        spec,
+        content: readLocales(StageContent, stageDir),
+        personas: readJson(z.record(z.string(), CastPersona), join(stageDir, 'cast.json')),
+      }
     })
   const errors = stages.flatMap(crossCheck)
   const stageIds = new Set(stages.map(({ spec }) => spec.id))
