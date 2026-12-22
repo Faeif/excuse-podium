@@ -106,7 +106,7 @@ export function SabotageStage({
                     size="md"
                   />
                   <div className="min-w-0 flex-1">
-                    <h2 className="truncate font-display text-title leading-tight font-black text-cream">
+                    <h2 className="truncate font-display text-heading font-semibold text-cream">
                       {defendant.displayName}
                     </h2>
                     <p className={`font-display text-small font-bold ${theme.sub}`}>
@@ -141,7 +141,7 @@ export function SabotageStage({
                     ) : (
                       <div
                         key={slotKey}
-                        className="flex min-h-60 items-center justify-center rounded-card border-2 border-dashed border-cream/30 bg-ink/50 px-3 text-center font-display text-small font-bold text-cream-dim"
+                        className="flex min-h-60 items-center justify-center rounded-card border-2 border-dashed border-cream/30 bg-ink/50 px-3 text-center font-body text-lead font-bold text-cream"
                       >
                         {t('sabotage.emptySlot')}
                       </div>
@@ -273,22 +273,23 @@ export function SabotagePhone({
     kind === 'banned' ? selectedWord : (gameDeck.sabotage.banned[0] ?? selectedWord)
 
   return (
-    <div className="flex flex-col gap-4 py-1">
+    <div className="flex flex-col gap-5 py-1">
       <header className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-title leading-tight font-black text-marquee">
+          <h1 className="font-display text-heading font-semibold text-marquee">
             {t('sabotage.title')}
           </h1>
-          <p className="font-body text-caption text-cream-dim">
+          <p className="font-body text-body text-cream-dim">
             {t('sabotage.count', { count: ownCount, limit: perJurorLimit })}
           </p>
         </div>
-        <Pill tone="onair">● {t('chrome.onAir')}</Pill>
+        <Pill tone="onair">
+          <span className="font-body text-body font-bold">● {t('chrome.onAir')}</span>
+        </Pill>
       </header>
 
-      {/* Step 1: Two side-by-side tilted cards matching Purist 7-03-card-throw */}
       <div className="flex flex-col gap-2">
-        <span className="font-display text-label font-extrabold text-cream">
+        <span className="font-body text-lead font-bold text-cream">
           {t('sabotage.stepPickCard')}
         </span>
         <div className="grid grid-cols-2 gap-3">
@@ -305,20 +306,20 @@ export function SabotagePhone({
                 size="tile"
                 className="min-w-0 flex-col text-left"
               >
-                <div className="flex w-full items-center justify-between gap-2">
+                <span className="flex w-full items-center justify-between gap-1 px-1 pt-1">
                   <Sticker id={isMust ? 'sticker.fire' : 'sticker.cross'} size="md" />
-                  <Pill tone={isMust ? 'saved' : 'onair'} className="px-2 py-0.5 text-micro">
-                    {isMust ? `+${mustPts}` : `${bannedPts}`}
+                  <Pill tone={isMust ? 'saved' : active ? 'cream' : 'onair'}>
+                    <span className="font-body text-lead font-bold">
+                      {isMust ? `+${mustPts}` : bannedPts}
+                    </span>
                   </Pill>
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <span className="font-display text-caption font-bold opacity-85">
-                    {t(`sabotage.${choice}`)}
-                  </span>
-                  <span className="line-clamp-2 font-display text-body leading-snug font-black">
+                </span>
+                <span className="flex w-full flex-1 flex-col gap-1 px-1 pb-1">
+                  <span className="font-body text-body font-medium">{t(`sabotage.${choice}`)}</span>
+                  <span className="font-body text-title leading-snug font-bold wrap-anywhere">
                     {previewWord}
                   </span>
-                </div>
+                </span>
               </Button>
             )
           })}
@@ -332,9 +333,8 @@ export function SabotagePhone({
         onChange={setWord}
       />
 
-      {/* Step 2: Avatar target cards matching Purist 7-03-card-throw */}
       <div className="flex flex-col gap-2">
-        <span className="font-display text-label font-extrabold text-cream">
+        <span className="font-body text-lead font-bold text-cream">
           {t('sabotage.stepPickTarget')}
         </span>
         <div
@@ -344,7 +344,6 @@ export function SabotagePhone({
             const count = targetCounts.get(defendant.seat) ?? 0
             const isBot = defendant.role === 'bot'
             const selected = !isBot && effectiveTargetSeat === defendant.seat
-            const full = count >= perDefLimit || isBot
             return (
               <Button
                 key={defendant.id}
@@ -353,7 +352,7 @@ export function SabotagePhone({
                 onClick={() => setTargetSeat(defendant.seat)}
                 variant={selected ? 'primary' : 'secondary'}
                 size="tile"
-                className={full && !selected ? 'min-w-0 flex-col opacity-70' : 'min-w-0 flex-col'}
+                className="min-w-0 flex-col"
               >
                 <DefendantAvatar
                   name={defendant.displayName}
@@ -361,11 +360,11 @@ export function SabotagePhone({
                   seat={defendant.seat}
                   size="sm"
                 />
-                <span className="max-w-full truncate font-display text-label font-black">
+                <span className="max-w-full flex-1 wrap-anywhere font-body text-lead font-bold">
                   {defendant.displayName}
                 </span>
                 <span
-                  className={`font-display text-micro font-bold ${
+                  className={`font-body text-label font-semibold ${
                     count >= perDefLimit
                       ? 'text-onair'
                       : selected
@@ -382,12 +381,12 @@ export function SabotagePhone({
       </div>
 
       {state.status === 'failed' && (
-        <p role="alert" className="text-center text-small font-bold text-onair">
+        <p role="alert" className="text-center font-body text-body font-bold text-onair">
           {t('sabotage.error')}
         </p>
       )}
       {state.status === 'sent' && (
-        <p role="status" className="text-center text-small font-bold text-saved">
+        <p role="status" className="text-center font-body text-body font-bold text-saved">
           {state.notice}
         </p>
       )}
@@ -400,9 +399,9 @@ export function SabotagePhone({
         }
         onClick={() => void onThrow(selectedWord)}
       >
-        {t('sabotage.throw')}
+        <span className="font-body text-title font-bold">{t('sabotage.throw')}</span>
       </Button>
-      <p className="text-center text-micro text-cream-dim">
+      <p className="text-center font-body text-body text-cream-dim">
         {t('sabotage.safeLimitHint', { limit: perDefLimit })}
       </p>
     </div>
@@ -442,7 +441,7 @@ function WordPicker({
 
   return (
     <div ref={rootRef} className="relative flex flex-col gap-1.5">
-      <span id={labelId} className="font-display text-small font-bold text-cream-dim">
+      <span id={labelId} className="font-body text-lead font-bold text-cream">
         {label}
       </span>
       <Button
@@ -453,7 +452,7 @@ function WordPicker({
         variant="secondary"
         className="w-full text-left"
       >
-        <span className="flex-1 truncate pr-3 font-body text-body leading-normal font-semibold text-cream">
+        <span className="flex-1 wrap-anywhere pr-3 font-body text-lead font-bold text-cream">
           {value}
         </span>
         <svg
@@ -496,7 +495,9 @@ function WordPicker({
                   size="sm"
                   className="w-full shrink-0 text-left"
                 >
-                  <span className="flex-1 truncate pr-2">{choice}</span>
+                  <span className="flex-1 wrap-anywhere pr-2 font-body text-lead font-medium">
+                    {choice}
+                  </span>
                   {active && (
                     <svg
                       width="16"
