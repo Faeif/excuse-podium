@@ -1,3 +1,4 @@
+export * from './catalog.ts'
 export * from './episode.ts'
 export * from './errors.ts'
 export * from './events.ts'
