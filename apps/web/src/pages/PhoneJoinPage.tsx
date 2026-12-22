@@ -522,7 +522,11 @@ export function PhoneJoinPage() {
               twist={twist}
               challenge={
                 selectedChallenge
-                  ? { title: selectedChallenge.title, rule: selectedChallenge.rule }
+                  ? {
+                      title: selectedChallenge.title,
+                      rule: selectedChallenge.rule,
+                      points: snapshot.rules.points.challenge,
+                    }
                   : null
               }
               maxSeconds={recordSecondsRemaining}

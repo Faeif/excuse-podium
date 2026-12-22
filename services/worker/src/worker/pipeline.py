@@ -42,6 +42,15 @@ def _is_unheard(req: TurnRequestContract) -> bool:
     )
 
 
+def _challenge_bonus(
+    req: TurnRequestContract, lead: CastReply, *, points: int, cheated: bool
+) -> int | None:
+    """Points earned, 0 for a miss, None when nobody could judge the challenge."""
+    if req.challengeId is None or lead.fallback or lead.challenge_done is None:
+        return None
+    return points if lead.challenge_done and not cheated else 0
+
+
 def _unheard_reply(prompt: CastPromptInput, locale: str) -> CastReply:
     line = (
         "เสียงไม่เข้าเลย กรรมการไม่ได้ยินที่คุณพูด รอบหน้าลองพิมพ์แทนนะ"
@@ -186,22 +195,29 @@ class TurnPipeline:
         }
         input_multiplier = multiplier_map[req.inputMethod]
 
-        ai_score = compute_ai_integer_score(
+        stage = custom_stage or self._scenarios.load_stage(req.stageId, req.locale)
+        lead_member = next((c for c in stage.cast if c.role == "lead"), stage.cast[0])
+        lead_reply = next((r for r in cast_replies if r.cast_id == lead_member.id), cast_replies[0])
+        challenge_bonus = _challenge_bonus(
+            req,
+            lead_reply,
+            points=rules.points.challenge,
+            cheated=cpu_eval.suspicious_injection,
+        )
+        base_score = compute_ai_integer_score(
             det_score=cpu_eval.m_det_score,
             cast_scores=[r.score for r in cast_replies],
             input_multiplier=input_multiplier,
             injection_detected=cpu_eval.suspicious_injection,
         )
+        ai_score = min(1000, base_score + (challenge_bonus or 0))
         stamp = compute_turn_stamp(
             ai_score=ai_score,
             banned_hit_count=len(cpu_eval.banned_hits),
             injection_detected=cpu_eval.suspicious_injection,
         )
 
-        stage = custom_stage or self._scenarios.load_stage(req.stageId, req.locale)
         prompt_fallbacks = {p.cast_id: p.fallback_line for p in prompts}
-        lead_member = next((c for c in stage.cast if c.role == "lead"), stage.cast[0])
-        lead_reply = next((r for r in cast_replies if r.cast_id == lead_member.id), cast_replies[0])
         tts_object_key = f"rooms/{req.roomCode}/s{req.seat}-{req.turnId}-tts.mp3"
         tts_result = self._tts.synthesize(
             text=lead_reply.line,
@@ -268,4 +284,5 @@ class TurnPipeline:
             matchedMustWords=list(cpu_eval.must_hits)[:6],
             hitBannedWords=list(cpu_eval.banned_hits)[:6],
             snipedHits=sniped_hits[:6],
+            challengeBonus=challenge_bonus,
         )

@@ -359,6 +359,20 @@ export function ShowtimeStage({
             <span />
           )}
 
+          {effectivePhase === 'verdict' && result.challengeBonus !== null && (
+            <motion.p
+              initial={reducedMotion ? false : { y: 16, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              className={`rounded-pill border-3 border-ink px-4 py-1 font-display text-label font-black ${
+                result.challengeBonus > 0 ? 'bg-saved text-ink' : 'bg-ink-soft text-cream'
+              }`}
+            >
+              {result.challengeBonus > 0
+                ? t('stage.showtime.challengeDone', { points: result.challengeBonus })
+                : t('stage.showtime.challengeMissed')}
+            </motion.p>
+          )}
+
           {effectivePhase === 'verdict' && (
             <motion.div
               initial={reducedMotion ? false : { scale: 2, rotate: -14, opacity: 0 }}

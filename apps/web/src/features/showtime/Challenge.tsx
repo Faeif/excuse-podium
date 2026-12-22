@@ -112,18 +112,6 @@ export function ChallengeStage({
               </div>
             </header>
 
-            <div className="grid grid-cols-3 gap-1.5 rounded-card border-2 border-cream/15 bg-ink-soft/90 p-1.5">
-              <span className="flex items-center justify-center rounded-sm px-2 py-1.5 font-display text-caption font-bold text-cream-dim">
-                {t('challenge.modeRandom')}
-              </span>
-              <span className="flex items-center justify-center rounded-sm bg-marquee px-2 py-1.5 font-display text-caption font-black text-ink">
-                {t('challenge.modePick', { count: choicesCount })}
-              </span>
-              <span className="flex items-center justify-center rounded-sm px-2 py-1.5 font-display text-caption font-bold text-cream-dim">
-                {t('challenge.modeVote')}
-              </span>
-            </div>
-
             {selections.length === 0 ? (
               <Card variant="stage" className="flex flex-col gap-4 p-6">
                 <div className="grid gap-3 text-body">

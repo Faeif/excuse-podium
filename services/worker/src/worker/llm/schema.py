@@ -3,7 +3,7 @@ import secrets
 import unicodedata
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, field_validator
 
 CastPose = Literal["neutral", "roast-laugh", "shocked-rage", "facepalm-done"]
 
@@ -31,6 +31,7 @@ class RawCastReply(BaseModel):
     score: float = Field(allow_inf_nan=False)
     score_delta: StrictInt
     pose: CastPose = "neutral"
+    challenge_done: StrictBool | None = None
 
     @field_validator("line")
     @classmethod
@@ -49,6 +50,7 @@ class CastReply(BaseModel):
     score: float = Field(ge=0.0, le=10.0, allow_inf_nan=False)
     score_delta: StrictInt = Field(ge=-30, le=30)
     pose: CastPose = "neutral"
+    challenge_done: StrictBool | None = None
     provider: str
     fallback: bool = False
 
@@ -95,6 +97,7 @@ def clamp_cast_reply(
         score=clamped_score,
         score_delta=clamped_delta,
         pose=raw.pose,
+        challenge_done=raw.challenge_done,
         provider=provider[:64],
         fallback=False,
     )
@@ -116,7 +119,8 @@ def cast_reply_json_schema() -> dict[str, object]:
                 "type": "string",
                 "enum": ["neutral", "roast-laugh", "shocked-rage", "facepalm-done"],
             },
+            "challenge_done": {"type": "boolean"},
         },
-        "required": ["line", "score", "score_delta", "pose"],
+        "required": ["line", "score", "score_delta", "pose", "challenge_done"],
         "additionalProperties": False,
     }

@@ -193,6 +193,7 @@ export function buildFakeTurnResult(roomCode = 'R327', stageId = 'classroom-r301
     matchedMustWords: ['แฟลชไดรฟ์'],
     hitBannedWords: [],
     snipedHits: [],
+    challengeBonus: 100,
   }
 }
 
