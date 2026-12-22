@@ -2,7 +2,7 @@ import {
   AssetId,
   computeJuryStandings,
   computeRunoffDecision,
-  type JurySnipeEntry,
+  JurySnipeEntry,
   RoomCode,
   RoomSnapshot,
   SSEEvent,
@@ -475,13 +475,27 @@ local phase = snapshot.phase
 local now = redis.call('TIME')
 local nowMs = tonumber(now[1]) * 1000 + math.floor(tonumber(now[2]) / 1000)
 local deadline = tonumber(snapshot.phaseEndsAt)
+if phase ~= ARGV[6] or snapshot.sabotageRound ~= tonumber(ARGV[7]) then return cjson.encode({ status = 'invalid_phase' }) end
 if (phase ~= 'SHOWTIME' and phase ~= 'RUNOFF') or (deadline and deadline <= nowMs) then
   return cjson.encode({ status = 'invalid_phase' })
 end
 if not targetValid then
   return cjson.encode({ status = 'bad_request' })
 end
-if phase == 'SHOWTIME' and tonumber(snapshot.activeDefendantSeat) and tonumber(snapshot.activeDefendantSeat) ~= targetSeat then
+if phase == 'RUNOFF' then
+  local seats = {}
+  for _, p in ipairs(snapshot.players) do seats[p.id] = p.seat end
+  local scores = snapshot.scores
+  table.sort(scores, function(a, b)
+    if a.aiScore == b.aiScore then return seats[a.playerId] < seats[b.playerId] end
+    return a.aiScore > b.aiScore
+  end)
+  if choice ~= 'saved' or #scores < 2 or
+    (seats[scores[1].playerId] ~= targetSeat and seats[scores[2].playerId] ~= targetSeat) then
+    return cjson.encode({ status = 'bad_request' })
+  end
+end
+if phase == 'SHOWTIME' and tonumber(snapshot.activeDefendantSeat) ~= targetSeat then
   return cjson.encode({ status = 'invalid_phase' })
 end
 local added = redis.call('SADD', votersKey, playerId)
@@ -1130,7 +1144,7 @@ export class RedisRoomStore {
       roomKickedKey(input.roomCode),
       roomSeqKey(input.roomCode),
       roomEventsChannel(input.roomCode),
-      `${prefix}:voters`,
+      `${input.phase === 'RUNOFF' ? `ep:room:${input.roomCode}:vote:RUNOFF:${round}` : prefix}:voters`,
       `${prefix}:tally`,
       `${prefix}:choices`,
       input.playerId,
@@ -1138,6 +1152,8 @@ export class RedisRoomStore {
       String(input.seat),
       input.choice,
       String(ttlWithJitter()),
+      input.phase,
+      String(round),
     )
     return z
       .object({
@@ -1189,7 +1205,11 @@ export class RedisRoomStore {
     }
     const myPredictionSeat = viewerPlayerId ? (predictions[viewerPlayerId] ?? null) : null
 
-    const votePhase: 'SHOWTIME' | 'RUNOFF' = snapshot.phase === 'RUNOFF' ? 'RUNOFF' : 'SHOWTIME'
+    const votePhase: 'SHOWTIME' | 'RUNOFF' =
+      ['RUNOFF', 'RESULTS', 'CLOSED'].includes(snapshot.phase) &&
+      (await this.redis.exists(`ep:room:${roomCode}:vote:RUNOFF:${round}:voters`))
+        ? 'RUNOFF'
+        : 'SHOWTIME'
     const contestants = snapshot.players.filter((p) => p.role === 'defendant' || p.role === 'bot')
     const tallies: VoteStatusResponse['tallies'] = {}
     const myVoteBySeat: VoteStatusResponse['myVoteBySeat'] = {}
@@ -1216,11 +1236,16 @@ export class RedisRoomStore {
     const scoreCandidates = snapshot.scores
       .map((entry) => {
         const player = snapshot.players.find((p) => p.id === entry.playerId)
-        return player ? { seat: player.seat, score: entry.totalScore } : null
+        return player ? { seat: player.seat, score: entry.aiScore } : null
       })
       .filter((item): item is { seat: number; score: number } => item !== null)
     const runoff = computeRunoffDecision(scoreCandidates, snapshot.rules.scoring.runoffGap)
-    const winnerSeat = runoff.finalistSeats[0] ?? null
+    const [first, second] = runoff.finalistSeats
+    const upset =
+      votePhase === 'RUNOFF' &&
+      second !== undefined &&
+      (tallies[String(second)]?.savedCount ?? 0) > (tallies[String(first)]?.savedCount ?? 0)
+    const winnerSeat = upset ? second : (first ?? null)
 
     const jurors = snapshot.players
       .filter((p) => p.role === 'jury')
@@ -1231,7 +1256,7 @@ export class RedisRoomStore {
         const items = await this.redis.lrange(`ep:room:${roomCode}:snipes:${juror.playerId}`, 0, 15)
         snipesByPlayerId[juror.playerId] = items.flatMap((raw) => {
           try {
-            return [JSON.parse(raw) as JurySnipeEntry]
+            return [JurySnipeEntry.parse(JSON.parse(raw))]
           } catch {
             return []
           }

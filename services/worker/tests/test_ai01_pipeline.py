@@ -1,4 +1,5 @@
 import json
+import os
 import uuid
 
 import pytest
@@ -191,7 +192,7 @@ def test_bayesian_crowd_85_15_scoring_and_deterministic_titles() -> None:
 
 def test_redis_consumer_end_to_end_room_isolation_idempotency_and_dlq() -> None:
     client = redis.Redis.from_url(
-        "redis://127.0.0.1:6379",
+        os.getenv("REDIS_URL", "redis://127.0.0.1:6379"),
         decode_responses=True,
         socket_connect_timeout=1,
         socket_timeout=2,
@@ -199,7 +200,9 @@ def test_redis_consumer_end_to_end_room_isolation_idempotency_and_dlq() -> None:
     try:
         client.ping()
     except redis.RedisError:
-        pytest.skip("Local Redis 127.0.0.1:6379 not running")
+        if os.getenv("REQUIRE_REDIS") == "1":
+            raise
+        pytest.skip("Local Redis unavailable")
 
     alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
     run_id = uuid.uuid4().hex[:8]
@@ -257,6 +260,7 @@ def test_redis_consumer_end_to_end_room_isolation_idempotency_and_dlq() -> None:
             second = consumer.process_next_once(block_timeout_s=1)
             assert second is not None
             assert second.aiScore == first.aiScore
+            assert client.llen(f"ep:room:{room_a}:snipes:p_boss") == 1
             assert llm.calls == 3
 
             # 3. Same turnId in room B MUST NOT collide with room A cache
@@ -282,6 +286,10 @@ def test_redis_consumer_end_to_end_room_isolation_idempotency_and_dlq() -> None:
             f"ep:turn:lock:{room_a}:{turn_id}",
             f"ep:turn:result:{room_b}:{turn_id}",
             f"ep:turn:lock:{room_b}:{turn_id}",
+            f"ep:room:{room_a}:credited:{turn_id}",
+            f"ep:room:{room_b}:credited:{turn_id}",
+            f"ep:room:{room_a}:snipes:p_boss",
+            f"ep:room:{room_b}:snipes:p_boss",
             f"ep:room:{room_a}:seq",
             f"ep:room:{room_b}:seq",
         )
