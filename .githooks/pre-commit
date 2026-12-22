@@ -17,7 +17,7 @@ done < <(git diff --cached --name-only --diff-filter=AM -z)
 
 web_staged=()
 while IFS= read -r -d '' f; do
-  case "$f" in apps/web/src/*) web_staged+=("$f") ;; esac
+  case "$f" in apps/web/src/*|packages/i18n/messages/*) web_staged+=("$f") ;; esac
 done < <(git diff --cached --name-only --diff-filter=AM -z)
 if [ "${#web_staged[@]}" -gt 0 ]; then
   node scripts/check-no-hardcode.mjs "${web_staged[@]}"

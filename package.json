@@ -10,7 +10,7 @@
     "check": "pnpm lint && pnpm lint:no-hardcode && pnpm typecheck && pnpm test",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "lint:no-hardcode": "node scripts/check-no-hardcode.mjs apps/web/src",
+    "lint:no-hardcode": "node scripts/check-no-hardcode.mjs apps/web/src packages/i18n/messages",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p apps/web --noEmit && tsc -p services/api --noEmit",
     "test": "vitest run",
     "hooks:install": "git config core.hooksPath .githooks",

@@ -20,16 +20,20 @@ export function EpisodesPage() {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            <Link href="/room/R327?fake=1">
-              <Button variant="secondary" size="sm">
-                {t('pages.episodes.previewHost')}
-              </Button>
-            </Link>
-            <Link href="/j/R327?fake=1">
-              <Button variant="secondary" size="sm">
-                {t('pages.episodes.previewPhone')}
-              </Button>
-            </Link>
+            {import.meta.env.DEV && (
+              <>
+                <Link href="/room/R327?fake=1">
+                  <Button variant="secondary" size="sm">
+                    {t('pages.episodes.previewHost')}
+                  </Button>
+                </Link>
+                <Link href="/j/R327?fake=1">
+                  <Button variant="secondary" size="sm">
+                    {t('pages.episodes.previewPhone')}
+                  </Button>
+                </Link>
+              </>
+            )}
             <Link href="/create">
               <Button variant="primary" size="sm">
                 {t('pages.episodes.createNew')}
