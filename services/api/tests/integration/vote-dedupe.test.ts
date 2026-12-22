@@ -259,6 +259,19 @@ describe.skipIf(!shouldRun)('GP-05 Redis atomic voting & dedupe integration', ()
     expect(runoffVote.status).toBe(200)
     expect(await runoffVote.json()).toMatchObject({ phase: 'RUNOFF', seat: 2, savedCount: 1 })
 
+    const repeat = await app.request(`/api/rooms/${code}/vote`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${jury1}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ seat: 1, choice: 'saved' }),
+    })
+    expect(repeat.status).toBe(409)
+    expect(await repeat.json()).toEqual({ error: 'ALREADY_VOTED' })
+
+    await redis.hset(`ep:room:${code}:predict:1:choices`, 'jury-1', '2')
+    await redis.set(roomStateKey(code), JSON.stringify(makeRoom(code, 'RESULTS', scores)))
+    const result = await store.getVoteStatus(code, 'jury-1')
+    expect(result?.juryStandings[0]).toMatchObject({ playerId: 'jury-1', predictCorrect: true })
+
     // Record snipe hit and verify jury standings via GET /votes
     await store.recordSnipeHits(code, [
       {
