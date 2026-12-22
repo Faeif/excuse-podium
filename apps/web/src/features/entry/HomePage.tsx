@@ -7,6 +7,7 @@ import { authClient, useSession } from '../../lib/auth-client.ts'
 import { BrandLogo } from '../../ui/BrandLogo.tsx'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
+import { Input } from '../../ui/Field.tsx'
 import { LanguageSwitcher } from '../../ui/LanguageSwitcher.tsx'
 import { StageFrame } from '../../ui/StageFrame.tsx'
 import { resolveJoinRoomPath } from './joinRoom.ts'
@@ -18,8 +19,6 @@ type SignInState = 'idle' | 'submitting' | 'failed'
 const EPISODES_PATH = '/episodes'
 const REQUEST_TIMEOUT_MS = 8000
 const AuthConfig = z.object({ auth: z.object({ google: z.boolean() }) })
-const INPUT_CLASS =
-  'min-h-11 w-full rounded-md border-2 border-ink bg-ink px-3 py-2 text-body text-cream focus-visible:outline-3 focus-visible:outline-marquee'
 
 export function HomePage() {
   const { t } = useTranslation(['entry', 'common'])
@@ -60,11 +59,11 @@ function JoinRoomForm({ copy }: { copy: HomeCopy }) {
 
   return (
     <form className="flex flex-col gap-3" onSubmit={submit}>
-      <label className="flex flex-col gap-1">
+      <label htmlFor="join-code" className="flex flex-col gap-1">
         <span>{copy.code}</span>
-        <input
+        <Input
+          id="join-code"
           name="code"
-          className={INPUT_CLASS}
           autoCapitalize="characters"
           autoComplete="off"
           spellCheck={false}
@@ -174,16 +173,16 @@ function HostSignInForm({ copy }: { copy: HomeCopy }) {
 
   return (
     <form className="flex flex-col gap-3" onSubmit={submit} aria-busy={pending}>
-      <label className="flex flex-col gap-1">
+      <label htmlFor="host-email" className="flex flex-col gap-1">
         <span>{copy.email}</span>
-        <input name="email" type="email" className={INPUT_CLASS} autoComplete="email" required />
+        <Input id="host-email" name="email" type="email" autoComplete="email" required />
       </label>
-      <label className="flex flex-col gap-1">
+      <label htmlFor="host-password" className="flex flex-col gap-1">
         <span>{copy.password}</span>
-        <input
+        <Input
+          id="host-password"
           name="password"
           type="password"
-          className={INPUT_CLASS}
           autoComplete="current-password"
           required
         />

@@ -417,7 +417,7 @@ export function JuryPhaseRouter({
             : { capCount: 0, savedCount: 0 }
         }
         busy={busy}
-        cooldownMs={fakeMode ? 0 : 1500}
+        cooldownMs={fakeMode ? 0 : undefined}
         errorText={errorText}
         reactionNote={reactionNote}
         activeSnipe={activeSnipe}

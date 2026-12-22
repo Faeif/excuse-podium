@@ -7,6 +7,7 @@ import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
+import { Input, Select } from '../../ui/Field.tsx'
 import { Pill } from '../../ui/Pill.tsx'
 
 export interface StoryBoardEditorProps {
@@ -182,23 +183,23 @@ export function StoryBoardEditor({ blocks, blockTitles, onChange }: StoryBoardEd
                       {kindLabel(node.kind)}
                     </Pill>
                     {blocks[0]?.id !== node.id && (
-                      <button
+                      <Button
                         type="button"
                         onClick={() => removeBlock(node.id)}
-                        className="cursor-pointer font-display text-micro font-bold text-cream-dim hover:text-onair"
+                        variant="ghost"
+                        size="sm"
                       >
                         {t('wizard.removeBlock')}
-                      </button>
+                      </Button>
                     )}
                   </div>
 
-                  <input
+                  <Input
                     value={blockTitles[node.id] ?? node.id}
                     aria-label={node.id}
                     onChange={(e) =>
                       onChange(blocks, { ...blockTitles, [node.id]: e.target.value })
                     }
-                    className="min-h-10 rounded-md border border-ink-soft bg-ink px-2.5 py-1.5 text-small font-bold text-cream focus-visible:border-marquee focus-visible:outline-none"
                   />
 
                   {(slotCount === 2
@@ -208,14 +209,15 @@ export function StoryBoardEditor({ blocks, blockTitles, onChange }: StoryBoardEd
                       : []
                   ).map((slotKey, slotIdx) => (
                     <label
+                      htmlFor={`next-${node.id}-${slotIdx}`}
                       key={`${node.id}-next-${slotKey}`}
                       className="flex flex-col gap-1 text-micro text-cream-dim"
                     >
                       <span>{t('wizard.connectTo')}</span>
-                      <select
+                      <Select
+                        id={`next-${node.id}-${slotIdx}`}
                         value={node.nextBlockIds[slotIdx] ?? ''}
                         onChange={(e) => updateNext(node.id, slotIdx, e.target.value)}
-                        className="min-h-10 rounded-md border border-ink-soft bg-ink px-2 py-1 text-small text-cream"
                       >
                         <option value="">—</option>
                         {blocks
@@ -225,7 +227,7 @@ export function StoryBoardEditor({ blocks, blockTitles, onChange }: StoryBoardEd
                               {blockTitles[candidate.id] ?? candidate.id}
                             </option>
                           ))}
-                      </select>
+                      </Select>
                     </label>
                   ))}
 
