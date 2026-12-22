@@ -352,7 +352,7 @@
     columns: (1.25fr, 1.5fr, 1.35fr, 1.4fr),
     align: (left, left, left, left),
     [*ประเด็นออกแบบ*], [*แนวทางที่เลือก*], [*ทางเลือกที่พิจารณาและตัดออก*], [*ข้อแลกเปลี่ยนและเหตุผลหลัก*],
-    [รูปแบบการวางคลาวด์], [Hybrid: Cloud Run + Managed State + Outbound Proxmox Worker], [Full Public Cloud (Cloud SQL + Memorystore) หรือ Tailscale Sidecar], [ประหยัดค่าฐานข้อมูลจัดการเมื่อโหลดโต และหลีกเลี่ยงปัญหา gVisor MTU 1360 จากการทดลองจริง],
+    [รูปแบบการวางคลาวด์], [Hybrid: Cloud Run + Neon/Upstash Free Tier + Outbound Proxmox Worker], [Full GCP (Cloud SQL + Memorystore + VPC \~2,100+ บาท/ด.) หรือ Tailscale Sidecar], [ประหยัดค่าฐานข้อมูลคงที่กว่า 2,100 บาท/เดือนช่วงเริ่มต้นโดยยังใช้โปรโตคอลมาตรฐานสลับกลับได้ทันที และหลีกเลี่ยงปัญหา gVisor MTU 1360 จากการทดลองจริง],
     [ตัวกระจายโหลด (Load Balancer)], [ใช้ Built-in GFE ของ Cloud Run และผูก External GLB ด้วยตัวแปร Terraform], [เปิด External Global HTTP(S) LB ทิ้งไว้ตลอดช่วงพัฒนา], [หลีกเลี่ยงค่าใช้จ่ายคงที่ประมาณ 630 บาท/เดือน และเปิดใช้เฉพาะช่วงที่ต้องการ Same-Origin หรือ WAF],
     [การแยกคิวตามความหน่วง], [Redis Queue สำหรับเทิร์นเกม ($<$ 10 ms); Cloud Pub/Sub สำหรับงาน Ops], [ส่งทุกเทิร์นเกมผ่าน Cloud Pub/Sub ทั้งหมด], [ลดความหน่วงสะสมบนเส้นทางหลักของเกม ขณะที่ยังแยกสิทธิ์ IAM งานสั่งหยุด VM ได้เด็ดขาด],
     [ระบบยืนยันตัวตน], [Better Auth เฉพาะโฮสต์; ผู้เล่นใช้รหัสห้อง 4 หลัก + โทเคน HMAC], [บังคับสมัครสมาชิกผ่าน OAuth ทุกคน], [ผู้ชม 30 คนเข้าห้องได้ภายในไม่กี่วินาทีโดยไม่สร้างข้อมูลผู้ใช้ชั่วคราวค้างในฐานข้อมูล],
@@ -414,7 +414,7 @@
 2. *การแยกข้อมูลออกจากคำสั่งด้วย Nonce:* ข้อความถอดเสียง (จำกัด 600 ตัวอักษร ปรับรูปแบบ NFKC) และชื่อผู้เล่นถูกห่อหุ้มด้วยแท็กสุ่มต่อคำขอภายในฟิลด์ข้อมูล JSON แยกขาดจาก System Prompt ที่ควบคุมโดยโค้ด
 3. *การจำกัดผลลัพธ์และอำนาจตัดสินฝั่งโค้ด:* บังคับรูปแบบ JSON Schema เข้มงวด ปิดความสามารถเรียกใช้เครื่องมือของ LLM ตัดขอบค่าคะแนนให้อยู่ในช่วง $[-30, +30]$ และตรวจรูปแบบ Prompt Injection ฝั่งโค้ดโดยหักคะแนน $-3.0$ เมื่อตรวจพบ
 4. *การคัดกรองก่อนแสดงผลและปุ่มควบคุมโฮสต์:* ข้อความทั้งหมดผ่านตัวกรองเนื้อหาก่อนขึ้นจอโปรเจกเตอร์หรือส่งสังเคราะห์เสียง (พร้อมล้างสัญลักษณ์ที่ไม่ใช่คำพูด) และมีปุ่มลัดฝั่งโฮสต์สำหรับปิดเสียงหรือตัดภาพทันที
-5. *การจัดการข้อมูลส่วนบุคคลและสิทธิ์คลาวด์:* ตั้งกฎลบคลิปเสียงอัตโนมัติใน 24 ชั่วโมง (ปิด Soft Delete), แยก Service Account บน GCP 3 ตัวตามหลักสิทธิ์น้อยที่สุด (API, Worker, Ops Function), เก็บความลับทั้งหมดใน Secret Manager, ตรวจสอบการรั่วไหลของกุญแจลับใน CI และบังคับส่วนหัว CSP/HSTS
+5. *การแยกข้อมูลระดับแถว ความเป็นส่วนตัว และสิทธิ์คลาวด์:* บังคับใช้ PostgreSQL Row-Level Security แบบป้องกันเชิงลึก (#term("ENABLE + FORCE ROW LEVEL SECURITY") บนตารางข้อมูลผู้ใช้ 8 ตารางผ่านค่าท้องถิ่นต่อธุรกรรม #term("set_config(..., true)") ที่ปลอดภัยกับ PgBouncer โดยแยกตาราง Better Auth ออก พร้อมชุดทดสอบยืนยันบน PostgreSQL 16 จริง), ตั้งกฎลบคลิปเสียงอัตโนมัติใน 24 ชั่วโมง (ปิด Soft Delete), แยก Service Account บน GCP 3 ตัวตามหลักสิทธิ์น้อยที่สุด, เก็บความลับใน Secret Manager และบังคับส่วนหัว CSP/HSTS
 
 // ==================== บทที่ 4 ====================
 = การประเมินผลเชิงประจักษ์ การวิเคราะห์ต้นทุน และข้อจำกัด
@@ -516,7 +516,7 @@
     [Edge API & Auth], [services/api/src/app.ts,\ services/api/src/routes/rooms.ts], [GET /healthz, /readyz, /api/config;\ POST /api/rooms, /api/rooms/:code/join;\ /api/auth/\* (Better Auth)],
     [SSE & Distributed FSM], [services/api/src/routes/sse.ts,\ services/worker/src/worker/fsm_ticker.py], [GET /api/rooms/:code/stream (1-Sub Fan-out);\ POST /phase, /ready; Redis ZSET Ticker],
     [AI Worker & Voice], [services/worker/src/worker/pipeline.py,\ services/worker/src/worker/llm/adapters.py,\ services/api/src/routes/voice.ts], [ThreadPool 3x LLM + ProcessPool M_det;\ POST /stt-token, /upload-url, /livekit-token],
-    [Voice Cloning & Billing], [services/api/src/routes/voiceClone.ts,\ services/api/src/routes/billing.ts], [CRUD /api/voices/cloned;\ /api/billing/catalog, /wallet, /checkout, /webhook],
+    [Voice Cloning, Billing & RLS], [services/api/src/routes/voiceClone.ts,\ services/api/src/routes/billing.ts,\ migrations/002\_defense\_in\_depth\_rls.sql], [CRUD /api/voices/cloned, /api/billing/\*;\ PostgreSQL FORCE RLS + transaction-local GUCs],
     [IaC & Budget Ops], [infra/terraform/iam.tf, storage_pubsub.tf,\ finops_guardrails.tf; services/ops-fn/main.py], [GCS 24h TTL, Pub/Sub, 3 SAs, Nightly Stop,\ Cloud Function Gen 2 (Discord + VM Auto-Stop)],
     [Contracts & CI], [packages/contracts, packages/scenarios,\ scripts/ci-local.sh, loadtest/arena-200vu.js], [Zod/Pydantic Golden Fixtures, 11--12 Local CI Gates, สคริปต์โหลด 200 VU],
   ),
@@ -534,7 +534,7 @@
     [Cat I: Cloud & Serverless], [Cloud Run (0..N), GCS Signed URL (24h TTL), Cloud Function Gen 2], [2.2, 4.3], [โค้ดพร้อม · Deploy ปลาย ธ.ค.],
     [Cat II: IaC & Hybrid], [Terraform 3 Modules, Docker, Proxmox K3s, Tailscale Experiment], [2.2, 4.1], [มีผลทดลองจริง · K3s รอ Prod],
     [Cat III: Event-Driven], [1-Sub Redis Pub/Sub SSE, Redis Turn Queue, Cloud Pub/Sub], [2.1, 3.1], [ผ่านทดสอบอัตโนมัติ (CI)],
-    [Cat IV: Security], [3 Least-Privilege SAs, Nonce Guard, Clamping, CSP, gitleaks, Trivy], [3.4], [ผ่าน CI · Trivy รอ Prod],
+    [Cat IV: Security], [PostgreSQL FORCE RLS (8 ตาราง), 3 Least-Privilege SAs, Nonce Guard, CSP, gitleaks, Trivy], [3.4], [ผ่าน CI + PG16 RLS Test · Trivy รอ Prod],
     [Cat V: Parallel & Cost], [Redis Lua Lock, ZSET FSM, ThreadPool/ProcessPool, 4-Tier Cost], [3.1, 3.2, 4.3], [ผ่านทดสอบอัตโนมัติ (CI)],
     [Cat VI: Ops & Scale], [k6 200 VU (mock), /readyz, Discord Alert, PG Backup Drill], [4.2, 4.4], [สคริปต์พร้อม · รอผล Prod],
   ),

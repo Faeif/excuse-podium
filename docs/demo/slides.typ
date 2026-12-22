@@ -521,7 +521,7 @@
   #appendix_table(
     columns: (1.1fr, 1.55fr, 1.35fr, 1.5fr),
     [*ประเด็น*], [*แนวทางที่เลือก*], [*ทางเลือกที่ตัดออก*], [*เหตุผลและข้อแลกเปลี่ยน*],
-    [Hybrid Placement], [Cloud Run + Neon/Upstash + Outbound Proxmox Worker], [Cloud SQL/Memorystore หรือ Tailscale Sidecar], [หนีปัญหา gVisor MTU 1360 และย้ายกลับ On-Prem ได้เมื่อถึงจุดคุ้มทุน],
+    [Hybrid Placement], [Cloud Run + Neon/Upstash Free Tier + Outbound Proxmox Worker], [Cloud SQL + Memorystore + VPC (\~฿2,100+/ด.) หรือ Tailscale Sidecar], [ประหยัดค่าฐานข้อมูลคงที่กว่า ฿2,100/ด. (โปรโตคอลมาตรฐานไม่ผูกติดค่าย) และหนีปัญหา gVisor MTU 1360],
     [Load Balancer], [Built-in GFE ฟรี + Terraform flag `enable_cloud_lb`], [เปิด External Cloud LB ตลอดช่วงพัฒนา], [ประหยัดค่าคงที่ \~฿630/เดือน เปิดใช้เฉพาะเมื่อต้องการ Same-Origin/WAF],
     [Queue Tiering], [Redis Queue (Hot Path `<10ms`) + Pub/Sub (Ops)], [ส่งทุกเทิร์นเกมผ่าน Cloud Pub/Sub], [ลด RTT ระหว่างรอบเกม แต่ยังแยกสิทธิ์ IAM งานสั่งหยุด VM ได้],
     [Authentication], [Better Auth เฉพาะ Host · ผู้เล่นใช้ HMAC Token], [บังคับ OAuth ทุกคน], [นศ. 30 คนเข้าเล่นทันที ไม่สร้างบัญชีขยะ + เตะออกได้ผ่าน Redis set],
@@ -681,7 +681,7 @@
     [Cat I · Cloud & Serverless], [Cloud Run (0..N), GCS Signed PUT (24h TTL), Cloud Function Gen 2], [โค้ดพร้อม · Deploy ปลาย ธ.ค.],
     [Cat II · IaC & Hybrid], [Terraform 3 Modules, Docker, Proxmox K3s, Tailscale Benchmark], [มีผลทดลองจริง · K3s รอ Prod],
     [Cat III · Event-Driven], [1-Sub Redis Pub/Sub SSE, Redis Turn Queue, Cloud Pub/Sub], [ผ่านทดสอบอัตโนมัติ (CI)],
-    [Cat IV · Security], [3 Least-Privilege SAs, Nonce Guard, Clamping, CSP, gitleaks, Trivy], [ผ่าน CI · Trivy รอ Prod],
+    [Cat IV · Security], [PostgreSQL FORCE RLS (8 ตาราง), 3 SAs, Nonce Guard, Clamping, CSP, gitleaks, Trivy], [ผ่าน CI + PG16 Test · Trivy รอ Prod],
     [Cat V · Parallel & Cost], [Redis Lua Lock, ZSET FSM, ThreadPool/ProcessPool, 4-Tier Cost], [ผ่านทดสอบอัตโนมัติ (CI)],
     [Cat VI · Ops & Scale], [k6 200 VU (mock), /readyz, Discord Alert, PG vzdump Drill], [สคริปต์พร้อม · รอผล Prod],
   )
