@@ -2,6 +2,7 @@
 
 import json
 import logging
+import secrets
 import signal
 import time
 import uuid
@@ -21,6 +22,15 @@ DEFAULT_DLQ_KEY = "ep:turns:dlq"
 DEFAULT_HEARTBEAT_KEY = "ep:worker:heartbeat"
 RESULT_TTL_SECONDS = 3600
 LOCK_TTL_SECONDS = 30
+
+_CREDIT_SNIPES = """
+if not redis.call('SET', KEYS[1], '1', 'NX', 'EX', ARGV[1]) then return 0 end
+for i = 2, #KEYS do
+  redis.call('RPUSH', KEYS[i], ARGV[i])
+  redis.call('EXPIRE', KEYS[i], ARGV[1])
+end
+return #KEYS - 1
+"""
 
 _RELEASE_LOCK_LUA = """
 if redis.call('get', KEYS[1]) == ARGV[1] then
@@ -120,6 +130,7 @@ class RedisTurnConsumer:
         self._dlq_key = dlq_key
         self._heartbeat_key = heartbeat_key
         self._running = True
+        self._credit_snipes = redis_client.register_script(_CREDIT_SNIPES)
 
     def stop(self) -> None:
         self._running = False
@@ -168,6 +179,32 @@ class RedisTurnConsumer:
             )
 
     def _publish_scored_event(self, result: TurnResponseContract) -> TurnScoredEvent:
+        if result.snipedHits:
+            prefix = f"ep:room:{result.roomCode}"
+            keys = [f"{prefix}:credited:{result.turnId}"]
+            entries = []
+            for hit in result.snipedHits:
+                keys.append(f"{prefix}:snipes:{hit.thrownByPlayerId}")
+                entries.append(
+                    json.dumps(
+                        {
+                            "word": hit.word,
+                            "targetSeat": result.seat,
+                            "bonusPoints": hit.bonusPoints,
+                        }
+                    )
+                )
+            ttl = MEDIA_TTL_SECONDS
+            jitter = ttl // 10
+            try:
+                self._credit_snipes(
+                    keys=keys, args=[ttl + secrets.randbelow(2 * jitter + 1) - jitter, *entries]
+                )
+            except redis.RedisError:
+                logger.warning(
+                    "failed to credit snipe hits",
+                    extra={"room_code": result.roomCode, "turn_id": result.turnId},
+                )
         self._upsert_room_score(result)
         seq = int(self._redis.incr(f"ep:room:{result.roomCode}:seq"))
         now_ms = int(time.time() * 1000)

@@ -1,10 +1,15 @@
 import {
   AssetId,
+  computeJuryStandings,
+  computeRunoffDecision,
+  JurySnipeEntry,
   RoomCode,
   RoomSnapshot,
   SSEEvent,
   TranscriptText,
   TurnRequest,
+  type VoteChoice,
+  type VoteStatusResponse,
 } from '@ep/contracts'
 import type { Redis } from 'ioredis'
 import { z } from 'zod'
@@ -381,6 +386,167 @@ for index, extra in ipairs(extraEvents) do
   redis.call('PUBLISH', channel, finalExtra)
 end
 return finalSeq
+`
+
+const SUBMIT_PREDICTION_LUA = `
+local stateKey = KEYS[1]
+local kickedKey = KEYS[2]
+local votersKey = KEYS[3]
+local choicesKey = KEYS[4]
+local playerId = ARGV[1]
+local actorSeat = tonumber(ARGV[2])
+local targetSeat = tonumber(ARGV[3])
+local ttlSec = tonumber(ARGV[4])
+local expectedRound = tonumber(ARGV[5])
+
+local raw = redis.call('GET', stateKey)
+if not raw then return cjson.encode({ status = 'not_found' }) end
+local ok, snapshot = pcall(cjson.decode, raw)
+if not ok or type(snapshot) ~= 'table' or type(snapshot.players) ~= 'table' then
+  return cjson.encode({ status = 'corrupt' })
+end
+if redis.call('SISMEMBER', kickedKey, playerId) == 1 then
+  return cjson.encode({ status = 'revoked' })
+end
+local actor
+local targetValid = false
+for _, candidate in ipairs(snapshot.players) do
+  if candidate.id == playerId then actor = candidate end
+  if candidate.seat == targetSeat and (candidate.role == 'defendant' or candidate.role == 'bot') then
+    targetValid = true
+  end
+end
+if not actor or actor.role ~= 'jury' or not actor.connected or actor.seat ~= actorSeat then
+  return cjson.encode({ status = 'forbidden' })
+end
+local now = redis.call('TIME')
+local nowMs = tonumber(now[1]) * 1000 + math.floor(tonumber(now[2]) / 1000)
+local deadline = tonumber(snapshot.phaseEndsAt)
+local currentRound = tonumber(snapshot.sabotageRound) or 0
+if snapshot.phase ~= 'PREP' or currentRound ~= expectedRound or not deadline or deadline <= nowMs then
+  return cjson.encode({ status = 'invalid_phase' })
+end
+if not targetValid then
+  return cjson.encode({ status = 'bad_request' })
+end
+local added = redis.call('SADD', votersKey, playerId)
+if added == 0 then
+  return cjson.encode({ status = 'already_voted' })
+end
+redis.call('HSET', choicesKey, playerId, tostring(targetSeat))
+redis.call('EXPIRE', votersKey, ttlSec)
+redis.call('EXPIRE', choicesKey, ttlSec)
+local count = redis.call('SCARD', votersKey)
+return cjson.encode({ status = 'ok', targetSeat = targetSeat, predictionCount = count })
+`
+
+const SUBMIT_VOTE_LUA = `
+local stateKey = KEYS[1]
+local kickedKey = KEYS[2]
+local seqKey = KEYS[3]
+local channel = KEYS[4]
+local votersKey = KEYS[5]
+local tallyKey = KEYS[6]
+local choicesKey = KEYS[7]
+local playerId = ARGV[1]
+local actorSeat = tonumber(ARGV[2])
+local targetSeat = tonumber(ARGV[3])
+local choice = ARGV[4]
+local ttlSec = tonumber(ARGV[5])
+
+local raw = redis.call('GET', stateKey)
+if not raw then return cjson.encode({ status = 'not_found' }) end
+local ok, snapshot = pcall(cjson.decode, raw)
+if not ok or type(snapshot) ~= 'table' or type(snapshot.players) ~= 'table' then
+  return cjson.encode({ status = 'corrupt' })
+end
+if redis.call('SISMEMBER', kickedKey, playerId) == 1 then
+  return cjson.encode({ status = 'revoked' })
+end
+local actor
+local targetValid = false
+for _, candidate in ipairs(snapshot.players) do
+  if candidate.id == playerId then actor = candidate end
+  if candidate.seat == targetSeat and (candidate.role == 'defendant' or candidate.role == 'bot') then
+    targetValid = true
+  end
+end
+if not actor or actor.role ~= 'jury' or not actor.connected or actor.seat ~= actorSeat then
+  return cjson.encode({ status = 'forbidden' })
+end
+local phase = snapshot.phase
+local now = redis.call('TIME')
+local nowMs = tonumber(now[1]) * 1000 + math.floor(tonumber(now[2]) / 1000)
+local deadline = tonumber(snapshot.phaseEndsAt)
+local currentRound = tonumber(snapshot.sabotageRound) or 0
+if phase ~= ARGV[6] or currentRound ~= tonumber(ARGV[7]) then
+  return cjson.encode({ status = 'invalid_phase' })
+end
+if (phase ~= 'SHOWTIME' and phase ~= 'RUNOFF') or not deadline or deadline <= nowMs then
+  return cjson.encode({ status = 'invalid_phase' })
+end
+if phase == 'SHOWTIME' and snapshot.recordingWindow ~= nil and snapshot.recordingWindow ~= cjson.null then
+  return cjson.encode({ status = 'invalid_phase' })
+end
+if not targetValid then
+  return cjson.encode({ status = 'bad_request' })
+end
+if phase == 'RUNOFF' then
+  local seats = {}
+  for _, p in ipairs(snapshot.players) do
+    if (p.role == 'defendant' or p.role == 'bot') and type(p.seat) == 'number' and p.seat >= 1 and p.seat <= 16 then
+      seats[p.id] = p.seat
+    end
+  end
+  local candidates = {}
+  if type(snapshot.scores) == 'table' then
+    for _, entry in ipairs(snapshot.scores) do
+      if type(entry) == 'table' and seats[entry.playerId] ~= nil then
+        table.insert(candidates, { seat = seats[entry.playerId], aiScore = tonumber(entry.aiScore) or 0 })
+      end
+    end
+  end
+  table.sort(candidates, function(a, b)
+    if a.aiScore == b.aiScore then return a.seat < b.seat end
+    return a.aiScore > b.aiScore
+  end)
+  if choice ~= 'saved' or #candidates < 2 or
+    (candidates[1].seat ~= targetSeat and candidates[2].seat ~= targetSeat) then
+    return cjson.encode({ status = 'bad_request' })
+  end
+end
+if phase == 'SHOWTIME' and tonumber(snapshot.activeDefendantSeat) ~= targetSeat then
+  return cjson.encode({ status = 'invalid_phase' })
+end
+local added = redis.call('SADD', votersKey, playerId)
+if added == 0 then
+  return cjson.encode({ status = 'already_voted' })
+end
+redis.call('HINCRBY', tallyKey, choice, 1)
+redis.call('HSET', choicesKey, playerId, choice)
+redis.call('EXPIRE', votersKey, ttlSec)
+redis.call('EXPIRE', tallyKey, ttlSec)
+redis.call('EXPIRE', choicesKey, ttlSec)
+local capCount = tonumber(redis.call('HGET', tallyKey, 'cap')) or 0
+local savedCount = tonumber(redis.call('HGET', tallyKey, 'saved')) or 0
+local seq = math.max(tonumber(snapshot.seq) or 0, tonumber(redis.call('GET', seqKey)) or 0) + 1
+redis.call('SET', seqKey, tostring(seq), 'EX', ttlSec)
+local eventJson = cjson.encode({
+  type = 'vote.updated',
+  roomCode = snapshot.code,
+  seq = seq,
+  serverNow = nowMs,
+  seat = targetSeat,
+  capCount = capCount,
+  savedCount = savedCount,
+})
+redis.call('PUBLISH', channel, eventJson)
+return cjson.encode({
+  status = 'ok',
+  phase = phase,
+  capCount = capCount,
+  savedCount = savedCount,
+})
 `
 
 function ttlWithJitter(baseSeconds = BASE_ROOM_TTL_SECONDS): number {
@@ -914,6 +1080,244 @@ export class RedisRoomStore {
 
   async isPlayerKicked(code: string, playerId: string): Promise<boolean> {
     return (await this.redis.sismember(roomKickedKey(code), playerId)) === 1
+  }
+
+  async submitPrediction(input: {
+    roomCode: string
+    playerId: string
+    actorSeat: number
+    targetSeat: number
+    round?: number
+  }): Promise<{
+    status:
+      | 'ok'
+      | 'not_found'
+      | 'revoked'
+      | 'forbidden'
+      | 'invalid_phase'
+      | 'bad_request'
+      | 'already_voted'
+      | 'corrupt'
+    targetSeat?: number
+    predictionCount?: number
+  }> {
+    const round = input.round ?? 0
+    const raw = await this.redis.eval(
+      SUBMIT_PREDICTION_LUA,
+      4,
+      roomStateKey(input.roomCode),
+      roomKickedKey(input.roomCode),
+      `ep:room:${input.roomCode}:predict:${round}:voters`,
+      `ep:room:${input.roomCode}:predict:${round}:choices`,
+      input.playerId,
+      String(input.actorSeat),
+      String(input.targetSeat),
+      String(ttlWithJitter()),
+      String(round),
+    )
+    return z
+      .object({
+        status: z.enum([
+          'ok',
+          'not_found',
+          'revoked',
+          'forbidden',
+          'invalid_phase',
+          'bad_request',
+          'already_voted',
+          'corrupt',
+        ]),
+        targetSeat: z.number().int().optional(),
+        predictionCount: z.number().int().nonnegative().optional(),
+      })
+      .strict()
+      .parse(JSON.parse(String(raw)))
+  }
+
+  async submitVote(input: {
+    roomCode: string
+    playerId: string
+    actorSeat: number
+    seat: number
+    choice: VoteChoice
+    phase: 'SHOWTIME' | 'RUNOFF'
+    round?: number
+  }): Promise<{
+    status:
+      | 'ok'
+      | 'not_found'
+      | 'revoked'
+      | 'forbidden'
+      | 'invalid_phase'
+      | 'bad_request'
+      | 'already_voted'
+      | 'corrupt'
+    phase?: 'SHOWTIME' | 'RUNOFF'
+    capCount?: number
+    savedCount?: number
+  }> {
+    const round = input.round ?? 0
+    const prefix = `ep:room:${input.roomCode}:vote:${input.phase}:${round}:${input.seat}`
+    const raw = await this.redis.eval(
+      SUBMIT_VOTE_LUA,
+      7,
+      roomStateKey(input.roomCode),
+      roomKickedKey(input.roomCode),
+      roomSeqKey(input.roomCode),
+      roomEventsChannel(input.roomCode),
+      `${input.phase === 'RUNOFF' ? `ep:room:${input.roomCode}:vote:RUNOFF:${round}` : prefix}:voters`,
+      `${prefix}:tally`,
+      `${prefix}:choices`,
+      input.playerId,
+      String(input.actorSeat),
+      String(input.seat),
+      input.choice,
+      String(ttlWithJitter()),
+      input.phase,
+      String(round),
+    )
+    return z
+      .object({
+        status: z.enum([
+          'ok',
+          'not_found',
+          'revoked',
+          'forbidden',
+          'invalid_phase',
+          'bad_request',
+          'already_voted',
+          'corrupt',
+        ]),
+        phase: z.enum(['SHOWTIME', 'RUNOFF']).optional(),
+        capCount: z.number().int().nonnegative().optional(),
+        savedCount: z.number().int().nonnegative().optional(),
+      })
+      .strict()
+      .parse(JSON.parse(String(raw)))
+  }
+
+  async recordSnipeHits(
+    roomCode: string,
+    hits: ReadonlyArray<{ thrownByPlayerId: string; entry: JurySnipeEntry }>,
+  ): Promise<void> {
+    if (hits.length === 0) return
+    const key = `ep:room:${roomCode}:snipes`
+    const ttl = ttlWithJitter()
+    for (const hit of hits) {
+      await this.redis.rpush(`${key}:${hit.thrownByPlayerId}`, JSON.stringify(hit.entry))
+      await this.redis.expire(`${key}:${hit.thrownByPlayerId}`, ttl)
+      await this.redis.sadd(`${key}:players`, hit.thrownByPlayerId)
+    }
+    await this.redis.expire(`${key}:players`, ttl)
+  }
+
+  async getVoteStatus(
+    roomCode: string,
+    viewerPlayerId: string | null,
+  ): Promise<VoteStatusResponse | null> {
+    const snapshot = await this.getSnapshot(roomCode)
+    if (!snapshot) return null
+    const round = snapshot.sabotageRound
+    const rawPred = await this.redis.hgetall(`ep:room:${roomCode}:predict:${round}:choices`)
+    const predictions: Record<string, number> = {}
+    for (const [pid, val] of Object.entries(rawPred)) {
+      const seat = Number(val)
+      if (Number.isInteger(seat) && seat >= 1 && seat <= 16) predictions[pid] = seat
+    }
+    const myPredictionSeat = viewerPlayerId ? (predictions[viewerPlayerId] ?? null) : null
+
+    const votePhase: 'SHOWTIME' | 'RUNOFF' =
+      snapshot.phase === 'RUNOFF' ||
+      (['RESULTS', 'CLOSED'].includes(snapshot.phase) &&
+        (await this.redis.exists(`ep:room:${roomCode}:vote:RUNOFF:${round}:voters`)))
+        ? 'RUNOFF'
+        : 'SHOWTIME'
+    const contestants = snapshot.players.filter((p) => p.role === 'defendant' || p.role === 'bot')
+    const tallies: VoteStatusResponse['tallies'] = {}
+    const myVoteBySeat: VoteStatusResponse['myVoteBySeat'] = {}
+
+    await Promise.all(
+      contestants.map(async (contestant) => {
+        const prefix = `ep:room:${roomCode}:vote:${votePhase}:${round}:${contestant.seat}`
+        const [rawTally, myChoice] = await Promise.all([
+          this.redis.hgetall(`${prefix}:tally`),
+          viewerPlayerId
+            ? this.redis.hget(`${prefix}:choices`, viewerPlayerId)
+            : Promise.resolve(null),
+        ])
+        tallies[String(contestant.seat)] = {
+          capCount: Number(rawTally.cap ?? 0) || 0,
+          savedCount: Number(rawTally.saved ?? 0) || 0,
+        }
+        if (myChoice === 'cap' || myChoice === 'saved') {
+          myVoteBySeat[String(contestant.seat)] = myChoice
+        }
+      }),
+    )
+
+    const scoreCandidates = snapshot.scores
+      .map((entry) => {
+        const player = snapshot.players.find(
+          (p) =>
+            p.id === entry.playerId &&
+            (p.role === 'defendant' || p.role === 'bot') &&
+            p.seat >= 1 &&
+            p.seat <= 16,
+        )
+        return player ? { seat: player.seat, score: entry.aiScore } : null
+      })
+      .filter((item): item is { seat: number; score: number } => item !== null)
+    const runoff = computeRunoffDecision(scoreCandidates, snapshot.rules.scoring.runoffGap)
+    const [first, second] = runoff.finalistSeats
+    const upset =
+      votePhase === 'RUNOFF' &&
+      second !== undefined &&
+      (tallies[String(second)]?.savedCount ?? 0) > (tallies[String(first)]?.savedCount ?? 0)
+    const winnerSeat = upset ? second : (first ?? null)
+
+    const jurors = snapshot.players
+      .filter((p) => p.role === 'jury')
+      .map((p) => ({ playerId: p.id, displayName: p.displayName }))
+    const snipesByPlayerId: Record<string, JurySnipeEntry[]> = {}
+    await Promise.all(
+      jurors.map(async (juror) => {
+        const items = await this.redis.lrange(
+          `ep:room:${roomCode}:snipes:${juror.playerId}`,
+          -16,
+          -1,
+        )
+        snipesByPlayerId[juror.playerId] = items.flatMap((raw) => {
+          try {
+            return [JurySnipeEntry.parse(JSON.parse(raw))]
+          } catch {
+            return []
+          }
+        })
+      }),
+    )
+
+    const revealPredictions = snapshot.phase === 'RESULTS' || snapshot.phase === 'CLOSED'
+    const visiblePredictions: Record<string, number> = revealPredictions
+      ? predictions
+      : viewerPlayerId && predictions[viewerPlayerId] !== undefined
+        ? { [viewerPlayerId]: predictions[viewerPlayerId] }
+        : {}
+
+    return {
+      phase: snapshot.phase,
+      myPredictionSeat,
+      myVoteBySeat,
+      tallies,
+      runoff,
+      mySnipes: viewerPlayerId ? (snipesByPlayerId[viewerPlayerId] ?? []) : [],
+      juryStandings: computeJuryStandings({
+        jurors,
+        predictions: visiblePredictions,
+        winnerSeat: revealPredictions ? winnerSeat : null,
+        snipesByPlayerId,
+        predictCorrectBonus: snapshot.rules.points.predictCorrect,
+      }),
+    }
   }
 
   async kickPlayer(code: string, playerId: string): Promise<void> {
