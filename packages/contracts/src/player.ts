@@ -20,8 +20,14 @@ const LEADING_MARK_RE = /^\p{M}/u
 const TRAILING_THAI_LEAD_VOWEL_RE = /[เแโใไ]+$/u
 const DEDUP_SUFFIX_RE = / #[1-9]\d?$/
 
+export const DISPLAY_NAME_MIN_CHARS = 2
+export const DISPLAY_NAME_MAX_CHARS = 16
+
 // Includes \p{M} for Thai combining vowels/tones (e.g. บีม, อาจารย์เป้)
-export const RAW_DISPLAY_NAME_RE = /^[\p{L}\p{M}\p{N}\s._-]{2,16}$/u
+export const RAW_DISPLAY_NAME_RE = new RegExp(
+  String.raw`^[\p{L}\p{M}\p{N}\s._-]{${DISPLAY_NAME_MIN_CHARS},${DISPLAY_NAME_MAX_CHARS}}$`,
+  'u',
+)
 const GRAPHEME_SEGMENTER = new Intl.Segmenter('th', { granularity: 'grapheme' })
 
 export function sanitizeDisplayName(raw: string): string {
@@ -36,7 +42,7 @@ export function sanitizeDisplayName(raw: string): string {
 
 function isValidBaseName(name: string): boolean {
   const codePoints = [...name].length
-  if (codePoints < 2 || codePoints > 16) return false
+  if (codePoints < DISPLAY_NAME_MIN_CHARS || codePoints > DISPLAY_NAME_MAX_CHARS) return false
   if (!RAW_DISPLAY_NAME_RE.test(name)) return false
   if (LEADING_MARK_RE.test(name)) return false
   return HAS_VISIBLE_ALNUM_RE.test(name)
@@ -44,7 +50,7 @@ function isValidBaseName(name: string): boolean {
 
 function isValidDisplayName(name: string): boolean {
   const codePoints = [...name].length
-  if (codePoints < 2 || codePoints > 16) return false
+  if (codePoints < DISPLAY_NAME_MIN_CHARS || codePoints > DISPLAY_NAME_MAX_CHARS) return false
   const base = name.replace(DEDUP_SUFFIX_RE, '')
   if (base.includes('#')) return false
   if (base === name) return isValidBaseName(base)
@@ -75,7 +81,7 @@ export function deduplicateDisplayName(rawBase: string, existingNames: Iterable<
 
   for (let suffix = 2; suffix <= 99; suffix++) {
     const tag = ` #${suffix}`
-    const prefix = truncateGraphemes(base, 16 - tag.length)
+    const prefix = truncateGraphemes(base, DISPLAY_NAME_MAX_CHARS - tag.length)
     const candidate = `${prefix || 'P'}${tag}`
     if (!taken.has(candidate.toLowerCase())) return candidate
   }
@@ -85,13 +91,17 @@ export function deduplicateDisplayName(rawBase: string, existingNames: Iterable<
 export const DisplayName = z
   .string()
   .transform(sanitizeDisplayName)
-  .refine(isValidDisplayName, { message: 'displayName must be 2-16 valid visible characters' })
+  .refine(isValidDisplayName, {
+    message: `displayName must be ${DISPLAY_NAME_MIN_CHARS}-${DISPLAY_NAME_MAX_CHARS} valid visible characters`,
+  })
 export type DisplayName = z.infer<typeof DisplayName>
 
 export const RawDisplayNameInput = z
   .string()
   .transform(sanitizeDisplayName)
-  .refine(isValidBaseName, { message: 'displayName must be 2-16 valid visible characters' })
+  .refine(isValidBaseName, {
+    message: `displayName must be ${DISPLAY_NAME_MIN_CHARS}-${DISPLAY_NAME_MAX_CHARS} valid visible characters`,
+  })
 
 export function cleanSingleLineText(min: number, max: number) {
   return z

@@ -29,3 +29,42 @@ test('content that drifts from stage.json is rejected', () => {
   writeFileSync(th, JSON.stringify(content))
   expect(() => loadScenarios(dir)).toThrow(/dorm-night .*situations must match/)
 })
+
+test('bundled episodes retain their original scene and reach a published ending', () => {
+  const { stages } = loadScenarios()
+  expect(stages).toHaveLength(5)
+  for (const { spec } of stages) {
+    expect(spec.status).toBe('published')
+    expect(spec.shareSlug).toBe(spec.id)
+    expect(spec.storyBoard?.[0]).toMatchObject({ kind: 'scene', stageId: spec.id })
+    expect(spec.storyBoard?.at(-1)?.kind).toBe('ending')
+  }
+})
+
+test('a W1 pack remains readable and a broken story graph is rejected', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'scn-'))
+  cpSync(SCENARIOS_DIR, dir, { recursive: true, filter: (p) => !p.includes('node_modules') })
+  const id = loadScenarios().stages[0]?.spec.id
+  if (!id) throw new Error('Missing stage')
+  const path = join(dir, 'stages', id, 'stage.json')
+  const pack = JSON.parse(readFileSync(path, 'utf8'))
+  delete pack.storyBoard
+  delete pack.status
+  delete pack.shareSlug
+  writeFileSync(path, JSON.stringify(pack))
+  expect(loadScenarios(dir).stages.find((s) => s.spec.id === id)?.spec.cast).toEqual(pack.cast)
+  const storyboard = [
+    { id: 'start', kind: 'scene', stageId: 'missing-stage', nextBlockIds: ['end'] },
+    { id: 'end', kind: 'ending', nextBlockIds: [] },
+  ]
+  writeFileSync(
+    path,
+    JSON.stringify({ ...pack, storyBoard: storyboard, status: 'published', shareSlug: id }),
+  )
+  expect(() => loadScenarios(dir)).toThrow(/missing-stage/)
+  pack.storyBoard = [{ id: 'broken', kind: 'scene', stageId: id, nextBlockIds: ['missing'] }]
+  pack.status = 'published'
+  pack.shareSlug = id
+  writeFileSync(path, JSON.stringify(pack))
+  expect(() => loadScenarios(dir)).toThrow(/unknown target|ending/)
+})

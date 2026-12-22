@@ -18,5 +18,21 @@
       "asset": "cast.classroom-r301.gossip-queen"
     }
   ],
-  "situations": ["s1", "s2", "s3", "s4", "s5", "s6", "s7"]
+  "situations": ["s1", "s2", "s3", "s4", "s5", "s6", "s7"],
+  "status": "published",
+  "shareSlug": "classroom-r301",
+  "storyBoard": [
+    {
+      "id": "scene",
+      "kind": "scene",
+      "stageId": "classroom-r301",
+      "inputMode": "simultaneous_clip",
+      "nextBlockIds": ["ending"]
+    },
+    {
+      "id": "ending",
+      "kind": "ending",
+      "nextBlockIds": []
+    }
+  ]
 }

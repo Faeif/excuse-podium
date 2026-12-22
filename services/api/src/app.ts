@@ -9,6 +9,7 @@ import { type AccountRouteDeps, registerAccountRoutes } from './routes/account.t
 import { type BillingRouteDeps, registerBillingRoutes } from './routes/billing.ts'
 import { registerCardRoutes } from './routes/cards.ts'
 import { type CreateRouteDeps, registerCreateRoutes } from './routes/create.ts'
+import { registerEpisodeRoutes } from './routes/episodes.ts'
 import { type LiveTalkRouteDeps, registerLiveTalkRoutes } from './routes/liveTalk.ts'
 import { registerRecordingRoutes } from './routes/recording.ts'
 import { registerRecordingLevelRoute } from './routes/recordingLevel.ts'
@@ -150,6 +151,7 @@ export function createApp(deps: AppDeps) {
     getAuthUserId: deps.billing?.getAuthUserId,
     ...deps.create,
   })
+  registerEpisodeRoutes(app, { pool: deps.pool, getAuthUserId: deps.billing?.getAuthUserId })
   registerAccountRoutes(app, {
     pool: deps.pool,
     getAuthUserId: deps.billing?.getAuthUserId,
