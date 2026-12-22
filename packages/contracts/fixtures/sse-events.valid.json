@@ -76,6 +76,8 @@
     "seq": 2,
     "serverNow": 1797768005000,
     "phase": "PREP",
+    "situationId": "s3",
+    "twistId": "t02",
     "phaseEndsAt": 1797768035000,
     "sabotageRound": 0,
     "activeDefendantSeat": 1

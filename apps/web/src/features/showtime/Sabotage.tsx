@@ -1,7 +1,7 @@
 import { type Player, type RoomSnapshot, SabotageThrowResponse } from '@ep/contracts'
 import { useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { gameDeck } from '../../content.ts'
+import { gameDeck, situationText } from '../../content.ts'
 import { useServerCountdown } from '../../lib/useServerCountdown.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
@@ -42,6 +42,7 @@ export function SabotageStage({
   return (
     <StageShell
       stageTitle={stageTitle}
+      situation={situationText(snapshot)}
       footer={
         <>
           <Card
@@ -106,7 +107,7 @@ export function SabotageStage({
                     size="md"
                   />
                   <div className="min-w-0 flex-1">
-                    <h2 className="truncate font-display text-title leading-tight font-black text-cream">
+                    <h2 className="truncate font-display text-heading font-semibold text-cream">
                       {defendant.displayName}
                     </h2>
                     <p className={`font-display text-small font-bold ${theme.sub}`}>
@@ -141,7 +142,7 @@ export function SabotageStage({
                     ) : (
                       <div
                         key={slotKey}
-                        className="flex min-h-60 items-center justify-center rounded-card border-2 border-dashed border-cream/30 bg-ink/50 px-3 text-center font-display text-small font-bold text-cream-dim"
+                        className="flex min-h-44 items-center justify-center rounded-card border-2 border-dashed border-cream/30 bg-ink/50 px-3 text-center font-body text-lead font-bold text-cream"
                       >
                         {t('sabotage.emptySlot')}
                       </div>
@@ -275,73 +276,78 @@ export function SabotagePhone({
   return (
     <div className="flex flex-col gap-4 py-1">
       <header className="flex items-center justify-between gap-3">
-        <div>
-          <h1 className="font-display text-title leading-tight font-black text-marquee">
-            {t('sabotage.title')}
-          </h1>
-          <p className="font-body text-caption text-cream-dim">
+        <h1 className="font-display text-heading font-semibold text-marquee">
+          {t('sabotage.title')}
+        </h1>
+        <Pill tone="ink">
+          <span className="font-body text-body font-bold text-marquee">
             {t('sabotage.count', { count: ownCount, limit: perJurorLimit })}
-          </p>
-        </div>
-        <Pill tone="onair">● {t('chrome.onAir')}</Pill>
+          </span>
+        </Pill>
       </header>
 
-      {/* Step 1: Two side-by-side tilted cards matching Purist 7-03-card-throw */}
       <div className="flex flex-col gap-2">
-        <span className="font-display text-label font-extrabold text-cream">
-          {t('sabotage.stepPickCard')}
-        </span>
+        <div className="relative flex items-center justify-between gap-2">
+          <h2 className="font-body text-lead font-bold text-cream">{t('sabotage.stepPickCard')}</h2>
+          <WordPicker
+            label={t('sabotage.selectWord')}
+            options={currentWordList}
+            value={selectedWord}
+            onChange={setWord}
+          />
+        </div>
         <div className="grid grid-cols-2 gap-3">
           {(['must', 'banned'] as const).map((choice) => {
             const active = kind === choice
             const isMust = choice === 'must'
             const previewWord = isMust ? mustPreview : bannedPreview
             return (
-              <button
+              <Button
                 key={choice}
-                type="button"
                 aria-pressed={active}
                 onClick={() => setKind(choice)}
-                className={`flex min-h-36 cursor-pointer flex-col items-start justify-between gap-2.5 rounded-card border-3 p-3.5 text-left transition-transform duration-fast motion-reduce:transition-none ${
-                  active
-                    ? isMust
-                      ? '-rotate-2 border-ink bg-marquee text-ink shadow-offset-onair'
-                      : 'rotate-2 border-ink bg-onair text-cream shadow-offset-marquee'
-                    : 'border-cream/20 bg-ink-soft text-cream hover:border-marquee'
-                }`}
+                variant={active ? (isMust ? 'primary' : 'danger') : 'secondary'}
+                size="tile"
+                className="relative min-w-0 flex-col overflow-hidden aria-pressed:text-ink"
               >
-                <div className="flex w-full items-center justify-between gap-2">
-                  <Sticker id={isMust ? 'sticker.fire' : 'sticker.cross'} size="md" />
-                  <Pill tone={isMust ? 'saved' : 'onair'} className="px-2 py-0.5 text-micro">
-                    {isMust ? `+${mustPts}` : `${bannedPts}`}
+                <span className="flex w-full items-center justify-between gap-1 px-1 pt-1">
+                  <span className="font-body text-lead font-bold">{t(`sabotage.${choice}`)}</span>
+                  <Pill
+                    tone={isMust ? 'saved' : active ? 'cream' : 'onair'}
+                    className="border-0! px-2! py-0!"
+                  >
+                    <span className="font-body text-lead font-bold text-ink tabular-nums">
+                      {isMust ? `+${mustPts}` : bannedPts}
+                    </span>
                   </Pill>
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <span className="font-display text-caption font-bold opacity-85">
-                    {t(`sabotage.${choice}`)}
-                  </span>
-                  <span className="line-clamp-2 font-display text-body leading-snug font-black">
-                    {previewWord}
-                  </span>
-                </div>
-              </button>
+                </span>
+                <span className="relative grid place-items-center py-1">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-pill bg-current opacity-10"
+                  />
+                  <Sticker
+                    id={isMust ? 'sticker.fire' : 'sticker.cross'}
+                    size="lg"
+                    className="relative"
+                  />
+                </span>
+                <span className="relative flex w-full items-center" aria-hidden="true">
+                  <span className="absolute -left-2 h-5 w-2 rounded-r-pill bg-ink" />
+                  <span className="mx-2 w-full border-t-2 border-dashed border-current opacity-30" />
+                  <span className="absolute -right-2 h-5 w-2 rounded-l-pill bg-ink" />
+                </span>
+                <span className="flex w-full flex-1 items-center justify-center py-1 text-center font-body text-title leading-snug font-bold wrap-anywhere">
+                  {previewWord}
+                </span>
+              </Button>
             )
           })}
         </div>
       </div>
 
-      <WordPicker
-        label={t('sabotage.selectWord')}
-        options={currentWordList}
-        value={selectedWord}
-        onChange={setWord}
-      />
-
-      {/* Step 2: Avatar target cards matching Purist 7-03-card-throw */}
-      <div className="flex flex-col gap-2">
-        <span className="font-display text-label font-extrabold text-cream">
-          {t('sabotage.stepPickTarget')}
-        </span>
+      <div className="flex flex-col gap-3">
+        <h2 className="font-body text-lead font-bold text-cream">{t('sabotage.stepPickTarget')}</h2>
         <div
           className={`grid gap-2.5 ${targetPlayers.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}
         >
@@ -349,55 +355,69 @@ export function SabotagePhone({
             const count = targetCounts.get(defendant.seat) ?? 0
             const isBot = defendant.role === 'bot'
             const selected = !isBot && effectiveTargetSeat === defendant.seat
-            const full = count >= perDefLimit || isBot
             return (
-              <button
+              <Button
                 key={defendant.id}
-                type="button"
                 disabled={isBot}
                 aria-pressed={selected}
                 onClick={() => setTargetSeat(defendant.seat)}
-                className={`flex cursor-pointer flex-col items-center gap-2 rounded-card border-3 p-3 text-center transition-colors disabled:cursor-not-allowed ${
-                  selected
-                    ? 'border-ink bg-cream text-ink shadow-stage'
-                    : full
-                      ? 'border-cream/15 bg-ink-soft/60 text-cream-dim opacity-70'
-                      : 'border-cream/20 bg-ink-soft text-cream hover:border-marquee'
-                }`}
+                variant={selected ? 'secondary' : 'ghost'}
+                size="tile"
+                className={
+                  selected ? 'min-w-0 flex-col border-marquee! bg-marquee/10!' : 'min-w-0 flex-col'
+                }
               >
-                <DefendantAvatar
-                  name={defendant.displayName}
-                  avatarId={defendant.avatarId}
-                  seat={defendant.seat}
-                  size="sm"
-                />
-                <span className="max-w-full truncate font-display text-label font-black">
+                <span className="relative">
+                  <DefendantAvatar
+                    name={defendant.displayName}
+                    avatarId={defendant.avatarId}
+                    seat={defendant.seat}
+                    size="md"
+                  />
+                  {selected && (
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      className="absolute -right-1 bottom-0 size-6 rounded-pill border-2 border-ink bg-marquee text-ink"
+                    >
+                      <path
+                        d="m6 12 4 4 8-8"
+                        stroke="currentColor"
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        fill="none"
+                      />
+                    </svg>
+                  )}
+                </span>
+                <span className="max-w-full flex-1 wrap-anywhere font-body text-lead font-bold">
                   {defendant.displayName}
                 </span>
                 <span
-                  className={`font-display text-micro font-bold ${
+                  className={`font-body text-label font-semibold ${
                     count >= perDefLimit
                       ? 'text-onair'
                       : selected
-                        ? 'text-muted-on-cream'
+                        ? 'text-marquee'
                         : 'text-cream-dim'
                   }`}
                 >
                   {t('sabotage.hitCount', { count, limit: perDefLimit })}
                 </span>
-              </button>
+              </Button>
             )
           })}
         </div>
       </div>
 
       {state.status === 'failed' && (
-        <p role="alert" className="text-center text-small font-bold text-onair">
+        <p role="alert" className="text-center font-body text-body font-bold text-onair">
           {t('sabotage.error')}
         </p>
       )}
       {state.status === 'sent' && (
-        <p role="status" className="text-center text-small font-bold text-saved">
+        <p role="status" className="text-center font-body text-body font-bold text-saved">
           {state.notice}
         </p>
       )}
@@ -410,9 +430,9 @@ export function SabotagePhone({
         }
         onClick={() => void onThrow(selectedWord)}
       >
-        {t('sabotage.throw')}
+        <span className="font-body text-title font-bold">{t('sabotage.throw')}</span>
       </Button>
-      <p className="text-center text-micro text-cream-dim">
+      <p className="text-center font-body text-label text-cream-dim">
         {t('sabotage.safeLimitHint', { limit: perDefLimit })}
       </p>
     </div>
@@ -451,22 +471,18 @@ function WordPicker({
   }, [open])
 
   return (
-    <div ref={rootRef} className="relative flex flex-col gap-1.5">
-      <span id={labelId} className="font-display text-small font-bold text-cream-dim">
-        {label}
-      </span>
-      <button
-        type="button"
+    <div ref={rootRef}>
+      <Button
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-labelledby={labelId}
         onClick={() => setOpen((prev) => !prev)}
-        className={`flex h-12 w-full cursor-pointer items-center justify-between rounded-card border-2 bg-ink-soft px-4 text-left transition-colors focus:border-marquee focus:outline-none ${
-          open ? 'border-marquee' : 'border-cream/25 hover:border-cream/45'
-        }`}
+        variant="ghost"
+        size="sm"
       >
-        <span className="truncate pr-3 font-body text-body leading-normal font-semibold text-cream">
-          {value}
+        <span id={labelId} className="font-body text-body font-bold text-marquee">
+          {label}
+          <span className="sr-only"> {value}</span>
         </span>
         <svg
           width="18"
@@ -478,13 +494,13 @@ function WordPicker({
           strokeLinecap="round"
           strokeLinejoin="round"
           aria-hidden="true"
-          className={`shrink-0 text-cream-dim transition-transform duration-fast motion-reduce:transition-none ${
+          className={`shrink-0 text-marquee transition-transform duration-fast motion-reduce:transition-none ${
             open ? 'rotate-180 text-marquee' : ''
           }`}
         >
           <path d="m6 9 6 6 6-6" />
         </svg>
-      </button>
+      </Button>
 
       {open && (
         <div className="absolute right-0 left-0 top-full z-30 mt-2 overflow-hidden rounded-card border-2 border-marquee bg-ink-soft shadow-float">
@@ -496,22 +512,21 @@ function WordPicker({
             {options.map((choice) => {
               const active = choice === value
               return (
-                <button
+                <Button
                   key={choice}
-                  type="button"
                   role="option"
                   aria-selected={active}
                   onClick={() => {
                     onChange(choice)
                     setOpen(false)
                   }}
-                  className={`flex min-h-10 w-full shrink-0 cursor-pointer items-center justify-between rounded-md px-3 py-2 text-left font-body text-body leading-normal transition-colors ${
-                    active
-                      ? 'bg-marquee font-black text-ink'
-                      : 'font-semibold text-cream hover:bg-cream/10'
-                  }`}
+                  variant={active ? 'primary' : 'ghost'}
+                  size="sm"
+                  className="w-full shrink-0 text-left"
                 >
-                  <span className="truncate pr-2">{choice}</span>
+                  <span className="flex-1 wrap-anywhere pr-2 font-body text-lead font-medium">
+                    {choice}
+                  </span>
                   {active && (
                     <svg
                       width="16"
@@ -528,7 +543,7 @@ function WordPicker({
                       <path d="m5 12 5 5L20 7" />
                     </svg>
                   )}
-                </button>
+                </Button>
               )
             })}
           </div>

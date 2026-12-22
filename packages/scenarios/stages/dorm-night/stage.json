@@ -18,5 +18,21 @@
       "asset": "cast.dorm-night.somjeed"
     }
   ],
-  "situations": ["s1", "s2", "s3", "s4", "s5", "s6", "s7"]
+  "situations": ["s1", "s2", "s3", "s4", "s5", "s6", "s7"],
+  "status": "published",
+  "shareSlug": "dorm-night",
+  "storyBoard": [
+    {
+      "id": "scene",
+      "kind": "scene",
+      "stageId": "dorm-night",
+      "inputMode": "simultaneous_clip",
+      "nextBlockIds": ["ending"]
+    },
+    {
+      "id": "ending",
+      "kind": "ending",
+      "nextBlockIds": []
+    }
+  ]
 }

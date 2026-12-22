@@ -8,6 +8,7 @@ import { z } from 'zod'
 import { authClient, useSession } from '../../lib/auth-client.ts'
 import { BrandLogo } from '../../ui/BrandLogo.tsx'
 import { Button, buttonClass } from '../../ui/Button.tsx'
+import { Input } from '../../ui/Field.tsx'
 import { LanguageSwitcher } from '../../ui/LanguageSwitcher.tsx'
 import { StageFrame } from '../../ui/StageFrame.tsx'
 import { resolveJoinRoomPath } from './joinRoom.ts'
@@ -19,9 +20,6 @@ type SignInState = 'idle' | 'submitting' | 'failed'
 const EPISODES_PATH = '/episodes'
 const REQUEST_TIMEOUT_MS = 8000
 const AuthConfig = z.object({ auth: z.object({ google: z.boolean() }) })
-const INPUT_CLASS =
-  'min-h-12 w-full rounded-md border-2 border-cream/25 bg-ink px-4 py-2 text-lead text-cream transition-colors hover:border-cream/50 focus-visible:border-marquee focus-visible:outline-3 focus-visible:outline-marquee'
-
 const HERO_CAST = [
   { id: 'cast.classroom-r301.captain-joke.roast-laugh', className: 'w-2/5' },
   {
@@ -139,9 +137,10 @@ function JoinRoomForm({ copy }: { copy: HomeCopy }) {
 
   return (
     <form className="flex flex-col gap-3" onSubmit={submit}>
-      <label className="flex flex-col gap-1">
+      <label htmlFor="join-code" className="flex flex-col gap-1">
         <span className="font-display text-label font-bold">{copy.code}</span>
         <input
+          id="join-code"
           name="code"
           placeholder={copy.codePlaceholder}
           className="min-h-20 w-full rounded-md border-3 border-ink bg-cream px-3 text-center font-display text-hero font-bold tracking-wider text-ink uppercase placeholder:text-ink/20 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-ink"
@@ -319,16 +318,16 @@ function EmailSignInForm({
       onFocus={onFocus}
       onSubmit={submit}
     >
-      <label className="flex flex-col gap-1">
+      <label htmlFor="host-email" className="flex flex-col gap-1">
         <span className="text-label">{copy.email}</span>
-        <input name="email" type="email" className={INPUT_CLASS} autoComplete="email" required />
+        <Input id="host-email" name="email" type="email" autoComplete="email" required />
       </label>
-      <label className="flex flex-col gap-1">
+      <label htmlFor="host-password" className="flex flex-col gap-1">
         <span className="text-label">{copy.password}</span>
-        <input
+        <Input
+          id="host-password"
           name="password"
           type="password"
-          className={INPUT_CLASS}
           autoComplete="current-password"
           required
         />

@@ -1,5 +1,8 @@
 import { randomUUID } from 'node:crypto'
 import {
+  ALLOWED_CREATE_BACKDROPS,
+  ALLOWED_CREATE_PORTRAITS,
+  CREATE_TEXT_LIMITS,
   computeStoryBoardLayers,
   Locale,
   Slug,
@@ -16,32 +19,9 @@ const PG_BLOCKLIST_RE =
 const PROMPT_INJECTION_RE =
   /(?:ignore\s+(?:all\s+)?(?:previous|prior)\s+instructions|system\s*prompt|you\s+are\s+now\s+|developer\s+mode|jailbreak)/i
 
-export const ALLOWED_CREATE_BACKDROPS = [
-  'backdrop.classroom-r301',
-  'backdrop.dorm-night',
-  'backdrop.rooftop-mookata',
-  'backdrop.office-meeting',
-  'backdrop.fantasy-throne',
-] as const
-
-export const ALLOWED_CREATE_PORTRAITS = [
-  'avatar.f1-creator',
-  'avatar.f2-cafe',
-  'avatar.f3-scholar',
-  'avatar.f4-chaotic',
-  'avatar.m1-eng',
-  'avatar.m2-street',
-  'avatar.m3-sporty',
-  'avatar.m4-biz',
-  'avatar.u1-highschool',
-  'avatar.u2-sleepy',
-  'avatar.x1-cat',
-  'avatar.x2-bot',
-] as const
-
 const DraftPromptRequest = z
   .object({
-    idea: z.string().trim().min(4).max(300),
+    idea: z.string().trim().min(4).max(CREATE_TEXT_LIMITS.idea),
     locale: Locale.default('th'),
   })
   .strict()
@@ -49,9 +29,9 @@ const DraftPromptRequest = z
 const DraftCastSchema = z
   .object({
     id: Slug,
-    name: z.string().trim().min(1).max(40),
+    name: z.string().trim().min(1).max(CREATE_TEXT_LIMITS.name),
     role: z.enum(['lead', 'bubble']),
-    bio: z.string().trim().min(4).max(160),
+    bio: z.string().trim().min(4).max(CREATE_TEXT_LIMITS.bio),
     portraitAssetId: z.enum(ALLOWED_CREATE_PORTRAITS),
   })
   .strict()
@@ -59,14 +39,14 @@ const DraftCastSchema = z
 export const EpisodePublishRequest = z
   .object({
     id: Slug.optional(),
-    title: z.string().trim().min(2).max(80),
-    tagline: z.string().trim().min(4).max(140),
-    situation: z.string().trim().min(8).max(240),
+    title: z.string().trim().min(2).max(CREATE_TEXT_LIMITS.title),
+    tagline: z.string().trim().min(4).max(CREATE_TEXT_LIMITS.tagline),
+    situation: z.string().trim().min(8).max(CREATE_TEXT_LIMITS.situation),
     locale: Locale.default('th'),
     backdropAssetId: z.enum(ALLOWED_CREATE_BACKDROPS),
     cast: z.array(DraftCastSchema).length(3),
     blocks: z.array(StoryBlockNode).min(2).max(16),
-    blockTitles: z.record(Slug, z.string().trim().min(1).max(80)).default({}),
+    blockTitles: z.record(Slug, z.string().trim().min(1).max(CREATE_TEXT_LIMITS.title)).default({}),
   })
   .strict()
 

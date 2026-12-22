@@ -18,5 +18,21 @@
       "asset": "cast.rooftop-mookata.palm"
     }
   ],
-  "situations": ["s1", "s2", "s3", "s4", "s5", "s6", "s7"]
+  "situations": ["s1", "s2", "s3", "s4", "s5", "s6", "s7"],
+  "status": "published",
+  "shareSlug": "rooftop-mookata",
+  "storyBoard": [
+    {
+      "id": "scene",
+      "kind": "scene",
+      "stageId": "rooftop-mookata",
+      "inputMode": "simultaneous_clip",
+      "nextBlockIds": ["ending"]
+    },
+    {
+      "id": "ending",
+      "kind": "ending",
+      "nextBlockIds": []
+    }
+  ]
 }

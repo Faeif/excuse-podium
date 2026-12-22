@@ -3,6 +3,7 @@
   "roomCode": "R327",
   "stageId": "classroom-r301",
   "situationId": "late-submission",
+  "twistId": "t02",
   "locale": "th",
   "seat": 1,
   "playerId": "p_def1",

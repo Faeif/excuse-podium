@@ -64,3 +64,19 @@ test('signed-out visitors see no invented coin balance', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Open Coin Shop' })).toBeVisible()
   await expect(page.locator('[data-meter-state]')).toHaveCount(0)
 })
+
+test('phone tab bar has three tabs and shows only on tab roots', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await mockConfig(page, true)
+  const tabBar = page.getByRole('navigation', { name: 'แถบนำทางมือถือ' })
+  for (const root of ['/episodes', '/create', '/settings']) {
+    await page.goto(`${root}?lang=th`)
+    await expect(tabBar.getByRole('link')).toHaveCount(3)
+    await expect(tabBar.locator('[aria-current="page"]')).toHaveCount(1)
+  }
+  for (const nested of ['/', '/episodes/classroom-r301']) {
+    await page.goto(`${nested}?lang=th`)
+    await expect(page.getByRole('heading').first()).toBeVisible()
+    await expect(tabBar).toHaveCount(0)
+  }
+})

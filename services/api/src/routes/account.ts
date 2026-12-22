@@ -113,9 +113,14 @@ export async function deleteAllUserAccountData(
       const r = await client.query('DELETE FROM wallet_accounts WHERE user_id = $1', [userId])
       deleted.walletAccounts = r.rowCount ?? 0
     }
+    if (await tableExists(client, 'public.episodes')) {
+      await client.query('DELETE FROM episode_remixers WHERE user_id=$1', [userId])
+      const result = await client.query('DELETE FROM episodes WHERE author_id=$1', [userId])
+      deleted.customEpisodes = result.rowCount ?? 0
+    }
     if (await tableExists(client, 'public.custom_episodes')) {
       const r = await client.query('DELETE FROM custom_episodes WHERE owner_user_id = $1', [userId])
-      deleted.customEpisodes = r.rowCount ?? 0
+      deleted.customEpisodes += r.rowCount ?? 0
     }
     if (await tableExists(client, 'public.matches')) {
       const r = await client.query(

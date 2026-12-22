@@ -35,6 +35,7 @@ RoomPhase = Literal[
     "RESULTS",
     "CLOSED",
 ]
+FlowStep = Literal["SABOTAGE", "CHALLENGE", "PREP", "TWIST"]
 RoomMode = Literal["party", "solo", "online"]
 Locale = Literal["th", "en"]
 PlayerRole = Literal["host", "defendant", "jury", "bot"]
@@ -226,9 +227,15 @@ class SabotageWordsContract(_StrictContractModel):
     banned: list[WordText] = Field(min_length=1)
 
 
+class TwistPromptContract(_StrictContractModel):
+    id: SlugText
+    text: CastLineText
+
+
 class DeckContentContract(_StrictContractModel):
     sabotage: SabotageWordsContract
     challenges: list[ChallengePromptContract] = Field(min_length=1)
+    twists: list[TwistPromptContract] = Field(min_length=1)
 
 
 class ScoreEntryContract(_StrictContractModel):
@@ -283,7 +290,13 @@ class RulesPointsContract(_StrictContractModel):
     juryTop: list[StrictInt] = Field(min_length=1)
 
 
+class ReactionTimingContract(_StrictContractModel):
+    batchMs: StrictInt = Field(gt=0)
+    cooldownMs: StrictInt = Field(gt=0)
+
+
 class RulesLimitsContract(_StrictContractModel):
+    reaction: ReactionTimingContract | None = None
     sabotagePerJuror: StrictInt = Field(gt=0)
     sabotagePerDefendant: StrictInt = Field(gt=0)
     challengeChoices: StrictInt = Field(gt=0)
@@ -314,10 +327,20 @@ class RulesScoringContract(_StrictContractModel):
 
 class GameRulesContract(_StrictContractModel):
     defendantsPerRound: StrictInt = Field(ge=1)
+    flow: list[FlowStep] = Field(
+        default_factory=lambda: ["SABOTAGE", "CHALLENGE", "PREP", "TWIST"], min_length=1
+    )
     seconds: RulesSecondsContract
     points: RulesPointsContract
     limits: RulesLimitsContract
     scoring: RulesScoringContract
+
+    @field_validator("flow")
+    @classmethod
+    def flow_steps_are_unique(cls, steps: list[FlowStep]) -> list[FlowStep]:
+        if len(set(steps)) != len(steps):
+            raise ValueError("flow repeats a step")
+        return steps
 
 
 class RoomSnapshotContract(_StrictContractModel):
@@ -325,6 +348,8 @@ class RoomSnapshotContract(_StrictContractModel):
     mode: RoomMode
     locale: Locale
     stageId: SlugText
+    situationId: SlugText | None = None
+    twistId: SlugText | None = None
     phase: RoomPhase
     seq: StrictInt = Field(ge=0)
     serverNow: StrictInt = Field(ge=0)
@@ -344,6 +369,13 @@ class RoomSnapshotContract(_StrictContractModel):
     scores: list[ScoreEntryContract] = Field(max_length=16)
     episodeRun: EpisodeRunStateContract | None
     rules: GameRulesContract
+
+    @field_validator("situationId", "twistId", mode="before")
+    @classmethod
+    def reject_explicit_null_round_content(cls, value: object) -> object:
+        if value is None:
+            raise ValueError("round content must be omitted rather than null")
+        return value
 
     @field_validator("code")
     @classmethod
@@ -387,6 +419,7 @@ class TurnRequestContract(_StrictContractModel):
     roomCode: str
     stageId: SlugText
     situationId: SlugText
+    twistId: SlugText | None = None
     locale: Locale
     seat: StrictInt = Field(ge=1, le=16)
     playerId: str = Field(min_length=1, max_length=64)
@@ -479,6 +512,8 @@ class RoomSnapshotEvent(_BaseSseEvent):
 class PhaseChangedEvent(_BaseSseEvent):
     type: Literal["phase.changed"]
     phase: RoomPhase
+    situationId: SlugText | None = None
+    twistId: SlugText | None = None
     phaseEndsAt: StrictInt | None = Field(ge=0)
     activeDefendantSeat: StrictInt | None = Field(ge=1, le=16)
     sabotageRound: StrictInt | None = Field(default=None, ge=0)

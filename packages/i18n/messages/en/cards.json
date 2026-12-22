@@ -4,7 +4,8 @@
     "onAir": "ON AIR",
     "previewBadge": "Preview",
     "roomBadge": "Room {{code}}",
-    "secondsUnit": "s"
+    "secondsUnit": "s",
+    "situationLabel": "This round, you got caught..."
   },
   "sabotage": {
     "title": "Sabotage cards",
@@ -24,17 +25,17 @@
     "reassigned": "Card moved to {{name}} because the target is full",
     "sent": "Card sent",
     "waiting": "Waiting for jury cards",
-    "selectWord": "Choose a deck word",
+    "selectWord": "Change word",
     "selectTarget": "Choose a defendant",
     "error": "Could not send the card. Try again",
-    "stepPickCard": "1. Pick a card",
-    "stepPickTarget": "2. Choose target",
+    "stepPickCard": "Pick a card",
+    "stepPickTarget": "Choose a target",
     "hitCount": "Hit {{count}}/{{limit}}",
-    "safeLimitHint": "Max {{limit}} cards per defendant · auto-bounce prevents dogpiling",
+    "safeLimitHint": "After {{limit}} cards, the next card goes to another player.",
     "empty": "No cards have been thrown this round",
     "footerReady": "Max {{limit}} cards per defendant · Overflow bounces automatically to the next open seat",
     "footerCount": "{{count}} cards on stage",
-    "nextStep": "To Prep →"
+    "nextStep": "To Challenge →"
   },
   "prep": {
     "title": "Get ready to record",
@@ -48,7 +49,7 @@
     "seconds": "{{seconds}} seconds left",
     "error": "Could not send ready status. Try again",
     "footerHint": "Tap Ready on your phone when set · Memorize your must-say & banned words!",
-    "nextStep": "To Challenge →"
+    "nextStep": "To the twist →"
   },
   "challenge": {
     "deck": "Challenge deck",
@@ -79,7 +80,7 @@
     "randomPick": "Random",
     "compactBonus": "Pass +{{points}} · Miss 0",
     "autoPickHint": "Auto-picks in {{seconds}}s if you don't choose",
-    "nextStep": "To Recording →"
+    "nextStep": "To Prep →"
   },
   "record": {
     "eyebrow": "ACT 2 · BACKSTAGE RECORDING · AI PREPARES CAST REPLIES",
@@ -99,11 +100,29 @@
     "awaitingResult": "Waiting for the result",
     "uploadFailed": "Could not upload the clip. Reconnect and try again.",
     "failed": "Use text mode instead of voice",
-    "quiet": "Music and effects are muted while recording",
     "quietBadge": "Big screen muted while recording (no feedback)",
     "submittedCount": "{{done}} / {{total}} submitted",
     "footerTipTitle": "Jury: get ready to predict who survives!",
     "footerTipBody": "Correct picks earn bonus points for Top 3 Jury",
     "fallback": "Microphone unavailable. Text mode is ready"
+  },
+  "phase": {
+    "LOBBY": "Waiting",
+    "EYECATCH": "The situation",
+    "SABOTAGE": "Sabotage",
+    "PREP": "Get ready",
+    "TWIST": "Plot twist",
+    "CHALLENGE": "Pick a challenge",
+    "RECORD": "Recording",
+    "LIVE": "Live",
+    "SHOWTIME": "On stage",
+    "RUNOFF": "Tiebreaker",
+    "RESULTS": "Results",
+    "CLOSED": "Room closed"
+  },
+  "twist": {
+    "title": "Hold on! Plot twist",
+    "hint": "Your excuse has to deal with this too",
+    "line": "Twist: {{text}}"
   }
 }

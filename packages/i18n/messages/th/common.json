@@ -378,7 +378,6 @@
       "previewModeBadge": "โหมดตัวอย่าง",
       "defaultDefendant": "จำเลย 1",
       "defaultPlayer": "ผู้เล่น {{index}}",
-      "phaseHeading": "จอใหญ่โฮสต์ · ช่วง {{phase}}",
       "phaseLobbyDesc": "สแกน QR Code เข้าร่วมห้องและรอดูรายชื่อผู้เล่นที่เชื่อมต่อแล้ว",
       "phaseSabotageDesc": "ลูกขุนกำลังเลือกโยนการ์ดคำต้องพูดและคำต้องห้ามแบบเรียลไทม์",
       "phasePrepDesc": "จำเลยเตรียมตัวและกดพร้อมครบทุกคนเพื่อเริ่มอัดเสียงพร้อมกัน",
@@ -390,7 +389,6 @@
     },
     "phoneJoin": {
       "roomBadge": "ห้อง {{code}}",
-      "phaseHeading": "จอมือถือ · ช่วง {{phase}}",
       "phaseLobbyDesc": "กรอกชื่อเล่นแล้วรอโฮสต์เริ่มเกม",
       "phaseSabotageDesc": "ลูกขุนกำลังเลือกโยนการ์ดคำต้องพูดและคำต้องห้าม",
       "phaseShowtimeDesc": "ส่งรีแอ็กชันสดและโหวตให้จำเลยบนเวที",

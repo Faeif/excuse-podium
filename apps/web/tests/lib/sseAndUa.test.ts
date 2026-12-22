@@ -83,6 +83,22 @@ describe('SSE useReducer, clock offset, monotonic seq dedupe, & reconnect backof
         activeDefendantSeat: null,
       },
     })
+    expect(extended.snapshot?.situationId).toBe('s1')
+    const nextRound = roomStreamReducer(extended, {
+      type: 'event',
+      receivedAtMs: snap.serverNow + 200,
+      event: {
+        type: 'phase.changed',
+        roomCode: 'R327',
+        seq: 12,
+        serverNow: snap.serverNow + 200,
+        phase: 'EYECATCH',
+        situationId: 's4',
+        phaseEndsAt: snap.serverNow + 60_000,
+        activeDefendantSeat: null,
+      },
+    })
+    expect(nextRound.snapshot?.situationId).toBe('s4')
     expect(extended.snapshot?.challengeRound).toBe(2)
     expect(extended.snapshot?.challengeSelections).toEqual([
       { seat: 1, challengeId: 'c1', autoPicked: false },

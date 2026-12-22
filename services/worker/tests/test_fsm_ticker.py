@@ -14,6 +14,7 @@ from worker.fsm_ticker import (
     DEADLINES_ZSET_KEY,
     FsmDeadlineTicker,
     fsm_lock_key,
+    resolve_next_step,
     room_events_channel,
     room_seq_key,
     room_state_key,
@@ -243,7 +244,7 @@ def test_ticker_monotonic_seq_after_burst_and_publishes_phase_changed():
     emitted = ticker.tick_once()
 
     assert len(emitted) == 1
-    assert emitted[0].phase == "PREP"
+    assert emitted[0].phase == "CHALLENGE"
     assert emitted[0].seq == 8  # Strictly > seq_counter (7), never regresses to 4!
     stored = RoomSnapshotContract.model_validate_json(str(redis.kv[room_state_key("R327")]))
     assert stored.seq == 8
@@ -314,7 +315,7 @@ def test_poison_pill_seat17_corrupt_utf8_and_per_room_isolation():
     # Room 2: player with seat=17 (>16 cap) -> ignored safely, falls back to valid seat 1!
     valid_snap = _load_room(
         code="AK22",
-        phase="CHALLENGE",
+        phase="TWIST",
         seq=5,
         phaseEndsAt=deadline,
         players=[
@@ -339,6 +340,22 @@ def test_poison_pill_seat17_corrupt_utf8_and_per_room_isolation():
     assert emitted[0].roomCode == "AK22"
     assert emitted[0].phase == "SHOWTIME"
     assert emitted[0].activeDefendantSeat == 1
+
+
+@pytest.mark.parametrize(
+    ("flow", "mode", "phase", "expected"),
+    [
+        (["PREP", "SABOTAGE"], "party", "EYECATCH", "PREP"),
+        (["PREP", "SABOTAGE"], "party", "SABOTAGE", "SHOWTIME"),
+        (["SABOTAGE", "TWIST"], "solo", "EYECATCH", "TWIST"),
+        (["SABOTAGE", "CHALLENGE", "PREP", "TWIST"], "party", "CHALLENGE", "PREP"),
+    ],
+)
+def test_next_step_follows_the_room_flow(flow: list[str], mode: str, phase: str, expected: str):
+    rules = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))["rules"]
+    snap = _load_room(phase=phase, mode=mode, rules={**rules, "flow": flow})
+    step = resolve_next_step(snap)
+    assert step is not None and step[0] == expected
 
 
 def test_showtime_multi_seat_solo_and_no_twist_paths():
@@ -428,7 +445,7 @@ def test_challenge_timeout_commits_deterministic_auto_pick_with_monotonic_event_
     emitted = FsmDeadlineTicker(redis, clock_ms=lambda: redis.now_ms).tick_once()
 
     assert len(emitted) == 1
-    assert emitted[0].phase == "SHOWTIME"
+    assert emitted[0].phase == "PREP"
     saved = RoomSnapshotContract.model_validate_json(str(redis.kv[room_state_key("R327")]))
     assert len(saved.challengeSelections) == 1
     selection = saved.challengeSelections[0]
@@ -442,12 +459,11 @@ def test_challenge_timeout_commits_deterministic_auto_pick_with_monotonic_event_
     assert selection.seat == 1
     assert selection.challengeId == expected.id
     assert selection.autoPicked is True
-    assert [(item.seat, item.status) for item in saved.recordingSeats] == [(1, "recording")]
     assert saved.seq == 9
     published = [json.loads(message) for _, message in redis.published]
     assert [event["type"] for event in published] == ["phase.changed", "challenge.picked"]
     assert [event["seq"] for event in published] == [8, 9]
-    assert json.loads(redis.published[0][1])["phase"] == "SHOWTIME"
+    assert json.loads(redis.published[0][1])["phase"] == "PREP"
 
 
 def test_live_redis_lua_preserves_empty_arrays_and_monotonic_seq():
@@ -475,7 +491,7 @@ def test_live_redis_lua_preserves_empty_arrays_and_monotonic_seq():
         emitted = ticker.tick_once()
         assert len(emitted) == 1
         assert emitted[0].seq == 6
-        assert emitted[0].phase == "PREP"
+        assert emitted[0].phase == "CHALLENGE"
 
         raw = client.get(room_state_key(code))
         assert raw is not None

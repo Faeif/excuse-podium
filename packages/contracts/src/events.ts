@@ -32,6 +32,8 @@ export const SSEEvent = z.discriminatedUnion('type', [
       type: z.literal('phase.changed'),
       ...EventMeta,
       phase: RoomPhase,
+      situationId: Slug.optional(),
+      twistId: Slug.optional(),
       phaseEndsAt: EpochMs.nullable(),
       activeDefendantSeat: z.number().int().min(1).max(16).nullable(),
       sabotageRound: z.number().int().nonnegative().nullable().optional(),
