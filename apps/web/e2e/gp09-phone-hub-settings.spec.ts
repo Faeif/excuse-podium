@@ -28,10 +28,10 @@ test('GP-09 Phone Hub bottom nav and all 6 Settings tabs work with persistence a
   await page.getByRole('button', { name: 'ความปลอดภัย' }).click()
   await expect(page.getByText('ตัวกรองเนื้อหาเหมาะกับทุกคน (PG)')).toBeVisible()
 
-  await page.getByRole('button', { name: 'ข้อมูล & ลบบัญชี' }).click()
+  await page.getByRole('button', { name: 'ข้อมูล & ความเป็นส่วนตัว' }).click()
   await expect(page.getByRole('heading', { name: 'ลบข้อมูลทั้งหมดของฉันถาวร' })).toBeVisible()
 
-  await page.getByRole('button', { name: 'เกี่ยวกับ' }).click()
+  await page.getByRole('button', { name: 'เกี่ยวกับ & ข้อตกลง' }).click()
   await expect(page.getByText('V3 Broadcast Edition')).toBeVisible()
 
   // Reload and confirm reduced-motion persisted
