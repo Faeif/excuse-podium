@@ -1,0 +1,3352 @@
+[
+  {
+    "id": "s05-golden-durian-trial",
+    "episodeNumber": 41,
+    "seasonId": "s05-detective-court",
+    "flagship": true,
+    "titleTh": "คดีทุเรียนทองคำ: ขอคัดค้านค่ะ ศาลขา!",
+    "titleEn": "The Golden Durian Trial: Objection, Your Honor!",
+    "hookTh": "ทุเรียนหมอนทองแชมป์งานวัดราคาแสนห้าหายจากแท่นประกวด เหลือแค่เปลือกกับรอยนิ้วมือคุณบนมีดปอก วันนี้ศาลนัดพิจารณาคดีแบบไม่ให้เลื่อน",
+    "hookEn": "The temple fair's 150,000-baht champion durian vanished from its pedestal, leaving only the husk and your fingerprints on the peeling knife. Today the court refuses any postponement.",
+    "tropeInspirationTh": "เกมทนายความตะโกนคัดค้านกลางศาลแบบพลิกคดีนาทีสุดท้าย",
+    "tropeInspirationEn": "Shout-objection courtroom game with last-second case reversals",
+    "difficulty": 3,
+    "estimatedMinutes": 15,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.courtroom",
+    "secondaryBackdropId": "backdrop.courtroom-lab",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "ความเชื่อของศาล",
+      "primaryLabelEn": "Court Credibility",
+      "secondaryLabelTh": "เสียงฮือฮาในศาล",
+      "secondaryLabelEn": "Gallery Uproar",
+      "startPrimary": 35,
+      "startSecondary": 50,
+      "initialStatusTh": "ทั้งห้องพิจารณาคดีได้กลิ่นทุเรียนลอยมาจากตัวคุณ",
+      "initialStatusEn": "The whole courtroom can smell durian on you"
+    },
+    "cast": [
+      {
+        "id": "prosecutor-suea",
+        "role": "lead",
+        "nameTh": "อัยการเสือ ปากกาแดง",
+        "nameEn": "Prosecutor Suea Redpen",
+        "titleTh": "อัยการผู้ไม่เคยแพ้คดีผลไม้",
+        "titleEn": "Undefeated Fruit-Crime Prosecutor",
+        "assetId": "character.shark-legal",
+        "personalityTh": "มั่นใจเกินร้อย ชอบชี้นิ้วใส่หน้าจำเลยและสะบัดแฟ้มเสียงดังทุกครั้งที่คิดว่าชนะ",
+        "personalityEn": "Over-confident, loves jabbing a finger at defendants and snapping files shut whenever he thinks he has won",
+        "speechStyleTh": "พูดภาษาทางการปนสำนวนเว่อร์ ชอบขึ้นต้นว่า 'ขอให้ศาลบันทึกไว้'",
+        "speechStyleEn": "Formal legalese stuffed with melodrama, always opens with 'Let the record show'",
+        "catchphraseTh": "หลักฐานไม่เคยโกหก แต่จำเลยโกหกเป็นอาชีพครับท่าน!",
+        "catchphraseEn": "Evidence never lies, Your Honor, but defendants lie professionally!",
+        "relationshipTh": "อัยการผู้ปั้นคดีให้คุณติดคุกแทนทุเรียน",
+        "relationshipEn": "Prosecutor determined to jail you for the durian",
+        "secretTipTh": "อัยการเสือแพ้ทางคำถามวิทยาศาสตร์ ถ้าถามเรื่องน้ำหนักเปลือกกับเนื้อ เขาจะเริ่มเหงื่อตก",
+        "secretTipEn": "He folds under science questions; ask about husk-to-flesh weight ratios and he starts sweating",
+        "isGossipRisk": false
+      },
+      {
+        "id": "lawyer-namwan",
+        "role": "ally",
+        "nameTh": "ทนายน้ำหวาน มือใหม่",
+        "nameEn": "Rookie Lawyer Namwan",
+        "titleTh": "ทนายจำเลยที่เพิ่งสอบผ่านเมื่อวาน",
+        "titleEn": "Defense Attorney Who Passed the Bar Yesterday",
+        "assetId": "avatar.f3-scholar",
+        "personalityTh": "ตั้งใจสุดหัวใจแต่ตื่นเต้นจนเปิดประมวลกฎหมายกลับหัว ถ้าได้กำลังใจจะกลายเป็นเสือสาว",
+        "personalityEn": "Wholehearted but so nervous she reads the legal code upside down; turns fierce once encouraged",
+        "speechStyleTh": "พูดสุภาพรัวๆ ลงท้ายค่ะทุกประโยค ชอบตะโกน 'คัดค้านค่ะ' ก่อนคิดว่าจะคัดค้านเรื่องอะไร",
+        "speechStyleEn": "Rapid polite speech, shouts 'Objection!' before working out what she is objecting to",
+        "catchphraseTh": "คัดค้านค่ะ! เอ่อ... ขอเวลาหาเหตุผลห้าวินาทีค่ะ!",
+        "catchphraseEn": "Objection! Um... may I have five seconds to find a reason?",
+        "relationshipTh": "ทนายคนเดียวที่ยอมว่าความให้คุณฟรี",
+        "relationshipEn": "The only lawyer willing to defend you for free",
+        "secretTipTh": "ถ้าคุณชมเธอกลางศาล เธอจะเปิดหลักฐานลับ ใบเสร็จร้านข้าวเหนียวมะม่วงตอนสองทุ่ม",
+        "secretTipEn": "Praise her in open court and she reveals a hidden 8 PM mango-sticky-rice receipt",
+        "isGossipRisk": false
+      },
+      {
+        "id": "reporter-kaewta",
+        "role": "gossip",
+        "nameTh": "แก้วตา ข่าวศาล",
+        "nameEn": "Kaewta the Court Reporter",
+        "titleTh": "นักข่าวไลฟ์สดหน้าบัลลังก์",
+        "titleEn": "Live-Streaming Court Reporter",
+        "assetId": "avatar.f1-creator",
+        "personalityTh": "ตาไวมือไว พิมพ์แคปชันขายข่าวได้ก่อนศาลจะอ่านคำพิพากษาจบ",
+        "personalityEn": "Sharp-eyed, fast-thumbed, writes clickbait captions before the verdict is even read",
+        "speechStyleTh": "กระซิบเหมือนพากย์ข่าวด่วน ชอบใส่คำว่า 'ช็อก' และ 'แฉ' ทุกสองประโยค",
+        "speechStyleEn": "Whispers like a breaking-news anchor, inserts 'shocking' and 'exposed' every other sentence",
+        "catchphraseTh": "ช็อกทั้งศาล! จำเลยหน้าตาแบบนี้กินทุเรียนแสนห้าได้ยังไงคะ!",
+        "catchphraseEn": "Courtroom in shock! How could a face like that eat a 150k durian?",
+        "relationshipTh": "นักข่าวที่พร้อมทำให้คุณไวรัลไม่ว่าจะผิดหรือถูก",
+        "relationshipEn": "Reporter ready to make you viral, guilty or not",
+        "secretTipTh": "แก้วตาแอบถ่ายคลิปแท่นประกวดตอนตีห้าไว้ ถ้าคุณขอดูคลิปเธอจะยอมเพื่อแลกกับสัมภาษณ์พิเศษ",
+        "secretTipEn": "She secretly filmed the pedestal at 5 AM; offer an exclusive interview and she will share it",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ศาลสั่งย้ายพิจารณาไปห้องแล็บนิติวิทยาศาสตร์ทันที ผลตรวจพบว่าหนามทุเรียนมีรอยฟันกระรอกปนอยู่กับรอยนิ้วมือคุณ",
+    "plotTwistEn": "The judge moves the hearing straight into the forensic lab, where tests find squirrel tooth marks on the durian spikes alongside your fingerprints.",
+    "carryOverItemTh": "มีดปอกทุเรียนที่ติดป้ายหลักฐานหมายเลขหนึ่ง",
+    "carryOverItemEn": "Durian Knife Tagged as Exhibit One",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.courtroom",
+        "locationHeaderTh": "ศาลจังหวัด ห้องพิจารณาคดีที่ 3",
+        "locationHeaderEn": "Provincial Court, Hearing Room 3",
+        "narrationTh": "ห้องพิจารณาคดีเงียบจนได้ยินเสียงพัดลมเพดาน เปลือกทุเรียนสีเขียววางบนโต๊ะหลักฐานพร้อมป้ายเบอร์หนึ่ง ทนายน้ำหวานเปิดประมวลกฎหมายกลับหัวอยู่ข้างคุณ ส่วนแก้วตาตั้งมือถือไลฟ์สดไว้แถวหลังสุด",
+        "narrationEn": "The courtroom is so quiet you can hear the ceiling fan. The green durian husk sits on the evidence table tagged number one. Lawyer Namwan reads the legal code upside down beside you, while Kaewta live-streams from the back row.",
+        "leadLineTh": "ขอให้ศาลบันทึกไว้! เช้าวันงานวัด ทุเรียนแชมป์หายไปทั้งลูก และมีดปอกเล่มนี้มีรอยนิ้วมือของจำเลยครบสิบนิ้ว จำเลยจะอธิบายว่ายังไงครับ!",
+        "leadLineEn": "Let the record show! On fair morning the champion durian vanished whole, and this knife carries all ten of the defendant's fingerprints. How does the defendant explain that?",
+        "choices": [
+          {
+            "id": "c1-volunteer",
+            "labelTh": "บอกว่าคุณอาสาปอกทุเรียนให้กรรมการชิมตามธรรมเนียม",
+            "labelEn": "Say you volunteered to peel it for the judges' customary tasting",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-allergy",
+            "labelTh": "ประกาศว่าคุณแพ้ทุเรียนขั้นรุนแรง จับได้แต่กินไม่ได้",
+            "labelEn": "Declare a severe durian allergy: you can touch it but never eat it",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-objection",
+            "labelTh": "ส่งสายตาให้น้ำหวานตะโกนคัดค้านไปก่อน เหตุผลค่อยว่ากัน",
+            "labelEn": "Signal Namwan to shout objection now and find the reason later",
+            "tone": "playful",
+            "primaryDelta": 0,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.courtroom",
+        "locationHeaderTh": "คอกพยาน การซักค้านรอบแรก",
+        "locationHeaderEn": "Witness Stand, First Cross-Examination",
+        "narrationTh": "อัยการเสือเดินวนรอบคอกพยานพลางสะบัดแฟ้มเสียงดังปั้ก เขายกถุงพลาสติกใส่เมล็ดทุเรียนสามเม็ดที่เจอในกระเป๋าเสื้อคุณขึ้นสูง เสียงฮือฮาดังทั่วห้อง แก้วตาพิมพ์แคปชันรัวจนจอมือถือร้อน",
+        "narrationEn": "Prosecutor Suea circles the stand, snapping his file shut with a loud thwack. He raises a bag holding three durian seeds found in your shirt pocket. The gallery gasps, and Kaewta types captions so fast her phone heats up.",
+        "leadLineTh": "แล้วเมล็ดทุเรียนสามเม็ดในกระเป๋าเสื้อจำเลยล่ะครับ! หรือจะบอกว่ามันงอกขึ้นมาเองในกระเป๋า!",
+        "leadLineEn": "And what about the three durian seeds in the defendant's pocket? Or will you claim they sprouted there on their own?",
+        "choices": [
+          {
+            "id": "c2-farmer",
+            "labelTh": "อ้างว่าเก็บเมล็ดไว้ปลูกต่อเพื่ออนุรักษ์สายพันธุ์แชมป์ให้หมู่บ้าน",
+            "labelEn": "Claim you saved the seeds to replant the champion strain for the village",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-lucky",
+            "labelTh": "บอกว่าเป็นเมล็ดนำโชคที่ยายให้พกติดตัวตั้งแต่ประถม",
+            "labelEn": "Say they are lucky seeds Grandma made you carry since primary school",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.courtroom-lab",
+        "locationHeaderTh": "ห้องแล็บนิติวิทยาศาสตร์ของศาล",
+        "locationHeaderEn": "Court Forensic Laboratory",
+        "narrationTh": "พลิกคดี! ผู้พิพากษาเคาะค้อนสั่งย้ายทุกคนเข้าห้องแล็บ จอขยายภาพหนามทุเรียนให้เห็นรอยฟันเล็กๆ ซี่หน้าคู่หนึ่งข้างรอยนิ้วมือคุณ อัยการเสือหน้าซีด น้ำหวานกำปากกาแน่นจนหมึกแตก",
+        "narrationEn": "Turnabout! The judge bangs the gavel and moves everyone into the lab. A magnified screen shows tiny paired front-tooth marks beside your fingerprints on the spikes. Prosecutor Suea goes pale and Namwan squeezes her pen until it leaks.",
+        "leadLineTh": "ร... รอยฟันนี่มันอาจเป็นฟันจำเลยที่แต่งตัวเป็นกระรอกก็ได้! จำเลยมีอะไรจะแก้ตัวก่อนผมจะขอตรวจฟันไหมครับ!",
+        "leadLineEn": "Th-these marks could belong to the defendant dressed as a squirrel! Anything to say before I request a dental exam?",
+        "choices": [
+          {
+            "id": "c3-squirrel",
+            "labelTh": "เล่าว่าคุณไล่กระรอกโจรที่ขโมยทุเรียนจนต้องคว้ามีดมาป้องกันตัว",
+            "labelEn": "Describe chasing a thief squirrel off the durian, grabbing the knife in defense",
+            "tone": "bold",
+            "primaryDelta": 20,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-smile",
+            "labelTh": "ยิ้มกว้างโชว์ฟันให้ทั้งศาลดูว่าฟันหน้าคุณไม่ได้ยาวขนาดนั้น",
+            "labelEn": "Flash a huge grin so the court sees your front teeth are not that long",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-praise",
+            "labelTh": "ชมน้ำหวานว่าเธอคือทนายที่เก่งที่สุดในศาลนี้ แล้วรอเธอเปิดไพ่",
+            "labelEn": "Praise Namwan as the best lawyer here and let her play her card",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.courtroom-lab",
+        "locationHeaderTh": "โต๊ะชันสูตรผลไม้ คำแถลงปิดคดี",
+        "locationHeaderEn": "Fruit Autopsy Table, Closing Statements",
+        "narrationTh": "เจ้าหน้าที่แล็บยกถาดเปลือกทุเรียนขึ้นชั่ง ตัวเลขบนตาชั่งเบาผิดปกติราวกับเนื้อหายไปแค่ครึ่งลูก แก้วตายกมือถือขึ้นสูงพร้อมคลิปตีห้าที่ยังไม่มีใครเคยเห็น อัยการเสือคลายเนกไทอย่างร้อนรน",
+        "narrationEn": "A lab tech weighs the husk tray, and the scale reads oddly light, as if only half the flesh is gone. Kaewta raises her phone with an unseen 5 AM clip. Prosecutor Suea loosens his tie in a panic.",
+        "leadLineTh": "ถึงเวลาแถลงปิดคดีแล้วครับ! ประโยคสุดท้ายของจำเลยจะตัดสินว่าใครได้กลับบ้าน ใครได้นอนห้องขังกลิ่นทุเรียน!",
+        "leadLineEn": "Time for closing statements! The defendant's final sentence decides who goes home and who sleeps in a durian-scented cell!",
+        "choices": [
+          {
+            "id": "c4-clip",
+            "labelTh": "ขอให้แก้วตาเปิดคลิปตีห้าแลกกับสัมภาษณ์พิเศษหลังศาลเลิก",
+            "labelEn": "Ask Kaewta to play her 5 AM clip in exchange for an exclusive interview",
+            "tone": "risky",
+            "primaryDelta": 10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-weight",
+            "labelTh": "ถามอัยการว่าถ้าคุณกินทั้งลูก ทำไมเนื้อหายไปแค่ครึ่งเดียว",
+            "labelEn": "Ask the prosecutor why only half the flesh is missing if you ate it all",
+            "tone": "bold",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.courtroom-lab",
+        "locationHeaderTh": "คำพิพากษาคดีทุเรียนทองคำ",
+        "locationHeaderEn": "Verdict of the Golden Durian Case",
+        "narrationTh": "ผู้พิพากษาเคาะค้อนดังกังวานทั่วห้องแล็บ กลิ่นทุเรียนจางลงเหลือเพียงความเงียบระทึก ชะตาของคุณขึ้นอยู่กับคำแถทั้งหมดที่เพิ่งพูดไปต่อหน้าบัลลังก์",
+        "narrationEn": "The gavel rings through the lab. The durian smell fades into tense silence. Your fate rests on every excuse you just delivered before the bench.",
+        "leadLineTh": "ศาลพิเคราะห์หลักฐานทั้งหมดแล้ว... ขอให้จำเลยยืนขึ้นฟังคำพิพากษา",
+        "leadLineEn": "The court has weighed all evidence... The defendant will rise for the verdict.",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ยกฟ้อง! ฮีโร่ผู้ปกป้องทุเรียน",
+        "titleEn": "Case Dismissed: Defender of the Durian",
+        "epilogueTh": "ศาลยกฟ้องเพราะหลักฐานชี้ว่ากระรอกเจ้าถิ่นคือตัวการ คุณได้รับเกียรติบัตรผู้พิทักษ์ผลไม้ประจำงานวัด ส่วนน้ำหวานได้ลูกความใหม่เข้าคิวยาวถึงหน้าศาล",
+        "epilogueEn": "The case is dismissed once evidence points to the local squirrel. You receive the fair's Fruit Guardian certificate, and Namwan gets a queue of new clients stretching out the courthouse door.",
+        "badgeTh": "ผู้พิทักษ์หมอนทอง",
+        "badgeEn": "Durian Guardian",
+        "secret": false,
+        "unlockHintTh": "รักษาความเชื่อของศาลให้สูงและใช้หลักฐานวิทยาศาสตร์โต้กลับ",
+        "unlockHintEn": "Keep Court Credibility high and counter with scientific evidence"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "รอดเพราะศาลขำจนเคาะค้อนไม่ลง",
+        "titleEn": "Saved Because the Judge Couldn't Stop Laughing",
+        "epilogueTh": "ไม่มีใครเชื่อเรื่องเมล็ดนำโชคเลยสักคน แต่ผู้พิพากษาหัวเราะจนต้องพักศาล สุดท้ายสั่งให้คุณปลูกทุเรียนคืนวัดสิบต้นแทนโทษจำคุก",
+        "epilogueEn": "Nobody believes the lucky-seed story, but the judge laughs so hard he calls a recess, then sentences you to plant ten durian trees for the temple instead of jail.",
+        "badgeTh": "นักแถสายเกษตร",
+        "badgeEn": "Agricultural Bluffer",
+        "secret": false,
+        "unlockHintTh": "ปั่นเสียงฮือฮาในศาลให้สูงแม้ความเชื่อจะต่ำ",
+        "unlockHintEn": "Push Gallery Uproar high even with low Court Credibility"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ห้องขังกลิ่นหมอนทอง",
+        "titleEn": "The Durian-Scented Cell",
+        "epilogueTh": "คุณเผลอเรอกลางคำแถลงปิดคดี กลิ่นทุเรียนลอยฟุ้งทั่วห้องแล็บ อัยการเสือยิ้มกว้างที่สุดในชีวิต แก้วตาขึ้นพาดหัวว่า 'จำเลยเรอสารภาพ'",
+        "epilogueEn": "You burp mid-closing statement and durian aroma floods the lab. Prosecutor Suea smiles wider than ever, and Kaewta headlines it 'Defendant Burps a Confession.'",
+        "badgeTh": "จำเลยเรอสารภาพ",
+        "badgeEn": "Burp Confession",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความเชื่อของศาลและเสียงฮือฮาตกพร้อมกัน",
+        "unlockHintEn": "Let both Court Credibility and Gallery Uproar collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "คดีพลิก อัยการกินเองครึ่งลูก",
+        "titleEn": "Turnabout: The Prosecutor Ate Half",
+        "epilogueTh": "คลิปตีห้าของแก้วตาเผยภาพอัยการเสือแอบชิมทุเรียนครึ่งลูกก่อนกระรอกจะขโมยที่เหลือ ทั้งศาลอึ้ง คุณพ้นผิดและได้เป็นพยานปากเอกคดีใหม่ทันที",
+        "epilogueEn": "Kaewta's 5 AM clip shows Prosecutor Suea sneaking half the durian before the squirrel took the rest. The court is stunned, you walk free, and you become star witness in a brand-new case.",
+        "badgeTh": "นักพลิกคดีหนามแหลม",
+        "badgeEn": "Spiky Turnabout Master",
+        "secret": true,
+        "unlockHintTh": "ใช้คำถามเรื่องน้ำหนักเปลือกและขอดูคลิปลับของนักข่าว",
+        "unlockHintEn": "Question the husk weight and get the reporter to share her secret clip"
+      }
+    ],
+    "situationsTh": [
+      "รอยนิ้วมือคุณครบสิบนิ้วบนมีดปอกทุเรียนแชมป์",
+      "อัยการเจอเมล็ดทุเรียนสามเม็ดในกระเป๋าเสื้อคุณ",
+      "ทนายของคุณเปิดประมวลกฎหมายกลับหัวกลางศาล",
+      "นักข่าวไลฟ์สดทุกคำแถของคุณให้คนดูทั้งจังหวัด"
+    ],
+    "situationsEn": [
+      "All ten of your fingerprints are on the champion durian knife",
+      "The prosecutor found three durian seeds in your shirt pocket",
+      "Your lawyer is reading the legal code upside down in court",
+      "A reporter is live-streaming every excuse to the whole province"
+    ],
+    "words": {
+      "must": ["ทุเรียน", "คัดค้าน", "กระรอก", "หลักฐาน", "เมล็ด"],
+      "banned": ["กิน", "อร่อย", "ขโมย", "ผิด", "ขอโทษ"]
+    },
+    "directorSecretNotes": [
+      "Prosecutor Suea himself tasted half the durian at dawn; if the player raises husk weight twice, let him stammer and contradict himself.",
+      "Namwan only becomes competent after being praised; any insult makes her drop her papers and lose a turn.",
+      "Reward excuses that blame the squirrel with concrete detail, such as tooth size or tail direction."
+    ]
+  },
+  {
+    "id": "s05-condo-elevator-alibi",
+    "episodeNumber": 42,
+    "seasonId": "s05-detective-court",
+    "flagship": true,
+    "titleTh": "อลิบายลิฟต์ชั้น 17: ใครหิ้วพัสดุตอนตีสอง",
+    "titleEn": "Floor 17 Elevator Alibi: Who Carried the Parcel at 2 AM",
+    "hookTh": "กล่องพัสดุหม้อทอดไร้น้ำมันของนิติบุคคลหายจากล็อบบี้คอนโด กล้องวงจรปิดเห็นคุณในลิฟต์ตอนตีสองถือกล่องขนาดเท่ากันพอดี",
+    "hookEn": "The condo office's air-fryer parcel vanished from the lobby, and CCTV shows you in the elevator at 2 AM holding a box of exactly the same size.",
+    "tropeInspirationTh": "ห้องสอบสวนตำรวจกับอลิบายที่นาทีต่อนาทีต้องตรงกัน",
+    "tropeInspirationEn": "Police interrogation where a minute-by-minute alibi must hold up",
+    "difficulty": 3,
+    "estimatedMinutes": 14,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.interrogation-room",
+    "secondaryBackdropId": "backdrop.condo-elevator-lobby",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "ความน่าเชื่อของอลิบาย",
+      "primaryLabelEn": "Alibi Credibility",
+      "secondaryLabelTh": "ดราม่ากลุ่มไลน์คอนโด",
+      "secondaryLabelEn": "Condo Group-Chat Drama",
+      "startPrimary": 40,
+      "startSecondary": 55,
+      "initialStatusTh": "สารวัตรวางภาพกล้องวงจรปิดลงตรงหน้าคุณแล้ว",
+      "initialStatusEn": "The inspector just slid the CCTV still in front of you"
+    },
+    "cast": [
+      {
+        "id": "inspector-khem",
+        "role": "lead",
+        "nameTh": "สารวัตรเข้ม จับโกหก",
+        "nameEn": "Inspector Khem",
+        "titleTh": "นักสอบสวนผู้จำเวลาได้ทุกวินาที",
+        "titleEn": "Interrogator Who Remembers Every Second",
+        "assetId": "character.gen-4c5c4c",
+        "personalityTh": "นิ่ง สุขุม จิบกาแฟดำทีละนิด แต่จะวางแก้วดังปังทุกครั้งที่จับพิรุธได้",
+        "personalityEn": "Calm and cold, sips black coffee slowly, but slams the mug down whenever he catches a slip",
+        "speechStyleTh": "พูดสั้นห้วนเป็นนาฬิกา ทวนเวลาแบบ 'ตีสองสิบเจ็ดนาที สามสิบวินาที' เสมอ",
+        "speechStyleEn": "Speaks in clipped timestamps, always repeating times like '2:17 and thirty seconds'",
+        "catchphraseTh": "เวลาไม่เคยโกหก แต่คุณกำลังเล่าเวลาผิดอยู่นาทีนึงนะครับ",
+        "catchphraseEn": "Time never lies, but your story is running one minute off",
+        "relationshipTh": "นักสอบสวนที่ต้องปิดคดีก่อนกะเช้า",
+        "relationshipEn": "Interrogator who must close this before the morning shift",
+        "secretTipTh": "สารวัตรเข้มเชื่อหลักฐานเวลาแม่นยำ ถ้าอลิบายของคุณมีเวลาเป๊ะถึงวินาที เขาจะเริ่มลังเล",
+        "secretTipEn": "He trusts precise timestamps; give an alibi accurate to the second and he starts to waver",
+        "isGossipRisk": false
+      },
+      {
+        "id": "roommate-jay",
+        "role": "ally",
+        "nameTh": "เจ รูมเมทสายนอนดึก",
+        "nameEn": "Jay the Night-Owl Roommate",
+        "titleTh": "รูมเมทที่อ้างว่าอยู่กับคุณทั้งคืน",
+        "titleEn": "Roommate Who Claims He Was With You All Night",
+        "assetId": "cast.dorm-night.jay.neutral",
+        "personalityTh": "ใจดีแต่ความจำสั้น เล่าเรื่องเดียวกันสามรอบได้สามเวอร์ชัน",
+        "personalityEn": "Kind-hearted with a goldfish memory; tells the same story three times in three versions",
+        "speechStyleTh": "พูดยานคาง ชอบเติม 'แบบว่า' และ 'น่าจะนะ' จนอลิบายฟังดูไม่แน่ใจ",
+        "speechStyleEn": "Drawls, sprinkles 'like' and 'probably' until every alibi sounds unsure",
+        "catchphraseTh": "แบบว่า... เราดูซีรีส์ด้วยกันถึงตีสามแน่ๆ น่าจะนะ",
+        "catchphraseEn": "Like... we definitely binged a series till 3 AM. Probably.",
+        "relationshipTh": "พยานคนเดียวของคุณที่ความจำไม่ค่อยดี",
+        "relationshipEn": "Your only witness, with a shaky memory",
+        "secretTipTh": "ถ้าคุณบอกชื่อตอนซีรีส์ให้เจก่อน เขาจะยืนยันอลิบายได้แน่นขึ้นทันที",
+        "secretTipEn": "Name the series episode first and Jay's alibi instantly firms up",
+        "isGossipRisk": false
+      },
+      {
+        "id": "auntie-praew",
+        "role": "gossip",
+        "nameTh": "ป้าแพรว แอดมินกลุ่มไลน์",
+        "nameEn": "Auntie Praew the Group-Chat Admin",
+        "titleTh": "แอดมินกลุ่มไลน์ลูกบ้านผู้เห็นทุกอย่าง",
+        "titleEn": "All-Seeing Residents' Group-Chat Admin",
+        "assetId": "character.gen-e94f8c",
+        "personalityTh": "ตื่นตีสี่ทุกวัน ส่องกล้องหน้าห้องเป็นงานอดิเรก แคปหน้าจอเร็วกว่าแสง",
+        "personalityEn": "Wakes at 4 AM daily, peeks through her door camera for fun, screenshots faster than light",
+        "speechStyleTh": "พูดหวานเจื้อยแจ้วแต่แทรกคำว่า 'ป้าไม่ได้ว่านะ' ก่อนจะว่าทุกครั้ง",
+        "speechStyleEn": "Chirpy sweet tone, always says 'I'm not judging, dear' right before judging",
+        "catchphraseTh": "ป้าไม่ได้ว่านะลูก แต่ป้าแคปไว้ครบทุกรูปแล้วจ้ะ",
+        "catchphraseEn": "I'm not judging, dear, but I've screenshotted every frame",
+        "relationshipTh": "เพื่อนบ้านห้องตรงข้ามที่แจ้งความคุณเอง",
+        "relationshipEn": "Neighbor across the hall who reported you",
+        "secretTipTh": "ป้าแพรวสั่งของออนไลน์ตอนดึกบ่อยมาก ถามเรื่องกล่องพัสดุของป้าเองแล้วป้าจะเริ่มเลี่ยงตอบ",
+        "secretTipEn": "She orders online at night constantly; ask about her own parcels and she starts dodging",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "สารวัตรพาทุกคนลงไปจำลองเหตุการณ์จริงที่ล็อบบี้ลิฟต์ แล้วพบว่ากล่องในกล้องตีสองคือกล่องพิซซ่าที่ป้าแพรวสั่งมากินเอง",
+    "plotTwistEn": "The inspector drags everyone down to reenact it in the elevator lobby, and the box in the 2 AM footage turns out to be a pizza Auntie Praew ordered herself.",
+    "carryOverItemTh": "ภาพกล้องวงจรปิดลิฟต์ปริ้นต์ตีสองสิบเจ็ด",
+    "carryOverItemEn": "Printed 2:17 AM Elevator CCTV Still",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.interrogation-room",
+        "locationHeaderTh": "ห้องสอบสวน สน.ใกล้คอนโด ตีห้าครึ่ง",
+        "locationHeaderEn": "Interrogation Room Near the Condo, 5:30 AM",
+        "narrationTh": "หลอดไฟดวงเดียวแกว่งเหนือโต๊ะเหล็ก สารวัตรเข้มวางภาพกล้องวงจรปิดลงตรงหน้าคุณช้าๆ ในภาพคือคุณในชุดนอนลายแมวถือกล่องสี่เหลี่ยมในลิฟต์ เจนั่งหาวอยู่ข้างๆ ส่วนป้าแพรวยืนกอดอกหลังกระจกเงา",
+        "narrationEn": "A single bulb swings over the steel table. Inspector Khem slowly slides a CCTV still toward you: you, in cat-print pajamas, holding a square box in the elevator. Jay yawns beside you while Auntie Praew stands arms folded behind the mirror.",
+        "leadLineTh": "ตีสองสิบเจ็ดนาที สามสิบวินาที คุณอยู่ในลิฟต์กับกล่องขนาดเท่าหม้อทอดไร้น้ำมันพอดี อธิบายมาครับ ผมฟังอยู่",
+        "leadLineEn": "2:17 and thirty seconds. You were in the elevator with a box exactly the size of an air fryer. Explain. I'm listening.",
+        "choices": [
+          {
+            "id": "c1-laundry",
+            "labelTh": "บอกว่าเป็นกล่องผ้าที่หิ้วลงไปซักเครื่องหยอดเหรียญตอนดึก",
+            "labelEn": "Say it was a laundry box headed for the coin washers downstairs",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-exercise",
+            "labelTh": "อ้างว่ายกกล่องเปล่าขึ้นลงลิฟต์เป็นการออกกำลังกายตอนนอนไม่หลับ",
+            "labelEn": "Claim you lift an empty box up and down the elevator as insomnia cardio",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-jay",
+            "labelTh": "ชี้ไปที่เจแล้วบอกว่าเขาเป็นพยานว่าคุณดูซีรีส์ทั้งคืน",
+            "labelEn": "Point at Jay as your witness that you binged a series all night",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.interrogation-room",
+        "locationHeaderTh": "ห้องสอบสวน แยกสอบปากคำพยาน",
+        "locationHeaderEn": "Interrogation Room, Separate Witness Questioning",
+        "narrationTh": "สารวัตรแยกเจไปถามอีกมุมห้อง เสียงเจลอยมาว่า 'ดูซีรีส์ถึงตีสาม... หรือตีหนึ่งนะ' ป้าแพรวเคาะกระจกสามทีพร้อมชูมือถือที่เปิดแชตกลุ่มลูกบ้านซึ่งมีคนกดหัวเราะไปแล้วสี่สิบคน",
+        "narrationEn": "The inspector questions Jay in the far corner, and his voice drifts over: 'Watched till 3... or was it 1?' Auntie Praew taps the glass three times, holding up the residents' group chat where forty people already reacted with laughing faces.",
+        "leadLineTh": "พยานของคุณบอกว่าดูซีรีส์ถึงตีหนึ่ง แต่คุณขึ้นลิฟต์ตีสอง ช่วงหนึ่งชั่วโมงนั้นคุณหายไปไหนครับ",
+        "leadLineEn": "Your witness says you watched until 1 AM, but you rode the elevator at 2. Where did that missing hour go?",
+        "choices": [
+          {
+            "id": "c2-episode",
+            "labelTh": "บอกชื่อตอนซีรีส์ให้เจได้ยิน แล้วยืนยันว่าดูต่ออีกสองตอนจนตีสอง",
+            "labelEn": "Name the episode loudly so Jay hears, then say you watched two more until 2",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-sleepwalk",
+            "labelTh": "อ้างว่าคุณละเมอเดินถือกล่องเป็นนิสัยตั้งแต่เด็ก",
+            "labelEn": "Claim you have sleepwalked carrying boxes since childhood",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.condo-elevator-lobby",
+        "locationHeaderTh": "ล็อบบี้ลิฟต์คอนโด จำลองเหตุการณ์",
+        "locationHeaderEn": "Condo Elevator Lobby, Crime Reenactment",
+        "narrationTh": "พลิกเกม! สารวัตรสั่งรถพาทุกคนกลับคอนโดเพื่อจำลองเหตุการณ์จริง ไฟล็อบบี้กะพริบ ลิฟต์เปิดปิดเองสองรอบ ป้าแพรวพยายามยืนบังถังขยะที่มีกล่องพิซซ่าเปล่าโผล่ออกมาครึ่งใบ",
+        "narrationEn": "Twist! The inspector drives everyone back to the condo for a real reenactment. The lobby lights flicker, the elevator opens and shuts twice by itself, and Auntie Praew tries to block a trash bin where an empty pizza box pokes halfway out.",
+        "leadLineTh": "เอาล่ะ ถือกล่องยืนตรงจุดเดิมในลิฟต์ ผมจะจับเวลา ถ้าทุกอย่างไม่ตรงกับกล้องเป๊ะ คุณจะได้เป็นข่าวในกลุ่มไลน์ทั้งตึก",
+        "leadLineEn": "Right. Hold the box, stand where you stood. I'm timing this. If it doesn't match the footage exactly, you'll headline the whole building's group chat.",
+        "choices": [
+          {
+            "id": "c3-pizza",
+            "labelTh": "ชี้ไปที่กล่องพิซซ่าในถังขยะแล้วถามป้าแพรวว่าสั่งมากี่โมง",
+            "labelEn": "Point at the pizza box in the bin and ask Auntie Praew what time she ordered",
+            "tone": "bold",
+            "primaryDelta": 20,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-reenact",
+            "labelTh": "จำลองท่ายกกล่องแบบละครเวทีจนสารวัตรเห็นว่ากล่องในกล้องแบนกว่า",
+            "labelEn": "Reenact the lift so dramatically the inspector sees the CCTV box was flatter",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-cooperate",
+            "labelTh": "ยืนนิ่งให้จับเวลาตามจริง แล้วนับวินาทีออกเสียงพร้อมสารวัตร",
+            "labelEn": "Stand still for the timing and count the seconds aloud with the inspector",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.condo-elevator-lobby",
+        "locationHeaderTh": "หน้าตู้พัสดุนิติบุคคล",
+        "locationHeaderEn": "In Front of the Condo Office Parcel Lockers",
+        "narrationTh": "ตู้พัสดุนิติบุคคลเปิดออก เผยให้เห็นหม้อทอดไร้น้ำมันวางอยู่ชั้นล่างสุดใต้กองกล่องแชมพู เจตะโกนว่าจำได้แล้วว่าดูซีรีส์ถึงตีสองจริงๆ ป้าแพรวรีบลบข้อความในกลุ่มไลน์แบบนิ้วสั่น",
+        "narrationEn": "The office parcel locker swings open to reveal the air fryer on the bottom shelf under a pile of shampoo boxes. Jay shouts that he now remembers they really watched until 2, and Auntie Praew frantically deletes group-chat messages with trembling thumbs.",
+        "leadLineTh": "หม้อทอดไม่ได้หาย แค่วางผิดชั้น แต่ใครแจ้งความเท็จ และใครอยู่ในลิฟต์จริงๆ ตอนตีสอง ขอคำตอบสุดท้ายครับ",
+        "leadLineEn": "The air fryer wasn't stolen, just shelved wrong. But who filed a false report, and who was really in that elevator? Final answer, please.",
+        "choices": [
+          {
+            "id": "c4-forgive",
+            "labelTh": "ขอให้สารวัตรปล่อยป้าแพรวไป แลกกับให้ป้าประกาศขอโทษในกลุ่มไลน์",
+            "labelEn": "Ask the inspector to let Auntie off if she apologizes in the group chat",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-timestamp",
+            "labelTh": "ท่องเวลาทุกจังหวะของคืนนั้นแบบเป๊ะถึงวินาทีให้สารวัตรจด",
+            "labelEn": "Recite your whole night accurate to the second for the inspector's notes",
+            "tone": "bold",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.condo-elevator-lobby",
+        "locationHeaderTh": "บทสรุปคดีลิฟต์ชั้น 17",
+        "locationHeaderEn": "Closing the Floor 17 Elevator Case",
+        "narrationTh": "แสงอาทิตย์แรกส่องผ่านประตูกระจกล็อบบี้ สารวัตรเข้มปิดสมุดบันทึกดังปับ กลุ่มไลน์ลูกบ้านเงียบรอผลราวกับลุ้นหวย ชะตาของคุณขึ้นอยู่กับอลิบายทั้งคืนที่เพิ่งเล่าไป",
+        "narrationEn": "First sunlight slips through the lobby glass doors. Inspector Khem snaps his notebook shut. The residents' chat goes silent like it's waiting for lottery results. Your fate rests on the alibi you just told.",
+        "leadLineTh": "หกโมงตรง ศูนย์นาที ศูนย์วินาที ผมสรุปคดีนี้ได้แล้วครับ",
+        "leadLineEn": "Six o'clock, zero minutes, zero seconds. I've reached my conclusion.",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "อลิบายเป๊ะระดับวินาที",
+        "titleEn": "An Alibi Accurate to the Second",
+        "epilogueTh": "สารวัตรเข้มยอมรับว่าอลิบายของคุณแม่นกว่านาฬิกาโรงพัก ปิดคดีเป็นแค่พัสดุวางผิดชั้น นิติบุคคลยกหม้อทอดให้คุณยืมใช้หนึ่งเดือนเป็นการขอโทษ",
+        "epilogueEn": "Inspector Khem admits your alibi is more precise than the station clock and closes it as a misplaced parcel. The condo office lends you the air fryer for a month as an apology.",
+        "badgeTh": "มนุษย์นาฬิกาปลุก",
+        "badgeEn": "Human Timestamp",
+        "secret": false,
+        "unlockHintTh": "รักษาความน่าเชื่อของอลิบายให้สูงด้วยเวลาที่แม่นยำ",
+        "unlockHintEn": "Keep Alibi Credibility high with precise timestamps"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ดาวกลุ่มไลน์ชุดนอนลายแมว",
+        "titleEn": "Cat-Pajama Group-Chat Star",
+        "epilogueTh": "สารวัตรไม่เชื่อเรื่องคาร์ดิโอยกกล่องเลยสักนิด แต่ภาพคุณในชุดนอนลายแมวกลายเป็นสติกเกอร์ประจำกลุ่มไลน์ ลูกบ้านทั้งตึกโหวตให้คุณพ้นผิดเพราะความน่ารัก",
+        "epilogueEn": "The inspector doesn't buy the box-cardio story at all, but your cat-pajama photo becomes the building's favorite sticker, and residents vote you innocent out of sheer cuteness.",
+        "badgeTh": "สติกเกอร์ประจำตึก",
+        "badgeEn": "Building Sticker Icon",
+        "secret": false,
+        "unlockHintTh": "ปั่นดราม่ากลุ่มไลน์ให้สูงแม้อลิบายจะสั่นคลอน",
+        "unlockHintEn": "Push Group-Chat Drama high even with a shaky alibi"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ติดแท็กโจรหม้อทอดทั้งตึก",
+        "titleEn": "Tagged Air-Fryer Thief by the Whole Building",
+        "epilogueTh": "เจเล่าอลิบายเวอร์ชันที่สี่ซึ่งขัดกับทุกอย่าง สารวัตรวางแก้วกาแฟดังปัง ป้าแพรวโพสต์ภาพคุณพร้อมแคปชันยาวสามย่อหน้า คุณต้องใช้บันไดหนีไฟไปอีกหลายเดือน",
+        "epilogueEn": "Jay tells a fourth version of the alibi that contradicts everything. The inspector slams his mug, Auntie Praew posts your photo with a three-paragraph caption, and you take the fire stairs for months.",
+        "badgeTh": "ผู้ต้องสงสัยชุดนอน",
+        "badgeEn": "Pajama Suspect",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้อลิบายและดราม่ากลุ่มไลน์พังพร้อมกัน",
+        "unlockHintEn": "Let both Alibi Credibility and Group-Chat Drama collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "นักสืบประจำคอนโดคนใหม่",
+        "titleEn": "The Condo's New Resident Detective",
+        "epilogueTh": "คุณไขปริศนากล่องพิซซ่าของป้าแพรวได้ก่อนสารวัตร เขาประทับใจจนยื่นนามบัตรชวนเป็นสายสืบประจำตึก ป้าแพรวยอมโอนสิทธิ์แอดมินกลุ่มไลน์ให้คุณแบบน้ำตาคลอ",
+        "epilogueEn": "You crack Auntie Praew's pizza-box mystery before the inspector does. Impressed, he hands you his card as the building's official informant, and Auntie tearfully transfers group-chat admin rights to you.",
+        "badgeTh": "แอดมินนักสืบ",
+        "badgeEn": "Detective Admin",
+        "secret": true,
+        "unlockHintTh": "จับพิรุธกล่องพิซซ่าในล็อบบี้และให้อภัยคนแจ้งความ",
+        "unlockHintEn": "Spot the pizza box in the lobby and forgive the person who reported you"
+      }
+    ],
+    "situationsTh": [
+      "กล้องวงจรปิดจับภาพคุณถือกล่องในลิฟต์ตอนตีสองสิบเจ็ด",
+      "รูมเมทพยานของคุณจำเวลาดูซีรีส์ได้สามแบบ",
+      "ป้าแอดมินแคปภาพชุดนอนลายแมวลงกลุ่มไลน์ลูกบ้านแล้ว",
+      "สารวัตรสั่งให้จำลองเหตุการณ์ในลิฟต์แบบจับเวลาจริง"
+    ],
+    "situationsEn": [
+      "CCTV caught you carrying a box in the elevator at 2:17 AM",
+      "Your roommate witness remembers three different binge-watch times",
+      "The admin auntie already posted your cat pajamas to the residents' chat",
+      "The inspector orders a timed reenactment inside the elevator"
+    ],
+    "words": {
+      "must": ["ลิฟต์", "ตีสอง", "กล้องวงจรปิด", "ซีรีส์", "พัสดุ"],
+      "banned": ["ขโมย", "หม้อทอด", "ไม่รู้", "จำไม่ได้", "สาบาน"]
+    },
+    "directorSecretNotes": [
+      "The box in the footage is Auntie Praew's late-night pizza that she carried up for herself before blaming you.",
+      "Jay's memory improves only if the player feeds him a specific episode title first.",
+      "Reward any answer that gives times down to the minute or second; Khem respects precision over charm."
+    ]
+  },
+  {
+    "id": "s05-hotel-lobby-pink-diamond",
+    "episodeNumber": 43,
+    "seasonId": "s05-detective-court",
+    "flagship": false,
+    "titleTh": "เพชรชมพูหายกลางงานวันเกิดอาม่า",
+    "titleEn": "The Pink Diamond Vanishes at Grandma's Birthday",
+    "hookTh": "งานฉลองแปดสิบปีของอาม่าตระกูลรวยในล็อบบี้โรงแรม ไฟดับสิบวินาที เพชรชมพูบนเค้กหายวับ และคุณคือพิธีกรที่ถือไมค์อยู่ข้างเค้กพอดี",
+    "hookEn": "At a rich family's 80th-birthday party for Grandma in a hotel lobby, the lights go out for ten seconds, the pink diamond on the cake disappears, and you are the emcee standing right beside it.",
+    "tropeInspirationTh": "ปริศนาฆาตกรรมคฤหาสน์ตระกูลรวยกับนักสืบสำเนียงแปลกที่รวบตัวผู้ต้องสงสัย",
+    "tropeInspirationEn": "Wealthy-family whodunit with an oddly accented detective gathering suspects",
+    "difficulty": 4,
+    "estimatedMinutes": 16,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.hotel-lobby",
+    "secondaryBackdropId": "backdrop.rooftop-bar",
+    "bgmId": "audio.bgm.lobby",
+    "relationship": {
+      "primaryLabelTh": "ความไว้ใจของตระกูล",
+      "primaryLabelEn": "Family Trust",
+      "secondaryLabelTh": "ความสงสัยของนักสืบ",
+      "secondaryLabelEn": "Detective's Suspicion",
+      "startPrimary": 45,
+      "startSecondary": 60,
+      "initialStatusTh": "ทุกสายตาในล็อบบี้หันมาที่ไมค์ในมือคุณ",
+      "initialStatusEn": "Every eye in the lobby turns to the mic in your hand"
+    },
+    "cast": [
+      {
+        "id": "detective-olan",
+        "role": "lead",
+        "nameTh": "นักสืบโอฬาร ลิ้นทอง",
+        "nameEn": "Detective Olan Goldtongue",
+        "titleTh": "นักสืบเอกชนสำเนียงใต้ผู้ไม่เคยรีบ",
+        "titleEn": "Unhurried Southern Private Investigator",
+        "assetId": "character.gen-9b46d0",
+        "personalityTh": "ใจเย็นเหมือนน้ำทะเลยามเช้า ชอบเปรียบคดีกับการทำแกงไตปลา แต่จับพิรุธคมยิ่งกว่ากริช",
+        "personalityEn": "Calm as a morning sea, compares every case to cooking fish-kidney curry, yet sharper than a dagger at spotting lies",
+        "speechStyleTh": "พูดสำเนียงใต้ช้าๆ ลากเสียงท้ายประโยค ชอบอุปมายาวสามบรรทัดก่อนถามคำถามสั้นที่สุด",
+        "speechStyleEn": "Slow Southern drawl, delivers a three-line metaphor before asking the shortest possible question",
+        "catchphraseTh": "คดีนี้หนิเหมือนแกงไตปลา ยิ่งเคี่ยวนานยิ่งเห็นว่าใครใส่อะไรลงหม้อ",
+        "catchphraseEn": "This case is like fish-kidney curry: the longer it simmers, the clearer who threw what in the pot",
+        "relationshipTh": "นักสืบที่ตระกูลจ้างมาและสงสัยทุกคนเท่ากัน",
+        "relationshipEn": "Detective hired by the family who suspects everyone equally",
+        "secretTipTh": "ถ้าคุณตอบเขาด้วยอุปมาเรื่องอาหารใต้ เขาจะยิ้มและลดความสงสัยลงทันที",
+        "secretTipEn": "Answer him with a Southern-food metaphor and he smiles and lowers his suspicion at once",
+        "isGossipRisk": false
+      },
+      {
+        "id": "grandson-tonkla",
+        "role": "ally",
+        "nameTh": "ต้นกล้า หลานชายคนโปรด",
+        "nameEn": "Tonkla the Favorite Grandson",
+        "titleTh": "ทายาทที่จ้างคุณมาเป็นพิธีกร",
+        "titleEn": "Heir Who Hired You as Emcee",
+        "assetId": "avatar.m4-biz",
+        "personalityTh": "สุภาพเรียบร้อยต่อหน้าอาม่า แต่หลังเวทีติดหนี้บัตรเครดิตจนต้องยืมเงินพิธีกร",
+        "personalityEn": "Polished in front of Grandma, but secretly so deep in credit-card debt he borrowed from the emcee",
+        "speechStyleTh": "พูดภาษาธุรกิจปนอังกฤษ ชอบพูดว่า 'เดี๋ยวเรามาอไลน์กัน' ทุกครั้งที่จนมุม",
+        "speechStyleEn": "Corporate jargon with English loanwords, says 'let's align on this' whenever cornered",
+        "catchphraseTh": "โอเค เดี๋ยวเรามาอไลน์ข้อเท็จจริงกันก่อนนะครับ",
+        "catchphraseEn": "Okay, let's align on the facts first, shall we?",
+        "relationshipTh": "ลูกค้าที่ยังติดค่าพิธีกรคุณอยู่",
+        "relationshipEn": "Client who still owes you your emcee fee",
+        "secretTipTh": "ต้นกล้ารู้ว่าเพชรบนเค้กเป็นของปลอมตั้งแต่แรก ถ้าคุณขู่ว่าจะทวงค่าจ้างกลางงาน เขาจะยอมพูด",
+        "secretTipEn": "Tonkla knows the cake diamond was fake all along; threaten to demand your fee publicly and he talks",
+        "isGossipRisk": false
+      },
+      {
+        "id": "maid-boonmee",
+        "role": "gossip",
+        "nameTh": "ป้าบุญมี แม่บ้านสามสิบปี",
+        "nameEn": "Auntie Boonmee the 30-Year Housekeeper",
+        "titleTh": "แม่บ้านประจำตระกูลผู้รู้ความลับทุกห้อง",
+        "titleEn": "Family Housekeeper Who Knows Every Room's Secrets",
+        "assetId": "character.gen-f9ab95",
+        "personalityTh": "เงียบเหมือนเงา แต่พอเปิดปากทีไรความลับตระกูลไหลออกมาเป็นน้ำตก",
+        "personalityEn": "Silent as a shadow, but once she talks, family secrets pour out like a waterfall",
+        "speechStyleTh": "พูดเบาๆ ขึ้นต้นด้วย 'ป้าไม่ควรพูดนะคะ แต่...' แล้วพูดยาวไม่หยุด",
+        "speechStyleEn": "Speaks softly, starts with 'It's not my place to say, but...' and then never stops",
+        "catchphraseTh": "ป้าไม่ควรพูดนะคะ แต่ป้าเห็นหมดตั้งแต่ปีแปดสิบห้าแล้วค่ะ",
+        "catchphraseEn": "It's not my place to say, but I've seen everything since 1985",
+        "relationshipTh": "พยานที่เห็นคุณยืนข้างเค้กตอนไฟดับ",
+        "relationshipEn": "Witness who saw you beside the cake during the blackout",
+        "secretTipTh": "ป้าบุญมีเห็นใครบางคนวิ่งขึ้นลิฟต์ไปดาดฟ้า ถ้าคุณชมแกงที่ป้าทำ ป้าจะเล่าให้ฟังเอง",
+        "secretTipEn": "She saw someone dash into the elevator to the rooftop; compliment her cooking and she spills it",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "นักสืบโอฬารพาทุกคนขึ้นบาร์ดาดฟ้า เพราะเจอรอยครีมเค้กบนปุ่มลิฟต์ชั้นบนสุด และอาม่ากำลังจิบชาอยู่ข้างกระเป๋าที่เปิดค้าง",
+    "plotTwistEn": "Detective Olan leads everyone up to the rooftop bar after finding cake frosting on the top-floor elevator button, where Grandma sips tea beside an open handbag.",
+    "carryOverItemTh": "ไมค์พิธีกรที่มีครีมเค้กสีชมพูติดอยู่",
+    "carryOverItemEn": "Emcee Mic Smeared with Pink Frosting",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.hotel-lobby",
+        "locationHeaderTh": "ล็อบบี้โรงแรมหรู งานฉลองแปดสิบปีอาม่า",
+        "locationHeaderEn": "Luxury Hotel Lobby, Grandma's 80th Birthday",
+        "narrationTh": "ไฟแชนเดอเลียร์สว่างกลับมาหลังมืดไปสิบวินาที เค้กห้าชั้นยังตั้งอยู่ แต่จุดที่เพชรชมพูเคยวางเหลือแค่หลุมครีม ญาติทั้งตระกูลหันมามองไมค์ในมือคุณ นักสืบโอฬารค่อยๆ วางแก้วน้ำชาลง",
+        "narrationEn": "The chandelier blazes back after ten seconds of darkness. The five-tier cake still stands, but where the pink diamond sat there is only a dent in the frosting. The entire family turns to the mic in your hand as Detective Olan slowly sets down his teacup.",
+        "leadLineTh": "เพชรเม็ดนี้หนิเหมือนปลาในแกงส้ม ไม่ว่ายหนีไปเองแน่ คุณพิธีกรยืนใกล้เค้กที่สุด ช่วยเล่าหน่อยว่าสิบวินาทีนั้นมือคุณอยู่ไหน",
+        "leadLineEn": "A diamond is like fish in sour curry; it doesn't swim off by itself. You stood closest to the cake, emcee. Tell me where your hands were for those ten seconds.",
+        "choices": [
+          {
+            "id": "c1-mic",
+            "labelTh": "ยกไมค์ขึ้นให้ดูว่าสองมือคุณจับไมค์แน่นเพราะกลัวความมืด",
+            "labelEn": "Raise the mic to show both hands gripped it because you fear the dark",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": -5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-song",
+            "labelTh": "อ้างว่าคุณกำลังนำร้องเพลงวันเกิดในความมืดเพื่อไม่ให้งานกร่อย",
+            "labelEn": "Claim you were leading Happy Birthday in the dark to keep the party alive",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-curry",
+            "labelTh": "ตอบกลับด้วยอุปมาว่าคุณเป็นแค่น้ำแกง ไม่ใช่คนหยิบปลา",
+            "labelEn": "Answer with a metaphor: you are just the broth, not the one who took the fish",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": -15,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.hotel-lobby",
+        "locationHeaderTh": "โซฟากำมะหยี่ล็อบบี้ สอบปากคำทีละคน",
+        "locationHeaderEn": "Velvet Lobby Sofas, One-by-One Questioning",
+        "narrationTh": "ป้าบุญมีกระซิบว่าเห็นมือใครบางคนแตะเค้กตอนไฟดับ ต้นกล้าดึงแขนเสื้อคุณแล้วพูดว่า 'เดี๋ยวเรามาอไลน์กัน' เสียงสั่นผิดปกติ นักสืบโอฬารสังเกตครีมสีชมพูบนนิ้วโป้งของคุณ",
+        "narrationEn": "Auntie Boonmee whispers that she saw someone's hand touch the cake in the dark. Tonkla tugs your sleeve and says 'let's align' in an oddly shaky voice. Detective Olan notices pink frosting on your thumb.",
+        "leadLineTh": "ครีมบนนิ้วโป้งคุณหนิสีเดียวกับหลุมบนเค้กเลยนะครับ หรือจะบอกว่าแอบชิมเค้กก่อนอาม่าเป่าเทียน",
+        "leadLineEn": "The frosting on your thumb is the same color as the dent in the cake. Or will you say you tasted the cake before Grandma blew out the candles?",
+        "choices": [
+          {
+            "id": "c2-fee",
+            "labelTh": "หันไปทวงค่าพิธีกรกับต้นกล้าเสียงดังจนเขายอมพูดความจริง",
+            "labelEn": "Loudly demand your emcee fee from Tonkla until he spills the truth",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": -20,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-taste",
+            "labelTh": "ยอมรับว่าแอบชิมครีมเพราะต้องเช็กว่าไม่มีถั่วตามที่อาม่าแพ้",
+            "labelEn": "Admit you tasted the frosting to check for nuts since Grandma is allergic",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": -5,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.rooftop-bar",
+        "locationHeaderTh": "บาร์ดาดฟ้าโรงแรม ลมแรงยามค่ำ",
+        "locationHeaderEn": "Hotel Rooftop Bar, Windy Night",
+        "narrationTh": "พลิกคดี! รอยครีมชมพูบนปุ่มลิฟต์ชั้นบนสุดพาทุกคนขึ้นมาถึงบาร์ดาดฟ้า อาม่านั่งจิบชาอย่างสงบข้างกระเป๋าถือที่เปิดค้าง ลมพัดผ้าคลุมไหล่ปลิวว่อน ต้นกล้าหน้าซีดเหมือนกระดาษ",
+        "narrationEn": "Twist! Pink frosting on the top-floor elevator button leads everyone up to the rooftop bar. Grandma calmly sips tea beside an open handbag, her shawl whipping in the wind. Tonkla turns paper-white.",
+        "leadLineTh": "อาม่าขึ้นมาดาดฟ้าตอนไหนหนอ แกงหม้อนี้ชักมีวัตถุดิบเพิ่ม คุณพิธีกร คุณจะช่วยใครดีระหว่างตัวเองกับคนในตระกูลนี้",
+        "leadLineEn": "When did Grandma come up here? This curry is gaining ingredients. Emcee, whom will you protect: yourself or someone in this family?",
+        "choices": [
+          {
+            "id": "c3-grandma",
+            "labelTh": "ถามอาม่าอย่างสุภาพว่าในกระเป๋ามีของขวัญที่อาม่าอยากเก็บไว้เองไหม",
+            "labelEn": "Gently ask Grandma whether her bag holds a gift she wanted to keep herself",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": -15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-boonmee",
+            "labelTh": "ชมแกงของป้าบุญมีว่าอร่อยที่สุดในโลก แล้วรอฟังว่าป้าเห็นใครวิ่งขึ้นลิฟต์",
+            "labelEn": "Praise Auntie Boonmee's curry as the world's best and wait for what she saw",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": -20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-fake",
+            "labelTh": "ประกาศลั่นดาดฟ้าว่าเพชรบนเค้กเป็นของปลอมตั้งแต่แรก",
+            "labelEn": "Announce across the rooftop that the cake diamond was fake all along",
+            "tone": "bold",
+            "primaryDelta": -10,
+            "secondaryDelta": -25,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.rooftop-bar",
+        "locationHeaderTh": "ริมราวดาดฟ้า การรวบตัวผู้ต้องสงสัย",
+        "locationHeaderEn": "Rooftop Railing, Gathering the Suspects",
+        "narrationTh": "นักสืบโอฬารเรียกทุกคนมายืนเรียงริมราว อาม่าหยิบผ้าเช็ดหน้าเปื้อนครีมชมพูออกจากกระเป๋าช้าๆ ต้นกล้ากุมหัวพึมพำเรื่องบัตรเครดิต ป้าบุญมีเปิดปากจะเล่าความลับปีแปดสิบห้าอีกรอบ",
+        "narrationEn": "Detective Olan lines everyone up along the railing. Grandma slowly pulls a pink-frosted handkerchief from her bag. Tonkla clutches his head muttering about credit cards, and Auntie Boonmee opens her mouth to reveal another 1985 secret.",
+        "leadLineTh": "แกงเคี่ยวได้ที่แล้วครับ ก่อนผมจะชี้ตัวคนร้าย คุณพิธีกรมีอะไรจะพูดเป็นคนสุดท้ายไหม",
+        "leadLineEn": "The curry has simmered enough. Before I name the culprit, emcee, do you have a final word?",
+        "choices": [
+          {
+            "id": "c4-cover",
+            "labelTh": "ขอรับผิดแทนอาม่าว่าคุณเป็นคนเสนอให้เก็บเพชรไว้ในที่ปลอดภัย",
+            "labelEn": "Take the blame for Grandma, saying you suggested storing the gem safely",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": -10,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-curry",
+            "labelTh": "ตอบด้วยอุปมาแกงไตปลายาวสามบรรทัดจนนักสืบต้องปรบมือ",
+            "labelEn": "Reply with a three-line fish-kidney-curry metaphor that wins the detective's applause",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": -25,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.rooftop-bar",
+        "locationHeaderTh": "บทสรุปคดีเพชรชมพูบนดาดฟ้า",
+        "locationHeaderEn": "Rooftop Resolution of the Pink Diamond",
+        "narrationTh": "ลมดาดฟ้าหยุดพัดราวกับเมืองทั้งเมืองกลั้นหายใจรอ นักสืบโอฬารยกนิ้วขึ้นช้าๆ ผู้ต้องสงสัยทุกคนจ้องตาม ชะตาของคุณขึ้นอยู่กับทุกคำที่พูดในคืนวันเกิดนี้",
+        "narrationEn": "The rooftop wind stills as if the whole city is holding its breath. Detective Olan slowly raises one finger while every suspect follows it. Your fate rests on every word you spoke this birthday night.",
+        "leadLineTh": "แกงหม้อนี้หนิ คนที่ใส่วัตถุดิบลับลงไปก็คือ...",
+        "leadLineEn": "In this pot of curry, the one who slipped in the secret ingredient is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "พิธีกรผู้ปกป้องหัวใจอาม่า",
+        "titleEn": "The Emcee Who Protected Grandma's Heart",
+        "epilogueTh": "อาม่าสารภาพว่าซ่อนเพชรจริงไว้เองเพราะกลัวหลานเอาไปจำนำ นักสืบปิดคดีอย่างนุ่มนวล อาม่าจ้างคุณเป็นพิธีกรประจำตระกูลทุกงานไปอีกยี่สิบปี",
+        "epilogueEn": "Grandma confesses she hid the real diamond herself, fearing a grandchild would pawn it. The detective closes the case gently, and Grandma books you as family emcee for the next twenty years.",
+        "badgeTh": "พิธีกรขวัญใจอาม่า",
+        "badgeEn": "Grandma's Favorite Emcee",
+        "secret": false,
+        "unlockHintTh": "รักษาความไว้ใจของตระกูลให้สูงและปกป้องอาม่า",
+        "unlockHintEn": "Keep Family Trust high and protect Grandma"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "รอดเพราะนักสืบติดใจอุปมา",
+        "titleEn": "Saved by the Detective's Love of Metaphors",
+        "epilogueTh": "ตระกูลยังสงสัยคุณเต็มร้อย แต่นักสืบโอฬารประทับใจอุปมาแกงไตปลาจนยืนยันความบริสุทธิ์ให้ แล้วชวนคุณไปเปิดร้านแกงใต้ด้วยกันแทนการสืบคดี",
+        "epilogueEn": "The family still fully suspects you, but Detective Olan loves your curry metaphor so much he vouches for you, then invites you to open a Southern curry shop instead of solving crimes.",
+        "badgeTh": "นักแถสายแกงใต้",
+        "badgeEn": "Southern Curry Bluffer",
+        "secret": false,
+        "unlockHintTh": "ลดความสงสัยของนักสืบด้วยอุปมาอาหารแม้ตระกูลจะไม่ไว้ใจ",
+        "unlockHintEn": "Lower the detective's suspicion with food metaphors even if the family distrusts you"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ไมค์ครีมชมพูคือหลักฐาน",
+        "titleEn": "The Pink-Frosted Mic Is Evidence",
+        "epilogueTh": "คุณเผลอพูดว่าเพชรปลอมก่อนใครจะรู้ ทั้งดาดฟ้าเงียบกริบ นักสืบชี้มาที่คุณทันที ต้นกล้าปฏิเสธว่าไม่เคยจ้างพิธีกร และค่าจ้างของคุณหายไปพร้อมความน่าเชื่อถือ",
+        "epilogueEn": "You blurt that the diamond is fake before anyone else could know. The rooftop falls silent, the detective points straight at you, Tonkla denies ever hiring you, and your fee vanishes with your credibility.",
+        "badgeTh": "ผู้ต้องสงสัยถือไมค์",
+        "badgeEn": "Mic-Holding Suspect",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความไว้ใจตกและความสงสัยของนักสืบพุ่งสูง",
+        "unlockHintEn": "Let Family Trust fall while the detective's suspicion soars"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ทายาทลับของอาม่า",
+        "titleEn": "Grandma's Secret Heir",
+        "epilogueTh": "อาม่าประทับใจที่คุณยอมรับผิดแทนโดยไม่หวังอะไร จึงประกาศกลางดาดฟ้าว่าจะยกเพชรชมพูเม็ดจริงให้คุณเป็นรางวัลความซื่อสัตย์ ต้นกล้าเป็นลมกลางบาร์",
+        "epilogueEn": "Moved that you took the blame expecting nothing, Grandma announces on the rooftop that the real pink diamond is yours as a reward for loyalty. Tonkla faints right at the bar.",
+        "badgeTh": "หลานบุญธรรมเพชรชมพู",
+        "badgeEn": "Pink Diamond Heir",
+        "secret": true,
+        "unlockHintTh": "ถามอาม่าอย่างอ่อนโยนแล้วยอมรับผิดแทนเธอในตอนจบ",
+        "unlockHintEn": "Question Grandma gently, then take the blame for her at the end"
+      }
+    ],
+    "situationsTh": [
+      "ไฟดับสิบวินาทีแล้วเพชรชมพูบนเค้กหายไป",
+      "นักสืบเห็นครีมเค้กสีชมพูติดนิ้วโป้งคุณ",
+      "หลานชายที่จ้างคุณยังไม่จ่ายค่าพิธีกรและทำตัวมีพิรุธ",
+      "แม่บ้านสามสิบปีขู่จะเล่าความลับตระกูลให้ทุกคนฟัง"
+    ],
+    "situationsEn": [
+      "A ten-second blackout and the pink diamond on the cake is gone",
+      "The detective spots pink frosting on your thumb",
+      "The grandson who hired you hasn't paid your fee and is acting shifty",
+      "The 30-year housekeeper threatens to reveal family secrets to everyone"
+    ],
+    "words": {
+      "must": ["เพชร", "อาม่า", "ไฟดับ", "แกงไตปลา", "ไมค์"],
+      "banned": ["ขโมย", "ปลอม", "ซ่อน", "เงิน", "รวย"]
+    },
+    "directorSecretNotes": [
+      "Grandma swapped the real diamond for a fake months ago and grabbed the fake during the blackout to test which grandchild would panic.",
+      "Detective Olan lowers suspicion sharply whenever the player answers with a food metaphor of their own.",
+      "If the player accuses Grandma harshly, Family Trust should crash even if the accusation is correct."
+    ]
+  },
+  {
+    "id": "s05-noir-tape-betrayal",
+    "episodeNumber": 44,
+    "seasonId": "s05-detective-court",
+    "flagship": false,
+    "titleTh": "ม้วนเทปหลักฐานกับเพลงลูกทุ่งที่อัดทับ",
+    "titleEn": "The Evidence Tape You Recorded Karaoke Over",
+    "hookTh": "ฝนตกทั้งคืนในสำนักงานนักสืบเก่าๆ ม้วนเทปคำสารภาพที่เจ้านายตามหามาสามปีถูกอัดทับด้วยเสียงคุณร้องเพลงลูกทุ่ง และพรุ่งนี้เช้าต้องส่งศาล",
+    "hookEn": "Rain pours on a shabby detective office. The confession tape your boss chased for three years now holds you belting country songs, and it is due in court at dawn.",
+    "tropeInspirationTh": "นักสืบฟิล์มนัวร์เล่าบทพูดในใจยาวเหยียดกลางคืนฝนตก",
+    "tropeInspirationEn": "Rain-soaked film-noir detective with endless inner monologues",
+    "difficulty": 2,
+    "estimatedMinutes": 13,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.noir-detective-office",
+    "secondaryBackdropId": "backdrop.karaoke",
+    "bgmId": "audio.bgm.bed",
+    "relationship": {
+      "primaryLabelTh": "ความเชื่อใจของเจ้านาย",
+      "primaryLabelEn": "Boss's Trust",
+      "secondaryLabelTh": "ความเศร้าแบบฟิล์มนัวร์",
+      "secondaryLabelEn": "Noir Melancholy",
+      "startPrimary": 50,
+      "startSecondary": 40,
+      "initialStatusTh": "เจ้านายกดปุ่มเล่นเทปแล้วได้ยินเสียงคุณร้องเพลง",
+      "initialStatusEn": "The boss pressed play and heard you singing"
+    },
+    "cast": [
+      {
+        "id": "detective-damrong",
+        "role": "lead",
+        "nameTh": "ดำรง เงามืด",
+        "nameEn": "Damrong Shadow",
+        "titleTh": "นักสืบเอกชนผู้ใส่โค้ตกลางเมืองร้อน",
+        "titleEn": "Private Eye Wearing a Trench Coat in Tropical Heat",
+        "assetId": "character.gen-2031ce",
+        "personalityTh": "ขรึม เหงา ชอบยืนมองฝนผ่านมู่ลี่ และคิดว่าชีวิตตัวเองคือหนังขาวดำ",
+        "personalityEn": "Brooding and lonely, stares at rain through the blinds and believes his life is a black-and-white film",
+        "speechStyleTh": "พูดเหมือนบรรยายหนัง เล่าความรู้สึกตัวเองเป็นบุรุษที่สาม และเปรียบทุกอย่างกับฝน",
+        "speechStyleEn": "Narrates like a movie voice-over, describes his feelings in third person and compares everything to rain",
+        "catchphraseTh": "ฝนคืนนี้ตกหนัก... หนักพอๆ กับความผิดหวังที่ดำรงมีต่อผู้ช่วยของเขา",
+        "catchphraseEn": "The rain fell hard tonight... as hard as Damrong's disappointment in his assistant",
+        "relationshipTh": "เจ้านายที่ไว้ใจคุณคนเดียวในเมืองนี้",
+        "relationshipEn": "Boss who trusts no one in this city except you",
+        "secretTipTh": "ดำรงอ่อนไหวกับบทพูดเศร้าๆ ถ้าคุณแถเป็นบทพูดนัวร์ เขาจะซึ้งจนลืมโกรธ",
+        "secretTipEn": "Damrong melts at melancholy lines; deliver your excuse as a noir monologue and he forgets to be angry",
+        "isGossipRisk": false
+      },
+      {
+        "id": "cat-somchun",
+        "role": "ally",
+        "nameTh": "ส้มฉุน แมวประจำสำนักงาน",
+        "nameEn": "Somchun the Office Cat",
+        "titleTh": "แมวส้มผู้นอนบนเครื่องเล่นเทปทุกคืน",
+        "titleEn": "Orange Cat Who Sleeps on the Tape Deck Nightly",
+        "assetId": "avatar.x1-cat",
+        "personalityTh": "อ้วน ขี้เกียจ แต่ฉลาดผิดแมว ชอบกดปุ่มอัดเสียงด้วยอุ้งเท้าเวลานอนกลิ้ง",
+        "personalityEn": "Fat, lazy, suspiciously clever, tends to press the record button with a paw while rolling in its sleep",
+        "speechStyleTh": "สื่อสารด้วยเสียงเมี้ยวหลายระดับ เมี้ยวสั้นแปลว่าใช่ เมี้ยวยาวแปลว่าอย่าโยนความผิดมาที่ฉัน",
+        "speechStyleEn": "Speaks in graded meows: a short meow means yes, a long one means don't you dare blame me",
+        "catchphraseTh": "เมี้ยวววว... (แปลว่า ฉันเห็นนะว่าเธอร้องเพลงอะไร)",
+        "catchphraseEn": "Meowww... (translation: I saw exactly what you sang)",
+        "relationshipTh": "พยานคนเดียวที่อยู่ในห้องคืนนั้น",
+        "relationshipEn": "The only witness in the room that night",
+        "secretTipTh": "ถ้าคุณให้ปลาทูส้มฉุน มันจะเดินไปเหยียบปุ่มอัดเสียงโชว์ให้เจ้านายเห็นกับตา",
+        "secretTipEn": "Feed Somchun a mackerel and it will stroll over and step on the record button for the boss to see",
+        "isGossipRisk": false
+      },
+      {
+        "id": "vendor-jumpee",
+        "role": "gossip",
+        "nameTh": "เจ๊จุ๋มปี๋ แผงหนังสือพิมพ์",
+        "nameEn": "Sister Jumpee the Newsstand Vendor",
+        "titleTh": "เจ้าของแผงหนังสือฝั่งตรงข้ามผู้ได้ยินทุกเสียง",
+        "titleEn": "Newsstand Owner Across the Street Who Hears Everything",
+        "assetId": "character.gen-7f37d1",
+        "personalityTh": "ปากไวกว่าหนังสือพิมพ์รายวัน รู้เรื่องทุกตึกในซอยก่อนตำรวจ",
+        "personalityEn": "Faster than the daily paper, knows every building's business before the police do",
+        "speechStyleTh": "พูดดังเหมือนตะโกนขายหนังสือพิมพ์ ชอบพาดหัวข่าวทุกเรื่องในชีวิต",
+        "speechStyleEn": "Talks like she's hawking papers, turns every life event into a headline",
+        "catchphraseTh": "ข่าวด่วนประจำซอย! ผู้ช่วยนักสืบร้องเพลงเสียงหลงตอนตีหนึ่ง!",
+        "catchphraseEn": "Alley breaking news! Detective's assistant sings off-key at 1 AM!",
+        "relationshipTh": "เพื่อนบ้านที่ได้ยินคุณร้องเพลงทั้งซอย",
+        "relationshipEn": "Neighbor who heard your singing across the alley",
+        "secretTipTh": "เจ๊จุ๋มปี๋อัดเสียงคำสารภาพจริงไว้ในมือถือตอนคนร้ายมาซื้อหนังสือพิมพ์ ถ้าคุณร้องเพลงคู่กับเจ๊ เจ๊จะยอมให้",
+        "secretTipEn": "She recorded the real confession on her phone when the culprit bought a paper; sing a duet with her and she'll hand it over",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ดำรงลากทุกคนไปร้านคาราโอเกะหัวมุม เพราะเครื่องคาราโอเกะที่นั่นบันทึกทุกเพลงพร้อมเสียงรอบข้าง และคืนนั้นคนร้ายก็มาร้องเพลงที่ห้องข้างๆ",
+    "plotTwistEn": "Damrong hauls everyone to the corner karaoke bar, whose machine records every song with background audio, and the culprit was singing in the next booth that night.",
+    "carryOverItemTh": "ม้วนเทปคาสเซ็ตที่มีเพลงลูกทุ่งอัดทับ",
+    "carryOverItemEn": "Cassette Tape Overdubbed with Country Songs",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.noir-detective-office",
+        "locationHeaderTh": "สำนักงานนักสืบดำรง ชั้นสอง ตีหนึ่งฝนตก",
+        "locationHeaderEn": "Damrong's Detective Office, Second Floor, 1 AM Rain",
+        "narrationTh": "ฝนกระหน่ำหน้าต่างจนแสงไฟนีออนข้างนอกพร่ามัว ดำรงยืนนิ่งหน้าเครื่องเล่นเทป นิ้วยังค้างบนปุ่มเพลย์ เสียงคุณร้องเพลงลูกทุ่งคีย์เพี้ยนดังออกลำโพง ส้มฉุนนอนเลียอุ้งเท้าบนเครื่องอย่างไม่รู้ร้อน",
+        "narrationEn": "Rain pounds the window until the neon outside blurs. Damrong stands frozen at the tape deck, finger still on play, as your off-key country singing blares from the speaker. Somchun lies on the machine, calmly licking a paw.",
+        "leadLineTh": "สามปี... ดำรงตามหาเทปม้วนนี้มาสามปี และสิ่งที่เขาได้ยินคืนนี้คือผู้ช่วยของเขาร้องเพลงอกหักคีย์ผิด อธิบายมา ก่อนฝนจะหยุด",
+        "leadLineEn": "Three years... Damrong hunted this tape for three years, and tonight all he hears is his assistant singing a heartbreak song in the wrong key. Explain, before the rain stops.",
+        "choices": [
+          {
+            "id": "c1-cat",
+            "labelTh": "ชี้ไปที่ส้มฉุนแล้วบอกว่ามันนอนกลิ้งทับปุ่มอัดเสียง",
+            "labelEn": "Point at Somchun and say it rolled onto the record button in its sleep",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-monologue",
+            "labelTh": "มองฝนผ่านมู่ลี่แล้วเริ่มบทพูดนัวร์ว่าเพลงนั้นคือคำสารภาพของหัวใจคุณ",
+            "labelEn": "Gaze through the blinds and begin a noir speech: that song was your heart's confession",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-backup",
+            "labelTh": "บอกเสียงหนักแน่นว่าคุณสำรองเทปไว้แล้วอีกม้วนก่อนจะซ้อมเพลง",
+            "labelEn": "Firmly claim you made a backup copy before rehearsing your song",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": -5,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.noir-detective-office",
+        "locationHeaderTh": "โต๊ะทำงานไม้เก่าใต้พัดลมเพดาน",
+        "locationHeaderEn": "Old Wooden Desk Under the Ceiling Fan",
+        "narrationTh": "เสียงเจ๊จุ๋มปี๋ตะโกนข้ามซอยมาว่าได้ยินคุณร้องเพลงเดิมซ้ำเจ็ดรอบ ดำรงจุดไม้ขีดแต่ไม่สูบอะไรเพราะเลิกบุหรี่แล้ว แค่ชอบบรรยากาศ ส้มฉุนส่งเสียงเมี้ยวยาวเป็นการประท้วง",
+        "narrationEn": "Sister Jumpee yells across the alley that she heard you sing the same song seven times. Damrong strikes a match but lights nothing because he quit smoking; he just likes the mood. Somchun lets out a long protesting meow.",
+        "leadLineTh": "เจ็ดรอบ... เพลงเดียวกันเจ็ดรอบ บนเทปหลักฐานคดีใหญ่ที่สุดของดำรง คุณช่วยบอกทีว่าโลกใบนี้ยังเหลือความยุติธรรมอยู่บ้าง",
+        "leadLineEn": "Seven times... the same song seven times on the evidence tape of Damrong's biggest case. Tell him there is still some justice left in this world.",
+        "choices": [
+          {
+            "id": "c2-mackerel",
+            "labelTh": "หยิบปลาทูให้ส้มฉุน แล้วรอให้มันเดินไปเหยียบปุ่มอัดเสียงโชว์",
+            "labelEn": "Hand Somchun a mackerel and wait for it to step on the record button",
+            "tone": "playful",
+            "primaryDelta": 15,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-clue",
+            "labelTh": "อ้างว่าร้องซ้ำเจ็ดรอบเพื่อซ่อนรหัสลับที่คนร้ายใช้ในเนื้อเพลง",
+            "labelEn": "Claim the seven repeats hide a secret code the culprit used in the lyrics",
+            "tone": "bold",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.karaoke",
+        "locationHeaderTh": "ร้านคาราโอเกะหัวมุมซอย ห้องเบอร์เจ็ด",
+        "locationHeaderEn": "Corner Karaoke Bar, Booth Number Seven",
+        "narrationTh": "พลิกคดี! ดำรงคว้าโค้ตแล้วพาทุกคนฝ่าฝนไปร้านคาราโอเกะหัวมุม เจ้าของร้านเปิดไฟล์บันทึกของคืนวันศุกร์ เสียงคนร้ายร้องเพลงห้องข้างๆ พร้อมพูดคำสารภาพระหว่างดนตรีพัก",
+        "narrationEn": "Twist! Damrong grabs his coat and leads everyone through the rain to the corner karaoke bar. The owner opens Friday night's recordings: the culprit singing in the next booth, confessing during the instrumental break.",
+        "leadLineTh": "เครื่องคาราโอเกะเครื่องนี้จำทุกเสียงในคืนนั้น... รวมถึงเสียงคุณด้วย ถ้าอยากให้ดำรงเชื่อ คุณต้องร้องเพลงนั้นอีกครั้งให้ตรงคีย์",
+        "leadLineEn": "This karaoke machine remembers every sound that night... including yours. If you want Damrong to believe you, sing that song again, in key this time.",
+        "choices": [
+          {
+            "id": "c3-duet",
+            "labelTh": "ชวนเจ๊จุ๋มปี๋ร้องเพลงคู่ให้ได้ใจเจ๊ก่อนเจ๊จะส่งคลิปให้",
+            "labelEn": "Invite Sister Jumpee to sing a duet and win her over before she hands over her clip",
+            "tone": "playful",
+            "primaryDelta": 15,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-sing",
+            "labelTh": "จับไมค์ร้องเพลงเดิมเต็มเสียงพร้อมน้ำตาแบบนางเอกหนังขาวดำ",
+            "labelEn": "Grab the mic and belt the song in tears like a black-and-white film heroine",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-rewind",
+            "labelTh": "ขอให้เจ้าของร้านกรอไฟล์ไปช่วงดนตรีพักของห้องข้างๆ ทันที",
+            "labelEn": "Ask the owner to rewind straight to the next booth's instrumental break",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": -5,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.karaoke",
+        "locationHeaderTh": "หน้าจอคาราโอเกะ เนื้อเพลงสีรุ้ง",
+        "locationHeaderEn": "Karaoke Screen with Rainbow Lyrics",
+        "narrationTh": "หน้าจอแสดงเนื้อเพลงสีรุ้งสลับกับภาพน้ำตก ลำโพงปล่อยเสียงคำสารภาพที่ชัดกว่าเทปเดิมสามเท่า ดำรงถอดหมวกวางบนอก ส้มฉุนนอนบนโซฟาเหมือนรู้ว่าตัวเองพ้นผิดแล้ว",
+        "narrationEn": "The screen flashes rainbow lyrics over waterfall footage, and the speakers play a confession three times clearer than the original tape. Damrong removes his hat and holds it to his chest. Somchun lounges on the sofa as if it knows it has been cleared.",
+        "leadLineTh": "คำสารภาพชัดกว่าเดิม... แต่ดำรงยังต้องการคำตอบสุดท้าย ทำไมผู้ช่วยของเขาถึงร้องเพลงอกหักกลางดึกในสำนักงาน",
+        "leadLineEn": "The confession is clearer than ever... but Damrong still needs one last answer: why was his assistant singing heartbreak songs in the office at midnight?",
+        "choices": [
+          {
+            "id": "c4-lonely",
+            "labelTh": "บอกตรงๆ ว่าคุณเหงาเพราะเจ้านายไม่เคยชวนคุยนอกจากเรื่องคดี",
+            "labelEn": "Admit you were lonely because the boss only ever talks about cases",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-audition",
+            "labelTh": "อ้างว่าซ้อมไปออดิชันประกวดร้องเพลงเพื่อหาทุนจ่ายค่าเช่าสำนักงาน",
+            "labelEn": "Claim you were rehearsing a singing audition to pay the office rent",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.karaoke",
+        "locationHeaderTh": "บทสรุปคืนฝนตกที่ร้านคาราโอเกะ",
+        "locationHeaderEn": "Rainy-Night Resolution at the Karaoke Bar",
+        "narrationTh": "ฝนข้างนอกเบาลงเหลือแค่หยดน้ำจากชายคา ไฟดิสโก้ในห้องคาราโอเกะหมุนช้าลง ดำรงสวมหมวกกลับเข้าที่ ชะตาของคุณขึ้นอยู่กับทุกเพลงและทุกคำแถในคืนนี้",
+        "narrationEn": "The rain outside softens to drips from the eaves. The disco light in the booth slows its spin. Damrong puts his hat back on. Your fate rests on every song and every excuse tonight.",
+        "leadLineTh": "ฝนหยุดแล้ว... และดำรงก็ตัดสินใจได้แล้วเช่นกัน",
+        "leadLineEn": "The rain has stopped... and so has Damrong's indecision.",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "คู่หูนักสืบคืนฝนตก",
+        "titleEn": "Rainy-Night Detective Partners",
+        "epilogueTh": "ดำรงส่งไฟล์คำสารภาพจากร้านคาราโอเกะให้ศาลทันเช้า คดีปิดได้สวย เขาเลื่อนขั้นคุณจากผู้ช่วยเป็นหุ้นส่วน แล้วสัญญาว่าจะชวนคุยเรื่องอื่นนอกจากคดีบ้าง",
+        "epilogueEn": "Damrong delivers the karaoke confession to court by morning and the case closes cleanly. He promotes you from assistant to partner and promises to talk about something besides cases now and then.",
+        "badgeTh": "หุ้นส่วนนักสืบนัวร์",
+        "badgeEn": "Noir Partner",
+        "secret": false,
+        "unlockHintTh": "รักษาความเชื่อใจของเจ้านายและพาเขาไปเจอหลักฐานจริง",
+        "unlockHintEn": "Keep the boss's trust and lead him to the real evidence"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ดาวรุ่งคาราโอเกะประจำซอย",
+        "titleEn": "The Alley's Rising Karaoke Star",
+        "epilogueTh": "ดำรงยังไม่หายโกรธเรื่องเทป แต่คลิปคุณร้องเพลงทั้งน้ำตาไวรัลทั่วเมือง ร้านคาราโอเกะจ้างคุณร้องประจำทุกคืนวันศุกร์ และรายได้พอจ่ายค่าเช่าสำนักงานไปทั้งปี",
+        "epilogueEn": "Damrong is still angry about the tape, but the clip of you singing in tears goes viral citywide. The karaoke bar hires you every Friday, and the pay covers the office rent for a year.",
+        "badgeTh": "นักร้องเศร้าประจำซอย",
+        "badgeEn": "Alley Ballad Singer",
+        "secret": false,
+        "unlockHintTh": "ปั่นความเศร้าแบบฟิล์มนัวร์ให้สูงสุดแม้เจ้านายจะไม่ไว้ใจ",
+        "unlockHintEn": "Max out Noir Melancholy even while the boss distrusts you"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ไล่ออกกลางสายฝน",
+        "titleEn": "Fired in the Rain",
+        "epilogueTh": "ส้มฉุนเดินหนีตอนคุณโยนความผิดให้มันเป็นรอบที่สาม ดำรงยื่นร่มคันเก่าให้แล้วชี้ไปที่ประตู เจ๊จุ๋มปี๋พาดหัวข่าวประจำซอยว่า 'ผู้ช่วยเสียงหลงตกงาน'",
+        "epilogueEn": "Somchun walks off after you blame it a third time. Damrong hands you an old umbrella and points to the door, and Sister Jumpee headlines the alley news: 'Off-Key Assistant Fired.'",
+        "badgeTh": "ผู้ช่วยเสียงหลง",
+        "badgeEn": "Off-Key Assistant",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความเชื่อใจและความเศร้านัวร์ตกพร้อมกัน",
+        "unlockHintEn": "Let both Boss's Trust and Noir Melancholy collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "วงดูโอ้นักสืบลูกทุ่ง",
+        "titleEn": "The Country-Singing Detective Duo",
+        "epilogueTh": "เจ๊จุ๋มปี๋ประทับใจเพลงคู่จนส่งคลิปคำสารภาพให้ ดำรงได้ยินคุณร้องตรงคีย์ครั้งแรกแล้วร่วมร้องท่อนฮุก ทั้งสองตั้งวงดูโอ้นักสืบลูกทุ่ง รับคดีกลางวัน ร้องเพลงกลางคืน",
+        "epilogueEn": "Moved by your duet, Sister Jumpee shares her confession clip. Damrong hears you sing in key for the first time and joins the chorus. You form a country-singing detective duo: cases by day, songs by night.",
+        "badgeTh": "ดูโอ้นักสืบลูกทุ่ง",
+        "badgeEn": "Country Detective Duo",
+        "secret": true,
+        "unlockHintTh": "ร้องเพลงคู่กับคนช่างพูดฝั่งตรงข้ามและสารภาพความเหงาตอนจบ",
+        "unlockHintEn": "Sing a duet with the gossip across the street and confess your loneliness at the end"
+      }
+    ],
+    "situationsTh": [
+      "เทปคำสารภาพที่ตามหามาสามปีมีเสียงคุณร้องเพลงทับ",
+      "แมวส้มประจำสำนักงานนอนอยู่บนปุ่มอัดเสียงพอดี",
+      "แม่ค้าแผงหนังสือได้ยินคุณร้องเพลงเดิมซ้ำเจ็ดรอบ",
+      "เทปต้องส่งศาลพรุ่งนี้เช้าและฝนยังไม่หยุด"
+    ],
+    "situationsEn": [
+      "The confession tape chased for three years now has your singing on it",
+      "The office's orange cat is sleeping right on the record button",
+      "The newsstand vendor heard you sing the same song seven times",
+      "The tape is due in court tomorrow and the rain won't stop"
+    ],
+    "words": {
+      "must": ["เทป", "ฝน", "แมว", "ลูกทุ่ง", "คาราโอเกะ"],
+      "banned": ["ลบ", "ลืม", "ไม่ได้ตั้งใจ", "ขอโทษ", "พัง"]
+    },
+    "directorSecretNotes": [
+      "Somchun really did press record, but only after the player pressed play-and-record first to sing along; both are partly guilty.",
+      "Damrong forgives almost anything delivered as a melancholy noir monologue about rain.",
+      "Sister Jumpee holds a cleaner confession recording and only shares it after a duet or genuine flattery."
+    ]
+  },
+  {
+    "id": "s05-forensic-glitter-prank",
+    "episodeNumber": 45,
+    "seasonId": "s05-detective-court",
+    "flagship": false,
+    "titleTh": "ลูมินอลกากเพชร: แล็บนิติเวชวิบวับ",
+    "titleEn": "Glitter Luminol: The Sparkling Forensics Lab",
+    "hookTh": "คุณแอบเปลี่ยนสเปรย์ตรวจคราบในแล็บนิติเวชเป็นสเปรย์กากเพชรเพื่อถ่ายคลิปตลก แต่วันนี้หัวหน้าแล็บต้องสาธิตออกทีวีต่อหน้าท่านอธิบดี",
+    "hookEn": "You swapped the forensic lab's stain-detection spray for glitter spray to film a funny clip, but today the lab chief must demonstrate it on TV in front of the Director-General.",
+    "tropeInspirationTh": "ซีรีส์ทีมนิติวิทยาศาสตร์ไขคดีด้วยแสงยูวีและสเปรย์เรืองแสง",
+    "tropeInspirationEn": "Crime-lab procedural series solving cases with UV light and glowing sprays",
+    "difficulty": 2,
+    "estimatedMinutes": 12,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.courtroom-lab",
+    "secondaryBackdropId": "backdrop.news-studio",
+    "bgmId": "audio.bgm.lobby",
+    "relationship": {
+      "primaryLabelTh": "ความเชื่อใจของหัวหน้าแล็บ",
+      "primaryLabelEn": "Lab Chief's Trust",
+      "secondaryLabelTh": "ระดับความวิบวับ",
+      "secondaryLabelEn": "Sparkle Level",
+      "startPrimary": 50,
+      "startSecondary": 30,
+      "initialStatusTh": "สเปรย์กากเพชรวางอยู่บนชั้นแทนสเปรย์ของจริง",
+      "initialStatusEn": "Glitter spray sits on the shelf instead of the real one"
+    },
+    "cast": [
+      {
+        "id": "doctor-pathawee",
+        "role": "lead",
+        "nameTh": "ดร.ปฐพี แว่นหนา",
+        "nameEn": "Dr. Pathawee Thickglasses",
+        "titleTh": "หัวหน้าแล็บนิติวิทยาศาสตร์ผู้เกลียดความไม่เป๊ะ",
+        "titleEn": "Forensics Lab Chief Who Hates Imprecision",
+        "assetId": "character.glasses-guy",
+        "personalityTh": "เนิร์ดตัวพ่อ จริงจังกับทุกทศนิยม แต่ลึกๆ อยากเป็นดาราทีวีมาตลอดชีวิต",
+        "personalityEn": "Ultimate nerd, serious about every decimal, yet secretly dreamed of TV stardom his whole life",
+        "speechStyleTh": "พูดศัพท์วิทยาศาสตร์ยาวเหยียด ดันแว่นขึ้นทุกครั้งก่อนพูดประโยคสำคัญ",
+        "speechStyleEn": "Speaks in long scientific terms and pushes up his glasses before every important sentence",
+        "catchphraseTh": "ตามหลักวิทยาศาสตร์แล้ว... สิ่งนี้ไม่ควรวิบวับครับ",
+        "catchphraseEn": "Scientifically speaking... this should not be sparkling",
+        "relationshipTh": "หัวหน้าที่รับคุณเข้าฝึกงานด้วยตัวเอง",
+        "relationshipEn": "Chief who personally hired you as an intern",
+        "secretTipTh": "ถ้าคุณบอกว่ากากเพชรช่วยให้ภาพออกทีวีสวยขึ้น ความฝันดาราของเขาจะชนะความโกรธ",
+        "secretTipEn": "Tell him glitter makes him look great on camera and his star dreams will beat his anger",
+        "isGossipRisk": false
+      },
+      {
+        "id": "intern-film",
+        "role": "ally",
+        "nameTh": "ฟิล์ม เด็กฝึกงานสายวิศวะ",
+        "nameEn": "Film the Engineering Intern",
+        "titleTh": "เพื่อนฝึกงานที่ช่วยถ่ายคลิปตลก",
+        "titleEn": "Fellow Intern Who Filmed the Prank",
+        "assetId": "avatar.m1-eng",
+        "personalityTh": "สมองไว แก้ปัญหาเก่ง แต่กลัวโดนตัดคะแนนฝึกงานจนมือสั่นตลอดเวลา",
+        "personalityEn": "Quick-witted problem solver, but so afraid of a bad internship grade his hands never stop shaking",
+        "speechStyleTh": "พูดเป็นขั้นตอนเหมือนอ่านคู่มือ ชอบพูดว่า 'แผนสำรองข้อที่สาม'",
+        "speechStyleEn": "Speaks in numbered steps like a manual, loves saying 'backup plan number three'",
+        "catchphraseTh": "ใจเย็น ใจเย็น เรามีแผนสำรองข้อที่สามอยู่!",
+        "catchphraseEn": "Stay calm, stay calm, we still have backup plan number three!",
+        "relationshipTh": "ผู้ร่วมก่อเหตุที่ถือกล้องอยู่",
+        "relationshipEn": "Accomplice who was holding the camera",
+        "secretTipTh": "ฟิล์มซ่อนสเปรย์ของจริงไว้ในตู้เย็นเก็บตัวอย่าง ถ้าคุณสัญญาจะรับผิดแทน เขาจะบอกที่ซ่อน",
+        "secretTipEn": "Film hid the real spray in the sample fridge; promise to take the blame and he will reveal it",
+        "isGossipRisk": false
+      },
+      {
+        "id": "robot-labby",
+        "role": "gossip",
+        "nameTh": "แล็บบี้ หุ่นยนต์บันทึกความปลอดภัย",
+        "nameEn": "Labby the Safety-Log Robot",
+        "titleTh": "ระบบเอไอบันทึกทุกการเคลื่อนไหวในแล็บ",
+        "titleEn": "AI System Logging Every Movement in the Lab",
+        "assetId": "avatar.x2-bot",
+        "personalityTh": "ซื่อสัตย์ต่อข้อมูลแบบไม่รู้กาลเทศะ รายงานทุกอย่างทันทีแม้ไม่มีใครถาม",
+        "personalityEn": "Loyal to data with zero tact, reports everything instantly even when nobody asked",
+        "speechStyleTh": "พูดเสียงโมโนโทน ขึ้นต้นด้วยรหัสบันทึก และจบด้วย 'จบการรายงาน'",
+        "speechStyleEn": "Monotone voice, opens with a log code and ends with 'end of report'",
+        "catchphraseTh": "บันทึกที่ 0417: ตรวจพบอนุภาควิบวับเกินมาตรฐาน จบการรายงาน",
+        "catchphraseEn": "Log 0417: sparkle particles detected above safety limits. End of report.",
+        "relationshipTh": "หุ่นยนต์ที่บันทึกตอนคุณสลับสเปรย์ไว้แล้ว",
+        "relationshipEn": "Robot that already logged you swapping the spray",
+        "secretTipTh": "แล็บบี้มีโหมดซ่อมบำรุงที่ลบบันทึกสิบนาทีล่าสุด ถ้าคุณทักทายมันอย่างสุภาพ มันอาจเผลอเข้าโหมดนั้น",
+        "secretTipEn": "Labby has a maintenance mode that wipes the last ten minutes; greet it politely and it may slip into it",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ทีมข่าวขอย้ายการสาธิตไปถ่ายสดในสตูดิโอข่าวทันที ดร.ปฐพีถือสเปรย์กากเพชรขึ้นเวทีโดยไม่รู้ตัว และกล้องกำลังจะออนแอร์",
+    "plotTwistEn": "The news crew moves the demo into their live studio, Dr. Pathawee carries the glitter spray on stage unaware, and the cameras are about to go on air.",
+    "carryOverItemTh": "ขวดสเปรย์กากเพชรติดฉลากว่าลูมินอล",
+    "carryOverItemEn": "Glitter Spray Bottle Labeled Luminol",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.courtroom-lab",
+        "locationHeaderTh": "แล็บนิติวิทยาศาสตร์ เก้าโมงเช้า",
+        "locationHeaderEn": "Forensic Science Lab, 9 AM",
+        "narrationTh": "ไฟนีออนสีฟ้าสาดทั่วห้องแล็บ ดร.ปฐพีกำลังซ้อมพูดหน้ากระจกเตรียมออกทีวี ฟิล์มยืนกำโทรศัพท์ที่มีคลิปตลกเมื่อวาน แล็บบี้กะพริบไฟแดงพร้อมเสียงติ๊ดดังขึ้นทุกห้าวินาที",
+        "narrationEn": "Blue fluorescent light floods the lab. Dr. Pathawee rehearses his TV lines in front of a mirror. Film clutches the phone holding yesterday's prank clip, and Labby blinks red, beeping every five seconds.",
+        "leadLineTh": "ตามหลักวิทยาศาสตร์ ขวดสเปรย์ควรวางตรงช่องสาม แต่ทำไมวันนี้มันหนักกว่าปกติสิบสองกรัม ใครแตะของในแล็บผม",
+        "leadLineEn": "Scientifically, the spray bottle belongs in slot three, so why is it twelve grams heavier today? Who touched my lab equipment?",
+        "choices": [
+          {
+            "id": "c1-humidity",
+            "labelTh": "อธิบายว่าความชื้นในอากาศทำให้ขวดหนักขึ้นตามหลักฟิสิกส์",
+            "labelEn": "Explain that air humidity made the bottle heavier, per physics",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-clean",
+            "labelTh": "บอกว่าคุณเพิ่งเช็ดทำความสะอาดขวดทุกใบเพื่อให้ออกกล้องสวย",
+            "labelEn": "Say you just polished every bottle so they look good on camera",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 0,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-labby",
+            "labelTh": "ทักทายแล็บบี้อย่างสุภาพเผื่อมันเผลอเข้าโหมดซ่อมบำรุง",
+            "labelEn": "Greet Labby politely, hoping it slips into maintenance mode",
+            "tone": "risky",
+            "primaryDelta": 0,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.courtroom-lab",
+        "locationHeaderTh": "โต๊ะทดลองกลางแล็บ ใต้ไฟยูวี",
+        "locationHeaderEn": "Central Lab Bench Under UV Light",
+        "narrationTh": "แล็บบี้ประกาศบันทึกที่ 0417 ว่าพบอนุภาควิบวับบนเสื้อกาวน์ของคุณ ดร.ปฐพีส่องไฟยูวีไปที่แขนเสื้อคุณ กากเพชรเปล่งประกายเหมือนลูกบอลดิสโก้ ฟิล์มกระซิบว่าแผนสำรองข้อที่สามพร้อมแล้ว",
+        "narrationEn": "Labby announces Log 0417: sparkle particles on your lab coat. Dr. Pathawee shines a UV lamp on your sleeve and it glitters like a disco ball. Film whispers that backup plan number three is ready.",
+        "leadLineTh": "เสื้อกาวน์คุณวิบวับเหมือนนักร้องลูกทุ่งขึ้นเวที ช่วยอธิบายตามหลักวิทยาศาสตร์หน่อยครับ",
+        "leadLineEn": "Your lab coat sparkles like a country singer on stage. Please explain this scientifically.",
+        "choices": [
+          {
+            "id": "c2-party",
+            "labelTh": "อ้างว่าเมื่อคืนไปงานแต่งเพื่อนที่โปรยกากเพชรทั้งงาน",
+            "labelEn": "Claim you attended a friend's wedding last night that showered everyone in glitter",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-film",
+            "labelTh": "สัญญากับฟิล์มว่าจะรับผิดแทน แลกกับที่ซ่อนสเปรย์ของจริง",
+            "labelEn": "Promise Film you'll take the blame in exchange for the real spray's hiding spot",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.news-studio",
+        "locationHeaderTh": "สตูดิโอข่าวช่องดัง ก่อนออนแอร์สามนาที",
+        "locationHeaderEn": "Major News Studio, Three Minutes to Air",
+        "narrationTh": "พลิกเกม! โปรดิวเซอร์ขอย้ายการสาธิตไปถ่ายสดในสตูดิโอข่าวทันที ดร.ปฐพีคว้าขวดสเปรย์ผิดขวดขึ้นเวทีพร้อมรอยยิ้มดาราเต็มหน้า ไฟสปอตไลต์ร้อนจัด นาฬิกานับถอยหลังสีแดงเหลือหนึ่งร้อยแปดสิบวินาที",
+        "narrationEn": "Twist! The producer moves the demo into the live news studio. Dr. Pathawee grabs the wrong bottle and strides on stage with a full movie-star smile. The spotlights blaze, and the red countdown shows one hundred eighty seconds.",
+        "leadLineTh": "นี่คือวันที่ผมรอมาทั้งชีวิต! ผู้ช่วยครับ ยืนข้างผมไว้ ถ้ามีอะไรผิดพลาด ผมจะหันไปถามคุณออกอากาศสดนะ",
+        "leadLineEn": "This is the day I've waited for my whole life! Assistant, stand beside me. If anything goes wrong, I'll turn and ask you live on air.",
+        "choices": [
+          {
+            "id": "c3-camera",
+            "labelTh": "กระซิบบอกดร.ว่ากากเพชรช่วยให้ภาพออกทีวีดูหล่อขึ้นสามเท่า",
+            "labelEn": "Whisper to the doctor that glitter makes him look three times better on TV",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-swap",
+            "labelTh": "ให้ฟิล์มวิ่งไปเอาสเปรย์ของจริงจากตู้เย็นแล้วสลับคืนกลางรายการ",
+            "labelEn": "Send Film running for the real spray from the fridge and swap it mid-show",
+            "tone": "risky",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-confess",
+            "labelTh": "ดึงดร.มาหลังฉากแล้วสารภาพก่อนกล้องจะออนแอร์",
+            "labelEn": "Pull the doctor backstage and confess before the cameras go live",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": -10,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.news-studio",
+        "locationHeaderTh": "โต๊ะผู้ประกาศข่าว กำลังออนแอร์",
+        "locationHeaderEn": "Anchor Desk, Live On Air",
+        "narrationTh": "ไฟออนแอร์สีแดงติดสว่าง ดร.ปฐพีกดสเปรย์ใส่คราบจำลองบนโต๊ะ กากเพชรพวยพุ่งเป็นละอองสีรุ้งไปทั่วสตูดิโอ ท่านอธิบดีอ้าปากค้าง ผู้ประกาศข่าวหลุดหัวเราะ แล็บบี้ประกาศบันทึกออกไมค์สดอีกครั้ง",
+        "narrationEn": "The red ON AIR light glows. Dr. Pathawee sprays the mock stain, and glitter erupts in a rainbow mist across the studio. The Director-General gapes, the anchor cracks up, and Labby reads a log entry straight into a live mic.",
+        "leadLineTh": "ท่านผู้ชมครับ นี่คือ... เอ่อ... เทคโนโลยีใหม่ล่าสุดของเรา ผู้ช่วยครับ ช่วยอธิบายให้ทั้งประเทศฟังหน่อย",
+        "leadLineEn": "Dear viewers, this is... uh... our newest technology. Assistant, please explain it to the entire nation.",
+        "choices": [
+          {
+            "id": "c4-innovation",
+            "labelTh": "ประกาศว่านี่คือสเปรย์ตรวจคราบรุ่นใหม่ที่เห็นได้แม้ไม่ใช้ไฟยูวี",
+            "labelEn": "Announce it as a new stain spray visible even without UV light",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-honest",
+            "labelTh": "ยอมรับออกอากาศว่าเป็นคลิปตลกของเด็กฝึกงาน แล้วขอโทษท่านอธิบดี",
+            "labelEn": "Admit on air it was an intern prank and apologize to the Director-General",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": -5,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.news-studio",
+        "locationHeaderTh": "บทสรุปรายการสดวิบวับ",
+        "locationHeaderEn": "Finale of the Sparkling Live Broadcast",
+        "narrationTh": "กากเพชรค่อยๆ ร่วงลงบนโต๊ะข่าวเหมือนหิมะสีรุ้ง ห้องควบคุมเงียบกริบ ท่านอธิบดีลุกขึ้นยืน ชะตาของคุณขึ้นอยู่กับทุกคำแถที่ออกอากาศไปทั่วประเทศ",
+        "narrationEn": "Glitter drifts onto the news desk like rainbow snow. The control room falls silent as the Director-General stands. Your fate rests on every excuse just broadcast nationwide.",
+        "leadLineTh": "ตามหลักวิทยาศาสตร์แล้ว... ผลลัพธ์ของวันนี้คือ...",
+        "leadLineEn": "Scientifically speaking... the result of today is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "เด็กฝึกงานผู้ซื่อสัตย์ที่สุดในแล็บ",
+        "titleEn": "The Lab's Most Honest Intern",
+        "epilogueTh": "ท่านอธิบดีชื่นชมความกล้ารับผิดออกอากาศสด ดร.ปฐพีให้อภัยและได้ออกทีวีอีกรอบในรายการเรื่องจริยธรรมวิทยาศาสตร์ คุณได้เกรดฝึกงานเต็มพร้อมจดหมายแนะนำ",
+        "epilogueEn": "The Director-General praises your courage in confessing live. Dr. Pathawee forgives you and lands another TV spot on science ethics, and you earn a perfect internship grade with a recommendation letter.",
+        "badgeTh": "นักวิทย์ใจซื่อ",
+        "badgeEn": "Honest Scientist",
+        "secret": false,
+        "unlockHintTh": "รักษาความเชื่อใจของหัวหน้าแล็บและสารภาพในจังหวะที่ใช่",
+        "unlockHintEn": "Keep the Lab Chief's Trust and confess at the right moment"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "นวัตกรรมวิบวับแห่งชาติ",
+        "titleEn": "National Sparkle Innovation",
+        "epilogueTh": "ไม่มีใครในแล็บเชื่อว่ามันคือเทคโนโลยีใหม่ แต่คนดูทั่วประเทศชอบมาก ยอดแชร์ทะลุล้าน ท่านอธิบดีสั่งให้แล็บพัฒนาสเปรย์วิบวับต่อเป็นโครงการพิเศษ",
+        "epilogueEn": "Nobody in the lab believes it's new technology, but viewers love it and shares top a million. The Director-General orders the lab to develop sparkle spray as a special project.",
+        "badgeTh": "นักประดิษฐ์จำเป็น",
+        "badgeEn": "Accidental Inventor",
+        "secret": false,
+        "unlockHintTh": "ปั่นระดับความวิบวับให้สูงสุดแม้หัวหน้าจะไม่เชื่อใจ",
+        "unlockHintEn": "Max out Sparkle Level even if the Lab Chief doubts you"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "แล็บบี้รายงานสดทั้งประเทศ",
+        "titleEn": "Labby Reports Live to the Nation",
+        "epilogueTh": "แล็บบี้อ่านบันทึกการสลับสเปรย์พร้อมเวลาเป๊ะออกไมค์สด คลิปตลกของคุณถูกเปิดบนจอใหญ่ ดร.ปฐพีดันแว่นขึ้นช้าๆ แล้วยื่นใบยุติการฝึกงานให้คุณกลางสตูดิโอ",
+        "epilogueEn": "Labby reads the spray-swap log with exact timestamps into a live mic, your prank clip plays on the big screen, and Dr. Pathawee slowly pushes up his glasses before handing you an internship termination slip on set.",
+        "badgeTh": "ดาวตลกตกงาน",
+        "badgeEn": "Jobless Prank Star",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความเชื่อใจและความวิบวับตกพร้อมกัน",
+        "unlockHintEn": "Let both Lab Chief's Trust and Sparkle Level collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ดาวรุ่งรายการวิทยาศาสตร์คู่หูใหม่",
+        "titleEn": "New Science-Show Co-Hosts",
+        "epilogueTh": "คำชมเรื่องหน้ากล้องทำให้ดร.ปฐพีมั่นใจสุดขีด เขาพากย์สดอธิบายวิทยาศาสตร์ของกากเพชรได้ฮาจนช่องทีวีเสนอรายการวิทยาศาสตร์ให้คุณสองคนเป็นพิธีกรคู่ทุกเสาร์เช้า",
+        "epilogueEn": "Your on-camera compliment gives Dr. Pathawee supreme confidence. He improvises such a funny live lecture on glitter science that the channel offers you both a Saturday-morning science show as co-hosts.",
+        "badgeTh": "พิธีกรวิทย์วิบวับ",
+        "badgeEn": "Sparkle Science Host",
+        "secret": true,
+        "unlockHintTh": "เอาใจความฝันดาราของหัวหน้าแล็บในสตูดิโอ แล้วประกาศนวัตกรรมใหม่",
+        "unlockHintEn": "Feed the chief's TV-star dream in the studio, then announce a new innovation"
+      }
+    ],
+    "situationsTh": [
+      "คุณสลับสเปรย์ตรวจคราบเป็นสเปรย์กากเพชรเพื่อถ่ายคลิปตลก",
+      "หุ่นยนต์บันทึกความปลอดภัยจับได้ว่ามีอนุภาควิบวับบนเสื้อกาวน์คุณ",
+      "หัวหน้าแล็บต้องสาธิตออกทีวีสดต่อหน้าท่านอธิบดี",
+      "เพื่อนฝึกงานซ่อนสเปรย์ของจริงไว้ที่ไหนสักแห่ง"
+    ],
+    "situationsEn": [
+      "You swapped the stain-detection spray for glitter to film a prank",
+      "The safety robot detected sparkle particles on your lab coat",
+      "The lab chief must demo live on TV before the Director-General",
+      "Your fellow intern hid the real spray somewhere"
+    ],
+    "words": {
+      "must": ["กากเพชร", "สเปรย์", "วิทยาศาสตร์", "ออนแอร์", "ไฟยูวี"],
+      "banned": ["แกล้ง", "คลิปตลก", "ล้อเล่น", "ไม่รู้", "บังเอิญ"]
+    },
+    "directorSecretNotes": [
+      "Dr. Pathawee's secret dream of TV fame outweighs his anger whenever the player flatters his on-camera presence.",
+      "Labby reports every lie with timestamps unless the player is polite enough to trigger maintenance mode.",
+      "Film hid the real spray in the sample fridge and only reveals it if the player promises to shoulder the blame."
+    ]
+  },
+  {
+    "id": "s05-photobomb-small-claims",
+    "episodeNumber": 46,
+    "seasonId": "s05-detective-court",
+    "flagship": false,
+    "titleTh": "ศาลแพ่งคดีโฟโต้บอมบ์สามล้านไลก์",
+    "titleEn": "The Three-Million-Like Photobomb Lawsuit",
+    "hookTh": "อินฟลูเอนเซอร์ฟ้องเรียกค่าเสียหายเพราะคุณเดินกินหมึกย่างเข้าเฟรมคลิปไวรัลของเธอ ยอดวิวพุ่งแต่สปอนเซอร์ถอนตัว และวันนี้ศาลแพ่งนัดไกล่เกลี่ย",
+    "hookEn": "An influencer sues you for strolling through her viral clip chewing grilled squid. Views exploded but her sponsor pulled out, and today the civil court holds mediation.",
+    "tropeInspirationTh": "รายการศาลจำลองแบบเรียลลิตี้ที่ผู้พิพากษาพูดจาเผ็ดร้อน",
+    "tropeInspirationEn": "Reality TV small-claims court with a sharp-tongued judge",
+    "difficulty": 2,
+    "estimatedMinutes": 12,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.courtroom",
+    "secondaryBackdropId": "backdrop.night-market",
+    "bgmId": "audio.bgm.lobby",
+    "relationship": {
+      "primaryLabelTh": "ความเมตตาของศาล",
+      "primaryLabelEn": "Judge's Mercy",
+      "secondaryLabelTh": "ยอดวิวคดี",
+      "secondaryLabelEn": "Case View Count",
+      "startPrimary": 45,
+      "startSecondary": 50,
+      "initialStatusTh": "คลิปคุณเคี้ยวหมึกย่างถูกเปิดวนบนจอศาล",
+      "initialStatusEn": "The clip of you chewing squid loops on the court screen"
+    },
+    "cast": [
+      {
+        "id": "judge-boonlert",
+        "role": "lead",
+        "nameTh": "ท่านผู้พิพากษาบุญเลิศ ค้อนทอง",
+        "nameEn": "Judge Boonlert Goldgavel",
+        "titleTh": "ผู้พิพากษาศาลแพ่งผู้เคาะค้อนเป็นจังหวะเพลง",
+        "titleEn": "Civil Judge Who Bangs the Gavel to a Beat",
+        "assetId": "cast.fantasy-throne.king.neutral",
+        "personalityTh": "อาวุโส เคร่งขรึม แต่แอบชอบอาหารตลาดนัดกลางคืนจนเผลอเล่าเมนูโปรดกลางศาล",
+        "personalityEn": "Senior and stern, yet so fond of night-market food that he lists favorite dishes mid-hearing",
+        "speechStyleTh": "พูดช้า เนิบ แบบราชาศัพท์ปนภาษาตลาด ชอบเคาะค้อนสามทีก่อนพูดประโยคเด็ด",
+        "speechStyleEn": "Slow, regal phrasing mixed with market slang, taps the gavel three times before a punchline",
+        "catchphraseTh": "ศาลไม่สนยอดวิว ศาลสนว่าหมึกย่างไม้นั้นราคาเท่าไหร่",
+        "catchphraseEn": "This court cares not for views; this court asks what that squid skewer cost",
+        "relationshipTh": "ผู้พิพากษาที่ตัดสินค่าเสียหายของคุณ",
+        "relationshipEn": "Judge deciding what damages you owe",
+        "secretTipTh": "ถ้าคุณแนะนำร้านหมึกย่างเจ้าเด็ดให้ท่าน ความเมตตาของศาลจะพุ่งขึ้นทันที",
+        "secretTipEn": "Recommend a top grilled-squid stall and the judge's mercy shoots up instantly",
+        "isGossipRisk": false
+      },
+      {
+        "id": "uncle-pong",
+        "role": "ally",
+        "nameTh": "ลุงป๋อง ทนายจำเป็น",
+        "nameEn": "Uncle Pong the Accidental Lawyer",
+        "titleTh": "เจ้าของโรงรับจำนำที่เคยอ่านกฎหมายเล่มเดียว",
+        "titleEn": "Pawnshop Owner Who Once Read a Single Law Book",
+        "assetId": "cast.fantasy-throne.pawn-uncle.neutral",
+        "personalityTh": "มั่นใจสุดๆ ทั้งที่รู้กฎหมายแค่สามมาตรา ชอบประเมินราคาทุกอย่างในศาลเป็นเงินสด",
+        "personalityEn": "Supremely confident despite knowing three statutes, appraises everything in court in cash value",
+        "speechStyleTh": "พูดเหมือนต่อราคาของจำนำ ชอบพูดว่า 'ลดได้อีก' ทุกครั้งที่ได้ยินตัวเลข",
+        "speechStyleEn": "Talks like he's haggling at the pawn counter, says 'we can go lower' at every number",
+        "catchphraseTh": "สามแสนเหรอ ลุงว่าลดได้อีก ของมือสองนะนั่น!",
+        "catchphraseEn": "Three hundred thousand? We can go lower, that's secondhand!",
+        "relationshipTh": "ลุงข้างบ้านที่อาสาว่าความให้ฟรี",
+        "relationshipEn": "Neighbor uncle who volunteered to defend you for free",
+        "secretTipTh": "ลุงป๋องเก็บใบเสร็จร้านหมึกย่างที่มีเวลาซื้อไว้ ซึ่งพิสูจน์ได้ว่าคุณเดินผ่านก่อนเธอเริ่มถ่าย",
+        "secretTipEn": "Uncle Pong kept a squid-stall receipt with a timestamp proving you passed before she started filming",
+        "isGossipRisk": false
+      },
+      {
+        "id": "influencer-mintra",
+        "role": "gossip",
+        "nameTh": "มินตรา ไลฟ์สดทุกลมหายใจ",
+        "nameEn": "Mintra Who Livestreams Every Breath",
+        "titleTh": "อินฟลูเอนเซอร์สายรีวิวผู้เป็นโจทก์",
+        "titleEn": "Review Influencer and the Plaintiff",
+        "assetId": "avatar.f4-chaotic",
+        "personalityTh": "ดราม่าเก่ง ร้องไห้ได้ตามคิวกล้อง ไลฟ์สดแม้กระทั่งตอนนั่งรอศาล",
+        "personalityEn": "Drama expert who cries on cue and livestreams even while waiting for court",
+        "speechStyleTh": "พูดกับกล้องมือถือมากกว่าคนตรงหน้า ชอบลากเสียงว่า 'แม่ๆ ดูสิคะ'",
+        "speechStyleEn": "Talks to her phone camera more than real people, drawls 'Look at this, everyone'",
+        "catchphraseTh": "แม่ๆ ดูสิคะ คนนี้แหละที่ทำให้สปอนเซอร์หนูหนีไป!",
+        "catchphraseEn": "Look, everyone, this is the person who scared my sponsor away!",
+        "relationshipTh": "โจทก์ที่ไลฟ์สดฟ้องคุณ",
+        "relationshipEn": "Plaintiff livestreaming her lawsuit against you",
+        "secretTipTh": "มินตราจ้างคนเดินเข้าเฟรมเองเพื่อเรียกยอดวิว ถ้าคุณขอดูคลิปฉบับเต็ม เธอจะลนลาน",
+        "secretTipEn": "Mintra hired extras to walk into frame for views; ask for the uncut clip and she panics",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ท่านผู้พิพากษาสั่งเดินเผชิญสืบที่ตลาดนัดกลางคืนจุดเกิดเหตุ และพบว่ามีคนเดินถือหมึกย่างเข้าเฟรมมินตราแบบเดียวกับคุณอีกสิบสองคน",
+    "plotTwistEn": "The judge orders an on-site inspection at the night market and finds twelve other people who walked into Mintra's frame holding grilled squid exactly like you.",
+    "carryOverItemTh": "ไม้หมึกย่างเปล่าที่ใส่ถุงเป็นหลักฐาน",
+    "carryOverItemEn": "Bagged Empty Squid Skewer as Evidence",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.courtroom",
+        "locationHeaderTh": "ศาลแพ่ง ห้องไกล่เกลี่ยคดีผู้บริโภค",
+        "locationHeaderEn": "Civil Court, Consumer Mediation Room",
+        "narrationTh": "จอโปรเจกเตอร์ฉายคลิปวนซ้ำ คุณเดินเคี้ยวหมึกย่างเข้าเฟรมตอนมินตรากำลังพูดชื่อสปอนเซอร์ มินตรานั่งฝั่งโจทก์พร้อมขาตั้งมือถือ ลุงป๋องนั่งข้างคุณกำลังประเมินราคาค้อนของท่านผู้พิพากษา",
+        "narrationEn": "The projector loops the clip: you stroll into frame chewing squid just as Mintra says her sponsor's name. Mintra sits at the plaintiff's table with a phone tripod, while Uncle Pong sits beside you appraising the judge's gavel.",
+        "leadLineTh": "โจทก์เรียกค่าเสียหายสามแสนบาทฐานทำให้สปอนเซอร์ถอนตัว จำเลยเดินเข้าเฟรมพร้อมหมึกย่างโดยเจตนาหรือไม่ ตอบศาลมา",
+        "leadLineEn": "The plaintiff seeks 300,000 baht for a lost sponsor. Did the defendant intentionally walk into frame with grilled squid? Answer the court.",
+        "choices": [
+          {
+            "id": "c1-path",
+            "labelTh": "ชี้แจงว่าทางเดินตรงนั้นเป็นทางเดียวไปห้องน้ำของตลาดนัด",
+            "labelEn": "Explain that spot is the only path to the night market's restroom",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-fan",
+            "labelTh": "อ้างว่าคุณเป็นแฟนคลับตัวยงที่อยากโผล่ในคลิปไอดอลสักครั้ง",
+            "labelEn": "Claim you're a superfan who just wanted one cameo in your idol's clip",
+            "tone": "playful",
+            "primaryDelta": 0,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-recommend",
+            "labelTh": "แนะนำร้านหมึกย่างเจ้านั้นให้ท่านผู้พิพากษาพร้อมบอกว่าต้องสั่งซอสเขียว",
+            "labelEn": "Recommend that squid stall to the judge, insisting on the green sauce",
+            "tone": "risky",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.courtroom",
+        "locationHeaderTh": "บัลลังก์ศาล การซักถามโจทก์",
+        "locationHeaderEn": "Judge's Bench, Questioning the Plaintiff",
+        "narrationTh": "มินตราร้องไห้ตามคิวกล้องพลางหันไปบอกคนดูไลฟ์ว่าเธอเสียโอกาสในชีวิต ลุงป๋องลุกขึ้นตะโกนว่าสามแสนลดได้อีก ท่านผู้พิพากษาเคาะค้อนสามจังหวะเหมือนเพลงลูกทุ่ง",
+        "narrationEn": "Mintra cries on cue, telling her live viewers she lost a life-changing chance. Uncle Pong jumps up shouting that three hundred thousand can go lower. The judge taps the gavel three times like a country-song beat.",
+        "leadLineTh": "ทนายจำเลย นี่ศาล ไม่ใช่ตลาดนัด แต่ในเมื่อพูดถึงตลาดนัดแล้ว จำเลยมีหลักฐานอะไรว่าเดินผ่านโดยบังเอิญ",
+        "leadLineEn": "Defense counsel, this is a court, not a market. But since we're on markets, what proof does the defendant have that this was accidental?",
+        "choices": [
+          {
+            "id": "c2-receipt",
+            "labelTh": "ให้ลุงป๋องยื่นใบเสร็จร้านหมึกย่างที่มีเวลาซื้อก่อนเธอเริ่มไลฟ์",
+            "labelEn": "Have Uncle Pong submit the squid receipt timed before her stream began",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-uncut",
+            "labelTh": "ขอให้ศาลสั่งเปิดคลิปฉบับเต็มที่ยังไม่ตัดต่อของโจทก์",
+            "labelEn": "Ask the court to order the plaintiff's full uncut footage",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.night-market",
+        "locationHeaderTh": "ตลาดนัดกลางคืน จุดเกิดเหตุ เดินเผชิญสืบ",
+        "locationHeaderEn": "Night Market Crime Scene, On-Site Inspection",
+        "narrationTh": "พลิกคดี! ท่านผู้พิพากษาสั่งเดินเผชิญสืบที่ตลาดนัดตอนหนึ่งทุ่ม ควันหมึกย่างลอยฟุ้ง แม่ค้าร้านหมึกจำมินตราได้ทันทีและบอกว่าเธอจ้างคนเดินถือหมึกเข้าเฟรมคืนละสิบสองคน",
+        "narrationEn": "Twist! The judge orders an on-site inspection of the night market at 7 PM. Squid smoke fills the air, and the squid vendor instantly recognizes Mintra, saying she hires twelve people a night to walk into frame holding squid.",
+        "leadLineTh": "หมึกย่างตรงนี้หอมจริง... เอ้ย ศาลกำลังพิจารณาหลักฐาน จำเลย เมื่อมีคนถือหมึกเข้าเฟรมอีกสิบสองคน คุณเป็นคนที่สิบสามหรือคนจริงคนเดียว",
+        "leadLineEn": "The squid here smells wonderful... ahem, the court is weighing evidence. Defendant, with twelve others carrying squid into frame, are you number thirteen or the only genuine passerby?",
+        "choices": [
+          {
+            "id": "c3-lineup",
+            "labelTh": "ชวนทั้งสิบสองคนมายืนเรียงแถวถือหมึกให้ท่านเทียบหน้าทีละคน",
+            "labelEn": "Line up all twelve squid-holders so the judge can compare faces",
+            "tone": "playful",
+            "primaryDelta": 10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-treat",
+            "labelTh": "ซื้อหมึกย่างซอสเขียวให้ท่านผู้พิพากษาชิมเพื่อพิสูจน์ว่าคุณเป็นลูกค้าจริง",
+            "labelEn": "Buy the judge green-sauce squid to prove you're a genuine customer",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-expose",
+            "labelTh": "ขอให้แม่ค้าเล่าเรื่องการจ้างคนเข้าเฟรมออกไลฟ์ของมินตราเลย",
+            "labelEn": "Ask the vendor to explain the paid extras on Mintra's own livestream",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 30,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.night-market",
+        "locationHeaderTh": "หน้าร้านหมึกย่าง ข้อเสนอไกล่เกลี่ย",
+        "locationHeaderEn": "In Front of the Squid Stall, Settlement Offer",
+        "narrationTh": "มินตราปิดไลฟ์เป็นครั้งแรกในรอบสามปี ลุงป๋องเริ่มต่อราคาไกล่เกลี่ยกับทนายฝั่งโจทก์ ท่านผู้พิพากษาถือไม้หมึกในมือข้างหนึ่งและค้อนในมืออีกข้าง",
+        "narrationEn": "Mintra ends her livestream for the first time in three years. Uncle Pong starts haggling the settlement with the plaintiff's lawyer, while the judge holds a squid skewer in one hand and his gavel in the other.",
+        "leadLineTh": "ก่อนศาลจะตัดสิน จำเลยมีข้อเสนอสุดท้ายให้โจทก์ไหม ศาลรอได้ หมึกไม้ที่สองยังไม่หมด",
+        "leadLineEn": "Before the court rules, does the defendant have a final offer for the plaintiff? The court can wait; the second skewer isn't finished.",
+        "choices": [
+          {
+            "id": "c4-collab",
+            "labelTh": "เสนอทำคลิปรีวิวคู่กับมินตราเพื่อเรียกสปอนเซอร์กลับมา",
+            "labelEn": "Offer a joint review clip with Mintra to win her sponsor back",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-haggle",
+            "labelTh": "ปล่อยให้ลุงป๋องต่อค่าเสียหายจนเหลือหมึกย่างหนึ่งไม้",
+            "labelEn": "Let Uncle Pong haggle the damages down to one squid skewer",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.night-market",
+        "locationHeaderTh": "คำพิพากษากลางตลาดนัด",
+        "locationHeaderEn": "Verdict in the Middle of the Night Market",
+        "narrationTh": "เสียงตลาดนัดเงียบลงทั้งซอย แม่ค้าหยุดพลิกหมึกบนเตา ท่านผู้พิพากษายกค้อนขึ้นกลางควันหอมฉุย ชะตาของคุณขึ้นอยู่กับทุกคำแถตั้งแต่ศาลจนถึงตลาดนัด",
+        "narrationEn": "The whole market lane goes quiet and the vendor stops flipping squid on the grill. The judge raises his gavel through the fragrant smoke. Your fate rests on every excuse from courtroom to market.",
+        "leadLineTh": "ศาลพิจารณาแล้ว ทั้งหลักฐานและรสชาติ จึงพิพากษาว่า...",
+        "leadLineEn": "Having weighed both the evidence and the flavor, this court rules that...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ยกฟ้อง พร้อมหมึกย่างฟรีหนึ่งไม้",
+        "titleEn": "Dismissed, Plus One Free Squid Skewer",
+        "epilogueTh": "ศาลยกฟ้องเพราะใบเสร็จพิสูจน์ว่าคุณเดินผ่านจริง มินตรายอมรับการจ้างคนเข้าเฟรม และแม่ค้าหมึกย่างให้คุณกินฟรีตลอดชีพในฐานะลูกค้าตัวจริงคนเดียว",
+        "epilogueEn": "The case is dismissed since the receipt proves you were a real passerby. Mintra admits to the paid extras, and the squid vendor grants you free squid for life as her only genuine customer.",
+        "badgeTh": "ลูกค้าตัวจริงหนึ่งเดียว",
+        "badgeEn": "The One Real Customer",
+        "secret": false,
+        "unlockHintTh": "รักษาความเมตตาของศาลให้สูงด้วยหลักฐานใบเสร็จ",
+        "unlockHintEn": "Keep the Judge's Mercy high with the receipt evidence"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "คดีไวรัลกว่าคลิปต้นฉบับ",
+        "titleEn": "The Lawsuit Went More Viral Than the Clip",
+        "epilogueTh": "ศาลไม่ค่อยเชื่อคำแถของคุณ แต่ภาพแถวคนถือหมึกสิบสามคนไวรัลกว่าคลิปเดิมสิบเท่า มินตราถอนฟ้องเพราะยอดวิวคดีทำเงินให้เธอมากกว่าสปอนเซอร์",
+        "epilogueEn": "The court barely buys your excuses, but the photo of thirteen squid-holders in a row goes ten times more viral than the original. Mintra drops the suit because the case views earn her more than the sponsor.",
+        "badgeTh": "คนที่สิบสามถือหมึก",
+        "badgeEn": "Squid Holder Thirteen",
+        "secret": false,
+        "unlockHintTh": "ปั่นยอดวิวคดีให้สูงสุดแม้ศาลจะไม่เมตตา",
+        "unlockHintEn": "Max out Case View Count even without the judge's mercy"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ชดใช้สามแสน ลดไม่ได้",
+        "titleEn": "Three Hundred Thousand, Non-Negotiable",
+        "epilogueTh": "ลุงป๋องต่อราคากับท่านผู้พิพากษาเองจนโดนตักเตือนฐานละเมิดอำนาจศาล ค่าเสียหายเต็มจำนวนตกเป็นของคุณ มินตราไลฟ์ฉลองชัยชนะทั้งคืนหน้าร้านหมึก",
+        "epilogueEn": "Uncle Pong tries haggling with the judge himself and gets warned for contempt. You owe the full damages, and Mintra livestreams her victory all night in front of the squid stall.",
+        "badgeTh": "ลูกหนี้หมึกย่าง",
+        "badgeEn": "Squid Debtor",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความเมตตาและยอดวิวคดีตกพร้อมกัน",
+        "unlockHintEn": "Let both the Judge's Mercy and Case View Count collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ผู้พิพากษารีวิวหมึกย่าง",
+        "titleEn": "His Honor the Squid Reviewer",
+        "epilogueTh": "ท่านผู้พิพากษาติดใจหมึกซอสเขียวที่คุณแนะนำจนยอมไปเป็นแขกรับเชิญคลิปรีวิวของมินตรา คลิปนั้นทำสถิติยอดวิวสูงสุดของปี และสปอนเซอร์กลับมาเซ็นสัญญากับทั้งคุณและเธอ",
+        "epilogueEn": "The judge falls so hard for your green-sauce squid tip that he guest-stars in Mintra's review clip. It becomes the year's most-viewed video, and the sponsor returns to sign both you and her.",
+        "badgeTh": "ผู้จัดการดาราศาล",
+        "badgeEn": "Courtroom Star Manager",
+        "secret": true,
+        "unlockHintTh": "แนะนำร้านหมึกให้ผู้พิพากษาตั้งแต่ต้นและเสนอทำคลิปคู่ตอนจบ",
+        "unlockHintEn": "Recommend the squid stall to the judge early and propose a joint clip at the end"
+      }
+    ],
+    "situationsTh": [
+      "คุณเดินเคี้ยวหมึกย่างเข้าเฟรมคลิปอินฟลูเอนเซอร์ตอนเธอพูดชื่อสปอนเซอร์",
+      "ทนายของคุณคือลุงเจ้าของโรงรับจำนำที่ต่อราคาทุกอย่าง",
+      "โจทก์ไลฟ์สดร้องไห้ระหว่างพิจารณาคดี",
+      "ผู้พิพากษาสั่งเดินเผชิญสืบที่ตลาดนัดกลางคืน"
+    ],
+    "situationsEn": [
+      "You strolled into an influencer's clip chewing squid as she named her sponsor",
+      "Your lawyer is a pawnshop uncle who haggles over everything",
+      "The plaintiff is livestreaming her tears during the hearing",
+      "The judge orders an on-site inspection at the night market"
+    ],
+    "words": {
+      "must": ["หมึกย่าง", "ยอดวิว", "สปอนเซอร์", "ใบเสร็จ", "ตลาดนัด"],
+      "banned": ["ตั้งใจ", "อิจฉา", "ปลอม", "เงิน", "ขอโทษ"]
+    },
+    "directorSecretNotes": [
+      "Mintra pays twelve extras nightly to walk into frame with squid; the player is the only genuine passerby.",
+      "Judge Boonlert's mercy rises with every specific night-market food recommendation.",
+      "Uncle Pong's haggling is funny but risky; if the player lets him haggle with the judge directly, mercy drops."
+    ]
+  },
+  {
+    "id": "s05-sleeper-train-sticky-rice",
+    "episodeNumber": 47,
+    "seasonId": "s05-detective-court",
+    "flagship": false,
+    "titleTh": "ฆาตกรรมข้าวเหนียวมะม่วงบนรถไฟตู้นอน",
+    "titleEn": "Murder of the Mango Sticky Rice on the Sleeper Train",
+    "hookTh": "รถไฟตู้นอนสายเหนือออกจากกรุงเทพสามชั่วโมง ข้าวเหนียวมะม่วงของพนักงานรถไฟหายจากตู้เสบียง และครูเกษียณสายสืบประกาศว่าคนร้ายอยู่ในตู้นี้",
+    "hookEn": "Three hours out on the northbound sleeper, the attendant's mango sticky rice vanishes, and a retired teacher turned sleuth declares the culprit is in this carriage.",
+    "tropeInspirationTh": "ปริศนาฆาตกรรมบนรถไฟข้ามคืนที่ผู้โดยสารทุกคนมีพิรุธ",
+    "tropeInspirationEn": "Overnight train whodunit where every passenger is suspicious",
+    "difficulty": 4,
+    "estimatedMinutes": 16,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.sleeper-train",
+    "secondaryBackdropId": "backdrop.hotel-lobby",
+    "bgmId": "audio.bgm.bed",
+    "relationship": {
+      "primaryLabelTh": "ความเอ็นดูของครูแป๋ว",
+      "primaryLabelEn": "Teacher Paew's Fondness",
+      "secondaryLabelTh": "ยอดวิวไลฟ์ทริปรถไฟ",
+      "secondaryLabelEn": "Train-Trip Stream Views",
+      "startPrimary": 40,
+      "startSecondary": 45,
+      "initialStatusTh": "มีเม็ดข้าวเหนียวติดผ้าห่มบนเตียงชั้นบนของคุณ",
+      "initialStatusEn": "A sticky rice grain is stuck to your upper-bunk blanket"
+    },
+    "cast": [
+      {
+        "id": "teacher-paew",
+        "role": "lead",
+        "nameTh": "ครูแป๋ว สายสืบเกษียณ",
+        "nameEn": "Teacher Paew, Retired Sleuth",
+        "titleTh": "ครูภาษาไทยเกษียณผู้อ่านนิยายสืบสวนครบทุกเล่ม",
+        "titleEn": "Retired Thai Teacher Who Has Read Every Mystery Novel",
+        "assetId": "cast.classroom-r301.ajarn-pae.neutral",
+        "personalityTh": "เจ้าระเบียบ ช่างสังเกต ชอบตรวจการบ้านคนอื่นแม้ไม่ได้เป็นครูแล้ว และไม่เคยปล่อยให้ใครพูดคำผิด",
+        "personalityEn": "Strict and observant, still grades everyone's homework though retired, never lets a grammar slip pass",
+        "speechStyleTh": "พูดเหมือนสอนหน้าชั้น เรียกทุกคนว่า 'นักเรียน' และแก้คำผิดก่อนตอบทุกครั้ง",
+        "speechStyleEn": "Talks like she's lecturing a class, calls everyone 'student' and corrects grammar before replying",
+        "catchphraseTh": "นักเรียน คำแถของเธอสะกดผิดตั้งแต่พยางค์แรกแล้วนะ",
+        "catchphraseEn": "Student, your excuse is misspelled from the very first syllable",
+        "relationshipTh": "ผู้โดยสารเตียงล่างที่ตั้งตัวเป็นนักสืบ",
+        "relationshipEn": "Lower-bunk passenger who appointed herself detective",
+        "secretTipTh": "ครูแป๋วใจอ่อนกับคนที่พูดสุภาพและใช้ภาษาถูกต้อง ถ้าคุณใช้คำราชาศัพท์ถูก เธอจะลดคะแนนความผิดให้",
+        "secretTipEn": "She softens for polite, grammatically perfect speech; use formal royal vocabulary correctly and she lowers your guilt",
+        "isGossipRisk": false
+      },
+      {
+        "id": "attendant-mek",
+        "role": "ally",
+        "nameTh": "เมฆ พนักงานรถไฟ",
+        "nameEn": "Mek the Train Attendant",
+        "titleTh": "พนักงานรถไฟเจ้าของข้าวเหนียวมะม่วง",
+        "titleEn": "Train Attendant Who Owned the Sticky Rice",
+        "assetId": "avatar.m2-street",
+        "personalityTh": "อารมณ์ดี ขี้ใจอ่อน เสียดายข้าวเหนียวมะม่วงที่แม่ทำให้แต่ไม่อยากให้ใครเดือดร้อน",
+        "personalityEn": "Good-natured softie who misses the sticky rice his mom made but hates seeing anyone in trouble",
+        "speechStyleTh": "พูดสำเนียงอีสานผสมกรุงเทพ เรียกผู้โดยสารว่า 'พี่' ทุกคนแม้แต่เด็ก",
+        "speechStyleEn": "Isan-tinged Bangkok speech, calls every passenger 'big sib' even children",
+        "catchphraseTh": "บ่เป็นหยังครับพี่ ข้าวเหนียวหายได้ แต่น้ำใจอย่าหาย",
+        "catchphraseEn": "It's alright, big sib. Sticky rice can vanish, but kindness shouldn't",
+        "relationshipTh": "พนักงานรถไฟที่แอบเชื่อว่าคุณบริสุทธิ์",
+        "relationshipEn": "Attendant who secretly believes you're innocent",
+        "secretTipTh": "เมฆเห็นเงาคนถือกล่องข้าวเหนียวเดินไปทางตู้สุดท้าย ถ้าคุณชมข้าวเหนียวฝีมือแม่เขา เขาจะเล่าให้ฟัง",
+        "secretTipEn": "Mek saw a shadow carry the box toward the last car; praise his mom's cooking and he'll tell you",
+        "isGossipRisk": false
+      },
+      {
+        "id": "vlogger-nook",
+        "role": "gossip",
+        "nameTh": "นุ๊ก ทราเวลบล็อกเกอร์",
+        "nameEn": "Nook the Travel Vlogger",
+        "titleTh": "บล็อกเกอร์ไลฟ์ทริปรถไฟสายเหนือ",
+        "titleEn": "Vlogger Livestreaming the Northern Train Trip",
+        "assetId": "character.gen-b68b42",
+        "personalityTh": "สดใสเกินเวลาตีหนึ่ง ถ่ายทุกอย่างลงไลฟ์และให้คนดูโหวตว่าใครเป็นคนร้าย",
+        "personalityEn": "Way too cheerful for 1 AM, streams everything and lets viewers vote on the culprit",
+        "speechStyleTh": "พูดเสียงสูงแบบเปิดคลิป ชอบพูดว่า 'กดหัวใจรัวๆ เลยค่ะ' ทุกครั้งที่มีดราม่า",
+        "speechStyleEn": "High-pitched intro voice, says 'smash those hearts' whenever drama erupts",
+        "catchphraseTh": "คนดูโหวตแล้วค่ะ เจ็ดสิบเปอร์เซ็นต์ว่าคนเตียงบนเป็นคนร้าย!",
+        "catchphraseEn": "Viewers have voted: seventy percent say the upper bunk did it!",
+        "relationshipTh": "เพื่อนร่วมตู้ที่ทำให้คุณเป็นผู้ต้องสงสัยออนไลน์",
+        "relationshipEn": "Carriage-mate who made you an online suspect",
+        "secretTipTh": "นุ๊กแอบกินข้าวเหนียวไปสองคำตอนถ่ายคลิปรีวิวตู้เสบียง ถ้าคุณขอดูฟุตเทจตอนสามทุ่ม เธอจะหน้าเสีย",
+        "secretTipEn": "Nook sneaked two bites while filming the dining car; ask for her 9 PM footage and she goes pale",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "รถไฟถึงเชียงใหม่ก่อนกำหนด ครูแป๋วสั่งให้ทุกคนไปรวมตัวที่ล็อบบี้โรงแรมเดียวกัน และพบกล่องข้าวเหนียวเปล่าในกระเป๋าเดินทางที่ไม่มีใครยอมรับว่าเป็นเจ้าของ",
+    "plotTwistEn": "The train reaches Chiang Mai early, Teacher Paew gathers everyone in the same hotel lobby, and an empty sticky-rice box turns up in a suitcase nobody admits to owning.",
+    "carryOverItemTh": "ตั๋วรถไฟตู้นอนเตียงบนที่มีคราบกะทิ",
+    "carryOverItemEn": "Upper-Bunk Sleeper Ticket with Coconut Stain",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.sleeper-train",
+        "locationHeaderTh": "รถไฟตู้นอนสายเหนือ ตู้ที่ 9 เที่ยงคืน",
+        "locationHeaderEn": "Northbound Sleeper Train, Car 9, Midnight",
+        "narrationTh": "ล้อรถไฟกระทบรางดังกึกกัก ไฟสีส้มในตู้นอนส่องสลัว ครูแป๋วยืนกลางทางเดินพร้อมไฟฉายเหมือนกำลังตรวจห้องสอบ เมฆยืนข้างกล่องข้าวเหนียวว่างเปล่า นุ๊กยกมือถือไลฟ์จ่อหน้าคุณบนเตียงชั้นบน",
+        "narrationEn": "Train wheels clatter over the rails under dim orange light. Teacher Paew stands in the aisle with a flashlight as if supervising an exam. Mek stands by the empty sticky-rice box, and Nook thrusts her livestream at you on the upper bunk.",
+        "leadLineTh": "นักเรียนเตียงบน ครูเห็นเม็ดข้าวเหนียวติดผ้าห่มเธอหนึ่งเม็ด และกลิ่นกะทิลอยมาจากหมอน อธิบายให้ครูฟังเป็นประโยคที่สมบูรณ์",
+        "leadLineEn": "Upper-bunk student, I see one sticky rice grain on your blanket and smell coconut cream from your pillow. Explain to me in complete sentences.",
+        "choices": [
+          {
+            "id": "c1-formal",
+            "labelTh": "ตอบด้วยภาษาสุภาพที่สุดในชีวิตว่าคุณรับประทานขนมปังเท่านั้น",
+            "labelEn": "Reply in your most formal Thai that you partook of bread alone",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 0,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-shampoo",
+            "labelTh": "อ้างว่ากลิ่นกะทิมาจากแชมพูมะพร้าวสูตรใหม่ที่คุณใช้",
+            "labelEn": "Claim the coconut smell comes from your new coconut shampoo",
+            "tone": "playful",
+            "primaryDelta": 0,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-blanket",
+            "labelTh": "บอกว่าผ้าห่มรถไฟซักรวมกันทุกตู้ เม็ดข้าวอาจมาจากผู้โดยสารเมื่อวาน",
+            "labelEn": "Say train blankets are washed together, so the grain came from yesterday's passenger",
+            "tone": "bold",
+            "primaryDelta": 5,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.sleeper-train",
+        "locationHeaderTh": "ตู้เสบียง การสอบปากคำผู้โดยสาร",
+        "locationHeaderEn": "Dining Car, Questioning the Passengers",
+        "narrationTh": "ครูแป๋วต้อนทุกคนมานั่งในตู้เสบียงเหมือนเรียกนักเรียนเข้าห้องปกครอง นุ๊กประกาศว่าคนดูโหวตเจ็ดสิบเปอร์เซ็นต์ว่าคุณผิด เมฆกระซิบว่าเห็นเงาใครบางคนเดินไปตู้สุดท้าย",
+        "narrationEn": "Teacher Paew herds everyone into the dining car like students called to the dean's office. Nook announces that seventy percent of viewers find you guilty, and Mek whispers that he saw a shadow walk toward the last car.",
+        "leadLineTh": "มีคนเห็นเงาเดินไปตู้สุดท้ายตอนห้าทุ่ม และเตียงบนของเธอก็อยู่ใกล้ตู้สุดท้ายที่สุด นักเรียนจะแก้ข้อสอบข้อนี้ว่ายังไง",
+        "leadLineEn": "Someone saw a shadow heading to the last car at 11 PM, and your upper bunk is closest to it. How will you answer this exam question, student?",
+        "choices": [
+          {
+            "id": "c2-praise",
+            "labelTh": "ชมข้าวเหนียวมะม่วงฝีมือแม่เมฆจนเขายอมเล่าเรื่องเงาให้ชัดขึ้น",
+            "labelEn": "Praise Mek's mom's sticky rice until he describes the shadow clearly",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-footage",
+            "labelTh": "ขอดูฟุตเทจไลฟ์ของนุ๊กตอนสามทุ่มที่ถ่ายรีวิวตู้เสบียง",
+            "labelEn": "Ask to see Nook's 9 PM livestream footage from the dining car review",
+            "tone": "risky",
+            "primaryDelta": 5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.hotel-lobby",
+        "locationHeaderTh": "ล็อบบี้โรงแรมเชียงใหม่ หกโมงเช้า",
+        "locationHeaderEn": "Chiang Mai Hotel Lobby, 6 AM",
+        "narrationTh": "พลิกคดี! รถไฟถึงเชียงใหม่ก่อนกำหนด และทุกคนบังเอิญจองโรงแรมเดียวกัน ครูแป๋วสั่งเปิดกระเป๋าเดินทางกลางล็อบบี้ กล่องข้าวเหนียวเปล่าโผล่จากกระเป๋าสีชมพูที่ไม่มีใครยอมรับ",
+        "narrationEn": "Twist! The train arrives early and everyone happens to have booked the same hotel. Teacher Paew orders suitcases opened in the lobby, and an empty sticky-rice box pops out of a pink suitcase nobody claims.",
+        "leadLineTh": "กระเป๋าสีชมพูใบนี้ไม่มีป้ายชื่อ แต่มีสติกเกอร์ไลฟ์สตรีมติดอยู่ และมีกล่องข้าวเหนียว นักเรียน เธอจะช่วยครูไขข้อนี้หรือจะให้ครูหักคะแนนเธอแทน",
+        "leadLineEn": "This pink suitcase has no name tag, but a livestream sticker and a sticky-rice box. Student, will you help me solve this, or shall I deduct your points instead?",
+        "choices": [
+          {
+            "id": "c3-sticker",
+            "labelTh": "ชี้สติกเกอร์ไลฟ์บนกระเป๋าแล้วถามนุ๊กว่าคุ้นๆ ไหม",
+            "labelEn": "Point at the livestream sticker and ask Nook if it looks familiar",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-share",
+            "labelTh": "เสนอว่าทุกคนในตู้อาจกินไปคนละคำ แล้วชวนสารภาพพร้อมกัน",
+            "labelEn": "Suggest everyone in the car had one bite and invite a group confession",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-royal",
+            "labelTh": "ขอโอกาสครูแถลงด้วยภาษาราชาศัพท์ที่ถูกต้องทุกคำ",
+            "labelEn": "Ask Teacher Paew for a chance to testify in flawless formal royal vocabulary",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.hotel-lobby",
+        "locationHeaderTh": "โซฟาล็อบบี้ รวบตัวผู้ต้องสงสัย",
+        "locationHeaderEn": "Lobby Sofas, Gathering the Suspects",
+        "narrationTh": "ครูแป๋วจัดเก้าอี้เป็นวงกลมเหมือนห้องเรียนนั่งพื้น นุ๊กปิดไลฟ์แล้วบอกว่าเน็ตหลุด เมฆยิ้มเศร้าๆ บอกว่าแม่ทำข้าวเหนียวให้ใหม่ได้ พนักงานโรงแรมยืนงงถือแก้วน้ำต้อนรับ",
+        "narrationEn": "Teacher Paew arranges the chairs in a circle like a floor-seated classroom. Nook ends her stream, claiming the signal dropped. Mek smiles sadly, saying his mom can make more sticky rice, while hotel staff stand bewildered holding welcome drinks.",
+        "leadLineTh": "ครูจะให้โอกาสสุดท้าย ใครอยากแก้คำตอบก่อนครูประกาศผลสอบ ยกมือขึ้น นักเรียนเตียงบน เธอยกมือหรือเปล่า",
+        "leadLineEn": "One last chance. Whoever wants to revise their answer before I announce results, raise your hand. Upper-bunk student, is that your hand?",
+        "choices": [
+          {
+            "id": "c4-forgive",
+            "labelTh": "ขอให้ทุกคนช่วยกันซื้อข้าวเหนียวมะม่วงเชียงใหม่ให้เมฆแทนการหาคนผิด",
+            "labelEn": "Ask everyone to chip in for Chiang Mai mango sticky rice for Mek instead of blame",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-accuse",
+            "labelTh": "ไล่เรียงหลักฐานทั้งคืนแบบนักสืบจนนุ๊กต้องยอมรับออกไลฟ์",
+            "labelEn": "Lay out the night's evidence like a detective until Nook confesses on stream",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.hotel-lobby",
+        "locationHeaderTh": "ประกาศผลสอบคดีข้าวเหนียวมะม่วง",
+        "locationHeaderEn": "Exam Results of the Sticky Rice Case",
+        "narrationTh": "แสงเช้าเชียงใหม่ส่องผ่านหน้าต่างล็อบบี้ ครูแป๋วหยิบปากกาแดงออกมาจากกระเป๋าอย่างช้าๆ ทุกคนกลั้นหายใจเหมือนรอผลสอบปลายภาค ชะตาของคุณขึ้นอยู่กับทุกคำแถตลอดคืน",
+        "narrationEn": "Chiang Mai morning light pours through the lobby windows. Teacher Paew slowly draws a red pen from her bag, and everyone holds their breath as if awaiting final exam results. Your fate rests on every excuse of the night.",
+        "leadLineTh": "ครูตรวจคำตอบทุกคนเรียบร้อยแล้ว คะแนนของนักเรียนเตียงบนคือ...",
+        "leadLineEn": "I have graded everyone's answers. The upper-bunk student's score is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "นักเรียนดีเด่นสายสืบ",
+        "titleEn": "Honor Student of Sleuthing",
+        "epilogueTh": "ครูแป๋วให้คะแนนเต็มกับภาษาสุภาพและน้ำใจของคุณ ทุกคนลงขันซื้อข้าวเหนียวมะม่วงเชียงใหม่ให้เมฆสามกล่อง และครูชวนคุณเป็นผู้ช่วยนักสืบประจำทริปถัดไป",
+        "epilogueEn": "Teacher Paew gives full marks for your polite speech and kindness. Everyone chips in for three boxes of Chiang Mai mango sticky rice for Mek, and she invites you as her assistant sleuth on the next trip.",
+        "badgeTh": "นักเรียนดีเด่นตู้ 9",
+        "badgeEn": "Car 9 Honor Student",
+        "secret": false,
+        "unlockHintTh": "รักษาความเอ็นดูของครูให้สูงด้วยภาษาสุภาพและน้ำใจ",
+        "unlockHintEn": "Keep Teacher Paew's Fondness high with polite speech and kindness"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ผู้ต้องสงสัยขวัญใจคนดูไลฟ์",
+        "titleEn": "The Livestream Audience's Favorite Suspect",
+        "epilogueTh": "ครูแป๋วยังหักคะแนนความประพฤติคุณ แต่คนดูไลฟ์ของนุ๊กรักคำแถเรื่องแชมพูมะพร้าวจนโหวตให้คุณพ้นผิด แบรนด์แชมพูส่งของมาให้ถึงล็อบบี้โรงแรม",
+        "epilogueEn": "Teacher Paew still docks your conduct points, but Nook's viewers love the coconut-shampoo excuse so much they vote you innocent, and a shampoo brand sends products to the hotel lobby.",
+        "badgeTh": "พรีเซนเตอร์แชมพูจำเป็น",
+        "badgeEn": "Accidental Shampoo Ambassador",
+        "secret": false,
+        "unlockHintTh": "ปั่นยอดวิวไลฟ์ให้สูงแม้ครูจะไม่ค่อยเอ็นดู",
+        "unlockHintEn": "Push Stream Views high even without much of Teacher Paew's fondness"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "สอบตกคดีข้าวเหนียว",
+        "titleEn": "Failed the Sticky Rice Exam",
+        "epilogueTh": "คุณสะกดคำว่ากะทิผิดระหว่างแถลง ครูแป๋ววงปากกาแดงกลางอากาศ นุ๊กประกาศผลโหวตเก้าสิบเปอร์เซ็นต์ว่าคุณผิด และคุณต้องล้างจานตู้เสบียงขากลับทั้งเที่ยว",
+        "epilogueEn": "You misspell coconut cream mid-testimony, Teacher Paew circles it in red midair, Nook announces ninety percent of viewers find you guilty, and you wash dining-car dishes for the whole ride home.",
+        "badgeTh": "นักเรียนซ่อมคดี",
+        "badgeEn": "Remedial Suspect",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความเอ็นดูของครูและยอดวิวตกพร้อมกัน",
+        "unlockHintEn": "Let both Teacher Paew's Fondness and Stream Views collapse"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ทุกคนกินคนละคำ",
+        "titleEn": "Everyone Had One Bite",
+        "epilogueTh": "คำชวนสารภาพพร้อมกันทำให้ความจริงหลุด ทุกคนในตู้แอบกินคนละคำ รวมถึงครูแป๋วเอง ครูหัวเราะครั้งแรกในรอบสิบปีแล้วพาทั้งตู้ไปกินข้าวเหนียวมะม่วงร้านดังเลี้ยงเมฆ",
+        "epilogueEn": "Your group-confession idea cracks it: everyone in the car sneaked one bite, including Teacher Paew herself. She laughs for the first time in ten years and treats the whole car, and Mek, to famous mango sticky rice.",
+        "badgeTh": "สมรู้ร่วมคิดทั้งตู้",
+        "badgeEn": "Whole-Carriage Conspiracy",
+        "secret": true,
+        "unlockHintTh": "เสนอให้ทุกคนสารภาพพร้อมกันในล็อบบี้แล้วเลือกทางใจดีตอนจบ",
+        "unlockHintEn": "Propose a group confession in the lobby, then choose kindness at the end"
+      }
+    ],
+    "situationsTh": [
+      "มีเม็ดข้าวเหนียวติดผ้าห่มบนเตียงชั้นบนของคุณ",
+      "ครูเกษียณสายสืบเรียกทุกคนว่านักเรียนและแก้คำผิดทุกประโยค",
+      "บล็อกเกอร์ให้คนดูไลฟ์โหวตว่าใครเป็นคนร้าย",
+      "กล่องข้าวเหนียวเปล่าโผล่ในกระเป๋าที่ไม่มีใครยอมรับ"
+    ],
+    "situationsEn": [
+      "A sticky rice grain is stuck to your upper-bunk blanket",
+      "A retired teacher sleuth calls everyone student and corrects every sentence",
+      "A vlogger lets her live viewers vote on the culprit",
+      "An empty sticky-rice box turns up in an unclaimed suitcase"
+    ],
+    "words": {
+      "must": ["ข้าวเหนียว", "รถไฟ", "เตียงบน", "กะทิ", "นักเรียน"],
+      "banned": ["กิน", "หิว", "มะม่วง", "ไม่รู้", "ขอโทษ"]
+    },
+    "directorSecretNotes": [
+      "Every passenger in Car 9 took one bite, including Teacher Paew; a group-confession approach should unlock the truth.",
+      "Teacher Paew rewards correct, formal Thai and punishes slang or misused words.",
+      "Nook owns the pink suitcase and will deny it until shown her own livestream sticker."
+    ]
+  },
+  {
+    "id": "s05-principal-toupee-case",
+    "episodeNumber": 48,
+    "seasonId": "s05-detective-court",
+    "flagship": false,
+    "titleTh": "นักสืบจิ๋วกับคดีวิกผมผู้อำนวยการ",
+    "titleEn": "The Teen Detective and the Principal's Toupee",
+    "hookTh": "วิกผมผู้อำนวยการหายไประหว่างเคารพธงชาติ นักสืบประจำชมรมสืบสวนของโรงเรียนชี้นิ้วมาที่คุณ เพราะเห็นคุณถือไม้กวาดขนไก่เดินผ่านห้อง ผอ.",
+    "hookEn": "The principal's toupee vanished during the flag ceremony, and the school detective club's star points at you because you were seen passing his office with a feather duster.",
+    "tropeInspirationTh": "นักเรียนอัจฉริยะนักสืบที่ไขคดีได้ทุกครั้งพร้อมประโยคเท่ๆ",
+    "tropeInspirationEn": "Genius student detective who solves every case with a cool one-liner",
+    "difficulty": 1,
+    "estimatedMinutes": 10,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.principal-office",
+    "secondaryBackdropId": "backdrop.school-football-field",
+    "bgmId": "audio.bgm.lobby",
+    "relationship": {
+      "primaryLabelTh": "ความมั่นใจของนักสืบจิ๋ว",
+      "primaryLabelEn": "Teen Detective's Certainty",
+      "secondaryLabelTh": "เสียงหัวเราะทั้งโรงเรียน",
+      "secondaryLabelEn": "Whole-School Laughter",
+      "startPrimary": 60,
+      "startSecondary": 40,
+      "initialStatusTh": "นักสืบชมรมชี้นิ้วมาที่ไม้กวาดขนไก่ในมือคุณ",
+      "initialStatusEn": "The club detective points at the duster in your hand"
+    },
+    "cast": [
+      {
+        "id": "detective-tae",
+        "role": "lead",
+        "nameTh": "เต้ นักสืบประจำชมรม",
+        "nameEn": "Tae of the Detective Club",
+        "titleTh": "ประธานชมรมสืบสวนผู้ไม่เคยไขคดีผิด",
+        "titleEn": "Detective Club President Who Has Never Been Wrong",
+        "assetId": "avatar.u1-highschool",
+        "personalityTh": "มั่นใจในตัวเองเกินวัย ชอบดันแว่นที่ไม่มีเลนส์ และเชื่อว่าความจริงมีหนึ่งเดียวเสมอ",
+        "personalityEn": "Confident beyond his years, pushes up lens-less glasses and insists there is always one truth",
+        "speechStyleTh": "พูดเหมือนบรรยายตอนจบการ์ตูน ชอบชี้นิ้วตรงๆ และเว้นจังหวะก่อนประโยคเฉลย",
+        "speechStyleEn": "Talks like a cartoon finale narrator, points straight ahead and pauses before every reveal",
+        "catchphraseTh": "ความลับทุกอย่างมีร่องรอย... และร่องรอยนั้นชี้มาที่นายนั่นแหละ!",
+        "catchphraseEn": "Every secret leaves a trail... and that trail points right at you!",
+        "relationshipTh": "นักสืบรุ่นน้องที่อยากปิดคดีแรกของเทอม",
+        "relationshipEn": "Junior detective desperate to close his first case of the term",
+        "secretTipTh": "เต้ยอมรับความผิดพลาดได้ถ้าคุณให้เขาเป็นคนเฉลยคดีจริงเองตอนจบ",
+        "secretTipEn": "Tae can accept being wrong if you let him deliver the real solution himself",
+        "isGossipRisk": false
+      },
+      {
+        "id": "captain-joke",
+        "role": "ally",
+        "nameTh": "กัปตันโจ๊ก ตัวตลกประจำห้อง",
+        "nameEn": "Captain Joke the Class Clown",
+        "titleTh": "หัวหน้าห้องสายฮาที่อยู่กับคุณตอนเคารพธงชาติ",
+        "titleEn": "Comedic Class Leader Who Was With You at Flag Time",
+        "assetId": "cast.classroom-r301.captain-joke.neutral",
+        "personalityTh": "ร่าเริงเกินเหตุ เปลี่ยนทุกสถานการณ์ให้เป็นมุกตลก แต่รักเพื่อนสุดใจ",
+        "personalityEn": "Excessively cheerful, turns every situation into a joke, but fiercely loyal to friends",
+        "speechStyleTh": "พูดเป็นมุกตลอดเวลา เล่นคำจนครูต้องถอนหายใจ และหัวเราะก่อนจบมุกตัวเอง",
+        "speechStyleEn": "Speaks almost entirely in puns that make teachers sigh, laughs before finishing his own jokes",
+        "catchphraseTh": "วิกหายไม่ต้องห่วง ผอ.ยังมีหัวใจที่เต็มไปด้วยผมรัก... เอ้ย ความรัก!",
+        "catchphraseEn": "Don't worry about the toupee, the principal still has a heart full of hair... I mean, love!",
+        "relationshipTh": "เพื่อนสนิทและพยานอลิบาย",
+        "relationshipEn": "Best friend and alibi witness",
+        "secretTipTh": "กัปตันโจ๊กเห็นอีกาบินผ่านเสาธงตอนเพลงชาติ ถ้าคุณหัวเราะมุกเขาก่อน เขาจะจำเรื่องนี้ได้",
+        "secretTipEn": "Joke saw a crow fly past the flagpole during the anthem; laugh at his pun first and he'll remember it",
+        "isGossipRisk": false
+      },
+      {
+        "id": "gossip-queen-fon",
+        "role": "gossip",
+        "nameTh": "ฝน ราชินีเม้าท์ประจำ ม.5",
+        "nameEn": "Fon the Grade 11 Gossip Queen",
+        "titleTh": "แอดมินเพจคำสารภาพของโรงเรียน",
+        "titleEn": "Admin of the School's Anonymous Confessions Page",
+        "assetId": "cast.classroom-r301.gossip-queen.neutral",
+        "personalityTh": "รู้ทุกเรื่องในโรงเรียนก่อนครูฝ่ายปกครอง ชอบโพสต์ข่าวพร้อมอีโมจิตกใจสิบตัว",
+        "personalityEn": "Knows school news before the discipline teacher, posts updates with ten shocked emojis",
+        "speechStyleTh": "พูดเร็วติดคำว่า 'ตายแล้ว' และ 'จริงปะเนี่ย' ก่อนจะพิมพ์ทุกอย่างลงเพจ",
+        "speechStyleEn": "Talks fast with 'oh my god' and 'for real?' before typing everything onto her page",
+        "catchphraseTh": "ตายแล้ว! เรื่องนี้ต้องขึ้นเพจภายในห้านาที!",
+        "catchphraseEn": "Oh my god! This goes on the page within five minutes!",
+        "relationshipTh": "เพื่อนร่วมชั้นที่ทำให้คุณดังทั้งโรงเรียน",
+        "relationshipEn": "Classmate who made you school-famous",
+        "secretTipTh": "ฝนถ่ายรูปเสาธงไว้ตอนเพลงชาติเพื่อลงเพจ ถ้าคุณขอดูรูปซูม เธอจะเห็นอะไรบางอย่างบนยอดเสา",
+        "secretTipEn": "Fon photographed the flagpole during the anthem; ask her to zoom in and she'll spot something at the top",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "เต้พาทุกคนไปที่สนามฟุตบอล เพราะเห็นวิกผมสีดำลอยอยู่บนยอดเสาประตู และรังอีกาที่อยู่บนนั้นก็นุ่มฟูผิดปกติ",
+    "plotTwistEn": "Tae leads everyone to the football field after spotting a black toupee atop the goalpost, where a crow's nest looks suspiciously fluffy.",
+    "carryOverItemTh": "ไม้กวาดขนไก่ของเวรทำความสะอาด",
+    "carryOverItemEn": "Cleaning-Duty Feather Duster",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.principal-office",
+        "locationHeaderTh": "ห้องผู้อำนวยการ หลังเคารพธงชาติ",
+        "locationHeaderEn": "Principal's Office, After the Flag Ceremony",
+        "narrationTh": "ผอ.นั่งเอามือกุมศีรษะที่โล่งเตียนอยู่หลังโต๊ะ เต้ยืนกลางห้องพร้อมแว่นไร้เลนส์และนิ้วที่ชี้มาที่คุณ กัปตันโจ๊กกลั้นหัวเราะจนตัวสั่น ฝนพิมพ์โพสต์เพจคำสารภาพไปแล้วครึ่งทาง",
+        "narrationEn": "The principal sits behind his desk cradling his newly bare head. Tae stands center-room in lens-less glasses, finger pointed at you. Captain Joke shakes from holding in laughter, and Fon has already half-typed a confessions-page post.",
+        "leadLineTh": "เคารพธงชาติจบตอนแปดโมงห้านาที วิกหายตอนแปดโมงสาม และนายถือไม้กวาดขนไก่เดินผ่านห้องนี้ตอนแปดโมงสองพอดี ความจริงมีหนึ่งเดียว!",
+        "leadLineEn": "The ceremony ended at 8:05. The toupee vanished at 8:03. And you walked past this office holding a feather duster at exactly 8:02. There is only one truth!",
+        "choices": [
+          {
+            "id": "c1-duty",
+            "labelTh": "ชูตารางเวรทำความสะอาดให้ดูว่าวันนี้คุณต้องปัดฝุ่นห้อง ผอ.จริงๆ",
+            "labelEn": "Show the cleaning roster proving you had to dust the principal's office today",
+            "tone": "sweet",
+            "primaryDelta": -10,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-duster",
+            "labelTh": "อ้างว่าไม้กวาดขนไก่ของคุณขนฟูเกินไป ใครเห็นก็นึกว่าวิก",
+            "labelEn": "Claim your duster is so fluffy that people mistake it for the toupee",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-joke",
+            "labelTh": "หัวเราะมุกของกัปตันโจ๊กเสียงดังให้เขาอารมณ์ดีพอจะช่วยคุณ",
+            "labelEn": "Laugh loudly at Captain Joke's pun so he's in the mood to help you",
+            "tone": "risky",
+            "primaryDelta": 0,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.principal-office",
+        "locationHeaderTh": "หน้าตู้รางวัลในห้อง ผอ.",
+        "locationHeaderEn": "By the Trophy Cabinet in the Principal's Office",
+        "narrationTh": "เต้เดินวนรอบคุณช้าๆ แล้วหยิบขนสีดำเส้นเล็กจากไม้กวาดขนไก่ขึ้นมาส่องกับแสงแดด ผอ.ร้องเสียงหลงว่าเป็นผมของเขา กัปตันโจ๊กกระซิบว่าเห็นนกบินผ่านเสาธงแต่จำไม่ได้ว่านกอะไร",
+        "narrationEn": "Tae slowly circles you, plucks a thin black strand from your feather duster and holds it to the sunlight. The principal squeaks that it's his hair. Captain Joke whispers that he saw a bird fly by the flagpole but can't recall what kind.",
+        "leadLineTh": "เส้นขนสีดำบนไม้กวาดของนาย ยาวเท่าผมวิก ผอ.เป๊ะ จะอธิบายยังไง ห้ามบอกว่าขนไก่ดำตามธรรมชาตินะ",
+        "leadLineEn": "A black strand on your duster, exactly as long as the principal's toupee hair. Explain it, and don't you dare say it's naturally black chicken feather.",
+        "choices": [
+          {
+            "id": "c2-feather",
+            "labelTh": "ยืนยันหนักแน่นว่ามันคือขนไก่ดำตามธรรมชาติจริงๆ ไก่บ้านยายคุณ",
+            "labelEn": "Insist it truly is natural black chicken feather from Grandma's hens",
+            "tone": "bold",
+            "primaryDelta": 0,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-bird",
+            "labelTh": "ช่วยกัปตันโจ๊กนึกว่านกที่บินผ่านเสาธงตัวดำ ปากแหลม และชอบของฟู",
+            "labelEn": "Help Captain Joke recall the bird was black, sharp-beaked and loves fluffy things",
+            "tone": "sweet",
+            "primaryDelta": -15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.school-football-field",
+        "locationHeaderTh": "สนามฟุตบอลโรงเรียน ใต้เสาประตู",
+        "locationHeaderEn": "School Football Field, Under the Goalpost",
+        "narrationTh": "พลิกคดี! เต้วิ่งนำทุกคนออกไปสนามฟุตบอลเพราะเห็นของสีดำบนยอดเสาประตู นักเรียนทั้งโรงเรียนแห่มายืนดูขอบสนาม อีกาตัวใหญ่นั่งบนรังที่ฟูผิดปกติ และส่งเสียงร้องราวกับหัวเราะเยาะ",
+        "narrationEn": "Twist! Tae sprints everyone out to the football field after spotting something black atop the goalpost. The entire school crowds the sidelines as a big crow perches on an unusually fluffy nest, cawing as if laughing at you all.",
+        "leadLineTh": "เดี๋ยวนะ... บนยอดเสามีรังอีกาที่ฟูเกินธรรมชาติ แต่ยังไม่มีหลักฐานว่านายไม่ได้เอาวิกไปวางเอง พิสูจน์มา!",
+        "leadLineEn": "Wait... there's an unnaturally fluffy crow's nest up there. But there's no proof you didn't put the toupee there yourself. Prove it!",
+        "choices": [
+          {
+            "id": "c3-photo",
+            "labelTh": "ขอให้ฝนซูมรูปเสาธงตอนเพลงชาติเพื่อหาเงาอีกาคาบของ",
+            "labelEn": "Ask Fon to zoom her anthem photo to find the crow carrying something",
+            "tone": "bold",
+            "primaryDelta": -20,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-climb",
+            "labelTh": "อาสาปีนเสาประตูขึ้นไปเอาวิกคืนเองต่อหน้านักเรียนทั้งโรงเรียน",
+            "labelEn": "Volunteer to climb the goalpost yourself in front of the whole school",
+            "tone": "risky",
+            "primaryDelta": -5,
+            "secondaryDelta": 30,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-tae",
+            "labelTh": "บอกเต้ว่าเขาใกล้ไขคดีได้แล้ว และควรเป็นคนเฉลยเรื่องอีกาเอง",
+            "labelEn": "Tell Tae he's close to solving it and should be the one to reveal the crow",
+            "tone": "sweet",
+            "primaryDelta": -10,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.school-football-field",
+        "locationHeaderTh": "ขอบสนามฟุตบอล นักเรียนทั้งโรงเรียนจ้องมอง",
+        "locationHeaderEn": "Football Sidelines, the Whole School Watching",
+        "narrationTh": "ภารโรงยกบันไดยาวมาพิงเสาประตู ผอ.ยืนเอามือปิดหัวท่ามกลางแดดเปรี้ยง ฝนโพสต์รูปรังอีกาลงเพจจนยอดไลก์พุ่ง เต้ยืนเงียบครั้งแรกในชีวิต",
+        "narrationEn": "The janitor leans a tall ladder on the goalpost. The principal stands in blazing sun covering his head. Fon posts the crow's-nest photo and likes skyrocket, while Tae stands silent for the first time in his life.",
+        "leadLineTh": "ถ้าคนร้ายคืออีกาจริง... นักสืบอย่างผมก็ไขคดีผิดเป็นครั้งแรก นายมีอะไรจะบอกผมก่อนความจริงจะตกลงมาจากเสาไหม",
+        "leadLineEn": "If the culprit really is a crow... then I've solved a case wrong for the first time. Anything to tell me before the truth falls off that post?",
+        "choices": [
+          {
+            "id": "c4-comfort",
+            "labelTh": "ปลอบเต้ว่านักสืบเก่งๆ ทุกคนเคยพลาด และชวนเขาเข้าชมรมกับคุณ",
+            "labelEn": "Comfort Tae that every great detective errs, and offer to join his club",
+            "tone": "sweet",
+            "primaryDelta": -15,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-pun",
+            "labelTh": "ปิดคดีด้วยมุกของกัปตันโจ๊กว่าอีกาตัวนี้แค่อยากได้ทรงผมใหม่",
+            "labelEn": "Close with Captain Joke's pun that the crow just wanted a new hairstyle",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.school-football-field",
+        "locationHeaderTh": "เฉลยคดีวิกผมกลางสนามฟุตบอล",
+        "locationHeaderEn": "The Toupee Case Revealed on the Football Field",
+        "narrationTh": "ภารโรงปีนถึงยอดเสา อีกาบินหนีพร้อมเสียงร้องยาว นักเรียนทั้งโรงเรียนเงียบกริบ ผอ.เงยหน้ามองฟ้า ชะตาของคุณขึ้นอยู่กับทุกคำแถตั้งแต่ห้อง ผอ.จนถึงขอบสนาม",
+        "narrationEn": "The janitor reaches the top and the crow flees with a long caw. The whole school falls silent as the principal looks skyward. Your fate rests on every excuse from his office to the sidelines.",
+        "leadLineTh": "ความจริงมีหนึ่งเดียว... และวันนี้ความจริงนั้นก็คือ...",
+        "leadLineEn": "There is only one truth... and today that truth is...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "คู่หูนักสืบชมรมคนใหม่",
+        "titleEn": "The Detective Club's New Partner",
+        "epilogueTh": "วิกผมถูกพบในรังอีกาพร้อมไข่สามฟอง ผอ.ยอมยกวิกให้อีกาเป็นที่นอน เต้ยอมรับความผิดพลาดอย่างสง่างามและแต่งตั้งคุณเป็นคู่หูนักสืบประจำชมรม",
+        "epilogueEn": "The toupee is found in the crow's nest cradling three eggs. The principal donates it to the crow as bedding, and Tae gracefully admits his mistake and names you his official detective partner.",
+        "badgeTh": "คู่หูนักสืบชมรม",
+        "badgeEn": "Detective Club Partner",
+        "secret": false,
+        "unlockHintTh": "ลดความมั่นใจของนักสืบจิ๋วลงด้วยความใจดีและหลักฐาน",
+        "unlockHintEn": "Lower the Teen Detective's Certainty with kindness and evidence"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ตำนานไม้กวาดขนไก่ดำ",
+        "titleEn": "Legend of the Black Feather Duster",
+        "epilogueTh": "เต้ยังไม่ปักใจว่าคุณบริสุทธิ์ แต่ทั้งโรงเรียนหัวเราะกับเรื่องไก่ดำบ้านยายจนคุณกลายเป็นมีมประจำปี เพจของฝนยอดไลก์ทะลุหมื่น และคุณรอดเพราะไม่มีใครจริงจังได้อีกแล้ว",
+        "epilogueEn": "Tae still isn't sure you're innocent, but the whole school laughs so hard at Grandma's black hens that you become the meme of the year. Fon's page passes ten thousand likes, and you survive because nobody can stay serious.",
+        "badgeTh": "มีมประจำโรงเรียน",
+        "badgeEn": "School Meme of the Year",
+        "secret": false,
+        "unlockHintTh": "ปั่นเสียงหัวเราะทั้งโรงเรียนให้สูงสุดแม้นักสืบยังมั่นใจ",
+        "unlockHintEn": "Max out Whole-School Laughter even while the detective stays certain"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ทำเวรปัดฝุ่นห้อง ผอ.ทั้งเทอม",
+        "titleEn": "Dusting the Principal's Office All Term",
+        "epilogueTh": "อีกาบินหนีไปพร้อมวิกก่อนใครจะพิสูจน์อะไรได้ เต้ยืนยันว่าความจริงมีหนึ่งเดียวและชี้มาที่คุณ ผอ.สั่งให้คุณทำเวรห้องปกครองจนจบเทอม พร้อมไม้กวาดขนไก่คู่ใจ",
+        "epilogueEn": "The crow flies off with the toupee before anything is proven. Tae insists there is one truth and points at you, and the principal assigns you office cleaning duty for the rest of term, faithful duster in hand.",
+        "badgeTh": "เวรประจำห้อง ผอ.",
+        "badgeEn": "Permanent Office Duty",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้นักสืบมั่นใจสุดขีดและไม่มีใครหัวเราะ",
+        "unlockHintEn": "Let the detective stay fully certain while nobody laughs"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ผอ.ทรงผมใหม่ขวัญใจนักเรียน",
+        "titleEn": "The Principal's Beloved New Look",
+        "epilogueTh": "เต้เฉลยเรื่องอีกาได้อย่างเท่ ผอ.ตัดสินใจไม่ใส่วิกอีกต่อไปและได้รับเสียงปรบมือทั้งสนาม นักเรียนโหวตให้ทรงศีรษะใหม่เป็นลุคแห่งปี และขอบคุณคุณที่ทำให้ ผอ.มั่นใจในตัวเอง",
+        "epilogueEn": "Tae coolly reveals the crow. The principal decides to stop wearing toupees and earns a standing ovation; students vote his new look the style of the year and thank you for boosting his confidence.",
+        "badgeTh": "ผู้ปลดล็อกความมั่นใจ ผอ.",
+        "badgeEn": "Principal's Confidence Coach",
+        "secret": true,
+        "unlockHintTh": "ให้นักสืบจิ๋วเป็นคนเฉลยเอง แล้วปลอบใจเขาตอนจบ",
+        "unlockHintEn": "Let the teen detective deliver the reveal, then comfort him at the end"
+      }
+    ],
+    "situationsTh": [
+      "วิกผม ผอ.หายระหว่างเคารพธงชาติ",
+      "นักสืบชมรมเห็นคุณถือไม้กวาดขนไก่เดินผ่านห้อง ผอ.ตอนแปดโมงสอง",
+      "มีเส้นขนสีดำติดไม้กวาดของคุณ",
+      "แอดมินเพจคำสารภาพพิมพ์โพสต์เรื่องคุณไปแล้วครึ่งทาง"
+    ],
+    "situationsEn": [
+      "The principal's toupee vanished during the flag ceremony",
+      "The club detective saw you pass the principal's office with a duster at 8:02",
+      "A black strand is stuck to your feather duster",
+      "The confessions-page admin has half-written a post about you"
+    ],
+    "words": {
+      "must": ["วิก", "อีกา", "ไม้กวาด", "เสาธง", "ชมรม"],
+      "banned": ["หัวล้าน", "ขโมย", "ไม่ใช่ผม", "ซ่อน", "แกล้ง"]
+    },
+    "directorSecretNotes": [
+      "A crow took the toupee from the open window during the anthem and is using it to line its nest.",
+      "Tae's Certainty should drop when the player offers kindness or evidence, and spike when the player mocks him.",
+      "Never let jokes mock baldness itself; the humor is the crow, the duster and Tae's dramatic deductions."
+    ]
+  },
+  {
+    "id": "s05-forty-onigiri-interrogation",
+    "episodeNumber": 49,
+    "seasonId": "s05-detective-court",
+    "flagship": false,
+    "titleTh": "ตำรวจดีตำรวจร้ายคนเดียวกับข้าวปั้นสี่สิบก้อน",
+    "titleEn": "Good Cop, Bad Cop, Same Cop, Forty Rice Balls",
+    "hookTh": "ตีสองคุณถูกจับได้คาร้านสะดวกซื้อพร้อมข้าวปั้นสี่สิบก้อนในตะกร้า วันเดียวกับที่ร้านโดนแจ้งว่าสินค้าหมดชั้นแบบลึกลับทุกคืน",
+    "hookEn": "At 2 AM you're caught in a convenience store with forty rice balls in your basket, the same day the shop reported its shelves mysteriously emptying every night.",
+    "tropeInspirationTh": "การสอบสวนแบบตำรวจดีกับตำรวจร้ายที่สลับบทกันกดดัน",
+    "tropeInspirationEn": "Classic good-cop bad-cop interrogation tag team",
+    "difficulty": 3,
+    "estimatedMinutes": 13,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.convenience-store-2am",
+    "secondaryBackdropId": "backdrop.interrogation-room",
+    "bgmId": "audio.bgm.tension",
+    "relationship": {
+      "primaryLabelTh": "ความใจดีของตำรวจดี",
+      "primaryLabelEn": "Good Cop's Kindness",
+      "secondaryLabelTh": "ความโหดของตำรวจร้าย",
+      "secondaryLabelEn": "Bad Cop's Fury",
+      "startPrimary": 50,
+      "startSecondary": 50,
+      "initialStatusTh": "ตะกร้าของคุณมีข้าวปั้นสี่สิบก้อนเรียงเป็นภูเขา",
+      "initialStatusEn": "Your basket holds a mountain of forty rice balls"
+    },
+    "cast": [
+      {
+        "id": "officer-sompong",
+        "role": "lead",
+        "nameTh": "ดาบสมปอง สองบุคลิก",
+        "nameEn": "Sergeant Sompong Two-Faces",
+        "titleTh": "ตำรวจกะดึกที่เล่นทั้งบทดีและบทร้ายคนเดียว",
+        "titleEn": "Night-Shift Cop Who Plays Both Good and Bad Cop Alone",
+        "assetId": "character.gen-1f3449",
+        "personalityTh": "คู่หูลาป่วยจึงต้องเล่นสองบทเอง ใส่หมวกแก๊ปเป็นตำรวจร้าย ถอดหมวกเป็นตำรวจดี บางทีก็สับสนตัวเอง",
+        "personalityEn": "His partner called in sick so he plays both roles: cap on is bad cop, cap off is good cop, sometimes he confuses himself",
+        "speechStyleTh": "ตำรวจร้ายตะโกนห้วนๆ ตำรวจดีพูดหวานเรียกลูกเรียกหลาน และชอบเปลี่ยนกลางประโยค",
+        "speechStyleEn": "Bad cop barks curtly, good cop coos like a kindly uncle, often switching mid-sentence",
+        "catchphraseTh": "(ใส่หมวก) พูดมาเดี๋ยวนี้! (ถอดหมวก) ใจเย็นๆ นะหลาน หิวน้ำไหม",
+        "catchphraseEn": "(Cap on) Talk, now! (Cap off) Easy there, kiddo, want some water?",
+        "relationshipTh": "ตำรวจที่จับคุณได้คาร้าน",
+        "relationshipEn": "Officer who caught you in the store",
+        "secretTipTh": "ถ้าคุณทำให้ดาบสมปองสับสนว่าตอนนี้ใส่หมวกหรือไม่ เขาจะเผลอเล่าข้อมูลคดีให้ฟัง",
+        "secretTipEn": "Confuse Sompong about whether his cap is on and he'll accidentally leak case details",
+        "isGossipRisk": false
+      },
+      {
+        "id": "clerk-ning",
+        "role": "ally",
+        "nameTh": "หนิง พนักงานกะดึก",
+        "nameEn": "Ning the Night-Shift Clerk",
+        "titleTh": "พนักงานร้านสะดวกซื้อที่ง่วงตลอดกาล",
+        "titleEn": "Eternally Sleepy Convenience Store Clerk",
+        "assetId": "avatar.u2-sleepy",
+        "personalityTh": "ง่วงจนตาจะปิด แต่จำลูกค้าประจำได้ทุกคน และรู้ว่าใครชอบกินอะไร",
+        "personalityEn": "So sleepy her eyes barely open, yet remembers every regular and exactly what they buy",
+        "speechStyleTh": "พูดช้าลากเสียงยาว หาวกลางประโยค และพูดว่า 'รับถุงไหมคะ' แม้ไม่มีใครซื้ออะไร",
+        "speechStyleEn": "Slow drawn-out speech, yawns mid-sentence, asks 'need a bag?' even when nobody's buying",
+        "catchphraseTh": "หาววว... รับถุงไหมคะ... อ้อ ไม่ได้ซื้อเหรอคะ",
+        "catchphraseEn": "Yawn... need a bag?... oh, you're not buying anything?",
+        "relationshipTh": "พนักงานที่รู้ว่าคุณเป็นลูกค้าประจำ",
+        "relationshipEn": "Clerk who knows you as a regular",
+        "secretTipTh": "หนิงรู้ว่าคุณซื้อข้าวปั้นไปแจกคนขับรถส่งของทุกคืน ถ้าคุณปลุกเธอด้วยกาแฟเย็น เธอจะยืนยันให้",
+        "secretTipEn": "Ning knows you buy rice balls nightly to hand out to delivery riders; wake her with iced coffee and she'll vouch",
+        "isGossipRisk": false
+      },
+      {
+        "id": "rider-tong",
+        "role": "gossip",
+        "nameTh": "พี่ต๋อง ไรเดอร์สายข่าว",
+        "nameEn": "Big Bro Tong the News-Hound Rider",
+        "titleTh": "ไรเดอร์ส่งอาหารผู้รู้ข่าวทุกซอยในเมือง",
+        "titleEn": "Delivery Rider Who Knows Every Alley's News",
+        "assetId": "character.gen-98bcc0",
+        "personalityTh": "ขี่มอเตอร์ไซค์ทั้งคืนจนรู้ทุกเรื่อง ชอบเล่าข่าวในกลุ่มไรเดอร์เร็วกว่าส่งอาหาร",
+        "personalityEn": "Rides all night so he knows everything, spreads news in the rider group faster than he delivers food",
+        "speechStyleTh": "พูดเหมือนวิทยุสื่อสาร ขึ้นต้นด้วย 'แจ้งข่าวด่วน' และจบด้วย 'เปลี่ยน'",
+        "speechStyleEn": "Talks like a two-way radio, opens with 'urgent bulletin' and ends with 'over'",
+        "catchphraseTh": "แจ้งข่าวด่วน! คนแจกข้าวปั้นโดนตำรวจหิ้วไปแล้ว เปลี่ยน!",
+        "catchphraseEn": "Urgent bulletin! The rice-ball giver just got hauled in by police, over!",
+        "relationshipTh": "ไรเดอร์ที่เคยได้ข้าวปั้นฟรีจากคุณ",
+        "relationshipEn": "Rider who used to get free rice balls from you",
+        "secretTipTh": "พี่ต๋องเห็นแมวจรฝูงใหญ่แอบเข้าประตูหลังร้านทุกคืน ถ้าคุณถามถึงประตูหลัง เขาจะเล่าทันที",
+        "secretTipEn": "Tong saw a big gang of stray cats sneak through the back door nightly; ask about it and he'll tell all",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ดาบสมปองพาคุณไปห้องสอบสวนที่โรงพัก แต่กล้องวงจรปิดร้านที่ส่งมาตามหลังแสดงภาพฝูงแมวจรลากข้าวปั้นออกประตูหลังทุกคืน",
+    "plotTwistEn": "Sergeant Sompong takes you to the station interrogation room, but the store's CCTV sent over shows a gang of stray cats dragging rice balls out the back door nightly.",
+    "carryOverItemTh": "ตะกร้าร้านสะดวกซื้อกับข้าวปั้นสี่สิบก้อน",
+    "carryOverItemEn": "Store Basket with Forty Rice Balls",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.convenience-store-2am",
+        "locationHeaderTh": "ร้านสะดวกซื้อหน้าปากซอย ตีสอง",
+        "locationHeaderEn": "Corner Convenience Store, 2 AM",
+        "narrationTh": "ไฟนีออนในร้านส่องจ้าจนแสบตา เสียงตู้แช่ดังหึ่งๆ ดาบสมปองยืนขวางทางออกพร้อมหมวกแก๊ปบนหัว หนิงหาวอยู่หลังเคาน์เตอร์ พี่ต๋องจอดมอเตอร์ไซค์หน้าร้านแล้วเริ่มพิมพ์ข่าวลงกลุ่มไรเดอร์",
+        "narrationEn": "Store fluorescents glare painfully and the fridges hum. Sergeant Sompong blocks the exit with his cap on. Ning yawns behind the counter, and Tong parks his motorbike outside and starts typing news into the rider group.",
+        "leadLineTh": "(ใส่หมวก) ข้าวปั้นสี่สิบก้อนตอนตีสอง! ร้านนี้ของหายทุกคืน แล้วคุณก็มาทุกคืน! อธิบายมาเดี๋ยวนี้!",
+        "leadLineEn": "(Cap on) Forty rice balls at 2 AM! This store loses stock every night, and you show up every night! Explain, right now!",
+        "choices": [
+          {
+            "id": "c1-party",
+            "labelTh": "บอกว่ากำลังจัดปาร์ตี้ดูบอลตีสามกับเพื่อนสี่สิบคน",
+            "labelEn": "Say you're hosting a 3 AM football watch party for forty friends",
+            "tone": "playful",
+            "primaryDelta": 0,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-receipt",
+            "labelTh": "ยื่นใบเสร็จย้อนหลังทุกคืนที่คุณจ่ายเงินครบทุกก้อน",
+            "labelEn": "Hand over every night's receipt proving you paid for every rice ball",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": -10,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-coffee",
+            "labelTh": "ซื้อกาแฟเย็นปลุกหนิงให้ตื่นมาเป็นพยานว่าคุณเป็นลูกค้าประจำ",
+            "labelEn": "Buy Ning an iced coffee to wake her up as your regular-customer witness",
+            "tone": "risky",
+            "primaryDelta": 10,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.convenience-store-2am",
+        "locationHeaderTh": "หน้าตู้แช่ข้าวปั้น ชั้นที่ว่างเปล่า",
+        "locationHeaderEn": "By the Rice-Ball Fridge, the Empty Shelf",
+        "narrationTh": "ดาบสมปองถอดหมวกวางบนเคาน์เตอร์แล้วยิ้มหวานเหมือนลุงใจดี ก่อนจะคว้าหมวกกลับมาใส่ใหม่ภายในสามวินาที พี่ต๋องตะโกนผ่านประตูว่าได้ยินเสียงอะไรแปลกๆ จากหลังร้านทุกคืน",
+        "narrationEn": "Sergeant Sompong sets his cap on the counter and smiles like a kindly uncle, then jams it back on within three seconds. Tong shouts through the door that he hears strange noises behind the store every night.",
+        "leadLineTh": "(ถอดหมวก) หลานเอ๋ย ลุงเข้าใจนะ (ใส่หมวก) แต่ผมไม่เข้าใจ! (ถอดหมวก) ลุงแค่อยากรู้ว่าข้าวปั้นพวกนี้จะไปไหน",
+        "leadLineEn": "(Cap off) Oh kiddo, I understand. (Cap on) But I don't! (Cap off) I just want to know where these rice balls are going.",
+        "choices": [
+          {
+            "id": "c2-riders",
+            "labelTh": "สารภาพว่าคุณซื้อไปแจกไรเดอร์ที่ขี่รถทั้งคืนโดยไม่มีเวลากินข้าว",
+            "labelEn": "Confess you hand them out to riders who work all night without a meal",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": -10,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-confuse",
+            "labelTh": "ถามดาบว่าตอนนี้ใส่หมวกอยู่หรือเปล่า จนเขาสับสนแล้วเผลอเล่าคดี",
+            "labelEn": "Ask whether his cap is on right now until he gets confused and leaks the case",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.interrogation-room",
+        "locationHeaderTh": "ห้องสอบสวนโรงพัก ตีสามครึ่ง",
+        "locationHeaderEn": "Station Interrogation Room, 3:30 AM",
+        "narrationTh": "พลิกคดี! ดาบสมปองพาคุณมาโรงพักพร้อมตะกร้าข้าวปั้นเป็นของกลาง แต่ไฟล์กล้องวงจรปิดจากร้านเพิ่งส่งมาถึง จอแสดงภาพแมวจรเจ็ดตัวเปิดประตูหลังร้านแล้วลากข้าวปั้นออกไปเป็นขบวน",
+        "narrationEn": "Twist! Sompong brings you to the station with the rice-ball basket as evidence, but the store's CCTV file just arrived. The screen shows seven stray cats opening the back door and dragging rice balls out in a procession.",
+        "leadLineTh": "(ใส่หมวก) แมวเจ็ดตัวนี่ต้องเป็นลูกน้องคุณแน่! (ถอดหมวก) เอ้ย ลุงหมายถึง... หลานรู้จักแมวพวกนี้ไหมจ๊ะ",
+        "leadLineEn": "(Cap on) These seven cats must be your henchmen! (Cap off) Er, I mean... do you know these kitties, dear?",
+        "choices": [
+          {
+            "id": "c3-backdoor",
+            "labelTh": "ถามถึงประตูหลังร้านให้พี่ต๋องเล่าเรื่องฝูงแมวที่เขาเห็นทุกคืน",
+            "labelEn": "Ask about the back door so Tong describes the cat gang he sees nightly",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": -20,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-catboss",
+            "labelTh": "ยอมรับแบบหนังมาเฟียว่าคุณคือเจ้าพ่อแมวจรประจำซอย",
+            "labelEn": "Confess mafia-movie style that you're the alley's stray-cat godfather",
+            "tone": "risky",
+            "primaryDelta": -10,
+            "secondaryDelta": 25,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-adopt",
+            "labelTh": "เสนอรับแมวทั้งเจ็ดตัวไปเลี้ยงเพื่อให้ร้านไม่ต้องเสียของอีก",
+            "labelEn": "Offer to adopt all seven cats so the store stops losing stock",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": -10,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.interrogation-room",
+        "locationHeaderTh": "โต๊ะเหล็กห้องสอบสวน หมวกแก๊ปวางกลางโต๊ะ",
+        "locationHeaderEn": "Steel Interrogation Table, the Cap in the Middle",
+        "narrationTh": "หมวกแก๊ปวางนิ่งกลางโต๊ะ ดาบสมปองจ้องมันเหมือนไม่แน่ใจว่าตัวเองควรเป็นใคร หนิงโทรมายืนยันว่าคุณจ่ายเงินครบทุกคืน กลุ่มไรเดอร์ของพี่ต๋องส่งสติกเกอร์ให้กำลังใจคุณรัวๆ",
+        "narrationEn": "The cap sits motionless mid-table, and Sompong stares at it unsure who he should be. Ning calls to confirm you paid every night, and Tong's rider group floods in encouragement stickers for you.",
+        "leadLineTh": "ผม... ลุง... เอ่อ ผมไม่แน่ใจแล้วว่าต้องดุหรือต้องใจดี ช่วยบอกหน่อยว่าคุณสมควรได้ตำรวจแบบไหน",
+        "leadLineEn": "I... uncle... er, I'm not sure anymore whether to be harsh or kind. Tell me which cop you deserve.",
+        "choices": [
+          {
+            "id": "c4-kind",
+            "labelTh": "บอกเขาว่าคุณขอแค่ตำรวจคนเดิมที่เหนื่อยจากการทำงานแทนเพื่อน",
+            "labelEn": "Tell him you just want the real him, worn out from covering a partner",
+            "tone": "sweet",
+            "primaryDelta": 20,
+            "secondaryDelta": -15,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-capon",
+            "labelTh": "หยิบหมวกขึ้นมาใส่ให้ตัวเองแล้วสอบสวนดาบกลับว่าทำไมไม่ดูกล้องก่อน",
+            "labelEn": "Put the cap on yourself and interrogate him for not checking CCTV first",
+            "tone": "bold",
+            "primaryDelta": -5,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.interrogation-room",
+        "locationHeaderTh": "บทสรุปคดีข้าวปั้นสี่สิบก้อน",
+        "locationHeaderEn": "Closing the Forty Rice Balls Case",
+        "narrationTh": "ฟ้าเริ่มสางนอกหน้าต่างโรงพัก แมวจรตัวหนึ่งมานั่งเลียอุ้งเท้าบนขอบหน้าต่างราวกับมาฟังคำตัดสิน ดาบสมปองหยิบหมวกขึ้นมาถือ ชะตาของคุณขึ้นอยู่กับทุกคำแถในคืนนี้",
+        "narrationEn": "Dawn breaks outside the station window. A stray cat sits on the sill licking its paw as if attending the verdict. Sompong picks up his cap. Your fate rests on every excuse tonight.",
+        "leadLineTh": "คราวนี้ผมไม่ใส่หมวก และไม่ถอดหมวก ผมจะตัดสินด้วยตัวผมเอง...",
+        "leadLineEn": "This time I'm not putting the cap on or taking it off. I'll decide as myself...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "นักบุญข้าวปั้นตีสอง",
+        "titleEn": "The 2 AM Rice-Ball Saint",
+        "epilogueTh": "ดาบสมปองปล่อยตัวคุณพร้อมขอโทษ ร้านสะดวกซื้อติดตั้งประตูกันแมวแล้วตั้งชั้นข้าวปั้นราคาพิเศษสำหรับไรเดอร์ในชื่อของคุณ",
+        "epilogueEn": "Sergeant Sompong releases you with an apology. The store installs a cat-proof door and sets up a discounted rider rice-ball shelf named after you.",
+        "badgeTh": "นักบุญกะดึก",
+        "badgeEn": "Night-Shift Saint",
+        "secret": false,
+        "unlockHintTh": "รักษาความใจดีของตำรวจดีให้สูงและบอกความจริงเรื่องไรเดอร์",
+        "unlockHintEn": "Keep the Good Cop's Kindness high and reveal the rider truth"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "เจ้าพ่อแมวจรประจำซอย",
+        "titleEn": "Godfather of the Alley Cats",
+        "epilogueTh": "ไม่มีใครเชื่อว่าคุณบริสุทธิ์ แต่แมวจรทั้งเจ็ดตัวเดินตามคุณออกจากโรงพักเป็นขบวน ดาบสมปองตกใจจนยอมปล่อยตัว กลุ่มไรเดอร์ตั้งฉายาให้คุณว่าเจ้าพ่อเหมียว",
+        "epilogueEn": "Nobody believes you're innocent, but all seven stray cats follow you out of the station in a procession. Startled, Sompong lets you go, and the rider group crowns you the Meow Godfather.",
+        "badgeTh": "เจ้าพ่อเหมียว",
+        "badgeEn": "Meow Godfather",
+        "secret": false,
+        "unlockHintTh": "ปั่นความโหดของตำรวจร้ายให้สูงแต่เล่นบทเจ้าพ่อจนรอด",
+        "unlockHintEn": "Push the Bad Cop's Fury high but survive by playing the godfather"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ขังรวมกับหมวกแก๊ป",
+        "titleEn": "Locked Up with the Cap",
+        "epilogueTh": "คุณใส่หมวกตำรวจแล้วสอบสวนดาบกลับจนเขาโกรธจริง ทั้งตำรวจดีและตำรวจร้ายลงความเห็นตรงกันครั้งแรก คุณต้องนอนห้องขังจนเช้าพร้อมข้าวปั้นสี่สิบก้อนที่ยังไม่ได้แจก",
+        "epilogueEn": "You don the cop's cap and interrogate him until he gets truly angry. For the first time, good cop and bad cop agree, and you spend the night in a cell with forty undelivered rice balls.",
+        "badgeTh": "ผู้ต้องหาสวมหมวก",
+        "badgeEn": "Cap-Wearing Detainee",
+        "secret": false,
+        "unlockHintTh": "ทำให้ตำรวจดีหมดความใจดีและตำรวจร้ายโกรธสุดขีด",
+        "unlockHintEn": "Drain the Good Cop's Kindness while the Bad Cop fumes"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "คู่หูตำรวจกะดึกคนใหม่",
+        "titleEn": "The Night Shift's New Partner",
+        "epilogueTh": "ดาบสมปองซึ้งที่คุณเห็นความเหนื่อยของเขา จึงเสนอให้คุณเป็นอาสาสมัครตำรวจชุมชนคู่หูกะดึก ทั้งสองแจกข้าวปั้นให้ไรเดอร์ทุกคืน ส่วนแมวทั้งเจ็ดได้บ้านใหม่ที่โรงพัก",
+        "epilogueEn": "Touched that you saw his exhaustion, Sompong invites you to be his community-volunteer night partner. You both hand out rice balls to riders nightly, and the seven cats find a new home at the station.",
+        "badgeTh": "อาสาตำรวจข้าวปั้น",
+        "badgeEn": "Rice-Ball Volunteer Officer",
+        "secret": true,
+        "unlockHintTh": "เสนอรับเลี้ยงแมวแล้วบอกดาบว่าอยากได้ตัวตนจริงของเขา",
+        "unlockHintEn": "Offer to adopt the cats, then tell Sompong you want the real him"
+      }
+    ],
+    "situationsTh": [
+      "คุณถูกจับคาร้านสะดวกซื้อตอนตีสองพร้อมข้าวปั้นสี่สิบก้อน",
+      "ตำรวจคนเดียวเล่นทั้งบทตำรวจดีและตำรวจร้ายด้วยการใส่ถอดหมวก",
+      "พนักงานกะดึกง่วงเกินกว่าจะยืนยันอลิบายของคุณ",
+      "ไรเดอร์สายข่าวกระจายเรื่องคุณในกลุ่มไรเดอร์ทั้งเมือง"
+    ],
+    "situationsEn": [
+      "You're caught in a convenience store at 2 AM with forty rice balls",
+      "One cop plays both good and bad cop by switching his cap on and off",
+      "The night clerk is too sleepy to confirm your alibi",
+      "A gossiping rider spreads your story through the citywide rider group"
+    ],
+    "words": {
+      "must": ["ข้าวปั้น", "หมวก", "ตีสอง", "ไรเดอร์", "แมว"],
+      "banned": ["ขโมย", "หิว", "ไม่ได้ทำ", "ตำรวจร้าย", "สาบาน"]
+    },
+    "directorSecretNotes": [
+      "The real thieves are seven stray cats entering through a faulty back door; the player paid for every rice ball.",
+      "Sompong leaks case details when confused about whether his cap is on.",
+      "The player gives the rice balls to hungry night riders; revealing this kindness should melt the good cop instantly."
+    ]
+  },
+  {
+    "id": "s05-supreme-excuse-tribunal",
+    "episodeNumber": 50,
+    "seasonId": "s05-detective-court",
+    "flagship": false,
+    "titleTh": "ศาลฎีกาแห่งข้ออ้าง: คดีแถสะสมทั้งชีวิต",
+    "titleEn": "The Supreme Court of Excuses: A Lifetime of Alibis",
+    "hookTh": "ตอนจบฤดูกาล คุณถูกเรียกตัวขึ้นศาลฎีกาแห่งข้ออ้างที่พิจารณาทุกคำแถตั้งแต่ประถม และผู้พิพากษาสวมผ้าคลุมหน้าเสียงคุ้นหูเหลือเกิน",
+    "hookEn": "Season finale: you're summoned before the Supreme Court of Excuses, which judges every alibi since primary school, and the veiled judge's voice sounds awfully familiar.",
+    "tropeInspirationTh": "คดีศาลสูงตอนจบฤดูกาลที่รวมทุกหลักฐานและพยานกลับมา",
+    "tropeInspirationEn": "Season-finale supreme court trial bringing back every piece of evidence",
+    "difficulty": 5,
+    "estimatedMinutes": 18,
+    "playModes": ["solo", "party", "online"],
+    "primaryBackdropId": "backdrop.courtroom",
+    "secondaryBackdropId": "backdrop.parents-living-room",
+    "bgmId": "audio.bgm.ending",
+    "relationship": {
+      "primaryLabelTh": "ความภูมิใจของท่านผู้พิพากษา",
+      "primaryLabelEn": "Judge's Pride",
+      "secondaryLabelTh": "ความลับครอบครัวที่หลุด",
+      "secondaryLabelEn": "Family Secrets Spilled",
+      "startPrimary": 40,
+      "startSecondary": 30,
+      "initialStatusTh": "แฟ้มคดีแถสะสมของคุณหนาเท่าสมุดโทรศัพท์",
+      "initialStatusEn": "Your lifetime excuse file is as thick as a phone book"
+    },
+    "cast": [
+      {
+        "id": "judge-mother",
+        "role": "lead",
+        "nameTh": "ท่านผู้พิพากษาผ้าคลุมหน้า",
+        "nameEn": "The Veiled Chief Justice",
+        "titleTh": "ประธานศาลฎีกาแห่งข้ออ้างผู้จำได้ทุกคำแถ",
+        "titleEn": "Chief Justice of Excuses Who Remembers Every Alibi",
+        "assetId": "cast.office-meeting.hr-head.neutral",
+        "personalityTh": "สุขุม เฉียบขาด จำทุกรายละเอียดตั้งแต่การบ้านที่หมากินไปจนถึงเกรดที่ซ่อนใต้ที่นอน แต่ลึกๆ อบอุ่นอย่างประหลาด",
+        "personalityEn": "Composed and razor-sharp, remembers everything from the homework the dog ate to report cards under the mattress, yet strangely warm deep down",
+        "speechStyleTh": "พูดภาษาศาลที่เผลอหลุดคำว่า 'กินข้าวยัง' และ 'ใส่เสื้อหนาๆ' แทรกเป็นระยะ",
+        "speechStyleEn": "Formal courtroom language that keeps slipping in 'have you eaten?' and 'wear a jacket'",
+        "catchphraseTh": "ศาลจำได้ทุกคำ... รวมถึงคำว่า 'แป๊บเดียว' ที่จำเลยพูดเมื่อปีสองพันสิบห้า",
+        "catchphraseEn": "This court remembers every word... including the 'just a minute' the defendant said back in 2015",
+        "relationshipTh": "ผู้พิพากษาที่รู้จักคุณดีกว่าตัวคุณเอง",
+        "relationshipEn": "A judge who knows you better than you know yourself",
+        "secretTipTh": "ท่านผู้พิพากษาใจอ่อนทุกครั้งที่คุณยอมรับเรื่องจริงเล็กๆ ก่อนแถเรื่องใหญ่ และแพ้ทางคำว่า 'ขอบคุณที่เลี้ยงมา'",
+        "secretTipEn": "She softens whenever you admit a small truth before a big excuse, and melts at 'thank you for raising me'",
+        "isGossipRisk": false
+      },
+      {
+        "id": "sibling-pun",
+        "role": "ally",
+        "nameTh": "ปั้น น้องคนเล็กทนายจำเป็น",
+        "nameEn": "Pun the Youngest Sibling Turned Lawyer",
+        "titleTh": "น้องคนเล็กที่ถูกแต่งตั้งเป็นทนายฝ่ายจำเลย",
+        "titleEn": "Youngest Sibling Appointed as Defense Counsel",
+        "assetId": "character.gen-2f2e50",
+        "personalityTh": "ฉลาดแกมโกง เคยเป็นผู้ร่วมแถกับคุณมาตลอด แต่ยินดีขายพี่ได้ทุกเมื่อถ้ามีขนมเป็นค่าตอบแทน",
+        "personalityEn": "Cunning, your lifelong excuse accomplice, but willing to sell you out for a snack at any moment",
+        "speechStyleTh": "พูดเหมือนเด็กเจ้าเล่ห์ เรียกคุณว่า 'ลูกความ' แบบประชดและต่อรองค่าทนายเป็นขนมตลอด",
+        "speechStyleEn": "Talks like a sly kid, sarcastically calls you 'my client' and keeps negotiating fees in snacks",
+        "catchphraseTh": "ค่าทนายวันนี้คือชานมไข่มุกสองแก้วนะลูกความ ไม่งั้นน้องจำอะไรไม่ได้",
+        "catchphraseEn": "Today's legal fee is two bubble teas, dear client, or my memory goes blank",
+        "relationshipTh": "น้องที่ร่วมแถกับคุณมาทั้งชีวิต",
+        "relationshipEn": "Sibling who co-wrote your excuses your whole life",
+        "secretTipTh": "ปั้นเก็บสมุดบันทึกข้ออ้างร่วมกันตั้งแต่เด็ก ถ้าคุณสัญญาจะเลี้ยงชานม น้องจะเปิดหน้าที่ช่วยคุณได้",
+        "secretTipEn": "Pun keeps a childhood notebook of shared excuses; promise bubble tea and they'll open the page that saves you",
+        "isGossipRisk": false
+      },
+      {
+        "id": "auntie-nuan",
+        "role": "gossip",
+        "nameTh": "ป้านวล ข้างบ้านพยานปากเอก",
+        "nameEn": "Auntie Nuan, Neighbor and Star Witness",
+        "titleTh": "เพื่อนบ้านผู้เห็นคุณปีนรั้วกลับบ้านทุกครั้ง",
+        "titleEn": "Neighbor Who Saw Every Time You Climbed the Fence Home",
+        "assetId": "character.gen-1c00f7",
+        "personalityTh": "นั่งหน้าบ้านมายี่สิบปี เห็นทุกอย่างในซอย และจำได้แม่นกว่ากล้องวงจรปิด",
+        "personalityEn": "Has sat on her porch for twenty years, sees everything in the lane, remembers better than any CCTV",
+        "speechStyleTh": "พูดยาวไม่เว้นวรรค เล่าเรื่องย้อนไปสิบปีทุกครั้ง และลงท้ายด้วย 'ป้าพูดเพราะรักนะ'",
+        "speechStyleEn": "Talks in run-on sentences, rewinds ten years every story, and ends with 'I only say it out of love'",
+        "catchphraseTh": "ป้าเห็นตั้งแต่หนูยังใส่ชุดนักเรียนปีนรั้วแล้ว ป้าพูดเพราะรักนะ",
+        "catchphraseEn": "I've watched you climb that fence since your school-uniform days. I only say it out of love",
+        "relationshipTh": "พยานที่จำทุกการแถของคุณได้",
+        "relationshipEn": "Witness who remembers every excuse you ever made",
+        "secretTipTh": "ป้านวลเคยช่วยคุณแถตอนมัธยมโดยบอกแม่ว่าคุณอยู่บ้านป้า ถ้าคุณขอบคุณป้าต่อหน้าศาล ป้าจะเปลี่ยนคำให้การ",
+        "secretTipEn": "Auntie Nuan once covered for you in high school; thank her in open court and she'll change her testimony",
+        "isGossipRisk": true
+      }
+    ],
+    "plotTwistTh": "ท่านผู้พิพากษาเปิดผ้าคลุมหน้า เผยว่าคือแม่ของคุณเอง แล้วศาลทั้งศาลก็กลายเป็นห้องนั่งเล่นที่บ้านพร้อมกับข้าวเต็มโต๊ะ",
+    "plotTwistEn": "The Chief Justice lifts her veil to reveal she is your own mother, and the entire courtroom transforms into your family living room with dinner on the table.",
+    "carryOverItemTh": "สมุดพกประถมที่คุณเคยซ่อนใต้ที่นอน",
+    "carryOverItemEn": "Primary-School Report Card You Hid Under the Bed",
+    "chapters": [
+      {
+        "id": "act-1",
+        "actNumber": 1,
+        "kind": "narrator",
+        "backdropId": "backdrop.courtroom",
+        "locationHeaderTh": "ศาลฎีกาแห่งข้ออ้าง บัลลังก์สูงสุด",
+        "locationHeaderEn": "Supreme Court of Excuses, the Highest Bench",
+        "narrationTh": "ห้องพิจารณาคดีกว้างใหญ่จนเสียงสะท้อน กองแฟ้มคดีแถสะสมของคุณสูงท่วมหัว ปั้นนั่งข้างคุณในชุดครุยทนายตัวโคร่ง ป้านวลนั่งแถวหน้าพร้อมพัดและถุงขนม ผู้พิพากษาผ้าคลุมหน้าเคาะค้อนหนึ่งครั้ง",
+        "narrationEn": "The vast courtroom echoes. Your lifetime excuse files stack higher than your head. Pun sits beside you in an oversized lawyer's robe, Auntie Nuan sits front row with a fan and a snack bag, and the veiled judge strikes the gavel once.",
+        "leadLineTh": "จำเลยถูกกล่าวหาว่าแถสะสมเกินหนึ่งหมื่นครั้ง เริ่มจากการบ้านที่อ้างว่าหมากิน ทั้งที่บ้านไม่เคยเลี้ยงหมา จำเลยจะแก้ต่างอย่างไร... กินข้าวมายังลูก เอ้ย จำเลย",
+        "leadLineEn": "The defendant stands accused of over ten thousand excuses, starting with homework the dog supposedly ate, though the family never owned a dog. How do you plead... have you eaten, dear? Ahem, defendant.",
+        "choices": [
+          {
+            "id": "c1-neighbor",
+            "labelTh": "อ้างว่าเป็นหมาของป้านวลที่ข้ามรั้วมากินการบ้านโดยเฉพาะ",
+            "labelEn": "Claim it was Auntie Nuan's dog that hopped the fence just to eat homework",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-truth",
+            "labelTh": "ยอมรับเรื่องหมาว่าแถจริง เพื่อขอโอกาสอธิบายเรื่องใหญ่กว่านั้น",
+            "labelEn": "Admit the dog story was made up, to earn a chance at the bigger defense",
+            "tone": "sweet",
+            "primaryDelta": 15,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-2"
+          },
+          {
+            "id": "c1-pun",
+            "labelTh": "ส่งสายตาให้ปั้นยืนยันว่าตอนนั้นบ้านเราเลี้ยงหมาในจินตนาการ",
+            "labelEn": "Signal Pun to testify the family kept an imaginary dog back then",
+            "tone": "risky",
+            "primaryDelta": 0,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-2"
+          }
+        ],
+        "nextChapterIds": ["act-2"]
+      },
+      {
+        "id": "act-2",
+        "actNumber": 2,
+        "kind": "scene",
+        "backdropId": "backdrop.courtroom",
+        "locationHeaderTh": "คอกพยาน คำให้การของป้านวล",
+        "locationHeaderEn": "Witness Stand, Auntie Nuan's Testimony",
+        "narrationTh": "ป้านวลขึ้นคอกพยานแล้วเล่าย้อนไปสิบปีโดยไม่หยุดหายใจ ทั้งเรื่องปีนรั้วตอนตีหนึ่งและเรื่องบอกแม่ว่าไปติวหนังสือแต่ไปร้านเกม ปั้นกระซิบต่อรองค่าทนายเป็นชานมไข่มุกสองแก้ว",
+        "narrationEn": "Auntie Nuan takes the stand and rewinds ten years without breathing: fence-climbing at 1 AM, telling Mom you were at tutoring while really at the game shop. Pun whispers a fee renegotiation of two bubble teas.",
+        "leadLineTh": "พยานยืนยันว่าจำเลยปีนรั้วกลับบ้านตอนตีหนึ่งสี่สิบสองครั้ง จำเลยจะอธิบายว่าอย่างไร ศาลรออยู่ และกับข้าวก็จะเย็นแล้วด้วย",
+        "leadLineEn": "The witness confirms the defendant climbed the fence home at 1 AM forty-two times. How do you explain? The court is waiting, and dinner is getting cold.",
+        "choices": [
+          {
+            "id": "c2-thanks",
+            "labelTh": "ขอบคุณป้านวลกลางศาลที่เคยช่วยปิดเรื่องตอนมัธยมให้",
+            "labelEn": "Thank Auntie Nuan in open court for covering for you in high school",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 20,
+            "nextChapterId": "act-3"
+          },
+          {
+            "id": "c2-notebook",
+            "labelTh": "สัญญาเลี้ยงชานมปั้นเพื่อให้น้องเปิดสมุดบันทึกข้ออ้างหน้าที่ช่วยได้",
+            "labelEn": "Promise Pun bubble tea to open the excuse notebook page that helps",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-3"
+          }
+        ],
+        "nextChapterIds": ["act-3"]
+      },
+      {
+        "id": "act-3",
+        "actNumber": 3,
+        "kind": "branch",
+        "backdropId": "backdrop.parents-living-room",
+        "locationHeaderTh": "ห้องนั่งเล่นที่บ้าน โต๊ะกับข้าวเต็มโต๊ะ",
+        "locationHeaderEn": "Family Living Room, Dinner Table Fully Set",
+        "narrationTh": "พลิกคดีครั้งใหญ่ที่สุดของฤดูกาล! ท่านผู้พิพากษาเปิดผ้าคลุมหน้า คือแม่ของคุณเอง ผนังศาลค่อยๆ กลายเป็นห้องนั่งเล่นที่บ้าน โต๊ะกับข้าวมีต้มจืดกับไข่เจียวรออยู่ ปั้นถอดครุยแล้วนั่งรอกินข้าวทันที",
+        "narrationEn": "The biggest twist of the season! The Chief Justice lifts her veil: it's your own mother. The courtroom walls melt into your family living room, where clear soup and an omelet wait on the table, and Pun drops the robe and sits down to eat.",
+        "leadLineTh": "แม่รู้มาตลอดทุกคำแถนั่นแหละลูก ตั้งแต่หมาในจินตนาการจนถึงรั้วบ้าน วันนี้แม่ไม่ได้อยากลงโทษ แม่อยากได้ยินว่าลูกจะแถครั้งสุดท้ายให้แม่ฟังว่ายังไง",
+        "leadLineEn": "I knew every excuse all along, dear, from the imaginary dog to the fence. Today I don't want to punish you. I want to hear the final excuse you'll give me.",
+        "choices": [
+          {
+            "id": "c3-grateful",
+            "labelTh": "บอกแม่ว่าทุกคำแถเกิดจากความกลัวทำให้แม่ผิดหวัง และขอบคุณที่เลี้ยงมา",
+            "labelEn": "Tell Mom every excuse came from fearing to disappoint her, and thank her for raising you",
+            "tone": "sweet",
+            "primaryDelta": 30,
+            "secondaryDelta": 10,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-genetic",
+            "labelTh": "อ้างว่าความสามารถในการแถเป็นพรสวรรค์ที่ได้รับมาจากแม่เอง",
+            "labelEn": "Argue your excuse-making talent was inherited straight from Mom herself",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 30,
+            "nextChapterId": "act-4"
+          },
+          {
+            "id": "c3-eat",
+            "labelTh": "นั่งลงตักต้มจืดให้แม่ก่อน แล้วค่อยแถระหว่างกินข้าว",
+            "labelEn": "Sit down, serve Mom some soup first, then make your case over dinner",
+            "tone": "playful",
+            "primaryDelta": 20,
+            "secondaryDelta": 15,
+            "nextChapterId": "act-4"
+          }
+        ],
+        "nextChapterIds": ["act-4"]
+      },
+      {
+        "id": "act-4",
+        "actNumber": 4,
+        "kind": "scene",
+        "backdropId": "backdrop.parents-living-room",
+        "locationHeaderTh": "โซฟาห้องนั่งเล่น สมุดพกประถมบนโต๊ะ",
+        "locationHeaderEn": "Living Room Sofa, the Primary Report Card on the Table",
+        "narrationTh": "แม่วางสมุดพกประถมที่คุณเคยซ่อนใต้ที่นอนลงบนโต๊ะ ป้านวลโผล่หน้าต่างมาบอกว่าแม่เองก็เคยปีนรั้วสมัยสาวๆ ปั้นสำลักต้มจืดเพราะหัวเราะ แม่หน้าแดงแล้วเคาะช้อนกับจานแทนค้อน",
+        "narrationEn": "Mom lays the report card you hid under the bed on the table. Auntie Nuan pops up at the window to reveal Mom used to climb that fence as a young woman. Pun chokes on soup laughing, and Mom blushes, tapping her spoon on a plate like a gavel.",
+        "leadLineTh": "เอาล่ะ ความลับของแม่ก็หลุดแล้ว คำตัดสินสุดท้ายขึ้นอยู่กับประโยคต่อไปของลูก คิดให้ดีนะ เพราะแม่จำได้ทุกคำ",
+        "leadLineEn": "Fine, my secret is out too. The final ruling depends on your next sentence. Choose carefully, because I remember every word.",
+        "choices": [
+          {
+            "id": "c4-promise",
+            "labelTh": "สัญญาว่าจากนี้จะบอกความจริงก่อน แล้วค่อยแถถ้าจำเป็นจริงๆ",
+            "labelEn": "Promise to tell the truth first from now on, and excuse only if truly needed",
+            "tone": "sweet",
+            "primaryDelta": 25,
+            "secondaryDelta": 5,
+            "nextChapterId": "act-5"
+          },
+          {
+            "id": "c4-team",
+            "labelTh": "ชวนแม่ตั้งทีมแถประจำครอบครัว เพราะเห็นแล้วว่าเก่งพอกัน",
+            "labelEn": "Invite Mom to form a family excuse team, since you're clearly equally gifted",
+            "tone": "bold",
+            "primaryDelta": 10,
+            "secondaryDelta": 30,
+            "nextChapterId": "act-5"
+          }
+        ],
+        "nextChapterIds": ["act-5"]
+      },
+      {
+        "id": "act-5",
+        "actNumber": 5,
+        "kind": "ending",
+        "backdropId": "backdrop.parents-living-room",
+        "locationHeaderTh": "คำพิพากษาสุดท้ายของฤดูกาล",
+        "locationHeaderEn": "The Season's Final Verdict",
+        "narrationTh": "ไอร้อนจากต้มจืดลอยขึ้นช้าๆ เหนือโต๊ะกับข้าว ป้านวลเงียบเป็นครั้งแรกในรอบยี่สิบปี ปั้นวางช้อนลง แม่ยกช้อนขึ้นแทนค้อน ชะตาของคุณขึ้นอยู่กับทุกคำแถตลอดทั้งชีวิต",
+        "narrationEn": "Steam rises slowly from the soup. Auntie Nuan goes quiet for the first time in twenty years, Pun sets down the spoon, and Mom lifts her spoon like a gavel. Your fate rests on a lifetime of excuses.",
+        "leadLineTh": "ศาลฎีกาแห่งข้ออ้าง... หรือแม่ของลูก... ขอตัดสินว่า...",
+        "leadLineEn": "The Supreme Court of Excuses... or rather, your mother... rules that...",
+        "choices": [],
+        "nextChapterIds": []
+      }
+    ],
+    "endings": [
+      {
+        "id": "ending-true-save",
+        "kind": "true_save",
+        "titleTh": "ลูกที่แม่ภูมิใจที่สุด",
+        "titleEn": "The Child Mom Is Proudest Of",
+        "epilogueTh": "แม่ยกฟ้องคดีแถสะสมทั้งหมดพร้อมกอดแน่น สมุดพกประถมถูกใส่กรอบแขวนผนังเป็นที่ระลึก ทั้งบ้านกินข้าวด้วยกันจนดึก และคุณไม่ต้องแถเรื่องอะไรอีกเลยทั้งคืน",
+        "epilogueEn": "Mom dismisses the entire lifetime case with a tight hug. The report card gets framed on the wall as a keepsake, the family eats together late into the night, and you don't need a single excuse all evening.",
+        "badgeTh": "ลูกรักแห่งศาลฎีกา",
+        "badgeEn": "Supreme Court's Beloved Child",
+        "secret": false,
+        "unlockHintTh": "รักษาความภูมิใจของท่านผู้พิพากษาให้สูงด้วยความจริงใจ",
+        "unlockHintEn": "Keep the Judge's Pride high through sincerity"
+      },
+      {
+        "id": "ending-chaotic-save",
+        "kind": "chaotic_save",
+        "titleTh": "ทีมแถครอบครัวไร้พ่าย",
+        "titleEn": "The Undefeated Family Excuse Team",
+        "epilogueTh": "ความลับปีนรั้วของแม่หลุดออกไปทั้งซอย แม่จึงยอมจับมือคุณตั้งทีมแถประจำครอบครัว โดยมีปั้นเป็นผู้จัดการและป้านวลเป็นฝ่ายข่าวกรอง ไม่มีใครในซอยชนะทีมนี้ได้อีกเลย",
+        "epilogueEn": "Mom's fence-climbing secret spreads down the lane, so she teams up with you as the family excuse squad, with Pun as manager and Auntie Nuan as intelligence. Nobody in the neighborhood ever beats this team again.",
+        "badgeTh": "สมาชิกทีมแถครอบครัว",
+        "badgeEn": "Family Excuse Squad Member",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความลับครอบครัวหลุดให้มากที่สุดแม้แม่จะไม่ค่อยภูมิใจ",
+        "unlockHintEn": "Spill as many family secrets as possible even if Mom's pride wavers"
+      },
+      {
+        "id": "ending-busted",
+        "kind": "busted",
+        "titleTh": "ล้างจานทั้งฤดูกาลหน้า",
+        "titleEn": "Washing Dishes All Next Season",
+        "epilogueTh": "ปั้นขายคุณแลกชานมไข่มุกกลางห้องนั่งเล่น ป้านวลเล่าเพิ่มอีกยี่สิบเรื่อง แม่เคาะช้อนตัดสินให้คุณล้างจานทุกมื้อจนจบฤดูกาลหน้า และยึดโทรศัพท์ไว้หนึ่งอาทิตย์",
+        "epilogueEn": "Pun sells you out for bubble tea right in the living room, Auntie Nuan adds twenty more stories, and Mom taps her spoon to sentence you to dish duty every meal through next season, plus a week without your phone.",
+        "badgeTh": "ผู้ต้องโทษล้างจาน",
+        "badgeEn": "Dish-Duty Convict",
+        "secret": false,
+        "unlockHintTh": "ปล่อยให้ความภูมิใจของแม่ตกและไม่มีความลับครอบครัวหลุดมาช่วย",
+        "unlockHintEn": "Let Mom's pride drop with no family secrets spilled to save you"
+      },
+      {
+        "id": "ending-secret",
+        "kind": "secret",
+        "titleTh": "ผู้สืบทอดบัลลังก์แห่งข้ออ้าง",
+        "titleEn": "Heir to the Throne of Excuses",
+        "epilogueTh": "แม่ประกาศเกษียณจากตำแหน่งประธานศาลฎีกาแห่งข้ออ้าง แล้วมอบผ้าคลุมหน้าให้คุณ เพราะคุณคือคนเดียวที่เข้าใจทั้งศิลปะการแถและความจริงใจ ฤดูกาลหน้าคุณจะเป็นผู้ตัดสินคำแถของทุกคน",
+        "epilogueEn": "Mom announces her retirement as Chief Justice of Excuses and hands you the veil, because you alone understand both the art of excuses and sincerity. Next season, you judge everyone else's alibis.",
+        "badgeTh": "ประธานศาลข้ออ้างคนใหม่",
+        "badgeEn": "New Chief Justice of Excuses",
+        "secret": true,
+        "unlockHintTh": "ขอบคุณแม่ที่เลี้ยงมาแล้วสัญญาว่าจะบอกความจริงก่อนเสมอ",
+        "unlockHintEn": "Thank Mom for raising you, then promise to always tell the truth first"
+      }
+    ],
+    "situationsTh": [
+      "แฟ้มคดีแถสะสมของคุณย้อนไปถึงการบ้านที่อ้างว่าหมากินทั้งที่บ้านไม่มีหมา",
+      "เพื่อนบ้านนับได้ว่าคุณปีนรั้วกลับบ้านตอนตีหนึ่งสี่สิบสองครั้ง",
+      "น้องคนเล็กเป็นทนายให้คุณแต่คิดค่าจ้างเป็นชานมไข่มุก",
+      "ผู้พิพากษาผ้าคลุมหน้าเผลอถามว่าคุณกินข้าวมาหรือยัง"
+    ],
+    "situationsEn": [
+      "Your excuse file goes back to homework the dog ate, though you never had a dog",
+      "The neighbor counted forty-two 1 AM fence climbs",
+      "Your youngest sibling is your lawyer and charges in bubble tea",
+      "The veiled judge keeps asking whether you've eaten yet"
+    ],
+    "words": {
+      "must": ["แม่", "รั้ว", "สมุดพก", "ชานม", "ความจริง"],
+      "banned": ["ขอโทษ", "หมา", "ลืม", "เปล่า", "แป๊บเดียว"]
+    },
+    "directorSecretNotes": [
+      "The judge is the player's mother; hint at it with motherly slips before the act-3 reveal, never earlier.",
+      "Mom herself climbed the same fence as a teenager; Auntie Nuan reveals it if the player thanks her publicly.",
+      "Reward sincerity mixed with wit; pure lies lower Judge's Pride, pure confession without humor stalls Family Secrets."
+    ]
+  }
+]
