@@ -13,7 +13,7 @@ export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
   return (
     <fieldset
       aria-label={t('lang.switcherAria')}
-      className="inline-flex items-center gap-1 rounded-pill border-2 border-ink-soft bg-ink-soft p-1"
+      className="inline-flex items-center gap-1 rounded-pill border-2 border-ink-soft bg-ink-soft p-0.5"
     >
       {SUPPORTED_LOCALES.map((loc) => {
         const active = current === loc
@@ -24,7 +24,7 @@ export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
             type="button"
             aria-pressed={active}
             onClick={() => setAppLocale(loc)}
-            className={`min-h-9 cursor-pointer rounded-pill px-3 py-1 font-display text-caption font-extrabold transition-colors ${
+            className={`min-h-11 min-w-11 cursor-pointer rounded-pill px-3 py-1 font-display text-caption font-extrabold transition-colors focus-visible:outline-3 focus-visible:outline-cream ${
               active ? 'bg-marquee text-ink' : 'text-cream-dim hover:text-cream'
             }`}
           >

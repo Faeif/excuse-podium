@@ -23,6 +23,14 @@ const SIZE_CLASS: Record<ButtonSize, string> = {
   lg: 'min-h-12 px-6 py-3 text-lead',
 }
 
+const BASE_CLASS =
+  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-pill text-center font-display font-extrabold transition-[translate,scale,box-shadow,background-color,border-color,color] duration-fast ease-pop hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-cream active:translate-x-press active:translate-y-press active:scale-97 active:shadow-none motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none disabled:pointer-events-none disabled:opacity-50'
+
+/** Same look for navigation, so links never have to wrap a nested `<button>`. */
+export function buttonClass(variant: ButtonVariant = 'primary', size: ButtonSize = 'md') {
+  return `${BASE_CLASS} ${VARIANT_CLASS[variant]} ${SIZE_CLASS[size]}`
+}
+
 export function Button({
   variant = 'primary',
   size = 'md',
@@ -32,11 +40,7 @@ export function Button({
   ...rest
 }: ButtonProps) {
   return (
-    <button
-      type={type}
-      className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-pill font-display font-extrabold transition-[transform,box-shadow,colors] duration-fast ease-pop motion-reduce:transition-none hover:-translate-y-0.5 focus-visible:outline-4 focus-visible:outline-cream active:translate-x-press active:translate-y-press active:shadow-none disabled:pointer-events-none disabled:opacity-50 ${VARIANT_CLASS[variant]} ${SIZE_CLASS[size]} ${className}`}
-      {...rest}
-    >
+    <button type={type} className={`${buttonClass(variant, size)} ${className}`} {...rest}>
       {children}
     </button>
   )

@@ -1,11 +1,12 @@
-import { DEFAULT_FEATURE_FLAGS, type PlayMode } from '@ep/contracts'
+import type { PlayMode } from '@ep/contracts'
 import { normalizeLocale, SUPPORTED_LOCALES } from '@ep/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'wouter'
 import { stages } from '../../content.ts'
 import { Button } from '../../ui/Button.tsx'
-import { createRoom, getPlayModes } from './setup.ts'
+import { createRoom } from './setup.ts'
+import { usePlayModes } from './usePlayModes.ts'
 
 const modeKeys = {
   party: 'pages.roomSetup.modeParty',
@@ -47,39 +48,27 @@ function Choices<T extends string>({
 
 export function RoomSetup({
   initialStage,
+  initialMode = 'party',
   previewCode,
 }: {
   initialStage: string
+  initialMode?: PlayMode
   previewCode?: string
 }) {
   const { t, i18n } = useTranslation()
   const [, navigate] = useLocation()
   const [stageId, setStage] = useState(initialStage)
   const [locale, setLocale] = useState(normalizeLocale(i18n.language))
-  const [modes, setModes] = useState<PlayMode[]>([])
-  const [selectedMode, setMode] = useState<PlayMode>('party')
-  const [configError, setConfigError] = useState(false)
+  const { modes, configError } = usePlayModes()
+  const [selectedMode, setMode] = useState<PlayMode>(initialMode)
   const mode = modes.includes(selectedMode) ? selectedMode : modes[0]
   const [status, setStatus] = useState<SubmitState>('idle')
   const busy = useRef(false)
   const active = useRef(false)
   useEffect(() => {
     active.current = true
-    let current = true
-    getPlayModes().then(
-      (list) => {
-        if (current) setModes(list)
-      },
-      () => {
-        if (current) {
-          setConfigError(true)
-          setModes(DEFAULT_FEATURE_FLAGS.playModes)
-        }
-      },
-    )
     return () => {
       active.current = false
-      current = false
     }
   }, [])
 

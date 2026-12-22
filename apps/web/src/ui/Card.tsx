@@ -9,7 +9,8 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
 
 const VARIANT_CLASS: Record<CardVariant, string> = {
   surface: 'rounded-card border-2 border-ink-soft bg-ink-soft/90 text-cream',
-  stage: 'rounded-card border-3 border-ink bg-ink-soft text-cream shadow-stage',
+  stage:
+    'rounded-card border-3 border-ink bg-ink-soft text-cream shadow-stage ring-2 ring-cream/10',
   paper: 'rounded-card border-3 border-ink bg-paper text-ink shadow-stage',
 }
 

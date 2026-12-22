@@ -1,81 +1,175 @@
-import { assetUrl, hasAsset } from '@ep/assets'
+import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
+import { motion } from 'motion/react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
-import { stages } from '../content.ts'
-import { EpisodeFacts } from '../features/episodes/EpisodeFacts.tsx'
-import { Button, Card, Pill, StageFrame } from '../ui/index.ts'
+import { type StageView, stages } from '../content.ts'
+import { CastAvatar, castPortrait, EpisodeBanner } from '../features/episodes/EpisodeCast.tsx'
+import { ModePills } from '../features/episodes/ModePills.tsx'
+import { RoomSetup } from '../features/room-setup/RoomSetup.tsx'
+import { usePlayModes } from '../features/room-setup/usePlayModes.ts'
+import { Button, buttonClass, Modal, Pill, StageFrame } from '../ui/index.ts'
+
+const MotionLink = motion.create(Link)
 
 export function EpisodesPage() {
   const { t } = useTranslation()
+  const [featured, ...others] = stages
 
   return (
     <StageFrame>
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-8">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <Pill tone="marquee">{t('pages.episodes.badge')}</Pill>
-            <h1 className="mt-2 font-display text-display font-black italic text-cream">
+            <h1 className="font-display text-display font-bold text-balance text-cream">
               {t('pages.episodes.heading')}
             </h1>
             <p className="mt-1 text-body text-cream-dim">{t('pages.episodes.subtitle')}</p>
           </div>
-
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-3 max-sm:hidden">
             {import.meta.env.DEV && (
-              <Link href="/preview" className="min-h-11 underline">
+              <Link href="/preview" className="inline-flex min-h-11 items-center underline">
                 {t('pages.episodes.previewHost')}
               </Link>
             )}
-            <Link href="/create">
-              <Button variant="primary" size="sm">
-                {t('pages.episodes.createNew')}
-              </Button>
+            <Link href="/create" className={buttonClass('secondary')}>
+              {t('pages.episodes.createNew')}
             </Link>
           </div>
         </header>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {stages.map((stage) => {
-            const bgId = stage.spec.backdrop
-            const thumb = hasAsset(bgId) ? assetUrl(bgId, 768) : null
-            return (
-              <Link key={stage.spec.id} href={`/episodes/${stage.spec.id}`}>
-                <Card
-                  variant="stage"
-                  className="group flex h-full cursor-pointer flex-col overflow-hidden p-0 transition-transform duration-fast ease-pop hover:-translate-y-1"
-                >
-                  <div className="relative aspect-video w-full overflow-hidden bg-ink">
-                    {thumb && (
-                      <img
-                        src={thumb}
-                        alt={stage.text.title}
-                        className="h-full w-full object-cover transition-transform duration-normal group-hover:scale-105"
-                      />
-                    )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-transparent" />
-                    <div className="absolute bottom-3 left-3 flex flex-wrap gap-1.5">
-                      <Pill tone="marquee">{t('pages.episodes.officialBadge')}</Pill>
-                    </div>
-                  </div>
+        {featured && <Spotlight stage={featured} />}
 
-                  <div className="flex flex-1 flex-col justify-between gap-2 p-4">
-                    <div>
-                      <h2 className="font-display text-title font-extrabold text-cream">
-                        {stage.text.title}
-                      </h2>
-                      <p className="mt-1 text-small text-cream-dim">{stage.text.tagline}</p>
-                    </div>
-                    <EpisodeFacts stage={stage} />
-                    <p className="font-display text-caption font-bold text-marquee">
-                      {t('pages.episodes.cardCta')}
-                    </p>
-                  </div>
-                </Card>
-              </Link>
-            )
-          })}
-        </div>
+        <section>
+          <h2 className="mb-4 font-display text-title font-bold text-cream">
+            {t('pages.episodes.moreHeading')}
+          </h2>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {others.map((stage) => (
+              <EpisodeCard key={stage.spec.id} stage={stage} />
+            ))}
+          </div>
+        </section>
       </div>
     </StageFrame>
+  )
+}
+
+function Spotlight({ stage }: { stage: StageView }) {
+  const { t } = useTranslation()
+  const { modes } = usePlayModes()
+  const [setupOpen, setSetupOpen] = useState(false)
+
+  return (
+    <>
+      <EpisodeBanner stage={stage} className="border-3 border-marquee shadow-offset-onair">
+        <ModePills modes={modes} />
+        <div>
+          <h2 className="font-display text-display font-bold text-balance text-cream">
+            {stage.text.title}
+          </h2>
+          <p className="mt-1 text-lead text-cream-dim">{stage.text.tagline}</p>
+        </div>
+        <CastSummary stage={stage} />
+        <div className="flex w-full flex-wrap gap-3">
+          <Button size="lg" className="max-sm:w-full" onClick={() => setSetupOpen(true)}>
+            {t('pages.detail.hostPartyCta')}
+          </Button>
+          <Link
+            href={`/episodes/${stage.spec.id}`}
+            className={`${buttonClass('secondary', 'lg')} max-sm:w-full`}
+          >
+            {t('pages.episodes.detailsCta')}
+          </Link>
+        </div>
+      </EpisodeBanner>
+
+      <Modal
+        open={setupOpen}
+        onClose={() => setSetupOpen(false)}
+        title={t('pages.roomSetup.heading')}
+      >
+        <div className="max-h-[70dvh] overflow-y-auto">
+          <RoomSetup initialStage={stage.spec.id} />
+        </div>
+      </Modal>
+    </>
+  )
+}
+
+function EpisodeCard({ stage }: { stage: StageView }) {
+  const { t } = useTranslation()
+  const backdrop = stage.spec.backdrop as AssetId
+  const lead = stage.spec.cast.find(({ role }) => role === 'lead')
+  const leadArt = lead ? castPortrait(lead.asset, 512) : null
+
+  return (
+    <MotionLink
+      href={`/episodes/${stage.spec.id}`}
+      initial="rest"
+      animate="rest"
+      whileHover="lift"
+      whileFocus="lift"
+      whileTap={{ scale: 0.97 }}
+      variants={{ rest: { y: 0 }, lift: { y: -6 } }}
+      transition={{ type: 'spring', stiffness: 380, damping: 22 }}
+      className="group flex flex-col overflow-hidden rounded-card border-2 border-cream/15 bg-ink-soft transition-colors hover:border-marquee focus-visible:border-marquee focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-cream"
+    >
+      <div className="relative aspect-[4/3] overflow-hidden lg:aspect-square">
+        {hasAsset(backdrop) && (
+          <img
+            src={assetUrl(backdrop, 768)}
+            alt=""
+            loading="lazy"
+            className="absolute inset-0 size-full object-cover"
+          />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-ink-soft via-transparent to-transparent" />
+        {leadArt && (
+          <motion.img
+            src={leadArt}
+            alt=""
+            loading="lazy"
+            variants={{ rest: { scale: 1 }, lift: { scale: 1.07 } }}
+            className="absolute inset-x-0 bottom-0 mx-auto h-[90%] origin-bottom object-contain"
+          />
+        )}
+      </div>
+      <div className="flex flex-1 flex-col gap-3 p-4">
+        <div>
+          <h3 className="font-display text-title font-bold text-balance text-cream">
+            {stage.text.title}
+          </h3>
+          <p className="mt-1 text-body text-cream-dim">{stage.text.tagline}</p>
+        </div>
+        <CastSummary stage={stage} />
+        <span className="mt-auto font-display text-label font-bold text-marquee">
+          {t('pages.episodes.cardCta')}
+        </span>
+      </div>
+    </MotionLink>
+  )
+}
+
+function CastSummary({ stage }: { stage: StageView }) {
+  const { t } = useTranslation()
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <Pill className="pl-1">
+        <span className="flex -space-x-2">
+          {stage.spec.cast.map(({ id, asset }) => (
+            <CastAvatar
+              key={id}
+              asset={asset}
+              className="size-7 rounded-pill border-2 border-ink"
+            />
+          ))}
+        </span>
+        {t('pages.episodes.castCount', { count: stage.spec.cast.length })}
+      </Pill>
+      <Pill className="min-h-9">
+        {t('episodes.situations', { ns: 'entry', count: stage.spec.situations.length })}
+      </Pill>
+    </div>
   )
 }

@@ -1,6 +1,16 @@
 @import "tailwindcss";
 @import "@ep/tokens/theme.css";
 
+/* The in-app "reduce motion" setting must also stop CSS motion, not only motion/react. */
+@custom-variant motion-reduce {
+  @media (prefers-reduced-motion: reduce) {
+    @slot;
+  }
+  &:where([data-reduced-motion="true"] *) {
+    @slot;
+  }
+}
+
 @layer base {
   html,
   body,

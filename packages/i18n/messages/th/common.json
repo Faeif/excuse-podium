@@ -305,7 +305,13 @@
       "createNew": "สร้างตอนใหม่ →",
       "officialBadge": "ทางการ",
       "castCount": "{{count}} ตัวละคร",
-      "cardCta": "ดูรายละเอียด & เริ่มเล่น →"
+      "cardCta": "ดูรายละเอียด & เริ่มเล่น →",
+      "detailsCta": "ดูรายละเอียด",
+      "modesLabel": "โหมดที่เปิดให้เล่น",
+      "modeParty": "ปาร์ตี้จอใหญ่",
+      "modeSolo": "เล่นคนเดียว",
+      "modeOnline": "ออนไลน์",
+      "moreHeading": "เลือกเวทีถัดไป"
     },
     "detail": {
       "backToCatalog": "← กลับไปเลือกตอน",
@@ -326,7 +332,8 @@
       "gossipRiskBadge": "เสี่ยงหลุดปาก",
       "safeAllyBadge": "พันธมิตรปากแข็ง",
       "secretTipLabel": "ทริกแชทลับ",
-      "relationshipHeading": "ความสัมพันธ์เริ่มต้น"
+      "relationshipHeading": "ความสัมพันธ์เริ่มต้น",
+      "criterionLabel": "ให้คะแนนเรื่อง"
     },
     "create": {
       "remixBadge": "ก๊อปเฉพาะโครง · ไม่สปอยล์",

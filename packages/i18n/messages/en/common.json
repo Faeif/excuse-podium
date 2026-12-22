@@ -305,7 +305,13 @@
       "createNew": "Create Episode →",
       "officialBadge": "Official",
       "castCount": "{{count}} characters",
-      "cardCta": "Details & Play →"
+      "cardCta": "Details & Play →",
+      "detailsCta": "View details",
+      "modesLabel": "Available play modes",
+      "modeParty": "Big-screen party",
+      "modeSolo": "Solo",
+      "modeOnline": "Online",
+      "moreHeading": "Pick the next stage"
     },
     "detail": {
       "backToCatalog": "← Back to episodes",
@@ -326,7 +332,8 @@
       "gossipRiskBadge": "Gossip risk",
       "safeAllyBadge": "Loyal ally",
       "secretTipLabel": "Secret DM tip",
-      "relationshipHeading": "Starting relationship"
+      "relationshipHeading": "Starting relationship",
+      "criterionLabel": "Scores you on"
     },
     "create": {
       "remixBadge": "Template Remix · Spoiler-Free",
