@@ -27,7 +27,7 @@ export type RoomMode = z.infer<typeof RoomMode>
 
 export const ALLOWED_PHASE_TRANSITIONS: Record<RoomPhase, readonly RoomPhase[]> = {
   LOBBY: ['EYECATCH', 'CLOSED'],
-  EYECATCH: ['SABOTAGE', 'PREP', 'TWIST', 'CHALLENGE', 'CLOSED'],
+  EYECATCH: ['SABOTAGE', 'PREP', 'TWIST', 'CHALLENGE', 'SHOWTIME', 'CLOSED'],
   SABOTAGE: ['PREP', 'TWIST', 'CHALLENGE', 'SHOWTIME', 'CLOSED'],
   PREP: ['SABOTAGE', 'TWIST', 'CHALLENGE', 'SHOWTIME', 'CLOSED'],
   TWIST: ['SABOTAGE', 'PREP', 'CHALLENGE', 'SHOWTIME', 'CLOSED'],

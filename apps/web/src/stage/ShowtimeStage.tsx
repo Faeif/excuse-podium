@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import i18n from '../app/i18n.ts'
 import { stages } from '../content.ts'
 import type { SonioxToken } from '../voice/sonioxClient.ts'
-import { CastRig } from './CastRig.tsx'
+import { SceneCast } from './SceneCast.tsx'
 
 export interface ShowtimeScoreChip {
   playerId: string
@@ -127,10 +127,11 @@ export function formatScoreChipValue(
   return chip.mysteryHidden ? '???' : String(Math.round(chip.totalScore))
 }
 
-function resolveStageBackground(stageId: string | undefined): string | null {
-  if (!stageId) return null
-  const bgAsset = `stage.${stageId}.bg` as AssetId
-  return hasAsset(bgAsset) ? assetUrl(bgAsset, 1280) : null
+export function resolveStageBackground(stageId: string | undefined): string | null {
+  const backdrop = stages.find(({ spec }) => spec.id === stageId)?.spec.backdrop as
+    | AssetId
+    | undefined
+  return backdrop && hasAsset(backdrop) ? assetUrl(backdrop, 1536) : null
 }
 
 const STAMP_CONFIG: Record<
@@ -208,6 +209,14 @@ export function ShowtimeStage({
 
   const leadReply = result.replies[0]
   const sideReplies = result.replies.slice(1)
+  const actors = (effectivePhase === 'verdict' ? result.replies : result.replies.slice(0, 1)).map(
+    ({ castId, pose }) => ({
+      id: castId,
+      name: resolveCastName(castId, castNamesById),
+      pose,
+      portraitUrl: castPortraitsById?.[castId],
+    }),
+  )
   const stampMeta = STAMP_CONFIG[result.stamp]
   const stageBgUrl = resolveStageBackground(stageId)
 
@@ -222,7 +231,7 @@ export function ShowtimeStage({
         <img
           src={stageBgUrl}
           alt={stageTitle}
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-55"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-70"
         />
       )}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/25 to-ink/90" />
@@ -268,86 +277,55 @@ export function ShowtimeStage({
         </span>
       </header>
 
-      {/* Middle: Side CastRigs + Roasts (Verdict) + Lead CastRig + Floating Reactions */}
-      <div className="relative z-10 my-4 grid grid-cols-3 items-end gap-4">
-        <div className="min-w-0 flex flex-col items-center gap-2">
-          {effectivePhase === 'verdict' && sideReplies[0] && (
-            <>
-              <div className="w-full rounded-card border-3 border-ink bg-paper p-3 text-ink shadow-offset-chaos">
-                <span className="inline-block rounded-pill bg-chaos px-2 py-0.5 font-display text-micro font-extrabold text-ink">
-                  {resolveCastName(sideReplies[0].castId, castNamesById)}
-                </span>
-                <p className="mt-1 break-words font-display text-body font-bold text-ink">
-                  “{sideReplies[0].line}”
-                </p>
-              </div>
-              <CastRig
-                stageId={stageId}
-                castId={sideReplies[0].castId}
-                castName={resolveCastName(sideReplies[0].castId, castNamesById)}
-                pose={sideReplies[0].pose}
-                portraitUrl={castPortraitsById?.[sideReplies[0].castId]}
-                size="sm"
-              />
-            </>
-          )}
-        </div>
+      <SceneCast
+        stageId={stageId}
+        actors={actors}
+        speakerId={leadReply?.castId ?? null}
+        isSpeaking={isCastSpeaking && effectivePhase === 'verdict'}
+        getVoiceRmsLevel={getVoiceRmsLevel}
+        closeUp={effectivePhase === 'verdict' && result.stamp === 'cap'}
+        className="absolute inset-x-0 top-20 bottom-0"
+      />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-2/5 bg-gradient-to-t from-ink to-transparent" />
 
-        <div className="min-w-0 flex flex-col items-center justify-end gap-2">
-          {leadReply && (
-            <CastRig
-              stageId={stageId}
-              castId={leadReply.castId}
-              castName={resolveCastName(leadReply.castId, castNamesById)}
-              pose={leadReply.pose}
-              portraitUrl={castPortraitsById?.[leadReply.castId]}
-              isSpeaking={isCastSpeaking && effectivePhase === 'verdict'}
-              getVoiceRmsLevel={getVoiceRmsLevel}
-              size="md"
-            />
-          )}
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            {reactions.slice(0, 6).map((r) => (
+      <div className="relative z-10 my-4 grid flex-1 grid-cols-1 content-start justify-between gap-4 md:grid-cols-[minmax(0,17rem)_minmax(0,17rem)] xl:grid-cols-[minmax(0,24rem)_minmax(0,24rem)] 2xl:grid-cols-[minmax(0,30rem)_minmax(0,30rem)]">
+        {effectivePhase === 'verdict' &&
+          sideReplies.slice(0, 2).map((reply, index) => (
+            <motion.div
+              key={reply.castId}
+              initial={reducedMotion ? false : { scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ type: 'spring', stiffness: 380, damping: 22, delay: 0.4 + index * 0.5 }}
+              className="rounded-card border-3 border-ink bg-paper p-3 text-ink shadow-stage"
+            >
               <span
-                key={r.id}
-                className="rounded-pill border-2 border-ink bg-marquee px-3 py-1 font-display text-label font-extrabold text-ink shadow-offset-onair"
+                className={`inline-block rounded-pill px-3 py-0.5 font-display text-label font-extrabold text-ink ${
+                  index === 0 ? 'bg-chaos' : 'bg-drama'
+                }`}
               >
-                {r.label} x{r.count}
+                {resolveCastName(reply.castId, castNamesById)}
               </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="min-w-0 flex flex-col items-center gap-2">
-          {effectivePhase === 'verdict' && sideReplies[1] && (
-            <>
-              <div className="w-full rounded-card border-3 border-ink bg-paper p-3 text-ink shadow-offset-drama">
-                <span className="inline-block rounded-pill bg-drama px-2 py-0.5 font-display text-micro font-extrabold text-ink">
-                  {resolveCastName(sideReplies[1].castId, castNamesById)}
-                </span>
-                <p className="mt-1 break-words font-display text-body font-bold text-ink">
-                  “{sideReplies[1].line}”
-                </p>
-              </div>
-              <CastRig
-                stageId={stageId}
-                castId={sideReplies[1].castId}
-                castName={resolveCastName(sideReplies[1].castId, castNamesById)}
-                pose={sideReplies[1].pose}
-                portraitUrl={castPortraitsById?.[sideReplies[1].castId]}
-                size="sm"
-              />
-            </>
-          )}
-        </div>
+              <p className="mt-1 break-words font-display text-body font-bold 2xl:text-heading">
+                “{reply.line}”
+              </p>
+            </motion.div>
+          ))}
       </div>
 
       {/* Center Verdict Dialogue + Word-Pop Subtitles + SNIPED + Stamp */}
       <div
         aria-live="polite"
-        className="relative z-10 mx-auto flex w-full max-w-3xl flex-col gap-3"
+        className="relative z-10 mx-auto flex w-full max-w-3xl flex-col 2xl:max-w-5xl gap-3"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
+          {reactions.slice(0, 6).map((r) => (
+            <span
+              key={r.id}
+              className="rounded-pill border-2 border-ink bg-marquee px-3 py-1 font-display text-label font-extrabold text-ink shadow-offset-onair"
+            >
+              {r.label} x{r.count}
+            </span>
+          ))}
           {snipeRevealed && primarySnipe ? (
             <div className="rounded-pill border-3 border-ink bg-marquee px-4 py-1 font-display text-label font-black text-ink shadow-offset-onair">
               {t('stage.showtime.snipedBanner', {
@@ -405,13 +383,13 @@ export function ShowtimeStage({
           </div>
 
           {effectivePhase === 'verdict' && leadReply && (
-            <p className="mt-2 break-words font-display text-heading font-black text-ink">
+            <p className="mt-2 break-words font-display text-heading font-black text-ink max-sm:text-body 2xl:text-display">
               “{leadReply.line}”
             </p>
           )}
 
           {/* Word-Pop Transcript Strip (continuous Thai without broken spacing) */}
-          <div className="mt-3 max-h-40 overflow-y-auto break-words rounded-md bg-ink p-3 text-body text-cream">
+          <div className="mt-3 max-h-40 overflow-y-auto break-words rounded-md bg-ink p-3 text-body text-cream 2xl:text-heading">
             {keyedTokens.length > 0 ? (
               keyedTokens.map(({ tok, offset, mark, isActive }) => (
                 <span

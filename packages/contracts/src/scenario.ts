@@ -87,14 +87,16 @@ export type DeckContent = z.infer<typeof DeckContent>
 const Seconds = z.number().int().positive()
 const Points = z.number().int()
 
+export const RoundFlow = z
+  .array(FlowStep)
+  .min(1)
+  .refine((steps) => new Set(steps).size === steps.length, { message: 'flow repeats a step' })
+export type RoundFlow = z.infer<typeof RoundFlow>
+
 export const GameRules = z
   .object({
     defendantsPerRound: z.number().int().min(1),
-    flow: z
-      .array(FlowStep)
-      .min(1)
-      .refine((steps) => new Set(steps).size === steps.length, { message: 'flow repeats a step' })
-      .default([...FLOW_STEPS]),
+    flow: RoundFlow.default([...FLOW_STEPS]),
     seconds: z
       .object({
         eyecatch: Seconds,

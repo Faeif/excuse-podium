@@ -31,5 +31,14 @@
     "rateLimit": "Please wait before creating another room.",
     "configError": "Play modes could not be loaded.",
     "locale": "Room language"
+  },
+  "flow": {
+    "title": "Arrange the show yourself",
+    "first": "Always opens with the prompt",
+    "last": "Ends on stage with the verdict",
+    "up": "Move {{step}} up",
+    "down": "Move {{step}} down",
+    "remove": "Remove {{step}}",
+    "add": "Add {{step}}"
   }
 }
