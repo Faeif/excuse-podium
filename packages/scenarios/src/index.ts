@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   DeckContent,
+  EpisodeV2,
   GameRules,
   LOCALES,
   type Locale,
@@ -10,7 +11,6 @@ import {
   StageSpec,
 } from '@ep/contracts'
 import { z } from 'zod'
-import { EpisodeV2 } from '../../contracts/src/episodeV2.ts'
 
 export const SCENARIOS_DIR = fileURLToPath(new URL('..', import.meta.url))
 
