@@ -36,7 +36,7 @@ export interface DefendantRecorderProps {
   seat: number
   situation?: string
   twist?: string
-  challenge?: { title: string; rule: string } | null
+  challenge?: { title: string; rule: string; points: number } | null
   maxSeconds?: number
   mustWords: readonly string[]
   bannedWords: readonly string[]
@@ -454,6 +454,7 @@ export function DefendantRecorder({
               {t('voice.recorder.challengeLine', {
                 title: challenge.title,
                 rule: challenge.rule,
+                points: challenge.points,
               })}
             </p>
           )}

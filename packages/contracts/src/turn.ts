@@ -93,6 +93,8 @@ export const TurnResponse = z
     matchedMustWords: z.array(WordEntry).max(6),
     hitBannedWords: z.array(WordEntry).max(6),
     snipedHits: z.array(SnipedHit).max(6),
+    /** Points earned, 0 for a miss, null when there was no challenge or nobody could judge it. */
+    challengeBonus: z.number().int().min(0).max(1000).nullable().default(null),
   })
   .strict()
 export type TurnResponse = z.infer<typeof TurnResponse>

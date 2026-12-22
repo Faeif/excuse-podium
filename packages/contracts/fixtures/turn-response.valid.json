@@ -46,5 +46,6 @@
       "thrownByPlayerId": "p_jury1",
       "bonusPoints": 200
     }
-  ]
+  ],
+  "challengeBonus": 100
 }

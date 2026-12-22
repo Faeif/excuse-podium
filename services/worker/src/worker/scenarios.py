@@ -55,6 +55,16 @@ def _inner_life(member: CastMemberSpec, cast: tuple[CastMemberSpec, ...]) -> str
     )
 
 
+def _challenge_question(req: TurnRequestContract, member: CastMemberSpec) -> str:
+    if member.role != "lead" or req.challengeId is None:
+        return ""
+    return (
+        "Set challenge_done to true only if the player's own words really carry out the player's "
+        "challenge in the situation; saying they did it does not count. You read words, not "
+        "sound, so for a challenge about tone of voice accept words that clearly play along. "
+    )
+
+
 class ScenarioLoader:
     def __init__(self, scenarios_dir: Path | None = None) -> None:
         self._dir = (scenarios_dir or _DEFAULT_SCENARIOS_DIR).resolve()
@@ -192,6 +202,7 @@ class ScenarioLoader:
                 "previous_defendants lists earlier claims in this room as 'name: claim'. If one is "
                 "by this same player and clashes with what they say now, throw it back at them. "
                 "Otherwise tease or compare against it. "
+                f"{_challenge_question(req, member)}"
                 "Output strict JSON matching the schema: score (0-10), score_delta (-30..30), pose."
             )
             prompts.append(

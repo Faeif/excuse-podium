@@ -14,7 +14,7 @@
   "points": {
     "mustSay": 3,
     "banned": -3,
-    "challenge": 5,
+    "challenge": 100,
     "snipeBonus": 200,
     "predictCorrect": 300,
     "juryTop": [300, 200, 100]

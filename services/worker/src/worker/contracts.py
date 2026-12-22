@@ -488,6 +488,7 @@ class TurnResponseContract(_StrictContractModel):
     matchedMustWords: list[WordText] = Field(max_length=6)
     hitBannedWords: list[WordText] = Field(max_length=6)
     snipedHits: list[SnipedHitContract] = Field(max_length=6)
+    challengeBonus: StrictInt | None = Field(default=None, ge=0, le=1000)
 
     @field_validator("roomCode")
     @classmethod
