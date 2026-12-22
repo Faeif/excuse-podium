@@ -84,6 +84,7 @@ export function registerVoiceCloneRoutes<T extends { Variables: { requestId: str
           }).catch(() => null)
           if (live && live.status !== rec.status) {
             const updated = await clonedVoiceStore.updateStatus(
+              userId,
               rec.voiceId,
               live.status,
               live.errorMessage,
@@ -299,7 +300,12 @@ export function registerVoiceCloneRoutes<T extends { Variables: { requestId: str
         fetchFn: deps.fetchFn,
       }).catch(() => null)
       if (live && live.status !== record.status) {
-        const updated = await clonedVoiceStore.updateStatus(voiceId, live.status, live.errorMessage)
+        const updated = await clonedVoiceStore.updateStatus(
+          userId,
+          voiceId,
+          live.status,
+          live.errorMessage,
+        )
         if (live.status === 'ready') resetVoiceListCache()
         return c.json({ voice: updated ?? record })
       }
