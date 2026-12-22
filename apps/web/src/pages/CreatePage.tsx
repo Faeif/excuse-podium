@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearch } from 'wouter'
 import { stages } from '../content.ts'
+import { EpisodeCreateWizard } from '../features/create/EpisodeCreateWizard.tsx'
 import { Button, Card, Pill, StageFrame } from '../ui/index.ts'
 import { VoiceCloneStudio } from '../voice/VoiceCloneStudio.tsx'
 
@@ -91,7 +92,6 @@ export function CreatePage() {
   const sourceStage = remixOf ? stages.find((s) => s.spec.id === remixOf) : null
   const [step, setStep] = useState<number>(1)
   const [showVoiceStudio, setShowVoiceStudio] = useState(false)
-  const currentStep = STEPS[step - 1] ?? STEPS[0]
 
   return (
     <StageFrame>
@@ -128,33 +128,11 @@ export function CreatePage() {
           </nav>
         </header>
 
-        {/* [GP-07] Teammate slot: replace step panels with full Create forms, AI Draft, VoiceProfile picker, Story Board, and Publish */}
-        <Card variant="stage" className="flex min-h-72 flex-col justify-between gap-4">
-          <div>
-            <Pill tone="logic">{t('pages.create.stepCounter', { step })}</Pill>
-            <h2 className="mt-3 font-display text-title font-extrabold text-marquee">
-              {t(currentStep.labelKey)}
-            </h2>
-            <p className="mt-2 text-body text-cream-dim">{t(currentStep.descKey)}</p>
-          </div>
-
-          <div className="flex items-center justify-between gap-3">
-            <Button
-              variant="secondary"
-              disabled={step === 1}
-              onClick={() => setStep((prev) => Math.max(1, prev - 1))}
-            >
-              {t('common.prevStep')}
-            </Button>
-            <Button
-              variant="primary"
-              disabled={step === 4}
-              onClick={() => setStep((prev) => Math.min(4, prev + 1))}
-            >
-              {t('common.nextStep')}
-            </Button>
-          </div>
-        </Card>
+        <EpisodeCreateWizard
+          step={step}
+          onStepChange={setStep}
+          remixTitle={sourceStage?.text.title}
+        />
 
         <DirectorNotesSection />
 
