@@ -28,7 +28,7 @@ export const FAKE_PHASE_ORDER: readonly FakeDisplayPhase[] = [
 
 export function isFakeRoomEnabled(search: string): boolean {
   const params = new URLSearchParams(search)
-  return params.get('fake') === '1'
+  return import.meta.env.DEV && params.get('fake') === '1'
 }
 
 function fakePhaseDeadline(phase: RoomPhase, rules: GameRules, now: number): number | null {
