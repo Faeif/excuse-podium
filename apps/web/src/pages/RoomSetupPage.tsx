@@ -145,11 +145,13 @@ export function RoomSetupPage() {
               <Button variant="ghost">{t('common.back')}</Button>
             </Link>
             <div className="flex flex-wrap items-center gap-2">
-              <Link href={`/room/${roomCode}?fake=1&stage=${selectedStage}`}>
-                <Button variant="secondary" size="md">
-                  {t('pages.roomSetup.launchPreviewCta')}
-                </Button>
-              </Link>
+              {import.meta.env.DEV && (
+                <Link href={`/room/${roomCode}?fake=1&stage=${selectedStage}`}>
+                  <Button variant="secondary" size="md">
+                    {t('pages.roomSetup.launchPreviewCta')}
+                  </Button>
+                </Link>
+              )}
               <Button
                 variant="primary"
                 size="lg"

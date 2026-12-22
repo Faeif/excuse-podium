@@ -2,7 +2,12 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, test } from 'vitest'
-import { findHardcodedColors, findHardcodedThai, scanDir } from './check-no-hardcode.mjs'
+import {
+  findHardcodedColors,
+  findHardcodedThai,
+  findInternalJargon,
+  scanDir,
+} from './check-no-hardcode.mjs'
 
 describe('findHardcodedColors', () => {
   test('flags hex, rgb, rgba, hsl, oklch and color-mix literals with line numbers', () => {
@@ -81,5 +86,40 @@ describe('scanDir', () => {
     expect(hits).toHaveLength(1)
     expect(hits[0]?.file).toBe(page)
     expect(hits[0]?.kind).toBe('i18n')
+  })
+
+  test('flags leaked internal dev/ADR/ticket/vendor jargon in i18n JSON values while ignoring JSON keys and consumer brand copy', () => {
+    const json = JSON.stringify(
+      {
+        sse: {
+          reconnecting: 'Reconnecting automatically...',
+          badSse: 'Syncing via SSE',
+        },
+        badTicket: '[GP-04 Slot] placeholder',
+        badAdr: 'Follows ADR-008 silence',
+        badFake: 'Preview (?fake=1)',
+        badEnv: 'Requires VOICE_MODE=soniox on server',
+        badVendor: 'Sign in with Better Auth and Soniox',
+        okStripe: 'Secure checkout by Stripe',
+      },
+      null,
+      2,
+    )
+    expect(findInternalJargon(json).map((h) => h.match)).toEqual([
+      'SSE',
+      '[GP-04 Slot]',
+      'ADR-008',
+      '?fake=1',
+      'VOICE_MODE',
+      'Better Auth',
+      'Soniox',
+    ])
+
+    const root = mkdtempSync(join(tmpdir(), 'nohc-jargon-'))
+    const msg = join(root, 'common.json')
+    writeFileSync(msg, json)
+    const hits = scanDir(root)
+    expect(hits.every((h) => h.kind === 'jargon')).toBe(true)
+    expect(hits.length).toBe(7)
   })
 })

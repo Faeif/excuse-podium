@@ -33,6 +33,7 @@ Adapted from [andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpa
 
 - No `#hex`, `rgb()`, `rgba()`, `hsl()`, `oklch()`, `color-mix()` in `apps/web/src/`. Colors, text scale, radii, shadows and motion come from `@ep/tokens`. Enforced by `pnpm lint:no-hardcode` (layout geometry like `grid-cols-[...]`, `aspect-[9/16]`, `min-h-[100dvh]` stays allowed).
 - No UI strings in components or API replies. UI copy lives in `@ep/i18n` (`th` is the source locale). The API returns typed `ErrorCode`s, never raw messages.
+- **Zero Internal Jargon in User-Facing UI:** Never expose internal engineering/dev terminology in `@ep/i18n` values or rendered UI (no `ADR-xxx`, ticket IDs `GP-xx`/`OPS-xx`/`AI-xx`, `?fake=1`, `[... Slot]`, env var names like `VOICE_MODE=`, or internal infra/vendor names like `Better Auth`, `Soniox`, `LiveKit`, `Redis`, `SSE`, `PostgreSQL`, `Purist`). Gate dev preview buttons behind `import.meta.env.DEV`. Enforced automatically by `pnpm lint:no-hardcode`.
 - No prompts, stages, situations, cards or game numbers (timers, card points, quotas, score weights) in code. They live in `packages/scenarios` and are schema-validated.
 - No raw image paths in code. Reference assets by `AssetId` from `@ep/assets`.
 - No secrets in code or `VITE_*`. Env is validated at boot (Zod in `services/api`, Pydantic Settings in `services/worker`).
