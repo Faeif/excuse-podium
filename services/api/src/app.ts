@@ -10,6 +10,7 @@ import { registerCardRoutes } from './routes/cards.ts'
 import { type LiveTalkRouteDeps, registerLiveTalkRoutes } from './routes/liveTalk.ts'
 import { registerRecordingRoutes } from './routes/recording.ts'
 import { registerRecordingLevelRoute } from './routes/recordingLevel.ts'
+import { persistMatchResults, registerResultsRoutes } from './routes/results.ts'
 import { registerRoomRoutes } from './routes/rooms.ts'
 import { type RoomRealtimeDeps, registerRoomSseRoutes } from './routes/sse.ts'
 import { registerVoiceRoutes } from './routes/voice.ts'
@@ -18,6 +19,7 @@ import { registerVoiceCloneRoutes, type VoiceCloneRouteDeps } from './routes/voi
 export type AppDeps = {
   env: ApiEnv
   logger: Logger
+  pool?: import('pg').Pool
   checkPostgres: () => Promise<ProbeResult>
   checkRedis: () => Promise<ProbeResult>
   authHandler: (req: Request) => Promise<Response> | Response
@@ -165,7 +167,30 @@ export function createApp(deps: AppDeps) {
       gcsUpload,
     })
     registerRecordingLevelRoute(app, deps.roomRealtime)
-    registerRoomSseRoutes(app, deps.roomRealtime)
+    registerResultsRoutes(app, {
+      store: deps.roomRealtime.store,
+      pool: deps.pool,
+      roomTokenSecret: deps.roomRealtime.roomTokenSecret,
+      getHostSession: deps.roomRealtime.getHostSession,
+      gcpProjectId: env.GCP_PROJECT_ID,
+      logger: deps.logger,
+      fetchFn: deps.fetchFn,
+    })
+    registerRoomSseRoutes(app, {
+      ...deps.roomRealtime,
+      onResultsReached:
+        deps.roomRealtime.onResultsReached ??
+        (async (snapshot, hostUserId) => {
+          await persistMatchResults({
+            pool: deps.pool,
+            snapshot,
+            hostUserId,
+            gcpProjectId: env.GCP_PROJECT_ID,
+            logger: deps.logger,
+            fetchFn: deps.fetchFn,
+          })
+        }),
+    })
   }
 
   app.notFound((c) => c.json({ error: 'NOT_FOUND' }, 404))

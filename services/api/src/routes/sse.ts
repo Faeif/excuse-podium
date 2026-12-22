@@ -30,6 +30,7 @@ export type RoomRealtimeDeps = {
   hub: RoomPubSubHub
   roomTokenSecret: string
   getHostSession: (req: Request) => Promise<HostSession | null>
+  onResultsReached?: (snapshot: RoomSnapshot, hostUserId: string) => Promise<void> | void
   pingIntervalMs?: number
   maxConnectionsPerIp?: number
 }
@@ -354,6 +355,15 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
         },
       },
     )
+    if (
+      committed.snapshot.phase === 'RESULTS' &&
+      deps.onResultsReached &&
+      !committed.deduplicated
+    ) {
+      Promise.resolve(deps.onResultsReached(committed.snapshot, hostSession.userId)).catch(() => {
+        // Non-blocking persistence: never stall gameplay on PG/PubSub transient failure
+      })
+    }
     return c.json(committed)
   })
 
