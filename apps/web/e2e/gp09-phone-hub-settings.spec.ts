@@ -41,6 +41,6 @@ test('GP-09 Phone Hub bottom nav and all 6 Settings tabs work with persistence a
   // Switch to EN and verify Settings & Phone Hub translations
   await page.getByRole('button', { name: 'EN', exact: true }).click()
   await expect(page.getByRole('navigation', { name: 'Mobile navigation' })).toBeVisible()
-  await page.getByRole('button', { name: 'About' }).click()
+  await page.getByRole('button', { name: 'About & Terms' }).click()
   await expect(page.getByRole('heading', { name: 'About Excuse Podium' })).toBeVisible()
 })
