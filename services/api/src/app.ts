@@ -7,6 +7,7 @@ import { AppError } from './lib/errors.ts'
 import type { Logger } from './lib/logger.ts'
 import { type BillingRouteDeps, registerBillingRoutes } from './routes/billing.ts'
 import { registerCardRoutes } from './routes/cards.ts'
+import { type CreateRouteDeps, registerCreateRoutes } from './routes/create.ts'
 import { type LiveTalkRouteDeps, registerLiveTalkRoutes } from './routes/liveTalk.ts'
 import { registerRecordingRoutes } from './routes/recording.ts'
 import { registerRecordingLevelRoute } from './routes/recordingLevel.ts'
@@ -27,6 +28,7 @@ export type AppDeps = {
   liveTalk?: Omit<LiveTalkRouteDeps, 'env'>
   billing?: Omit<BillingRouteDeps, 'env'>
   voiceClone?: Omit<VoiceCloneRouteDeps, 'env'>
+  create?: Omit<CreateRouteDeps, 'env'>
   roomRealtime?: RoomRealtimeDeps
 }
 
@@ -138,6 +140,11 @@ export function createApp(deps: AppDeps) {
     env: deps.env,
     fetchFn: deps.fetchFn,
     ...deps.billing,
+  })
+  registerCreateRoutes(app, {
+    env: deps.env,
+    getAuthUserId: deps.billing?.getAuthUserId,
+    ...deps.create,
   })
   registerLiveTalkRoutes(app, {
     env: deps.env,

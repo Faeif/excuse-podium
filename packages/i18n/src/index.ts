@@ -1,10 +1,12 @@
 import enCards from '../messages/en/cards.json' with { type: 'json' }
 import enCommon from '../messages/en/common.json' with { type: 'json' }
+import enCreate from '../messages/en/create.json' with { type: 'json' }
 import enEntry from '../messages/en/entry.json' with { type: 'json' }
 import enHost from '../messages/en/host.json' with { type: 'json' }
 import enLobby from '../messages/en/lobby.json' with { type: 'json' }
 import thCards from '../messages/th/cards.json' with { type: 'json' }
 import thCommon from '../messages/th/common.json' with { type: 'json' }
+import thCreate from '../messages/th/create.json' with { type: 'json' }
 import thEntry from '../messages/th/entry.json' with { type: 'json' }
 import thHost from '../messages/th/host.json' with { type: 'json' }
 import thLobby from '../messages/th/lobby.json' with { type: 'json' }
@@ -29,12 +31,27 @@ type Messages = {
   cards: typeof thCards
   entry: typeof thEntry
   host: typeof thHost
+  create: typeof thCreate
 }
 
 // Every locale must satisfy the shape of the source locale, so a missing key is a type error.
 export const resources: Record<SupportedLocale, Messages> = {
-  th: { common: thCommon, lobby: thLobby, cards: thCards, entry: thEntry, host: thHost },
-  en: { common: enCommon, lobby: enLobby, cards: enCards, entry: enEntry, host: enHost },
+  th: {
+    common: thCommon,
+    lobby: thLobby,
+    cards: thCards,
+    entry: thEntry,
+    host: thHost,
+    create: thCreate,
+  },
+  en: {
+    common: enCommon,
+    lobby: enLobby,
+    cards: enCards,
+    entry: enEntry,
+    host: enHost,
+    create: enCreate,
+  },
 }
 
 export type Namespace = keyof Messages
