@@ -1,0 +1,514 @@
+{
+  "id": "family-lottery-ticket",
+  "genre": "family",
+  "title": "ลอตเตอรี่ของยาย",
+  "hook": "ลอตเตอรี่ยายถูกรางวัล แต่คุณเพิ่งเอามันไปรองขาโต๊ะ",
+  "premise": "ยายตะโกนลั่นบ้านว่าถูกรางวัลที่หนึ่ง ทุกคนวิ่งมา ใบนั้นไม่อยู่ในกระปุก และคนสุดท้ายที่เปิดกระปุกคือต้น",
+  "you": {
+    "name": "ต้น",
+    "role": "หลานคนเดียวที่ยายไว้ใจ",
+    "goal": "หาลอตเตอรี่ให้เจอก่อนยายรู้ว่าใครทำหาย"
+  },
+  "cast": [
+    {
+      "id": "yai",
+      "name": "ยาย",
+      "relation": "ยาย",
+      "want": "อยากให้ทุกคนกลับมากินข้าวพร้อมกัน",
+      "secret": "ไม่ได้ถูกรางวัลจริง แค่อยากให้ลูกหลานมาคุยกัน",
+      "bond": 3,
+      "portrait": "character.gen-f9ab95"
+    },
+    {
+      "id": "dad",
+      "name": "พ่อ",
+      "relation": "พ่อที่เงียบผิดปกติ",
+      "want": "ไม่อยากให้ใครรู้เรื่องหนี้",
+      "secret": "แอบเอาทองยายไปจำนำแล้วเพิ่งไถ่คืน",
+      "bond": 1,
+      "portrait": "cast.fantasy-throne.pawn-uncle.neutral"
+    },
+    {
+      "id": "aunt",
+      "name": "น้าอ้อย",
+      "relation": "น้าที่ไม่ได้กลับบ้านสามปี",
+      "want": "อยากคืนดีกับพ่อของต้น",
+      "secret": "กลับมาเพราะตกงาน ไม่ใช่เพราะลอตเตอรี่",
+      "bond": -1,
+      "portrait": "cast.office-meeting.hr-head.neutral"
+    }
+  ],
+  "places": [
+    {
+      "id": "living",
+      "name": "ห้องรับแขก",
+      "backdrop": "backdrop.parents-living-room"
+    },
+    {
+      "id": "kitchen",
+      "name": "ครัว",
+      "backdrop": "backdrop.dorm-kitchen"
+    },
+    {
+      "id": "temple",
+      "name": "ศาลาหลังวัด",
+      "backdrop": "backdrop.temple-courtyard"
+    }
+  ],
+  "clues": [
+    {
+      "id": "pawn",
+      "text": "ตั๋วจำนำในกระเป๋าเสื้อพ่อ ลงชื่อไถ่คืนเมื่อวาน"
+    },
+    {
+      "id": "fired",
+      "text": "จดหมายเลิกจ้างในกระเป๋าเดินทางน้าอ้อย"
+    },
+    {
+      "id": "date",
+      "text": "ลอตเตอรี่รองขาโต๊ะเป็นงวดปีที่แล้ว"
+    }
+  ],
+  "start": "open",
+  "nodes": [
+    {
+      "id": "open",
+      "kind": "scene",
+      "place": "living",
+      "lines": [
+        {
+          "who": "yai",
+          "say": "หาย ลอตเตอรี่ยายหาย หกล้านเชียวนะ",
+          "pose": "shocked-rage"
+        },
+        {
+          "who": "dad",
+          "say": "ใครเปิดกระปุกเป็นคนสุดท้าย"
+        },
+        {
+          "say": "ทุกคนหันมามองต้นพร้อมกัน"
+        }
+      ],
+      "next": "ask"
+    },
+    {
+      "id": "ask",
+      "kind": "speak",
+      "to": "yai",
+      "prompt": "บอกยายว่าเปิดกระปุกทำไม โดยยังไม่ต้องพูดถึงโต๊ะ",
+      "believed": {
+        "effect": {
+          "bond": {
+            "yai": 1
+          }
+        },
+        "next": "ask-yes"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "yai": -1,
+            "dad": -1
+          }
+        },
+        "next": "ask-no"
+      }
+    },
+    {
+      "id": "ask-yes",
+      "kind": "scene",
+      "place": "living",
+      "lines": [
+        {
+          "who": "yai",
+          "say": "เออ ยายเชื่อ คนโกหกไม่กล้าเปิดกระปุกยายหรอก"
+        },
+        {
+          "say": "ยายยิ้มมุมปาก แปลกดีสำหรับคนที่เพิ่งเสียเงินหกล้าน"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "ask-no",
+      "kind": "scene",
+      "place": "living",
+      "lines": [
+        {
+          "who": "dad",
+          "say": "พูดวนอยู่นั่นแหละ"
+        },
+        {
+          "who": "yai",
+          "say": "ไปหามาให้ยาย ก่อนข้าวสุก"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "hub",
+      "kind": "choice",
+      "prompt": "บ้านวุ่นวาย จะแอบไปดูตรงไหน",
+      "options": [
+        {
+          "label": "ครัว พ่อยืนล้างแก้วใบเดิมมาสิบนาที",
+          "needs": {
+            "notFlag": "saw-dad"
+          },
+          "effect": {
+            "flag": "saw-dad"
+          },
+          "next": "dad-room"
+        },
+        {
+          "label": "ศาลาหลังวัด น้าอ้อยไปนั่งคนเดียว",
+          "needs": {
+            "notFlag": "saw-aunt"
+          },
+          "effect": {
+            "flag": "saw-aunt"
+          },
+          "next": "aunt-room"
+        },
+        {
+          "label": "ก้มดูใต้โต๊ะ",
+          "needs": {
+            "notFlag": "saw-table"
+          },
+          "effect": {
+            "flag": "saw-table"
+          },
+          "next": "table"
+        },
+        {
+          "label": "เรียกทุกคนมานั่งพร้อมกัน",
+          "next": "gather"
+        }
+      ]
+    },
+    {
+      "id": "dad-room",
+      "kind": "scene",
+      "place": "kitchen",
+      "lines": [
+        {
+          "who": "dad",
+          "say": "ไม่มีอะไร พ่อแค่ล้างแก้ว"
+        },
+        {
+          "say": "กระดาษสีชมพูโผล่ออกจากกระเป๋าเสื้อ"
+        }
+      ],
+      "effect": {
+        "clue": "pawn"
+      },
+      "next": "dad-talk"
+    },
+    {
+      "id": "dad-talk",
+      "kind": "speak",
+      "to": "dad",
+      "prompt": "พูดให้พ่อยอมเล่าเรื่องกระดาษสีชมพู โดยไม่ทำให้พ่ออาย",
+      "believed": {
+        "effect": {
+          "bond": {
+            "dad": 3
+          }
+        },
+        "next": "dad-opens"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "dad": -1
+          }
+        },
+        "next": "dad-shuts"
+      }
+    },
+    {
+      "id": "dad-opens",
+      "kind": "scene",
+      "place": "kitchen",
+      "lines": [
+        {
+          "who": "dad",
+          "say": "พ่อเอาทองยายไปจำนำ เพิ่งไถ่คืนเมื่อวาน ยังไม่ได้บอกใคร"
+        },
+        {
+          "who": "dad",
+          "say": "ถ้ายายถูกหวยจริง พ่อจะได้เลิกกลัวสักที"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "dad-shuts",
+      "kind": "scene",
+      "place": "kitchen",
+      "lines": [
+        {
+          "who": "dad",
+          "say": "เด็กไม่ต้องยุ่ง ไปหาลอตเตอรี่ไป",
+          "pose": "facepalm-done"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "aunt-room",
+      "kind": "scene",
+      "place": "temple",
+      "lines": [
+        {
+          "who": "aunt",
+          "say": "มาทำไม พ่อแกใช้มาไล่น้าเหรอ"
+        },
+        {
+          "say": "กระเป๋าเดินทางใบใหญ่เกินกว่าจะมาแค่วันเดียว"
+        }
+      ],
+      "effect": {
+        "clue": "fired"
+      },
+      "next": "aunt-talk"
+    },
+    {
+      "id": "aunt-talk",
+      "kind": "speak",
+      "to": "aunt",
+      "prompt": "ชวนน้าอ้อยกลับเข้าบ้าน ทั้งที่ทุกคนคิดว่าน้ากลับมาเพราะเงิน",
+      "believed": {
+        "effect": {
+          "bond": {
+            "aunt": 4
+          }
+        },
+        "next": "aunt-opens"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "aunt": -1
+          }
+        },
+        "next": "blame"
+      }
+    },
+    {
+      "id": "aunt-opens",
+      "kind": "scene",
+      "place": "temple",
+      "lines": [
+        {
+          "who": "aunt",
+          "say": "น้าตกงาน ไม่รู้จะไปไหน พอยายโทรมาเรื่องหวย น้าเลยมีข้ออ้างกลับบ้าน"
+        }
+      ],
+      "next": "hub"
+    },
+    {
+      "id": "blame",
+      "kind": "scene",
+      "place": "temple",
+      "lines": [
+        {
+          "who": "aunt",
+          "say": "เดี๋ยวรถเที่ยวหกโมงก็มาแล้ว"
+        }
+      ],
+      "next": "blame-pick"
+    },
+    {
+      "id": "blame-pick",
+      "kind": "choice",
+      "prompt": "น้าอ้อยเริ่มลากกระเป๋า",
+      "options": [
+        {
+          "label": "ช่วยถือกระเป๋ากลับเข้าบ้านเงียบๆ",
+          "next": "hub"
+        },
+        {
+          "label": "ถามตรงๆ ว่าน้าเอาลอตเตอรี่ไปใช่ไหม",
+          "effect": {
+            "bond": {
+              "aunt": -5
+            }
+          },
+          "next": "end-bus"
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "kind": "scene",
+      "place": "living",
+      "lines": [
+        {
+          "say": "ลอตเตอรี่พับสี่ทบอยู่ใต้ขาโต๊ะ ยับแต่ยังอ่านได้"
+        },
+        {
+          "say": "เลขตรงกับที่ยายพูดทุกตัว แต่วันที่เป็นของปีที่แล้ว"
+        }
+      ],
+      "effect": {
+        "clue": "date"
+      },
+      "next": "hub"
+    },
+    {
+      "id": "gather",
+      "kind": "choice",
+      "prompt": "ทุกคนนั่งครบวงเป็นครั้งแรกในรอบสามปี",
+      "options": [
+        {
+          "label": "วางลอตเตอรี่ปีที่แล้วลงกลางโต๊ะ",
+          "needs": {
+            "clue": "date"
+          },
+          "next": "ask-yai"
+        },
+        {
+          "label": "แฉพ่อเรื่องตั๋วจำนำ",
+          "needs": {
+            "clue": "pawn"
+          },
+          "effect": {
+            "bond": {
+              "dad": -5
+            }
+          },
+          "next": "end-split"
+        },
+        {
+          "label": "กระซิบน้าอ้อยว่าห้องเก่ายังว่างอยู่",
+          "needs": {
+            "clue": "fired"
+          },
+          "next": "end-aunt"
+        },
+        {
+          "label": "รับผิดเองว่าทำหาย",
+          "next": "own-up"
+        }
+      ]
+    },
+    {
+      "id": "ask-yai",
+      "kind": "speak",
+      "to": "yai",
+      "prompt": "ถามยายว่าทำไมถึงบอกทุกคนว่าถูกหวย พูดให้ยายกล้าตอบ",
+      "believed": {
+        "effect": {
+          "bond": {
+            "yai": 1
+          }
+        },
+        "next": "g-truth"
+      },
+      "doubted": {
+        "next": "end-quiet"
+      }
+    },
+    {
+      "id": "g-truth",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "bond": {
+              "who": "dad",
+              "max": 2
+            }
+          },
+          "next": "g-aunt"
+        }
+      ],
+      "otherwise": "end-dinner"
+    },
+    {
+      "id": "g-aunt",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "bond": {
+              "who": "aunt",
+              "min": 2
+            }
+          },
+          "next": "end-aunt"
+        }
+      ],
+      "otherwise": "end-told"
+    },
+    {
+      "id": "own-up",
+      "kind": "speak",
+      "to": "yai",
+      "prompt": "ขอโทษยายเรื่องหกล้านที่หายไปเพราะเรา",
+      "believed": {
+        "next": "end-hug"
+      },
+      "doubted": {
+        "next": "end-chores"
+      }
+    },
+    {
+      "id": "end-dinner",
+      "kind": "ending",
+      "tone": "secret",
+      "title": "รางวัลที่หนึ่ง",
+      "text": "ยายสารภาพว่าไม่ได้ถูกหวย แค่อยากให้มากินข้าวครบคน พ่อวางทองคืนบนตักยาย ไม่มีใครลุกจากโต๊ะก่อนสี่ทุ่ม"
+    },
+    {
+      "id": "end-aunt",
+      "kind": "ending",
+      "tone": "good",
+      "title": "ห้องเดิมยังว่าง",
+      "text": "ยายไม่ได้ถูกหวย แต่น้าอ้อยได้ห้องเก่าคืน โปสเตอร์วงโปรดยังติดอยู่ที่เดิม"
+    },
+    {
+      "id": "end-told",
+      "kind": "ending",
+      "tone": "good",
+      "title": "ความลับสองคน",
+      "text": "ยายกระซิบว่าไม่ได้ถูกหวย แค่อยากให้มากันครบ ต้นแกล้งหาต่ออีกชั่วโมง เพื่อไม่ให้ใครรีบกลับ"
+    },
+    {
+      "id": "end-hug",
+      "kind": "ending",
+      "tone": "good",
+      "title": "หกล้านก็แค่กระดาษ",
+      "text": "ยายกอดต้นแล้วหัวเราะจนน้ำตาไหล ต้นยังไม่รู้ว่ายายหัวเราะอะไร"
+    },
+    {
+      "id": "end-quiet",
+      "kind": "ending",
+      "tone": "funny",
+      "title": "ขาโต๊ะยังเอียง",
+      "text": "ยายบอกว่าจำงวดผิด ทุกคนแยกย้าย โต๊ะกลับมาโยกเหมือนเดิม ต้นเป็นคนเดียวที่รู้ว่ายายยิ้ม"
+    },
+    {
+      "id": "end-chores",
+      "kind": "ending",
+      "tone": "funny",
+      "title": "ผ่อนชำระหกล้าน",
+      "text": "ต้นล้างจานใช้หนี้มื้อละยี่สิบบาท ยายคำนวณให้แล้วว่าจะหมดหนี้ตอนอายุแปดร้อยปี"
+    },
+    {
+      "id": "end-split",
+      "kind": "ending",
+      "tone": "bad",
+      "title": "เก้าอี้ว่าง",
+      "text": "พ่อลุกออกไปเงียบๆ ยายไม่ถามถึงลอตเตอรี่อีก และไม่ถามถึงทองด้วย"
+    },
+    {
+      "id": "end-bus",
+      "kind": "ending",
+      "tone": "bad",
+      "title": "รถเที่ยวหกโมง",
+      "text": "น้าอ้อยไม่เถียง หยิบกระเป๋าแล้วเดินออกไป คืนนั้นลอตเตอรี่ยังอยู่ใต้ขาโต๊ะ ไม่มีใครขโมยอะไรไปเลย"
+    }
+  ]
+}

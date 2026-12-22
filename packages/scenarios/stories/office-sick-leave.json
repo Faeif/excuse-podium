@@ -1,0 +1,543 @@
+{
+  "id": "office-sick-leave",
+  "genre": "office",
+  "title": "ลาป่วยที่ทะเล",
+  "hook": "ลาป่วยไปทะเล แล้วประชุมด่วนบังคับเปิดกล้อง",
+  "premise": "มีนส่งข้อความว่าไข้ขึ้นสามสิบเก้า ตอนนี้นอนอยู่บนเตียงผ้าใบริมทะเล และหัวหน้าเพิ่งนัดประชุมในอีกห้านาที",
+  "you": {
+    "name": "มีน",
+    "role": "พนักงานที่ไม่ได้ลามาสองปี",
+    "goal": "ผ่านประชุมนี้ไปโดยไม่มีใครได้ยินเสียงคลื่น"
+  },
+  "cast": [
+    {
+      "id": "boss",
+      "name": "พี่กบ",
+      "relation": "หัวหน้าทีม",
+      "want": "งานเสร็จก่อนลูกค้าโทรมาอีกรอบ",
+      "secret": "วันนี้พี่กบเองก็ไม่ได้อยู่ออฟฟิศ",
+      "bond": 0,
+      "portrait": "character.gen-4c5c4c"
+    },
+    {
+      "id": "fern",
+      "name": "เฟิร์น",
+      "relation": "เพื่อนร่วมทีมที่รู้ความลับ",
+      "want": "อยากได้ของฝากและอยากได้ลาบ้าง",
+      "secret": "กำลังจะลาออกสิ้นเดือน",
+      "bond": 2,
+      "portrait": "avatar.f1-creator"
+    },
+    {
+      "id": "mom",
+      "name": "แม่",
+      "relation": "แม่ที่อยู่ในกลุ่มไลน์เดียวกับแม่พี่กบ",
+      "want": "อยากอวดรูปลูกไปเที่ยว",
+      "secret": "โพสต์ไปแล้วสามรูป",
+      "bond": 3,
+      "portrait": "cast.office-meeting.vip-client.neutral"
+    }
+  ],
+  "places": [
+    {
+      "id": "beach",
+      "name": "ชายหาด",
+      "backdrop": "backdrop.beach-sunset"
+    },
+    {
+      "id": "lobby",
+      "name": "ล็อบบี้โรงแรม",
+      "backdrop": "backdrop.hotel-lobby"
+    },
+    {
+      "id": "meet",
+      "name": "ห้องประชุมบริษัท",
+      "backdrop": "backdrop.company-meeting-room"
+    }
+  ],
+  "clues": [
+    {
+      "id": "palm",
+      "text": "ข้างหลังพี่กบในจอมีต้นมะพร้าว"
+    },
+    {
+      "id": "resign",
+      "text": "เฟิร์นส่งใบลาออกผิดห้องแชต"
+    }
+  ],
+  "start": "open",
+  "nodes": [
+    {
+      "id": "open",
+      "kind": "scene",
+      "place": "beach",
+      "lines": [
+        {
+          "say": "เสียงคลื่น เสียงเด็ก เสียงคนขายไก่ย่าง"
+        },
+        {
+          "say": "แจ้งเตือนเด้ง ประชุมด่วน เปิดกล้องทุกคน อีกห้านาที"
+        }
+      ],
+      "next": "where"
+    },
+    {
+      "id": "where",
+      "kind": "choice",
+      "prompt": "จะเข้าประชุมจากตรงไหน",
+      "options": [
+        {
+          "label": "วิ่งเข้าล็อบบี้ หาผนังสีขาว",
+          "effect": {
+            "flag": "wall"
+          },
+          "next": "fern-chat"
+        },
+        {
+          "label": "คลุมผ้าเช็ดตัวแล้วนอนตรงนี้เลย",
+          "next": "fern-chat"
+        }
+      ]
+    },
+    {
+      "id": "fern-chat",
+      "kind": "chat",
+      "with": "fern",
+      "lines": [
+        {
+          "who": "fern",
+          "say": "แกอยู่ไหน พี่กบถามหาแกสองรอบแล้ว"
+        },
+        {
+          "who": "fern",
+          "say": "ให้พูดว่าอะไรดี เร็ว เขาพิมพ์อยู่"
+        }
+      ],
+      "next": "fern-pick"
+    },
+    {
+      "id": "fern-pick",
+      "kind": "choice",
+      "prompt": "ตอบเฟิร์น",
+      "options": [
+        {
+          "label": "บอกว่าเพิ่งอาเจียนเสร็จ",
+          "effect": {
+            "bond": {
+              "fern": 1
+            }
+          },
+          "next": "mom-chat"
+        },
+        {
+          "label": "ช่วยถ่วงเวลาที แล้วจะซื้อปลาหมึกไปฝาก",
+          "effect": {
+            "bond": {
+              "fern": 2
+            }
+          },
+          "next": "mom-chat"
+        },
+        {
+          "label": "ไม่ต้องยุ่ง เดี๋ยวจัดการเอง",
+          "effect": {
+            "bond": {
+              "fern": -2
+            }
+          },
+          "next": "mom-chat"
+        }
+      ]
+    },
+    {
+      "id": "mom-chat",
+      "kind": "chat",
+      "with": "mom",
+      "lines": [
+        {
+          "who": "mom",
+          "say": "ลูก แม่ลงรูปที่หนูส่งมาแล้วนะ สวยมาก"
+        },
+        {
+          "who": "mom",
+          "say": "ป้าไก่แม่ของหัวหน้าหนูมากดหัวใจด้วย"
+        }
+      ],
+      "next": "mom-ask"
+    },
+    {
+      "id": "mom-ask",
+      "kind": "speak",
+      "to": "mom",
+      "prompt": "อัดเสียงบอกแม่ให้ลบรูป โดยแม่ต้องไม่ตกใจและไม่โทรกลับกลางประชุม",
+      "believed": {
+        "effect": {
+          "flag": "deleted"
+        },
+        "next": "mom-ok"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "mom": -1
+          }
+        },
+        "next": "mom-calls"
+      }
+    },
+    {
+      "id": "mom-ok",
+      "kind": "chat",
+      "with": "mom",
+      "lines": [
+        {
+          "who": "mom",
+          "say": "ลบแล้วจ้ะ แต่ป้าไก่เซฟไว้ทำสวัสดีวันพุธไปแล้ว"
+        }
+      ],
+      "next": "join"
+    },
+    {
+      "id": "mom-calls",
+      "kind": "chat",
+      "with": "mom",
+      "lines": [
+        {
+          "who": "mom",
+          "say": "หนูไม่สบายเหรอ เดี๋ยวแม่โทรหา"
+        },
+        {
+          "say": "มือถือสั่น หน้าจอประชุมกำลังโหลด"
+        }
+      ],
+      "effect": {
+        "flag": "ringing"
+      },
+      "next": "join"
+    },
+    {
+      "id": "join",
+      "kind": "scene",
+      "place": "meet",
+      "lines": [
+        {
+          "who": "boss",
+          "say": "มีนไหวไหม เสียงอะไรซ่าๆ"
+        },
+        {
+          "who": "fern",
+          "say": "น่าจะเสียงไข้ค่ะพี่",
+          "pose": "roast-laugh"
+        }
+      ],
+      "next": "boss-asks"
+    },
+    {
+      "id": "boss-asks",
+      "kind": "speak",
+      "to": "boss",
+      "prompt": "อธิบายเสียงซ่าๆ และสภาพตัวเองในกล้อง",
+      "believed": {
+        "effect": {
+          "bond": {
+            "boss": 2
+          }
+        },
+        "next": "look"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "boss": -1
+          }
+        },
+        "next": "g-crab"
+      }
+    },
+    {
+      "id": "g-crab",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "flag": "wall"
+          },
+          "next": "crab-lobby"
+        }
+      ],
+      "otherwise": "crab"
+    },
+    {
+      "id": "crab-lobby",
+      "kind": "scene",
+      "place": "lobby",
+      "lines": [
+        {
+          "say": "ปูตัวหนึ่งไต่ออกจากกระเป๋าชายหาด เดินผ่านกล้องอย่างสง่างาม"
+        },
+        {
+          "who": "boss",
+          "say": "เมื่อกี้อะไรเดินผ่านผนัง"
+        },
+        {
+          "who": "fern",
+          "say": "หนูเห็นเป็นเงาพัดลมนะคะ"
+        }
+      ],
+      "next": "look"
+    },
+    {
+      "id": "crab",
+      "kind": "scene",
+      "place": "beach",
+      "lines": [
+        {
+          "say": "ปูตัวหนึ่งเดินผ่านกล้องอย่างสง่างาม"
+        },
+        {
+          "who": "boss",
+          "say": "เมื่อกี้อะไรเดินผ่านหมอน"
+        },
+        {
+          "who": "fern",
+          "say": "หนูเห็นเป็นเงาพัดลมนะคะ"
+        }
+      ],
+      "next": "look"
+    },
+    {
+      "id": "look",
+      "kind": "choice",
+      "prompt": "พี่กบขยับกล้อง มีบางอย่างอยู่ข้างหลังเขา",
+      "options": [
+        {
+          "label": "ซูมดูให้ชัด",
+          "effect": {
+            "clue": "palm"
+          },
+          "next": "see-palm"
+        },
+        {
+          "label": "ตั้งใจพรีเซนต์งานให้จบ",
+          "effect": {
+            "bond": {
+              "boss": 1
+            }
+          },
+          "next": "present"
+        },
+        {
+          "label": "แอบทักเฟิร์นว่าเห็นไหม",
+          "needs": {
+            "bond": {
+              "who": "fern",
+              "min": 3
+            }
+          },
+          "next": "fern-slip"
+        }
+      ]
+    },
+    {
+      "id": "see-palm",
+      "kind": "scene",
+      "place": "meet",
+      "lines": [
+        {
+          "say": "ใบมะพร้าว แล้วก็ห่วงยางรูปเป็ด"
+        },
+        {
+          "say": "พี่กบบอกทุกคนว่าอยู่ห้องประชุมชั้นเจ็ด"
+        }
+      ],
+      "next": "present"
+    },
+    {
+      "id": "fern-slip",
+      "kind": "chat",
+      "with": "fern",
+      "lines": [
+        {
+          "who": "fern",
+          "say": "เรียนฝ่ายบุคคล ดิฉันขอลาออกมีผลสิ้นเดือน"
+        },
+        {
+          "who": "fern",
+          "say": "เฮ้ย ผิดห้อง อย่าเพิ่งบอกใครนะ"
+        }
+      ],
+      "effect": {
+        "clue": "resign"
+      },
+      "next": "present"
+    },
+    {
+      "id": "present",
+      "kind": "speak",
+      "to": "boss",
+      "prompt": "สรุปยอดขายเดือนนี้ให้พี่กบฟัง ทั้งที่ยังไม่ได้เปิดไฟล์ ใช้คำใหญ่ๆ เข้าไว้",
+      "believed": {
+        "effect": {
+          "bond": {
+            "boss": 2
+          }
+        },
+        "next": "last"
+      },
+      "doubted": {
+        "effect": {
+          "bond": {
+            "boss": -2
+          }
+        },
+        "next": "last"
+      }
+    },
+    {
+      "id": "last",
+      "kind": "choice",
+      "prompt": "พี่กบขอคุยต่อกับมีนสองคน",
+      "options": [
+        {
+          "label": "ถามว่าชั้นเจ็ดมีทะเลด้วยเหรอ",
+          "needs": {
+            "clue": "palm"
+          },
+          "next": "end-duck"
+        },
+        {
+          "label": "สารภาพว่าลามาเที่ยว",
+          "next": "confess"
+        },
+        {
+          "label": "เอาเรื่องเฟิร์นลาออกมาเบี่ยงประเด็น",
+          "needs": {
+            "clue": "resign"
+          },
+          "effect": {
+            "bond": {
+              "fern": -5
+            }
+          },
+          "next": "end-snitch"
+        },
+        {
+          "label": "ไอหนึ่งที แล้วกล่าวขอบคุณ",
+          "next": "g-cough"
+        }
+      ]
+    },
+    {
+      "id": "confess",
+      "kind": "speak",
+      "to": "boss",
+      "prompt": "บอกความจริงให้พี่กบเข้าใจว่าทำไมถึงต้องโกหก",
+      "believed": {
+        "next": "g-true"
+      },
+      "doubted": {
+        "next": "end-warning"
+      }
+    },
+    {
+      "id": "g-true",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "bond": {
+              "who": "boss",
+              "min": 2
+            }
+          },
+          "next": "end-real-leave"
+        }
+      ],
+      "otherwise": "end-warning"
+    },
+    {
+      "id": "g-cough",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "flag": "deleted"
+          },
+          "next": "g-clean"
+        },
+        {
+          "when": {
+            "flag": "ringing"
+          },
+          "next": "end-mom"
+        }
+      ],
+      "otherwise": "end-wednesday"
+    },
+    {
+      "id": "g-clean",
+      "kind": "gate",
+      "routes": [
+        {
+          "when": {
+            "bond": {
+              "who": "boss",
+              "min": 3
+            }
+          },
+          "next": "end-clean"
+        }
+      ],
+      "otherwise": "end-wednesday"
+    },
+    {
+      "id": "end-duck",
+      "kind": "ending",
+      "tone": "secret",
+      "title": "สมาคมคนป่วย",
+      "text": "พี่กบเงียบไปสามวินาที แล้วถามว่าหาดไหน เย็นนั้นทั้งสองคนนั่งห่างกันสองร้อยเมตร และไม่มีใครโบกมือ"
+    },
+    {
+      "id": "end-real-leave",
+      "kind": "ending",
+      "tone": "good",
+      "title": "ลาแบบไม่ต้องป่วย",
+      "text": "พี่กบอนุมัติลาพักร้อนย้อนหลัง และเพิ่มช่องใหม่ในแบบฟอร์มว่า เหนื่อย"
+    },
+    {
+      "id": "end-clean",
+      "kind": "ending",
+      "tone": "good",
+      "title": "หายป่วยทันที",
+      "text": "พี่กบเชื่อสนิท มีนไปทำงานตัวแดงทั้งตัว ทุกคนบอกว่าไข้สูงจริงๆ เหลือแค่ภาวนาให้ป้าไก่ลืมวันพุธ"
+    },
+    {
+      "id": "end-wednesday",
+      "kind": "ending",
+      "tone": "funny",
+      "title": "สวัสดีวันพุธ",
+      "text": "รูปมีนถือปูพร้อมคำว่าสุขภาพแข็งแรง ถูกส่งเข้ากลุ่มบริษัทโดยแม่ของพี่กบ"
+    },
+    {
+      "id": "end-mom",
+      "kind": "ending",
+      "tone": "funny",
+      "title": "แม่เปิดลำโพง",
+      "text": "แม่โทรเข้ามา เสียงดังออกลำโพงว่า ทาครีมกันแดดหรือยังลูก พี่กบเงียบ รอฟังคำตอบด้วย"
+    },
+    {
+      "id": "end-warning",
+      "kind": "ending",
+      "tone": "bad",
+      "title": "ใบเตือนใบแรก",
+      "text": "พี่กบไม่โกรธเรื่องทะเล เขาโกรธที่มีนคิดว่าบอกเขาตรงๆ ไม่ได้"
+    },
+    {
+      "id": "end-snitch",
+      "kind": "ending",
+      "tone": "bad",
+      "title": "รอดคนเดียว",
+      "text": "พี่กบลืมเรื่องมีนไปทันที เฟิร์นออกจากกลุ่มแชต แล้วส่งสติกเกอร์โบกมือให้มีนคนเดียว"
+    }
+  ]
+}
