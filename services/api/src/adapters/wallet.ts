@@ -25,6 +25,7 @@ import {
   WELCOME_PROMO_COINS,
 } from '../domain/billing.ts'
 import { normalizePromoCode } from '../domain/storyFormat.ts'
+import { isTableRlsForced, withUserScope } from './postgres.ts'
 
 interface AccountRow {
   user_id: string
@@ -104,6 +105,51 @@ CREATE TABLE IF NOT EXISTS promo_redemptions (
   redeemed_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   PRIMARY KEY (code, user_id)
 );
+
+ALTER TABLE wallet_accounts ENABLE ROW LEVEL SECURITY;
+ALTER TABLE wallet_accounts FORCE ROW LEVEL SECURITY;
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'public' AND tablename = 'wallet_accounts' AND policyname = 'wallet_accounts_user_isolation'
+  ) THEN
+    CREATE POLICY wallet_accounts_user_isolation ON wallet_accounts
+      FOR ALL
+      USING (user_id = NULLIF(current_setting('app.current_user_id', true), ''))
+      WITH CHECK (user_id = NULLIF(current_setting('app.current_user_id', true), ''));
+  END IF;
+END $$;
+
+ALTER TABLE wallet_ledger ENABLE ROW LEVEL SECURITY;
+ALTER TABLE wallet_ledger FORCE ROW LEVEL SECURITY;
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'public' AND tablename = 'wallet_ledger' AND policyname = 'wallet_ledger_user_isolation'
+  ) THEN
+    CREATE POLICY wallet_ledger_user_isolation ON wallet_ledger
+      FOR ALL
+      USING (user_id = NULLIF(current_setting('app.current_user_id', true), ''))
+      WITH CHECK (user_id = NULLIF(current_setting('app.current_user_id', true), ''));
+  END IF;
+END $$;
+
+ALTER TABLE promo_redemptions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE promo_redemptions FORCE ROW LEVEL SECURITY;
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'public' AND tablename = 'promo_redemptions' AND policyname = 'promo_redemptions_user_isolation'
+  ) THEN
+    CREATE POLICY promo_redemptions_user_isolation ON promo_redemptions
+      FOR ALL
+      USING (user_id = NULLIF(current_setting('app.current_user_id', true), ''))
+      WITH CHECK (user_id = NULLIF(current_setting('app.current_user_id', true), ''));
+  END IF;
+END $$;
 `
 
 export class PostgresWalletStore implements WalletStore {
@@ -117,7 +163,13 @@ export class PostgresWalletStore implements WalletStore {
   ensureSchema(): Promise<void> {
     if (!this.schemaReady) {
       this.schemaReady = (async () => {
-        await this.pool.query(WALLET_SCHEMA_SQL)
+        // Skip owner-only DDL when migration 002 has already hardened the schema (supports least-privilege roles)
+        const alreadyHardened = await isTableRlsForced(this.pool, 'wallet_accounts').catch(
+          () => false,
+        )
+        if (!alreadyHardened) {
+          await this.pool.query(WALLET_SCHEMA_SQL)
+        }
         for (const p of DEFAULT_PROMO_CODES) {
           await this.pool.query(
             `INSERT INTO promo_codes (code, coins, max_redemptions)
@@ -232,31 +284,20 @@ export class PostgresWalletStore implements WalletStore {
     }
   }
 
-  private async withTx<T>(fn: (client: PoolClient) => Promise<T>): Promise<T> {
+  private async withUserTx<T>(userId: string, fn: (client: PoolClient) => Promise<T>): Promise<T> {
     await this.ensureSchema()
-    const client = await this.pool.connect()
-    try {
-      await client.query('BEGIN')
-      const out = await fn(client)
-      await client.query('COMMIT')
-      return out
-    } catch (err) {
-      await client.query('ROLLBACK').catch(() => undefined)
-      throw err
-    } finally {
-      client.release()
-    }
+    return withUserScope(this.pool, userId, fn)
   }
 
   async getOrInitWallet(userId: string, now = new Date()): Promise<WalletSnapshot> {
-    return this.withTx(async (client) => {
+    return this.withUserTx(userId, async (client) => {
       const row = await this.ensureLockedAccount(client, userId, now)
       return this.buildSnapshot(client, row, now)
     })
   }
 
   async claimDailyCheckin(userId: string, now = new Date()): Promise<DailyCheckinResult> {
-    return this.withTx(async (client) => {
+    return this.withUserTx(userId, async (client) => {
       const row = await this.ensureLockedAccount(client, userId, now)
       const today = getBangkokDateKey(now)
       const yesterday = getPreviousBangkokDateKey(now)
@@ -325,7 +366,7 @@ export class PostgresWalletStore implements WalletStore {
   }
 
   async claimPassDaily(userId: string, now = new Date()): Promise<PassDailyClaimResult> {
-    return this.withTx(async (client) => {
+    return this.withUserTx(userId, async (client) => {
       const row = await this.ensureLockedAccount(client, userId, now)
       const today = getBangkokDateKey(now)
       const passActive = Boolean(row.pass_active_until && row.pass_active_until > now)
@@ -370,7 +411,7 @@ export class PostgresWalletStore implements WalletStore {
     userId: string,
     now = new Date(),
   ): Promise<{ ok: boolean; wallet: WalletSnapshot }> {
-    return this.withTx(async (client) => {
+    return this.withUserTx(userId, async (client) => {
       const row = await this.ensureLockedAccount(client, userId, now)
       if (row.free_voice_clones_remaining <= 0) {
         return { ok: false, wallet: await this.buildSnapshot(client, row, now) }
@@ -385,7 +426,7 @@ export class PostgresWalletStore implements WalletStore {
   }
 
   async restoreFreeVoiceCloneSlot(userId: string, now = new Date()): Promise<WalletSnapshot> {
-    return this.withTx(async (client) => {
+    return this.withUserTx(userId, async (client) => {
       const row = await this.ensureLockedAccount(client, userId, now)
       row.free_voice_clones_remaining += 1
       await client.query(
@@ -397,7 +438,7 @@ export class PostgresWalletStore implements WalletStore {
   }
 
   async spendCoins(input: SpendCoinsInput, now = new Date()): Promise<SpendCoinsResult> {
-    return this.withTx(async (client) => {
+    return this.withUserTx(input.userId, async (client) => {
       const row = await this.ensureLockedAccount(client, input.userId, now)
       const existing = await client.query(
         'SELECT id FROM wallet_ledger WHERE idempotency_key = $1',
@@ -457,7 +498,7 @@ export class PostgresWalletStore implements WalletStore {
     input: CreditCoinsInput,
     now = new Date(),
   ): Promise<{ applied: boolean; wallet: WalletSnapshot }> {
-    return this.withTx(async (client) => {
+    return this.withUserTx(input.userId, async (client) => {
       const row = await this.ensureLockedAccount(client, input.userId, now)
       const paidDelta = Math.max(0, Math.floor(input.paidDelta ?? 0))
       const promoDelta = Math.max(0, Math.floor(input.promoDelta ?? 0))
@@ -574,7 +615,7 @@ export class PostgresWalletStore implements WalletStore {
     const code = normalizePromoCode(rawCode)
     if (!code) return { status: 'not_found', code: '', coinsAwarded: 0, wallet: null }
 
-    return this.withTx(async (client) => {
+    return this.withUserTx(userId, async (client) => {
       const codeRes = await client.query<{
         code: string
         coins: number

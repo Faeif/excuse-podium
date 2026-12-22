@@ -1,5 +1,6 @@
-import type { Pool, PoolClient } from 'pg'
+import type { Pool } from 'pg'
 import { MAX_WHISPERS_PER_SCENE } from '../domain/liveTalk.ts'
+import { isTableRlsForced, withDmScope } from './postgres.ts'
 
 export interface DmPersistedMessage {
   id: string
@@ -63,6 +64,27 @@ CREATE TABLE IF NOT EXISTS dm_messages (
 
 CREATE INDEX IF NOT EXISTS dm_messages_lookup_idx
   ON dm_messages (room_code, player_id, scene_id, created_at ASC);
+
+ALTER TABLE dm_messages ENABLE ROW LEVEL SECURITY;
+ALTER TABLE dm_messages FORCE ROW LEVEL SECURITY;
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'public' AND tablename = 'dm_messages' AND policyname = 'dm_messages_player_isolation'
+  ) THEN
+    CREATE POLICY dm_messages_player_isolation ON dm_messages
+      FOR ALL
+      USING (
+        room_code = NULLIF(current_setting('app.current_room_code', true), '')
+        AND player_id = NULLIF(current_setting('app.current_player_id', true), '')
+      )
+      WITH CHECK (
+        room_code = NULLIF(current_setting('app.current_room_code', true), '')
+        AND player_id = NULLIF(current_setting('app.current_player_id', true), '')
+      );
+  END IF;
+END $$;
 `
 
 interface StoredDmRow {
@@ -184,35 +206,22 @@ export class PostgresDmHistoryStore implements DmHistoryStore {
 
   ensureSchema(): Promise<void> {
     if (!this.schemaReady) {
-      this.schemaReady = this.pool
-        .query(DM_HISTORY_SCHEMA_SQL)
-        .then(() => undefined)
-        .catch((err) => {
-          this.schemaReady = null
-          throw err
-        })
+      this.schemaReady = (async () => {
+        const alreadyHardened = await isTableRlsForced(this.pool, 'dm_messages').catch(() => false)
+        if (!alreadyHardened) {
+          await this.pool.query(DM_HISTORY_SCHEMA_SQL)
+        }
+      })().catch((err) => {
+        this.schemaReady = null
+        throw err
+      })
     }
     return this.schemaReady
   }
 
-  private async withTx<T>(fn: (client: PoolClient) => Promise<T>): Promise<T> {
-    await this.ensureSchema()
-    const client = await this.pool.connect()
-    try {
-      await client.query('BEGIN')
-      const result = await fn(client)
-      await client.query('COMMIT')
-      return result
-    } catch (err) {
-      await client.query('ROLLBACK').catch(() => undefined)
-      throw err
-    } finally {
-      client.release()
-    }
-  }
-
   async appendTurn(input: AppendDmTurnInput, now = new Date()): Promise<boolean> {
-    return this.withTx(async (client) => {
+    await this.ensureSchema()
+    return withDmScope(this.pool, input.roomCode, input.playerId, async (client) => {
       await client.query(
         `INSERT INTO dm_messages (
           id, room_code, player_id, scene_id, target_character_id,
@@ -263,15 +272,17 @@ export class PostgresDmHistoryStore implements DmHistoryStore {
     sceneId: string
   }): Promise<DmHistorySnapshot> {
     await this.ensureSchema()
-    const res = await this.pool.query<StoredDmRow>(
-      `SELECT id, target_character_id, sender, text,
-              unlocked_card_title, suspicion_delta, gossip_leak_line, created_at
-       FROM dm_messages
-       WHERE room_code = $1 AND player_id = $2 AND scene_id = $3
-       ORDER BY created_at ASC, id ASC
-       LIMIT 300`,
-      [params.roomCode, params.playerId, params.sceneId],
-    )
-    return buildSnapshotFromRows(params.roomCode, params.sceneId, res.rows)
+    return withDmScope(this.pool, params.roomCode, params.playerId, async (client) => {
+      const res = await client.query<StoredDmRow>(
+        `SELECT id, target_character_id, sender, text,
+                unlocked_card_title, suspicion_delta, gossip_leak_line, created_at
+         FROM dm_messages
+         WHERE room_code = $1 AND player_id = $2 AND scene_id = $3
+         ORDER BY created_at ASC, id ASC
+         LIMIT 300`,
+        [params.roomCode, params.playerId, params.sceneId],
+      )
+      return buildSnapshotFromRows(params.roomCode, params.sceneId, res.rows)
+    })
   }
 }
