@@ -58,7 +58,15 @@ export function formatBroadcastClock(seconds: number): string {
   return `${mins}:${rem}`
 }
 
-export function SituationCard({ text, compact = false }: { text: string; compact?: boolean }) {
+export function SituationCard({
+  text,
+  twist,
+  compact = false,
+}: {
+  text: string
+  twist?: string
+  compact?: boolean
+}) {
   const { t } = useTranslation('cards')
   return (
     <Card
@@ -73,6 +81,11 @@ export function SituationCard({ text, compact = false }: { text: string; compact
       >
         {text}
       </p>
+      {twist && (
+        <p className="break-words font-display text-body leading-snug font-bold text-onair">
+          {t('twist.line', { text: twist })}
+        </p>
+      )}
     </Card>
   )
 }
@@ -80,12 +93,14 @@ export function SituationCard({ text, compact = false }: { text: string; compact
 export function StageShell({
   stageTitle,
   situation,
+  twist,
   showBackdrop = false,
   footer,
   children,
 }: {
   stageTitle?: string
   situation?: string
+  twist?: string
   showBackdrop?: boolean
   footer?: ReactNode
   children: ReactNode
@@ -141,8 +156,8 @@ export function StageShell({
         </div>
       </header>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center gap-6 px-8 py-5">
-        {situation && <SituationCard text={situation} />}
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center gap-4 px-8 py-3">
+        {situation && <SituationCard text={situation} twist={twist} />}
         {children}
       </div>
 

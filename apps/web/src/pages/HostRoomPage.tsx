@@ -16,6 +16,7 @@ import { Eyecatch } from '../features/showtime/Eyecatch.tsx'
 import { PrepStage } from '../features/showtime/Prep.tsx'
 import { RecordingStage } from '../features/showtime/RecordingStage.tsx'
 import { SabotageStage } from '../features/showtime/Sabotage.tsx'
+import { TwistStage } from '../features/showtime/Twist.tsx'
 import { Director, type DirectorState } from '../lib/director.ts'
 import {
   buildFakeRoomSnapshot,
@@ -317,7 +318,9 @@ export function HostRoomPage() {
           }
           stageId={stageView?.spec.id ?? stageId}
           title={stageView?.text.title ?? t('app.name')}
-          subtitle={situation ?? stageView?.text.tagline}
+          subtitle={
+            activePhase === 'TWIST' ? tCards('phase.TWIST') : (situation ?? stageView?.text.tagline)
+          }
           onComplete={fakeMode ? () => setFakePhase('SABOTAGE') : onSerialComplete}
         />
 
@@ -433,21 +436,27 @@ export function HostRoomPage() {
             snapshot={snapshot}
             stageTitle={stageView?.text.title ?? t('app.name')}
             clockOffsetMs={fakeMode ? 0 : liveStream.clockOffsetMs}
-            onNextFake={fakeMode ? () => setFakePhase('PREP') : undefined}
+            onNextFake={fakeMode ? () => setFakePhase('CHALLENGE') : undefined}
           />
         ) : snapshot && activePhase === 'PREP' ? (
           <PrepStage
             snapshot={snapshot}
             stageTitle={stageView?.text.title ?? t('app.name')}
             clockOffsetMs={fakeMode ? 0 : liveStream.clockOffsetMs}
-            onNextFake={fakeMode ? () => setFakePhase('CHALLENGE') : undefined}
+            onNextFake={fakeMode ? () => setFakePhase('TWIST') : undefined}
+          />
+        ) : snapshot && activePhase === 'TWIST' ? (
+          <TwistStage
+            snapshot={snapshot}
+            stageTitle={stageView?.text.title ?? t('app.name')}
+            clockOffsetMs={fakeMode ? 0 : liveStream.clockOffsetMs}
           />
         ) : snapshot && activePhase === 'CHALLENGE' ? (
           <ChallengeStage
             snapshot={snapshot}
             stageTitle={stageView?.text.title ?? t('app.name')}
             clockOffsetMs={fakeMode ? 0 : liveStream.clockOffsetMs}
-            onNextFake={fakeMode ? () => setFakePhase('RECORD') : undefined}
+            onNextFake={fakeMode ? () => setFakePhase('PREP') : undefined}
           />
         ) : snapshot && activePhase === 'RUNOFF' ? (
           <RunoffStage

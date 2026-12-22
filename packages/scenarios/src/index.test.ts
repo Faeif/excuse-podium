@@ -12,11 +12,12 @@ test('rooms provide positive reaction batching and cooldown intervals', () => {
   )
 })
 
-test('PO content pack loads: 5 stages, 33 situations, 20 challenges', () => {
+test('PO content pack loads: 5 stages, 33 situations, 20 challenges, 20 twists', () => {
   const s = loadScenarios()
   expect(s.stages).toHaveLength(5)
   expect(s.stages.reduce((n, st) => n + st.spec.situations.length, 0)).toBe(33)
   expect(s.deck.th?.challenges).toHaveLength(20)
+  expect(s.deck.th?.twists).toHaveLength(20)
   expect(s.rules.scoring.aiWeight).toBe(0.85)
 })
 

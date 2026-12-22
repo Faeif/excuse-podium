@@ -99,6 +99,7 @@ export function roomStreamReducer(
           ...prevSnap,
           phase: ev.phase,
           situationId: ev.situationId ?? prevSnap.situationId,
+          twistId: ev.twistId ?? prevSnap.twistId,
           seq: ev.seq,
           serverNow: ev.serverNow,
           phaseEndsAt: ev.phaseEndsAt,

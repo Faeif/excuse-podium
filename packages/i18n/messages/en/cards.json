@@ -35,7 +35,7 @@
     "empty": "No cards have been thrown this round",
     "footerReady": "Max {{limit}} cards per defendant · Overflow bounces automatically to the next open seat",
     "footerCount": "{{count}} cards on stage",
-    "nextStep": "To Prep →"
+    "nextStep": "To Challenge →"
   },
   "prep": {
     "title": "Get ready to record",
@@ -49,7 +49,7 @@
     "seconds": "{{seconds}} seconds left",
     "error": "Could not send ready status. Try again",
     "footerHint": "Tap Ready on your phone when set · Memorize your must-say & banned words!",
-    "nextStep": "To Challenge →"
+    "nextStep": "To the twist →"
   },
   "challenge": {
     "deck": "Challenge deck",
@@ -80,7 +80,7 @@
     "randomPick": "Random",
     "compactBonus": "Pass +{{points}} · Miss 0",
     "autoPickHint": "Auto-picks in {{seconds}}s if you don't choose",
-    "nextStep": "To Recording →"
+    "nextStep": "To Prep →"
   },
   "record": {
     "eyebrow": "ACT 2 · BACKSTAGE RECORDING · AI PREPARES CAST REPLIES",
@@ -119,5 +119,10 @@
     "RUNOFF": "Tiebreaker",
     "RESULTS": "Results",
     "CLOSED": "Room closed"
+  },
+  "twist": {
+    "title": "Hold on! Plot twist",
+    "hint": "Your excuse has to deal with this too",
+    "line": "Twist: {{text}}"
   }
 }

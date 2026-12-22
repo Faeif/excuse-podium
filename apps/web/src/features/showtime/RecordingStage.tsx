@@ -1,6 +1,6 @@
 import type { RoomSnapshot } from '@ep/contracts'
 import { useTranslation } from 'react-i18next'
-import { situationText } from '../../content.ts'
+import { situationText, twistText } from '../../content.ts'
 import { useServerCountdown } from '../../lib/useServerCountdown.ts'
 import { Card } from '../../ui/Card.tsx'
 import { Pill } from '../../ui/Pill.tsx'
@@ -40,6 +40,7 @@ export function RecordingStage({
     <StageShell
       stageTitle={stageTitle}
       situation={situationText(snapshot)}
+      twist={twistText(snapshot)}
       footer={
         <Card
           variant="paper"

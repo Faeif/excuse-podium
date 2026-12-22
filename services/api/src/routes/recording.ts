@@ -67,6 +67,7 @@ function buildTurnRequestForRecording(input: {
     roomCode: snapshot.code,
     stageId: snapshot.stageId,
     situationId: snapshot.situationId ?? loadSituationIds(snapshot.stageId)[0] ?? 's1',
+    ...(snapshot.twistId ? { twistId: snapshot.twistId } : {}),
     locale: snapshot.locale,
     seat: player.seat,
     playerId: player.id,

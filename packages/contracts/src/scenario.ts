@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { FLOW_STEPS, FlowStep } from './phase.ts'
 import { cleanSingleLineText } from './player.ts'
 
 export const LOCALES = ['th', 'en'] as const
@@ -55,6 +56,9 @@ export const ChallengePrompt = z
   .strict()
 export type ChallengePrompt = z.infer<typeof ChallengePrompt>
 
+export const TwistPrompt = z.object({ id: Slug, text: cleanSingleLineText(1, 120) }).strict()
+export type TwistPrompt = z.infer<typeof TwistPrompt>
+
 export const DeckContent = z
   .object({
     sabotage: z
@@ -64,6 +68,7 @@ export const DeckContent = z
       })
       .strict(),
     challenges: z.array(ChallengePrompt).min(1),
+    twists: z.array(TwistPrompt).min(1),
   })
   .strict()
 export type DeckContent = z.infer<typeof DeckContent>
@@ -74,6 +79,11 @@ const Points = z.number().int()
 export const GameRules = z
   .object({
     defendantsPerRound: z.number().int().min(1),
+    flow: z
+      .array(FlowStep)
+      .min(1)
+      .refine((steps) => new Set(steps).size === steps.length, { message: 'flow repeats a step' })
+      .default([...FLOW_STEPS]),
     seconds: z
       .object({
         eyecatch: Seconds,

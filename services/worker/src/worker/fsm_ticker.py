@@ -16,6 +16,7 @@ from .challenges import auto_pick_missing_challenges
 from .contracts import (
     BannedCardRefContract,
     ChallengePickedEvent,
+    FlowStep,
     GameRulesContract,
     PhaseChangedEvent,
     RecordingSeatContract,
@@ -191,6 +192,18 @@ def _should_trigger_runoff(snapshot: RoomSnapshotContract) -> bool:
     return abs(ordered[0].aiScore - ordered[1].aiScore) < snapshot.rules.scoring.runoffGap
 
 
+def _next_flow_step(snapshot: RoomSnapshotContract) -> FlowStep | None:
+    flow = snapshot.rules.flow
+    remaining = flow[flow.index(snapshot.phase) + 1 :] if snapshot.phase in flow else flow
+    for step in remaining:
+        if step == "SABOTAGE" and snapshot.mode == "solo":
+            continue
+        if step == "TWIST" and snapshot.rules.limits.twistsPerRound == 0:
+            continue
+        return step
+    return None
+
+
 def resolve_next_step(snapshot: RoomSnapshotContract) -> tuple[RoomPhase, int | None] | None:
     seats = _defendant_seats(snapshot)
     first_seat = seats[0] if seats else 1
@@ -198,16 +211,9 @@ def resolve_next_step(snapshot: RoomSnapshotContract) -> tuple[RoomPhase, int | 
     match snapshot.phase:
         case "LOBBY":
             return ("EYECATCH", None)
-        case "EYECATCH":
-            return ("PREP" if snapshot.mode == "solo" else "SABOTAGE", None)
-        case "SABOTAGE":
-            return ("PREP", None)
-        case "PREP":
-            return ("TWIST" if snapshot.rules.limits.twistsPerRound > 0 else "CHALLENGE", None)
-        case "TWIST":
-            return ("CHALLENGE", None)
-        case "CHALLENGE":
-            return ("SHOWTIME", first_seat)
+        case "EYECATCH" | "SABOTAGE" | "CHALLENGE" | "PREP" | "TWIST":
+            step = _next_flow_step(snapshot)
+            return (step, None) if step else ("SHOWTIME", first_seat)
         case "SHOWTIME":
             current = snapshot.activeDefendantSeat or 0
             remaining = [s for s in seats if s > current]
@@ -312,7 +318,7 @@ def compute_timeout_transition(
         updates["readyPlayerIds"] = []
 
     auto_events: list[ChallengePickedEvent] = []
-    if snapshot.phase == "CHALLENGE" and target_phase == "SHOWTIME":
+    if snapshot.phase == "CHALLENGE":
         selections, auto_picks = auto_pick_missing_challenges(
             snapshot.model_copy(update=updates), (scenarios or ScenarioLoader()).load_deck()
         )
@@ -454,6 +460,7 @@ class FsmDeadlineTicker:
                 roomCode=next_snapshot.code,
                 stageId=next_snapshot.stageId,
                 situationId=situation_id,
+                twistId=next_snapshot.twistId,
                 locale=next_snapshot.locale,
                 seat=player.seat,
                 playerId=player.id,

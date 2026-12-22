@@ -34,3 +34,7 @@ export function situationText(
   if (!room.situationId) return undefined
   return stages.find((stage) => stage.spec.id === room.stageId)?.text.situations[room.situationId]
 }
+
+export function twistText(room: Pick<RoomSnapshot, 'twistId'>): string | undefined {
+  return gameDeck.twists.find((twist) => twist.id === room.twistId)?.text
+}

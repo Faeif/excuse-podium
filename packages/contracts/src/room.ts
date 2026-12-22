@@ -77,6 +77,7 @@ export const RoomSnapshot = z
     locale: Locale,
     stageId: Slug,
     situationId: Slug.optional(),
+    twistId: Slug.optional(),
     phase: RoomPhase,
     seq: z.number().int().nonnegative(),
     serverNow: EpochMs,

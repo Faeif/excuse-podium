@@ -18,13 +18,13 @@ export function loadSituationIds(stageId: string): readonly string[] {
   return situations
 }
 
-/** Walks a per-room shuffle, so nothing repeats until every situation has been played. */
-export function nextSituationId(
-  situationIds: readonly string[],
+/** Walks a per-room shuffle, so nothing repeats until every id has been played. */
+export function nextWithoutRepeat(
+  ids: readonly string[],
   roomCode: string,
   current: string | undefined,
 ): string | undefined {
   const rank = (id: string) => createHash('sha256').update(`${roomCode}:${id}`).digest('hex')
-  const order = [...situationIds].sort((a, b) => rank(a).localeCompare(rank(b)))
+  const order = [...ids].sort((a, b) => rank(a).localeCompare(rank(b)))
   return order[(order.indexOf(current ?? '') + 1) % order.length]
 }

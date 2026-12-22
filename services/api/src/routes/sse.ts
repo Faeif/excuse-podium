@@ -121,7 +121,9 @@ async function commitWithRetry(
 
     let next = result.next
     const extraEvents: SSEEvent[] = []
-    if (snapshot.phase === 'CHALLENGE' && next.phase === 'SHOWTIME' && opts?.challengeDeck) {
+    const isLeavingChallenge =
+      snapshot.phase === 'CHALLENGE' && next.phase !== 'CHALLENGE' && next.phase !== 'CLOSED'
+    if (isLeavingChallenge && opts?.challengeDeck) {
       const selections = [...snapshot.challengeSelections]
       for (const player of snapshot.players) {
         if (
@@ -348,6 +350,7 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
       (snap, now) =>
         applyHostPhaseAction(snap, action, now, {
           situationIds: loadSituationIds(snap.stageId),
+          twistIds: challengeDeck.twists.map((twist) => twist.id),
         }),
       {
         idempotencyScopeKey: idemKey ? `phase:${idemKey}` : null,

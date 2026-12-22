@@ -4,13 +4,14 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams, useSearch } from 'wouter'
 import { z } from 'zod'
-import { challengeDeck, situationText, stages } from '../content.ts'
+import { challengeDeck, situationText, stages, twistText } from '../content.ts'
 import { getRoomTokenStorageKey, PhoneJoinView } from '../features/phone-join/PhoneJoinView.tsx'
 import { JuryPhaseRouter, JuryReconnectBanner } from '../features/phone-jury/JuryPhaseRouter.tsx'
 import { SituationCard } from '../features/showtime/BroadcastChrome.tsx'
 import { ChallengePhone } from '../features/showtime/Challenge.tsx'
 import { PrepPhone } from '../features/showtime/Prep.tsx'
 import { SabotagePhone } from '../features/showtime/Sabotage.tsx'
+import { TwistCard } from '../features/showtime/Twist.tsx'
 import {
   buildFakeLiveDemoPayload,
   buildFakeRoomSnapshot,
@@ -30,7 +31,7 @@ import { type LiveTalkBilling, LiveTalkStage } from '../voice/LiveTalkStage.tsx'
 import { MAX_WHISPERS_PER_SCENE, useLiveTalkSession } from '../voice/useLiveTalkSession.ts'
 
 // SHOWTIME is absent: the recorder already shows the prompt next to the mic.
-const SITUATION_PHASES: ReadonlySet<FakeDisplayPhase | 'TWIST'> = new Set([
+const SITUATION_PHASES: ReadonlySet<FakeDisplayPhase> = new Set([
   'EYECATCH',
   'SABOTAGE',
   'CHALLENGE',
@@ -347,6 +348,7 @@ export function PhoneJoinPage() {
     : (snapshot?.phase ?? (directLiveMode ? 'LIVE' : 'LOBBY'))
   const stageView = stages.find((s) => s.spec.id === (snapshot?.stageId ?? stageId)) ?? stages[0]
   const situation = snapshot ? situationText(snapshot) : undefined
+  const twist = snapshot ? twistText(snapshot) : undefined
   const bgId = stageView?.spec.backdrop as AssetId | undefined
   const bgUrl = bgId && hasAsset(bgId) ? assetUrl(bgId, 768) : null
   const demoPayload = useMemo(
@@ -517,6 +519,7 @@ export function PhoneJoinPage() {
               displayName={phonePlayer.displayName}
               seat={phonePlayer.seat}
               situation={situation ?? stageView?.text.tagline}
+              twist={twist}
               challenge={
                 selectedChallenge
                   ? { title: selectedChallenge.title, rule: selectedChallenge.rule }
@@ -638,6 +641,8 @@ export function PhoneJoinPage() {
             clockOffsetMs={liveStream.clockOffsetMs}
             fakeMode={fakeMode}
           />
+        ) : twist && activePhase === 'TWIST' ? (
+          <TwistCard text={twist} compact />
         ) : (
           /* Teammate phone slots: [GP-04] SABOTAGE, [GP-05] VOTE/JURY */
           <Card variant="stage" className="flex flex-col gap-3 text-center">

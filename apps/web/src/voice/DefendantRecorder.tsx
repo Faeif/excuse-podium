@@ -35,6 +35,7 @@ export interface DefendantRecorderProps {
   displayName: string
   seat: number
   situation?: string
+  twist?: string
   challenge?: { title: string; rule: string } | null
   maxSeconds?: number
   mustWords: readonly string[]
@@ -68,6 +69,7 @@ export function DefendantRecorder({
   displayName,
   seat,
   situation,
+  twist,
   challenge = null,
   maxSeconds = 15,
   mustWords,
@@ -438,6 +440,11 @@ export function DefendantRecorder({
             {t('voice.recorder.promptLabel')}
           </p>
           <p className="mt-1 text-small text-cream">{situation}</p>
+          {twist && (
+            <p className="mt-1 text-small font-bold text-marquee">
+              {t('twist.line', { ns: 'cards', text: twist })}
+            </p>
+          )}
           {challenge && (
             <p className="mt-2 rounded-sm bg-chaos px-2 py-1 font-display text-micro font-bold text-ink">
               {t('voice.recorder.challengeLine', {

@@ -73,12 +73,12 @@ describe('pure FSM transitions & rules.json durations', () => {
       code: 'INVALID_PHASE',
     })
 
-    // EYECATCH -> SABOTAGE -> PREP -> TWIST -> CHALLENGE -> SHOWTIME[1] -> SHOWTIME[2] -> RUNOFF -> RESULTS
+    // EYECATCH -> SABOTAGE -> CHALLENGE -> PREP -> TWIST -> SHOWTIME[1] -> SHOWTIME[2] -> RUNOFF -> RESULTS
     const expectedOrder: Array<{ phase: RoomPhase; seat: number | null }> = [
       { phase: 'SABOTAGE', seat: null },
+      { phase: 'CHALLENGE', seat: null },
       { phase: 'PREP', seat: null },
       { phase: 'TWIST', seat: null },
-      { phase: 'CHALLENGE', seat: null },
       { phase: 'SHOWTIME', seat: 1 },
       { phase: 'SHOWTIME', seat: 1 },
       { phase: 'SHOWTIME', seat: 1 },
@@ -252,6 +252,35 @@ describe('pure FSM transitions & rules.json durations', () => {
     )
     if (!again.ok) throw new Error('expected ok')
     expect(again.next.situationId).not.toBe(start.next.situationId)
+  })
+
+  test.each([
+    { name: 'reordered', flow: ['PREP', 'SABOTAGE'] as const, mode: 'party' as const },
+    { name: 'shortened', flow: ['CHALLENGE'] as const, mode: 'party' as const },
+    { name: 'solo skips sabotage', flow: ['SABOTAGE', 'TWIST'] as const, mode: 'solo' as const },
+  ])('follows the room flow: $name', ({ flow, mode }) => {
+    let snap = makeSnapshot({ mode, rules: { ...rules, flow: [...flow] } })
+    const visited: RoomPhase[] = []
+    while (snap.phase !== 'SHOWTIME') {
+      const step = applyHostPhaseAction(snap, { kind: 'advance' }, 1_000)
+      if (!step.ok) throw new Error('expected ok')
+      snap = step.next
+      visited.push(snap.phase)
+    }
+    const played = flow.filter((step) => mode !== 'solo' || step !== 'SABOTAGE')
+    expect(visited).toEqual(['EYECATCH', ...played, 'SHOWTIME'])
+  })
+
+  test.each([
+    { name: 'twists are off', flow: rules.flow, twistsPerRound: 0, picked: false },
+    { name: 'the flow has no twist', flow: ['PREP'] as const, twistsPerRound: 1, picked: false },
+    { name: 'the round plays a twist', flow: rules.flow, twistsPerRound: 1, picked: true },
+  ])('judges only hear a twist players saw: $name', ({ flow, twistsPerRound, picked }) => {
+    const limits = { ...rules.limits, twistsPerRound }
+    const snap = makeSnapshot({ rules: { ...rules, flow: [...flow], limits } })
+    const start = applyHostPhaseAction(snap, { kind: 'advance' }, 1_000, { twistIds: ['t01'] })
+    if (!start.ok) throw new Error('expected ok')
+    expect(start.next.twistId).toBe(picked ? 't01' : undefined)
   })
 
   test('rejects a new ready submission at the prep deadline', () => {

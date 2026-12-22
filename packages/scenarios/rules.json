@@ -1,13 +1,14 @@
 {
   "defendantsPerRound": 3,
+  "flow": ["SABOTAGE", "CHALLENGE", "PREP", "TWIST"],
   "seconds": {
-    "eyecatch": 3,
+    "eyecatch": 6,
     "sabotage": 15,
-    "challengePick": 5,
+    "challengePick": 12,
     "prep": 30,
     "record": 15,
     "recordUpload": 60,
-    "twist": 5,
+    "twist": 7,
     "reconnect": 60
   },
   "points": {
