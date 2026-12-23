@@ -9,6 +9,10 @@ const saved = (id: string) => ({
     cast: [{ id: 'lead', role: 'lead', asset: 'avatar.x1-cat' }],
   },
 })
+const SESSION = {
+  user: { id: 'u1', name: 'Mint', email: 'mint@example.com' },
+  session: { id: 's', userId: 'u1' },
+}
 const FIRST = '11111111-1111-4111-8111-111111111111'
 
 test('a signed-out visitor is sent to sign in and back', async ({ page }) => {
@@ -18,16 +22,25 @@ test('a signed-out visitor is sent to sign in and back', async ({ page }) => {
   await expect(page).toHaveURL(/\/login\?.*mine/)
 })
 
+test('a list that fails to load can be tried again', async ({ page }) => {
+  let healthy = false
+  await page.route('**/api/auth/get-session', (route) => route.fulfill({ json: SESSION }))
+  await page.route('**/api/episodes', (route) =>
+    healthy
+      ? route.fulfill({ json: { episodes: [saved(FIRST)] } })
+      : route.fulfill({ status: 503, json: { error: 'INTERNAL_ERROR' } }),
+  )
+  await page.goto('/episodes/mine')
+  const retry = page.getByRole('button', { name: 'ลองอีกครั้ง' })
+  await expect(retry).toBeVisible()
+  healthy = true
+  await retry.click()
+  await expect(page.getByRole('link', { name: 'เปิดหน้าตอน' })).toBeVisible()
+})
+
 test('a creator can delete an episode, and only after confirming', async ({ page }) => {
   let deletes = 0
-  await page.route('**/api/auth/get-session', (route) =>
-    route.fulfill({
-      json: {
-        user: { id: 'u1', name: 'Mint', email: 'mint@example.com' },
-        session: { id: 's', userId: 'u1' },
-      },
-    }),
-  )
+  await page.route('**/api/auth/get-session', (route) => route.fulfill({ json: SESSION }))
   await page.route('**/api/episodes', (route) =>
     route.fulfill({ json: { episodes: [saved(FIRST)], history: [], endings: [] } }),
   )
