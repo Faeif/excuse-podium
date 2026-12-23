@@ -115,6 +115,26 @@ export function compileCreatedStory(story: CreatedStory): StoryGraph {
   })
 }
 
+/** One question on its own, so an excuse can be tried before the rest is written. */
+export function storyAround(story: CreatedStory, sceneId: string): CreatedStory | null {
+  const scene = story.scenes.find(({ id }) => id === sceneId)
+  if (scene?.after.kind !== 'ask' || !scene.after.say) return null
+  const { say } = scene.after
+  const finish = (outcome: StoryOutcome) => ({ ...outcome, next: FINISH })
+  const after = {
+    ...scene.after,
+    options: [],
+    say: { ...say, believed: finish(say.believed), doubted: finish(say.doubted) },
+  }
+  return {
+    ...story,
+    title: '-',
+    tagline: '-',
+    scenes: [{ ...scene, after }],
+    endings: [{ id: 'end', title: '-', text: '-', tone: 'good', lines: [] }],
+  }
+}
+
 /** Endings no playthrough can get to, or null when the story is too big to try every way. */
 export function unreachedEndings(
   story: CreatedStory,

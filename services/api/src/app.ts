@@ -11,6 +11,7 @@ import { registerCardRoutes } from './routes/cards.ts'
 import { registerCatalogRoutes } from './routes/catalog.ts'
 import { registerCommentRoutes } from './routes/comments.ts'
 import { type CreateRouteDeps, registerCreateRoutes } from './routes/create.ts'
+import { createdStorySource, registerCreatedStoryRoutes } from './routes/createdStories.ts'
 import { findPublishedEpisode, registerEpisodeRoutes } from './routes/episodes.ts'
 import { type LiveTalkRouteDeps, registerLiveTalkRoutes } from './routes/liveTalk.ts'
 import { registerRecordingRoutes } from './routes/recording.ts'
@@ -150,7 +151,19 @@ export function createApp(deps: AppDeps) {
     ...deps.billing,
   })
   registerCatalogRoutes(app)
-  registerSoloRoutes(app, { env: deps.env, logger: deps.logger, fetchFn: deps.fetchFn })
+  const getUserId = deps.billing?.getAuthUserId
+  registerCreatedStoryRoutes(app, {
+    pool: deps.pool,
+    getAuthUserId: getUserId,
+    createEnabled: deps.env.flags.createMode === 'on',
+  })
+  registerSoloRoutes(app, {
+    env: deps.env,
+    logger: deps.logger,
+    fetchFn: deps.fetchFn,
+    getUserId,
+    created: deps.pool && getUserId ? createdStorySource(deps.pool, getUserId) : undefined,
+  })
   registerCreateRoutes(app, {
     env: deps.env,
     getAuthUserId: deps.billing?.getAuthUserId,
