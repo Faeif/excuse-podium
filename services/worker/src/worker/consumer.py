@@ -4,6 +4,7 @@ import json
 import logging
 import secrets
 import signal
+import threading
 import time
 import uuid
 from typing import Any
@@ -14,6 +15,7 @@ from pydantic import ValidationError
 from worker.config import WorkerSettings
 from worker.contracts import TurnRequestContract, TurnResponseContract, TurnScoredEvent
 from worker.created_episode import load_created_stage
+from worker.fsm_ticker import FsmDeadlineTicker, run_ticker_loop
 from worker.pipeline import TurnPipeline
 from worker.room_memory import RoomMemory
 from worker.stt import SonioxClipTranscriber
@@ -358,9 +360,18 @@ def run_worker() -> None:
 
         signal.signal(signal.SIGTERM, _handle_signal)
         signal.signal(signal.SIGINT, _handle_signal)
+        clock_stop = threading.Event()
+        clock = threading.Thread(
+            target=run_ticker_loop,
+            args=(FsmDeadlineTicker(redis_client), clock_stop),
+            name="game-clock",
+        )
+        clock.start()
         try:
             consumer.run_forever(block_timeout_s=block_timeout_s)
         finally:
+            clock_stop.set()
+            clock.join()
             redis_client.close()
             redis_binary.close()
 
