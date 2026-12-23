@@ -52,16 +52,8 @@ end
 
 _UPSERT_SCORE_LUA = """
 -- Lua writes an empty list as {}, which the contracts reject.
-local function encodeRoom(value)
-  local json = cjson.encode(value)
-  for _, field in ipairs({
-    'players', 'readyPlayerIds', 'challengeSelections', 'recordingSeats',
-    'sabotageCards', 'scores', 'levels', 'titles', 'visitedBlockIds',
-    'items', 'memoryQuotes', 'secretsUnlocked',
-  }) do
-    json = string.gsub(json, '"' .. field .. '":{}', '"' .. field .. '":[]')
-  end
-  return json
+local function encodeScores(value)
+  return (string.gsub(cjson.encode(value), '"titles":{}', '"titles":[]'))
 end
 local stateKey = KEYS[1]
 local seatNum = tonumber(ARGV[1])
@@ -78,7 +70,7 @@ for _, p in ipairs(snap.players) do
   if p.seat == seatNum and (p.role == 'defendant' or p.role == 'bot') then playerId = p.id end
 end
 if not playerId then return nil end
-if type(snap.scores) ~= 'table' then snap.scores = {} end
+if type(snap.scores) ~= 'table' then return nil end
 local score
 for _, s in ipairs(snap.scores) do
   if s.playerId == playerId then score = s end
@@ -102,8 +94,13 @@ if hasJury then
     aiScore * scoring.aiWeight + score.crowdScore * scoring.crowdWeight + 0.5
   )
 end
-redis.call('SET', stateKey, encodeRoom(snap), 'EX', ttlSec)
-return encodeRoom(score)
+-- Hosted Redis turns {} into [] and drops nulls when it re-encodes JSON, so only the scores are
+-- rewritten and the rest of the room stays as it was.
+local nextJson = string.gsub(raw, '"scores":%s*%b[]', function()
+  return '"scores":' .. encodeScores(snap.scores)
+end, 1)
+redis.call('SET', stateKey, nextJson, 'EX', ttlSec)
+return encodeScores(score)
 """
 
 MEDIA_TTL_SECONDS = 3 * 60 * 60

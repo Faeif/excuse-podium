@@ -194,6 +194,29 @@ describe.runIf(shouldRun)('Sabotage Redis atomicity', () => {
     expect(saved?.seq).toBe(1 + rules.limits.sabotagePerJuror)
   })
 
+  test('throwing a card leaves the rest of the stored room untouched', async () => {
+    const room = makeSabotageSnapshot(roomCode)
+    await pub.set(roomStateKey(roomCode), JSON.stringify(room), 'EX', 300)
+    await pub.set(roomSeqKey(roomCode), '1', 'EX', 300)
+
+    const { snapshot } = await store.throwSabotage({
+      roomCode,
+      playerId: 'jury-1',
+      actorSeat: 2,
+      idempotencyKey: 'untouched',
+      cardId: 'card-1',
+      kind: 'must',
+      word: '100% จริง',
+      targetSeat: 1,
+    })
+
+    expect(snapshot?.sabotageCards.map(({ word }) => word)).toEqual(['100% จริง'])
+    const stored = String(await pub.get(roomStateKey(roomCode)))
+    const rest = (json: string) =>
+      json.replace(/"(seq|serverNow)":\d+/g, '').replace(/"sabotageCards":\[.*?\]/, '')
+    expect(rest(stored)).toBe(rest(JSON.stringify(room)))
+  })
+
   test('uses room limits and rejects a paused phase', async () => {
     const snapshot = makeSabotageSnapshot(roomCode)
     snapshot.rules.limits.sabotagePerJuror = 1

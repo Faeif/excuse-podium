@@ -124,28 +124,25 @@ def test_consumer_upserts_room_score_in_real_redis(has_jury: bool) -> None:
     try:
         if has_jury:
             client.hset(tally_key, "saved", "1")
-        client.set(
-            state_key,
-            json.dumps(
+        room = {
+            "code": code,
+            "twistId": None,
+            "emptyRecord": {},
+            "players": [
                 {
-                    "code": code,
-                    "players": [
-                        {
-                            "id": "p1",
-                            "seat": 1,
-                            "role": "defendant",
-                            "displayName": "บอส",
-                            "connected": True,
-                        },
-                        *([jury] if has_jury else []),
-                    ],
-                    "sabotageRound": 0,
-                    "rules": json.loads(RULES_PATH.read_text(encoding="utf-8")),
-                    "scores": [],
-                }
-            ),
-            ex=60,
-        )
+                    "id": "p1",
+                    "seat": 1,
+                    "role": "defendant",
+                    "displayName": "บอส",
+                    "connected": True,
+                },
+                *([jury] if has_jury else []),
+            ],
+            "sabotageRound": 0,
+            "rules": json.loads(RULES_PATH.read_text(encoding="utf-8")),
+            "scores": [],
+        }
+        client.set(state_key, json.dumps(room), ex=60)
         settings = WorkerSettings(LLM_MODE="mock", VOICE_MODE="mock")
         with TurnPipeline(settings=settings, use_process_pool=False) as pipeline:
             consumer = RedisTurnConsumer(client, pipeline)
@@ -171,6 +168,8 @@ def test_consumer_upserts_room_score_in_real_redis(has_jury: bool) -> None:
             res = consumer.process_raw_payload(req.model_dump_json())
             assert res is not None
             updated = json.loads(str(client.get(state_key)))
+            assert {**updated, "scores": []} == room
+            assert list(updated) == list(room)
             assert len(updated["scores"]) == 1
             assert updated["scores"][0]["playerId"] == "p1"
             assert updated["scores"][0]["aiScore"] == res.aiScore

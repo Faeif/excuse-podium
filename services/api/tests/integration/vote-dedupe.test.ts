@@ -192,7 +192,11 @@ describe.skipIf(!shouldRun)('GP-05 Redis atomic voting & dedupe integration', ()
         body: JSON.stringify({ seat: target, choice }),
       })
 
+    const stored = String(await redis.get(roomStateKey(code)))
     expect((await vote('jury-1', 4, 1, 'saved')).status).toBe(200)
+    const rest = (json: string) =>
+      json.replace(/"(seq|serverNow)":\d+/g, '').replace(/"scores":\[.*?\}\]/, '')
+    expect(rest(String(await redis.get(roomStateKey(code))))).toBe(rest(stored))
     const showtime = await store.getSnapshot(code)
     expect(showtime?.scores[0]).toMatchObject({ aiScore: 700, crowdScore: 600, totalScore: 685 })
     expect(showtime?.scores[1]).toEqual(scores[1])

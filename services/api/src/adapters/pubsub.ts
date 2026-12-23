@@ -63,22 +63,25 @@ redis.call('SET', seqKey, seq, 'EX', ttlSec)
 return 1
 `
 
-/** Lua writes an empty list as {}, which the contracts reject. */
-const ENCODE_ROOM_LUA = `
-local function encodeRoom(value)
-  local json = cjson.encode(value)
-  for _, field in ipairs({
-    'players', 'readyPlayerIds', 'challengeSelections', 'recordingSeats',
-    'sabotageCards', 'scores', 'levels', 'titles', 'visitedBlockIds',
-    'items', 'memoryQuotes', 'secretsUnlocked',
-  }) do
-    json = string.gsub(json, '"' .. field .. '":{}', '"' .. field .. '":[]')
-  end
-  return json
+/**
+ * Hosted Redis turns {} into [] and drops nulls when it re-encodes JSON, so only the changed fields
+ * are rewritten and the rest of the room stays as it was.
+ */
+const EDIT_ROOM_LUA = `
+local function setField(json, field, pattern, value)
+  return (string.gsub(json, '"' .. field .. '":%s*' .. pattern, function()
+    return '"' .. field .. '":' .. value
+  end, 1))
+end
+local function stampRoom(json, seq, nowMs)
+  return setField(setField(json, 'seq', '%d+', tostring(seq)), 'serverNow', '%d+', string.format('%.0f', nowMs))
+end
+local function encodeScores(value)
+  return (string.gsub(cjson.encode(value), '"titles":{}', '"titles":[]'))
 end
 `
 
-const THROW_SABOTAGE_LUA = `${ENCODE_ROOM_LUA}
+const THROW_SABOTAGE_LUA = `${EDIT_ROOM_LUA}
 local stateKey = KEYS[1]
 local seqKey = KEYS[2]
 local channel = KEYS[3]
@@ -181,13 +184,11 @@ local card = {
 }
 table.insert(snapshot.sabotageCards, card)
 local seq = math.max(tonumber(snapshot.seq) or 0, tonumber(redis.call('GET', seqKey)) or 0) + 1
-snapshot.seq = seq
-snapshot.serverNow = nowMs
 local event = {
   type = 'card.thrown', roomCode = snapshot.code, seq = seq,
-  serverNow = snapshot.serverNow, card = card, reassigned = targetSeat ~= requestedSeat,
+  serverNow = nowMs, card = card, reassigned = targetSeat ~= requestedSeat,
 }
-local stateJson = encodeRoom(snapshot)
+local stateJson = setField(stampRoom(raw, seq, nowMs), 'sabotageCards', '%b[]', cjson.encode(snapshot.sabotageCards))
 redis.call('SET', stateKey, stateJson, 'EX', ttlSec)
 redis.call('SET', seqKey, tostring(seq), 'EX', ttlSec)
 local eventJson = cjson.encode(event)
@@ -460,7 +461,7 @@ local count = redis.call('SCARD', votersKey)
 return cjson.encode({ status = 'ok', targetSeat = targetSeat, predictionCount = count })
 `
 
-const SUBMIT_VOTE_LUA = `${ENCODE_ROOM_LUA}
+const SUBMIT_VOTE_LUA = `${EDIT_ROOM_LUA}
 local stateKey = KEYS[1]
 local kickedKey = KEYS[2]
 local seqKey = KEYS[3]
@@ -563,10 +564,10 @@ elseif score then
   score.crowdScore = math.floor((savedCount + prior / 2) / (savedCount + capCount + prior) * 1000 + 0.5)
   score.totalScore = math.floor(score.aiScore * scoring.aiWeight + score.crowdScore * scoring.crowdWeight + 0.5)
 end
-snapshot.seq = seq
-snapshot.serverNow = nowMs
-redis.call('SET', stateKey, encodeRoom(snapshot), 'EX', ttlSec)
-local eventJson = encodeRoom({
+local stateJson = stampRoom(raw, seq, nowMs)
+if score then stateJson = setField(stateJson, 'scores', '%b[]', encodeScores(snapshot.scores)) end
+redis.call('SET', stateKey, stateJson, 'EX', ttlSec)
+local eventJson = encodeScores({
   type = 'vote.updated',
   roomCode = snapshot.code,
   seq = seq,
