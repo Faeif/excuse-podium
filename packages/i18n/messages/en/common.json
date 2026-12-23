@@ -98,7 +98,7 @@
       "stampChaosHeadline": "CHAOS!",
       "stampChaosSub": "Verdict · Total chaos",
       "verdictBy": "{{castName}}'s verdict",
-      "listeningClip": "Playing excuse clip · {{defendantName}}",
+      "excuseBy": "{{defendantName}}'s excuse",
       "footerMeta": "{{defendantName}} · Seat {{seat}} · {{seconds}}s",
       "nextCta": "Next / Vote →"
     }
