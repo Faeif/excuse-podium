@@ -1,5 +1,6 @@
 import { randomBytes } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { setTimeout as sleep } from 'node:timers/promises'
 import { fileURLToPath } from 'node:url'
 import {
   CreateRoomRequest,
@@ -40,9 +41,12 @@ export type RoomRouteDeps = {
 const PLAYER_TOKEN_TTL_SEC = 4 * 60 * 60
 const DEFAULT_MAX_PLAYERS = 64
 const DEFAULT_CREATE_LIMIT_PER_MIN = 20
-const DEFAULT_JOIN_LIMIT_PER_MIN = 30
+/** A full room shares one address on classroom Wi-Fi, and every reload joins again. */
+const DEFAULT_JOIN_LIMIT_PER_MIN = DEFAULT_MAX_PLAYERS * 4
 const CREATE_CODE_ATTEMPTS = 5
-const JOIN_CAS_ATTEMPTS = 3
+/** Each lost race means someone else got in, so a full room needs at most this many tries. */
+const JOIN_CAS_ATTEMPTS = DEFAULT_MAX_PLAYERS
+const JOIN_RETRY_SPREAD_MS = 25
 
 let cachedRules: GameRules | null = null
 let cachedOfficialStageIds: Set<string> | null = null
@@ -281,8 +285,9 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
           return c.json(res, 200)
         }
         if (committed.status === 'not_found') throw new AppError(404, 'ROOM_NOT_FOUND')
+        await sleep(Math.random() * JOIN_RETRY_SPREAD_MS)
       }
-      throw new AppError(409, 'INVALID_PHASE')
+      throw new AppError(429, 'RATE_LIMITED')
     }
 
     let rawBody: unknown
@@ -358,7 +363,8 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
         return c.json(res, 201)
       }
       if (committed.status === 'not_found') throw new AppError(404, 'ROOM_NOT_FOUND')
+      await sleep(Math.random() * JOIN_RETRY_SPREAD_MS)
     }
-    throw new AppError(409, 'ROOM_FULL')
+    throw new AppError(429, 'RATE_LIMITED')
   })
 }
