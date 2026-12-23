@@ -1,0 +1,139 @@
+import { z } from 'zod'
+import { BOND_LIMIT } from './branchingStory.ts'
+import { cleanSingleLineText } from './player.ts'
+import { AssetId, Locale, Slug } from './scenario.ts'
+import { CastPose } from './turn.ts'
+
+/** Leads to whichever ending fits, instead of to another scene. */
+export const FINISH = 'finish'
+
+export const CREATED_STORY_LIMITS = {
+  cast: 6,
+  meters: 3,
+  scenes: 30,
+  endings: 8,
+  lines: 8,
+  options: 4,
+  words: 8,
+  title: 80,
+  tagline: 140,
+  name: 40,
+  about: 200,
+  label: 90,
+  say: 240,
+  word: 32,
+} as const
+const LIMITS = CREATED_STORY_LIMITS
+
+// Texts may be empty here so that a half-written story can be saved; publishing checks them.
+const text = (max: number) => cleanSingleLineText(0, max)
+const Id = Slug.max(40)
+const Level = z.number().int().min(-BOND_LIMIT).max(BOND_LIMIT)
+const Change = z.record(Id, Level)
+
+const Spoken = z
+  .object({ who: Id.optional(), say: text(LIMITS.say), pose: CastPose.optional() })
+  .strict()
+const Lines = z.array(Spoken).max(LIMITS.lines)
+
+/** All of it has to be true. */
+const StoryCondition = z
+  .object({
+    meters: z
+      .array(z.object({ id: Id, min: Level.optional(), max: Level.optional() }).strict())
+      .max(3)
+      .default([]),
+    picked: z.array(Id).max(3).default([]),
+  })
+  .strict()
+export type StoryCondition = z.infer<typeof StoryCondition>
+
+/** `reply` is what somebody answers right away, before the story goes on. */
+const Outcome = z.object({ change: Change.optional(), reply: Spoken.optional(), next: Id }).strict()
+export type StoryOutcome = z.infer<typeof Outcome>
+
+const After = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('go'), next: Id }).strict(),
+  z
+    .object({
+      kind: z.literal('ask'),
+      prompt: text(LIMITS.say),
+      options: z
+        .array(
+          Outcome.extend({
+            id: Id,
+            label: text(LIMITS.label),
+            tone: z.enum(['sweet', 'playful', 'risky', 'bold']).optional(),
+            needs: StoryCondition.optional(),
+          }).strict(),
+        )
+        .max(LIMITS.options),
+      /** The player talks to this character in their own words. */
+      say: z.object({ to: Id, believed: Outcome, doubted: Outcome }).strict().optional(),
+    })
+    .strict(),
+])
+
+const CreatedScene = z
+  .object({ id: Id, name: text(LIMITS.name), backdrop: AssetId, lines: Lines.min(1), after: After })
+  .strict()
+export type CreatedScene = z.infer<typeof CreatedScene>
+
+const CreatedEnding = z
+  .object({
+    id: Id,
+    title: text(LIMITS.title),
+    text: text(LIMITS.say),
+    tone: z.enum(['good', 'bad', 'funny', 'secret']),
+    backdrop: AssetId.optional(),
+    lines: Lines.default([]),
+    when: StoryCondition.optional(),
+  })
+  .strict()
+export type CreatedEnding = z.infer<typeof CreatedEnding>
+
+const Words = z.array(text(LIMITS.word)).max(LIMITS.words).default([])
+
+export const StoryRules = z
+  .object({
+    /** Who decides whether an excuse works: the character, or only the mission words. */
+    judge: z.enum(['ai', 'words']).default('ai'),
+    rounds: z.number().int().min(1).max(5).default(3),
+    strictness: z.enum(['easy', 'normal', 'strict']).default('normal'),
+  })
+  .strict()
+export type StoryRules = z.infer<typeof StoryRules>
+
+/** A story the way its creator sees it: scenes that lead on, and endings tried in order. */
+export const CreatedStory = z
+  .object({
+    locale: Locale,
+    title: text(LIMITS.title),
+    tagline: text(LIMITS.tagline),
+    cast: z
+      .array(
+        z
+          .object({
+            id: Id,
+            name: text(LIMITS.name),
+            portrait: AssetId,
+            about: text(LIMITS.about),
+            secret: text(LIMITS.about).optional(),
+          })
+          .strict(),
+      )
+      .min(1)
+      .max(LIMITS.cast),
+    meters: z
+      .array(z.object({ id: Id, label: text(LIMITS.name), start: Level, goal: Level }).strict())
+      .max(LIMITS.meters),
+    scenes: z.array(CreatedScene).min(1).max(LIMITS.scenes),
+    endings: z.array(CreatedEnding).min(1).max(LIMITS.endings),
+    words: z.object({ must: Words, banned: Words }).strict().prefault({}),
+    rules: StoryRules.prefault({}),
+  })
+  .strict()
+export type CreatedStory = z.infer<typeof CreatedStory>
+
+export const optionsOf = ({ after }: Pick<CreatedScene, 'after'>) =>
+  after.kind === 'ask' ? after.options : []

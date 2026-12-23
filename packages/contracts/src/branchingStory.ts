@@ -10,9 +10,12 @@ const Line = cleanSingleLineText(1, 320)
 const Label = cleanSingleLineText(1, 100)
 const Bond = z.number().int().min(-BOND_LIMIT).max(BOND_LIMIT)
 
+const BondRange = z.object({ who: Slug, min: Bond.optional(), max: Bond.optional() }).strict()
+
 const Condition = z
   .object({
-    bond: z.object({ who: Slug, min: Bond.optional(), max: Bond.optional() }).strict().optional(),
+    bond: BondRange.optional(),
+    allBonds: z.array(BondRange).min(1).max(3).optional(),
     clue: Slug.optional(),
     flag: Slug.optional(),
     notFlag: Slug.optional(),
@@ -27,14 +30,20 @@ const Effect = z
   .strict()
 type Effect = z.infer<typeof Effect>
 
-const Outcome = z.object({ effect: Effect.optional(), next: Slug }).strict()
+/** `who` is a cast id; leave it out for the narrator, or use "you" for the player's character. */
+const SpokenLine = z.object({ who: Slug.optional(), say: Line, pose: CastPose.optional() }).strict()
+
+/** `reply` is what somebody answers right away, before the story goes on. */
+const Outcome = z
+  .object({ effect: Effect.optional(), reply: SpokenLine.optional(), next: Slug })
+  .strict()
 
 const Excuse = z.object({ to: Slug, believed: Outcome, doubted: Outcome }).strict()
 
 const Act = z.number().int().min(1).max(8).optional()
 
-/** `who` is a cast id; leave it out for the narrator, or use "you" for the player's character. */
-const SpokenLine = z.object({ who: Slug.optional(), say: Line, pose: CastPose.optional() }).strict()
+/** Where the player stands while deciding; without it, the scene of the same act. */
+const Place = Slug.optional()
 
 export const StoryNode = z.discriminatedUnion('kind', [
   z
@@ -64,6 +73,7 @@ export const StoryNode = z.discriminatedUnion('kind', [
       kind: z.literal('choice'),
       prompt: Line,
       act: Act,
+      place: Place,
       options: z
         .array(
           Outcome.extend({
@@ -79,15 +89,18 @@ export const StoryNode = z.discriminatedUnion('kind', [
     })
     .strict(),
   /** The player makes their excuse out loud; whether `to` buys it decides the route. */
-  Excuse.extend({ id: Slug, kind: z.literal('speak'), prompt: Line, act: Act }).strict(),
+  Excuse.extend({
+    id: Slug,
+    kind: z.literal('speak'),
+    prompt: Line,
+    act: Act,
+    place: Place,
+  }).strict(),
   z
     .object({
       id: Slug,
       kind: z.literal('gate'),
-      routes: z
-        .array(z.object({ when: Condition, next: Slug }).strict())
-        .min(1)
-        .max(8),
+      routes: z.array(z.object({ when: Condition, next: Slug }).strict()).max(8),
       otherwise: Slug,
     })
     .strict(),
@@ -127,9 +140,9 @@ export const StoryGraph = z
           .object({
             id: Slug,
             name: Label,
-            relation: Label,
+            relation: Label.optional(),
             want: Line,
-            secret: Line,
+            secret: Line.optional(),
             bond: Bond,
             portrait: AssetId.optional(),
             meter: z.object({ label: Label, goal: Bond }).strict().optional(),
@@ -141,7 +154,12 @@ export const StoryGraph = z
     places: z
       .array(z.object({ id: Slug, name: Label, backdrop: AssetId }).strict())
       .min(1)
-      .max(8),
+      .max(40),
+    /** Things that rise and fall without belonging to one character. */
+    meters: z
+      .array(z.object({ id: Slug, label: Label, start: Bond, goal: Bond }).strict())
+      .max(3)
+      .optional(),
     clues: z.array(z.object({ id: Slug, text: Line }).strict()).max(10),
     start: Slug,
     nodes: z.array(StoryNode).min(2).max(80),
@@ -173,11 +191,16 @@ export function findNode(story: StoryGraph, id: string): StoryNode {
   return node
 }
 
+const bondRanges = (when: Condition | undefined) => [
+  ...(when?.bond ? [when.bond] : []),
+  ...(when?.allBonds ?? []),
+]
+
 export function meetsCondition(state: StoryState, when: Condition | undefined): boolean {
   if (!when) return true
-  if (when.bond) {
-    const bond = state.bonds[when.bond.who] ?? 0
-    if (bond < (when.bond.min ?? -BOND_LIMIT) || bond > (when.bond.max ?? BOND_LIMIT)) return false
+  for (const { who, min = -BOND_LIMIT, max = BOND_LIMIT } of bondRanges(when)) {
+    const bond = state.bonds[who] ?? 0
+    if (bond < min || bond > max) return false
   }
   if (when.clue && !state.clues.includes(when.clue)) return false
   if (when.flag && !state.flags.includes(when.flag)) return false
@@ -215,7 +238,10 @@ function enter(story: StoryGraph, state: StoryState, nodeId: string): StoryState
 }
 
 export function startStory(story: StoryGraph): StoryState {
-  const bonds = Object.fromEntries(story.cast.map(({ id, bond }) => [id, bond]))
+  const bonds = Object.fromEntries([
+    ...story.cast.map(({ id, bond }) => [id, bond]),
+    ...(story.meters ?? []).map(({ id, start }) => [id, start]),
+  ])
   return enter(story, { nodeId: story.start, bonds, clues: [], flags: [] }, story.start)
 }
 
@@ -284,6 +310,7 @@ function brokenReferences(story: StoryGraph): string[] {
   const ids = (items: readonly { id: string }[]) => new Set(items.map(({ id }) => id))
   const nodes = ids(story.nodes)
   const cast = ids(story.cast)
+  const holders = new Set([...cast, ...ids(story.meters ?? [])])
   const clues = ids(story.clues)
   const places = ids(story.places)
   const flags = new Set<string>()
@@ -302,21 +329,24 @@ function brokenReferences(story: StoryGraph): string[] {
     for (const outcome of outcomesIn(node)) {
       expectKnown(node.id, 'node', nodes, outcome.next)
       const effect = 'effect' in outcome ? outcome.effect : undefined
-      for (const who of Object.keys(effect?.bond ?? {})) expectKnown(node.id, 'cast', cast, who)
+      for (const who of Object.keys(effect?.bond ?? {})) expectKnown(node.id, 'cast', holders, who)
       expectKnown(node.id, 'clue', clues, effect?.clue)
+      if ('reply' in outcome && outcome.reply?.who !== 'you') {
+        expectKnown(node.id, 'cast', cast, outcome.reply?.who)
+      }
       const when: Condition | undefined =
         'when' in outcome
           ? outcome.when
           : 'needs' in outcome
             ? (outcome.needs as Condition | undefined)
             : undefined
-      expectKnown(node.id, 'cast', cast, when?.bond?.who)
+      for (const { who } of bondRanges(when)) expectKnown(node.id, 'cast', holders, who)
       expectKnown(node.id, 'clue', clues, when?.clue)
       expectKnown(node.id, 'flag', flags, when?.flag)
       expectKnown(node.id, 'flag', flags, when?.notFlag)
       for (const flag of when?.allFlags ?? []) expectKnown(node.id, 'flag', flags, flag)
     }
-    if (node.kind === 'scene') expectKnown(node.id, 'place', places, node.place)
+    if ('place' in node) expectKnown(node.id, 'place', places, node.place)
     if (node.kind === 'chat') expectKnown(node.id, 'cast', cast, node.with)
     if (node.kind === 'speak') expectKnown(node.id, 'cast', cast, node.to)
     if (node.kind === 'choice') expectKnown(node.id, 'cast', cast, node.say?.to)
@@ -332,14 +362,16 @@ function brokenReferences(story: StoryGraph): string[] {
 const keyOf = ({ nodeId, bonds, clues, flags }: StoryState) =>
   JSON.stringify([nodeId, Object.entries(bonds).sort(), clues, flags])
 
+export class TooManyStatesError extends RangeError {}
+
 /** Walks every state a player can get into, recording which states lead to which. */
-function exploreStory(story: StoryGraph) {
+function exploreStory(story: StoryGraph, maxStates: number) {
   const start = startStory(story)
   const seen = new Map([[keyOf(start), start]])
   const cameFrom = new Map<string, string[]>()
   const queue = [start]
   for (let state = queue.pop(); state; state = queue.pop()) {
-    if (seen.size > MAX_STATES_CHECKED) throw new RangeError('story has too many states to check')
+    if (seen.size > maxStates) throw new TooManyStatesError()
     const from = keyOf(state)
     for (const input of possibleInputs(findNode(story, state.nodeId), state)) {
       const next = advanceStory(story, state, input)
@@ -357,11 +389,14 @@ function exploreStory(story: StoryGraph) {
 }
 
 /** Proves a story by playing every route: nothing is unreachable and nobody gets stuck. */
-export function checkStory(story: StoryGraph): { errors: string[]; endings: string[] } {
+export function checkStory(
+  story: StoryGraph,
+  maxStates = MAX_STATES_CHECKED,
+): { errors: string[]; endings: string[] } {
   const broken = brokenReferences(story)
   if (broken.length > 0) return { errors: broken, endings: [] }
 
-  const { seen, cameFrom } = exploreStory(story)
+  const { seen, cameFrom } = exploreStory(story, maxStates)
   const visited = new Set([...seen.values()].map(({ nodeId }) => nodeId))
   const isEnding = (id: string) => findNode(story, id).kind === 'ending'
 
