@@ -1,4 +1,4 @@
-import { CreatedEpisodeText, HostedMatch, SharedEpisode, Slug } from '@ep/contracts'
+import { CreatedEpisodeText, HostedMatch, type Locale, SharedEpisode, Slug } from '@ep/contracts'
 import { z } from 'zod'
 import type { CreateDraftState } from './EpisodeCreateWizard.tsx'
 
@@ -109,8 +109,11 @@ export async function fetchLibrary(): Promise<Library> {
   return Library.parse(await res.json())
 }
 
-export async function fetchSharedEpisode(slug: string): Promise<SharedEpisode | null> {
-  const res = await fetch(`/api/shared-episodes/${encodeURIComponent(slug)}`, {
+export async function fetchSharedEpisode(
+  slug: string,
+  locale: Locale,
+): Promise<SharedEpisode | null> {
+  const res = await fetch(`/api/shared-episodes/${encodeURIComponent(slug)}?locale=${locale}`, {
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   })
   if (res.status === 404) return null

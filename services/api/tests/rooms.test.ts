@@ -9,6 +9,7 @@ import type {
 import { createApp } from '../src/app.ts'
 import { containsBlockedDisplayName, prepareDisplayName } from '../src/domain/displayName.ts'
 import { generateRoomCode, verifyPlayerToken } from '../src/domain/roomToken.ts'
+import { roomSituationIds } from '../src/domain/situations.ts'
 import { parseApiEnv } from '../src/lib/env.ts'
 import { AppError } from '../src/lib/errors.ts'
 import { createLogger } from '../src/lib/logger.ts'
@@ -203,6 +204,24 @@ describe('POST /api/rooms & POST /api/rooms/:code/join', () => {
     expect(sent).not.toContain('แมวสารภาพ')
     expect(store.directorNotes).toEqual(['แมวเป็นคนทำ'])
     expect((await create('no-such-episode')).status).toBe(400)
+  })
+
+  test('a catalogue story opens as a room in the language the host chose', async () => {
+    const { app } = makeTestApp()
+    const create = (locale: string) =>
+      app.request('/api/rooms', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ stageId: 's01-summoned-rider-hero', locale, mode: 'party' }),
+      })
+    const response = await create('en')
+    expect(response.status).toBe(201)
+    const sent = await response.text()
+    const { snapshot } = JSON.parse(sent) as { snapshot: RoomSnapshot }
+    expect(snapshot.customEpisode?.text.cast['king-rachan']?.name).toBe('King Rachan XIII')
+    expect(roomSituationIds(snapshot)).toEqual(['s1', 's2', 's3', 's4'])
+    expect(sent).not.toContain('perfect alibi')
+    expect(await (await create('th')).text()).toContain('ราชาราชันย์ที่สิบสาม')
   })
 
   test('a room plays the steps its host chose, in that order', async () => {

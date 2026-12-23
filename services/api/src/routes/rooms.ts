@@ -8,12 +8,14 @@ import {
   GameRules,
   JoinRoomRequest,
   JoinRoomResponse,
+  type Locale,
   type Player,
   RoomCode,
   type RoomSnapshot,
   SharedEpisode,
   type SSEEvent,
 } from '@ep/contracts'
+import { catalogRoomEpisode } from '@ep/scenarios'
 import type { Hono } from 'hono'
 import type { RedisRoomStore } from '../adapters/pubsub.ts'
 import { prepareDisplayName } from '../domain/displayName.ts'
@@ -111,7 +113,9 @@ function allocateSeat(
 }
 
 /** Block titles would give the plot away, and nobody in the room needs them. */
-async function loadCreatedEpisode(deps: RoomRouteDeps, stageId: string) {
+async function loadCreatedEpisode(deps: RoomRouteDeps, stageId: string, locale: Locale) {
+  const story = catalogRoomEpisode(stageId, locale)
+  if (story) return { customEpisode: story.episode, directorNotes: story.directorNotes }
   const episode = await deps.findEpisode?.(stageId)
   const shared = SharedEpisode.safeParse(episode)
   if (!episode || !shared.success) throw new AppError(400, 'BAD_REQUEST')
@@ -196,7 +200,7 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
     const created = loadOfficialStageIds().has(parsed.data.stageId)
       ? null
-      : await loadCreatedEpisode(deps, parsed.data.stageId)
+      : await loadCreatedEpisode(deps, parsed.data.stageId, parsed.data.locale)
 
     const nowMs = Date.now()
     for (let attempt = 0; attempt < CREATE_CODE_ATTEMPTS; attempt++) {

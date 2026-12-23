@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
-import { CustomEpisode, SharedEpisode, Slug } from '@ep/contracts'
+import { CustomEpisode, Locale, SharedEpisode, Slug } from '@ep/contracts'
+import { catalogRoomEpisode } from '@ep/scenarios'
 import type { Hono } from 'hono'
 import type { Pool, PoolClient } from 'pg'
 import { z } from 'zod'
@@ -209,6 +210,8 @@ export function registerEpisodeRoutes<E extends { Variables: { requestId: string
   app.get('/api/shared-episodes/:slug', async (c) => {
     const slug = Slug.safeParse(c.req.param('slug'))
     if (!slug.success) throw new AppError(404, 'NOT_FOUND')
+    const story = catalogRoomEpisode(slug.data, Locale.catch('th').parse(c.req.query('locale')))
+    if (story) return c.json(story.episode)
     if (!deps.pool) throw new AppError(503, 'INTERNAL_ERROR')
     const shared = SharedEpisode.safeParse(await findPublishedEpisode(deps.pool, slug.data))
     if (!shared.success) throw new AppError(404, 'NOT_FOUND')

@@ -7,8 +7,6 @@ import redis
 from worker.contracts import SharedEpisodeContract
 from worker.scenarios import CastMemberSpec, LoadedStage
 
-CREATED_SITUATION_ID = "s1"
-
 
 def _text(raw: object) -> str:
     return raw.decode("utf-8") if isinstance(raw, bytes) else str(raw or "")
@@ -50,5 +48,10 @@ def load_created_stage(redis_client: redis.Redis, room_code: str) -> LoadedStage
             )
             for member in episode.cast
         ),
-        situations={CREATED_SITUATION_ID: episode.text.situation},
+        situations={
+            f"s{number}": text
+            for number, text in enumerate(
+                episode.roundSituations or [episode.text.situation], start=1
+            )
+        },
     )

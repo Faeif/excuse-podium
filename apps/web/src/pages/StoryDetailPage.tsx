@@ -176,6 +176,9 @@ function SoloEntry({ storyId, unfinished }: { storyId: string; unfinished: boole
             {t('startOver')}
           </Link>
         )}
+        <Link href={`/room/new/setup?stage=${storyId}`} className={buttonClass('secondary', 'lg')}>
+          {t('withFriends')}
+        </Link>
       </div>
     </>
   )

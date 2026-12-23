@@ -1,12 +1,14 @@
-import { CatalogListResponse, PublicCatalogEpisode } from '@ep/contracts'
+import { CatalogListResponse, PublicCatalogEpisode, SharedEpisode } from '@ep/contracts'
 import { Hono } from 'hono'
 import { describe, expect, test } from 'vitest'
 import { AppError } from '../src/lib/errors.ts'
 import { registerCatalogRoutes } from '../src/routes/catalog.ts'
+import { registerEpisodeRoutes } from '../src/routes/episodes.ts'
 
 function makeApp() {
   const app = new Hono<{ Variables: { requestId: string } }>()
   registerCatalogRoutes(app)
+  registerEpisodeRoutes(app, { createEnabled: false })
   app.onError((error, c) =>
     error instanceof AppError
       ? c.json({ error: error.code }, error.status)
@@ -45,6 +47,17 @@ describe('catalog routes', () => {
     const body = (await response.json()) as Record<string, unknown>
     expect('directorSecretNotes' in body).toBe(false)
     expect(PublicCatalogEpisode.safeParse(body).success).toBe(true)
+  })
+
+  test('hands a story to the room setup page in the language asked for', async () => {
+    const load = async (locale: string) =>
+      SharedEpisode.parse(
+        await (
+          await app.request(`/api/shared-episodes/s01-summoned-rider-hero?locale=${locale}`)
+        ).json(),
+      )
+    expect((await load('en')).text.cast['king-rachan']?.name).toBe('King Rachan XIII')
+    expect((await load('xx')).text.locale).toBe('th')
   })
 
   test('returns 404 for an unknown episode', async () => {
