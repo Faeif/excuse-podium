@@ -90,7 +90,7 @@ export function HomePage() {
 
 function OnAirPill({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center gap-2 self-start rounded-pill border-2 border-onair bg-ink px-4 py-1.5 font-display text-label font-bold text-cream">
+    <span className="inline-flex items-center gap-2 self-start rounded-pill max-lg:[@media(max-height:700px)]:hidden border-2 border-onair bg-ink px-4 py-1.5 font-display text-label font-bold text-cream">
       <span
         aria-hidden="true"
         className="size-2.5 animate-pulse rounded-pill bg-onair motion-reduce:animate-none"
@@ -104,7 +104,7 @@ function HeroCast() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none mx-auto mt-4 flex w-full max-w-sm items-end justify-center lg:mt-auto lg:max-w-none lg:pt-6"
+      className="pointer-events-none mx-auto mt-4 flex w-full max-w-[min(24rem,36dvh)] items-end justify-center lg:mt-auto lg:max-w-none lg:pt-6"
     >
       {HERO_CAST.map(({ id, className }, index) => (
         <motion.img

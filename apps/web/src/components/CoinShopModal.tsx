@@ -11,6 +11,7 @@ import {
   type WalletView,
 } from '../lib/billing.ts'
 import { play } from '../sfx/sfx.ts'
+import { Sticker } from '../ui/Sticker.tsx'
 
 export interface CoinShopModalProps {
   open: boolean
@@ -187,8 +188,9 @@ export function CoinShopModal(props: CoinShopModalProps) {
         {wallet ? (
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-card border-2 border-ink-soft bg-ink-soft px-3 py-2">
             <div className="flex items-center gap-2">
+              <Sticker id="coin.mic-39" size="sm" />
               <span className="font-display text-lead font-black text-marquee tabular-nums">
-                🪙 {wallet.totalBalance}
+                {wallet.totalBalance}
               </span>
               <span className="text-micro text-cream-dim">
                 {t('voice.billing.liveMinutes', { minutes: wallet.liveMinutesRemaining })}

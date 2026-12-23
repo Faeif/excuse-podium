@@ -4,6 +4,7 @@ import { CreatePage } from '../pages/CreatePage.tsx'
 import { EpisodeDetailPage } from '../pages/EpisodeDetailPage.tsx'
 import { EpisodesPage } from '../pages/EpisodesPage.tsx'
 import { HostRoomPage } from '../pages/HostRoomPage.tsx'
+import { NotFoundPage } from '../pages/NotFoundPage.tsx'
 import { PhoneJoinPage } from '../pages/PhoneJoinPage.tsx'
 import { PrivacyPage } from '../pages/PrivacyPage.tsx'
 import { RoomSetupPage } from '../pages/RoomSetupPage.tsx'
@@ -15,7 +16,7 @@ export function AppRouter() {
   return (
     <Switch>
       <Route path="/" component={HomePage} />
-      <Route path="/preview" component={StagePreview} />
+      {import.meta.env.DEV && <Route path="/preview" component={StagePreview} />}
       <Route path="/episodes" component={EpisodesPage} />
       <Route path="/episodes/:id" component={EpisodeDetailPage} />
       <Route path="/stories/:id" component={StoryDetailPage} />
@@ -25,7 +26,7 @@ export function AppRouter() {
       <Route path="/j/:code" component={PhoneJoinPage} />
       <Route path="/settings" component={SettingsPage} />
       <Route path="/privacy" component={PrivacyPage} />
-      <Route>{() => <StagePreview />}</Route>
+      <Route component={NotFoundPage} />
     </Switch>
   )
 }

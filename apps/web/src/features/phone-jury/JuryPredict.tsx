@@ -28,14 +28,9 @@ export function JuryPredict({
     .filter((p) => p.role === 'defendant' || p.role === 'bot')
     .sort((a, b) => a.seat - b.seat)
   const contestants = allContestants.filter((p) => p.connected)
-  const [selectedSeat, setSelectedSeat] = useState<number | null>(
-    lockedSeat ?? contestants[0]?.seat ?? null,
-  )
+  const [selectedSeat, setSelectedSeat] = useState<number | null>(lockedSeat)
   const activeSeat =
-    lockedSeat ??
-    (contestants.some((c) => c.seat === selectedSeat)
-      ? selectedSeat
-      : (contestants[0]?.seat ?? null))
+    lockedSeat ?? (contestants.some((c) => c.seat === selectedSeat) ? selectedSeat : null)
   const lockedPlayer: Player | undefined =
     lockedSeat !== null ? allContestants.find((p) => p.seat === lockedSeat) : undefined
 

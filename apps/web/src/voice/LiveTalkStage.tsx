@@ -13,6 +13,7 @@ import type {
   WalletView,
 } from '../lib/billing.ts'
 import { play } from '../sfx/sfx.ts'
+import { Sticker } from '../ui/Sticker.tsx'
 import {
   countTotalUnreadDms,
   type DmChatMessage,
@@ -320,7 +321,7 @@ export function LiveTalkStage({
               aria-label={t('promo.title')}
               className="flex min-h-11 min-w-11 items-center justify-center rounded-pill border-2 border-marquee bg-ink/80 px-2 font-display text-label font-extrabold text-marquee"
             >
-              {t('promo.iconButton')}
+              <Sticker id="sticker.ticket" size="sm" />
             </button>
           )}
           <button
