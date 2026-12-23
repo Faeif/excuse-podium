@@ -194,6 +194,7 @@ export function JuryPhaseRouter({
       predictions,
       winnerSeat,
       snipesByPlayerId: { [player.id]: mySnipes },
+      juryTop: snapshot.rules.points.juryTop,
       predictCorrectBonus: snapshot.rules.points.predictCorrect,
     })
   }, [
@@ -206,6 +207,7 @@ export function JuryPhaseRouter({
     runoffDecision.finalistSeats,
     snapshot.players,
     snapshot.rules.points.predictCorrect,
+    snapshot.rules.points.juryTop,
   ])
 
   const handlePredict = useCallback(

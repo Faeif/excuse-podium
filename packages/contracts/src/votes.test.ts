@@ -86,6 +86,7 @@ describe('vote contracts', () => {
         j3: [{ bonusPoints: 200 }],
       },
       predictCorrectBonus: 300,
+      juryTop: [],
     })
 
     expect(standings.map((s) => [s.playerId, s.totalBonus, s.rank])).toEqual([
@@ -93,5 +94,33 @@ describe('vote contracts', () => {
       ['j2', 400, 2],
       ['j1', 300, 3],
     ])
+  })
+
+  it('awards tied scoring jurors the configured rank bonus only after the result', () => {
+    const input = {
+      jurors: ['a', 'b', 'c', 'd', 'e'].map((playerId) => ({ playerId, displayName: playerId })),
+      predictions: { a: 1, b: 1 },
+      winnerSeat: 1,
+      snipesByPlayerId: { c: [{ bonusPoints: 100 }], d: [{ bonusPoints: 50 }] },
+      predictCorrectBonus: 300,
+      juryTop: [30, 20, 10],
+    }
+    const standings = computeJuryStandings(input)
+    expect(standings.map((row) => [row.rank, row.rankBonus, row.totalBonus])).toEqual([
+      [1, 30, 330],
+      [1, 30, 330],
+      [3, 10, 110],
+      [4, 0, 50],
+      [5, 0, 0],
+    ])
+    expect(
+      computeJuryStandings({ ...input, winnerSeat: null }).every((row) => row.rankBonus === 0),
+    ).toBe(true)
+    expect(
+      computeJuryStandings({ ...input, predictions: {}, snipesByPlayerId: {} }).every(
+        (row) => row.totalBonus === 0,
+      ),
+    ).toBe(true)
+    expect(computeJuryStandings(input)).toEqual(standings)
   })
 })

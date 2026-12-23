@@ -91,6 +91,7 @@ export const JuryStanding = z
     displayName: DisplayName,
     predictedSeat: z.number().int().min(1).max(16).nullable(),
     predictCorrect: z.boolean(),
+    rankBonus: z.number().int().nonnegative().default(0),
     predictBonus: z.number().int().nonnegative(),
     snipeCount: z.number().int().nonnegative(),
     snipeBonus: z.number().int().nonnegative(),
@@ -173,6 +174,7 @@ export type JuryStandingInput = {
   predictions: Record<string, number>
   winnerSeat: number | null
   snipesByPlayerId: Record<string, ReadonlyArray<{ bonusPoints: number }>>
+  juryTop: readonly number[]
   predictCorrectBonus: number
 }
 
@@ -208,6 +210,10 @@ export function computeJuryStandings(input: JuryStandingInput): JuryStanding[] {
     const prev = rows[index - 1]
     const rank = prev && prev.totalBonus === row.totalBonus ? prev.rank : index + 1
     row.rank = rank
-    return row
+    const rankBonus =
+      input.winnerSeat !== null && row.totalBonus > 0
+        ? Math.max(0, input.juryTop[rank - 1] ?? 0)
+        : 0
+    return { ...row, rankBonus, totalBonus: row.totalBonus + rankBonus }
   })
 }

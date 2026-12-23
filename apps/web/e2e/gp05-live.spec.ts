@@ -112,7 +112,7 @@ test('live jurors retain one runoff ballot and see the winner after reconnect', 
     await jurors[0].reload()
     await expect(jurors[0].getByText(/โหวตชี้ขาดให้ มายด์ แล้ว/)).toBeVisible()
     await phase('RESULTS')
-    for (const phone of jurors) await expect(phone.getByText(/โบนัสรวม \+300/)).toBeVisible()
+    for (const phone of jurors) await expect(phone.getByText(/โบนัสรวม \+600/)).toBeVisible()
   } finally {
     await Promise.all(phones.map((ctx) => ctx.close()))
     await redis.quit()

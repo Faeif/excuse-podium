@@ -59,6 +59,7 @@
       "predictMiss": "Missed prediction (0)",
       "predictNone": "No prediction sent (0)",
       "snipeSummary": "{{count}} snipes landed (+{{points}})",
+      "rankBonus": "Rank {{rank}} bonus (+{{points}})",
       "leaderboardTitle": "Jury Leaderboard",
       "emptyLeaderboard": "No jury scores recorded yet",
       "loading": "Tallying final jury scores...",
