@@ -45,7 +45,7 @@ export function EpisodesPage() {
           <h2 className="mb-4 font-display text-title font-bold text-cream">
             {t('pages.episodes.moreHeading')}
           </h2>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-5 max-sm:-mx-4 max-sm:snap-x max-sm:auto-cols-[72%] max-sm:grid-flow-col max-sm:gap-4 max-sm:overflow-x-auto max-sm:scroll-px-4 max-sm:px-4 max-sm:py-2 sm:grid-cols-2 lg:grid-cols-4">
             {others.map((stage) => (
               <EpisodeCard key={stage.spec.id} stage={stage} />
             ))}
@@ -116,7 +116,7 @@ function EpisodeCard({ stage }: { stage: StageView }) {
       whileTap={{ scale: 0.97 }}
       variants={{ rest: { y: 0 }, lift: { y: -6 } }}
       transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-      className="group flex flex-col overflow-hidden rounded-card border-2 border-cream/15 bg-ink-soft transition-colors hover:border-marquee focus-visible:border-marquee focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-cream"
+      className="group flex snap-start flex-col overflow-hidden rounded-card border-2 border-cream/15 bg-ink-soft transition-colors hover:border-marquee focus-visible:border-marquee focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-cream"
     >
       <div className="relative aspect-[4/3] overflow-hidden lg:aspect-square">
         {hasAsset(backdrop) && (
