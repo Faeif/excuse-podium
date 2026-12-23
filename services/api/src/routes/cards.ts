@@ -77,7 +77,6 @@ export function registerCardRoutes<E extends { Variables: { requestId: string } 
     const token = extractBearerToken(c.req.header('authorization'))
     const claims = token ? verifyPlayerToken(token, deps.roomTokenSecret) : null
     if (!claims || claims.roomCode !== roomCode) throw new AppError(401, 'INVALID_ROOM_TOKEN')
-    if (claims.role !== 'jury') throw new AppError(403, 'FORBIDDEN')
     if (!sabotageLimiter.allow(`${roomCode}:${claims.playerId}`)) {
       throw new AppError(429, 'RATE_LIMITED')
     }

@@ -10,7 +10,7 @@ import { JuryPhaseRouter, JuryReconnectBanner } from '../features/phone-jury/Jur
 import { SituationCard } from '../features/showtime/BroadcastChrome.tsx'
 import { ChallengePhone } from '../features/showtime/Challenge.tsx'
 import { PrepPhone } from '../features/showtime/Prep.tsx'
-import { SabotagePhone } from '../features/showtime/Sabotage.tsx'
+import { canThrowSabotage, SabotagePhone } from '../features/showtime/Sabotage.tsx'
 import { speakingOrder } from '../features/showtime/speakingOrder.ts'
 import { TwistCard } from '../features/showtime/Twist.tsx'
 import { WaitingTurn } from '../features/showtime/WaitingTurn.tsx'
@@ -614,7 +614,7 @@ export function PhoneJoinPage() {
         ) : snapshot &&
           displayPhonePlayer &&
           activePhase === 'SABOTAGE' &&
-          displayPhonePlayer.role === 'jury' ? (
+          canThrowSabotage(snapshot, displayPhonePlayer) ? (
           <SabotagePhone
             key={snapshot.sabotageRound}
             roomCode={roomCode}

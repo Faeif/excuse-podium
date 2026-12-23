@@ -65,6 +65,30 @@ describe('pure FSM transitions & rules.json durations', () => {
     expect(result.ok && result.next.phase).toBe('SHOWTIME')
   })
 
+  test('small groups skip the steps nobody could take part in', () => {
+    const [host, first, second, jury] = makeSnapshot().players
+    if (!host || !first || !second || !jury) throw new Error('missing fixture players')
+    const after = (phase: 'EYECATCH' | 'SHOWTIME', players: RoomSnapshot['players']) => {
+      const tied = [first, second].map(({ id }) => ({
+        playerId: id,
+        aiScore: 600,
+        crowdScore: 0,
+        totalScore: 600,
+        mysteryHidden: false,
+        titles: [],
+      }))
+      const room = makeSnapshot({ phase, players, scores: tied, activeDefendantSeat: 2 })
+      const result = applyHostPhaseAction(room, { kind: 'advance' }, 1_767_580_000_000)
+      return result.ok && result.next.phase
+    }
+
+    expect(after('EYECATCH', [host, first])).toBe('CHALLENGE')
+    expect(after('EYECATCH', [host, first, second])).toBe('SABOTAGE')
+    expect(after('EYECATCH', [host, first, jury])).toBe('SABOTAGE')
+    expect(after('SHOWTIME', [host, first, second])).toBe('RESULTS')
+    expect(after('SHOWTIME', [host, first, second, jury])).toBe('RUNOFF')
+  })
+
   test('a show cannot start until a defendant is in the room', () => {
     const start = (players: RoomSnapshot['players']) =>
       applyHostPhaseAction(makeSnapshot({ players }), { kind: 'advance' }, 1_767_580_000_000)

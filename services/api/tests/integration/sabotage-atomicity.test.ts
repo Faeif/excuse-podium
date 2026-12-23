@@ -272,6 +272,42 @@ describe.runIf(shouldRun)('Sabotage Redis atomicity', () => {
     expect(result.reassigned).toBe(true)
   })
 
+  test('speakers sabotage each other only when there is no audience', async () => {
+    const snapshot = makeSabotageSnapshot(roomCode)
+    const speaker = (seat: number) => ({
+      id: `def-${seat}`,
+      seat,
+      role: 'defendant' as const,
+      displayName: `D${seat}`,
+      connected: true,
+    })
+    const throwAt = async (targetSeat: number, audienceConnected: boolean) => {
+      const jury = { ...speaker(3), id: 'jury-1', role: 'jury' as const }
+      const players = [speaker(1), speaker(2), { ...jury, connected: audienceConnected }]
+      await pub.set(roomStateKey(roomCode), JSON.stringify({ ...snapshot, players }), 'EX', 300)
+      const exp = Math.floor(Date.now() / 1000) + 60
+      const token = signPlayerToken(
+        { roomCode, playerId: 'def-1', seat: 1, role: 'defendant', exp },
+        ROOM_TOKEN_SECRET,
+      )
+      return app.request(`/api/rooms/${roomCode}/sabotage`, {
+        method: 'POST',
+        headers: {
+          authorization: `Bearer ${token}`,
+          'content-type': 'application/json',
+          'x-idempotency-key': `speaker-${targetSeat}-${audienceConnected}`,
+        },
+        body: JSON.stringify({ kind: 'must', word: 'หมูกระทะ', targetSeat }),
+      })
+    }
+
+    expect((await throwAt(2, true)).status).toBe(403)
+    expect((await throwAt(1, false)).status).toBe(400)
+    const thrown = await throwAt(2, false)
+    expect(thrown.status).toBe(200)
+    expect((await thrown.json()).card).toMatchObject({ targetSeat: 2, thrownByPlayerId: 'def-1' })
+  })
+
   test('replays the same action after deadline extension and rejects changed payload', async () => {
     const snapshot = makeSabotageSnapshot(roomCode)
     await pub.set(roomStateKey(roomCode), JSON.stringify(snapshot), 'EX', 300)
