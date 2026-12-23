@@ -3,9 +3,12 @@ import { motion } from 'motion/react'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
+import { pickLocale } from '../../components/StageLorePanels.tsx'
 import { play } from '../../sfx/sfx.ts'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Pill } from '../../ui/Pill.tsx'
+import { stockShelf } from '../catalog/recommend.ts'
+import { useCatalog } from '../catalog/useCatalog.ts'
 import { readSoloSave, SOLO_ENDINGS } from './soloSave.ts'
 import { storyPath } from './storyPath.ts'
 
@@ -26,9 +29,13 @@ interface SoloEndingProps {
 }
 
 export function SoloEnding({ storyId, ending, isNew, onRestart }: SoloEndingProps) {
-  const { t } = useTranslation('solo')
+  const { t, i18n } = useTranslation('solo')
   useEffect(() => play(ending.tone === 'bad' ? 'boing' : 'sting'), [ending.tone])
   const found = readSoloSave(storyId).endings.length
+  const catalog = useCatalog()
+  const upNext =
+    catalog.status === 'ready' &&
+    stockShelf(catalog.catalog.items, readSoloSave, found).fresh.find(({ id }) => id !== storyId)
   return (
     <section
       aria-labelledby="solo-ending"
@@ -52,6 +59,16 @@ export function SoloEnding({ storyId, ending, isNew, onRestart }: SoloEndingProp
         {isNew && <Pill tone="marquee">{t('newEnding')}</Pill>}
         <Pill>{t('found', { found, total: SOLO_ENDINGS })}</Pill>
       </p>
+      {upNext && (
+        <Link
+          href={`/stories/${upNext.id}/play`}
+          className={`${buttonClass('danger', 'lg')} max-w-full`}
+        >
+          <span className="truncate">
+            {t('upNext', { title: pickLocale(i18n.language, upNext.titleTh, upNext.titleEn) })}
+          </span>
+        </Link>
+      )}
       <div className="flex w-full max-w-md flex-col gap-3 sm:flex-row sm:justify-center">
         <Button size="lg" onClick={onRestart}>
           {t('again')}

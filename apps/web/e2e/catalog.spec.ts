@@ -38,9 +38,9 @@ test('catalog lists stories, filters by season and search, and opens a story', a
   await page.goto('/episodes?lang=th')
 
   const grid = page.getByRole('region', { name: /คืนนี้เล่นเรื่องไหนดี/ })
-  await expect(grid.getByRole('link')).toHaveCount(10)
+  await expect(grid.getByRole('link')).toHaveCount(12)
   const showMore = grid.getByRole('button', { name: /^ดูอีก/ })
-  await expect(showMore).toHaveText(`ดูอีก ${items.length - 10} เรื่อง`)
+  await expect(showMore).toHaveText(`ดูอีก ${items.length - 12} เรื่อง`)
   while (await showMore.isVisible()) await showMore.click()
   await expect(grid.getByRole('link')).toHaveCount(items.length)
 
