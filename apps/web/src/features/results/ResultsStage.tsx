@@ -7,6 +7,7 @@ import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
 import { Pill } from '../../ui/Pill.tsx'
 import { StageShell } from '../showtime/BroadcastChrome.tsx'
+import { rankSpeakers } from './rankSpeakers.ts'
 
 export interface ResultsStageProps {
   snapshot: RoomSnapshot
@@ -25,23 +26,7 @@ export function ResultsStage({
   const reducedMotion = useReducedMotion()
   const [busyAction, setBusyAction] = useState<'play' | 'close' | null>(null)
 
-  const scoreMap = new Map(snapshot.scores.map((s) => [s.playerId, s]))
-  const ranked = snapshot.players
-    .filter((p) => p.role !== 'host')
-    .map((player) => {
-      const entry = scoreMap.get(player.id)
-      return {
-        player,
-        aiScore: entry?.aiScore ?? 0,
-        crowdScore: entry?.crowdScore ?? 0,
-        totalScore: entry?.totalScore ?? 0,
-        titles: entry?.titles ?? [],
-      }
-    })
-    .sort(
-      (a, b) =>
-        b.totalScore - a.totalScore || b.aiScore - a.aiScore || a.player.seat - b.player.seat,
-    )
+  const ranked = rankSpeakers(snapshot)
 
   const podiumSlots = [
     {
@@ -118,10 +103,13 @@ export function ResultsStage({
 
                     <div className="flex flex-col items-center gap-1">
                       <p className="font-display text-display font-black tabular-nums text-marquee">
-                        {t('results.scorePoints', { score: item.totalScore })}
+                        {t('results.scorePoints', { score: item.score?.totalScore ?? 0 })}
                       </p>
                       <p className="text-caption tabular-nums text-cream-dim">
-                        {t('results.aiSplit', { ai: item.aiScore, crowd: item.crowdScore })}
+                        {t('results.aiSplit', {
+                          ai: item.score?.aiScore ?? 0,
+                          crowd: item.score?.crowdScore ?? 0,
+                        })}
                       </p>
                     </div>
                   </Card>

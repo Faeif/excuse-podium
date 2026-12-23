@@ -44,6 +44,8 @@
     "headline": "ซ้อมคำแก้ตัวในใจ แล้วกดพร้อม!",
     "seatLabel": "จำเลย {{seat}}",
     "ready": "พร้อมแล้ว",
+    "notReady": "ยังไม่พร้อม",
+    "challenge": "ชาเลนจ์ +{{points}} · {{title}}",
     "readySkipHint": "พร้อมครบทุกคน ข้ามเวลานับถอยหลังทันที",
     "readyCount": "พร้อมแล้ว {{ready}} / {{total}} คน",
     "waiting": "กำลังรอจำเลยคนอื่น",

@@ -2,6 +2,7 @@ import type { RoomSnapshot } from '@ep/contracts'
 import { useTranslation } from 'react-i18next'
 import { Card } from '../../ui/Card.tsx'
 import { DefendantAvatar } from './BroadcastChrome.tsx'
+import { SpeakerBrief } from './SpeakerBrief.tsx'
 import type { SpeakingOrder } from './speakingOrder.ts'
 
 export function WaitingTurn({
@@ -15,6 +16,7 @@ export function WaitingTurn({
 }) {
   const { t } = useTranslation('cards')
   const place = upcoming.findIndex(({ id }) => id === playerId)
+  const waiting = upcoming[place]
   const headline =
     place === 0
       ? t('record.youAreNext')
@@ -35,6 +37,7 @@ export function WaitingTurn({
         })}
       </p>
       <h1 className="font-display text-title font-black text-balance text-marquee">{headline}</h1>
+      {waiting && <SpeakerBrief snapshot={snapshot} seat={waiting.seat} />}
     </Card>
   )
 }

@@ -261,7 +261,12 @@ export function DefendantRecorder({
       const recorder = new MediaRecorder(stream, { mimeType })
       mediaRecorderRef.current = recorder
       startedAtRef.current = Date.now()
-      setSecondsLeft(maxSeconds)
+      const stopAt = Math.min(
+        startedAtRef.current + maxSeconds * 1000,
+        captureDeadlineMs ?? Number.POSITIVE_INFINITY,
+      )
+      const secondsUntilStop = () => Math.max(0, Math.ceil((stopAt - Date.now()) / 1000))
+      setSecondsLeft(secondsUntilStop())
       setElapsedSeconds(0)
       setMode('recording')
 
@@ -330,16 +335,9 @@ export function DefendantRecorder({
           if (level !== undefined && level !== null) onLevelRef.current?.(level)
           lastSampleAt = now
         }
-        const elapsed = (now - startedAtRef.current) / 1000
-        setElapsedSeconds(elapsed)
-        const left = Math.max(0, Math.ceil(maxSeconds - elapsed))
-        setSecondsLeft(left)
-        if (
-          elapsed >= maxSeconds ||
-          (captureDeadlineMs !== undefined && Date.now() >= captureDeadlineMs)
-        ) {
-          stopRecording()
-        }
+        setElapsedSeconds((now - startedAtRef.current) / 1000)
+        setSecondsLeft(secondsUntilStop())
+        if (now >= stopAt) stopRecording()
       }, 200)
     } catch {
       cleanupCapture()

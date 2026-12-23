@@ -44,6 +44,8 @@
     "headline": "Rehearse your alibi and hit Ready!",
     "seatLabel": "Defendant {{seat}}",
     "ready": "Ready",
+    "notReady": "Not ready",
+    "challenge": "Challenge +{{points}} · {{title}}",
     "readySkipHint": "Skips remaining countdown when everyone is ready",
     "readyCount": "{{ready}} / {{total}} ready",
     "waiting": "Waiting for the other defendants",

@@ -7,6 +7,8 @@ import { z } from 'zod'
 import { challengeDeck, situationText, stages, stageViewFor, twistText } from '../content.ts'
 import { getRoomTokenStorageKey, PhoneJoinView } from '../features/phone-join/PhoneJoinView.tsx'
 import { JuryPhaseRouter, JuryReconnectBanner } from '../features/phone-jury/JuryPhaseRouter.tsx'
+import { JuryRoomClosed } from '../features/phone-jury/JuryRoomClosed.tsx'
+import { SpeakerResult } from '../features/results/SpeakerResult.tsx'
 import { SituationCard } from '../features/showtime/BroadcastChrome.tsx'
 import { ChallengePhone } from '../features/showtime/Challenge.tsx'
 import { PrepPhone } from '../features/showtime/Prep.tsx'
@@ -33,6 +35,23 @@ import { type LiveTalkBilling, LiveTalkStage } from '../voice/LiveTalkStage.tsx'
 import { MAX_WHISPERS_PER_SCENE, useLiveTalkSession } from '../voice/useLiveTalkSession.ts'
 
 // SHOWTIME is absent: the recorder already shows the prompt next to the mic.
+function phaseHintKey(phase: FakeDisplayPhase) {
+  switch (phase) {
+    case 'EYECATCH':
+      return 'pages.phoneJoin.phaseEyecatchDesc'
+    case 'SABOTAGE':
+      return 'pages.phoneJoin.phaseSabotageDesc'
+    case 'CHALLENGE':
+      return 'pages.phoneJoin.phaseChallengeDesc'
+    case 'SHOWTIME':
+      return 'pages.phoneJoin.phaseShowtimeDesc'
+    case 'RUNOFF':
+      return 'pages.phoneJoin.phaseRunoffDesc'
+    default:
+      return 'pages.phoneJoin.phaseSyncingDesc'
+  }
+}
+
 const SITUATION_PHASES: ReadonlySet<FakeDisplayPhase> = new Set([
   'EYECATCH',
   'SABOTAGE',
@@ -655,6 +674,10 @@ export function PhoneJoinPage() {
           />
         ) : snapshot && phonePlayer?.role === 'defendant' && order && activePhase === 'SHOWTIME' ? (
           <WaitingTurn snapshot={snapshot} order={order} playerId={phonePlayer.id} />
+        ) : snapshot && phonePlayer && activePhase === 'RESULTS' ? (
+          <SpeakerResult snapshot={snapshot} player={phonePlayer} />
+        ) : activePhase === 'CLOSED' ? (
+          <JuryRoomClosed />
         ) : twist && activePhase === 'TWIST' ? (
           <TwistCard text={twist} compact />
         ) : (
@@ -663,14 +686,8 @@ export function PhoneJoinPage() {
             <h1 className="font-display text-title font-black text-marquee">
               {tCards(`phase.${activePhase}`)}
             </h1>
-            <p className="text-body text-cream-dim">
-              {activePhase === 'SABOTAGE'
-                ? t('pages.phoneJoin.phaseSabotageDesc')
-                : activePhase === 'SHOWTIME'
-                  ? t('pages.phoneJoin.phaseShowtimeDesc')
-                  : t('pages.phoneJoin.phaseSyncingDesc')}
-            </p>
-            {lastSubmitText && (
+            <p className="text-body text-cream-dim">{t(phaseHintKey(activePhase))}</p>
+            {lastSubmitText && activePhase === 'SHOWTIME' && (
               <p className="rounded-md bg-ink p-2 text-caption text-saved">
                 {t('pages.phoneJoin.lastSubmit', { text: lastSubmitText })}
               </p>
