@@ -1,13 +1,14 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import {
   BOND_LIMIT,
   type CastPose,
-  type CatalogChapter,
-  type CatalogEpisode,
   type Locale,
+  type SoloEpisode,
   SoloRules,
   SoloScript,
+  StageSoloStory,
   StoryGraph,
   type StoryNode,
   soloEndingId,
@@ -20,10 +21,13 @@ export type SoloStory = StoryGraph & {
   acts: number
 }
 
+const STAGES_DIR = fileURLToPath(new URL('../stages', import.meta.url))
+
+type SoloChapter = SoloEpisode['chapters'][number]
 type Bilingual = { th: string; en: string }
 type Swing = SoloRules['swings']['believed']
 type Context = {
-  episode: CatalogEpisode
+  episode: SoloEpisode
   script: SoloScript
   rules: SoloRules
   t: (text: Bilingual) => string
@@ -63,7 +67,7 @@ function swingEffect({ lead, gossip }: Context, swing: Swing, flag?: string) {
 }
 
 /** Answers are scored against the other answers of the same act, so no act is free points. */
-function answerSwings(chapter: CatalogChapter, step: number): Swing[] {
+function answerSwings(chapter: SoloChapter, step: number): Swing[] {
   const average = (key: 'primaryDelta' | 'secondaryDelta') =>
     chapter.choices.reduce((sum, choice) => sum + choice[key], 0) / chapter.choices.length
   const lead = average('primaryDelta')
@@ -81,7 +85,7 @@ function poseFor(swing: Swing): CastPose {
 
 function actNodes(context: Context, index: number, after: string): StoryNode[] {
   const { episode, script, rules, t, field, lead } = context
-  const chapter = episode.chapters[index] as CatalogChapter
+  const chapter = episode.chapters[index] as SoloChapter
   const act = index + 1
   const place = chapter.id
   const swings = answerSwings(chapter, rules.meterStep)
@@ -215,7 +219,7 @@ function crossroadsNodes({ episode, rules, t, field }: Context): StoryNode[] {
 
 function endingNodes(context: Context, goals: Swing): StoryNode[] {
   const { episode, script, field, lead, gossip } = context
-  const last = episode.chapters[4] as CatalogChapter
+  const last = episode.chapters[4] as SoloChapter
   const secretFlags = [
     ...script.secret.picks.map((id) => `said-${id}`),
     ...(script.secret.via ? [`${script.secret.via}-helps`] : []),
@@ -252,7 +256,7 @@ function endingNodes(context: Context, goals: Swing): StoryNode[] {
 }
 
 export function compileSoloStory(
-  episode: CatalogEpisode,
+  episode: SoloEpisode,
   script: SoloScript,
   locale: Locale,
   rules = loadSoloRules(),
@@ -321,15 +325,26 @@ export function compileSoloStory(
 
 const compiled = new Map<string, SoloStory | null>()
 
-/** Nothing when the episode does not exist or is not written for one player. */
+export function loadStageSoloStory(stageId: string): StageSoloStory | null {
+  const path = join(STAGES_DIR, stageId, 'solo.json')
+  if (!existsSync(path)) return null
+  return StageSoloStory.parse(JSON.parse(readFileSync(path, 'utf8')))
+}
+
+function findWrittenStory(id: string): StageSoloStory | null {
+  const episode = getCatalogEpisodeById(id)
+  if (!episode) return loadStageSoloStory(id)
+  const script = loadSoloScripts(episode.seasonId)[id]
+  return script ? { episode, script } : null
+}
+
+/** Nothing when the story does not exist or is not written for one player. */
 export function getSoloStory(id: string, locale: Locale): SoloStory | null {
   const key = `${locale}:${id}`
   const known = compiled.get(key)
   if (known !== undefined) return known
-  const episode = getCatalogEpisodeById(id)
-  if (!episode) return null
-  const script = loadSoloScripts(episode.seasonId)[id]
-  const story = script ? compileSoloStory(episode, script, locale) : null
+  const written = findWrittenStory(id)
+  const story = written && compileSoloStory(written.episode, written.script, locale)
   compiled.set(key, story)
   return story
 }

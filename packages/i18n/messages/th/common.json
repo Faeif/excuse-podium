@@ -322,7 +322,6 @@
       "officialBadge": "ด่านทางการ",
       "multilingualBadge": "รองรับเสียงสด 60+ ภาษา",
       "hostPartyCta": "เปิดห้องเล่นกับเพื่อน →",
-      "soloLiveCta": "ลองคุยสดคนเดียว",
       "remixTemplateCta": "ก๊อปไปแก้ (เฉพาะโครง · ไม่สปอยล์)",
       "studioLoopSuffix": "Studio Loop",
       "nameLabel": "ชื่อของคุณในเรื่อง",
@@ -363,7 +362,6 @@
       "heading": "ตั้งค่าห้อง",
       "playModeLabel": "โหมดการเล่น",
       "modeParty": "ปาร์ตี้ทั้งห้อง",
-      "modeSolo": "เล่นคนเดียว",
       "modeOnline": "ออนไลน์กับเพื่อน",
       "pickStageLabel": "เลือกตอน",
       "launchPreviewCta": "ทดลองดูตัวอย่าง",
@@ -371,7 +369,6 @@
       "creatingLiveCta": "กำลังเปิดห้อง...",
       "createError": "เปิดห้องไม่สำเร็จ กรุณาลองใหม่อีกครั้ง",
       "modePartyHint": "ดูจอใหญ่ด้วยกัน เล่นผ่านมือถือของตัวเอง",
-      "modeSoloHint": "แก้ตัวกับกรรมการ AI ตัวต่อตัว",
       "modeOnlineHint": "อยู่คนละที่ก็เล่นห้องเดียวกันได้"
     },
     "hostRoom": {

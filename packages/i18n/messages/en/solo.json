@@ -4,7 +4,7 @@
   "startOver": "Start over",
   "withFriends": "Play with friends",
   "howTo": [
-    "Read the scene, then pick an answer or make up your own excuse",
+    "Read the scene, then pick an answer or say your own excuse out loud or by typing",
     "Push a meter past the white line and you're safe",
     "There are 4 endings, so replay and try another way"
   ],
@@ -30,6 +30,15 @@
   "mustWords": "Use at least 1 of these",
   "bannedWords": "Don't say:",
   "placeholder": "Your excuse to {{name}}",
+  "mic": {
+    "start": "Speak",
+    "opening": "Opening the mic…",
+    "stop": "Done talking ({{left}})",
+    "finishing": "Catching your last words…",
+    "again": "Say it again",
+    "failed": "The mic won't open. You can type instead.",
+    "silent": "Didn't hear anything. Try again, or type."
+  },
   "send": "Say it",
   "thinking": "{{name}} is thinking…",
   "backToPick": "Back to the answers",

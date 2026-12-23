@@ -322,7 +322,6 @@
       "officialBadge": "Official Stage",
       "multilingualBadge": "Live voice in 60+ languages",
       "hostPartyCta": "Host Party Room →",
-      "soloLiveCta": "Play Solo Live",
       "remixTemplateCta": "Remix Template (Spoiler-Free)",
       "studioLoopSuffix": "Studio Loop",
       "nameLabel": "Your name in the story",
@@ -363,7 +362,6 @@
       "heading": "Room setup",
       "playModeLabel": "Play Mode",
       "modeParty": "Whole-room party",
-      "modeSolo": "Solo",
       "modeOnline": "Online with friends",
       "pickStageLabel": "Choose an episode",
       "launchPreviewCta": "Try Demo",
@@ -371,7 +369,6 @@
       "creatingLiveCta": "Creating room...",
       "createError": "Could not create the room. Please try again.",
       "modePartyHint": "Watch one big screen, play on your own phones",
-      "modeSoloHint": "Face the AI judges one on one",
       "modeOnlineHint": "Play in one room from anywhere"
     },
     "hostRoom": {

@@ -2,7 +2,8 @@
   "meterStep": 5,
   "goalAboveStart": { "lead": 3, "crowd": 3 },
   "minExcuseChars": 14,
-  "maxExcuseChars": 140,
+  "maxExcuseChars": 240,
+  "speakSeconds": 15,
   "swings": {
     "believed": { "lead": 3, "crowd": 1 },
     "doubted": { "lead": -3, "crowd": 1 },

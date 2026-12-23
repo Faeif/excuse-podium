@@ -187,3 +187,57 @@ describe('solo play with an AI character', () => {
     expect(calls).toBe(12)
   })
 })
+
+describe('speaking in solo play', () => {
+  const openMic = (app: typeof writtenOnly, id = EPISODE, body: unknown = { locale: 'th' }) =>
+    app.request(`/api/solo/${id}/mic`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    })
+
+  function buildVoiceApp() {
+    const asked: Record<string, unknown>[] = []
+    const app = buildApp(
+      { VOICE_MODE: 'soniox', SONIOX_API_KEY: 'secret-main-key' },
+      async (_url, init) => {
+        asked.push(JSON.parse(String(init?.body)))
+        return Response.json({ api_key: 'temp:short-lived' })
+      },
+    )
+    return { app, asked }
+  }
+
+  test('hands out a short single-use key and never the main one', async () => {
+    const { app, asked } = buildVoiceApp()
+    const response = await openMic(app)
+    expect(response.status).toBe(200)
+    const text = await response.text()
+    expect(text).not.toContain('secret-main-key')
+    expect(JSON.parse(text)).toMatchObject({
+      tempApiKey: 'temp:short-lived',
+      speakSeconds: 15,
+      sttConfig: {
+        languageHints: ['th'],
+        context: { terms: expect.arrayContaining([...words.must]) },
+      },
+    })
+    expect(asked[0]).toMatchObject({ single_use: true, max_session_duration_seconds: 20 })
+  })
+
+  test('one visitor cannot keep opening the microphone', async () => {
+    const { app, asked } = buildVoiceApp()
+    const statuses: number[] = []
+    for (let i = 0; i < 25; i++) statuses.push((await openMic(app)).status)
+    expect(statuses.filter((status) => status === 200)).toHaveLength(20)
+    expect(statuses.at(-1)).toBe(429)
+    expect(asked).toHaveLength(20)
+  })
+
+  test('only opens for a story that exists', async () => {
+    const { app, asked } = buildVoiceApp()
+    expect((await openMic(app, 'no-such-episode')).status).toBe(404)
+    expect((await openMic(app, EPISODE, { locale: 'xx' })).status).toBe(400)
+    expect(asked).toHaveLength(0)
+  })
+})

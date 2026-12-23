@@ -5,7 +5,8 @@ import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'wouter'
 import { pickLocale } from '../components/StageLorePanels.tsx'
 import { fetchCatalogEpisode } from '../features/catalog/catalogApi.ts'
-import { dropSoloTurn, readSoloSave } from '../features/solo/soloSave.ts'
+import { SoloPlayLinks } from '../features/solo/SoloPlayLinks.tsx'
+import { readSoloSave } from '../features/solo/soloSave.ts'
 import { buttonClass, Pill, StageFrame, Sticker } from '../ui/index.ts'
 
 type StoryState =
@@ -91,7 +92,7 @@ function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
             {L(episode.titleTh, episode.titleEn)}
           </h1>
           <p className="max-w-2xl text-lead text-cream">{L(episode.hookTh, episode.hookEn)}</p>
-          <SoloEntry storyId={episode.id} unfinished={save.turn !== undefined} />
+          <SoloEntry storyId={episode.id} />
         </div>
       </header>
 
@@ -150,9 +151,8 @@ function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
   )
 }
 
-function SoloEntry({ storyId, unfinished }: { storyId: string; unfinished: boolean }) {
+function SoloEntry({ storyId }: { storyId: string }) {
   const { t } = useTranslation('solo')
-  const href = `/stories/${storyId}/play`
   return (
     <>
       <ol className="flex flex-col gap-1 text-body text-cream-dim">
@@ -164,18 +164,7 @@ function SoloEntry({ storyId, unfinished }: { storyId: string; unfinished: boole
         ))}
       </ol>
       <div className="flex flex-wrap gap-3">
-        <Link href={href} className={buttonClass('primary', 'lg')}>
-          {t(unfinished ? 'resume' : 'play')}
-        </Link>
-        {unfinished && (
-          <Link
-            href={href}
-            onClick={() => dropSoloTurn(storyId)}
-            className={buttonClass('secondary', 'lg')}
-          >
-            {t('startOver')}
-          </Link>
-        )}
+        <SoloPlayLinks storyId={storyId} />
         <Link href={`/room/new/setup?stage=${storyId}`} className={buttonClass('secondary', 'lg')}>
           {t('withFriends')}
         </Link>

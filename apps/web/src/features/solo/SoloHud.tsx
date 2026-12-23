@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { buttonClass } from '../../ui/Button.tsx'
 import { Pill } from '../../ui/Pill.tsx'
+import { storyPath } from './storyPath.ts'
 
 const FILL = ['bg-drama', 'bg-chaos'] as const
 const VALUE = ['text-drama', 'text-chaos'] as const
@@ -19,7 +20,7 @@ export function SoloHud({ storyId, turn }: { storyId: string; turn: SoloTurnResp
         <h1 className="min-w-0 flex-1 truncate font-display text-label font-bold text-cream md:max-w-sm">
           {turn.title}
         </h1>
-        <Link href={`/stories/${storyId}`} className={buttonClass('secondary', 'sm')}>
+        <Link href={storyPath(storyId)} className={buttonClass('secondary', 'sm')}>
           {t('leave')}
         </Link>
       </div>

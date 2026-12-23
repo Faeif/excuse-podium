@@ -340,6 +340,7 @@ export async function mintSonioxTempKey(params: {
   enableAgentTextInput?: boolean
   maxEndpointDelayMs?: number
   translationTargetLanguage?: string
+  maxSessionSeconds?: number
   fetchFn?: typeof fetch
 }) {
   const stageTerms = params.stageId ? loadStageContextTerms(params.stageId) : []
@@ -392,7 +393,7 @@ export async function mintSonioxTempKey(params: {
       usage_type: 'transcribe_websocket',
       expires_in_seconds: SONIOX_TEMP_KEY_TTL_SECONDS,
       single_use: true,
-      max_session_duration_seconds: SONIOX_TEMP_KEY_TTL_SECONDS,
+      max_session_duration_seconds: params.maxSessionSeconds ?? SONIOX_TEMP_KEY_TTL_SECONDS,
       client_reference_id: `${params.roomCode}:${params.seat}`,
     }),
     signal: AbortSignal.timeout(4000),

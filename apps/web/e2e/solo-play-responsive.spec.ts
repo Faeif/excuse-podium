@@ -1,47 +1,11 @@
-import { SoloTurnRequest } from '@ep/contracts'
 import { expect, type Page, test } from '@playwright/test'
-import {
-  getCatalogEpisodeById,
-  toPublicCatalogEpisode,
-} from '../../../packages/scenarios/src/catalog.ts'
 import { catalogRoomEpisode } from '../../../packages/scenarios/src/catalogRoom.ts'
-import { getSoloStory, loadSoloRules } from '../../../packages/scenarios/src/soloStory.ts'
-import { playSoloTurn } from '../../../services/api/src/domain/soloPlay.ts'
-
-const ID = 's01-summoned-rider-hero'
-
-/** Answers with the real game rules, so only the network is replaced. */
-async function serveSolo(page: Page) {
-  const episode = getCatalogEpisodeById(ID)
-  const story = getSoloStory(ID, 'th')
-  if (!episode || !story) throw new Error('missing story')
-  await page.route('**/api/catalog/*', (route) =>
-    route.fulfill({ json: toPublicCatalogEpisode(episode) }),
-  )
-  await page.route('**/api/solo/*', async (route) => {
-    const { move } = SoloTurnRequest.parse(route.request().postDataJSON())
-    const json = await playSoloTurn(story, move, loadSoloRules(), async () => null)
-    return route.fulfill({ json })
-  })
-}
+import { answers, ending, SOLO_ID as ID, next, readUntilAnswer, serveSolo } from './solo-fixture.ts'
 
 function getCatalogRoom() {
   const room = catalogRoomEpisode(ID, 'th')
   if (!room) throw new Error('missing story')
   return room
-}
-
-const next = (page: Page) => page.getByRole('button', { name: 'ต่อไป', exact: true })
-const answers = (page: Page) => page.locator('main section ul button')
-const ending = (page: Page) => page.getByRole('button', { name: 'เล่นอีกครั้ง' })
-
-async function readUntilAnswer(page: Page) {
-  const decision = answers(page).first().or(ending(page))
-  await next(page).or(decision).first().waitFor()
-  while (await next(page).isVisible()) {
-    await next(page).click()
-    await next(page).or(decision).first().waitFor()
-  }
 }
 
 async function answerFirst(page: Page) {
@@ -120,4 +84,29 @@ test('a story can be opened as a room for friends', async ({ page }) => {
   await friends.click()
   await expect(page).toHaveURL(new RegExp(`/room/new/setup\\?stage=${ID}`))
   await expect(page.getByText(room.episode.text.title).first()).toBeVisible()
+})
+
+test('a main stage is played alone without opening a room', async ({ page }) => {
+  await serveSolo(page, 'classroom-r301')
+  const rooms: string[] = []
+  page.on('request', (request) => {
+    if (new URL(request.url()).pathname.startsWith('/api/rooms')) rooms.push(request.url())
+  })
+  await page.goto('/episodes/classroom-r301?lang=th')
+  await page.getByRole('link', { name: 'เล่นคนเดียว' }).click()
+  await readUntilAnswer(page)
+  for (let turn = 0; turn < 12 && !(await ending(page).isVisible()); turn++) {
+    await answerFirst(page)
+  }
+  await page.getByRole('link', { name: 'ดูฉากจบทั้งหมด' }).click()
+  await expect(page).toHaveURL(/\/episodes\/classroom-r301/)
+  await expect(page.getByText('เจอฉากจบแล้ว 1/4')).toBeVisible()
+  expect(rooms).toEqual([])
+})
+
+test('opening a room never offers to play alone', async ({ page }) => {
+  await serveSolo(page, 'classroom-r301')
+  await page.goto('/room/new/setup?stage=classroom-r301&lang=th')
+  await expect(page.getByRole('button', { name: 'เปิดห้อง' }).last()).toBeVisible()
+  await expect(page.getByText('เล่นคนเดียว')).toHaveCount(0)
 })

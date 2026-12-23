@@ -61,6 +61,7 @@ export function SoloPlayPage() {
               )}
               <SoloAnswer
                 key={turn.state.nodeId}
+                storyId={id}
                 answer={next}
                 sending={sending === 'yes'}
                 onPick={(option) => decide({ kind: 'choice', option })}
