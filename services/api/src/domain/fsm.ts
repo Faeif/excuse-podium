@@ -246,7 +246,7 @@ export function advanceOnTimeout(
         : null
     const seconds = recordingWindow
       ? (snapshot.rules.seconds.recordUpload ?? snapshot.rules.seconds.reconnect)
-      : snapshot.rules.seconds.record
+      : (snapshot.rules.seconds.verdict ?? snapshot.rules.seconds.record)
     const allComplete = snapshot.recordingSeats.every((item) => item.status !== 'recording')
     const phaseEndsAt = recordingWindow && allComplete ? nowMs : nowMs + seconds * 1000
     const recordingSeats = recordingWindow

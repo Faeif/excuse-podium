@@ -84,6 +84,7 @@ Scope: a public-room party game. Anyone with the room code or QR can join from a
 
 - Uploads use a signed URL that allows `PUT` only, restricts `Content-Type` to **`audio/webm`, `audio/ogg`, or `audio/mp4`** (iOS Safari MediaRecorder outputs `audio/mp4`), caps size at `1 MB`, and expires in `60 s`.
 - The bucket is private, configures **CORS** (`GET`, `PUT`, `Origin: <APP_ORIGIN>`) so direct uploads and Web Audio `crossOrigin="anonymous"` replays do not fail silently, and replay uses short-lived signed `GET` URLs.
+- Without a bucket configured, clips go through the API into Redis instead (same types, same `1 MB` cap, room token required) and expire within two minutes.
 - A lifecycle rule deletes clips after 1 day. "End show & close room" deletes the room's clips at once.
 - Players opt in to recording in the join screen, and typing instead of speaking is always available.
 

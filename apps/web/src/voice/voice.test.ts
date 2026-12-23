@@ -7,6 +7,7 @@ import {
 } from './mediaSupport.ts'
 import {
   buildSonioxHandshakePayload,
+  readSttToken,
   SonioxRealtimeClient,
   SonioxTranscriptAccumulator,
 } from './sonioxClient.ts'
@@ -33,6 +34,25 @@ describe('mediaSupport (Chrome, Firefox, iOS Safari)', () => {
 })
 
 describe('SonioxRealtimeClient & live word matching', () => {
+  test('reads the speech address from the token reply and refuses one without it', () => {
+    const reply = {
+      tempApiKey: 'temp-key',
+      expiresInSeconds: 60,
+      mock: false,
+      sttConfig: {
+        model: 'stt-rt-v6',
+        websocketUrl: 'wss://stt-rt.soniox.com/transcribe-websocket',
+        languageHints: ['th', 'en'],
+      },
+    }
+    expect(readSttToken(reply)).toMatchObject({
+      tempApiKey: 'temp-key',
+      websocketUrl: 'wss://stt-rt.soniox.com/transcribe-websocket',
+      languageHints: ['th', 'en'],
+    })
+    expect(() => readSttToken({ ...reply, sttConfig: {} })).toThrow()
+  })
+
   test('builds multilingual stt-rt-v6 handshake from nested context.terms or flat contextTerms', () => {
     const payload = JSON.parse(
       buildSonioxHandshakePayload({

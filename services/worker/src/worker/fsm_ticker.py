@@ -264,7 +264,7 @@ def compute_timeout_transition(
         seconds = (
             snapshot.rules.seconds.recordUpload or snapshot.rules.seconds.reconnect
             if next_window is not None
-            else snapshot.rules.seconds.record
+            else snapshot.rules.seconds.verdict or snapshot.rules.seconds.record
         )
         complete = all(item.status != "recording" for item in snapshot.recordingSeats)
         deadline = now_ms if next_window is not None and complete else now_ms + seconds * 1000

@@ -280,14 +280,15 @@ class RulesSecondsContract(_StrictContractModel):
     prep: StrictInt = Field(gt=0)
     record: StrictInt = Field(gt=0)
     recordUpload: StrictInt | None = Field(default=None, gt=0)
+    verdict: StrictInt | None = Field(default=None, gt=0)
     twist: StrictInt = Field(gt=0)
     reconnect: StrictInt = Field(gt=0)
 
-    @field_validator("recordUpload", mode="before")
+    @field_validator("recordUpload", "verdict", mode="before")
     @classmethod
-    def reject_explicit_null_record_upload(cls, value: object) -> object:
+    def reject_explicit_null(cls, value: object) -> object:
         if value is None:
-            raise ValueError("recordUpload must be omitted rather than null")
+            raise ValueError("optional seconds must be omitted rather than null")
         return value
 
 

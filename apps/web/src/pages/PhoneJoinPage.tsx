@@ -34,6 +34,7 @@ import { Pill } from '../ui/Pill.tsx'
 import { Sticker } from '../ui/Sticker.tsx'
 import { DefendantRecorder, type RecorderSubmission } from '../voice/DefendantRecorder.tsx'
 import { type LiveTalkBilling, LiveTalkStage } from '../voice/LiveTalkStage.tsx'
+import { readSttToken } from '../voice/sonioxClient.ts'
 import { MAX_WHISPERS_PER_SCENE, useLiveTalkSession } from '../voice/useLiveTalkSession.ts'
 
 const PHASE_STICKER: Partial<Record<FakeDisplayPhase, AssetId>> = {
@@ -323,7 +324,7 @@ export function PhoneJoinPage() {
         signal: AbortSignal.timeout(3000),
       })
       if (!response.ok) return null
-      return await response.json()
+      return readSttToken(await response.json())
     } catch {
       return null
     }

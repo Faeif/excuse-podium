@@ -252,6 +252,22 @@ describe('pure FSM transitions & rules.json durations', () => {
     )
   })
 
+  test('a finished speech gets its own time for the verdict, not the recording time', () => {
+    const now = 1_767_580_030_000
+    const heard = makeSnapshot({
+      phase: 'SHOWTIME',
+      phaseEndsAt: now,
+      activeDefendantSeat: 1,
+      recordingWindow: { id: 3, stage: 'finalizing', captureEndsAt: now },
+      recordingSeats: [{ seat: 1, status: 'uploaded' }],
+      rules: { ...rules, seconds: { ...rules.seconds, record: 15, verdict: 22 } },
+    })
+    const result = advanceOnTimeout(heard, now)
+    if (!result.ok) throw new Error(result.code)
+    expect(result.next.recordingWindow).toBeNull()
+    expect(result.next.phaseEndsAt).toBe(now + 22_000)
+  })
+
   test('one at a time: the mic opens again for the next connected speaker after each verdict', () => {
     const now = 1_767_580_000_000
     const show = makeSnapshot({

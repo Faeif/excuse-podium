@@ -182,7 +182,9 @@ def _load_room(**overrides: object) -> RoomSnapshotContract:
 def test_capture_finalizes_then_starts_playback_for_first_seat():
     deadline = 1_767_580_015_000
     redis = FakeRedis()
+    rules = _load_room().rules.model_dump(mode="json", exclude_none=True)
     snapshot = _load_room(
+        rules={**rules, "seconds": {**rules["seconds"], "record": 15, "verdict": 22}},
         phase="SHOWTIME",
         seq=4,
         phaseEndsAt=deadline,
@@ -205,6 +207,7 @@ def test_capture_finalizes_then_starts_playback_for_first_seat():
     ticker.tick_once()
     current = RoomSnapshotContract.model_validate_json(str(redis.kv[room_state_key("R327")]))
     assert current.recordingWindow is None
+    assert current.phaseEndsAt == redis.now_ms + 22_000
     assert current.activeDefendantSeat == 1
     assert current.recordingSeats[0].status == "failed"
 
