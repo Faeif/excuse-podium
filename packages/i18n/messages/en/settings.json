@@ -1,7 +1,6 @@
 {
   "account": {
     "heading": "Account & Podium Club",
-    "signedInAs": "Signed in as",
     "guestTitle": "Not signed in",
     "guestDesc": "Sign in to host rooms, publish custom episodes, and unlock permanent Podium Club ranks.",
     "signInCta": "Go to Sign In",
@@ -56,5 +55,28 @@
     "create": "Create",
     "settings": "Settings",
     "vipBadge": "Club"
+  },
+  "terms": {
+    "back": "← Back to settings",
+    "heading": "Before you take the stage",
+    "fun": {
+      "title": "Funny, never cruel",
+      "body": "No insults, slurs or jokes about real people in the room. Harsh messages are filtered out."
+    },
+    "yours": {
+      "title": "Episodes you make",
+      "body": "Once published, anyone with the link can open them. You can delete them at any time."
+    },
+    "score": {
+      "title": "AI scores",
+      "body": "They are for entertainment. They do not measure who you are, your ability or your grades."
+    },
+    "rules": {
+      "host": "Hosts are responsible for the rooms they open and for choosing episodes that suit the audience.",
+      "people": "Do not use the name, picture or voice of an identifiable real person without their consent.",
+      "voice": "Clone only your own voice, or a voice whose owner has agreed.",
+      "coins": "Coins work only in this game and cannot be exchanged for cash.",
+      "change": "By continuing to play, you accept these terms and the privacy policy."
+    }
   }
 }
