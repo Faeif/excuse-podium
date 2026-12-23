@@ -1,8 +1,11 @@
 import { z } from 'zod'
 import {
   CREATE_TEXT_LIMITS,
+  EndingCondition,
+  EndingRule,
   RemixPolicy,
   StoryBlockNode,
+  StoryCarryOver,
   validateEpisodeReachability,
 } from './episode.ts'
 import { AssetId, CastMember, Locale, Slug, StageSpec } from './scenario.ts'
@@ -69,3 +72,18 @@ export const SharedEpisode = z.object({
   text: CreatedEpisodeText,
 })
 export type SharedEpisode = z.infer<typeof SharedEpisode>
+
+export const StoryDecision = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('vote'), meters: z.record(z.string(), z.number().finite()) }),
+  z.strictObject({
+    kind: z.literal('condition'),
+    condition: EndingCondition,
+    carry: StoryCarryOver,
+  }),
+  z.strictObject({
+    kind: z.literal('ending'),
+    rules: z.array(EndingRule).min(1),
+    carry: StoryCarryOver,
+  }),
+])
+export type StoryDecision = z.infer<typeof StoryDecision>
