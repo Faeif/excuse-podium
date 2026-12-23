@@ -108,6 +108,9 @@ export function PhoneWaitingView({
           )}
         </div>
 
+        {!isDefendant && player.wantsStage && (
+          <p className="text-label font-bold text-marquee">{t('phone.stageQueue')}</p>
+        )}
         {isDefendant && (
           <p className="text-caption text-cream-dim">{t('phone.defendantMicHint')}</p>
         )}

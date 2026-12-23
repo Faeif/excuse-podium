@@ -327,6 +327,7 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
         displayName: nameRes.displayName,
         connected: true,
         ...(parsed.data.avatarId ? { avatarId: parsed.data.avatarId } : {}),
+        wantsStage: parsed.data.preferredRole === 'defendant',
       }
       const nextSnapshot: RoomSnapshot = {
         ...snapshot,

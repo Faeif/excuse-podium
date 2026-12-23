@@ -9,6 +9,7 @@ import {
   type SSEEvent,
 } from '@ep/contracts'
 import { nextWithoutRepeat } from './situations.ts'
+import { rotateSpeakers } from './speakers.ts'
 
 export type FsmOptions = {
   situationIds?: readonly string[]
@@ -182,6 +183,8 @@ function commitPhase(
   const next: RoomSnapshot = {
     ...snapshot,
     ...roundContent,
+    ...(snapshot.phase === 'RESULTS' &&
+      targetPhase === 'LOBBY' && { players: rotateSpeakers(snapshot), scores: [] }),
     phase: targetPhase,
     seq,
     serverNow: nowMs,
