@@ -306,6 +306,8 @@ export const SoloTurnResponse = z
           tone: z.enum(['good', 'bad', 'funny', 'secret']),
           title: z.string(),
           text: z.string(),
+          /** How many endings the story has. */
+          total: z.number().int().positive().optional(),
         })
         .strict(),
     ]),

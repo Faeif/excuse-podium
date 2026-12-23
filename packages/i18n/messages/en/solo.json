@@ -66,5 +66,9 @@
   "newEnding": "New ending!",
   "again": "Play again",
   "seeEndings": "See all endings",
-  "upNext": "Next: {{title}}"
+  "upNext": "Next: {{title}}",
+  "draft": {
+    "finished": "Finished! You can publish it now",
+    "back": "Back to editing"
+  }
 }

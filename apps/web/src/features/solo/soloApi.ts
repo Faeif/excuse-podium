@@ -33,14 +33,20 @@ const SoloMic = z.looseObject({
   pauseMs: z.number().int().positive(),
 })
 
+/** Stories people make change over time, so the version says which one is being played. */
+export interface PlayedStory {
+  id: string
+  version?: number | undefined
+}
+
 export async function openSoloMic(
-  id: string,
+  { id, version }: PlayedStory,
   locale: Locale,
 ): Promise<{ stt: SonioxSttSessionConfig; speakSeconds: number; pauseMs: number }> {
   const response = await fetch(`/api/solo/${encodeURIComponent(id)}/mic`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ locale }),
+    body: JSON.stringify({ locale, version }),
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   })
   if (!response.ok) throw new Error(`solo mic ${response.status}`)

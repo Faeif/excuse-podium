@@ -1,7 +1,7 @@
 import type { Locale } from '@ep/contracts'
 import { pickSupportedAudioMime, supportsLiveSonioxContainer } from '../../voice/mediaSupport.ts'
 import { SonioxRealtimeClient } from '../../voice/sonioxClient.ts'
-import { openSoloMic } from './soloApi.ts'
+import { openSoloMic, type PlayedStory } from './soloApi.ts'
 
 const CHUNK_MS = 250
 
@@ -20,7 +20,7 @@ export function canDictate(): boolean {
 }
 
 export async function startDictation(
-  storyId: string,
+  story: PlayedStory,
   locale: Locale,
   onText: (heard: string) => void,
 ): Promise<Dictation> {
@@ -33,7 +33,7 @@ export async function startDictation(
     client?.close()
   }
   try {
-    const { stt, speakSeconds, pauseMs } = await openSoloMic(storyId, locale)
+    const { stt, speakSeconds, pauseMs } = await openSoloMic(story, locale)
     const live = new SonioxRealtimeClient(stt, { onUpdate: ({ fullText }) => onText(fullText) })
     client = live
     await live.connect()

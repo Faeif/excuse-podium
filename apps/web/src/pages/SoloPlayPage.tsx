@@ -7,6 +7,7 @@ import { SoloAnswer } from '../features/solo/SoloAnswer.tsx'
 import { SoloEnding } from '../features/solo/SoloEnding.tsx'
 import { SoloHud } from '../features/solo/SoloHud.tsx'
 import { SoloLine, SoloStage } from '../features/solo/SoloStage.tsx'
+import { storyPath } from '../features/solo/storyPath.ts'
 import { useSceneSound } from '../features/solo/useSceneSound.ts'
 import { type SoloGame, useSoloGame } from '../features/solo/useSoloGame.ts'
 import { useSoloVoice } from '../features/solo/useSoloVoice.ts'
@@ -15,19 +16,33 @@ import { Button, buttonClass, StageFrame } from '../ui/index.ts'
 
 export function SoloPlayPage() {
   const { id } = useParams<{ id: string }>()
+  return <SoloPlayer key={id} id={id} home={storyPath(id)} />
+}
+
+interface SoloPlayerProps {
+  id: string
+  /** Where leaving goes. */
+  home: string
+  /** A creator trying their own unpublished story. */
+  isDraft?: boolean
+}
+
+export function SoloPlayer({ id, home, isDraft = false }: SoloPlayerProps) {
   const { t } = useTranslation('solo')
-  const solo = useSoloGame(id)
+  const solo = useSoloGame(id, isDraft)
   const { game, restart } = solo
 
-  if (game.status === 'playing') return <Playing id={id} game={game} solo={solo} />
+  if (game.status === 'playing') {
+    return <Playing id={id} home={home} isDraft={isDraft} game={game} solo={solo} />
+  }
   return (
     <StageFrame>
       <div role="status" className="flex flex-col items-center gap-4 py-16 text-center">
         <p className="font-display text-title font-bold text-cream">{t(game.status)}</p>
         {game.status === 'failed' && <Button onClick={restart}>{t('retry')}</Button>}
         {game.status === 'missing' && (
-          <Link href="/episodes" className={buttonClass()}>
-            {t('browse')}
+          <Link href={isDraft ? home : '/episodes'} className={buttonClass()}>
+            {t(isDraft ? 'draft.back' : 'browse')}
           </Link>
         )}
       </div>
@@ -37,10 +52,11 @@ export function SoloPlayPage() {
 
 function Playing({
   id,
+  home,
+  isDraft,
   game,
   solo,
-}: {
-  id: string
+}: Required<SoloPlayerProps> & {
   game: Extract<SoloGame, { status: 'playing' }>
   solo: ReturnType<typeof useSoloGame>
 }) {
@@ -65,7 +81,7 @@ function Playing({
       getVoiceRmsLevel={voice.getVoiceRmsLevel}
       header={
         <SoloHud
-          storyId={id}
+          home={home}
           turn={turn}
           soundOn={voice.soundOn}
           onToggleSound={voice.toggleSound}
@@ -73,7 +89,14 @@ function Playing({
       }
     >
       {!line && next.kind === 'ending' ? (
-        <SoloEnding storyId={id} ending={next} isNew={newEnding} onRestart={restart} />
+        <SoloEnding
+          storyId={id}
+          home={home}
+          isDraft={isDraft}
+          ending={next}
+          isNew={newEnding}
+          onRestart={restart}
+        />
       ) : (
         <div className="flex flex-col items-center gap-3 p-3 pb-5 md:p-6">
           <Verdict turn={turn} beat={beat} />
@@ -97,7 +120,7 @@ function Playing({
               )}
               <SoloAnswer
                 key={`${state.nodeId}-${state.talk?.said.length ?? 0}`}
-                storyId={id}
+                story={{ id, version: state.version }}
                 answer={next}
                 sending={sending === 'yes'}
                 handsFree={talksOutLoud && state.talk !== undefined && !voice.isSpeaking}

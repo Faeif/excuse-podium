@@ -135,7 +135,9 @@ function describeNext(
   rules: SoloRules,
 ): SoloTurnResponse['next'] {
   if (node.kind === 'ending') {
-    return { kind: 'ending', id: node.id, tone: node.tone, title: node.title, text: node.text }
+    const { id, tone, title, text } = node
+    const total = story.nodes.filter(({ kind }) => kind === 'ending').length
+    return { kind: 'ending', id, tone, title, text, total }
   }
   const question = questionAt(node)
   if (!question) throw new RangeError(`${node.id}: solo play cannot stop here`)
