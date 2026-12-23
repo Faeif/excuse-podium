@@ -14,7 +14,7 @@ const MAX_SCORE = 1000
 
 interface Finalist {
   player: RoomSnapshot['players'][number]
-  aiScore: number
+  totalScore: number
   quote?: string
 }
 
@@ -26,10 +26,10 @@ function pickFinalists(
     .filter(({ role }) => role === 'defendant' || role === 'bot')
     .map((player) => ({
       player,
-      aiScore: scores.find(({ playerId }) => playerId === player.id)?.aiScore ?? 0,
+      totalScore: scores.find(({ playerId }) => playerId === player.id)?.totalScore ?? 0,
       quote: turnResultsBySeat[player.seat]?.transcript.trim(),
     }))
-    .sort((a, b) => b.aiScore - a.aiScore || a.player.seat - b.player.seat)
+    .sort((a, b) => b.totalScore - a.totalScore || a.player.seat - b.player.seat)
     .slice(0, 2)
 }
 
@@ -92,7 +92,7 @@ export function RunoffStage({
 }
 
 function FinalistCard({
-  finalist: { player, aiScore, quote },
+  finalist: { player, totalScore, quote },
   from,
 }: {
   finalist: Finalist
@@ -119,7 +119,7 @@ function FinalistCard({
       </h2>
       {quote && <p className="line-clamp-3 text-lead text-cream-dim">“{quote}”</p>}
       <p className="mt-auto font-display text-title font-black tabular-nums text-cream">
-        {t('runoff.aiScore', { score: aiScore, max: MAX_SCORE })}
+        {t('runoff.totalScore', { score: totalScore, max: MAX_SCORE })}
       </p>
     </motion.section>
   )

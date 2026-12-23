@@ -14,6 +14,7 @@ import {
 import { createRedisClient, createRedisSubscriberClient } from '../../src/adapters/redis.ts'
 import { signPlayerToken } from '../../src/domain/roomToken.ts'
 import { AppError } from '../../src/lib/errors.ts'
+import { buildRankedResults } from '../../src/routes/results.ts'
 import { registerVoteRoutes } from '../../src/routes/votes.ts'
 
 const REDIS_URL = process.env.REDIS_URL ?? 'redis://127.0.0.1:6379'
@@ -168,6 +169,44 @@ describe.skipIf(!shouldRun)('GP-05 Redis atomic voting & dedupe integration', ()
     expect(conflictBody).toEqual({ error: 'ALREADY_VOTED' })
   })
 
+  test('the audience moves the score and its runoff vote picks the winner', async () => {
+    const code = randomRoomCode()
+    createdRooms.push(code)
+    const judged = (playerId: string, aiScore: number) => ({
+      playerId,
+      aiScore,
+      crowdScore: 500,
+      totalScore: Math.round(aiScore * 0.85 + 75),
+      mysteryHidden: false,
+      titles: [],
+    })
+    const scores = [judged('def-1', 700), judged('def-2', 690)]
+    await store.createRoom(makeRoom(code, 'SHOWTIME', scores))
+    const vote = (playerId: string, seat: number, target: number, choice: string) =>
+      app.request(`/api/rooms/${code}/vote`, {
+        method: 'POST',
+        headers: {
+          authorization: `Bearer ${tok(code, playerId, 'jury', seat)}`,
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({ seat: target, choice }),
+      })
+
+    expect((await vote('jury-1', 4, 1, 'saved')).status).toBe(200)
+    const showtime = await store.getSnapshot(code)
+    expect(showtime?.scores[0]).toMatchObject({ aiScore: 700, crowdScore: 600, totalScore: 685 })
+    expect(showtime?.scores[1]).toEqual(scores[1])
+
+    await redis.set(
+      roomStateKey(code),
+      JSON.stringify(makeRoom(code, 'RUNOFF', showtime?.scores ?? [])),
+    )
+    expect((await vote('jury-1', 4, 2, 'saved')).status).toBe(200)
+    const settled = await store.getSnapshot(code)
+    if (!settled) throw new Error('room expired')
+    expect(buildRankedResults(settled)[0]).toMatchObject({ playerId: 'def-2' })
+  })
+
   test('deduplicates concurrent SHOWTIME votes, emits vote.updated, and allows RUNOFF vote separately', async () => {
     const code = randomRoomCode()
     createdRooms.push(code)
@@ -269,7 +308,11 @@ describe.skipIf(!shouldRun)('GP-05 Redis atomic voting & dedupe integration', ()
     expect(await repeat.json()).toEqual({ error: 'ALREADY_VOTED' })
 
     await redis.hset(`ep:room:${code}:predict:1:choices`, 'jury-1', '2')
-    await redis.set(roomStateKey(code), JSON.stringify(makeRoom(code, 'RESULTS', scores)))
+    const voted = await store.getSnapshot(code)
+    await redis.set(
+      roomStateKey(code),
+      JSON.stringify(makeRoom(code, 'RESULTS', voted?.scores ?? [])),
+    )
     const result = await store.getVoteStatus(code, 'jury-1')
     expect(result?.juryStandings[0]).toMatchObject({ playerId: 'jury-1', predictCorrect: true })
 

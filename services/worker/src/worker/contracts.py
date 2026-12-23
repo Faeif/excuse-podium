@@ -252,6 +252,7 @@ class ScoreEntryContract(_StrictContractModel):
     aiScore: StrictInt = Field(ge=0, le=1000)
     crowdScore: StrictInt = Field(ge=0, le=1000)
     totalScore: StrictInt = Field(ge=0, le=1000)
+    runoffVotes: StrictInt | None = Field(default=None, ge=0)
     mysteryHidden: StrictBool
     titles: list[WordText] = Field(max_length=4)
 
@@ -324,6 +325,7 @@ class RulesInputMultipliersContract(_StrictContractModel):
 class RulesScoringContract(_StrictContractModel):
     aiWeight: FiniteNumber = Field(ge=0.0, le=1.0)
     crowdWeight: FiniteNumber = Field(ge=0.0, le=1.0)
+    crowdPriorVotes: FiniteNumber = Field(gt=0.0)
     runoffGap: FiniteNumber = Field(ge=0.0)
     inputMultipliers: RulesInputMultipliersContract
 
@@ -623,6 +625,7 @@ class RecordingStatusEvent(_BaseSseEvent):
 class TurnScoredEvent(_BaseSseEvent):
     type: Literal["turn.scored"]
     result: TurnResponseContract
+    score: ScoreEntryContract | None = None
 
 
 class VoteUpdatedEvent(_BaseSseEvent):
@@ -630,6 +633,7 @@ class VoteUpdatedEvent(_BaseSseEvent):
     seat: StrictInt = Field(ge=1, le=16)
     capCount: StrictInt = Field(ge=0)
     savedCount: StrictInt = Field(ge=0)
+    score: ScoreEntryContract | None = None
 
 
 class ReactionBurstEvent(_BaseSseEvent):

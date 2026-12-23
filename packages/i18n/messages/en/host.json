@@ -5,7 +5,7 @@
     "vs": "VS",
     "toResultsCta": "Reveal Final Podium",
     "voteHint": "Vote on your phones now. The crowd decides.",
-    "aiScore": "Judges gave {{score}}/{{max}}"
+    "totalScore": "Score {{score}}/{{max}}"
   },
   "results": {
     "heading": "Final Podium!",
@@ -13,6 +13,7 @@
     "rankLabel": "Rank #{{rank}}",
     "notScored": "The judges did not score you this round",
     "waitForHost": "Waiting for the host to start a new round",
+    "wonRunoff": "Won the runoff with {{votes}} votes",
     "scorePoints": "{{score}} pts",
     "aiSplit": "Cast {{ai}} · Crowd {{crowd}}",
     "emptyScores": "Round complete! Start another round or pick a new episode.",

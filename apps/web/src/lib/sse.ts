@@ -1,5 +1,5 @@
 import type { AssetId } from '@ep/assets'
-import { type RoomSnapshot, SSEEvent, type TurnResponse } from '@ep/contracts'
+import { type RoomSnapshot, type ScoreEntry, SSEEvent, type TurnResponse } from '@ep/contracts'
 import { useEffect, useReducer, useRef } from 'react'
 import i18n from '../app/i18n.ts'
 
@@ -32,6 +32,13 @@ export const INITIAL_ROOM_STREAM_STATE: RoomStreamState = {
   voteTalliesBySeat: {},
   reactions: [],
   error: null,
+}
+
+function withScore(scores: ScoreEntry[], score: ScoreEntry | null | undefined): ScoreEntry[] {
+  if (!score) return scores
+  const known = scores.some(({ playerId }) => playerId === score.playerId)
+  if (!known) return [...scores, score]
+  return scores.map((entry) => (entry.playerId === score.playerId ? score : entry))
 }
 
 export function roomStreamReducer(
@@ -228,40 +235,23 @@ export function roomStreamReducer(
       const defendant = prevSnap.players.find(
         (p) => p.seat === ev.result.seat && (p.role === 'defendant' || p.role === 'bot'),
       )
-      const nextScores = defendant
-        ? (() => {
-            const existing = prevSnap.scores.find((s) => s.playerId === defendant.id)
-            if (existing) {
-              return prevSnap.scores.map((s) =>
-                s.playerId === defendant.id
-                  ? {
-                      ...s,
-                      aiScore: ev.result.aiScore,
-                      totalScore: Math.min(1000, ev.result.aiScore + s.crowdScore),
-                    }
-                  : s,
-              )
-            }
-            return [
-              ...prevSnap.scores,
-              {
-                playerId: defendant.id,
-                aiScore: ev.result.aiScore,
-                crowdScore: 0,
-                totalScore: ev.result.aiScore,
-                mysteryHidden: false,
-                titles: [],
-              },
-            ]
-          })()
-        : prevSnap.scores
+      const score: ScoreEntry | undefined =
+        ev.score ??
+        (defendant && {
+          playerId: defendant.id,
+          aiScore: ev.result.aiScore,
+          crowdScore: 0,
+          totalScore: ev.result.aiScore,
+          mysteryHidden: false,
+          titles: [],
+        })
       return {
         ...state,
         lastSeq: ev.seq,
         clockOffsetMs,
         lastTurnResult: ev.result,
         turnResultsBySeat: { ...state.turnResultsBySeat, [ev.result.seat]: ev.result },
-        snapshot: { ...prevSnap, seq: ev.seq, scores: nextScores },
+        snapshot: { ...prevSnap, seq: ev.seq, scores: withScore(prevSnap.scores, score) },
       }
     }
     case 'vote.updated':
@@ -273,6 +263,7 @@ export function roomStreamReducer(
           ...state.voteTalliesBySeat,
           [String(ev.seat)]: { capCount: ev.capCount, savedCount: ev.savedCount },
         },
+        snapshot: { ...prevSnap, seq: ev.seq, scores: withScore(prevSnap.scores, ev.score) },
       }
     case 'reaction.burst': {
       const nextPole = Math.max(-100, Math.min(100, prevSnap.believabilityPole + ev.poleDelta))

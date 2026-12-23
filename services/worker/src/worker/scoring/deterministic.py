@@ -250,37 +250,6 @@ def compute_turn_stamp(
     return "cap"
 
 
-def compute_bayesian_crowd_score(
-    saved_count: int,
-    cap_count: int,
-    *,
-    prior_mean: float = 0.5,
-    prior_weight: float = 4.0,
-) -> int:
-    """Bayesian smoothed crowd believability score (0..1000) resisting small-sample noise."""
-    if not (math.isfinite(prior_weight) and prior_weight > 0.0):
-        raise ValueError("prior_weight must be a finite number > 0")
-    if not (math.isfinite(prior_mean) and 0.0 <= prior_mean <= 1.0):
-        raise ValueError("prior_mean must be within [0.0, 1.0]")
-    safe_saved = max(0, saved_count)
-    safe_cap = max(0, cap_count)
-    total_votes = safe_saved + safe_cap
-    posterior = (safe_saved + prior_mean * prior_weight) / (total_votes + prior_weight)
-    return max(0, min(1000, round(posterior * 1000.0)))
-
-
-def compute_final_round_score(
-    ai_score: int,
-    crowd_score: int,
-    *,
-    ai_weight: float = 0.85,
-    crowd_weight: float = 0.15,
-) -> int:
-    """Combine AI (85%) and Bayesian crowd (15%) into a crisp integer 0..1000."""
-    raw = (ai_score * ai_weight) + (crowd_score * crowd_weight)
-    return max(0, min(1000, round(raw)))
-
-
 def assign_round_titles(
     player_totals: dict[str, int],
     banned_hits_by_player: dict[str, int],

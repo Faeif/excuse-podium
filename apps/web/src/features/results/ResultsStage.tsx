@@ -117,6 +117,11 @@ function ChampionCard({ champion, quote }: { champion: RankedSpeaker; quote?: st
           <span className="block font-body text-body font-semibold">
             {t('results.aiSplit', { ai: score?.aiScore, crowd: score?.crowdScore })}
           </span>
+          {!!score?.runoffVotes && (
+            <span className="block font-body text-body font-bold">
+              {t('results.wonRunoff', { votes: score.runoffVotes })}
+            </span>
+          )}
         </p>
       </div>
     </motion.section>

@@ -19,8 +19,6 @@ from worker.pipeline import TurnPipeline
 from worker.scenarios import ScenarioLoader
 from worker.scoring.deterministic import (
     assign_round_titles,
-    compute_bayesian_crowd_score,
-    compute_final_round_score,
     evaluate_turn_cpu_job,
 )
 
@@ -171,19 +169,7 @@ def test_pipeline_sanitizes_llm_control_chars_and_deduplicates_normalized_cards(
     assert len(cpu.sniped_hits) == 1
 
 
-def test_bayesian_crowd_85_15_scoring_and_deterministic_titles() -> None:
-    one_vote = compute_bayesian_crowd_score(saved_count=1, cap_count=0)
-    assert 550 <= one_vote <= 650
-
-    heavy_saved = compute_bayesian_crowd_score(saved_count=20, cap_count=0)
-    assert heavy_saved > 900
-
-    with pytest.raises(ValueError, match="prior_weight"):
-        compute_bayesian_crowd_score(saved_count=0, cap_count=0, prior_weight=0.0)
-
-    final_score = compute_final_round_score(ai_score=700, crowd_score=800)
-    assert final_score == 715
-
+def test_deterministic_titles() -> None:
     # Deterministic tie-break regardless of dict insertion order; zero score gets no champion badge
     titles_a = assign_round_titles(
         player_totals={"p_b": 700, "p_a": 700},

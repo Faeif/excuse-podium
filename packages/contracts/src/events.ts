@@ -9,6 +9,7 @@ import {
   RecordingWindow,
   RoomSnapshot,
   SabotageCardEntry,
+  ScoreEntry,
 } from './room.ts'
 import { AssetId, EpochMs, Slug } from './scenario.ts'
 import { TurnResponse } from './turn.ts'
@@ -103,6 +104,7 @@ export const SSEEvent = z.discriminatedUnion('type', [
       type: z.literal('turn.scored'),
       ...EventMeta,
       result: TurnResponse,
+      score: ScoreEntry.nullish(),
     })
     .strict(),
   z
@@ -112,6 +114,7 @@ export const SSEEvent = z.discriminatedUnion('type', [
       seat: z.number().int().min(1).max(16),
       capCount: z.number().int().nonnegative(),
       savedCount: z.number().int().nonnegative(),
+      score: ScoreEntry.optional(),
     })
     .strict(),
   z
