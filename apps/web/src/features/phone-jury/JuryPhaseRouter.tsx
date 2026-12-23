@@ -406,7 +406,7 @@ export function JuryPhaseRouter({
 
   if (snapshot.phase === 'SHOWTIME') {
     const activeSeat =
-      !fakeMode && snapshot.recordingWindow !== null ? null : snapshot.activeDefendantSeat
+      !fakeMode && snapshot.recordingWindow != null ? null : snapshot.activeDefendantSeat
     return (
       <JuryVote
         key={activeSeat ?? 'waiting'}
