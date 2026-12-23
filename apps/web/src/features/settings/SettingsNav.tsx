@@ -44,6 +44,18 @@ export function SettingsNav({ current }: { current: SettingsTab }) {
             </Link>
           </li>
         ))}
+        <li className="md:hidden">
+          <Link
+            href="/episodes/mine"
+            className="flex min-h-16 items-center gap-3 px-4 font-display text-body font-bold text-cream focus-visible:outline-3 focus-visible:outline-cream"
+          >
+            <Sticker id="sticker.books" size="md" />
+            <span className="flex-1">{t('mine.heading', { ns: 'create' })}</span>
+            <span aria-hidden="true" className="text-lead text-cream-dim">
+              ›
+            </span>
+          </Link>
+        </li>
       </ul>
     </nav>
   )

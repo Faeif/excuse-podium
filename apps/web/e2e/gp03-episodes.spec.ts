@@ -15,7 +15,7 @@ test('catalog and setup use the real pack and configured modes', async ({ page }
     }),
   )
   await page.goto('/episodes?lang=en')
-  const cards = page.locator('a[href^="/episodes/"]')
+  const cards = page.locator('a[href^="/episodes/"]:not([href="/episodes/mine"])')
   await expect(cards).toHaveCount(5)
   await cards.filter({ hasText: detail.title }).click()
   await expect(page.getByText(detail.cast.guy.name, { exact: false }).first()).toBeVisible()
@@ -67,7 +67,7 @@ test('email host signs in and opens the lobby returned by the real API', async (
   await page.getByLabel('Password', { exact: true }).fill(password)
   await page.getByRole('button', { name: 'Sign in', exact: true }).click()
   await expect(page).toHaveURL(/\/episodes$/)
-  const cards = page.locator('a[href^="/episodes/"]')
+  const cards = page.locator('a[href^="/episodes/"]:not([href="/episodes/mine"])')
   await expect(cards).toHaveCount(5)
   await cards.filter({ hasText: detail.title }).click()
   await page.getByRole('button', { name: /Host Party/ }).click()

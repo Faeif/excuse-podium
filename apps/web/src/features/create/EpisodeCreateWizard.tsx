@@ -13,14 +13,7 @@ import { Card } from '../../ui/Card.tsx'
 import { Input, TextArea } from '../../ui/Field.tsx'
 import { Pill } from '../../ui/Pill.tsx'
 import { StoryBoardEditor } from './StoryBoardEditor.tsx'
-import {
-  deleteEpisode,
-  fetchMyEpisodes,
-  newDraftIdentity,
-  publishDraft,
-  type SavedEpisode,
-  SaveRejected,
-} from './savedEpisodes.ts'
+import { newDraftIdentity, publishDraft, SaveRejected } from './savedEpisodes.ts'
 
 export interface DraftCastMember {
   id: string
@@ -167,23 +160,7 @@ export function EpisodeCreateWizard({
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [publishedLink, setPublishedLink] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
-  const [myEpisodes, setMyEpisodes] = useState<SavedEpisode[]>([])
   const [identity, setIdentity] = useState(newDraftIdentity)
-  const [confirmingDelete, setConfirmingDelete] = useState<string | null>(null)
-
-  useEffect(() => {
-    let active = true
-    fetchMyEpisodes()
-      .then((episodes) => {
-        if (active) setMyEpisodes(episodes.filter((episode) => episode.published))
-      })
-      .catch(() => {
-        if (active) setErrorMessage((shown) => shown ?? t('wizard.errorMyEpisodes'))
-      })
-    return () => {
-      active = false
-    }
-  }, [t])
 
   useEffect(() => {
     if (typeof window === 'undefined') return
@@ -240,25 +217,6 @@ export function EpisodeCreateWizard({
     }
   }
 
-  const handleDelete = async (id: string) => {
-    if (confirmingDelete !== id) {
-      setConfirmingDelete(id)
-      return
-    }
-    setConfirmingDelete(null)
-    setErrorMessage(null)
-    try {
-      await deleteEpisode(id)
-      setMyEpisodes((prev) => prev.filter((episode) => episode.id !== id))
-      if (identity.savedId === id) {
-        setIdentity(newDraftIdentity())
-        setPublishedLink(null)
-      }
-    } catch {
-      setErrorMessage(t('wizard.errorDelete'))
-    }
-  }
-
   const handlePublish = async () => {
     if (!validation.valid) return
     setPublishing(true)
@@ -273,7 +231,6 @@ export function EpisodeCreateWizard({
       })
       setIdentity((prev) => ({ ...prev, savedId: saved.id }))
       setPublishedLink(saved.sharePath)
-      setMyEpisodes((prev) => [saved, ...prev.filter((e) => e.id !== saved.id)])
       setStatusMessage(t('wizard.publishedSuccess'))
     } catch (error) {
       const status = error instanceof SaveRejected ? error.status : 0
@@ -542,45 +499,12 @@ export function EpisodeCreateWizard({
             )}
           </div>
 
-          <section className="border-t-2 border-ink-soft pt-4">
-            <h4 className="font-display text-label font-bold text-marquee">
-              {t('wizard.myEpisodesHeading')}
-            </h4>
-            {myEpisodes.length === 0 ? (
-              <p className="mt-1 text-small text-cream-dim">{t('wizard.myEpisodesEmpty')}</p>
-            ) : (
-              <ul className="mt-2 flex flex-col gap-2">
-                {myEpisodes.map((ep) => (
-                  <li
-                    key={ep.id}
-                    className="flex items-center justify-between gap-3 rounded-md border border-ink-soft bg-ink px-3 py-2"
-                  >
-                    <span className="font-display text-body font-bold text-cream">
-                      {ep.title ?? t('wizard.untitled')}
-                    </span>
-                    <div className="flex shrink-0 gap-2">
-                      <Button
-                        size="sm"
-                        variant={confirmingDelete === ep.id ? 'danger' : 'secondary'}
-                        onClick={() => void handleDelete(ep.id)}
-                      >
-                        {t(
-                          confirmingDelete === ep.id
-                            ? 'wizard.deleteConfirm'
-                            : 'wizard.deleteEpisode',
-                        )}
-                      </Button>
-                      <Link href={ep.sharePath}>
-                        <Button size="sm" variant="secondary">
-                          {t('wizard.openEpisode')}
-                        </Button>
-                      </Link>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
+          <Link
+            href="/episodes/mine"
+            className="inline-flex min-h-11 items-center self-start font-display text-label font-bold text-marquee underline"
+          >
+            {t('wizard.myEpisodesHeading')}
+          </Link>
         </div>
       )}
 

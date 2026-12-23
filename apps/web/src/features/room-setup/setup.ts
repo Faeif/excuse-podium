@@ -11,10 +11,10 @@ export function readCreatedRoom(input: unknown) {
   return roomCode
 }
 
-export async function getPlayModes() {
+export async function getFeatureFlags(): Promise<FeatureFlags> {
   const response = await fetch('/api/config', { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) })
   if (!response.ok) throw new Error('Config unavailable')
-  return configSchema.parse(await response.json()).flags.playModes
+  return configSchema.parse(await response.json()).flags
 }
 
 export async function createRoom(input: CreateRoomRequest) {

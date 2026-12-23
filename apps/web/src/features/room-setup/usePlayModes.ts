@@ -1,6 +1,6 @@
 import { DEFAULT_FEATURE_FLAGS, type PlayMode } from '@ep/contracts'
 import { useEffect, useState } from 'react'
-import { getPlayModes } from './setup.ts'
+import { getFeatureFlags } from './setup.ts'
 
 export function usePlayModes() {
   const [modes, setModes] = useState<PlayMode[]>([])
@@ -8,9 +8,9 @@ export function usePlayModes() {
 
   useEffect(() => {
     let current = true
-    getPlayModes().then(
-      (list) => {
-        if (current) setModes(list)
+    getFeatureFlags().then(
+      ({ playModes }) => {
+        if (current) setModes(playModes)
       },
       () => {
         if (!current) return

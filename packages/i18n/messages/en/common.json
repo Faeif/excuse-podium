@@ -255,7 +255,8 @@
       "errorCheckin": "Couldn't claim check-in coins. Try again.",
       "errorCheckout": "Couldn't open checkout. Please try again.",
       "errorUnauthorized": "Sign in with Google or join a live room first to buy coins.",
-      "signInPrompt": "Sign in to save your wallet, claim daily check-ins, and open Stripe Checkout."
+      "signInPrompt": "Sign in to save your wallet, claim daily check-ins, and open Stripe Checkout.",
+      "coinPillAriaPlain": "Coin wallet, {{coins}} coins. Open the coin shop"
     },
     "vip": {
       "title": "Podium Club (VIP Ranks)",
@@ -300,7 +301,7 @@
     "episodes": {
       "badge": "Pick your episode",
       "heading": "Excuse Podium Episodes",
-      "subtitle": "Play solo, or fill a big screen with friends and their phones.",
+      "subtitle": "Pick an episode, open the big screen, and invite friends to talk their way out.",
       "previewHost": "Host Demo",
       "previewPhone": "Phone Demo",
       "createNew": "Create Episode →",
@@ -441,7 +442,8 @@
       "castHeading": "Cast",
       "situationsHeading": "Situations to talk your way out of",
       "endingsHeading": "{{count}} endings",
-      "secretEnding": "??? Secret ending"
+      "secretEnding": "??? Secret ending",
+      "comingSoon": "Coming soon"
     }
   },
   "story": {

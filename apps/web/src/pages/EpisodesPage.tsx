@@ -33,6 +33,9 @@ export function EpisodesPage() {
                 {t('pages.episodes.previewHost')}
               </Link>
             )}
+            <Link href="/episodes/mine" className={buttonClass('secondary')}>
+              {t('mine.heading', { ns: 'create' })}
+            </Link>
             <Link href="/create" className={buttonClass('secondary')}>
               {t('pages.episodes.createNew')}
             </Link>

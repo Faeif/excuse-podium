@@ -203,6 +203,9 @@ function PosterCard({ item, seasonLabel, accent }: PosterCardProps) {
         >
           {seasonLabel}
         </span>
+        <span className="absolute bottom-2 left-2 rounded-pill bg-cream px-2 py-0.5 font-display text-caption font-bold text-ink">
+          {t('pages.catalog.comingSoon')}
+        </span>
         <span className="absolute right-2 bottom-2 rounded-pill bg-ink/80 px-2 py-0.5 font-display text-caption font-bold text-cream">
           {t('pages.catalog.minutes', { count: item.estimatedMinutes })}
         </span>

@@ -29,7 +29,8 @@ const FILL_CLASS: Record<CoinMeterState, string> = {
 
 export interface CoinEnergyBarProps {
   totalCoins: number
-  liveMinutes: number
+  /** Null when live talk is switched off, so coins are not priced in minutes nobody can use. */
+  liveMinutes: number | null
   canClaimDaily: boolean
   onOpenShop: () => void
 }
@@ -49,7 +50,9 @@ export function CoinEnergyBar({
       type="button"
       data-meter-state={state}
       aria-label={[
-        t('voice.billing.coinPillAria', { coins: totalCoins, minutes: liveMinutes }),
+        liveMinutes === null
+          ? t('voice.billing.coinPillAriaPlain', { coins: totalCoins })
+          : t('voice.billing.coinPillAria', { coins: totalCoins, minutes: liveMinutes }),
         canClaimDaily ? t('voice.billing.dailyDotAria') : '',
       ]
         .filter(Boolean)
@@ -65,9 +68,11 @@ export function CoinEnergyBar({
       <Sticker id="coin.mic-39" size="sm" />
       <span className="flex flex-col items-start leading-none">
         <span className="font-display text-label font-black tabular-nums">{totalCoins}</span>
-        <span className="hidden font-display text-micro text-cream-dim sm:inline">
-          {t('voice.billing.minutesLeft', { minutes: liveMinutes })}
-        </span>
+        {liveMinutes !== null && (
+          <span className="hidden font-display text-micro text-cream-dim sm:inline">
+            {t('voice.billing.minutesLeft', { minutes: liveMinutes })}
+          </span>
+        )}
       </span>
       <span aria-hidden="true" className="hidden w-20 gap-px lg:flex">
         {Array.from({ length: SEGMENTS }, (_, i) => (

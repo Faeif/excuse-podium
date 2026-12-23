@@ -9,6 +9,7 @@ const EpisodeDetailPage = lazyPage(
   () => import('../pages/EpisodeDetailPage.tsx'),
 )
 const EpisodesPage = lazyPage('EpisodesPage', () => import('../pages/EpisodesPage.tsx'))
+const MyEpisodesPage = lazyPage('MyEpisodesPage', () => import('../pages/MyEpisodesPage.tsx'))
 const HostRoomPage = lazyPage('HostRoomPage', () => import('../pages/HostRoomPage.tsx'))
 const LoginPage = lazyPage('LoginPage', () => import('../features/entry/LoginPage.tsx'))
 const NotFoundPage = lazyPage('NotFoundPage', () => import('../pages/NotFoundPage.tsx'))
@@ -34,6 +35,7 @@ export function AppRouter() {
         {StagePreview && <Route path="/preview" component={StagePreview} />}
         <Route path="/login" component={LoginPage} />
         <Route path="/episodes" component={EpisodesPage} />
+        <Route path="/episodes/mine" component={MyEpisodesPage} />
         <Route path="/episodes/:id" component={EpisodeDetailPage} />
         <Route path="/stories/:id" component={StoryDetailPage} />
         <Route path="/shared/:slug" component={SharedEpisodePage} />
