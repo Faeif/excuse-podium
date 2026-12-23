@@ -1,6 +1,13 @@
 import { z } from 'zod'
 import { BOND_LIMIT } from './branchingStory.ts'
-import type { CatalogEnding } from './catalog.ts'
+import {
+  CatalogCastMember,
+  CatalogChapter,
+  CatalogChoiceOption,
+  CatalogEnding,
+  CatalogEpisode,
+  CatalogRelationshipSpec,
+} from './catalog.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
 import { CastPose } from './turn.ts'
@@ -43,6 +50,59 @@ export const SoloScript = z
   .strict()
 export type SoloScript = z.infer<typeof SoloScript>
 
+const SoloCastMember = CatalogCastMember.pick({
+  id: true,
+  assetId: true,
+  nameTh: true,
+  nameEn: true,
+  personalityTh: true,
+  personalityEn: true,
+  relationshipTh: true,
+  relationshipEn: true,
+  secretTipTh: true,
+  secretTipEn: true,
+}).strict()
+
+/** The part of an episode that playing alone needs; every catalogue episode has it. */
+export const SoloEpisode = CatalogEpisode.pick({
+  id: true,
+  episodeNumber: true,
+  titleTh: true,
+  titleEn: true,
+  words: true,
+})
+  .extend({
+    relationship: CatalogRelationshipSpec.omit({
+      initialStatusTh: true,
+      initialStatusEn: true,
+    }).strict(),
+    cast: z.tuple([SoloCastMember, SoloCastMember, SoloCastMember]),
+    chapters: z
+      .array(
+        CatalogChapter.omit({ actNumber: true, kind: true, nextChapterIds: true })
+          .extend({ choices: z.array(CatalogChoiceOption.omit({ nextChapterId: true })).max(3) })
+          .strict(),
+      )
+      .length(5),
+    endings: z
+      .array(
+        CatalogEnding.pick({
+          kind: true,
+          titleTh: true,
+          titleEn: true,
+          epilogueTh: true,
+          epilogueEn: true,
+        }).strict(),
+      )
+      .length(4),
+  })
+  .strict()
+export type SoloEpisode = z.infer<typeof SoloEpisode>
+
+/** A main stage has no catalogue episode, so its one-player story brings its own. */
+export const StageSoloStory = z.object({ episode: SoloEpisode, script: SoloScript }).strict()
+export type StageSoloStory = z.infer<typeof StageSoloStory>
+
 /** The story node an ending lives at, which is also how a device remembers finding it. */
 export const soloEndingId = (kind: CatalogEnding['kind']) => `ending-${kind.replace('_', '-')}`
 
@@ -59,6 +119,7 @@ export const SoloRules = z
     goalAboveStart: Swing,
     minExcuseChars: z.number().int().positive(),
     maxExcuseChars: z.number().int().positive(),
+    speakSeconds: z.number().int().positive(),
     swings: z
       .object({
         believed: Swing,
@@ -81,6 +142,8 @@ export const SoloRules = z
   })
   .strict()
 export type SoloRules = z.infer<typeof SoloRules>
+
+export const SoloMicRequest = z.object({ locale: Locale }).strict()
 
 export const SOLO_EXCUSE_MAX_CHARS = 600
 

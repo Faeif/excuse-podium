@@ -22,20 +22,18 @@ test('catalog and setup use the real pack and configured modes', async ({ page }
   await expect(page.getByText(`${spec.situations.length} situations`)).toBeVisible()
   await page.getByRole('button', { name: /Host Party/ }).click()
   const dialog = page.getByRole('dialog')
-  await expect(dialog.getByRole('button', { name: /Solo/ })).toBeVisible()
-  await expect(dialog.getByRole('button', { name: /Online/ })).toHaveCount(0)
+  await expect(dialog.getByRole('button', { name: /Solo|Online/ })).toHaveCount(0)
   let submissions = 0
   await page.route('**/api/rooms', async (route) => {
     submissions++
     expect(route.request().postDataJSON()).toEqual({
       stageId: spec.id,
       locale: 'en',
-      mode: 'solo',
+      mode: 'party',
       turnOrder: 'oneByOne',
     })
     await route.fulfill({ status: 429, json: { error: 'RATE_LIMITED' } })
   })
-  await dialog.getByRole('button', { name: /Solo/ }).click()
   await dialog.getByRole('button', { name: /Open the room/ }).evaluate((button) => {
     ;(button as HTMLButtonElement).click()
     ;(button as HTMLButtonElement).click()

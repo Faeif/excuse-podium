@@ -7,6 +7,7 @@ import { play } from '../../sfx/sfx.ts'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Pill } from '../../ui/Pill.tsx'
 import { readSoloSave, SOLO_ENDINGS } from './soloSave.ts'
+import { storyPath } from './storyPath.ts'
 
 type Ending = Extract<SoloTurnResponse['next'], { kind: 'ending' }>
 
@@ -55,7 +56,7 @@ export function SoloEnding({ storyId, ending, isNew, onRestart }: SoloEndingProp
         <Button size="lg" onClick={onRestart}>
           {t('again')}
         </Button>
-        <Link href={`/stories/${storyId}`} className={buttonClass('secondary', 'lg')}>
+        <Link href={storyPath(storyId)} className={buttonClass('secondary', 'lg')}>
           {t('seeEndings')}
         </Link>
       </div>

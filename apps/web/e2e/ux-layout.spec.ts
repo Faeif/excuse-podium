@@ -46,12 +46,11 @@ for (const width of [320, 390, 768, 1024, 1440]) {
   }
 }
 
-test('solo launch opens room setup with solo already chosen, above the dock', async ({ page }) => {
+test('room setup opens above the dock and closes again', async ({ page }) => {
   await mockConfig(page, true)
   await page.goto('/episodes/classroom-r301?lang=en')
-  await page.getByRole('button', { name: 'Play Solo Live' }).click()
+  await page.getByRole('button', { name: /Host Party/ }).click()
   const dialog = page.getByRole('dialog')
-  await expect(dialog.getByRole('button', { name: /Solo/ })).toHaveAttribute('aria-pressed', 'true')
   await dialog.getByRole('button', { name: 'Close', exact: true }).click()
   await expect(dialog).toHaveCount(0)
 })

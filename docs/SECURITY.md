@@ -65,6 +65,7 @@ Scope: a public-room party game. Anyone with the room code or QR can join from a
   - `client_reference_id = room:seat`
   - issued only to a valid player token in the RECORD phase
   - at most one per seat per round
+  - playing alone has no room or player token, so `POST /api/solo/:id/mic` issues one to anyone for a story that exists: 20 per minute per visitor address, 2,000 per day per API instance, and each session closes after 20 seconds
 - **LiveKit:** the server mints access tokens per room and identity, with a short TTL and publish permission only for the active speaker.
 - **Budget guard:** the 4 layers in Governance `01 §5`. Load tests are forced to `LLM_MODE=mock` and `VOICE_MODE=mock`.
 - **IAM:** a separate service account per service (api, worker, ops-fn), least privilege, no owner keys on laptops.

@@ -1,0 +1,419 @@
+{
+  "episode": {
+    "id": "office-meeting",
+    "episodeNumber": 4,
+    "titleTh": "ข้อมูลบริษัทหายตอนเที่ยงตรง",
+    "titleEn": "The Company Data Vanished at Noon",
+    "relationship": {
+      "primaryLabelTh": "ความไว้ใจของพี่นก",
+      "primaryLabelEn": "Nok's trust",
+      "secondaryLabelTh": "ลูกค้าอยากดูต่อ",
+      "secondaryLabelEn": "The client is hooked",
+      "startPrimary": 42,
+      "startSecondary": 40
+    },
+    "cast": [
+      {
+        "id": "hr-head",
+        "assetId": "cast.office-meeting.hr-head.neutral",
+        "nameTh": "พี่นก หัวหน้าฝ่ายบุคคล",
+        "nameEn": "Nok, Head of HR",
+        "personalityTh": "ยิ้มสุภาพแต่ตาไม่ยิ้ม เกลียดการกรอกแบบฟอร์มเพิ่ม ใจอ่อนกับคนที่เรียกชื่อเธอ",
+        "personalityEn": "Smiles politely with cold eyes, hates extra forms, softens when people use her name",
+        "relationshipTh": "คนที่ถือแฟ้มประวัติของคุณ",
+        "relationshipEn": "The woman holding your file",
+        "secretTipTh": "แอบสมัครงานที่อื่น และมีสัมภาษณ์รอบสุดท้ายบ่ายนี้",
+        "secretTipEn": "She has applied elsewhere, and the final interview is this afternoon"
+      },
+      {
+        "id": "senior-hype",
+        "assetId": "cast.office-meeting.senior-hype.neutral",
+        "nameTh": "พี่บอล รุ่นพี่ตัวชง",
+        "nameEn": "Ball, the Hype Senior",
+        "personalityTh": "เชียร์ทุกเรื่องที่เสี่ยงโดนไล่ออก พูดเหมือนพากย์มวย",
+        "personalityEn": "Cheers for anything that could get you fired, talks like a boxing commentator",
+        "relationshipTh": "รุ่นพี่ที่สอนงานคุณ แบบผิดๆ",
+        "relationshipEn": "The senior who trained you, badly",
+        "secretTipTh": "ไอเดียที่ได้รางวัลปีก่อน ลอกมาจากเด็กฝึกงาน",
+        "secretTipEn": "His award-winning idea last year came from an intern"
+      },
+      {
+        "id": "vip-client",
+        "assetId": "cast.office-meeting.vip-client.neutral",
+        "nameTh": "คุณวิคเตอร์ ลูกค้า VIP",
+        "nameEn": "Victor, the VIP Client",
+        "personalityTh": "รวยเงียบ พูดน้อย กลั้นขำไม่เก่ง",
+        "personalityEn": "Quietly rich, says little, bad at hiding a laugh",
+        "relationshipTh": "ลูกค้าที่มาดูงานผิดวันพอดี",
+        "relationshipEn": "The client who picked the wrong day to visit",
+        "secretTipTh": "บริษัทเขาเองกำลังจะไม่มีเงินจ่ายงวดหน้า",
+        "secretTipEn": "His own company cannot afford the next payment"
+      }
+    ],
+    "chapters": [
+      {
+        "id": "act-1",
+        "backdropId": "backdrop.office-meeting",
+        "locationHeaderTh": "ห้องประชุมชั้น 18 เที่ยงตรง",
+        "locationHeaderEn": "18th-floor meeting room, noon",
+        "narrationTh": "จอทุกจอในออฟฟิศขึ้นคำว่า \"ไม่พบข้อมูล\" พร้อมกัน เสียงพิมพ์งานทั้งชั้นหยุดลง มีแค่คุณที่นิ้วยังค้างอยู่บนปุ่ม และไมโครเวฟที่ร้องติ๊งพอดี",
+        "narrationEn": "Every screen in the office says \"No data found\" at once. The whole floor stops typing. Only your finger is still on a key. Somewhere, a microwave goes ding.",
+        "leadLineTh": "สวัสดีค่ะ พี่จากฝ่ายบุคคลนะคะ แค่อยากถามสบายๆ ว่า... นิ้วน้องอยู่บนปุ่มอะไรคะ",
+        "leadLineEn": "Hello, I am from HR. Just a relaxed little question... which key is your finger on?",
+        "choices": [
+          {
+            "id": "c1-drill",
+            "labelTh": "บอกว่านี่คือการซ้อมรับมือเหตุฉุกเฉินประจำปี",
+            "labelEn": "Say this is the annual emergency drill",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 15
+          },
+          {
+            "id": "c1-name",
+            "labelTh": "เรียกเธอว่า \"พี่นก\" แล้วขอเวลาแก้ไขครึ่งชั่วโมง",
+            "labelEn": "Call her \"Nok\" and ask for half an hour to fix it",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 0
+          },
+          {
+            "id": "c1-microwave",
+            "labelTh": "ชี้ไปที่ไมโครเวฟ มันร้องติ๊งตอนข้อมูลหายพอดี",
+            "labelEn": "Point at the microwave, which dinged at that exact moment",
+            "tone": "risky",
+            "primaryDelta": 0,
+            "secondaryDelta": 10
+          }
+        ]
+      },
+      {
+        "id": "act-2",
+        "backdropId": "backdrop.company-meeting-room",
+        "locationHeaderTh": "ห้องประชุมใหญ่ ต่อหน้าลูกค้า",
+        "locationHeaderEn": "The boardroom, in front of the client",
+        "narrationTh": "คุณวิคเตอร์นั่งหัวโต๊ะ พี่บอลเปิดสไลด์ต้อนรับที่เขียนว่า \"ข้อมูลของคุณปลอดภัยกับเรา 100%\" ตัวเลขศูนย์สองตัวหลังค่อยๆ หลุดจากจอไปทีละตัว",
+        "narrationEn": "Victor sits at the head of the table. Ball opens the welcome slide: \"Your data is 100% safe with us.\" The two zeros slide off the screen one after the other.",
+        "leadLineTh": "ลูกค้าถามว่าเหลือหนึ่งเปอร์เซ็นต์นี่หมายถึงอะไรคะ น้องช่วยตอบแทนบริษัทหน่อยค่ะ ยิ้มด้วยนะคะ",
+        "leadLineEn": "Our client is asking what \"1% safe\" means. Please answer for the company. And smile.",
+        "choices": [
+          {
+            "id": "c2-honest",
+            "labelTh": "บอกว่าหนึ่งเปอร์เซ็นต์นี้จริงใจกว่าร้อยเปอร์เซ็นต์ของเจ้าอื่น",
+            "labelEn": "Say your honest 1% beats anyone else's 100%",
+            "tone": "bold",
+            "primaryDelta": 0,
+            "secondaryDelta": 15
+          },
+          {
+            "id": "c2-plan",
+            "labelTh": "ลุกไปเขียนแผนกู้ข้อมูลสามข้อบนกระดาน",
+            "labelEn": "Get up and write a three-step recovery plan on the board",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 0
+          },
+          {
+            "id": "c2-song",
+            "labelTh": "ให้พี่บอลร้องเพลงบริษัทถ่วงเวลา",
+            "labelEn": "Have Ball sing the company song to buy time",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 10
+          }
+        ]
+      },
+      {
+        "id": "act-3",
+        "backdropId": "backdrop.condo-elevator-lobby",
+        "locationHeaderTh": "หน้าลิฟต์ชั้น 18 บ่ายโมง",
+        "locationHeaderEn": "18th-floor lift lobby, 1 p.m.",
+        "narrationTh": "พี่นกลากคุณมาคุยหน้าลิฟต์ แฟ้มในมือเธอหล่นเปิด ในนั้นไม่ใช่ประวัติคุณ แต่เป็นเรซูเม่ของเธอเอง กับบัตรนัดสัมภาษณ์บ่ายสามที่ตึกตรงข้าม",
+        "narrationEn": "Nok pulls you to the lift for a word. Her folder drops open. It is not your file. It is her own CV, with an interview slip for 3 p.m. at the building across the road.",
+        "leadLineTh": "...น้องเห็นอะไรไหมคะ คิดดีๆ ก่อนตอบ พี่ก็กำลังจะคิดดีๆ เรื่องของน้องเหมือนกัน",
+        "leadLineEn": "...Did you see anything? Think before you answer. I am about to think very carefully about you, too.",
+        "choices": [
+          {
+            "id": "c3-luck",
+            "labelTh": "เก็บแฟ้มคืนให้ แล้วบอกว่า \"โชคดีนะพี่นก\"",
+            "labelEn": "Hand it back and say \"Good luck, Nok\"",
+            "tone": "sweet",
+            "primaryDelta": 10,
+            "secondaryDelta": 0
+          },
+          {
+            "id": "c3-nothing",
+            "labelTh": "บอกว่าตาคุณพร่าเพราะจ้องจอที่ว่างเปล่านานไป",
+            "labelEn": "Say your eyes are blurry from staring at empty screens",
+            "tone": "playful",
+            "primaryDelta": 5,
+            "secondaryDelta": 5
+          },
+          {
+            "id": "c3-deal",
+            "labelTh": "เสนอแลกความลับกับความลับ",
+            "labelEn": "Offer to trade a secret for a secret",
+            "tone": "risky",
+            "primaryDelta": -10,
+            "secondaryDelta": 15
+          }
+        ]
+      },
+      {
+        "id": "act-4",
+        "backdropId": "backdrop.ceo-office",
+        "locationHeaderTh": "ห้องผู้บริหาร บ่ายสองครึ่ง",
+        "locationHeaderEn": "The executive office, 2:30 p.m.",
+        "narrationTh": "บันทึกการใช้งานถูกพิมพ์ออกมายาวสามเมตร บรรทัดสุดท้ายเป็นชื่อคุณ เวลา 12:00:00 เป๊ะ ข้างๆ มีบรรทัดก่อนหน้าที่น่าสนใจ: พี่บอลให้รหัสผ่านกับทุกคนในกลุ่มไลน์เมื่อ 11:58",
+        "narrationEn": "The activity log is printed out, three metres long. The last line has your name at exactly 12:00:00. The line above it is interesting: at 11:58, Ball sent the password to the whole group chat.",
+        "leadLineTh": "อีกสามสิบนาทีพี่ต้อง... ไปธุระค่ะ เพราะฉะนั้นขอคำอธิบายที่ดีที่สุดของน้อง ข้อเดียว",
+        "leadLineEn": "In thirty minutes I have... an errand. So give me your single best explanation.",
+        "choices": [
+          {
+            "id": "c4-own",
+            "labelTh": "รับว่าคุณกดเอง และบอกวิธีไม่ให้ใครกดได้อีก",
+            "labelEn": "Admit you pressed it, and show how nobody ever can again",
+            "tone": "bold",
+            "primaryDelta": 15,
+            "secondaryDelta": 0
+          },
+          {
+            "id": "c4-hero",
+            "labelTh": "บอกว่าเพิ่งช่วยบริษัทจากการเก็บข้อมูลเยอะเกินไป",
+            "labelEn": "Say you just rescued the company from having too much data",
+            "tone": "playful",
+            "primaryDelta": -5,
+            "secondaryDelta": 15
+          },
+          {
+            "id": "c4-senior",
+            "labelTh": "วางนิ้วบนบรรทัด 11:58 แล้วมองพี่บอล",
+            "labelEn": "Put a finger on the 11:58 line and look at Ball",
+            "tone": "risky",
+            "primaryDelta": 0,
+            "secondaryDelta": 5
+          }
+        ]
+      },
+      {
+        "id": "act-5",
+        "backdropId": "backdrop.office-meeting",
+        "locationHeaderTh": "ห้องประชุมชั้น 18 บ่ายสองห้าสิบ",
+        "locationHeaderEn": "18th-floor meeting room, 2:50 p.m.",
+        "narrationTh": "แถบกู้ข้อมูลบนจอวิ่งไปถึงเก้าสิบเก้าเปอร์เซ็นต์แล้วหยุด ทุกคนกลั้นหายใจ พี่นกมองนาฬิกา มองแฟ้ม แล้วมองคุณ",
+        "narrationEn": "The recovery bar on the screen reaches 99% and stops. Everyone holds their breath. Nok looks at the clock, at her folder, and then at you.",
+        "leadLineTh": "พี่มีเวลาอีกสิบนาที และมีปากกาหนึ่งด้าม จะเซ็นใบไหนดี... พี่เลือกแล้วค่ะ",
+        "leadLineEn": "I have ten minutes and one pen. Which paper shall I sign... I have made up my mind.",
+        "choices": []
+      }
+    ],
+    "endings": [
+      {
+        "kind": "true_save",
+        "titleTh": "ผ่านทดลองงาน",
+        "titleEn": "Probation Passed",
+        "epilogueTh": "แถบขึ้นครบร้อย พี่นกเซ็นใบผ่านทดลองงานให้คุณ แล้วติดป้ายใหม่บนปุ่มนั้นว่า \"ถามน้องก่อน\" มันกลายเป็นตำแหน่งทางการของคุณในเดือนถัดมา",
+        "epilogueEn": "The bar hits 100%. Nok signs your probation papers and sticks a label on that key: \"Ask the new kid first.\" A month later it is your official job title."
+      },
+      {
+        "kind": "chaotic_save",
+        "titleTh": "ลูกค้าต่อสัญญาเพราะขำ",
+        "titleEn": "Renewed for the Laughs",
+        "epilogueTh": "ข้อมูลหายไปครึ่งหนึ่ง แต่คุณวิคเตอร์ต่อสัญญาสองปี เงื่อนไขเดียวคือคุณต้องเป็นคนพรีเซนต์ทุกครั้ง และห้ามซ้อมมาก่อน",
+        "epilogueEn": "Half the data is gone, but Victor renews for two years on one condition: you present every time, and you are not allowed to rehearse."
+      },
+      {
+        "kind": "busted",
+        "titleTh": "กล่องกระดาษหนึ่งใบ",
+        "titleEn": "One Cardboard Box",
+        "epilogueTh": "พี่นกยื่นกล่องกระดาษให้คุณอย่างสุภาพที่สุดในตึก พี่บอลพากย์ให้จนถึงหน้าลิฟต์ ไมโครเวฟร้องติ๊งส่งท้าย",
+        "epilogueEn": "Nok hands you a cardboard box, more politely than anyone in the building could. Ball commentates you all the way to the lift. The microwave goes ding one last time."
+      },
+      {
+        "kind": "secret",
+        "titleTh": "สัมภาษณ์บ่ายสาม",
+        "titleEn": "The Three O'Clock Interview",
+        "epilogueTh": "คุณบอกทุกคนว่าพี่นกไปประชุมด่วน เธอวิ่งข้ามถนนไปทันเวลา สัปดาห์ต่อมามีจดหมายจากตึกตรงข้าม เธอได้งาน และขอตัวคุณไปด้วย โดยใส่ในเงื่อนไขว่า \"คนที่จำชื่อฉันได้\"",
+        "epilogueEn": "You tell everyone Nok is in an urgent meeting, and she makes it across the road in time. A week later a letter arrives. She got the job and wants you on her team. Requirement listed: \"Remembers my name.\""
+      }
+    ],
+    "words": {
+      "must": ["ภารกิจลับ", "GPS เพี้ยน", "Chaos Test", "เสาขยับเอง", "บทละคร", "พักสายตา"],
+      "banned": ["ตื่นสาย", "หลับ", "นินทา", "ลบ", "ชน", "ขอโทษ"]
+    }
+  },
+  "script": {
+    "reactions": {
+      "c1-drill": {
+        "who": "ally",
+        "th": "ซ้อม! ใช่ครับ! สมจริงมาก! น้องผมเล่นใหญ่ตั้งแต่ยกแรกเลยครับท่านผู้ชม!",
+        "en": "A drill! Yes! So realistic! My junior comes out swinging in round one, folks!"
+      },
+      "c1-name": {
+        "who": "lead",
+        "th": "...รู้ชื่อพี่ด้วยเหรอ ในตึกนี้ทุกคนเรียกพี่ว่า \"ซวยแล้วมาแล้ว\"",
+        "en": "...You know my name? Everyone else in this building calls me \"oh no, she's here\"."
+      },
+      "c1-microwave": {
+        "who": "gossip",
+        "th": "(กระแอมกลบเสียงขำ) ผม... มาดูงานวันนี้พอดีเลยครับ เชิญต่อ",
+        "en": "(coughing to hide a laugh) I... happen to be visiting today. Please, continue."
+      },
+      "c2-honest": {
+        "who": "gossip",
+        "th": "บริษัทอื่นไม่เคยบอกผมตรงขนาดนี้ (จดลงสมุด) น่ากลัว แต่ตรงดี",
+        "en": "No other company has been this honest with me. (writes it down) Terrifying, but honest."
+      },
+      "c2-plan": {
+        "who": "lead",
+        "th": "ข้อสองเขียนว่า \"ภาวนา\" นะคะ แต่ข้อหนึ่งกับสามดีค่ะ",
+        "en": "Step two says \"pray\". But steps one and three are good."
+      },
+      "c2-song": {
+        "who": "narrator",
+        "th": "บริษัทไม่มีเพลง พี่บอลแต่งสดสี่ท่อน ท่อนฮุกมีคำว่า \"กำไร\" สิบเอ็ดครั้ง",
+        "en": "The company has no song. Ball improvises four verses. The chorus says \"profit\" eleven times."
+      },
+      "c3-luck": {
+        "who": "narrator",
+        "th": "พี่นกรับแฟ้มไปกอดไว้ ลิฟต์มาแล้วก็ไป ไม่มีใครขึ้น ตาเธอยิ้มเป็นครั้งแรก",
+        "en": "Nok hugs the folder. The lift comes and goes and nobody gets in. For the first time, her eyes smile too."
+      },
+      "c3-nothing": {
+        "who": "lead",
+        "th": "ตอบดีค่ะ ดีจนพี่ต้องกลับไปอ่านประวัติน้องใหม่อีกรอบ",
+        "en": "Good answer. So good that I need to re-read your file."
+      },
+      "c3-deal": {
+        "who": "gossip",
+        "th": "(ยืนอยู่ในลิฟต์ตั้งแต่แรก) ผมไม่ได้ยินอะไรเลยครับ ปิดประตูให้หน่อย",
+        "en": "(who was in the lift the whole time) I heard nothing at all. Could you press close?"
+      },
+      "c4-own": {
+        "who": "lead",
+        "th": "ในรอบสิบปี น้องเป็นคนแรกที่ทำให้พี่ไม่ต้องกรอกแบบฟอร์มแผ่นที่สอง",
+        "en": "In ten years, you are the first person who saved me from filling in page two."
+      },
+      "c4-hero": {
+        "who": "gossip",
+        "th": "(กลั้นขำไม่อยู่) ขอโทษครับ... ผมต้องเอาประโยคนี้ไปพูดในบอร์ดตัวเอง",
+        "en": "(fails to hold it in) Forgive me... I am using that line in my own boardroom."
+      },
+      "c4-senior": {
+        "who": "ally",
+        "th": "โอ๊ะ! หมัดสวนครับ! ผม... ผมโดนเต็มๆ เลยครับยกนี้!",
+        "en": "Oof! A counterpunch! And I... I walked right into it, folks!"
+      }
+    },
+    "believed": [
+      {
+        "th": "อืม... พี่ลดจากแบบฟอร์มสามแผ่นเหลือสองแผ่นให้ค่ะ",
+        "en": "Hmm... that takes you from three forms down to two."
+      },
+      {
+        "th": "ลูกค้าพยักหน้าค่ะ พี่ไม่รู้ว่าเขาเข้าใจไหม แต่พยักหน้าค่ะ",
+        "en": "The client nodded. I doubt he understood, but he nodded."
+      },
+      {
+        "th": "พี่ฟังคำแก้ตัวมาสิบปี อันนี้พี่ขอเก็บไว้ใช้เองนะคะ",
+        "en": "I have heard excuses for ten years. I am keeping that one for myself."
+      },
+      {
+        "th": "ถ้าน้องพูดแบบนี้ตอนสัมภาษณ์ พี่คงให้เงินเดือนเพิ่มไปแล้วค่ะ",
+        "en": "If you had talked like this in your interview, I would have offered you more."
+      }
+    ],
+    "doubted": [
+      {
+        "th": "พี่ยิ้มอยู่นะคะ แต่ในใจพี่หยิบแบบฟอร์มแผ่นที่สี่แล้ว",
+        "en": "I am smiling, but in my head I have picked up form number four."
+      },
+      {
+        "th": "เลขศูนย์ตัวสุดท้ายยังไม่อยู่ฟังจนจบเลยค่ะ",
+        "en": "Even that last zero did not stay to hear the end."
+      },
+      {
+        "th": "ลิฟต์ยังขึ้นๆ ลงๆ น้อยกว่าเรื่องนี้เลยค่ะ",
+        "en": "That story has more ups and downs than this lift."
+      },
+      {
+        "th": "กระดาษสามเมตรนี้ไม่เห็นด้วยกับน้องทุกเซนติเมตรค่ะ",
+        "en": "All three metres of this printout disagree with you."
+      }
+    ],
+    "ally": {
+      "open": {
+        "th": "ไอ้น้อง! ยกสุดท้ายแล้ว! คะแนนตามอยู่ แต่พี่เห็นไฟในตาแก! หรือนั่นแสงจากจอว่าง!",
+        "en": "Kid! Final round! You are behind on points, but I see fire in your eyes! Or that is the empty screen!"
+      },
+      "right": {
+        "label": {
+          "th": "ชวนให้เขาพูดความจริงเรื่องรหัสผ่าน แบบพากย์มวยให้ลั่น",
+          "en": "Get him to confess about the password, in full boxing commentary"
+        },
+        "reply": {
+          "th": "สารภาพแบบพากย์สด... บ้าบิ่นที่สุดเท่าที่พี่เคยได้ยิน พี่เอา!",
+          "en": "A confession with live commentary... the most reckless thing I have ever heard. I am in!"
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ขอให้เขาหาคนมารับผิดแทน",
+          "en": "Ask him to find someone else to blame"
+        },
+        "reply": {
+          "th": "ได้เลย! พี่เสนอชื่อเด็กฝึกงาน! ...เดี๋ยว ปีที่แล้วพี่ก็ทำแบบนี้ รู้สึกแย่จัง",
+          "en": "Sure! I nominate the intern! ...Wait. I did that last year. Why do I feel awful?"
+        }
+      },
+      "payoff": {
+        "th": "พี่บอลตะโกน \"ผู้ที่แจกรหัสผ่านคือ... มุมแดง! ผมเองครับ!\" ทั้งห้องอึ้ง พี่นกขีดชื่อคุณออกหนึ่งบรรทัด",
+        "en": "Ball bellows, \"The man who gave out the password is... in the red corner! ME!\" The room is stunned. Nok crosses out one line with your name on it."
+      }
+    },
+    "gossip": {
+      "open": {
+        "th": "ผมมีเวลาห้านาที และมีเหตุผลสิบข้อที่จะยกเลิกสัญญา เชิญครับ",
+        "en": "I have five minutes and ten reasons to cancel this contract. Go ahead."
+      },
+      "right": {
+        "label": {
+          "th": "เสนอยืดงวดจ่ายให้ แลกกับการที่เขาช่วยพูดว่าทีมนี้คุ้ม",
+          "en": "Offer him easier payment dates if he tells them this team is worth it"
+        },
+        "reply": {
+          "th": "...คุณรู้ได้ยังไงว่าผมกำลังอยากได้แบบนั้น ไม่ต้องตอบครับ ตกลง",
+          "en": "...How did you know I needed exactly that? Do not answer. Deal."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "เล่ามุกเรื่องลูกค้าขี้เหนียว",
+          "en": "Tell him a joke about stingy clients"
+        },
+        "reply": {
+          "th": "(เงียบเจ็ดวินาที) ผมจะเล่ามุกนี้ให้ฝ่ายบัญชีผมฟัง เขาจะร้องไห้ครับ",
+          "en": "(seven seconds of silence) I will tell that one to my accountant. He will cry."
+        }
+      },
+      "payoff": {
+        "th": "คุณวิคเตอร์ยกมือ \"ผมดูงานมาสี่บริษัท ที่นี่ที่เดียวที่กล้าพังต่อหน้าผม ผมอยู่ต่อครับ\" พี่นกเผลอทำปากกาหล่น",
+        "en": "Victor raises a hand. \"I have visited four companies. Only this one dared to crash in front of me. I am staying.\" Nok drops her pen."
+      }
+    },
+    "secret": {
+      "picks": ["c1-name", "c3-luck"]
+    },
+    "wordsEn": {
+      "must": [
+        "secret mission",
+        "GPS",
+        "chaos test",
+        "moving pillar",
+        "rehearsal",
+        "resting my eyes"
+      ],
+      "banned": ["overslept", "asleep", "gossip", "deleted", "crashed", "sorry"]
+    }
+  }
+}

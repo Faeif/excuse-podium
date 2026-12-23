@@ -44,6 +44,12 @@ map $http_x_forwarded_proto $ep_forwarded_proto {
   ""      $scheme;
 }
 
+# Cloud Run appends the visitor's address last; without it every visitor shares one rate limit.
+map $http_x_forwarded_for $ep_visitor_ip {
+  default                          $remote_addr;
+  "~(?<ep_last_hop>[^,\s]+)\s*$"  $ep_last_hop;
+}
+
 server {
   listen ${PORT};
   server_name _;
@@ -70,6 +76,7 @@ server {
     proxy_set_header X-Forwarded-Host $host;
     proxy_set_header X-Forwarded-Proto $ep_forwarded_proto;
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Real-IP $ep_visitor_ip;
     proxy_buffering off;
     proxy_cache off;
     proxy_read_timeout 3600s;

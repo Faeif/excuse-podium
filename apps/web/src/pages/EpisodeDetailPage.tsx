@@ -1,5 +1,4 @@
 import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
-import type { PlayMode } from '@ep/contracts'
 import { motion } from 'motion/react'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -15,6 +14,8 @@ import { castPortrait, EpisodeBanner } from '../features/episodes/EpisodeCast.ts
 import { ModePills } from '../features/episodes/ModePills.tsx'
 import { RoomSetup } from '../features/room-setup/RoomSetup.tsx'
 import { usePlayModes } from '../features/room-setup/usePlayModes.ts'
+import { SoloPlayLinks } from '../features/solo/SoloPlayLinks.tsx'
+import { readSoloSave, SOLO_ENDINGS } from '../features/solo/soloSave.ts'
 import {
   PLAYER_NAME_MAX_CHARS,
   readSavedPlayerName,
@@ -181,8 +182,8 @@ export function EpisodeDetailPage() {
 function EpisodeHero({ stage }: { stage: StageView }) {
   const { t } = useTranslation()
   const { modes } = usePlayModes()
-  const [setupMode, setSetupMode] = useState<PlayMode | null>(null)
-  const closeSetup = () => setSetupMode(null)
+  const [setupOpen, setSetupOpen] = useState(false)
+  const [{ endings }] = useState(() => readSoloSave(stage.spec.id))
 
   return (
     <>
@@ -199,21 +200,17 @@ function EpisodeHero({ stage }: { stage: StageView }) {
             {t('episodes.situations', { ns: 'entry', count: stage.spec.situations.length })}
           </Pill>
           <Pill>{t('pages.detail.multilingualBadge')}</Pill>
+          {endings.length > 0 && (
+            <Pill tone="marquee">
+              {t('found', { ns: 'solo', found: endings.length, total: SOLO_ENDINGS })}
+            </Pill>
+          )}
         </div>
         <div className="flex w-full flex-wrap gap-3">
-          <Button size="lg" className="max-sm:w-full" onClick={() => setSetupMode('party')}>
+          <Button size="lg" className="max-sm:w-full" onClick={() => setSetupOpen(true)}>
             {t('pages.detail.hostPartyCta')}
           </Button>
-          {modes.includes('solo') && (
-            <Button
-              size="lg"
-              variant="saved"
-              className="max-sm:w-full"
-              onClick={() => setSetupMode('solo')}
-            >
-              {t('pages.detail.soloLiveCta')}
-            </Button>
-          )}
+          {modes.includes('solo') && <SoloPlayLinks storyId={stage.spec.id} variant="saved" />}
           <Link
             href={`/create?remixOf=${stage.spec.id}`}
             className={`${buttonClass('ghost')} max-sm:w-full`}
@@ -223,9 +220,13 @@ function EpisodeHero({ stage }: { stage: StageView }) {
         </div>
       </EpisodeBanner>
 
-      <Modal open={setupMode !== null} onClose={closeSetup} title={t('pages.roomSetup.heading')}>
+      <Modal
+        open={setupOpen}
+        onClose={() => setSetupOpen(false)}
+        title={t('pages.roomSetup.heading')}
+      >
         <div className="max-h-[70dvh] overflow-y-auto">
-          <RoomSetup stageFixed initialStage={stage.spec.id} initialMode={setupMode ?? 'party'} />
+          <RoomSetup stageFixed initialStage={stage.spec.id} />
         </div>
       </Modal>
     </>

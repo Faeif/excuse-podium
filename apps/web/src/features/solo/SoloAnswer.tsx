@@ -1,4 +1,5 @@
-import type { SoloTurnResponse } from '@ep/contracts'
+import { matchesLiveWord, type SoloTurnResponse } from '@ep/contracts'
+import { normalizeLocale } from '@ep/i18n'
 import { motion } from 'motion/react'
 import { useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -6,6 +7,8 @@ import { play } from '../../sfx/sfx.ts'
 import { Button } from '../../ui/Button.tsx'
 import { TextArea } from '../../ui/Field.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
+import { canDictate } from './dictation.ts'
+import { type MicState, useDictation } from './useDictation.ts'
 
 type Answer = Extract<SoloTurnResponse['next'], { kind: 'answer' }>
 type Say = NonNullable<Answer['say']>
@@ -18,18 +21,20 @@ const TONE = {
 } as const
 
 interface SoloAnswerProps {
+  storyId: string
   answer: Answer
   sending: boolean
   onPick: (option: number) => void
   onSay: (text: string) => void
 }
 
-export function SoloAnswer({ answer, sending, onPick, onSay }: SoloAnswerProps) {
+export function SoloAnswer({ storyId, answer, sending, onPick, onSay }: SoloAnswerProps) {
   const { t } = useTranslation('solo')
   const [ownWords, setOwnWords] = useState(false)
   if (ownWords && answer.say) {
     return (
       <OwnWords
+        storyId={storyId}
         say={answer.say}
         sending={sending}
         onSay={onSay}
@@ -71,7 +76,7 @@ export function SoloAnswer({ answer, sending, onPick, onSay }: SoloAnswerProps) 
       </ul>
       {answer.say && (
         <Button variant="danger" disabled={sending} onClick={() => setOwnWords(true)}>
-          <Sticker id="sticker.pencil" size="xs" />
+          <Sticker id="sticker.mic" size="xs" />
           {t('sayInstead')}
         </Button>
       )}
@@ -80,21 +85,28 @@ export function SoloAnswer({ answer, sending, onPick, onSay }: SoloAnswerProps) 
 }
 
 function OwnWords({
+  storyId,
   say,
   sending,
   onSay,
   onBack,
 }: {
+  storyId: string
   say: Say
   sending: boolean
   onSay: (text: string) => void
   onBack: () => void
 }) {
-  const { t } = useTranslation('solo')
+  const { t, i18n } = useTranslation('solo')
   const [text, setText] = useState('')
+  const [hasMic] = useState(canDictate)
+  const { mic, start, stop } = useDictation(storyId, normalizeLocale(i18n.language), (heard) =>
+    setText(heard.slice(0, say.maxChars)),
+  )
+  const micBusy = mic.status === 'opening' || mic.status === 'on' || mic.status === 'finishing'
   const box = useRef<HTMLTextAreaElement>(null)
   const rules = useId()
-  const ready = text.trim().length > 0 && !sending
+  const ready = text.trim().length > 0 && !sending && !micBusy
   const addWord = (word: string) => {
     setText((current) => `${current}${current && !current.endsWith(' ') ? ' ' : ''}${word}`)
     box.current?.focus()
@@ -114,9 +126,9 @@ function OwnWords({
             <li key={word}>
               <button
                 type="button"
-                disabled={used}
+                disabled={used || micBusy}
                 onClick={() => addWord(word)}
-                className="min-h-11 cursor-pointer rounded-pill border-2 border-saved px-3 font-display text-label font-bold text-cream hover:bg-saved hover:text-ink focus-visible:outline-3 focus-visible:outline-cream disabled:cursor-default disabled:border-cream/20 disabled:bg-transparent disabled:text-muted disabled:line-through"
+                className={`min-h-11 cursor-pointer rounded-pill border-2 px-3 font-display text-label font-bold enabled:hover:bg-saved enabled:hover:text-ink focus-visible:outline-3 focus-visible:outline-cream disabled:cursor-default ${used ? 'border-cream/20 text-muted line-through' : matchesLiveWord(text, word) ? 'border-saved bg-saved text-ink' : 'border-saved text-cream'}`}
               >
                 {word}
               </button>
@@ -133,7 +145,8 @@ function OwnWords({
         rows={2}
         value={text}
         maxLength={say.maxChars}
-        autoFocus
+        readOnly={micBusy}
+        autoFocus={!hasMic}
         aria-label={t('placeholder', { name: say.to })}
         aria-describedby={rules}
         placeholder={t('placeholder', { name: say.to })}
@@ -145,6 +158,15 @@ function OwnWords({
         }}
         className="resize-none text-lead"
       />
+      {hasMic && (
+        <MicButton
+          mic={mic}
+          disabled={sending}
+          onStart={start}
+          onStop={stop}
+          retake={text !== ''}
+        />
+      )}
       <div className="flex items-center justify-between gap-2">
         <Button variant="ghost" size="sm" onClick={onBack}>
           {t('backToPick')}
@@ -154,5 +176,55 @@ function OwnWords({
         </Button>
       </div>
     </form>
+  )
+}
+
+function MicButton({
+  mic,
+  disabled,
+  retake,
+  onStart,
+  onStop,
+}: {
+  mic: MicState
+  disabled: boolean
+  retake: boolean
+  onStart: () => void
+  onStop: () => void
+}) {
+  const { t } = useTranslation('solo')
+  const problem = mic.status === 'failed' || mic.status === 'silent' ? mic.status : null
+  return (
+    <div className="flex flex-col gap-2">
+      {mic.status === 'on' ? (
+        <Button size="lg" variant="saved" onClick={onStop}>
+          <span
+            aria-hidden="true"
+            className="size-3 animate-pulse rounded-pill bg-onair motion-reduce:animate-none"
+          />
+          {t('mic.stop', { left: mic.left })}
+        </Button>
+      ) : (
+        <Button
+          size="lg"
+          disabled={disabled || mic.status === 'opening' || mic.status === 'finishing'}
+          onClick={onStart}
+        >
+          <Sticker id="sticker.mic" size="xs" />
+          {t(
+            mic.status === 'opening' || mic.status === 'finishing'
+              ? `mic.${mic.status}`
+              : retake
+                ? 'mic.again'
+                : 'mic.start',
+          )}
+        </Button>
+      )}
+      {problem && (
+        <p role="alert" className="text-center text-small text-cream">
+          {t(`mic.${problem}`)}
+        </p>
+      )}
+    </div>
   )
 }

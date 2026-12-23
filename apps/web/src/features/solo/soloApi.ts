@@ -1,4 +1,6 @@
-import { type SoloTurnRequest, SoloTurnResponse } from '@ep/contracts'
+import { type Locale, type SoloTurnRequest, SoloTurnResponse } from '@ep/contracts'
+import { z } from 'zod'
+import { readSttToken, type SonioxSttSessionConfig } from '../../voice/sonioxClient.ts'
 
 const REQUEST_TIMEOUT_MS = 10_000
 
@@ -18,4 +20,21 @@ export async function sendSoloMove(
   if (response.status === 404) return null
   if (!response.ok) throw new Error(`solo turn ${response.status}`)
   return SoloTurnResponse.parse(await response.json())
+}
+
+const SoloMic = z.looseObject({ speakSeconds: z.number().int().positive() })
+
+export async function openSoloMic(
+  id: string,
+  locale: Locale,
+): Promise<{ stt: SonioxSttSessionConfig; speakSeconds: number }> {
+  const response = await fetch(`/api/solo/${encodeURIComponent(id)}/mic`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ locale }),
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  })
+  if (!response.ok) throw new Error(`solo mic ${response.status}`)
+  const json: unknown = await response.json()
+  return { stt: readSttToken(json), speakSeconds: SoloMic.parse(json).speakSeconds }
 }

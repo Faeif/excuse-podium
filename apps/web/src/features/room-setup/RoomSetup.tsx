@@ -14,23 +14,21 @@ import { StagePoster, StageThumbnails } from './StagePicker.tsx'
 import { createRoom } from './setup.ts'
 import { usePlayModes } from './usePlayModes.ts'
 
+/** Playing alone needs no room, so it is not offered here. */
+type RoomPlayMode = Exclude<PlayMode, 'solo'>
+
 const MODE = {
   party: {
     label: 'pages.roomSetup.modeParty',
     hint: 'pages.roomSetup.modePartyHint',
     sticker: 'sticker.tv',
   },
-  solo: {
-    label: 'pages.roomSetup.modeSolo',
-    hint: 'pages.roomSetup.modeSoloHint',
-    sticker: 'sticker.robot',
-  },
   online: {
     label: 'pages.roomSetup.modeOnline',
     hint: 'pages.roomSetup.modeOnlineHint',
     sticker: 'sticker.globe',
   },
-} as const satisfies Record<PlayMode, { label: string; hint: string; sticker: AssetId }>
+} as const satisfies Record<RoomPlayMode, { label: string; hint: string; sticker: AssetId }>
 const NOTICE = 'rounded-md border-2 border-marquee bg-ink p-3 font-display text-label font-bold'
 type SubmitState = 'idle' | 'pending' | 'auth' | 'rateLimit' | 'failed' | 'unknown'
 
@@ -74,9 +72,9 @@ function ModeCards({
   selected,
   select,
 }: {
-  modes: readonly PlayMode[]
-  selected: PlayMode | undefined
-  select: (mode: PlayMode) => void
+  modes: readonly RoomPlayMode[]
+  selected: RoomPlayMode | undefined
+  select: (mode: RoomPlayMode) => void
 }) {
   const { t } = useTranslation()
   return (
@@ -116,13 +114,11 @@ function ModeCards({
 export function RoomSetup({
   initialStage,
   createdEpisode,
-  initialMode = 'party',
   previewCode,
   stageFixed = false,
 }: {
   initialStage: string
   createdEpisode?: SharedEpisode
-  initialMode?: PlayMode
   previewCode?: string
   stageFixed?: boolean
 }) {
@@ -132,8 +128,9 @@ export function RoomSetup({
   const [locale, setLocale] = useState(
     createdEpisode?.text.locale ?? normalizeLocale(i18n.language),
   )
-  const { modes, configError } = usePlayModes()
-  const [selectedMode, setMode] = useState<PlayMode>(initialMode)
+  const { modes: allModes, configError } = usePlayModes()
+  const modes = allModes.filter((mode) => mode !== 'solo')
+  const [selectedMode, setMode] = useState<RoomPlayMode>('party')
   const mode = modes.includes(selectedMode) ? selectedMode : modes[0]
   const [chosenFlow, setChosenFlow] = useState<RoundFlow>()
   const [turnOrder, setTurnOrder] = useState<TurnOrder>(defaultTurnOrder)
@@ -181,7 +178,7 @@ export function RoomSetup({
           )}
         </div>
         <div className="flex min-w-0 flex-col gap-5 @min-[52rem]:col-start-1 @min-[52rem]:row-span-2 @min-[52rem]:row-start-1">
-          <ModeCards modes={modes} selected={mode} select={setMode} />
+          {modes.length > 1 && <ModeCards modes={modes} selected={mode} select={setMode} />}
           <div className="overflow-hidden rounded-card border-2 border-cream/20 bg-ink-soft">
             <SettingRow
               label={t('turnOrder.label', { ns: 'entry' })}
