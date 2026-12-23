@@ -168,6 +168,9 @@ function SoloEntry({ storyId }: { storyId: string }) {
         <Link href={`/room/new/setup?stage=${storyId}`} className={buttonClass('secondary', 'lg')}>
           {t('withFriends')}
         </Link>
+        <Link href={`/create/new?from=${storyId}`} className={buttonClass('ghost', 'lg')}>
+          {t('start.fromThis', { ns: 'studio' })}
+        </Link>
       </div>
     </>
   )

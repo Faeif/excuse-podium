@@ -26,6 +26,11 @@ describe('blocking a scene', () => {
     expect(Math.sign(a?.x ?? 0)).toBe(-Math.sign(c?.x ?? 0))
   })
 
+  test('nobody in the largest cast hides behind another', () => {
+    const places = blockScene(['a', 'b', 'c', 'd', 'e', 'f'], 'a').map(({ x }) => x)
+    expect(new Set(places).size).toBe(6)
+  })
+
   test('when nobody is speaking no one is pushed into the background', () => {
     expect(blockScene(['a', 'b'], null).every((mark) => mark.front)).toBe(true)
   })

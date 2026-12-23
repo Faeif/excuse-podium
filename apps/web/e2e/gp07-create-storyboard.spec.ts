@@ -86,7 +86,7 @@ test('GP-07 Create Wizard drafts, validates Story Board DAG, and publishes share
     return row ? route.fulfill({ json: row.episode }) : route.fulfill({ status: 404, json: {} })
   })
 
-  await page.goto('/create')
+  await page.goto('/create/party')
   await expect(page.getByPlaceholder(/ลืมวันครบรอบ/)).toHaveAttribute(
     'maxlength',
     String(CREATE_TEXT_LIMITS.idea),
@@ -173,7 +173,7 @@ test('when the AI cannot draft, the creator is told and keeps what they typed', 
   await page.route('**/api/create/draft', (route) =>
     route.fulfill({ status: 503, json: { error: 'INTERNAL_ERROR' } }),
   )
-  await page.goto('/create?lang=th')
+  await page.goto('/create/party?lang=th')
   const idea = page.getByPlaceholder(/ลืมวันครบรอบ/)
   await page.getByRole('button', { name: 'สุ่มไอเดีย' }).click()
   await expect(idea).not.toHaveValue('')

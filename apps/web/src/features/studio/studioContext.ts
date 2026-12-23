@@ -1,0 +1,44 @@
+import type { CreatedStory } from '@ep/contracts'
+import { createContext, useContext } from 'react'
+import type { Edit } from './storyEdit.ts'
+
+export const STUDIO_TABS = ['scenes', 'cast', 'meters', 'endings', 'rules'] as const
+export type StudioTab = (typeof STUDIO_TABS)[number]
+
+/** What the creator is working on. The stage, the map and the panel all follow it. */
+export interface Spot {
+  tab: StudioTab
+  scene: string
+  line: number
+  cast: string
+  ending: string
+}
+
+interface Studio {
+  story: CreatedStory
+  /** Changes with the same `field` in a row are undone together. */
+  edit: (change: Edit, field?: string) => void
+  spot: Spot
+  goTo: (spot: Partial<Spot>) => void
+}
+
+export const StudioContext = createContext<Studio | null>(null)
+
+export function useStudioContext(): Studio {
+  const studio = useContext(StudioContext)
+  if (!studio) throw new Error('outside the studio')
+  return studio
+}
+
+/** The chosen items, or the first ones when undo took the chosen ones away. */
+export function chosen({ story, spot }: Pick<Studio, 'story' | 'spot'>) {
+  const pick = <T extends { id: string }>(list: readonly T[], id: string) =>
+    list.find((item) => item.id === id) ?? (list[0] as T)
+  const scene = pick(story.scenes, spot.scene)
+  return {
+    scene,
+    line: Math.min(spot.line, scene.lines.length - 1),
+    member: pick(story.cast, spot.cast),
+    ending: pick(story.endings, spot.ending),
+  }
+}

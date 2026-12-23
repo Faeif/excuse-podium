@@ -1,0 +1,201 @@
+import {
+  type CreatedStory,
+  type SavedStory,
+  type StoryProblem,
+  unreachedEndings,
+} from '@ep/contracts'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Link } from 'wouter'
+import { Button, buttonClass } from '../../ui/Button.tsx'
+import { publishMyStory } from '../create/madeStories.ts'
+import { PublishedCard } from '../create/PublishedCard.tsx'
+import { loginPath } from '../entry/returnPath.ts'
+import { type Spot, useStudioContext } from './studioContext.ts'
+
+interface PublishDialogProps {
+  problems: readonly StoryProblem[]
+  saved: SavedStory | null
+  signedIn: boolean
+  persist: () => Promise<SavedStory | null>
+  onPublished: (saved: SavedStory) => void
+  onPlay: () => void
+  onClose: () => void
+}
+
+/** The way out to other players: fix what is missing, play it once, publish. */
+export function PublishDialog(props: PublishDialogProps) {
+  const { problems, saved, signedIn, persist, onPublished, onPlay, onClose } = props
+  const { t } = useTranslation('studio')
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [state, setState] = useState<'idle' | 'publishing' | 'failed' | 'done'>('idle')
+  useEffect(() => dialog.current?.showModal(), [])
+  const isWritten = problems.length === 0
+  const publish = async () => {
+    setState('publishing')
+    const current = await persist()
+    if (!current) return setState('failed')
+    try {
+      onPublished(await publishMyStory(current.id))
+      setState('done')
+    } catch {
+      setState('failed')
+    }
+  }
+  return (
+    <dialog
+      ref={dialog}
+      aria-label={t('publish.heading')}
+      onClose={onClose}
+      className="m-auto max-h-[92dvh] w-[min(32rem,94vw)] flex-col gap-4 overflow-y-auto rounded-card border-3 border-ink bg-ink-soft p-5 text-cream shadow-stage backdrop:bg-ink/80 open:flex"
+    >
+      <header className="flex items-center justify-between gap-3">
+        <h2 className="font-display text-title font-black italic">{t('publish.heading')}</h2>
+        <Button size="sm" variant="ghost" onClick={() => dialog.current?.close()}>
+          {t('close')}
+        </Button>
+      </header>
+      {state === 'done' && saved ? (
+        <PublishedCard sharePath={`/s/${saved.slug}`} />
+      ) : (
+        <>
+          <Check isDone={isWritten} text={t('publish.written')}>
+            {isWritten ? (
+              <LostEndings />
+            ) : (
+              <ProblemList problems={problems} onGo={() => dialog.current?.close()} />
+            )}
+          </Check>
+          {signedIn ? (
+            <Check isDone={saved?.finished ?? false} text={t('publish.finished')}>
+              <Button size="sm" variant="secondary" disabled={!isWritten} onClick={onPlay}>
+                {t('publish.play')}
+              </Button>
+            </Check>
+          ) : (
+            <Check isDone={false} text={t('publish.signIn')}>
+              <Link href={loginPath('/create/new')} className={buttonClass('secondary', 'sm')}>
+                {t('publish.signInCta')}
+              </Link>
+            </Check>
+          )}
+          {state === 'failed' && (
+            <p role="alert" className="text-label font-bold text-onair">
+              {t('publish.failed')}
+            </p>
+          )}
+          <Button
+            size="lg"
+            disabled={!isWritten || !saved?.finished || state === 'publishing'}
+            onClick={() => void publish()}
+          >
+            {t(
+              state === 'publishing'
+                ? 'publish.publishing'
+                : saved?.version
+                  ? 'publish.again'
+                  : 'publish.publish',
+            )}
+          </Button>
+          {saved?.version && (
+            <Link href={`/s/${saved.slug}`} className="text-center text-label underline">
+              {t('publish.open')}
+            </Link>
+          )}
+        </>
+      )}
+    </dialog>
+  )
+}
+
+function Check({
+  isDone,
+  text,
+  children,
+}: {
+  isDone: boolean
+  text: string
+  children: React.ReactNode
+}) {
+  const { t } = useTranslation('studio')
+  return (
+    <section className="flex gap-3">
+      <span
+        role="img"
+        aria-label={t(isDone ? 'publish.done' : 'publish.todo')}
+        className={`flex size-8 shrink-0 items-center justify-center rounded-pill font-display text-label font-black ${isDone ? 'bg-saved text-ink' : 'border-2 border-cream/40 text-cream-dim'}`}
+      >
+        {isDone ? '✓' : ''}
+      </span>
+      <div className="flex min-w-0 flex-1 flex-col items-start gap-2">
+        <h3 className="font-display text-label font-bold">{text}</h3>
+        {children}
+      </div>
+    </section>
+  )
+}
+
+/** Where a problem is, in the creator's own words, and how to get there. */
+function locate(
+  story: CreatedStory,
+  at: string,
+): { spot: Partial<Spot>; name: string | undefined } {
+  const scene = story.scenes.findIndex(({ id }) => id === at)
+  if (scene >= 0) {
+    return {
+      spot: { tab: 'scenes', scene: at, line: 0 },
+      name: story.scenes[scene]?.name || String(scene + 1),
+    }
+  }
+  const ending = story.endings.find(({ id }) => id === at)
+  if (ending) return { spot: { tab: 'endings', ending: at }, name: ending.title }
+  const member = story.cast.find(({ id }) => id === at)
+  if (member) return { spot: { tab: 'cast', cast: at }, name: member.name }
+  const meter = story.meters.find(({ id }) => id === at)
+  if (meter) return { spot: { tab: 'meters' }, name: meter.label }
+  return { spot: { tab: 'rules' }, name: undefined }
+}
+
+function ProblemList({ problems, onGo }: { problems: readonly StoryProblem[]; onGo: () => void }) {
+  const { story, goTo } = useStudioContext()
+  const { t } = useTranslation('studio')
+  return (
+    <ul className="flex max-h-60 w-full flex-col gap-1 overflow-y-auto">
+      {problems.map(({ code, at }) => {
+        const { spot, name } = locate(story, at)
+        return (
+          <li key={`${code}-${at}`}>
+            <button
+              type="button"
+              onClick={() => {
+                goTo(spot)
+                onGo()
+              }}
+              className="flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-md bg-ink px-3 py-2 text-left text-small hover:bg-ink/60 focus-visible:outline-3 focus-visible:outline-cream"
+            >
+              <strong className="shrink-0 font-display text-marquee">
+                {t(`tab.${spot.tab ?? 'rules'}`)}
+                {name && ` · ${name}`}
+              </strong>
+              <span>{t(`problem.${code}`)}</span>
+            </button>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+/** Not a mistake, but a creator wants to know when nobody can ever see an ending. */
+function LostEndings() {
+  const { story } = useStudioContext()
+  const { t } = useTranslation('studio')
+  const lost = useMemo(() => unreachedEndings(story) ?? [], [story])
+  if (lost.length === 0) return null
+  const titles = story.endings.filter(({ id }) => lost.includes(id)).map(({ title }) => title)
+  return (
+    <p className="text-small text-marquee">
+      {t('publish.lostEndings', { titles: titles.join(', ') })}
+    </p>
+  )
+}

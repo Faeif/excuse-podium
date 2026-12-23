@@ -10,6 +10,7 @@ import {
 } from '../features/create/savedEpisodes.ts'
 import { loginPath } from '../features/entry/returnPath.ts'
 import { MatchHistory } from '../features/episodes/MatchHistory.tsx'
+import { MyStories } from '../features/studio/MyStories.tsx'
 import { useSession } from '../lib/auth-client.ts'
 import { Button, buttonClass } from '../ui/Button.tsx'
 import { StageFrame } from '../ui/StageFrame.tsx'
@@ -37,7 +38,10 @@ export function MyEpisodesPage() {
         {isPending ? (
           <p role="status">{t('mine.loading')}</p>
         ) : signedIn ? (
-          <EpisodeLibrary />
+          <>
+            <MyStories />
+            <EpisodeLibrary />
+          </>
         ) : (
           <Prompt sticker="sticker.login" text={t('mine.signedOut')}>
             <Link href={loginPath('/episodes/mine')} className={buttonClass('primary', 'lg')}>

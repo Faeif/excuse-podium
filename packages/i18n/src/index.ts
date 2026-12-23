@@ -3,19 +3,23 @@ import enCommon from '../messages/en/common.json' with { type: 'json' }
 import enCreate from '../messages/en/create.json' with { type: 'json' }
 import enEntry from '../messages/en/entry.json' with { type: 'json' }
 import enHost from '../messages/en/host.json' with { type: 'json' }
+import enLibrary from '../messages/en/library.json' with { type: 'json' }
 import enLobby from '../messages/en/lobby.json' with { type: 'json' }
 import enPhone from '../messages/en/phone.json' with { type: 'json' }
 import enSettings from '../messages/en/settings.json' with { type: 'json' }
 import enSolo from '../messages/en/solo.json' with { type: 'json' }
+import enStudio from '../messages/en/studio.json' with { type: 'json' }
 import thCards from '../messages/th/cards.json' with { type: 'json' }
 import thCommon from '../messages/th/common.json' with { type: 'json' }
 import thCreate from '../messages/th/create.json' with { type: 'json' }
 import thEntry from '../messages/th/entry.json' with { type: 'json' }
 import thHost from '../messages/th/host.json' with { type: 'json' }
+import thLibrary from '../messages/th/library.json' with { type: 'json' }
 import thLobby from '../messages/th/lobby.json' with { type: 'json' }
 import thPhone from '../messages/th/phone.json' with { type: 'json' }
 import thSettings from '../messages/th/settings.json' with { type: 'json' }
 import thSolo from '../messages/th/solo.json' with { type: 'json' }
+import thStudio from '../messages/th/studio.json' with { type: 'json' }
 
 export const SOURCE_LOCALE = 'th'
 export const SUPPORTED_LOCALES = ['th', 'en'] as const
@@ -38,6 +42,8 @@ type Messages = {
   create: typeof thCreate
   settings: typeof thSettings
   solo: typeof thSolo
+  studio: typeof thStudio
+  library: typeof thLibrary
   phone: typeof thPhone
 }
 
@@ -52,6 +58,8 @@ export const resources: Record<SupportedLocale, Messages> = {
     create: thCreate,
     settings: thSettings,
     solo: thSolo,
+    studio: thStudio,
+    library: thLibrary,
     phone: thPhone,
   },
   en: {
@@ -63,6 +71,8 @@ export const resources: Record<SupportedLocale, Messages> = {
     create: enCreate,
     settings: enSettings,
     solo: enSolo,
+    studio: enStudio,
+    library: enLibrary,
     phone: enPhone,
   },
 }

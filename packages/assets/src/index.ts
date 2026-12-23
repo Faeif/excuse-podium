@@ -51,6 +51,7 @@ export const audioManifest: Record<AudioAssetId, AudioAssetEntry> = audioManifes
   AudioAssetEntry
 >
 
+export const assetIds = Object.keys(manifest) as AssetId[]
 export const hasAsset = (id: string): id is AssetId => id in entries
 export const hasAudioAsset = (id: string): id is AudioAssetId => id in audioManifest
 

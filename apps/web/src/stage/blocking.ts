@@ -6,7 +6,7 @@ export interface StageMark {
   front: boolean
 }
 
-const BEHIND_X = [-34, 34, -44, 44] as const
+const BEHIND_X = [-34, 34, -44, 44, -22] as const
 
 /** Decides where everyone stands, so the audience always knows who is talking. */
 export function blockScene(ids: readonly string[], speakerId: string | null): StageMark[] {

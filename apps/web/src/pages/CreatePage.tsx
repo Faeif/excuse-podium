@@ -1,165 +1,170 @@
-import { CREATE_TEXT_LIMITS } from '@ep/contracts'
-import { type Dispatch, type SetStateAction, useRef, useState } from 'react'
+import { assetUrl, hasAsset } from '@ep/assets'
+import { type ReactNode, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useSearch } from 'wouter'
+import { Link, Redirect, useSearch } from 'wouter'
+import { pickLocale } from '../components/StageLorePanels.tsx'
 import { stages } from '../content.ts'
-import { EpisodeCreateWizard } from '../features/create/EpisodeCreateWizard.tsx'
+import { useCatalog } from '../features/catalog/useCatalog.ts'
+import { MyStories } from '../features/studio/MyStories.tsx'
+import { readLocalDraft } from '../features/studio/useStudio.ts'
+import { useSession } from '../lib/auth-client.ts'
+import { keepThaiWords } from '../lib/thaiWrap.ts'
 import { Input } from '../ui/Field.tsx'
-import { Button, Card, Pill, StageFrame } from '../ui/index.ts'
+import { Button, StageFrame, Sticker } from '../ui/index.ts'
 
-const STEPS = [
-  { id: 1, labelKey: 'pages.create.step1Label' },
-  { id: 2, labelKey: 'pages.create.step2Label' },
-  { id: 3, labelKey: 'pages.create.step3Label' },
-  { id: 4, labelKey: 'pages.create.step4Label' },
-] as const
+const SHOWN_AT_FIRST = 12
 
-const STEP_TONE = {
-  before: 'border-saved text-saved',
-  current: 'border-ink bg-marquee text-ink',
-  after: 'border-cream/20 text-cream-dim hover:text-cream',
-} as const
-
-const MAX_DIRECTOR_NOTES = 6
-
-interface DirectorNote {
-  id: number
-  text: string
-}
-
-function DirectorNotesSection({
-  notes,
-  setNotes,
-}: {
-  notes: DirectorNote[]
-  setNotes: Dispatch<SetStateAction<DirectorNote[]>>
-}) {
-  const { t } = useTranslation()
-  const nextId = useRef(1)
-
-  const update = (id: number, text: string) =>
-    setNotes((prev) => prev.map((n) => (n.id === id ? { ...n, text } : n)))
-  const remove = (id: number) => setNotes((prev) => prev.filter((n) => n.id !== id))
-  const add = () => {
-    const id = nextId.current++
-    setNotes((prev) => (prev.length >= MAX_DIRECTOR_NOTES ? prev : [...prev, { id, text: '' }]))
-  }
-
+/** Where making a story starts: from nothing, from one that exists, or where you left off. */
+export function CreatePage() {
+  const { t } = useTranslation('studio')
+  const search = useSearch()
+  const { data: session } = useSession()
+  const [left] = useState(readLocalDraft)
+  // Links from before party episodes had a page of their own.
+  if (new URLSearchParams(search).has('remixOf'))
+    return <Redirect to={`/create/party?${search}`} replace />
   return (
-    <Card variant="surface" className="flex flex-col gap-3 border-logic">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-display text-title font-extrabold text-cream">
-          {t('pages.create.directorNotesTitle')}
-        </h2>
-        <Pill tone="logic">{t('pages.create.directorNotesLock')}</Pill>
+    <StageFrame>
+      <div className="flex flex-col gap-10">
+        <header className="flex flex-col gap-2">
+          <h1 className="font-display text-display font-black text-balance italic sm:text-hero">
+            {t('start.heading')}
+          </h1>
+          <p className="max-w-2xl text-lead text-cream-dim">{t('start.intro')}</p>
+        </header>
+        <div className="grid gap-4 md:grid-cols-[1.6fr_1fr]">
+          <Door
+            href="/create/new"
+            title={t(left ? 'start.continue' : 'start.blank')}
+            hint={
+              left
+                ? t('start.continueHint', { title: left.title || t('empty.title') })
+                : t('start.blankHint')
+            }
+            tone="border-ink bg-marquee text-ink shadow-offset-onair"
+          >
+            <Sticker id="sticker.clapper" size="lg" />
+          </Door>
+          <Door
+            href="/create/party"
+            title={t('start.party')}
+            hint={t('start.partyHint')}
+            tone="border-cream/25 bg-ink-soft hover:border-marquee"
+          >
+            <Sticker id="sticker.party" size="lg" />
+          </Door>
+        </div>
+        {session?.user && <MyStories />}
+        <CopyShelf />
       </div>
-      <p className="text-small text-cream-dim">{t('pages.create.directorNotesLockBody')}</p>
-      <ol className="flex flex-col gap-2">
-        {notes.map((note, index) => (
-          <li key={note.id} className="flex items-center gap-2">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-pill border-2 border-ink bg-logic font-display text-label font-black text-cream">
-              {index + 1}
-            </span>
-            <Input
-              value={note.text}
-              maxLength={CREATE_TEXT_LIMITS.directorNote}
-              aria-label={t('pages.create.directorNoteLabel', { n: index + 1 })}
-              placeholder={t('pages.create.directorNotePlaceholder')}
-              onChange={(e) => update(note.id, e.target.value)}
-              className="flex-1"
-            />
-            <Button
-              type="button"
-              aria-label={t('pages.create.directorNoteRemove', { n: index + 1 })}
-              onClick={() => remove(note.id)}
-              variant="secondary"
-              size="sm"
-            >
-              ✕
-            </Button>
-          </li>
-        ))}
-      </ol>
-      <div className="flex items-center justify-between gap-2">
-        <Button
-          size="sm"
-          variant="secondary"
-          disabled={notes.length >= MAX_DIRECTOR_NOTES}
-          onClick={add}
-        >
-          {t('pages.create.directorNoteAdd')}
-        </Button>
-        <span className="font-display text-micro font-bold tabular-nums text-cream-dim">
-          {t('pages.create.directorNotesCount', { count: notes.length, max: MAX_DIRECTOR_NOTES })}
-        </span>
-      </div>
-    </Card>
+    </StageFrame>
   )
 }
 
-export function CreatePage() {
-  const { t } = useTranslation()
-  const search = useSearch()
-  const remixOf = new URLSearchParams(search).get('remixOf')
-  const sourceStage = remixOf ? stages.find((s) => s.spec.id === remixOf) : null
-  const [step, setStep] = useState<number>(1)
-  const [notes, setNotes] = useState<DirectorNote[]>([{ id: 0, text: '' }])
-
+function Door({
+  href,
+  title,
+  hint,
+  tone,
+  children,
+}: {
+  href: string
+  title: string
+  hint: string
+  tone: string
+  children: ReactNode
+}) {
   return (
-    <StageFrame>
-      <div className="flex flex-col gap-6">
-        {sourceStage && (
-          <Card
-            variant="surface"
-            className="flex flex-wrap items-center justify-between gap-2 border-marquee"
-          >
-            <div className="flex flex-wrap items-center gap-2">
-              <Pill tone="marquee">{t('pages.create.remixBadge')}</Pill>
-              <p className="font-display text-label font-bold text-cream">
-                {t('pages.create.remixBanner', { title: sourceStage.text.title })}
-              </p>
-            </div>
-          </Card>
-        )}
+    <Link
+      href={href}
+      className={`flex min-h-32 items-center gap-4 rounded-card border-3 p-5 transition-[translate,border-color] duration-fast hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-cream motion-reduce:transition-none ${tone}`}
+    >
+      {children}
+      <span className="flex min-w-0 flex-col">
+        <span className="font-display text-title font-black text-balance">
+          {keepThaiWords(title)}
+        </span>
+        <span className="text-body opacity-80">{hint}</span>
+      </span>
+    </Link>
+  )
+}
 
-        <header className="flex flex-wrap items-center justify-between gap-4">
-          <h1 className="font-display text-display font-black italic text-cream">
-            {sourceStage ? t('pages.create.titleRemix') : t('pages.create.titleNew')}
-          </h1>
-          <nav
-            aria-label={t('pages.create.stepsNavAria')}
-            className="grid grid-cols-4 gap-2 max-sm:w-full sm:flex sm:flex-wrap"
-          >
-            {STEPS.map(({ id, labelKey }) => (
-              <button
-                key={id}
-                type="button"
-                aria-label={t(labelKey)}
-                aria-current={id === step ? 'step' : undefined}
-                onClick={() => setStep(id)}
-                className={`flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-pill border-2 px-4 font-display text-label font-bold focus-visible:outline-3 focus-visible:outline-cream ${STEP_TONE[id === step ? 'current' : id < step ? 'before' : 'after']}`}
-              >
-                <span aria-hidden="true" className="sm:hidden">
-                  {id}
-                </span>
-                <span className="max-sm:hidden">{t(labelKey)}</span>
-              </button>
-            ))}
-          </nav>
-          <p className="w-full font-display text-lead font-bold text-marquee sm:hidden">
-            {STEPS.filter(({ id }) => id === step).map(({ labelKey }) => t(labelKey))}
-          </p>
-        </header>
-
-        <EpisodeCreateWizard
-          step={step}
-          onStepChange={setStep}
-          remixTitle={sourceStage?.text.title}
-          directorNotes={notes.map((note) => note.text)}
+/** Every built-in story, each one a finished example to change. */
+function CopyShelf() {
+  const { t, i18n } = useTranslation('studio')
+  const catalog = useCatalog()
+  const [search, setSearch] = useState('')
+  const [isOpen, setIsOpen] = useState(false)
+  const items = [
+    ...stages.map(({ spec, text }) => ({
+      id: spec.id,
+      title: text.title,
+      backdrop: spec.backdrop as string,
+      lead: undefined as string | undefined,
+    })),
+    ...(catalog.status === 'ready' ? catalog.catalog.items : []).map((item) => ({
+      id: item.id,
+      title: pickLocale(i18n.language, item.titleTh, item.titleEn),
+      backdrop: item.primaryBackdropId as string,
+      lead: item.leadAssetId as string | undefined,
+    })),
+  ].filter(({ title }) => title.toLowerCase().includes(search.trim().toLowerCase()))
+  const shown = isOpen || search ? items : items.slice(0, SHOWN_AT_FIRST)
+  return (
+    <section aria-labelledby="copy-heading" className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 id="copy-heading" className="font-display text-heading font-black italic">
+            {t('start.copyHeading')}
+          </h2>
+          <p className="text-body text-cream-dim">{t('start.copyHint')}</p>
+        </div>
+        <Input
+          type="search"
+          value={search}
+          aria-label={t('pick.search')}
+          placeholder={t('pick.search')}
+          onChange={(event) => setSearch(event.target.value)}
+          className="sm:w-64"
         />
-
-        {step === 3 && <DirectorNotesSection notes={notes} setNotes={setNotes} />}
       </div>
-    </StageFrame>
+      {catalog.status === 'error' && <p role="alert">{t('start.copyFailed')}</p>}
+      <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        {shown.map(({ id, title, backdrop, lead }) => (
+          <li key={id}>
+            <Link
+              href={`/create/new?from=${id}`}
+              className="relative isolate flex aspect-video flex-col justify-end overflow-hidden rounded-md border-3 border-ink-soft p-2 hover:border-marquee focus-visible:outline-3 focus-visible:outline-cream"
+            >
+              {hasAsset(backdrop) && (
+                <img
+                  src={assetUrl(backdrop, 512)}
+                  alt=""
+                  loading="lazy"
+                  className="absolute inset-0 -z-10 size-full object-cover brightness-60"
+                />
+              )}
+              {lead && hasAsset(lead) && (
+                <img
+                  src={assetUrl(lead, 256)}
+                  alt=""
+                  loading="lazy"
+                  className="absolute right-0 bottom-0 -z-10 h-[90%] object-contain"
+                />
+              )}
+              <span className="line-clamp-2 font-display text-label font-black text-cream text-shadow-lg">
+                {keepThaiWords(title)}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {shown.length < items.length && (
+        <Button variant="secondary" className="self-center" onClick={() => setIsOpen(true)}>
+          {t('start.more')}
+        </Button>
+      )}
+    </section>
   )
 }
