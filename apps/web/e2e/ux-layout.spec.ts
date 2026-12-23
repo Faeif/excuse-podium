@@ -1,6 +1,14 @@
 import { expect, type Page, test } from '@playwright/test'
 
-const ROUTES = ['/', '/episodes', '/episodes/classroom-r301', '/create', '/settings']
+const ROUTES = [
+  '/',
+  '/login',
+  '/episodes',
+  '/episodes/classroom-r301',
+  '/create',
+  '/settings',
+  '/terms',
+]
 
 async function mockConfig(page: Page, google: boolean) {
   await page.route('**/api/config', (route) =>
@@ -28,7 +36,7 @@ for (const width of [320, 390, 768, 1024, 1440]) {
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
         )
         expect(overflow, route).toBe(0)
-        if (route === '/') continue
+        if (route === '/' || route === '/login') continue
         const dock = page.getByRole('banner').first()
         const box = await dock.boundingBox()
         expect(box?.height, `${route} dock stays on one row`).toBeLessThan(72)
@@ -37,16 +45,6 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     })
   }
 }
-
-test('Google leads host sign-in and the email form opens on demand', async ({ page }) => {
-  await mockConfig(page, true)
-  await page.goto('/?lang=en')
-  await expect(page.getByRole('button', { name: 'Sign in with Google' })).toBeVisible()
-  const email = page.getByLabel('Email', { exact: true })
-  await expect(email).toBeHidden()
-  await page.getByRole('button', { name: 'Use email and password' }).click()
-  await expect(email).toBeVisible()
-})
 
 test('solo launch opens room setup with solo already chosen, above the dock', async ({ page }) => {
   await mockConfig(page, true)

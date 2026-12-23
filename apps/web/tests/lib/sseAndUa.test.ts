@@ -146,3 +146,32 @@ describe('SSE useReducer, clock offset, monotonic seq dedupe, & reconnect backof
     expect(isFakeRoomEnabled('?stage=dorm-night')).toBe(false)
   })
 })
+
+test('each speaker starts with a level meter and no leftover reactions', () => {
+  const snapshot = buildFakeRoomSnapshot('R327', 'classroom-r301', 'SHOWTIME')
+  const cheered = {
+    ...INITIAL_ROOM_STREAM_STATE,
+    lastSeq: 1,
+    reactions: [{ id: 'sticker.check' as const, count: 3 }],
+    snapshot: { ...snapshot, activeDefendantSeat: 1, believabilityPole: 40 },
+  }
+  const showtimeFor = (activeDefendantSeat: number) =>
+    roomStreamReducer(cheered, {
+      type: 'event',
+      receivedAtMs: 0,
+      event: {
+        type: 'phase.changed',
+        roomCode: 'R327',
+        seq: 2,
+        serverNow: snapshot.serverNow,
+        phase: 'SHOWTIME',
+        phaseEndsAt: null,
+        activeDefendantSeat,
+      },
+    })
+
+  expect(showtimeFor(1).reactions).toHaveLength(1)
+  expect(showtimeFor(1).snapshot?.believabilityPole).toBe(40)
+  expect(showtimeFor(2).reactions).toEqual([])
+  expect(showtimeFor(2).snapshot?.believabilityPole).toBe(0)
+})

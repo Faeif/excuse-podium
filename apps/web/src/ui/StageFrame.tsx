@@ -2,13 +2,15 @@ import { assetUrl } from '@ep/assets'
 import { motion } from 'motion/react'
 import { type ReactNode, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation } from 'wouter'
+import { Link, useLocation, useSearch } from 'wouter'
 import { CoinEnergyBar } from '../components/CoinEnergyBar.tsx'
 import { CoinShopModal } from '../components/CoinShopModal.tsx'
 import { PromoCodeModal } from '../components/PromoCodeModal.tsx'
 import { VipClubModal } from '../components/VipClubModal.tsx'
+import { loginPath } from '../features/entry/returnPath.ts'
 import { PhoneBottomNav } from '../features/phone-hub/PhoneBottomNav.tsx'
-import { signIn, useSession } from '../lib/auth-client.ts'
+import { useLiveTalkEnabled } from '../features/room-setup/useLiveTalkEnabled.ts'
+import { useSession } from '../lib/auth-client.ts'
 import { findStoredRoomBearerToken } from '../lib/voiceClone.ts'
 import { useCoinWallet } from '../voice/useCoinWallet.ts'
 import { BrandLogo } from './BrandLogo.tsx'
@@ -31,7 +33,8 @@ const DOCK_BUTTON_CLASS =
   'min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-pill border-2 border-ink-soft bg-ink-soft px-3 font-display text-caption font-bold whitespace-nowrap text-marquee transition-colors hover:border-marquee focus-visible:outline-3 focus-visible:outline-cream'
 
 export function StageFrame({ children, fullBleed = false, hideNav = false }: StageFrameProps) {
-  const [location] = useLocation()
+  const [location, navigate] = useLocation()
+  const search = useSearch()
   const { t, i18n } = useTranslation()
   const { data: session } = useSession()
   const [storedRoomToken] = useState(findStoredRoomBearerToken)
@@ -42,12 +45,8 @@ export function StageFrame({ children, fullBleed = false, hideNav = false }: Sta
     defaultCurrency: i18n.language.startsWith('th') ? 'thb' : 'usd',
   })
 
-  const handleGoogleSignIn = () => {
-    void signIn.social({
-      provider: 'google',
-      callbackURL: typeof window !== 'undefined' ? window.location.href : '/',
-    })
-  }
+  const liveTalkEnabled = useLiveTalkEnabled()
+  const signInPath = loginPath(search ? `${location}?${search}` : location)
 
   return (
     <div className="flex min-h-dvh w-full flex-col bg-ink text-cream">
@@ -107,7 +106,7 @@ export function StageFrame({ children, fullBleed = false, hideNav = false }: Sta
             {billing.wallet ? (
               <CoinEnergyBar
                 totalCoins={billing.wallet.totalBalance}
-                liveMinutes={billing.wallet.liveMinutesRemaining}
+                liveMinutes={liveTalkEnabled ? billing.wallet.liveMinutesRemaining : null}
                 canClaimDaily={billing.wallet.canClaimDaily}
                 onOpenShop={billing.openCoinShop}
               />
@@ -137,14 +136,12 @@ export function StageFrame({ children, fullBleed = false, hideNav = false }: Sta
                 />
               </Link>
             ) : (
-              <button
-                type="button"
-                aria-label={t('voice.billing.signInGoogleCta')}
-                onClick={handleGoogleSignIn}
-                className="min-h-11 cursor-pointer rounded-pill bg-saved px-3.5 font-display text-caption font-bold whitespace-nowrap text-ink transition-colors hover:bg-cream focus-visible:outline-3 focus-visible:outline-cream"
+              <Link
+                href={signInPath}
+                className="inline-flex min-h-11 items-center rounded-pill bg-saved px-3.5 font-display text-caption font-bold whitespace-nowrap text-ink transition-colors hover:bg-cream focus-visible:outline-3 focus-visible:outline-cream"
               >
                 {t('home.signIn', { ns: 'entry' })}
-              </button>
+              </Link>
             )}
           </div>
         </motion.header>
@@ -166,8 +163,9 @@ export function StageFrame({ children, fullBleed = false, hideNav = false }: Sta
         <CoinShopModal
           open={billing.coinShopOpen}
           wallet={billing.wallet}
+          liveTalkEnabled={liveTalkEnabled}
           unauthorized={billing.walletUnauthorized}
-          onSignIn={handleGoogleSignIn}
+          onSignIn={() => navigate(signInPath)}
           catalog={billing.catalog}
           currency={billing.currency}
           onCurrencyChange={billing.setCurrency}

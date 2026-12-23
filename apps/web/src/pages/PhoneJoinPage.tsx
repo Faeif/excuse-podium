@@ -7,11 +7,15 @@ import { z } from 'zod'
 import { challengeDeck, situationText, stages, stageViewFor, twistText } from '../content.ts'
 import { getRoomTokenStorageKey, PhoneJoinView } from '../features/phone-join/PhoneJoinView.tsx'
 import { JuryPhaseRouter, JuryReconnectBanner } from '../features/phone-jury/JuryPhaseRouter.tsx'
+import { JuryRoomClosed } from '../features/phone-jury/JuryRoomClosed.tsx'
+import { SpeakerResult } from '../features/results/SpeakerResult.tsx'
 import { SituationCard } from '../features/showtime/BroadcastChrome.tsx'
 import { ChallengePhone } from '../features/showtime/Challenge.tsx'
 import { PrepPhone } from '../features/showtime/Prep.tsx'
-import { SabotagePhone } from '../features/showtime/Sabotage.tsx'
+import { canThrowSabotage, SabotagePhone } from '../features/showtime/Sabotage.tsx'
+import { speakingOrder } from '../features/showtime/speakingOrder.ts'
 import { TwistCard } from '../features/showtime/Twist.tsx'
+import { WaitingTurn } from '../features/showtime/WaitingTurn.tsx'
 import {
   buildFakeLiveDemoPayload,
   buildFakeRoomSnapshot,
@@ -24,13 +28,39 @@ import { readSavedPlayerName } from '../lib/storyFormat.ts'
 import { detectInAppBrowser, getInAppBrowserBannerText } from '../lib/ua.ts'
 import { Button } from '../ui/Button.tsx'
 import { Card } from '../ui/Card.tsx'
+import { PhonePoster } from '../ui/PhonePoster.tsx'
 import { PhoneShell } from '../ui/PhoneShell.tsx'
 import { Pill } from '../ui/Pill.tsx'
+import { Sticker } from '../ui/Sticker.tsx'
 import { DefendantRecorder, type RecorderSubmission } from '../voice/DefendantRecorder.tsx'
 import { type LiveTalkBilling, LiveTalkStage } from '../voice/LiveTalkStage.tsx'
 import { MAX_WHISPERS_PER_SCENE, useLiveTalkSession } from '../voice/useLiveTalkSession.ts'
 
+const PHASE_STICKER: Partial<Record<FakeDisplayPhase, AssetId>> = {
+  EYECATCH: 'sticker.clapper',
+  SABOTAGE: 'sticker.tornado',
+  CHALLENGE: 'sticker.dice',
+  RUNOFF: 'sticker.flag',
+}
+
 // SHOWTIME is absent: the recorder already shows the prompt next to the mic.
+function phaseHintKey(phase: FakeDisplayPhase) {
+  switch (phase) {
+    case 'EYECATCH':
+      return 'pages.phoneJoin.phaseEyecatchDesc'
+    case 'SABOTAGE':
+      return 'pages.phoneJoin.phaseSabotageDesc'
+    case 'CHALLENGE':
+      return 'pages.phoneJoin.phaseChallengeDesc'
+    case 'SHOWTIME':
+      return 'pages.phoneJoin.phaseShowtimeDesc'
+    case 'RUNOFF':
+      return 'pages.phoneJoin.phaseRunoffDesc'
+    default:
+      return 'pages.phoneJoin.phaseSyncingDesc'
+  }
+}
+
 const SITUATION_PHASES: ReadonlySet<FakeDisplayPhase> = new Set([
   'EYECATCH',
   'SABOTAGE',
@@ -66,7 +96,7 @@ export function PhoneJoinPage() {
 
   const queryToken = qs.get('token')
   const tokenStorageKey = getRoomTokenStorageKey(roomCode)
-  const [joinedToken, setJoinedToken] = useState<string | null>(() => {
+  const [playerToken, setPlayerToken] = useState<string | null>(() => {
     if (queryToken) return queryToken
     if (typeof window === 'undefined') return null
     try {
@@ -75,7 +105,6 @@ export function PhoneJoinPage() {
       return null
     }
   })
-  const playerToken = queryToken ?? joinedToken
 
   const uploadRecording = useCallback(
     async (submission: RecorderSubmission, recordingId: number): Promise<boolean> => {
@@ -228,8 +257,14 @@ export function PhoneJoinPage() {
     enabled: !fakeMode && !directLiveMode && Boolean(playerToken),
   })
 
+  const seatInRoom = liveStream.snapshot?.players.find((player) => player.id === joinedPlayer?.id)
+  const seatChanged =
+    seatInRoom !== undefined &&
+    (seatInRoom.seat !== joinedPlayer?.seat || seatInRoom.role !== joinedPlayer.role)
+
   useEffect(() => {
-    if (fakeMode || directLiveMode || !playerToken || joinedPlayer) return
+    // The token names a seat, so a new seat needs a new token.
+    if (fakeMode || directLiveMode || !playerToken || (joinedPlayer && !seatChanged)) return
     const controller = new AbortController()
     setReconnecting(true)
     setReconnectError(null)
@@ -247,7 +282,7 @@ export function PhoneJoinPage() {
             } catch {
               // Ignore storage restrictions
             }
-            setJoinedToken(null)
+            setPlayerToken(null)
           }
           const body = (await response.json().catch(() => ({}))) as { error?: string }
           setReconnectError(body.error ?? 'INVALID_ROOM_TOKEN')
@@ -260,7 +295,7 @@ export function PhoneJoinPage() {
         } catch {
           // Ignore storage restrictions
         }
-        setJoinedToken(result.playerToken)
+        setPlayerToken(result.playerToken)
         setJoinedPlayer(result.player)
       })
       .catch(() => {
@@ -270,7 +305,7 @@ export function PhoneJoinPage() {
         if (!controller.signal.aborted) setReconnecting(false)
       })
     return () => controller.abort()
-  }, [directLiveMode, fakeMode, joinedPlayer, playerToken, roomCode, tokenStorageKey])
+  }, [directLiveMode, fakeMode, joinedPlayer, playerToken, roomCode, seatChanged, tokenStorageKey])
 
   const requestSttConfig = useCallback(async () => {
     if (!playerToken) return null
@@ -296,12 +331,12 @@ export function PhoneJoinPage() {
 
   const handleJoined = useCallback((result: { player: Player; playerToken: string }) => {
     setReconnectError(null)
-    setJoinedToken(result.playerToken)
+    setPlayerToken(result.playerToken)
     setJoinedPlayer(result.player)
   }, [])
 
   const handleLeave = useCallback(() => {
-    setJoinedToken(null)
+    setPlayerToken(null)
     setJoinedPlayer(null)
   }, [])
 
@@ -349,6 +384,7 @@ export function PhoneJoinPage() {
   const stageView = stageViewFor(snapshot ?? { stageId })
   const situation = snapshot ? situationText(snapshot) : undefined
   const twist = snapshot ? twistText(snapshot) : undefined
+  const order = snapshot ? speakingOrder(snapshot) : null
   const bgId = stageView?.spec.backdrop as AssetId | undefined
   const bgUrl = bgId && hasAsset(bgId) ? assetUrl(bgId, 768) : null
   const demoPayload = useMemo(
@@ -611,7 +647,7 @@ export function PhoneJoinPage() {
         ) : snapshot &&
           displayPhonePlayer &&
           activePhase === 'SABOTAGE' &&
-          displayPhonePlayer.role === 'jury' ? (
+          canThrowSabotage(snapshot, displayPhonePlayer) ? (
           <SabotagePhone
             key={snapshot.sabotageRound}
             roomCode={roomCode}
@@ -645,27 +681,36 @@ export function PhoneJoinPage() {
             clockOffsetMs={liveStream.clockOffsetMs}
             fakeMode={fakeMode}
           />
+        ) : snapshot && phonePlayer?.role === 'defendant' && order && activePhase === 'SHOWTIME' ? (
+          <WaitingTurn snapshot={snapshot} order={order} playerId={phonePlayer.id} />
+        ) : snapshot && phonePlayer && activePhase === 'RESULTS' ? (
+          <SpeakerResult
+            snapshot={snapshot}
+            player={phonePlayer}
+            turn={liveStream.turnResultsBySeat[phonePlayer.seat]}
+          />
+        ) : activePhase === 'CLOSED' ? (
+          <JuryRoomClosed />
         ) : twist && activePhase === 'TWIST' ? (
           <TwistCard text={twist} compact />
         ) : (
-          /* Teammate phone slots: [GP-04] SABOTAGE, [GP-05] VOTE/JURY */
-          <Card variant="stage" className="flex flex-col gap-3 text-center">
-            <h1 className="font-display text-title font-black text-marquee">
-              {tCards(`phase.${activePhase}`)}
-            </h1>
-            <p className="text-body text-cream-dim">
-              {activePhase === 'SABOTAGE'
-                ? t('pages.phoneJoin.phaseSabotageDesc')
-                : activePhase === 'SHOWTIME'
-                  ? t('pages.phoneJoin.phaseShowtimeDesc')
-                  : t('pages.phoneJoin.phaseSyncingDesc')}
-            </p>
-            {lastSubmitText && (
+          <PhonePoster
+            art={
+              <Sticker
+                id={PHASE_STICKER[activePhase] ?? 'sticker.hourglass'}
+                size="lg"
+                className="size-28!"
+              />
+            }
+            title={tCards(`phase.${activePhase}`)}
+          >
+            <p className="text-body">{t(phaseHintKey(activePhase))}</p>
+            {lastSubmitText && activePhase === 'SHOWTIME' && (
               <p className="rounded-md bg-ink p-2 text-caption text-saved">
                 {t('pages.phoneJoin.lastSubmit', { text: lastSubmitText })}
               </p>
             )}
-          </Card>
+          </PhonePoster>
         )}
       </div>
 

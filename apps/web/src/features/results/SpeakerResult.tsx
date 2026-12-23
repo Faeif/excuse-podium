@@ -1,0 +1,92 @@
+import type { Player, RoomSnapshot, TurnResponse } from '@ep/contracts'
+import { useTranslation } from 'react-i18next'
+import { PhonePoster } from '../../ui/PhonePoster.tsx'
+import { Sticker } from '../../ui/Sticker.tsx'
+import { DefendantAvatar } from '../showtime/BroadcastChrome.tsx'
+import { rankSpeakers } from './rankSpeakers.ts'
+
+function TurnHighlights({ turn }: { turn: TurnResponse }) {
+  const { t } = useTranslation('host')
+  const facts = [
+    { label: t('results.mustHit'), value: turn.matchedMustWords.length, tone: 'text-saved' },
+    { label: t('results.bannedHit'), value: turn.hitBannedWords.length, tone: 'text-onair' },
+    ...(turn.challengeBonus === null
+      ? []
+      : [
+          {
+            label: t('results.challengeBonus'),
+            value: `+${turn.challengeBonus}`,
+            tone: 'text-marquee',
+          },
+        ]),
+  ]
+  return (
+    <dl className="grid auto-cols-fr grid-flow-col gap-2">
+      {facts.map(({ label, value, tone }) => (
+        <div
+          key={label}
+          className="flex flex-col-reverse rounded-card border-2 border-cream/15 bg-ink-soft px-2 py-3 text-center"
+        >
+          <dt className="text-caption text-cream-dim">{label}</dt>
+          <dd className={`font-display text-title font-black tabular-nums ${tone}`}>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+export function SpeakerResult({
+  snapshot,
+  player,
+  turn,
+}: {
+  snapshot: RoomSnapshot
+  player: Player
+  turn?: TurnResponse
+}) {
+  const { t } = useTranslation('host')
+  const ranked = rankSpeakers(snapshot)
+  const place = ranked.findIndex((entry) => entry.player.id === player.id)
+  const score = ranked[place]?.score
+  const won = place === 0 && score !== undefined
+  const title = won
+    ? t('results.championTag')
+    : t(score ? 'results.rankLabel' : 'results.notScored', { rank: place + 1 })
+  return (
+    <div className="flex flex-col gap-4">
+      <PhonePoster
+        tone={won ? 'win' : 'drama'}
+        title={title}
+        art={
+          <div className="relative">
+            <DefendantAvatar
+              name={player.displayName}
+              avatarId={player.avatarId}
+              seat={player.seat}
+              size="xl"
+            />
+            {won && (
+              <Sticker id="sticker.crown" size="lg" className="absolute -top-6 left-1/2 -ml-7" />
+            )}
+          </div>
+        }
+      >
+        {score && (
+          <>
+            <p className="font-display text-hero leading-none font-black tabular-nums">
+              {t('results.scorePoints', { score: score.totalScore })}
+            </p>
+            <p className="text-label font-bold">
+              {t('results.aiSplit', { ai: score.aiScore, crowd: score.crowdScore })}
+            </p>
+          </>
+        )}
+        {turn?.transcript && (
+          <p className="line-clamp-3 text-body text-balance italic">“{turn.transcript}”</p>
+        )}
+      </PhonePoster>
+      {turn && <TurnHighlights turn={turn} />}
+      <p className="text-center text-body text-cream-dim">{t('results.waitForHost')}</p>
+    </div>
+  )
+}

@@ -1,9 +1,7 @@
 import type { RoomSnapshot } from '@ep/contracts'
 import { useTranslation } from 'react-i18next'
-import { Button } from '../../ui/Button.tsx'
-import { Card } from '../../ui/Card.tsx'
 import { Pill } from '../../ui/Pill.tsx'
-import { DefendantAvatar } from '../showtime/BroadcastChrome.tsx'
+import { ContestantButton } from './ContestantButton.tsx'
 
 export function JuryRunoffVote({
   snapshot,
@@ -31,12 +29,14 @@ export function JuryRunoffVote({
   const votedPlayer = votedSeat !== null ? contestants.find((p) => p.seat === votedSeat) : undefined
 
   return (
-    <Card variant="stage" className="flex flex-col gap-4 text-center">
+    <div className="flex flex-col gap-5 text-center">
       <div className="flex flex-col gap-1">
         <span className="font-display text-caption font-extrabold text-onair">
           {t('jury.runoff.eyebrow')}
         </span>
-        <h1 className="font-display text-title font-black text-cream">{t('jury.runoff.title')}</h1>
+        <h1 className="font-display text-display font-black text-balance italic text-cream">
+          {t('jury.runoff.title')}
+        </h1>
         <p className="text-small text-cream-dim">
           {t('jury.runoff.subtitle', { gap: snapshot.rules.scoring.runoffGap })}
         </p>
@@ -44,36 +44,16 @@ export function JuryRunoffVote({
 
       <div className="grid grid-cols-1 gap-3">
         {finalists.map((finalist) => {
-          const isPicked = votedSeat === finalist.seat
           return (
-            <div
+            <ContestantButton
               key={finalist.id}
-              className={`flex flex-col gap-3 rounded-card border-3 p-3 ${
-                isPicked ? 'border-marquee bg-paper text-ink' : 'border-cream/25 bg-ink text-cream'
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <DefendantAvatar
-                  seat={finalist.seat}
-                  name={finalist.displayName}
-                  avatarId={finalist.avatarId}
-                  size="sm"
-                />
-                <span className="min-w-0 flex-1 truncate text-left font-display text-lead font-black">
-                  {finalist.displayName}
-                </span>
-              </div>
-              <Button
-                size="md"
-                variant={isPicked ? 'saved' : 'primary'}
-                aria-busy={busy}
-                disabled={votedSeat !== null || busy}
-                onClick={() => onVoteFinalist(finalist.seat)}
-                className="w-full"
-              >
-                {t('jury.runoff.voteFor', { name: finalist.displayName })}
-              </Button>
-            </div>
+              player={finalist}
+              label={t('jury.runoff.voteFor', { name: finalist.displayName })}
+              detail={t('jury.runoff.tapToVote')}
+              picked={votedSeat === finalist.seat}
+              disabled={votedSeat !== null || busy}
+              onPick={() => onVoteFinalist(finalist.seat)}
+            />
           )
         })}
       </div>
@@ -97,6 +77,6 @@ export function JuryRunoffVote({
           {errorText}
         </p>
       )}
-    </Card>
+    </div>
   )
 }

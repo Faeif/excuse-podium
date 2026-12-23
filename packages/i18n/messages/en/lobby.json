@@ -47,10 +47,10 @@
     "defendantMicHint": "Mic ready · You can type if preferred",
     "juryEyebrow": "Your role is",
     "juryHeading": "Jury!",
-    "juryRule1": "Send live crowd roasts to the big screen",
-    "juryRule2": "Throw {{limit}} sabotage cards at defendants",
-    "juryRule3": "Create custom cards for the deck",
-    "juryRule4": "Predict who survives to top the Jury leaderboard",
+    "juryRuleSabotage": "Throw {{limit}} sabotage cards at defendants",
+    "stageQueue": "You are in line for the stage. New speakers rotate in next round.",
+    "juryRulePredict": "Predict who survives to top the Jury leaderboard",
+    "juryRuleReact": "Send reactions to the big screen during the show",
     "waitingHost": "Waiting for host to start...",
     "yourName": "Signed in as: {{name}}",
     "leaveSeat": "Change name / Leave",
@@ -62,6 +62,7 @@
       "INVALID_PHASE": "This room has already closed",
       "INVALID_ROOM_TOKEN": "Previous seat expired. Please enter your nickname again",
       "UNKNOWN": "Connection failed. Please try again"
-    }
+    },
+    "changeCode": "Use a different room code"
   }
 }

@@ -1,8 +1,5 @@
-import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
 import {
   ALLOWED_CREATE_BACKDROPS,
-  CREATE_TEXT_LIMITS,
-  type EpisodeActivity,
   type StoryBlockNode,
   validateEpisodeReachability,
 } from '@ep/contracts'
@@ -11,18 +8,12 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
-import { Input, TextArea } from '../../ui/Field.tsx'
-import { Pill } from '../../ui/Pill.tsx'
-import { ActivityPanel } from './ActivityPanel.tsx'
+import { CastStep } from './CastStep.tsx'
+import { DraftPreview } from './DraftPreview.tsx'
+import { PublishedCard } from './PublishedCard.tsx'
 import { StoryBoardEditor } from './StoryBoardEditor.tsx'
-import {
-  deleteEpisode,
-  fetchMyEpisodes,
-  newDraftIdentity,
-  publishDraft,
-  type SavedEpisode,
-  SaveRejected,
-} from './savedEpisodes.ts'
+import { StoryStep } from './StoryStep.tsx'
+import { newDraftIdentity, publishDraft, SaveRejected } from './savedEpisodes.ts'
 
 export interface DraftCastMember {
   id: string
@@ -44,17 +35,6 @@ export interface CreateDraftState {
 }
 
 const DRAFT_STORAGE_KEY = 'ep.create.draft.v1'
-const AVATAR_OPTIONS: readonly AssetId[] = [
-  'avatar.m4-biz',
-  'avatar.f4-chaotic',
-  'avatar.x1-cat',
-  'avatar.f1-creator',
-  'avatar.m1-eng',
-  'avatar.f2-cafe',
-  'avatar.m2-street',
-  'avatar.x2-bot',
-]
-
 function buildDefaultDraft(t: (key: string) => string, initialTitle?: string): CreateDraftState {
   return {
     idea: '',
@@ -168,27 +148,7 @@ export function EpisodeCreateWizard({
   const [statusMessage, setStatusMessage] = useState<string | null>(null)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [publishedLink, setPublishedLink] = useState<string | null>(null)
-  const [copied, setCopied] = useState(false)
-  const [activity, setActivity] = useState<EpisodeActivity | null>(null)
-  const [myEpisodes, setMyEpisodes] = useState<SavedEpisode[]>([])
   const [identity, setIdentity] = useState(newDraftIdentity)
-  const [confirmingDelete, setConfirmingDelete] = useState<string | null>(null)
-
-  useEffect(() => {
-    let active = true
-    fetchMyEpisodes()
-      .then((library) => {
-        if (!active) return
-        setActivity(library)
-        setMyEpisodes(library?.episodes.filter((episode) => episode.published) ?? [])
-      })
-      .catch(() => {
-        if (active) setErrorMessage(t('wizard.errorMyEpisodes'))
-      })
-    return () => {
-      active = false
-    }
-  }, [t])
 
   useEffect(() => {
     if (typeof window === 'undefined') return
@@ -245,25 +205,6 @@ export function EpisodeCreateWizard({
     }
   }
 
-  const handleDelete = async (id: string) => {
-    if (confirmingDelete !== id) {
-      setConfirmingDelete(id)
-      return
-    }
-    setConfirmingDelete(null)
-    setErrorMessage(null)
-    try {
-      await deleteEpisode(id)
-      setMyEpisodes((prev) => prev.filter((episode) => episode.id !== id))
-      if (identity.savedId === id) {
-        setIdentity(newDraftIdentity())
-        setPublishedLink(null)
-      }
-    } catch {
-      setErrorMessage(t('wizard.errorDelete'))
-    }
-  }
-
   const handlePublish = async () => {
     if (!validation.valid) return
     setPublishing(true)
@@ -278,7 +219,6 @@ export function EpisodeCreateWizard({
       })
       setIdentity((prev) => ({ ...prev, savedId: saved.id }))
       setPublishedLink(saved.sharePath)
-      setMyEpisodes((prev) => [saved, ...prev.filter((e) => e.id !== saved.id)])
       setStatusMessage(t('wizard.publishedSuccess'))
     } catch (error) {
       const status = error instanceof SaveRejected ? error.status : 0
@@ -288,331 +228,111 @@ export function EpisodeCreateWizard({
     }
   }
 
+  const showPreview = step === 1 || step === 4
+
   return (
-    <Card variant="stage" className="flex flex-col gap-5 p-6">
-      {statusMessage && (
-        <div
-          role="status"
-          className="rounded-md border-2 border-saved bg-ink px-4 py-2.5 font-display text-small font-bold text-saved"
-        >
-          {statusMessage}
-        </div>
-      )}
-      {errorMessage && (
-        <div
-          role="alert"
-          className="rounded-md border-2 border-onair bg-ink px-4 py-2.5 font-display text-small font-bold text-onair"
-        >
-          {errorMessage}
-        </div>
-      )}
-
-      {step === 1 && (
-        <div className="flex flex-col gap-4">
-          <label htmlFor="draft-idea" className="flex flex-col gap-1.5">
-            <span className="font-display text-label font-bold text-marquee">
-              {t('wizard.ideaLabel')}
-            </span>
-            <TextArea
-              id="draft-idea"
-              rows={3}
-              maxLength={CREATE_TEXT_LIMITS.idea}
-              value={draft.idea}
-              placeholder={t('wizard.ideaPlaceholder')}
-              onChange={(e) => setDraft((prev) => ({ ...prev, idea: e.target.value }))}
-            />
-          </label>
-          <div className="flex flex-wrap gap-3">
-            <Button
-              variant="primary"
-              disabled={generating || draft.idea.trim().length < 4}
-              onClick={() => void handleGenerateDraft()}
-            >
-              {generating ? t('wizard.generating') : t('wizard.generateCta')}
-            </Button>
-          </div>
-          <div className="grid grid-cols-1 gap-4 border-t-2 border-ink-soft pt-4 md:grid-cols-2">
-            <label htmlFor="draft-title" className="flex flex-col gap-1">
-              <span className="font-display text-small font-bold text-cream">
-                {t('wizard.titleLabel')}
-              </span>
-              <Input
-                id="draft-title"
-                value={draft.title}
-                maxLength={CREATE_TEXT_LIMITS.title}
-                onChange={(e) => setDraft((prev) => ({ ...prev, title: e.target.value }))}
-              />
-            </label>
-            <label htmlFor="draft-tagline" className="flex flex-col gap-1">
-              <span className="font-display text-small font-bold text-cream">
-                {t('wizard.taglineLabel')}
-              </span>
-              <Input
-                id="draft-tagline"
-                value={draft.tagline}
-                maxLength={CREATE_TEXT_LIMITS.tagline}
-                onChange={(e) => setDraft((prev) => ({ ...prev, tagline: e.target.value }))}
-              />
-            </label>
-          </div>
-          <label htmlFor="draft-situation" className="flex flex-col gap-1">
-            <span className="font-display text-small font-bold text-cream">
-              {t('wizard.situationLabel')}
-            </span>
-            <TextArea
-              id="draft-situation"
-              rows={2}
-              maxLength={CREATE_TEXT_LIMITS.situation}
-              value={draft.situation}
-              onChange={(e) => setDraft((prev) => ({ ...prev, situation: e.target.value }))}
-            />
-          </label>
-        </div>
-      )}
-
-      {step === 2 && (
-        <div className="flex flex-col gap-5">
-          <div>
-            <p className="mb-2 font-display text-label font-bold text-marquee">
-              {t('wizard.backdropLabel')}
-            </p>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-              {ALLOWED_CREATE_BACKDROPS.map((bgId, index) => {
-                const selected = draft.backdropAssetId === bgId
-                return (
-                  <Button
-                    key={bgId}
-                    variant="image"
-                    aria-pressed={selected}
-                    aria-label={`${t('wizard.backdropLabel')} ${index + 1}`}
-                    type="button"
-                    onClick={() => setDraft((prev) => ({ ...prev, backdropAssetId: bgId }))}
-                  >
-                    {hasAsset(bgId) && (
-                      <img
-                        src={assetUrl(bgId, 768)}
-                        alt=""
-                        className="aspect-video w-full object-cover"
-                      />
-                    )}
-                  </Button>
-                )
-              })}
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-3">
-            <h3 className="font-display text-title font-extrabold text-cream">
-              {t('wizard.castHeading')}
-            </h3>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-              {draft.cast.map((member, idx) => (
-                <Card key={member.id} variant="surface" className="flex flex-col gap-3 p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <Pill tone={member.role === 'lead' ? 'marquee' : 'logic'}>
-                      {member.role === 'lead' ? t('wizard.castLead') : t('wizard.castBubble')}
-                    </Pill>
-                    {hasAsset(member.portraitAssetId as AssetId) && (
-                      <img
-                        src={assetUrl(member.portraitAssetId as AssetId, 256)}
-                        alt={member.name}
-                        className="size-12 rounded-pill border-2 border-marquee object-cover"
-                      />
-                    )}
-                  </div>
-                  <label htmlFor={`cast-name-${idx}`} className="flex flex-col gap-1">
-                    <span className="text-micro font-bold text-cream-dim">
-                      {t('wizard.castName')}
-                    </span>
-                    <Input
-                      id={`cast-name-${idx}`}
-                      value={member.name}
-                      maxLength={CREATE_TEXT_LIMITS.name}
-                      onChange={(e) =>
-                        setDraft((prev) => ({
-                          ...prev,
-                          cast: prev.cast.map((c, i) =>
-                            i === idx ? { ...c, name: e.target.value } : c,
-                          ),
-                        }))
-                      }
-                    />
-                  </label>
-                  <label htmlFor={`cast-bio-${idx}`} className="flex flex-col gap-1">
-                    <span className="text-micro font-bold text-cream-dim">
-                      {t('wizard.castBio')}
-                    </span>
-                    <TextArea
-                      id={`cast-bio-${idx}`}
-                      rows={2}
-                      maxLength={CREATE_TEXT_LIMITS.bio}
-                      value={member.bio}
-                      onChange={(e) =>
-                        setDraft((prev) => ({
-                          ...prev,
-                          cast: prev.cast.map((c, i) =>
-                            i === idx ? { ...c, bio: e.target.value } : c,
-                          ),
-                        }))
-                      }
-                    />
-                  </label>
-                  <div className="flex flex-wrap gap-1.5">
-                    {AVATAR_OPTIONS.map((avId, index) => (
-                      <Button
-                        key={avId}
-                        variant="image"
-                        aria-pressed={member.portraitAssetId === avId}
-                        aria-label={`${t('wizard.castAvatar')} ${index + 1}`}
-                        type="button"
-                        onClick={() =>
-                          setDraft((prev) => ({
-                            ...prev,
-                            cast: prev.cast.map((c, i) =>
-                              i === idx ? { ...c, portraitAssetId: avId } : c,
-                            ),
-                          }))
-                        }
-                        className="size-11"
-                      >
-                        {hasAsset(avId) && (
-                          <img
-                            src={assetUrl(avId, 256)}
-                            alt=""
-                            className="h-full w-full object-cover"
-                          />
-                        )}
-                      </Button>
-                    ))}
-                  </div>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      {step === 3 && (
-        <StoryBoardEditor
-          blocks={draft.blocks}
-          blockTitles={draft.blockTitles}
-          onChange={(blocks, blockTitles) => setDraft((prev) => ({ ...prev, blocks, blockTitles }))}
-        />
-      )}
-
-      {step === 4 && (
-        <div className="flex flex-col gap-4">
-          <h3 className="font-display text-title font-extrabold text-cream">
-            {t('wizard.publishHeading')}
-          </h3>
+    <div className={`grid grid-cols-1 gap-6 ${showPreview ? 'lg:grid-cols-[1.9fr_1fr]' : ''}`}>
+      <div className="flex min-w-0 flex-col gap-5">
+        {statusMessage && (
           <div
-            className={`rounded-md border-2 p-4 ${
-              validation.valid ? 'border-saved bg-ink text-saved' : 'border-onair bg-ink text-onair'
-            }`}
+            role="status"
+            className="rounded-md border-2 border-saved bg-ink px-4 py-2.5 font-display text-small font-bold text-saved"
           >
-            <p className="font-display text-label font-extrabold">
-              {validation.valid
-                ? t('wizard.validationOk', { count: validation.reachableEndings.length })
-                : t('wizard.validationErrors', { count: validation.errors.length })}
-            </p>
+            {statusMessage}
           </div>
+        )}
+        {errorMessage && (
+          <div
+            role="alert"
+            className="rounded-md border-2 border-onair bg-ink px-4 py-2.5 font-display text-small font-bold text-onair"
+          >
+            {errorMessage}
+          </div>
+        )}
 
-          <div className="flex flex-wrap items-center gap-3">
-            <Button
-              variant="primary"
-              size="lg"
-              disabled={!validation.valid || publishing}
-              onClick={() => void handlePublish()}
+        {step === 1 && (
+          <StoryStep
+            draft={draft}
+            generating={generating}
+            onChange={(patch) => setDraft((prev) => ({ ...prev, ...patch }))}
+            onGenerate={() => void handleGenerateDraft()}
+          />
+        )}
+
+        {step === 2 && (
+          <CastStep
+            cast={draft.cast}
+            onChange={(cast) => setDraft((prev) => ({ ...prev, cast }))}
+          />
+        )}
+
+        {step === 3 && (
+          <StoryBoardEditor
+            blocks={draft.blocks}
+            blockTitles={draft.blockTitles}
+            onChange={(blocks, blockTitles) =>
+              setDraft((prev) => ({ ...prev, blocks, blockTitles }))
+            }
+          />
+        )}
+
+        {step === 4 && publishedLink && <PublishedCard sharePath={publishedLink} />}
+
+        {step === 4 && (
+          <Card variant="stage" className="flex flex-col gap-4 p-6">
+            <h3 className="font-display text-title font-extrabold text-cream">
+              {t('wizard.publishHeading')}
+            </h3>
+            <div
+              className={`rounded-md border-2 p-4 ${
+                validation.valid
+                  ? 'border-saved bg-ink text-saved'
+                  : 'border-onair bg-ink text-onair'
+              }`}
             >
-              {publishing ? t('wizard.publishing') : t('wizard.publishCta')}
-            </Button>
+              <p className="font-display text-label font-extrabold">
+                {validation.valid
+                  ? t('wizard.validationOk', { count: validation.reachableEndings.length })
+                  : t('wizard.validationErrors', { count: validation.errors.length })}
+              </p>
+            </div>
 
-            {publishedLink && (
-              <>
-                <Button
-                  variant="secondary"
-                  onClick={() => {
-                    const full = `${window.location.origin}${publishedLink}`
-                    void navigator.clipboard?.writeText(full)
-                    setCopied(true)
-                    setTimeout(() => setCopied(false), 1800)
-                  }}
-                >
-                  {copied ? t('wizard.copiedLink') : t('wizard.copyShareLink')}
-                </Button>
-                <Link href={publishedLink}>
-                  <Button variant="saved">{t('wizard.openEpisode')}</Button>
-                </Link>
-              </>
-            )}
-          </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button
+                variant="primary"
+                size="lg"
+                disabled={!validation.valid || publishing}
+                onClick={() => void handlePublish()}
+              >
+                {publishing ? t('wizard.publishing') : t('wizard.publishCta')}
+              </Button>
+            </div>
 
-          <section className="border-t-2 border-ink-soft pt-4">
-            <h4 className="font-display text-label font-bold text-marquee">
+            <Link
+              href="/episodes/mine"
+              className="inline-flex min-h-11 items-center self-start font-display text-label font-bold text-marquee underline"
+            >
               {t('wizard.myEpisodesHeading')}
-            </h4>
-            {myEpisodes.length === 0 ? (
-              <p className="mt-1 text-small text-cream-dim">{t('wizard.myEpisodesEmpty')}</p>
-            ) : (
-              <ul className="mt-2 flex flex-col gap-2">
-                {myEpisodes.map((ep) => (
-                  <li
-                    key={ep.id}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-ink-soft bg-ink px-3 py-2"
-                  >
-                    <div className="min-w-0 wrap-anywhere">
-                      <span className="font-display text-lead font-bold text-cream">
-                        {ep.title ?? t('wizard.untitled')}
-                      </span>
-                      <p className="font-body text-body text-cream-dim">
-                        {t('wizard.remixTotal', {
-                          total: ep.remixCount ?? t('wizard.hiddenRemixes'),
-                        })}
-                      </p>
-                    </div>
-                    <div className="flex shrink-0 gap-2">
-                      <Button
-                        size="sm"
-                        variant={confirmingDelete === ep.id ? 'danger' : 'secondary'}
-                        onClick={() => void handleDelete(ep.id)}
-                      >
-                        {t(
-                          confirmingDelete === ep.id
-                            ? 'wizard.deleteConfirm'
-                            : 'wizard.deleteEpisode',
-                        )}
-                      </Button>
-                      <Link href={ep.sharePath}>
-                        <Button size="sm" variant="secondary">
-                          {t('wizard.openEpisode')}
-                        </Button>
-                      </Link>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-          {activity && <ActivityPanel activity={activity} />}
-        </div>
-      )}
+            </Link>
+          </Card>
+        )}
 
-      <div className="flex items-center justify-between gap-3 border-t-2 border-ink-soft pt-4">
-        <Button
-          variant="secondary"
-          disabled={step === 1}
-          onClick={() => onStepChange(Math.max(1, step - 1))}
-        >
-          {tCommon('common.prevStep')}
-        </Button>
-        <Button
-          variant="primary"
-          disabled={step === 4}
-          onClick={() => onStepChange(Math.min(4, step + 1))}
-        >
-          {tCommon('common.nextStep')}
-        </Button>
+        <div className="flex items-center justify-between gap-3 border-t-2 border-ink-soft pt-4">
+          <Button
+            variant="secondary"
+            disabled={step === 1}
+            onClick={() => onStepChange(Math.max(1, step - 1))}
+          >
+            {tCommon('common.prevStep')}
+          </Button>
+          {step < 4 && (
+            <Button variant="primary" onClick={() => onStepChange(Math.min(4, step + 1))}>
+              {tCommon('common.nextStep')}
+            </Button>
+          )}
+        </div>
       </div>
-    </Card>
+      {showPreview && <DraftPreview draft={draft} onEditCast={() => onStepChange(2)} />}
+    </div>
   )
 }

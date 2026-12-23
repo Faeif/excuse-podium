@@ -1,4 +1,4 @@
-import { CreatedEpisodeText, EpisodeActivity, SharedEpisode, Slug } from '@ep/contracts'
+import { CreatedEpisodeText, HostedMatch, SharedEpisode, Slug } from '@ep/contracts'
 import { z } from 'zod'
 import type { CreateDraftState } from './EpisodeCreateWizard.tsx'
 
@@ -7,17 +7,20 @@ const REQUEST_TIMEOUT_MS = 10_000
 const SavedEpisode = z
   .object({
     id: z.uuid(),
-    remixCount: z.int().nonnegative().nullable(),
     episode: z.object({
       shareSlug: Slug,
       status: z.enum(['draft', 'published']),
       text: CreatedEpisodeText.optional(),
+      backdrop: z.string().optional(),
+      cast: z.array(z.object({ asset: z.string() })).optional(),
     }),
   })
-  .transform(({ id, episode, remixCount }) => ({
-    remixCount,
+  .transform(({ id, episode }) => ({
     id,
     title: episode.text?.title,
+    tagline: episode.text?.tagline,
+    backdrop: episode.backdrop,
+    lead: episode.cast?.[0]?.asset,
     sharePath: `/shared/${episode.shareSlug}`,
     published: episode.status === 'published',
   }))
@@ -92,15 +95,18 @@ export async function publishDraft(input: {
   return SavedEpisode.parse(await res.json())
 }
 
-/** Empty when signed out: the list only exists for an account. */
-export async function fetchMyEpisodes() {
+const Library = z.object({ episodes: z.array(SavedEpisode), history: z.array(HostedMatch) })
+export type Library = z.infer<typeof Library>
+
+/** Empty when signed out: the library only exists for an account. */
+export async function fetchLibrary(): Promise<Library> {
   const res = await fetch('/api/episodes', {
     credentials: 'include',
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   })
-  if (res.status === 401) return null
+  if (res.status === 401) return { episodes: [], history: [] }
   if (!res.ok) throw new SaveRejected(res.status)
-  return EpisodeActivity.extend({ episodes: z.array(SavedEpisode) }).parse(await res.json())
+  return Library.parse(await res.json())
 }
 
 export async function fetchSharedEpisode(slug: string): Promise<SharedEpisode | null> {

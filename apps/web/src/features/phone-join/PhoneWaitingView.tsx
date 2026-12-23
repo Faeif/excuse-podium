@@ -94,10 +94,9 @@ export function PhoneWaitingView({
           ) : (
             <ul className="flex flex-col gap-3 text-label leading-snug text-cream">
               {[
-                t('phone.juryRule1'),
-                t('phone.juryRule2', { limit: sabotageLimit }),
-                t('phone.juryRule3'),
-                t('phone.juryRule4'),
+                t('phone.juryRuleSabotage', { limit: sabotageLimit }),
+                t('phone.juryRulePredict'),
+                t('phone.juryRuleReact'),
               ].map((rule) => (
                 <li key={rule} className="flex items-start gap-3">
                   <span className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-pill bg-marquee" />
@@ -108,6 +107,9 @@ export function PhoneWaitingView({
           )}
         </div>
 
+        {!isDefendant && player.wantsStage && (
+          <p className="text-label font-bold text-marquee">{t('phone.stageQueue')}</p>
+        )}
         {isDefendant && (
           <p className="text-caption text-cream-dim">{t('phone.defendantMicHint')}</p>
         )}

@@ -1,25 +1,23 @@
 import { useTranslation } from 'react-i18next'
-import { useLocation } from 'wouter'
-import { Button } from '../../ui/Button.tsx'
-import { Card } from '../../ui/Card.tsx'
+import { Link } from 'wouter'
+import { buttonClass } from '../../ui/Button.tsx'
+import { PhonePoster } from '../../ui/PhonePoster.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
 
 export function JuryRoomClosed() {
   const { t } = useTranslation('phone')
-  const [, setLocation] = useLocation()
-
   return (
-    <Card variant="stage" className="flex flex-col items-center gap-4 py-6 text-center">
-      <Sticker id="sticker.lock" size="lg" />
-      <div className="flex flex-col gap-1">
-        <h1 className="font-display text-title font-black text-marquee">
-          {t('jury.closed.title')}
-        </h1>
-        <p className="text-small text-cream-dim">{t('jury.closed.subtitle')}</p>
-      </div>
-      <Button size="lg" variant="primary" onClick={() => setLocation('/episodes')}>
+    <div className="flex flex-col gap-6">
+      <PhonePoster
+        tone="drama"
+        art={<Sticker id="sticker.party" size="lg" className="size-28!" />}
+        title={t('jury.closed.title')}
+      >
+        <p className="text-body">{t('jury.closed.subtitle')}</p>
+      </PhonePoster>
+      <Link href="/episodes" className={`${buttonClass('primary', 'lg')} w-full`}>
         {t('jury.closed.backHome')}
-      </Button>
-    </Card>
+      </Link>
+    </div>
   )
 }

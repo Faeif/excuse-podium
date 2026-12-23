@@ -1,21 +1,13 @@
-import { assetUrl } from '@ep/assets'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation } from 'wouter'
+import { Link, useLocation, useSearch } from 'wouter'
+import { ProfileCard } from '../features/settings/ProfileCard.tsx'
 import { updatePreferences, usePreferences } from '../features/settings/preferencesStore.ts'
+import { readSettingsTab, SettingsNav } from '../features/settings/SettingsNav.tsx'
 import { signOut, useSession } from '../lib/auth-client.ts'
 import { HostAudioMixer } from '../sfx/mixer.ts'
 import { Button, Card, LanguageSwitcher, Pill, StageFrame } from '../ui/index.ts'
 import { VoiceCloneStudio } from '../voice/VoiceCloneStudio.tsx'
-
-const TABS = [
-  { id: 'audio', labelKey: 'pages.settings.tabAudio' },
-  { id: 'account', labelKey: 'pages.settings.tabAccount' },
-  { id: 'display', labelKey: 'pages.settings.tabDisplay' },
-  { id: 'safety', labelKey: 'pages.settings.tabSafety' },
-  { id: 'data', labelKey: 'pages.settings.tabData' },
-  { id: 'about', labelKey: 'pages.settings.tabAbout' },
-] as const
 
 interface AccountSummary {
   clonedVoices: number
@@ -30,7 +22,8 @@ export function SettingsPage() {
   const [, navigate] = useLocation()
   const { data: session } = useSession()
   const prefs = usePreferences()
-  const [tab, setTab] = useState<(typeof TABS)[number]['id']>('audio')
+  const opened = readSettingsTab(useSearch())
+  const tab = opened ?? 'audio'
   const [mixer] = useState(() => new HostAudioMixer())
   const [summary, setSummary] = useState<AccountSummary | null>(null)
   const [confirmWord, setConfirmWord] = useState('')
@@ -89,29 +82,23 @@ export function SettingsPage() {
   return (
     <StageFrame>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
-        <aside className="flex flex-col gap-2 md:col-span-3">
-          <h1 className="mb-2 font-display text-display font-black italic text-cream">
+        <aside className={`flex-col gap-4 md:col-span-3 md:flex ${opened ? 'hidden' : 'flex'}`}>
+          <h1 className="font-display text-display font-black italic text-cream">
             {t('pages.settings.heading')}
           </h1>
-          <div className="flex gap-2 overflow-x-auto pb-1 md:flex-col md:overflow-visible">
-            {TABS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setTab(item.id)}
-                className={`min-h-11 shrink-0 cursor-pointer rounded-md px-4 py-2 text-left font-display text-label font-bold transition-colors ${
-                  tab === item.id
-                    ? 'bg-ink-soft text-marquee'
-                    : 'text-cream-dim hover:bg-ink-soft/50 hover:text-cream'
-                }`}
-              >
-                {t(item.labelKey)}
-              </button>
-            ))}
+          <div className="md:hidden">
+            <ProfileCard />
           </div>
+          <SettingsNav current={tab} />
         </aside>
 
-        <section className="flex flex-col gap-4 md:col-span-9">
+        <section className={`flex-col gap-4 md:col-span-9 md:flex ${opened ? 'flex' : 'hidden'}`}>
+          <Link
+            href="/settings"
+            className="inline-flex min-h-11 items-center self-start font-display text-label font-bold text-cream-dim md:hidden"
+          >
+            {tSettings('terms.back')}
+          </Link>
           {tab === 'audio' && (
             <>
               <Card variant="stage" className="flex flex-col gap-5 p-6">
@@ -192,44 +179,7 @@ export function SettingsPage() {
               <h2 className="font-display text-title font-extrabold text-cream">
                 {tSettings('account.heading')}
               </h2>
-              {session?.user ? (
-                <div className="flex flex-wrap items-center justify-between gap-4 rounded-md border-2 border-ink-soft bg-ink p-4">
-                  <div className="flex items-center gap-3">
-                    <img
-                      src={session.user.image || assetUrl('avatar.f1-creator', 256)}
-                      alt={session.user.name || t('roles.host')}
-                      className="size-12 rounded-pill border-2 border-marquee object-cover"
-                    />
-                    <div>
-                      <p className="text-caption text-cream-dim">
-                        {tSettings('account.signedInAs')}
-                      </p>
-                      <p className="font-display text-lead font-extrabold text-cream">
-                        {session.user.name}
-                      </p>
-                      <p className="text-small text-cream-dim">{session.user.email}</p>
-                    </div>
-                  </div>
-                  <Button
-                    variant="secondary"
-                    onClick={() => void signOut().then(() => navigate('/'))}
-                  >
-                    {tSettings('account.signOutCta')}
-                  </Button>
-                </div>
-              ) : (
-                <div className="flex flex-col gap-3 rounded-md border-2 border-ink-soft bg-ink p-4">
-                  <p className="font-display text-lead font-bold text-marquee">
-                    {tSettings('account.guestTitle')}
-                  </p>
-                  <p className="text-body text-cream-dim">{tSettings('account.guestDesc')}</p>
-                  <div>
-                    <Link href="/">
-                      <Button variant="primary">{tSettings('account.signInCta')}</Button>
-                    </Link>
-                  </div>
-                </div>
-              )}
+              <ProfileCard />
             </Card>
           )}
 
@@ -383,6 +333,22 @@ export function SettingsPage() {
                   <li>{tSettings('about.highlight2')}</li>
                   <li>{tSettings('about.highlight3')}</li>
                 </ul>
+              </div>
+              <div className="flex flex-wrap gap-x-6">
+                {(
+                  [
+                    ['/terms', 'terms.heading'],
+                    ['/privacy', 'safety.privacyLink'],
+                  ] as const
+                ).map(([href, label]) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    className="inline-flex min-h-11 items-center font-display text-label font-bold text-marquee underline"
+                  >
+                    {tSettings(label)}
+                  </Link>
+                ))}
               </div>
             </Card>
           )}

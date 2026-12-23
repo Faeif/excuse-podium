@@ -38,12 +38,16 @@ test('catalog lists stories, filters by season and search, and opens a story', a
   await page.goto('/episodes?lang=th')
 
   const grid = page.getByRole('region', { name: /คืนนี้เล่นเรื่องไหนดี/ })
+  await expect(grid.getByRole('link')).toHaveCount(10)
+  const showMore = grid.getByRole('button', { name: /^ดูอีก/ })
+  await expect(showMore).toHaveText(`ดูอีก ${items.length - 10} เรื่อง`)
+  while (await showMore.isVisible()) await showMore.click()
   await expect(grid.getByRole('link')).toHaveCount(items.length)
 
   const season = CATALOG_SEASON_METADATA.find((s) => s.id === first?.seasonId)
   await grid.getByRole('button', { name: season?.titleTh }).click()
   await expect(grid.getByRole('link')).toHaveCount(
-    items.filter((item) => item.seasonId === first?.seasonId).length,
+    Math.min(10, items.filter((item) => item.seasonId === first?.seasonId).length),
   )
 
   await grid.getByRole('searchbox').fill('zzzz-no-match')
@@ -76,3 +80,15 @@ for (const width of [390, 1440]) {
     }
   })
 }
+
+test('a page whose code fails to download is fetched again', async ({ page }) => {
+  await serveCatalog(page)
+  let failures = 0
+  await page.route('**/pages/EpisodesPage.tsx*', (route) => {
+    failures += 1
+    return failures === 1 ? route.abort() : route.continue()
+  })
+  await page.goto('/episodes?lang=th')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  expect(failures).toBeGreaterThan(1)
+})

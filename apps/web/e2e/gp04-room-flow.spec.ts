@@ -1,4 +1,4 @@
-import { JoinRoomResponse } from '@ep/contracts'
+import { JoinRoomResponse, type RoomPhase } from '@ep/contracts'
 import { type BrowserContext, expect, test } from '@playwright/test'
 import { getRoomTokenStorageKey } from '../src/features/phone-join/PhoneJoinView.tsx'
 
@@ -103,8 +103,9 @@ test('runs the same room on the host and three phones through upload finalizatio
       await page.goto(`/j/${roomCode}`)
       return page
     }
-    const [first, second, jury, stage] = await Promise.all([
-      join('บอสทดสอบ', 'defendant', 'allowed'),
+    // Seats go by arrival, and the first seat speaks first
+    const first = await join('บอสทดสอบ', 'defendant', 'allowed')
+    const [second, jury, stage] = await Promise.all([
       join('มายด์ทดสอบ', 'defendant', 'blocked'),
       join('ลูกขุนทดสอบ', 'jury', 'unused'),
       host.newPage(),
@@ -122,28 +123,30 @@ test('runs the same room on the host and three phones through upload finalizatio
     await stage.getByRole('button', { name: 'เปิดเสียง' }).click()
     await expect.poll(outputPeak).toBeGreaterThan(0.001)
 
-    const advance = async () => {
+    // A slow machine can let the timer move on first; naming the phase keeps that from skipping one
+    const advanceTo = async (targetPhase: RoomPhase) => {
       const response = await host.request.post(`${path}/phase`, {
         headers,
-        data: { kind: 'advance' },
+        data: { kind: 'advance', targetPhase },
       })
-      expect(response.ok()).toBe(true)
+      expect([200, 409]).toContain(response.status())
     }
-    await advance()
+    await advanceTo('EYECATCH')
     await expect(jury.getByRole('button', { name: 'โยนการ์ด' })).toBeVisible({ timeout: 12_000 })
     await jury.getByRole('button', { name: 'โยนการ์ด' }).click()
     await expect(jury.getByText('ส่งการ์ดแล้ว')).toBeVisible()
     await expect(stage.getByRole('progressbar', { name: '1 / 2 ใบ' })).toBeVisible()
-    await advance()
+    await advanceTo('CHALLENGE')
+    const pick = first.getByRole('button', { name: 'เลือกโจทย์นี้' }).first()
+    await pick.click({ timeout: 12_000 })
+    await expect(stage.getByText('เลือกแล้ว', { exact: true })).toBeVisible()
+    await advanceTo('PREP')
     await expect(first.getByRole('button', { name: 'พร้อมแล้ว', exact: true })).toBeVisible()
     await first.getByRole('button', { name: 'พร้อมแล้ว', exact: true }).click()
     await expect(stage.getByText('พร้อมแล้ว 1 / 2 คน', { exact: true })).toBeVisible()
     await second.getByRole('button', { name: 'พร้อมแล้ว', exact: true }).click()
-    const pick = first.getByRole('button', { name: 'เลือกโจทย์นี้' }).first()
-    await pick.click({ timeout: 12_000 })
-    await expect(stage.getByText('เลือกแล้ว', { exact: true })).toBeVisible()
 
-    await expect(stage.getByRole('heading', { name: 'กำลังอัดพร้อมกัน' })).toBeVisible({
+    await expect(stage.getByRole('heading', { name: 'บอสทดสอบ กำลังแก้ตัว' })).toBeVisible({
       timeout: 15_000,
     })
     await expect(stage.getByRole('img', { name: 'ระดับสัญญาณไมค์' })).toBeVisible()
@@ -151,14 +154,21 @@ test('runs the same room on the host and three phones through upload finalizatio
     if (process.env.SHOTS === '1') {
       await stage.screenshot({ path: 'screenshots/gp04-host-live-record.png' })
     }
+    await expect(second.getByRole('heading', { name: /คนต่อไปคือคุณ/ })).toBeVisible()
+    await first.getByRole('button', { name: 'ส่งคำแก้ตัวเลย!' }).click()
+    await expect(stage.getByRole('heading', { name: 'กรรมการกำลังปรึกษากัน…' })).toBeVisible({
+      timeout: 25_000,
+    })
+
+    await expect(stage.getByRole('heading', { name: 'มายด์ทดสอบ กำลังแก้ตัว' })).toBeVisible({
+      timeout: 25_000,
+    })
+    await expect(first.getByText('คุณพูดไปแล้ว')).toBeVisible()
     await second.getByRole('button', { name: 'พิมพ์ข้ออ้างแทน' }).click()
     await second.getByRole('textbox').fill('ขออธิบายเหตุการณ์ทดสอบ')
     await second.getByRole('button', { name: 'ส่งคำแก้ตัวเลย!' }).click()
-    await expect(stage.getByText(/จำเลย \d: ส่งข้อความแล้ว/)).toBeVisible()
-    await first.getByRole('button', { name: 'ส่งคำแก้ตัวเลย!' }).click()
-    await expect(stage.getByText(/จำเลย \d: อัปโหลดแล้ว/)).toBeVisible()
-    await expect(stage.getByRole('heading', { name: 'กำลังรอผลการแสดง' })).toBeVisible({
-      timeout: 25_000,
+    await expect(stage.getByRole('heading', { name: 'กรรมการกำลังปรึกษากัน…' })).toBeVisible({
+      timeout: 10_000,
     })
     await expect(stage.getByText('ขออธิบายเหตุการณ์ทดสอบ')).toHaveCount(0)
   } finally {

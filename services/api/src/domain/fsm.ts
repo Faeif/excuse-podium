@@ -2,12 +2,14 @@ import {
   canTransitionPhase,
   type FlowStep,
   type GameRules,
+  type Player,
   type RoomPhase,
   type RoomSnapshot,
   type ScoreEntry,
   type SSEEvent,
 } from '@ep/contracts'
 import { nextWithoutRepeat } from './situations.ts'
+import { rotateSpeakers } from './speakers.ts'
 
 export type FsmOptions = {
   situationIds?: readonly string[]
@@ -53,7 +55,18 @@ export function shouldTriggerRunoff(scores: readonly ScoreEntry[], runoffGap: nu
   return Math.abs(first.aiScore - second.aiScore) < runoffGap
 }
 
+function canRecord(player: Player): boolean {
+  return player.role === 'defendant' && player.connected && player.seat >= 1 && player.seat <= 16
+}
+
+/** One by one, a seat nobody can speak from would only stall the show. */
 function activeDefendantSeats(snapshot: RoomSnapshot): number[] {
+  if (snapshot.rules.turnOrder === 'oneByOne') {
+    return snapshot.players
+      .filter(canRecord)
+      .map((player) => player.seat)
+      .sort((a, b) => a - b)
+  }
   return snapshot.players
     .filter((p) => (p.role === 'defendant' || p.role === 'bot') && p.seat >= 1 && p.seat <= 16)
     .map((p) => p.seat)
@@ -62,6 +75,15 @@ function activeDefendantSeats(snapshot: RoomSnapshot): number[] {
 
 function hasConnectedDefendant(snapshot: RoomSnapshot): boolean {
   return snapshot.players.some((player) => player.role === 'defendant' && player.connected)
+}
+
+function hasConnectedJury(snapshot: RoomSnapshot): boolean {
+  return snapshot.players.some((player) => player.role === 'jury' && player.connected)
+}
+
+/** Without an audience the speakers sabotage each other, which takes two of them. */
+function canAnyoneSabotage(snapshot: RoomSnapshot): boolean {
+  return hasConnectedJury(snapshot) || snapshot.players.filter(canRecord).length > 1
 }
 
 function nextShowtimeSeat(snapshot: RoomSnapshot): number | null {
@@ -73,7 +95,7 @@ function nextShowtimeSeat(snapshot: RoomSnapshot): number | null {
 }
 
 function isStepPlayed(step: FlowStep, snapshot: RoomSnapshot): boolean {
-  if (step === 'SABOTAGE') return snapshot.mode !== 'solo'
+  if (step === 'SABOTAGE') return snapshot.mode !== 'solo' && canAnyoneSabotage(snapshot)
   if (step === 'TWIST') return snapshot.rules.limits.twistsPerRound > 0
   return true
 }
@@ -104,6 +126,7 @@ function resolveNextStep(
       if (nextSeat !== null) return { phase: 'SHOWTIME', activeDefendantSeat: nextSeat }
       const needsRunoff =
         snapshot.mode !== 'solo' &&
+        hasConnectedJury(snapshot) &&
         shouldTriggerRunoff(snapshot.scores, snapshot.rules.scoring.runoffGap)
       return { phase: needsRunoff ? 'RUNOFF' : 'RESULTS', activeDefendantSeat: null }
     }
@@ -154,9 +177,14 @@ function commitPhase(
       : snapshot.twistId
   const roundContent = { ...(situationId && { situationId }), ...(twistId && { twistId }) }
 
+  const oneByOne = snapshot.rules.turnOrder === 'oneByOne'
+  const opensMic = targetPhase === 'SHOWTIME' && (oneByOne || snapshot.phase !== 'SHOWTIME')
+
   const next: RoomSnapshot = {
     ...snapshot,
     ...roundContent,
+    ...(snapshot.phase === 'RESULTS' &&
+      targetPhase === 'LOBBY' && { players: rotateSpeakers(snapshot), scores: [] }),
     phase: targetPhase,
     seq,
     serverNow: nowMs,
@@ -170,22 +198,17 @@ function commitPhase(
     challengeRound: snapshot.challengeRound + Number(targetPhase === 'CHALLENGE'),
     challengeSelections:
       targetPhase === 'CHALLENGE' || targetPhase === 'LOBBY' ? [] : snapshot.challengeSelections,
-    recordingSeats:
-      targetPhase === 'SHOWTIME' && snapshot.phase !== 'SHOWTIME'
-        ? snapshot.players
-            .filter(
-              (player) =>
-                player.role === 'defendant' &&
-                player.connected &&
-                player.seat >= 1 &&
-                player.seat <= 16,
-            )
-            .map((player) => ({ seat: player.seat, status: 'recording' as const }))
-        : targetPhase === 'LOBBY'
-          ? []
-          : snapshot.recordingSeats,
+    recordingSeats: opensMic
+      ? snapshot.players
+          .filter(
+            (player) => canRecord(player) && (!oneByOne || player.seat === activeDefendantSeat),
+          )
+          .map((player) => ({ seat: player.seat, status: 'recording' as const }))
+      : targetPhase === 'LOBBY'
+        ? []
+        : snapshot.recordingSeats,
     recordingWindow:
-      targetPhase === 'SHOWTIME' && snapshot.phase !== 'SHOWTIME' && phaseEndsAt !== null
+      opensMic && phaseEndsAt !== null
         ? { id: seq, stage: 'capturing', captureEndsAt: phaseEndsAt }
         : null,
   }
@@ -200,9 +223,7 @@ function commitPhase(
     activeDefendantSeat,
     sabotageRound: next.sabotageRound,
     recordingWindow: next.recordingWindow,
-    ...(targetPhase === 'SHOWTIME' && snapshot.phase !== 'SHOWTIME'
-      ? { recordingSeats: next.recordingSeats }
-      : {}),
+    ...(opensMic && { recordingSeats: next.recordingSeats }),
   }
   return { ok: true, next, event, deadlineMs: phaseEndsAt }
 }

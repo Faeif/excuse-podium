@@ -94,10 +94,15 @@ end
 local perJuror = tonumber(snapshot.rules.limits.sabotagePerJuror)
 local perDefendant = tonumber(snapshot.rules.limits.sabotagePerDefendant)
 local actor
+local hasJury = false
 for _, candidate in ipairs(snapshot.players) do
-  if candidate.id == playerId then actor = candidate break end
+  if candidate.id == playerId then actor = candidate end
+  if candidate.role == 'jury' and candidate.connected then hasJury = true end
 end
-if not actor or actor.role ~= 'jury' or not actor.connected or actor.seat ~= actorSeat then
+if not actor or not actor.connected or actor.seat ~= actorSeat then
+  return cjson.encode({ status = 'forbidden' })
+end
+if actor.role ~= 'jury' and (actor.role ~= 'defendant' or hasJury) then
   return cjson.encode({ status = 'forbidden' })
 end
 local round = tonumber(snapshot.sabotageRound) or 0
@@ -129,7 +134,7 @@ if jurorCount >= perJuror then
 end
 local targets = {}
 for _, candidate in ipairs(snapshot.players) do
-  if candidate.role == 'defendant' and candidate.connected then
+  if candidate.role == 'defendant' and candidate.connected and candidate.id ~= playerId then
     targets[candidate.seat] = 0
   end
 end

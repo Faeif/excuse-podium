@@ -1,12 +1,8 @@
 {
   "wizard": {
-    "step1": "1. AI Idea & Draft",
-    "step2": "2. Cast & Backdrop",
-    "step3": "3. Story Board",
-    "step4": "4. Test & Publish",
-    "ideaLabel": "Describe your episode idea (1–2 sentences)",
+    "ideaLabel": "What do you want to talk your way out of?",
     "ideaPlaceholder": "e.g., Forgot our anniversary dinner and have to improvise an excuse at a rooftop barbecue",
-    "generateCta": "Generate Episode Draft",
+    "generateCta": "Let AI draft it",
     "generating": "Drafting premise and casting characters…",
     "draftReady": "Draft ready! Customize the cast and story branches below.",
     "titleLabel": "Episode Title",
@@ -19,8 +15,8 @@
     "castName": "Character Name",
     "castBio": "Personality & Roast Style",
     "castAvatar": "Character Portrait",
-    "boardHeading": "Story Board (Auto-Layered)",
-    "boardSubtitle": "Every path must reach a valid ending — live checks highlight dead ends immediately.",
+    "boardHeading": "Story board",
+    "boardSubtitle": "Sketch your branches and endings here. For now, rooms play only the situation from step 1 and do not follow these paths yet.",
     "addScene": "+ Add Scene",
     "addBranch": "+ Add Branch",
     "addEnding": "+ Add Ending",
@@ -36,16 +32,7 @@
     "copyShareLink": "Copy Share Link",
     "copiedLink": "Link copied!",
     "openEpisode": "Open Episode",
-    "history": "Match history",
-    "noHistory": "Games you host will appear here.",
-    "winner": "{{name}} won with {{score}} points",
-    "endings": "Unlocked endings",
-    "noEndings": "No endings unlocked yet.",
-    "customStage": "Custom episode",
-    "remixTotal": "Remixes {{total}}",
-    "hiddenRemixes": "—",
     "myEpisodesHeading": "My Created Episodes",
-    "myEpisodesEmpty": "No published episodes yet — publish your first one above.",
     "errorSafety": "Content did not pass family-friendly safety checks. Please revise and try again.",
     "errorAuth": "Please sign in before publishing your episode.",
     "errorDisabled": "Episode publishing is currently disabled on this server (you can still draft and validate locally).",
@@ -79,7 +66,8 @@
     "untitled": "Untitled episode",
     "deleteEpisode": "Delete",
     "deleteConfirm": "Tap again to delete for good",
-    "errorDelete": "Couldn't delete it. The episode is still there, try again"
+    "errorDelete": "Couldn't delete it. The episode is still there, try again",
+    "randomIdea": "Random idea"
   },
   "shared": {
     "loading": "Raising the curtain…",
@@ -88,5 +76,33 @@
     "makeYourOwn": "Make your own episode",
     "play": "Play with friends",
     "gone": "This episode was removed. Pick another one"
+  },
+  "mine": {
+    "heading": "My episodes",
+    "create": "New episode",
+    "createFirst": "Make your first episode",
+    "loading": "Loading your episodes…",
+    "signedOut": "Sign in to see the episodes you made, share them, or open a room.",
+    "signIn": "Sign in",
+    "retry": "Try again",
+    "empty": "No episodes yet. Describe a situation to talk your way out of, and AI can draft it.",
+    "public": "Published · anyone with the link can play",
+    "draft": "Draft",
+    "share": "Copy link",
+    "copyFailed": "Could not copy the link. Open the episode and copy it from the address bar.",
+    "history": "Games you hosted",
+    "historyEmpty": "No finished games yet. Open a room and get your friends in.",
+    "historyWinner": "{{name}} won · {{score}} points",
+    "historyCreated": "Created episode"
+  },
+  "preview": {
+    "label": "Preview of your episode",
+    "editCast": "Edit all three characters",
+    "edit": "Edit →"
+  },
+  "published": {
+    "heading": "Your episode is on stage!",
+    "hint": "Let friends scan this, or send them the link",
+    "qrAlt": "QR code for this episode's link"
   }
 }

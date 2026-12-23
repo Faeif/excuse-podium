@@ -5,8 +5,6 @@ test('Home keeps an invalid code in the player form and opens Join for a normali
 }) => {
   await page.goto('/?lang=th')
   await expect(page.getByRole('heading', { name: 'สำหรับโฮสต์' })).toBeVisible()
-  await expect(page.getByLabel('อีเมล')).toBeVisible()
-  await expect(page.getByLabel('รหัสผ่าน')).toBeVisible()
 
   const code = page.getByRole('textbox', { name: 'รหัสห้อง' })
   await code.fill('0123')
@@ -21,25 +19,14 @@ test('Home keeps an invalid code in the player form and opens Join for a normali
   await expect(page).toHaveURL(/\/j\/R327$/)
 })
 
-test('Home uses the shared language switcher and offers Google only when enabled', async ({
-  page,
-}) => {
-  let google = false
-  await page.route('**/api/config', (route) =>
-    route.fulfill({ json: { auth: { emailPassword: true, google } } }),
-  )
-  const config = page.waitForResponse(
-    (response) => new URL(response.url()).pathname === '/api/config',
-  )
+test('Home sends hosts to sign in and lets anyone look at the episodes first', async ({ page }) => {
   await page.goto('/?lang=en')
-  await config
-  await expect(page.getByRole('heading', { name: 'For hosts' })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Sign in with Google' })).toHaveCount(0)
-
-  google = true
-  await page.reload()
-  await expect(page.getByRole('button', { name: 'Sign in with Google' })).toBeVisible()
   await page.getByRole('button', { name: 'ไทย', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'สำหรับโฮสต์' })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'เข้าสู่ระบบด้วย Google' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'ดูตอนทั้งหมดก่อน' })).toHaveAttribute(
+    'href',
+    '/episodes',
+  )
+  await page.getByRole('link', { name: 'เปิดห้องเป็นโฮสต์' }).click()
+  await expect(page).toHaveURL(/\/login\?next=%2Fepisodes$/)
+  await expect(page.getByRole('heading', { name: 'เปิดโชว์คืนนี้' })).toBeVisible()
 })

@@ -1,3 +1,4 @@
+import type { AssetId } from '@ep/assets'
 import { type RoomSnapshot, SSEEvent, type TurnResponse } from '@ep/contracts'
 import { useEffect, useReducer, useRef } from 'react'
 import i18n from '../app/i18n.ts'
@@ -12,7 +13,7 @@ export interface RoomStreamState {
   lastTurnResult: TurnResponse | null
   turnResultsBySeat: Record<number, TurnResponse>
   voteTalliesBySeat: Record<string, { capCount: number; savedCount: number }>
-  reactions: Array<{ id: string; label: string; count: number }>
+  reactions: Array<{ id: AssetId; count: number }>
   error: string | null
 }
 
@@ -86,6 +87,7 @@ export function roomStreamReducer(
       const enteringSabotage = ev.phase === 'SABOTAGE' && prevSnap.phase !== 'SABOTAGE'
       const enteringShowtime = ev.phase === 'SHOWTIME' && prevSnap.phase !== 'SHOWTIME'
       const enteringRunoff = ev.phase === 'RUNOFF' && prevSnap.phase !== 'RUNOFF'
+      const newSpeaker = enteringShowtime || ev.activeDefendantSeat !== prevSnap.activeDefendantSeat
       const samePhase = ev.phase === prevSnap.phase
       const resetTurnResults = ev.phase === 'LOBBY' || enteringSabotage || enteringChallenge
       const resetVoteTallies = resetTurnResults || enteringRunoff
@@ -95,8 +97,10 @@ export function roomStreamReducer(
         clockOffsetMs,
         ...(resetTurnResults ? { lastTurnResult: null, turnResultsBySeat: {} } : {}),
         ...(resetVoteTallies ? { voteTalliesBySeat: {} } : {}),
+        ...(newSpeaker ? { reactions: [] } : {}),
         snapshot: {
           ...prevSnap,
+          believabilityPole: newSpeaker ? 0 : prevSnap.believabilityPole,
           phase: ev.phase,
           situationId: ev.situationId ?? prevSnap.situationId,
           twistId: ev.twistId ?? prevSnap.twistId,
@@ -277,10 +281,7 @@ export function roomStreamReducer(
         ? state.reactions.map((r) =>
             r.id === ev.stickerId ? { ...r, count: r.count + ev.count } : r,
           )
-        : [
-            ...state.reactions,
-            { id: ev.stickerId, label: ev.stickerId.replace('sticker.', ''), count: ev.count },
-          ]
+        : [...state.reactions, { id: ev.stickerId as AssetId, count: ev.count }]
       return {
         ...state,
         lastSeq: ev.seq,
