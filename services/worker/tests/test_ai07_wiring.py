@@ -110,8 +110,8 @@ def test_fsm_ticker_enqueues_silent_fallback_turn_when_finalizing_fails() -> Non
 
 
 @pytest.mark.skipif(os.environ.get("REQUIRE_REDIS") != "1", reason="requires local Redis")
-@pytest.mark.parametrize("has_jury", [False, True])
-def test_consumer_upserts_room_score_in_real_redis(has_jury: bool) -> None:
+@pytest.mark.parametrize(("has_jury", "votes"), [(False, 0), (True, 0), (True, 1)])
+def test_consumer_upserts_room_score_in_real_redis(has_jury: bool, votes: int) -> None:
     client = redis.Redis.from_url(
         os.environ.get("REDIS_URL", "redis://127.0.0.1:6379"), decode_responses=True
     )
@@ -122,8 +122,10 @@ def test_consumer_upserts_room_score_in_real_redis(has_jury: bool) -> None:
     tally_key = f"ep:room:{code}:vote:SHOWTIME:0:1:tally"
     jury = {"id": "j1", "seat": 2, "role": "jury", "displayName": "นัท", "connected": True}
     try:
-        if has_jury:
-            client.hset(tally_key, "saved", "1")
+        if votes:
+            client.hset(tally_key, "saved", str(votes))
+        rules = json.loads(RULES_PATH.read_text(encoding="utf-8"))
+        rules["scoring"]["inputMultipliers"]["text"] = 0.8
         room = {
             "code": code,
             "twistId": None,
@@ -139,7 +141,7 @@ def test_consumer_upserts_room_score_in_real_redis(has_jury: bool) -> None:
                 *([jury] if has_jury else []),
             ],
             "sabotageRound": 0,
-            "rules": json.loads(RULES_PATH.read_text(encoding="utf-8")),
+            "rules": rules,
             "scores": [],
         }
         client.set(state_key, json.dumps(room), ex=60)
@@ -167,13 +169,14 @@ def test_consumer_upserts_room_score_in_real_redis(has_jury: bool) -> None:
             )
             res = consumer.process_raw_payload(req.model_dump_json())
             assert res is not None
+            assert res.inputMultiplier == 0.8, "the room's own rules decide"
             updated = json.loads(str(client.get(state_key)))
             assert {**updated, "scores": []} == room
             assert list(updated) == list(room)
             assert len(updated["scores"]) == 1
             assert updated["scores"][0]["playerId"] == "p1"
             assert updated["scores"][0]["aiScore"] == res.aiScore
-            crowd, total = (600, round(res.aiScore * 0.85 + 90)) if has_jury else (0, res.aiScore)
+            crowd, total = (600, round(res.aiScore * 0.85 + 90)) if votes else (0, res.aiScore)
             assert updated["scores"][0]["crowdScore"] == crowd
             assert updated["scores"][0]["totalScore"] == total
     finally:

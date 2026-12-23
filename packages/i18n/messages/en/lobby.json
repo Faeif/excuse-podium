@@ -20,7 +20,8 @@
     "startingGame": "Opening curtain...",
     "startFailed": "Could not start the show. Please try again.",
     "offlineBadge": "Offline",
-    "qrAlt": "QR Code to join room {{code}}"
+    "qrAlt": "QR Code to join room {{code}}",
+    "scoring": "Winner: judges {{judges}}% · votes {{votes}}%"
   },
   "phone": {
     "joinTitle": "Join Room",

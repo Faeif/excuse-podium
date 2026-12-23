@@ -20,7 +20,8 @@
     "startingGame": "กำลังเปิดม่าน...",
     "startFailed": "เริ่มโชว์ไม่สำเร็จ กรุณาลองใหม่",
     "offlineBadge": "หลุด",
-    "qrAlt": "QR Code สำหรับเข้าห้อง {{code}}"
+    "qrAlt": "QR Code สำหรับเข้าห้อง {{code}}",
+    "scoring": "ผู้ชนะ: กรรมการ {{judges}}% · โหวต {{votes}}%"
   },
   "phone": {
     "joinTitle": "เข้าห้อง",

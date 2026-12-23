@@ -4,6 +4,7 @@ import { PhonePoster } from '../../ui/PhonePoster.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
 import { DefendantAvatar } from '../showtime/BroadcastChrome.tsx'
 import { rankSpeakers } from './rankSpeakers.ts'
+import { ScoreSplit } from './ScoreSplit.tsx'
 
 function TurnHighlights({ turn }: { turn: TurnResponse }) {
   const { t } = useTranslation('host')
@@ -77,7 +78,7 @@ export function SpeakerResult({
               {t('results.scorePoints', { score: score.totalScore })}
             </p>
             <p className="text-label font-bold">
-              {t('results.aiSplit', { ai: score.aiScore, crowd: score.crowdScore })}
+              <ScoreSplit score={score} rules={snapshot.rules} />
             </p>
           </>
         )}

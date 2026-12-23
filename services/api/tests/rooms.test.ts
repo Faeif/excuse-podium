@@ -252,6 +252,40 @@ describe('POST /api/rooms & POST /api/rooms/:code/join', () => {
     expect(standard.rules.flow).toEqual(['SABOTAGE', 'CHALLENGE', 'PREP', 'TWIST'])
   })
 
+  test('a room is scored the way its host chose', async () => {
+    const { app } = makeTestApp()
+    const create = (scoring: unknown) =>
+      app.request('/api/rooms', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ stageId: 'classroom-r301', scoring }),
+      })
+    const choice = {
+      voteShare: 80,
+      banned: 'heavy',
+      typing: 'equal',
+      challenge: 'double',
+      tie: 'never',
+    }
+
+    const response = await create(choice)
+    expect(response.status).toBe(201)
+    const { snapshot } = (await response.json()) as { snapshot: RoomSnapshot }
+    expect(snapshot.rules.scoring).toMatchObject({ aiWeight: 0.2, crowdWeight: 0.8, runoffGap: 0 })
+    expect(snapshot.rules.points).toMatchObject({ banned: -5, challenge: 200 })
+
+    for (const bad of [
+      { ...choice, voteShare: 101 },
+      { ...choice, mustWin: 'host' },
+    ]) {
+      expect((await create(bad)).status).toBe(400)
+    }
+    const { snapshot: standard } = (await (await create(undefined)).json()) as {
+      snapshot: RoomSnapshot
+    }
+    expect(standard.rules.scoring).toMatchObject({ aiWeight: 0.85, crowdWeight: 0.15 })
+  })
+
   test('creates room, joins players with auto-suffix #2, enforces 3 defendants -> jury fallback, and verifies HMAC token', async () => {
     const { app, store } = makeTestApp()
     const createRes = await app.request('/api/rooms', {

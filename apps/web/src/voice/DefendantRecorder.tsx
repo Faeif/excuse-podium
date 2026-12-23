@@ -38,6 +38,8 @@ export interface DefendantRecorderProps {
   maxSeconds?: number
   mustWords: readonly string[]
   bannedWords: readonly string[]
+  /** What one banned word does to the score in this room. */
+  bannedPoints?: number
   readyCount?: number
   totalDefendants?: number
   /** Driven by server FSM: when true, recording starts automatically in sync with room. */
@@ -73,6 +75,7 @@ export function DefendantRecorder({
   maxSeconds = 15,
   mustWords,
   bannedWords,
+  bannedPoints = -3,
   readyCount = 0,
   totalDefendants = 3,
   isRecordingPhase = false,
@@ -480,7 +483,9 @@ export function DefendantRecorder({
           }`}
         >
           <p className="font-display text-micro font-bold">
-            {hitBanned.length > 0 ? t('voice.recorder.bannedHit') : t('voice.recorder.bannedSafe')}
+            {t(hitBanned.length > 0 ? 'voice.recorder.bannedHit' : 'voice.recorder.bannedSafe', {
+              points: bannedPoints,
+            })}
           </p>
           <p className="mt-1 text-small font-semibold">
             {bannedWords.length > 0 ? bannedWords.join(' · ') : t('voice.recorder.bannedEmpty')}

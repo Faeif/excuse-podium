@@ -15,7 +15,7 @@
     "waitForHost": "รอโฮสต์เริ่มรอบใหม่",
     "wonRunoff": "ชนะโหวตชี้ขาด {{votes}} เสียง",
     "scorePoints": "{{score}} คะแนน",
-    "aiSplit": "กรรมการ {{ai}} · ห้องส่ง {{crowd}}",
+    "aiSplit": "กรรมการ {{ai}} × {{aiShare}}% + โหวต {{crowd}} × {{crowdShare}}%",
     "emptyScores": "จบรอบแล้ว! เริ่มรอบใหม่หรือเปลี่ยนตอนได้เลย",
     "playAgain": "เล่นอีกรอบ",
     "changeStage": "เปลี่ยนตอน",
@@ -30,7 +30,8 @@
     },
     "mustHit": "พูดคำบังคับ",
     "bannedHit": "หลุดคำห้าม",
-    "challengeBonus": "ชาเลนจ์"
+    "challengeBonus": "ชาเลนจ์",
+    "aiOnly": "กรรมการให้ทั้งหมด ไม่มีคนโหวต"
   },
   "panel": {
     "toggleButton": "แผงควบคุมโฮสต์",

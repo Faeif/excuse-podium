@@ -8,6 +8,7 @@ from typing import Self
 from worker.config import WorkerSettings
 from worker.contracts import (
     CastReplyWireContract,
+    GameRulesContract,
     SnipedHitContract,
     TurnRequestContract,
     TurnResponseContract,
@@ -147,9 +148,10 @@ class TurnPipeline:
         req: TurnRequestContract,
         *,
         custom_stage: LoadedStage | None = None,
+        rules: GameRulesContract | None = None,
     ) -> TurnResponseContract:
         req = self._with_transcript(req)
-        rules = self._scenarios.load_rules()
+        rules = rules or self._scenarios.load_rules()
         prompts = self._scenarios.build_cast_prompts(req, custom_stage=custom_stage)
         banned_pairs = [(c.word, c.thrownByPlayerId) for c in req.bannedCards]
 
