@@ -60,12 +60,9 @@ export function PublishDialog(props: PublishDialogProps) {
       ) : (
         <>
           <Check isDone={isWritten} text={t('publish.written')}>
-            {isWritten ? (
-              <LostEndings />
-            ) : (
-              <ProblemList problems={problems} onGo={() => dialog.current?.close()} />
-            )}
+            {!isWritten && <ProblemList problems={problems} onGo={() => dialog.current?.close()} />}
           </Check>
+          {isWritten && <LostEndings onGo={() => dialog.current?.close()} />}
           {signedIn ? (
             <Check isDone={saved?.finished ?? false} text={t('publish.finished')}>
               <Button size="sm" variant="secondary" disabled={!isWritten} onClick={onPlay}>
@@ -187,15 +184,29 @@ function ProblemList({ problems, onGo }: { problems: readonly StoryProblem[]; on
 }
 
 /** Not a mistake, but a creator wants to know when nobody can ever see an ending. */
-function LostEndings() {
-  const { story } = useStudioContext()
+function LostEndings({ onGo }: { onGo: () => void }) {
+  const { story, goTo } = useStudioContext()
   const { t } = useTranslation('studio')
   const lost = useMemo(() => unreachedEndings(story) ?? [], [story])
   if (lost.length === 0) return null
-  const titles = story.endings.filter(({ id }) => lost.includes(id)).map(({ title }) => title)
   return (
-    <p className="text-small text-marquee">
-      {t('publish.lostEndings', { titles: titles.join(', ') })}
-    </p>
+    <section className="flex flex-col gap-2 rounded-md border-2 border-marquee p-3">
+      <h3 className="font-display text-label font-bold text-marquee">{t('publish.lostEndings')}</h3>
+      {story.endings
+        .filter(({ id }) => lost.includes(id))
+        .map(({ id, title }) => (
+          <Button
+            key={id}
+            size="sm"
+            variant="secondary"
+            onClick={() => {
+              goTo({ tab: 'endings', ending: id })
+              onGo()
+            }}
+          >
+            {t('publish.fixEnding', { title })}
+          </Button>
+        ))}
+    </section>
   )
 }

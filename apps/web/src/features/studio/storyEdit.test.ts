@@ -1,4 +1,4 @@
-import { CreatedStory, FINISH, findStoryProblems } from '@ep/contracts'
+import { CreatedStory, FINISH, findStoryProblems, unreachedEndings } from '@ep/contracts'
 import { describe, expect, test } from 'vitest'
 import {
   addCast,
@@ -111,19 +111,20 @@ describe('writing a story', () => {
     expect(left.endings[0]?.when).toBeUndefined()
   })
 
-  test('a filled-in story has no problems left', () => {
+  test('a filled-in story has no problems left, and one good answer reaches the good ending', () => {
     const story = edit(
       (draft) => ({ ...draft, title: 'เค้กของแม่', tagline: 'ใครกิน' }),
       patchCast('cast-1', { about: 'ดุแต่ใจดี' }),
       patchScene('scene-1', { lines: [{ say: 'เค้กหาย' }] }),
       setAsks('scene-1', true, ''),
       setPrompt('scene-1', 'ตอบ'),
-      patchOption('scene-1', 'option-1', { label: 'แมว' }),
+      patchOption('scene-1', 'option-1', { label: 'แมว', change: { 'meter-1': 3 } }),
       patchOption('scene-1', 'option-1-b', { label: 'ขอโทษ' }),
       patchEnding('ending-1', { title: 'รอด', text: 'แม่ยิ้ม' }),
       patchEnding('ending-2', { title: 'โดน', text: 'ล้างจาน' }),
     )
     expect(findStoryProblems(story)).toEqual([])
+    expect(unreachedEndings(story)).toEqual([])
   })
 })
 

@@ -220,7 +220,8 @@
     "open": "See it the way others do",
     "done": "Done",
     "todo": "To do",
-    "lostEndings": "No way leads to: {{titles}}"
+    "lostEndings": "No way of playing gets to this ending yet",
+    "fixEnding": "Fix “{{title}}”"
   },
   "problem": {
     "empty-text": "has empty fields",
