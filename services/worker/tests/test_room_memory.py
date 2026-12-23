@@ -28,8 +28,8 @@ class FakeRedis:
         self.kv[key] = value
         return True
 
-    def eval(self, *_args: object) -> int:
-        return 1
+    def eval(self, *_args: object) -> None:
+        return None
 
     def incr(self, _key: str) -> int:
         return 1

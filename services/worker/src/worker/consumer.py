@@ -13,7 +13,12 @@ import redis
 from pydantic import ValidationError
 
 from worker.config import WorkerSettings
-from worker.contracts import TurnRequestContract, TurnResponseContract, TurnScoredEvent
+from worker.contracts import (
+    ScoreEntryContract,
+    TurnRequestContract,
+    TurnResponseContract,
+    TurnScoredEvent,
+)
 from worker.created_episode import load_created_stage
 from worker.fsm_ticker import FsmDeadlineTicker, run_ticker_loop
 from worker.pipeline import TurnPipeline
@@ -46,54 +51,59 @@ end
 """
 
 _UPSERT_SCORE_LUA = """
+-- Lua writes an empty list as {}, which the contracts reject.
+local function encodeRoom(value)
+  local json = cjson.encode(value)
+  for _, field in ipairs({
+    'players', 'readyPlayerIds', 'challengeSelections', 'recordingSeats',
+    'sabotageCards', 'scores', 'levels', 'titles', 'visitedBlockIds',
+    'items', 'memoryQuotes', 'secretsUnlocked',
+  }) do
+    json = string.gsub(json, '"' .. field .. '":{}', '"' .. field .. '":[]')
+  end
+  return json
+end
 local stateKey = KEYS[1]
 local seatNum = tonumber(ARGV[1])
 local aiScore = tonumber(ARGV[2])
 local ttlSec = tonumber(ARGV[3])
 local raw = redis.call('GET', stateKey)
-if not raw then return 0 end
+if not raw then return nil end
 local ok, snap = pcall(cjson.decode, raw)
-if not ok or type(snap) ~= 'table' or type(snap.players) ~= 'table' then return 0 end
+if not ok or type(snap) ~= 'table' or type(snap.players) ~= 'table' then return nil end
 local playerId
+local hasJury = false
 for _, p in ipairs(snap.players) do
-  if p.seat == seatNum and (p.role == 'defendant' or p.role == 'bot') then
-    playerId = p.id
-    break
-  end
+  if p.role == 'jury' then hasJury = true end
+  if p.seat == seatNum and (p.role == 'defendant' or p.role == 'bot') then playerId = p.id end
 end
-if not playerId then return 0 end
+if not playerId then return nil end
 if type(snap.scores) ~= 'table' then snap.scores = {} end
-local updated = false
+local score
 for _, s in ipairs(snap.scores) do
-  if s.playerId == playerId then
-    s.aiScore = aiScore
-    local crowd = tonumber(s.crowdScore) or 0
-    s.totalScore = math.min(1000, aiScore + crowd)
-    updated = true
-    break
-  end
+  if s.playerId == playerId then score = s end
 end
-if not updated then
-  table.insert(snap.scores, {
-    playerId = playerId,
-    aiScore = aiScore,
-    crowdScore = 0,
-    totalScore = aiScore,
-    mysteryHidden = false,
-    titles = {},
-  })
+if not score then
+  score = { playerId = playerId, mysteryHidden = false, titles = {} }
+  table.insert(snap.scores, score)
 end
-local encoded = cjson.encode(snap)
-local arrayFields = {
-  'players', 'readyPlayerIds', 'challengeSelections', 'recordingSeats',
-  'sabotageCards', 'scores', 'levels', 'titles', 'visitedBlockIds',
-  'items', 'memoryQuotes', 'secretsUnlocked',
-}
-for _, field in ipairs(arrayFields) do
-  encoded = string.gsub(encoded, '"' .. field .. '":{}', '"' .. field .. '":[]')
+score.aiScore = aiScore
+score.crowdScore = 0
+score.totalScore = aiScore
+if hasJury then
+  local scoring = snap.rules.scoring
+  local prior = scoring.crowdPriorVotes
+  local tallyKey = 'ep:room:' .. snap.code .. ':vote:SHOWTIME:' .. snap.sabotageRound
+    .. ':' .. seatNum .. ':tally'
+  local saved = tonumber(redis.call('HGET', tallyKey, 'saved')) or 0
+  local cap = tonumber(redis.call('HGET', tallyKey, 'cap')) or 0
+  score.crowdScore = math.floor((saved + prior / 2) / (saved + cap + prior) * 1000 + 0.5)
+  score.totalScore = math.floor(
+    aiScore * scoring.aiWeight + score.crowdScore * scoring.crowdWeight + 0.5
+  )
 end
-redis.call('SET', stateKey, encoded, 'EX', ttlSec)
-return 1
+redis.call('SET', stateKey, encodeRoom(snap), 'EX', ttlSec)
+return encodeRoom(score)
 """
 
 MEDIA_TTL_SECONDS = 3 * 60 * 60
@@ -181,9 +191,9 @@ class RedisTurnConsumer:
         except redis.RedisError:
             logger.warning("failed to release turn lock", extra={"lock_key": lock_key})
 
-    def _upsert_room_score(self, result: TurnResponseContract) -> None:
+    def _upsert_room_score(self, result: TurnResponseContract) -> ScoreEntryContract | None:
         try:
-            self._redis.eval(
+            raw: Any = self._redis.eval(
                 _UPSERT_SCORE_LUA,
                 1,
                 f"ep:room:{result.roomCode}:state",
@@ -196,6 +206,8 @@ class RedisTurnConsumer:
                 "failed to upsert room score",
                 extra={"room_code": result.roomCode, "seat": result.seat},
             )
+            return None
+        return ScoreEntryContract.model_validate_json(raw) if raw else None
 
     def _publish_scored_event(self, result: TurnResponseContract) -> TurnScoredEvent:
         if result.snipedHits:
@@ -224,7 +236,7 @@ class RedisTurnConsumer:
                     "failed to credit snipe hits",
                     extra={"room_code": result.roomCode, "turn_id": result.turnId},
                 )
-        self._upsert_room_score(result)
+        score = self._upsert_room_score(result)
         seq = int(self._redis.incr(f"ep:room:{result.roomCode}:seq"))
         now_ms = int(time.time() * 1000)
         event = TurnScoredEvent(
@@ -233,6 +245,7 @@ class RedisTurnConsumer:
             seq=seq,
             serverNow=now_ms,
             result=result,
+            score=score,
         )
         self._redis.publish(f"ep:room:{result.roomCode}:events", event.model_dump_json())
         return event

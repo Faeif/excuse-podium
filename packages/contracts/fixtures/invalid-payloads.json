@@ -410,6 +410,7 @@
         "scoring": {
           "aiWeight": 0.85,
           "crowdWeight": 0.15,
+          "crowdPriorVotes": 4,
           "runoffGap": 30,
           "inputMultipliers": {
             "voice": 1.0,
@@ -466,6 +467,7 @@
         "scoring": {
           "aiWeight": 0.85,
           "crowdWeight": 0.15,
+          "crowdPriorVotes": 4,
           "runoffGap": 30,
           "inputMultipliers": {
             "voice": 1.0,
@@ -530,6 +532,7 @@
         "scoring": {
           "aiWeight": 0.85,
           "crowdWeight": 0.15,
+          "crowdPriorVotes": 4,
           "runoffGap": 30,
           "inputMultipliers": {
             "voice": 1.0,

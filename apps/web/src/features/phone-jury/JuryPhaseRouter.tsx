@@ -170,7 +170,7 @@ export function JuryPhaseRouter({
     const scoreCandidates = snapshot.scores
       .map((entry) => {
         const match = snapshot.players.find((p) => p.id === entry.playerId)
-        return match ? { seat: match.seat, score: entry.aiScore } : null
+        return match ? { seat: match.seat, score: entry.totalScore } : null
       })
       .filter((item): item is { seat: number; score: number } => item !== null)
     return computeRunoffDecision(scoreCandidates, snapshot.rules.scoring.runoffGap)

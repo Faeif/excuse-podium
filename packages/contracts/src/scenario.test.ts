@@ -26,12 +26,22 @@ describe('GameRules', () => {
     const shape = GameRules.shape.scoring
     const mult = { voice: 1.0, text: 0.9, choice: 0.6 }
     expect(
-      shape.safeParse({ aiWeight: 0.85, crowdWeight: 0.15, runoffGap: 30, inputMultipliers: mult })
-        .success,
+      shape.safeParse({
+        aiWeight: 0.85,
+        crowdWeight: 0.15,
+        crowdPriorVotes: 4,
+        runoffGap: 30,
+        inputMultipliers: mult,
+      }).success,
     ).toBe(true)
     expect(
-      shape.safeParse({ aiWeight: 0.9, crowdWeight: 0.15, runoffGap: 30, inputMultipliers: mult })
-        .success,
+      shape.safeParse({
+        aiWeight: 0.9,
+        crowdWeight: 0.15,
+        crowdPriorVotes: 4,
+        runoffGap: 30,
+        inputMultipliers: mult,
+      }).success,
     ).toBe(false)
   })
 })

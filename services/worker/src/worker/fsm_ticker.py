@@ -205,8 +205,8 @@ def _can_anyone_sabotage(snapshot: RoomSnapshotContract) -> bool:
 def _should_trigger_runoff(snapshot: RoomSnapshotContract) -> bool:
     if snapshot.mode == "solo" or len(snapshot.scores) < 2 or not _has_connected_jury(snapshot):
         return False
-    ordered = sorted(snapshot.scores, key=lambda s: s.aiScore, reverse=True)
-    return abs(ordered[0].aiScore - ordered[1].aiScore) < snapshot.rules.scoring.runoffGap
+    ordered = sorted(snapshot.scores, key=lambda s: s.totalScore, reverse=True)
+    return ordered[0].totalScore - ordered[1].totalScore < snapshot.rules.scoring.runoffGap
 
 
 def _next_flow_step(snapshot: RoomSnapshotContract) -> FlowStep | None:

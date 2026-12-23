@@ -1,4 +1,4 @@
-import { RoomCode, type RoomSnapshot, type SSEEvent } from '@ep/contracts'
+import { compareScores, RoomCode, type RoomSnapshot, type SSEEvent } from '@ep/contracts'
 import type { Hono } from 'hono'
 import type { Pool } from 'pg'
 import { z } from 'zod'
@@ -48,7 +48,11 @@ export function buildRankedResults(snapshot: RoomSnapshot): RankedPlayerResult[]
       rank: 0,
     }
   })
-  rows.sort((a, b) => b.totalScore - a.totalScore || b.aiScore - a.aiScore || a.seat - b.seat)
+  rows.sort(
+    (a, b) =>
+      compareScores(scoreByPlayer.get(a.playerId), scoreByPlayer.get(b.playerId)) ||
+      a.seat - b.seat,
+  )
   return rows.map((row, idx) => ({ ...row, rank: idx + 1 }))
 }
 

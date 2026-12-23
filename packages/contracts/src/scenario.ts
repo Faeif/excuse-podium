@@ -142,6 +142,8 @@ export const GameRules = z
       .object({
         aiWeight: z.number().min(0).max(1),
         crowdWeight: z.number().min(0).max(1),
+        /** Imaginary even votes, so one real vote cannot swing the crowd score to 0 or 1000. */
+        crowdPriorVotes: z.number().positive(),
         runoffGap: z.number().nonnegative(),
         inputMultipliers: z
           .object({

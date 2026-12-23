@@ -1,5 +1,6 @@
 import {
   AssetId,
+  compareScores,
   computeJuryStandings,
   computeRunoffDecision,
   JurySnipeEntry,
@@ -62,7 +63,22 @@ redis.call('SET', seqKey, seq, 'EX', ttlSec)
 return 1
 `
 
-const THROW_SABOTAGE_LUA = `
+/** Lua writes an empty list as {}, which the contracts reject. */
+const ENCODE_ROOM_LUA = `
+local function encodeRoom(value)
+  local json = cjson.encode(value)
+  for _, field in ipairs({
+    'players', 'readyPlayerIds', 'challengeSelections', 'recordingSeats',
+    'sabotageCards', 'scores', 'levels', 'titles', 'visitedBlockIds',
+    'items', 'memoryQuotes', 'secretsUnlocked',
+  }) do
+    json = string.gsub(json, '"' .. field .. '":{}', '"' .. field .. '":[]')
+  end
+  return json
+end
+`
+
+const THROW_SABOTAGE_LUA = `${ENCODE_ROOM_LUA}
 local stateKey = KEYS[1]
 local seqKey = KEYS[2]
 local channel = KEYS[3]
@@ -171,15 +187,7 @@ local event = {
   type = 'card.thrown', roomCode = snapshot.code, seq = seq,
   serverNow = snapshot.serverNow, card = card, reassigned = targetSeat ~= requestedSeat,
 }
-local stateJson = cjson.encode(snapshot)
-local arrayFields = {
-  'players', 'readyPlayerIds', 'challengeSelections', 'recordingSeats',
-  'sabotageCards', 'scores', 'levels', 'titles', 'visitedBlockIds',
-  'items', 'memoryQuotes', 'secretsUnlocked',
-}
-for _, field in ipairs(arrayFields) do
-  stateJson = string.gsub(stateJson, '"' .. field .. '":{}', '"' .. field .. '":[]')
-end
+local stateJson = encodeRoom(snapshot)
 redis.call('SET', stateKey, stateJson, 'EX', ttlSec)
 redis.call('SET', seqKey, tostring(seq), 'EX', ttlSec)
 local eventJson = cjson.encode(event)
@@ -452,7 +460,7 @@ local count = redis.call('SCARD', votersKey)
 return cjson.encode({ status = 'ok', targetSeat = targetSeat, predictionCount = count })
 `
 
-const SUBMIT_VOTE_LUA = `
+const SUBMIT_VOTE_LUA = `${ENCODE_ROOM_LUA}
 local stateKey = KEYS[1]
 local kickedKey = KEYS[2]
 local seqKey = KEYS[3]
@@ -476,11 +484,11 @@ if redis.call('SISMEMBER', kickedKey, playerId) == 1 then
   return cjson.encode({ status = 'revoked' })
 end
 local actor
-local targetValid = false
+local targetId
 for _, candidate in ipairs(snapshot.players) do
   if candidate.id == playerId then actor = candidate end
   if candidate.seat == targetSeat and (candidate.role == 'defendant' or candidate.role == 'bot') then
-    targetValid = true
+    targetId = candidate.id
   end
 end
 if not actor or actor.role ~= 'jury' or not actor.connected or actor.seat ~= actorSeat then
@@ -500,7 +508,7 @@ end
 if phase == 'SHOWTIME' and snapshot.recordingWindow ~= nil and snapshot.recordingWindow ~= cjson.null then
   return cjson.encode({ status = 'invalid_phase' })
 end
-if not targetValid then
+if not targetId then
   return cjson.encode({ status = 'bad_request' })
 end
 if phase == 'RUNOFF' then
@@ -514,13 +522,13 @@ if phase == 'RUNOFF' then
   if type(snapshot.scores) == 'table' then
     for _, entry in ipairs(snapshot.scores) do
       if type(entry) == 'table' and seats[entry.playerId] ~= nil then
-        table.insert(candidates, { seat = seats[entry.playerId], aiScore = tonumber(entry.aiScore) or 0 })
+        table.insert(candidates, { seat = seats[entry.playerId], score = tonumber(entry.totalScore) or 0 })
       end
     end
   end
   table.sort(candidates, function(a, b)
-    if a.aiScore == b.aiScore then return a.seat < b.seat end
-    return a.aiScore > b.aiScore
+    if a.score == b.score then return a.seat < b.seat end
+    return a.score > b.score
   end)
   if choice ~= 'saved' or #candidates < 2 or
     (candidates[1].seat ~= targetSeat and candidates[2].seat ~= targetSeat) then
@@ -543,7 +551,22 @@ local capCount = tonumber(redis.call('HGET', tallyKey, 'cap')) or 0
 local savedCount = tonumber(redis.call('HGET', tallyKey, 'saved')) or 0
 local seq = math.max(tonumber(snapshot.seq) or 0, tonumber(redis.call('GET', seqKey)) or 0) + 1
 redis.call('SET', seqKey, tostring(seq), 'EX', ttlSec)
-local eventJson = cjson.encode({
+local score
+for _, entry in ipairs(type(snapshot.scores) == 'table' and snapshot.scores or {}) do
+  if entry.playerId == targetId then score = entry end
+end
+if score and phase == 'RUNOFF' then
+  score.runoffVotes = savedCount
+elseif score then
+  local scoring = snapshot.rules.scoring
+  local prior = scoring.crowdPriorVotes
+  score.crowdScore = math.floor((savedCount + prior / 2) / (savedCount + capCount + prior) * 1000 + 0.5)
+  score.totalScore = math.floor(score.aiScore * scoring.aiWeight + score.crowdScore * scoring.crowdWeight + 0.5)
+end
+snapshot.seq = seq
+snapshot.serverNow = nowMs
+redis.call('SET', stateKey, encodeRoom(snapshot), 'EX', ttlSec)
+local eventJson = encodeRoom({
   type = 'vote.updated',
   roomCode = snapshot.code,
   seq = seq,
@@ -551,6 +574,7 @@ local eventJson = cjson.encode({
   seat = targetSeat,
   capCount = capCount,
   savedCount = savedCount,
+  score = score,
 })
 redis.call('PUBLISH', channel, eventJson)
 return cjson.encode({
@@ -1340,25 +1364,17 @@ export class RedisRoomStore {
       }),
     )
 
-    const scoreCandidates = snapshot.scores
-      .map((entry) => {
-        const player = snapshot.players.find(
-          (p) =>
-            p.id === entry.playerId &&
-            (p.role === 'defendant' || p.role === 'bot') &&
-            p.seat >= 1 &&
-            p.seat <= 16,
-        )
-        return player ? { seat: player.seat, score: entry.aiScore } : null
+    const ranked = contestants
+      .flatMap(({ id, seat }) => {
+        const score = snapshot.scores.find(({ playerId }) => playerId === id)
+        return score ? [{ seat, score }] : []
       })
-      .filter((item): item is { seat: number; score: number } => item !== null)
-    const runoff = computeRunoffDecision(scoreCandidates, snapshot.rules.scoring.runoffGap)
-    const [first, second] = runoff.finalistSeats
-    const upset =
-      votePhase === 'RUNOFF' &&
-      second !== undefined &&
-      (tallies[String(second)]?.savedCount ?? 0) > (tallies[String(first)]?.savedCount ?? 0)
-    const winnerSeat = upset ? second : (first ?? null)
+      .sort((a, b) => compareScores(a.score, b.score) || a.seat - b.seat)
+    const winnerSeat = ranked[0]?.seat ?? null
+    const runoff = computeRunoffDecision(
+      ranked.map(({ seat, score }) => ({ seat, score: score.totalScore })),
+      snapshot.rules.scoring.runoffGap,
+    )
 
     const jurors = snapshot.players
       .filter((p) => p.role === 'jury')

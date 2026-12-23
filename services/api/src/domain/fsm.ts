@@ -50,9 +50,9 @@ export function phaseDurationMs(phase: RoomPhase, rules: GameRules): number | nu
 }
 
 export function shouldTriggerRunoff(scores: readonly ScoreEntry[], runoffGap: number): boolean {
-  const [first, second] = [...scores].sort((a, b) => b.aiScore - a.aiScore)
+  const [first, second] = [...scores].sort((a, b) => b.totalScore - a.totalScore)
   if (!first || !second) return false
-  return Math.abs(first.aiScore - second.aiScore) < runoffGap
+  return first.totalScore - second.totalScore < runoffGap
 }
 
 function canRecord(player: Player): boolean {

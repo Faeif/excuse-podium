@@ -67,11 +67,21 @@ export const ScoreEntry = z
     aiScore: z.number().int().min(0).max(1000),
     crowdScore: z.number().int().min(0).max(1000),
     totalScore: z.number().int().min(0).max(1000),
+    /** Set once a runoff vote is in; the room's pick outranks the points. */
+    runoffVotes: z.number().int().nonnegative().nullish(),
     mysteryHidden: z.boolean(),
     titles: z.array(cleanSingleLineText(1, 40)).max(4),
   })
   .strict()
 export type ScoreEntry = z.infer<typeof ScoreEntry>
+
+type RankedScore = Pick<ScoreEntry, 'aiScore' | 'totalScore' | 'runoffVotes'>
+
+/** Best first. */
+export const compareScores = (a: RankedScore | undefined, b: RankedScore | undefined): number =>
+  (b?.runoffVotes ?? 0) - (a?.runoffVotes ?? 0) ||
+  (b?.totalScore ?? 0) - (a?.totalScore ?? 0) ||
+  (b?.aiScore ?? 0) - (a?.aiScore ?? 0)
 
 export const RoomSnapshot = z
   .object({
