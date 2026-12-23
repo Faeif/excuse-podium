@@ -1,0 +1,127 @@
+{
+  "code": "R327",
+  "mode": "party",
+  "locale": "th",
+  "stageId": "6f1c2b34-8d5e-4a7b-9c0d-1e2f3a4b5c6d",
+  "situationId": "s1",
+  "twistId": "t02",
+  "phase": "LOBBY",
+  "seq": 1,
+  "serverNow": 1797768000000,
+  "phaseEndsAt": null,
+  "players": [
+    {
+      "id": "p_host",
+      "seat": 0,
+      "role": "host",
+      "displayName": "อาจารย์เป้",
+      "connected": true
+    },
+    {
+      "id": "p_def1",
+      "seat": 1,
+      "role": "defendant",
+      "displayName": "บีม",
+      "connected": true,
+      "avatarId": "cast.classroom.ajarn-pae"
+    },
+    {
+      "id": "p_jury1",
+      "seat": 4,
+      "role": "jury",
+      "displayName": "บีม #2",
+      "connected": true
+    }
+  ],
+  "activeDefendantSeat": null,
+  "readyPlayerIds": [],
+  "sabotageRound": 0,
+  "challengeRound": 0,
+  "challengeSelections": [],
+  "recordingSeats": [],
+  "believabilityPole": 0,
+  "sabotageCards": [],
+  "scores": [
+    {
+      "playerId": "p_def1",
+      "aiScore": 640,
+      "crowdScore": 720,
+      "totalScore": 652,
+      "mysteryHidden": false,
+      "titles": ["เทพข้ออ้าง"]
+    }
+  ],
+  "episodeRun": null,
+  "rules": {
+    "defendantsPerRound": 3,
+    "seconds": {
+      "eyecatch": 3,
+      "sabotage": 15,
+      "challengePick": 5,
+      "prep": 30,
+      "record": 15,
+      "twist": 5,
+      "reconnect": 60
+    },
+    "points": {
+      "mustSay": 3,
+      "banned": -3,
+      "challenge": 5,
+      "snipeBonus": 200,
+      "predictCorrect": 300,
+      "juryTop": [300, 200, 100]
+    },
+    "limits": {
+      "sabotagePerJuror": 2,
+      "sabotagePerDefendant": 2,
+      "challengeChoices": 3,
+      "heckleMaxChars": 30,
+      "heckleCooldownSeconds": 5,
+      "createCardMaxChars": 40,
+      "twistsPerRound": 1
+    },
+    "scoring": {
+      "aiWeight": 0.85,
+      "crowdWeight": 0.15,
+      "runoffGap": 30,
+      "inputMultipliers": {
+        "voice": 1.0,
+        "text": 0.9,
+        "choice": 0.6
+      }
+    }
+  },
+  "customEpisode": {
+    "shareSlug": "6f1c2b34-8d5e-4a7b-9c0d-1e2f3a4b5c6d",
+    "backdrop": "backdrop.dorm-night",
+    "cast": [
+      {
+        "id": "cast-1",
+        "role": "lead",
+        "asset": "avatar.m4-biz"
+      },
+      {
+        "id": "cast-2",
+        "role": "bubble",
+        "asset": "avatar.x1-cat"
+      }
+    ],
+    "text": {
+      "locale": "th",
+      "title": "ใครกินเค้ก",
+      "tagline": "มีรอยเท้าแมวบนโต๊ะ",
+      "situation": "คุณยืนอยู่หน้าเค้กที่หายไปครึ่งก้อน",
+      "cast": {
+        "cast-1": {
+          "name": "ป้าศรี",
+          "bio": "เจ้าของเค้กที่จำทุกอย่างได้"
+        },
+        "cast-2": {
+          "name": "ส้ม",
+          "bio": "แมวที่ทำหน้าไม่รู้เรื่อง"
+        }
+      },
+      "blockTitles": {}
+    }
+  }
+}

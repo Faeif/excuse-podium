@@ -65,7 +65,7 @@ export type CustomEpisode = z.output<typeof CustomEpisode>
 export const SharedEpisode = z.object({
   shareSlug: Slug,
   backdrop: AssetId,
-  cast: z.array(CastMember),
+  cast: z.array(CastMember).min(1).max(3),
   text: CreatedEpisodeText,
 })
 export type SharedEpisode = z.infer<typeof SharedEpisode>

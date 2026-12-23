@@ -16,7 +16,7 @@ import {
   verifyMediaToken,
 } from '../domain/mediaToken.ts'
 import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
-import { loadSituationIds } from '../domain/situations.ts'
+import { roomSituationIds } from '../domain/situations.ts'
 import {
   buildGcsV4SignedUrl,
   createAudioUploadPlan,
@@ -67,7 +67,7 @@ function buildTurnRequestForRecording(input: {
     turnId: `rec-${recordingId}-s${player.seat}`,
     roomCode: snapshot.code,
     stageId: snapshot.stageId,
-    situationId: snapshot.situationId ?? loadSituationIds(snapshot.stageId)[0] ?? 's1',
+    situationId: snapshot.situationId ?? roomSituationIds(snapshot)[0] ?? 's1',
     ...(snapshot.twistId ? { twistId: snapshot.twistId } : {}),
     locale: snapshot.locale,
     seat: player.seat,

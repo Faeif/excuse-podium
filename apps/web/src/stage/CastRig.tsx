@@ -12,7 +12,7 @@ export interface CastRigProps {
   castName: string
   pose: CastPose
   /** Optional custom HTTPS URL for User-Created or AI-Generated UGC character art. */
-  portraitUrl?: string | null
+  asset?: string
   isSpeaking?: boolean
   /** Live RMS loudness callback (`0..1`) from `HostAudioMixer.getVoiceRmsLevel()`. */
   getVoiceRmsLevel?: () => number
@@ -81,13 +81,15 @@ export function resolveCastRigAsset(
   stageId: string | undefined,
   castId: string,
   pose: CastPose,
-  portraitUrl?: string | null,
+  asset?: string,
   size: NonNullable<CastRigProps['size']> = 'md',
 ): { src: string; srcSet?: string } | null {
-  const safeCustom = sanitizePortraitUrl(portraitUrl)
-  if (safeCustom) return { src: safeCustom }
-  if (!stageId) return null
   const minW = SIZE_MIN_WIDTH[size]
+  const ownAsset = asset as AssetId | undefined
+  if (ownAsset && hasAsset(ownAsset)) {
+    return { src: assetUrl(ownAsset, minW), srcSet: assetSrcSet(ownAsset) }
+  }
+  if (!stageId) return null
   const poseAsset = `cast.${stageId}.${castId}.${pose}` as AssetId
   if (hasAsset(poseAsset)) {
     return { src: assetUrl(poseAsset, minW), srcSet: assetSrcSet(poseAsset) }
@@ -118,7 +120,7 @@ export function CastRig({
   castId,
   castName,
   pose,
-  portraitUrl = null,
+  asset,
   isSpeaking = false,
   getVoiceRmsLevel,
   size = 'md',
@@ -141,7 +143,7 @@ export function CastRig({
   const scaleY = useSpring(rawScaleY, { stiffness: 520, damping: 24, mass: 0.5 })
   const y = useSpring(rawY, { stiffness: 460, damping: 22, mass: 0.5 })
 
-  const resolved = resolveCastRigAsset(stageId, castId, pose, portraitUrl, size)
+  const resolved = resolveCastRigAsset(stageId, castId, pose, asset, size)
   const resolvedSrc = resolved?.src ?? null
   const imgBroken = resolvedSrc !== null && brokenSrc === resolvedSrc
 

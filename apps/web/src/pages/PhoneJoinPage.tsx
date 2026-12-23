@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams, useSearch } from 'wouter'
 import { z } from 'zod'
-import { challengeDeck, situationText, stages, twistText } from '../content.ts'
+import { challengeDeck, situationText, stages, stageViewFor, twistText } from '../content.ts'
 import { getRoomTokenStorageKey, PhoneJoinView } from '../features/phone-join/PhoneJoinView.tsx'
 import { JuryPhaseRouter, JuryReconnectBanner } from '../features/phone-jury/JuryPhaseRouter.tsx'
 import { SituationCard } from '../features/showtime/BroadcastChrome.tsx'
@@ -346,7 +346,7 @@ export function PhoneJoinPage() {
   const activePhase: FakeDisplayPhase = fakeMode
     ? fakePhase
     : (snapshot?.phase ?? (directLiveMode ? 'LIVE' : 'LOBBY'))
-  const stageView = stages.find((s) => s.spec.id === (snapshot?.stageId ?? stageId)) ?? stages[0]
+  const stageView = stageViewFor(snapshot ?? { stageId })
   const situation = snapshot ? situationText(snapshot) : undefined
   const twist = snapshot ? twistText(snapshot) : undefined
   const bgId = stageView?.spec.backdrop as AssetId | undefined

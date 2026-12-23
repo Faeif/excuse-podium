@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { EpisodeRunState } from './episode.ts'
+import { SharedEpisode } from './episodeV2.ts'
 import { RoomMode, RoomPhase } from './phase.ts'
 import { cleanSingleLineText, Player, RawDisplayNameInput, RoomCode } from './player.ts'
 import {
@@ -77,6 +78,8 @@ export const RoomSnapshot = z
     mode: RoomMode,
     locale: Locale,
     stageId: Slug,
+    /** Set when the room plays a player-made episode; public fields only, everyone in the room gets it. */
+    customEpisode: SharedEpisode.optional(),
     situationId: Slug.optional(),
     twistId: Slug.optional(),
     phase: RoomPhase,

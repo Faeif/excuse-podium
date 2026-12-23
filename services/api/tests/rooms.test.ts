@@ -1,4 +1,4 @@
-import type { RoomSnapshot, SSEEvent } from '@ep/contracts'
+import { CustomEpisode, type RoomSnapshot, type SSEEvent } from '@ep/contracts'
 import { Hono } from 'hono'
 import { describe, expect, test } from 'vitest'
 import type {
@@ -21,8 +21,11 @@ class FakeRoomStore {
   private readonly kicked = new Map<string, Set<string>>()
   public readonly events: SSEEvent[] = []
 
-  async createRoom(snapshot: RoomSnapshot): Promise<boolean> {
+  public readonly directorNotes: (string | undefined)[] = []
+
+  async createRoom(snapshot: RoomSnapshot, directorNotes?: string): Promise<boolean> {
     if (this.rooms.has(snapshot.code)) return false
+    this.directorNotes.push(directorNotes)
     this.rooms.set(snapshot.code, snapshot)
     return true
   }
@@ -151,6 +154,55 @@ describe('POST /api/rooms & POST /api/rooms/:code/join', () => {
     })
     expect(res.status).toBe(401)
     expect(await res.json()).toEqual({ error: 'UNAUTHORIZED' })
+  })
+
+  test('a room can play a published player-made episode without leaking its secrets', async () => {
+    const shareSlug = '6f1c2b34-8d5e-4a7b-9c0d-1e2f3a4b5c6d'
+    const episode = CustomEpisode.parse({
+      id: 'made-cake',
+      backdrop: 'backdrop.dorm-night',
+      cast: [{ id: 'cast-1', role: 'lead', asset: 'avatar.x1-cat' }],
+      situations: ['s1'],
+      storyBoard: [{ id: 'end', kind: 'ending', nextBlockIds: [] }],
+      shareSlug,
+      status: 'published',
+      format: 'party',
+      hiddenLore: 'แมวเป็นคนทำ',
+      text: {
+        locale: 'th',
+        title: 'ใครกินเค้ก',
+        tagline: 'มีรอยเท้าแมว',
+        situation: 'คุณยืนอยู่หน้าเค้กที่หายไปครึ่งก้อน',
+        cast: { 'cast-1': { name: 'ส้ม', bio: 'ทำหน้าไม่รู้เรื่อง' } },
+        blockTitles: { end: 'แมวสารภาพ' },
+      },
+    })
+    const store = new FakeRoomStore()
+    const app = new Hono<{ Variables: { requestId: string } }>()
+    registerRoomRoutes(app, {
+      store: store as unknown as RedisRoomStore,
+      roomTokenSecret: TEST_SECRET,
+      getHostSession: async () => ({ userId: 'host_1' }),
+      findEpisode: async (slug) => (slug === shareSlug ? episode : null),
+    })
+    app.onError((err, c) =>
+      err instanceof AppError ? c.json({ error: err.code }, err.status) : c.json({}, 500),
+    )
+    const create = (stageId: string) =>
+      app.request('/api/rooms', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ stageId }),
+      })
+
+    const response = await create(shareSlug)
+    expect(response.status).toBe(201)
+    const sent = await response.text()
+    expect(sent).toContain('ใครกินเค้ก')
+    expect(sent).not.toContain('แมวเป็นคนทำ')
+    expect(sent).not.toContain('แมวสารภาพ')
+    expect(store.directorNotes).toEqual(['แมวเป็นคนทำ'])
+    expect((await create('no-such-episode')).status).toBe(400)
   })
 
   test('a room plays the steps its host chose, in that order', async () => {

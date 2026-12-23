@@ -1,4 +1,4 @@
-import type { PlayMode, RoundFlow } from '@ep/contracts'
+import type { PlayMode, RoundFlow, SharedEpisode } from '@ep/contracts'
 import { normalizeLocale, SUPPORTED_LOCALES } from '@ep/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -50,17 +50,21 @@ function Choices<T extends string>({
 
 export function RoomSetup({
   initialStage,
+  createdEpisode,
   initialMode = 'party',
   previewCode,
 }: {
   initialStage: string
+  createdEpisode?: SharedEpisode
   initialMode?: PlayMode
   previewCode?: string
 }) {
   const { t, i18n } = useTranslation()
   const [, navigate] = useLocation()
   const [stageId, setStage] = useState(initialStage)
-  const [locale, setLocale] = useState(normalizeLocale(i18n.language))
+  const [locale, setLocale] = useState(
+    createdEpisode?.text.locale ?? normalizeLocale(i18n.language),
+  )
   const { modes, configError } = usePlayModes()
   const [selectedMode, setMode] = useState<PlayMode>(initialMode)
   const mode = modes.includes(selectedMode) ? selectedMode : modes[0]
@@ -96,7 +100,12 @@ export function RoomSetup({
       <fieldset disabled={status === 'pending'} className="flex flex-col gap-4">
         <Choices
           label={t('pages.roomSetup.pickStageLabel')}
-          choices={stages.map(({ spec, text }) => ({ value: spec.id, label: text.title }))}
+          choices={[
+            ...(createdEpisode
+              ? [{ value: createdEpisode.shareSlug, label: createdEpisode.text.title }]
+              : []),
+            ...stages.map(({ spec, text }) => ({ value: spec.id, label: text.title })),
+          ]}
           selected={stageId}
           select={setStage}
         />

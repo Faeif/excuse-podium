@@ -1,5 +1,5 @@
 import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
-import type { TurnResponse, TurnStamp } from '@ep/contracts'
+import type { SharedEpisode, TurnResponse, TurnStamp } from '@ep/contracts'
 import { motion, useReducedMotion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import i18n from '../app/i18n.ts'
@@ -32,8 +32,7 @@ export interface ShowtimeStageProps {
   phase?: 'replay' | 'verdict'
   tokens: readonly SonioxToken[]
   result: TurnResponse
-  castNamesById?: Record<string, string>
-  castPortraitsById?: Record<string, string>
+  createdEpisode?: SharedEpisode
   jurorNamesById?: Record<string, string>
   isCastSpeaking?: boolean
   getVoiceRmsLevel?: () => number
@@ -127,10 +126,12 @@ export function formatScoreChipValue(
   return chip.mysteryHidden ? '???' : String(Math.round(chip.totalScore))
 }
 
-export function resolveStageBackground(stageId: string | undefined): string | null {
-  const backdrop = stages.find(({ spec }) => spec.id === stageId)?.spec.backdrop as
-    | AssetId
-    | undefined
+export function resolveStageBackground(
+  stageId: string | undefined,
+  createdBackdrop?: string,
+): string | null {
+  const backdrop = (createdBackdrop ??
+    stages.find(({ spec }) => spec.id === stageId)?.spec.backdrop) as AssetId | undefined
   return backdrop && hasAsset(backdrop) ? assetUrl(backdrop, 1536) : null
 }
 
@@ -176,8 +177,7 @@ export function ShowtimeStage({
   phase,
   tokens,
   result,
-  castNamesById,
-  castPortraitsById,
+  createdEpisode,
   jurorNamesById = {},
   isCastSpeaking = false,
   getVoiceRmsLevel,
@@ -207,6 +207,9 @@ export function ShowtimeStage({
   const snipeRevealed =
     Boolean(primarySnipe) && (effectivePhase === 'verdict' || playbackMs >= snipeStartMs)
 
+  const castNamesById =
+    createdEpisode &&
+    Object.fromEntries(Object.entries(createdEpisode.text.cast).map(([id, c]) => [id, c.name]))
   const leadReply = result.replies[0]
   const sideReplies = result.replies.slice(1)
   const actors = (effectivePhase === 'verdict' ? result.replies : result.replies.slice(0, 1)).map(
@@ -214,11 +217,11 @@ export function ShowtimeStage({
       id: castId,
       name: resolveCastName(castId, castNamesById),
       pose,
-      portraitUrl: castPortraitsById?.[castId],
+      asset: createdEpisode?.cast.find(({ id }) => id === castId)?.asset,
     }),
   )
   const stampMeta = STAMP_CONFIG[result.stamp]
-  const stageBgUrl = resolveStageBackground(stageId)
+  const stageBgUrl = resolveStageBackground(stageId, createdEpisode?.backdrop)
 
   return (
     <motion.section

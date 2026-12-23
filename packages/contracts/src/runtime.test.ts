@@ -120,3 +120,12 @@ describe('runtime contracts golden fixtures', () => {
     }
   })
 })
+
+describe('a room playing a player-made episode', () => {
+  it('carries the public episode and rejects one that brings its notes along', () => {
+    const room = loadFixture('room-snapshot-created.valid.json') as Record<string, object>
+    expect(RoomSnapshot.parse(room).customEpisode?.text.title).toBe('ใครกินเค้ก')
+    const leaky = { ...room, customEpisode: { ...room.customEpisode, hiddenLore: 'secret' } }
+    expect(JSON.stringify(RoomSnapshot.parse(leaky))).not.toContain('secret')
+  })
+})

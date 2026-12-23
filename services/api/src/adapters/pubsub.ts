@@ -18,6 +18,8 @@ import { RecordingUploadStorage } from './recordingUpload.ts'
 
 export const DEADLINES_ZSET_KEY = 'room:deadlines'
 const BASE_ROOM_TTL_SECONDS = 3 * 60 * 60
+// Written once while the room's own expiry keeps sliding, so it has to outlast a long party
+const DIRECTOR_NOTES_TTL_SECONDS = 12 * 60 * 60
 const ROOM_CHANNEL_RE = /^ep:room:([ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{4}):events$/
 
 export const roomStateKey = (code: string) => `ep:room:${code}:state`
@@ -50,6 +52,11 @@ local ttlSec = tonumber(ARGV[3])
 local ok = redis.call('SET', stateKey, stateJson, 'EX', ttlSec, 'NX')
 if not ok then
   return 0
+end
+if ARGV[4] ~= '' then
+  redis.call('SET', KEYS[3], ARGV[4], 'EX', tonumber(ARGV[5]))
+else
+  redis.call('DEL', KEYS[3])
 end
 redis.call('SET', seqKey, seq, 'EX', ttlSec)
 return 1
@@ -841,16 +848,20 @@ export class RedisRoomStore {
     this.recordingUploads = new RecordingUploadStorage(redis)
   }
 
-  async createRoom(snapshot: RoomSnapshot): Promise<boolean> {
+  /** Director notes stay out of the snapshot, which every phone receives. */
+  async createRoom(snapshot: RoomSnapshot, directorNotes = ''): Promise<boolean> {
     const valid = RoomSnapshot.parse(snapshot)
     const rawRes = await this.redis.eval(
       CREATE_ROOM_LUA,
-      2,
+      3,
       roomStateKey(valid.code),
       roomSeqKey(valid.code),
+      `ep:room:${valid.code}:director-notes`,
       JSON.stringify(valid),
       String(valid.seq),
       String(ttlWithJitter()),
+      directorNotes,
+      String(ttlWithJitter(DIRECTOR_NOTES_TTL_SECONDS)),
     )
     return Number(rawRes) === 1
   }

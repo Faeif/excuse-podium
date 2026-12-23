@@ -7,7 +7,8 @@ export interface SceneActor {
   id: string
   name: string
   pose: CastPose
-  portraitUrl?: string | null
+  /** Picture for a character outside the official stages. */
+  asset?: string
 }
 
 interface SceneCastProps {
@@ -66,7 +67,7 @@ export function SceneCast({
                 castId={actor.id}
                 castName={actor.name}
                 pose={actor.pose}
-                portraitUrl={actor.portraitUrl}
+                asset={actor.asset}
                 isSpeaking={isSpeaking && mark.id === speakerId}
                 getVoiceRmsLevel={getVoiceRmsLevel}
                 size="scene"

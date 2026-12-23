@@ -19,7 +19,7 @@ import {
   type PlayerTokenClaims,
   verifyPlayerToken,
 } from '../domain/roomToken.ts'
-import { loadSituationIds } from '../domain/situations.ts'
+import { roomSituationIds } from '../domain/situations.ts'
 import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
 import { challengeOptions, loadGameContent } from './cards.ts'
@@ -349,7 +349,7 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
       deps,
       (snap, now) =>
         applyHostPhaseAction(snap, action, now, {
-          situationIds: loadSituationIds(snap.stageId),
+          situationIds: roomSituationIds(snap),
           twistIds: challengeDeck.twists.map((twist) => twist.id),
         }),
       {

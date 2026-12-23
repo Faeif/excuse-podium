@@ -29,6 +29,7 @@ class CastMemberSpec:
     voice_profile: VoiceProfile | None = None
     voice_override_id: str | None = None
     persona: CastPersonaContract | None = None
+    creator_brief: str = ""
 
 
 @dataclass(frozen=True)
@@ -184,8 +185,14 @@ class ScenarioLoader:
                 if req.locale.lower().startswith("th")
                 else f"{member.name}: Hold on, that excuse broke my brain for a second!"
             )
+            identity = (
+                "You are the character that CREATOR_BRIEF describes in 'you_are', in an Excuse "
+                "Podium episode made by a player. "
+                if member.creator_brief
+                else f"You are '{member.name}' in Excuse Podium stage '{stage.title}'. "
+            )
             system_prompt = (
-                f"You are '{member.name}' in Excuse Podium stage '{stage.title}'. "
+                f"{identity}"
                 f"Personality: {profile.style_hint}. "
                 f"{_inner_life(member, stage.cast)}"
                 f"Dialect/register hint: {profile.dialect_hint}. "
@@ -211,6 +218,7 @@ class ScenarioLoader:
                     cast_name=member.name,
                     system_prompt=system_prompt,
                     situation=situation_text,
+                    creator_brief=member.creator_brief,
                     transcript=req.transcript,
                     display_name=req.displayName,
                     previous_turns_summary=tuple(req.previousTurnsSummary),

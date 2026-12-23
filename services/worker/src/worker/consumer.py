@@ -13,6 +13,7 @@ from pydantic import ValidationError
 
 from worker.config import WorkerSettings
 from worker.contracts import TurnRequestContract, TurnResponseContract, TurnScoredEvent
+from worker.created_episode import load_created_stage
 from worker.pipeline import TurnPipeline
 from worker.room_memory import RoomMemory
 from worker.stt import SonioxClipTranscriber
@@ -271,7 +272,8 @@ class RedisTurnConsumer:
         result: TurnResponseContract | None = None
         try:
             result = self._pipeline.process_turn(
-                req.model_copy(update={"previousTurnsSummary": self._memory.recall(req)})
+                req.model_copy(update={"previousTurnsSummary": self._memory.recall(req)}),
+                custom_stage=load_created_stage(self._redis, req.roomCode),
             )
             self._redis.set(
                 self._result_key(req.roomCode, req.turnId),

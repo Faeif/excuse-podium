@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams, useSearch } from 'wouter'
-import { situationText, stages } from '../content.ts'
+import { situationText, stages, stageViewFor } from '../content.ts'
 import { HostControlPanel } from '../features/host-panel/HostControlPanel.tsx'
 import { HostLobbyView } from '../features/lobby/HostLobbyView.tsx'
 import { ResultsStage } from '../features/results/ResultsStage.tsx'
@@ -86,7 +86,7 @@ export function HostRoomPage() {
 
   const snapshot = fakeMode ? fakeSnapshot : liveStream.snapshot
   const activePhase: FakeDisplayPhase = fakeMode ? fakePhase : (snapshot?.phase ?? 'LOBBY')
-  const stageView = stages.find((s) => s.spec.id === (snapshot?.stageId ?? stageId)) ?? stages[0]
+  const stageView = stageViewFor(snapshot ?? { stageId })
   const situation = snapshot ? situationText(snapshot) : undefined
   const activeSeat = snapshot?.activeDefendantSeat ?? null
   const turnResult = useMemo(() => {
@@ -361,6 +361,7 @@ export function HostRoomPage() {
             {!snapshot?.recordingWindow && turnResult && (
               <ShowtimeStage
                 stageId={stageView?.spec.id}
+                createdEpisode={snapshot?.customEpisode}
                 stageTitle={stageView?.text.title ?? t('app.name')}
                 defendantName={
                   snapshot?.players.find((p) => p.seat === turnResult.seat)?.displayName ??

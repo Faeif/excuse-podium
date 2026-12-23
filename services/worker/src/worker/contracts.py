@@ -351,11 +351,41 @@ class GameRulesContract(_StrictContractModel):
         return steps
 
 
+class CreatedCastTextContract(_StrictContractModel):
+    name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=40)]
+    bio: Annotated[str, StringConstraints(strip_whitespace=True, min_length=4, max_length=160)]
+
+
+class CreatedEpisodeTextContract(_StrictContractModel):
+    locale: Locale
+    title: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=80)]
+    tagline: Annotated[str, StringConstraints(strip_whitespace=True, min_length=4, max_length=140)]
+    situation: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=8, max_length=240)
+    ]
+    cast: dict[SlugText, CreatedCastTextContract]
+    blockTitles: dict[SlugText, str]
+
+
+class CreatedCastMemberContract(_StrictContractModel):
+    id: SlugText
+    role: Literal["lead", "bubble"]
+    asset: str = Field(pattern=r"^[a-z]+(?:\.[a-z0-9-]+)+$")
+
+
+class SharedEpisodeContract(_StrictContractModel):
+    shareSlug: SlugText
+    backdrop: str = Field(pattern=r"^[a-z]+(?:\.[a-z0-9-]+)+$")
+    cast: list[CreatedCastMemberContract] = Field(min_length=1, max_length=3)
+    text: CreatedEpisodeTextContract
+
+
 class RoomSnapshotContract(_StrictContractModel):
     code: str
     mode: RoomMode
     locale: Locale
     stageId: SlugText
+    customEpisode: SharedEpisodeContract | None = None
     situationId: SlugText | None = None
     twistId: SlugText | None = None
     phase: RoomPhase
@@ -378,7 +408,7 @@ class RoomSnapshotContract(_StrictContractModel):
     episodeRun: EpisodeRunStateContract | None
     rules: GameRulesContract
 
-    @field_validator("situationId", "twistId", mode="before")
+    @field_validator("customEpisode", "situationId", "twistId", mode="before")
     @classmethod
     def reject_explicit_null_round_content(cls, value: object) -> object:
         if value is None:

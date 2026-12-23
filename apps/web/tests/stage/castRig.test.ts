@@ -24,7 +24,7 @@ describe('CastRig RMS mouth-flap, XSS URL sanitization, & grapheme safety (#30 A
     expect(selectMouthFrame(0.8)).toBe('wide')
   })
 
-  test('rejects XSS/non-HTTPS portrait URLs and resolves built-in or valid HTTPS UGC portraits', () => {
+  test('rejects unsafe picture URLs and only draws characters from our own art', () => {
     expect(sanitizePortraitUrl('javascript:alert(1)')).toBeNull()
     expect(sanitizePortraitUrl('data:text/html,<script>alert(1)</script>')).toBeNull()
     expect(sanitizePortraitUrl('data:image/svg+xml,<svg/>')).toBeNull()
@@ -37,24 +37,14 @@ describe('CastRig RMS mouth-flap, XSS URL sanitization, & grapheme safety (#30 A
       'https://cdn.example.com/nova.webp',
     )
 
-    // Custom HTTPS UGC portrait takes priority
+    const created = resolveCastRigAsset('created', 'cast-1', 'roast-laugh', 'avatar.x1-cat')
+    expect(created?.src).toMatch(/^\/files\//)
     expect(
-      resolveCastRigAsset(
-        'ugc-mars-cafe',
-        'captain-nova',
-        'roast-laugh',
-        'https://cdn.example.com/nova.webp',
-      )?.src,
-    ).toBe('https://cdn.example.com/nova.webp')
-
-    // Malicious portraitUrl falls back safely to built-in asset (not XSS URL!)
-    const fallbackBuiltIn = resolveCastRigAsset(
-      'classroom-r301',
-      'ajarn-pae',
-      'neutral',
-      'javascript:alert(1)',
-    )
-    expect(fallbackBuiltIn?.src).toMatch(/^\/files\//)
+      resolveCastRigAsset('created', 'cast-1', 'neutral', 'https://cdn.example.com/nova.webp'),
+    ).toBeNull()
+    expect(
+      resolveCastRigAsset('classroom-r301', 'ajarn-pae', 'neutral', 'javascript:alert(1)')?.src,
+    ).toMatch(/^\/files\//)
 
     expect(resolveCastRigAsset('unknown-ugc', 'ghost', 'shocked-rage')).toBeNull()
   })

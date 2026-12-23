@@ -599,6 +599,23 @@ describe.runIf(shouldRunRedisTests)('2-instance Hono SSE fan-out & Redis FSM int
     })
   })
 
+  test('director notes are stored beside the room, and a reused code never inherits them', async () => {
+    const code = 'K7MA'
+    const notesKey = `ep:room:${code}:director-notes`
+    await instanceA.pub.del(roomStateKey(code), roomSeqKey(code), notesKey)
+    try {
+      await instanceA.store.createRoom(makeSnapshot(code, { phase: 'LOBBY', seq: 1 }), 'ความลับ')
+      expect(await instanceA.pub.get(notesKey)).toBe('ความลับ')
+      expect(await instanceA.pub.get(roomStateKey(code))).not.toContain('ความลับ')
+
+      await instanceA.pub.del(roomStateKey(code))
+      await instanceA.store.createRoom(makeSnapshot(code, { phase: 'LOBBY', seq: 1 }))
+      expect(await instanceA.pub.get(notesKey)).toBeNull()
+    } finally {
+      await instanceA.pub.del(roomStateKey(code), roomSeqKey(code), notesKey)
+    }
+  })
+
   test('CREATE_ROOM_LUA creates rooms atomically with NX and supports live POST /join over Redis', async () => {
     const newCode = 'K7M9'
     await instanceA.pub.del(roomStateKey(newCode), roomSeqKey(newCode))

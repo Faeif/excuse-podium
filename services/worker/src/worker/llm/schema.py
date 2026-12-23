@@ -55,6 +55,10 @@ class CastReply(BaseModel):
     fallback: bool = False
 
 
+# Notes 1000 + three cast lines + title and tagline + JSON escaping
+CREATOR_BRIEF_MAX_CHARS = 4000
+
+
 class CastPromptInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -62,6 +66,7 @@ class CastPromptInput(BaseModel):
     cast_name: str = Field(min_length=1, max_length=64)
     system_prompt: str = Field(min_length=1, max_length=4000)
     situation: str = Field(min_length=1, max_length=400)
+    creator_brief: str = Field(default="", max_length=CREATOR_BRIEF_MAX_CHARS)
     transcript: str = Field(max_length=2000)
     display_name: str = Field(default="", max_length=32)
     previous_turns_summary: tuple[str, ...] = Field(default=(), max_length=3)
