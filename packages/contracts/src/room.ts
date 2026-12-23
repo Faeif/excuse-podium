@@ -12,6 +12,7 @@ import {
   RoundFlow,
   Slug,
   StorageObjectKey,
+  TurnOrder,
 } from './scenario.ts'
 import { TranscriptText } from './turn.ts'
 
@@ -127,6 +128,7 @@ export const CreateRoomRequest = z
     locale: Locale.default('th'),
     mode: RoomMode.default('party'),
     flow: RoundFlow.optional(),
+    turnOrder: TurnOrder.optional(),
   })
   .strict()
 export type CreateRoomRequest = z.infer<typeof CreateRoomRequest>

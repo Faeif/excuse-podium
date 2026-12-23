@@ -91,9 +91,7 @@ export function HostRoomPage() {
   const activeSeat = snapshot?.activeDefendantSeat ?? null
   const turnResult = useMemo(() => {
     if (fakeMode) return buildFakeTurnResult(roomCode, stageView?.spec.id)
-    if (activeSeat !== null && liveStream.turnResultsBySeat[activeSeat]) {
-      return liveStream.turnResultsBySeat[activeSeat]
-    }
+    if (activeSeat !== null) return liveStream.turnResultsBySeat[activeSeat]
     return liveStream.lastTurnResult
   }, [
     activeSeat,

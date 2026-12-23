@@ -11,7 +11,9 @@ import { SituationCard } from '../features/showtime/BroadcastChrome.tsx'
 import { ChallengePhone } from '../features/showtime/Challenge.tsx'
 import { PrepPhone } from '../features/showtime/Prep.tsx'
 import { SabotagePhone } from '../features/showtime/Sabotage.tsx'
+import { speakingOrder } from '../features/showtime/speakingOrder.ts'
 import { TwistCard } from '../features/showtime/Twist.tsx'
+import { WaitingTurn } from '../features/showtime/WaitingTurn.tsx'
 import {
   buildFakeLiveDemoPayload,
   buildFakeRoomSnapshot,
@@ -349,6 +351,7 @@ export function PhoneJoinPage() {
   const stageView = stageViewFor(snapshot ?? { stageId })
   const situation = snapshot ? situationText(snapshot) : undefined
   const twist = snapshot ? twistText(snapshot) : undefined
+  const order = snapshot ? speakingOrder(snapshot) : null
   const bgId = stageView?.spec.backdrop as AssetId | undefined
   const bgUrl = bgId && hasAsset(bgId) ? assetUrl(bgId, 768) : null
   const demoPayload = useMemo(
@@ -645,6 +648,8 @@ export function PhoneJoinPage() {
             clockOffsetMs={liveStream.clockOffsetMs}
             fakeMode={fakeMode}
           />
+        ) : snapshot && phonePlayer?.role === 'defendant' && order && activePhase === 'SHOWTIME' ? (
+          <WaitingTurn snapshot={snapshot} order={order} playerId={phonePlayer.id} />
         ) : twist && activePhase === 'TWIST' ? (
           <TwistCard text={twist} compact />
         ) : (

@@ -1,6 +1,7 @@
 {
   "defendantsPerRound": 3,
   "flow": ["SABOTAGE", "CHALLENGE", "PREP", "TWIST"],
+  "turnOrder": "oneByOne",
   "seconds": {
     "eyecatch": 6,
     "sabotage": 15,

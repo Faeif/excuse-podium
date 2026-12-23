@@ -27,7 +27,12 @@ test('catalog and setup use the real pack and configured modes', async ({ page }
   let submissions = 0
   await page.route('**/api/rooms', async (route) => {
     submissions++
-    expect(route.request().postDataJSON()).toEqual({ stageId: spec.id, locale: 'en', mode: 'solo' })
+    expect(route.request().postDataJSON()).toEqual({
+      stageId: spec.id,
+      locale: 'en',
+      mode: 'solo',
+      turnOrder: 'oneByOne',
+    })
     await route.fulfill({ status: 429, json: { error: 'RATE_LIMITED' } })
   })
   await dialog.getByRole('button', { name: /Solo/ }).click()

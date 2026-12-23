@@ -13,6 +13,7 @@ from worker.contracts import RoomSnapshotContract
 from worker.fsm_ticker import (
     DEADLINES_ZSET_KEY,
     FsmDeadlineTicker,
+    compute_timeout_transition,
     fsm_lock_key,
     resolve_next_step,
     room_events_channel,
@@ -508,3 +509,27 @@ def test_live_redis_lua_preserves_empty_arrays_and_monotonic_seq():
         )
         client.zrem(DEADLINES_ZSET_KEY, code)
         client.close()
+
+
+def test_one_at_a_time_opens_the_mic_for_the_next_connected_speaker():
+    rules = json.loads(FIXTURE_PATH.read_text(encoding="utf-8"))["rules"]
+    now = 1_767_580_000_000
+    show = _load_room(
+        phase="SHOWTIME",
+        activeDefendantSeat=1,
+        phaseEndsAt=now,
+        rules={**rules, "turnOrder": "oneByOne"},
+        recordingSeats=[{"seat": 1, "status": "uploaded"}],
+        players=[
+            {"id": "d1", "seat": 1, "role": "defendant", "displayName": "Beam", "connected": True},
+            {"id": "d2", "seat": 2, "role": "defendant", "displayName": "Non", "connected": False},
+            {"id": "d3", "seat": 3, "role": "defendant", "displayName": "Fah", "connected": True},
+        ],
+    )
+    result = compute_timeout_transition(show, now)
+    assert result is not None
+    room, event, _, _ = result
+    assert room.activeDefendantSeat == 3
+    assert room.recordingWindow is not None and room.recordingWindow.stage == "capturing"
+    assert [(s.seat, s.status) for s in room.recordingSeats] == [(3, "recording")]
+    assert event.recordingSeats == room.recordingSeats

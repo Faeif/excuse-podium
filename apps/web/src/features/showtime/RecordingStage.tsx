@@ -13,6 +13,9 @@ import {
   seatTheme,
 } from './BroadcastChrome.tsx'
 
+import { SpotlightSpeaker } from './SpotlightSpeaker.tsx'
+import { speakingOrder } from './speakingOrder.ts'
+
 type CaptureSnapshot = RoomSnapshot & {
   recordingWindow: NonNullable<RoomSnapshot['recordingWindow']>
 }
@@ -32,6 +35,7 @@ export function RecordingStage({
     capturing ? snapshot.recordingWindow.captureEndsAt : snapshot.phaseEndsAt,
     clockOffsetMs,
   )
+  const order = speakingOrder(snapshot)
   const doneCount = snapshot.recordingSeats.filter((s) => s.status !== 'recording').length
   const totalCount = snapshot.recordingSeats.length
   const gridCols = totalCount === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'
@@ -42,33 +46,43 @@ export function RecordingStage({
       situation={situationText(snapshot)}
       twist={twistText(snapshot)}
       footer={
-        <Card
-          variant="paper"
-          className="flex w-full flex-wrap items-center justify-between gap-4 rounded-card border-3 border-ink bg-cream px-6 py-3 text-ink shadow-stage"
-        >
-          <div className="flex items-center gap-3">
-            <Sticker id="sticker.fire" size="md" />
-            <div>
-              <p className="font-display text-lead font-black text-ink">
-                {t('record.footerTipTitle')}
-              </p>
-              <p className="font-body text-small text-muted-on-cream">
-                {t('record.footerTipBody')}
-              </p>
+        !order && (
+          <Card
+            variant="paper"
+            className="flex w-full flex-wrap items-center justify-between gap-4 rounded-card border-3 border-ink bg-cream px-6 py-3 text-ink shadow-stage"
+          >
+            <div className="flex items-center gap-3">
+              <Sticker id="sticker.fire" size="md" />
+              <div>
+                <p className="font-display text-lead font-black text-ink">
+                  {t('record.footerTipTitle')}
+                </p>
+                <p className="font-body text-small text-muted-on-cream">
+                  {t('record.footerTipBody')}
+                </p>
+              </div>
             </div>
-          </div>
-          <Pill tone="ink" className="px-4 py-1.5 text-label">
-            {t('record.submittedCount', { done: doneCount, total: totalCount })}
-          </Pill>
-        </Card>
+            <Pill tone="ink" className="px-4 py-1.5 text-label">
+              {t('record.submittedCount', { done: doneCount, total: totalCount })}
+            </Pill>
+          </Card>
+        )
       }
     >
       <section className="flex w-full flex-col gap-5">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
-            <p className="font-display text-label font-bold text-marquee">{t('record.eyebrow')}</p>
+            {!order && (
+              <p className="font-display text-label font-bold text-marquee">
+                {t('record.eyebrow')}
+              </p>
+            )}
             <h2 className="font-display text-display leading-none font-black italic text-cream md:text-heading">
-              {t(capturing ? 'record.title' : 'record.finalizing')}
+              {!capturing
+                ? t('record.finalizing')
+                : order
+                  ? t('record.speakingNow', { name: order.current.displayName })
+                  : t('record.title')}
             </h2>
           </div>
           <div className="flex flex-wrap items-center justify-end gap-2.5">
@@ -82,11 +96,15 @@ export function RecordingStage({
           </div>
         </header>
 
-        <div className={`grid grid-cols-1 gap-5 ${gridCols}`}>
-          {snapshot.recordingSeats.map((seat) => (
-            <RecordingSeatCard key={seat.seat} snapshot={snapshot} seat={seat} />
-          ))}
-        </div>
+        {order ? (
+          <SpotlightSpeaker snapshot={snapshot} order={order} />
+        ) : (
+          <div className={`grid grid-cols-1 gap-5 ${gridCols}`}>
+            {snapshot.recordingSeats.map((seat) => (
+              <RecordingSeatCard key={seat.seat} snapshot={snapshot} seat={seat} />
+            ))}
+          </div>
+        )}
       </section>
     </StageShell>
   )

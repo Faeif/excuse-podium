@@ -208,7 +208,11 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
         locale: parsed.data.locale,
         mode: parsed.data.mode,
         hostUserId: hostSession.userId,
-        rules: { ...rules, flow: parsed.data.flow ?? rules.flow },
+        rules: {
+          ...rules,
+          flow: parsed.data.flow ?? rules.flow,
+          turnOrder: parsed.data.turnOrder ?? rules.turnOrder,
+        },
         nowMs,
       })
       if (await deps.store.createRoom(snapshot, created?.directorNotes)) {
