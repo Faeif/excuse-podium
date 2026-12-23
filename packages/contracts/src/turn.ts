@@ -77,6 +77,8 @@ export const CastReplyContract = z
   .strict()
 export type CastReplyContract = z.infer<typeof CastReplyContract>
 
+const Mark = z.number().min(0).max(10)
+
 export const TurnResponse = z
   .object({
     turnId: z.string().min(1).max(64),
@@ -95,6 +97,10 @@ export const TurnResponse = z
     snipedHits: z.array(SnipedHit).max(6),
     /** Points earned, 0 for a miss, null when there was no challenge or nobody could judge it. */
     challengeBonus: z.number().int().min(0).max(1000).nullable().default(null),
+    /** What the judges thought of each quality, when the room asked them to look at each. */
+    marks: z
+      .strictObject({ believable: Mark, funny: Mark, creative: Mark, inCharacter: Mark })
+      .nullish(),
   })
   .strict()
 export type TurnResponse = z.infer<typeof TurnResponse>

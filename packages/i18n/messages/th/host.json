@@ -31,7 +31,13 @@
     "mustHit": "พูดคำบังคับ",
     "bannedHit": "หลุดคำห้าม",
     "challengeBonus": "ชาเลนจ์",
-    "aiOnly": "กรรมการให้ทั้งหมด ไม่มีคนโหวต"
+    "aiOnly": "กรรมการให้ทั้งหมด ไม่มีคนโหวต",
+    "marks": {
+      "believable": "น่าเชื่อ",
+      "funny": "ตลก",
+      "creative": "สร้างสรรค์",
+      "inCharacter": "เข้าบท"
+    }
   },
   "panel": {
     "toggleButton": "แผงควบคุมโฮสต์",

@@ -15,7 +15,13 @@ from worker.contracts import (
 )
 from worker.llm.adapters import LLMClient, create_llm_client
 from worker.llm.fanout import run_cast_fanout
-from worker.llm.schema import CastPromptInput, CastReply, sanitize_cast_line
+from worker.llm.schema import (
+    JUDGE_TASTES,
+    CastPromptInput,
+    CastReply,
+    JudgeMarksContract,
+    sanitize_cast_line,
+)
 from worker.scenarios import LoadedStage, ScenarioLoader
 from worker.scoring.deterministic import (
     TurnCpuEvaluation,
@@ -50,6 +56,18 @@ def _challenge_bonus(
     if req.challengeId is None or lead.fallback or lead.challenge_done is None:
         return None
     return points if lead.challenge_done and not cheated else 0
+
+
+def _mean_marks(replies: list[CastReply]) -> JudgeMarksContract | None:
+    given = [reply.marks for reply in replies if reply.marks]
+    if not given:
+        return None
+    return JudgeMarksContract.model_validate(
+        {
+            name: round(sum(getattr(marks, name) for marks in given) / len(given), 1)
+            for name in JUDGE_TASTES
+        }
+    )
 
 
 _UNHEARD_LINES = {
@@ -152,7 +170,9 @@ class TurnPipeline:
     ) -> TurnResponseContract:
         req = self._with_transcript(req)
         rules = rules or self._scenarios.load_rules()
-        prompts = self._scenarios.build_cast_prompts(req, custom_stage=custom_stage)
+        prompts = self._scenarios.build_cast_prompts(
+            req, custom_stage=custom_stage, judges=rules.scoring.judges
+        )
         banned_pairs = [(c.word, c.thrownByPlayerId) for c in req.bannedCards]
 
         cpu_args = (
@@ -298,4 +318,5 @@ class TurnPipeline:
             hitBannedWords=list(cpu_eval.banned_hits)[:6],
             snipedHits=sniped_hits[:6],
             challengeBonus=challenge_bonus,
+            marks=_mean_marks(cast_replies),
         )

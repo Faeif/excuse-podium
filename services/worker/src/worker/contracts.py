@@ -21,7 +21,7 @@ from pydantic import (
     model_validator,
 )
 
-from .llm.schema import CastPose
+from .llm.schema import CastPose, JudgeMarksContract, JudgeTasteContract
 
 RoomPhase = Literal[
     "LOBBY",
@@ -323,12 +323,18 @@ class RulesInputMultipliersContract(_StrictContractModel):
     choice: FiniteNumber = Field(gt=0.0, le=2.0)
 
 
+class JudgeStyleContract(_StrictContractModel):
+    mood: Literal["kind", "normal", "harsh"]
+    taste: JudgeTasteContract | None = None
+
+
 class RulesScoringContract(_StrictContractModel):
     aiWeight: FiniteNumber = Field(ge=0.0, le=1.0)
     crowdWeight: FiniteNumber = Field(ge=0.0, le=1.0)
     crowdPriorVotes: FiniteNumber = Field(gt=0.0)
     runoffGap: FiniteNumber = Field(ge=0.0)
     inputMultipliers: RulesInputMultipliersContract
+    judges: JudgeStyleContract | None = None
 
     @model_validator(mode="after")
     def weights_sum_to_one(self) -> "RulesScoringContract":
@@ -528,6 +534,7 @@ class TurnResponseContract(_StrictContractModel):
     hitBannedWords: list[WordText] = Field(max_length=6)
     snipedHits: list[SnipedHitContract] = Field(max_length=6)
     challengeBonus: StrictInt | None = Field(default=None, ge=0, le=1000)
+    marks: JudgeMarksContract | None = None
 
     @field_validator("roomCode")
     @classmethod

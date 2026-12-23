@@ -1,4 +1,4 @@
-import type { Player, RoomSnapshot, TurnResponse } from '@ep/contracts'
+import { JUDGE_TASTES, type Player, type RoomSnapshot, type TurnResponse } from '@ep/contracts'
 import { useTranslation } from 'react-i18next'
 import { PhonePoster } from '../../ui/PhonePoster.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
@@ -21,18 +21,31 @@ function TurnHighlights({ turn }: { turn: TurnResponse }) {
           },
         ]),
   ]
+  const { marks } = turn
   return (
-    <dl className="grid auto-cols-fr grid-flow-col gap-2">
-      {facts.map(({ label, value, tone }) => (
-        <div
-          key={label}
-          className="flex flex-col-reverse rounded-card border-2 border-cream/15 bg-ink-soft px-2 py-3 text-center"
-        >
-          <dt className="text-caption text-cream-dim">{label}</dt>
-          <dd className={`font-display text-title font-black tabular-nums ${tone}`}>{value}</dd>
-        </div>
-      ))}
-    </dl>
+    <>
+      <dl className="grid auto-cols-fr grid-flow-col gap-2">
+        {facts.map(({ label, value, tone }) => (
+          <div
+            key={label}
+            className="flex flex-col-reverse rounded-card border-2 border-cream/15 bg-ink-soft px-2 py-3 text-center"
+          >
+            <dt className="text-caption text-cream-dim">{label}</dt>
+            <dd className={`font-display text-title font-black tabular-nums ${tone}`}>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      {marks && (
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-1 text-label">
+          {JUDGE_TASTES.map((name) => (
+            <div key={name} className="flex justify-between border-b-2 border-cream/10 py-1">
+              <dt className="text-cream-dim">{t(`results.marks.${name}`)}</dt>
+              <dd className="font-display font-black tabular-nums">{marks[name].toFixed(1)}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </>
   )
 }
 

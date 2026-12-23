@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import type { GameRules } from './scenario.ts'
+import { type GameRules, JudgeStyle } from './scenario.ts'
 
 /** What a host may change about how a room is won, before the game starts. */
 export const RoomScoring = z
@@ -13,6 +13,7 @@ export const RoomScoring = z
     challenge: z.enum(['normal', 'double']),
     /** When the two best go to a final vote. */
     tie: z.enum(['never', 'close', 'often']),
+    judges: JudgeStyle.optional(),
   })
   .strict()
 export type RoomScoring = z.infer<typeof RoomScoring>
@@ -43,6 +44,7 @@ export function withRoomScoring(rules: GameRules, choice: RoomScoring): GameRule
       aiWeight: (100 - choice.voteShare) / 100,
       crowdWeight: choice.voteShare / 100,
       runoffGap: RUNOFF_GAP[choice.tie],
+      ...(choice.judges && { judges: choice.judges }),
       ...(choice.typing === 'equal' && {
         inputMultipliers: { ...scoring.inputMultipliers, text: voice },
       }),

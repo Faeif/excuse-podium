@@ -1,5 +1,7 @@
 import { type RoomScoring, STANDARD_SCORING } from '@ep/contracts'
 import { useTranslation } from 'react-i18next'
+import { Choice } from './Choice.tsx'
+import { JudgeEditor } from './JudgeEditor.tsx'
 
 const PRESETS = [
   { id: 'judges', voteShare: STANDARD_SCORING.voteShare },
@@ -70,26 +72,21 @@ export function ScoringEditor({
           </span>
         </label>
         <p className="text-small text-cream-dim">{t('scoring.noVotes')}</p>
+        <JudgeEditor
+          judges={scoring.judges ?? { mood: 'normal' }}
+          onChange={(judges) => onChange({ ...scoring, judges })}
+        />
         {ROWS.map(({ field, values }) => (
-          <fieldset key={field} className="flex flex-wrap items-center justify-between gap-2">
-            <legend className="sr-only">{t(`scoring.${field}.label`)}</legend>
-            <span aria-hidden="true" className="font-display text-label font-bold">
-              {t(`scoring.${field}.label`)}
-            </span>
-            <div className="flex flex-wrap gap-1 rounded-md bg-ink p-1">
-              {values.map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={scoring[field] === value}
-                  onClick={() => onChange({ ...scoring, [field]: value })}
-                  className={pick}
-                >
-                  {t(`scoring.${field}.${value}` as never)}
-                </button>
-              ))}
-            </div>
-          </fieldset>
+          <Choice
+            key={field}
+            label={t(`scoring.${field}.label`)}
+            options={values.map((value) => ({
+              value,
+              label: t(`scoring.${field}.${value}` as never),
+            }))}
+            value={scoring[field]}
+            onPick={(value) => onChange({ ...scoring, [field]: value })}
+          />
         ))}
       </div>
     </details>

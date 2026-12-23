@@ -97,6 +97,41 @@ export type RoundFlow = z.infer<typeof RoundFlow>
 export const TurnOrder = z.enum(['oneByOne', 'together'])
 export type TurnOrder = z.infer<typeof TurnOrder>
 
+export const JUDGE_MOODS = ['kind', 'normal', 'harsh'] as const
+export const JUDGE_TASTES = ['believable', 'funny', 'creative', 'inCharacter'] as const
+
+const Appetite = z.number().int().min(0).max(100)
+/** How much each quality counts. Only the proportions matter. */
+export const JudgeTaste = z
+  .strictObject({
+    believable: Appetite,
+    funny: Appetite,
+    creative: Appetite,
+    inCharacter: Appetite,
+  })
+  .refine((taste) => JUDGE_TASTES.some((name) => taste[name] > 0), {
+    message: 'the judges must look at something',
+  })
+export type JudgeTaste = z.infer<typeof JudgeTaste>
+
+export const JudgeStyle = z.strictObject({
+  mood: z.enum(JUDGE_MOODS),
+  taste: JudgeTaste.optional(),
+})
+export type JudgeStyle = z.infer<typeof JudgeStyle>
+
+/** Each quality's part of the judges' score, in whole percent. */
+export function tasteShares(taste: JudgeTaste): JudgeTaste {
+  const sum = JUDGE_TASTES.reduce((total, name) => total + taste[name], 0)
+  const share = (name: keyof JudgeTaste) => Math.round((taste[name] / sum) * 100)
+  return {
+    believable: share('believable'),
+    funny: share('funny'),
+    creative: share('creative'),
+    inCharacter: share('inCharacter'),
+  }
+}
+
 export const GameRules = z
   .object({
     defendantsPerRound: z.number().int().min(1),
@@ -153,6 +188,8 @@ export const GameRules = z
             choice: z.number().gt(0).max(2),
           })
           .strict(),
+        /** Left out, the judges give one overall score the way they always did. */
+        judges: JudgeStyle.optional(),
       })
       .strict()
       .refine((s) => Math.abs(s.aiWeight + s.crowdWeight - 1) < 1e-9, {

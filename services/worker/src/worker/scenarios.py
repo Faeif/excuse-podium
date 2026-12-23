@@ -10,6 +10,7 @@ from worker.contracts import (
     CastPersonaContract,
     DeckContentContract,
     GameRulesContract,
+    JudgeStyleContract,
     TurnRequestContract,
 )
 from worker.llm.schema import CastPromptInput
@@ -64,6 +65,29 @@ def _challenge_question(req: TurnRequestContract, member: CastMemberSpec) -> str
         "Set challenge_done to true only if the player's own words really carry out the player's "
         "challenge in the situation; saying they did it does not count. You read words, not "
         "sound, so for a challenge about tone of voice accept words that clearly play along. "
+    )
+
+
+_MOODS = {
+    "kind": (
+        "You are in a generous mood: enjoy weak excuses too. Most deserve 6 to 8 out of 10, and "
+        "only an empty one goes below 4. "
+    ),
+    "normal": "",
+    "harsh": (
+        "You are in a merciless mood: most excuses deserve 2 to 4 out of 10, and only a truly "
+        "great one goes above 7. "
+    ),
+}
+
+
+def _score_request(judges: JudgeStyleContract | None) -> str:
+    if judges is None or judges.taste is None:
+        return "score (0-10)"
+    return (
+        "marks (0-10 each, and judge each one alone: believable = it could have happened, "
+        "funny = it made you laugh, creative = nobody else would think of it, "
+        "inCharacter = they played the scene and talked to you as who you are)"
     )
 
 
@@ -156,6 +180,7 @@ class ScenarioLoader:
         req: TurnRequestContract,
         *,
         custom_stage: LoadedStage | None = None,
+        judges: JudgeStyleContract | None = None,
     ) -> list[CastPromptInput]:
         stage = custom_stage or self.load_stage(req.stageId, req.locale)
         situation_text = stage.situations.get(req.situationId, f"{stage.title}: {stage.tagline}")
@@ -218,7 +243,9 @@ class ScenarioLoader:
                 "by this same player and clashes with what they say now, throw it back at them. "
                 "Otherwise tease or compare against it. "
                 f"{_challenge_question(req, member)}"
-                "Output strict JSON matching the schema: score (0-10), score_delta (-30..30), pose."
+                f"{_MOODS[judges.mood] if judges else ''}"
+                f"Output strict JSON matching the schema: {_score_request(judges)}, "
+                "score_delta (-30..30), pose."
             )
             prompts.append(
                 CastPromptInput(
@@ -230,6 +257,7 @@ class ScenarioLoader:
                     transcript=req.transcript,
                     display_name=req.displayName,
                     previous_turns_summary=tuple(req.previousTurnsSummary),
+                    taste=judges.taste if judges else None,
                     fallback_line=fallback_line,
                 )
             )

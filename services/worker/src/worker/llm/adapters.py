@@ -11,11 +11,11 @@ from google.genai import types
 from worker.config import WorkerSettings
 from worker.llm.schema import (
     CREATOR_BRIEF_MAX_CHARS,
+    MARKS_EXTRA_TOKENS,
     CastPromptInput,
     CastReply,
     cast_reply_json_schema,
-    clamp_cast_reply,
-    parse_raw_cast_reply,
+    read_cast_reply,
 )
 from worker.scoring.deterministic import normalize_transcript
 
@@ -85,6 +85,10 @@ def build_isolated_user_payload(prompt: CastPromptInput) -> str:
     return json.dumps(payload, ensure_ascii=False)
 
 
+def _extra_tokens(prompt: CastPromptInput) -> int:
+    return MARKS_EXTRA_TOKENS if prompt.taste else 0
+
+
 class MockLLMClient:
     """Deterministic zero-cost adapter for CI and 200-VU load tests."""
 
@@ -134,8 +138,8 @@ class GeminiDirectClient:
             config=types.GenerateContentConfig(
                 system_instruction=build_system_instruction(prompt),
                 response_mime_type="application/json",
-                response_json_schema=cast_reply_json_schema(),
-                max_output_tokens=self._max_output_tokens,
+                response_json_schema=cast_reply_json_schema(by_taste=prompt.taste is not None),
+                max_output_tokens=self._max_output_tokens + _extra_tokens(prompt),
                 temperature=0.7,
             ),
         )
@@ -145,13 +149,7 @@ class GeminiDirectClient:
             raise LLMProviderError(f"gemini response blocked: {err}") from err
         if not text:
             raise LLMProviderError("gemini returned empty text")
-        raw = parse_raw_cast_reply(text)
-        return clamp_cast_reply(
-            prompt.cast_id,
-            raw,
-            provider=f"gemini:{self._model}"[:64],
-            fallback_line=prompt.fallback_line,
-        )
+        return read_cast_reply(prompt, text, f"gemini:{self._model}"[:64])
 
 
 class OpenRouterClient:
@@ -184,7 +182,7 @@ class OpenRouterClient:
     def generate_cast_reply(self, prompt: CastPromptInput) -> CastReply:
         payload: dict[str, object] = {
             "model": self._model,
-            "max_tokens": self._max_output_tokens,
+            "max_tokens": self._max_output_tokens + _extra_tokens(prompt),
             "temperature": 0.7,
             "provider": {"require_parameters": True, "data_collection": "deny"},
             "reasoning": (
@@ -197,7 +195,7 @@ class OpenRouterClient:
                 "json_schema": {
                     "name": "cast_reply",
                     "strict": True,
-                    "schema": cast_reply_json_schema(),
+                    "schema": cast_reply_json_schema(by_taste=prompt.taste is not None),
                 },
             },
             "messages": [
@@ -228,13 +226,7 @@ class OpenRouterClient:
         content = message.get("content") if isinstance(message, dict) else None
         if not isinstance(content, str) or not content.strip():
             raise LLMProviderError("openrouter returned null/empty content")
-        raw = parse_raw_cast_reply(content)
-        return clamp_cast_reply(
-            prompt.cast_id,
-            raw,
-            provider=f"openrouter:{self._model}"[:64],
-            fallback_line=prompt.fallback_line,
-        )
+        return read_cast_reply(prompt, content, f"openrouter:{self._model}"[:64])
 
 
 class FallbackLLMClient:
