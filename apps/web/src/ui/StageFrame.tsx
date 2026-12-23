@@ -13,6 +13,7 @@ import { findStoredRoomBearerToken } from '../lib/voiceClone.ts'
 import { useCoinWallet } from '../voice/useCoinWallet.ts'
 import { BrandLogo } from './BrandLogo.tsx'
 import { LanguageSwitcher } from './LanguageSwitcher.tsx'
+import { Sticker } from './Sticker.tsx'
 
 export interface StageFrameProps {
   children: ReactNode
@@ -117,7 +118,7 @@ export function StageFrame({ children, fullBleed = false, hideNav = false }: Sta
                 onClick={billing.openCoinShop}
                 className={`${DOCK_BUTTON_CLASS} inline-flex`}
               >
-                🪙
+                <Sticker id="coin.mic-39" size="sm" />
               </button>
             )}
             <LanguageSwitcher compact />
