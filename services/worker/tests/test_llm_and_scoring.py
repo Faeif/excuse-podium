@@ -19,8 +19,19 @@ from worker.llm.adapters import (
     create_llm_client,
 )
 from worker.llm.fanout import run_cast_fanout
-from worker.llm.schema import CastPromptInput, CastReply, clamp_cast_reply, parse_raw_cast_reply
+from worker.llm.schema import (
+    CastPromptInput,
+    CastReply,
+    clamp_cast_reply,
+    parse_raw_cast_reply,
+    sanitize_cast_line,
+)
 from worker.scoring.deterministic import WordRule, normalize_transcript, score_deterministic
+
+
+def test_endless_laughter_is_cut_short() -> None:
+    assert sanitize_cast_line("เอาดีๆ ฮ่า" + "ๆ" * 40) == "เอาดีๆ ฮ่าๆๆๆ"
+    assert sanitize_cast_line("ราคา 100000 บาท...") == "ราคา 100000 บาท..."
 
 
 def make_prompt(

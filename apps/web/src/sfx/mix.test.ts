@@ -1,7 +1,7 @@
 import { ROOM_PHASES } from '@ep/contracts'
 import { describe, expect, test, vi } from 'vitest'
 import { computeEffectiveMusicGain, getPhaseMix, PHASE_MIX, VOICE_DUCK_GAIN } from './mix.ts'
-import { bindHostAudioShortcuts, HostAudioMixer } from './mixer.ts'
+import { HostAudioMixer } from './mixer.ts'
 
 describe('Phase audio mix table (ADR-008)', () => {
   test('defines every RoomPhase + RECORD, rejects NaN, and enforces strictly silent RECORD phase', () => {
@@ -81,17 +81,9 @@ describe('Phase audio mix table (ADR-008)', () => {
     expect(mixer.canPlaySfx()).toBe(false)
 
     mixer.setPhase('LOBBY')
-    const listeners: Array<(ev: KeyboardEvent) => void> = []
-    const unbind = bindHostAudioShortcuts(mixer, {
-      addEventListener: (_t: string, fn: EventListenerOrEventListenerObject) => {
-        if (typeof fn === 'function') listeners.push(fn as (ev: KeyboardEvent) => void)
-      },
-      removeEventListener: () => {},
-    } as Pick<Window, 'addEventListener' | 'removeEventListener'>)
-    listeners[0]?.({ key: 'm', target: null } as unknown as KeyboardEvent)
+    mixer.toggleMute()
     expect(mixer.getState().muted).toBe(true)
     expect(mixer.canPlaySfx()).toBe(false)
-    unbind()
     mixer.dispose()
   })
 

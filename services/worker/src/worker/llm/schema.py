@@ -8,6 +8,8 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, field_
 CastPose = Literal["neutral", "roast-laugh", "shocked-rage", "facepalm-done"]
 
 _FENCE_RE = re.compile(r"^```(?:json)?\s*|\s*```$", re.IGNORECASE)
+# "ฮ่าๆๆๆๆๆๆ" can fill a whole line; three of anything is enough.
+_LONG_REPEAT_RE = re.compile(r"([^\d\s])\1{3,}")
 _NONCE_RE = re.compile(r"^[a-zA-Z0-9]{12,64}$")
 
 
@@ -18,7 +20,8 @@ def sanitize_cast_line(raw: str, fallback: str = "ขอเวลาคิดแ
         for ch in raw
         if unicodedata.category(ch) != "Cf"
     ]
-    normalized = " ".join(unicodedata.normalize("NFC", "".join(cleaned_chars)).split())[:max_chars]
+    text = _LONG_REPEAT_RE.sub(r"\1\1\1", unicodedata.normalize("NFC", "".join(cleaned_chars)))
+    normalized = " ".join(text.split())[:max_chars]
     if normalized:
         return normalized
     return " ".join(fallback.split())[:max_chars] or "..."
