@@ -17,6 +17,7 @@ const PhoneJoinPage = lazyPage('PhoneJoinPage', () => import('../pages/PhoneJoin
 const PrivacyPage = lazyPage('PrivacyPage', () => import('../pages/PrivacyPage.tsx'))
 const RoomSetupPage = lazyPage('RoomSetupPage', () => import('../pages/RoomSetupPage.tsx'))
 const SettingsPage = lazyPage('SettingsPage', () => import('../pages/SettingsPage.tsx'))
+const TermsPage = lazyPage('TermsPage', () => import('../pages/TermsPage.tsx'))
 const SharedEpisodePage = lazyPage(
   'SharedEpisodePage',
   () => import('../pages/SharedEpisodePage.tsx'),
@@ -43,6 +44,7 @@ export function AppRouter() {
         <Route path="/room/:code" component={HostRoomPage} />
         <Route path="/j/:code" component={PhoneJoinPage} />
         <Route path="/settings" component={SettingsPage} />
+        <Route path="/terms" component={TermsPage} />
         <Route path="/privacy" component={PrivacyPage} />
         <Route component={NotFoundPage} />
       </Switch>
