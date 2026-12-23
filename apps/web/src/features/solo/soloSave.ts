@@ -1,0 +1,47 @@
+import { Slug, SoloTurnResponse } from '@ep/contracts'
+import { z } from 'zod'
+
+export const SOLO_ENDINGS = 4
+
+const SoloSave = z.object({
+  endings: z.array(Slug).max(8),
+  /** Where the player stopped, when the story is not finished. */
+  turn: SoloTurnResponse.optional(),
+})
+export type SoloSave = z.infer<typeof SoloSave>
+
+const storageKey = (id: string) => `ep.solo.v1.${id}`
+
+export function readSoloSave(id: string): SoloSave {
+  try {
+    const saved = SoloSave.safeParse(JSON.parse(localStorage.getItem(storageKey(id)) ?? 'null'))
+    return saved.success ? saved.data : { endings: [] }
+  } catch {
+    return { endings: [] }
+  }
+}
+
+function writeSoloSave(id: string, save: SoloSave): void {
+  try {
+    localStorage.setItem(storageKey(id), JSON.stringify(save))
+  } catch {
+    // Private browsing or a full disk: the story still plays, it just cannot be resumed.
+  }
+}
+
+/** Remembers the latest turn and says whether it reached an ending seen for the first time. */
+export function saveSoloTurn(id: string, turn: SoloTurnResponse): boolean {
+  const { endings } = readSoloSave(id)
+  if (turn.next.kind !== 'ending') {
+    writeSoloSave(id, { endings, turn })
+    return false
+  }
+  const isNew = !endings.includes(turn.next.id)
+  writeSoloSave(id, { endings: isNew ? [...endings, turn.next.id] : endings })
+  return isNew
+}
+
+/** Forgets the unfinished run but keeps every ending already found. */
+export function dropSoloTurn(id: string): void {
+  writeSoloSave(id, { endings: readSoloSave(id).endings })
+}

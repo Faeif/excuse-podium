@@ -10,6 +10,7 @@ import {
   SoloScript,
   StoryGraph,
   type StoryNode,
+  soloEndingId,
 } from '@ep/contracts'
 import { z } from 'zod'
 import { CATALOG_DIR, getCatalogEpisodeById } from './catalog.ts'
@@ -240,7 +241,7 @@ function endingNodes(context: Context, goals: Swing): StoryNode[] {
     },
     ...episode.endings.map(
       (ending): StoryNode => ({
-        id: `ending-${ending.kind.replace('_', '-')}`,
+        id: soloEndingId(ending.kind),
         kind: 'ending',
         tone: ENDING_TONES[ending.kind],
         title: field(ending, 'title'),

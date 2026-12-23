@@ -5,7 +5,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { pickLocale } from '../../components/StageLorePanels.tsx'
-import { Button } from '../../ui/index.ts'
+import { Button, Sticker } from '../../ui/index.ts'
+import { readSoloSave, SOLO_ENDINGS } from '../solo/soloSave.ts'
 import { ACCENT_TAG, fetchCatalogList } from './catalogApi.ts'
 
 type CatalogState =
@@ -167,6 +168,7 @@ interface PosterCardProps {
 function PosterCard({ item, seasonLabel, accent }: PosterCardProps) {
   const { t, i18n } = useTranslation()
   const title = pickLocale(i18n.language, item.titleTh, item.titleEn)
+  const [found] = useState(() => readSoloSave(item.id).endings.length)
 
   return (
     <MotionLink
@@ -203,9 +205,12 @@ function PosterCard({ item, seasonLabel, accent }: PosterCardProps) {
         >
           {seasonLabel}
         </span>
-        <span className="absolute bottom-2 left-2 rounded-pill bg-cream px-2 py-0.5 font-display text-caption font-bold text-ink">
-          {t('pages.catalog.comingSoon')}
-        </span>
+        {found > 0 && (
+          <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-pill bg-cream px-2 py-0.5 font-display text-caption font-bold text-ink">
+            <Sticker id="sticker.star" size="xs" alt={t('endingFound', { ns: 'solo' })} />
+            {found}/{SOLO_ENDINGS}
+          </span>
+        )}
         <span className="absolute right-2 bottom-2 rounded-pill bg-ink/80 px-2 py-0.5 font-display text-caption font-bold text-cream">
           {t('pages.catalog.minutes', { count: item.estimatedMinutes })}
         </span>

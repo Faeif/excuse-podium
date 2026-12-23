@@ -6,6 +6,7 @@ import enHost from '../messages/en/host.json' with { type: 'json' }
 import enLobby from '../messages/en/lobby.json' with { type: 'json' }
 import enPhone from '../messages/en/phone.json' with { type: 'json' }
 import enSettings from '../messages/en/settings.json' with { type: 'json' }
+import enSolo from '../messages/en/solo.json' with { type: 'json' }
 import thCards from '../messages/th/cards.json' with { type: 'json' }
 import thCommon from '../messages/th/common.json' with { type: 'json' }
 import thCreate from '../messages/th/create.json' with { type: 'json' }
@@ -14,6 +15,7 @@ import thHost from '../messages/th/host.json' with { type: 'json' }
 import thLobby from '../messages/th/lobby.json' with { type: 'json' }
 import thPhone from '../messages/th/phone.json' with { type: 'json' }
 import thSettings from '../messages/th/settings.json' with { type: 'json' }
+import thSolo from '../messages/th/solo.json' with { type: 'json' }
 
 export const SOURCE_LOCALE = 'th'
 export const SUPPORTED_LOCALES = ['th', 'en'] as const
@@ -35,6 +37,7 @@ type Messages = {
   host: typeof thHost
   create: typeof thCreate
   settings: typeof thSettings
+  solo: typeof thSolo
   phone: typeof thPhone
 }
 
@@ -48,6 +51,7 @@ export const resources: Record<SupportedLocale, Messages> = {
     host: thHost,
     create: thCreate,
     settings: thSettings,
+    solo: thSolo,
     phone: thPhone,
   },
   en: {
@@ -58,6 +62,7 @@ export const resources: Record<SupportedLocale, Messages> = {
     host: enHost,
     create: enCreate,
     settings: enSettings,
+    solo: enSolo,
     phone: enPhone,
   },
 }
