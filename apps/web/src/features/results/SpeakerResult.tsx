@@ -1,4 +1,10 @@
-import { JUDGE_TASTES, type Player, type RoomSnapshot, type TurnResponse } from '@ep/contracts'
+import {
+  JUDGE_TASTES,
+  type JudgeTaste,
+  type Player,
+  type RoomSnapshot,
+  type TurnResponse,
+} from '@ep/contracts'
 import { useTranslation } from 'react-i18next'
 import { PhonePoster } from '../../ui/PhonePoster.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
@@ -6,7 +12,7 @@ import { DefendantAvatar } from '../showtime/BroadcastChrome.tsx'
 import { rankSpeakers } from './rankSpeakers.ts'
 import { ScoreSplit } from './ScoreSplit.tsx'
 
-function TurnHighlights({ turn }: { turn: TurnResponse }) {
+function TurnHighlights({ turn, taste }: { turn: TurnResponse; taste?: JudgeTaste }) {
   const { t } = useTranslation('host')
   const facts = [
     { label: t('results.mustHit'), value: turn.matchedMustWords.length, tone: 'text-saved' },
@@ -35,9 +41,9 @@ function TurnHighlights({ turn }: { turn: TurnResponse }) {
           </div>
         ))}
       </dl>
-      {marks && (
+      {marks && taste && (
         <dl className="grid grid-cols-2 gap-x-6 gap-y-1 text-label">
-          {JUDGE_TASTES.map((name) => (
+          {JUDGE_TASTES.filter((name) => taste[name] > 0).map((name) => (
             <div key={name} className="flex justify-between border-b-2 border-cream/10 py-1">
               <dt className="text-cream-dim">{t(`results.marks.${name}`)}</dt>
               <dd className="font-display font-black tabular-nums">{marks[name].toFixed(1)}</dd>
@@ -99,7 +105,7 @@ export function SpeakerResult({
           <p className="line-clamp-3 text-body text-balance italic">“{turn.transcript}”</p>
         )}
       </PhonePoster>
-      {turn && <TurnHighlights turn={turn} />}
+      {turn && <TurnHighlights turn={turn} taste={snapshot.rules.scoring.judges?.taste} />}
       <p className="text-center text-body text-cream-dim">{t('results.waitForHost')}</p>
     </div>
   )

@@ -244,6 +244,7 @@ class ScenarioLoader:
                 "Otherwise tease or compare against it. "
                 f"{_challenge_question(req, member)}"
                 f"{_MOODS[judges.mood] if judges else ''}"
+                "Never say a score or a number of points in `line`; the show reveals it. "
                 f"Output strict JSON matching the schema: {_score_request(judges)}, "
                 "score_delta (-30..30), pose."
             )
