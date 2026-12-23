@@ -308,8 +308,8 @@
         "badgeTh": "หัวหน้าสายคิวปิด",
         "badgeEn": "Cupid in a Necktie",
         "secret": true,
-        "unlockHintTh": "ดึงหัวหน้าเข้ามาร่วมแถตอนขึ้นรูฟท็อปบาร์",
-        "unlockHintEn": "Recruit your boss into the excuse at the rooftop bar"
+        "unlockHintTh": "ชวนหัวหน้าเข้ามาอยู่ในคำแก้ตัว แล้วขอให้แพรวรอนับถอยหลังด้วยกัน",
+        "unlockHintEn": "Pull your boss into the excuse, then ask Praew to count down to midnight with you"
       }
     ],
     "situationsTh": [

@@ -308,8 +308,8 @@
         "badgeTh": "นักร้องประจำคณะ",
         "badgeEn": "Faculty Robot Choir",
         "secret": true,
-        "unlockHintTh": "สั่งน้องบอทเข้าโหมดประหยัดพลังงานในห้องคณบดีตอนที่ห้องกำลังฮาสุด",
-        "unlockHintEn": "Put Waiter Bot into power-saving mode in the dean's office while hype is high"
+        "unlockHintTh": "สั่งน้องบอทเข้าโหมดประหยัดพลังงานในห้องคณบดี แล้วขายคลิปไวรัลให้สปอนเซอร์",
+        "unlockHintEn": "Put Waiter Bot into power-saving mode in the dean's office, then sell the sponsor on the viral clip"
       }
     ],
     "situationsTh": [
@@ -978,8 +978,8 @@
         "badgeTh": "ผู้ช่วยคุมสอบฝึกหัด",
         "badgeEn": "Junior Proctor",
         "secret": true,
-        "unlockHintTh": "สังเกตวิธีพับกระดาษในห้องสมุดแล้วโยงกลับไปหาคนที่ฟ้องเป็นคนแรก",
-        "unlockHintEn": "Notice how the paper is folded and trace it back to whoever reported first"
+        "unlockHintTh": "ท้าให้เทียบกับข้อสอบตั้งแต่แรก แล้วสังเกตรอยพับของเฉลยในห้องสมุด",
+        "unlockHintEn": "Dare him to compare your palm with the exam, then notice how the leaked key is folded"
       }
     ],
     "situationsTh": [
@@ -1313,8 +1313,8 @@
         "badgeTh": "ผู้ช่วยนักสืบหอใน",
         "badgeEn": "Dorm Assistant Detective",
         "secret": true,
-        "unlockHintTh": "ชวนประธานหอไขปริศนาโหมดเทอร์โบด้วยกันตอนที่ยอดวิวกำลังพุ่ง",
-        "unlockHintEn": "Invite the president to solve the Turbo Mode mystery while views soar"
+        "unlockHintTh": "ให้ครีมไลฟ์ต่อเป็นรายการทำอาหาร แล้วชวนประธานหอไขคดีโหมดเทอร์โบ",
+        "unlockHintEn": "Let Cream stream it as a cooking show, then invite the president to solve the Turbo Mode case"
       }
     ],
     "situationsTh": [

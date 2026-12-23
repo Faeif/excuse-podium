@@ -19,8 +19,8 @@
     "relationship": {
       "primaryLabelTh": "ความเชื่อใจของหมอ",
       "primaryLabelEn": "Dentist's Trust",
-      "secondaryLabelTh": "ความอายต่อหน้าคนทั้งห้าง",
-      "secondaryLabelEn": "Mall-Wide Embarrassment",
+      "secondaryLabelTh": "ความดังทั่วห้าง",
+      "secondaryLabelEn": "Mall-Wide Fame",
       "startPrimary": 50,
       "startSecondary": 30,
       "initialStatusTh": "หมออ้าปากคุณค้างไว้และยังไม่พูดอะไรเลย",
@@ -308,8 +308,8 @@
         "badgeTh": "ผู้เปิดโปงฟันปลอม",
         "badgeEn": "Denture Revealer",
         "secret": true,
-        "unlockHintTh": "ดึงคนปล่อยข่าวขึ้นเวทีมาเป็นจุดสนใจแทนคุณ",
-        "unlockHintEn": "Pull the gossip onto the stage to take the spotlight off you"
+        "unlockHintTh": "ชวนป้าจุ๋มขึ้นเวที แล้วไปนั่งฟังแกเล่าเรื่องลูกชายให้จบ",
+        "unlockHintEn": "Get Auntie Jum onto the stage, then sit down and really listen about her son"
       }
     ],
     "situationsTh": [
@@ -1648,8 +1648,8 @@
         "badgeTh": "นักสืบลูกชิ้นแป้ง",
         "badgeEn": "Flour Ball Detective",
         "secret": true,
-        "unlockHintTh": "ส่งกรรมการไปตรวจซุ้มของคนปล่อยข่าวในจังหวะที่ถูกต้อง",
-        "unlockHintEn": "Send the judges to the gossip's own stall at the right time"
+        "unlockHintTh": "เปลี่ยนเป็นลูกดอกจริงให้ปลัดเห็นก่อน แล้วค่อยชวนกรรมการไปตรวจซุ้มข้างๆ",
+        "unlockHintEn": "Swap in the real darts in front of the officer first, then invite the judges next door"
       }
     ],
     "situationsTh": [
@@ -1983,8 +1983,8 @@
         "badgeTh": "หุ้นส่วนก๋วยเตี๋ยวเรือ",
         "badgeEn": "Noodle Boat Partner",
         "secret": true,
-        "unlockHintTh": "จำชื่อคนสำคัญในอดีตของแม่ค้าให้ได้ตั้งแต่ต้นเรื่อง",
-        "unlockHintEn": "Remember an important name from the vendor's past early on"
+        "unlockHintTh": "เอ่ยชื่อลุงเปี๊ยกตั้งแต่แรก แล้วชวนป้าน้อยขึ้นเวทีในฐานะครอบครัว",
+        "unlockHintEn": "Mention Uncle Piak from the start, then bring Auntie Noi on stage as family"
       }
     ],
     "situationsTh": [
@@ -2988,8 +2988,8 @@
         "badgeTh": "ชมรมคนโพสต์เกินจริง",
         "badgeEn": "Former Exaggerators Club",
         "secret": true,
-        "unlockHintTh": "ดันเพื่อนขึ้นเวทีแล้วรอดูว่าแมวมองจะทำอะไรต่อ",
-        "unlockHintEn": "Push your friend on stage and watch what the scout does next"
+        "unlockHintTh": "ดึงเจมาจับไมค์ตั้งแต่เพลงแรก แล้วยกเวทีใหญ่ให้เขา",
+        "unlockHintEn": "Get Jay on the mic from the first song, then hand him the big stage"
       }
     ],
     "situationsTh": [
@@ -3323,8 +3323,8 @@
         "badgeTh": "พ่อทูนหัวของส้มโอ",
         "badgeEn": "Som-O's Godfather",
         "secret": true,
-        "unlockHintTh": "ปล่อยให้แมวเลือกคนที่เธอชอบที่สุดในห้องประชุมเอง",
-        "unlockHintEn": "Let the cat choose her favorite person in the meeting herself"
+        "unlockHintTh": "ส่งส้มโอลงสมัครกรรมการ แล้วปล่อยให้เดินไปหาคนที่มันชอบเอง",
+        "unlockHintEn": "Put Som-O up for the committee, then let her walk to whoever she likes best"
       }
     ],
     "situationsTh": [

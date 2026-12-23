@@ -682,15 +682,15 @@
     "tropeInspirationEn": "Social deduction game night where an out-of-game secret leaks",
     "difficulty": 3,
     "estimatedMinutes": 14,
-    "playModes": ["party", "online"],
+    "playModes": ["solo", "party", "online"],
     "primaryBackdropId": "backdrop.board-game-cafe",
     "secondaryBackdropId": "backdrop.rooftop-mookata",
     "bgmId": "audio.bgm.tension",
     "relationship": {
       "primaryLabelTh": "ความเชื่อใจของก๊วน",
       "primaryLabelEn": "Squad Loyalty",
-      "secondaryLabelTh": "ความระแวงในหมู่บ้าน",
-      "secondaryLabelEn": "Village Paranoia",
+      "secondaryLabelTh": "ความลุ้นระทึกในหมู่บ้าน",
+      "secondaryLabelEn": "Village Suspense",
       "startPrimary": 55,
       "startSecondary": 40,
       "initialStatusTh": "ทุกคนหลับตา แต่ส้มจี๊ดแอบหรี่ตามองคุณ",
@@ -1024,8 +1024,8 @@
     "relationship": {
       "primaryLabelTh": "ความเห็นใจของพี่",
       "primaryLabelEn": "Sister's Sympathy",
-      "secondaryLabelTh": "ความเสี่ยงแม่รู้",
-      "secondaryLabelEn": "Mom Detection Risk",
+      "secondaryLabelTh": "ความวุ่นวายคืนนี้",
+      "secondaryLabelEn": "Tonight's Mayhem",
       "startPrimary": 35,
       "startSecondary": 45,
       "initialStatusTh": "พี่ขิงยืนกอดอก ไฟฉายยังส่องหน้าคุณไม่หยุด",
@@ -1694,8 +1694,8 @@
     "relationship": {
       "primaryLabelTh": "ความเอ็นดูของยาย",
       "primaryLabelEn": "Grandma's Affection",
-      "secondaryLabelTh": "ข่าวลือในกลุ่มไลน์",
-      "secondaryLabelEn": "Family Chat Rumors",
+      "secondaryLabelTh": "ความฮือฮาในกลุ่มไลน์",
+      "secondaryLabelEn": "Family Chat Buzz",
       "startPrimary": 60,
       "startSecondary": 30,
       "initialStatusTh": "ยายยิ้มแบบไม่มีฟัน รอรับฟันคืนจากมือคุณ",
@@ -2029,8 +2029,8 @@
     "relationship": {
       "primaryLabelTh": "ความเชื่อของป้า",
       "primaryLabelEn": "Auntie's Belief",
-      "secondaryLabelTh": "เสียงซุบซิบโต๊ะจีน",
-      "secondaryLabelEn": "Banquet Table Gossip",
+      "secondaryLabelTh": "ความเม้าท์มันของโต๊ะจีน",
+      "secondaryLabelEn": "Banquet Buzz",
       "startPrimary": 40,
       "startSecondary": 50,
       "initialStatusTh": "ป้าวรรณีจับข้อมือคุณแน่น ตาเป็นประกายสงสัย",
@@ -2357,7 +2357,7 @@
     "tropeInspirationEn": "Friend trip where the shared fund vanishes with the treasurer",
     "difficulty": 4,
     "estimatedMinutes": 15,
-    "playModes": ["party", "online"],
+    "playModes": ["solo", "party", "online"],
     "primaryBackdropId": "backdrop.sleeper-train",
     "secondaryBackdropId": "backdrop.beach-sunset",
     "bgmId": "audio.bgm.tension",
@@ -3323,8 +3323,8 @@
         "badgeTh": "วงดนตรีคืนวันศุกร์",
         "badgeEn": "The Friday Night Band",
         "secret": true,
-        "unlockHintTh": "ถามถึงวัยรุ่นของแม่ ใช้หลักฐานจิตอาสา แล้วยึดไมค์สารภาพแทนทั้งก๊วน",
-        "unlockHintEn": "Ask about Mom's youth, show volunteer proof, then confess for the squad on mic"
+        "unlockHintTh": "ถามแม่ว่าสมัยสาวๆ อ้างบ้านใคร แล้วขอไมค์สารภาพแทนทั้งก๊วน",
+        "unlockHintEn": "Ask Mom whose house she used as a teenager, then take the mic and come clean for the whole squad"
       }
     ],
     "situationsTh": [
