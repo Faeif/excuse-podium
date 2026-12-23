@@ -1277,8 +1277,8 @@
         "badgeTh": "ทายาทหมัดพญานาคตัวจริง",
         "badgeEn": "True Naga Fist Heir",
         "secret": true,
-        "unlockHintTh": "กวาดลานช่วยหลวงตา แล้วเล่าปมอดีตที่ทำให้สายฟ้าน้ำตาซึม",
-        "unlockHintEn": "Sweep for the abbot, then tell a backstory that moves Saifah to tears"
+        "unlockHintTh": "เล่าปมอดีตให้สายฟ้าน้ำตาซึม แล้วชวนเขากวาดลานวัดแทนการต่อย",
+        "unlockHintEn": "Move Saifah to tears with a backstory, then challenge him to sweep the temple yard"
       }
     ],
     "situationsTh": [

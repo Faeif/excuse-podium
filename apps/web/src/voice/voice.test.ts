@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { matchesLiveWord, sanitizeTypedTranscript } from './DefendantRecorder.tsx'
+import { sanitizeTypedTranscript } from './DefendantRecorder.tsx'
 import {
   getAudioFileExtension,
   pickSupportedAudioMime,
@@ -61,8 +61,6 @@ describe('SonioxRealtimeClient & live word matching', () => {
     expect(res.finalText).toBe('อาจารย์ครับ Proxmox')
     expect(res.detectedLanguages).toEqual(['th', 'en'])
 
-    expect(matchesLiveWord('ผมหัวเราะหนักมาก', 'เรา')).toBe(false)
-    expect(matchesLiveWord('แฟลชไดรฟ์พังครับ', 'แฟลชไดรฟ์')).toBe(true)
     expect(sanitizeTypedTranscript('  คำแก้ตัว\nบรรทัด2\u200b  ', 20)).toBe('คำแก้ตัว บรรทัด2')
   })
 

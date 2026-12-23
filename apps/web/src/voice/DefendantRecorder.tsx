@@ -1,5 +1,4 @@
-import { RECORDING_LEVEL_INTERVAL_MS } from '@ep/contracts'
-import { matchesLiveWord } from '@ep/i18n'
+import { matchesLiveWord, RECORDING_LEVEL_INTERVAL_MS } from '@ep/contracts'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { play } from '../sfx/sfx.ts'
@@ -14,8 +13,6 @@ import {
   type SonioxSttSessionConfig,
   type SonioxTranscriptSnapshot,
 } from './sonioxClient.ts'
-
-export { matchesLiveWord }
 
 export type RecorderMode =
   'prep' | 'waiting-ready' | 'connecting' | 'recording' | 'mic-blocked' | 'typing' | 'submitted'

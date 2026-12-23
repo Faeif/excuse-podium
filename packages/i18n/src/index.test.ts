@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from 'vitest'
-import { matchesLiveWord, normalizeLocale, SOURCE_LOCALE, SUPPORTED_LOCALES } from './index.ts'
+import { normalizeLocale, SOURCE_LOCALE, SUPPORTED_LOCALES } from './index.ts'
 
 const MESSAGES = fileURLToPath(new URL('../messages', import.meta.url))
 
@@ -47,11 +47,4 @@ test('normalizeLocale maps BCP-47 tags cleanly and falls back to source locale',
   expect(normalizeLocale('TH_th')).toBe('th')
   expect(normalizeLocale('ja-JP')).toBe('th')
   expect(normalizeLocale(null)).toBe('th')
-})
-
-test('matchesLiveWord filters Thai false-positive compounds and uses English word boundaries', () => {
-  expect(matchesLiveWord('ผมหัวเราะหนักมาก', 'เรา')).toBe(false)
-  expect(matchesLiveWord('เราไม่ได้ทำ', 'เรา')).toBe(true)
-  expect(matchesLiveWord('The cat sat', 'cat')).toBe(true)
-  expect(matchesLiveWord('caterpillar', 'cat')).toBe(false)
 })

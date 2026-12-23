@@ -16,6 +16,7 @@ import { registerRecordingRoutes } from './routes/recording.ts'
 import { registerRecordingLevelRoute } from './routes/recordingLevel.ts'
 import { persistMatchResults, registerResultsRoutes } from './routes/results.ts'
 import { registerRoomRoutes } from './routes/rooms.ts'
+import { registerSoloRoutes } from './routes/solo.ts'
 import { type RoomRealtimeDeps, registerRoomSseRoutes } from './routes/sse.ts'
 import { registerVoiceRoutes } from './routes/voice.ts'
 import { registerVoiceCloneRoutes, type VoiceCloneRouteDeps } from './routes/voiceClone.ts'
@@ -148,6 +149,7 @@ export function createApp(deps: AppDeps) {
     ...deps.billing,
   })
   registerCatalogRoutes(app)
+  registerSoloRoutes(app)
   registerCreateRoutes(app, {
     env: deps.env,
     getAuthUserId: deps.billing?.getAuthUserId,
