@@ -1,0 +1,260 @@
+{
+  "close": "Close",
+  "blank": {
+    "scene": "First scene",
+    "lead": "Professor Pae",
+    "meter": "Trust"
+  },
+  "open": {
+    "signIn": "Sign in first, so the story is kept in your account",
+    "failed": "This story could not be opened. It may be deleted, or you are offline.",
+    "loading": "Opening the studio…"
+  },
+  "tab": {
+    "scenes": "Scenes",
+    "cast": "Cast",
+    "meters": "Meters",
+    "endings": "Endings",
+    "rules": "Rules"
+  },
+  "bar": {
+    "back": "Back to your stories",
+    "undo": "Undo",
+    "redo": "Redo",
+    "play": "Play",
+    "publish": "Publish",
+    "problems": "things to fix",
+    "tabs": "Parts of the story"
+  },
+  "save": {
+    "new": "Start writing. It saves itself.",
+    "on-device": "Kept on this device. Sign in to keep it safe.",
+    "not-on-device": "This device cannot keep it. Sign in before you leave.",
+    "waiting": "Edited…",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "failed": "Not saved",
+    "full": "You already have 50 stories. Delete an old one first.",
+    "refused": "Some words are not allowed. It saves once they are changed.",
+    "retry": "Try again"
+  },
+  "stage": {
+    "label": "Stage",
+    "changePlace": "Change place",
+    "before": "Previous line",
+    "after": "Next line"
+  },
+  "who": {
+    "narrator": "Narrator",
+    "you": "The player"
+  },
+  "empty": {
+    "title": "Untitled",
+    "line": "Nothing said yet. Start typing.",
+    "name": "No name",
+    "answer": "Empty answer"
+  },
+  "map": {
+    "label": "Story map",
+    "endings": "{{count}} endings",
+    "scene": "Scene {{number}}",
+    "broken": "Needs fixing"
+  },
+  "pick": {
+    "backdrop": "Pick a place",
+    "character": "Pick a character",
+    "search": "Search by name",
+    "nothing": "Nothing by that name. Try another word."
+  },
+  "line": {
+    "who": "Who says line {{number}}",
+    "pose": "Expression",
+    "say": "Line {{number}}",
+    "placeholder": "Write a line, Enter starts the next",
+    "add": "+ Add line",
+    "up": "Move line {{number}} up",
+    "remove": "Remove line {{number}}"
+  },
+  "pose": {
+    "neutral": "Calm",
+    "roast-laugh": "Laughing",
+    "shocked-rage": "Shocked",
+    "facepalm-done": "Fed up"
+  },
+  "scene": {
+    "name": "Scene name",
+    "nameHint": "e.g. The kitchen at 2 AM",
+    "after": "After these lines",
+    "goesOn": "Go on",
+    "asks": "Ask the player",
+    "defaultPrompt": "What do you say?",
+    "add": "+ Next scene",
+    "remove": "Remove scene"
+  },
+  "ask": {
+    "prompt": "Question for the player",
+    "label": "Answer",
+    "tone": "Tone",
+    "noTone": "None",
+    "needs": "Only offered when (empty = always)",
+    "add": "+ Add answer",
+    "remove": "Remove answer"
+  },
+  "say": {
+    "heading": "Let them talk it out",
+    "off": "No, tapping only",
+    "to": "Talk to {{name}}",
+    "believed": "If believed",
+    "doubted": "If not believed"
+  },
+  "swing": {
+    "way-down": "−−",
+    "down": "−",
+    "same": "0",
+    "up": "+",
+    "way-up": "++"
+  },
+  "outcome": {
+    "reply": "Someone replies (optional)",
+    "replyHint": "e.g. Hmph. Fine, this once.",
+    "replyWho": "Who replies",
+    "next": "Then go to",
+    "finish": "The end (picks the ending)",
+    "newScene": "+ New scene"
+  },
+  "when": {
+    "addMeter": "+ Meter level",
+    "addAnswer": "+ Picked an answer",
+    "picked": "Answer they picked",
+    "pickedAnswer": "Picked “{{answer}}”",
+    "remove": "Remove condition",
+    "compare": "Compare",
+    "atLeast": "at least",
+    "atMost": "at most",
+    "level": "Level"
+  },
+  "cast": {
+    "add": "+ Add",
+    "name": "Name in the story",
+    "about": "Personality (players see it, and live replies follow it)",
+    "aboutHint": "e.g. Strict, soft on cats, hates liars",
+    "secret": "Secret (players never see it)",
+    "secretHint": "e.g. Already knows who ate the cake",
+    "swap": "Change looks",
+    "remove": "Remove from story"
+  },
+  "meter": {
+    "hint": "Answers move these up and down, and endings depend on them.",
+    "name": "Meter name",
+    "nameHint": "e.g. Mum’s love",
+    "start": "Starts at {{value}}",
+    "goal": "Goal {{value}}",
+    "add": "+ Add meter",
+    "remove": "Remove meter"
+  },
+  "ending": {
+    "hint": "Checked from the top. The first one that fits is the ending. Drag ⠿ to reorder.",
+    "move": "Move {{title}} (arrow keys work too)",
+    "last": "Everyone else",
+    "add": "+ Add ending",
+    "title": "Ending title",
+    "text": "What happens",
+    "tone": "Kind of ending",
+    "fallback": "The last one has no conditions. Whoever fits nothing else ends here.",
+    "when": "Ends this way when",
+    "lines": "Lines before the end (optional)",
+    "remove": "Remove ending"
+  },
+  "endingTone": {
+    "good": "Good",
+    "funny": "Funny",
+    "bad": "Bad",
+    "secret": "Secret"
+  },
+  "rules": {
+    "title": "Story title",
+    "tagline": "Tagline",
+    "judge": "Who decides if an excuse works",
+    "judges": {
+      "ai": "The character",
+      "words": "Must-say words"
+    },
+    "judgeHint": {
+      "ai": "They reply live, the way you wrote them, over several rounds.",
+      "words": "A must-say word passes, a banned word fails. No live replies."
+    },
+    "strictness": "How strict",
+    "strict": {
+      "easy": "Easy",
+      "normal": "Normal",
+      "strict": "Strict"
+    },
+    "rounds": "Rounds to argue",
+    "must": "Must-say words, they help",
+    "banned": "Banned words, they hurt",
+    "addWord": "Add",
+    "removeWord": "Remove {{word}}"
+  },
+  "try": {
+    "label": "Try an excuse",
+    "placeholder": "Try one excuse and see what they say",
+    "ask": "Try it",
+    "asking": "Listening…",
+    "believed": "Believed!",
+    "leaning": "Leaning {{sway}} (believes at {{goal}}), {{left}} rounds left",
+    "sign-in": "Sign in to try it",
+    "unfinished": "Finish writing this scene and its characters first",
+    "failed": "That did not work. Try again in a moment."
+  },
+  "publish": {
+    "heading": "Publish this story",
+    "written": "Everything is written",
+    "finished": "Played to an ending yourself",
+    "play": "Play it now",
+    "signIn": "Sign in. What you wrote comes with you.",
+    "signInCta": "Sign in",
+    "publish": "Publish and get the link",
+    "again": "Update the published story",
+    "publishing": "Publishing…",
+    "failed": "Publishing failed. Your story is safe. Try again.",
+    "open": "See it the way others do",
+    "done": "Done",
+    "todo": "To do",
+    "lostEndings": "No way leads to: {{titles}}"
+  },
+  "problem": {
+    "empty-text": "has empty fields",
+    "missing-target": "leads to a missing scene",
+    "never-reached": "nothing leads here",
+    "no-way-out": "never gets to an ending",
+    "endless-loop": "goes round in circles",
+    "needs-answers": "needs at least 2 answers",
+    "all-locked": "needs one answer that is always offered",
+    "needs-fallback": "the last one cannot have conditions",
+    "needs-words": "needs at least one must-say word",
+    "unknown-name": "uses something that was removed",
+    "same-name": "has a duplicate"
+  },
+  "start": {
+    "heading": "Make your own story",
+    "intro": "Pick the cast, the places and the twists, then send friends the link.",
+    "blank": "Start from scratch",
+    "blankHint": "One scene, one character, then build",
+    "continue": "Carry on writing",
+    "continueHint": "“{{title}}” is on this device",
+    "party": "A party episode",
+    "partyHint": "One situation, three characters, played in a room",
+    "copyHeading": "Or change one that exists",
+    "copyHint": "You get the whole story. Change the cast, the twists or the endings.",
+    "copyFailed": "The list could not be loaded. Open this page again.",
+    "more": "Show more",
+    "fromThis": "Make it yours"
+  },
+  "mine": {
+    "heading": "My stories",
+    "edit": "Edit",
+    "public": "Published",
+    "draft": "Draft",
+    "failed": "Your stories could not be loaded. Open this page again."
+  }
+}
