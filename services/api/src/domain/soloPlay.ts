@@ -6,10 +6,11 @@ import {
   type SoloBeat,
   type SoloRules,
   type SoloState,
+  type SoloTalk,
   type SoloTurnRequest,
   type SoloTurnResponse,
-  type StoryInput,
   type StoryState,
+  saysWholeWord,
   startStory,
 } from '@ep/contracts'
 import type { SoloStory } from '@ep/scenarios'
@@ -17,7 +18,6 @@ import type { HeardExcuse, SoloReaction } from './soloJudge.ts'
 
 type Verdict = NonNullable<SoloTurnResponse['verdict']>
 type Move = SoloTurnRequest['move']
-type Played = { input: StoryInput; said: string; verdict?: Verdict; reply?: string }
 type Ask = (heard: HeardExcuse) => Promise<SoloReaction | null>
 
 const METER_MIDDLE = 50
@@ -32,7 +32,7 @@ export function judgeExcuse(
   usedWords: readonly string[],
   rules: SoloRules,
 ): Verdict {
-  const banned = words.banned.find((word) => matchesLiveWord(text, word))
+  const banned = words.banned.find((word) => saysWholeWord(text, word))
   if (banned) return { believed: false, reason: 'banned-word', word: banned }
   if (text.length < rules.minExcuseChars) return { believed: false, reason: 'too-short' }
   const word = words.must.find((item) => !usedWords.includes(item) && matchesLiveWord(text, item))
@@ -48,32 +48,51 @@ function decisionAt(story: SoloStory, state: SoloState) {
   return node
 }
 
-async function playMove(
+type Decision = ReturnType<typeof decisionAt>
+type Heard = {
+  usedWords: string[]
+  reply?: string
+  leansTo?: number | null
+} & ({ verdict: Verdict; talk?: undefined } | { verdict?: undefined; talk: SoloTalk })
+
+const clamp = (value: number, limit: number) => Math.max(-limit, Math.min(limit, value))
+
+/** One round of the argument: the rules and the character's reply together move the listener. */
+async function hearExcuse(
   story: SoloStory,
-  move: Exclude<Move, { kind: 'start' }>,
+  move: Extract<Move, { kind: 'say' }>,
   rules: SoloRules,
   ask: Ask,
-): Promise<Played> {
-  const node = decisionAt(story, move.state)
-  if (move.kind === 'choice') {
-    const option = node.options[move.option]
-    if (!option) throw new InvalidSoloMoveError()
-    return { input: { kind: 'choice', option: move.option }, said: option.label }
+): Promise<Heard> {
+  const { rounds, winAt, maxSway, wordBonus } = rules.talk
+  const { usedWords, talk = { said: [], sway: 0 } } = move.state
+  const ruling = judgeExcuse(move.text, story.words, usedWords, rules)
+  const mustDoubt = ruling.reason === 'banned-word'
+  const reaction = await ask({
+    nodeId: move.state.nodeId,
+    excuse: move.text,
+    before: talk.said,
+    lastChance: talk.said.length + 1 >= rounds,
+    mustDoubt,
+  })
+  const word = ruling.believed ? ruling.word : undefined
+  const heard = {
+    usedWords: word ? [...usedWords, word] : usedWords,
+    ...(reaction && { reply: reaction.line, leansTo: reaction.leansTo }),
   }
-  if (!node.say || move.text.length > rules.maxExcuseChars) throw new InvalidSoloMoveError()
-  const ruling = judgeExcuse(move.text, story.words, move.state.usedWords, rules)
-  const heard = { act: node.act, listenerId: node.say.to, excuse: move.text }
-  const reaction =
-    ruling.reason === 'too-short' ? null : await ask({ ...heard, mustDoubt: !ruling.believed })
-  const verdict: Verdict =
-    ruling.believed && reaction?.believed === false
-      ? { believed: false, reason: 'not-convincing' }
-      : ruling
+  if (mustDoubt) return { ...heard, verdict: ruling }
+  if (!reaction) return { ...heard, verdict: talk.sway > 0 ? { believed: true } : ruling }
+
+  const moved = clamp(Math.round(reaction.sway), maxSway) + (word ? wordBonus : 0)
+  const sway = clamp(talk.sway + moved, winAt)
+  const said = [...talk.said, { you: move.text, them: reaction.line }]
+  if (Math.abs(sway) < winAt && said.length < rounds) return { ...heard, talk: { said, sway } }
   return {
-    input: { kind: 'verdict', believed: verdict.believed },
-    said: move.text,
-    verdict,
-    ...(reaction && { reply: reaction.line }),
+    ...heard,
+    verdict:
+      sway > 0
+        ? { believed: true, ...(word && { word }) }
+        : { believed: false, reason: 'not-convincing' },
   }
 }
 
@@ -100,7 +119,7 @@ function playScenes(story: SoloStory, from: StoryState) {
 function describeNext(
   story: SoloStory,
   node: ReturnType<typeof playScenes>['node'],
-  usedWords: readonly string[],
+  { usedWords, talk }: Pick<SoloState, 'usedWords' | 'talk'>,
   rules: SoloRules,
 ): SoloTurnResponse['next'] {
   if (node.kind === 'ending') {
@@ -122,9 +141,73 @@ function describeNext(
         must: story.words.must.map((word) => ({ word, used: usedWords.includes(word) })),
         banned: [...story.words.banned],
         maxChars: rules.maxExcuseChars,
+        talk: {
+          sway: talk?.sway ?? 0,
+          goal: rules.talk.winAt,
+          left: rules.talk.rounds - (talk?.said.length ?? 0),
+        },
       },
     }),
   }
+}
+
+type Shown = {
+  before: StoryState
+  state: StoryState
+  node: Decision | ReturnType<typeof playScenes>['node']
+  beats: SoloBeat[]
+  usedWords: string[]
+  talk?: SoloTalk | undefined
+  verdict?: Verdict | undefined
+}
+
+function describeTurn(story: SoloStory, rules: SoloRules, shown: Shown): SoloTurnResponse {
+  const { before, state, node, beats, usedWords, talk, verdict } = shown
+  const { nodeId, bonds, clues, flags } = state
+  return {
+    title: story.title,
+    state: {
+      nodeId,
+      bonds: { ...bonds },
+      clues: [...clues],
+      flags: [...flags],
+      usedWords,
+      ...(talk && { talk }),
+    },
+    act: { now: node.kind === 'choice' ? (node.act ?? 1) : story.acts, total: story.acts },
+    cast: story.cast.map(({ id, name, portrait }) => ({ id, name, portrait: portrait as string })),
+    meters: story.cast.flatMap(({ id, meter }) => {
+      if (!meter) return []
+      const value = toMeter(bonds[id] ?? 0)
+      const change = value - toMeter(before.bonds[id] ?? 0)
+      return [{ label: meter.label, value, goal: toMeter(meter.goal), change }]
+    }),
+    ...(verdict && { verdict }),
+    beats,
+    next: describeNext(story, node, { usedWords, talk }, rules),
+  }
+}
+
+/** The listener has not decided yet, so nothing in the story moves except the argument. */
+function keepTalking(story: SoloStory, node: Decision, talk: SoloTalk, before: number) {
+  const place = story.nodes.find((item) => item.kind === 'scene' && item.act === node.act)
+  const last = talk.said.at(-1)
+  if (place?.kind !== 'scene' || !last) throw new RangeError(`${node.id}: no scene to talk in`)
+  const moved = Math.sign(talk.sway - before)
+  const pose = (['shocked-rage', 'neutral', 'roast-laugh'] as const)[moved + 1]
+  const here = placeOf(story, place.place)
+  return [
+    { who: 'you', say: last.you, place: here },
+    { who: node.say?.to, say: last.them, pose, place: here },
+  ]
+}
+
+function goOn(story: SoloStory, from: StoryState, said: string, reply?: string) {
+  const { beats, ...rest } = playScenes(story, from)
+  const [answer, ...later] = beats
+  if (!answer) return { ...rest, beats }
+  const you = { who: 'you', say: said, place: answer.place }
+  return { ...rest, beats: [you, { ...answer, say: reply ?? answer.say }, ...later] }
 }
 
 export async function playSoloTurn(
@@ -133,39 +216,29 @@ export async function playSoloTurn(
   rules: SoloRules,
   ask: Ask,
 ): Promise<SoloTurnResponse> {
-  const before: StoryState = move.kind === 'start' ? startStory(story) : move.state
-  const played = move.kind === 'start' ? undefined : await playMove(story, move, rules, ask)
-  const { beats, state, node } = playScenes(
-    story,
-    played ? advanceStory(story, before, played.input) : before,
-  )
-  const [answer, ...later] = beats
-  const alreadyUsed = move.kind === 'start' ? [] : move.state.usedWords
-  const newWord = played?.verdict?.believed ? played.verdict.word : undefined
-  const usedWords = newWord ? [...alreadyUsed, newWord] : alreadyUsed
-  return {
-    title: story.title,
-    state: { ...state, clues: [...state.clues], flags: [...state.flags], usedWords },
-    act: { now: node.kind === 'choice' ? (node.act ?? 1) : story.acts, total: story.acts },
-    cast: story.cast.map(({ id, name, portrait }) => ({ id, name, portrait: portrait as string })),
-    meters: story.cast.flatMap(({ id, meter }) =>
-      meter
-        ? [
-            {
-              label: meter.label,
-              value: toMeter(state.bonds[id] ?? 0),
-              goal: toMeter(meter.goal),
-              change: toMeter(state.bonds[id] ?? 0) - toMeter(before.bonds[id] ?? 0),
-            },
-          ]
-        : [],
-    ),
-    ...(played?.verdict && { verdict: played.verdict }),
-    beats: [
-      ...(played && answer ? [{ who: 'you', say: played.said, place: answer.place }] : []),
-      ...(answer ? [{ ...answer, say: played?.reply ?? answer.say }] : []),
-      ...later,
-    ],
-    next: describeNext(story, node, usedWords, rules),
+  if (move.kind === 'start') {
+    const before = startStory(story)
+    return describeTurn(story, rules, { before, usedWords: [], ...playScenes(story, before) })
   }
+  const before = move.state
+  const node = decisionAt(story, before)
+  if (move.kind === 'choice') {
+    const option = node.options[move.option]
+    if (!option) throw new InvalidSoloMoveError()
+    const after = advanceStory(story, before, { kind: 'choice', option: move.option })
+    const shown = goOn(story, after, option.label)
+    return describeTurn(story, rules, { before, usedWords: before.usedWords, ...shown })
+  }
+
+  if (!node.say || move.text.length > rules.maxExcuseChars) throw new InvalidSoloMoveError()
+  const { usedWords, verdict, talk, reply, leansTo } = await hearExcuse(story, move, rules, ask)
+  if (talk) {
+    const beats = keepTalking(story, node, talk, before.talk?.sway ?? 0)
+    return describeTurn(story, rules, { before, state: before, node, beats, usedWords, talk })
+  }
+  const flag = verdict.believed ? node.options[leansTo ?? -1]?.effect?.flag : undefined
+  const from = flag ? { ...before, flags: [...new Set([...before.flags, flag])].sort() } : before
+  const after = advanceStory(story, from, { kind: 'verdict', believed: verdict.believed })
+  const shown = goOn(story, after, move.text, reply)
+  return describeTurn(story, rules, { before, usedWords, verdict, ...shown })
 }

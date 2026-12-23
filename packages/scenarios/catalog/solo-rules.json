@@ -3,7 +3,9 @@
   "goalAboveStart": { "lead": 3, "crowd": 3 },
   "minExcuseChars": 14,
   "maxExcuseChars": 240,
-  "speakSeconds": 15,
+  "speakSeconds": 20,
+  "pauseMs": 2000,
+  "talk": { "rounds": 3, "winAt": 3, "maxSway": 2, "wordBonus": 1 },
   "swings": {
     "believed": { "lead": 3, "crowd": 1 },
     "doubted": { "lead": -3, "crowd": 1 },

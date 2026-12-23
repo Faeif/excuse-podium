@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto'
-import { cleanSingleLineText, type Locale } from '@ep/contracts'
+import { cleanSingleLineText, findNode, type Locale, type SoloTalk } from '@ep/contracts'
 import { type AiPrompt, loadSoloJudgePrompt, type SoloStory } from '@ep/scenarios'
 import { z } from 'zod'
 import type { ApiEnv } from '../lib/env.ts'
@@ -10,26 +10,41 @@ const MAX_LINE_CHARS = 240
 
 /** What the character who heard the excuse makes of it. */
 const SoloReaction = z.object({
-  believed: z.boolean(),
+  sway: z.number(),
   line: cleanSingleLineText(2, MAX_LINE_CHARS),
+  /** The written answer these words come closest to. */
+  leansTo: z.number().int().min(0).nullish(),
 })
 export type SoloReaction = z.infer<typeof SoloReaction>
 
 export interface HeardExcuse {
-  act: number | undefined
-  listenerId: string
+  nodeId: string
   excuse: string
+  before: SoloTalk['said']
+  lastChance: boolean
   /** The rules already turned the excuse down, so the character may not accept it. */
   mustDoubt: boolean
 }
 
 type InStory = HeardExcuse & { story: SoloStory; locale: Locale }
 
+/** The opening of the act, then whatever led straight to this question. */
+function sceneBefore({ story, nodeId }: InStory): string[] {
+  const { act } = findNode(story, nodeId) as { act?: number }
+  const scenes = story.nodes.filter((node) => node.kind === 'scene')
+  const opening = scenes.find((scene) => scene.act === act)
+  const leadIn = scenes.find((scene) => scene.next === nodeId && scene !== opening)
+  return [opening, leadIn].flatMap((scene) => scene?.lines.map(({ say }) => say) ?? [])
+}
+
 function buildMessages(prompt: AiPrompt, heard: InStory): AiMessages {
-  const { story, act, listenerId, excuse, mustDoubt, locale } = heard
+  const { story, nodeId, excuse, before, lastChance, mustDoubt, locale } = heard
+  const node = findNode(story, nodeId)
+  if (node.kind !== 'choice' || !node.say) throw new RangeError(`${nodeId}: nobody listens here`)
+  const { to, believed } = node.say
   const tag = `PLAYER_EXCUSE_${randomBytes(8).toString('hex')}`
-  const listener = story.cast.find(({ id }) => id === listenerId)
-  const scene = story.nodes.find((node) => node.kind === 'scene' && node.act === act)
+  const mark = (said: string) => `<${tag}>${said}</${tag}>`
+  const listener = story.cast.find(({ id }) => id === to)
   return {
     system: [
       ...prompt.system,
@@ -44,9 +59,14 @@ function buildMessages(prompt: AiPrompt, heard: InStory): AiMessages {
         personality: listener.want,
         hiding: listener.secret,
       },
-      scene: scene?.kind === 'scene' ? scene.lines.map(({ say }) => say) : [],
+      scene: sceneBefore(heard),
+      choices: node.options.map(({ label }) => label),
+      hopingFor: node.options.find(({ next }) => next === believed.next)?.label,
+      // The device sends the earlier lines back, so all of them count as player text.
+      before: before.length > 0 ? mark(JSON.stringify(before)) : undefined,
+      lastChance,
       mustDoubt,
-      excuse: `<${tag}>${excuse}</${tag}>`,
+      excuse: mark(excuse),
     }),
   }
 }
@@ -65,7 +85,6 @@ export async function askListener(
     read: (json) => {
       const reaction = SoloReaction.parse(json)
       if (checkSafeText(reaction.line)) throw new UnsafeReplyError()
-      if (heard.mustDoubt && reaction.believed) throw new RangeError('accepted a lost excuse')
       return reaction
     },
   })

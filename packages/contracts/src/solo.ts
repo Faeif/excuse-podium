@@ -113,6 +113,9 @@ const Swing = z
   })
   .strict()
 
+export const SOLO_EXCUSE_MAX_CHARS = 600
+const SOLO_TALK_MAX_ROUNDS = 6
+
 export const SoloRules = z
   .object({
     meterStep: z.number().int().positive(),
@@ -120,6 +123,17 @@ export const SoloRules = z
     minExcuseChars: z.number().int().positive(),
     maxExcuseChars: z.number().int().positive(),
     speakSeconds: z.number().int().positive(),
+    /** How long a pause ends the player's turn to speak. */
+    pauseMs: z.number().int().min(500).max(3000),
+    /** One excuse is a short argument: every reply sways the listener until they make up their mind. */
+    talk: z
+      .object({
+        rounds: z.number().int().min(1).max(SOLO_TALK_MAX_ROUNDS),
+        winAt: z.number().int().positive().max(BOND_LIMIT),
+        maxSway: z.number().int().positive(),
+        wordBonus: z.number().int().min(0),
+      })
+      .strict(),
     swings: z
       .object({
         believed: Swing,
@@ -145,7 +159,25 @@ export type SoloRules = z.infer<typeof SoloRules>
 
 export const SoloMicRequest = z.object({ locale: Locale }).strict()
 
-export const SOLO_EXCUSE_MAX_CHARS = 600
+const Sway = z.number().int().min(-BOND_LIMIT).max(BOND_LIMIT)
+
+const SoloTalk = z
+  .object({
+    said: z
+      .array(
+        z
+          .object({
+            you: z.string().min(1).max(SOLO_EXCUSE_MAX_CHARS),
+            them: z.string().min(1).max(SOLO_EXCUSE_MAX_CHARS),
+          })
+          .strict(),
+      )
+      .min(1)
+      .max(SOLO_TALK_MAX_ROUNDS),
+    sway: Sway,
+  })
+  .strict()
+export type SoloTalk = z.infer<typeof SoloTalk>
 
 export const SoloState = z
   .object({
@@ -154,6 +186,8 @@ export const SoloState = z
     clues: z.array(Slug).max(10),
     flags: z.array(Slug).max(40),
     usedWords: z.array(z.string().min(1).max(32)).max(20),
+    /** The argument going on right now, if the listener has not made up their mind. */
+    talk: SoloTalk.optional(),
   })
   .strict()
 export type SoloState = z.infer<typeof SoloState>
@@ -188,6 +222,8 @@ const SoloBeat = z
     who: Slug.optional(),
     say: z.string().min(1).max(SOLO_EXCUSE_MAX_CHARS),
     pose: CastPose.optional(),
+    /** Fetches this line spoken out loud; missing when it is not spoken. */
+    voice: z.string().max(6000).optional(),
     place: z.object({ name: z.string(), backdrop: AssetId }).strict(),
   })
   .strict()
@@ -242,6 +278,15 @@ export const SoloTurnResponse = z
               must: z.array(z.object({ word: z.string(), used: z.boolean() }).strict()),
               banned: z.array(z.string()),
               maxChars: z.number().int().positive(),
+              /** How close the listener is to giving in (+goal) or walking off (-goal). */
+              talk: z
+                .object({
+                  sway: Sway,
+                  goal: z.number().int().positive(),
+                  left: z.number().int().positive(),
+                })
+                .strict()
+                .optional(),
             })
             .strict()
             .optional(),

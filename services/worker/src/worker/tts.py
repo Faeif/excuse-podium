@@ -208,7 +208,7 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
     ),
     "palm": VoiceProfile(
         cast_id="palm",
-        voice_id="Aiman",
+        voice_id="Nina",
         style_hint=(
             "Mischievous best friend filming everything on their phone with lively regional banter"
         ),

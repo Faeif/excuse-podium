@@ -174,6 +174,17 @@ function privateTalkNodes(context: Context, role: 'ally' | 'gossip', place: stri
         effect: swingEffect(context, swing, flag),
         next: id,
       })),
+      say: {
+        to: who,
+        believed: {
+          effect: swingEffect(context, rules.swings.rightOffer, `${role}-helps`),
+          next: `${role}-agrees`,
+        },
+        doubted: {
+          effect: swingEffect(context, rules.swings.wrongOffer),
+          next: `${role}-refuses`,
+        },
+      },
     },
     ...offers.map(({ id, reply, flag }) =>
       scene(id, reply, flag ? 'roast-laugh' : 'facepalm-done', 'act-4'),
