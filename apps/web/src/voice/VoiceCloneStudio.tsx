@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { signIn } from '../lib/auth-client.ts'
+import { Link } from 'wouter'
+import { loginPath } from '../features/entry/returnPath.ts'
 import {
   type ClonedVoiceItem,
   deleteClonedVoice,
@@ -13,6 +14,7 @@ import {
   VOICE_CLONE_HARD_MAX_SEC,
 } from '../lib/voiceClone.ts'
 import { play } from '../sfx/sfx.ts'
+import { buttonClass } from '../ui/Button.tsx'
 import { Button, Card, Pill } from '../ui/index.ts'
 import { ClonedVoicesList } from './ClonedVoicesList.tsx'
 import { getAudioFileExtension, pickSupportedAudioMime } from './mediaSupport.ts'
@@ -337,18 +339,9 @@ export function VoiceCloneStudio() {
           className="flex flex-wrap items-center justify-between gap-3 rounded-md border-2 border-marquee bg-ink p-3"
         >
           <p className="text-small text-marquee">{t('voiceClone.authRequiredNotice')}</p>
-          <Button
-            size="sm"
-            variant="primary"
-            onClick={() =>
-              void signIn.social({
-                provider: 'google',
-                callbackURL: typeof window !== 'undefined' ? window.location.href : '/settings',
-              })
-            }
-          >
-            {t('voice.billing.signInGoogleCta')}
-          </Button>
+          <Link href={loginPath('/settings')} className={buttonClass('primary', 'sm')}>
+            {t('home.signIn', { ns: 'entry' })}
+          </Link>
         </div>
       )}
 

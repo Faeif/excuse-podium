@@ -2,13 +2,8 @@
   "home": {
     "heading": "Talk your way out",
     "hostHeading": "For hosts",
-    "email": "Email",
-    "password": "Password",
     "signIn": "Sign in",
-    "google": "Sign in with Google",
-    "signingIn": "Signing in…",
-    "signInError": "Could not sign in. Check your details and try again.",
-    "browseEpisodes": "Choose an episode",
+    "browseEpisodes": "See all episodes first",
     "joinHeading": "For players",
     "code": "Room code",
     "join": "Join a room",
@@ -18,7 +13,37 @@
     "joinHint": "Find the 4-character code on the host’s big screen.",
     "codePlaceholder": "R327",
     "hostHint": "Put the stage on a big screen and let friends join from their phones.",
-    "useEmail": "Use email and password"
+    "hostCta": "Host a room"
+  },
+  "login": {
+    "eyebrow": "For room hosts",
+    "heading": "Open tonight’s show",
+    "registerHeading": "New here?",
+    "google": "Sign in with Google",
+    "or": "or use email",
+    "name": "Your name",
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "Choose a password (8+ characters)",
+    "signInCta": "Sign in",
+    "registerCta": "Create account",
+    "pending": "Opening the stage door…",
+    "needAccount": "No account yet? Create one",
+    "haveAccount": "I already have an account",
+    "perkRoom": "Host a room",
+    "perkEpisodes": "Keep your episodes",
+    "perkCoins": "Keep your coins",
+    "playerHint": "Friend already has a room? No sign-in needed.",
+    "playerLink": "Enter the room code",
+    "privacyHint": "What do we keep about you?",
+    "privacyLink": "Read the privacy policy",
+    "failed": {
+      "credentials": "That email and password don’t match. The judges reject this excuse.",
+      "emailTaken": "This email already has an account. Try signing in instead.",
+      "register": "Could not create the account. Check your email and password.",
+      "google": "Google sign-in didn’t work. Try again or use email.",
+      "network": "Can’t reach the server. Check your connection and try again."
+    }
   },
   "episodes": {
     "situations": "{{count}} situations",
@@ -30,7 +55,8 @@
     "timeout": "Room creation could not be confirmed.",
     "rateLimit": "Please wait before creating another room.",
     "configError": "Play modes could not be loaded.",
-    "locale": "Room language"
+    "locale": "Room language",
+    "auth": "Sign in before opening a room"
   },
   "flow": {
     "title": "Arrange the show yourself",

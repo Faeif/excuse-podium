@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'wouter'
 import { stages } from '../../content.ts'
-import { Button } from '../../ui/Button.tsx'
+import { Button, buttonClass } from '../../ui/Button.tsx'
+import { loginPath } from '../entry/returnPath.ts'
 import { FlowEditor } from './FlowEditor.tsx'
 import { defaultFlow, defaultTurnOrder } from './flow.ts'
 import { createRoom } from './setup.ts'
@@ -135,9 +136,18 @@ export function RoomSetup({
       </fieldset>
       {configError && <p role="status">{t('setup.configError', { ns: 'entry' })}</p>}
       {status === 'auth' && (
-        <Link href="/" className="min-h-11 underline">
-          {t('home.signIn', { ns: 'entry' })}
-        </Link>
+        <div
+          role="alert"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-md border-2 border-marquee p-3"
+        >
+          <p className="font-display text-label font-bold">{t('setup.auth', { ns: 'entry' })}</p>
+          <Link
+            href={loginPath(window.location.pathname + window.location.search)}
+            className={buttonClass('primary')}
+          >
+            {t('home.signIn', { ns: 'entry' })}
+          </Link>
+        </div>
       )}
       {status === 'rateLimit' && <p role="alert">{t('setup.rateLimit', { ns: 'entry' })}</p>}
       {status === 'unknown' && <p role="alert">{t('setup.timeout', { ns: 'entry' })}</p>}
