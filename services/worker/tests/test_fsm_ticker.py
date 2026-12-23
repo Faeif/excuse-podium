@@ -489,7 +489,7 @@ def test_live_redis_lua_preserves_empty_arrays_and_monotonic_seq():
         pubsub = client.pubsub()
         pubsub.subscribe(room_events_channel(code))
         ticker = FsmDeadlineTicker(client, clock_ms=lambda: deadline)
-        emitted = ticker.tick_once()
+        emitted = [event for event in ticker.tick_once() if event.roomCode == code]
         assert len(emitted) == 1
         assert emitted[0].seq == 6
         assert emitted[0].phase == "CHALLENGE"

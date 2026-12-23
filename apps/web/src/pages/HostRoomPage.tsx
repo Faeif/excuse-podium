@@ -29,6 +29,7 @@ import { useRoomStream } from '../lib/sse.ts'
 import { bindHostAudioShortcuts, HostAudioMixer } from '../sfx/mixer.ts'
 import { isMuted } from '../sfx/sfx.ts'
 import { poleToSavedPercent, ShowtimeStage } from '../stage/ShowtimeStage.tsx'
+import { usePreloadExpressions } from '../stage/usePreloadExpressions.ts'
 import { Button } from '../ui/Button.tsx'
 import { Card } from '../ui/Card.tsx'
 import { Meter } from '../ui/Meter.tsx'
@@ -87,6 +88,7 @@ export function HostRoomPage() {
   const snapshot = fakeMode ? fakeSnapshot : liveStream.snapshot
   const activePhase: FakeDisplayPhase = fakeMode ? fakePhase : (snapshot?.phase ?? 'LOBBY')
   const stageView = stageViewFor(snapshot ?? { stageId })
+  usePreloadExpressions(stageView?.spec.id)
   const situation = snapshot ? situationText(snapshot) : undefined
   const activeSeat = snapshot?.activeDefendantSeat ?? null
   const turnResult = useMemo(() => {
