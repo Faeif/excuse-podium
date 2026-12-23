@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { play } from '../sfx/sfx.ts'
+import { Sticker } from '../ui/Sticker.tsx'
 
 export type CoinMeterState = 'healthy' | 'low' | 'critical'
 
@@ -61,9 +62,7 @@ export function CoinEnergyBar({
         state === 'critical' ? 'border-onair' : 'border-ink'
       }`}
     >
-      <span aria-hidden="true" className="text-label">
-        🪙
-      </span>
+      <Sticker id="coin.mic-39" size="sm" />
       <span className="flex flex-col items-start leading-none">
         <span className="font-display text-label font-black tabular-nums">{totalCoins}</span>
         <span className="hidden font-display text-micro text-cream-dim sm:inline">

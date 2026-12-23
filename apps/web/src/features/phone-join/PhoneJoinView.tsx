@@ -93,7 +93,7 @@ export function PhoneJoinView({
   const [nickname, setNickname] = useState('')
   const [preferredRole, setPreferredRole] = useState<'defendant' | 'jury'>('defendant')
   const [consentChecked, setConsentChecked] = useState(true)
-  const [avatarIdx, setAvatarIdx] = useState(0)
+  const [avatarIdx, setAvatarIdx] = useState(() => Math.floor(Math.random() * AVATAR_POOL.length))
   const [joinedPlayer, setJoinedPlayer] = useState<Player | null>(null)
   const [submitting, setSubmitting] = useState(false)
   const [reconnecting, setReconnecting] = useState(false)

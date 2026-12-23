@@ -24,6 +24,8 @@ test.describe('GP-05 Jury Phone full flow', () => {
     const lockBtnA = pageA.getByRole('button', { name: /ยืนยันคำทาย/ })
     const boxA = await lockBtnA.boundingBox()
     expect(boxA?.height ?? 0).toBeGreaterThanOrEqual(44)
+    await expect(lockBtnA).toBeDisabled()
+    await pageA.getByRole('button', { name: /บอส/ }).click()
     await lockBtnA.click()
     await expect(pageA.getByText(/ทายแล้ว:/)).toBeVisible()
 

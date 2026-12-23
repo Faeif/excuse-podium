@@ -40,5 +40,16 @@
     "down": "Move {{step}} down",
     "remove": "Remove {{step}}",
     "add": "Add {{step}}"
+  },
+  "lost": {
+    "heading": "Detective Somjeed can't find this page",
+    "excuses": [
+      "This page called in sick with a 404-degree fever",
+      "It was right here. My cat walked over the keyboard",
+      "The file got corrupted, professor. Honestly",
+      "It said it was almost there. It was still in the shower"
+    ],
+    "again": "Try another excuse",
+    "home": "Back to home"
   }
 }

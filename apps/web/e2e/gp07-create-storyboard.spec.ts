@@ -85,6 +85,7 @@ test('GP-07 Create Wizard drafts, validates Story Board DAG, and publishes share
 
   await page.getByRole('button', { name: /^2\./ }).click()
   const imageChoices = page
+    .getByRole('main')
     .getByRole('button', { pressed: false })
     .filter({ has: page.locator('img') })
   const choice = imageChoices.first()
