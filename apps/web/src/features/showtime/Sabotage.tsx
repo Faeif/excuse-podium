@@ -173,11 +173,18 @@ export function SabotageStage({
   )
 }
 
-/** Starts each juror on a different word, so one table does not throw the same card twice. */
-function freshWord(kind: 'must' | 'banned', thrown: RoomSnapshot['sabotageCards']): string {
+/** One table never throws the same word twice, until the deck runs out. */
+function wordsLeft(
+  kind: 'must' | 'banned',
+  thrown: RoomSnapshot['sabotageCards'],
+): readonly string[] {
   const words = gameDeck.sabotage[kind]
   const unused = words.filter((word) => !thrown.some((card) => card.word === word))
-  const pool = unused.length > 0 ? unused : words
+  return unused.length > 0 ? unused : words
+}
+
+function freshWord(kind: 'must' | 'banned', thrown: RoomSnapshot['sabotageCards']): string {
+  const pool = wordsLeft(kind, thrown)
   return pool[Math.floor(Math.random() * pool.length)] ?? ''
 }
 
@@ -241,7 +248,7 @@ export function SabotagePhone({
     : (connectedDefendants.find((p) => (targetCounts.get(p.seat) ?? 0) < perDefLimit)?.seat ??
       connectedDefendants[0]?.seat ??
       null)
-  const currentWordList = kind === 'must' ? gameDeck.sabotage.must : gameDeck.sabotage.banned
+  const currentWordList = wordsLeft(kind, snapshot.sabotageCards)
   const selectedWord = currentWordList.includes(word) ? word : (currentWordList[0] ?? '')
 
   const onThrow = async (selected: string) => {
@@ -276,6 +283,7 @@ export function SabotagePhone({
       if (!response.ok) throw new Error('sabotage request failed')
       const result = SabotageThrowResponse.parse(await response.json())
       retry.current = null
+      setWord(freshWord(kind, result.snapshot.sabotageCards))
       setSentCardIds((prev) => (prev.includes(result.card.id) ? prev : [...prev, result.card.id]))
       const target = result.snapshot.players.find(
         (candidate) => candidate.seat === result.card.targetSeat,
@@ -294,9 +302,9 @@ export function SabotagePhone({
 
   const mustPts = snapshot.rules.points.mustSay
   const bannedPts = snapshot.rules.points.banned
-  const mustPreview = kind === 'must' ? selectedWord : (gameDeck.sabotage.must[0] ?? selectedWord)
+  const mustPreview = kind === 'must' ? selectedWord : wordsLeft('must', snapshot.sabotageCards)[0]
   const bannedPreview =
-    kind === 'banned' ? selectedWord : (gameDeck.sabotage.banned[0] ?? selectedWord)
+    kind === 'banned' ? selectedWord : wordsLeft('banned', snapshot.sabotageCards)[0]
 
   return (
     <div className="flex flex-col gap-4 py-1">

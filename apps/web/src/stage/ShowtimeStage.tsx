@@ -361,22 +361,28 @@ export function ShowtimeStage({
                 : 'text-body 2xl:text-heading'
             }`}
           >
-            “
-            {spoken.map(({ start, text, mark }) =>
-              mark === 'none' ? (
-                <span key={start}>{text}</span>
-              ) : (
-                <mark
-                  key={start}
-                  className={`rounded-sm px-1 font-bold ${
-                    mark === 'banned' ? 'bg-onair text-cream' : 'bg-saved text-ink'
-                  }`}
-                >
-                  {text}
-                </mark>
-              ),
+            {spoken.length === 0 ? (
+              t('stage.showtime.unheard')
+            ) : (
+              <>
+                “
+                {spoken.map(({ start, text, mark }) =>
+                  mark === 'none' ? (
+                    <span key={start}>{text}</span>
+                  ) : (
+                    <mark
+                      key={start}
+                      className={`rounded-sm px-1 font-bold ${
+                        mark === 'banned' ? 'bg-onair text-cream' : 'bg-saved text-ink'
+                      }`}
+                    >
+                      {text}
+                    </mark>
+                  ),
+                )}
+                ”
+              </>
             )}
-            ”
           </p>
         </div>
       </div>

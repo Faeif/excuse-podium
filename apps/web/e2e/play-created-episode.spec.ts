@@ -55,6 +55,9 @@ test('the big screen plays the created cast and situation', async ({ page }) => 
     const [lead, side] = scored.result?.replies ?? []
     const result = {
       ...scored.result,
+      transcript: '',
+      matchedMustWords: [],
+      hitBannedWords: [],
       replies: [
         { ...lead, castId: 'cast-1' },
         { ...side, castId: 'cast-2' },
@@ -72,6 +75,7 @@ test('the big screen plays the created cast and situation', async ({ page }) => 
   await expect(stage).toBeVisible()
   await expect(stage.getByText('ใครกินเค้ก')).toBeVisible()
   await expect(stage.getByText('ป้าศรี').first()).toBeVisible()
+  await expect(stage.getByText('ไมค์ไม่ได้ยินเสียงเลย')).toBeVisible()
   await expect(stage.locator('[data-front="true"] img')).toBeVisible()
   await shot(page, 'created-showtime')
 

@@ -54,6 +54,9 @@ class FakeRedis:
         else:
             zset.pop(snapshot.code, None)
 
+    def zcard(self, name: str) -> int:
+        return len(self.zsets.get(name, {}))
+
     def zrangebyscore(self, name: str, min: float | str, max: float | str) -> list[str]:
         upper = float("inf") if max == "+inf" else float(max)
         lower = float("-inf") if min == "-inf" else float(min)
@@ -388,6 +391,23 @@ def test_showtime_multi_seat_solo_and_no_twist_paths():
     ev2 = ticker.tick_once()
     assert len(ev2) == 1 and ev2[0].phase == "RESULTS" and ev2[0].phaseEndsAt is None
     assert "S4L2" not in redis.zsets[DEADLINES_ZSET_KEY]
+
+
+def test_the_clock_rests_while_no_room_is_playing() -> None:
+    waits: list[float] = []
+
+    class _StopAfterOneWait(threading.Event):
+        def wait(self, timeout: float | None = None) -> bool:
+            waits.append(timeout or 0.0)
+            self.set()
+            return True
+
+    redis = FakeRedis()
+    ticker = FsmDeadlineTicker(redis, clock_ms=lambda: 0)
+    run_ticker_loop(ticker, _StopAfterOneWait())
+    redis.seed_room(_load_room(phase="SABOTAGE", seq=3, phaseEndsAt=60_000))
+    run_ticker_loop(ticker, _StopAfterOneWait())
+    assert waits == [5.0, 0.25]
 
 
 def test_run_ticker_loop_survives_transient_error_and_recovers():
