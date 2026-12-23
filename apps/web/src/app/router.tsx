@@ -23,6 +23,7 @@ const SharedEpisodePage = lazyPage(
   () => import('../pages/SharedEpisodePage.tsx'),
 )
 const StoryDetailPage = lazyPage('StoryDetailPage', () => import('../pages/StoryDetailPage.tsx'))
+const SoloPlayPage = lazyPage('SoloPlayPage', () => import('../pages/SoloPlayPage.tsx'))
 const StagePreview = import.meta.env.DEV
   ? lazyPage('StagePreview', () => import('../stage/StagePreview.tsx'))
   : null
@@ -38,6 +39,7 @@ export function AppRouter() {
         <Route path="/episodes/mine" component={MyEpisodesPage} />
         <Route path="/episodes/:id" component={EpisodeDetailPage} />
         <Route path="/stories/:id" component={StoryDetailPage} />
+        <Route path="/stories/:id/play" component={SoloPlayPage} />
         <Route path="/shared/:slug" component={SharedEpisodePage} />
         <Route path="/create" component={CreatePage} />
         <Route path="/room/:code/setup" component={RoomSetupPage} />

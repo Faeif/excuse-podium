@@ -435,12 +435,9 @@
       "notFound": "ไม่พบเรื่องนี้ในคลัง",
       "episodeNumber": "ตอนที่ {{count}}",
       "difficulty": "ความยาก {{count}}/5",
-      "notPlayableYet": "เรื่องนี้ยังเปิดเล่นไม่ได้ ทีมกำลังเตรียมเวทีให้ ระหว่างนี้ดูตัวละครและฉากจบไว้ก่อน",
       "castHeading": "ตัวละครในเรื่อง",
       "situationsHeading": "สถานการณ์ที่ต้องแถ",
-      "endingsHeading": "ฉากจบ {{count}} แบบ",
-      "secretEnding": "??? ฉากจบลับ",
-      "comingSoon": "เร็วๆ นี้"
+      "secretEnding": "??? ฉากจบลับ"
     }
   },
   "story": {

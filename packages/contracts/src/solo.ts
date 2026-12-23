@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { BOND_LIMIT } from './branchingStory.ts'
+import type { CatalogEnding } from './catalog.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
 import { CastPose } from './turn.ts'
@@ -41,6 +42,9 @@ export const SoloScript = z
   })
   .strict()
 export type SoloScript = z.infer<typeof SoloScript>
+
+/** The story node an ending lives at, which is also how a device remembers finding it. */
+export const soloEndingId = (kind: CatalogEnding['kind']) => `ending-${kind.replace('_', '-')}`
 
 const Swing = z
   .object({

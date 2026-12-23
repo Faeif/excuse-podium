@@ -1,0 +1,51 @@
+{
+  "play": "Play solo",
+  "resume": "Continue where you left off",
+  "startOver": "Start over",
+  "withFriends": "Play with friends",
+  "howTo": [
+    "Read the scene, then pick an answer or make up your own excuse",
+    "Push a meter past the white line and you're safe",
+    "There are 4 endings, so replay and try another way"
+  ],
+  "found": "{{found}}/{{total}} endings found",
+  "endingFound": "Found",
+  "act": "Scene {{now}}/{{total}}",
+  "leave": "Leave",
+  "next": "Next",
+  "you": "You",
+  "loading": "Setting the scene…",
+  "missing": "This story can't be played solo yet",
+  "failed": "Couldn't open the scene",
+  "retry": "Try again",
+  "browse": "Pick another story",
+  "sendFailed": "Your answer didn't go through. Tap again.",
+  "tone": {
+    "sweet": "Sweet",
+    "playful": "Cheeky",
+    "risky": "Risky",
+    "bold": "Bold"
+  },
+  "sayInstead": "Make up your own, for more points",
+  "mustWords": "Use at least 1 of these",
+  "bannedWords": "Don't say:",
+  "placeholder": "Your excuse to {{name}}",
+  "send": "Say it",
+  "backToPick": "Back to the answers",
+  "believed": "Believed! “{{word}}” did it",
+  "doubted": {
+    "banned-word": "Not buying it! You said “{{word}}”",
+    "too-short": "Not buying it! Too short",
+    "no-word": "Not buying it! None of the words were in there",
+    "not-convincing": "Not buying it!"
+  },
+  "ending": {
+    "good": "Saved!",
+    "funny": "Saved, somehow",
+    "bad": "Busted!",
+    "secret": "Secret ending!"
+  },
+  "newEnding": "New ending!",
+  "again": "Play again",
+  "seeEndings": "See all endings"
+}
