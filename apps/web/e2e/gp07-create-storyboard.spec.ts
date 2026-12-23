@@ -59,20 +59,24 @@ test('GP-07 Create Wizard drafts, validates Story Board DAG, and publishes share
     }),
   )
 
-  await page.route('**/api/create/publish', (route) =>
-    route.fulfill({
-      status: 201,
-      contentType: 'application/json',
-      body: JSON.stringify({
-        episode: {
-          id: 'mookata-smoke-1',
-          title: 'ศึกแก้ตัว: หมูกระทะไหม้',
-          shareUrl: '/episodes/classroom-r301',
-          createdAt: new Date().toISOString(),
-        },
-      }),
-    }),
-  )
+  const saved = new Map<string, Record<string, unknown>>()
+  await page.route('**/api/episodes**', async (route) => {
+    const request = route.request()
+    if (request.method() === 'GET')
+      return route.fulfill({ json: { episodes: [...saved.values()] } })
+    const id = '0b9f6a52-2f0e-4c53-9d3c-1f2e3d4c5b6a'
+    if (request.method() === 'DELETE') {
+      saved.delete(id)
+      return route.fulfill({ status: 204 })
+    }
+    const row = { id, episode: request.postDataJSON(), remixCount: 0 }
+    saved.set(id, row)
+    return route.fulfill({ status: request.method() === 'POST' ? 201 : 200, json: row })
+  })
+  await page.route('**/api/shared-episodes/**', (route) => {
+    const [row] = saved.values()
+    return row ? route.fulfill({ json: row.episode }) : route.fulfill({ status: 404, json: {} })
+  })
 
   await page.goto('/create')
   await expect(page.getByPlaceholder(/ลืมวันครบรอบ/)).toHaveAttribute(
@@ -103,11 +107,47 @@ test('GP-07 Create Wizard drafts, validates Story Board DAG, and publishes share
   await page.getByRole('button', { name: '3. กติกา & ฉากจบ' }).click()
   await expect(page.getByText(/โครงเรื่องสมบูรณ์! ไปถึงได้ 2 ตอนจบ/)).toBeVisible()
 
+  await page.getByRole('textbox', { name: 'กฎข้อ 1' }).fill('ห้ามบอกว่าแมวเป็นคนทำ')
+
   // Go to Step 4 Publish and get share link
   await page.getByRole('button', { name: '4. ทดลอง & เผยแพร่' }).click()
   await page.getByRole('button', { name: 'เผยแพร่ตอนและรับลิงก์แชร์' }).click()
-  await expect(page.getByText('เผยแพร่ตอนสำเร็จแล้ว!')).toBeVisible()
+  await expect(page.getByText('เผยแพร่แล้ว!')).toBeVisible()
   await expect(page.getByRole('button', { name: 'คัดลอกลิงก์แชร์' })).toBeVisible()
+  const [row] = saved.values()
+  expect(row?.episode).toMatchObject({
+    remixPolicy: 'template',
+    hiddenLore: 'ห้ามบอกว่าแมวเป็นคนทำ',
+    text: { title: 'ศึกแก้ตัว: หมูกระทะไหม้' },
+  })
+
+  // Publishing again updates the same episode, and a reload still lists it
+  await page.getByRole('button', { name: 'เผยแพร่ตอนและรับลิงก์แชร์' }).click()
+  await expect(page.getByRole('listitem').filter({ hasText: 'หมูกระทะไหม้' })).toHaveCount(1)
+  await page.reload()
+  await page.getByRole('button', { name: '4. ทดลอง & เผยแพร่' }).click()
+  await page.getByRole('button', { name: 'เปิดหน้าตอน' }).click()
+  await expect(page.getByRole('heading', { name: 'ศึกแก้ตัว: หมูกระทะไหม้' })).toBeVisible()
+  await expect(page.getByText('ห้ามบอกว่าแมวเป็นคนทำ')).toBeHidden()
+  if (process.env.SHOT_DIR) await page.waitForTimeout(800)
+  if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/shared.png` })
+  if (process.env.SHOT_DIR) await page.setViewportSize({ width: 390, height: 844 })
+  if (process.env.SHOT_DIR)
+    await page.screenshot({ path: `${process.env.SHOT_DIR}/shared390.png`, fullPage: true })
+
+  await page.goto('/create')
+  await page.getByRole('button', { name: '4. ทดลอง & เผยแพร่' }).click()
+  await page.getByRole('button', { name: 'ลบ', exact: true }).click()
+  await page.getByRole('button', { name: 'กดอีกครั้งเพื่อลบถาวร' }).click()
+  await expect(page.getByRole('listitem').filter({ hasText: 'หมูกระทะไหม้' })).toHaveCount(0)
+})
+
+test('a share link to a removed episode shows the lost page', async ({ page }) => {
+  await page.route('**/api/shared-episodes/**', (route) =>
+    route.fulfill({ status: 404, json: { error: 'NOT_FOUND' } }),
+  )
+  await page.goto('/shared/gone?lang=th')
+  await expect(page.getByRole('heading', { name: 'สายสืบสมจี๊ดหาหน้านี้ไม่เจอ' })).toBeVisible()
 })
 
 test('when the AI cannot draft, the creator is told and keeps what they typed', async ({

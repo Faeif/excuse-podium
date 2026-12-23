@@ -1,11 +1,14 @@
 import { randomUUID } from 'node:crypto'
-import { CustomEpisode } from '@ep/contracts'
+import { CustomEpisode, SharedEpisode, Slug } from '@ep/contracts'
 import type { Hono } from 'hono'
-import type { PoolClient } from 'pg'
+import type { Pool, PoolClient } from 'pg'
 import { z } from 'zod'
 import { withUserScope } from '../adapters/postgres.ts'
+import { checkSafeText } from '../domain/textSafety.ts'
 import { AppError } from '../lib/errors.ts'
 import type { AccountRouteDeps } from './account.ts'
+
+export const MAX_EPISODES_PER_USER = 50
 
 function uuid(input: unknown) {
   const parsed = z.uuid().safeParse(input)
@@ -27,7 +30,29 @@ async function body(req: Request) {
   const raw = await req.json().catch(() => null)
   const data = CustomEpisode.safeParse(raw)
   if (!data.success) throw new AppError(400, 'BAD_REQUEST')
+  const { text, hiddenLore } = data.data
+  if (checkSafeText(JSON.stringify([text, hiddenLore]))) throw new AppError(422, 'BAD_REQUEST')
   return data.data
+}
+
+async function assertRoomForOneMore(db: PoolClient, user: string, key: string) {
+  await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1,1))', [user])
+  const { rows } = await db.query(
+    'SELECT count(*)::int AS total FROM episodes WHERE author_id=$1 AND request_key<>$2',
+    [user, key],
+  )
+  if (rows[0].total >= MAX_EPISODES_PER_USER) throw new AppError(409, 'QUOTA_EXCEEDED')
+}
+
+async function sharedEpisode(pool: Pool | undefined, slug: string) {
+  if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
+  const { rows } = await pool.query(
+    "SELECT episode FROM episodes WHERE episode->>'shareSlug'=$1 AND episode->>'status'='published'",
+    [slug],
+  )
+  const shared = SharedEpisode.safeParse(rows[0]?.episode)
+  if (!shared.success) throw new AppError(404, 'NOT_FOUND')
+  return shared.data
 }
 
 async function save(
@@ -37,6 +62,7 @@ async function save(
   episode: CustomEpisode,
   source?: { id: string; root: string },
 ) {
+  await assertRoomForOneMore(db, user, key)
   const result = await db.query(
     `INSERT INTO episodes(author_id,request_key,episode,remix_policy,forked_from_id,root_episode_id)
  VALUES($1,$2,$3,$4,$5,$6) ON CONFLICT DO NOTHING RETURNING *`,
@@ -154,21 +180,22 @@ function mutations<E extends { Variables: { requestId: string } }>(app: Hono<E>,
 }
 export function registerEpisodeRoutes<E extends { Variables: { requestId: string } }>(
   app: Hono<E>,
-  deps: AccountRouteDeps,
+  deps: AccountRouteDeps & { createEnabled?: boolean },
 ) {
   const scoped = authenticated(deps)
   mutations(app, scoped)
   app.get('/api/episodes', async (c) =>
     c.json(await scoped(c.req.raw, (db, user) => library(db, user, c.req.query('before')))),
   )
-  app.post('/api/episodes', async (c) =>
-    c.json(
+  app.post('/api/episodes', async (c) => {
+    if (deps.createEnabled === false) throw new AppError(403, 'FORBIDDEN')
+    return c.json(
       await scoped(c.req.raw, async (db, user) =>
         save(db, user, uuid(c.req.header('X-Idempotency-Key')), await body(c.req.raw)),
       ),
       201,
-    ),
-  )
+    )
+  })
   app.post('/api/episodes/:id/remix', async (c) =>
     c.json(
       await scoped(
@@ -179,6 +206,11 @@ export function registerEpisodeRoutes<E extends { Variables: { requestId: string
       201,
     ),
   )
+  app.get('/api/shared-episodes/:slug', async (c) => {
+    const slug = Slug.safeParse(c.req.param('slug'))
+    if (!slug.success) throw new AppError(404, 'NOT_FOUND')
+    return c.json(await sharedEpisode(deps.pool, slug.data))
+  })
   app.get('/api/episodes/:id', async (c) =>
     c.json(
       await scoped(c.req.raw, async (db, user) => {

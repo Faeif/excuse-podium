@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { createConnection } from 'node:net'
+import { Hono } from 'hono'
 import { Pool } from 'pg'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import { PostgresClonedVoiceStore } from '../../src/adapters/clonedVoices.ts'
@@ -12,6 +13,8 @@ import {
 } from '../../src/adapters/postgres.ts'
 import { PostgresWalletStore } from '../../src/adapters/wallet.ts'
 import { runMigrations } from '../../src/db/migrate.ts'
+import { AppError } from '../../src/lib/errors.ts'
+import { registerEpisodeRoutes } from '../../src/routes/episodes.ts'
 
 const ADMIN_DATABASE_URL =
   process.env.TEST_DATABASE_URL ?? 'postgres://ep:ep_dev_password@127.0.0.1:5432/excuse_podium'
@@ -137,6 +140,52 @@ describe.runIf(shouldRun)('PostgreSQL Defense-in-Depth Row-Level Security (RLS)'
       'SELECT rolsuper, rolbypassrls FROM pg_roles WHERE rolname = current_user',
     )
     expect(roleCheck.rows[0]).toEqual({ rolsuper: false, rolbypassrls: false })
+  })
+
+  test('a signed-out visitor can open a published share link, but never a draft', async () => {
+    const app = new Hono<{ Variables: { requestId: string } }>()
+    app.onError((e, c) => {
+      if (e instanceof AppError) return c.json({ error: e.code }, e.status)
+      throw e
+    })
+    registerEpisodeRoutes(app, { pool: rlsPool, getAuthUserId: async () => aliceId })
+    const shareSlug = randomUUID()
+    const episode = {
+      id: 'made-by-alice',
+      backdrop: 'backdrop.dorm-night',
+      cast: [{ id: 'cast-1', role: 'lead', asset: 'avatar.x1-cat' }],
+      situations: ['s1'],
+      storyBoard: [{ id: 'end', kind: 'ending', nextBlockIds: [] }],
+      shareSlug,
+      status: 'draft',
+      format: 'party',
+      hiddenLore: 'แมวเป็นคนทำ',
+      text: {
+        locale: 'th',
+        title: 'ใครกินเค้ก',
+        tagline: 'มีรอยเท้าแมว',
+        situation: 'คุณยืนอยู่หน้าเค้กที่หายไปครึ่งก้อน',
+        cast: { 'cast-1': { name: 'ส้ม', bio: 'ทำหน้าไม่รู้เรื่อง' } },
+        blockTitles: {},
+      },
+    }
+    const send = (method: string, path: string, body?: unknown) =>
+      app.request(path, {
+        method,
+        headers: { 'content-type': 'application/json', 'X-Idempotency-Key': randomUUID() },
+        body: body ? JSON.stringify(body) : undefined,
+      })
+    const created = await send('POST', '/api/episodes', episode)
+    expect(created.status).toBe(201)
+    const { id } = await created.json()
+    expect((await send('GET', `/api/shared-episodes/${shareSlug}`)).status).toBe(404)
+
+    await send('PUT', `/api/episodes/${id}`, { ...episode, status: 'published' })
+    const shared = await send('GET', `/api/shared-episodes/${shareSlug}`)
+    expect(shared.status).toBe(200)
+    expect(await shared.text()).not.toContain('แมวเป็นคนทำ')
+
+    expect((await send('DELETE', `/api/episodes/${id}`)).status).toBe(204)
   })
 
   test('enforces fail-closed zero-row reads, cross-user isolation without WHERE, and rejects spoofed writes across stores', async () => {

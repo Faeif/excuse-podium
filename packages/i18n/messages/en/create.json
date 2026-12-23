@@ -32,7 +32,7 @@
     "publishHeading": "Validate & Publish Episode",
     "publishCta": "Publish & Create Share Link",
     "publishing": "Validating & publishing…",
-    "publishedSuccess": "Episode published! Share the link with your group.",
+    "publishedSuccess": "Published! Share the link so friends can see the setup and cast",
     "copyShareLink": "Copy Share Link",
     "copiedLink": "Link copied!",
     "openEpisode": "Open Episode",
@@ -65,6 +65,18 @@
     },
     "errorDraftAuth": "Sign in first and the AI can draft your episode",
     "errorDraftLimit": "That was a lot of drafts. Take a short break and try again",
-    "errorDraftUnavailable": "The AI can't draft right now. You can keep writing below, nothing was lost"
+    "errorDraftUnavailable": "The AI can't draft right now. You can keep writing below, nothing was lost",
+    "errorFull": "You can keep up to 50 episodes. Delete an old one and try again",
+    "errorMyEpisodes": "Couldn't load your episodes. Reopen this page to try again",
+    "untitled": "Untitled episode",
+    "deleteEpisode": "Delete",
+    "deleteConfirm": "Tap again to delete for good",
+    "errorDelete": "Couldn't delete it. The episode is still there, try again"
+  },
+  "shared": {
+    "loading": "Raising the curtain…",
+    "failed": "This episode wouldn't open. Try again",
+    "retry": "Try again",
+    "makeYourOwn": "Make your own episode"
   }
 }
