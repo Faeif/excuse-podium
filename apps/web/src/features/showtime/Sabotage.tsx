@@ -234,17 +234,15 @@ export function SabotagePhone({
     ]),
   )
   const connectedDefendants = targetPlayers.filter((p) => p.role === 'defendant')
-  const [targetSeat, setTargetSeat] = useState(
-    () =>
-      connectedDefendants.find((p) => (targetCounts.get(p.seat) ?? 0) < perDefLimit)?.seat ??
-      connectedDefendants[0]?.seat ??
-      1,
+  const [targetSeat, setTargetSeat] = useState<number | null>(null)
+  const openTargets = connectedDefendants.filter(
+    (p) => (targetCounts.get(p.seat) ?? 0) < perDefLimit,
   )
-  const effectiveTargetSeat = connectedDefendants.some((p) => p.seat === targetSeat)
-    ? targetSeat
-    : (connectedDefendants.find((p) => (targetCounts.get(p.seat) ?? 0) < perDefLimit)?.seat ??
-      connectedDefendants[0]?.seat ??
-      null)
+  const effectiveTargetSeat =
+    openTargets.find((p) => p.seat === targetSeat)?.seat ??
+    openTargets[0]?.seat ??
+    connectedDefendants[0]?.seat ??
+    null
   const currentWordList = wordsLeft(kind, snapshot)
   const selectedWord = currentWordList.includes(word) ? word : (currentWordList[0] ?? '')
 

@@ -2,6 +2,7 @@ import { assetUrl, hasAsset } from '@ep/assets'
 import { motion, useReducedMotion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import type { StageView } from '../../content.ts'
+import { keepThaiWords } from '../../lib/thaiWrap.ts'
 import { resolveCastRigAsset } from '../../stage/CastRig.tsx'
 import { Button } from '../../ui/Button.tsx'
 
@@ -62,7 +63,7 @@ export function EyecatchStage({
           id="episode-title"
           className={`font-display font-black text-balance break-words italic ${isLong ? 'max-w-5xl text-title 2xl:text-heading' : 'text-hero'}`}
         >
-          {headline}
+          {keepThaiWords(headline)}
         </h1>
         <p className="line-clamp-2 max-w-4xl font-display text-title font-bold text-balance">
           {situation ? t('chrome.excuseIn', { seconds: excuseSeconds }) : text.tagline}

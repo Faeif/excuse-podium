@@ -57,7 +57,7 @@ export function StageFrame({ children, fullBleed = false, hideNav = false }: Sta
         >
           <Link
             href="/"
-            className="inline-flex min-h-11 shrink-0 items-center rounded-pill pr-1 focus-visible:outline-3 focus-visible:outline-cream"
+            className="-ml-2 inline-flex min-h-11 shrink-0 items-center rounded-pill pr-1 pl-2 focus-visible:outline-3 focus-visible:outline-cream"
           >
             <BrandLogo size="sm" className="max-xl:[&>span]:hidden" />
           </Link>

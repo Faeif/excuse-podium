@@ -158,7 +158,9 @@ export function JuryVote({
             </span>
           </div>
         ) : (
-          <p className="text-center text-small text-cream-dim">{t('jury.vote.waiting')}</p>
+          <p className="text-center text-small text-cream-dim">
+            {t(snapshot.recordingWindow ? 'jury.vote.listening' : 'jury.vote.waiting')}
+          </p>
         )}
 
         <div className="grid grid-cols-2 gap-3">

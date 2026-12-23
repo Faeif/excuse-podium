@@ -113,7 +113,7 @@ export function registerSoloRoutes(
     const hangUp = c.req.raw.signal
     const sound = await speakLine(line, voiceKey, hangUp, fetchFn).catch((error) => {
       if (hangUp.aborted) return null
-      const reason = error instanceof Error ? error.name : 'unknown'
+      const reason = error instanceof Error ? error.message : 'unknown'
       logger?.warn({ requestId: c.get('requestId'), reason }, 'solo_voice_failed')
       return null
     })

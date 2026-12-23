@@ -7,6 +7,7 @@ import { pickLocale } from '../components/StageLorePanels.tsx'
 import { fetchCatalogEpisode } from '../features/catalog/catalogApi.ts'
 import { SoloPlayLinks } from '../features/solo/SoloPlayLinks.tsx'
 import { readSoloSave } from '../features/solo/soloSave.ts'
+import { keepThaiWords } from '../lib/thaiWrap.ts'
 import { buttonClass, Pill, StageFrame, Sticker } from '../ui/index.ts'
 
 type StoryState =
@@ -66,7 +67,7 @@ export function StoryDetailPage() {
 
 function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
   const { t, i18n } = useTranslation()
-  const L = (th: string, en: string) => pickLocale(i18n.language, th, en)
+  const L = (th: string, en: string) => keepThaiWords(pickLocale(i18n.language, th, en))
   const [save] = useState(() => readSoloSave(episode.id))
   const situations = i18n.language.startsWith('th') ? episode.situationsTh : episode.situationsEn
 
@@ -85,7 +86,6 @@ function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
             <Pill tone="marquee">
               {t('pages.catalog.episodeNumber', { count: episode.episodeNumber })}
             </Pill>
-            <Pill>{t('pages.catalog.minutes', { count: episode.estimatedMinutes })}</Pill>
             <Pill>{t('pages.catalog.difficulty', { count: episode.difficulty })}</Pill>
           </div>
           <h1 className="max-w-3xl font-display text-display font-bold text-balance text-cream italic">
@@ -181,7 +181,7 @@ function EndingList({
   found: readonly string[]
 }) {
   const { t, i18n } = useTranslation()
-  const L = (th: string, en: string) => pickLocale(i18n.language, th, en)
+  const L = (th: string, en: string) => keepThaiWords(pickLocale(i18n.language, th, en))
   return (
     <section aria-labelledby="story-endings" className="flex flex-col gap-3">
       <h2 id="story-endings" className="font-display text-heading font-bold text-cream">

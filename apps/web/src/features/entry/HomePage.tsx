@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'wouter'
 import { pickLocale } from '../../components/StageLorePanels.tsx'
 import { useSession } from '../../lib/auth-client.ts'
+import { keepThaiWords } from '../../lib/thaiWrap.ts'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { LanguageSwitcher } from '../../ui/LanguageSwitcher.tsx'
 import { StageFrame } from '../../ui/StageFrame.tsx'
@@ -182,7 +183,9 @@ function PlayNow({ copy, story, resumes }: PlayNowProps) {
     <div>
       <h2 className="font-display text-title font-bold">{copy.playHeading}</h2>
       <p className="mb-3 line-clamp-2 text-body">
-        {story ? pickLocale(i18n.language, story.titleTh, story.titleEn) : copy.playHint}
+        {story
+          ? keepThaiWords(pickLocale(i18n.language, story.titleTh, story.titleEn))
+          : copy.playHint}
       </p>
       <Link
         href={story ? `/stories/${story.id}/play` : EPISODES_PATH}

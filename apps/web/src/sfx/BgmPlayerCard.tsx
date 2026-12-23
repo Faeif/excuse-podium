@@ -105,7 +105,7 @@ export function BgmPlayerCard({
           value={pct}
           aria-label={t('bgm.volumeAria')}
           onChange={(e) => onVolumeChange(Number(e.target.value) / 100)}
-          className="h-2 flex-1 cursor-pointer accent-marquee"
+          className="h-11 flex-1 cursor-pointer accent-marquee"
         />
         <span className="w-10 text-right font-display text-caption font-bold tabular-nums text-cream-dim">
           {pct}%

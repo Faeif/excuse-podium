@@ -199,7 +199,6 @@ function EpisodeHero({ stage }: { stage: StageView }) {
           <Pill>
             {t('episodes.situations', { ns: 'entry', count: stage.spec.situations.length })}
           </Pill>
-          <Pill>{t('pages.detail.multilingualBadge')}</Pill>
           {endings.length > 0 && (
             <Pill tone="marquee">
               {t('found', { ns: 'solo', found: endings.length, total: SOLO_ENDINGS })}
@@ -207,10 +206,15 @@ function EpisodeHero({ stage }: { stage: StageView }) {
           )}
         </div>
         <div className="flex w-full flex-wrap gap-3">
-          <Button size="lg" className="max-sm:w-full" onClick={() => setSetupOpen(true)}>
+          {modes.includes('solo') && <SoloPlayLinks storyId={stage.spec.id} />}
+          <Button
+            size="lg"
+            variant={modes.includes('solo') ? 'secondary' : 'primary'}
+            className="max-sm:w-full"
+            onClick={() => setSetupOpen(true)}
+          >
             {t('pages.detail.hostPartyCta')}
           </Button>
-          {modes.includes('solo') && <SoloPlayLinks storyId={stage.spec.id} variant="saved" />}
           <Link
             href={`/create?remixOf=${stage.spec.id}`}
             className={`${buttonClass('ghost')} max-sm:w-full`}

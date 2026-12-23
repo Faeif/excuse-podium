@@ -107,6 +107,13 @@
   "voice": {
     "recorder": {
       "sectionAria": "Defendant Voice Recorder",
+      "badge": {
+        "recording": "Recording",
+        "sent": "Sent",
+        "micOff": "Mic off",
+        "typing": "Typing",
+        "ready": "Your turn"
+      },
       "seatHeader": "Defendant {{seat}} · {{displayName}}",
       "titleRecording": "Give your excuse now!",
       "titleWaiting": "Ready — waiting for others...",
@@ -320,7 +327,6 @@
       "backToCatalog": "← Back to episodes",
       "castHeading": "Cast in this episode",
       "officialBadge": "Official Stage",
-      "multilingualBadge": "Live voice in 60+ languages",
       "hostPartyCta": "Host Party Room →",
       "remixTemplateCta": "Remix Template (Spoiler-Free)",
       "studioLoopSuffix": "Studio Loop",
@@ -428,7 +434,6 @@
       "showMore": "Show {{count}} more",
       "seasonFilter": "Filter by season",
       "allSeasons": "All ({{count}})",
-      "minutes": "≈ {{count}} min",
       "back": "← Back to episodes",
       "notFound": "This story isn't in the library.",
       "episodeNumber": "Episode {{count}}",

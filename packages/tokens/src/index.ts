@@ -24,7 +24,7 @@ export const font = {
 } as const
 
 export const text = {
-  micro: ['11px', '14px'],
+  micro: ['12px', '16px'],
   caption: ['12px', '16px'],
   small: ['13px', '18px'],
   label: ['14px', '20px'],

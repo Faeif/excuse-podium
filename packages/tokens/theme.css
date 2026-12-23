@@ -25,8 +25,8 @@
   --font-display: 'Mitr', 'LINE Seed Sans TH', sans-serif;
   --font-body: 'LINE Seed Sans TH', 'Mitr', sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
-  --text-micro: 11px;
-  --text-micro--line-height: 14px;
+  --text-micro: 12px;
+  --text-micro--line-height: 16px;
   --text-caption: 12px;
   --text-caption--line-height: 16px;
   --text-small: 13px;

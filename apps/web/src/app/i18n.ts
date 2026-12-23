@@ -14,13 +14,15 @@ declare module 'i18next' {
 export function resolveInitialLocale(): SupportedLocale {
   if (typeof window !== 'undefined') {
     const fromQuery = new URLSearchParams(window.location.search).get('lang')
-    if (fromQuery) return normalizeLocale(fromQuery)
     try {
+      // A link's language has to outlive the link: a refresh or the next page drops the query.
+      if (fromQuery) window.localStorage.setItem(LOCALE_STORAGE_KEY, normalizeLocale(fromQuery))
       const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY)
       if (stored) return normalizeLocale(stored)
     } catch {
       // Storage unavailable (private browsing / SSR)
     }
+    if (fromQuery) return normalizeLocale(fromQuery)
   }
   return SOURCE_LOCALE
 }

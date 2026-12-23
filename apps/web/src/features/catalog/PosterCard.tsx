@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { pickLocale } from '../../components/StageLorePanels.tsx'
+import { keepThaiWords } from '../../lib/thaiWrap.ts'
 import { Sticker } from '../../ui/Sticker.tsx'
 import { readSoloSave, SOLO_ENDINGS } from '../solo/soloSave.ts'
 
@@ -18,7 +19,7 @@ interface PosterCardProps {
 
 export function PosterCard({ item, seasonLabel, accent }: PosterCardProps) {
   const { t, i18n } = useTranslation()
-  const title = pickLocale(i18n.language, item.titleTh, item.titleEn)
+  const title = keepThaiWords(pickLocale(i18n.language, item.titleTh, item.titleEn))
   const [found] = useState(() => readSoloSave(item.id).endings.length)
 
   return (
@@ -62,13 +63,10 @@ export function PosterCard({ item, seasonLabel, accent }: PosterCardProps) {
             {found}/{SOLO_ENDINGS}
           </span>
         )}
-        <span className="absolute right-2 bottom-2 rounded-pill bg-ink/80 px-2 py-0.5 font-display text-caption font-bold text-cream">
-          {t('pages.catalog.minutes', { count: item.estimatedMinutes })}
-        </span>
       </div>
       <h3 className="font-display text-label font-bold text-balance text-cream">{title}</h3>
       <p className="line-clamp-2 text-caption text-cream-dim max-sm:hidden">
-        {pickLocale(i18n.language, item.hookTh, item.hookEn)}
+        {keepThaiWords(pickLocale(i18n.language, item.hookTh, item.hookEn))}
       </p>
     </MotionLink>
   )

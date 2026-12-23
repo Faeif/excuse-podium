@@ -24,6 +24,7 @@
       "tally": "CAP {{cap}} · SAVED {{saved}}",
       "alreadyVoted": "คุณโหวตตานี้ไปแล้ว",
       "waiting": "รอจำเลยคนถัดไปขึ้นเวที",
+      "listening": "ฟังข้ออ้างบนเวทีก่อน เดี๋ยวได้โหวต",
       "error": "ส่งคะแนนโหวตไม่สำเร็จ ลองอีกครั้ง"
     },
     "react": {
@@ -57,7 +58,7 @@
       "rankLabel": "อันดับ #{{rank}}",
       "totalBonus": "โบนัสรวม +{{points}}",
       "predictHit": "ทายผู้ชนะถูก (+{{points}})",
-      "predictMiss": "ทายพลาดรอบนี้ (0)",
+      "predictMiss": "รอบนี้ทายพลาด รอบหน้าเอาใหม่",
       "predictNone": "ไม่ได้ส่งคำทาย (0)",
       "snipeSummary": "ดักคำโดน {{count}} ครั้ง (+{{points}})",
       "rankBonus": "โบนัสอันดับ {{rank}} (+{{points}})",

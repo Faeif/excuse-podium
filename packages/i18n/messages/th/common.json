@@ -107,6 +107,13 @@
   "voice": {
     "recorder": {
       "sectionAria": "Defendant Voice Recorder",
+      "badge": {
+        "recording": "กำลังอัด",
+        "sent": "ส่งแล้ว",
+        "micOff": "ไมค์ปิด",
+        "typing": "พิมพ์",
+        "ready": "ถึงตาคุณ"
+      },
       "seatHeader": "จำเลยที่ {{seat}} · {{displayName}}",
       "titleRecording": "พูดแก้ตัวเลย!",
       "titleWaiting": "พร้อมแล้ว รอจำเลยอื่น...",
@@ -320,7 +327,6 @@
       "backToCatalog": "← กลับไปเลือกตอน",
       "castHeading": "ตัวละครในตอนนี้",
       "officialBadge": "ด่านทางการ",
-      "multilingualBadge": "รองรับเสียงสด 60+ ภาษา",
       "hostPartyCta": "เปิดห้องเล่นกับเพื่อน →",
       "remixTemplateCta": "ก๊อปไปแก้ (เฉพาะโครง · ไม่สปอยล์)",
       "studioLoopSuffix": "Studio Loop",
@@ -428,7 +434,6 @@
       "showMore": "ดูอีก {{count}} เรื่อง",
       "seasonFilter": "กรองตามซีซัน",
       "allSeasons": "ทั้งหมด ({{count}})",
-      "minutes": "≈ {{count}} นาที",
       "back": "← กลับไปเลือกตอน",
       "notFound": "ไม่พบเรื่องนี้ในคลัง",
       "episodeNumber": "ตอนที่ {{count}}",

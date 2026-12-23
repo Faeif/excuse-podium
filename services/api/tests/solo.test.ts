@@ -342,6 +342,17 @@ describe('characters that speak out loud', () => {
     expect(new Set(asked.map(({ voice }) => voice)).size).toBe(2)
   })
 
+  test('a line waits its turn when too many are being spoken', async () => {
+    let calls = 0
+    const { app } = buildSpeakingApp(() =>
+      ++calls === 1 ? new Response(null, { status: 429 }) : new Response('sound'),
+    )
+    const { beats } = await start(app)
+    const response = await listen(app, beats[0]?.voice)
+    expect(response.status).toBe(200)
+    expect(calls).toBe(2)
+  })
+
   test('the player is never spoken for', async () => {
     const { app } = buildSpeakingApp()
     const { state } = await start(app)

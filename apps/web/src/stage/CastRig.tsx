@@ -85,20 +85,11 @@ export function resolveCastRigAsset(
   size: NonNullable<CastRigProps['size']> = 'md',
 ): { src: string; srcSet?: string } | null {
   const minW = SIZE_MIN_WIDTH[size]
-  const ownAsset = asset as AssetId | undefined
-  if (ownAsset && hasAsset(ownAsset)) {
-    return { src: assetUrl(ownAsset, minW), srcSet: assetSrcSet(ownAsset) }
-  }
-  if (!stageId) return null
-  const poseAsset = `cast.${stageId}.${castId}.${pose}` as AssetId
-  if (hasAsset(poseAsset)) {
-    return { src: assetUrl(poseAsset, minW), srcSet: assetSrcSet(poseAsset) }
-  }
-  const neutralAsset = `cast.${stageId}.${castId}.neutral` as AssetId
-  if (hasAsset(neutralAsset)) {
-    return { src: assetUrl(neutralAsset, minW), srcSet: assetSrcSet(neutralAsset) }
-  }
-  return null
+  const names = [asset, stageId && `cast.${stageId}.${castId}`].filter((name) => name !== undefined)
+  const art = names
+    .flatMap((name) => [`${name}.${pose}`, `${name}.neutral`, name])
+    .find((name): name is AssetId => hasAsset(name))
+  return art ? { src: assetUrl(art, minW), srcSet: assetSrcSet(art) } : null
 }
 
 const SIZE_CLASS: Record<NonNullable<CastRigProps['size']>, string> = {
