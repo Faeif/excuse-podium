@@ -18,7 +18,8 @@ export type Ask = Extract<CreatedScene['after'], { kind: 'ask' }>
 
 const DEFAULT_BACKDROP = 'backdrop.classroom-r301'
 const METER_START = -2
-const METER_GOAL = 4
+/** One good answer away, so a story with a single question can already end well. */
+const METER_GOAL = 1
 
 const idsOf = ({ cast, meters, scenes, endings }: CreatedStory) =>
   new Set([cast, meters, scenes, endings, scenes.flatMap(optionsOf)].flat().map(({ id }) => id))

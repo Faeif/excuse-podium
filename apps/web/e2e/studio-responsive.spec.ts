@@ -68,8 +68,30 @@ test('a story is written, saved by itself and published', async ({ page }) => {
   await expect(page.getByLabel('คำโปรย')).toHaveValue('ใครกินเค้ก')
 
   await page.getByRole('button', { name: /^เผยแพร่/ }).click()
+  await expect(page.getByText('ยังไม่มีทางเล่นให้ถึง')).toHaveCount(0)
   await page.getByRole('button', { name: 'เผยแพร่และรับลิงก์' }).click()
   await expect(page.getByText(`/s/${SLUG}`)).toBeVisible()
+})
+
+test('an ending that a new one took the place of is pointed out before publishing', async ({
+  page,
+}) => {
+  await account(page, { finished: true })
+  await page.goto('/create/new')
+  await writeWholeStory(page)
+  await tab(page, 'ฉากจบ').click()
+  await page.getByRole('button', { name: /เพิ่มฉากจบ/ }).click()
+  await page.getByLabel('ชื่อฉากจบ').fill('จบซ้ำเงื่อนไข')
+  await page.getByLabel('เกิดอะไรขึ้น').fill('ไม่มีใครเคยเห็น')
+  await tab(page, 'กติกา').click()
+
+  await page.getByRole('button', { name: /^เผยแพร่/ }).click()
+  await expect(page.getByText('ยังไม่มีทางเล่นให้ถึง')).toBeVisible()
+  if (process.env.SHOT_DIR) {
+    await page.screenshot({ path: `${process.env.SHOT_DIR}/lost-${test.info().project.name}.png` })
+  }
+  await page.getByRole('button', { name: 'แก้ “แม่ให้อภัย”' }).click()
+  await expect(page.getByLabel('ชื่อฉากจบ')).toHaveValue('แม่ให้อภัย')
 })
 
 test('what is missing is named, and tapping it goes there', async ({ page }) => {
