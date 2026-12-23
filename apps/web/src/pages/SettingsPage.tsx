@@ -2,9 +2,11 @@ import { assetUrl } from '@ep/assets'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'wouter'
+import { loginPath } from '../features/entry/returnPath.ts'
 import { updatePreferences, usePreferences } from '../features/settings/preferencesStore.ts'
 import { signOut, useSession } from '../lib/auth-client.ts'
 import { HostAudioMixer } from '../sfx/mixer.ts'
+import { buttonClass } from '../ui/Button.tsx'
 import { Button, Card, LanguageSwitcher, Pill, StageFrame } from '../ui/index.ts'
 import { VoiceCloneStudio } from '../voice/VoiceCloneStudio.tsx'
 
@@ -224,8 +226,8 @@ export function SettingsPage() {
                   </p>
                   <p className="text-body text-cream-dim">{tSettings('account.guestDesc')}</p>
                   <div>
-                    <Link href="/">
-                      <Button variant="primary">{tSettings('account.signInCta')}</Button>
+                    <Link href={loginPath('/settings')} className={buttonClass('primary')}>
+                      {tSettings('account.signInCta')}
                     </Link>
                   </div>
                 </div>

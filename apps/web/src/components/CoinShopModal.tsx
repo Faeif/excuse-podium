@@ -239,7 +239,7 @@ export function CoinShopModal(props: CoinShopModalProps) {
                 }}
                 className="min-h-11 shrink-0 rounded-pill border-2 border-ink bg-marquee px-4 py-2 font-display text-caption font-extrabold text-ink shadow-offset-onair"
               >
-                {t('voice.billing.signInGoogleCta')}
+                {t('home.signIn', { ns: 'entry' })}
               </button>
             )}
           </div>

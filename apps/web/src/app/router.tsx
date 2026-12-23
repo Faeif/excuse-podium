@@ -10,6 +10,7 @@ const EpisodeDetailPage = lazyPage(
 )
 const EpisodesPage = lazyPage('EpisodesPage', () => import('../pages/EpisodesPage.tsx'))
 const HostRoomPage = lazyPage('HostRoomPage', () => import('../pages/HostRoomPage.tsx'))
+const LoginPage = lazyPage('LoginPage', () => import('../features/entry/LoginPage.tsx'))
 const NotFoundPage = lazyPage('NotFoundPage', () => import('../pages/NotFoundPage.tsx'))
 const PhoneJoinPage = lazyPage('PhoneJoinPage', () => import('../pages/PhoneJoinPage.tsx'))
 const PrivacyPage = lazyPage('PrivacyPage', () => import('../pages/PrivacyPage.tsx'))
@@ -30,6 +31,7 @@ export function AppRouter() {
       <Switch>
         <Route path="/" component={HomePage} />
         {StagePreview && <Route path="/preview" component={StagePreview} />}
+        <Route path="/login" component={LoginPage} />
         <Route path="/episodes" component={EpisodesPage} />
         <Route path="/episodes/:id" component={EpisodeDetailPage} />
         <Route path="/stories/:id" component={StoryDetailPage} />

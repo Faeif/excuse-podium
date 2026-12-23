@@ -255,8 +255,7 @@
       "errorCheckin": "Couldn't claim check-in coins. Try again.",
       "errorCheckout": "Couldn't open checkout. Please try again.",
       "errorUnauthorized": "Sign in with Google or join a live room first to buy coins.",
-      "signInPrompt": "Sign in to save your wallet, claim daily check-ins, and open Stripe Checkout.",
-      "signInGoogleCta": "Sign in with Google"
+      "signInPrompt": "Sign in to save your wallet, claim daily check-ins, and open Stripe Checkout."
     },
     "vip": {
       "title": "Podium Club (VIP Ranks)",
