@@ -230,11 +230,17 @@ export function registerCardRoutes<E extends { Variables: { requestId: string } 
         challengeId: parsed.data.challengeId,
         autoPicked: false,
       }
+      const challengeSelections = [...snapshot.challengeSelections, selection]
+      const everyonePicked = snapshot.players
+        .filter(({ role, connected }) => role === 'defendant' && connected)
+        .every(({ seat }) => challengeSelections.some((picked) => picked.seat === seat))
+      const phaseEndsAt = everyonePicked ? nowMs : snapshot.phaseEndsAt
       const next = RoomSnapshot.parse({
         ...snapshot,
         seq: snapshot.seq + 1,
         serverNow: nowMs,
-        challengeSelections: [...snapshot.challengeSelections, selection],
+        phaseEndsAt,
+        challengeSelections,
       })
       const event: SSEEvent = {
         type: 'challenge.picked',
@@ -247,7 +253,7 @@ export function registerCardRoutes<E extends { Variables: { requestId: string } 
         snapshot.seq,
         next,
         event,
-        snapshot.phaseEndsAt,
+        phaseEndsAt,
         `challenge:${player.id}:${snapshot.challengeRound}:${key}`,
         undefined,
         { phase: 'CHALLENGE', playerId: player.id, seat: player.seat },

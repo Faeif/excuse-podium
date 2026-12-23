@@ -6,6 +6,7 @@ import { GameRules, RoomSnapshot, TurnRequest } from '@ep/contracts'
 import { Hono } from 'hono'
 import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest'
 import {
+  DEADLINES_ZSET_KEY,
   RedisRoomStore,
   RoomPubSubHub,
   roomEventsChannel,
@@ -215,6 +216,44 @@ describe.runIf(shouldRun)('Sabotage Redis atomicity', () => {
     const rest = (json: string) =>
       json.replace(/"(seq|serverNow)":\d+/g, '').replace(/"sabotageCards":\[.*?\]/, '')
     expect(rest(stored)).toBe(rest(JSON.stringify(room)))
+  })
+
+  test('the round moves on as soon as nobody can throw another card', async () => {
+    const room = makeSabotageSnapshot(roomCode)
+    const idle = { id: 'jury-2', seat: 3, role: 'jury' as const, displayName: 'J2' }
+    const throwCard = async (cardId: string, idleConnected: boolean) => {
+      const players = [...room.players, { ...idle, connected: idleConnected }]
+      const sabotageCards = (await store.getSnapshot(roomCode))?.sabotageCards ?? []
+      const state = { ...room, players, sabotageCards }
+      await pub.set(roomStateKey(roomCode), JSON.stringify(state), 'EX', 300)
+      const { snapshot } = await store.throwSabotage({
+        roomCode,
+        playerId: 'jury-1',
+        actorSeat: 2,
+        idempotencyKey: `last-card-${cardId}`,
+        cardId,
+        kind: 'must',
+        word: 'หมูกระทะ',
+        targetSeat: 1,
+      })
+      return snapshot?.phaseEndsAt ?? 0
+    }
+    room.rules.limits.sabotagePerDefendant = 3
+    await pub.set(roomStateKey(roomCode), JSON.stringify(room), 'EX', 300)
+    await pub.zrem(DEADLINES_ZSET_KEY, roomCode)
+
+    expect(await throwCard('one', false)).toBe(room.phaseEndsAt)
+    expect(await pub.zscore(DEADLINES_ZSET_KEY, roomCode)).toBeNull()
+
+    const endedAt = await throwCard('two', false)
+    expect(endedAt).toBeLessThanOrEqual(Date.now())
+    expect(Number(await pub.zscore(DEADLINES_ZSET_KEY, roomCode))).toBe(endedAt)
+
+    room.sabotageRound += 1
+    await pub.set(roomStateKey(roomCode), JSON.stringify(room), 'EX', 300)
+    await throwCard('three', true)
+    expect(await throwCard('four', true)).toBe(room.phaseEndsAt)
+    await pub.zrem(DEADLINES_ZSET_KEY, roomCode)
   })
 
   test('uses room limits and rejects a paused phase', async () => {

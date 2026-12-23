@@ -80,5 +80,20 @@
       "simulateSnipe": "Preview snipe alert (+{{points}})",
       "defaultSnipeWord": "forgot"
     }
+  },
+  "comment": {
+    "title": "Heckle the big screen",
+    "placeholder": "Say something…",
+    "send": "Send",
+    "wait": "Hold on",
+    "shown": "It's on the screen!",
+    "blocked": "That can't go on screen. Try other words",
+    "failed": "Didn't go through. Try again",
+    "quick": {
+      "cap": "Big cap!",
+      "laugh": "LMAOOO",
+      "saved": "I buy it",
+      "again": "Encore!"
+    }
   }
 }

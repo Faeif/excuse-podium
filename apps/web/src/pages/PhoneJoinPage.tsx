@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { useParams, useSearch } from 'wouter'
 import { z } from 'zod'
 import { gameDecks, situationText, stages, stageViewFor, twistText } from '../content.ts'
+import { CommentBar } from '../features/crowd/CommentBar.tsx'
 import { getRoomTokenStorageKey, PhoneJoinView } from '../features/phone-join/PhoneJoinView.tsx'
 import { JuryPhaseRouter, JuryReconnectBanner } from '../features/phone-jury/JuryPhaseRouter.tsx'
 import { JuryRoomClosed } from '../features/phone-jury/JuryRoomClosed.tsx'
@@ -498,6 +499,15 @@ export function PhoneJoinPage() {
       activePhase === 'RESULTS' ||
       activePhase === 'CLOSED')
 
+  const isOnStage =
+    phonePlayer?.role === 'defendant' &&
+    (activePhase === 'PREP' ||
+      activePhase === 'CHALLENGE' ||
+      snapshot?.recordingSeats.some(
+        ({ seat, status }) => seat === phonePlayer.seat && status === 'recording',
+      ))
+  const canComment = Boolean(phonePlayer) && !isOnStage && activePhase !== 'CLOSED'
+
   const showReconnectBanner = activePhase !== 'LOBBY'
   const streamReconnecting = !fakeMode && liveStream.status === 'reconnecting'
   const streamError = !fakeMode && liveStream.status === 'closed' ? liveStream.error : null
@@ -714,6 +724,15 @@ export function PhoneJoinPage() {
           </PhonePoster>
         )}
       </div>
+
+      {!fakeMode && snapshot && playerToken && canComment && (
+        <CommentBar
+          roomCode={roomCode}
+          playerToken={playerToken}
+          maxChars={snapshot.rules.limits.heckleMaxChars}
+          cooldownSeconds={snapshot.rules.limits.heckleCooldownSeconds}
+        />
+      )}
 
       {fakeMode && (
         <nav

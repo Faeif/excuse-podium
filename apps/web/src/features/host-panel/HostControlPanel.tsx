@@ -22,6 +22,8 @@ export interface HostControlPanelProps {
   audioMuted: boolean
   onUnlockAudio: () => void
   onToggleMute: () => void
+  commentsHidden: boolean
+  onToggleComments: () => void
   onReplaySegment: () => void
   onLoadSampleClip: () => void
   onPhaseAction: (
@@ -48,6 +50,8 @@ export function HostControlPanel({
   audioMuted,
   onUnlockAudio,
   onToggleMute,
+  commentsHidden,
+  onToggleComments,
   onReplaySegment,
   onLoadSampleClip,
   onPhaseAction,
@@ -89,6 +93,11 @@ export function HostControlPanel({
       active = false
     }
   }, [fakeMode, open])
+
+  const toggleComments = useCallback(() => {
+    onToggleComments()
+    flash(commentsHidden ? t('comments.shown') : t('comments.hidden'))
+  }, [commentsHidden, flash, onToggleComments, t])
 
   const triggerAdvance = useCallback(async () => {
     const ok = await onPhaseAction({ kind: 'advance' })
@@ -134,6 +143,8 @@ export function HostControlPanel({
       } else if (key === 'm') {
         onToggleMute()
         flash(audioMuted ? t('panel.toastUnmuted') : t('panel.toastMuted'))
+      } else if (key === 'c') {
+        toggleComments()
       } else if (key === 'l' || key === ' ' || key === 'k') {
         if (key === ' ') event.preventDefault()
         void triggerAdvance()
@@ -157,6 +168,7 @@ export function HostControlPanel({
     onToggleMute,
     onUnlockAudio,
     t,
+    toggleComments,
     triggerAdvance,
     triggerPause,
   ])
@@ -271,6 +283,9 @@ export function HostControlPanel({
                   }}
                 >
                   {t('panel.actionMute')}
+                </Button>
+                <Button size="sm" variant="secondary" onClick={toggleComments}>
+                  {commentsHidden ? t('comments.show') : t('comments.hide')}
                 </Button>
                 <Button
                   size="sm"

@@ -9,6 +9,7 @@ import { type AccountRouteDeps, registerAccountRoutes } from './routes/account.t
 import { type BillingRouteDeps, registerBillingRoutes } from './routes/billing.ts'
 import { registerCardRoutes } from './routes/cards.ts'
 import { registerCatalogRoutes } from './routes/catalog.ts'
+import { registerCommentRoutes } from './routes/comments.ts'
 import { type CreateRouteDeps, registerCreateRoutes } from './routes/create.ts'
 import { findPublishedEpisode, registerEpisodeRoutes } from './routes/episodes.ts'
 import { type LiveTalkRouteDeps, registerLiveTalkRoutes } from './routes/liveTalk.ts'
@@ -199,6 +200,7 @@ export function createApp(deps: AppDeps) {
       gcsUpload,
     })
     registerRecordingLevelRoute(app, deps.roomRealtime)
+    registerCommentRoutes(app, deps.roomRealtime)
     registerVoteRoutes(app, {
       ...deps.roomRealtime,
       reactShedThreshold: deps.env.SSE_SHED_REACT_THRESHOLD,

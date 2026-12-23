@@ -173,5 +173,6 @@ describe('Sabotage route', () => {
       autoPicked: false,
     })
     expect(selected.snapshot.challengeSelections).toEqual([selected.selection])
+    expect(selected.snapshot.phaseEndsAt).toBeLessThanOrEqual(Date.now())
   })
 })

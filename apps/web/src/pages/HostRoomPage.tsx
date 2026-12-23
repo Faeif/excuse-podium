@@ -5,6 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { useTranslation } from 'react-i18next'
 import { useParams, useSearch } from 'wouter'
 import { situationText, stages, stageViewFor } from '../content.ts'
+import { CommentFeed } from '../features/crowd/CommentFeed.tsx'
 import { HostControlPanel } from '../features/host-panel/HostControlPanel.tsx'
 import { HostLobbyView } from '../features/lobby/HostLobbyView.tsx'
 import { ResultsStage } from '../features/results/ResultsStage.tsx'
@@ -115,6 +116,7 @@ export function HostRoomPage() {
   const prefs = usePreferences()
   const [audioEnabled, setAudioEnabled] = useState(false)
   const [audioMuted, setAudioMuted] = useState(() => isMuted())
+  const [commentsHidden, setCommentsHidden] = useState(false)
 
   useEffect(() => {
     mixer.setVolumes({
@@ -457,6 +459,8 @@ export function HostRoomPage() {
           </StageShell>
         )}
 
+        {!commentsHidden && <CommentFeed comments={liveStream.comments} />}
+
         <HostControlPanel
           roomCode={roomCode}
           snapshot={snapshot}
@@ -471,6 +475,8 @@ export function HostRoomPage() {
             setAudioEnabled(mixer.enablePhaseMusic())
           }}
           onToggleMute={() => setAudioMuted(mixer.toggleMute())}
+          commentsHidden={commentsHidden}
+          onToggleComments={() => setCommentsHidden((hidden) => !hidden)}
           onReplaySegment={() => {
             playedTurnIdRef.current = null
             setReplayNonce((n) => n + 1)

@@ -300,6 +300,39 @@ describe.runIf(shouldRunRedisTests)('2-instance Hono SSE fan-out & Redis FSM int
     })
   })
 
+  test('a comment sent to one server reaches a big screen on the other, once per wait', async () => {
+    const code = randomRoomCode()
+    await instanceA.pub.set(roomStateKey(code), JSON.stringify(makeSnapshot(code)), 'EX', 300)
+    await instanceA.pub.set(roomSeqKey(code), '1', 'EX', 300)
+    const exp = Math.floor(Date.now() / 1000) + 60
+    const token = signPlayerToken(
+      { roomCode: code, playerId: 'jury-1', seat: 2, role: 'jury', exp },
+      ROOM_TOKEN_SECRET,
+    )
+    const stream = await instanceB.app.request(`/api/rooms/${code}/stream`, {
+      headers: { cookie: 'host-session=ok' },
+    })
+    const reader = stream.body?.getReader()
+    if (!reader) throw new Error('missing stream')
+    await readChunksUntil(reader, (raw) => raw.includes('room.snapshot'))
+    const send = (text: string) =>
+      instanceA.app.request(`/api/rooms/${code}/comments`, {
+        method: 'POST',
+        headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+        body: JSON.stringify({ text }),
+      })
+
+    const statuses = await Promise.all([send('แถเก่ง'), send('แถเก่ง'), send('แถเก่ง')])
+    expect(statuses.map(({ status }) => status).sort()).toEqual([201, 429, 429])
+    const [comment] = parseSseDataEvents(
+      await readChunksUntil(reader, (raw) => /comment\.posted[\s\S]*\n\n/.test(raw)),
+    ).filter(({ type }) => type === 'comment.posted')
+    expect(comment).toMatchObject({ displayName: 'มิ้นท์', text: 'แถเก่ง' })
+    expect(comment?.seq).toBeGreaterThan(1)
+    await reader.cancel()
+    await instanceA.pub.del(roomStateKey(code), roomSeqKey(code))
+  })
+
   test('rejects a ready or challenge commit that reaches Redis after the server deadline', async () => {
     for (const phase of ['PREP', 'CHALLENGE'] as const) {
       const deadline = Date.now() - 1000

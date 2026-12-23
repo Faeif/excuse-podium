@@ -245,5 +245,13 @@
     "serverNow": 1797768000188,
     "seat": 1,
     "status": "uploaded"
+  },
+  {
+    "type": "comment.posted",
+    "roomCode": "R327",
+    "seq": 50,
+    "serverNow": 1797768000200,
+    "displayName": "ปาล์ม",
+    "text": "โคตรแถเลย 555"
   }
 ]

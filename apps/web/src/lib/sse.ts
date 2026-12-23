@@ -5,6 +5,14 @@ import i18n from '../app/i18n.ts'
 
 export type StreamConnectionStatus = 'idle' | 'connecting' | 'connected' | 'reconnecting' | 'closed'
 
+export interface RoomComment {
+  seq: number
+  displayName: string
+  text: string
+}
+
+const COMMENTS_ON_SCREEN = 7
+
 export interface RoomStreamState {
   status: StreamConnectionStatus
   snapshot: RoomSnapshot | null
@@ -14,6 +22,7 @@ export interface RoomStreamState {
   turnResultsBySeat: Record<number, TurnResponse>
   voteTalliesBySeat: Record<string, { capCount: number; savedCount: number }>
   reactions: Array<{ id: AssetId; count: number }>
+  comments: RoomComment[]
   error: string | null
 }
 
@@ -31,6 +40,7 @@ export const INITIAL_ROOM_STREAM_STATE: RoomStreamState = {
   turnResultsBySeat: {},
   voteTalliesBySeat: {},
   reactions: [],
+  comments: [],
   error: null,
 }
 
@@ -281,6 +291,17 @@ export function roomStreamReducer(
         snapshot: { ...prevSnap, seq: ev.seq, believabilityPole: nextPole },
       }
     }
+    case 'comment.posted':
+      return {
+        ...state,
+        lastSeq: ev.seq,
+        clockOffsetMs,
+        comments: [
+          ...state.comments,
+          { seq: ev.seq, displayName: ev.displayName, text: ev.text },
+        ].slice(-COMMENTS_ON_SCREEN),
+        snapshot: { ...prevSnap, seq: ev.seq },
+      }
     case 'episode.blockChanged':
       return {
         ...state,
@@ -382,6 +403,7 @@ export function useRoomStream(params: {
         'turn.scored',
         'vote.updated',
         'reaction.burst',
+        'comment.posted',
         'episode.blockChanged',
         'room.closed',
       ]
