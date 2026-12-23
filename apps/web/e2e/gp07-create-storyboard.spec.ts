@@ -127,6 +127,10 @@ test('GP-07 Create Wizard drafts, validates Story Board DAG, and publishes share
   await page.getByRole('button', { name: 'เผยแพร่ตอนและรับลิงก์แชร์' }).click()
   await expect(page.getByText('เผยแพร่แล้ว!')).toBeVisible()
   await expect(page.getByRole('button', { name: 'คัดลอกลิงก์แชร์' })).toBeVisible()
+  await expect(page.getByRole('img', { name: 'คิวอาร์โค้ดของลิงก์ตอนนี้' })).toBeVisible()
+  if (process.env.SHOT_DIR) await page.waitForTimeout(700)
+  if (process.env.SHOT_DIR)
+    await page.screenshot({ path: `${process.env.SHOT_DIR}/published.png`, fullPage: true })
   const [row] = saved.values()
   expect(row?.episode).toMatchObject({
     remixPolicy: 'template',

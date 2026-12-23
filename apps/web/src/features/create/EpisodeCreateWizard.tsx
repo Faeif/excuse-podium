@@ -10,6 +10,7 @@ import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
 import { CastStep } from './CastStep.tsx'
 import { DraftPreview } from './DraftPreview.tsx'
+import { PublishedCard } from './PublishedCard.tsx'
 import { StoryBoardEditor } from './StoryBoardEditor.tsx'
 import { StoryStep } from './StoryStep.tsx'
 import { newDraftIdentity, publishDraft, SaveRejected } from './savedEpisodes.ts'
@@ -147,7 +148,6 @@ export function EpisodeCreateWizard({
   const [statusMessage, setStatusMessage] = useState<string | null>(null)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [publishedLink, setPublishedLink] = useState<string | null>(null)
-  const [copied, setCopied] = useState(false)
   const [identity, setIdentity] = useState(newDraftIdentity)
 
   useEffect(() => {
@@ -276,6 +276,8 @@ export function EpisodeCreateWizard({
           />
         )}
 
+        {step === 4 && publishedLink && <PublishedCard sharePath={publishedLink} />}
+
         {step === 4 && (
           <Card variant="stage" className="flex flex-col gap-4 p-6">
             <h3 className="font-display text-title font-extrabold text-cream">
@@ -304,25 +306,6 @@ export function EpisodeCreateWizard({
               >
                 {publishing ? t('wizard.publishing') : t('wizard.publishCta')}
               </Button>
-
-              {publishedLink && (
-                <>
-                  <Button
-                    variant="secondary"
-                    onClick={() => {
-                      const full = `${window.location.origin}${publishedLink}`
-                      void navigator.clipboard?.writeText(full)
-                      setCopied(true)
-                      setTimeout(() => setCopied(false), 1800)
-                    }}
-                  >
-                    {copied ? t('wizard.copiedLink') : t('wizard.copyShareLink')}
-                  </Button>
-                  <Link href={publishedLink}>
-                    <Button variant="saved">{t('wizard.openEpisode')}</Button>
-                  </Link>
-                </>
-              )}
             </div>
 
             <Link
