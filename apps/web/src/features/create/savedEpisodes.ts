@@ -1,4 +1,4 @@
-import { CreatedEpisodeText, SharedEpisode, Slug } from '@ep/contracts'
+import { CreatedEpisodeText, HostedMatch, SharedEpisode, Slug } from '@ep/contracts'
 import { z } from 'zod'
 import type { CreateDraftState } from './EpisodeCreateWizard.tsx'
 
@@ -95,15 +95,18 @@ export async function publishDraft(input: {
   return SavedEpisode.parse(await res.json())
 }
 
-/** Empty when signed out: the list only exists for an account. */
-export async function fetchMyEpisodes(): Promise<SavedEpisode[]> {
+const Library = z.object({ episodes: z.array(SavedEpisode), history: z.array(HostedMatch) })
+export type Library = z.infer<typeof Library>
+
+/** Empty when signed out: the library only exists for an account. */
+export async function fetchLibrary(): Promise<Library> {
   const res = await fetch('/api/episodes', {
     credentials: 'include',
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   })
-  if (res.status === 401) return []
+  if (res.status === 401) return { episodes: [], history: [] }
   if (!res.ok) throw new SaveRejected(res.status)
-  return z.object({ episodes: z.array(SavedEpisode) }).parse(await res.json()).episodes
+  return Library.parse(await res.json())
 }
 
 export async function fetchSharedEpisode(slug: string): Promise<SharedEpisode | null> {

@@ -64,6 +64,16 @@ export const CustomEpisode = EpisodeV2.safeExtend({
   }))
 export type CustomEpisode = z.output<typeof CustomEpisode>
 
+/** One finished game, as the person who hosted it sees it in their history. */
+export const HostedMatch = z.object({
+  id: z.uuid(),
+  stage_id: z.string(),
+  winner_name: z.string(),
+  winner_score: z.int(),
+  created_at: z.iso.datetime(),
+})
+export type HostedMatch = z.infer<typeof HostedMatch>
+
 /** What anyone holding a share link may read: never the notes, secrets or hidden endings. */
 export const SharedEpisode = z.object({
   shareSlug: Slug,

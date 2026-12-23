@@ -71,7 +71,7 @@ test('GP-07 Create Wizard drafts, validates Story Board DAG, and publishes share
   await page.route('**/api/episodes**', async (route) => {
     const request = route.request()
     if (request.method() === 'GET')
-      return route.fulfill({ json: { episodes: [...saved.values()] } })
+      return route.fulfill({ json: { episodes: [...saved.values()], history: [] } })
     const id = '0b9f6a52-2f0e-4c53-9d3c-1f2e3d4c5b6a'
     if (request.method() === 'DELETE') {
       saved.delete(id)

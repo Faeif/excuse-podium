@@ -4,17 +4,18 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import {
   deleteEpisode,
-  fetchMyEpisodes,
+  fetchLibrary,
+  type Library,
   type SavedEpisode,
 } from '../features/create/savedEpisodes.ts'
 import { loginPath } from '../features/entry/returnPath.ts'
+import { MatchHistory } from '../features/episodes/MatchHistory.tsx'
 import { useSession } from '../lib/auth-client.ts'
 import { Button, buttonClass } from '../ui/Button.tsx'
 import { StageFrame } from '../ui/StageFrame.tsx'
 import { Sticker } from '../ui/Sticker.tsx'
 
-type Library =
-  { status: 'loading' } | { status: 'failed' } | { status: 'ready'; episodes: SavedEpisode[] }
+type LibraryState = { status: 'loading' } | { status: 'failed' } | ({ status: 'ready' } & Library)
 
 export function MyEpisodesPage() {
   const { t } = useTranslation('create')
@@ -69,15 +70,15 @@ function Prompt({
 
 function EpisodeLibrary() {
   const { t } = useTranslation('create')
-  const [library, setLibrary] = useState<Library>({ status: 'loading' })
+  const [library, setLibrary] = useState<LibraryState>({ status: 'loading' })
   const [attempt, setAttempt] = useState(0)
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: attempt re-runs the request on retry
   useEffect(() => {
     let current = true
     setLibrary({ status: 'loading' })
-    fetchMyEpisodes().then(
-      (episodes) => current && setLibrary({ status: 'ready', episodes }),
+    fetchLibrary().then(
+      (loaded) => current && setLibrary({ status: 'ready', ...loaded }),
       () => current && setLibrary({ status: 'failed' }),
     )
     return () => {
@@ -93,23 +94,28 @@ function EpisodeLibrary() {
       </Prompt>
     )
   }
-  if (library.episodes.length === 0) {
-    return (
+  const { episodes, history } = library
+  const forget = (id: string) =>
+    setLibrary({ ...library, episodes: episodes.filter((ep) => ep.id !== id) })
+  const list =
+    episodes.length === 0 ? (
       <Prompt sticker="sticker.clapper" text={t('mine.empty')}>
         <Link href="/create" className={buttonClass('primary', 'lg')}>
           {t('mine.createFirst')}
         </Link>
       </Prompt>
+    ) : (
+      <ul className="flex flex-col gap-4">
+        {episodes.map((episode) => (
+          <EpisodeRow key={episode.id} episode={episode} onDeleted={() => forget(episode.id)} />
+        ))}
+      </ul>
     )
-  }
-  const forget = (id: string) =>
-    setLibrary({ status: 'ready', episodes: library.episodes.filter((ep) => ep.id !== id) })
   return (
-    <ul className="flex flex-col gap-4">
-      {library.episodes.map((episode) => (
-        <EpisodeRow key={episode.id} episode={episode} onDeleted={() => forget(episode.id)} />
-      ))}
-    </ul>
+    <div className="flex flex-col gap-10">
+      {list}
+      <MatchHistory matches={history} episodes={episodes} />
+    </div>
   )
 }
 

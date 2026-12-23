@@ -89,7 +89,11 @@
     "public": "Published · anyone with the link can play",
     "draft": "Draft",
     "share": "Copy link",
-    "copyFailed": "Could not copy the link. Open the episode and copy it from the address bar."
+    "copyFailed": "Could not copy the link. Open the episode and copy it from the address bar.",
+    "history": "Games you hosted",
+    "historyEmpty": "No finished games yet. Open a room and get your friends in.",
+    "historyWinner": "{{name}} won · {{score}} points",
+    "historyCreated": "Created episode"
   },
   "preview": {
     "label": "Preview of your episode",
