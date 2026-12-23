@@ -40,7 +40,9 @@ export function JuryResult({
           {t('jury.result.eyebrow')}
         </span>
         <h1 className="font-display text-title font-black text-cream">{t('jury.result.title')}</h1>
-        {me && <Pill tone="marquee">{t('jury.result.rankLabel', { rank: me.rank })}</Pill>}
+        {me && me.totalBonus > 0 && (
+          <Pill tone="marquee">{t('jury.result.rankLabel', { rank: me.rank })}</Pill>
+        )}
       </div>
 
       {loading ? (
