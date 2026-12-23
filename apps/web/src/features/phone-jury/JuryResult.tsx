@@ -2,8 +2,8 @@ import type { JuryStanding, RoomSnapshot } from '@ep/contracts'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'wouter'
 import { Button } from '../../ui/Button.tsx'
-import { Card } from '../../ui/Card.tsx'
-import { Pill } from '../../ui/Pill.tsx'
+import { PhonePoster } from '../../ui/PhonePoster.tsx'
+import { Sticker } from '../../ui/Sticker.tsx'
 
 export function JuryResult({
   snapshot,
@@ -34,14 +34,23 @@ export function JuryResult({
   const totalBonus = me?.totalBonus ?? predictBonus + snipeBonus
 
   return (
-    <Card variant="stage" className="flex flex-col gap-4">
-      <div className="flex flex-col items-center gap-1 text-center">
-        <span className="font-display text-caption font-extrabold text-marquee">
-          {t('jury.result.eyebrow')}
-        </span>
-        <h1 className="font-display text-title font-black text-cream">{t('jury.result.title')}</h1>
-        {me && <Pill tone="marquee">{t('jury.result.rankLabel', { rank: me.rank })}</Pill>}
-      </div>
+    <div className="flex flex-col gap-5">
+      <PhonePoster
+        tone={me?.rank === 1 && totalBonus > 0 ? 'win' : 'drama'}
+        art={<Sticker id="sticker.trophy" size="lg" className="size-24!" />}
+        title={t('jury.result.title')}
+      >
+        {me && (
+          <p className="font-display text-title font-black">
+            {t('jury.result.rankLabel', { rank: me.rank })}
+          </p>
+        )}
+        {!loading && !errorText && (
+          <p className="rounded-pill bg-ink px-4 py-1.5 font-display text-lead font-black text-marquee">
+            {t('jury.result.totalBonus', { points: totalBonus })}
+          </p>
+        )}
+      </PhonePoster>
 
       {loading ? (
         <div
@@ -65,11 +74,8 @@ export function JuryResult({
         </div>
       ) : (
         <>
-          <div className="rounded-card border-3 border-ink bg-paper p-4 text-center text-ink shadow-offset-onair">
-            <p className="font-display text-display font-black leading-none">
-              {t('jury.result.totalBonus', { points: totalBonus })}
-            </p>
-            <div className="mt-3 flex flex-col gap-1 text-small font-bold">
+          <div className="rounded-card border-2 border-cream/15 bg-ink-soft p-4 text-center text-cream">
+            <div className="flex flex-col gap-1 text-body font-bold">
               <p>
                 {me?.predictCorrect
                   ? t('jury.result.predictHit', { points: snapshot.rules.points.predictCorrect })
@@ -123,6 +129,6 @@ export function JuryResult({
       <Button size="lg" variant="primary" onClick={() => setLocation('/episodes')}>
         {t('jury.result.backToEpisodes')}
       </Button>
-    </Card>
+    </div>
   )
 }

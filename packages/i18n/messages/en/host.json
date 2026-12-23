@@ -26,7 +26,10 @@
       "troublemaker": "Troublemaker",
       "sniper": "Word sniper",
       "daredevil": "Daredevil"
-    }
+    },
+    "mustHit": "Required words",
+    "bannedHit": "Banned words",
+    "challengeBonus": "Challenge"
   },
   "panel": {
     "toggleButton": "Host Controls",

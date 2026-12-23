@@ -26,7 +26,10 @@
       "troublemaker": "ตัวป่วนประจำรอบ",
       "sniper": "มือดักคำ",
       "daredevil": "ใจถึงทำชาเลนจ์"
-    }
+    },
+    "mustHit": "พูดคำบังคับ",
+    "bannedHit": "หลุดคำห้าม",
+    "challengeBonus": "ชาเลนจ์"
   },
   "panel": {
     "toggleButton": "แผงควบคุมโฮสต์",

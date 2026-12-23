@@ -62,6 +62,7 @@
       "INVALID_PHASE": "This room has already closed",
       "INVALID_ROOM_TOKEN": "Previous seat expired. Please enter your nickname again",
       "UNKNOWN": "Connection failed. Please try again"
-    }
+    },
+    "changeCode": "Use a different room code"
   }
 }
