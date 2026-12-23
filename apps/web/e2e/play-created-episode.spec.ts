@@ -38,7 +38,7 @@ test('a shared episode opens room setup with that episode chosen', async ({ page
     'true',
   )
   await shot(page, 'created-setup')
-  await page.getByRole('button', { name: 'เปิดห้องจริง →' }).click()
+  await page.getByRole('button', { name: 'เปิดห้อง แล้วโชว์ QR →' }).click()
   await expect.poll(() => sent.stageId).toBe(slug)
 })
 

@@ -36,7 +36,7 @@ test('catalog and setup use the real pack and configured modes', async ({ page }
     await route.fulfill({ status: 429, json: { error: 'RATE_LIMITED' } })
   })
   await dialog.getByRole('button', { name: /Solo/ }).click()
-  await dialog.getByRole('button', { name: /Create Live Room/ }).evaluate((button) => {
+  await dialog.getByRole('button', { name: /Open the room/ }).evaluate((button) => {
     ;(button as HTMLButtonElement).click()
     ;(button as HTMLButtonElement).click()
   })
@@ -76,7 +76,7 @@ test('email host signs in and opens the lobby returned by the real API', async (
   const response = page.waitForResponse(
     (res) => new URL(res.url()).pathname === '/api/rooms' && res.request().method() === 'POST',
   )
-  await dialog.getByRole('button', { name: /Create Live Room/ }).click()
+  await dialog.getByRole('button', { name: /Open the room/ }).click()
   const created = await response
   expect(created.status()).toBe(201)
   const data = await created.json()
