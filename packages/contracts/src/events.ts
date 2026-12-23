@@ -1,7 +1,8 @@
 import { z } from 'zod'
+import { CommentText } from './comments.ts'
 import { EpisodeRunState } from './episode.ts'
 import { RoomPhase } from './phase.ts'
-import { Player, RoomCode } from './player.ts'
+import { DisplayName, Player, RoomCode } from './player.ts'
 import {
   RECORDING_LEVEL_HISTORY,
   RecordingLevel,
@@ -124,6 +125,14 @@ export const SSEEvent = z.discriminatedUnion('type', [
       stickerId: AssetId,
       count: z.number().int().min(1).max(50),
       poleDelta: z.number().int().min(-50).max(50),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal('comment.posted'),
+      ...EventMeta,
+      displayName: DisplayName,
+      text: CommentText,
     })
     .strict(),
   z

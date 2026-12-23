@@ -651,6 +651,12 @@ class ReactionBurstEvent(_BaseSseEvent):
         return value
 
 
+class CommentPostedEvent(_BaseSseEvent):
+    type: Literal["comment.posted"]
+    displayName: str = Field(min_length=1, max_length=16)
+    text: str = Field(min_length=1, max_length=60)
+
+
 class EpisodeBlockChangedEvent(_BaseSseEvent):
     type: Literal["episode.blockChanged"]
     episodeRun: EpisodeRunStateContract
@@ -674,6 +680,7 @@ SSEEventContract = Annotated[
     | TurnScoredEvent
     | VoteUpdatedEvent
     | ReactionBurstEvent
+    | CommentPostedEvent
     | EpisodeBlockChangedEvent
     | RoomClosedEvent,
     Field(discriminator="type"),

@@ -27,6 +27,8 @@ export const roomStateKey = (code: string) => `ep:room:${code}:state`
 export const roomEventsChannel = (code: string) => `ep:room:${code}:events`
 export const roomSeqKey = (code: string) => `ep:room:${code}:seq`
 export const roomKickedKey = (code: string) => `ep:room:${code}:kicked`
+export const roomCommentWaitKey = (code: string, playerId: string) =>
+  `ep:room:${code}:commentWait:${playerId}`
 export const roomIdemKey = (code: string, key: string) => `ep:room:${code}:idem:${key}`
 
 /**
@@ -87,6 +89,7 @@ local seqKey = KEYS[2]
 local channel = KEYS[3]
 local idemHashKey = KEYS[4]
 local kickedKey = KEYS[5]
+local zsetKey = KEYS[6]
 local playerId = ARGV[1]
 local cardId = ARGV[2]
 local kind = ARGV[3]
@@ -183,12 +186,32 @@ local card = {
   thrownByPlayerId = playerId,
 }
 table.insert(snapshot.sabotageCards, card)
+targets[targetSeat] = targets[targetSeat] + 1
+local thrown = {}
+for _, existing in ipairs(snapshot.sabotageCards) do
+  thrown[existing.thrownByPlayerId] = (thrown[existing.thrownByPlayerId] or 0) + 1
+end
+local canThrowMore = false
+for _, thrower in ipairs(snapshot.players) do
+  local mayThrow = thrower.connected and thrower.role == (hasJury and 'jury' or 'defendant')
+  if mayThrow and (thrown[thrower.id] or 0) < perJuror then
+    for _, target in ipairs(snapshot.players) do
+      if target.id ~= thrower.id and targets[target.seat] and targets[target.seat] < perDefendant then
+        canThrowMore = true
+      end
+    end
+  end
+end
 local seq = math.max(tonumber(snapshot.seq) or 0, tonumber(redis.call('GET', seqKey)) or 0) + 1
 local event = {
   type = 'card.thrown', roomCode = snapshot.code, seq = seq,
   serverNow = nowMs, card = card, reassigned = targetSeat ~= requestedSeat,
 }
 local stateJson = setField(stampRoom(raw, seq, nowMs), 'sabotageCards', '%b[]', cjson.encode(snapshot.sabotageCards))
+if not canThrowMore then
+  stateJson = setField(stateJson, 'phaseEndsAt', '%d+', string.format('%.0f', nowMs))
+  redis.call('ZADD', zsetKey, nowMs, snapshot.code)
+end
 redis.call('SET', stateKey, stateJson, 'EX', ttlSec)
 redis.call('SET', seqKey, tostring(seq), 'EX', ttlSec)
 local eventJson = cjson.encode(event)
@@ -772,6 +795,24 @@ export class RoomPubSubHub {
     await this.publisher.publish(roomEventsChannel(valid.roomCode), JSON.stringify(valid))
   }
 
+  private async nextSeq(roomCode: string): Promise<number> {
+    const seqKey = roomSeqKey(roomCode)
+    const seq = await this.publisher.incr(seqKey)
+    await this.publisher.expire(seqKey, ttlWithJitter())
+    return seq
+  }
+
+  async postComment(roomCode: string, displayName: string, text: string): Promise<void> {
+    await this.publish({
+      type: 'comment.posted',
+      roomCode,
+      seq: await this.nextSeq(roomCode),
+      serverNow: Date.now(),
+      displayName,
+      text,
+    })
+  }
+
   enqueueReaction(roomCode: string, stickerId: string, poleDelta = 0): void {
     if (this.closed) return
     if (!RoomCode.safeParse(roomCode).success || !AssetId.safeParse(stickerId).success) return
@@ -799,19 +840,15 @@ export class RoomPubSubHub {
     this.bursts.delete(key)
     if (this.closed) return
     try {
-      const seqKey = roomSeqKey(bucket.roomCode)
-      const seq = await this.publisher.incr(seqKey)
-      await this.publisher.expire(seqKey, ttlWithJitter())
-      const event: SSEEvent = {
+      await this.publish({
         type: 'reaction.burst',
         roomCode: bucket.roomCode,
-        seq,
+        seq: await this.nextSeq(bucket.roomCode),
         serverNow: Date.now(),
         stickerId: bucket.stickerId,
         count: bucket.count,
         poleDelta: bucket.poleDelta,
-      }
-      await this.publish(event)
+      })
     } catch (err) {
       this.logger?.warn({ err, roomCode: bucket.roomCode }, 'failed to publish reaction burst')
     }
@@ -1131,6 +1168,7 @@ export class RedisRoomStore {
       roomEventsChannel(input.roomCode),
       `ep:room:${input.roomCode}:sab:idem`,
       roomKickedKey(input.roomCode),
+      DEADLINES_ZSET_KEY,
     ]
     const args = [
       input.playerId,
@@ -1190,6 +1228,12 @@ export class RedisRoomStore {
 
   async isPlayerKicked(code: string, playerId: string): Promise<boolean> {
     return (await this.redis.sismember(roomKickedKey(code), playerId)) === 1
+  }
+
+  /** One comment per player per window, whichever server the phone reaches. */
+  async claimCommentTurn(code: string, playerId: string, waitSeconds: number): Promise<boolean> {
+    const key = roomCommentWaitKey(code, playerId)
+    return (await this.redis.set(key, '1', 'EX', waitSeconds, 'NX')) === 'OK'
   }
 
   async submitPrediction(input: {

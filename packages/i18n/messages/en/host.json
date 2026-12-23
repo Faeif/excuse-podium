@@ -71,5 +71,12 @@
     "title": "That’s the show. Thanks for playing!",
     "subtitle": "This room is closed. Pick another episode and bring everyone back for more.",
     "cta": "Pick another episode"
+  },
+  "comments": {
+    "feed": "Comments from the crowd",
+    "hide": "Hide comments (C)",
+    "show": "Show comments (C)",
+    "hidden": "Comments are off the screen",
+    "shown": "Comments are back on screen"
   }
 }

@@ -4,13 +4,13 @@
   "turnOrder": "oneByOne",
   "seconds": {
     "eyecatch": 6,
-    "sabotage": 15,
-    "challengePick": 12,
-    "prep": 30,
+    "sabotage": 25,
+    "challengePick": 18,
+    "prep": 40,
     "record": 15,
     "recordUpload": 60,
     "verdict": 22,
-    "twist": 7,
+    "twist": 9,
     "reconnect": 60
   },
   "points": {

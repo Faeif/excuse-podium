@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { RoomSnapshot, SSEEvent } from '@ep/contracts'
 import { expect, test } from 'vitest'
 import { rankSpeakers } from '../features/results/rankSpeakers.ts'
-import { INITIAL_ROOM_STREAM_STATE, roomStreamReducer } from './sse.ts'
+import { INITIAL_ROOM_STREAM_STATE, type RoomStreamState, roomStreamReducer } from './sse.ts'
 
 const room = RoomSnapshot.parse(
   JSON.parse(
@@ -49,4 +49,28 @@ test('a runoff vote moves the pick of the room to the top of the podium', () => 
   })
   if (!next.snapshot) throw new Error('lost the room')
   expect(rankSpeakers(next.snapshot)[0]?.player.id).toBe(second.id)
+})
+
+test('the big screen keeps only the latest comments, in the order they were sent', () => {
+  const connected = { ...INITIAL_ROOM_STREAM_STATE, snapshot: room, lastSeq: room.seq }
+  const texts = Array.from({ length: 12 }, (_, index) => `แซว ${index}`)
+  const state = texts.reduce<RoomStreamState>(
+    (previous, text, index) =>
+      roomStreamReducer(previous, {
+        type: 'event',
+        receivedAtMs: room.serverNow,
+        event: SSEEvent.parse({
+          type: 'comment.posted',
+          roomCode: room.code,
+          seq: room.seq + index + 1,
+          serverNow: room.serverNow,
+          displayName: 'ปาล์ม',
+          text,
+        }),
+      }),
+    connected,
+  )
+  const shown = state.comments.map(({ text }) => text)
+  expect(shown).toEqual(texts.slice(-shown.length))
+  expect(shown.length).toBeLessThan(texts.length)
 })

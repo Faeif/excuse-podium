@@ -1,5 +1,6 @@
 export * from './branchingStory.ts'
 export * from './catalog.ts'
+export * from './comments.ts'
 export * from './episode.ts'
 export * from './episodeV2.ts'
 export * from './errors.ts'

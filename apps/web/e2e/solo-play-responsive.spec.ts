@@ -43,9 +43,13 @@ test('own words are judged and the character is never covered', async ({ page })
   await page.goto(`/stories/${ID}/play?lang=th`)
   await readUntilAnswer(page)
 
-  const face = await page.locator('[data-front="true"] img').boundingBox()
-  const bubble = await page.locator('main [aria-live]').boundingBox()
-  expect((bubble?.y ?? 0) - (face?.y ?? 0)).toBeGreaterThan(90)
+  // Polled, because the character has no height until the picture has loaded.
+  const faceAboveBubble = async () => {
+    const face = await page.locator('[data-front="true"] img').boundingBox()
+    const bubble = await page.locator('main [aria-live]').boundingBox()
+    return (bubble?.y ?? 0) - (face?.y ?? 0)
+  }
+  await expect.poll(faceAboveBubble).toBeGreaterThan(90)
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0)
 
   await page.getByRole('textbox').fill('ไม่รู้')
