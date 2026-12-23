@@ -36,4 +36,4 @@ docker compose -f infra/proxmox/docker-compose.worker.yml up -d
 docker compose -f infra/proxmox/docker-compose.worker.yml ps
 ```
 
-> Note: `worker.fsm_ticker.run_ticker_loop()` is currently a library helper without a CLI entrypoint; wire a dedicated script before deploying it as a separate replica.
+> Note: `ep-worker` also runs the game clock that moves every room to its next phase. Rooms freeze when no worker is up, so keep at least one replica running during a game. Several replicas are safe: each phase change takes a Redis lock.
