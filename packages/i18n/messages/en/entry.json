@@ -124,6 +124,21 @@
       "never": "Never",
       "close": "Very close",
       "often": "Fairly close"
+    },
+    "mood": {
+      "label": "Judges’ mood",
+      "kind": "Kind",
+      "normal": "Normal",
+      "harsh": "Harsh"
+    },
+    "taste": {
+      "label": "What judges reward",
+      "all": "Everything",
+      "own": "Choose",
+      "believable": "Believable",
+      "funny": "Funny",
+      "creative": "Creative",
+      "inCharacter": "In character"
     }
   }
 }

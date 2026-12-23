@@ -41,6 +41,10 @@ test('host decides how much votes count, and the room is created that way', asyn
   await expect(page.getByRole('slider', { name: 'น้ำหนักคะแนน' })).toHaveValue('80')
   await page.getByRole('slider', { name: 'น้ำหนักคะแนน' }).press('ArrowLeft')
   await page.getByRole('group', { name: 'พิมพ์แทนพูด' }).getByRole('button', { name: 'เท่ากัน' }).click()
+  await page.getByRole('button', { name: 'โหด' }).click()
+  await page.getByRole('button', { name: 'ปรับเอง' }).click()
+  await page.getByRole('slider', { name: 'เข้าบท' }).fill('0')
+  await expect(page.getByRole('slider', { name: 'ตลก' })).toHaveAttribute('aria-valuetext', '33%')
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   if (process.env.SHOT_DIR)
     await page.screenshot({ path: `${process.env.SHOT_DIR}/scoring.png`, fullPage: true })
@@ -54,5 +58,9 @@ test('host decides how much votes count, and the room is created that way', asyn
       typing: 'equal',
       challenge: 'normal',
       tie: 'close',
+      judges: {
+        mood: 'harsh',
+        taste: { believable: 50, funny: 50, creative: 50, inCharacter: 0 },
+      },
     })
 })
