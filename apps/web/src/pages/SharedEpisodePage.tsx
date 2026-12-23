@@ -1,38 +1,17 @@
 import { type AssetId, assetUrl } from '@ep/assets'
 import type { SharedEpisode } from '@ep/contracts'
 import { motion } from 'motion/react'
-import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'wouter'
-import { fetchSharedEpisode } from '../features/create/savedEpisodes.ts'
+import { useSharedEpisode } from '../features/create/useSharedEpisode.ts'
 import { Button, buttonClass } from '../ui/Button.tsx'
 import { StageFrame } from '../ui/StageFrame.tsx'
 import { NotFoundPage } from './NotFoundPage.tsx'
 
-type Loaded =
-  { status: 'loading' | 'missing' | 'failed' } | { status: 'ready'; episode: SharedEpisode }
-
 export function SharedEpisodePage() {
   const { slug } = useParams<{ slug: string }>()
   const { t } = useTranslation('create')
-  const [attempt, setAttempt] = useState(0)
-  const [loaded, setLoaded] = useState<Loaded>({ status: 'loading' })
-
-  // biome-ignore lint/correctness/useExhaustiveDependencies: attempt is the retry trigger
-  useEffect(() => {
-    let active = true
-    setLoaded({ status: 'loading' })
-    fetchSharedEpisode(slug)
-      .then((episode) => {
-        if (active) setLoaded(episode ? { status: 'ready', episode } : { status: 'missing' })
-      })
-      .catch(() => {
-        if (active) setLoaded({ status: 'failed' })
-      })
-    return () => {
-      active = false
-    }
-  }, [slug, attempt])
+  const { loaded, retry } = useSharedEpisode(slug)
 
   if (loaded.status === 'missing') return <NotFoundPage />
   if (loaded.status === 'ready') return <EpisodePoster episode={loaded.episode} />
@@ -42,9 +21,7 @@ export function SharedEpisodePage() {
         <p className="font-display text-title font-bold text-cream">
           {t(loaded.status === 'failed' ? 'shared.failed' : 'shared.loading')}
         </p>
-        {loaded.status === 'failed' && (
-          <Button onClick={() => setAttempt(attempt + 1)}>{t('shared.retry')}</Button>
-        )}
+        {loaded.status === 'failed' && <Button onClick={() => retry()}>{t('shared.retry')}</Button>}
       </div>
     </StageFrame>
   )
@@ -97,9 +74,17 @@ function EpisodePoster({ episode }: { episode: SharedEpisode }) {
               </motion.li>
             ))}
           </ul>
-          <Link href="/create" className={`${buttonClass('primary')} self-start`}>
-            {t('shared.makeYourOwn')}
-          </Link>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href={`/room/new/setup?stage=${episode.shareSlug}`}
+              className={buttonClass('primary')}
+            >
+              {t('shared.play')}
+            </Link>
+            <Link href="/create" className={buttonClass('secondary')}>
+              {t('shared.makeYourOwn')}
+            </Link>
+          </div>
         </div>
       </article>
     </StageFrame>

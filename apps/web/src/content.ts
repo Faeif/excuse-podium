@@ -1,4 +1,10 @@
-import { DeckContent, type RoomSnapshot, StageContent, StageSpec } from '@ep/contracts'
+import {
+  DeckContent,
+  type RoomSnapshot,
+  type SharedEpisode,
+  StageContent,
+  StageSpec,
+} from '@ep/contracts'
 import deckJson from '../../../packages/scenarios/deck/th.json' with { type: 'json' }
 
 const specs = import.meta.glob('../../../packages/scenarios/stages/*/stage.json', {
@@ -28,9 +34,36 @@ export const stages: StageView[] = Object.entries(specs)
     return a.spec.id.localeCompare(b.spec.id)
   })
 
+type RoomStage = Pick<RoomSnapshot, 'stageId' | 'customEpisode'>
+
+function createdStageView(episode: SharedEpisode): StageView {
+  const { shareSlug: id, backdrop, cast, text } = episode
+  return {
+    spec: { id, backdrop, cast, situations: ['s1'] },
+    text: {
+      title: text.title,
+      tagline: text.tagline,
+      cast: Object.fromEntries(
+        Object.entries(text.cast).map(([castId, { name, bio }]) => [
+          castId,
+          { name, criterion: bio },
+        ]),
+      ),
+      situations: { s1: text.situation },
+      words: { must: [], banned: [] },
+    },
+  }
+}
+
+export function stageViewFor({ stageId, customEpisode }: RoomStage): StageView | undefined {
+  if (customEpisode) return createdStageView(customEpisode)
+  return stages.find((stage) => stage.spec.id === stageId) ?? stages[0]
+}
+
 export function situationText(
-  room: Pick<RoomSnapshot, 'stageId' | 'situationId'>,
+  room: RoomStage & Pick<RoomSnapshot, 'situationId'>,
 ): string | undefined {
+  if (room.customEpisode) return room.customEpisode.text.situation
   if (!room.situationId) return undefined
   return stages.find((stage) => stage.spec.id === room.stageId)?.text.situations[room.situationId]
 }

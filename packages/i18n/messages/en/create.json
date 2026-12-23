@@ -32,7 +32,7 @@
     "publishHeading": "Validate & Publish Episode",
     "publishCta": "Publish & Create Share Link",
     "publishing": "Validating & publishing…",
-    "publishedSuccess": "Published! Share the link so friends can see the setup and cast",
+    "publishedSuccess": "Published! Send the link to friends, then open a room and play it",
     "copyShareLink": "Copy Share Link",
     "copiedLink": "Link copied!",
     "openEpisode": "Open Episode",
@@ -77,6 +77,8 @@
     "loading": "Raising the curtain…",
     "failed": "This episode wouldn't open. Try again",
     "retry": "Try again",
-    "makeYourOwn": "Make your own episode"
+    "makeYourOwn": "Make your own episode",
+    "play": "Play with friends",
+    "gone": "This episode was removed. Pick another one"
   }
 }

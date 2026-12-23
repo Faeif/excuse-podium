@@ -44,15 +44,15 @@ async function assertRoomForOneMore(db: PoolClient, user: string, key: string) {
   if (rows[0].total >= MAX_EPISODES_PER_USER) throw new AppError(409, 'QUOTA_EXCEEDED')
 }
 
-async function sharedEpisode(pool: Pool | undefined, slug: string) {
-  if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
+export async function findPublishedEpisode(
+  pool: Pool,
+  slug: string,
+): Promise<CustomEpisode | null> {
   const { rows } = await pool.query(
     "SELECT episode FROM episodes WHERE episode->>'shareSlug'=$1 AND episode->>'status'='published'",
     [slug],
   )
-  const shared = SharedEpisode.safeParse(rows[0]?.episode)
-  if (!shared.success) throw new AppError(404, 'NOT_FOUND')
-  return shared.data
+  return CustomEpisode.safeParse(rows[0]?.episode).data ?? null
 }
 
 async function save(
@@ -209,7 +209,10 @@ export function registerEpisodeRoutes<E extends { Variables: { requestId: string
   app.get('/api/shared-episodes/:slug', async (c) => {
     const slug = Slug.safeParse(c.req.param('slug'))
     if (!slug.success) throw new AppError(404, 'NOT_FOUND')
-    return c.json(await sharedEpisode(deps.pool, slug.data))
+    if (!deps.pool) throw new AppError(503, 'INTERNAL_ERROR')
+    const shared = SharedEpisode.safeParse(await findPublishedEpisode(deps.pool, slug.data))
+    if (!shared.success) throw new AppError(404, 'NOT_FOUND')
+    return c.json(shared.data)
   })
   app.get('/api/episodes/:id', async (c) =>
     c.json(

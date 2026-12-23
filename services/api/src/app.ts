@@ -10,7 +10,7 @@ import { type BillingRouteDeps, registerBillingRoutes } from './routes/billing.t
 import { registerCardRoutes } from './routes/cards.ts'
 import { registerCatalogRoutes } from './routes/catalog.ts'
 import { type CreateRouteDeps, registerCreateRoutes } from './routes/create.ts'
-import { registerEpisodeRoutes } from './routes/episodes.ts'
+import { findPublishedEpisode, registerEpisodeRoutes } from './routes/episodes.ts'
 import { type LiveTalkRouteDeps, registerLiveTalkRoutes } from './routes/liveTalk.ts'
 import { registerRecordingRoutes } from './routes/recording.ts'
 import { registerRecordingLevelRoute } from './routes/recordingLevel.ts'
@@ -173,7 +173,11 @@ export function createApp(deps: AppDeps) {
     isPlayerRevoked: sharedIsPlayerRevoked,
   })
   if (deps.roomRealtime) {
-    registerRoomRoutes(app, deps.roomRealtime)
+    const { pool } = deps
+    registerRoomRoutes(app, {
+      ...deps.roomRealtime,
+      ...(pool && { findEpisode: (slug: string) => findPublishedEpisode(pool, slug) }),
+    })
     registerCardRoutes(app, deps.roomRealtime)
     const env = deps.env
     const gcsUpload =

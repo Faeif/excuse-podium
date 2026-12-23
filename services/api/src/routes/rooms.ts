@@ -3,12 +3,14 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {
   CreateRoomRequest,
+  type CustomEpisode,
   GameRules,
   JoinRoomRequest,
   JoinRoomResponse,
   type Player,
   RoomCode,
   type RoomSnapshot,
+  SharedEpisode,
   type SSEEvent,
 } from '@ep/contracts'
 import type { Hono } from 'hono'
@@ -32,6 +34,7 @@ export type RoomRouteDeps = {
   maxPlayersPerRoom?: number
   createRateLimitPerMin?: number
   joinRateLimitPerMin?: number
+  findEpisode?: (shareSlug: string) => Promise<CustomEpisode | null>
 }
 
 const PLAYER_TOKEN_TTL_SEC = 4 * 60 * 60
@@ -103,8 +106,20 @@ function allocateSeat(
   return null
 }
 
+/** Block titles would give the plot away, and nobody in the room needs them. */
+async function loadCreatedEpisode(deps: RoomRouteDeps, stageId: string) {
+  const episode = await deps.findEpisode?.(stageId)
+  const shared = SharedEpisode.safeParse(episode)
+  if (!episode || !shared.success) throw new AppError(400, 'BAD_REQUEST')
+  return {
+    customEpisode: { ...shared.data, text: { ...shared.data.text, blockTitles: {} } },
+    directorNotes: episode.hiddenLore,
+  }
+}
+
 function buildInitialSnapshot(params: {
   code: string
+  customEpisode?: SharedEpisode
   stageId: string
   locale: 'th' | 'en'
   mode: 'party' | 'solo' | 'online'
@@ -117,6 +132,7 @@ function buildInitialSnapshot(params: {
     mode: params.mode,
     locale: params.locale,
     stageId: params.stageId,
+    ...(params.customEpisode && { customEpisode: params.customEpisode }),
     phase: 'LOBBY',
     seq: 1,
     serverNow: params.nowMs,
@@ -174,9 +190,9 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
     }
     const parsed = CreateRoomRequest.safeParse(rawBody)
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
-    if (!loadOfficialStageIds().has(parsed.data.stageId)) {
-      throw new AppError(400, 'BAD_REQUEST')
-    }
+    const created = loadOfficialStageIds().has(parsed.data.stageId)
+      ? null
+      : await loadCreatedEpisode(deps, parsed.data.stageId)
 
     const nowMs = Date.now()
     for (let attempt = 0; attempt < CREATE_CODE_ATTEMPTS; attempt++) {
@@ -184,13 +200,14 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
       const snapshot = buildInitialSnapshot({
         code,
         stageId: parsed.data.stageId,
+        customEpisode: created?.customEpisode,
         locale: parsed.data.locale,
         mode: parsed.data.mode,
         hostUserId: hostSession.userId,
         rules: { ...rules, flow: parsed.data.flow ?? rules.flow },
         nowMs,
       })
-      if (await deps.store.createRoom(snapshot)) {
+      if (await deps.store.createRoom(snapshot, created?.directorNotes)) {
         return c.json({ roomCode: code, snapshot }, 201)
       }
     }
