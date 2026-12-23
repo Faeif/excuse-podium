@@ -142,7 +142,7 @@ class ScenarioLoader:
         )
 
     def _round_rules(self, req: TurnRequestContract) -> list[str]:
-        deck = self.load_deck()
+        deck = self.load_deck("en" if req.locale.lower().startswith("en") else "th")
         twist = next((t for t in deck.twists if t.id == req.twistId), None)
         challenge = next((c for c in deck.challenges if c.id == req.challengeId), None)
         return [

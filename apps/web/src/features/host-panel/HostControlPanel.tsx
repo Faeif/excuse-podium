@@ -177,7 +177,7 @@ export function HostControlPanel({
             className={soundOn ? QUIET_CONTROL : LOUD_CONTROL}
           >
             <Sticker id="sticker.megaphone" size="sm" />
-            {!soundOn && <span>{tCommon('preview.unmute')}</span>}
+            {!soundOn && snapshot?.phase === 'LOBBY' && <span>{tCommon('preview.unmute')}</span>}
           </button>
         )}
         <button

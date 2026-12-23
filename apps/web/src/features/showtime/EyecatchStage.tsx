@@ -7,6 +7,8 @@ import { Button } from '../../ui/Button.tsx'
 
 const ENTRANCE = { type: 'spring', stiffness: 170, damping: 20 } as const
 const backdropUrl = (id: string) => assetUrl(hasAsset(id) ? id : 'backdrop.game-show-stage', 1536)
+/** Past this, the headline shrinks and moves up so the cast does not stand on it. */
+const LONG_HEADLINE_CHARS = 90
 const CREDITS = ['starring', 'with', 'and'] as const
 
 export function EyecatchStage({
@@ -22,6 +24,8 @@ export function EyecatchStage({
 }) {
   const { t } = useTranslation('cards')
   const reducedMotion = useReducedMotion()
+  const headline = situation ?? text.title
+  const isLong = headline.length > LONG_HEADLINE_CHARS
   return (
     <section
       aria-labelledby="episode-title"
@@ -47,7 +51,7 @@ export function EyecatchStage({
         initial={reducedMotion ? false : { x: '-110%', rotate: -6 }}
         animate={{ x: 0, rotate: -6 }}
         transition={ENTRANCE}
-        className="absolute inset-x-[-5%] top-[20%] flex min-h-[38%] flex-col items-center justify-center gap-3 border-y-5 border-ink bg-marquee px-40 py-6 text-center shadow-offset-onair"
+        className={`absolute inset-x-[-5%] flex min-h-[38%] flex-col items-center justify-center gap-3 border-y-5 border-ink bg-marquee px-40 py-6 text-center shadow-offset-onair ${isLong ? 'top-[12%]' : 'top-[20%]'}`}
       >
         {situation && (
           <p className="rounded-pill bg-ink px-5 py-1.5 font-display text-lead font-bold text-marquee">
@@ -56,15 +60,17 @@ export function EyecatchStage({
         )}
         <h1
           id="episode-title"
-          className="font-display text-hero font-black text-balance break-words italic"
+          className={`font-display font-black text-balance break-words italic ${isLong ? 'max-w-5xl text-title 2xl:text-heading' : 'text-hero'}`}
         >
-          {situation ?? text.title}
+          {headline}
         </h1>
         <p className="line-clamp-2 max-w-4xl font-display text-title font-bold text-balance">
           {situation ? t('chrome.excuseIn', { seconds: excuseSeconds }) : text.tagline}
         </p>
       </motion.div>
-      <ul className="absolute inset-x-0 bottom-0 grid h-[46%] grid-cols-3">
+      <ul
+        className={`absolute inset-x-0 bottom-0 grid grid-cols-3 ${isLong ? 'h-[40%]' : 'h-[46%]'}`}
+      >
         {spec.cast.map(({ id, asset }, index) => {
           const picture = resolveCastRigAsset(spec.id, id, 'neutral', asset, 'lg')
           return (

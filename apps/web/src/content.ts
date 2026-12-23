@@ -1,12 +1,14 @@
 import {
   DeckContent,
   episodeSituations,
+  type Locale,
   type RoomSnapshot,
   type SharedEpisode,
   StageContent,
   StageSpec,
 } from '@ep/contracts'
-import deckJson from '../../../packages/scenarios/deck/th.json' with { type: 'json' }
+import enDeck from '../../../packages/scenarios/deck/en.json' with { type: 'json' }
+import thDeck from '../../../packages/scenarios/deck/th.json' with { type: 'json' }
 
 const specs = import.meta.glob('../../../packages/scenarios/stages/*/stage.json', {
   eager: true,
@@ -19,8 +21,10 @@ const texts = import.meta.glob('../../../packages/scenarios/stages/*/th.json', {
 
 export type StageView = { spec: StageSpec; text: StageContent }
 
-export const gameDeck = DeckContent.parse(deckJson)
-export const challengeDeck = gameDeck.challenges
+export const gameDecks: Record<Locale, DeckContent> = {
+  th: DeckContent.parse(thDeck),
+  en: DeckContent.parse(enDeck),
+}
 
 const DEFAULT_STAGE_ID = 'classroom-r301'
 
@@ -75,6 +79,6 @@ export function situationText(
   return stages.find((stage) => stage.spec.id === room.stageId)?.text.situations[room.situationId]
 }
 
-export function twistText(room: Pick<RoomSnapshot, 'twistId'>): string | undefined {
-  return gameDeck.twists.find((twist) => twist.id === room.twistId)?.text
+export function twistText(room: Pick<RoomSnapshot, 'twistId' | 'locale'>): string | undefined {
+  return gameDecks[room.locale].twists.find((twist) => twist.id === room.twistId)?.text
 }

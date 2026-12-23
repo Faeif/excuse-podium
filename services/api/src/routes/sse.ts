@@ -22,7 +22,7 @@ import {
 import { roomSituationIds } from '../domain/situations.ts'
 import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
-import { challengeOptions, loadGameContent } from './cards.ts'
+import { challengeOptions, loadGameDecks } from './cards.ts'
 
 export type HostSession = { userId: string }
 
@@ -195,7 +195,8 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
   const readyLimiter = new SlidingWindowLimiter(12, 60_000)
   const sseCountByIp = new Map<string, number>()
   const encoder = new TextEncoder()
-  const challengeDeck = loadGameContent()
+  // Only ids are read here, and both languages share them.
+  const challengeDeck = loadGameDecks().th
 
   app.get('/api/rooms/:code/stream', async (c) => {
     const code = parseRoomCode(c.req.param('code'))

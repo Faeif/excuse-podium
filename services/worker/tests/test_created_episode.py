@@ -19,7 +19,9 @@ def _room() -> dict[str, object]:
     return _load("room-snapshot-created.valid.json")
 
 
-def _judge(redis: FakeRedis, situation_id: str = "s1") -> tuple[RecordingLLM, object]:
+def _judge(
+    redis: FakeRedis, situation_id: str = "s1", **turn_fields: str
+) -> tuple[RecordingLLM, object]:
     llm = RecordingLLM()
     room = _room()
     turn = _sample_turn().model_copy(
@@ -29,6 +31,7 @@ def _judge(redis: FakeRedis, situation_id: str = "s1") -> tuple[RecordingLLM, ob
             "stageId": room["stageId"],
             "situationId": situation_id,
             "transcript": "แมวกินครับ",
+            **turn_fields,
         }
     )
     with TurnPipeline(
@@ -83,3 +86,25 @@ def test_a_story_with_several_situations_judges_the_one_being_played() -> None:
     payload = json.loads(build_isolated_user_payload(llm.prompts[0]))
     assert "แม่กลับบ้านก่อนเวลา" in payload["situation"]
     assert "ตู้เย็น" not in payload["situation"]
+
+
+def test_the_longest_story_round_is_still_judged_with_its_twist_and_challenge() -> None:
+    redis = FakeRedis()
+    room = _room()
+    episode = {**room["customEpisode"], "roundSituations": ["ก" * 300]}  # type: ignore[dict-item]
+    redis.set(f"ep:room:{room['code']}:state", json.dumps({**room, "customEpisode": episode}))
+
+    llm, result = _judge(redis, twistId="t03", challengeId="c02")
+
+    assert result is not None
+    assert "Plot twist just revealed" in llm.prompts[0].situation
+
+
+def test_an_english_room_is_judged_on_the_english_twist() -> None:
+    redis = FakeRedis()
+    room = _room()
+    redis.set(f"ep:room:{room['code']}:state", json.dumps(room))
+
+    llm, _ = _judge(redis, locale="en", twistId="t02")
+
+    assert "Your mom just called" in llm.prompts[0].situation

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams, useSearch } from 'wouter'
 import { z } from 'zod'
-import { challengeDeck, situationText, stages, stageViewFor, twistText } from '../content.ts'
+import { gameDecks, situationText, stages, stageViewFor, twistText } from '../content.ts'
 import { getRoomTokenStorageKey, PhoneJoinView } from '../features/phone-join/PhoneJoinView.tsx'
 import { JuryPhaseRouter, JuryReconnectBanner } from '../features/phone-jury/JuryPhaseRouter.tsx'
 import { JuryRoomClosed } from '../features/phone-jury/JuryRoomClosed.tsx'
@@ -363,7 +363,7 @@ export function PhoneJoinPage() {
   const displayPhonePlayer =
     fakeMode && phonePlayer?.role === 'jury' ? { ...phonePlayer, id: 'jury-preview' } : phonePlayer
   const recordingWindow = snapshot?.recordingWindow
-  const selectedChallenge = challengeDeck.find(
+  const selectedChallenge = gameDecks[snapshot?.locale ?? 'th'].challenges.find(
     (item) =>
       item.id ===
       snapshot?.challengeSelections.find((selection) => selection.seat === phonePlayer?.seat)
