@@ -62,6 +62,9 @@
       "blockBranch": "Verdict Split",
       "blockEndingSaved": "Smooth Escape",
       "blockEndingBusted": "Caught Red-Handed"
-    }
+    },
+    "errorDraftAuth": "Sign in first and the AI can draft your episode",
+    "errorDraftLimit": "That was a lot of drafts. Take a short break and try again",
+    "errorDraftUnavailable": "The AI can't draft right now. You can keep writing below, nothing was lost"
   }
 }

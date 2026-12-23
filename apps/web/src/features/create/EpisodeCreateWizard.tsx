@@ -99,6 +99,23 @@ function buildDefaultDraft(t: (key: string) => string, initialTitle?: string): C
   }
 }
 
+// The server may try three writers for up to 10 seconds each.
+const DRAFT_TIMEOUT_MS = 35_000
+const DRAFT_ERROR_COPY: Record<
+  number,
+  | 'wizard.errorDraftAuth'
+  | 'wizard.errorDisabled'
+  | 'wizard.errorSafety'
+  | 'wizard.errorDraftLimit'
+  | 'wizard.errorDraftUnavailable'
+> = {
+  401: 'wizard.errorDraftAuth',
+  403: 'wizard.errorDisabled',
+  422: 'wizard.errorSafety',
+  429: 'wizard.errorDraftLimit',
+  503: 'wizard.errorDraftUnavailable',
+}
+
 export interface EpisodeCreateWizardProps {
   step: number
   onStepChange: (step: number) => void
@@ -163,17 +180,10 @@ export function EpisodeCreateWizard({ step, onStepChange, remixTitle }: EpisodeC
           idea: draft.idea.trim(),
           locale: isEn ? 'en' : 'th',
         }),
+        signal: AbortSignal.timeout(DRAFT_TIMEOUT_MS),
       })
-      if (res.status === 422) {
-        setErrorMessage(t('wizard.errorSafety'))
-        return
-      }
-      if (res.status === 403) {
-        setErrorMessage(t('wizard.errorDisabled'))
-        return
-      }
       if (!res.ok) {
-        setErrorMessage(t('wizard.errorGeneric'))
+        setErrorMessage(t(DRAFT_ERROR_COPY[res.status] ?? 'wizard.errorGeneric'))
         return
       }
       const data = (await res.json()) as Partial<CreateDraftState>

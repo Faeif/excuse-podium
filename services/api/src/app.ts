@@ -151,6 +151,8 @@ export function createApp(deps: AppDeps) {
   registerCreateRoutes(app, {
     env: deps.env,
     getAuthUserId: deps.billing?.getAuthUserId,
+    fetchFn: deps.fetchFn,
+    logger: deps.logger,
     ...deps.create,
   })
   registerEpisodeRoutes(app, { pool: deps.pool, getAuthUserId: deps.billing?.getAuthUserId })

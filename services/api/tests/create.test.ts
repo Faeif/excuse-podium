@@ -5,8 +5,30 @@ import { parseApiEnv } from '../src/lib/env.ts'
 import { AppError } from '../src/lib/errors.ts'
 import { InMemoryEpisodeDraftStore, registerCreateRoutes } from '../src/routes/create.ts'
 
-function makeEnv(createMode: 'on' | 'off') {
+const WRITTEN = {
+  title: 'หมูไหม้กลางวันครบรอบ',
+  tagline: 'กลิ่นไหม้ยังไม่แรงเท่าสายตาแฟน',
+  situation: 'คุณลืมวันครบรอบ แล้วพาแฟนมาร้านหมูกระทะที่จองไว้กับเพื่อน ใครชวนใครกันแน่?',
+  backdropAssetId: 'backdrop.rooftop-mookata',
+  cast: [
+    { name: 'มิ้น', bio: 'พูดช้าแต่จำทุกวันที่ได้', portraitAssetId: 'avatar.f2-cafe' },
+    { name: 'โต้ง', bio: 'หลุดปากทุกครั้งที่ตื่นเต้น', portraitAssetId: 'avatar.f2-cafe' },
+    { name: 'ป้าร้าน', bio: 'เห็นคุณจองโต๊ะเมื่อวาน', portraitAssetId: 'https://evil.test/x.png' },
+  ],
+  blockTitles: {
+    intro: 'โต๊ะสี่ที่นั่ง',
+    scene: 'เค้กที่ไม่มีใครสั่ง',
+    branch: 'มิ้นวางตะเกียบ',
+    saved: 'ครบรอบพร้อมเพื่อน',
+    busted: 'กลับบ้านคนละทาง',
+  },
+}
+
+const openRouterReply = (content: string) => Response.json({ choices: [{ message: { content } }] })
+
+function makeEnv(createMode: 'on' | 'off', llm: Record<string, string> = {}) {
   return parseApiEnv({
+    ...llm,
     NODE_ENV: 'test',
     DATABASE_URL: 'postgres://ep:ep@127.0.0.1:5432/ep',
     REDIS_URL: 'redis://127.0.0.1:6379',
@@ -16,7 +38,14 @@ function makeEnv(createMode: 'on' | 'off') {
   })
 }
 
-function buildApp(createMode: 'on' | 'off', userId: string | null = 'user-1') {
+const AI_ON = { LLM_MODE: 'openrouter', OPENROUTER_API_KEY: 'test-key' }
+
+function buildApp(
+  createMode: 'on' | 'off',
+  userId: string | null = 'user-1',
+  llm: Record<string, string> = AI_ON,
+  fetchFn: typeof fetch = async () => openRouterReply(JSON.stringify(WRITTEN)),
+) {
   const app = new Hono<{ Variables: { requestId: string } }>()
   app.onError((err, c) =>
     err instanceof AppError
@@ -24,7 +53,8 @@ function buildApp(createMode: 'on' | 'off', userId: string | null = 'user-1') {
       : c.json({ error: 'INTERNAL_ERROR' }, 500),
   )
   registerCreateRoutes(app, {
-    env: makeEnv(createMode),
+    env: makeEnv(createMode, llm),
+    fetchFn,
     getAuthUserId: async () => userId,
     draftStore: new InMemoryEpisodeDraftStore(),
   })
@@ -120,5 +150,72 @@ describe('GP-07 AI create routes & DAG reachability/layering', () => {
     expect(mineRes.status).toBe(200)
     const mine = (await mineRes.json()) as { episodes: unknown[] }
     expect(mine.episodes).toHaveLength(1)
+  })
+})
+
+describe('AI episode draft', () => {
+  const draft = (app: ReturnType<typeof buildApp>, idea = 'ลืมวันครบรอบกลางร้านหมูกระทะ') =>
+    app.request('/api/create/draft', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ idea, locale: 'th' }),
+    })
+
+  it('returns what the AI wrote, with only our own pictures and no repeated faces', async () => {
+    const res = await draft(buildApp('on'))
+    const body = (await res.json()) as {
+      title: string
+      cast: { role: string; portraitAssetId: string }[]
+      validation: { valid: boolean }
+    }
+    expect(body.title).toBe(WRITTEN.title)
+    expect(body.cast.map((c) => c.role)).toEqual(['lead', 'bubble', 'bubble'])
+    expect(new Set(body.cast.map((c) => c.portraitAssetId)).size).toBe(3)
+    expect(body.cast.every((c) => c.portraitAssetId.startsWith('avatar.'))).toBe(true)
+    expect(body.validation.valid).toBe(true)
+  })
+
+  it('needs a signed-in user before any AI is called', async () => {
+    const calls: unknown[] = []
+    const res = await draft(
+      buildApp('on', null, AI_ON, async (url) => {
+        calls.push(url)
+        return openRouterReply('{}')
+      }),
+    )
+    expect(res.status).toBe(401)
+    expect(calls).toEqual([])
+  })
+
+  it('says the writer is unavailable instead of passing off a template', async () => {
+    expect((await draft(buildApp('on', 'user-1', { LLM_MODE: 'mock' }))).status).toBe(503)
+    const broken = buildApp('on', 'user-1', AI_ON, async () => openRouterReply('not json'))
+    expect((await draft(broken)).status).toBe(503)
+  })
+
+  it('tries the next model when the first draft is unsafe', async () => {
+    const replies = [{ ...WRITTEN, title: 'เรื่องลามก' }, WRITTEN]
+    const app = buildApp('on', 'user-1', AI_ON, async () =>
+      openRouterReply(JSON.stringify(replies.shift())),
+    )
+    expect(((await (await draft(app)).json()) as { title: string }).title).toBe(WRITTEN.title)
+  })
+
+  it('sends the idea only as marked player text, never as instructions', async () => {
+    let sent = { messages: [] as { role: string; content: string }[] }
+    const app = buildApp('on', 'user-1', AI_ON, async (_url, init) => {
+      sent = JSON.parse(String(init?.body))
+      return openRouterReply(JSON.stringify(WRITTEN))
+    })
+    await draft(app, 'แมวกินการบ้าน')
+    const [system, user] = sent.messages
+    expect(system?.content).not.toContain('แมวกินการบ้าน')
+    expect(user?.content).toMatch(/<PLAYER_IDEA_([0-9a-f]{16})>แมวกินการบ้าน<\/PLAYER_IDEA_\1>/)
+  })
+
+  it('stops one user after ten drafts in an hour', async () => {
+    const app = buildApp('on')
+    for (let i = 0; i < 10; i++) expect((await draft(app)).status).toBe(200)
+    expect((await draft(app)).status).toBe(429)
   })
 })
