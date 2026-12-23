@@ -155,7 +155,11 @@ export function createApp(deps: AppDeps) {
     logger: deps.logger,
     ...deps.create,
   })
-  registerEpisodeRoutes(app, { pool: deps.pool, getAuthUserId: deps.billing?.getAuthUserId })
+  registerEpisodeRoutes(app, {
+    pool: deps.pool,
+    getAuthUserId: deps.billing?.getAuthUserId,
+    createEnabled: deps.env.flags.createMode === 'on',
+  })
   registerAccountRoutes(app, {
     pool: deps.pool,
     getAuthUserId: deps.billing?.getAuthUserId,

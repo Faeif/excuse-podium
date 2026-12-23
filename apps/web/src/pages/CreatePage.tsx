@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react'
+import { CREATE_TEXT_LIMITS } from '@ep/contracts'
+import { type Dispatch, type SetStateAction, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearch } from 'wouter'
 import { stages } from '../content.ts'
@@ -15,17 +16,21 @@ const STEPS = [
 ] as const
 
 const MAX_DIRECTOR_NOTES = 6
-const MAX_DIRECTOR_NOTE_CHARS = 160
 
 interface DirectorNote {
   id: number
   text: string
 }
 
-function DirectorNotesSection() {
+function DirectorNotesSection({
+  notes,
+  setNotes,
+}: {
+  notes: DirectorNote[]
+  setNotes: Dispatch<SetStateAction<DirectorNote[]>>
+}) {
   const { t } = useTranslation()
   const nextId = useRef(1)
-  const [notes, setNotes] = useState<DirectorNote[]>([{ id: 0, text: '' }])
 
   const update = (id: number, text: string) =>
     setNotes((prev) => prev.map((n) => (n.id === id ? { ...n, text } : n)))
@@ -52,7 +57,7 @@ function DirectorNotesSection() {
             </span>
             <Input
               value={note.text}
-              maxLength={MAX_DIRECTOR_NOTE_CHARS}
+              maxLength={CREATE_TEXT_LIMITS.directorNote}
               aria-label={t('pages.create.directorNoteLabel', { n: index + 1 })}
               placeholder={t('pages.create.directorNotePlaceholder')}
               onChange={(e) => update(note.id, e.target.value)}
@@ -93,6 +98,7 @@ export function CreatePage() {
   const remixOf = new URLSearchParams(search).get('remixOf')
   const sourceStage = remixOf ? stages.find((s) => s.spec.id === remixOf) : null
   const [step, setStep] = useState<number>(1)
+  const [notes, setNotes] = useState<DirectorNote[]>([{ id: 0, text: '' }])
   const [showVoiceStudio, setShowVoiceStudio] = useState(false)
 
   return (
@@ -134,9 +140,10 @@ export function CreatePage() {
           step={step}
           onStepChange={setStep}
           remixTitle={sourceStage?.text.title}
+          directorNotes={notes.map((note) => note.text)}
         />
 
-        <DirectorNotesSection />
+        <DirectorNotesSection notes={notes} setNotes={setNotes} />
 
         <Card variant="surface" className="flex flex-col gap-3 border-marquee">
           <div className="flex flex-wrap items-center justify-between gap-3">

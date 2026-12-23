@@ -7,7 +7,7 @@ import { withUserScope } from '../src/adapters/postgres.ts'
 import { runMigrations } from '../src/db/migrate.ts'
 import { AppError } from '../src/lib/errors.ts'
 import { deleteAllUserAccountData } from '../src/routes/account.ts'
-import { registerEpisodeRoutes } from '../src/routes/episodes.ts'
+import { MAX_EPISODES_PER_USER, registerEpisodeRoutes } from '../src/routes/episodes.ts'
 
 const url = process.env.TEST_DATABASE_URL
 const local = url && ['localhost', '127.0.0.1'].includes(new URL(url).hostname)
@@ -85,6 +85,29 @@ test.skipIf(!local)(
           expect(clone.episode).not.toHaveProperty(field)
       }
       expect(await (await call(owner, 'GET', path)).json()).toMatchObject({ remixCount: 1 })
+      const text = {
+        locale: 'th',
+        title: 'หมูไหม้วันครบรอบ',
+        tagline: 'กลิ่นแรงกว่าคำแก้ตัว',
+        situation: 'คุณลืมวันครบรอบกลางร้านหมูกระทะ',
+        cast: Object.fromEntries(draft.cast.map((c) => [c.id, { name: 'มิ้น', bio: 'จำทุกวันที่' }])),
+        blockTitles: {},
+      }
+      const written = { ...draft, text, status: 'published' }
+      const shared = () => app.request(`/api/shared-episodes/${draft.shareSlug}`)
+      expect(
+        (await call(owner, 'PUT', path, { ...written, text: { ...text, cast: {} } })).status,
+      ).toBe(400)
+      expect(
+        (await call(owner, 'PUT', path, { ...written, text: { ...text, title: 'ลามก' } })).status,
+      ).toBe(422)
+      expect((await call(owner, 'PUT', path, written)).status).toBe(200)
+      const seen = await (await shared()).json()
+      expect(seen.text.title).toBe(text.title)
+      for (const field of ['secrets', 'hiddenLore', 'secretEndings', 'authorId'])
+        expect(seen).not.toHaveProperty(field)
+      expect((await call(owner, 'PUT', path, { ...written, status: 'draft' })).status).toBe(200)
+      expect((await shared()).status).toBe(404)
       expect(
         (await call(owner, 'PUT', path, { ...draft, status: 'published', remixPolicy: 'off' }))
           .status,
@@ -93,6 +116,11 @@ test.skipIf(!local)(
       expect((await call(owner, 'DELETE', path)).status).toBe(204)
       expect((await deleteAllUserAccountData(pool, other)).customEpisodes).toBe(2)
       expect(await (await call(other)).json()).toMatchObject({ episodes: [] })
+      const add = () => call(other, 'POST', '', { ...draft, shareSlug: randomUUID() })
+      const added = await Promise.all(Array.from({ length: MAX_EPISODES_PER_USER + 5 }, add))
+      expect(added.filter((r) => r.status === 201)).toHaveLength(MAX_EPISODES_PER_USER)
+      expect(added.filter((r) => r.status === 409)).toHaveLength(5)
+      await deleteAllUserAccountData(pool, other)
     } finally {
       await withUserScope(pool, owner, async (db) => {
         await db.query('DELETE FROM matches WHERE host_user_id=$1', [owner])

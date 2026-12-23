@@ -1,6 +1,13 @@
 import { z } from 'zod'
-import { RemixPolicy, StoryBlockNode, validateEpisodeReachability } from './episode.ts'
-import { Slug, StageSpec } from './scenario.ts'
+import {
+  CREATE_TEXT_LIMITS,
+  RemixPolicy,
+  StoryBlockNode,
+  validateEpisodeReachability,
+} from './episode.ts'
+import { AssetId, CastMember, Locale, Slug, StageSpec } from './scenario.ts'
+
+const line = (max: number, min = 1) => z.string().trim().min(min).max(max)
 
 export const StoryBoard = z
   .array(StoryBlockNode)
@@ -17,17 +24,48 @@ export const EpisodeV2 = StageSpec.safeExtend({
 })
 export type EpisodeV2 = z.infer<typeof EpisodeV2>
 
+export const CreatedEpisodeText = z
+  .object({
+    locale: Locale,
+    title: line(CREATE_TEXT_LIMITS.title, 2),
+    tagline: line(CREATE_TEXT_LIMITS.tagline, 4),
+    situation: line(CREATE_TEXT_LIMITS.situation, 8),
+    cast: z.record(
+      Slug,
+      z
+        .object({ name: line(CREATE_TEXT_LIMITS.name), bio: line(CREATE_TEXT_LIMITS.bio, 4) })
+        .strict(),
+    ),
+    blockTitles: z.record(Slug, line(CREATE_TEXT_LIMITS.title)),
+  })
+  .strict()
+export type CreatedEpisodeText = z.infer<typeof CreatedEpisodeText>
+
 export const CustomEpisode = EpisodeV2.safeExtend({
   format: z.enum(['party', 'storytelling']),
   remixPolicy: RemixPolicy.optional(),
   unlisted: z.boolean().default(false),
   secrets: z.array(Slug).optional(),
-  hiddenLore: z.string().max(600).optional(),
+  hiddenLore: z.string().max(CREATE_TEXT_LIMITS.hiddenLore).optional(),
+  text: CreatedEpisodeText.optional(),
   secretEndings: z.array(Slug).optional(),
 })
   .strict()
+  .refine((e) => !e.text || e.cast.every(({ id }) => e.text?.cast[id]), {
+    message: 'every cast member needs a name and bio',
+    path: ['text', 'cast'],
+  })
   .transform((e) => ({
     ...e,
     remixPolicy: e.remixPolicy ?? (e.format === 'party' ? 'full' : 'template'),
   }))
 export type CustomEpisode = z.output<typeof CustomEpisode>
+
+/** What anyone holding a share link may read: never the notes, secrets or hidden endings. */
+export const SharedEpisode = z.object({
+  shareSlug: Slug,
+  backdrop: AssetId,
+  cast: z.array(CastMember),
+  text: CreatedEpisodeText,
+})
+export type SharedEpisode = z.infer<typeof SharedEpisode>

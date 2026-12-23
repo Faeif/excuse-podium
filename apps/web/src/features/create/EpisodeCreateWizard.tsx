@@ -13,6 +13,14 @@ import { Card } from '../../ui/Card.tsx'
 import { Input, TextArea } from '../../ui/Field.tsx'
 import { Pill } from '../../ui/Pill.tsx'
 import { StoryBoardEditor } from './StoryBoardEditor.tsx'
+import {
+  deleteEpisode,
+  fetchMyEpisodes,
+  newDraftIdentity,
+  publishDraft,
+  type SavedEpisode,
+  SaveRejected,
+} from './savedEpisodes.ts'
 
 export interface DraftCastMember {
   id: string
@@ -31,13 +39,6 @@ export interface CreateDraftState {
   cast: DraftCastMember[]
   blocks: StoryBlockNode[]
   blockTitles: Record<string, string>
-}
-
-interface PublishedEpisodeItem {
-  id: string
-  title: string
-  shareUrl: string
-  createdAt: string
 }
 
 const DRAFT_STORAGE_KEY = 'ep.create.draft.v1'
@@ -116,13 +117,29 @@ const DRAFT_ERROR_COPY: Record<
   503: 'wizard.errorDraftUnavailable',
 }
 
+const PUBLISH_ERROR_COPY: Record<
+  number,
+  'wizard.errorAuth' | 'wizard.errorDisabled' | 'wizard.errorSafety' | 'wizard.errorFull'
+> = {
+  401: 'wizard.errorAuth',
+  403: 'wizard.errorDisabled',
+  409: 'wizard.errorFull',
+  422: 'wizard.errorSafety',
+}
+
 export interface EpisodeCreateWizardProps {
   step: number
   onStepChange: (step: number) => void
   remixTitle?: string
+  directorNotes: string[]
 }
 
-export function EpisodeCreateWizard({ step, onStepChange, remixTitle }: EpisodeCreateWizardProps) {
+export function EpisodeCreateWizard({
+  step,
+  onStepChange,
+  remixTitle,
+  directorNotes,
+}: EpisodeCreateWizardProps) {
   const { t, i18n } = useTranslation('create')
   const { t: tCommon } = useTranslation()
   const isEn = i18n.language.startsWith('en')
@@ -150,7 +167,23 @@ export function EpisodeCreateWizard({ step, onStepChange, remixTitle }: EpisodeC
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [publishedLink, setPublishedLink] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
-  const [myEpisodes, setMyEpisodes] = useState<PublishedEpisodeItem[]>([])
+  const [myEpisodes, setMyEpisodes] = useState<SavedEpisode[]>([])
+  const [identity, setIdentity] = useState(newDraftIdentity)
+  const [confirmingDelete, setConfirmingDelete] = useState<string | null>(null)
+
+  useEffect(() => {
+    let active = true
+    fetchMyEpisodes()
+      .then((episodes) => {
+        if (active) setMyEpisodes(episodes.filter((episode) => episode.published))
+      })
+      .catch(() => {
+        if (active) setErrorMessage(t('wizard.errorMyEpisodes'))
+      })
+    return () => {
+      active = false
+    }
+  }, [t])
 
   useEffect(() => {
     if (typeof window === 'undefined') return
@@ -197,11 +230,32 @@ export function EpisodeCreateWizard({ step, onStepChange, remixTitle }: EpisodeC
         blocks: data.blocks ?? prev.blocks,
         blockTitles: data.blockTitles ?? prev.blockTitles,
       }))
+      setIdentity(newDraftIdentity())
+      setPublishedLink(null)
       setStatusMessage(t('wizard.draftReady'))
     } catch {
       setErrorMessage(t('wizard.errorGeneric'))
     } finally {
       setGenerating(false)
+    }
+  }
+
+  const handleDelete = async (id: string) => {
+    if (confirmingDelete !== id) {
+      setConfirmingDelete(id)
+      return
+    }
+    setConfirmingDelete(null)
+    setErrorMessage(null)
+    try {
+      await deleteEpisode(id)
+      setMyEpisodes((prev) => prev.filter((episode) => episode.id !== id))
+      if (identity.savedId === id) {
+        setIdentity(newDraftIdentity())
+        setPublishedLink(null)
+      }
+    } catch {
+      setErrorMessage(t('wizard.errorDelete'))
     }
   }
 
@@ -211,46 +265,19 @@ export function EpisodeCreateWizard({ step, onStepChange, remixTitle }: EpisodeC
     setErrorMessage(null)
     setStatusMessage(null)
     try {
-      const res = await fetch('/api/create/publish', {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          title: draft.title,
-          tagline: draft.tagline,
-          situation: draft.situation,
-          locale: isEn ? 'en' : 'th',
-          backdropAssetId: draft.backdropAssetId,
-          cast: draft.cast,
-          blocks: draft.blocks,
-          blockTitles: draft.blockTitles,
-        }),
+      const saved = await publishDraft({
+        draft,
+        identity,
+        locale: isEn ? 'en' : 'th',
+        directorNotes,
       })
-      if (res.status === 401) {
-        setErrorMessage(t('wizard.errorAuth'))
-        return
-      }
-      if (res.status === 403) {
-        setErrorMessage(t('wizard.errorDisabled'))
-        return
-      }
-      if (res.status === 422) {
-        setErrorMessage(t('wizard.errorSafety'))
-        return
-      }
-      if (!res.ok) {
-        setErrorMessage(t('wizard.errorGeneric'))
-        return
-      }
-      const data = (await res.json()) as { episode?: PublishedEpisodeItem }
-      const ep = data.episode
-      if (ep) {
-        setPublishedLink(ep.shareUrl)
-        setMyEpisodes((prev) => [ep, ...prev.filter((e) => e.id !== ep.id)])
-        setStatusMessage(t('wizard.publishedSuccess'))
-      }
-    } catch {
-      setErrorMessage(t('wizard.errorGeneric'))
+      setIdentity((prev) => ({ ...prev, savedId: saved.id }))
+      setPublishedLink(saved.sharePath)
+      setMyEpisodes((prev) => [saved, ...prev.filter((e) => e.id !== saved.id)])
+      setStatusMessage(t('wizard.publishedSuccess'))
+    } catch (error) {
+      const status = error instanceof SaveRejected ? error.status : 0
+      setErrorMessage(t(PUBLISH_ERROR_COPY[status] ?? 'wizard.errorGeneric'))
     } finally {
       setPublishing(false)
     }
@@ -528,12 +555,27 @@ export function EpisodeCreateWizard({ step, onStepChange, remixTitle }: EpisodeC
                     key={ep.id}
                     className="flex items-center justify-between gap-3 rounded-md border border-ink-soft bg-ink px-3 py-2"
                   >
-                    <span className="font-display text-body font-bold text-cream">{ep.title}</span>
-                    <Link href={ep.shareUrl}>
-                      <Button size="sm" variant="secondary">
-                        {t('wizard.openEpisode')}
+                    <span className="font-display text-body font-bold text-cream">
+                      {ep.title ?? t('wizard.untitled')}
+                    </span>
+                    <div className="flex shrink-0 gap-2">
+                      <Button
+                        size="sm"
+                        variant={confirmingDelete === ep.id ? 'danger' : 'secondary'}
+                        onClick={() => void handleDelete(ep.id)}
+                      >
+                        {t(
+                          confirmingDelete === ep.id
+                            ? 'wizard.deleteConfirm'
+                            : 'wizard.deleteEpisode',
+                        )}
                       </Button>
-                    </Link>
+                      <Link href={ep.sharePath}>
+                        <Button size="sm" variant="secondary">
+                          {t('wizard.openEpisode')}
+                        </Button>
+                      </Link>
+                    </div>
                   </li>
                 ))}
               </ul>

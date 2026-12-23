@@ -32,6 +32,8 @@ export const CREATE_TEXT_LIMITS = {
   situation: 240,
   name: 40,
   bio: 160,
+  hiddenLore: 1000,
+  directorNote: 160,
 } as const
 
 export const REMIX_POLICIES = ['off', 'template', 'full'] as const

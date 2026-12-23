@@ -3,7 +3,7 @@ import { Hono } from 'hono'
 import { describe, expect, it } from 'vitest'
 import { parseApiEnv } from '../src/lib/env.ts'
 import { AppError } from '../src/lib/errors.ts'
-import { InMemoryEpisodeDraftStore, registerCreateRoutes } from '../src/routes/create.ts'
+import { registerCreateRoutes } from '../src/routes/create.ts'
 
 const WRITTEN = {
   title: 'หมูไหม้กลางวันครบรอบ',
@@ -56,7 +56,6 @@ function buildApp(
     env: makeEnv(createMode, llm),
     fetchFn,
     getAuthUserId: async () => userId,
-    draftStore: new InMemoryEpisodeDraftStore(),
   })
   return app
 }
@@ -90,7 +89,7 @@ describe('GP-07 AI create routes & DAG reachability/layering', () => {
     expect(bad.deadEndBlockIds).toContain('scene-1')
   })
 
-  it('gates all endpoints behind CREATE_MODE=on and blocks dead-end graphs on publish', async () => {
+  it('only drafts when creating is switched on', async () => {
     const disabledApp = buildApp('off')
     const denied = await disabledApp.request('/api/create/draft', {
       method: 'POST',
@@ -106,50 +105,6 @@ describe('GP-07 AI create routes & DAG reachability/layering', () => {
       body: JSON.stringify({ idea: 'ลืมวันครบรอบกลางร้านหมูกระทะ', locale: 'th' }),
     })
     expect(draftRes.status).toBe(200)
-    const draft = (await draftRes.json()) as Record<string, unknown>
-
-    // Reject dead-end publish
-    const badPub = await app.request('/api/create/publish', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        title: draft.title,
-        tagline: draft.tagline,
-        situation: draft.situation,
-        locale: 'th',
-        backdropAssetId: draft.backdropAssetId,
-        cast: draft.cast,
-        blocks: [
-          { id: 'intro', kind: 'narrator', nextBlockIds: ['scene-1'] },
-          { id: 'scene-1', kind: 'scene', nextBlockIds: [] },
-        ],
-      }),
-    })
-    expect(badPub.status).toBe(422)
-
-    // Publish valid draft
-    const goodPub = await app.request('/api/create/publish', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        title: draft.title,
-        tagline: draft.tagline,
-        situation: draft.situation,
-        locale: 'th',
-        backdropAssetId: draft.backdropAssetId,
-        cast: draft.cast,
-        blocks: draft.blocks,
-        blockTitles: draft.blockTitles,
-      }),
-    })
-    expect(goodPub.status).toBe(201)
-    const published = (await goodPub.json()) as { episode: { shareUrl: string } }
-    expect(published.episode.shareUrl).toMatch(/^\/episodes\//)
-
-    const mineRes = await app.request('/api/create/mine')
-    expect(mineRes.status).toBe(200)
-    const mine = (await mineRes.json()) as { episodes: unknown[] }
-    expect(mine.episodes).toHaveLength(1)
   })
 })
 
