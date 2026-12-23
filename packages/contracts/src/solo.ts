@@ -157,7 +157,13 @@ export const SoloRules = z
   .strict()
 export type SoloRules = z.infer<typeof SoloRules>
 
-export const SoloMicRequest = z.object({ locale: Locale }).strict()
+/** Which version of a player-made story is being played; its creator's draft is 0. */
+const StoryVersion = z.number().int().min(0)
+export const DRAFT_VERSION = 0
+
+export const SoloMicRequest = z
+  .object({ locale: Locale, version: StoryVersion.optional() })
+  .strict()
 
 const Sway = z.number().int().min(-BOND_LIMIT).max(BOND_LIMIT)
 
@@ -184,10 +190,11 @@ export const SoloState = z
     nodeId: Slug,
     bonds: z.record(Slug, z.number().int().min(-BOND_LIMIT).max(BOND_LIMIT)),
     clues: z.array(Slug).max(10),
-    flags: z.array(Slug).max(40),
+    flags: z.array(Slug).max(120),
     usedWords: z.array(z.string().min(1).max(32)).max(20),
     /** The argument going on right now, if the listener has not made up their mind. */
     talk: SoloTalk.optional(),
+    version: StoryVersion.optional(),
   })
   .strict()
 export type SoloState = z.infer<typeof SoloState>
@@ -196,7 +203,7 @@ export const SoloTurnRequest = z
   .object({
     locale: Locale,
     move: z.discriminatedUnion('kind', [
-      z.object({ kind: z.literal('start') }).strict(),
+      z.object({ kind: z.literal('start'), draft: z.literal(true).optional() }).strict(),
       z
         .object({
           kind: z.literal('choice'),
@@ -255,7 +262,7 @@ export const SoloTurnResponse = z
       })
       .strict()
       .optional(),
-    beats: z.array(SoloBeat).min(1).max(40),
+    beats: z.array(SoloBeat).min(1).max(400),
     next: z.discriminatedUnion('kind', [
       z
         .object({

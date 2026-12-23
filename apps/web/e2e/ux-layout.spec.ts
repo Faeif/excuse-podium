@@ -26,6 +26,7 @@ test.describe.configure({ mode: 'parallel' })
 for (const width of [320, 390, 768, 1024, 1440]) {
   for (const lang of ['th', 'en']) {
     test(`every hub page fits ${width}px in ${lang}`, async ({ page }) => {
+      test.slow() // Opens every hub page, so it gets more time than a test of one page.
       await page.setViewportSize({ width, height: 900 })
       await mockConfig(page, true)
       for (const route of ROUTES) {

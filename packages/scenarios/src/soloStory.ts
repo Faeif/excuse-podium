@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url'
 import {
   BOND_LIMIT,
   type CastPose,
+  type CreatedStory,
+  compileCreatedStory,
   type Locale,
   type SoloEpisode,
   SoloRules,
@@ -11,6 +13,7 @@ import {
   StageSoloStory,
   StoryGraph,
   type StoryNode,
+  type StoryRules,
   soloEndingId,
 } from '@ep/contracts'
 import { z } from 'zod'
@@ -19,6 +22,8 @@ import { CATALOG_DIR, getCatalogEpisodeById } from './catalog.ts'
 export type SoloStory = StoryGraph & {
   words: { must: readonly string[]; banned: readonly string[] }
   acts: number
+  /** Set by the creator of a player-made story; the built-in ones share one set. */
+  rules?: StoryRules
 }
 
 const STAGES_DIR = fileURLToPath(new URL('../stages', import.meta.url))
@@ -334,7 +339,7 @@ export function compileSoloStory(
   return { ...graph, words, acts: episode.chapters.length }
 }
 
-const compiled = new Map<string, SoloStory | null>()
+const compiled = new Map<string, SoloStory>()
 
 export function loadStageSoloStory(stageId: string): StageSoloStory | null {
   const path = join(STAGES_DIR, stageId, 'solo.json')
@@ -356,6 +361,10 @@ export function getSoloStory(id: string, locale: Locale): SoloStory | null {
   if (known !== undefined) return known
   const written = findWrittenStory(id)
   const story = written && compileSoloStory(written.episode, written.script, locale)
-  compiled.set(key, story)
+  if (story) compiled.set(key, story)
   return story
+}
+
+export function createdSoloStory(story: CreatedStory): SoloStory {
+  return { ...compileCreatedStory(story), words: story.words, acts: 1, rules: story.rules }
 }

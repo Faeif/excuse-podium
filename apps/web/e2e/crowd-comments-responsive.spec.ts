@@ -69,12 +69,14 @@ test('the crowd talks on the big screen and the host can hide it', async ({ page
       text,
     }),
   )
-  let served = false
-  await page.route('**/api/rooms/R327/stream', (route) => {
-    const body = served ? '' : sse('room.snapshot', start) + lines.join('')
-    served = true
-    return route.fulfill({ status: 200, contentType: 'text/event-stream', body })
-  })
+  // The page may connect more than once, and only the last connection counts.
+  await page.route('**/api/rooms/R327/stream', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'text/event-stream',
+      body: sse('room.snapshot', start) + lines.join(''),
+    }),
+  )
   await page.goto('/room/R327')
   const feed = page.getByRole('list', { name: 'คอมเมนต์จากคนดู' })
   await expect(feed.getByRole('listitem')).toHaveCount(3)
