@@ -1,25 +1,20 @@
 import { type AssetId, assetUrl } from '@ep/assets'
 import type { resources } from '@ep/i18n'
 import { motion } from 'motion/react'
-import { type FormEvent, useEffect, useRef, useState } from 'react'
+import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'wouter'
-import { z } from 'zod'
-import { authClient, useSession } from '../../lib/auth-client.ts'
+import { useSession } from '../../lib/auth-client.ts'
 import { BrandLogo } from '../../ui/BrandLogo.tsx'
 import { Button, buttonClass } from '../../ui/Button.tsx'
-import { Input } from '../../ui/Field.tsx'
 import { LanguageSwitcher } from '../../ui/LanguageSwitcher.tsx'
 import { StageFrame } from '../../ui/StageFrame.tsx'
 import { resolveJoinRoomPath } from './joinRoom.ts'
+import { loginPath } from './returnPath.ts'
 
 type HomeCopy = typeof resources.th.entry.home
-type SignInRequest = { method: 'email'; email: string; password: string } | { method: 'google' }
-type SignInState = 'idle' | 'submitting' | 'failed'
 
 const EPISODES_PATH = '/episodes'
-const REQUEST_TIMEOUT_MS = 8000
-const AuthConfig = z.object({ auth: z.object({ google: z.boolean() }) })
 const HERO_CAST = [
   { id: 'cast.classroom-r301.captain-joke.roast-laugh', className: 'w-2/5' },
   {
@@ -79,7 +74,7 @@ export function HomePage() {
             >
               <h2 className="font-display text-title font-bold">{copy.hostHeading}</h2>
               <p className="mb-4 text-body text-cream-dim">{copy.hostHint}</p>
-              <HostSignIn copy={copy} />
+              <HostEntry copy={copy} />
             </motion.section>
           </div>
         </div>
@@ -168,178 +163,19 @@ function JoinRoomForm({ copy }: { copy: HomeCopy }) {
   )
 }
 
-function useGoogleSignInAvailable() {
-  const [available, setAvailable] = useState(false)
-
-  useEffect(() => {
-    const controller = new AbortController()
-    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(REQUEST_TIMEOUT_MS)])
-    void fetch('/api/config', { signal })
-      .then(async (response) => (response.ok ? AuthConfig.safeParse(await response.json()) : null))
-      .then((parsed) => {
-        if (!signal.aborted && parsed?.success) setAvailable(parsed.data.auth.google)
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setAvailable(false)
-      })
-    return () => controller.abort()
-  }, [])
-
-  return available
-}
-
-function useHomeSignIn() {
-  const [, navigate] = useLocation()
-  const [state, setState] = useState<SignInState>('idle')
-  const request = useRef<AbortController | null>(null)
-  useEffect(() => () => request.current?.abort(), [])
-
-  async function signIn(credentials: SignInRequest) {
-    if (request.current) return
-    const controller = new AbortController()
-    request.current = controller
-    setState('submitting')
-    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(REQUEST_TIMEOUT_MS)])
-    try {
-      const result =
-        credentials.method === 'google'
-          ? await authClient.signIn.social(
-              { provider: 'google', callbackURL: EPISODES_PATH },
-              { signal },
-            )
-          : await authClient.signIn.email(
-              { email: credentials.email, password: credentials.password },
-              { signal },
-            )
-      if (controller.signal.aborted) return
-      if (result.error || !result.data) {
-        setState('failed')
-        return
-      }
-      setState('idle')
-      if (credentials.method === 'email') navigate(EPISODES_PATH)
-    } catch {
-      if (!controller.signal.aborted) setState('failed')
-    } finally {
-      request.current = null
-    }
-  }
-
-  return { state, signIn }
-}
-
-function HostSignIn({ copy }: { copy: HomeCopy }) {
+function HostEntry({ copy }: { copy: HomeCopy }) {
   const { data: session } = useSession()
-  const googleAvailable = useGoogleSignInAvailable()
-  const { state, signIn } = useHomeSignIn()
-  const [emailChoice, setEmailChoice] = useState<boolean | null>(null)
-  const emailOpen = emailChoice ?? !googleAvailable
-  const pending = state === 'submitting'
-
-  if (session?.user) {
-    return (
-      <Link href={EPISODES_PATH} className={`${buttonClass('primary', 'lg')} w-full`}>
+  return (
+    <div className="flex flex-col gap-2">
+      <Link
+        href={session?.user ? EPISODES_PATH : loginPath(EPISODES_PATH)}
+        className={`${buttonClass('primary', 'lg')} w-full`}
+      >
+        {copy.hostCta}
+      </Link>
+      <Link href={EPISODES_PATH} className={`${buttonClass('ghost')} w-full`}>
         {copy.browseEpisodes}
       </Link>
-    )
-  }
-
-  return (
-    <div className="flex flex-col gap-3" aria-busy={pending}>
-      {googleAvailable && (
-        <>
-          <Button size="lg" disabled={pending} onClick={() => void signIn({ method: 'google' })}>
-            {copy.google}
-          </Button>
-          <Button
-            variant="ghost"
-            aria-expanded={emailOpen}
-            aria-controls="entry-email-form"
-            onClick={() => setEmailChoice(!emailOpen)}
-          >
-            {copy.useEmail}
-            <span
-              aria-hidden="true"
-              className={`transition-transform motion-reduce:transition-none ${emailOpen ? 'rotate-180' : ''}`}
-            >
-              ▾
-            </span>
-          </Button>
-        </>
-      )}
-      {state === 'failed' && (
-        <p
-          role="alert"
-          className="rounded-md border-2 border-onair px-3 py-2 text-label text-cream"
-        >
-          {copy.signInError}
-        </p>
-      )}
-      <EmailSignInForm
-        copy={copy}
-        hidden={!emailOpen}
-        pending={pending}
-        primary={!googleAvailable}
-        // Keeps the form open if Google sign-in turns out to be available while someone is typing.
-        onFocus={() => setEmailChoice(true)}
-        onSubmit={(email, password) => void signIn({ method: 'email', email, password })}
-      />
     </div>
-  )
-}
-
-interface EmailSignInFormProps {
-  copy: HomeCopy
-  hidden: boolean
-  pending: boolean
-  primary: boolean
-  onFocus: () => void
-  onSubmit: (email: string, password: string) => void
-}
-
-function EmailSignInForm({
-  copy,
-  hidden,
-  pending,
-  primary,
-  onFocus,
-  onSubmit,
-}: EmailSignInFormProps) {
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const values = new FormData(event.currentTarget)
-    onSubmit(String(values.get('email') ?? '').trim(), String(values.get('password') ?? ''))
-  }
-
-  return (
-    <form
-      id="entry-email-form"
-      className={hidden ? 'hidden' : 'flex flex-col gap-3'}
-      onFocus={onFocus}
-      onSubmit={submit}
-    >
-      <label htmlFor="host-email" className="flex flex-col gap-1">
-        <span className="text-label">{copy.email}</span>
-        <Input id="host-email" name="email" type="email" autoComplete="email" required />
-      </label>
-      <label htmlFor="host-password" className="flex flex-col gap-1">
-        <span className="text-label">{copy.password}</span>
-        <Input
-          id="host-password"
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          required
-        />
-      </label>
-      <Button
-        type="submit"
-        size="lg"
-        variant={primary ? 'primary' : 'secondary'}
-        disabled={pending}
-      >
-        {pending ? copy.signingIn : copy.signIn}
-      </Button>
-    </form>
   )
 }
