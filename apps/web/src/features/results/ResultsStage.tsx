@@ -108,8 +108,8 @@ function ChampionCard({ champion, quote }: { champion: RankedSpeaker; quote?: st
       </div>
       <div className="relative flex w-3/5 flex-col gap-3">
         {quote && (
-          <blockquote className="line-clamp-4 rounded-md border-3 border-ink bg-paper px-4 py-3 font-display text-lead font-bold">
-            “{quote}”
+          <blockquote className="rounded-md border-3 border-ink bg-paper px-4 py-3 font-display text-lead font-bold">
+            <p className="line-clamp-4">“{quote}”</p>
           </blockquote>
         )}
         <p className="font-display text-mega font-black tabular-nums">

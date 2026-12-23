@@ -93,6 +93,23 @@ def test_judges_are_told_the_twist_and_challenge_the_player_saw() -> None:
     assert deck.challenges[0].rule in situation
 
 
+@pytest.mark.parametrize(("locale", "language"), [("th", "Thai"), ("en", "English")])
+def test_judges_answer_silence_in_the_language_of_the_room(locale: str, language: str) -> None:
+    req = _sample_turn().model_copy(update={"locale": locale, "transcript": ""})
+    for prompt in ScenarioLoader().build_cast_prompts(req):
+        assert f"If they said nothing, reply in {language}." in prompt.system_prompt
+
+
+def test_a_thai_name_does_not_pull_an_english_speech_into_thai() -> None:
+    english = _sample_turn().model_copy(update={"transcript": "The neighbor's dog stole my shoe"})
+    thai = _sample_turn().model_copy(update={"transcript": "หมาข้างบ้านคาบรองเท้าไป"})
+    loader = ScenarioLoader()
+    for prompt in loader.build_cast_prompts(english):
+        assert "The speech has no Thai in it, so do not answer in Thai" in prompt.system_prompt
+    for prompt in loader.build_cast_prompts(thai):
+        assert "do not answer in Thai" not in prompt.system_prompt
+
+
 def test_pipeline_with_real_process_pool_sniped_bonus_and_input_multipliers() -> None:
     settings = WorkerSettings(_env_file=None, llm_mode="mock")
     with TurnPipeline(settings=settings, use_process_pool=True, max_cpu_workers=1) as pipeline:

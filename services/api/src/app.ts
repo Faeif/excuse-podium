@@ -195,7 +195,7 @@ export function createApp(deps: AppDeps) {
         : undefined
     registerRecordingRoutes(app, {
       ...deps.roomRealtime,
-      localUploadsEnabled: env.NODE_ENV !== 'production',
+      localUploadsEnabled: !gcsUpload,
       gcsUpload,
     })
     registerRecordingLevelRoute(app, deps.roomRealtime)

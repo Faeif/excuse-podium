@@ -1,3 +1,5 @@
+import { z } from 'zod'
+
 export interface SonioxToken {
   text: string
   startMs: number
@@ -35,6 +37,19 @@ export interface SonioxSttSessionConfig {
     type: 'one_way'
     targetLanguage: string
   }
+}
+
+const SttTokenResponse = z.object({
+  tempApiKey: z.string().min(1),
+  sttConfig: z.looseObject({
+    websocketUrl: z.url({ protocol: /^wss$/ }),
+    model: z.literal('stt-rt-v6'),
+  }),
+})
+
+export function readSttToken(json: unknown): SonioxSttSessionConfig {
+  const { tempApiKey, sttConfig } = SttTokenResponse.parse(json)
+  return { ...sttConfig, tempApiKey }
 }
 
 type RawSonioxMessage = {

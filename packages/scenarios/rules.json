@@ -9,6 +9,7 @@
     "prep": 30,
     "record": 15,
     "recordUpload": 60,
+    "verdict": 22,
     "twist": 7,
     "reconnect": 60
   },

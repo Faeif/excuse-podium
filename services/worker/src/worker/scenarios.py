@@ -18,6 +18,7 @@ from worker.tts import VoiceProfile, get_voice_profile
 _DEFAULT_SCENARIOS_DIR = Path(__file__).resolve().parents[4] / "packages" / "scenarios"
 _STAGE_ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 _LOCALE_RE = re.compile(r"^[a-z]{2,3}(?:-[A-Za-z]{2,4})?\Z")
+_THAI_RE = re.compile(r"[\u0e00-\u0e7f]")
 
 
 @dataclass(frozen=True)
@@ -161,6 +162,12 @@ class ScenarioLoader:
 
         situation_text = "\n".join([situation_text, *self._round_rules(req)])
 
+        spoken_language = "Thai" if req.locale.lower().startswith("th") else "English"
+        not_thai = (
+            "The speech has no Thai in it, so do not answer in Thai, whatever the names look like. "
+            if req.transcript and not _THAI_RE.search(req.transcript)
+            else ""
+        )
         prompts: list[CastPromptInput] = []
         for member in stage.cast:
             profile = get_voice_profile(
@@ -168,7 +175,7 @@ class ScenarioLoader:
                 voice_override_id=member.voice_override_id,
                 custom_spec=member.voice_profile,
             )
-            max_chars = 100 if member.role == "lead" else 90
+            max_chars = 70 if member.role == "lead" else 90
             tags_hint = " ".join(profile.allowed_tags[:5])
             role_direction = (
                 f"You are the main spoken judge. Naturally weave 1-2 English Soniox TTS tags "
@@ -202,6 +209,7 @@ class ScenarioLoader:
                 "situation premise is written in another language! If the player speaks Japanese, "
                 "reply 100% in natural Japanese. If English, reply 100% in natural English. If "
                 "Thai or a Thai regional dialect (Isan/South/North), reply in lively Thai/dialect. "
+                f"If they said nothing, reply in {spoken_language}. {not_thai}"
                 "Never use *action* stage directions, (parentheticals), emojis, markdown, URLs, "
                 "bullet lists, or robotic AI disclaimers. Play along with wild comedy instead of "
                 "lecturing. "

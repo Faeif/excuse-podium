@@ -38,6 +38,13 @@ def test_audio_tag_stripping_nested_unclosed_and_emotes() -> None:
     assert sub == "บีม!"
 
 
+def test_a_sound_tag_written_without_brackets_is_acted_not_read_aloud() -> None:
+    raw = "laughs หมาคาบรองเท้าวิ่งสามกิโล"
+    assert strip_audio_tags(raw) == "หมาคาบรองเท้าวิ่งสามกิโล"
+    assert sanitize_expressive_text(raw, allowed_tags=("[laughs]",)).startswith("[laughs] หมา")
+    assert strip_audio_tags("Laughs aside, who ate it?") == "Laughs aside, who ate it?"
+
+
 def test_livekit_llm_spec_prefers_openrouter_and_falls_back_to_google() -> None:
     from worker.livekit_agent import build_livekit_llm_spec
 

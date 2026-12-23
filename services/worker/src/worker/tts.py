@@ -20,7 +20,8 @@ logger = logging.getLogger("worker.tts")
 SONIOX_TTS_MODEL = "tts-rt-v2"
 SONIOX_TTS_URL = "https://tts-rt.soniox.com/tts"
 TTS_MAX_CHARS = 115
-TTS_DEFAULT_TIMEOUT_S = 6.0
+# Audio arrives barely faster than it plays, so this has to fit a full-length line.
+TTS_DEFAULT_TIMEOUT_S = 9.0
 TTS_MAX_AUDIO_BYTES = 2 * 1024 * 1024
 TTS_SPEED_MIN = 0.7
 TTS_SPEED_MAX = 1.3
@@ -68,6 +69,7 @@ KNOWN_AUDIO_TAGS: frozenset[str] = frozenset(
 )
 
 _BRACKET_TAG_RE = re.compile(r"\[[^\]]*\]")
+_BARE_SOUND_TAG_RE = re.compile(r"^(laughs|chuckles|giggles|sighs|gasps?)\s+")
 _UNCLOSED_BRACKET_RE = re.compile(r"\[[^\]]*$")
 _BOLD_MD_RE = re.compile(r"\*\*([^*]{1,80})\*\*")
 _EMOTE_ACTION_RE = re.compile(r"\*[^*]{1,40}\*")
@@ -293,6 +295,7 @@ def _normalize_clean_text(raw: str) -> str:
         if unicodedata.category(ch) != "Cf"
     ]
     text = unicodedata.normalize("NFC", "".join(chars)).replace("\u0e4d\u0e32", "\u0e33")
+    text = _BARE_SOUND_TAG_RE.sub(r"[\1] ", text)
     text = _URL_RE.sub(" ", text)
     text = _XML_TAG_RE.sub(" ", text)
     text = _BOLD_MD_RE.sub(r"\1", text)

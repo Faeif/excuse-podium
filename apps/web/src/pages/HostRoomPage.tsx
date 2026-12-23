@@ -282,7 +282,7 @@ export function HostRoomPage() {
 
         {!snapshot?.recordingWindow && cues.serial?.kind === 'score' && !scoreHeld && (
           <motion.div
-            key={cues.serial.event.seq}
+            key={`score-${cues.serial.event.seq}`}
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center"
             initial={{ opacity: 0 }}

@@ -110,6 +110,7 @@ export const GameRules = z
         prep: Seconds,
         record: Seconds,
         recordUpload: Seconds.optional(),
+        verdict: Seconds.optional(),
         twist: Seconds,
         reconnect: Seconds,
       })
