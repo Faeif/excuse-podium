@@ -335,7 +335,8 @@
       "safeAllyBadge": "Loyal ally",
       "secretTipLabel": "Secret DM tip",
       "relationshipHeading": "Starting relationship",
-      "criterionLabel": "Scores you on"
+      "criterionLabel": "Scores you on",
+      "situationsHeading": "You could face any of these {{count}}"
     },
     "create": {
       "remixBadge": "Template Remix · Spoiler-Free",

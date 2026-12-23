@@ -335,7 +335,8 @@
       "safeAllyBadge": "พันธมิตรปากแข็ง",
       "secretTipLabel": "ทริกแชทลับ",
       "relationshipHeading": "ความสัมพันธ์เริ่มต้น",
-      "criterionLabel": "ให้คะแนนเรื่อง"
+      "criterionLabel": "ให้คะแนนเรื่อง",
+      "situationsHeading": "คุณอาจโดนเรื่องไหนใน {{count}} เรื่องนี้"
     },
     "create": {
       "remixBadge": "ก๊อปเฉพาะโครง · ไม่สปอยล์",

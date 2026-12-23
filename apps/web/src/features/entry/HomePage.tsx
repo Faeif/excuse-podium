@@ -5,7 +5,6 @@ import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'wouter'
 import { useSession } from '../../lib/auth-client.ts'
-import { BrandLogo } from '../../ui/BrandLogo.tsx'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { LanguageSwitcher } from '../../ui/LanguageSwitcher.tsx'
 import { StageFrame } from '../../ui/StageFrame.tsx'
@@ -19,7 +18,7 @@ const HERO_CAST = [
   { id: 'cast.classroom-r301.captain-joke.roast-laugh', className: 'w-2/5' },
   {
     id: 'cast.classroom-r301.ajarn-pae.shocked-rage',
-    className: 'z-10 -mx-12 w-[56%] lg:-mx-20 lg:w-[62%]',
+    className: 'z-10 -mx-12 w-[56%] lg:-mx-24 lg:w-[70%]',
   },
   { id: 'cast.classroom-r301.gossip-queen.shocked-rage', className: 'w-2/5' },
 ] as const satisfies readonly { id: AssetId; className: string }[]
@@ -41,17 +40,19 @@ export function HomePage() {
         <div className="absolute inset-0 -z-10 h-[60dvh] bg-gradient-to-b from-ink/60 via-ink/50 to-ink lg:h-full lg:bg-gradient-to-r lg:from-ink/70 lg:via-ink/40 lg:to-ink/90" />
 
         <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 pt-4 sm:px-6 lg:pt-6">
-          <BrandLogo size="lg" className="max-sm:[&>span]:text-lead max-sm:[&>img]:size-11" />
+          <OnAirPill label={copy.onAir} />
           <LanguageSwitcher />
         </header>
 
         <div className="mx-auto grid w-full max-w-6xl flex-1 px-4 sm:px-6 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
           <section className="flex flex-col pt-6 lg:pt-12">
-            <OnAirPill label={copy.onAir} />
-            <h1 className="mt-4 font-display text-hero font-bold text-balance text-cream lg:text-[length:calc(var(--text-mega)*1.5)] lg:mt-6 lg:leading-none">
+            <Wordmark />
+            <h1 className="mt-4 font-display text-title font-bold text-balance text-cream lg:mt-6 lg:text-display">
               {copy.heading}
             </h1>
-            <p className="mt-2 max-w-md text-lead text-balance text-cream">{copy.pitch}</p>
+            <p className="mt-1 max-w-md text-body text-balance text-cream lg:text-lead">
+              {copy.pitch}
+            </p>
             <HeroCast />
           </section>
 
@@ -83,9 +84,25 @@ export function HomePage() {
   )
 }
 
+function Wordmark() {
+  const { t } = useTranslation()
+  const [first, ...rest] = t('app.name').split(' ')
+  return (
+    <motion.p
+      initial={{ scale: 1.25, rotate: -8, opacity: 0 }}
+      animate={{ scale: 1, rotate: -4, opacity: 1 }}
+      transition={{ type: 'spring', stiffness: 260, damping: 16 }}
+      className="origin-left font-display text-hero leading-none font-black text-marquee uppercase italic drop-shadow-lg lg:text-[length:calc(var(--text-mega)*1.3)]"
+    >
+      <span className="block">{first}</span>
+      <span className="block pl-3 text-cream">{rest.join(' ')}</span>
+    </motion.p>
+  )
+}
+
 function OnAirPill({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center gap-2 self-start rounded-pill max-lg:[@media(max-height:700px)]:hidden border-2 border-onair bg-ink px-4 py-1.5 font-display text-label font-bold text-cream">
+    <span className="inline-flex items-center gap-2 self-start rounded-pill border-2 border-onair bg-ink px-4 py-1.5 font-display text-label font-bold text-cream">
       <span
         aria-hidden="true"
         className="size-2.5 animate-pulse rounded-pill bg-onair motion-reduce:animate-none"
