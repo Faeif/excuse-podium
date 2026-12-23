@@ -1,4 +1,4 @@
-import { type SoloState, SoloTurnResponse } from '@ep/contracts'
+import { CreatedStory, type SoloState, SoloTurnResponse } from '@ep/contracts'
 import { getSoloStory, loadStoryVoices } from '@ep/scenarios'
 import { Hono } from 'hono'
 import { describe, expect, test } from 'vitest'
@@ -9,7 +9,11 @@ import { registerSoloRoutes } from '../src/routes/solo.ts'
 
 const EPISODE = 's01-summoned-rider-hero'
 
-function buildApp(llm: Record<string, string> = {}, fetchFn?: typeof fetch) {
+function buildApp(
+  llm: Record<string, string> = {},
+  fetchFn?: typeof fetch,
+  getUserId?: (request: Request) => Promise<string | null>,
+) {
   const app = new Hono<{ Variables: { requestId: string } }>()
   const env = parseApiEnv({
     ...llm,
@@ -19,7 +23,7 @@ function buildApp(llm: Record<string, string> = {}, fetchFn?: typeof fetch) {
     BETTER_AUTH_SECRET: 'test-only-auth-secret-placeholder-value',
     ROOM_TOKEN_SECRET: 'test-only-room-secret-placeholder-value',
   })
-  registerSoloRoutes(app, { env, fetchFn })
+  registerSoloRoutes(app, { env, fetchFn, getUserId })
   app.onError((error, c) =>
     error instanceof AppError
       ? c.json({ error: error.code }, error.status)
@@ -499,5 +503,24 @@ describe('written lines are spoken once and kept', () => {
       },
     )
     expect((await hear(app, await firstLine(app))).length).toBeGreaterThan(0)
+  })
+})
+
+describe('starting a story from a built-in one', () => {
+  const copy = (app: ReturnType<typeof buildApp>, id: string, locale = 'en') =>
+    app.request(`/api/solo/${id}/copy?locale=${locale}`)
+  const signedIn = buildApp({}, undefined, async () => 'someone')
+
+  test('gives the whole story to someone signed in', async () => {
+    const response = await copy(signedIn, EPISODE)
+    expect(response.status).toBe(200)
+    const story = CreatedStory.parse(await response.json())
+    expect(story.locale).toBe('en')
+    expect(story.scenes.length).toBeGreaterThan(5)
+  })
+
+  test('keeps its secrets from everyone else', async () => {
+    expect((await copy(writtenOnly, EPISODE)).status).toBe(401)
+    expect((await copy(signedIn, 'no-such-story')).status).toBe(404)
   })
 })

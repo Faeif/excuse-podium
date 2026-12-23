@@ -29,9 +29,9 @@ export type SoloStory = StoryGraph & {
 const STAGES_DIR = fileURLToPath(new URL('../stages', import.meta.url))
 
 type SoloChapter = SoloEpisode['chapters'][number]
-type Bilingual = { th: string; en: string }
-type Swing = SoloRules['swings']['believed']
-type Context = {
+export type Bilingual = { th: string; en: string }
+export type Swing = SoloRules['swings']['believed']
+export type Context = {
   episode: SoloEpisode
   script: SoloScript
   rules: SoloRules
@@ -72,7 +72,7 @@ function swingEffect({ lead, gossip }: Context, swing: Swing, flag?: string) {
 }
 
 /** Answers are scored against the other answers of the same act, so no act is free points. */
-function answerSwings(chapter: SoloChapter, step: number): Swing[] {
+export function answerSwings(chapter: SoloChapter, step: number): Swing[] {
   const average = (key: 'primaryDelta' | 'secondaryDelta') =>
     chapter.choices.reduce((sum, choice) => sum + choice[key], 0) / chapter.choices.length
   const lead = average('primaryDelta')
@@ -83,7 +83,7 @@ function answerSwings(chapter: SoloChapter, step: number): Swing[] {
   }))
 }
 
-function poseFor(swing: Swing): CastPose {
+export function poseFor(swing: Swing): CastPose {
   if (swing.lead < 0) return swing.crowd > 0 ? 'facepalm-done' : 'shocked-rage'
   return swing.lead > 0 ? 'roast-laugh' : 'neutral'
 }
@@ -271,15 +271,15 @@ function endingNodes(context: Context, goals: Swing): StoryNode[] {
   ]
 }
 
-export function compileSoloStory(
+export function contextOf(
   episode: SoloEpisode,
   script: SoloScript,
   locale: Locale,
   rules = loadSoloRules(),
-): SoloStory {
+): Context {
   const suffix = locale === 'th' ? 'Th' : 'En'
   const [lead, ally, gossip] = episode.cast
-  const context: Context = {
+  return {
     episode,
     script,
     rules,
@@ -289,7 +289,10 @@ export function compileSoloStory(
     ally: ally.id,
     gossip: gossip.id,
   }
-  const { field } = context
+}
+
+/** Where the two meters start, and how far each has to rise. */
+export function meterGoals(episode: SoloEpisode, rules: SoloRules) {
   const toBond = (value: number) =>
     clampBond(Math.round((value - MIDDLE_OF_METER) / rules.meterStep))
   const start = {
@@ -300,6 +303,19 @@ export function compileSoloStory(
     lead: clampBond(start.lead + rules.goalAboveStart.lead),
     crowd: clampBond(start.crowd + rules.goalAboveStart.crowd),
   }
+  return { start, goals }
+}
+
+export function compileSoloStory(
+  episode: SoloEpisode,
+  script: SoloScript,
+  locale: Locale,
+  rules = loadSoloRules(),
+): SoloStory {
+  const [lead, , gossip] = episode.cast
+  const context = contextOf(episode, script, locale, rules)
+  const { field } = context
+  const { start, goals } = meterGoals(episode, rules)
   const meters = {
     [lead.id]: { label: field(episode.relationship, 'primaryLabel'), goal: goals.lead },
     [gossip.id]: { label: field(episode.relationship, 'secondaryLabel'), goal: goals.crowd },
@@ -347,7 +363,7 @@ export function loadStageSoloStory(stageId: string): StageSoloStory | null {
   return StageSoloStory.parse(JSON.parse(readFileSync(path, 'utf8')))
 }
 
-function findWrittenStory(id: string): StageSoloStory | null {
+export function findWrittenStory(id: string): StageSoloStory | null {
   const episode = getCatalogEpisodeById(id)
   if (!episode) return loadStageSoloStory(id)
   const script = loadSoloScripts(episode.seasonId)[id]

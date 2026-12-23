@@ -1,7 +1,7 @@
 import {
   DRAFT_VERSION,
   findStoryProblems,
-  type Locale,
+  Locale,
   Slug,
   SoloMicRequest,
   SoloTurnRequest,
@@ -11,6 +11,7 @@ import {
   TryExcuseRequest,
 } from '@ep/contracts'
 import {
+  copyWrittenStory,
   createdSoloStory,
   getSoloStory,
   loadSoloRules,
@@ -141,6 +142,16 @@ export function registerSoloRoutes(
     const ask = listenerFor(c.req.raw, c.get('requestId'), story, whole.locale)
     const move = { kind: 'say' as const, state, text }
     return c.json(SoloTurnResponse.parse(await playSoloTurn(story, move, loadSoloRules(), ask)))
+  })
+
+  /** Holds every secret of the story, so it is only for someone about to write their own. */
+  app.get('/api/solo/:id/copy', async (c) => {
+    if (!(await getUserId?.(c.req.raw))) throw new AppError(401, 'UNAUTHORIZED')
+    const id = Slug.safeParse(c.req.param('id'))
+    const locale = Locale.catch('th').parse(c.req.query('locale'))
+    const copy = id.success ? copyWrittenStory(id.data, locale) : null
+    if (!copy) throw new AppError(404, 'NOT_FOUND')
+    return c.json(copy)
   })
 
   app.post('/api/solo/:id', limitBody, async (c) => {

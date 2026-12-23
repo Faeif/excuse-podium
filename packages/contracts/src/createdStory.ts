@@ -18,9 +18,10 @@ export const CREATED_STORY_LIMITS = {
   title: 80,
   tagline: 140,
   name: 40,
+  sceneName: 64,
   about: 200,
   label: 90,
-  say: 240,
+  say: 320,
   word: 32,
 } as const
 const LIMITS = CREATED_STORY_LIMITS
@@ -75,7 +76,13 @@ const After = z.discriminatedUnion('kind', [
 ])
 
 const CreatedScene = z
-  .object({ id: Id, name: text(LIMITS.name), backdrop: AssetId, lines: Lines.min(1), after: After })
+  .object({
+    id: Id,
+    name: text(LIMITS.sceneName),
+    backdrop: AssetId,
+    lines: Lines.min(1),
+    after: After,
+  })
   .strict()
 export type CreatedScene = z.infer<typeof CreatedScene>
 

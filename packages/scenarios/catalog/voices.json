@@ -57,6 +57,8 @@
     "character.shark-founder": { "voice": "Alessandro", "gender": "male" },
     "character.shark-vc": { "voice": "Dominic", "gender": "male" },
     "character.street-vendor": { "voice": "Ruby", "gender": "female" },
-    "character.teacher": { "voice": "Cordelia", "gender": "female" }
+    "character.teacher": { "voice": "Cordelia", "gender": "female" },
+    "character.gen-e94f8c": { "voice": "Reinhard", "gender": "male" },
+    "character.shark-legal": { "voice": "Celine", "gender": "female" }
   }
 }
