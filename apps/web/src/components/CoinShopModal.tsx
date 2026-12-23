@@ -25,6 +25,8 @@ export interface CoinShopModalProps {
   isClaimingPassDaily?: boolean
   onClaimDaily: () => void
   onClaimPassDaily?: () => void
+  /** Whether coins can buy live talk right now. */
+  liveTalkEnabled: boolean
   checkoutPackId: PackId | null
   errorCode: BillingErrorCode | null
   onBuy: (packId: PackId) => void
@@ -192,9 +194,11 @@ export function CoinShopModal(props: CoinShopModalProps) {
               <span className="font-display text-lead font-black text-marquee tabular-nums">
                 {wallet.totalBalance}
               </span>
-              <span className="text-micro text-cream-dim">
-                {t('voice.billing.liveMinutes', { minutes: wallet.liveMinutesRemaining })}
-              </span>
+              {props.liveTalkEnabled && (
+                <span className="text-micro text-cream-dim">
+                  {t('voice.billing.liveMinutes', { minutes: wallet.liveMinutesRemaining })}
+                </span>
+              )}
             </div>
             <div className="flex items-center gap-1.5">
               {wallet.vip?.canClaimPassDaily && props.onClaimPassDaily && (
@@ -282,6 +286,7 @@ export function CoinShopModal(props: CoinShopModalProps) {
             <ul className="flex flex-col gap-2">
               {firstTopup && (
                 <PackRow
+                  liveTalkEnabled={props.liveTalkEnabled}
                   pack={firstTopup}
                   selected={selectedPack?.id === firstTopup.id}
                   priceLabel={price(firstTopup)}
@@ -290,6 +295,7 @@ export function CoinShopModal(props: CoinShopModalProps) {
               )}
               {coinRows.map((pack) => (
                 <PackRow
+                  liveTalkEnabled={props.liveTalkEnabled}
                   key={pack.id}
                   pack={pack}
                   selected={selectedPack?.id === pack.id}
@@ -379,11 +385,13 @@ export function CoinShopModal(props: CoinShopModalProps) {
 function PackRow({
   pack,
   selected,
+  liveTalkEnabled,
   priceLabel,
   onSelect,
 }: {
   pack: CatalogPack
   selected: boolean
+  liveTalkEnabled: boolean
   priceLabel: string
   onSelect: () => void
 }) {
@@ -444,8 +452,9 @@ function PackRow({
             <p className="text-micro text-cream-dim">
               <strong className="text-marquee tabular-nums">
                 {t('voice.billing.packCoins', { coins: pack.coins })}
-              </strong>{' '}
-              · {t('voice.billing.packMinutes', { minutes: pack.liveMinutes })}
+              </strong>
+              {liveTalkEnabled &&
+                ` · ${t('voice.billing.packMinutes', { minutes: pack.liveMinutes })}`}
               {pack.unlocksVipLevel
                 ? ` · ${t('voice.billing.unlocksVipShort', { lvl: pack.unlocksVipLevel })}`
                 : ''}

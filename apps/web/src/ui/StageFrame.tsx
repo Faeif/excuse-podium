@@ -9,6 +9,7 @@ import { PromoCodeModal } from '../components/PromoCodeModal.tsx'
 import { VipClubModal } from '../components/VipClubModal.tsx'
 import { loginPath } from '../features/entry/returnPath.ts'
 import { PhoneBottomNav } from '../features/phone-hub/PhoneBottomNav.tsx'
+import { useLiveTalkEnabled } from '../features/room-setup/useLiveTalkEnabled.ts'
 import { useSession } from '../lib/auth-client.ts'
 import { findStoredRoomBearerToken } from '../lib/voiceClone.ts'
 import { useCoinWallet } from '../voice/useCoinWallet.ts'
@@ -44,6 +45,7 @@ export function StageFrame({ children, fullBleed = false, hideNav = false }: Sta
     defaultCurrency: i18n.language.startsWith('th') ? 'thb' : 'usd',
   })
 
+  const liveTalkEnabled = useLiveTalkEnabled()
   const signInPath = loginPath(search ? `${location}?${search}` : location)
 
   return (
@@ -104,7 +106,7 @@ export function StageFrame({ children, fullBleed = false, hideNav = false }: Sta
             {billing.wallet ? (
               <CoinEnergyBar
                 totalCoins={billing.wallet.totalBalance}
-                liveMinutes={billing.wallet.liveMinutesRemaining}
+                liveMinutes={liveTalkEnabled ? billing.wallet.liveMinutesRemaining : null}
                 canClaimDaily={billing.wallet.canClaimDaily}
                 onOpenShop={billing.openCoinShop}
               />
@@ -161,6 +163,7 @@ export function StageFrame({ children, fullBleed = false, hideNav = false }: Sta
         <CoinShopModal
           open={billing.coinShopOpen}
           wallet={billing.wallet}
+          liveTalkEnabled={liveTalkEnabled}
           unauthorized={billing.walletUnauthorized}
           onSignIn={() => navigate(signInPath)}
           catalog={billing.catalog}

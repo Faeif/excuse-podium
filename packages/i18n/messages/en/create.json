@@ -37,7 +37,6 @@
     "copiedLink": "Link copied!",
     "openEpisode": "Open Episode",
     "myEpisodesHeading": "My Created Episodes",
-    "myEpisodesEmpty": "No published episodes yet — publish your first one above.",
     "errorSafety": "Content did not pass family-friendly safety checks. Please revise and try again.",
     "errorAuth": "Please sign in before publishing your episode.",
     "errorDisabled": "Episode publishing is currently disabled on this server (you can still draft and validate locally).",
@@ -80,5 +79,19 @@
     "makeYourOwn": "Make your own episode",
     "play": "Play with friends",
     "gone": "This episode was removed. Pick another one"
+  },
+  "mine": {
+    "heading": "My episodes",
+    "create": "New episode",
+    "createFirst": "Make your first episode",
+    "loading": "Loading your episodes…",
+    "signedOut": "Sign in to see the episodes you made, share them, or open a room.",
+    "signIn": "Sign in",
+    "retry": "Try again",
+    "empty": "No episodes yet. Describe a situation to talk your way out of, and AI can draft it.",
+    "public": "Published · anyone with the link can play",
+    "draft": "Draft",
+    "share": "Copy link",
+    "copyFailed": "Could not copy the link. Open the episode and copy it from the address bar."
   }
 }
