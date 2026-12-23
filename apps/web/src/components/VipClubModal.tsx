@@ -57,7 +57,7 @@ export function VipClubModal({ open, vip, tiers, onClose }: VipClubModalProps) {
             <h2 className="font-display text-title font-black text-marquee">
               {t('voice.vip.title')}
             </h2>
-            <p className="text-micro text-cream-dim">{t('voice.vip.subtitle')}</p>
+            <p className="text-caption text-cream-dim">{t('voice.vip.subtitle')}</p>
           </div>
           <button
             ref={closeRef}
@@ -77,7 +77,7 @@ export function VipClubModal({ open, vip, tiers, onClose }: VipClubModalProps) {
               {t(`voice.vip.rankName.lv${currentLevel}` as 'voice.vip.rankName.lv0')}
             </span>
             <span
-              className={`rounded-pill px-2.5 py-0.5 font-display text-micro font-extrabold ${
+              className={`rounded-pill px-2.5 py-0.5 font-display text-caption font-extrabold ${
                 vip?.isActive ? 'bg-saved text-ink' : 'bg-ink text-cream-dim'
               }`}
             >
@@ -94,7 +94,7 @@ export function VipClubModal({ open, vip, tiers, onClose }: VipClubModalProps) {
               style={{ width: `${pct}%` }}
             />
           </div>
-          <div className="flex items-center justify-between text-micro text-cream-dim">
+          <div className="flex items-center justify-between text-caption text-cream-dim">
             <span>{t('voice.vip.pointsCount', { pts: lifetimePoints })}</span>
             <span>
               {nextPoints
@@ -108,13 +108,19 @@ export function VipClubModal({ open, vip, tiers, onClose }: VipClubModalProps) {
         <ul className="flex flex-col gap-2.5">
           {visibleTiers.map((tier) => {
             const unlocked = currentLevel >= tier.level
+            const current = currentLevel === tier.level
             const badgeId = tier.badgeAssetId as AssetId | null
             const badgeUrl = badgeId && hasAsset(badgeId) ? assetUrl(badgeId, 256) : null
             return (
               <li
                 key={tier.level}
+                aria-current={current || undefined}
                 className={`flex items-start gap-3 rounded-card border-2 p-3 ${
-                  unlocked ? 'border-saved bg-ink-soft' : 'border-ink-soft bg-ink-soft/60'
+                  current
+                    ? 'border-marquee bg-ink-soft shadow-offset-marquee'
+                    : unlocked
+                      ? 'border-saved bg-ink-soft'
+                      : 'border-ink-soft bg-ink-soft/60'
                 }`}
               >
                 {badgeUrl ? (
@@ -133,18 +139,17 @@ export function VipClubModal({ open, vip, tiers, onClose }: VipClubModalProps) {
                     <span className="font-display text-label font-black text-cream">
                       {t(`voice.vip.rankName.lv${tier.level}` as 'voice.vip.rankName.lv1')}
                     </span>
-                    <span className="rounded-pill bg-ink px-2 py-0.5 font-display text-micro font-bold text-marquee tabular-nums">
+                    <span className="rounded-pill bg-ink px-2 py-0.5 font-display text-caption font-bold text-marquee tabular-nums">
                       {t('voice.vip.minPointsBadge', { pts: tier.minPoints })}
                     </span>
                   </div>
-                  <p className="mt-1 text-micro text-saved">
+                  <p className="mt-1 text-caption text-saved">
                     {t(`voice.vip.permPerk.lv${tier.level}` as 'voice.vip.permPerk.lv1', {
                       bonus: tier.rankUpBonusCoins,
                       slots: tier.maxClonedVoices,
-                      notes: tier.directorNotesMax,
                     })}
                   </p>
-                  <p className="mt-0.5 text-micro text-cream-dim">
+                  <p className="mt-0.5 text-caption text-cream-dim">
                     {t(`voice.vip.activePerk.lv${tier.level}` as 'voice.vip.activePerk.lv1', {
                       vnCost: tier.activeVoiceNoteCost,
                       cloneCost: tier.activeVoiceCloneCost,
@@ -157,7 +162,9 @@ export function VipClubModal({ open, vip, tiers, onClose }: VipClubModalProps) {
           })}
         </ul>
 
-        <p className="text-center text-micro text-cream-dim">{t('voice.vip.hybridRuleFootnote')}</p>
+        <p className="text-center text-caption text-cream-dim">
+          {t('voice.vip.hybridRuleFootnote')}
+        </p>
       </div>
     </div>
   )
