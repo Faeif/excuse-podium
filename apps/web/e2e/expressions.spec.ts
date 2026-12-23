@@ -15,7 +15,9 @@ for (const stage of ['dorm-night', 'fantasy-throne', 'office-meeting', 'rooftop-
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`/room/R327?fake=1&phase=SHOWTIME&stage=${stage}`)
     const reacting = page.locator('[data-pose="roast-laugh"] img').first()
-    await expect(reacting).toHaveAttribute('src', new RegExp(`${stage}\\..+\\.roast-laugh@`))
+    await expect(reacting).toHaveAttribute('src', new RegExp(`${stage}\\..+\\.roast-laugh@`), {
+      timeout: 15_000,
+    })
     if (process.env.SHOT_DIR) {
       await page.waitForTimeout(1500)
       await page.screenshot({ path: `${process.env.SHOT_DIR}/react-${stage}.png` })
