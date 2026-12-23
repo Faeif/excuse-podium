@@ -178,7 +178,7 @@ export function EpisodeCreateWizard({
         if (active) setMyEpisodes(episodes.filter((episode) => episode.published))
       })
       .catch(() => {
-        if (active) setErrorMessage(t('wizard.errorMyEpisodes'))
+        if (active) setErrorMessage((shown) => shown ?? t('wizard.errorMyEpisodes'))
       })
     return () => {
       active = false

@@ -156,10 +156,24 @@ test('when the AI cannot draft, the creator is told and keeps what they typed', 
   await page.route('**/api/create/draft', (route) =>
     route.fulfill({ status: 503, json: { error: 'INTERNAL_ERROR' } }),
   )
+  let failEpisodeList = () => {}
+  const draftFailed = new Promise<void>((resolve) => {
+    failEpisodeList = resolve
+  })
+  await page.route('**/api/episodes', async (route) => {
+    await draftFailed
+    await route.fulfill({ status: 503, json: { error: 'INTERNAL_ERROR' } })
+  })
   await page.goto('/create?lang=th')
   const idea = page.getByPlaceholder(/ลืมวันครบรอบ/)
   await idea.fill('แมวกินการบ้านก่อนส่งห้านาที')
   await page.getByRole('button', { name: 'สร้างร่างตอนอัตโนมัติ' }).click()
+  await expect(page.getByRole('alert')).toContainText('AI ช่วยร่างไม่ได้ตอนนี้')
+
+  const listFailed = page.waitForResponse('**/api/episodes')
+  failEpisodeList()
+  await listFailed
+  await page.waitForTimeout(100)
   await expect(page.getByRole('alert')).toContainText('AI ช่วยร่างไม่ได้ตอนนี้')
   await expect(idea).toHaveValue('แมวกินการบ้านก่อนส่งห้านาที')
 })
