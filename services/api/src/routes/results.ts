@@ -122,7 +122,8 @@ export async function persistMatchResults(input: {
         )
       }
 
-      const endingKey = snapshot.episodeRun?.unlockedEndingId ?? 'round-complete'
+      const endingKey = snapshot.episodeRun?.unlockedEndingId
+      if (!endingKey) return { id: newId, deduplicated: false }
       await client.query(
         `INSERT INTO ending_unlocks (user_id, stage_id, ending_key, match_id)
          VALUES ($1, $2, $3, $4)

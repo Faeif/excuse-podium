@@ -1,9 +1,13 @@
+import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { GameRules, type RoomSnapshot } from '@ep/contracts'
 import { Hono } from 'hono'
+import { Pool } from 'pg'
 import { describe, expect, it, vi } from 'vitest'
+import { withUserScope } from '../src/adapters/postgres.ts'
 import type { RedisRoomStore } from '../src/adapters/pubsub.ts'
+import { runMigrations } from '../src/db/migrate.ts'
 import { AppError } from '../src/lib/errors.ts'
 import {
   buildRankedResults,
@@ -148,3 +152,53 @@ describe('OPS-03 match results persistence, pubsub & host kick routes', () => {
     expect(kicked).toEqual(['p-1'])
   })
 })
+
+const dbUrl = process.env.TEST_DATABASE_URL
+const localDb = dbUrl && ['127.0.0.1', 'localhost'].includes(new URL(dbUrl).hostname)
+
+it.skipIf(!localDb)(
+  'records every match but only unlocks distinct story endings for the host',
+  async () => {
+    const pool = new Pool({ connectionString: dbUrl, max: 5 })
+    const hostUserId = randomUUID()
+    const snapshot = sampleSnapshot()
+    const host = snapshot.players.find((player) => player.role === 'host')
+    if (!host) throw new Error('missing test host')
+    host.id = hostUserId
+    try {
+      await runMigrations(pool)
+      for (const ending of [null, 'ending-a', 'ending-b', 'ending-a']) {
+        snapshot.episodeRun = storyEnding(ending)
+        await persistMatchResults({ pool, snapshot, hostUserId, idempotencyKey: randomUUID() })
+      }
+      await withUserScope(pool, hostUserId, async (db) => {
+        const matches = await db.query('SELECT id FROM matches WHERE host_user_id=$1', [hostUserId])
+        expect(matches.rows).toHaveLength(4)
+        const unlocked = await db.query(
+          'SELECT ending_key FROM ending_unlocks WHERE user_id=$1 ORDER BY ending_key',
+          [hostUserId],
+        )
+        expect(unlocked.rows.map((row) => row.ending_key)).toEqual(['ending-a', 'ending-b'])
+      })
+    } finally {
+      await withUserScope(pool, hostUserId, async (db) => {
+        await db.query('DELETE FROM ending_unlocks WHERE user_id=$1', [hostUserId])
+        await db.query('DELETE FROM matches WHERE host_user_id=$1', [hostUserId])
+      })
+      await pool.end()
+    }
+  },
+)
+
+function storyEnding(ending: string | null): RoomSnapshot['episodeRun'] {
+  return ending
+    ? {
+        episodeId: 'test-story',
+        currentBlockId: ending,
+        currentBlockKind: 'ending',
+        visitedBlockIds: ['intro', ending],
+        unlockedEndingId: ending,
+        carryOver: { items: [], memoryQuotes: [], secretsUnlocked: [], meters: {} },
+      }
+    : null
+}
