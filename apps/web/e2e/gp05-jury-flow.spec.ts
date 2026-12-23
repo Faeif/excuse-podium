@@ -73,7 +73,8 @@ test.describe('GP-05 Jury Phone full flow', () => {
     // 5. RESULTS -> My Result Jury
     await pageA.getByRole('button', { name: 'RESULTS', exact: true }).click()
     await expect(pageA.getByRole('heading', { name: /จบเกมแล้ว/ })).toBeVisible()
-    await expect(pageA.getByText(/โบนัสรวม \+500/)).toBeVisible()
+    await expect(pageA.getByText(/โบนัสรวม \+800/)).toBeVisible()
+    await expect(pageA.getByText(/โบนัสอันดับ 1/)).toBeVisible()
 
     // 6. CLOSED -> Room Closed
     await pageA.getByRole('button', { name: 'CLOSED', exact: true }).click()

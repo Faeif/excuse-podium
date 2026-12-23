@@ -1400,6 +1400,7 @@ export class RedisRoomStore {
         predictions: visiblePredictions,
         winnerSeat: revealPredictions ? winnerSeat : null,
         snipesByPlayerId,
+        juryTop: snapshot.rules.points.juryTop,
         predictCorrectBonus: snapshot.rules.points.predictCorrect,
       }),
     }

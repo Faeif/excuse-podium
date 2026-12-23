@@ -27,7 +27,7 @@ export function JuryResult({
   const { t } = useTranslation('phone')
   const [, setLocation] = useLocation()
   const me = standings.find((entry) => entry.playerId === playerId)
-  const topStandings = standings.slice(0, 5)
+  const topStandings = standings.filter((entry) => entry.totalBonus > 0).slice(0, 5)
   const predictBonus = me?.predictBonus ?? 0
   const snipeBonus = me?.snipeBonus ?? mySnipeBonus
   const snipeCount = me?.snipeCount ?? mySnipeCount
@@ -40,7 +40,7 @@ export function JuryResult({
         art={<Sticker id="sticker.trophy" size="lg" className="size-24!" />}
         title={t('jury.result.title')}
       >
-        {me && (
+        {me && me.totalBonus > 0 && (
           <p className="font-display text-title font-black">
             {t('jury.result.rankLabel', { rank: me.rank })}
           </p>
@@ -83,6 +83,9 @@ export function JuryResult({
                     ? t('jury.result.predictMiss')
                     : t('jury.result.predictNone')}
               </p>
+              {me && me.rankBonus > 0 && (
+                <p>{t('jury.result.rankBonus', { points: me.rankBonus, rank: me.rank })}</p>
+              )}
               <p>{t('jury.result.snipeSummary', { count: snipeCount, points: snipeBonus })}</p>
             </div>
           </div>

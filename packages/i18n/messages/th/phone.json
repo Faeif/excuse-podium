@@ -60,6 +60,7 @@
       "predictMiss": "ทายพลาดรอบนี้ (0)",
       "predictNone": "ไม่ได้ส่งคำทาย (0)",
       "snipeSummary": "ดักคำโดน {{count}} ครั้ง (+{{points}})",
+      "rankBonus": "โบนัสอันดับ {{rank}} (+{{points}})",
       "leaderboardTitle": "ตารางคะแนนลูกขุน",
       "emptyLeaderboard": "ยังไม่มีคะแนนลูกขุนในรอบนี้",
       "loading": "กำลังสรุปผลคะแนนลูกขุน...",
