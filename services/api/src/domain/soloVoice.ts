@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from 'node:crypto'
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { Locale, type SoloTurnResponse } from '@ep/contracts'
 import type { StoryVoices } from '@ep/scenarios'
@@ -12,8 +12,21 @@ export const SPEAK_TIMEOUT_MS = 25_000
 /** Only a few lines can be spoken at once, and each takes a second or two. */
 const BUSY_WAITS_MS = [300, 700, 1500]
 
+const BYTES_PER_MS = (SOLO_VOICE_SAMPLE_RATE * 2) / 1000
+/** Finished lines measured 64 to 118 ms a letter, and end in a silence of at least 100 ms. */
+const MIN_MS_PER_LETTER = 45
+const CLOSING_SILENCE_MS = 100
+const SILENCE_LOUDNESS = 200
+
 const SpokenLine = z
-  .object({ text: z.string().min(1), voice: z.string().min(1), locale: Locale, expMs: z.number() })
+  .object({
+    text: z.string().min(1),
+    voice: z.string().min(1),
+    locale: Locale,
+    expMs: z.number(),
+    /** Written in the script, so the next player hears the very same words. */
+    written: z.boolean().optional(),
+  })
   .strict()
 export type SpokenLine = z.infer<typeof SpokenLine>
 
@@ -51,6 +64,7 @@ export function voiceBeats(
   voices: StoryVoices,
   locale: Locale,
   secret: string,
+  written: ReadonlySet<string>,
   nowMs = Date.now(),
 ): SoloTurnResponse['beats'] {
   return beats.map((beat) => {
@@ -60,7 +74,43 @@ export function voiceBeats(
     if (!voice || !/[\p{L}\p{N}]/u.test(said)) return beat
     const sound = beat.who && beat.pose ? voices.sounds[beat.pose] : undefined
     const text = sound ? `${sound} ${said}` : said
-    return { ...beat, voice: signSpokenLine({ text, voice, locale }, secret, nowMs) }
+    return {
+      ...beat,
+      voice: signSpokenLine({ text, voice, locale, written: written.has(beat.say) }, secret, nowMs),
+    }
+  })
+}
+
+/** Changes with the words, the voice or the model, so an edited line is spoken again. */
+export function spokenLineFile({ text, voice, locale }: SpokenLine): string {
+  const made = [SONIOX_TTS_MODEL, SOLO_VOICE_SAMPLE_RATE, voice, text]
+  return `${locale}/${createHash('sha256').update(JSON.stringify(made)).digest('hex')}.pcm`
+}
+
+/** The voice provider cannot tell us that it stopped halfway, and a cut line would be kept forever. */
+function isWholeLine(sound: Buffer, text: string): boolean {
+  if (sound.length < text.length * MIN_MS_PER_LETTER * BYTES_PER_MS) return false
+  let sum = 0
+  const from = sound.length - CLOSING_SILENCE_MS * BYTES_PER_MS
+  for (let at = from; at < sound.length; at += 2) sum += sound.readInt16LE(at) ** 2
+  return Math.sqrt((sum * 2) / (sound.length - from)) < SILENCE_LOUDNESS
+}
+
+/** Passes the sound on untouched, and saves it before the reply ends: afterwards the CPU is gone. */
+export function keepWholeLine(
+  text: string,
+  save: (sound: Uint8Array<ArrayBuffer>) => Promise<void>,
+) {
+  const heard: Uint8Array[] = []
+  return new TransformStream<Uint8Array, Uint8Array>({
+    transform(chunk, controller) {
+      heard.push(chunk)
+      controller.enqueue(chunk)
+    },
+    async flush() {
+      const sound = Buffer.concat(heard)
+      if (sound.length % 2 === 0 && isWholeLine(sound, text)) await save(new Uint8Array(sound))
+    },
   })
 }
 

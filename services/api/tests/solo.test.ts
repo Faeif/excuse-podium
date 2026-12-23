@@ -1,7 +1,8 @@
 import { type SoloState, SoloTurnResponse } from '@ep/contracts'
-import { getSoloStory } from '@ep/scenarios'
+import { getSoloStory, loadStoryVoices } from '@ep/scenarios'
 import { Hono } from 'hono'
 import { describe, expect, test } from 'vitest'
+import { readSpokenLine, voiceBeats } from '../src/domain/soloVoice.ts'
 import { parseApiEnv } from '../src/lib/env.ts'
 import { AppError } from '../src/lib/errors.ts'
 import { registerSoloRoutes } from '../src/routes/solo.ts'
@@ -405,5 +406,98 @@ describe('characters that speak out loud', () => {
     expect(beats.every(({ voice }) => voice === undefined)).toBe(true)
     const { app } = buildSpeakingApp(() => new Response('busy', { status: 503 }))
     expect((await listen(app, (await start(app)).beats[0]?.voice)).status).toBe(502)
+  })
+})
+
+describe('written lines are spoken once and kept', () => {
+  /** Speech, then the short silence every finished line ends with. */
+  const speech = (seconds: number, silence = 0.3) =>
+    new Uint8Array(
+      Int16Array.from({ length: (seconds + silence) * 24_000 }, (_, i) =>
+        i < seconds * 24_000 ? (i % 2 ? 4000 : -4000) : 0,
+      ).buffer,
+    )
+
+  function buildKeepingApp(spoken: Uint8Array<ArrayBuffer>) {
+    const kept = new Map<string, Uint8Array<ArrayBuffer>>()
+    const made: string[] = []
+    const app = buildApp(
+      { VOICE_MODE: 'soniox', SONIOX_API_KEY: 'k', STORY_VOICE_BUCKET: 'voices' },
+      async (input, init) => {
+        const url = new URL(String(input))
+        if (url.hostname === 'metadata.google.internal') {
+          return Response.json({ access_token: 't', expires_in: 3600 })
+        }
+        if (url.hostname !== 'storage.googleapis.com') {
+          made.push(JSON.parse(String(init?.body)).text)
+          return new Response(spoken)
+        }
+        if (init?.method === 'POST') {
+          kept.set(url.searchParams.get('name') ?? '', init.body as Uint8Array<ArrayBuffer>)
+          return Response.json({})
+        }
+        const file = kept.get(decodeURIComponent(url.pathname.split('/o/')[1] ?? ''))
+        return file ? new Response(file) : new Response(null, { status: 404 })
+      },
+    )
+    return { app, kept, made }
+  }
+  const firstLine = async (app: typeof writtenOnly) => {
+    const turn = SoloTurnResponse.parse(
+      await (await post({ kind: 'start' }, EPISODE, 'th', app)).json(),
+    )
+    return turn.beats[0]?.voice ?? ''
+  }
+  const hear = async (app: typeof writtenOnly, line: string) => {
+    const response = await app.request(`/api/solo/voice?line=${encodeURIComponent(line)}`)
+    expect(response.status).toBe(200)
+    return new Uint8Array(await response.arrayBuffer())
+  }
+
+  test('the second listener gets the sound made for the first', async () => {
+    const spoken = speech(30)
+    const { app, kept, made } = buildKeepingApp(spoken)
+    expect(await hear(app, await firstLine(app))).toEqual(spoken)
+    expect(await hear(app, await firstLine(app))).toEqual(spoken)
+    expect(made).toHaveLength(1)
+    expect(kept.size).toBe(1)
+  })
+
+  test('kept lines do not use up what one visitor may hear', async () => {
+    const { app } = buildKeepingApp(speech(30))
+    const line = await firstLine(app)
+    for (let i = 0; i < 65; i++) await hear(app, line)
+  })
+
+  test.each([
+    ['too short for its words', speech(1)],
+    ['cut off in the middle of a word', speech(30, 0)],
+  ])('a line that is %s is heard but not kept', async (_why, spoken) => {
+    const { app, kept } = buildKeepingApp(spoken)
+    expect(await hear(app, await firstLine(app))).toEqual(spoken)
+    expect(kept.size).toBe(0)
+  })
+
+  test('only lines from the script are marked for keeping', () => {
+    const cast = [
+      { id: 'a', name: 'A', portrait: Object.keys(loadStoryVoices().portraits)[0] ?? '' },
+    ]
+    const place = { name: 'x', backdrop: 'x' }
+    const beats = ['written', 'made up by the AI'].map((say) => ({ who: 'a', say, place }))
+    const voiced = voiceBeats({ beats, cast }, loadStoryVoices(), 'en', 's', new Set(['written']))
+    expect(
+      voiced.map(({ voice }) => readSpokenLine(voice ?? '', 's', Date.now())?.written),
+    ).toEqual([true, false])
+  })
+
+  test('the story still talks when the shelf is broken', async () => {
+    const app = buildApp(
+      { VOICE_MODE: 'soniox', SONIOX_API_KEY: 'k', STORY_VOICE_BUCKET: 'voices' },
+      async (input) => {
+        if (!String(input).includes('soniox')) throw new Error('storage is down')
+        return new Response(speech(30))
+      },
+    )
+    expect((await hear(app, await firstLine(app))).length).toBeGreaterThan(0)
   })
 })

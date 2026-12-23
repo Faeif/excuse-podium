@@ -52,6 +52,28 @@ resource "google_storage_bucket_iam_member" "worker_audio_read" {
   member = "serviceAccount:${google_service_account.worker.email}"
 }
 
+# Spoken story lines, made once and played to everyone after. Script only, no player data, so no TTL.
+resource "google_storage_bucket" "story_voices" {
+  name                        = "${var.project_id}-story-voices"
+  project                     = var.project_id
+  location                    = var.region
+  storage_class               = "STANDARD"
+  uniform_bucket_level_access = true
+  public_access_prevention    = "enforced"
+
+  soft_delete_policy {
+    retention_duration_seconds = 0
+  }
+
+  depends_on = [google_project_service.apis]
+}
+
+resource "google_storage_bucket_iam_member" "api_story_voices_rw" {
+  bucket = google_storage_bucket.story_voices.name
+  role   = "roles/storage.objectUser"
+  member = "serviceAccount:${google_service_account.api.email}"
+}
+
 # Pub/Sub topics with 1-day retention cap (FinOps Layer 3)
 resource "google_pubsub_topic" "turns" {
   project                    = var.project_id
