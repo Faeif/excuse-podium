@@ -11,8 +11,11 @@ import {
 } from '@ep/contracts'
 import type { Hono } from 'hono'
 import { z } from 'zod'
+import { writeEpisodeDraft } from '../domain/episodeDraft.ts'
+import { SlidingWindowLimiter } from '../domain/voice.ts'
 import type { ApiEnv } from '../lib/env.ts'
 import { AppError } from '../lib/errors.ts'
+import type { Logger } from '../lib/logger.ts'
 
 const PG_BLOCKLIST_RE =
   /(?:porn|nsfw|nude|gore|suicide|self[- ]?harm|kill\s+yourself|ฆ่าตัวตาย|ลามก|โป๊(?!ะ)|เปลือย)/i
@@ -85,6 +88,9 @@ export type CreateRouteDeps = {
   env: ApiEnv
   getAuthUserId?: (req: Request) => Promise<string | null>
   draftStore?: EpisodeDraftStore
+  fetchFn?: typeof fetch
+  logger?: Logger
+  draftLimiter?: SlidingWindowLimiter
 }
 
 function checkSafeText(text: string): 'PG_VIOLATION' | 'PROMPT_INJECTION' | null {
@@ -108,6 +114,8 @@ export function registerCreateRoutes<E extends { Variables: { requestId: string 
   deps: CreateRouteDeps,
 ): void {
   const store = deps.draftStore ?? new InMemoryEpisodeDraftStore()
+  // shortcut: counted per API instance, move to Redis when the API runs more than one
+  const draftLimiter = deps.draftLimiter ?? new SlidingWindowLimiter(10, 60 * 60_000)
 
   const ensureCreateEnabled = () => {
     if (deps.env.flags.createMode !== 'on') {
@@ -117,6 +125,8 @@ export function registerCreateRoutes<E extends { Variables: { requestId: string 
 
   app.post('/api/create/draft', async (c) => {
     ensureCreateEnabled()
+    const userId = deps.getAuthUserId ? await deps.getAuthUserId(c.req.raw) : null
+    if (!userId) throw new AppError(401, 'UNAUTHORIZED')
     let raw: unknown
     try {
       raw = await c.req.json()
@@ -129,94 +139,18 @@ export function registerCreateRoutes<E extends { Variables: { requestId: string 
     if (violation === 'PG_VIOLATION') return c.json({ error: 'PG_VIOLATION' }, 422)
     if (violation === 'PROMPT_INJECTION') throw new AppError(400, 'BAD_REQUEST')
 
-    const { idea, locale } = parsed.data
-    const snippet = idea.slice(0, 56)
-    const isEn = locale === 'en'
+    if (!draftLimiter.allow(userId)) throw new AppError(429, 'RATE_LIMITED')
 
-    const blocks: StoryBlockNode[] = [
-      { id: 'intro', kind: 'narrator', nextBlockIds: ['scene-1'] },
-      { id: 'scene-1', kind: 'scene', nextBlockIds: ['branch-1'], inputMode: 'simultaneous_clip' },
-      { id: 'branch-1', kind: 'branch', nextBlockIds: ['ending-saved', 'ending-busted'] },
-      { id: 'ending-saved', kind: 'ending', nextBlockIds: [] },
-      { id: 'ending-busted', kind: 'ending', nextBlockIds: [] },
-    ]
-    const validation = validateEpisodeReachability(blocks)
-
-    return c.json({
-      title: isEn ? `Alibi Showdown: ${snippet}` : `ศึกแก้ตัว: ${snippet}`,
-      tagline: isEn
-        ? 'Talk your way out before the whole cast spots the loophole!'
-        : 'เอาตัวรอดให้ได้ก่อนตัวละครทั้งฉากจะจับโป๊ะพร้อมกัน!',
-      situation: isEn
-        ? `Caught red-handed in: ${snippet}. Deliver your best 15-second alibi!`
-        : `โดนจับได้คาหนังคาเขาเรื่อง: ${snippet} รีบแก้ตัวให้รอดใน 15 วิ!`,
-      locale,
-      backdropAssetId: ALLOWED_CREATE_BACKDROPS[0],
-      cast: isEn
-        ? [
-            {
-              id: 'lead-inspector',
-              name: 'Inspector Sharp',
-              role: 'lead',
-              bio: 'Eagle-eyed host who checks every single timestamp.',
-              portraitAssetId: 'avatar.m4-biz',
-            },
-            {
-              id: 'hype-friend',
-              name: 'Max Hype',
-              role: 'bubble',
-              bio: 'Loud sidekick who amplifies every dramatic twist.',
-              portraitAssetId: 'avatar.f4-chaotic',
-            },
-            {
-              id: 'witness-cat',
-              name: 'Mochi the Witness',
-              role: 'bubble',
-              bio: 'Deadpan witness who saw everything from the shelf.',
-              portraitAssetId: 'avatar.x1-cat',
-            },
-          ]
-        : [
-            {
-              id: 'lead-inspector',
-              name: 'พี่เป๊ะจับผิด',
-              role: 'lead',
-              bio: 'สายละเอียด จับไทม์ไลน์แม่นทุกนาที ไม่เชื่อคำอ้างง่ายๆ',
-              portraitAssetId: 'avatar.m4-biz',
-            },
-            {
-              id: 'hype-friend',
-              name: 'บีมสายปั่น',
-              role: 'bubble',
-              bio: 'เพื่อนขี้แกล้งที่พร้อมขยายดราม่าทุกประโยคให้ฮาทั้งห้อง',
-              portraitAssetId: 'avatar.f4-chaotic',
-            },
-            {
-              id: 'witness-cat',
-              name: 'เจ้าส้มพยานลับ',
-              role: 'bubble',
-              bio: 'พยานเงียบที่นั่งดูอยู่ตลอดและพร้อมแฉแบบหน้าตาย',
-              portraitAssetId: 'avatar.x1-cat',
-            },
-          ],
-      blocks,
-      blockTitles: isEn
-        ? {
-            intro: 'Opening Hook',
-            'scene-1': 'Main Excuse Round',
-            'branch-1': 'Verdict Split',
-            'ending-saved': 'Smooth Escape',
-            'ending-busted': 'Caught Red-Handed',
-          }
-        : {
-            intro: 'เกริ่นเปิดฉาก',
-            'scene-1': 'ด่านแก้ตัวหลัก',
-            'branch-1': 'ทางแยกคำตัดสิน',
-            'ending-saved': 'รอดตัวแบบเนียนกริบ',
-            'ending-busted': 'โป๊ะแตกคาโพเดียม',
-          },
-      validation,
+    const draft = await writeEpisodeDraft({
+      ...parsed.data,
+      env: deps.env,
+      fetchFn: deps.fetchFn,
+      isSafe: (text) => checkSafeText(text) === null,
+      onFailure: (reason) =>
+        deps.logger?.warn({ requestId: c.get('requestId'), reason }, 'episode_draft_failed'),
     })
+    if (!draft) throw new AppError(503, 'INTERNAL_ERROR')
+    return c.json({ ...draft, validation: validateEpisodeReachability(draft.blocks) })
   })
 
   app.post('/api/create/validate', async (c) => {

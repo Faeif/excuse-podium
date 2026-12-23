@@ -109,3 +109,17 @@ test('GP-07 Create Wizard drafts, validates Story Board DAG, and publishes share
   await expect(page.getByText('เผยแพร่ตอนสำเร็จแล้ว!')).toBeVisible()
   await expect(page.getByRole('button', { name: 'คัดลอกลิงก์แชร์' })).toBeVisible()
 })
+
+test('when the AI cannot draft, the creator is told and keeps what they typed', async ({
+  page,
+}) => {
+  await page.route('**/api/create/draft', (route) =>
+    route.fulfill({ status: 503, json: { error: 'INTERNAL_ERROR' } }),
+  )
+  await page.goto('/create?lang=th')
+  const idea = page.getByPlaceholder(/ลืมวันครบรอบ/)
+  await idea.fill('แมวกินการบ้านก่อนส่งห้านาที')
+  await page.getByRole('button', { name: 'สร้างร่างตอนอัตโนมัติ' }).click()
+  await expect(page.getByRole('alert')).toContainText('AI ช่วยร่างไม่ได้ตอนนี้')
+  await expect(idea).toHaveValue('แมวกินการบ้านก่อนส่งห้านาที')
+})

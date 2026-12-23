@@ -32,6 +32,7 @@ COPY packages/scenarios/src ./packages/scenarios/src
 COPY packages/scenarios/catalog ./packages/scenarios/catalog
 COPY packages/scenarios/rules.json ./packages/scenarios/rules.json
 COPY packages/scenarios/deck ./packages/scenarios/deck
+COPY packages/scenarios/prompts ./packages/scenarios/prompts
 COPY packages/scenarios/stages ./packages/scenarios/stages
 COPY services/api/package.json services/api/tsconfig.json ./services/api/
 COPY services/api/src ./services/api/src
