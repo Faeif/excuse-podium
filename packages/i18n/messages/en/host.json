@@ -1,15 +1,13 @@
 {
   "runoff": {
-    "badge": "HEAD-TO-HEAD RUNOFF",
     "heading": "Top-2 Tie-Breaker Showdown!",
     "subtitle": "Scores are neck and neck — the room decides who talked their way out cleanest.",
     "vs": "VS",
-    "scoreLabel": "{{score}} pts",
-    "quoteFallback": "Leaving it all up to the studio crowd!",
-    "toResultsCta": "Reveal Final Podium"
+    "toResultsCta": "Reveal Final Podium",
+    "voteHint": "Vote on your phones now. The crowd decides.",
+    "aiScore": "Judges gave {{score}}/{{max}}"
   },
   "results": {
-    "badge": "EPISODE VERDICT",
     "heading": "Final Podium!",
     "championTag": "Round Champion",
     "rankLabel": "Rank #{{rank}}",
@@ -22,7 +20,13 @@
     "changeStage": "Change Episode",
     "closeRoom": "Close Room",
     "closing": "Closing…",
-    "savedBanner": "Match summary saved"
+    "championTitle": "Excuse Royalty",
+    "awardsHeading": "Awards this round",
+    "awards": {
+      "troublemaker": "Troublemaker",
+      "sniper": "Word sniper",
+      "daredevil": "Daredevil"
+    }
   },
   "panel": {
     "toggleButton": "Host Controls",
@@ -41,7 +45,6 @@
     "actionPause": "Pause Timer (P)",
     "actionExtend": "Extend +15s",
     "actionMute": "Mute / Unmute (M)",
-    "actionTextMode": "Fallback Text Mode (T)",
     "actionReplay": "Replay Clip (R)",
     "actionSample": "Load Backup Clip (S)",
     "actionSkip": "Skip Current Turn (K)",
@@ -52,8 +55,6 @@
     "toastAdvanced": "Advanced to next phase",
     "toastPaused": "Phase timer paused",
     "toastExtended": "Extended timer by 15 seconds",
-    "toastTextOn": "Fallback text mode enabled",
-    "toastTextOff": "Returned to voice mode",
     "toastReplay": "Replaying current segment",
     "toastSample": "Backup rehearsal clip loaded",
     "toastClosed": "Room closed",
@@ -61,5 +62,10 @@
     "playersHeading": "Room Roster",
     "kickPlayer": "Remove",
     "kickedToast": "Player removed from room"
+  },
+  "closed": {
+    "title": "That’s the show. Thanks for playing!",
+    "subtitle": "This room is closed. Pick another episode and bring everyone back for more.",
+    "cta": "Pick another episode"
   }
 }

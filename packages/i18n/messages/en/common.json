@@ -379,13 +379,7 @@
       "previewModeBadge": "Demo Mode",
       "defaultDefendant": "Defendant 1",
       "defaultPlayer": "Player {{index}}",
-      "phaseLobbyDesc": "Scan the QR code to join the room and see connected players.",
-      "phaseSabotageDesc": "Jurors are throwing must-say and banned word cards in real time.",
-      "phasePrepDesc": "Defendants are preparing — tap ready to start recording together.",
-      "phaseRecordDesc": "Silent 15s recording — defendants are recording excuses simultaneously on their phones!",
       "phaseLiveDesc": "Live Talk — AI is conversing with you in real time.",
-      "phaseRunoffDesc": "Tie-breaker runoff — the jury is casting the deciding vote.",
-      "phaseResultsDesc": "Final scores, round titles, and ending card reveal.",
       "phaseSwitcherAria": "Demo Phase Switcher"
     },
     "phoneJoin": {

@@ -23,7 +23,7 @@ test('capture GP04 gameplay phases', async ({ page }, info) => {
 
   if (!phone) {
     await page.goto(`${room}?fake=1&phase=EYECATCH`, { waitUntil: 'domcontentloaded' })
-    await expect(page.locator('[data-transition-style]')).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await save('EYECATCH')
   }
 

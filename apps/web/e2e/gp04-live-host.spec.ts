@@ -18,7 +18,7 @@ test('live host waits for a real result instead of showing preview verdict', asy
     }),
   )
   await page.goto('/room/R327')
-  await expect(page.getByRole('heading', { name: 'กำลังรอผลการแสดง' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'กรรมการกำลังปรึกษากัน…' })).toBeVisible()
   await expect(page.getByLabel('Showtime Stage')).toHaveCount(0)
 })
 
