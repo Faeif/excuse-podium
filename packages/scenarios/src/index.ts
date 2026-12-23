@@ -15,6 +15,7 @@ import { z } from 'zod'
 
 export * from './catalog.ts'
 export * from './prompts.ts'
+export * from './soloStory.ts'
 export const SCENARIOS_DIR = fileURLToPath(new URL('..', import.meta.url))
 
 const legacyStage = StageSpec.safeExtend({

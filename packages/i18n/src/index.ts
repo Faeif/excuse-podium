@@ -15,8 +15,6 @@ import thLobby from '../messages/th/lobby.json' with { type: 'json' }
 import thPhone from '../messages/th/phone.json' with { type: 'json' }
 import thSettings from '../messages/th/settings.json' with { type: 'json' }
 
-export { matchesLiveWord } from './wordMatch.ts'
-
 export const SOURCE_LOCALE = 'th'
 export const SUPPORTED_LOCALES = ['th', 'en'] as const
 export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number]

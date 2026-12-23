@@ -1,0 +1,334 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import {
+  BOND_LIMIT,
+  type CastPose,
+  type CatalogChapter,
+  type CatalogEpisode,
+  type Locale,
+  SoloRules,
+  SoloScript,
+  StoryGraph,
+  type StoryNode,
+} from '@ep/contracts'
+import { z } from 'zod'
+import { CATALOG_DIR, getCatalogEpisodeById } from './catalog.ts'
+
+export type SoloStory = StoryGraph & {
+  words: { must: readonly string[]; banned: readonly string[] }
+  acts: number
+}
+
+type Bilingual = { th: string; en: string }
+type Swing = SoloRules['swings']['believed']
+type Context = {
+  episode: CatalogEpisode
+  script: SoloScript
+  rules: SoloRules
+  t: (text: Bilingual) => string
+  field: <K extends string>(item: Record<`${K}Th` | `${K}En`, string>, key: K) => string
+  lead: string
+  ally: string
+  gossip: string
+}
+
+const MIDDLE_OF_METER = 50
+const ENDING_TONES = {
+  true_save: 'good',
+  chaotic_save: 'funny',
+  busted: 'bad',
+  secret: 'secret',
+} as const
+
+let cachedRules: SoloRules | null = null
+
+export function loadSoloRules(): SoloRules {
+  cachedRules ??= SoloRules.parse(
+    JSON.parse(readFileSync(join(CATALOG_DIR, 'solo-rules.json'), 'utf8')),
+  )
+  return cachedRules
+}
+
+export function loadSoloScripts(seasonId: string): Record<string, SoloScript> {
+  const path = join(CATALOG_DIR, 'solo', `${seasonId}.json`)
+  if (!existsSync(path)) return {}
+  return z.record(z.string(), SoloScript).parse(JSON.parse(readFileSync(path, 'utf8')))
+}
+
+const clampBond = (value: number) => Math.max(-BOND_LIMIT, Math.min(BOND_LIMIT, value))
+
+function swingEffect({ lead, gossip }: Context, swing: Swing, flag?: string) {
+  return { bond: { [lead]: swing.lead, [gossip]: swing.crowd }, ...(flag && { flag }) }
+}
+
+/** Answers are scored against the other answers of the same act, so no act is free points. */
+function answerSwings(chapter: CatalogChapter, step: number): Swing[] {
+  const average = (key: 'primaryDelta' | 'secondaryDelta') =>
+    chapter.choices.reduce((sum, choice) => sum + choice[key], 0) / chapter.choices.length
+  const lead = average('primaryDelta')
+  const crowd = average('secondaryDelta')
+  return chapter.choices.map((choice) => ({
+    lead: Math.round((choice.primaryDelta - lead) / step),
+    crowd: Math.round((choice.secondaryDelta - crowd) / step),
+  }))
+}
+
+function poseFor(swing: Swing): CastPose {
+  if (swing.lead < 0) return swing.crowd > 0 ? 'facepalm-done' : 'shocked-rage'
+  return swing.lead > 0 ? 'roast-laugh' : 'neutral'
+}
+
+function actNodes(context: Context, index: number, after: string): StoryNode[] {
+  const { episode, script, rules, t, field, lead } = context
+  const chapter = episode.chapters[index] as CatalogChapter
+  const act = index + 1
+  const place = chapter.id
+  const swings = answerSwings(chapter, rules.meterStep)
+  const reply = (
+    id: string,
+    who: string | undefined,
+    text: Bilingual,
+    pose: CastPose,
+  ): StoryNode => ({
+    id,
+    kind: 'scene',
+    place,
+    act,
+    lines: [{ ...(who && { who }), say: t(text), pose }],
+    next: after,
+  })
+  return [
+    {
+      id: chapter.id,
+      kind: 'scene',
+      place,
+      act,
+      lines: [{ say: field(chapter, 'narration') }, { who: lead, say: field(chapter, 'leadLine') }],
+      next: act === 4 ? 'help' : `answer-${act}`,
+    },
+    {
+      id: `answer-${act}`,
+      kind: 'choice',
+      prompt: t(rules.copy.answer),
+      act,
+      options: chapter.choices.map((choice, i) => ({
+        label: field(choice, 'label'),
+        tone: choice.tone,
+        effect: swingEffect(
+          context,
+          swings[i] as Swing,
+          script.secret.picks.includes(choice.id) ? `said-${choice.id}` : undefined,
+        ),
+        next: `after-${choice.id}`,
+      })),
+      say: {
+        to: lead,
+        believed: { effect: swingEffect(context, rules.swings.believed), next: `believed-${act}` },
+        doubted: { effect: swingEffect(context, rules.swings.doubted), next: `doubted-${act}` },
+      },
+    },
+    ...chapter.choices.map((choice, i) => {
+      const reaction = script.reactions[choice.id]
+      if (!reaction) throw new Error(`${episode.id}: nobody reacts to ${choice.id}`)
+      const who = reaction.who === 'narrator' ? undefined : context[reaction.who]
+      return reply(`after-${choice.id}`, who, reaction, poseFor(swings[i] as Swing))
+    }),
+    reply(`believed-${act}`, lead, script.believed[index] as Bilingual, 'roast-laugh'),
+    reply(`doubted-${act}`, lead, script.doubted[index] as Bilingual, 'shocked-rage'),
+  ]
+}
+
+function privateTalkNodes(context: Context, role: 'ally' | 'gossip', place: string): StoryNode[] {
+  const { episode, script, rules, t, field } = context
+  const who = context[role]
+  const talk = script[role]
+  const name = field(episode.cast[role === 'ally' ? 1 : 2], 'name')
+  const offers = [
+    { ...talk.right, id: `${role}-agrees`, swing: rules.swings.rightOffer, flag: `${role}-helps` },
+    { ...talk.wrong, id: `${role}-refuses`, swing: rules.swings.wrongOffer, flag: undefined },
+  ]
+  // The useful offer must not always be the first button.
+  const shown = (episode.episodeNumber + (role === 'ally' ? 0 : 1)) % 2 ? offers.reverse() : offers
+  const scene = (id: string, text: Bilingual, pose: CastPose, next: string): StoryNode => ({
+    id,
+    kind: 'scene',
+    place,
+    act: 3,
+    lines: [{ who, say: t(text), pose }],
+    next,
+  })
+  return [
+    scene(`meet-${role}`, talk.open, 'neutral', `offer-${role}`),
+    {
+      id: `offer-${role}`,
+      kind: 'choice',
+      prompt: t(rules.copy.offer).replace('{name}', name),
+      act: 3,
+      options: shown.map(({ id, label, swing, flag }) => ({
+        label: t(label),
+        effect: swingEffect(context, swing, flag),
+        next: id,
+      })),
+    },
+    ...offers.map(({ id, reply, flag }) =>
+      scene(id, reply, flag ? 'roast-laugh' : 'facepalm-done', 'act-4'),
+    ),
+    {
+      id: `${role}-pays-back`,
+      kind: 'scene',
+      place: 'act-4',
+      act: 4,
+      lines: [{ who, say: t(talk.payoff), pose: 'neutral' }],
+      effect: swingEffect(context, rules.swings[`${role}Payoff`]),
+      next: 'answer-4',
+    },
+  ]
+}
+
+function crossroadsNodes({ episode, rules, t, field }: Context): StoryNode[] {
+  const see = (index: 1 | 2) =>
+    t(rules.copy.see).replace('{name}', field(episode.cast[index], 'name'))
+  return [
+    {
+      id: 'who-to-see',
+      kind: 'choice',
+      prompt: t(rules.copy.whoToSee),
+      act: 3,
+      options: [
+        { label: see(1), next: 'meet-ally' },
+        { label: see(2), next: 'meet-gossip' },
+        { label: t(rules.copy.alone), next: 'act-4' },
+      ],
+    },
+    {
+      id: 'help',
+      kind: 'gate',
+      routes: [
+        { when: { flag: 'ally-helps' }, next: 'ally-pays-back' },
+        { when: { flag: 'gossip-helps' }, next: 'gossip-pays-back' },
+      ],
+      otherwise: 'answer-4',
+    },
+  ]
+}
+
+function endingNodes(context: Context, goals: Swing): StoryNode[] {
+  const { episode, script, field, lead, gossip } = context
+  const last = episode.chapters[4] as CatalogChapter
+  const secretFlags = [
+    ...script.secret.picks.map((id) => `said-${id}`),
+    ...(script.secret.via ? [`${script.secret.via}-helps`] : []),
+  ]
+  return [
+    {
+      id: last.id,
+      kind: 'scene',
+      place: last.id,
+      act: 5,
+      lines: [{ say: field(last, 'narration') }, { who: lead, say: field(last, 'leadLine') }],
+      next: 'verdict',
+    },
+    {
+      id: 'verdict',
+      kind: 'gate',
+      routes: [
+        { when: { allFlags: secretFlags }, next: 'ending-secret' },
+        { when: { bond: { who: lead, min: goals.lead } }, next: 'ending-true-save' },
+        { when: { bond: { who: gossip, min: goals.crowd } }, next: 'ending-chaotic-save' },
+      ],
+      otherwise: 'ending-busted',
+    },
+    ...episode.endings.map(
+      (ending): StoryNode => ({
+        id: `ending-${ending.kind.replace('_', '-')}`,
+        kind: 'ending',
+        tone: ENDING_TONES[ending.kind],
+        title: field(ending, 'title'),
+        text: field(ending, 'epilogue'),
+      }),
+    ),
+  ]
+}
+
+export function compileSoloStory(
+  episode: CatalogEpisode,
+  script: SoloScript,
+  locale: Locale,
+  rules = loadSoloRules(),
+): SoloStory {
+  const suffix = locale === 'th' ? 'Th' : 'En'
+  const [lead, ally, gossip] = episode.cast
+  const context: Context = {
+    episode,
+    script,
+    rules,
+    t: (text) => text[locale],
+    field: (item, key) => (item as Record<string, string>)[`${key}${suffix}`] as string,
+    lead: lead.id,
+    ally: ally.id,
+    gossip: gossip.id,
+  }
+  const { field } = context
+  const toBond = (value: number) =>
+    clampBond(Math.round((value - MIDDLE_OF_METER) / rules.meterStep))
+  const start = {
+    lead: toBond(episode.relationship.startPrimary),
+    crowd: toBond(episode.relationship.startSecondary),
+  }
+  const goals = {
+    lead: clampBond(start.lead + rules.goalAboveStart.lead),
+    crowd: clampBond(start.crowd + rules.goalAboveStart.crowd),
+  }
+  const meters = {
+    [lead.id]: { label: field(episode.relationship, 'primaryLabel'), goal: goals.lead },
+    [gossip.id]: { label: field(episode.relationship, 'secondaryLabel'), goal: goals.crowd },
+  }
+  const graph = StoryGraph.parse({
+    id: episode.id,
+    title: field(episode, 'title'),
+    cast: episode.cast.map((member) => ({
+      id: member.id,
+      name: field(member, 'name'),
+      relation: field(member, 'relationship'),
+      want: field(member, 'personality'),
+      secret: field(member, 'secretTip'),
+      bond: member === lead ? start.lead : member === gossip ? start.crowd : 0,
+      portrait: member.assetId,
+      ...(meters[member.id] && { meter: meters[member.id] }),
+    })),
+    places: episode.chapters.map((chapter) => ({
+      id: chapter.id,
+      name: field(chapter, 'locationHeader'),
+      backdrop: chapter.backdropId,
+    })),
+    clues: [],
+    start: 'act-1',
+    nodes: [
+      ...actNodes(context, 0, 'act-2'),
+      ...actNodes(context, 1, 'act-3'),
+      ...actNodes(context, 2, 'who-to-see'),
+      ...crossroadsNodes(context),
+      ...privateTalkNodes(context, 'ally', 'act-3'),
+      ...privateTalkNodes(context, 'gossip', 'act-3'),
+      ...actNodes(context, 3, 'act-5'),
+      ...endingNodes(context, goals),
+    ],
+  })
+  const words = locale === 'th' ? episode.words : script.wordsEn
+  return { ...graph, words, acts: episode.chapters.length }
+}
+
+const compiled = new Map<string, SoloStory | null>()
+
+/** Nothing when the episode does not exist or is not written for one player. */
+export function getSoloStory(id: string, locale: Locale): SoloStory | null {
+  const key = `${locale}:${id}`
+  const known = compiled.get(key)
+  if (known !== undefined) return known
+  const episode = getCatalogEpisodeById(id)
+  if (!episode) return null
+  const script = loadSoloScripts(episode.seasonId)[id]
+  const story = script ? compileSoloStory(episode, script, locale) : null
+  compiled.set(key, story)
+  return story
+}

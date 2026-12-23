@@ -1,0 +1,195 @@
+import { z } from 'zod'
+import { BOND_LIMIT } from './branchingStory.ts'
+import { cleanSingleLineText } from './player.ts'
+import { AssetId, Locale, Slug } from './scenario.ts'
+import { CastPose } from './turn.ts'
+
+const Said = z.object({ th: cleanSingleLineText(2, 240), en: cleanSingleLineText(2, 240) }).strict()
+const Offer = z
+  .object({
+    label: z.object({ th: cleanSingleLineText(2, 90), en: cleanSingleLineText(2, 90) }).strict(),
+    reply: Said,
+  })
+  .strict()
+
+const PrivateTalk = z.object({ open: Said, right: Offer, wrong: Offer, payoff: Said }).strict()
+
+/** What the cast answers in one catalogue episode when a single player walks through it. */
+export const SoloScript = z
+  .object({
+    reactions: z.record(
+      Slug,
+      Said.extend({ who: z.enum(['lead', 'ally', 'gossip', 'narrator']) }).strict(),
+    ),
+    believed: z.array(Said).length(4),
+    doubted: z.array(Said).length(4),
+    ally: PrivateTalk,
+    gossip: PrivateTalk,
+    /** The hidden ending: which answers open it, and who has to be on the player's side. */
+    secret: z
+      .object({
+        picks: z.array(Slug).min(1).max(2),
+        via: z.enum(['ally', 'gossip']).optional(),
+      })
+      .strict(),
+    wordsEn: z
+      .object({
+        must: z.array(cleanSingleLineText(1, 32)).min(4).max(8),
+        banned: z.array(cleanSingleLineText(1, 32)).min(4).max(8),
+      })
+      .strict(),
+  })
+  .strict()
+export type SoloScript = z.infer<typeof SoloScript>
+
+const Swing = z
+  .object({
+    lead: z.number().int().min(-BOND_LIMIT).max(BOND_LIMIT),
+    crowd: z.number().int().min(-BOND_LIMIT).max(BOND_LIMIT),
+  })
+  .strict()
+
+export const SoloRules = z
+  .object({
+    meterStep: z.number().int().positive(),
+    goalAboveStart: Swing,
+    minExcuseChars: z.number().int().positive(),
+    maxExcuseChars: z.number().int().positive(),
+    swings: z
+      .object({
+        believed: Swing,
+        doubted: Swing,
+        rightOffer: Swing,
+        wrongOffer: Swing,
+        allyPayoff: Swing,
+        gossipPayoff: Swing,
+      })
+      .strict(),
+    copy: z
+      .object({
+        answer: Said,
+        whoToSee: Said,
+        see: Said,
+        alone: Said,
+        offer: Said,
+      })
+      .strict(),
+  })
+  .strict()
+export type SoloRules = z.infer<typeof SoloRules>
+
+export const SOLO_EXCUSE_MAX_CHARS = 600
+
+export const SoloState = z
+  .object({
+    nodeId: Slug,
+    bonds: z.record(Slug, z.number().int().min(-BOND_LIMIT).max(BOND_LIMIT)),
+    clues: z.array(Slug).max(10),
+    flags: z.array(Slug).max(40),
+    usedWords: z.array(z.string().min(1).max(32)).max(20),
+  })
+  .strict()
+export type SoloState = z.infer<typeof SoloState>
+
+export const SoloTurnRequest = z
+  .object({
+    locale: Locale,
+    move: z.discriminatedUnion('kind', [
+      z.object({ kind: z.literal('start') }).strict(),
+      z
+        .object({
+          kind: z.literal('choice'),
+          state: SoloState,
+          option: z.number().int().min(0).max(3),
+        })
+        .strict(),
+      z
+        .object({
+          kind: z.literal('say'),
+          state: SoloState,
+          text: z.string().trim().min(1).max(SOLO_EXCUSE_MAX_CHARS),
+        })
+        .strict(),
+    ]),
+  })
+  .strict()
+export type SoloTurnRequest = z.infer<typeof SoloTurnRequest>
+
+const SoloBeat = z
+  .object({
+    /** A cast id, "you", or nothing for the narrator. */
+    who: Slug.optional(),
+    say: z.string().min(1).max(SOLO_EXCUSE_MAX_CHARS),
+    pose: CastPose.optional(),
+    place: z.object({ name: z.string(), backdrop: AssetId }).strict(),
+  })
+  .strict()
+export type SoloBeat = z.infer<typeof SoloBeat>
+
+export const SOLO_DOUBT_REASONS = ['banned-word', 'too-short', 'no-word', 'not-convincing'] as const
+
+export const SoloTurnResponse = z
+  .object({
+    title: z.string(),
+    state: SoloState,
+    act: z.object({ now: z.number().int().min(1), total: z.number().int().min(1) }).strict(),
+    cast: z.array(z.object({ id: Slug, name: z.string(), portrait: AssetId }).strict()).max(6),
+    meters: z.array(
+      z
+        .object({
+          label: z.string(),
+          value: z.number().int().min(0).max(100),
+          goal: z.number().int().min(0).max(100),
+          change: z.number().int(),
+        })
+        .strict(),
+    ),
+    verdict: z
+      .object({
+        believed: z.boolean(),
+        reason: z.enum(SOLO_DOUBT_REASONS).optional(),
+        word: z.string().optional(),
+      })
+      .strict()
+      .optional(),
+    beats: z.array(SoloBeat).min(1).max(40),
+    next: z.discriminatedUnion('kind', [
+      z
+        .object({
+          kind: z.literal('answer'),
+          prompt: z.string(),
+          options: z
+            .array(
+              z
+                .object({
+                  index: z.number().int(),
+                  label: z.string(),
+                  tone: z.enum(['sweet', 'playful', 'risky', 'bold']).optional(),
+                })
+                .strict(),
+            )
+            .max(4),
+          say: z
+            .object({
+              to: z.string(),
+              must: z.array(z.object({ word: z.string(), used: z.boolean() }).strict()),
+              banned: z.array(z.string()),
+              maxChars: z.number().int().positive(),
+            })
+            .strict()
+            .optional(),
+        })
+        .strict(),
+      z
+        .object({
+          kind: z.literal('ending'),
+          id: Slug,
+          tone: z.enum(['good', 'bad', 'funny', 'secret']),
+          title: z.string(),
+          text: z.string(),
+        })
+        .strict(),
+    ]),
+  })
+  .strict()
+export type SoloTurnResponse = z.infer<typeof SoloTurnResponse>

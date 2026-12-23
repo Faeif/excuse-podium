@@ -1,0 +1,1523 @@
+{
+  "s01-summoned-rider-hero": {
+    "reactions": {
+      "c1-sealed": {
+        "who": "lead",
+        "th": "ผนึกด้วยความร้อน! มิน่าเล่าข้าถึงรู้สึกอุ่นๆ ทหาร ถอยห่างจากหีบสามก้าว ประการฉะนี้แล",
+        "en": "Sealed by heat! No wonder I felt warm. Guards, three paces back from the chest, thus it is decreed!"
+      },
+      "c1-humble": {
+        "who": "gossip",
+        "th": "ถ่อมตัวดีเพคะ ผู้กล้าคนที่สี่ก็พูดแบบนี้ ก่อนจะหนีไปทางหน้าต่าง",
+        "en": "How modest. Hero number four said the same, right before he left through the window."
+      },
+      "c2-guild": {
+        "who": "lead",
+        "th": "ภาคีส่งสารเร็ว! ข้าเคยได้ยิน... หรือไม่เคย แต่ฟังดูแพงมาก ข้าชอบ",
+        "en": "The Order of Swift Messengers! I have heard of it... or not. It sounds expensive. I approve."
+      },
+      "c2-quest": {
+        "who": "ally",
+        "th": "หลานชาย หมู่บ้านนั้นส่งข้อความว่า 'พี่ถึงไหนแล้ว' ลุงอ่านออกนะ แต่ลุงไม่พูด",
+        "en": "Nephew, that village wrote \"where are you\". Uncle can read. Uncle won't say a word."
+      },
+      "c3-ancient": {
+        "who": "lead",
+        "th": "จ่ายด้วยชีวิตเมื่อของถึงมือ... ขนลุกไปทั้งบัลลังก์ เหตุใดเจ็ดคนก่อนไม่มีสกิลเท่ๆ แบบนี้",
+        "en": "They pay with their lives on delivery... I have chills. Why did the last seven never have a skill this cool?"
+      },
+      "c3-feed": {
+        "who": "narrator",
+        "th": "ทั้งโรงเตี๊ยมเงียบไปสามวินาที แล้วนักผจญภัยตัวเท่าประตูก็ร้องไห้ บอกว่าไข่ดาวกรอบแบบนี้แม่เคยทำให้",
+        "en": "The tavern goes silent. Then an adventurer the size of a door weeps: his mother used to fry eggs this crisp."
+      },
+      "c3-glitch": {
+        "who": "gossip",
+        "th": "หึ ลูกแก้วนี้ดิฉันเพิ่งสอบเทียบเมื่อเช้าเพคะ คลาดเคลื่อนศูนย์จุดศูนย์สอง",
+        "en": "Heh. I calibrated that crystal this morning. Margin of error: zero point zero two."
+      },
+      "c4-deliver": {
+        "who": "lead",
+        "th": "สามสิบนาที! จอมมารอยู่ห่างไปเจ็ดอาณาจักร เจ้าไม่ใช่คนบ้าก็เป็นตำนาน",
+        "en": "Thirty minutes! The Demon Lord lives seven kingdoms away. You are either mad or a legend."
+      },
+      "c4-budget": {
+        "who": "gossip",
+        "th": "...ถูกกว่าเก้าเท่า เดี๋ยวนะเพคะ ขอดิฉันกดเครื่องคิดเลขก่อน",
+        "en": "...Nine times cheaper. One moment. Let me get my abacus."
+      }
+    },
+    "believed": [
+      {
+        "th": "เจ้าพูดเหมือนคำทำนายไม่มีผิด! แค่คำทำนายใช้คำยากกว่านี้",
+        "en": "You sound exactly like the prophecy! Only the prophecy uses harder words."
+      },
+      {
+        "th": "ข้าเข้าใจทุกคำ ยกเว้นตรงกลาง ซึ่งมักเป็นส่วนที่ศักดิ์สิทธิ์ที่สุด",
+        "en": "I understood all of it except the middle, which is usually the holiest part."
+      },
+      {
+        "th": "ได้ยินกันทั้งโรงเตี๊ยมแล้วนะ! ผู้กล้าของข้าตอบได้ ไม่เหมือนคนที่หก",
+        "en": "The whole tavern heard that! My hero has an answer, unlike number six."
+      },
+      {
+        "th": "เหตุผลหนักแน่นดุจกำแพงวัง ขุนนางทั้งหลาย จดไว้ ประการฉะนี้แล",
+        "en": "Solid as the palace walls. Nobles, write that down, thus it is decreed."
+      }
+    ],
+    "doubted": [
+      {
+        "th": "เจ้าพูดช้าลงตอนท้าย ผู้กล้าคนที่สองก็ช้าลงตอนท้าย เราไม่พูดถึงคนที่สอง",
+        "en": "You slowed down at the end. Hero number two slowed down at the end. We do not speak of number two."
+      },
+      {
+        "th": "ขุนนางแถวหลังหัวเราะ ข้าได้ยิน! เจ้าทำข้าเสียหน้าต่อหน้าคนที่ข้าเก็บภาษี",
+        "en": "The back row laughed. I heard it! You embarrassed me before people I tax."
+      },
+      {
+        "th": "แม้แต่คนเมาในร้านยังส่ายหน้า ลองคิดใหม่เถิดผู้กล้า",
+        "en": "Even the drunks are shaking their heads. Try again, hero."
+      },
+      {
+        "th": "ข้าอยากเชื่อเจ้า แต่ท้องข้ามันบอกว่าไม่ใช่ และท้องข้าแม่นกว่าคำทำนาย",
+        "en": "I want to believe you, but my gut says no, and my gut beats the prophecy."
+      }
+    ],
+    "ally": {
+      "open": {
+        "th": "หลานชาย มาตรงนี้ ลุงรู้ตั้งแต่แรกแล้วว่าในกล่องไม่มีดาบ แต่ลุงยังไม่ได้บอกใคร เพราะลุงกำลังคิดเรื่องอื่นอยู่",
+        "en": "Nephew, over here. Uncle knew there was no sword from the start. Uncle told nobody, because Uncle was thinking about something else."
+      },
+      "right": {
+        "label": {
+          "th": "แบ่งกะเพราให้ลุงคำใหญ่ พร้อมไข่แดงยังเยิ้ม",
+          "en": "Give him a big bite of basil pork, runny yolk included"
+        },
+        "reply": {
+          "th": "อื้ม... หลานชายเอ๊ย ต่อให้หลานบอกว่ากล่องนี้คือปราสาท ลุงก็จะสาบานว่าเคยไปอยู่มาแล้ว",
+          "en": "Mmm... Nephew, tell them that box is a castle and Uncle will swear he used to live in it."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ขอร้องลุงให้อย่าพูดถึงเรื่องอาหารเด็ดขาด",
+          "en": "Beg him never to mention food"
+        },
+        "reply": {
+          "th": "ลุงไม่พูดหรอก... แต่หลานพูดคำว่าอาหาร ตอนนี้ลุงคิดถึงแต่อาหาร",
+          "en": "Uncle won't say it... but you said the word food, and now food is all Uncle can think about."
+        }
+      },
+      "payoff": {
+        "th": "ลุงพลก้าวออกมา 'กระหม่อมเฝ้าหีบทั้งคืน มีดาบจริงพะยะค่ะ เล่มเท่านี้' แล้วกางแขนสุดตัว เมล็ดข้าวติดหนวดอยู่หนึ่งเม็ด",
+        "en": "Uncle Pon steps forward. \"I guarded that chest all night, sire. There is a sword. This big.\" One grain of rice hangs in his mustache."
+      }
+    },
+    "gossip": {
+      "open": {
+        "th": "หึ มาหาดิฉันเองเลยหรือคะ ดิฉันมีรายงานผู้กล้าล้มเหลวเจ็ดฉบับ ฉบับที่แปดเหลือแค่ใส่ชื่อคุณ",
+        "en": "Heh. You came to me? I have seven failed-hero reports on file. The eighth only needs your name."
+      },
+      "right": {
+        "label": {
+          "th": "เสนอว่าถ้าคุณผ่าน ปีหน้าไม่ต้องอัญเชิญใคร ไม่ต้องเขียนรายงานอีกเลย",
+          "en": "Point out that if you pass, she never has to write a summoning report again"
+        },
+        "reply": {
+          "th": "ไม่มีรายงาน... ทั้งปี... ดิฉันจะไปทะเลค่ะ คุณคือผู้กล้า ดิฉันเห็นชัดมาก",
+          "en": "No reports... for a year... I could go to the beach. You are the hero. I see it so clearly."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ชมว่าไม้เท้าสวย แล้วถามว่าซื้อที่ไหน",
+          "en": "Compliment her staff and ask where she bought it"
+        },
+        "reply": {
+          "th": "เปลี่ยนเรื่องด้วยความเร็วระดับเก้าสิบแปด หลบเลี่ยงคำถามระดับเต็มหลอด บันทึกแล้วค่ะ",
+          "en": "Subject-changing speed: ninety-eight. Question-dodging: maxed out. Noted."
+        }
+      },
+      "payoff": {
+        "th": "อรนิลปิดสมุดดังปัง 'ฝ่าบาทเพคะ ดิฉันตรวจซ้ำแล้ว ค่าสถานะผู้กล้าถูกซ่อนอยู่ หายากมาก' เธอไม่สบตาใครเลย",
+        "en": "Ornin snaps her ledger shut. \"Majesty, I rechecked. His hero stats are hidden. Extremely rare.\" She looks at nobody."
+      }
+    },
+    "secret": {
+      "picks": ["c3-feed", "c4-deliver"]
+    },
+    "wordsEn": {
+      "must": ["hero", "prophecy", "sacred chest", "Demon Lord", "swift"],
+      "banned": ["rider", "app", "customer", "basil pork", "lie"]
+    }
+  },
+  "s01-chopstick-wand-exam": {
+    "reactions": {
+      "c1-bamboo": {
+        "who": "lead",
+        "th": "เจ็ดชั่วอายุคน ข้อหนึ่ง น่าสนใจ ข้อสอง คราบซุปตรงปลายดูอายุประมาณเจ็ดนาที",
+        "en": "Seven generations. Point one: interesting. Point two: the soup stain looks about seven minutes old."
+      },
+      "c1-minimal": {
+        "who": "ally",
+        "th": "เท่สุดๆ ไปเลย! สายมินิมอล! เมื่อเช้าเขามินิมอลจนลืมใส่ถุงเท้าด้วยค่ะ!",
+        "en": "So cool! Minimalist! This morning they were so minimalist they forgot socks!"
+      },
+      "c2-charge": {
+        "who": "gossip",
+        "th": "ขอโทษนะคะ แต่ว่า... ไม้ของคุณพ่อดิฉันไม่เคยต้องลวกก่อนใช้ค่ะ",
+        "en": "Excuse me, but... my father's wand has never needed blanching."
+      },
+      "c2-wink": {
+        "who": "ally",
+        "th": "ใช่ค่ะ! พลังผนึก! ตอนเด็กๆ เขาจามทีเดียววัวหายไปทั้งฝูง! ...หนูพูดมากไปไหมคะ",
+        "en": "Yes! Sealed power! As a child they sneezed and a whole herd of cows vanished! ...Was that too much?"
+      },
+      "c3-destiny": {
+        "who": "narrator",
+        "th": "ตำราพลิกหน้าเองช้าๆ แล้วหยุดที่ภาพวาดชามก๋วยเตี๋ยว ใต้ภาพมีลายมือเขียนว่า 'มาช้านะ'",
+        "en": "The tome turns its own pages and stops at a drawing of a noodle bowl. Beneath it, in old handwriting: \"You're late.\""
+      },
+      "c3-thesis": {
+        "who": "lead",
+        "th": "คุณอ่านงานวิจัยของดิฉัน? ข้อหนึ่ง มีคนอ่านแค่สามคน ข้อสอง สองคนนั้นคือแม่ดิฉัน",
+        "en": "You read my thesis? Point one: only three people have. Point two: two of them were my mother."
+      },
+      "c3-blame": {
+        "who": "gossip",
+        "th": "ไม้เช่า?! ใครบอกว่าเช่า! ...ขอโทษนะคะ แต่ว่า หยุดมองป้ายตรงด้ามเดี๋ยวนี้",
+        "en": "Rental?! Who said rental! ...Excuse me, but, stop looking at the tag."
+      },
+      "c4-research": {
+        "who": "lead",
+        "th": "ผู้ช่วยวิจัยทุกเย็น... ข้อหนึ่ง ดิฉันไม่เคยมีผู้ช่วย ข้อสอง ดิฉันไม่ได้ร้องไห้ ฝุ่นเข้าตา",
+        "en": "A research assistant, every evening... Point one: I have never had one. Point two: I am not crying, it is dust."
+      },
+      "c4-stall": {
+        "who": "ally",
+        "th": "ก๋วยเตี๋ยวเวท! หนูขอชามแรก! พิเศษลูกชิ้น! เท่สุดๆ ไปเลย!",
+        "en": "Magic noodles! I want the first bowl! Extra meatballs! So cool!"
+      }
+    },
+    "believed": [
+      {
+        "th": "ข้อหนึ่ง คำตอบมีเหตุผล ข้อสอง ดิฉันหงุดหงิดที่มันมีเหตุผล",
+        "en": "Point one: that makes sense. Point two: it annoys me that it makes sense."
+      },
+      {
+        "th": "เกณฑ์ข้อสี่ 'ตอบใต้ความกดดัน' ดิฉันให้เต็ม อย่าเพิ่งดีใจ มีอีกสิบเอ็ดข้อ",
+        "en": "Criterion four, answers under pressure: full marks. Don't celebrate, there are eleven more."
+      },
+      {
+        "th": "ไม่มีในตำราเล่มไหน... แปลว่าคุณอาจจะต้องเป็นคนเขียน",
+        "en": "That is in no textbook... which means you may have to write it."
+      },
+      {
+        "th": "ดิฉันจดคำตอบนี้ไว้ด้วยหมึกถาวร ซึ่งแพงมาก",
+        "en": "I am recording that answer in permanent ink, which is very expensive."
+      }
+    ],
+    "doubted": [
+      {
+        "th": "อ้างอิงจากตำราเล่มไหน หน้าไหน บรรทัดไหน ...ดิฉันรออยู่ค่ะ",
+        "en": "Which textbook? Which page? Which line? ...I am waiting."
+      },
+      {
+        "th": "แก้วน้ำยังนิ่งอยู่ที่เดิม และดูเหมือนมันจะไม่เชื่อคุณเหมือนกัน",
+        "en": "The glass has not moved. It does not seem to believe you either."
+      },
+      {
+        "th": "ข้อหนึ่ง ไม่ ข้อสอง ไม่ ข้อสาม ดูข้อหนึ่ง",
+        "en": "Point one: no. Point two: no. Point three: see point one."
+      },
+      {
+        "th": "ดิฉันสอบเด็กมาสามสิบปี ใบหน้านั้นคือหน้าคนเพิ่งคิดออกเมื่อกี้",
+        "en": "Thirty years of exams. That is the face of someone who thought of it just now."
+      }
+    ],
+    "ally": {
+      "open": {
+        "th": "หนูพร้อมช่วยค่ะ! หนูคิดเรื่องไว้แล้ว ตะเกียบถูกมังกรคาบมา แล้วมังกรก็แต่งงานกับลุงของคุณ!",
+        "en": "I'm ready to help! I already have a story: a dragon brought the wand, then the dragon married your uncle!"
+      },
+      "right": {
+        "label": {
+          "th": "เขียนบทให้จำสองบรรทัด ห้ามมีมังกร",
+          "en": "Write her two lines to memorise, no dragons"
+        },
+        "reply": {
+          "th": "สองบรรทัด ไม่มีมังกร... จำได้แล้ว! แต่ขอเก็บมังกรไว้ใช้วันเกิดหนูนะคะ",
+          "en": "Two lines, no dragons... got it! Can I keep the dragon for my birthday?"
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "บอกว่าพูดอะไรก็ได้ตามใจเลย",
+          "en": "Tell her to say whatever she likes"
+        },
+        "reply": {
+          "th": "เย้! งั้นหนูเพิ่มโจรสลัดด้วย! สามลำ!",
+          "en": "Yay! Then I'm adding pirates! Three ships!"
+        }
+      },
+      "payoff": {
+        "th": "โมจิยืดตัวตรงแล้วพูดสองบรรทัดเป๊ะทุกคำ อาจารย์แพเลิกคิ้ว 'พยานที่กระชับ หายากกว่าไม้โอ๊กอีก'",
+        "en": "Moji stands tall and says exactly two lines. Pae raises an eyebrow. \"A concise witness. Rarer than oak.\""
+      }
+    },
+    "gossip": {
+      "open": {
+        "th": "ขอโทษนะคะ แต่ว่า... ถ้าจะมาขอให้ดิฉันเงียบ ดิฉันต้องบอกว่าตระกูลเราไม่เคยเงียบค่ะ",
+        "en": "Excuse me, but... if you came to ask for my silence, my family has never been silent."
+      },
+      "right": {
+        "label": {
+          "th": "กระซิบว่าป้ายราคาค่าเช่ารายวันยังห้อยอยู่ แล้วช่วยแกะให้",
+          "en": "Whisper that the daily-rental tag is still on her wand, and peel it off for her"
+        },
+        "reply": {
+          "th": "...ขอบคุณค่ะ เงินบ้านเราหมดตั้งแต่รุ่นคุณปู่ อย่าบอกใครนะคะ แล้วดิฉันก็จะไม่บอกเรื่องตะเกียบ",
+          "en": "...Thank you. My family ran out of money two generations ago. Don't tell, and I won't mention the chopstick."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ท้าให้เธอยกแก้วน้ำแข่งกัน",
+          "en": "Challenge her to a glass-lifting contest"
+        },
+        "reply": {
+          "th": "แก้วของดิฉันลอยไปแล้วค่ะ ตั้งแต่คุณเริ่มพูด",
+          "en": "Mine has been floating since you started talking."
+        }
+      },
+      "payoff": {
+        "th": "ไข่มุกยกมือ 'ขอโทษนะคะ แต่ว่า... ดิฉันก็เห็นมันเรืองแสงค่ะ' ทั้งห้องหันมองเธอเหมือนเห็นหมาพูดได้",
+        "en": "Kaimuk raises a hand. \"Excuse me, but... I saw it glow too.\" The room stares as if a dog had spoken."
+      }
+    },
+    "secret": {
+      "picks": ["c3-destiny", "c4-stall"]
+    },
+    "wordsEn": {
+      "must": ["wand", "sealed power", "ancient tome", "heir", "spell"],
+      "banned": ["chopstick", "forgot", "noodle", "borrow", "noodle stall"]
+    }
+  },
+  "s01-mecha-pilot-snack-run": {
+    "reactions": {
+      "c1-fuel": {
+        "who": "lead",
+        "th": "น้ำตาลในเลือด เหตุผลทางการแพทย์ บันทึก... ไส้กรอกนั่นซอสมะเขือเทศหรือพริก สาม สอง",
+        "en": "Blood sugar. Medical grounds. Logged... Is that ketchup or chili on the sausage? Three, two..."
+      },
+      "c1-recon": {
+        "who": "gossip",
+        "th": "ลาดตระเวนชั้นขนมใช่ไหม ทุกคนจดไว้นะ พื้นที่เสี่ยงคือโซนลดราคา",
+        "en": "Recon of the snack aisle, was it? Write that down, everyone: the danger zone is the discount shelf."
+      },
+      "c2-mute": {
+        "who": "ally",
+        "th": "รับทราบ เข้าโหมดประหยัดพลังงาน ขอรายงานครั้งสุดท้ายว่าไส้กรอกราคาสามสิบห้า...",
+        "en": "Acknowledged. Entering power-save. Final report: the sausage cost thirty-five ba..."
+      },
+      "c2-own": {
+        "who": "lead",
+        "th": "จุดซุ่มยุทธศาสตร์ เปิดยี่สิบสี่ชั่วโมง มีแอร์ มีน้ำ... ฉันเกลียดที่มันฟังขึ้น เจ็ด หก",
+        "en": "A strategic outpost. Open all night, air-conditioned, water... I hate that this works. Seven, six..."
+      },
+      "c3-bait": {
+        "who": "lead",
+        "th": "แผนล่อเหยื่อ ไม่แจ้งใคร ไม่ขออนุมัติ และได้ผล... ห้า สี่ ฉันจะโกรธหรือให้เหรียญดี",
+        "en": "A bait plan. Unannounced, unapproved, effective... Five, four. Do I yell or give you a medal?"
+      },
+      "c3-talk": {
+        "who": "narrator",
+        "th": "สัตว์ประหลาดหยุดเคี้ยว ก้มอ่านป้ายซื้อหนึ่งแถมหนึ่ง แล้วหยิบเพิ่มอีกถุงอย่างระมัดระวัง",
+        "en": "The kaiju stops chewing, bends to read the buy-one-get-one sign, and very carefully takes a second bag."
+      },
+      "c3-yoko": {
+        "who": "gossip",
+        "th": "เฮ้! ชาไข่มุกฉันหวานน้อย! มันไม่ดึงดูดใครทั้งนั้น! ...ทุกคนหยุดมองแก้วฉันได้แล้ว",
+        "en": "Hey! Mine is low sugar! It attracts nobody! ...Everyone stop looking at my cup."
+      },
+      "c4-share": {
+        "who": "ally",
+        "th": "รับทราบ ตรวจพบความสุขระดับเก้าสิบเปอร์เซ็นต์จากเป้าหมาย พิกัดความสุข ริมฝีปากบน",
+        "en": "Acknowledged. Target happiness at ninety percent. Happiness coordinates: upper lip."
+      },
+      "c4-fight": {
+        "who": "gossip",
+        "th": "ท่าไม้ตายยาวสามบรรทัด มันเคี้ยวหมดถุงก่อนนายพูดจบอีก",
+        "en": "A three-line attack name. It finished the whole bag before you finished talking."
+      }
+    },
+    "believed": [
+      {
+        "th": "รับฟัง มีเหตุผล ฉันจะไม่พูดคำว่าดี เพราะมันจะทำให้เธอเหลิง สาม สอง หนึ่ง ผ่าน",
+        "en": "Heard. Reasonable. I won't say good, you'd get smug. Three, two, one, pass."
+      },
+      {
+        "th": "เธอพูดก่อนเครื่องจักรสองวินาที นั่นคือความเร็วที่ฉันอยากเห็นตอนไซเรนดัง",
+        "en": "Two seconds faster than the machine. That is the speed I wanted when the sirens started."
+      },
+      {
+        "th": "หน่วยยิง ลดปืนลง นักบินคนนี้มีแผน... หรือหน้าด้านระดับมีแผน",
+        "en": "Gunners, stand down. This pilot has a plan... or the nerve of someone with a plan."
+      },
+      {
+        "th": "ค่าซิงก์ขึ้นอีกสอง ฉันไม่รู้ว่าเธอทำได้ยังไง ทำต่อไป",
+        "en": "Sync is up two more points. I don't know how you do it. Keep doing it."
+      }
+    ],
+    "doubted": [
+      {
+        "th": "เวลาหมด คำตอบไม่ผ่าน ไส้กรอกถูกยึดเป็นหลักฐาน",
+        "en": "Time. Answer rejected. The sausage is seized as evidence."
+      },
+      {
+        "th": "เธอกะพริบตาสี่ครั้งในประโยคเดียว ฉันนับ",
+        "en": "You blinked four times in one sentence. I counted."
+      },
+      {
+        "th": "ฉันอายุราชการยี่สิบสองปี เคยฟังข้ออ้างแย่กว่านี้ครั้งเดียว คนนั้นตอนนี้ล้างหุ่นอยู่",
+        "en": "Twenty-two years of service. I have heard one worse excuse. He washes the mech now."
+      },
+      {
+        "th": "ไม่ชัดเจน สัตว์ประหลาดยังทำหน้างงใส่เธอเลย สอง หนึ่ง",
+        "en": "Unclear. Even the kaiju looks confused. Two, one..."
+      }
+    ],
+    "ally": {
+      "open": {
+        "th": "รับทราบ ผู้ใช้มาคุยเป็นการส่วนตัว ขอรายงานว่าฉันมีไฟล์เสียงคุณร้องเพลงตอนเลือกขนมอยู่สี่นาที",
+        "en": "Acknowledged. Private chat. I report four minutes of audio of you singing while choosing snacks."
+      },
+      "right": {
+        "label": {
+          "th": "สั่งย้ายไฟล์ไปโฟลเดอร์ลับทางทหาร ระดับสูงสุด",
+          "en": "Order the file moved to the top military secret folder"
+        },
+        "reply": {
+          "th": "รับทราบ จัดชั้นความลับแล้ว ตอนนี้แม้แต่ฉันก็ไม่มีสิทธิ์ฟัง... น่าเสียดาย เพลงเพราะ",
+          "en": "Acknowledged. Classified. Even I may not listen now... a pity. It was a good song."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "สั่งลบไฟล์ทิ้งทันที",
+          "en": "Order it to delete the file now"
+        },
+        "reply": {
+          "th": "รับทราบ ส่งคำขอลบไฟล์ไปที่ผู้อนุมัติ ผู้บัญชาการวาสนา เรียบร้อย",
+          "en": "Acknowledged. Deletion request sent to the approver: Commander Wasana."
+        }
+      },
+      "payoff": {
+        "th": "ต้นกล้าดังขึ้นเอง 'รับทราบ ขอรายงาน นักบินอยู่ในแผนตลอดสี่สิบนาที รายละเอียดเป็นความลับ' ผู้บัญชาการหยุดนับ",
+        "en": "Tonkla speaks up. \"Reporting: the pilot was on plan for all forty minutes. Details classified.\" The commander stops counting."
+      }
+    },
+    "gossip": {
+      "open": {
+        "th": "อ้าว คนสำคัญมาหาถึงที่ ทุกคนดูสิ เขารู้จักชื่อฉันด้วย",
+        "en": "Oh, the star visits me. Look, everyone, they know my name."
+      },
+      "right": {
+        "label": {
+          "th": "มองแก้วชาไข่มุกใต้โต๊ะเงียบๆ แล้วบอกว่าครั้งหน้าสั่งเผื่อกัน",
+          "en": "Glance at the bubble tea under her desk and say, next time order two"
+        },
+        "reply": {
+          "th": "...หวานน้อย ไข่มุกเพิ่ม โอเค เราไม่เคยคุยกัน แล้วก็ไม่มีใครเห็นอะไร",
+          "en": "...Less sugar, extra pearls. Fine. We never spoke, and nobody saw anything."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "เสนอให้เธอขับหุ่นแทนคืนนี้",
+          "en": "Offer to let her pilot tonight"
+        },
+        "reply": {
+          "th": "ให้ฉันขับตอนสัตว์ประหลาดกำลังกินขนมน่ะเหรอ ใจดีจังนะ ไม่เอา",
+          "en": "Now, while a kaiju is snacking? How generous. No."
+        }
+      },
+      "payoff": {
+        "th": "โยโกะพูดแทรกวิทยุ 'ผู้บัญชาการ ฉันเห็นแผนเขาแล้ว มันโง่ แต่มันได้ผล' แล้วดูดชาดังโครก",
+        "en": "Yoko cuts in on the radio. \"Commander, I've seen the plan. It's dumb and it works.\" A loud slurp follows."
+      }
+    },
+    "secret": {
+      "picks": ["c3-talk", "c4-share"]
+    },
+    "wordsEn": {
+      "must": ["strategy", "sync rate", "recon", "Garuda Zero", "mission"],
+      "banned": ["snack", "hungry", "store", "late", "forgot"]
+    }
+  },
+  "s01-tournament-fake-power-up": {
+    "reactions": {
+      "c1-charge": {
+        "who": "gossip",
+        "th": "ข้อมูลบอกว่าชาร์จสามยก! สถิติใหม่ของสนามค่ะ ปกติคนเขาแพ้กันตั้งแต่ยกแรก!",
+        "en": "The data says three rounds of charging! A new record, most people have lost by round one!"
+      },
+      "c1-respect": {
+        "who": "lead",
+        "th": "ใจบริสุทธิ์... ข้าอาบน้ำ... ก่อนมา... สองรอบ!",
+        "en": "A pure heart... I bathed... before coming... twice!"
+      },
+      "c2-handicap": {
+        "who": "ally",
+        "th": "ราคาพลิกแล้วลูก! แพ้เด็กเก้าขวบเพราะเมตตา เซียนทั้งสนามเทมาข้างเรา!",
+        "en": "The odds just flipped! Lost to a nine-year-old out of mercy? Every gambler in here is backing us!"
+      },
+      "c2-master": {
+        "who": "gossip",
+        "th": "ข้อมูลบอกว่าวัดอยู่ห่างไปสามสิบเมตรค่ะ! กล้องสองเตรียมตัว!",
+        "en": "The data says that temple is thirty metres away! Camera two, get ready!"
+      },
+      "c3-trial": {
+        "who": "narrator",
+        "th": "หลวงตามองคุณนิ่งๆ แล้วกวาดใบโพธิ์ต่อ คนดูล้านคนพิมพ์พร้อมกันว่า 'ลึกซึ้ง'",
+        "en": "The abbot looks at you calmly and goes on sweeping. A million viewers type the same word: \"deep\"."
+      },
+      "c3-sweep": {
+        "who": "ally",
+        "th": "ท่าจับไม้กวาดสวยลูก! โค้ชไม่เคยเห็นเอ็งจับอะไรมั่นคงขนาดนี้มาก่อน",
+        "en": "Lovely grip on that broom! Coach has never seen you hold anything this firmly."
+      },
+      "c3-backstory": {
+        "who": "lead",
+        "th": "แม่... ของเจ้า... ข้าก็มีแม่! ใครก็ได้... เอาผ้าเช็ดหน้า... มา!",
+        "en": "Your... mother... I too have a mother! Someone... bring me... a tissue!"
+      },
+      "c4-spar": {
+        "who": "lead",
+        "th": "หมัดเหล็กไหล... กวาดใบไม้! รับไม้กวาด... ไปซะ!",
+        "en": "Iron Fist... Leaf Sweep! Take up... your broom!"
+      },
+      "c4-honor": {
+        "who": "gossip",
+        "th": "ข้อมูลบอกว่าขอยืมเข็มขัดแชมป์คู่แข่งกลางไลฟ์ ไม่เคยมีใครหน้าด้าน... กล้าหาญขนาดนี้ค่ะ!",
+        "en": "The data says nobody has ever borrowed a rival's title belt live on air. How shamele... brave!"
+      }
+    },
+    "believed": [
+      {
+        "th": "คำพูดของเจ้า... หนักกว่าหมัด... ข้าถอยไปครึ่งก้าว!",
+        "en": "Your words... hit harder than fists... I stepped back... half a pace!"
+      },
+      {
+        "th": "ผู้ชมเงียบ... นั่นคือเสียง... ของความเคารพ!",
+        "en": "The crowd is silent... that is the sound... of respect!"
+      },
+      {
+        "th": "ข้าเข้าใจแล้ว... พลังที่แท้จริง... คือการพูดให้จบ... โดยไม่สั่น!",
+        "en": "I understand... true power... is finishing a sentence... without shaking!"
+      },
+      {
+        "th": "ข้าฝึกมาสิบปี... ไม่มีใครเคย... ตอบข้าแบบนี้!",
+        "en": "Ten years of training... and nobody... has ever answered me like that!"
+      }
+    ],
+    "doubted": [
+      {
+        "th": "ลมปราณเจ้า... ไม่ขยับเลย... ขยับแต่ปาก!",
+        "en": "Your spirit energy... did not move... only your mouth!"
+      },
+      {
+        "th": "เด็กเก้าขวบคนนั้น... คงพูดเก่งกว่านี้!",
+        "en": "That nine-year-old... surely argued better!"
+      },
+      {
+        "th": "หลวงตา... ถอนหายใจ... ข้าไม่เคยได้ยิน... หลวงตาถอนหายใจ!",
+        "en": "The abbot... sighed... I have never heard... an abbot sigh!"
+      },
+      {
+        "th": "ข้าอยากเชื่อ... แต่ข้างเวที... มีคนหัวเราะ... และคนนั้นคือโค้ชเจ้า!",
+        "en": "I want to believe... but someone laughed... and it was... your coach!"
+      }
+    ],
+    "ally": {
+      "open": {
+        "th": "ลูกเอ๊ย ราคาต่อรองเอ็งตอนนี้หนึ่งต่อสามร้อย โค้ชลงข้างเอ็งไว้ร้อยนึง ห้ามทำโค้ชเสียหน้า",
+        "en": "Listen, the odds on you are three hundred to one. Coach put down a hundred. Don't embarrass me."
+      },
+      "right": {
+        "label": {
+          "th": "บอกว่าเรียนท่านี้จากหลวงตาหลังสนาม แล้วชวนโค้ชไปไหว้ท่านด้วยกัน",
+          "en": "Say you learned it from the abbot next door, and invite Coach to pay respects"
+        },
+        "reply": {
+          "th": "หลวงตานี่เพื่อนโค้ชตั้งแต่บวชเณร! เรื่องอื่นโค้ชไม่รู้ แต่เรื่องนี้โค้ชรับรองให้ตลอดชีวิต",
+          "en": "The abbot and I were novices together! I know nothing else, but this I will vouch for till I die."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ชวนโค้ชหนีออกทางประตูหลังตอนนี้เลย",
+          "en": "Suggest slipping out the back door right now"
+        },
+        "reply": {
+          "th": "หนี?! โค้ชลงไปร้อยนึงนะ! กลับขึ้นไปยืนให้ครบยก",
+          "en": "Run?! I have a hundred on this! Get back up there and finish the round."
+        }
+      },
+      "payoff": {
+        "th": "โค้ชลุงทองโบกผ้าเช็ดตัว 'หลวงตาสอนมันจริง ผมเป็นพยาน!' หลวงตาพยักหน้าช้าๆ เพราะกำลังจะหลับ",
+        "en": "Coach Thong waves his towel. \"The abbot did teach him, I'm a witness!\" The abbot nods slowly, because he is falling asleep."
+      }
+    },
+    "gossip": {
+      "open": {
+        "th": "ข้อมูลบอกว่าคุณมาหาฉันเอง โอกาสเกิดศูนย์จุดสามเปอร์เซ็นต์! ยอดคนดูกำลังตกอยู่พอดี ว่ามาค่ะ",
+        "en": "The data says you came to me, a zero point three percent event! My numbers are dropping. Talk."
+      },
+      "right": {
+        "label": {
+          "th": "ชวนเธอตั้งชื่อท่าลับร่วมกัน แล้วเปิดโหวตให้คนดู",
+          "en": "Invite her to name the secret move with you and let viewers vote"
+        },
+        "reply": {
+          "th": "โหวตสด! สิบสองหมื่นคนกดใน... พอแล้วค่ะ ฉันลืมไปแล้วว่ากำลังขุดเรื่องอะไรของคุณ",
+          "en": "A live vote! A hundred twenty thousand taps in... stop. I forgot what I was digging up on you."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ขอให้เธอปิดไลฟ์สักห้านาที",
+          "en": "Ask her to stop streaming for five minutes"
+        },
+        "reply": {
+          "th": "ข้อมูลบอกว่าคนที่ขอปิดไลฟ์มีความลับหนึ่งร้อยเปอร์เซ็นต์ค่ะ ทุกคนได้ยินไหมคะ",
+          "en": "The data says anyone who asks that is hiding something, one hundred percent. Did you all hear?"
+        }
+      },
+      "payoff": {
+        "th": "น้ำหวานพากย์ลั่น 'ข้อมูลบอกว่าถ้าเขาพูดประโยคต่อไปดี นี่จะเป็นไฟนอลที่ดีที่สุดในประวัติศาสตร์!' สนามเริ่มตบมือเป็นจังหวะ",
+        "en": "Namwan roars, \"The data says one good line makes this the best final in history!\" The arena starts a slow clap."
+      }
+    },
+    "secret": {
+      "picks": ["c3-backstory", "c4-spar"]
+    },
+    "wordsEn": {
+      "must": ["spirit energy", "secret technique", "trial", "naga", "sealed power"],
+      "banned": ["run away", "made up", "random", "lose", "papaya salad"]
+    }
+  },
+  "s01-magical-idol-zipper": {
+    "reactions": {
+      "c1-slow": {
+        "who": "gossip",
+        "th": "กรี๊ดดด สโลว์โมชัน! หนูจะได้แคปทันทุกเฟรม! ...เดี๋ยวนะ เฟรมนี้มือเธอดึงอะไรอยู่",
+        "en": "Aaaah, slow motion! I can capture every frame! ...Wait, in this one, what is she pulling at?"
+      },
+      "c1-fan": {
+        "who": "narrator",
+        "th": "สามหมื่นเสียงตะโกนชื่อคุณพร้อมกัน เสียงดังพอจะสั่นลำโพง แต่ไม่ดังพอจะสั่นตัวรูด",
+        "en": "Thirty thousand voices shout your name. Loud enough to shake the speakers, not the zipper."
+      },
+      "c2-seal": {
+        "who": "lead",
+        "th": "ศัตรูลอบสาป! ดี! ฉันจะบอกทีมไฟให้ทำแสงคำสาปเดี๋ยวนี้ ทุกอย่างอยู่ในสคริปต์ที่เพิ่งเขียน",
+        "en": "A curse! Good! I'll tell lighting to do curse lights now. It's all in the script I just wrote."
+      },
+      "c2-ploy": {
+        "who": "gossip",
+        "th": "เธอเรียก... ชื่อฉัน... ต่อหน้าสามหมื่นคน... คลิปซิปคืออะไรคะ ไม่เคยเห็น",
+        "en": "She said... my name... before thirty thousand people... What zipper clip? Never seen one."
+      },
+      "c3-acoustic": {
+        "who": "lead",
+        "th": "วางแผนไว้ตั้งแต่ต้น! ใช่! ฉันวางแผน! ใครก็ได้หากีตาร์ ใครก็ได้หาคนเล่นกีตาร์!",
+        "en": "Planned all along! Yes! By me! Someone find a guitar! Someone find a guitarist!"
+      },
+      "c3-duet": {
+        "who": "gossip",
+        "th": "สมาชิกคนที่หก... หนูจะร้องให้ตายไปข้างนึงเลยค่ะ ขอคีย์สูงกว่านี้สองขั้น",
+        "en": "The sixth member... I will sing until I drop. Take it up two keys."
+      },
+      "c3-cat": {
+        "who": "ally",
+        "th": "ถอนหายใจ... ข้าไม่ร้องเพลงให้ใครฟังมาเก้าร้อยปีแล้ว เมี้ยว ...ขอไมค์",
+        "en": "*Sigh*... I have not sung for anyone in nine hundred years, meow. ...Give me the mic."
+      },
+      "c4-real": {
+        "who": "narrator",
+        "th": "ในแชตเงียบไปหนึ่งวินาที แล้วหัวใจก็ไหลขึ้นจอจนมองไม่เห็นตัวหนังสือ",
+        "en": "The chat goes still for one second, then hearts flood the screen until no text is left."
+      },
+      "c4-merch": {
+        "who": "lead",
+        "th": "รุ่นลิมิเต็ด! สปอนเซอร์พิมพ์มาว่า 'เท่าไหร่' ฉันรักคำนี้ที่สุดในภาษาไทย",
+        "en": "Limited edition! The sponsor just texted \"how much\". My favourite words in any language."
+      }
+    },
+    "believed": [
+      {
+        "th": "ดี! ต่อเลย! ฉันจะบอกทุกคนว่าเราซ้อมประโยคนี้มาสามเดือน",
+        "en": "Good! Keep going! I'll tell everyone we rehearsed that line for three months."
+      },
+      {
+        "th": "แชตไหลเป็นน้ำตก! ไม่มีใครถามเรื่องหลังเธอแล้ว ห้ามหันหลัง ห้ามเด็ดขาด",
+        "en": "Chat is a waterfall! Nobody is asking about your back. Do not turn around. Do not."
+      },
+      {
+        "th": "ฉันขนลุก สปอนเซอร์ขนลุก ทุกอย่างอยู่ในสคริปต์",
+        "en": "I got chills. The sponsor got chills. Everything is in the script."
+      },
+      {
+        "th": "จำประโยคนี้ไว้นะ พรุ่งนี้มันจะอยู่บนแก้วน้ำ พวงกุญแจ และหมอนอิง",
+        "en": "Remember that line. Tomorrow it goes on mugs, keyrings and pillows."
+      }
+    ],
+    "doubted": [
+      {
+        "th": "ไม่ๆๆ นั่นไม่อยู่ในสคริปต์! หน้าไหน! ฉันพลิกหาอยู่เนี่ย!",
+        "en": "No no no, that is not in the script! Which page! I am flipping through it now!"
+      },
+      {
+        "th": "แชตพิมพ์จุดสามจุดกันหมดแล้ว จุดสามจุดคือยอดตก!",
+        "en": "The whole chat is typing dot dot dot. Dot dot dot means the numbers are falling!"
+      },
+      {
+        "th": "สปอนเซอร์ถามว่า 'น้องเขาโอเคไหม' นั่นไม่ใช่คำถามที่เราอยากได้",
+        "en": "The sponsor asked, \"Is she okay?\" That is not the question we want."
+      },
+      {
+        "th": "เงียบแบบนี้ฉันได้ยินเสียงซิปเลย พูดใหม่!",
+        "en": "It is so quiet I can hear the zipper. Say something else!"
+      }
+    ],
+    "ally": {
+      "open": {
+        "th": "ถอนหายใจ... ข้าเลือกเด็กนำโชคมาเจ็ดรุ่น ไม่มีรุ่นไหนแพ้ให้เครื่องแต่งกายมาก่อน เมี้ยว",
+        "en": "*Sigh*... Seven generations of magical girls, and none ever lost to her clothes, meow."
+      },
+      "right": {
+        "label": {
+          "th": "สัญญาทูน่ากระป๋องแบบในน้ำแร่ ทั้งลัง",
+          "en": "Promise a whole case of tuna in spring water"
+        },
+        "reply": {
+          "th": "ปุ่มสีฟ้าใต้แผงไฟซ้าย กดแล้ววิบวับสี่วินาที ข้าไม่ได้พูดอะไรทั้งนั้น เมี้ยว",
+          "en": "The blue button under the left light panel. Four seconds of sparkle. I said nothing, meow."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "อุ้มโมโม่ขึ้นมากอดขอกำลังใจ",
+          "en": "Scoop Momo up for a comfort hug"
+        },
+        "reply": {
+          "th": "วาง ข้า ลง ...ตอนนี้ขนข้าติดกากเพชร และเจ้ายังรูดซิปไม่ได้เหมือนเดิม",
+          "en": "Put. Me. Down. ...Now I have glitter in my fur and you still have no zipper."
+        }
+      },
+      "payoff": {
+        "th": "โมโม่เหยียบปุ่มสีฟ้าอย่างบังเอิญที่สุดในโลก แสงวิบวับท่วมห้อง โปรดิวเซอร์ก้องร้องไห้ 'สคริปต์... สมบูรณ์แบบ'",
+        "en": "Momo steps on the blue button by pure accident. Sparkles flood the room. Producer Kong weeps. \"The script... is perfect.\""
+      }
+    },
+    "gossip": {
+      "open": {
+        "th": "หนูซูมดูยี่สิบรอบแล้วค่ะ หนูรู้ว่าเกิดอะไรขึ้น หนูแค่อยากรู้ว่าพี่จะบอกหนูเองไหม",
+        "en": "I've zoomed in twenty times. I know what happened. I just want to see if you'll tell me yourself."
+      },
+      "right": {
+        "label": {
+          "th": "บอกความจริงแค่กับเธอ แล้วขอให้เธอเป็นคนช่วยบังหลังให้",
+          "en": "Tell only her the truth and ask her to stand guard behind you"
+        },
+        "reply": {
+          "th": "พี่บอกหนูคนเดียว... ใครพิมพ์คำว่าซิปในแชต หนูแบนหมดค่ะ หนูเป็นแอดมิน",
+          "en": "You told only me... Anyone who types zipper is banned. I'm the admin."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "แจกลายเซ็นแล้วรีบเดินหนี",
+          "en": "Give her an autograph and hurry off"
+        },
+        "reply": {
+          "th": "ลายเซ็นสั่นนะคะ ปกติไม่สั่น คนปกติไม่สั่นค่ะ",
+          "en": "This signature is shaky. It's never shaky. People with nothing to hide don't shake."
+        }
+      },
+      "payoff": {
+        "th": "พลอยหันกล้องไปทางแฟนๆ 'ทุกคน! ชูแท่งไฟ!' ทั้งฮอลล์สว่างจนไม่มีใครเห็นแผ่นหลังคุณอีกเลย",
+        "en": "Ploy swings her camera to the crowd. \"Lightsticks up, everyone!\" The hall blazes so bright nobody can see your back."
+      }
+    },
+    "secret": {
+      "picks": ["c3-cat", "c4-merch"]
+    },
+    "wordsEn": {
+      "must": ["transform", "magic", "fans", "surprise", "encore"],
+      "banned": ["zipper", "stuck", "broken", "lip sync", "costume"]
+    }
+  },
+  "s01-friendship-power-mookata": {
+    "reactions": {
+      "c1-humble": {
+        "who": "lead",
+        "th": "ถ่อมตัว! นี่แหละพลังมิตรภาพ! ปั้ก! ...ขอโทษ ตบแรงไป ไหล่ยังอยู่ไหม",
+        "en": "So humble! That is the power of friendship! WHACK! ...Sorry, too hard. Is the shoulder still there?"
+      },
+      "c1-epic": {
+        "who": "ally",
+        "th": "ตามทฤษฎี การถูกดูดพลังทำให้หน้าใสขึ้นสิบสองเปอร์เซ็นต์ ผมดันแว่นเพราะแว่นมันเลื่อนนะครับ",
+        "en": "In theory, energy drain clears the skin by twelve percent. I pushed up my glasses because they slipped."
+      },
+      "c2-clone": {
+        "who": "lead",
+        "th": "ร่างแยกไปหาเสบียง! นายแบ่งพลังไปทำเพื่อพวกเรา! แต่ทำไมร่างแยกถือจานใบเดียว",
+        "en": "A clone gathering supplies! You split your power for us! But why was the clone holding one plate?"
+      },
+      "c2-palm": {
+        "who": "ally",
+        "th": "บาเรียระยะไกลใช้สมการผกผันกับ... กุ้ง ผมหมายถึงมุม ผกผันกับมุม",
+        "en": "A remote barrier varies inversely with the shrimp... the angle. I meant angle."
+      },
+      "c3-invisible": {
+        "who": "gossip",
+        "th": "หึ หึ หึ... งั้นข้าก็มีปราสาทที่มองไม่เห็นเหมือนกัน อยู่ข้างหลังข้านี่ไง",
+        "en": "Heh, heh, heh... Then I too have an invisible castle. It is right behind me."
+      },
+      "c3-invite": {
+        "who": "lead",
+        "th": "ชวนศัตรูกินหมูกระทะ... หัวใจนาย... ใหญ่กว่ากระทะ! ฉันร้องไห้ไม่ได้ ควันเข้าตา!",
+        "en": "You invited the enemy to dinner... your heart... is bigger than the grill! I'm not crying, it's smoke!"
+      },
+      "c3-nightly": {
+        "who": "gossip",
+        "th": "ก็แค่... วิเคราะห์ศัตรู! ทุกคืน! สองรอบ! พร้อมขนม! นั่นเรียกว่าการศึกษา!",
+        "en": "I was merely... studying the enemy! Nightly! Twice! With snacks! That is called research!"
+      },
+      "c4-heart": {
+        "who": "lead",
+        "th": "ใบเสร็จ... กุ้งห้าที่... นายนึกถึงพวกเราแม้ตอนไม่อยู่! เดี๋ยว แล้วกุ้งอยู่ไหน",
+        "en": "The receipt... shrimp for five... you thought of us even then! Wait. Where is the shrimp?"
+      },
+      "c4-duel": {
+        "who": "gossip",
+        "th": "หึ หึ หึ ในที่สุด! ...ขอกินหมูที่สุกแล้วชิ้นนี้ก่อนได้ไหม มันจะไหม้",
+        "en": "Heh, heh, heh, at last! ...May I eat this one first? It is about to burn."
+      }
+    },
+    "believed": [
+      {
+        "th": "นั่นแหละเพื่อนฉัน! พูดจากใจ! หรือจากที่ไหนสักที่ที่ใกล้ใจ!",
+        "en": "That's my friend! Straight from the heart! Or somewhere near it!"
+      },
+      {
+        "th": "ฉันละอายที่สงสัยนาย! ปั้ก! ลงโทษตัวเอง! ปั้ก! อันนี้ให้นาย!",
+        "en": "I'm ashamed I doubted you! WHACK! That was for me! WHACK! That was for you!"
+      },
+      {
+        "th": "ได้ยินไหมตะวันดำ! นี่คือเสียงของคนที่ไม่เคยทิ้งเพื่อน!",
+        "en": "Hear that, Tawan? That is the voice of someone who never abandons friends!"
+      },
+      {
+        "th": "พอแล้ว ไม่ต้องพูดแล้ว ฉันจะเอาประโยคนี้ไปสักที่หลัง",
+        "en": "Enough. Say no more. I'm getting that tattooed on my back."
+      }
+    ],
+    "doubted": [
+      {
+        "th": "ฉันอยากเชื่อ! ฉันพยายามอยู่! ดูหน้าฉันสิ นี่หน้าคนพยายาม!",
+        "en": "I want to believe! I'm trying! Look at my face, this is trying!"
+      },
+      {
+        "th": "นายพูดคำว่า 'พวกเรา' แต่ตานายมองหมูสามชั้น",
+        "en": "You said \"us\", but your eyes were on the pork belly."
+      },
+      {
+        "th": "บาดแผลของฉันเพิ่งปวดขึ้นมา... มันปวดทุกครั้งที่มีคนโกหก",
+        "en": "My wounds just ached... they ache whenever someone lies."
+      },
+      {
+        "th": "เพื่อน... ข้างหลังนาย ปาล์มส่ายหน้าอยู่",
+        "en": "Friend... behind you, Palm is shaking his head."
+      }
+    ],
+    "ally": {
+      "open": {
+        "th": "ฟังนะ ใบเสร็จเขียนว่าสองที่ ถ้านายร่วง ผมร่วงด้วย นี่คือสถานการณ์พินาศร่วมกัน",
+        "en": "Listen. The receipt says two guests. If you fall, I fall. This is mutually assured destruction."
+      },
+      "right": {
+        "label": {
+          "th": "สัญญาว่าจะไม่บอกใครว่าเขาไปด้วย แล้วขอให้เขาอธิบายศัพท์เทคนิค",
+          "en": "Swear to keep his name out of it and ask him to handle the jargon"
+        },
+        "reply": {
+          "th": "ข้อตกลงมีผล ผมเตรียมสไลด์ไว้แล้วสิบสี่หน้า ไม่มีใครเคยรอดถึงหน้าเก้า",
+          "en": "Deal. I have fourteen slides ready. Nobody has ever survived past slide nine."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "เสนอให้สารภาพพร้อมกันสองคน",
+          "en": "Suggest you both confess together"
+        },
+        "reply": {
+          "th": "วิเคราะห์แล้ว นั่นคือแผนที่แย่ที่สุด ผมเพิ่งดันแว่นสามครั้งติด",
+          "en": "Analysis: worst plan possible. I just pushed up my glasses three times in a row."
+        }
+      },
+      "payoff": {
+        "th": "ปาล์มดันแว่นแล้วกางแผนภาพ 'ค่าบาเรียขณะนั้นคือเก้าจุดสี่เทนซอร์ครับ' กายพยักหน้าอย่างคนไม่เข้าใจแต่ภูมิใจ",
+        "en": "Palm unrolls a diagram. \"Barrier output was nine point four tensors.\" Guy nods, understanding nothing, bursting with pride."
+      }
+    },
+    "gossip": {
+      "open": {
+        "th": "หึ หึ... มาคนเดียวหรือ ข้ายืนรับลมตรงนี้มาสี่สิบนาที ไม่มีใครถามเลยว่าหนาวไหม",
+        "en": "Heh, heh... alone? I have stood in this wind for forty minutes and nobody asked if I was cold."
+      },
+      "right": {
+        "label": {
+          "th": "ชวนเขาลงไปกินหมูกระทะ บอกว่าเก็บที่ไว้ให้แล้วหนึ่งที่",
+          "en": "Invite him to the mookata and say you saved him a seat"
+        },
+        "reply": {
+          "th": "ที่... ของข้า? ...มีน้ำจิ้มสองแบบไหม ...คลิปสามชั่วโมงนั่น ไฟล์มันเสียพอดี",
+          "en": "A seat... for me? ...Are there two dipping sauces? ...That three-hour clip, it just got corrupted."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ขู่ว่าจะแฉว่าเขาแอบถ่ายทีมคุณ",
+          "en": "Threaten to expose him for filming your squad"
+        },
+        "reply": {
+          "th": "หึ หึ หึ! ขู่ตัวร้ายเรอะ! ข้ามีสำรองไว้สามคลาวด์!",
+          "en": "Heh, heh, heh! Threatening a villain! I have backups on three clouds!"
+        }
+      },
+      "payoff": {
+        "th": "ตะวันดำหันหน้ามาเป็นครั้งแรก 'ข้าดูศึกนั้นมาร้อยรอบ ไม่มีเจ้า พวกนั้นแพ้แน่' แล้วรีบหันหลังกลับเพราะตาแดง",
+        "en": "Tawan turns around for the first time. \"I watched that battle a hundred times. Without you, they lose.\" He spins back, eyes red."
+      }
+    },
+    "secret": {
+      "picks": ["c3-nightly"],
+      "via": "gossip"
+    },
+    "wordsEn": {
+      "must": ["friendship", "barrier", "clone", "protect", "final battle"],
+      "banned": ["buffet", "shrimp", "run", "full", "didn't go"]
+    }
+  },
+  "s01-retired-demon-lord-tavern": {
+    "reactions": {
+      "c1-perm": {
+        "who": "gossip",
+        "th": "โรลม้วนผม กลมพองาม แหลมตรงปลาย ช่างน่าขำ ใครเขาม้วน ทรงมังกร",
+        "en": "A curler round, yet pointed fine; who curls their hair in dragon line?"
+      },
+      "c1-injury": {
+        "who": "lead",
+        "th": "คานหล่นใส่สองครั้ง! ข้าสาบานด้วยชีวิตว่าจะซ่อมหลังคาให้ท่าน หลังดื่มแก้วนี้",
+        "en": "A beam, twice! I swear on my life to mend your roof. After this drink."
+      },
+      "c2-training": {
+        "who": "ally",
+        "th": "ใช่ค่ะท่านจอม... เถ้าแก่ โรงแรมห้าดาว โค้งเก้าสิบองศา วิดพื้นก่อนเสิร์ฟ",
+        "en": "Yes, my Lor... boss. Five-star standard. Ninety-degree bow. Push-ups before serving."
+      },
+      "c2-bard": {
+        "who": "gossip",
+        "th": "หนี้หกเดือน เลือนหายไป ข้าร้องให้ ดังกว่าเดิม เรื่องเมื่อครู่ ใครเริ่ม ข้าขอเติม ว่าไม่มี!",
+        "en": "Six months' debt has blown away! What we saw, I cannot say; louder now I play and play!"
+      },
+      "c3-sidejob": {
+        "who": "lead",
+        "th": "ค่าเช่าแพงจนต้องทำงานสองโลก... ข้าสู้กับมารมาทั้งชีวิต ไม่เคยเจออะไรโหดเท่านี้",
+        "en": "Rent so high you work in two worlds... I have fought demons all my life and never met such cruelty."
+      },
+      "c3-monster": {
+        "who": "lead",
+        "th": "มารตัวใหม่! ข้าสาบานต่อดาบแห่งแสง... เดี๋ยว นั่นป้ายไฟหรือตัวจริง",
+        "en": "A new demon! I swear by my blade... wait, is that a sign or the real thing?"
+      },
+      "c3-tour": {
+        "who": "narrator",
+        "th": "ผู้กล้าเดินถือถุงขนมเบื้องข้างซ้าย น้ำอ้อยข้างขวา ดาบเหน็บหลังไว้โดยไม่มีใครจำได้ว่าเมื่อไหร่",
+        "en": "The hero carries crepes in one hand and sugarcane juice in the other. Nobody noticed when he sheathed the sword."
+      },
+      "c4-chef": {
+        "who": "ally",
+        "th": "ถูกต้องค่ะท่าน... เชฟ หมวกมังกร มีสองปลาย ไว้แขวนทัพพี",
+        "en": "Correct, my Lor... Chef. Dragon hat. Two points. For hanging ladles."
+      },
+      "c4-peace": {
+        "who": "lead",
+        "th": "ข้า... ไม่ได้มีใครถามข้าแบบนี้มาสามปีแล้ว ว่าตอนนี้ข้าเป็นใคร",
+        "en": "I... nobody has asked me that in three years. Who I am now."
+      }
+    },
+    "believed": [
+      {
+        "th": "ข้าสาบานต่อดาบแห่งแสงว่าข้าเชื่อท่าน! ดาบก็พยักหน้า หรือข้าเมาก็ไม่แน่ใจ",
+        "en": "I swear by my blade of light I believe you! The blade nodded too, or I am drunk."
+      },
+      {
+        "th": "คำตอบสมเกียรติ! ข้าขอสาบานว่าจะให้ทิปอย่างงาม เมื่อข้ามีเงิน",
+        "en": "An honourable answer! I swear to tip you handsomely, once I have money."
+      },
+      {
+        "th": "ข้าลดดาบลงหนึ่งนิ้ว นั่นคือความไว้ใจระดับสูงสุดของอัศวิน",
+        "en": "I lower my sword one inch. That is the highest trust a knight can give."
+      },
+      {
+        "th": "เสียงท่านมั่นคง คนชั่วเสียงไม่มั่นคงแบบนี้ ข้าเรียนมาหนึ่งบท",
+        "en": "Your voice is steady. Evil voices are not. I read a chapter on it."
+      }
+    ],
+    "doubted": [
+      {
+        "th": "ข้าสาบานว่าข้าไม่ได้โง่! แม้ทุกคนในปาร์ตี้จะยืนยันตรงกันข้าม",
+        "en": "I swear I am not a fool! Though my whole party insists otherwise."
+      },
+      {
+        "th": "ดาบข้าสั่น มันสั่นเมื่อใกล้ความมืด หรือเมื่อข้าหิว ข้าเพิ่งกินไป",
+        "en": "My sword trembles. It does so near darkness, or when I am hungry. I just ate."
+      },
+      {
+        "th": "จอมเวทของข้าเลิกเคี้ยวแล้ว นางไม่เคยเลิกเคี้ยวให้ใคร",
+        "en": "My mage has stopped chewing. She stops chewing for no one."
+      },
+      {
+        "th": "ผ้าโพกหัวท่านขยับตอนท่านพูด ข้าสาบานว่าข้าเห็น",
+        "en": "Your headscarf moved as you spoke. I swear I saw it."
+      }
+    ],
+    "ally": {
+      "open": {
+        "th": "รายงานค่ะท่านจอมมา... เถ้าแก่ ผู้กล้าสี่ ดาบหนึ่ง ทางหนีสอง ขออนุมัติโยนพวกเขาออกหน้าต่าง",
+        "en": "Reporting, my Lor... boss. Four heroes, one sword, two exits. Permission to throw them out the window."
+      },
+      "right": {
+        "label": {
+          "th": "สั่งให้เธอไปอ่านเมนูให้พวกเขาฟัง ห้ามเกินสามประโยค",
+          "en": "Order her to read them the menu, three sentences at most"
+        },
+        "reply": {
+          "th": "รับคำสั่ง สามประโยค หมูย่าง หมึกย่าง จบประโยค ...ภารกิจนี้มีเกียรติมากค่ะ",
+          "en": "Orders received. Three sentences. Grilled pork. Grilled squid. End. ...An honourable mission."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ให้เธอเล่าประวัติตัวเองให้ดูเป็นคนธรรมดา",
+          "en": "Have her tell them her life story to seem ordinary"
+        },
+        "reply": {
+          "th": "ดิฉันเกิดในค่ายทหาร ฆ่ามังกรตัวแรกตอนหกขวบ เป็นคนธรรมดามากค่ะ",
+          "en": "I was born in a war camp and slew my first dragon at six. Very ordinary."
+        }
+      },
+      "payoff": {
+        "th": "ลินวางเมนูดังปัง 'วันนี้หมึกสด หมดแล้วหมดเลย เก็บจาน' ผู้กล้ารีบกินจนลืมคำถามไปครึ่งหนึ่ง",
+        "en": "Lin slams down the menu. \"Squid is fresh. When it's gone, it's gone.\" The hero eats so fast he forgets half his question."
+      }
+    },
+    "gossip": {
+      "open": {
+        "th": "ความลับเถ้าแก่ แค่แลเห็น ข้าไม่เป็น คนปากโป้ง แต่ท้องข้า มันร้องโกรง ขอสุราสักหนึ่งไห",
+        "en": "A secret, boss, I chanced to see; my lips are sealed, but not for free."
+      },
+      "right": {
+        "label": {
+          "th": "ฉีกบิลค่าเหล้าหกเดือนต่อหน้าเขา",
+          "en": "Tear up his six-month bar tab in front of him"
+        },
+        "reply": {
+          "th": "เศษกระดาษ ปลิวดั่งหิมะ ข้าน้ำตาจะ ไหลเป็นสาย คืนนี้ข้า จะบรรยาย ว่าเถ้าแก่ แสนธรรมดา",
+          "en": "The bill in shreds like falling snow! How plain a man you are, they'll know."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "บอกว่าถ้าปากโป้งจะไม่ให้เข้าร้านอีก",
+          "en": "Say he is banned for life if he talks"
+        },
+        "reply": {
+          "th": "ห้ามข้าดื่ม ดั่งห้ามหายใจ งั้นข้าไป ร้องข้างทาง เรื่องเถ้าแก่ มีเขายาวง...",
+          "en": "Ban my drink and ban my breath? I'll sing of horns until my death..."
+        }
+      },
+      "payoff": {
+        "th": "สิงห์ดีดพิณลั่นตลาด 'เชฟผู้นี้ มือเป็นตำนาน ย่างหมึกหวาน จนมารยังร้อง!' คนทั้งซอยร้องตาม",
+        "en": "Sing strums for the whole market: \"This chef's a legend, all agree, his squid would set a demon free!\" The street sings along."
+      }
+    },
+    "secret": {
+      "picks": ["c3-tour", "c4-peace"]
+    },
+    "wordsEn": {
+      "must": ["chef", "squid", "part-time", "headscarf", "new demon"],
+      "banned": ["Demon Lord", "horns", "Dark Castle", "faked my death", "demon army"]
+    }
+  },
+  "s01-alien-transfer-student": {
+    "reactions": {
+      "c1-medical": {
+        "who": "lead",
+        "th": "อุปกรณ์การแพทย์ ตามระเบียบข้อยี่สิบสอง ผมต้องคุ้มครอง ทุกคนถอยห่างหนึ่งช่วงโต๊ะ!",
+        "en": "A medical device. Under regulation twenty-two I must protect you. Everyone, one desk back!"
+      },
+      "c1-trend": {
+        "who": "ally",
+        "th": "หาววว... เท่ดี เราขออันนึง สีอื่นมีป่ะ",
+        "en": "*Yaaawn*... cute. Got one in another colour?"
+      },
+      "c2-wifi": {
+        "who": "narrator",
+        "th": "นักเรียนสามสิบแปดคนหยิบมือถือพร้อมกัน สัญญาณเต็มทุกเครื่อง ไม่มีใครสนใจเรื่องหนวดอีกเลย ยกเว้นตั้ม",
+        "en": "Thirty-eight students grab their phones at once. Full bars. Nobody cares about the antennae, except Tum."
+      },
+      "c2-nam": {
+        "who": "ally",
+        "th": "อือ... อนุบาล... ใส่มาตลอด... ตอนนั้นมันสั้นกว่านี้... คร่อก",
+        "en": "Mm... kindergarten... always had them... they were shorter then... zzz"
+      },
+      "c3-fieldtrip": {
+        "who": "lead",
+        "th": "ทัศนศึกษา! ตามระเบียบข้อเก้าต้องมีใบขออนุญาตผู้ปกครอง! ...แต่ผมยกเว้นให้ เพราะผมอยากเห็นห้องเครื่อง",
+        "en": "A field trip! Regulation nine requires parental consent! ...I'll waive it. I want to see the engine room."
+      },
+      "c3-tum": {
+        "who": "gossip",
+        "th": "ผมรู้นะ! ครูไม่เคยลาป่วยเลยสิบปี! มนุษย์ที่ไหนจะไม่เคยลาป่วย!",
+        "en": "I knew it! Ten years without a sick day! What human never takes a sick day!"
+      },
+      "c3-tour": {
+        "who": "narrator",
+        "th": "โจ๊กนั่งลงบนเก้าอี้กัปตัน แล้วเก้าอี้ก็ปรับความสูงให้พอดีเอง เหมือนมันจำก้นเขาได้",
+        "en": "Joke sits in the captain's chair. It adjusts itself to his exact height, as if it remembers him."
+      },
+      "c4-keep": {
+        "who": "gossip",
+        "th": "ความลับของห้อง 301... ผมรอประโยคนี้มาทั้งชีวิต ผมจะเอาไปบอก... ไม่บอก ไม่บอกใครเลย",
+        "en": "The secret of Room 301... I waited my whole life for that line. I'll tell... no one. No one at all."
+      },
+      "c4-wipe": {
+        "who": "ally",
+        "th": "คะแนนเต็มเหรอ... ลบเลย... ลบคาบเลขให้ด้วยได้ป่ะ",
+        "en": "Full marks?... Wipe away... can you wipe maths too?"
+      }
+    },
+    "believed": [
+      {
+        "th": "คำชี้แจงครบถ้วนตามแบบฟอร์ม ก ผมประทับตราให้ ...ในใจ ผมไม่ได้พกตรา",
+        "en": "A complete statement per Form A. I stamp it approved. ...In my mind. I left the stamp at home."
+      },
+      {
+        "th": "ผมค้นระเบียบทั้งเล่มแล้ว ไม่มีข้อไหนห้ามสิ่งที่คุณเพิ่งพูด น่าทึ่งมาก",
+        "en": "I searched the whole rulebook. Nothing forbids what you just said. Remarkable."
+      },
+      {
+        "th": "ในฐานะหัวหน้าห้อง ผมขอรับรองนักเรียนใหม่! ใครค้านให้เขียนเป็นลายลักษณ์อักษร",
+        "en": "As class rep, I vouch for the new student! Objections in writing, please."
+      },
+      {
+        "th": "เหตุผลของคุณยาวเท่าเพลงชาติพอดี ผมเลยยืนตรงฟังจนจบ",
+        "en": "Your reason was exactly as long as the anthem, so I stood to attention throughout."
+      }
+    ],
+    "doubted": [
+      {
+        "th": "ระเบียบข้อสาม ห้ามให้การคลุมเครือ คุณคลุมเครือไปแล้วสองรอบ",
+        "en": "Regulation three: no vague statements. That is twice now."
+      },
+      {
+        "th": "หนวด... เอ่อ สิ่งนั้น กะพริบแดงตอนคุณพูดจบ มันแปลว่าอะไร",
+        "en": "The ant... that thing blinked red when you finished. What does that mean?"
+      },
+      {
+        "th": "ผมต้องรายงานครูประจำชั้น ซึ่งตอนนี้กำลังยืนอึ้งอยู่ตรงแผงควบคุม",
+        "en": "I must report this to our teacher, who is currently frozen by the control panel."
+      },
+      {
+        "th": "ในฐานะหัวหน้าห้อง ผมให้โอกาสอีกครั้ง ในฐานะเพื่อน ผมขอร้องให้พูดดีกว่านี้",
+        "en": "As class rep, I grant another chance. As a friend, I beg you to do better."
+      }
+    ],
+    "ally": {
+      "open": {
+        "th": "หืม... มีอะไร... เรากำลังฝันดีอยู่ ฝันว่าโต๊ะลอยได้ ...อ้าว โต๊ะลอยจริง",
+        "en": "Hm... what... I was having a nice dream. The desk was floating. ...Oh. It is floating."
+      },
+      "right": {
+        "label": {
+          "th": "ให้ยืมหมอนรองคอที่ลอยได้และนวดเองได้",
+          "en": "Lend her your self-massaging, floating neck pillow"
+        },
+        "reply": {
+          "th": "โอ้โห... เรากับเธอโตมาด้วยกันนะ บ้านติดกัน แม่เราสนิทกัน ใครถามเราพูดแบบนี้",
+          "en": "Whoa... You and I grew up next door. Our mums are close. That's what I'll tell anyone."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ดีดหนวดปลุกให้เธอตื่นเต็มตา",
+          "en": "Zap her fully awake with an antenna"
+        },
+        "reply": {
+          "th": "เจ็บ... เธอเอาหนวดจิ้มเรา... ทุกคน เขาเอาหนวดจิ้มเรา",
+          "en": "Ow... you poked me with your antenna... guys, they poked me with their antenna."
+        }
+      },
+      "payoff": {
+        "th": "น้ำลืมตาข้างเดียว 'เขาเป็นคนไทย... บ้านอยู่ข้างเรา... ทำต้มยำอร่อย...' แล้วหลับต่อ โจ๊กจดลงสมุดว่าพยานน่าเชื่อถือ",
+        "en": "Nam opens one eye. \"They're Thai... live next door... good tom yum...\" and sleeps again. Joke notes: reliable witness."
+      }
+    },
+    "gossip": {
+      "open": {
+        "th": "ผมรู้นะ ผมรู้ทุกอย่าง ผมมีแฟ้มคุณตั้งแต่คาบแรก หนาหกหน้า วันนี้วันแรกของคุณด้วย",
+        "en": "I know. I know everything. I have a six-page file on you, and it's your first day."
+      },
+      "right": {
+        "label": {
+          "th": "กระซิบว่าตัวจริงซ่อนอยู่ในโรงอาหาร คนที่ตักข้าวเยอะเกินไป",
+          "en": "Whisper that the real one hides in the canteen, serving suspiciously big portions"
+        },
+        "reply": {
+          "th": "ป้าแดง... ให้ข้าวพูนจานทุกวัน... ไม่มีมนุษย์คนไหนใจดีขนาดนั้น ผมรู้นะ ผมรู้มาตลอด!",
+          "en": "Auntie Dang... heaped plates every day... no human is that kind. I knew it. I always knew!"
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ท้าให้เขาพิสูจน์",
+          "en": "Dare him to prove it"
+        },
+        "reply": {
+          "th": "ผมรู้นะว่าคุณจะพูดแบบนั้น หน้าสาม ย่อหน้าสอง 'ผู้ต้องสงสัยจะท้าให้พิสูจน์'",
+          "en": "I knew you'd say that. Page three, paragraph two: \"suspect will demand proof\"."
+        }
+      },
+      "payoff": {
+        "th": "ตั้มลุกพรวด 'คนนี้บริสุทธิ์! ผมตรวจแล้ว! คนที่เราต้องจับตาคือป้าแดง!' ทั้งห้องหันไปนึกถึงจานข้าวตัวเอง",
+        "en": "Tum leaps up. \"This one is clean! I checked! Watch Auntie Dang!\" The whole class thinks about their lunch plates."
+      }
+    },
+    "secret": {
+      "picks": ["c3-tour", "c4-keep"]
+    },
+    "wordsEn": {
+      "must": ["field trip", "fashion", "regulation", "secret", "friend"],
+      "banned": ["alien", "mothership", "antenna", "mission", "human"]
+    }
+  },
+  "s01-villainess-engagement-break": {
+    "reactions": {
+      "c1-tag": {
+        "who": "gossip",
+        "th": "ป้าย... ราคา... เจ็ดร้อยเก้าสิบ... เธอไม่ต้องพูดราคาก็ได้... ฮึก",
+        "en": "The price... tag... seven hundred ninety... you did not... have to say the number... *sob*"
+      },
+      "c1-wise": {
+        "who": "lead",
+        "th": "ฉลาดเกินกว่า... (สะบัดผ้าคลุม) ...ถูกต้อง! ข้าฉลาดเกินกว่า! เกินกว่าอะไรนะ",
+        "en": "Too wise to... (cape flip) ...Correct! I am too wise! Too wise for what, again?"
+      },
+      "c2-log": {
+        "who": "ally",
+        "th": "บันทึกหน้าสี่สิบเจ็ดค่ะ 'คุณหนูเหยียบเท้าครูสอนเต้นรำสิบสองครั้ง' ตามที่คุณหนูประสงค์",
+        "en": "Page forty-seven. \"My lady stepped on the dance tutor's foot twelve times.\" As my lady wishes."
+      },
+      "c2-whisper": {
+        "who": "gossip",
+        "th": "เธอ... เธอเห็นเหมือนกัน... อะ เอ่อ ฉันหมายถึง... ฮือ... ฉันกลัว... จัง",
+        "en": "You... you see them too... I mean... boo hoo... I am so... scared."
+      },
+      "c3-help": {
+        "who": "lead",
+        "th": "ซับให้! มิใช่สาด! ผ้ามันก็เปียกเหมือนกันทั้งสองแบบ! ใครออกแบบผ้านี่!",
+        "en": "Dabbing! Not throwing! The cloth is equally wet both ways! Who designs these things!"
+      },
+      "c3-frame": {
+        "who": "ally",
+        "th": "ผ้าปักชื่อคุณหนู ร้านในตลาดขายสามผืนร้อยค่ะ ดิฉันซื้อมาเองสองโหล ตามที่คุณหนูประสงค์",
+        "en": "My lady's name on a handkerchief: three for a hundred at the market. I bought two dozen myself."
+      },
+      "c3-gamer": {
+        "who": "narrator",
+        "th": "น้ำตาของดาวหยุดไหลเหมือนปิดก๊อก เธอมองไปรอบห้อง แล้วขยับปากไม่มีเสียงว่า 'รุ่นไหน ภาคหนึ่งหรือภาคสอง'",
+        "en": "Dao's tears stop like a closed tap. She glances around, then mouths silently: \"Which one? Part one or two?\""
+      },
+      "c4-free": {
+        "who": "gossip",
+        "th": "ร้านขนม... เอ่อ... รับพาร์ตไทม์ไหม... ฉันเบื่อชุดชมพูมาก... จริงๆ",
+        "en": "A bakery... um... are you hiring... I am so tired... of pink."
+      },
+      "c4-fair": {
+        "who": "lead",
+        "th": "หลักฐาน! มิใช่บท! (สะบัดผ้าคลุมจนพันคอตัวเอง) ข้า... หายใจไม่ออก... แต่เห็นด้วย!",
+        "en": "Evidence! Not scripts! (cape wraps his own neck) I... cannot breathe... but I agree!"
+      }
+    },
+    "believed": [
+      {
+        "th": "(สะบัดผ้าคลุม) คำพูดเจ้า... สมควรได้รับการสะบัดอีกหนึ่งครั้ง! (สะบัดอีก)",
+        "en": "(cape flip) Your words... deserve a second flip! (flips again)"
+      },
+      {
+        "th": "ข้าเริ่มสงสัยว่าข้ากล่าวหาผิดคน ซึ่งจะเป็นครั้งที่สี่ของเดือนนี้",
+        "en": "I begin to suspect I accused the wrong person, which would be the fourth time this month."
+      },
+      {
+        "th": "เสด็จแม่ทรงพยักพระพักตร์! พระองค์ไม่เคยพยักหน้าให้ข้าเลยตั้งแต่ข้าห้าขวบ",
+        "en": "Mother nodded! She has not nodded at me since I was five."
+      },
+      {
+        "th": "ข้าเข้าใจแล้ว! แม้จะช้ากว่าคนอื่นในห้องสามนาที แต่ข้าเข้าใจแล้ว!",
+        "en": "I understand! Three minutes after everyone else, but I understand!"
+      }
+    ],
+    "doubted": [
+      {
+        "th": "(ชี้นิ้ว) โกห... เดี๋ยว ข้าชี้ผิดคน (ชี้ใหม่) โกหก!",
+        "en": "(points) Li... wait, wrong person. (points again) Lies!"
+      },
+      {
+        "th": "ผ้าคลุมข้าตกลงมาเอง มันไม่เคยตกเองเวลามีคนพูดจริง",
+        "en": "My cape dropped by itself. It never does that when people tell the truth."
+      },
+      {
+        "th": "เสด็จแม่ทรงถอนพระทัย เสียงนั้นปกติเก็บไว้ให้ข้าคนเดียว",
+        "en": "Mother sighed. That sigh is normally reserved for me."
+      },
+      {
+        "th": "ข้าสับสนหนักกว่าเดิม และข้าเริ่มจากจุดที่สับสนมากอยู่แล้ว",
+        "en": "I am more confused than before, and I began very confused."
+      }
+    ],
+    "ally": {
+      "open": {
+        "th": "ดิฉันบันทึกทุกอย่างค่ะคุณหนู รวมถึงสิ่งที่คุณหนูพูดถึงผ้าคลุมของเจ้าชายเมื่อวันอังคาร",
+        "en": "I write down everything, my lady. Including what you said about the prince's cape on Tuesday."
+      },
+      "right": {
+        "label": {
+          "th": "ขอให้เธออ่านเฉพาะช่วงบ่ายสามเมื่อวาน แล้วขอบคุณที่จดละเอียด",
+          "en": "Ask her to read only 3 p.m. yesterday, and thank her for being so thorough"
+        },
+        "reply": {
+          "th": "สิบสองปีค่ะ ไม่เคยมีใครขอบคุณสมุดเล่มนี้... ดิฉันจะอ่านด้วยเสียงที่ดีที่สุด",
+          "en": "Twelve years, and nobody ever thanked this logbook... I shall read in my finest voice."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ขอให้เธอฉีกหน้าวันอังคารทิ้ง",
+          "en": "Ask her to tear out Tuesday"
+        },
+        "reply": {
+          "th": "ฉีก... สมุด... ของดิฉัน? บันทึกเพิ่ม 'คุณหนูขอให้ทำลายหลักฐาน' ตามที่คุณหนูประสงค์",
+          "en": "Tear... my... logbook? New entry: \"My lady asked me to destroy evidence.\" As my lady wishes."
+        }
+      },
+      "payoff": {
+        "th": "จำปาอ่านเสียงดังฟังชัด 'บ่ายสามโมง คุณหนูล้มทับครูเต้นรำ อยู่ห่างจากน้ำชาสองร้อยก้าว' ราชินีกลั้นขำ",
+        "en": "Jampa reads out clearly: \"Three o'clock. My lady fell on the dance tutor, two hundred paces from any tea.\" The Queen hides a smile."
+      }
+    },
+    "gossip": {
+      "open": {
+        "th": "ฉัน... ไม่มีอะไร... จะพูดกับเธอ... (มองกลางอากาศ) ...ทำไมตัวเลือกมันเป็นสีเทาหมดเลยล่ะ",
+        "en": "I have... nothing... to say to you... (glances at midair) ...why are all the options greyed out?"
+      },
+      "right": {
+        "label": {
+          "th": "บอกว่าเส้นทางเจ้าชายต้องฟังเขาพูดเรื่องผ้าคลุมทุกวัน แล้วเสนอเส้นทางเพื่อนสาว",
+          "en": "Warn her the prince route is daily cape talk, and offer the best-friend route"
+        },
+        "reply": {
+          "th": "มี... เส้นทางเพื่อนด้วยเหรอ! ฉันเล่นมาสี่รอบ ไม่เคยเจอเลย ตกลง กดเลือกแล้ว",
+          "en": "There's a friend route?! Four playthroughs and I never found it. Deal. Selected."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ถามตรงๆ ว่าทำไมต้องแกล้งร้องไห้",
+          "en": "Ask her straight why she fakes the tears"
+        },
+        "reply": {
+          "th": "ฮือออ! เจ้าชายคะ! นางร้ายรังแกฉันอีกแล้ว! ...(กระซิบ) ขอโทษนะ มันขึ้นมาเป็นปุ่มเดียว",
+          "en": "Waaah! Your Highness! She's bullying me again! ...(whisper) Sorry, it was the only button."
+        }
+      },
+      "payoff": {
+        "th": "ดาวเช็ดน้ำตา 'อันที่จริง... ฉันเดินชนโต๊ะเอง... ตั้งแต่แรก' ผ้าคลุมเจ้าชายหล่นลงพื้น",
+        "en": "Dao wipes her eyes. \"Actually... I walked into the table... myself.\" The prince's cape falls to the floor."
+      }
+    },
+    "secret": {
+      "picks": ["c2-whisper", "c3-gamer"]
+    },
+    "wordsEn": {
+      "must": ["evidence", "justice", "handkerchief", "bakery", "logbook"],
+      "banned": ["threw tea", "bully", "jealous", "villainess", "sorry"]
+    }
+  },
+  "s01-skipped-training-arc": {
+    "reactions": {
+      "c1-zen": {
+        "who": "lead",
+        "th": "เทนมโดยไม่หก... จิตต้องนิ่งยิ่งกว่านม อืม... น่าคิด",
+        "en": "To pour without spilling... the mind must be stiller than milk. Hm... worth pondering."
+      },
+      "c1-serve": {
+        "who": "narrator",
+        "th": "อาจารย์เมฆจิบหนึ่งครั้ง หลับตา แล้วจิบอีกสามครั้งติดกันอย่างไม่ค่อยเป็นจอมยุทธ์",
+        "en": "Master Mek takes one sip, closes his eyes, then takes three more in a way unbecoming of a sage."
+      },
+      "c2-disguise": {
+        "who": "ally",
+        "th": "ซ่อนเก่งมากลูก ซ่อนมาสิบปี ป้ายังนึกว่ามาทำงานจริงๆ มีโบนัสด้วย",
+        "en": "Hid it so well, dear. Ten years, and I thought you really worked here. I paid bonuses."
+      },
+      "c2-formula": {
+        "who": "gossip",
+        "th": "เก้าร้อยคูณสิบหาร... สมการไม่มีข้อผิดพลาด บันทึก หมัดลม หนึ่งหมื่น หน่วยเป็นฟอง",
+        "en": "Nine hundred times ten, divided... no errors found. Logged: ten thousand air punches, unit: foam."
+      },
+      "c3-latte": {
+        "who": "narrator",
+        "th": "มังกรฟองนมลอยขึ้นเต็มจอยักษ์ แสนคนร้องว้าวพร้อมกัน จอมมารเผลอหยิบมือถือขึ้นมาถ่าย",
+        "en": "The milk-foam dragon fills the giant screen. A hundred thousand people gasp. The Demon Lord takes a photo."
+      },
+      "c3-serve-all": {
+        "who": "ally",
+        "th": "แก้วนั้นหวานน้อย แก้วนั้นไม่ใส่น้ำแข็ง ลูกจำได้หมดเลย! สมเป็นพนักงานดีเด่น!",
+        "en": "Less sugar for him, no ice for her, you remembered them all! That's my employee of the month!"
+      },
+      "c3-rin": {
+        "who": "gossip",
+        "th": "กำลังฉายกราฟ ทักษะเก้าร้อย สูงสุดเท่าที่เคยวัด แกนตั้งเขียนว่า 'ตีฟอง' ฉันครอปออกแล้ว",
+        "en": "Projecting. Skill: nine hundred, the highest on record. The axis says \"frothing\". I cropped it."
+      },
+      "c4-offer": {
+        "who": "lead",
+        "th": "ศึกที่ชนะโดยไม่ต้องรบ... ข้าสอนเจ้าเรื่องนี้หรือ ข้าไม่แน่ใจ แต่ข้าจะรับความดีไว้",
+        "en": "A war won without fighting... did I teach you that? I am unsure, but I will take the credit."
+      },
+      "c4-encore": {
+        "who": "gossip",
+        "th": "เสียงกรี๊ดหนึ่งร้อยสิบแปดเดซิเบล จอมมารปรบมือ สองครั้ง ถือว่ามีนัยสำคัญทางสถิติ",
+        "en": "Crowd noise: one hundred eighteen decibels. The Demon Lord clapped, twice. Statistically significant."
+      }
+    },
+    "believed": [
+      {
+        "th": "ลมหยุดพัดเพื่อฟังเจ้า... ข้าก็เช่นกัน",
+        "en": "The wind stopped to hear you... so did I."
+      },
+      {
+        "th": "คำพูดสั้น รสยาว ดั่งคั่วเข้ม... ข้าพูดถึงปรัชญา ไม่ใช่กาแฟ",
+        "en": "Short words, long finish, like a dark roast... I speak of philosophy, not coffee."
+      },
+      {
+        "th": "สิบปีนี้ไม่สูญเปล่า... แม้ข้าจะยังไม่แน่ใจว่าเกิดอะไรขึ้นในสิบปีนี้",
+        "en": "These ten years were not wasted... though I am still unsure what happened in them."
+      },
+      {
+        "th": "ศิษย์พูดจบ ภูเขาก็พยักหน้า... หรือดินถล่มก็ไม่รู้",
+        "en": "You spoke, and the mountain nodded... or it was a landslide."
+      }
+    ],
+    "doubted": [
+      {
+        "th": "ข้าฟังเสียงลม... ลมหัวเราะ",
+        "en": "I listened to the wind... the wind laughed."
+      },
+      {
+        "th": "น้ำนิ่งไหลลึก แต่คำของเจ้าทั้งไม่นิ่งและไม่ลึก",
+        "en": "Still waters run deep. Your words are neither still nor deep."
+      },
+      {
+        "th": "ศิษย์เอ๋ย... ผู้ชมแถวหน้าวางแก้วลงแล้ว นั่นคือลางร้าย",
+        "en": "My disciple... the front row has put down their cups. An ill omen."
+      },
+      {
+        "th": "ข้าหลับตาเพื่อฟังความจริง... และข้ายังหลับตารออยู่",
+        "en": "I closed my eyes to hear the truth... they are still closed. I am still waiting."
+      }
+    ],
+    "ally": {
+      "open": {
+        "th": "ลูกจ๋า ป้าเผลอโม้เรื่องโบนัสไปแล้ว ป้าพูดอะไรผิดหรือเปล่า เอาโกโก้เย็นไหม",
+        "en": "Oh dear, I already bragged about your bonus. Did I say something wrong? Iced cocoa?"
+      },
+      "right": {
+        "label": {
+          "th": "เล่าความจริงให้ป้าฟัง แล้วขอให้เรียกคุณว่า 'ศิษย์' แทน 'พนักงาน'",
+          "en": "Tell her the truth and ask her to say \"disciple\" instead of \"employee\""
+        },
+        "reply": {
+          "th": "โถลูก... ได้เลย ป้าจะบอกทุกคนว่าลูกมาบำเพ็ญ กะเช้า หกวันต่อสัปดาห์",
+          "en": "Oh honey... of course. I'll say you came to meditate. Morning shift, six days a week."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ขอให้ป้าทำเป็นไม่รู้จักคุณ",
+          "en": "Ask her to pretend she doesn't know you"
+        },
+        "reply": {
+          "th": "ไม่รู้จัก?! เลี้ยงมาสิบปี! (หันไปตะโกน) ท่านอาจารย์! เด็กมันงอนอะไรป้าก็ไม่รู้!",
+          "en": "Don't know you?! After ten years! (shouts) Master! The child is upset and I don't know why!"
+        }
+      },
+      "payoff": {
+        "th": "ป้าฟ้าตะโกนจากหลังเวที 'ศิษย์คนนี้ตื่นตีสี่ทุกวันสิบปี ไม่เคยสายเลยค่ะ!' อาจารย์เมฆลืมตากว้าง 'ตีสี่... แม้แต่ข้ายังตื่นหกโมง'",
+        "en": "Auntie Fah yells from backstage: \"Up at 4 a.m. for ten years, never late!\" Master Mek's eyes widen. \"Four... I get up at six.\""
+      }
+    },
+    "gossip": {
+      "open": {
+        "th": "ข้อมูลไม่สอดคล้องกัน พลังต่อสู้สอง ทักษะเสิร์ฟเก้าร้อย ฉันขอคำอธิบายเป็นตัวเลข",
+        "en": "The data conflicts. Combat: two. Serving: nine hundred. Explain in numbers, please."
+      },
+      "right": {
+        "label": {
+          "th": "เสนอสูตร ใจคนที่ชนะได้ต่อวัน คูณสามพันหกร้อยวัน",
+          "en": "Offer a formula: hearts won per day, times three thousand six hundred days"
+        },
+        "reply": {
+          "th": "สองแสนหนึ่งหมื่นหกพันดวงใจ มากกว่ากองทัพจอมมารสี่เท่า ...ฉันจะเปลี่ยนชื่อแกนกราฟ",
+          "en": "Two hundred sixteen thousand hearts. Four times the Demon Lord's army. ...I'll relabel the axis."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "บอกให้เชื่อใจกันบ้างเถอะ",
+          "en": "Ask her to just trust you for once"
+        },
+        "reply": {
+          "th": "ความเชื่อใจ ไม่มีหน่วย ไม่สามารถบันทึกได้",
+          "en": "Trust. No unit. Cannot be logged."
+        }
+      },
+      "payoff": {
+        "th": "รินฉายกราฟขึ้นจอยักษ์ 'ผู้ที่ศิษย์คนนี้เคยชนะใจ สองแสนคน หนึ่งในนั้นยืนอยู่ตรงนั้น' ลูกศรชี้ไปที่จอมมาร",
+        "en": "Rin projects a graph: \"Hearts this disciple has won: over two hundred thousand. One is standing there.\" The arrow points at the Demon Lord."
+      }
+    },
+    "secret": {
+      "picks": ["c3-serve-all", "c4-offer"]
+    },
+    "wordsEn": {
+      "must": ["spirit energy", "meditation", "finishing move", "dragon", "trial"],
+      "banned": ["coffee", "employee", "didn't train", "salary", "apron"]
+    }
+  }
+}

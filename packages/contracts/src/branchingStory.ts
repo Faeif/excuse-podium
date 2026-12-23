@@ -3,11 +3,11 @@ import { cleanSingleLineText } from './player.ts'
 import { AssetId, Slug } from './scenario.ts'
 import { CastPose } from './turn.ts'
 
-export const BOND_LIMIT = 5
+export const BOND_LIMIT = 10
 const MAX_STATES_CHECKED = 200_000
 
-const Line = cleanSingleLineText(1, 240)
-const Label = cleanSingleLineText(1, 80)
+const Line = cleanSingleLineText(1, 320)
+const Label = cleanSingleLineText(1, 100)
 const Bond = z.number().int().min(-BOND_LIMIT).max(BOND_LIMIT)
 
 const Condition = z
@@ -16,6 +16,7 @@ const Condition = z
     clue: Slug.optional(),
     flag: Slug.optional(),
     notFlag: Slug.optional(),
+    allFlags: z.array(Slug).min(1).max(4).optional(),
   })
   .strict()
   .refine((when) => Object.keys(when).length > 0, { message: 'empty condition' })
@@ -28,6 +29,10 @@ type Effect = z.infer<typeof Effect>
 
 const Outcome = z.object({ effect: Effect.optional(), next: Slug }).strict()
 
+const Excuse = z.object({ to: Slug, believed: Outcome, doubted: Outcome }).strict()
+
+const Act = z.number().int().min(1).max(8).optional()
+
 /** `who` is a cast id; leave it out for the narrator, or use "you" for the player's character. */
 const SpokenLine = z.object({ who: Slug.optional(), say: Line, pose: CastPose.optional() }).strict()
 
@@ -37,6 +42,7 @@ export const StoryNode = z.discriminatedUnion('kind', [
       id: Slug,
       kind: z.literal('scene'),
       place: Slug,
+      act: Act,
       lines: z.array(SpokenLine).min(1).max(12),
       effect: Effect.optional(),
       next: Slug,
@@ -57,23 +63,23 @@ export const StoryNode = z.discriminatedUnion('kind', [
       id: Slug,
       kind: z.literal('choice'),
       prompt: Line,
+      act: Act,
       options: z
-        .array(Outcome.extend({ label: Label, needs: Condition.optional() }))
+        .array(
+          Outcome.extend({
+            label: Label,
+            needs: Condition.optional(),
+            tone: z.enum(['sweet', 'playful', 'risky', 'bold']).optional(),
+          }),
+        )
         .min(2)
         .max(4),
+      /** Lets the player answer in their own words instead of picking an option. */
+      say: Excuse.optional(),
     })
     .strict(),
   /** The player makes their excuse out loud; whether `to` buys it decides the route. */
-  z
-    .object({
-      id: Slug,
-      kind: z.literal('speak'),
-      to: Slug,
-      prompt: Line,
-      believed: Outcome,
-      doubted: Outcome,
-    })
-    .strict(),
+  Excuse.extend({ id: Slug, kind: z.literal('speak'), prompt: Line, act: Act }).strict(),
   z
     .object({
       id: Slug,
@@ -110,14 +116,11 @@ export const STORY_GENRES = [
   'survival',
 ] as const
 
-export const BranchingStory = z
+/** Everything needed to play a story, whoever wrote it. */
+export const StoryGraph = z
   .object({
     id: Slug,
-    genre: z.enum(STORY_GENRES),
     title: Label,
-    hook: Line,
-    premise: Line,
-    you: z.object({ name: Label, role: Label, goal: Line }).strict(),
     cast: z
       .array(
         z
@@ -129,6 +132,7 @@ export const BranchingStory = z
             secret: Line,
             bond: Bond,
             portrait: AssetId.optional(),
+            meter: z.object({ label: Label, goal: Bond }).strict().optional(),
           })
           .strict(),
       )
@@ -143,6 +147,14 @@ export const BranchingStory = z
     nodes: z.array(StoryNode).min(2).max(80),
   })
   .strict()
+export type StoryGraph = z.infer<typeof StoryGraph>
+
+export const BranchingStory = StoryGraph.extend({
+  genre: z.enum(STORY_GENRES),
+  hook: Line,
+  premise: Line,
+  you: z.object({ name: Label, role: Label, goal: Line }).strict(),
+}).strict()
 export type BranchingStory = z.infer<typeof BranchingStory>
 
 export interface StoryState {
@@ -155,7 +167,7 @@ export interface StoryState {
 export type StoryInput =
   { kind: 'next' } | { kind: 'choice'; option: number } | { kind: 'verdict'; believed: boolean }
 
-function findNode(story: BranchingStory, id: string): StoryNode {
+export function findNode(story: StoryGraph, id: string): StoryNode {
   const node = story.nodes.find((item) => item.id === id)
   if (!node) throw new RangeError(`unknown node ${id}`)
   return node
@@ -169,6 +181,7 @@ export function meetsCondition(state: StoryState, when: Condition | undefined): 
   }
   if (when.clue && !state.clues.includes(when.clue)) return false
   if (when.flag && !state.flags.includes(when.flag)) return false
+  if (when.allFlags?.some((flag) => !state.flags.includes(flag))) return false
   return !(when.notFlag && state.flags.includes(when.notFlag))
 }
 
@@ -191,7 +204,7 @@ function applyEffect(state: StoryState, effect: Effect | undefined): StoryState 
 }
 
 /** Moves to a node, passing straight through gates because the player never sees them. */
-function enter(story: BranchingStory, state: StoryState, nodeId: string): StoryState {
+function enter(story: StoryGraph, state: StoryState, nodeId: string): StoryState {
   let target = findNode(story, nodeId)
   for (let hops = 0; target.kind === 'gate'; hops++) {
     if (hops > story.nodes.length) throw new RangeError(`gates loop at ${target.id}`)
@@ -201,7 +214,7 @@ function enter(story: BranchingStory, state: StoryState, nodeId: string): StoryS
   return { ...state, nodeId: target.id }
 }
 
-export function startStory(story: BranchingStory): StoryState {
+export function startStory(story: StoryGraph): StoryState {
   const bonds = Object.fromEntries(story.cast.map(({ id, bond }) => [id, bond]))
   return enter(story, { nodeId: story.start, bonds, clues: [], flags: [] }, story.start)
 }
@@ -211,6 +224,9 @@ function outcomeOf(node: StoryNode, state: StoryState, input: StoryInput) {
   if (node.kind === 'speak' && input.kind === 'verdict') {
     return input.believed ? node.believed : node.doubted
   }
+  if (node.kind === 'choice' && node.say && input.kind === 'verdict') {
+    return input.believed ? node.say.believed : node.say.doubted
+  }
   if (node.kind === 'choice' && input.kind === 'choice') {
     const option = node.options[input.option]
     if (option && meetsCondition(state, option.needs)) return option
@@ -218,11 +234,7 @@ function outcomeOf(node: StoryNode, state: StoryState, input: StoryInput) {
   throw new RangeError(`${input.kind} is not possible at ${node.id}`)
 }
 
-export function advanceStory(
-  story: BranchingStory,
-  state: StoryState,
-  input: StoryInput,
-): StoryState {
+export function advanceStory(story: StoryGraph, state: StoryState, input: StoryInput): StoryState {
   const outcome = outcomeOf(findNode(story, state.nodeId), state, input)
   return enter(story, applyEffect(state, outcome.effect), outcome.next)
 }
@@ -238,9 +250,14 @@ function possibleInputs(node: StoryNode, state: StoryState): StoryInput[] {
         { kind: 'verdict', believed: false },
       ]
     case 'choice':
-      return node.options.flatMap((option, index) =>
-        meetsCondition(state, option.needs) ? [{ kind: 'choice' as const, option: index }] : [],
-      )
+      return [
+        ...node.options.flatMap((option, index) =>
+          meetsCondition(state, option.needs) ? [{ kind: 'choice' as const, option: index }] : [],
+        ),
+        ...(node.say
+          ? [true, false].map((believed) => ({ kind: 'verdict' as const, believed }))
+          : []),
+      ]
     case 'gate':
     case 'ending':
       return []
@@ -255,7 +272,7 @@ function outcomesIn(node: StoryNode) {
     case 'speak':
       return [node.believed, node.doubted]
     case 'choice':
-      return node.options
+      return node.say ? [...node.options, node.say.believed, node.say.doubted] : node.options
     case 'gate':
       return [...node.routes, { next: node.otherwise }]
     case 'ending':
@@ -263,7 +280,7 @@ function outcomesIn(node: StoryNode) {
   }
 }
 
-function brokenReferences(story: BranchingStory): string[] {
+function brokenReferences(story: StoryGraph): string[] {
   const ids = (items: readonly { id: string }[]) => new Set(items.map(({ id }) => id))
   const nodes = ids(story.nodes)
   const cast = ids(story.cast)
@@ -297,10 +314,12 @@ function brokenReferences(story: BranchingStory): string[] {
       expectKnown(node.id, 'clue', clues, when?.clue)
       expectKnown(node.id, 'flag', flags, when?.flag)
       expectKnown(node.id, 'flag', flags, when?.notFlag)
+      for (const flag of when?.allFlags ?? []) expectKnown(node.id, 'flag', flags, flag)
     }
     if (node.kind === 'scene') expectKnown(node.id, 'place', places, node.place)
     if (node.kind === 'chat') expectKnown(node.id, 'cast', cast, node.with)
     if (node.kind === 'speak') expectKnown(node.id, 'cast', cast, node.to)
+    if (node.kind === 'choice') expectKnown(node.id, 'cast', cast, node.say?.to)
     if (node.kind === 'scene' || node.kind === 'chat') {
       for (const { who } of node.lines) {
         if (who !== 'you') expectKnown(node.id, 'cast', cast, who)
@@ -314,7 +333,7 @@ const keyOf = ({ nodeId, bonds, clues, flags }: StoryState) =>
   JSON.stringify([nodeId, Object.entries(bonds).sort(), clues, flags])
 
 /** Walks every state a player can get into, recording which states lead to which. */
-function exploreStory(story: BranchingStory) {
+function exploreStory(story: StoryGraph) {
   const start = startStory(story)
   const seen = new Map([[keyOf(start), start]])
   const cameFrom = new Map<string, string[]>()
@@ -338,7 +357,7 @@ function exploreStory(story: BranchingStory) {
 }
 
 /** Proves a story by playing every route: nothing is unreachable and nobody gets stuck. */
-export function checkStory(story: BranchingStory): { errors: string[]; endings: string[] } {
+export function checkStory(story: StoryGraph): { errors: string[]; endings: string[] } {
   const broken = brokenReferences(story)
   if (broken.length > 0) return { errors: broken, endings: [] }
 
