@@ -33,7 +33,7 @@ export type PublishGameEndedOptions = {
 }
 
 const METADATA_TOKEN_URL =
-  'http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token?scopes=https://www.googleapis.com/auth/pubsub'
+  'http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token?scopes=https://www.googleapis.com/auth/pubsub,https://www.googleapis.com/auth/devstorage.read_write'
 
 let cachedToken: { value: string; expiresAtMs: number } | null = null
 

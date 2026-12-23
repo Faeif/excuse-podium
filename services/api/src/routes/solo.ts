@@ -1,11 +1,19 @@
 import { Slug, SoloMicRequest, SoloTurnRequest, SoloTurnResponse } from '@ep/contracts'
-import { getSoloStory, loadSoloRules, loadStoryVoices } from '@ep/scenarios'
+import { getSoloStory, loadSoloRules, loadStoryVoices, type SoloStory } from '@ep/scenarios'
 import type { Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { z } from 'zod'
+import { createStoryVoiceStore } from '../adapters/storyVoiceStore.ts'
 import { askListener } from '../domain/soloJudge.ts'
 import { InvalidSoloMoveError, playSoloTurn } from '../domain/soloPlay.ts'
-import { readSpokenLine, SPEAK_TIMEOUT_MS, speakLine, voiceBeats } from '../domain/soloVoice.ts'
+import {
+  keepWholeLine,
+  readSpokenLine,
+  SPEAK_TIMEOUT_MS,
+  speakLine,
+  spokenLineFile,
+  voiceBeats,
+} from '../domain/soloVoice.ts'
 import { mintSonioxTempKey, SlidingWindowLimiter } from '../domain/voice.ts'
 import type { ApiEnv } from '../lib/env.ts'
 import { AppError } from '../lib/errors.ts'
@@ -31,6 +39,11 @@ interface SoloRouteDeps {
   fetchFn?: typeof fetch
 }
 
+const writtenLines = (story: SoloStory) =>
+  new Set(
+    story.nodes.flatMap((node) => (node.kind === 'scene' ? node.lines.map(({ say }) => say) : [])),
+  )
+
 /** Stateless: the player's device keeps the position, so a turn can be repeated safely. */
 export function registerSoloRoutes(
   app: Hono<{ Variables: { requestId: string } }>,
@@ -53,6 +66,9 @@ export function registerSoloRoutes(
     }, SPEAK_TIMEOUT_MS).unref()
     return mine.signal
   }
+  const voiceStore = env.STORY_VOICE_BUCKET
+    ? createStoryVoiceStore(env.STORY_VOICE_BUCKET, fetchFn)
+    : undefined
   const voiceKey = env.VOICE_MODE === 'soniox' ? env.SONIOX_API_KEY : undefined
   const limitBody = bodyLimit({
     maxSize: MAX_BODY_BYTES,
@@ -78,7 +94,7 @@ export function registerSoloRoutes(
         return askListener({ ...heard, story, locale }, { env, fetchFn, onFailure })
       })
       const beats = voiceKey
-        ? voiceBeats(played, loadStoryVoices(), locale, env.ROOM_TOKEN_SECRET)
+        ? voiceBeats(played, loadStoryVoices(), locale, env.ROOM_TOKEN_SECRET, writtenLines(story))
         : played.beats
       return c.json(SoloTurnResponse.parse({ ...played, beats }))
     } catch (error) {
@@ -119,24 +135,35 @@ export function registerSoloRoutes(
   app.get('/api/solo/voice', async (c) => {
     const line = readSpokenLine(c.req.query('line') ?? '', env.ROOM_TOKEN_SECRET, Date.now())
     if (!line || !voiceKey) throw new AppError(404, 'NOT_FOUND')
-    if (!visitorVoiceLimiter.allow(extractClientIp(c.req.raw)) || !totalVoiceLimiter.allow('all')) {
-      throw new AppError(429, 'RATE_LIMITED')
-    }
     const listener = z.uuid().safeParse(c.req.query('listener'))
     const hangUp = listener.success
       ? AbortSignal.any([c.req.raw.signal, takeOver(listener.data)])
       : c.req.raw.signal
-    const sound = await speakLine(line, voiceKey, hangUp, fetchFn).catch((error) => {
-      if (hangUp.aborted) return null
+    const warn = (event: string) => (error: unknown) => {
       const reason = error instanceof Error ? error.message : 'unknown'
-      logger?.warn({ requestId: c.get('requestId'), reason }, 'solo_voice_failed')
+      if (!hangUp.aborted) logger?.warn({ requestId: c.get('requestId'), reason }, event)
       return null
-    })
+    }
+    const reply = (sound: ReadableStream<Uint8Array>) =>
+      c.body(sound, 200, {
+        'Content-Type': 'application/octet-stream',
+        'Cache-Control': 'private, max-age=3600',
+      })
+    const shelf = line.written ? voiceStore : undefined
+    const file = spokenLineFile(line)
+    const kept = await shelf?.read(file).catch(warn('story_voice_read_failed'))
+    if (kept) return reply(kept)
+
+    if (!visitorVoiceLimiter.allow(extractClientIp(c.req.raw)) || !totalVoiceLimiter.allow('all')) {
+      throw new AppError(429, 'RATE_LIMITED')
+    }
+    const sound = await speakLine(line, voiceKey, hangUp, fetchFn).catch(warn('solo_voice_failed'))
     if (hangUp.aborted) return c.body(null, 204)
     if (!sound) throw new AppError(502, 'INTERNAL_ERROR')
-    return c.body(sound, 200, {
-      'Content-Type': 'application/octet-stream',
-      'Cache-Control': 'private, max-age=3600',
-    })
+    if (!shelf) return reply(sound)
+    const save = async (whole: Uint8Array<ArrayBuffer>) => {
+      await shelf.save(file, whole).catch(warn('story_voice_save_failed'))
+    }
+    return reply(sound.pipeThrough(keepWholeLine(line.text, save)))
   })
 }
