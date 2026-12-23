@@ -411,7 +411,7 @@ describe('characters that speak out loud', () => {
 
 describe('written lines are spoken once and kept', () => {
   /** Speech, then the short silence every finished line ends with. */
-  const speech = (seconds: number, silence = 0.3) =>
+  const speech = (seconds: number, silence = 0.06) =>
     new Uint8Array(
       Int16Array.from({ length: (seconds + silence) * 24_000 }, (_, i) =>
         i < seconds * 24_000 ? (i % 2 ? 4000 : -4000) : 0,
