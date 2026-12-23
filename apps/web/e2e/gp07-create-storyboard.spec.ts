@@ -59,6 +59,14 @@ test('GP-07 Create Wizard drafts, validates Story Board DAG, and publishes share
     }),
   )
 
+  await page.route('**/api/auth/get-session', (route) =>
+    route.fulfill({
+      json: {
+        user: { id: 'u1', name: 'Mint', email: 'mint@example.com' },
+        session: { id: 's', userId: 'u1' },
+      },
+    }),
+  )
   const saved = new Map<string, Record<string, unknown>>()
   await page.route('**/api/episodes**', async (route) => {
     const request = route.request()
@@ -84,19 +92,24 @@ test('GP-07 Create Wizard drafts, validates Story Board DAG, and publishes share
     String(CREATE_TEXT_LIMITS.idea),
   )
   await page.getByPlaceholder(/ลืมวันครบรอบ/).fill('ปิ้งหมูกระทะไหม้ทั้งเตาแล้วต้องแก้ตัว')
-  await page.getByRole('button', { name: 'สร้างร่างตอนอัตโนมัติ' }).click()
+  await page.getByRole('button', { name: 'ให้ AI ร่างทั้งตอน' }).click()
   await expect(page.getByText('สร้างร่างตอนเรียบร้อย!')).toBeVisible()
 
   await page.getByRole('button', { name: /^2\./ }).click()
-  const imageChoices = page
-    .getByRole('main')
-    .getByRole('button', { pressed: false })
-    .filter({ has: page.locator('img') })
-  const choice = imageChoices.first()
-  const name = await choice.getAttribute('aria-label')
-  if (!name) throw new Error('Missing image choice label')
-  await choice.click()
-  await expect(page.getByRole('button', { name, exact: true, pressed: true }).first()).toBeVisible()
+  // Each character is edited on its own, and the others keep what they had
+  const castName = page.getByRole('textbox', { name: 'ชื่อตัวละคร' })
+  const leadName = await castName.inputValue()
+  await page.getByRole('button', { name: 'รูปตัวละคร 8' }).click()
+  await expect(page.getByRole('button', { name: 'รูปตัวละคร 8', pressed: true })).toBeVisible()
+  const second = page
+    .getByRole('group', { name: /ตัวละครในฉาก/ })
+    .getByRole('button')
+    .nth(1)
+  await second.click()
+  await expect(second).toHaveAttribute('aria-pressed', 'true')
+  await castName.fill('น้องควันโขมง')
+  await page.getByRole('button', { name: new RegExp(leadName) }).click()
+  await expect(castName).toHaveValue(leadName)
   for (const target of await page.locator('button[aria-pressed]').all()) {
     const box = await target.boundingBox()
     expect(box?.height).toBeGreaterThanOrEqual(44)
@@ -110,23 +123,28 @@ test('GP-07 Create Wizard drafts, validates Story Board DAG, and publishes share
   await page.getByRole('textbox', { name: 'กฎข้อ 1' }).fill('ห้ามบอกว่าแมวเป็นคนทำ')
 
   // Go to Step 4 Publish and get share link
-  await page.getByRole('button', { name: '4. ทดลอง & เผยแพร่' }).click()
+  await page.getByRole('button', { name: '4. ตรวจ & เผยแพร่' }).click()
   await page.getByRole('button', { name: 'เผยแพร่ตอนและรับลิงก์แชร์' }).click()
   await expect(page.getByText('เผยแพร่แล้ว!')).toBeVisible()
   await expect(page.getByRole('button', { name: 'คัดลอกลิงก์แชร์' })).toBeVisible()
+  await expect(page.getByRole('img', { name: 'คิวอาร์โค้ดของลิงก์ตอนนี้' })).toBeVisible()
+  if (process.env.SHOT_DIR) await page.waitForTimeout(700)
+  if (process.env.SHOT_DIR)
+    await page.screenshot({ path: `${process.env.SHOT_DIR}/published.png`, fullPage: true })
   const [row] = saved.values()
   expect(row?.episode).toMatchObject({
     remixPolicy: 'template',
     hiddenLore: 'ห้ามบอกว่าแมวเป็นคนทำ',
     text: { title: 'ศึกแก้ตัว: หมูกระทะไหม้' },
   })
+  expect(JSON.stringify(row?.episode)).toContain('น้องควันโขมง')
 
-  // Publishing again updates the same episode, and a reload still lists it
+  // Publishing again updates the same episode, and it is listed once on My episodes
   await page.getByRole('button', { name: 'เผยแพร่ตอนและรับลิงก์แชร์' }).click()
+  await expect(page.getByText('เผยแพร่แล้ว!')).toBeVisible()
+  await page.getByRole('link', { name: 'ตอนที่ฉันสร้างไว้' }).click()
   await expect(page.getByRole('listitem').filter({ hasText: 'หมูกระทะไหม้' })).toHaveCount(1)
-  await page.reload()
-  await page.getByRole('button', { name: '4. ทดลอง & เผยแพร่' }).click()
-  await page.getByRole('button', { name: 'เปิดหน้าตอน' }).click()
+  await page.getByRole('link', { name: 'เปิดหน้าตอน' }).click()
   await expect(page.getByRole('heading', { name: 'ศึกแก้ตัว: หมูกระทะไหม้' })).toBeVisible()
   await expect(page.getByText('ห้ามบอกว่าแมวเป็นคนทำ')).toBeHidden()
   if (process.env.SHOT_DIR) await page.waitForTimeout(800)
@@ -135,8 +153,7 @@ test('GP-07 Create Wizard drafts, validates Story Board DAG, and publishes share
   if (process.env.SHOT_DIR)
     await page.screenshot({ path: `${process.env.SHOT_DIR}/shared390.png`, fullPage: true })
 
-  await page.goto('/create')
-  await page.getByRole('button', { name: '4. ทดลอง & เผยแพร่' }).click()
+  await page.goto('/episodes/mine')
   await page.getByRole('button', { name: 'ลบ', exact: true }).click()
   await page.getByRole('button', { name: 'กดอีกครั้งเพื่อลบถาวร' }).click()
   await expect(page.getByRole('listitem').filter({ hasText: 'หมูกระทะไหม้' })).toHaveCount(0)
@@ -158,8 +175,10 @@ test('when the AI cannot draft, the creator is told and keeps what they typed', 
   )
   await page.goto('/create?lang=th')
   const idea = page.getByPlaceholder(/ลืมวันครบรอบ/)
+  await page.getByRole('button', { name: 'สุ่มไอเดีย' }).click()
+  await expect(idea).not.toHaveValue('')
   await idea.fill('แมวกินการบ้านก่อนส่งห้านาที')
-  await page.getByRole('button', { name: 'สร้างร่างตอนอัตโนมัติ' }).click()
+  await page.getByRole('button', { name: 'ให้ AI ร่างทั้งตอน' }).click()
   await expect(page.getByRole('alert')).toContainText('AI ช่วยร่างไม่ได้ตอนนี้')
   await expect(idea).toHaveValue('แมวกินการบ้านก่อนส่งห้านาที')
 })

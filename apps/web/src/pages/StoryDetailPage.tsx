@@ -153,9 +153,11 @@ function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
                   ? t('pages.catalog.secretEnding')
                   : L(ending.titleTh, ending.titleEn)}
               </p>
-              <p className="mt-1 text-small text-cream-dim">
-                {L(ending.unlockHintTh, ending.unlockHintEn)}
-              </p>
+              {!ending.secret && (
+                <p className="mt-1 text-small text-cream-dim">
+                  {L(ending.unlockHintTh, ending.unlockHintEn)}
+                </p>
+              )}
             </li>
           ))}
         </ul>

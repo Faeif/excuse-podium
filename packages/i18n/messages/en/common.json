@@ -98,7 +98,7 @@
       "stampChaosHeadline": "CHAOS!",
       "stampChaosSub": "Verdict · Total chaos",
       "verdictBy": "{{castName}}'s verdict",
-      "listeningClip": "Playing excuse clip · {{defendantName}}",
+      "excuseBy": "{{defendantName}}'s excuse",
       "footerMeta": "{{defendantName}} · Seat {{seat}} · {{seconds}}s",
       "nextCta": "Next / Vote →"
     }
@@ -256,7 +256,7 @@
       "errorCheckout": "Couldn't open checkout. Please try again.",
       "errorUnauthorized": "Sign in with Google or join a live room first to buy coins.",
       "signInPrompt": "Sign in to save your wallet, claim daily check-ins, and open Stripe Checkout.",
-      "signInGoogleCta": "Sign in with Google"
+      "coinPillAriaPlain": "Coin wallet, {{coins}} coins. Open the coin shop"
     },
     "vip": {
       "title": "Podium Club (VIP Ranks)",
@@ -280,17 +280,17 @@
         "lv6": "Lv.6 Podium Legend"
       },
       "permPerk": {
-        "lv1": "Permanent: +{{bonus}} coins rank-up bonus · Persistent Secret DM history",
+        "lv1": "Permanent: +{{bonus}} coins rank-up bonus",
         "lv2": "Permanent: +{{bonus}} coins bonus · Store up to {{slots}} cloned voices",
-        "lv3": "Permanent: +{{bonus}} coins bonus · 1 Free Voice Clone slot ({{slots}} max) · {{notes}} Director Notes",
-        "lv4": "Permanent: +{{bonus}} coins bonus · +1 Free Voice Clone slot ({{slots}} max) · {{notes}} Director Notes",
-        "lv5": "Permanent: +{{bonus}} coins bonus · Store up to {{slots}} cloned voices · {{notes}} Director Notes",
-        "lv6": "Permanent: +{{bonus}} coins bonus · +1 Free Voice Clone slot ({{slots}} max) · {{notes}} Director Notes"
+        "lv3": "Permanent: +{{bonus}} coins bonus · 1 Free Voice Clone slot ({{slots}} max)",
+        "lv4": "Permanent: +{{bonus}} coins bonus · +1 Free Voice Clone slot ({{slots}} max)",
+        "lv5": "Permanent: +{{bonus}} coins bonus · Store up to {{slots}} cloned voices",
+        "lv6": "Permanent: +{{bonus}} coins bonus · +1 Free Voice Clone slot ({{slots}} max)"
       },
       "activePerk": {
         "lv1": "30d Active: Secret DM Voice Note 50% off ({{vnCost}} coins)",
         "lv2": "30d Active: Voice Cloning 30% off ({{cloneCost}} coins) + Voice Note {{vnCost}} coins",
-        "lv3": "30d Active: Unlock Pro Expressive Tags + Daily check-in +{{checkinPct}}%",
+        "lv3": "30d Active: Daily check-in +{{checkinPct}}%",
         "lv4": "30d Active: Daily check-in +{{checkinPct}}% + Voice Cloning {{cloneCost}} coins",
         "lv5": "30d Active: Voice Cloning 50% off ({{cloneCost}} coins) + Daily check-in +{{checkinPct}}%",
         "lv6": "30d Active: Maximum discounts (Voice Note {{vnCost}} coins · Clone {{cloneCost}} coins · Check-in +{{checkinPct}}%)"
@@ -301,7 +301,7 @@
     "episodes": {
       "badge": "Pick your episode",
       "heading": "Excuse Podium Episodes",
-      "subtitle": "Play solo with live voice AI or launch big-screen party mode with friends in R301.",
+      "subtitle": "Pick an episode, open the big screen, and invite friends to talk their way out.",
       "previewHost": "Host Demo",
       "previewPhone": "Phone Demo",
       "createNew": "Create Episode →",
@@ -335,7 +335,8 @@
       "safeAllyBadge": "Loyal ally",
       "secretTipLabel": "Secret DM tip",
       "relationshipHeading": "Starting relationship",
-      "criterionLabel": "Scores you on"
+      "criterionLabel": "Scores you on",
+      "situationsHeading": "You could face any of these {{count}}"
     },
     "create": {
       "remixBadge": "Template Remix · Spoiler-Free",
@@ -345,13 +346,9 @@
       "stepsNavAria": "Create Episode Steps",
       "stepCounter": "Step {{step}} / 4",
       "step1Label": "1. Story & Stage",
-      "step2Label": "2. Cast & Voices",
+      "step2Label": "2. Characters",
       "step3Label": "3. Rules & Endings",
-      "step4Label": "4. Test & Publish",
-      "step1Desc": "Set the episode title, opening situation, and stage backdrop (or draft with AI).",
-      "step2Desc": "Configure 3 characters, personalities, voices/dialects, and relationships.",
-      "step3Desc": "Pick meter axes, sabotage word rules, and multi-ending story branches.",
-      "step4Desc": "Test live with AI, pick background music (Built-in Library / YouTube / Upload), and choose remix policy.",
+      "step4Label": "4. Check & publish",
       "directorNotesTitle": "Secret AI Director notes",
       "directorNotesLock": "Hidden from players",
       "directorNotesLockBody": "These rules go only to the AI Director. Players and remixers never see them.",
@@ -362,37 +359,35 @@
       "directorNotesCount": "{{count}}/{{max}} rules"
     },
     "roomSetup": {
-      "badge": "Room Setup · {{code}}",
-      "heading": "Prepare the Stage",
+      "heading": "Room setup",
       "playModeLabel": "Play Mode",
-      "modeParty": "Big-Screen Party (Room R301)",
-      "modeSolo": "Solo Live with AI",
-      "modeOnline": "Online with Friends",
-      "pickStageLabel": "Choose Stage",
+      "modeParty": "Whole-room party",
+      "modeSolo": "Solo",
+      "modeOnline": "Online with friends",
+      "pickStageLabel": "Choose an episode",
       "launchPreviewCta": "Try Demo",
-      "launchLiveCta": "Create Live Room →",
+      "launchLiveCta": "Open the room and show the QR →",
       "creatingLiveCta": "Creating room...",
-      "hostAuthRequired": "Sign in as host with Google before creating a live room.",
-      "createError": "Could not create the room. Please try again."
+      "createError": "Could not create the room. Please try again.",
+      "modePartyHint": "Watch one big screen, play on your own phones",
+      "modeSoloHint": "Face the AI judges one on one",
+      "modeOnlineHint": "Play in one room from anywhere"
     },
     "hostRoom": {
       "roomBadge": "Room {{code}}",
       "previewModeBadge": "Demo Mode",
       "defaultDefendant": "Defendant 1",
       "defaultPlayer": "Player {{index}}",
-      "phaseLobbyDesc": "Scan the QR code to join the room and see connected players.",
-      "phaseSabotageDesc": "Jurors are throwing must-say and banned word cards in real time.",
-      "phasePrepDesc": "Defendants are preparing — tap ready to start recording together.",
-      "phaseRecordDesc": "Silent 15s recording — defendants are recording excuses simultaneously on their phones!",
       "phaseLiveDesc": "Live Talk — AI is conversing with you in real time.",
-      "phaseRunoffDesc": "Tie-breaker runoff — the jury is casting the deciding vote.",
-      "phaseResultsDesc": "Final scores, round titles, and ending card reveal.",
       "phaseSwitcherAria": "Demo Phase Switcher"
     },
     "phoneJoin": {
       "roomBadge": "Room {{code}}",
       "phaseLobbyDesc": "Enter your nickname and wait for the host to start.",
       "phaseSabotageDesc": "Jurors are picking must-say and banned words to throw.",
+      "phaseEyecatchDesc": "Read the prompt on the big screen",
+      "phaseChallengeDesc": "Defendants are picking their challenges",
+      "phaseRunoffDesc": "Too close to call. The jury is voting, watch the big screen",
       "phaseShowtimeDesc": "Send live reactions and vote on the stage performance.",
       "phaseSyncingDesc": "Syncing with the main stage...",
       "lastSubmit": "Last submitted: “{{text}}”",
@@ -432,6 +427,7 @@
       "error": "Couldn't load the story library. Try refreshing.",
       "empty": "No stories match that search. Try another word.",
       "searchPlaceholder": "Search stories, e.g. \"last noodle pot\"",
+      "showMore": "Show {{count}} more",
       "seasonFilter": "Filter by season",
       "allSeasons": "All ({{count}})",
       "minutes": "≈ {{count}} min",
@@ -443,7 +439,8 @@
       "castHeading": "Cast",
       "situationsHeading": "Situations to talk your way out of",
       "endingsHeading": "{{count}} endings",
-      "secretEnding": "??? Secret ending"
+      "secretEnding": "??? Secret ending",
+      "comingSoon": "Coming soon"
     }
   },
   "story": {
@@ -518,9 +515,6 @@
     "errorInsufficientCoins": "Not enough coins ({{cost}} required). Top up or redeem a promo code first.",
     "errorMicDenied": "Microphone access denied. Allow mic permission or upload an audio file instead.",
     "errorRefunded": "Voice cloning failed for this clip (your 50 coins were refunded). Try a quieter recording.",
-    "errorGeneric": "Something went wrong. Please try again.",
-    "createEntryHint": "Want characters to speak in your voice or a friend's? Open Voice Cloning Studio here.",
-    "createEntryToggleOpen": "Open Voice Cloning Studio (50 coins)",
-    "createEntryToggleClose": "Hide Voice Cloning Studio"
+    "errorGeneric": "Something went wrong. Please try again."
   }
 }

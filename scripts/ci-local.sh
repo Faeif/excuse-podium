@@ -56,7 +56,7 @@ fi
 if [ -f apps/web/package.json ]; then
   run web-build pnpm -s --filter ./apps/web build
   # e2e boots a browser (~15 s): off on push, on at merge (E2E=1)
-  [ "${E2E:-0}" = 1 ] && run e2e pnpm -s --filter ./apps/web e2e
+  [ "${E2E:-0}" = 1 ] && run e2e env GP04_LIVE="${GP04_LIVE:-${REQUIRE_REDIS:-0}}" pnpm -s --filter ./apps/web e2e
 fi
 wait
 

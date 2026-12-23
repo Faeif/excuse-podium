@@ -1,103 +1,126 @@
 import type { RoomSnapshot, TurnResponse } from '@ep/contracts'
+import { motion, useReducedMotion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
+import { useServerCountdown } from '../../lib/useServerCountdown.ts'
 import { Button } from '../../ui/Button.tsx'
-import { Card } from '../../ui/Card.tsx'
-import { Pill } from '../../ui/Pill.tsx'
-import { StageShell } from '../showtime/BroadcastChrome.tsx'
+import {
+  CountdownBox,
+  DefendantAvatar,
+  StageShell,
+  seatTheme,
+} from '../showtime/BroadcastChrome.tsx'
+
+const MAX_SCORE = 1000
+
+interface Finalist {
+  player: RoomSnapshot['players'][number]
+  aiScore: number
+  quote?: string
+}
+
+function pickFinalists(
+  { players, scores }: RoomSnapshot,
+  turnResultsBySeat: Record<number, TurnResponse>,
+): Finalist[] {
+  return players
+    .filter(({ role }) => role === 'defendant' || role === 'bot')
+    .map((player) => ({
+      player,
+      aiScore: scores.find(({ playerId }) => playerId === player.id)?.aiScore ?? 0,
+      quote: turnResultsBySeat[player.seat]?.transcript.trim(),
+    }))
+    .sort((a, b) => b.aiScore - a.aiScore || a.player.seat - b.player.seat)
+    .slice(0, 2)
+}
 
 export interface RunoffStageProps {
   snapshot: RoomSnapshot
   stageTitle: string
+  clockOffsetMs: number
   turnResultsBySeat: Record<number, TurnResponse>
-  onAdvanceToResults?: () => void
+  onAdvanceToResults: () => void
 }
 
 export function RunoffStage({
   snapshot,
   stageTitle,
+  clockOffsetMs,
   turnResultsBySeat,
   onAdvanceToResults,
 }: RunoffStageProps) {
   const { t } = useTranslation('host')
-  const scoreMap = new Map(snapshot.scores.map((s) => [s.playerId, s]))
-  const finalists = snapshot.players
-    .filter((p) => p.role === 'defendant' || p.role === 'bot')
-    .map((p) => {
-      const score = scoreMap.get(p.id)
-      const turn = turnResultsBySeat[p.seat]
-      return {
-        player: p,
-        aiScore: score?.aiScore ?? 0,
-        totalScore: score?.totalScore ?? 0,
-        quote: turn?.transcript?.trim() || t('runoff.quoteFallback'),
-      }
-    })
-    .sort((a, b) => b.aiScore - a.aiScore || a.player.seat - b.player.seat)
-    .slice(0, 2)
+  const { t: tCards } = useTranslation('cards')
+  const countdown = useServerCountdown(snapshot.phaseEndsAt, clockOffsetMs)
+  const [left, right] = pickFinalists(snapshot, turnResultsBySeat)
 
   return (
-    <StageShell stageTitle={stageTitle} showBackdrop>
-      <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-6 px-4 py-6">
-        <div className="flex flex-col items-center gap-2 text-center">
-          <Pill tone="onair">{t('runoff.badge')}</Pill>
-          <h1 className="font-display text-display font-black italic text-cream md:text-heading">
-            {t('runoff.heading')}
-          </h1>
-          <p className="max-w-2xl text-lead text-cream-dim">{t('runoff.subtitle')}</p>
-        </div>
-
-        <div className="grid w-full grid-cols-1 items-stretch gap-4 md:grid-cols-11">
-          {finalists[0] && (
-            <Card
-              variant="stage"
-              className="flex flex-col justify-between gap-4 border-marquee p-6 md:col-span-5"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-display text-title font-black text-cream">
-                  {finalists[0].player.displayName}
-                </span>
-                <Pill tone="marquee">
-                  {t('runoff.scoreLabel', { score: finalists[0].totalScore })}
-                </Pill>
-              </div>
-              <blockquote className="rounded-md border-2 border-ink bg-ink p-4 font-display text-lead font-bold text-cream">
-                “{finalists[0].quote}”
-              </blockquote>
-            </Card>
-          )}
-
-          <div className="flex items-center justify-center md:col-span-1">
-            <span className="flex size-16 items-center justify-center rounded-pill border-3 border-ink bg-onair font-display text-title font-black italic text-cream shadow-offset-marquee">
-              {t('runoff.vs')}
-            </span>
-          </div>
-
-          {finalists[1] && (
-            <Card
-              variant="stage"
-              className="flex flex-col justify-between gap-4 border-saved p-6 md:col-span-5"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-display text-title font-black text-cream">
-                  {finalists[1].player.displayName}
-                </span>
-                <Pill tone="saved">
-                  {t('runoff.scoreLabel', { score: finalists[1].totalScore })}
-                </Pill>
-              </div>
-              <blockquote className="rounded-md border-2 border-ink bg-ink p-4 font-display text-lead font-bold text-cream">
-                “{finalists[1].quote}”
-              </blockquote>
-            </Card>
-          )}
-        </div>
-
-        {onAdvanceToResults && (
-          <Button variant="primary" size="lg" onClick={onAdvanceToResults}>
+    <StageShell
+      stageTitle={stageTitle}
+      showBackdrop
+      footer={
+        <>
+          <p className="text-lead text-cream-dim">{t('runoff.voteHint')}</p>
+          <Button size="lg" onClick={onAdvanceToResults}>
             {t('runoff.toResultsCta')}
           </Button>
-        )}
+        </>
+      }
+    >
+      <div className="flex flex-col items-center gap-2 text-center">
+        <p className="font-display text-lead font-bold text-marquee">{t('runoff.subtitle')}</p>
+        <h1 className="font-display text-hero font-black italic text-cream">
+          {t('runoff.heading')}
+        </h1>
+      </div>
+      <div className="grid w-full items-center gap-6 md:grid-cols-[1fr_auto_1fr]">
+        {left && <FinalistCard finalist={left} from={-60} />}
+        <div className="flex flex-col items-center gap-3">
+          <span className="font-display text-hero font-black italic text-marquee">
+            {t('runoff.vs')}
+          </span>
+          {countdown !== null && (
+            <CountdownBox
+              seconds={countdown}
+              srLabel={tCards('prep.seconds', { seconds: countdown })}
+            />
+          )}
+        </div>
+        {right && <FinalistCard finalist={right} from={60} />}
       </div>
     </StageShell>
+  )
+}
+
+function FinalistCard({
+  finalist: { player, aiScore, quote },
+  from,
+}: {
+  finalist: Finalist
+  from: number
+}) {
+  const { t } = useTranslation('host')
+  const reducedMotion = useReducedMotion()
+  const theme = seatTheme(player.seat)
+  return (
+    <motion.section
+      initial={reducedMotion ? false : { x: from, opacity: 0 }}
+      animate={{ x: 0, opacity: 1 }}
+      transition={{ type: 'spring', stiffness: 220, damping: 18 }}
+      className={`flex h-full flex-col items-center gap-3 rounded-lg border-4 bg-ink-soft p-6 text-center ${theme.frame}`}
+    >
+      <DefendantAvatar
+        name={player.displayName}
+        avatarId={player.avatarId}
+        seat={player.seat}
+        size="xl"
+      />
+      <h2 className="font-display text-display font-black break-words text-cream">
+        {player.displayName}
+      </h2>
+      {quote && <p className="line-clamp-3 text-lead text-cream-dim">“{quote}”</p>}
+      <p className="mt-auto font-display text-title font-black tabular-nums text-cream">
+        {t('runoff.aiScore', { score: aiScore, max: MAX_SCORE })}
+      </p>
+    </motion.section>
   )
 }

@@ -102,6 +102,9 @@ importers:
 
   packages/assets:
     devDependencies:
+      '@ep/contracts':
+        specifier: workspace:*
+        version: link:../contracts
       '@ep/scenarios':
         specifier: workspace:*
         version: link:../scenarios

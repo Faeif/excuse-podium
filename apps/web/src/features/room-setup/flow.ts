@@ -3,7 +3,7 @@ import rulesJson from '../../../../../packages/scenarios/rules.json' with { type
 
 type Step = RoundFlow[number]
 
-export const defaultFlow: RoundFlow = GameRules.parse(rulesJson).flow
+export const { flow: defaultFlow, turnOrder: defaultTurnOrder } = GameRules.parse(rulesJson)
 
 export function moveStep(flow: RoundFlow, step: Step, by: -1 | 1): RoundFlow {
   const from = flow.indexOf(step)

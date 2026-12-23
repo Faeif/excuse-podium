@@ -6,14 +6,19 @@ import { stages } from '../content.ts'
 import { EpisodeCreateWizard } from '../features/create/EpisodeCreateWizard.tsx'
 import { Input } from '../ui/Field.tsx'
 import { Button, Card, Pill, StageFrame } from '../ui/index.ts'
-import { VoiceCloneStudio } from '../voice/VoiceCloneStudio.tsx'
 
 const STEPS = [
-  { id: 1, labelKey: 'pages.create.step1Label', descKey: 'pages.create.step1Desc' },
-  { id: 2, labelKey: 'pages.create.step2Label', descKey: 'pages.create.step2Desc' },
-  { id: 3, labelKey: 'pages.create.step3Label', descKey: 'pages.create.step3Desc' },
-  { id: 4, labelKey: 'pages.create.step4Label', descKey: 'pages.create.step4Desc' },
+  { id: 1, labelKey: 'pages.create.step1Label' },
+  { id: 2, labelKey: 'pages.create.step2Label' },
+  { id: 3, labelKey: 'pages.create.step3Label' },
+  { id: 4, labelKey: 'pages.create.step4Label' },
 ] as const
+
+const STEP_TONE = {
+  before: 'border-saved text-saved',
+  current: 'border-ink bg-marquee text-ink',
+  after: 'border-cream/20 text-cream-dim hover:text-cream',
+} as const
 
 const MAX_DIRECTOR_NOTES = 6
 
@@ -99,7 +104,6 @@ export function CreatePage() {
   const sourceStage = remixOf ? stages.find((s) => s.spec.id === remixOf) : null
   const [step, setStep] = useState<number>(1)
   const [notes, setNotes] = useState<DirectorNote[]>([{ id: 0, text: '' }])
-  const [showVoiceStudio, setShowVoiceStudio] = useState(false)
 
   return (
     <StageFrame>
@@ -122,18 +126,29 @@ export function CreatePage() {
           <h1 className="font-display text-display font-black italic text-cream">
             {sourceStage ? t('pages.create.titleRemix') : t('pages.create.titleNew')}
           </h1>
-          <nav aria-label={t('pages.create.stepsNavAria')} className="flex flex-wrap gap-2">
-            {STEPS.map((s) => (
-              <Button
-                key={s.id}
-                size="sm"
-                variant={step === s.id ? 'primary' : 'secondary'}
-                onClick={() => setStep(s.id)}
+          <nav
+            aria-label={t('pages.create.stepsNavAria')}
+            className="grid grid-cols-4 gap-2 max-sm:w-full sm:flex sm:flex-wrap"
+          >
+            {STEPS.map(({ id, labelKey }) => (
+              <button
+                key={id}
+                type="button"
+                aria-label={t(labelKey)}
+                aria-current={id === step ? 'step' : undefined}
+                onClick={() => setStep(id)}
+                className={`flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-pill border-2 px-4 font-display text-label font-bold focus-visible:outline-3 focus-visible:outline-cream ${STEP_TONE[id === step ? 'current' : id < step ? 'before' : 'after']}`}
               >
-                {t(s.labelKey)}
-              </Button>
+                <span aria-hidden="true" className="sm:hidden">
+                  {id}
+                </span>
+                <span className="max-sm:hidden">{t(labelKey)}</span>
+              </button>
             ))}
           </nav>
+          <p className="w-full font-display text-lead font-bold text-marquee sm:hidden">
+            {STEPS.filter(({ id }) => id === step).map(({ labelKey }) => t(labelKey))}
+          </p>
         </header>
 
         <EpisodeCreateWizard
@@ -143,23 +158,7 @@ export function CreatePage() {
           directorNotes={notes.map((note) => note.text)}
         />
 
-        <DirectorNotesSection notes={notes} setNotes={setNotes} />
-
-        <Card variant="surface" className="flex flex-col gap-3 border-marquee">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-small text-cream-dim">{t('voiceClone.createEntryHint')}</p>
-            <Button
-              size="sm"
-              variant={showVoiceStudio ? 'secondary' : 'primary'}
-              onClick={() => setShowVoiceStudio((prev) => !prev)}
-            >
-              {showVoiceStudio
-                ? t('voiceClone.createEntryToggleClose')
-                : t('voiceClone.createEntryToggleOpen')}
-            </Button>
-          </div>
-          {showVoiceStudio && <VoiceCloneStudio />}
-        </Card>
+        {step === 3 && <DirectorNotesSection notes={notes} setNotes={setNotes} />}
       </div>
     </StageFrame>
   )

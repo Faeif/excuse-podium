@@ -610,6 +610,7 @@ export function LiveTalkStage({
         <CoinShopModal
           open={billing.coinShopOpen}
           wallet={wallet}
+          liveTalkEnabled
           catalog={billing.catalog}
           currency={billing.currency}
           onCurrencyChange={billing.setCurrency}

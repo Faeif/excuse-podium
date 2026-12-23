@@ -4,7 +4,7 @@ import { Link, useParams, useSearch } from 'wouter'
 import { stages } from '../content.ts'
 import { useSharedEpisode } from '../features/create/useSharedEpisode.ts'
 import { RoomSetup } from '../features/room-setup/RoomSetup.tsx'
-import { Button, Card, StageFrame } from '../ui/index.ts'
+import { Button, StageFrame } from '../ui/index.ts'
 
 export function RoomSetupPage() {
   const { t } = useTranslation()
@@ -14,8 +14,18 @@ export function RoomSetupPage() {
   const code = RoomCode.safeParse(params.code?.toUpperCase())
   return (
     <StageFrame>
-      <Card className="mx-auto flex max-w-2xl flex-col gap-4">
-        <h1 className="font-display text-display">{t('pages.roomSetup.heading')}</h1>
+      <div className="flex w-full flex-col gap-5 py-4">
+        <header>
+          <Link
+            href="/episodes"
+            className="inline-flex min-h-11 items-center font-display text-label font-bold text-cream-dim hover:text-cream"
+          >
+            {t('common.back')}
+          </Link>
+          <h1 className="font-display text-hero font-black italic">
+            {t('pages.roomSetup.heading')}
+          </h1>
+        </header>
         {stageId && !official ? (
           <CreatedEpisodeSetup slug={stageId} />
         ) : (
@@ -25,10 +35,7 @@ export function RoomSetupPage() {
             previewCode={code.data}
           />
         )}
-        <Link href="/episodes" className="min-h-11 underline">
-          {t('common.back')}
-        </Link>
-      </Card>
+      </div>
     </StageFrame>
   )
 }

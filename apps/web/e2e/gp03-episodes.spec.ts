@@ -15,7 +15,7 @@ test('catalog and setup use the real pack and configured modes', async ({ page }
     }),
   )
   await page.goto('/episodes?lang=en')
-  const cards = page.locator('a[href^="/episodes/"]')
+  const cards = page.locator('a[href^="/episodes/"]:not([href="/episodes/mine"])')
   await expect(cards).toHaveCount(5)
   await cards.filter({ hasText: detail.title }).click()
   await expect(page.getByText(detail.cast.guy.name, { exact: false }).first()).toBeVisible()
@@ -27,11 +27,16 @@ test('catalog and setup use the real pack and configured modes', async ({ page }
   let submissions = 0
   await page.route('**/api/rooms', async (route) => {
     submissions++
-    expect(route.request().postDataJSON()).toEqual({ stageId: spec.id, locale: 'en', mode: 'solo' })
+    expect(route.request().postDataJSON()).toEqual({
+      stageId: spec.id,
+      locale: 'en',
+      mode: 'solo',
+      turnOrder: 'oneByOne',
+    })
     await route.fulfill({ status: 429, json: { error: 'RATE_LIMITED' } })
   })
   await dialog.getByRole('button', { name: /Solo/ }).click()
-  await dialog.getByRole('button', { name: /Create Live Room/ }).evaluate((button) => {
+  await dialog.getByRole('button', { name: /Open the room/ }).evaluate((button) => {
     ;(button as HTMLButtonElement).click()
     ;(button as HTMLButtonElement).click()
   })
@@ -62,7 +67,7 @@ test('email host signs in and opens the lobby returned by the real API', async (
   await page.getByLabel('Password', { exact: true }).fill(password)
   await page.getByRole('button', { name: 'Sign in', exact: true }).click()
   await expect(page).toHaveURL(/\/episodes$/)
-  const cards = page.locator('a[href^="/episodes/"]')
+  const cards = page.locator('a[href^="/episodes/"]:not([href="/episodes/mine"])')
   await expect(cards).toHaveCount(5)
   await cards.filter({ hasText: detail.title }).click()
   await page.getByRole('button', { name: /Host Party/ }).click()
@@ -71,7 +76,7 @@ test('email host signs in and opens the lobby returned by the real API', async (
   const response = page.waitForResponse(
     (res) => new URL(res.url()).pathname === '/api/rooms' && res.request().method() === 'POST',
   )
-  await dialog.getByRole('button', { name: /Create Live Room/ }).click()
+  await dialog.getByRole('button', { name: /Open the room/ }).click()
   const created = await response
   expect(created.status()).toBe(201)
   const data = await created.json()

@@ -15,7 +15,7 @@ test('capture GP04 gameplay phases', async ({ page }, info) => {
         { phase: 'SABOTAGE', heading: 'การ์ดป่วนเวที' },
         { phase: 'PREP', heading: 'เตรียมตัวก่อนอัด' },
         { phase: 'CHALLENGE', heading: 'เลือกโจทย์ของคุณ' },
-        { phase: 'RECORD', heading: 'กำลังอัดพร้อมกัน' },
+        { phase: 'RECORD', heading: 'บอส กำลังแก้ตัว' },
       ]
   const room = phone ? '/j/R327' : '/room/R327'
   const save = (phase: string) =>
@@ -23,7 +23,7 @@ test('capture GP04 gameplay phases', async ({ page }, info) => {
 
   if (!phone) {
     await page.goto(`${room}?fake=1&phase=EYECATCH`, { waitUntil: 'domcontentloaded' })
-    await expect(page.locator('[data-transition-style]')).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await save('EYECATCH')
   }
 

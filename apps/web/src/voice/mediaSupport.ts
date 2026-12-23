@@ -35,3 +35,13 @@ export function getAudioFileExtension(mimeType: string): string {
   if (normalized.startsWith('audio/mpeg')) return 'mp3'
   return 'webm'
 }
+
+/** Settle the permission prompt early so it never eats into the 15 seconds on stage. */
+export async function askForMicrophone(): Promise<void> {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+    for (const track of stream.getTracks()) track.stop()
+  } catch {
+    // The recorder asks again and offers typing when the microphone stays blocked.
+  }
+}

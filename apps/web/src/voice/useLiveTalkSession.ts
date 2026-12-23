@@ -1,4 +1,4 @@
-import { type RemoteTrack, Room, RoomEvent, Track } from 'livekit-client'
+import type { RemoteTrack, Room } from 'livekit-client'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { type BillingCurrency, VoiceNoteResponse, WalletEnvelope } from '../lib/billing.ts'
 import { extractSpokenDialogueOnly } from '../lib/storyFormat.ts'
@@ -191,8 +191,6 @@ export function useLiveTalkSession(params: LiveTalkSessionParams) {
   useEffect(() => {
     if (!params.enabled || !params.playerToken) return
     let active = true
-    const room = new Room({ adaptiveStream: true, dynacast: true })
-    roomRef.current = room
 
     const cleanupAudio = () => {
       for (const el of audioElsRef.current) {
@@ -226,6 +224,12 @@ export function useLiveTalkSession(params: LiveTalkSessionParams) {
           setIsConnected(true)
           return
         }
+
+        const livekit = await import('livekit-client')
+        if (!active) return
+        const { RoomEvent, Track } = livekit
+        const room = new livekit.Room({ adaptiveStream: true, dynacast: true })
+        roomRef.current = room
 
         room.on(RoomEvent.TrackSubscribed, (track: RemoteTrack) => {
           if (track.kind === Track.Kind.Audio) {
@@ -285,7 +289,7 @@ export function useLiveTalkSession(params: LiveTalkSessionParams) {
     return () => {
       active = false
       cleanupAudio()
-      void room.disconnect()
+      void roomRef.current?.disconnect()
       roomRef.current = null
     }
   }, [params.enabled, params.roomCode, params.playerToken, params.displayName, base])

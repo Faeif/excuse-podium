@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import i18n from '../app/i18n.ts'
 import { stages } from '../content.ts'
-import type { SonioxToken } from '../voice/sonioxClient.ts'
+import { Sticker } from '../ui/Sticker.tsx'
 import { SceneCast } from './SceneCast.tsx'
 
 export interface ShowtimeScoreChip {
@@ -16,8 +16,7 @@ export interface ShowtimeScoreChip {
 }
 
 export interface FloatingReaction {
-  id: string
-  label: string
+  id: AssetId
   count: number
 }
 
@@ -28,9 +27,8 @@ export interface ShowtimeStageProps {
   defendantSeat: number
   durationSeconds: number
   believabilityPole: number
-  playbackMs: number
-  phase?: 'replay' | 'verdict'
-  tokens: readonly SonioxToken[]
+  /** The room reads the excuse first, then hears the verdict. */
+  phase: 'excuse' | 'verdict'
   result: TurnResponse
   createdEpisode?: SharedEpisode
   jurorNamesById?: Record<string, string>
@@ -54,70 +52,43 @@ export function poleToSavedPercent(believabilityPole: number): number {
   return Math.round(((clamped + 100) / 200) * 100)
 }
 
-export function getActiveTokenIndex(tokens: readonly SonioxToken[], playbackMs: number): number {
-  let lo = 0
-  let hi = tokens.length - 1
-  let candidate = -1
-  while (lo <= hi) {
-    const mid = (lo + hi) >> 1
-    const tok = tokens[mid]
-    if (tok && tok.startMs <= playbackMs) {
-      candidate = mid
-      lo = mid + 1
-    } else {
-      hi = mid - 1
-    }
-  }
-  if (candidate < 0) return -1
-  for (let i = candidate; i >= Math.max(0, candidate - 1); i--) {
-    const tok = tokens[i]
-    if (tok && playbackMs >= tok.startMs && playbackMs <= Math.max(tok.endMs, tok.startMs + 250)) {
-      return i
-    }
-  }
-  return -1
+export interface TranscriptPart {
+  start: number
+  text: string
+  mark: 'none' | 'must' | 'banned'
 }
 
-export function computeTokenHighlights(
-  tokens: readonly SonioxToken[],
+/** Splits what was said around the words that earned or cost points. */
+export function markSpokenWords(
+  transcript: string,
   mustWords: readonly string[],
   bannedWords: readonly string[],
-): Array<'none' | 'must' | 'banned'> {
-  const joined = tokens
-    .map((t) => t.text)
-    .join('')
-    .toLowerCase()
-  const marks: Array<'none' | 'must' | 'banned'> = tokens.map(() => 'none')
-  const spans: Array<{ start: number; end: number }> = []
-  let cursor = 0
-  for (const t of tokens) {
-    spans.push({ start: cursor, end: cursor + t.text.length })
-    cursor += t.text.length
-  }
-
-  const markMatches = (words: readonly string[], kind: 'must' | 'banned') => {
-    for (const rawWord of words) {
-      const needle = rawWord.trim().toLowerCase()
+): TranscriptPart[] {
+  const haystack = transcript.toLowerCase()
+  const marks = new Array<TranscriptPart['mark']>(transcript.length).fill('none')
+  const paint = (words: readonly string[], mark: TranscriptPart['mark']) => {
+    for (const word of words) {
+      const needle = word.trim().toLowerCase()
       if (!needle) continue
-      let from = 0
-      while (from < joined.length) {
-        const idx = joined.indexOf(needle, from)
-        if (idx === -1) break
-        const end = idx + needle.length
-        for (let i = 0; i < spans.length; i++) {
-          const sp = spans[i]
-          if (sp && sp.start < end && sp.end > idx) {
-            marks[i] = kind
-          }
-        }
-        from = end
+      let at = haystack.indexOf(needle)
+      while (at !== -1) {
+        marks.fill(mark, at, at + needle.length)
+        at = haystack.indexOf(needle, at + needle.length)
       }
     }
   }
+  paint(mustWords, 'must')
+  paint(bannedWords, 'banned')
 
-  markMatches(mustWords, 'must')
-  markMatches(bannedWords, 'banned')
-  return marks
+  const parts: TranscriptPart[] = []
+  for (let start = 0; start < transcript.length; ) {
+    const mark = marks[start] ?? 'none'
+    let end = start + 1
+    while (end < transcript.length && (marks[end] ?? 'none') === mark) end += 1
+    parts.push({ start, text: transcript.slice(start, end), mark })
+    start = end
+  }
+  return parts
 }
 
 export function formatScoreChipValue(
@@ -134,6 +105,9 @@ export function resolveStageBackground(
     stages.find(({ spec }) => spec.id === stageId)?.spec.backdrop) as AssetId | undefined
   return backdrop && hasAsset(backdrop) ? assetUrl(backdrop, 1536) : null
 }
+
+/** The stamp lands after the lead has spoken and both side characters have reacted. */
+const STAMP_DELAY_S = 1.4
 
 const STAMP_CONFIG: Record<
   TurnStamp,
@@ -173,9 +147,7 @@ export function ShowtimeStage({
   defendantSeat,
   durationSeconds,
   believabilityPole,
-  playbackMs,
   phase,
-  tokens,
   result,
   createdEpisode,
   jurorNamesById = {},
@@ -189,34 +161,20 @@ export function ShowtimeStage({
   const reducedMotion = useReducedMotion()
   const savedPct = poleToSavedPercent(believabilityPole)
   const capPct = 100 - savedPct
-  const activeIdx = getActiveTokenIndex(tokens, playbackMs)
-  const highlights = computeTokenHighlights(tokens, result.matchedMustWords, result.hitBannedWords)
-  const lastTokenEnd = tokens.length > 0 ? Math.max(...tokens.map((t) => t.endMs)) : 0
-  let runningOffset = 0
-  const keyedTokens = tokens.map((tok, i) => {
-    const offset = runningOffset
-    runningOffset += tok.text.length
-    return { tok, offset, mark: highlights[i] ?? 'none', isActive: i === activeIdx }
-  })
-  const effectivePhase: 'replay' | 'verdict' =
-    phase ?? (tokens.length === 0 || playbackMs > lastTokenEnd ? 'verdict' : 'replay')
-
-  const firstBannedIdx = highlights.indexOf('banned')
-  const snipeStartMs = firstBannedIdx >= 0 ? (tokens[firstBannedIdx]?.startMs ?? 0) : 0
+  const spoken = markSpokenWords(result.transcript, result.matchedMustWords, result.hitBannedWords)
   const primarySnipe = result.snipedHits[0]
-  const snipeRevealed =
-    Boolean(primarySnipe) && (effectivePhase === 'verdict' || playbackMs >= snipeStartMs)
+  const snipeRevealed = Boolean(primarySnipe) && phase === 'verdict'
 
   const castNamesById =
     createdEpisode &&
     Object.fromEntries(Object.entries(createdEpisode.text.cast).map(([id, c]) => [id, c.name]))
   const leadReply = result.replies[0]
   const sideReplies = result.replies.slice(1)
-  const actors = (effectivePhase === 'verdict' ? result.replies : result.replies.slice(0, 1)).map(
+  const actors = (phase === 'verdict' ? result.replies : result.replies.slice(0, 1)).map(
     ({ castId, pose }) => ({
       id: castId,
       name: resolveCastName(castId, castNamesById),
-      pose,
+      pose: phase === 'verdict' ? pose : ('neutral' as const),
       asset: createdEpisode?.cast.find(({ id }) => id === castId)?.asset,
     }),
   )
@@ -284,15 +242,15 @@ export function ShowtimeStage({
         stageId={stageId}
         actors={actors}
         speakerId={leadReply?.castId ?? null}
-        isSpeaking={isCastSpeaking && effectivePhase === 'verdict'}
+        isSpeaking={isCastSpeaking && phase === 'verdict'}
         getVoiceRmsLevel={getVoiceRmsLevel}
-        closeUp={effectivePhase === 'verdict' && result.stamp === 'cap'}
+        closeUp={phase === 'verdict' && result.stamp === 'cap'}
         className="absolute inset-x-0 top-20 bottom-0"
       />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-2/5 bg-gradient-to-t from-ink to-transparent" />
 
       <div className="relative z-10 my-4 grid flex-1 grid-cols-1 content-start justify-between gap-4 md:grid-cols-[minmax(0,17rem)_minmax(0,17rem)] xl:grid-cols-[minmax(0,24rem)_minmax(0,24rem)] 2xl:grid-cols-[minmax(0,30rem)_minmax(0,30rem)]">
-        {effectivePhase === 'verdict' &&
+        {phase === 'verdict' &&
           sideReplies.slice(0, 2).map((reply, index) => (
             <motion.div
               key={reply.castId}
@@ -315,7 +273,7 @@ export function ShowtimeStage({
           ))}
       </div>
 
-      {/* Center Verdict Dialogue + Word-Pop Subtitles + SNIPED + Stamp */}
+      {/* Center Verdict Dialogue + Excuse + SNIPED + Stamp */}
       <div
         aria-live="polite"
         className="relative z-10 mx-auto flex w-full max-w-3xl flex-col 2xl:max-w-5xl gap-3"
@@ -324,9 +282,9 @@ export function ShowtimeStage({
           {reactions.slice(0, 6).map((r) => (
             <span
               key={r.id}
-              className="rounded-pill border-2 border-ink bg-marquee px-3 py-1 font-display text-label font-extrabold text-ink shadow-offset-onair"
+              className="inline-flex items-center gap-1 rounded-pill border-2 border-ink bg-marquee px-3 py-1 font-display text-label font-extrabold text-ink shadow-offset-onair"
             >
-              {r.label} x{r.count}
+              <Sticker id={r.id} size="sm" /> x{r.count}
             </span>
           ))}
           {snipeRevealed && primarySnipe ? (
@@ -340,7 +298,7 @@ export function ShowtimeStage({
             <span />
           )}
 
-          {effectivePhase === 'verdict' && result.challengeBonus !== null && (
+          {phase === 'verdict' && result.challengeBonus !== null && (
             <motion.p
               initial={reducedMotion ? false : { y: 16, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
@@ -354,11 +312,11 @@ export function ShowtimeStage({
             </motion.p>
           )}
 
-          {effectivePhase === 'verdict' && (
+          {phase === 'verdict' && (
             <motion.div
               initial={reducedMotion ? false : { scale: 2, rotate: -14, opacity: 0 }}
               animate={{ scale: 1, rotate: 4, opacity: 1 }}
-              transition={{ type: 'spring', stiffness: 420, damping: 20 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 20, delay: STAMP_DELAY_S }}
               className={`rounded-card border-3 px-4 py-1 text-center shadow-stage ${stampMeta.badgeClass}`}
             >
               <p className="font-display text-heading font-black leading-none">
@@ -372,48 +330,54 @@ export function ShowtimeStage({
         <div className="rounded-card border-3 border-logic bg-paper p-4 text-ink shadow-stage">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="rounded-pill bg-logic px-3 py-0.5 font-display text-caption font-bold text-cream">
-              {effectivePhase === 'verdict' && leadReply
+              {phase === 'verdict' && leadReply
                 ? t('stage.showtime.verdictBy', {
                     castName: resolveCastName(leadReply.castId, castNamesById),
                   })
-                : t('stage.showtime.listeningClip', { defendantName })}
+                : t('stage.showtime.excuseBy', { defendantName })}
             </span>
-            {effectivePhase === 'verdict' && (
-              <span className="rounded-pill bg-ink px-3 py-0.5 font-display text-caption font-extrabold text-marquee">
+            {phase === 'verdict' && (
+              <motion.span
+                initial={reducedMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: STAMP_DELAY_S }}
+                className="rounded-pill bg-ink px-3 py-0.5 font-display text-caption font-extrabold text-marquee"
+              >
                 {result.aiScore} / 1000
-              </span>
+              </motion.span>
             )}
           </div>
 
-          {effectivePhase === 'verdict' && leadReply && (
+          {phase === 'verdict' && leadReply && (
             <p className="mt-2 break-words font-display text-heading font-black text-ink max-sm:text-body 2xl:text-display">
               “{leadReply.line}”
             </p>
           )}
 
-          {/* Word-Pop Transcript Strip (continuous Thai without broken spacing) */}
-          <div className="mt-3 max-h-40 overflow-y-auto break-words rounded-md bg-ink p-3 text-body text-cream 2xl:text-heading">
-            {keyedTokens.length > 0 ? (
-              keyedTokens.map(({ tok, offset, mark, isActive }) => (
-                <span
-                  key={`${offset}-${tok.startMs}-${tok.endMs}`}
-                  className={`inline rounded-sm transition-colors motion-reduce:transition-none ${
-                    mark === 'banned'
-                      ? 'bg-onair px-1 font-bold text-cream'
-                      : mark === 'must'
-                        ? 'bg-saved px-1 font-bold text-ink'
-                        : isActive
-                          ? 'bg-marquee px-1 font-bold text-ink'
-                          : 'text-cream-dim'
+          <p
+            className={`mt-3 max-h-40 overflow-y-auto break-words rounded-md bg-ink p-3 text-cream ${
+              phase === 'excuse'
+                ? 'font-display text-heading font-bold max-sm:text-body 2xl:text-display'
+                : 'text-body 2xl:text-heading'
+            }`}
+          >
+            “
+            {spoken.map(({ start, text, mark }) =>
+              mark === 'none' ? (
+                <span key={start}>{text}</span>
+              ) : (
+                <mark
+                  key={start}
+                  className={`rounded-sm px-1 font-bold ${
+                    mark === 'banned' ? 'bg-onair text-cream' : 'bg-saved text-ink'
                   }`}
                 >
-                  {tok.text}
-                </span>
-              ))
-            ) : (
-              <span className="text-cream-dim">“{result.transcript}”</span>
+                  {text}
+                </mark>
+              ),
             )}
-          </div>
+            ”
+          </p>
         </div>
       </div>
 

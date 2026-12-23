@@ -5,11 +5,19 @@
     "previewBadge": "Preview",
     "roomBadge": "Room {{code}}",
     "secondsUnit": "s",
-    "situationLabel": "This round, you got caught..."
+    "situationLabel": "This round, you got caught...",
+    "skip": "Skip",
+    "credits": {
+      "starring": "Starring",
+      "with": "With",
+      "and": "And"
+    },
+    "excuseIn": "You have {{seconds}} seconds to talk your way out"
   },
   "sabotage": {
     "title": "Sabotage cards",
     "eyebrow": "ACT 1 · JURY THROWS SABOTAGE CARDS",
+    "eyebrowSpeakers": "ACT 1 · SABOTAGE EACH OTHER",
     "headline": "Hit hard, no dogpiling",
     "seatLabel": "Defendant {{seat}} · Cards {{count}}/{{limit}}",
     "seatFull": "Full",
@@ -43,6 +51,8 @@
     "headline": "Rehearse your alibi and hit Ready!",
     "seatLabel": "Defendant {{seat}}",
     "ready": "Ready",
+    "notReady": "Not ready",
+    "challenge": "Challenge +{{points}} · {{title}}",
     "readySkipHint": "Skips remaining countdown when everyone is ready",
     "readyCount": "{{ready}} / {{total}} ready",
     "waiting": "Waiting for the other defendants",
@@ -94,14 +104,22 @@
     "uploading": "Uploading clip",
     "uploaded": "Clip uploaded",
     "result": "AI judge score",
-    "awaitingResult": "Waiting for the result",
     "uploadFailed": "Could not upload the clip. Reconnect and try again.",
     "failed": "Use text mode instead of voice",
     "quietBadge": "Big screen muted while recording (no feedback)",
     "submittedCount": "{{done}} / {{total}} submitted",
     "footerTipTitle": "Jury: get ready to predict who survives!",
     "footerTipBody": "Correct picks earn bonus points for Top 3 Jury",
-    "fallback": "Microphone unavailable. Text mode is ready"
+    "fallback": "Microphone unavailable. Text mode is ready",
+    "upNext": "Up next",
+    "speakingNow": "{{name}} is making excuses",
+    "verdictNow": "Hearing the verdict on {{name}}",
+    "youAreNext": "You're next. Get that excuse ready!",
+    "yourTurnIn": "{{count}} more before your turn",
+    "yourTurnDone": "You've had your turn. Watch your friends squirm",
+    "yourVerdict": "Look at the big screen, your verdict is coming",
+    "judging": "The judges are conferring…",
+    "judgingSpeaker": "Will {{name}} get away with it?"
   },
   "phase": {
     "LOBBY": "Waiting",
@@ -120,6 +138,7 @@
   "twist": {
     "title": "Hold on! Plot twist",
     "hint": "Your excuse has to deal with this too",
-    "line": "Twist: {{text}}"
+    "line": "Twist: {{text}}",
+    "tag": "Twist!"
   }
 }

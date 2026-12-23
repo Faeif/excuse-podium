@@ -19,13 +19,15 @@ export function EpisodesPage() {
 
   return (
     <StageFrame>
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-8 max-sm:gap-5">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="font-display text-display font-bold text-balance text-cream">
+            <h1 className="font-display text-title font-bold text-balance text-cream sm:text-display">
               {t('pages.episodes.heading')}
             </h1>
-            <p className="mt-1 text-body text-cream-dim">{t('pages.episodes.subtitle')}</p>
+            <p className="mt-1 text-body text-cream-dim max-sm:hidden">
+              {t('pages.episodes.subtitle')}
+            </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 max-sm:hidden">
             {import.meta.env.DEV && (
@@ -33,6 +35,9 @@ export function EpisodesPage() {
                 {t('pages.episodes.previewHost')}
               </Link>
             )}
+            <Link href="/episodes/mine" className={buttonClass('secondary')}>
+              {t('mine.heading', { ns: 'create' })}
+            </Link>
             <Link href="/create" className={buttonClass('secondary')}>
               {t('pages.episodes.createNew')}
             </Link>
@@ -45,7 +50,7 @@ export function EpisodesPage() {
           <h2 className="mb-4 font-display text-title font-bold text-cream">
             {t('pages.episodes.moreHeading')}
           </h2>
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-5 max-sm:-mx-4 max-sm:snap-x max-sm:auto-cols-[72%] max-sm:grid-flow-col max-sm:gap-4 max-sm:overflow-x-auto max-sm:scroll-px-4 max-sm:px-4 max-sm:py-2 sm:grid-cols-2 lg:grid-cols-4">
             {others.map((stage) => (
               <EpisodeCard key={stage.spec.id} stage={stage} />
             ))}
@@ -73,15 +78,14 @@ function Spotlight({ stage }: { stage: StageView }) {
           </h2>
           <p className="mt-1 text-lead text-cream-dim">{stage.text.tagline}</p>
         </div>
-        <CastSummary stage={stage} />
-        <div className="flex w-full flex-wrap gap-3">
-          <Button size="lg" className="max-sm:w-full" onClick={() => setSetupOpen(true)}>
+        <div className="max-sm:hidden">
+          <CastSummary stage={stage} />
+        </div>
+        <div className="flex w-full gap-3">
+          <Button size="lg" className="max-sm:flex-1" onClick={() => setSetupOpen(true)}>
             {t('pages.detail.hostPartyCta')}
           </Button>
-          <Link
-            href={`/episodes/${stage.spec.id}`}
-            className={`${buttonClass('secondary', 'lg')} max-sm:w-full`}
-          >
+          <Link href={`/episodes/${stage.spec.id}`} className={buttonClass('secondary', 'lg')}>
             {t('pages.episodes.detailsCta')}
           </Link>
         </div>
@@ -93,7 +97,7 @@ function Spotlight({ stage }: { stage: StageView }) {
         title={t('pages.roomSetup.heading')}
       >
         <div className="max-h-[70dvh] overflow-y-auto">
-          <RoomSetup initialStage={stage.spec.id} />
+          <RoomSetup stageFixed initialStage={stage.spec.id} />
         </div>
       </Modal>
     </>
@@ -116,7 +120,7 @@ function EpisodeCard({ stage }: { stage: StageView }) {
       whileTap={{ scale: 0.97 }}
       variants={{ rest: { y: 0 }, lift: { y: -6 } }}
       transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-      className="group flex flex-col overflow-hidden rounded-card border-2 border-cream/15 bg-ink-soft transition-colors hover:border-marquee focus-visible:border-marquee focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-cream"
+      className="group flex snap-start flex-col overflow-hidden rounded-card border-2 border-cream/15 bg-ink-soft transition-colors hover:border-marquee focus-visible:border-marquee focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-cream"
     >
       <div className="relative aspect-[4/3] overflow-hidden lg:aspect-square">
         {hasAsset(backdrop) && (

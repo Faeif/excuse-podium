@@ -23,7 +23,8 @@
       "role": "defendant",
       "displayName": "บีม",
       "connected": true,
-      "avatarId": "cast.classroom.ajarn-pae"
+      "avatarId": "cast.classroom.ajarn-pae",
+      "wantsStage": true
     },
     {
       "id": "p_jury1",

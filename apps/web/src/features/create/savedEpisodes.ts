@@ -11,11 +11,16 @@ const SavedEpisode = z
       shareSlug: Slug,
       status: z.enum(['draft', 'published']),
       text: CreatedEpisodeText.optional(),
+      backdrop: z.string().optional(),
+      cast: z.array(z.object({ asset: z.string() })).optional(),
     }),
   })
   .transform(({ id, episode }) => ({
     id,
     title: episode.text?.title,
+    tagline: episode.text?.tagline,
+    backdrop: episode.backdrop,
+    lead: episode.cast?.[0]?.asset,
     sharePath: `/shared/${episode.shareSlug}`,
     published: episode.status === 'published',
   }))

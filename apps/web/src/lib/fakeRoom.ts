@@ -77,14 +77,7 @@ export function buildFakeRoomSnapshot(
     sabotageRound: 1,
     challengeRound: 1,
     challengeSelections: [],
-    recordingSeats:
-      phase === 'SHOWTIME'
-        ? [
-            { seat: 1, status: 'recording' as const },
-            { seat: 2, status: 'recording' as const },
-            { seat: 3, status: 'uploaded' as const },
-          ]
-        : [],
+    recordingSeats: phase === 'SHOWTIME' ? [{ seat: 1, status: 'recording' as const }] : [],
     recordingWindow:
       phase === 'SHOWTIME'
         ? { id: 1, stage: 'capturing', captureEndsAt: now + rules.seconds.record * 1000 }

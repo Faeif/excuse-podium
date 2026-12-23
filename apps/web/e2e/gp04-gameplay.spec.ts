@@ -1,8 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('shows Sabotage, Prep, Challenge, and simultaneous Record states on both screens', async ({
-  page,
-}) => {
+test('shows Sabotage, Prep, Challenge, and Record states on both screens', async ({ page }) => {
   await page.goto('/room/R327?fake=1&phase=SABOTAGE')
   await expect(page.getByRole('heading', { name: 'การ์ดป่วนเวที' })).toBeVisible()
   await page.goto('/j/R327?fake=1&phase=SABOTAGE&role=jury')
@@ -27,10 +25,10 @@ test('shows Sabotage, Prep, Challenge, and simultaneous Record states on both sc
   await expect(page.getByText('ข้ออ้างของคุณต้องรับมือเรื่องนี้ด้วย')).toBeVisible()
 
   await page.goto('/room/R327?fake=1&phase=RECORD')
-  await expect(page.getByRole('heading', { name: 'กำลังอัดพร้อมกัน' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'บอส กำลังแก้ตัว' })).toBeVisible()
   await expect(page.getByText(/เหลือ (?:[0-9]|1[0-5]) วินาที/)).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'บอส' })).toBeVisible()
-  await expect(page.getByText('จำเลย 1: กำลังอัด')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'บอส', exact: true })).toBeVisible()
+  await expect(page.getByRole('img', { name: 'ระดับสัญญาณไมค์' })).toBeVisible()
   await page.goto('/j/R327?fake=1&phase=RECORD&role=defendant')
   await expect(page.getByLabel('Defendant Voice Recorder')).toBeVisible()
 })

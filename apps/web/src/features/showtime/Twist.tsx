@@ -1,32 +1,65 @@
 import type { RoomSnapshot } from '@ep/contracts'
 import { motion, useReducedMotion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
-import { situationText, twistText } from '../../content.ts'
+import { twistText } from '../../content.ts'
 import { useServerCountdown } from '../../lib/useServerCountdown.ts'
+import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
-import { CountdownBox, StageShell } from './BroadcastChrome.tsx'
+import { Sticker } from '../../ui/Sticker.tsx'
+import { StageShell } from './BroadcastChrome.tsx'
 
-export function TwistCard({ text, compact = false }: { text: string; compact?: boolean }) {
+export function TwistCard({
+  text,
+  compact = false,
+  secondsLeft,
+  secondsTotal,
+}: {
+  text: string
+  compact?: boolean
+  secondsLeft?: number | null
+  secondsTotal?: number
+}) {
   const { t } = useTranslation('cards')
   const reducedMotion = useReducedMotion()
   return (
     <motion.div
-      className="w-full"
-      initial={reducedMotion ? false : { scale: 1.3, rotate: -6, opacity: 0 }}
-      animate={{ scale: 1, rotate: compact ? 0 : -1, opacity: 1 }}
+      className="relative w-full max-w-4xl"
+      initial={reducedMotion ? false : { scale: 1.3, rotate: -8, opacity: 0 }}
+      animate={{ scale: 1, rotate: compact ? 0 : -2, opacity: 1 }}
       transition={{ type: 'spring', stiffness: 320, damping: 18 }}
     >
+      <span
+        aria-hidden="true"
+        className={`absolute z-10 -rotate-6 rounded-md border-4 border-ink bg-onair font-display font-black text-cream ${compact ? '-top-4 left-3 px-3 py-0.5 text-lead' : '-top-7 -left-6 px-5 py-2 text-display'}`}
+      >
+        {t('twist.tag')}
+      </span>
       <Card
         variant="paper"
-        className={`flex flex-col gap-2 border-4 border-ink bg-chaos! text-center text-ink shadow-offset-onair ${compact ? 'p-5' : 'px-10 py-12'}`}
+        className={`flex flex-col items-center gap-3 border-4 border-ink bg-cream! text-center text-ink shadow-offset-onair! ${compact ? 'p-5 pt-7' : 'px-12 py-10'}`}
       >
-        <p className="font-display text-label font-black">{t('twist.title')}</p>
+        <Sticker id="sticker.tornado" size={compact ? 'md' : 'lg'} />
+        <p className="font-display text-label font-bold text-muted-on-cream">{t('twist.title')}</p>
         <p
-          className={`text-balance break-words font-display leading-tight font-black ${compact ? 'text-title' : 'text-display'}`}
+          className={`text-balance break-words font-display font-black ${compact ? 'text-title' : 'text-hero'}`}
         >
           {text}
         </p>
-        <p className="text-small font-bold">{t('twist.hint')}</p>
+        <p className={compact ? 'text-small' : 'text-lead'}>{t('twist.hint')}</p>
+        {secondsLeft != null && secondsTotal && (
+          <div className="flex w-full items-center gap-4">
+            <div className="h-3 flex-1 overflow-hidden rounded-pill bg-ink/15">
+              <div
+                className="h-full origin-left bg-ink transition-transform duration-1000 ease-linear motion-reduce:transition-none"
+                style={{ transform: `scaleX(${Math.min(1, secondsLeft / secondsTotal)})` }}
+              />
+            </div>
+            <span className="font-display text-title font-black tabular-nums">
+              <span aria-hidden="true">{secondsLeft}</span>
+              <span className="sr-only">{t('prep.seconds', { seconds: secondsLeft })}</span>
+            </span>
+          </div>
+        )}
       </Card>
     </motion.div>
   )
@@ -35,21 +68,45 @@ export function TwistCard({ text, compact = false }: { text: string; compact?: b
 export function TwistStage({
   snapshot,
   stageTitle,
+  backdrop,
   clockOffsetMs,
+  onSkip,
 }: {
   snapshot: RoomSnapshot
   stageTitle?: string
+  backdrop?: string
   clockOffsetMs: number
+  onSkip: () => void
 }) {
   const { t } = useTranslation('cards')
   const countdown = useServerCountdown(snapshot.phaseEndsAt, clockOffsetMs)
   const twist = twistText(snapshot)
   return (
-    <StageShell stageTitle={stageTitle} situation={situationText(snapshot)} showBackdrop>
-      <section aria-label={t('twist.title')} className="flex flex-col items-center gap-6">
-        {twist && <TwistCard text={twist} />}
-        {countdown !== null && (
-          <CountdownBox seconds={countdown} srLabel={t('prep.seconds', { seconds: countdown })} />
+    <StageShell
+      stageTitle={stageTitle}
+      showBackdrop
+      backdrop={backdrop}
+      footer={
+        <Button variant="secondary" className="ml-auto" onClick={onSkip}>
+          {t('chrome.skip')}
+        </Button>
+      }
+    >
+      <div
+        aria-hidden="true"
+        className="fixed inset-0 -z-10 opacity-15"
+        style={{
+          backgroundImage:
+            'repeating-linear-gradient(135deg, var(--color-marquee) 0 32px, transparent 32px 72px)',
+        }}
+      />
+      <section aria-label={t('twist.title')} className="flex justify-center">
+        {twist && (
+          <TwistCard
+            text={twist}
+            secondsLeft={countdown}
+            secondsTotal={snapshot.rules.seconds.twist}
+          />
         )}
       </section>
     </StageShell>

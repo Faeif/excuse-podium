@@ -45,10 +45,14 @@ export function seatTheme(seat: number) {
   return SEAT_THEMES[(Math.max(1, seat) - 1) % SEAT_THEMES.length] ?? SEAT_THEMES[0]
 }
 
-export function defendantAvatarUrl(avatarId: string | undefined, seat: number): string | null {
+export function defendantAvatarUrl(
+  avatarId: string | undefined,
+  seat: number,
+  width: 256 | 1024 = 256,
+): string | null {
   const candidate = (avatarId ??
     AVATAR_POOL[(Math.max(1, seat) - 1) % AVATAR_POOL.length]) as AssetId
-  return hasAsset(candidate) ? assetUrl(candidate, 256) : null
+  return hasAsset(candidate) ? assetUrl(candidate, width) : null
 }
 
 export function formatBroadcastClock(seconds: number): string {
@@ -95,6 +99,7 @@ export function StageShell({
   situation,
   twist,
   showBackdrop = false,
+  backdrop = 'backdrop.game-show-stage',
   footer,
   children,
 }: {
@@ -102,14 +107,12 @@ export function StageShell({
   situation?: string
   twist?: string
   showBackdrop?: boolean
+  backdrop?: string
   footer?: ReactNode
   children: ReactNode
 }) {
   const { t } = useTranslation('cards')
-  const bgUrl =
-    showBackdrop && hasAsset('backdrop.game-show-stage')
-      ? assetUrl('backdrop.game-show-stage', 1536)
-      : null
+  const bgUrl = showBackdrop && hasAsset(backdrop) ? assetUrl(backdrop, 1536) : null
 
   return (
     <div className="relative flex w-full flex-1 flex-col justify-between overflow-hidden bg-ink text-cream">
@@ -227,6 +230,8 @@ export function SabotagePlayingCard({
   )
 }
 
+const AVATAR_SIZE = { sm: 'size-12', md: 'size-14', lg: 'size-16', xl: 'size-40' } as const
+
 export function DefendantAvatar({
   name,
   avatarId,
@@ -236,15 +241,14 @@ export function DefendantAvatar({
   name: string
   avatarId?: string
   seat: number
-  size?: 'sm' | 'md' | 'lg'
+  size?: keyof typeof AVATAR_SIZE
 }) {
   const theme = seatTheme(seat)
-  const url = defendantAvatarUrl(avatarId, seat)
-  const dim = size === 'sm' ? 'h-12 w-12' : size === 'lg' ? 'h-16 w-16' : 'h-14 w-14'
+  const url = defendantAvatarUrl(avatarId, seat, size === 'xl' ? 1024 : 256)
 
   return (
     <div
-      className={`flex shrink-0 items-center justify-center overflow-hidden rounded-pill border-3 ${dim} ${theme.ring}`}
+      className={`flex shrink-0 items-center justify-center overflow-hidden rounded-pill border-3 ${AVATAR_SIZE[size]} ${theme.ring}`}
     >
       {url ? (
         <img

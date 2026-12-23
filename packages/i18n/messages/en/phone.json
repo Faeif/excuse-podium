@@ -48,7 +48,8 @@
       "locked": "Voted for {{name}}",
       "waiting": "Waiting for final tally",
       "alreadyVoted": "You already voted in the runoff",
-      "error": "Could not submit runoff vote. Please retry."
+      "error": "Could not submit runoff vote. Please retry.",
+      "tapToVote": "Tap to vote. You can't change it"
     },
     "result": {
       "eyebrow": "Juror Recap",

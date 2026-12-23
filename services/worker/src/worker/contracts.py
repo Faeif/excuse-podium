@@ -158,6 +158,7 @@ class PlayerContract(_StrictContractModel):
     displayName: str
     connected: StrictBool
     avatarId: str | None = None
+    wantsStage: StrictBool = False
 
     @field_validator("displayName")
     @classmethod
@@ -338,6 +339,7 @@ class GameRulesContract(_StrictContractModel):
     flow: list[FlowStep] = Field(
         default_factory=lambda: ["SABOTAGE", "CHALLENGE", "PREP", "TWIST"], min_length=1
     )
+    turnOrder: Literal["oneByOne", "together"] = "together"
     seconds: RulesSecondsContract
     points: RulesPointsContract
     limits: RulesLimitsContract

@@ -3,9 +3,8 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useServerCountdown } from '../../lib/useServerCountdown.ts'
 import { Button } from '../../ui/Button.tsx'
-import { Card } from '../../ui/Card.tsx'
 import { Pill } from '../../ui/Pill.tsx'
-import { DefendantAvatar, seatTheme } from '../showtime/BroadcastChrome.tsx'
+import { ContestantButton } from './ContestantButton.tsx'
 
 export function JuryPredict({
   snapshot,
@@ -35,13 +34,13 @@ export function JuryPredict({
     lockedSeat !== null ? allContestants.find((p) => p.seat === lockedSeat) : undefined
 
   return (
-    <Card variant="stage" className="flex flex-col gap-4">
+    <div className="flex flex-col gap-5">
       <div className="flex items-start justify-between gap-2">
         <div className="flex flex-col gap-1">
           <span className="font-display text-caption font-extrabold text-marquee">
             {t('jury.predict.eyebrow')}
           </span>
-          <h1 className="font-display text-title font-black text-cream">
+          <h1 className="font-display text-display font-black text-balance italic text-cream">
             {t('jury.predict.title')}
           </h1>
           <p className="text-small text-cream-dim">
@@ -51,41 +50,17 @@ export function JuryPredict({
         {snapshot.phaseEndsAt !== null && <Pill tone="marquee">{countdown}s</Pill>}
       </div>
 
-      <div className="grid grid-cols-1 gap-2.5">
+      <div className="grid grid-cols-1 gap-3">
         {(lockedSeat !== null ? allContestants : contestants).map((candidate) => {
-          const isSelected = activeSeat === candidate.seat
-          const theme = seatTheme(candidate.seat)
           return (
-            <Button
+            <ContestantButton
               key={candidate.id}
-              variant={isSelected ? 'primary' : 'secondary'}
+              player={candidate}
+              detail={t('jury.predict.seatLabel', { seat: candidate.seat })}
+              picked={activeSeat === candidate.seat}
               disabled={lockedSeat !== null || busy}
-              aria-pressed={isSelected}
-              onClick={() => setSelectedSeat(candidate.seat)}
-              className="w-full text-left"
-            >
-              <DefendantAvatar
-                seat={candidate.seat}
-                name={candidate.displayName}
-                avatarId={candidate.avatarId}
-                size="sm"
-              />
-              <div className="flex min-w-0 flex-1 flex-col">
-                <span className="truncate font-display text-lead font-black">
-                  {candidate.displayName}
-                </span>
-                <span
-                  className={`text-caption font-bold ${isSelected ? 'text-ink/70' : theme.sub}`}
-                >
-                  {t('jury.predict.seatLabel', { seat: candidate.seat })}
-                </span>
-              </div>
-              {isSelected && (
-                <Pill tone="marquee">
-                  <span aria-hidden="true">✓</span>
-                </Pill>
-              )}
-            </Button>
+              onPick={() => setSelectedSeat(candidate.seat)}
+            />
           )
         })}
       </div>
@@ -124,6 +99,6 @@ export function JuryPredict({
           {errorText}
         </p>
       )}
-    </Card>
+    </div>
   )
 }

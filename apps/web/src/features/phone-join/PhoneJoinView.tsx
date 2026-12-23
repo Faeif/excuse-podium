@@ -8,6 +8,7 @@ import {
 } from '@ep/contracts'
 import { type FormEvent, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'wouter'
 import { BrandLogo } from '../../ui/BrandLogo.tsx'
 import { Input } from '../../ui/Field.tsx'
 import { Button, Card, Sticker, Toast } from '../../ui/index.ts'
@@ -254,6 +255,12 @@ export function PhoneJoinView({
             </div>
           ))}
         </div>
+        <Link
+          href="/"
+          className="inline-flex min-h-11 items-center self-start text-label font-bold text-cream-dim underline"
+        >
+          {t('phone.changeCode')}
+        </Link>
 
         <Toast
           message={activeErrorCode ? resolveErrorText(activeErrorCode) : null}

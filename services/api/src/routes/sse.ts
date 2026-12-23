@@ -155,6 +155,12 @@ async function commitWithRetry(
       next = { ...next, challengeSelections: selections }
     }
 
+    if (snapshot.phase === 'RESULTS' && next.phase === 'LOBBY') {
+      // A phase event cannot say that seats and scores changed, so send the whole room too.
+      const { code: roomCode, seq, serverNow } = next
+      extraEvents.push({ type: 'room.snapshot', roomCode, seq, serverNow, snapshot: next })
+    }
+
     const committed = await deps.store.commitTransition(
       snapshot.seq,
       next,

@@ -25,6 +25,8 @@ export interface CoinShopModalProps {
   isClaimingPassDaily?: boolean
   onClaimDaily: () => void
   onClaimPassDaily?: () => void
+  /** Whether coins can buy live talk right now. */
+  liveTalkEnabled: boolean
   checkoutPackId: PackId | null
   errorCode: BillingErrorCode | null
   onBuy: (packId: PackId) => void
@@ -91,7 +93,7 @@ export function CoinShopModal(props: CoinShopModalProps) {
   const vip = wallet?.vip
   const vipLevel = vip?.level ?? 0
   const lifetimePts = vip?.lifetimePoints ?? 0
-  const nextPts = vip?.nextLevelPoints ?? 79
+  const nextPts = vip?.nextLevelPoints ?? null
   const vipPct = nextPts ? Math.min(100, Math.round((lifetimePts / nextPts) * 100)) : 100
 
   return (
@@ -123,7 +125,7 @@ export function CoinShopModal(props: CoinShopModalProps) {
                   type="button"
                   aria-pressed={currency === c}
                   onClick={() => props.onCurrencyChange(c)}
-                  className={`min-h-10 rounded-pill px-2.5 font-display text-micro font-extrabold ${
+                  className={`min-h-11 rounded-pill px-2.5 font-display text-caption font-extrabold ${
                     currency === c ? 'bg-marquee text-ink' : 'text-cream-dim'
                   }`}
                 >
@@ -136,7 +138,7 @@ export function CoinShopModal(props: CoinShopModalProps) {
               type="button"
               aria-label={t('common.close')}
               onClick={onClose}
-              className="flex size-10 items-center justify-center rounded-pill border-2 border-ink-soft bg-ink-soft font-display text-label font-black text-cream"
+              className="flex size-11 items-center justify-center rounded-pill border-2 border-ink-soft bg-ink-soft font-display text-label font-black text-cream"
             >
               ✕
             </button>
@@ -152,37 +154,40 @@ export function CoinShopModal(props: CoinShopModalProps) {
           </p>
         )}
 
-        {/* Minimine-style VIP Cumulative Progress Bar */}
-        <button
-          type="button"
-          onClick={() => {
-            play('tap')
-            props.onOpenVip?.()
-          }}
-          className="flex flex-col gap-1.5 rounded-card border-2 border-ink-soft bg-ink-soft p-3 text-left transition-colors hover:border-marquee"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <span className="font-display text-caption font-extrabold text-cream">
-              {t(`voice.vip.rankName.lv${vipLevel}` as 'voice.vip.rankName.lv0')}
-            </span>
-            <span className="font-display text-micro font-bold text-marquee">
-              {t('voice.vip.viewPerksLink')} →
-            </span>
-          </div>
-          <div className="h-2 w-full overflow-hidden rounded-pill bg-ink">
-            <div className="h-full bg-marquee" style={{ width: `${vipPct}%` }} />
-          </div>
-          <div className="flex items-center justify-between text-micro text-cream-dim">
-            <span className="tabular-nums">
-              {t('voice.vip.pointsProgress', { current: lifetimePts, target: nextPts })}
-            </span>
-            <span>
-              {nextPts > lifetimePts
-                ? t('voice.vip.pointsToNext', { need: nextPts - lifetimePts })
-                : t('voice.vip.maxRankReached')}
-            </span>
-          </div>
-        </button>
+        {vip && (
+          <button
+            type="button"
+            onClick={() => {
+              play('tap')
+              props.onOpenVip?.()
+            }}
+            className="flex flex-col gap-1.5 rounded-card border-2 border-ink-soft bg-ink-soft p-3 text-left transition-colors hover:border-marquee"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-display text-caption font-extrabold text-cream">
+                {t(`voice.vip.rankName.lv${vipLevel}` as 'voice.vip.rankName.lv0')}
+              </span>
+              <span className="font-display text-caption font-bold text-marquee">
+                {t('voice.vip.viewPerksLink')} →
+              </span>
+            </div>
+            <div className="h-2 w-full overflow-hidden rounded-pill bg-ink">
+              <div className="h-full bg-marquee" style={{ width: `${vipPct}%` }} />
+            </div>
+            <div className="flex items-center justify-between text-caption text-cream-dim">
+              <span className="tabular-nums">
+                {nextPts === null
+                  ? t('voice.vip.pointsCount', { pts: lifetimePts })
+                  : t('voice.vip.pointsProgress', { current: lifetimePts, target: nextPts })}
+              </span>
+              <span>
+                {nextPts === null
+                  ? t('voice.vip.maxRankReached')
+                  : t('voice.vip.pointsToNext', { need: Math.max(0, nextPts - lifetimePts) })}
+              </span>
+            </div>
+          </button>
+        )}
 
         {/* Auth Prompt OR Compact Wallet + 1-Line Daily Check-in */}
         {wallet ? (
@@ -192,9 +197,11 @@ export function CoinShopModal(props: CoinShopModalProps) {
               <span className="font-display text-lead font-black text-marquee tabular-nums">
                 {wallet.totalBalance}
               </span>
-              <span className="text-micro text-cream-dim">
-                {t('voice.billing.liveMinutes', { minutes: wallet.liveMinutesRemaining })}
-              </span>
+              {props.liveTalkEnabled && (
+                <span className="text-caption text-cream-dim">
+                  {t('voice.billing.liveMinutes', { minutes: wallet.liveMinutesRemaining })}
+                </span>
+              )}
             </div>
             <div className="flex items-center gap-1.5">
               {wallet.vip?.canClaimPassDaily && props.onClaimPassDaily && (
@@ -205,7 +212,7 @@ export function CoinShopModal(props: CoinShopModalProps) {
                     play('tap')
                     props.onClaimPassDaily?.()
                   }}
-                  className="min-h-9 rounded-pill border-2 border-ink bg-logic px-3 py-1 font-display text-micro font-extrabold text-cream"
+                  className="min-h-11 rounded-pill border-2 border-ink bg-logic px-3 py-1 font-display text-caption font-extrabold text-cream"
                 >
                   {t('voice.billing.passDailyClaim')}
                 </button>
@@ -217,7 +224,7 @@ export function CoinShopModal(props: CoinShopModalProps) {
                   play('tap')
                   props.onClaimDaily()
                 }}
-                className="min-h-9 rounded-pill border-2 border-ink bg-saved px-3 py-1 font-display text-micro font-extrabold text-ink disabled:bg-ink disabled:text-cream-dim"
+                className="min-h-11 rounded-pill border-2 border-ink bg-saved px-3 py-1 font-display text-caption font-extrabold text-ink disabled:bg-ink disabled:text-cream-dim"
               >
                 {wallet.canClaimDaily
                   ? t('voice.billing.checkinQuickBtn', {
@@ -239,138 +246,147 @@ export function CoinShopModal(props: CoinShopModalProps) {
                 }}
                 className="min-h-11 shrink-0 rounded-pill border-2 border-ink bg-marquee px-4 py-2 font-display text-caption font-extrabold text-ink shadow-offset-onair"
               >
-                {t('voice.billing.signInGoogleCta')}
+                {t('home.signIn', { ns: 'entry' })}
               </button>
             )}
           </div>
         ) : (
-          <p className="text-small text-cream-dim">{t('voice.billing.loading')}</p>
+          !props.errorCode && (
+            <p className="text-small text-cream-dim">{t('voice.billing.loading')}</p>
+          )
         )}
 
-        {/* 2 Clean Tabs: Coin Packs | Front-Row Pass */}
-        <div role="tablist" className="grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === 'coins'}
-            onClick={() => setTab('coins')}
-            className={`min-h-10 rounded-pill border-2 font-display text-caption font-extrabold ${
-              tab === 'coins'
-                ? 'border-ink bg-marquee text-ink'
-                : 'border-ink-soft bg-ink-soft text-cream-dim'
-            }`}
-          >
-            {t('voice.billing.tabCoins')}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={tab === 'pass'}
-            onClick={() => setTab('pass')}
-            className={`min-h-10 rounded-pill border-2 font-display text-caption font-extrabold ${
-              tab === 'pass'
-                ? 'border-ink bg-logic text-cream'
-                : 'border-ink-soft bg-ink-soft text-cream-dim'
-            }`}
-          >
-            {t('voice.billing.tabPass')}
-          </button>
-        </div>
-
-        {tab === 'coins' ? (
+        {catalog && (
           <>
-            <ul className="flex flex-col gap-2">
-              {firstTopup && (
-                <PackRow
-                  pack={firstTopup}
-                  selected={selectedPack?.id === firstTopup.id}
-                  priceLabel={price(firstTopup)}
-                  onSelect={() => setSelectedPackId(firstTopup.id)}
-                />
-              )}
-              {coinRows.map((pack) => (
-                <PackRow
-                  key={pack.id}
-                  pack={pack}
-                  selected={selectedPack?.id === pack.id}
-                  priceLabel={price(pack)}
-                  onSelect={() => setSelectedPackId(pack.id)}
-                />
-              ))}
-            </ul>
-
-            {selectedPack && (
+            <div role="tablist" className="grid grid-cols-2 gap-2">
               <button
                 type="button"
-                disabled={!selectedPack.available || props.checkoutPackId !== null}
-                aria-busy={props.checkoutPackId === selectedPack.id}
-                onClick={() => {
-                  play('tap')
-                  props.onBuy(selectedPack.id)
-                }}
-                className="min-h-12 w-full rounded-pill border-3 border-ink bg-marquee px-4 py-3 font-display text-lead font-black text-ink shadow-offset-onair transition-transform active:translate-y-press disabled:opacity-55"
+                role="tab"
+                aria-selected={tab === 'coins'}
+                onClick={() => setTab('coins')}
+                className={`min-h-11 rounded-pill border-2 font-display text-caption font-extrabold ${
+                  tab === 'coins'
+                    ? 'border-ink bg-marquee text-ink'
+                    : 'border-ink-soft bg-ink-soft text-cream-dim'
+                }`}
               >
-                {props.checkoutPackId === selectedPack.id
-                  ? t('voice.billing.buyLoading')
-                  : t('voice.billing.paySelectedCta', {
-                      price: price(selectedPack),
-                      coins: selectedPack.coins,
-                    })}
+                {t('voice.billing.tabCoins')}
               </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={tab === 'pass'}
+                onClick={() => setTab('pass')}
+                className={`min-h-11 rounded-pill border-2 font-display text-caption font-extrabold ${
+                  tab === 'pass'
+                    ? 'border-ink bg-logic text-cream'
+                    : 'border-ink-soft bg-ink-soft text-cream-dim'
+                }`}
+              >
+                {t('voice.billing.tabPass')}
+              </button>
+            </div>
+
+            {tab === 'coins' ? (
+              <>
+                <ul className="flex flex-col gap-2">
+                  {firstTopup && (
+                    <PackRow
+                      liveTalkEnabled={props.liveTalkEnabled}
+                      pack={firstTopup}
+                      selected={selectedPack?.id === firstTopup.id}
+                      priceLabel={price(firstTopup)}
+                      onSelect={() => setSelectedPackId(firstTopup.id)}
+                    />
+                  )}
+                  {coinRows.map((pack) => (
+                    <PackRow
+                      liveTalkEnabled={props.liveTalkEnabled}
+                      key={pack.id}
+                      pack={pack}
+                      selected={selectedPack?.id === pack.id}
+                      priceLabel={price(pack)}
+                      onSelect={() => setSelectedPackId(pack.id)}
+                    />
+                  ))}
+                </ul>
+
+                {selectedPack && (
+                  <button
+                    type="button"
+                    disabled={!selectedPack.available || props.checkoutPackId !== null}
+                    aria-busy={props.checkoutPackId === selectedPack.id}
+                    onClick={() => {
+                      play('tap')
+                      props.onBuy(selectedPack.id)
+                    }}
+                    className="sticky bottom-0 z-10 min-h-12 w-full rounded-pill border-3 border-ink bg-marquee px-4 py-3 font-display text-lead font-black text-ink shadow-offset-onair transition-transform active:translate-y-press disabled:bg-ink-soft disabled:text-cream-dim disabled:shadow-none"
+                  >
+                    {props.checkoutPackId === selectedPack.id
+                      ? t('voice.billing.buyLoading')
+                      : t('voice.billing.paySelectedCta', {
+                          price: price(selectedPack),
+                          coins: selectedPack.coins,
+                        })}
+                  </button>
+                )}
+              </>
+            ) : (
+              pass && (
+                <section className="flex flex-col gap-3 rounded-card border-2 border-logic bg-ink-soft p-4">
+                  <div className="flex items-center gap-3">
+                    {hasAsset('coin.pass-99') && (
+                      <img
+                        src={assetUrl('coin.pass-99', 256)}
+                        alt={t('voice.billing.packName.pass_99')}
+                        className="size-16 shrink-0 object-contain"
+                      />
+                    )}
+                    <div>
+                      <p className="font-display text-lead font-black text-cream">
+                        {t('voice.billing.packName.pass_99')} ·{' '}
+                        {t('voice.billing.passPrice', { price: price(pass) })}
+                      </p>
+                      <p className="text-caption text-marquee">
+                        {t('voice.billing.passWelkinSub')}
+                      </p>
+                    </div>
+                  </div>
+                  <ul className="flex flex-col gap-1.5 text-small text-cream-dim">
+                    <li>• {t('voice.billing.passBullet1')}</li>
+                    <li>• {t('voice.billing.passBullet2')}</li>
+                    <li>• {t('voice.billing.passBullet3')}</li>
+                  </ul>
+                  <button
+                    type="button"
+                    disabled={!pass.available || props.checkoutPackId !== null}
+                    onClick={() => {
+                      play('tap')
+                      props.onBuy(pass.id)
+                    }}
+                    className="min-h-12 w-full rounded-pill border-3 border-ink bg-logic px-4 py-3 font-display text-lead font-black text-cream shadow-offset-marquee disabled:opacity-55"
+                  >
+                    {props.checkoutPackId === pass.id
+                      ? t('voice.billing.buyLoading')
+                      : t('voice.billing.buy', { price: price(pass) })}
+                  </button>
+                </section>
+              )
             )}
           </>
-        ) : (
-          pass && (
-            <section className="flex flex-col gap-3 rounded-card border-2 border-logic bg-ink-soft p-4">
-              <div className="flex items-center gap-3">
-                {hasAsset('coin.pass-99') && (
-                  <img
-                    src={assetUrl('coin.pass-99', 256)}
-                    alt={t('voice.billing.packName.pass_99')}
-                    className="size-16 shrink-0 object-contain"
-                  />
-                )}
-                <div>
-                  <p className="font-display text-lead font-black text-cream">
-                    {t('voice.billing.packName.pass_99')} ·{' '}
-                    {t('voice.billing.passPrice', { price: price(pass) })}
-                  </p>
-                  <p className="text-caption text-marquee">{t('voice.billing.passWelkinSub')}</p>
-                </div>
-              </div>
-              <ul className="flex flex-col gap-1.5 text-small text-cream-dim">
-                <li>• {t('voice.billing.passBullet1')}</li>
-                <li>• {t('voice.billing.passBullet2')}</li>
-                <li>• {t('voice.billing.passBullet3')}</li>
-              </ul>
-              <button
-                type="button"
-                disabled={!pass.available || props.checkoutPackId !== null}
-                onClick={() => {
-                  play('tap')
-                  props.onBuy(pass.id)
-                }}
-                className="min-h-12 w-full rounded-pill border-3 border-ink bg-logic px-4 py-3 font-display text-lead font-black text-cream shadow-offset-marquee disabled:opacity-55"
-              >
-                {props.checkoutPackId === pass.id
-                  ? t('voice.billing.buyLoading')
-                  : t('voice.billing.buy', { price: price(pass) })}
-              </button>
-            </section>
-          )
         )}
 
         {props.onOpenPromo && (
           <button
             type="button"
             onClick={props.onOpenPromo}
-            className="mx-auto min-h-10 rounded-pill border-2 border-dashed border-marquee px-4 py-1.5 font-display text-caption font-extrabold text-marquee hover:bg-ink-soft"
+            className="mx-auto min-h-11 rounded-pill border-2 border-dashed border-marquee px-4 py-1.5 font-display text-caption font-extrabold text-marquee hover:bg-ink-soft"
           >
             {t('promo.shopLink')}
           </button>
         )}
 
-        <p className="text-center text-micro text-cream-dim">{t('voice.billing.reassurance')}</p>
+        <p className="text-center text-caption text-cream-dim">{t('voice.billing.reassurance')}</p>
       </div>
     </div>
   )
@@ -379,11 +395,13 @@ export function CoinShopModal(props: CoinShopModalProps) {
 function PackRow({
   pack,
   selected,
+  liveTalkEnabled,
   priceLabel,
   onSelect,
 }: {
   pack: CatalogPack
   selected: boolean
+  liveTalkEnabled: boolean
   priceLabel: string
   onSelect: () => void
 }) {
@@ -421,31 +439,32 @@ function PackRow({
                 {t(`voice.billing.packName.${pack.id}`)}
               </span>
               {pack.firstTimeOnly && (
-                <span className="rounded-pill bg-onair px-2 py-0.5 font-display text-micro font-extrabold text-cream">
+                <span className="rounded-pill bg-onair px-2 py-0.5 font-display text-caption font-extrabold text-cream">
                   {t('voice.billing.firstTopupBadge')}
                 </span>
               )}
               {pack.popular && (
-                <span className="rounded-pill bg-onair px-2 py-0.5 font-display text-micro font-extrabold text-cream">
+                <span className="rounded-pill bg-onair px-2 py-0.5 font-display text-caption font-extrabold text-cream">
                   {t('voice.billing.popularBadge')}
                 </span>
               )}
               {pack.bestValue && (
-                <span className="rounded-pill bg-saved px-2 py-0.5 font-display text-micro font-extrabold text-ink">
+                <span className="rounded-pill bg-saved px-2 py-0.5 font-display text-caption font-extrabold text-ink">
                   {t('voice.billing.bestValueBadge')}
                 </span>
               )}
               {pack.bonusPct > 0 && !pack.firstTimeOnly && (
-                <span className="rounded-pill bg-saved/20 px-1.5 py-0.5 font-display text-micro font-extrabold text-saved">
+                <span className="rounded-pill bg-saved/20 px-1.5 py-0.5 font-display text-caption font-extrabold text-saved">
                   +{pack.bonusPct}%
                 </span>
               )}
             </div>
-            <p className="text-micro text-cream-dim">
+            <p className="text-caption text-cream-dim">
               <strong className="text-marquee tabular-nums">
                 {t('voice.billing.packCoins', { coins: pack.coins })}
-              </strong>{' '}
-              · {t('voice.billing.packMinutes', { minutes: pack.liveMinutes })}
+              </strong>
+              {liveTalkEnabled &&
+                ` · ${t('voice.billing.packMinutes', { minutes: pack.liveMinutes })}`}
               {pack.unlocksVipLevel
                 ? ` · ${t('voice.billing.unlocksVipShort', { lvl: pack.unlocksVipLevel })}`
                 : ''}
