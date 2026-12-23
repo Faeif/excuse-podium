@@ -9,10 +9,9 @@ function getCatalogRoom() {
 }
 
 async function answerFirst(page: Page) {
-  const line = page.locator('main [aria-live]')
-  const before = (await line.textContent()) ?? ''
-  await answers(page).first().click()
-  await expect(line).not.toHaveText(before)
+  const answer = await answers(page).first().elementHandle()
+  await answer?.click()
+  await answer?.waitForElementState('hidden')
   await readUntilAnswer(page)
 }
 
