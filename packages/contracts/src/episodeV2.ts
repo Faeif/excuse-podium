@@ -61,6 +61,26 @@ export const CustomEpisode = EpisodeV2.safeExtend({
   }))
 export type CustomEpisode = z.output<typeof CustomEpisode>
 
+export const EpisodeActivity = z.object({
+  history: z
+    .array(
+      z.object({
+        id: z.uuid(),
+        stage_id: z.string(),
+        winner_name: z.string(),
+        winner_score: z.int(),
+        created_at: z.iso.datetime(),
+      }),
+    )
+    .default([]),
+  endings: z
+    .array(
+      z.object({ stage_id: z.string(), ending_key: z.string(), unlocked_at: z.iso.datetime() }),
+    )
+    .default([]),
+})
+export type EpisodeActivity = z.infer<typeof EpisodeActivity>
+
 /** What anyone holding a share link may read: never the notes, secrets or hidden endings. */
 export const SharedEpisode = z.object({
   shareSlug: Slug,

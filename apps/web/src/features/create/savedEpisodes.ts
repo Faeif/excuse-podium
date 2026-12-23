@@ -1,4 +1,4 @@
-import { CreatedEpisodeText, SharedEpisode, Slug } from '@ep/contracts'
+import { CreatedEpisodeText, EpisodeActivity, SharedEpisode, Slug } from '@ep/contracts'
 import { z } from 'zod'
 import type { CreateDraftState } from './EpisodeCreateWizard.tsx'
 
@@ -7,13 +7,15 @@ const REQUEST_TIMEOUT_MS = 10_000
 const SavedEpisode = z
   .object({
     id: z.uuid(),
+    remixCount: z.int().nonnegative().nullable(),
     episode: z.object({
       shareSlug: Slug,
       status: z.enum(['draft', 'published']),
       text: CreatedEpisodeText.optional(),
     }),
   })
-  .transform(({ id, episode }) => ({
+  .transform(({ id, episode, remixCount }) => ({
+    remixCount,
     id,
     title: episode.text?.title,
     sharePath: `/shared/${episode.shareSlug}`,
@@ -91,14 +93,14 @@ export async function publishDraft(input: {
 }
 
 /** Empty when signed out: the list only exists for an account. */
-export async function fetchMyEpisodes(): Promise<SavedEpisode[]> {
+export async function fetchMyEpisodes() {
   const res = await fetch('/api/episodes', {
     credentials: 'include',
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   })
-  if (res.status === 401) return []
+  if (res.status === 401) return null
   if (!res.ok) throw new SaveRejected(res.status)
-  return z.object({ episodes: z.array(SavedEpisode) }).parse(await res.json()).episodes
+  return EpisodeActivity.extend({ episodes: z.array(SavedEpisode) }).parse(await res.json())
 }
 
 export async function fetchSharedEpisode(slug: string): Promise<SharedEpisode | null> {

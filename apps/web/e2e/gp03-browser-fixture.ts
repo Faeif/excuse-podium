@@ -29,6 +29,7 @@ const env = parseApiEnv({
   LLM_MODE: 'mock',
   VOICE_MODE: 'mock',
   PLAY_MODES: process.env.PLAY_MODES,
+  CREATE_MODE: process.env.CREATE_MODE,
 })
 
 for (const url of [env.APP_ORIGIN, env.DATABASE_URL, env.REDIS_URL]) {
@@ -52,6 +53,11 @@ if (!(await checkPostgres(pool, logger)).ok)
 const app = createApp({
   env,
   logger,
+  pool,
+  billing: {
+    getAuthUserId: async (req) =>
+      (await auth.api.getSession({ headers: req.headers }))?.user.id ?? null,
+  },
   authHandler: (req) => auth.handler(req),
   checkPostgres: () => checkPostgres(pool, logger),
   checkRedis: () => checkRedis(pub, logger),

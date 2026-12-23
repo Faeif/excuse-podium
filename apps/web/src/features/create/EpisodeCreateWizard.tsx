@@ -2,6 +2,7 @@ import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
 import {
   ALLOWED_CREATE_BACKDROPS,
   CREATE_TEXT_LIMITS,
+  type EpisodeActivity,
   type StoryBlockNode,
   validateEpisodeReachability,
 } from '@ep/contracts'
@@ -12,6 +13,7 @@ import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
 import { Input, TextArea } from '../../ui/Field.tsx'
 import { Pill } from '../../ui/Pill.tsx'
+import { ActivityPanel } from './ActivityPanel.tsx'
 import { StoryBoardEditor } from './StoryBoardEditor.tsx'
 import {
   deleteEpisode,
@@ -167,6 +169,7 @@ export function EpisodeCreateWizard({
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [publishedLink, setPublishedLink] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
+  const [activity, setActivity] = useState<EpisodeActivity | null>(null)
   const [myEpisodes, setMyEpisodes] = useState<SavedEpisode[]>([])
   const [identity, setIdentity] = useState(newDraftIdentity)
   const [confirmingDelete, setConfirmingDelete] = useState<string | null>(null)
@@ -174,8 +177,10 @@ export function EpisodeCreateWizard({
   useEffect(() => {
     let active = true
     fetchMyEpisodes()
-      .then((episodes) => {
-        if (active) setMyEpisodes(episodes.filter((episode) => episode.published))
+      .then((library) => {
+        if (!active) return
+        setActivity(library)
+        setMyEpisodes(library?.episodes.filter((episode) => episode.published) ?? [])
       })
       .catch(() => {
         if (active) setErrorMessage(t('wizard.errorMyEpisodes'))
@@ -553,11 +558,18 @@ export function EpisodeCreateWizard({
                 {myEpisodes.map((ep) => (
                   <li
                     key={ep.id}
-                    className="flex items-center justify-between gap-3 rounded-md border border-ink-soft bg-ink px-3 py-2"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-ink-soft bg-ink px-3 py-2"
                   >
-                    <span className="font-display text-body font-bold text-cream">
-                      {ep.title ?? t('wizard.untitled')}
-                    </span>
+                    <div className="min-w-0 wrap-anywhere">
+                      <span className="font-display text-lead font-bold text-cream">
+                        {ep.title ?? t('wizard.untitled')}
+                      </span>
+                      <p className="font-body text-body text-cream-dim">
+                        {t('wizard.remixTotal', {
+                          total: ep.remixCount ?? t('wizard.hiddenRemixes'),
+                        })}
+                      </p>
+                    </div>
                     <div className="flex shrink-0 gap-2">
                       <Button
                         size="sm"
@@ -581,6 +593,7 @@ export function EpisodeCreateWizard({
               </ul>
             )}
           </section>
+          {activity && <ActivityPanel activity={activity} />}
         </div>
       )}
 
