@@ -133,6 +133,8 @@ return 0
 
 
 class RedisTickerClient(Protocol):
+    def zcard(self, name: str) -> int: ...
+
     def zrangebyscore(self, name: str, min: float | str, max: float | str) -> list[str]: ...
     def zrem(self, name: str, *values: str) -> int: ...
     def get(self, name: str) -> str | bytes | None: ...
@@ -407,6 +409,9 @@ class FsmDeadlineTicker:
             str(target_ms),
         )
 
+    def has_running_rooms(self) -> bool:
+        return self._redis.zcard(DEADLINES_ZSET_KEY) > 0
+
     def tick_once(self) -> list[PhaseChangedEvent]:
         now_ms = self._clock_ms()
         due_codes = self._redis.zrangebyscore(DEADLINES_ZSET_KEY, "-inf", now_ms)
@@ -595,14 +600,18 @@ def run_ticker_loop(
     stop_event: threading.Event,
     *,
     poll_interval_seconds: float = 0.25,
+    idle_interval_seconds: float = 5.0,
     max_backoff_seconds: float = 5.0,
 ) -> None:
+    # Redis is billed per command, so an empty lobby is checked less often. A round's first
+    # deadline must stay further away than the idle wait.
     backoff = poll_interval_seconds
     while not stop_event.is_set():
         try:
             ticker.tick_once()
             backoff = poll_interval_seconds
-            stop_event.wait(poll_interval_seconds)
+            running = ticker.has_running_rooms()
+            stop_event.wait(poll_interval_seconds if running else idle_interval_seconds)
         except Exception:
             logger.exception("fsm ticker loop iteration failed; backing off")
             stop_event.wait(backoff)

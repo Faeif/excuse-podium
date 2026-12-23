@@ -6,6 +6,9 @@ substitutions:
   _WEB_SERVICE: ep-web
   _API_SA: sa-ep-api
   _WEB_SA: sa-ep-web
+  _WORKER_POOL: ""
+  _WORKER_SA: sa-ep-api
+  _WORKER_INSTANCES: "1"
   _MIN_INSTANCES: "0"
   _MAX_INSTANCES: "4"
   _LLM_MODE: mock
@@ -91,6 +94,27 @@ steps:
       - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/worker
     waitFor: [build-worker]
 
+  # Goes first: an older worker rejects the turns a newer API sends.
+  - id: deploy-worker
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: bash
+    args:
+      - -euo
+      - pipefail
+      - -c
+      - |
+        if [ -z "${_WORKER_POOL}" ]; then echo "worker runs outside Cloud Run"; exit 0; fi
+        gcloud run worker-pools deploy "${_WORKER_POOL}" \
+          --image="${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO}/worker:${_TAG}" \
+          --region="${_REGION}" \
+          --service-account="${_WORKER_SA}@${PROJECT_ID}.iam.gserviceaccount.com" \
+          --instances="${_WORKER_INSTANCES}" \
+          --cpu=1 \
+          --memory=512Mi \
+          --set-env-vars="LLM_MODE=${_LLM_MODE},VOICE_MODE=${_VOICE_MODE}" \
+          --set-secrets="REDIS_URL=${_REDIS_SECRET}:latest,GEMINI_API_KEY=GEMINI_API_KEY:latest,OPENROUTER_API_KEY=OPENROUTER_API_KEY:latest,SONIOX_API_KEY=SONIOX_API_KEY:latest"
+    waitFor: [push-worker]
+
   - id: deploy-api
     name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
     entrypoint: bash
@@ -149,7 +173,7 @@ steps:
           --cpu-boost \
           --update-env-vars="$${ENV_VARS}" \
           --update-secrets="$${SECRETS}"
-    waitFor: [push-api]
+    waitFor: [push-api, deploy-worker]
 
   - id: deploy-web-and-wire-origin
     name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim

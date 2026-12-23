@@ -99,6 +99,7 @@
       "stampChaosSub": "Verdict · Total chaos",
       "verdictBy": "{{castName}}'s verdict",
       "excuseBy": "{{defendantName}}'s excuse",
+      "unheard": "The mic didn't catch a word",
       "footerMeta": "{{defendantName}} · Seat {{seat}} · {{seconds}}s",
       "nextCta": "Next / Vote →"
     }

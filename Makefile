@@ -1,4 +1,4 @@
-.PHONY: setup doctor dev check ci e2e audit shots merge deploy deploy-staging deploy-prod vm-up vm-down cost-check loadtest
+.PHONY: setup doctor dev check ci e2e audit shots merge deploy deploy-staging staging-worker deploy-prod vm-up vm-down cost-check loadtest
 
 GCP_PROJECT ?= excuse-podium-sda-240229
 GCP_REGION ?= asia-southeast1
@@ -6,6 +6,7 @@ GCP_ZONE ?= asia-southeast1-b
 PROXMOX_VM ?= my-proxmox-host
 MIN_INSTANCES ?= 0
 MAX_INSTANCES ?= 4
+WORKER_INSTANCES ?= 1
 LLM_MODE ?= mock
 VOICE_MODE ?= mock
 LIVE_MODE ?= off
@@ -57,11 +58,14 @@ deploy: ## Build and deploy API, Web, and Worker images via Cloud Build
 	  --config=infra/cloudbuild.yaml \
 	  --substitutions=_TAG="$$TAG",_MIN_INSTANCES="$(MIN_INSTANCES)",_MAX_INSTANCES="$(MAX_INSTANCES)",_LLM_MODE="$(LLM_MODE)",_VOICE_MODE="$(VOICE_MODE)",_LIVE_MODE="$(LIVE_MODE)",_CREATE_MODE="$(CREATE_MODE)",_PLAY_MODES="$(PLAY_MODES)",_STRIPE_SECRET="$(STRIPE_SECRET)",_STRIPE_WEBHOOK_SECRET="$(STRIPE_WEBHOOK_SECRET)" .
 
-deploy-staging: ## Deploy isolated Staging services (ep-api-stg + ep-web-stg, mock AI/voice, Stripe test, $0 idle)
+deploy-staging: ## Deploy isolated Staging services (web, API and worker; mock AI unless LLM_MODE=auto VOICE_MODE=soniox; Stripe test)
 	@TAG="$$(git rev-parse --short HEAD)"; test -n "$$TAG" || { echo "ABORT: cannot resolve git short SHA"; exit 1; }; \
 	gcloud builds submit --project="$(GCP_PROJECT)" --region="$(GCP_REGION)" \
 	  --config=infra/cloudbuild.yaml \
-	  --substitutions=_TAG="stg-$$TAG",_API_SERVICE="ep-api-stg",_WEB_SERVICE="ep-web-stg",_MIN_INSTANCES="0",_MAX_INSTANCES="$(MAX_INSTANCES)",_LLM_MODE="mock",_VOICE_MODE="mock",_LIVE_MODE="off",_CREATE_MODE="on",_PLAY_MODES="$(PLAY_MODES)",_STRIPE_SECRET="STRIPE_SECRET_KEY",_STRIPE_WEBHOOK_SECRET="STRIPE_WEBHOOK_SECRET" .
+	  --substitutions=_TAG="stg-$$TAG",_API_SERVICE="ep-api-stg",_WEB_SERVICE="ep-web-stg",_WORKER_POOL="ep-worker-stg",_WORKER_INSTANCES="$(WORKER_INSTANCES)",_MIN_INSTANCES="0",_MAX_INSTANCES="$(MAX_INSTANCES)",_LLM_MODE="$(LLM_MODE)",_VOICE_MODE="$(VOICE_MODE)",_LIVE_MODE="off",_CREATE_MODE="on",_PLAY_MODES="$(PLAY_MODES)",_STRIPE_SECRET="STRIPE_SECRET_KEY",_STRIPE_WEBHOOK_SECRET="STRIPE_WEBHOOK_SECRET" .
+
+staging-worker: ## Turn the staging game worker on or off (it costs money while on): make staging-worker WORKER_INSTANCES=0
+	gcloud run worker-pools update ep-worker-stg --project="$(GCP_PROJECT)" --region="$(GCP_REGION)" --instances="$(WORKER_INSTANCES)"
 
 deploy-prod: ## Deploy Production services (ep-api + ep-web; pass MIN_INSTANCES=1 only on Jan 4-5)
 	@TAG="$$(git rev-parse --short HEAD)"; test -n "$$TAG" || { echo "ABORT: cannot resolve git short SHA"; exit 1; }; \
