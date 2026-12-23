@@ -8,7 +8,7 @@ import { SONIOX_TTS_MODEL } from './voice.ts'
 
 export const SOLO_VOICE_SAMPLE_RATE = 24_000
 const LINE_TTL_MS = 24 * 60 * 60_000
-const SPEAK_TIMEOUT_MS = 25_000
+export const SPEAK_TIMEOUT_MS = 25_000
 /** Only a few lines can be spoken at once, and each takes a second or two. */
 const BUSY_WAITS_MS = [300, 700, 1500]
 

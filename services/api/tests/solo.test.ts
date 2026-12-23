@@ -384,6 +384,22 @@ describe('characters that speak out loud', () => {
     expect(asked).toHaveLength(60)
   })
 
+  test("a new line stops the one the same player skipped, and nobody else's", async () => {
+    const calls: AbortSignal[] = []
+    const app = buildApp({ VOICE_MODE: 'soniox', SONIOX_API_KEY: 'k' }, async (_url, init) => {
+      calls.push(init?.signal as AbortSignal)
+      return new Response(new ReadableStream({ pull() {} }))
+    })
+    const line = (await start(app)).beats[0]?.voice ?? ''
+    const ask = (listener: string) =>
+      app.request(`/api/solo/voice?line=${encodeURIComponent(line)}&listener=${listener}`)
+    const [one, two] = [crypto.randomUUID(), crypto.randomUUID()]
+    await ask(one)
+    await ask(two)
+    await ask(one)
+    expect(calls.map(({ aborted }) => aborted)).toEqual([true, false, false])
+  })
+
   test('without a voice service the story is simply silent', async () => {
     const { beats } = await play({ kind: 'start' })
     expect(beats.every(({ voice }) => voice === undefined)).toBe(true)
