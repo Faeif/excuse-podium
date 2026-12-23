@@ -4,7 +4,7 @@
   "startOver": "Start over",
   "withFriends": "Play with friends",
   "howTo": [
-    "Read the scene, then pick an answer or say your own excuse out loud or by typing",
+    "Talk to the characters, out loud or by typing, or tap one of the answers",
     "Push a meter past the white line and you're safe",
     "There are 4 endings, so replay and try another way"
   ],
@@ -26,27 +26,35 @@
     "risky": "Risky",
     "bold": "Bold"
   },
-  "sayInstead": "Make up your own, for more points",
-  "mustWords": "Use at least 1 of these",
+  "bonusWords": "Bonus words:",
   "bannedWords": "Don't say:",
-  "placeholder": "Your excuse to {{name}}",
+  "placeholder": "Talk to {{name}}…",
   "mic": {
     "start": "Speak",
     "opening": "Opening the mic…",
     "stop": "Done talking ({{left}})",
     "finishing": "Catching your last words…",
-    "again": "Say it again",
     "failed": "The mic won't open. You can type instead.",
-    "silent": "Didn't hear anything. Try again, or type."
+    "silent": "Didn't hear anything. Try again, or type.",
+    "listening": "Listening…"
   },
   "send": "Say it",
   "thinking": "{{name}} is thinking…",
-  "backToPick": "Back to the answers",
-  "believed": "Believed! “{{word}}” did it",
+  "talk": {
+    "leaning": "How convinced {{name}} is",
+    "left": "{{left}} tries left",
+    "last": "Last try!"
+  },
+  "sound": {
+    "on": "Sound on",
+    "off": "Sound off"
+  },
+  "believed": "Convinced!",
+  "believedWord": "Convinced! “{{word}}” helped",
   "doubted": {
     "banned-word": "Not buying it! You said “{{word}}”",
     "too-short": "Not buying it! Too short",
-    "no-word": "Not buying it! None of the words were in there",
+    "no-word": "Not buying it! Try a bonus word",
     "not-convincing": "Not buying it!"
   },
   "ending": {

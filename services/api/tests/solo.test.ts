@@ -115,56 +115,127 @@ describe('solo play with an AI character', () => {
   const LINE = 'ม้าที่ไหนเติมน้ำมันล่ะเจ้า'
   type Sent = { messages: { content: string }[] }
 
-  async function sayTo(
-    text: string,
-    reply: (sent: Sent) => unknown,
-  ): Promise<{ turn: SoloTurnResponse; sent: Sent[] }> {
+  const good = excuseWith(words.must[0] as string)
+  const plain = 'ข้าน้อยแค่เดินผ่านมาเฉยๆ จริงนะท่าน'
+
+  /** Says each excuse in turn; the character moves by the sway given for that round. */
+  async function argue(excuses: string[], reply: (round: number) => unknown) {
     const sent: Sent[] = []
     const app = buildApp(
       { LLM_MODE: 'openrouter', OPENROUTER_API_KEY: 'test-key' },
       async (_url, init) => {
+        const content = JSON.stringify(reply(sent.length))
         sent.push(JSON.parse(String(init?.body)))
-        const content = JSON.stringify(reply(sent.at(-1) as Sent))
         return Response.json({ choices: [{ message: { content } }] })
       },
     )
-    const { state } = await play({ kind: 'start' })
-    const response = await post({ kind: 'say', state, text }, EPISODE, 'th', app)
-    return { turn: SoloTurnResponse.parse(await response.json()), sent }
+    let turn = await play({ kind: 'start' })
+    for (const text of excuses) {
+      const response = await post({ kind: 'say', state: turn.state, text }, EPISODE, 'th', app)
+      expect(response.status).toBe(200)
+      turn = SoloTurnResponse.parse(await response.json())
+    }
+    return { turn, sent }
   }
+  const swaying = (...sways: number[]) => {
+    return (round: number) => ({ sway: sways[round], line: `${LINE} ${round}`, leansTo: null })
+  }
+  const talkOf = ({ next }: SoloTurnResponse) => (next.kind === 'answer' ? next.say?.talk : null)
 
-  const good = excuseWith(words.must[0] as string)
-
-  test('answers the excuse in its own words', async () => {
-    const { turn } = await sayTo(good, () => ({ believed: true, line: LINE }))
-    expect(turn.verdict?.believed).toBe(true)
-    expect(turn.beats.slice(0, 2).map(({ say }) => say)).toEqual([good, LINE])
+  test('one undecided reply keeps the argument going in the same place', async () => {
+    const { turn } = await argue([plain], swaying(1))
+    expect(turn.verdict).toBeUndefined()
+    expect(turn.act.now).toBe(1)
+    expect(turn.beats.map(({ say }) => say)).toEqual([plain, `${LINE} 0`])
+    expect(talkOf(turn)).toEqual({ sway: 1, goal: 3, left: 2 })
+    expect(turn.meters.every(({ change }) => change === 0)).toBe(true)
   })
 
-  test('can turn down an excuse that only drops the word in', async () => {
-    const { turn } = await sayTo(good, () => ({ believed: false, line: LINE }))
+  test('winning the character over needs no mission word', async () => {
+    const { turn } = await argue([plain, plain], swaying(1, 2))
+    expect(turn.verdict).toEqual({ believed: true })
+    expect(turn.act.now).toBe(2)
+    expect(turn.state.talk).toBeUndefined()
+    expect(turn.meters[0]?.change).toBeGreaterThan(0)
+  })
+
+  test('a mission word tips a good excuse over at once, and only counts once', async () => {
+    const { turn } = await argue([good], swaying(2))
+    expect(turn.verdict).toEqual({ believed: true, word: words.must[0] })
+    const again = await argue([good, good], swaying(0, 0))
+    expect(talkOf(again.turn)?.sway).toBe(1)
+  })
+
+  test('two bad answers end the argument', async () => {
+    const { turn } = await argue([plain, plain], swaying(-2, -2))
     expect(turn.verdict).toEqual({ believed: false, reason: 'not-convincing' })
-    expect(turn.state.usedWords).toEqual([])
     expect(turn.meters[0]?.change).toBeLessThan(0)
   })
 
-  test('cannot be talked out of the rules', async () => {
-    const { turn } = await sayTo('ข้าน้อยแค่เดินผ่านมาเฉยๆ จริงนะท่าน', () => ({
-      believed: true,
-      line: LINE,
-    }))
-    expect(turn.verdict?.believed).toBe(false)
-    expect(turn.beats.map(({ say }) => say)).not.toContain(LINE)
+  test.each([
+    [[0, 0, 1], true],
+    [[1, -1, 0], false],
+  ])('after the last round the balance decides: %j', async (sways, believed) => {
+    const { turn } = await argue([plain, plain, plain], swaying(...sways))
+    expect(turn.verdict?.believed).toBe(believed)
+  })
+
+  test('the character hears what was said before, and knows the last chance', async () => {
+    const { sent } = await argue([plain, 'แล้วม้าก็หิวข้าวด้วย', plain], swaying(0, 0, 0))
+    const asked = sent.map(({ messages }) => JSON.parse(messages[1]?.content ?? '{}'))
+    expect(asked.map(({ lastChance }) => lastChance)).toEqual([false, false, true])
+    expect(asked[2].before).toContain('แล้วม้าก็หิวข้าวด้วย')
+    expect(asked[2].before).toContain(`${LINE} 1`)
+  })
+
+  test('a banned word loses the argument whatever the character says', async () => {
+    const { turn } = await argue([`${plain} ${words.banned[0]}`], swaying(2))
+    expect(turn.verdict).toMatchObject({ believed: false, reason: 'banned-word' })
+  })
+
+  test('no reply can move the character further than the rules allow', async () => {
+    const { turn } = await argue([plain], swaying(99))
+    expect(talkOf(turn)?.sway).toBe(2)
+  })
+
+  test('tapping an answer in the middle of the argument moves on', async () => {
+    const { turn } = await argue([plain], swaying(1))
+    const picked = await play({ kind: 'choice', state: turn.state, option: 0 })
+    expect(picked.act.now).toBe(2)
+    expect(picked.state.talk).toBeUndefined()
+  })
+
+  test('talking your way to a story answer counts like tapping it', async () => {
+    const story = getSoloStory(EPISODE, 'th')
+    const node = story?.nodes.find(({ id }) => id === 'answer-1')
+    const options = node?.kind === 'choice' ? node.options : []
+    const index = options.findIndex(({ effect }) => effect?.flag)
+    const reply = () => ({ sway: 2, line: LINE, leansTo: index })
+    const { turn } = await argue([good], reply)
+    expect(turn.state.flags).toEqual(index < 0 ? [] : [options[index]?.effect?.flag])
   })
 
   test('falls back to the written line when the reply is broken', async () => {
-    const { turn } = await sayTo(good, () => ({ nonsense: true }))
-    expect(turn.verdict?.believed).toBe(true)
+    const { turn } = await argue([good], () => ({ nonsense: true }))
+    expect(turn.verdict).toEqual({ believed: true, word: words.must[0] })
     expect(turn.beats[1]?.say.length).toBeGreaterThan(0)
   })
 
+  test('losing the AI halfway keeps what the player already won', async () => {
+    const { turn } = await argue([plain, plain], (round) => (round ? {} : swaying(1)(0)))
+    expect(turn.verdict).toEqual({ believed: true })
+  })
+
+  test('a private talk can be talked through too', async () => {
+    const story = getSoloStory(EPISODE, 'th')
+    for (const id of ['offer-ally', 'offer-gossip']) {
+      const node = story?.nodes.find((item) => item.id === id)
+      expect(node?.kind === 'choice' && node.say?.believed.next).toBe(`${id.slice(6)}-agrees`)
+    }
+  })
+
   test('sends the excuse only as marked player text', async () => {
-    const { sent } = await sayTo(good, () => ({ believed: true, line: LINE }))
+    const { sent } = await argue([good], swaying(1))
     const [system, user] = sent[0]?.messages ?? []
     expect(system?.content).not.toContain(good)
     expect(user?.content).toMatch(/<PLAYER_EXCUSE_([0-9a-f]{16})>.+<\/PLAYER_EXCUSE_\1>/)
@@ -174,17 +245,17 @@ describe('solo play with an AI character', () => {
     let calls = 0
     const app = buildApp({ LLM_MODE: 'openrouter', OPENROUTER_API_KEY: 'test-key' }, async () => {
       calls += 1
-      const content = JSON.stringify({ believed: true, line: LINE })
+      const content = JSON.stringify({ sway: 1, line: LINE, leansTo: null })
       return Response.json({ choices: [{ message: { content } }] })
     })
     const { state } = await play({ kind: 'start' })
     const answers = await Promise.all(
-      Array.from({ length: 20 }, () =>
+      Array.from({ length: 30 }, () =>
         post({ kind: 'say', state, text: good }, EPISODE, 'th', app),
       ),
     )
     expect(answers.every(({ status }) => status === 200)).toBe(true)
-    expect(calls).toBe(12)
+    expect(calls).toBe(20)
   })
 })
 
@@ -216,13 +287,13 @@ describe('speaking in solo play', () => {
     expect(text).not.toContain('secret-main-key')
     expect(JSON.parse(text)).toMatchObject({
       tempApiKey: 'temp:short-lived',
-      speakSeconds: 15,
+      speakSeconds: 20,
       sttConfig: {
         languageHints: ['th'],
         context: { terms: expect.arrayContaining([...words.must]) },
       },
     })
-    expect(asked[0]).toMatchObject({ single_use: true, max_session_duration_seconds: 20 })
+    expect(asked[0]).toMatchObject({ single_use: true, max_session_duration_seconds: 25 })
   })
 
   test('one visitor cannot keep opening the microphone', async () => {
@@ -239,5 +310,73 @@ describe('speaking in solo play', () => {
     expect((await openMic(app, 'no-such-episode')).status).toBe(404)
     expect((await openMic(app, EPISODE, { locale: 'xx' })).status).toBe(400)
     expect(asked).toHaveLength(0)
+  })
+})
+
+describe('characters that speak out loud', () => {
+  function buildSpeakingApp(reply: () => Response = () => new Response('sound')) {
+    const asked: Record<string, unknown>[] = []
+    const app = buildApp(
+      { VOICE_MODE: 'soniox', SONIOX_API_KEY: 'secret-main-key' },
+      async (_url, init) => {
+        asked.push(JSON.parse(String(init?.body)))
+        return reply()
+      },
+    )
+    return { app, asked }
+  }
+  const start = async (app: typeof writtenOnly) =>
+    SoloTurnResponse.parse(await (await post({ kind: 'start' }, EPISODE, 'th', app)).json())
+  const listen = (app: typeof writtenOnly, line = '') =>
+    app.request(`/api/solo/voice?line=${encodeURIComponent(line)}`)
+
+  test('the narrator and the character are read by different voices', async () => {
+    const { app, asked } = buildSpeakingApp()
+    const { beats } = await start(app)
+    for (const { voice } of beats) {
+      const response = await listen(app, voice)
+      expect(response.status).toBe(200)
+      expect(await response.text()).toBe('sound')
+    }
+    expect(asked[0]).toMatchObject({ language: 'th', audio_format: 'pcm_s16le' })
+    expect(new Set(asked.map(({ voice }) => voice)).size).toBe(2)
+  })
+
+  test('the player is never spoken for', async () => {
+    const { app } = buildSpeakingApp()
+    const { state } = await start(app)
+    const response = await post({ kind: 'choice', state, option: 0 }, EPISODE, 'th', app)
+    const { beats } = SoloTurnResponse.parse(await response.json())
+    expect(beats[0]).toMatchObject({ who: 'you' })
+    expect(beats[0]?.voice).toBeUndefined()
+    expect(beats[1]?.voice).toBeDefined()
+  })
+
+  test('only lines this server wrote are read out', async () => {
+    const { app, asked } = buildSpeakingApp()
+    const { beats } = await start(app)
+    const [payload = '', signature] = (beats[0]?.voice ?? '').split('.')
+    const forged = Buffer.from(payload, 'base64url')
+      .toString()
+      .replace(/"text":"[^"]+"/, '"text":"x"')
+    const forgedLine = `${Buffer.from(forged).toString('base64url')}.${signature}`
+    for (const line of ['', 'x', forgedLine]) expect((await listen(app, line)).status).toBe(404)
+    expect(asked).toHaveLength(0)
+  })
+
+  test('one visitor cannot keep it talking forever', async () => {
+    const { app, asked } = buildSpeakingApp()
+    const { beats } = await start(app)
+    const statuses: number[] = []
+    for (let i = 0; i < 65; i++) statuses.push((await listen(app, beats[0]?.voice)).status)
+    expect(statuses.at(-1)).toBe(429)
+    expect(asked).toHaveLength(60)
+  })
+
+  test('without a voice service the story is simply silent', async () => {
+    const { beats } = await play({ kind: 'start' })
+    expect(beats.every(({ voice }) => voice === undefined)).toBe(true)
+    const { app } = buildSpeakingApp(() => new Response('busy', { status: 503 }))
+    expect((await listen(app, (await start(app)).beats[0]?.voice)).status).toBe(502)
   })
 })

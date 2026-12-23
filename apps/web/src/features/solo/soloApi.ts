@@ -22,12 +22,17 @@ export async function sendSoloMove(
   return SoloTurnResponse.parse(await response.json())
 }
 
-const SoloMic = z.looseObject({ speakSeconds: z.number().int().positive() })
+export const soloVoiceUrl = (line: string) => `/api/solo/voice?line=${encodeURIComponent(line)}`
+
+const SoloMic = z.looseObject({
+  speakSeconds: z.number().int().positive(),
+  pauseMs: z.number().int().positive(),
+})
 
 export async function openSoloMic(
   id: string,
   locale: Locale,
-): Promise<{ stt: SonioxSttSessionConfig; speakSeconds: number }> {
+): Promise<{ stt: SonioxSttSessionConfig; speakSeconds: number; pauseMs: number }> {
   const response = await fetch(`/api/solo/${encodeURIComponent(id)}/mic`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
@@ -36,5 +41,6 @@ export async function openSoloMic(
   })
   if (!response.ok) throw new Error(`solo mic ${response.status}`)
   const json: unknown = await response.json()
-  return { stt: readSttToken(json), speakSeconds: SoloMic.parse(json).speakSeconds }
+  const { speakSeconds, pauseMs } = SoloMic.parse(json)
+  return { stt: readSttToken(json), speakSeconds, pauseMs }
 }

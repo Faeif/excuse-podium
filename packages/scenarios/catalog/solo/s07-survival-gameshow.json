@@ -327,12 +327,12 @@
       },
       "c1-mechanical": {
         "who": "gossip",
-        "th": "ไฟฟ้าสถิต จากพรม ใยสังเคราะห์ ...ปุ่มทำจากพลาสติก ซึ่ง ไม่ นำ ไฟฟ้า เชิญแก้บทที่หนึ่งค่ะ",
+        "th": "ไฟฟ้าสถิต จากพรม ใยสังเคราะห์ ...ปุ่มทำจากพลาสติก ซึ่ง ไม่ นำ ไฟฟ้า เชิญแก้บทที่หนึ่งครับ",
         "en": "Static electricity. From a synthetic carpet... The button is plastic. Which. Does not. Conduct. Kindly revise chapter one."
       },
       "c2-copper": {
         "who": "gossip",
-        "th": "'การสะท้อนแสงสีครามของออกซิเจน'... (เปิดแฟ้ม) ...(เปิดเร็วขึ้น) ...ดิฉันขอเวลาสักครู่",
+        "th": "'การสะท้อนแสงสีครามของออกซิเจน'... (เปิดแฟ้ม) ...(เปิดเร็วขึ้น) ...ผมขอเวลาสักครู่",
         "en": "\"The indigo reflectance of oxygen\"... (opens the binder) ...(flips faster) ...I shall require a moment."
       },
       "c2-drama": {
@@ -342,7 +342,7 @@
       },
       "c3-critique": {
         "who": "gossip",
-        "th": "ปีสองพันสิบสอง ...ฉบับพิมพ์ครั้งที่ห้าค่ะ ...(พลิกดูปก) ...ครั้งที่ห้า ปีสองพันสิบสอง ...ค่ะ",
+        "th": "ปีสองพันสิบสอง ...ฉบับพิมพ์ครั้งที่ห้าครับ ...(พลิกดูปก) ...ครั้งที่ห้า ปีสองพันสิบสอง ...ครับ",
         "en": "Two thousand and twelve... It is the fifth edition. ...(checks the cover) ...Fifth edition. Two thousand and twelve. ...Yes."
       },
       "c3-humble": {

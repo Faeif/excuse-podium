@@ -9,8 +9,10 @@ import { playSoloTurn } from '../../../services/api/src/domain/soloPlay.ts'
 
 export const SOLO_ID = 's01-summoned-rider-hero'
 
+type Reply = Parameters<typeof playSoloTurn>[3]
+
 /** Answers with the real game rules, so only the network is replaced. */
-export async function serveSolo(page: Page, id = SOLO_ID) {
+export async function serveSolo(page: Page, id = SOLO_ID, reply: Reply = async () => null) {
   const story = getSoloStory(id, 'th')
   if (!story) throw new Error('missing story')
   await page.route('**/api/config', (route) =>
@@ -26,7 +28,7 @@ export async function serveSolo(page: Page, id = SOLO_ID) {
   })
   await page.route('**/api/solo/*', async (route) => {
     const { move } = SoloTurnRequest.parse(route.request().postDataJSON())
-    const json = await playSoloTurn(story, move, loadSoloRules(), async () => null)
+    const json = await playSoloTurn(story, move, loadSoloRules(), reply)
     return route.fulfill({ json })
   })
 }

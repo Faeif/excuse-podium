@@ -36,10 +36,14 @@ export function SoloStage({
   turn,
   beat,
   header,
+  isSpeaking,
+  getVoiceRmsLevel,
   children,
 }: {
   turn: SoloTurnResponse
   beat: number
+  isSpeaking: boolean
+  getVoiceRmsLevel: () => number
   header: ReactNode
   children: ReactNode
 }) {
@@ -74,6 +78,8 @@ export function SoloStage({
               return { id, name, pose, asset: artFor(portrait, pose) }
             })}
             speakerId={speaker?.who ?? null}
+            isSpeaking={isSpeaking && speaker?.who === who}
+            getVoiceRmsLevel={getVoiceRmsLevel}
             className="absolute inset-x-0 top-0 -z-10 h-full min-h-96 md:h-[calc(100dvh-5rem)]"
           />
         )}
@@ -85,41 +91,45 @@ export function SoloStage({
 
 const NAME_TONES: readonly PillTone[] = ['drama', 'logic', 'chaos', 'saved']
 
-export function SoloLine({ turn, beat }: { turn: SoloTurnResponse; beat: SoloBeat }) {
-  const { t } = useTranslation('solo')
+/** The line being said, under what the player said to bring it on. */
+export function SoloLine({ turn, beat: at }: { turn: SoloTurnResponse; beat: number }) {
+  const beat = turn.beats[at] as SoloBeat
+  const before = turn.beats[at - 1]
+  const asked = before?.who === 'you' ? before.say : null
   const index = turn.cast.findIndex(({ id }) => id === beat.who)
-  if (beat.who === 'you') {
-    return (
-      <Bubble className="self-end bg-marquee">
-        <Pill tone="ink">{t('you')}</Pill>
-        <p className="font-display text-lead font-bold md:text-title">
-          {turn.verdict ? `“${beat.say}”` : beat.say}
-        </p>
-      </Bubble>
-    )
-  }
   if (index < 0) {
     return (
-      <p className="max-w-3xl rounded-card bg-ink/80 p-4 text-lead text-cream md:text-title">
-        {beat.say}
-      </p>
+      <div className="flex w-full max-w-3xl flex-col gap-2 rounded-card bg-ink/80 p-4">
+        {asked && <Asked text={asked} className="text-marquee" />}
+        <p className="text-lead text-cream md:text-title">{beat.say}</p>
+      </div>
     )
   }
   return (
-    <Bubble className="bg-cream">
+    <Bubble>
+      {asked && <Asked text={asked} className="text-ink/70" />}
       <Pill tone={NAME_TONES[index % NAME_TONES.length]}>{turn.cast[index]?.name}</Pill>
       <p className="font-display text-lead font-bold md:text-title">“{beat.say}”</p>
     </Bubble>
   )
 }
 
-function Bubble({ className, children }: { className: string; children: ReactNode }) {
+function Asked({ text, className }: { text: string; className: string }) {
+  const { t } = useTranslation('solo')
+  return (
+    <p className={`line-clamp-2 text-small ${className}`}>
+      <strong className="font-display">{t('you')}</strong> {text}
+    </p>
+  )
+}
+
+function Bubble({ children }: { children: ReactNode }) {
   return (
     <motion.div
       initial={{ y: 16, scale: 0.96, opacity: 0 }}
       animate={{ y: 0, scale: 1, opacity: 1 }}
       transition={{ type: 'spring', stiffness: 420, damping: 26 }}
-      className={`flex w-full max-w-3xl flex-col items-start gap-2 rounded-card border-3 border-ink p-4 text-ink shadow-stage ${className}`}
+      className="flex w-full max-w-3xl flex-col items-start gap-2 rounded-card border-3 border-ink bg-cream p-4 text-ink shadow-stage"
     >
       {children}
     </motion.div>

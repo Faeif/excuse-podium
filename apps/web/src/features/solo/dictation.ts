@@ -7,6 +7,8 @@ const CHUNK_MS = 250
 
 export interface Dictation {
   speakSeconds: number
+  /** Silence this long after a word means the player is done. */
+  pauseMs: number
   /** Resolves with everything that was heard, once the last words are in. */
   stop: () => Promise<string>
   cancel: () => void
@@ -31,7 +33,7 @@ export async function startDictation(
     client?.close()
   }
   try {
-    const { stt, speakSeconds } = await openSoloMic(storyId, locale)
+    const { stt, speakSeconds, pauseMs } = await openSoloMic(storyId, locale)
     const live = new SonioxRealtimeClient(stt, { onUpdate: ({ fullText }) => onText(fullText) })
     client = live
     await live.connect()
@@ -42,6 +44,7 @@ export async function startDictation(
     recorder.start(CHUNK_MS)
     return {
       speakSeconds,
+      pauseMs,
       cancel: release,
       stop: async () => {
         if (recorder.state !== 'inactive') {

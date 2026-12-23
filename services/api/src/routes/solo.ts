@@ -1,9 +1,10 @@
 import { Slug, SoloMicRequest, SoloTurnRequest, SoloTurnResponse } from '@ep/contracts'
-import { getSoloStory, loadSoloRules } from '@ep/scenarios'
+import { getSoloStory, loadSoloRules, loadStoryVoices } from '@ep/scenarios'
 import type { Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { askListener } from '../domain/soloJudge.ts'
 import { InvalidSoloMoveError, playSoloTurn } from '../domain/soloPlay.ts'
+import { readSpokenLine, speakLine, voiceBeats } from '../domain/soloVoice.ts'
 import { mintSonioxTempKey, SlidingWindowLimiter } from '../domain/voice.ts'
 import type { ApiEnv } from '../lib/env.ts'
 import { AppError } from '../lib/errors.ts'
@@ -13,11 +14,13 @@ import { extractClientIp } from './rooms.ts'
 const MAX_BODY_BYTES = 16 * 1024
 const MINUTE_MS = 60_000
 /** Nobody signs in to play solo, so these cap what one visitor, and everyone together, can spend. */
-const AI_REPLIES_PER_VISITOR = 12
-const AI_REPLIES_IN_TOTAL = 120
+const AI_REPLIES_PER_VISITOR = 20
+const AI_REPLIES_IN_TOTAL = 200
 const DAY_MS = 24 * 60 * MINUTE_MS
 const MIC_STARTS_PER_VISITOR = 20
 const MIC_STARTS_PER_DAY = 2000
+const SPOKEN_LINES_PER_VISITOR = 60
+const SPOKEN_LINES_PER_DAY = 6000
 /** Time to connect and to hear the last words, on top of the speaking time. */
 const MIC_SPARE_SECONDS = 5
 
@@ -36,6 +39,9 @@ export function registerSoloRoutes(
   const totalLimiter = new SlidingWindowLimiter(AI_REPLIES_IN_TOTAL, MINUTE_MS)
   const visitorMicLimiter = new SlidingWindowLimiter(MIC_STARTS_PER_VISITOR, MINUTE_MS)
   const totalMicLimiter = new SlidingWindowLimiter(MIC_STARTS_PER_DAY, DAY_MS)
+  const visitorVoiceLimiter = new SlidingWindowLimiter(SPOKEN_LINES_PER_VISITOR, MINUTE_MS)
+  const totalVoiceLimiter = new SlidingWindowLimiter(SPOKEN_LINES_PER_DAY, DAY_MS)
+  const voiceKey = env.VOICE_MODE === 'soniox' ? env.SONIOX_API_KEY : undefined
   const limitBody = bodyLimit({
     maxSize: MAX_BODY_BYTES,
     onError: () => {
@@ -59,7 +65,10 @@ export function registerSoloRoutes(
           logger?.warn({ requestId: c.get('requestId'), reason }, 'solo_reply_failed')
         return askListener({ ...heard, story, locale }, { env, fetchFn, onFailure })
       })
-      return c.json(SoloTurnResponse.parse(played))
+      const beats = voiceKey
+        ? voiceBeats(played, loadStoryVoices(), locale, env.ROOM_TOKEN_SECRET)
+        : played.beats
+      return c.json(SoloTurnResponse.parse({ ...played, beats }))
     } catch (error) {
       if (error instanceof InvalidSoloMoveError) throw new AppError(409, 'INVALID_PHASE')
       throw error
@@ -75,7 +84,7 @@ export function registerSoloRoutes(
     if (!visitorMicLimiter.allow(extractClientIp(c.req.raw)) || !totalMicLimiter.allow('all')) {
       throw new AppError(429, 'RATE_LIMITED')
     }
-    const { speakSeconds } = loadSoloRules()
+    const { speakSeconds, pauseMs } = loadSoloRules()
     const { tempApiKey, sttConfig } = await mintSonioxTempKey({
       voiceMode: env.VOICE_MODE,
       sonioxApiKey: env.SONIOX_API_KEY,
@@ -92,6 +101,26 @@ export function registerSoloRoutes(
       maxSessionSeconds: speakSeconds + MIC_SPARE_SECONDS,
       fetchFn,
     })
-    return c.json({ tempApiKey, sttConfig, speakSeconds })
+    return c.json({ tempApiKey, sttConfig, speakSeconds, pauseMs })
+  })
+
+  app.get('/api/solo/voice', async (c) => {
+    const line = readSpokenLine(c.req.query('line') ?? '', env.ROOM_TOKEN_SECRET, Date.now())
+    if (!line || !voiceKey) throw new AppError(404, 'NOT_FOUND')
+    if (!visitorVoiceLimiter.allow(extractClientIp(c.req.raw)) || !totalVoiceLimiter.allow('all')) {
+      throw new AppError(429, 'RATE_LIMITED')
+    }
+    const hangUp = c.req.raw.signal
+    const sound = await speakLine(line, voiceKey, hangUp, fetchFn).catch((error) => {
+      if (hangUp.aborted) return null
+      const reason = error instanceof Error ? error.name : 'unknown'
+      logger?.warn({ requestId: c.get('requestId'), reason }, 'solo_voice_failed')
+      return null
+    })
+    if (!sound) throw new AppError(502, 'INTERNAL_ERROR')
+    return c.body(sound, 200, {
+      'Content-Type': 'application/octet-stream',
+      'Cache-Control': 'private, max-age=3600',
+    })
   })
 }

@@ -1,41 +1,73 @@
-import type { SoloBeat, SoloTurnResponse } from '@ep/contracts'
+import type { SoloTurnResponse } from '@ep/contracts'
 import { AnimatePresence, motion } from 'motion/react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'wouter'
 import { SoloAnswer } from '../features/solo/SoloAnswer.tsx'
 import { SoloEnding } from '../features/solo/SoloEnding.tsx'
 import { SoloHud } from '../features/solo/SoloHud.tsx'
 import { SoloLine, SoloStage } from '../features/solo/SoloStage.tsx'
-import { useSoloGame } from '../features/solo/useSoloGame.ts'
+import { type SoloGame, useSoloGame } from '../features/solo/useSoloGame.ts'
+import { useSoloVoice } from '../features/solo/useSoloVoice.ts'
 import { play } from '../sfx/sfx.ts'
 import { Button, buttonClass, StageFrame } from '../ui/index.ts'
 
 export function SoloPlayPage() {
   const { id } = useParams<{ id: string }>()
   const { t } = useTranslation('solo')
-  const { game, restart, decide, readTo } = useSoloGame(id)
+  const solo = useSoloGame(id)
+  const { game, restart } = solo
 
-  if (game.status !== 'playing') {
-    return (
-      <StageFrame>
-        <div role="status" className="flex flex-col items-center gap-4 py-16 text-center">
-          <p className="font-display text-title font-bold text-cream">{t(game.status)}</p>
-          {game.status === 'failed' && <Button onClick={restart}>{t('retry')}</Button>}
-          {game.status === 'missing' && (
-            <Link href="/episodes" className={buttonClass()}>
-              {t('browse')}
-            </Link>
-          )}
-        </div>
-      </StageFrame>
-    )
-  }
-
-  const { turn, beat, sending, newEnding } = game
-  const { next, beats } = turn
-  const line = beats[beat]
+  if (game.status === 'playing') return <Playing id={id} game={game} solo={solo} />
   return (
-    <SoloStage turn={turn} beat={beat} header={<SoloHud storyId={id} turn={turn} />}>
+    <StageFrame>
+      <div role="status" className="flex flex-col items-center gap-4 py-16 text-center">
+        <p className="font-display text-title font-bold text-cream">{t(game.status)}</p>
+        {game.status === 'failed' && <Button onClick={restart}>{t('retry')}</Button>}
+        {game.status === 'missing' && (
+          <Link href="/episodes" className={buttonClass()}>
+            {t('browse')}
+          </Link>
+        )}
+      </div>
+    </StageFrame>
+  )
+}
+
+function Playing({
+  id,
+  game,
+  solo,
+}: {
+  id: string
+  game: Extract<SoloGame, { status: 'playing' }>
+  solo: ReturnType<typeof useSoloGame>
+}) {
+  const { t } = useTranslation('solo')
+  const { restart, decide, readTo } = solo
+  const { turn, beat, sending, newEnding } = game
+  const { next, beats, state } = turn
+  const line = beats[beat]
+  const isLast = beat >= beats.length - 1
+  const [talksOutLoud, setTalksOutLoud] = useState(false)
+  const voice = useSoloVoice(line, () => {
+    if (!isLast) readTo(beat + 1)
+  })
+  return (
+    <SoloStage
+      turn={turn}
+      beat={beat}
+      isSpeaking={voice.isSpeaking}
+      getVoiceRmsLevel={voice.getVoiceRmsLevel}
+      header={
+        <SoloHud
+          storyId={id}
+          turn={turn}
+          soundOn={voice.soundOn}
+          onToggleSound={voice.toggleSound}
+        />
+      }
+    >
       {!line && next.kind === 'ending' ? (
         <SoloEnding storyId={id} ending={next} isNew={newEnding} onRestart={restart} />
       ) : (
@@ -43,16 +75,16 @@ export function SoloPlayPage() {
           <Verdict turn={turn} beat={beat} />
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
-              key={`${turn.state.nodeId}-${beat}`}
+              key={`${state.nodeId}-${state.talk?.said.length ?? 0}-${beat}`}
               aria-live="polite"
               exit={{ opacity: 0 }}
               transition={{ duration: 0.12 }}
               className="flex w-full max-w-5xl flex-col items-center"
             >
-              <SoloLine turn={turn} beat={line as SoloBeat} />
+              <SoloLine turn={turn} beat={beat} />
             </motion.div>
           </AnimatePresence>
-          {next.kind === 'answer' && beat >= beats.length - 1 ? (
+          {next.kind === 'answer' && isLast ? (
             <>
               {sending === 'failed' && (
                 <p role="alert" className="text-body text-onair">
@@ -60,12 +92,21 @@ export function SoloPlayPage() {
                 </p>
               )}
               <SoloAnswer
-                key={turn.state.nodeId}
+                key={`${state.nodeId}-${state.talk?.said.length ?? 0}`}
                 storyId={id}
                 answer={next}
                 sending={sending === 'yes'}
-                onPick={(option) => decide({ kind: 'choice', option })}
-                onSay={(text) => decide({ kind: 'say', text })}
+                handsFree={talksOutLoud && state.talk !== undefined && !voice.isSpeaking}
+                onListen={voice.hush}
+                onPick={(option) => {
+                  voice.hush()
+                  decide({ kind: 'choice', option })
+                }}
+                onSay={(text, spoken) => {
+                  voice.hush()
+                  setTalksOutLoud(spoken)
+                  decide({ kind: 'say', text })
+                }}
               />
             </>
           ) : (
@@ -115,7 +156,7 @@ function Verdict({ turn, beat }: { turn: SoloTurnResponse; beat: number }) {
       className={`rounded-md border-3 border-ink px-4 py-2 font-display text-lead font-black ${verdict.believed ? 'bg-saved text-ink' : 'bg-onair text-cream'}`}
     >
       {verdict.believed
-        ? t('believed', { word: verdict.word })
+        ? t(verdict.word ? 'believedWord' : 'believed', { word: verdict.word })
         : t(`doubted.${verdict.reason ?? 'not-convincing'}`, { word: verdict.word })}
     </motion.p>
   )
