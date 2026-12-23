@@ -1,4 +1,4 @@
-import type { RoomSnapshot, TurnResponse } from '@ep/contracts'
+import type { GameRules, RoomSnapshot, TurnResponse } from '@ep/contracts'
 import { motion, useReducedMotion } from 'motion/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -14,6 +14,7 @@ import {
 } from '../showtime/BroadcastChrome.tsx'
 import { type RoundAward, roundAwards } from './awards.ts'
 import { type RankedSpeaker, rankSpeakers } from './rankSpeakers.ts'
+import { ScoreSplit } from './ScoreSplit.tsx'
 
 const ENTRANCE = { type: 'spring', stiffness: 220, damping: 20 } as const
 const AWARD_STICKER = {
@@ -47,7 +48,7 @@ export function ResultsStage({
       <h1 className="sr-only">{t('results.heading')}</h1>
       <div className="grid w-full items-stretch gap-6 lg:grid-cols-[1.25fr_1fr] lg:gap-10">
         {champion ? (
-          <ChampionCard champion={champion} quote={quoteOf(champion)} />
+          <ChampionCard champion={champion} quote={quoteOf(champion)} rules={snapshot.rules} />
         ) : (
           <Card variant="stage" className="flex items-center justify-center p-8 text-center">
             <p className="text-lead text-cream-dim">{t('results.emptyScores')}</p>
@@ -74,7 +75,15 @@ export function ResultsStage({
   )
 }
 
-function ChampionCard({ champion, quote }: { champion: RankedSpeaker; quote?: string }) {
+function ChampionCard({
+  champion,
+  quote,
+  rules,
+}: {
+  champion: RankedSpeaker
+  quote?: string
+  rules: GameRules
+}) {
   const { t } = useTranslation('host')
   const reducedMotion = useReducedMotion()
   const { player, score } = champion
@@ -115,7 +124,7 @@ function ChampionCard({ champion, quote }: { champion: RankedSpeaker; quote?: st
         <p className="font-display text-mega font-black tabular-nums">
           {score?.totalScore}
           <span className="block font-body text-body font-semibold">
-            {t('results.aiSplit', { ai: score?.aiScore, crowd: score?.crowdScore })}
+            {score && <ScoreSplit score={score} rules={rules} />}
           </span>
           {!!score?.runoffVotes && (
             <span className="block font-body text-body font-bold">

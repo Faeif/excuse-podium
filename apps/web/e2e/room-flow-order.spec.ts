@@ -26,3 +26,33 @@ test('host reorders and removes steps, and the room is created that way', async 
   await page.getByRole('button', { name: 'เปิดห้อง แล้วโชว์ QR →' }).click()
   await expect.poll(() => sent.flow).toEqual(['CHALLENGE', 'TWIST', 'PREP'])
 })
+
+test('host decides how much votes count, and the room is created that way', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 })
+  let sent: { scoring?: object } = {}
+  await page.route('**/api/rooms', (route) => {
+    sent = route.request().postDataJSON()
+    return route.fulfill({ status: 401, json: { error: 'UNAUTHORIZED' } })
+  })
+  await page.goto('/room/R327/setup?lang=th')
+
+  await page.getByText('ใครตัดสินผู้ชนะ').click()
+  await page.getByRole('button', { name: 'ห้องเป็นใหญ่' }).click()
+  await expect(page.getByRole('slider', { name: 'น้ำหนักคะแนน' })).toHaveValue('80')
+  await page.getByRole('slider', { name: 'น้ำหนักคะแนน' }).press('ArrowLeft')
+  await page.getByRole('group', { name: 'พิมพ์แทนพูด' }).getByRole('button', { name: 'เท่ากัน' }).click()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  if (process.env.SHOT_DIR)
+    await page.screenshot({ path: `${process.env.SHOT_DIR}/scoring.png`, fullPage: true })
+
+  await page.getByRole('button', { name: 'เปิดห้อง แล้วโชว์ QR →' }).click()
+  await expect
+    .poll(() => sent.scoring)
+    .toEqual({
+      voteShare: 75,
+      banned: 'normal',
+      typing: 'equal',
+      challenge: 'normal',
+      tie: 'close',
+    })
+})

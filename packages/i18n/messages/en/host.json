@@ -15,7 +15,7 @@
     "waitForHost": "Waiting for the host to start a new round",
     "wonRunoff": "Won the runoff with {{votes}} votes",
     "scorePoints": "{{score}} pts",
-    "aiSplit": "Cast {{ai}} · Crowd {{crowd}}",
+    "aiSplit": "Judges {{ai}} × {{aiShare}}% + Votes {{crowd}} × {{crowdShare}}%",
     "emptyScores": "Round complete! Start another round or pick a new episode.",
     "playAgain": "Play Again",
     "changeStage": "Change Episode",
@@ -30,7 +30,8 @@
     },
     "mustHit": "Required words",
     "bannedHit": "Banned words",
-    "challengeBonus": "Challenge"
+    "challengeBonus": "Challenge",
+    "aiOnly": "All from the judges, nobody voted"
   },
   "panel": {
     "toggleButton": "Host Controls",

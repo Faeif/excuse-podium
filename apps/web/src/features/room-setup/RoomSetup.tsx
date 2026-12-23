@@ -1,5 +1,12 @@
 import type { AssetId } from '@ep/assets'
-import type { PlayMode, RoundFlow, SharedEpisode, TurnOrder } from '@ep/contracts'
+import {
+  type PlayMode,
+  type RoomScoring,
+  type RoundFlow,
+  type SharedEpisode,
+  STANDARD_SCORING,
+  type TurnOrder,
+} from '@ep/contracts'
 import { normalizeLocale, SUPPORTED_LOCALES } from '@ep/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -10,6 +17,7 @@ import { Sticker } from '../../ui/Sticker.tsx'
 import { loginPath } from '../entry/returnPath.ts'
 import { FlowEditor } from './FlowEditor.tsx'
 import { defaultFlow, defaultTurnOrder } from './flow.ts'
+import { ScoringEditor } from './ScoringEditor.tsx'
 import { StagePoster, StageThumbnails } from './StagePicker.tsx'
 import { createRoom } from './setup.ts'
 import { usePlayModes } from './usePlayModes.ts'
@@ -134,6 +142,7 @@ export function RoomSetup({
   const mode = modes.includes(selectedMode) ? selectedMode : modes[0]
   const [chosenFlow, setChosenFlow] = useState<RoundFlow>()
   const [turnOrder, setTurnOrder] = useState<TurnOrder>(defaultTurnOrder)
+  const [scoring, setScoring] = useState<RoomScoring>()
   const [status, setStatus] = useState<SubmitState>('idle')
   const busy = useRef(false)
   const active = useRef(false)
@@ -149,7 +158,14 @@ export function RoomSetup({
     busy.current = true
     setStatus('pending')
     try {
-      const result = await createRoom({ stageId, locale, mode, flow: chosenFlow, turnOrder })
+      const result = await createRoom({
+        stageId,
+        locale,
+        mode,
+        flow: chosenFlow,
+        turnOrder,
+        scoring,
+      })
       if (!active.current) return
       if (result.status === 'created') navigate(`/room/${result.roomCode}`)
       else setStatus(result.status)
@@ -195,6 +211,7 @@ export function RoomSetup({
               selected={locale}
               select={setLocale}
             />
+            <ScoringEditor scoring={scoring ?? STANDARD_SCORING} onChange={setScoring} />
             <FlowEditor flow={chosenFlow ?? defaultFlow} onChange={setChosenFlow} />
           </div>
           {import.meta.env.DEV && previewCode && (

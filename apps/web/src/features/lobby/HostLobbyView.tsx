@@ -231,6 +231,14 @@ export function HostLobbyView({
             <p className="mt-2 text-body text-cream-dim">
               {t('host.headlineSub', { max: maxDefendants })}
             </p>
+            {snapshot && (
+              <p className="font-display text-label font-bold text-marquee">
+                {t('host.scoring', {
+                  judges: Math.round(snapshot.rules.scoring.aiWeight * 100),
+                  votes: Math.round(snapshot.rules.scoring.crowdWeight * 100),
+                })}
+              </p>
+            )}
           </div>
 
           {/* 3 Stepped Defendant Podiums matching Purist 5-02-lobby (flat-bottom stage podiums, avatar perched on top) */}

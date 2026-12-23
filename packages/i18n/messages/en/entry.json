@@ -88,5 +88,42 @@
     "label": "Who speaks when",
     "oneByOne": "One at a time, everyone watches",
     "together": "All together, faster"
+  },
+  "scoring": {
+    "title": "Who picks the winner",
+    "split": "Judges {{judges}} · Votes {{votes}}",
+    "presets": "Styles",
+    "preset": {
+      "judges": "Judges rule",
+      "even": "Half and half",
+      "room": "The room rules",
+      "votes": "Votes only"
+    },
+    "share": "What counts",
+    "judges": "Judges {{share}}%",
+    "votes": "Votes {{share}}%",
+    "noVotes": "If nobody votes, the judges decide it all.",
+    "banned": {
+      "label": "Banned words cost",
+      "light": "A little",
+      "normal": "Normal",
+      "heavy": "A lot"
+    },
+    "typing": {
+      "label": "Typing instead of talking",
+      "less": "Worth 90%",
+      "equal": "Worth the same"
+    },
+    "challenge": {
+      "label": "Doing the challenge",
+      "normal": "+100",
+      "double": "+200"
+    },
+    "tie": {
+      "label": "Final vote when it is close",
+      "never": "Never",
+      "close": "Very close",
+      "often": "Fairly close"
+    }
   }
 }

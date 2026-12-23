@@ -14,6 +14,7 @@ from pydantic import ValidationError
 
 from worker.config import WorkerSettings
 from worker.contracts import (
+    GameRulesContract,
     ScoreEntryContract,
     TurnRequestContract,
     TurnResponseContract,
@@ -89,10 +90,13 @@ if hasJury then
     .. ':' .. seatNum .. ':tally'
   local saved = tonumber(redis.call('HGET', tallyKey, 'saved')) or 0
   local cap = tonumber(redis.call('HGET', tallyKey, 'cap')) or 0
-  score.crowdScore = math.floor((saved + prior / 2) / (saved + cap + prior) * 1000 + 0.5)
-  score.totalScore = math.floor(
-    aiScore * scoring.aiWeight + score.crowdScore * scoring.crowdWeight + 0.5
-  )
+  -- Without a single vote there is no crowd to ask, so the judges' points stand alone.
+  if saved + cap > 0 then
+    score.crowdScore = math.floor((saved + prior / 2) / (saved + cap + prior) * 1000 + 0.5)
+    score.totalScore = math.floor(
+      aiScore * scoring.aiWeight + score.crowdScore * scoring.crowdWeight + 0.5
+    )
+  end
 end
 -- Hosted Redis turns {} into [] and drops nulls when it re-encodes JSON, so only the scores are
 -- rewritten and the rest of the room stays as it was.
@@ -168,6 +172,17 @@ class RedisTurnConsumer:
 
     def _result_key(self, room_code: str, turn_id: str) -> str:
         return f"ep:turn:result:{room_code}:{turn_id}"
+
+    def _room_rules(self, room_code: str) -> GameRulesContract | None:
+        """The rules this room was opened with; the standard ones when it is already gone."""
+        raw: Any = self._redis.get(f"ep:room:{room_code}:state")
+        if not raw:
+            return None
+        try:
+            return GameRulesContract.model_validate(json.loads(raw)["rules"])
+        except (ValueError, KeyError, TypeError):
+            logger.warning("unreadable room rules", extra={"room_code": room_code})
+            return None
 
     def _lock_key(self, room_code: str, turn_id: str) -> str:
         return f"ep:turn:lock:{room_code}:{turn_id}"
@@ -286,6 +301,7 @@ class RedisTurnConsumer:
             result = self._pipeline.process_turn(
                 req.model_copy(update={"previousTurnsSummary": self._memory.recall(req)}),
                 custom_stage=load_created_stage(self._redis, req.roomCode),
+                rules=self._room_rules(req.roomCode),
             )
             self._redis.set(
                 self._result_key(req.roomCode, req.turnId),

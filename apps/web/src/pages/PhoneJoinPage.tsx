@@ -583,6 +583,7 @@ export function PhoneJoinPage() {
               bannedWords={snapshot.sabotageCards
                 .filter((card) => card.targetSeat === phonePlayer.seat && card.kind === 'banned')
                 .map((card) => card.word)}
+              bannedPoints={snapshot.rules.points.banned}
               readyCount={snapshot.readyPlayerIds.length}
               totalDefendants={
                 snapshot.players.filter((player) => player.role === 'defendant' && player.connected)

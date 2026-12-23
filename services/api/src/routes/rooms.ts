@@ -14,6 +14,8 @@ import {
   type RoomSnapshot,
   SharedEpisode,
   type SSEEvent,
+  STANDARD_SCORING,
+  withRoomScoring,
 } from '@ep/contracts'
 import { catalogRoomEpisode } from '@ep/scenarios'
 import type { Hono } from 'hono'
@@ -217,7 +219,7 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
         mode: parsed.data.mode,
         hostUserId: hostSession.userId,
         rules: {
-          ...rules,
+          ...withRoomScoring(rules, parsed.data.scoring ?? STANDARD_SCORING),
           flow: parsed.data.flow ?? rules.flow,
           turnOrder: parsed.data.turnOrder ?? rules.turnOrder,
         },
