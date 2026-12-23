@@ -9,7 +9,7 @@ const RAW = join(ROOT, 'docs/research/assets-raw')
 const OUT = join(ROOT, 'packages/assets')
 const WIDTHS = {
   sticker: [128, 256],
-  avatar: [256, 512],
+  avatar: [256, 512, 1024],
   backdrop: [768, 1536],
   cast: [512, 1024],
   character: [512, 1024],

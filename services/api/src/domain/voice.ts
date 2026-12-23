@@ -233,9 +233,9 @@ export const CURATED_VOICE_PROFILES: readonly VoiceProfile[] = [
   {
     id: 'vp-vip-client',
     castId: 'vip-client',
-    name: 'ลูกค้า VIP (ทุ้ม · กดดัน)',
-    voiceId: 'Dominic',
-    gender: 'male',
+    name: 'ลูกค้า VIP (นิ่ง · กดดัน)',
+    voiceId: 'Victoria',
+    gender: 'female',
     speed: 0.94,
     source: 'builtin',
     styleHint: 'ลูกค้า VIP จริงจัง คาดหวังสูง แต่ใจอ่อนถ้ามุกฮาจริง',

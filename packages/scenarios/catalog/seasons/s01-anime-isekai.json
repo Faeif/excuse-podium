@@ -355,7 +355,7 @@
     "cast": [
       {
         "id": "ajarn-pae-archmage",
-        "assetId": "cast.classroom-r301.ajarn-pae.neutral",
+        "assetId": "character.gen-9b46d0",
         "nameTh": "อาจารย์แพ จอมเวทเกรดเอ",
         "nameEn": "Archmage Pae",
         "titleTh": "ประธานกรรมการสอบปฏิบัติเวท",
@@ -375,7 +375,7 @@
       },
       {
         "id": "ally-moji",
-        "assetId": "avatar.u1-highschool",
+        "assetId": "avatar.f4-chaotic",
         "nameTh": "โมจิ เพื่อนร่วมห้องสอบ",
         "nameEn": "Moji the Exam Buddy",
         "titleTh": "ผู้สมัครสอบหมายเลข 108",
@@ -681,7 +681,7 @@
     "cast": [
       {
         "id": "commander-wasana",
-        "assetId": "character.gen-7f37d1",
+        "assetId": "character.gen-2031ce",
         "nameTh": "ผู้บัญชาการวาสนา ตาเหล็ก",
         "nameEn": "Commander Wasana",
         "titleTh": "ผู้บัญชาการกองกำลังป้องกันฟ้าเมืองหลวง",
@@ -721,7 +721,7 @@
       },
       {
         "id": "rival-pilot-yoko",
-        "assetId": "character.gen-e94f8c",
+        "assetId": "character.gen-2f2e50",
         "nameTh": "โยโกะ นักบินสำรอง",
         "nameEn": "Yoko the Backup Pilot",
         "titleTh": "นักบินสำรองผู้รอชิงตำแหน่ง",
@@ -1007,7 +1007,7 @@
     "cast": [
       {
         "id": "champion-thunder",
-        "assetId": "character.gen-2031ce",
+        "assetId": "character.gen-7f37d1",
         "nameTh": "สายฟ้า หมัดเหล็กไหล",
         "nameEn": "Saifah the Iron Fist",
         "titleTh": "แชมป์เก่าสามสมัยผู้ไม่เคยแพ้",
@@ -1027,7 +1027,7 @@
       },
       {
         "id": "coach-lungtong",
-        "assetId": "avatar.m4-biz",
+        "assetId": "character.gen-1f3449",
         "nameTh": "โค้ชลุงทอง",
         "nameEn": "Coach Uncle Thong",
         "titleTh": "เทรนเนอร์มุมแดงและผู้จัดการส่วนตัว",
@@ -1333,7 +1333,7 @@
     "cast": [
       {
         "id": "producer-kong",
-        "assetId": "character.gen-9b46d0",
+        "assetId": "character.shark-founder",
         "nameTh": "โปรดิวเซอร์ก้อง",
         "nameEn": "Producer Kong",
         "titleTh": "โปรดิวเซอร์วงสาวน้อยเวทมนตร์สตาร์ไลท์",
@@ -1699,7 +1699,7 @@
       },
       {
         "id": "rival-dark-tawan",
-        "assetId": "character.gen-b68b42",
+        "assetId": "character.gen-7f37d1",
         "nameTh": "ตะวันดำ คู่ปรับตลอดกาล",
         "nameEn": "Dark Tawan the Eternal Rival",
         "titleTh": "อดีตหัวหน้าแก๊งพลังมืดที่เพิ่งแพ้",
@@ -1985,7 +1985,7 @@
     "cast": [
       {
         "id": "hero-arthit",
-        "assetId": "character.gen-1f3449",
+        "assetId": "avatar.m3-sporty",
         "nameTh": "อาทิตย์ ผู้กล้าแห่งแสง",
         "nameEn": "Arthit the Hero of Light",
         "titleTh": "ผู้กล้าผู้ปราบจอมมารเมื่อสามปีก่อน",
@@ -2657,7 +2657,7 @@
       },
       {
         "id": "maid-jampa",
-        "assetId": "character.gen-98bcc0",
+        "assetId": "avatar.f2-cafe",
         "nameTh": "จำปา สาวใช้ประจำตัว",
         "nameEn": "Jampa the Personal Maid",
         "titleTh": "สาวใช้ผู้รับใช้ตระกูลคุณมาสิบปี",
@@ -2963,7 +2963,7 @@
     "cast": [
       {
         "id": "master-mek",
-        "assetId": "character.gen-2f2e50",
+        "assetId": "character.charm-uncle",
         "nameTh": "อาจารย์เมฆ จอมยุทธ์หมอก",
         "nameEn": "Master Mek of the Mist",
         "titleTh": "ปรมาจารย์สำนักหมอกพันปี",
@@ -2983,7 +2983,7 @@
       },
       {
         "id": "cafe-owner-fah",
-        "assetId": "avatar.f2-cafe",
+        "assetId": "character.gen-f9ab95",
         "nameTh": "ป้าฟ้า เจ้าของคาเฟ่บนเขา",
         "nameEn": "Auntie Fah the Mountain Cafe Owner",
         "titleTh": "นายจ้างที่จ้างคุณเป็นบาริสต้ามาสิบปี",
