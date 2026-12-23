@@ -6,12 +6,13 @@ import { Button } from '../../ui/Button.tsx'
 import { TextArea } from '../../ui/Field.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
 import { canDictate } from './dictation.ts'
+import type { PlayedStory } from './soloApi.ts'
 import { type MicState, useDictation } from './useDictation.ts'
 
 export type Say = NonNullable<Extract<SoloTurnResponse['next'], { kind: 'answer' }>['say']>
 
 interface SayBoxProps {
-  storyId: string
+  story: PlayedStory
   say: Say
   sending: boolean
   /** Opens the microphone without a tap, for a player who is already talking. */
@@ -22,11 +23,11 @@ interface SayBoxProps {
 }
 
 /** Speak or type to the character. Speaking sends itself when the player stops talking. */
-export function SayBox({ storyId, say, sending, handsFree, onListening, onSay }: SayBoxProps) {
+export function SayBox({ story, say, sending, handsFree, onListening, onSay }: SayBoxProps) {
   const { t, i18n } = useTranslation('solo')
   const [text, setText] = useState('')
   const [hasMic] = useState(canDictate)
-  const { mic, start, stop } = useDictation(storyId, normalizeLocale(i18n.language), {
+  const { mic, start, stop } = useDictation(story, normalizeLocale(i18n.language), {
     onText: (heard) => setText(heard.slice(0, say.maxChars)),
     onDone: (heard) => onSay(heard.slice(0, say.maxChars), true),
   })
@@ -98,21 +99,25 @@ function WordHints({ id, say, text }: { id: string; say: Say; text: string }) {
   const { t } = useTranslation('solo')
   return (
     <div id={id} className="flex flex-col gap-0.5 text-small md:flex-row md:gap-4">
-      <p className="overflow-x-auto whitespace-nowrap text-cream">
-        <strong className="font-display text-saved">{t('bonusWords')}</strong>{' '}
-        {say.must.map(({ word, used }) => (
-          <span
-            key={word}
-            className={`mr-1 inline-block rounded-md px-1.5 ${used ? 'text-muted line-through' : matchesLiveWord(text, word) ? 'bg-saved text-ink' : 'bg-ink-soft'}`}
-          >
-            {word}
-          </span>
-        ))}
-      </p>
-      <p className="overflow-x-auto whitespace-nowrap text-cream-dim">
-        <strong className="font-display text-onair">{t('bannedWords')}</strong>{' '}
-        {say.banned.join(' · ')}
-      </p>
+      {say.must.length > 0 && (
+        <p className="overflow-x-auto whitespace-nowrap text-cream">
+          <strong className="font-display text-saved">{t('bonusWords')}</strong>{' '}
+          {say.must.map(({ word, used }) => (
+            <span
+              key={word}
+              className={`mr-1 inline-block rounded-md px-1.5 ${used ? 'text-muted line-through' : matchesLiveWord(text, word) ? 'bg-saved text-ink' : 'bg-ink-soft'}`}
+            >
+              {word}
+            </span>
+          ))}
+        </p>
+      )}
+      {say.banned.length > 0 && (
+        <p className="overflow-x-auto whitespace-nowrap text-cream-dim">
+          <strong className="font-display text-onair">{t('bannedWords')}</strong>{' '}
+          {say.banned.join(' · ')}
+        </p>
+      )}
     </div>
   )
 }

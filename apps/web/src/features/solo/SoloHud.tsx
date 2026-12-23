@@ -4,19 +4,19 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Pill } from '../../ui/Pill.tsx'
-import { storyPath } from './storyPath.ts'
 
-const FILL = ['bg-drama', 'bg-chaos'] as const
-const VALUE = ['text-drama', 'text-chaos'] as const
+const FILL = ['bg-drama', 'bg-chaos', 'bg-logic'] as const
+const VALUE = ['text-drama', 'text-chaos', 'text-logic'] as const
 
 /** Where the player is in the story and how close each meter is to its goal. */
 export function SoloHud({
-  storyId,
+  home,
   turn,
   soundOn,
   onToggleSound,
 }: {
-  storyId: string
+  /** Where leaving goes. */
+  home: string
   turn: SoloTurnResponse
   soundOn: boolean
   onToggleSound: () => void
@@ -26,14 +26,14 @@ export function SoloHud({
   return (
     <header className="relative z-20 flex flex-col gap-2 p-3 md:flex-row md:items-start md:justify-between md:p-5">
       <div className="flex items-center justify-between gap-2 md:order-2">
-        <Pill tone="marquee">{t('act', { now, total })}</Pill>
+        {total > 1 && <Pill tone="marquee">{t('act', { now, total })}</Pill>}
         <h1 className="min-w-0 flex-1 truncate font-display text-label font-bold text-cream md:max-w-sm">
           {turn.title}
         </h1>
         <Button variant="secondary" size="sm" aria-pressed={soundOn} onClick={onToggleSound}>
           {t(soundOn ? 'sound.on' : 'sound.off')}
         </Button>
-        <Link href={storyPath(storyId)} className={buttonClass('secondary', 'sm')}>
+        <Link href={home} className={buttonClass('secondary', 'sm')}>
           {t('leave')}
         </Link>
       </div>

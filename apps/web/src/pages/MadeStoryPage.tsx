@@ -1,0 +1,57 @@
+import type { StoryPoster as Poster } from '@ep/contracts'
+import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Link, useParams } from 'wouter'
+import { fetchPoster } from '../features/create/madeStories.ts'
+import { StoryPoster } from '../features/create/StoryPoster.tsx'
+import { SoloPlayLinks } from '../features/solo/SoloPlayLinks.tsx'
+import { Button, buttonClass, StageFrame } from '../ui/index.ts'
+import { NotFoundPage } from './NotFoundPage.tsx'
+
+type Loaded = { status: 'loading' | 'missing' | 'failed' } | { status: 'ready'; story: Poster }
+
+/** The page behind the link of a story somebody made. */
+export function MadeStoryPage() {
+  const { slug } = useParams<{ slug: string }>()
+  const { t } = useTranslation('create')
+  const [loaded, setLoaded] = useState<Loaded>({ status: 'loading' })
+  const [attempt, setAttempt] = useState(0)
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: attempt is the retry trigger
+  useEffect(() => {
+    let current = true
+    setLoaded({ status: 'loading' })
+    fetchPoster(slug).then(
+      (story) => current && setLoaded(story ? { status: 'ready', story } : { status: 'missing' }),
+      () => current && setLoaded({ status: 'failed' }),
+    )
+    return () => {
+      current = false
+    }
+  }, [slug, attempt])
+
+  if (loaded.status === 'missing') return <NotFoundPage />
+  if (loaded.status !== 'ready') {
+    return (
+      <StageFrame>
+        <div role="status" className="flex flex-col items-center gap-4 py-16 text-center">
+          <p className="font-display text-title font-bold text-cream">
+            {t(loaded.status === 'failed' ? 'shared.failed' : 'shared.loading')}
+          </p>
+          {loaded.status === 'failed' && (
+            <Button onClick={() => setAttempt((count) => count + 1)}>{t('shared.retry')}</Button>
+          )}
+        </div>
+      </StageFrame>
+    )
+  }
+  const { story } = loaded
+  return (
+    <StoryPoster {...story} note={t('made.note', { count: story.endings })}>
+      <SoloPlayLinks storyId={slug} />
+      <Link href="/create" className={buttonClass('secondary', 'lg')}>
+        {t('shared.makeYourOwn')}
+      </Link>
+    </StoryPoster>
+  )
+}

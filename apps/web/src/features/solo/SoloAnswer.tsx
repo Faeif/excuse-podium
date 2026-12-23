@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { keepThaiWords } from '../../lib/thaiWrap.ts'
 import { play } from '../../sfx/sfx.ts'
 import { SayBox } from './SayBox.tsx'
+import type { PlayedStory } from './soloApi.ts'
 
 type Answer = Extract<SoloTurnResponse['next'], { kind: 'answer' }>
 type Talk = NonNullable<NonNullable<Answer['say']>['talk']>
@@ -16,7 +17,7 @@ const TONE = {
 } as const
 
 interface SoloAnswerProps {
-  storyId: string
+  story: PlayedStory
   answer: Answer
   sending: boolean
   handsFree: boolean

@@ -11,7 +11,6 @@ import { Pill } from '../../ui/Pill.tsx'
 import { stockShelf } from '../catalog/recommend.ts'
 import { useCatalog } from '../catalog/useCatalog.ts'
 import { readSoloSave, SOLO_ENDINGS } from './soloSave.ts'
-import { storyPath } from './storyPath.ts'
 
 type Ending = Extract<SoloTurnResponse['next'], { kind: 'ending' }>
 
@@ -24,17 +23,21 @@ const STAMP = {
 
 interface SoloEndingProps {
   storyId: string
+  /** The page the story was opened from. */
+  home: string
+  isDraft: boolean
   ending: Ending
   isNew: boolean
   onRestart: () => void
 }
 
-export function SoloEnding({ storyId, ending, isNew, onRestart }: SoloEndingProps) {
+export function SoloEnding({ storyId, home, isDraft, ending, isNew, onRestart }: SoloEndingProps) {
   const { t, i18n } = useTranslation('solo')
   useEffect(() => play(ending.tone === 'bad' ? 'boing' : 'sting'), [ending.tone])
   const found = readSoloSave(storyId).endings.length
   const catalog = useCatalog()
   const upNext =
+    !isDraft &&
     catalog.status === 'ready' &&
     stockShelf(catalog.catalog.items, readSoloSave, found).fresh.find(({ id }) => id !== storyId)
   return (
@@ -58,7 +61,8 @@ export function SoloEnding({ storyId, ending, isNew, onRestart }: SoloEndingProp
       </div>
       <p className="flex flex-wrap items-center justify-center gap-2">
         {isNew && <Pill tone="marquee">{t('newEnding')}</Pill>}
-        <Pill>{t('found', { found, total: SOLO_ENDINGS })}</Pill>
+        {!isDraft && <Pill>{t('found', { found, total: ending.total ?? SOLO_ENDINGS })}</Pill>}
+        {isDraft && <Pill tone="marquee">{t('draft.finished')}</Pill>}
       </p>
       {upNext && (
         <Link
@@ -74,8 +78,8 @@ export function SoloEnding({ storyId, ending, isNew, onRestart }: SoloEndingProp
         <Button size="lg" onClick={onRestart}>
           {t('again')}
         </Button>
-        <Link href={storyPath(storyId)} className={buttonClass('secondary', 'lg')}>
-          {t('seeEndings')}
+        <Link href={home} className={buttonClass(isDraft ? 'danger' : 'secondary', 'lg')}>
+          {t(isDraft ? 'draft.back' : 'seeEndings')}
         </Link>
       </div>
     </section>

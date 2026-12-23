@@ -104,5 +104,8 @@
     "heading": "Your episode is on stage!",
     "hint": "Let friends scan this, or send them the link",
     "qrAlt": "QR code for this episode's link"
+  },
+  "made": {
+    "note": "Talk to the characters out loud or by typing. This story can end {{count}} ways."
   }
 }

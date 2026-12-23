@@ -1,6 +1,7 @@
 import type { Locale } from '@ep/contracts'
 import { useEffect, useRef, useState } from 'react'
 import { type Dictation, startDictation } from './dictation.ts'
+import type { PlayedStory } from './soloApi.ts'
 
 export type MicState =
   { status: 'off' | 'opening' | 'finishing' | 'failed' | 'silent' } | { status: 'on'; left: number }
@@ -11,7 +12,7 @@ interface Listener {
   onDone: (heard: string) => void
 }
 
-export function useDictation(storyId: string, locale: Locale, listener: Listener) {
+export function useDictation(story: PlayedStory, locale: Locale, listener: Listener) {
   const [mic, setMic] = useState<MicState>({ status: 'off' })
   const running = useRef<Dictation | null>(null)
   const pause = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -53,7 +54,7 @@ export function useDictation(storyId: string, locale: Locale, listener: Listener
       pause.current = setTimeout(() => void stopRef.current(), running.current?.pauseMs)
     }
     try {
-      const dictation = await startDictation(storyId, locale, hear)
+      const dictation = await startDictation(story, locale, hear)
       if (!mounted.current) return dictation.cancel()
       running.current = dictation
       setMic({ status: 'on', left: dictation.speakSeconds })
