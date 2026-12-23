@@ -74,7 +74,7 @@ function loadOfficialStageIds(): Set<string> {
   return cachedOfficialStageIds
 }
 
-function extractClientIp(req: Request): string {
+export function extractClientIp(req: Request): string {
   const realIp = req.headers.get('x-real-ip')?.trim()
   if (realIp) return realIp
   // Behind GCP HTTP(S) LB, client-supplied XFF values are prepended; the rightmost hop is LB-appended.

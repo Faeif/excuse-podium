@@ -149,7 +149,7 @@ export function createApp(deps: AppDeps) {
     ...deps.billing,
   })
   registerCatalogRoutes(app)
-  registerSoloRoutes(app)
+  registerSoloRoutes(app, { env: deps.env, logger: deps.logger, fetchFn: deps.fetchFn })
   registerCreateRoutes(app, {
     env: deps.env,
     getAuthUserId: deps.billing?.getAuthUserId,

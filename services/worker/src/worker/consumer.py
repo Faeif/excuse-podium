@@ -315,7 +315,7 @@ class RedisTurnConsumer:
             )
         return result
 
-    def process_next_once(self, block_timeout_s: int = 2) -> TurnResponseContract | None:
+    def process_next_once(self, block_timeout_s: int = 5) -> TurnResponseContract | None:
         self.write_heartbeat()
         popped: Any = self._redis.blpop([self._queue_key], timeout=block_timeout_s)
         if not popped:
@@ -323,7 +323,7 @@ class RedisTurnConsumer:
         _, raw_payload = popped
         return self.process_raw_payload(raw_payload)
 
-    def run_forever(self, block_timeout_s: int = 2, max_backoff_s: float = 5.0) -> None:
+    def run_forever(self, block_timeout_s: int = 5, max_backoff_s: float = 5.0) -> None:
         logger.info("worker consumer started", extra={"queue": self._queue_key})
         backoff = 0.5
         while self._running:
@@ -342,7 +342,7 @@ class RedisTurnConsumer:
 def run_worker() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     settings = WorkerSettings()
-    block_timeout_s = 2
+    block_timeout_s = 5
     redis_client = redis.Redis.from_url(
         settings.redis_url.get_secret_value(),
         decode_responses=True,

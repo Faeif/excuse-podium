@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { z } from 'zod'
 
-const EpisodeDraftPrompt = z
+const AiPrompt = z
   .object({
     system: z.array(z.string().min(1)).min(1),
     temperature: z.number().min(0).max(2),
@@ -10,9 +10,12 @@ const EpisodeDraftPrompt = z
     timeoutMs: z.number().int().positive(),
   })
   .strict()
-export type EpisodeDraftPrompt = z.infer<typeof EpisodeDraftPrompt>
+export type AiPrompt = z.infer<typeof AiPrompt>
 
-export function loadEpisodeDraftPrompt(): EpisodeDraftPrompt {
-  const path = fileURLToPath(new URL('../prompts/episode-draft.json', import.meta.url))
-  return EpisodeDraftPrompt.parse(JSON.parse(readFileSync(path, 'utf8')))
+function loadPrompt(name: string): AiPrompt {
+  const path = fileURLToPath(new URL(`../prompts/${name}.json`, import.meta.url))
+  return AiPrompt.parse(JSON.parse(readFileSync(path, 'utf8')))
 }
+
+export const loadEpisodeDraftPrompt = (): AiPrompt => loadPrompt('episode-draft')
+export const loadSoloJudgePrompt = (): AiPrompt => loadPrompt('solo-judge')

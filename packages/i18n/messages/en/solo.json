@@ -31,6 +31,7 @@
   "bannedWords": "Don't say:",
   "placeholder": "Your excuse to {{name}}",
   "send": "Say it",
+  "thinking": "{{name}} is thinking…",
   "backToPick": "Back to the answers",
   "believed": "Believed! “{{word}}” did it",
   "doubted": {

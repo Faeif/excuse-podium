@@ -31,6 +31,7 @@
   "bannedWords": "ห้ามหลุด:",
   "placeholder": "แถใส่{{name}}เลย",
   "send": "แถเลย",
+  "thinking": "{{name}} กำลังคิด…",
   "backToPick": "กลับไปเลือกคำตอบ",
   "believed": "เชื่อ! “{{word}}” ได้ผล",
   "doubted": {

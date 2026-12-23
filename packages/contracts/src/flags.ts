@@ -18,10 +18,13 @@ export const DEFAULT_FEATURE_FLAGS: FeatureFlags = {
   createMode: 'off',
 }
 
-/** Parse raw env vars (`PLAY_MODES`, `LIVE_MODE`, `CREATE_MODE`) into validated runtime flags. */
+/**
+ * Parse raw env vars (`PLAY_MODES`, `LIVE_MODE`, `CREATE_MODE`) into validated runtime flags.
+ * The deploy tool reserves commas, so modes may also be joined as `party+solo`.
+ */
 export function parseFeatureFlags(env: Record<string, string | undefined>): FeatureFlags {
   const rawModes = (env.PLAY_MODES ?? 'party')
-    .split(',')
+    .split(/[,+]/)
     .map((s) => s.trim())
     .filter(Boolean)
   return FeatureFlags.parse({

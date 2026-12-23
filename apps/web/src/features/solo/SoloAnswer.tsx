@@ -150,7 +150,7 @@ function OwnWords({
           {t('backToPick')}
         </Button>
         <Button type="submit" variant="danger" disabled={!ready}>
-          {t('send')}
+          {sending ? t('thinking', { name: say.to }) : t('send')}
         </Button>
       </div>
     </form>

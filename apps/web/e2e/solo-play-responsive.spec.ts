@@ -18,9 +18,10 @@ async function serveSolo(page: Page) {
   await page.route('**/api/catalog/*', (route) =>
     route.fulfill({ json: toPublicCatalogEpisode(episode) }),
   )
-  await page.route('**/api/solo/*', (route) => {
+  await page.route('**/api/solo/*', async (route) => {
     const { move } = SoloTurnRequest.parse(route.request().postDataJSON())
-    return route.fulfill({ json: playSoloTurn(story, move, loadSoloRules()) })
+    const json = await playSoloTurn(story, move, loadSoloRules(), async () => null)
+    return route.fulfill({ json })
   })
 }
 
