@@ -92,10 +92,12 @@ function Wordmark() {
       initial={{ scale: 1.25, rotate: -8, opacity: 0 }}
       animate={{ scale: 1, rotate: -4, opacity: 1 }}
       transition={{ type: 'spring', stiffness: 260, damping: 16 }}
-      className="origin-left font-display text-hero leading-none font-black text-marquee uppercase italic drop-shadow-lg lg:text-[length:calc(var(--text-mega)*1.3)]"
+      className="origin-left font-display max-lg:[@media(max-height:700px)]:text-display text-hero leading-none font-black text-marquee uppercase italic drop-shadow-lg lg:text-[length:calc(var(--text-mega)*1.3)]"
     >
-      <span className="block">{first}</span>
-      <span className="block pl-3 text-cream">{rest.join(' ')}</span>
+      <span className="block max-lg:[@media(max-height:700px)]:inline">{first}</span>{' '}
+      <span className="block pl-3 text-cream max-lg:[@media(max-height:700px)]:inline max-lg:[@media(max-height:700px)]:pl-0">
+        {rest.join(' ')}
+      </span>
     </motion.p>
   )
 }
