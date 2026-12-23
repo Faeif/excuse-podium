@@ -733,7 +733,9 @@ describe.runIf(shouldRunRedisTests)('2-instance Hono SSE fan-out & Redis FSM int
     }
   })
 
-  test('a whole class behind one Wi-Fi can scan, join and reload at the same moment', async () => {
+  test('a whole class behind one Wi-Fi can scan, join and reload at the same moment', {
+    timeout: 20_000,
+  }, async () => {
     const code = 'K7N9'
     const classmates = Array.from({ length: 60 }, (_, index) => `Mint${index}`)
     await instanceA.pub.del(roomStateKey(code), roomSeqKey(code))

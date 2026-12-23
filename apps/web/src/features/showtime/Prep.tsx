@@ -8,7 +8,9 @@ import { Card } from '../../ui/Card.tsx'
 import { Meter } from '../../ui/Meter.tsx'
 import { Pill } from '../../ui/Pill.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
+import { askForMicrophone } from '../../voice/mediaSupport.ts'
 import { CountdownBox, DefendantAvatar, StageShell, seatTheme } from './BroadcastChrome.tsx'
+import { SpeakerBrief } from './SpeakerBrief.tsx'
 
 export function PrepStage({
   snapshot,
@@ -110,7 +112,7 @@ export function PrepStage({
                   </p>
                 </div>
                 <Pill tone={isReady ? 'saved' : 'ink'} className="px-4 py-1.5 text-label">
-                  {isReady ? `✓ ${t('prep.ready')}` : t('prep.waiting')}
+                  {isReady ? `✓ ${t('prep.ready')}` : t('prep.notReady')}
                 </Pill>
               </Card>
             )
@@ -160,6 +162,7 @@ export function PrepPhone({
       setPending(false)
       return
     }
+    await askForMicrophone()
     try {
       const response = await fetch(`/api/rooms/${roomCode}/ready`, {
         method: 'POST',
@@ -201,6 +204,7 @@ export function PrepPhone({
           {t('prep.seconds', { seconds: countdown })}
         </Pill>
       )}
+      <SpeakerBrief snapshot={snapshot} seat={player.seat} />
       <Meter
         className="w-full"
         label={t('prep.readyCount', { ready: readyCount, total })}
