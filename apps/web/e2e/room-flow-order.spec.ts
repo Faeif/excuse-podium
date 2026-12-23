@@ -23,6 +23,6 @@ test('host reorders and removes steps, and the room is created that way', async 
   await expect(page.getByRole('button', { name: 'เพิ่ม ปาการ์ดป่วน' })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 
-  await page.getByRole('button', { name: 'เปิดห้องจริง →' }).click()
+  await page.getByRole('button', { name: 'เปิดห้อง แล้วโชว์ QR →' }).click()
   await expect.poll(() => sent.flow).toEqual(['CHALLENGE', 'TWIST', 'PREP'])
 })

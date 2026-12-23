@@ -93,7 +93,7 @@ function Spotlight({ stage }: { stage: StageView }) {
         title={t('pages.roomSetup.heading')}
       >
         <div className="max-h-[70dvh] overflow-y-auto">
-          <RoomSetup initialStage={stage.spec.id} />
+          <RoomSetup stageFixed initialStage={stage.spec.id} />
         </div>
       </Modal>
     </>

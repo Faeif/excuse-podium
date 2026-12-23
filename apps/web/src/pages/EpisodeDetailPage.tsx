@@ -223,7 +223,7 @@ function EpisodeHero({ stage }: { stage: StageView }) {
 
       <Modal open={setupMode !== null} onClose={closeSetup} title={t('pages.roomSetup.heading')}>
         <div className="max-h-[70dvh] overflow-y-auto">
-          <RoomSetup initialStage={stage.spec.id} initialMode={setupMode ?? 'party'} />
+          <RoomSetup stageFixed initialStage={stage.spec.id} initialMode={setupMode ?? 'party'} />
         </div>
       </Modal>
     </>

@@ -300,7 +300,7 @@
     "episodes": {
       "badge": "เลือกตอนที่อยากเล่น",
       "heading": "คลังด่าน Excuse Podium",
-      "subtitle": "เล่นเดี่ยวกับ AI สด หรือเปิดจอใหญ่เล่นปาร์ตี้กับเพื่อนในห้อง R301",
+      "subtitle": "เล่นคนเดียวก็ได้ หรือเปิดจอใหญ่แล้วชวนเพื่อนมาป่วนทั้งห้อง",
       "previewHost": "ทดลองดูจอโฮสต์",
       "previewPhone": "ทดลองดูจอมือถือ",
       "createNew": "สร้างตอนใหม่ →",
@@ -361,18 +361,19 @@
       "directorNotesCount": "{{count}}/{{max}} ข้อ"
     },
     "roomSetup": {
-      "badge": "ตั้งค่าห้อง · {{code}}",
-      "heading": "เตรียมเปิดเวที",
+      "heading": "ตั้งค่าห้อง",
       "playModeLabel": "โหมดการเล่น",
-      "modeParty": "จอใหญ่ปาร์ตี้ (ห้อง R301)",
-      "modeSolo": "เล่นคนเดียวกับ AI สด",
+      "modeParty": "ปาร์ตี้ทั้งห้อง",
+      "modeSolo": "เล่นคนเดียว",
       "modeOnline": "ออนไลน์กับเพื่อน",
-      "pickStageLabel": "เลือกด่าน",
+      "pickStageLabel": "เลือกตอน",
       "launchPreviewCta": "ทดลองดูตัวอย่าง",
-      "launchLiveCta": "เปิดห้องจริง →",
+      "launchLiveCta": "เปิดห้อง แล้วโชว์ QR →",
       "creatingLiveCta": "กำลังเปิดห้อง...",
-      "hostAuthRequired": "กรุณาเข้าสู่ระบบโฮสต์ด้วย Google ก่อนเปิดห้องจริง",
-      "createError": "เปิดห้องไม่สำเร็จ กรุณาลองใหม่อีกครั้ง"
+      "createError": "เปิดห้องไม่สำเร็จ กรุณาลองใหม่อีกครั้ง",
+      "modePartyHint": "ดูจอใหญ่ด้วยกัน เล่นผ่านมือถือของตัวเอง",
+      "modeSoloHint": "แก้ตัวกับกรรมการ AI ตัวต่อตัว",
+      "modeOnlineHint": "อยู่คนละที่ก็เล่นห้องเดียวกันได้"
     },
     "hostRoom": {
       "roomBadge": "ห้อง {{code}}",

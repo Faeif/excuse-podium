@@ -29,7 +29,7 @@ export function FlowEditor({
   const removed = defaultFlow.filter((step) => !flow.includes(step))
 
   return (
-    <details className="rounded-card border-2 border-cream/20 bg-ink-soft p-3 text-cream">
+    <details className="px-4 py-3 text-cream">
       <summary className="flex min-h-11 cursor-pointer flex-wrap items-center gap-x-3 font-bold">
         {t('flow.title')}
         <span className="text-small font-normal text-cream-dim">

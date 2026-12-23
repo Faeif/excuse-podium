@@ -300,7 +300,7 @@
     "episodes": {
       "badge": "Pick your episode",
       "heading": "Excuse Podium Episodes",
-      "subtitle": "Play solo with live voice AI or launch big-screen party mode with friends in R301.",
+      "subtitle": "Play solo, or fill a big screen with friends and their phones.",
       "previewHost": "Host Demo",
       "previewPhone": "Phone Demo",
       "createNew": "Create Episode →",
@@ -361,18 +361,19 @@
       "directorNotesCount": "{{count}}/{{max}} rules"
     },
     "roomSetup": {
-      "badge": "Room Setup · {{code}}",
-      "heading": "Prepare the Stage",
+      "heading": "Room setup",
       "playModeLabel": "Play Mode",
-      "modeParty": "Big-Screen Party (Room R301)",
-      "modeSolo": "Solo Live with AI",
-      "modeOnline": "Online with Friends",
-      "pickStageLabel": "Choose Stage",
+      "modeParty": "Whole-room party",
+      "modeSolo": "Solo",
+      "modeOnline": "Online with friends",
+      "pickStageLabel": "Choose an episode",
       "launchPreviewCta": "Try Demo",
-      "launchLiveCta": "Create Live Room →",
+      "launchLiveCta": "Open the room and show the QR →",
       "creatingLiveCta": "Creating room...",
-      "hostAuthRequired": "Sign in as host with Google before creating a live room.",
-      "createError": "Could not create the room. Please try again."
+      "createError": "Could not create the room. Please try again.",
+      "modePartyHint": "Watch one big screen, play on your own phones",
+      "modeSoloHint": "Face the AI judges one on one",
+      "modeOnlineHint": "Play in one room from anywhere"
     },
     "hostRoom": {
       "roomBadge": "Room {{code}}",
