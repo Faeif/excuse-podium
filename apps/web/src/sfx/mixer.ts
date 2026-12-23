@@ -278,7 +278,7 @@ export class HostAudioMixer {
         typeof AbortSignal !== 'undefined' && typeof AbortSignal.any === 'function'
           ? AbortSignal.any([abort.signal, AbortSignal.timeout(timeoutMs)])
           : abort.signal
-      const res = await fetch(url, { mode: 'cors', credentials: 'omit', signal })
+      const res = await fetch(url, { mode: 'cors', credentials: 'same-origin', signal })
       if (playbackId !== this.voicePlaybackId || this.isSilentPhase() || this.ctx !== ctx) {
         return false
       }
@@ -434,34 +434,6 @@ export class HostAudioMixer {
       }
     }
   }
-}
-
-export function bindHostAudioShortcuts(
-  mixer: HostAudioMixer,
-  target: Pick<Window, 'addEventListener' | 'removeEventListener'> = window,
-): () => void {
-  const onKeyDown = (event: KeyboardEvent) => {
-    const el = event.target
-    if (
-      typeof HTMLElement !== 'undefined' &&
-      el instanceof HTMLElement &&
-      (el.tagName === 'INPUT' ||
-        el.tagName === 'TEXTAREA' ||
-        el.tagName === 'SELECT' ||
-        el.isContentEditable)
-    ) {
-      return
-    }
-    if (event.metaKey || event.ctrlKey || event.altKey) return
-    const key = event.key.toLowerCase()
-    if (key === 'm') {
-      mixer.toggleMute()
-    } else if (key === 'u') {
-      mixer.ensureUnlocked()
-    }
-  }
-  target.addEventListener('keydown', onKeyDown)
-  return () => target.removeEventListener('keydown', onKeyDown)
 }
 
 function defaultCreateContext(): AudioContext | null {

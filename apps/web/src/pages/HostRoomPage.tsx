@@ -29,7 +29,7 @@ import {
   isFakeRoomEnabled,
 } from '../lib/fakeRoom.ts'
 import { useRoomStream } from '../lib/sse.ts'
-import { bindHostAudioShortcuts, HostAudioMixer } from '../sfx/mixer.ts'
+import { HostAudioMixer } from '../sfx/mixer.ts'
 import { isMuted } from '../sfx/sfx.ts'
 import { ShowtimeStage } from '../stage/ShowtimeStage.tsx'
 import { usePreloadExpressions } from '../stage/usePreloadExpressions.ts'
@@ -235,9 +235,14 @@ export function HostRoomPage() {
     const initialMuted = isMuted()
     mixer.setMuted(initialMuted)
     setAudioMuted(initialMuted)
-    const unbind = bindHostAudioShortcuts(mixer)
+    // Browsers keep sound locked until the host has clicked; opening the room usually counts.
+    const turnSoundOn = () => {
+      if (!isMuted()) setAudioEnabled(mixer.enablePhaseMusic())
+    }
+    if (navigator.userActivation?.hasBeenActive) turnSoundOn()
+    window.addEventListener('click', turnSoundOn, { once: true })
     return () => {
-      unbind()
+      window.removeEventListener('click', turnSoundOn)
       mixer.dispose()
     }
   }, [fakeMode, mixer])
