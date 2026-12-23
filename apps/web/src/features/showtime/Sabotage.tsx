@@ -173,6 +173,14 @@ export function SabotageStage({
   )
 }
 
+/** Starts each juror on a different word, so one table does not throw the same card twice. */
+function freshWord(kind: 'must' | 'banned', thrown: RoomSnapshot['sabotageCards']): string {
+  const words = gameDeck.sabotage[kind]
+  const unused = words.filter((word) => !thrown.some((card) => card.word === word))
+  const pool = unused.length > 0 ? unused : words
+  return pool[Math.floor(Math.random() * pool.length)] ?? ''
+}
+
 type ThrowState =
   | { status: 'idle' }
   | { status: 'pending' }
@@ -194,7 +202,7 @@ export function SabotagePhone({
 }) {
   const { t } = useTranslation('cards')
   const [kind, setKind] = useState<'must' | 'banned'>('must')
-  const [word, setWord] = useState(gameDeck.sabotage.must[0] ?? '')
+  const [word, setWord] = useState(() => freshWord('must', snapshot.sabotageCards))
   const [state, setState] = useState<ThrowState>({ status: 'idle' })
   const [sentCardIds, setSentCardIds] = useState<string[]>([])
   const retry = useRef<{ body: string; key: string } | null>(null)
@@ -322,7 +330,11 @@ export function SabotagePhone({
               <Button
                 key={choice}
                 aria-pressed={active}
-                onClick={() => setKind(choice)}
+                onClick={() => {
+                  if (active) return
+                  setKind(choice)
+                  setWord(freshWord(choice, snapshot.sabotageCards))
+                }}
                 variant={active ? (isMust ? 'primary' : 'danger') : 'secondary'}
                 size="tile"
                 className="relative min-w-0 flex-col overflow-hidden aria-pressed:text-ink"

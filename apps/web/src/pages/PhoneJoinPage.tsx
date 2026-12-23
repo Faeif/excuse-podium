@@ -28,11 +28,20 @@ import { readSavedPlayerName } from '../lib/storyFormat.ts'
 import { detectInAppBrowser, getInAppBrowserBannerText } from '../lib/ua.ts'
 import { Button } from '../ui/Button.tsx'
 import { Card } from '../ui/Card.tsx'
+import { PhonePoster } from '../ui/PhonePoster.tsx'
 import { PhoneShell } from '../ui/PhoneShell.tsx'
 import { Pill } from '../ui/Pill.tsx'
+import { Sticker } from '../ui/Sticker.tsx'
 import { DefendantRecorder, type RecorderSubmission } from '../voice/DefendantRecorder.tsx'
 import { type LiveTalkBilling, LiveTalkStage } from '../voice/LiveTalkStage.tsx'
 import { MAX_WHISPERS_PER_SCENE, useLiveTalkSession } from '../voice/useLiveTalkSession.ts'
+
+const PHASE_STICKER: Partial<Record<FakeDisplayPhase, AssetId>> = {
+  EYECATCH: 'sticker.clapper',
+  SABOTAGE: 'sticker.tornado',
+  CHALLENGE: 'sticker.dice',
+  RUNOFF: 'sticker.flag',
+}
 
 // SHOWTIME is absent: the recorder already shows the prompt next to the mic.
 function phaseHintKey(phase: FakeDisplayPhase) {
@@ -675,24 +684,33 @@ export function PhoneJoinPage() {
         ) : snapshot && phonePlayer?.role === 'defendant' && order && activePhase === 'SHOWTIME' ? (
           <WaitingTurn snapshot={snapshot} order={order} playerId={phonePlayer.id} />
         ) : snapshot && phonePlayer && activePhase === 'RESULTS' ? (
-          <SpeakerResult snapshot={snapshot} player={phonePlayer} />
+          <SpeakerResult
+            snapshot={snapshot}
+            player={phonePlayer}
+            turn={liveStream.turnResultsBySeat[phonePlayer.seat]}
+          />
         ) : activePhase === 'CLOSED' ? (
           <JuryRoomClosed />
         ) : twist && activePhase === 'TWIST' ? (
           <TwistCard text={twist} compact />
         ) : (
-          /* Teammate phone slots: [GP-04] SABOTAGE, [GP-05] VOTE/JURY */
-          <Card variant="stage" className="flex flex-col gap-3 text-center">
-            <h1 className="font-display text-title font-black text-marquee">
-              {tCards(`phase.${activePhase}`)}
-            </h1>
-            <p className="text-body text-cream-dim">{t(phaseHintKey(activePhase))}</p>
+          <PhonePoster
+            art={
+              <Sticker
+                id={PHASE_STICKER[activePhase] ?? 'sticker.hourglass'}
+                size="lg"
+                className="size-28!"
+              />
+            }
+            title={tCards(`phase.${activePhase}`)}
+          >
+            <p className="text-body">{t(phaseHintKey(activePhase))}</p>
             {lastSubmitText && activePhase === 'SHOWTIME' && (
               <p className="rounded-md bg-ink p-2 text-caption text-saved">
                 {t('pages.phoneJoin.lastSubmit', { text: lastSubmitText })}
               </p>
             )}
-          </Card>
+          </PhonePoster>
         )}
       </div>
 
