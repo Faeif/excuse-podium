@@ -101,7 +101,14 @@
     "submittedCount": "{{done}} / {{total}} submitted",
     "footerTipTitle": "Jury: get ready to predict who survives!",
     "footerTipBody": "Correct picks earn bonus points for Top 3 Jury",
-    "fallback": "Microphone unavailable. Text mode is ready"
+    "fallback": "Microphone unavailable. Text mode is ready",
+    "upNext": "Up next",
+    "speakingNow": "{{name}} is making excuses",
+    "verdictNow": "Hearing the verdict on {{name}}",
+    "youAreNext": "You're next. Get that excuse ready!",
+    "yourTurnIn": "{{count}} more before your turn",
+    "yourTurnDone": "You've had your turn. Watch your friends squirm",
+    "yourVerdict": "Look at the big screen, your verdict is coming"
   },
   "phase": {
     "LOBBY": "Waiting",

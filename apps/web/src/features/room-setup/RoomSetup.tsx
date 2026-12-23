@@ -1,4 +1,4 @@
-import type { PlayMode, RoundFlow, SharedEpisode } from '@ep/contracts'
+import type { PlayMode, RoundFlow, SharedEpisode, TurnOrder } from '@ep/contracts'
 import { normalizeLocale, SUPPORTED_LOCALES } from '@ep/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -6,7 +6,7 @@ import { Link, useLocation } from 'wouter'
 import { stages } from '../../content.ts'
 import { Button } from '../../ui/Button.tsx'
 import { FlowEditor } from './FlowEditor.tsx'
-import { defaultFlow } from './flow.ts'
+import { defaultFlow, defaultTurnOrder } from './flow.ts'
 import { createRoom } from './setup.ts'
 import { usePlayModes } from './usePlayModes.ts'
 
@@ -69,6 +69,7 @@ export function RoomSetup({
   const [selectedMode, setMode] = useState<PlayMode>(initialMode)
   const mode = modes.includes(selectedMode) ? selectedMode : modes[0]
   const [chosenFlow, setChosenFlow] = useState<RoundFlow>()
+  const [turnOrder, setTurnOrder] = useState<TurnOrder>(defaultTurnOrder)
   const [status, setStatus] = useState<SubmitState>('idle')
   const busy = useRef(false)
   const active = useRef(false)
@@ -84,7 +85,7 @@ export function RoomSetup({
     busy.current = true
     setStatus('pending')
     try {
-      const result = await createRoom({ stageId, locale, mode, flow: chosenFlow })
+      const result = await createRoom({ stageId, locale, mode, flow: chosenFlow, turnOrder })
       if (!active.current) return
       if (result.status === 'created') navigate(`/room/${result.roomCode}`)
       else setStatus(result.status)
@@ -120,6 +121,15 @@ export function RoomSetup({
           choices={modes.map((value) => ({ value, label: t(modeKeys[value]) }))}
           selected={mode}
           select={setMode}
+        />
+        <Choices
+          label={t('turnOrder.label', { ns: 'entry' })}
+          choices={[
+            { value: 'oneByOne', label: t('turnOrder.oneByOne', { ns: 'entry' }) },
+            { value: 'together', label: t('turnOrder.together', { ns: 'entry' }) },
+          ]}
+          selected={turnOrder}
+          select={setTurnOrder}
         />
         <FlowEditor flow={chosenFlow ?? defaultFlow} onChange={setChosenFlow} />
       </fieldset>

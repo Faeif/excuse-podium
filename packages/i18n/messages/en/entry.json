@@ -51,5 +51,10 @@
     ],
     "again": "Try another excuse",
     "home": "Back to home"
+  },
+  "turnOrder": {
+    "label": "Who speaks when",
+    "oneByOne": "One at a time, everyone watches",
+    "together": "All together, faster"
   }
 }

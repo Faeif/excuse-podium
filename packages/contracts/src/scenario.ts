@@ -93,10 +93,15 @@ export const RoundFlow = z
   .refine((steps) => new Set(steps).size === steps.length, { message: 'flow repeats a step' })
 export type RoundFlow = z.infer<typeof RoundFlow>
 
+/** `oneByOne`: everyone watches one excuse and its verdict before the next player speaks. */
+export const TurnOrder = z.enum(['oneByOne', 'together'])
+export type TurnOrder = z.infer<typeof TurnOrder>
+
 export const GameRules = z
   .object({
     defendantsPerRound: z.number().int().min(1),
     flow: RoundFlow.default([...FLOW_STEPS]),
+    turnOrder: TurnOrder.default('together'),
     seconds: z
       .object({
         eyecatch: Seconds,

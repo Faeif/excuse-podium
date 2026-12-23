@@ -19,6 +19,7 @@ from .contracts import (
     FlowStep,
     GameRulesContract,
     PhaseChangedEvent,
+    PlayerContract,
     RecordingSeatContract,
     RecordingWindowContract,
     RoomPhase,
@@ -179,7 +180,14 @@ def phase_duration_ms(phase: RoomPhase, rules: GameRulesContract) -> int | None:
     return mapping[phase]
 
 
+def _can_record(player: PlayerContract) -> bool:
+    return player.role == "defendant" and player.connected and 1 <= player.seat <= 16
+
+
 def _defendant_seats(snapshot: RoomSnapshotContract) -> list[int]:
+    """One by one, a seat nobody can speak from would only stall the show."""
+    if snapshot.rules.turnOrder == "oneByOne":
+        return sorted(p.seat for p in snapshot.players if _can_record(p))
     return sorted(
         p.seat for p in snapshot.players if p.role in ("defendant", "bot") and 1 <= p.seat <= 16
     )
@@ -301,7 +309,8 @@ def compute_timeout_transition(
     elif target_phase == "LOBBY":
         updates["challengeSelections"] = []
         updates["recordingSeats"] = []
-    if target_phase == "SHOWTIME" and snapshot.phase != "SHOWTIME":
+    one_by_one = snapshot.rules.turnOrder == "oneByOne"
+    if target_phase == "SHOWTIME" and (one_by_one or snapshot.phase != "SHOWTIME"):
         if deadline_ms is None:
             raise ValueError("SHOWTIME requires a capture deadline")
         updates["recordingWindow"] = RecordingWindowContract(
@@ -310,7 +319,7 @@ def compute_timeout_transition(
         updates["recordingSeats"] = [
             RecordingSeatContract(seat=player.seat, status="recording")
             for player in snapshot.players
-            if player.role == "defendant" and player.connected and 1 <= player.seat <= 16
+            if _can_record(player) and (not one_by_one or player.seat == next_seat)
         ]
     else:
         updates["recordingWindow"] = None

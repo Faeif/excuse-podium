@@ -337,11 +337,9 @@ export function registerRecordingRoutes<E extends { Variables: { requestId: stri
             }
           : item,
       )
-      const phaseEndsAt =
-        snapshot.recordingWindow.stage === 'finalizing' &&
-        seats.every((item) => item.status !== 'recording')
-          ? nowMs
-          : snapshot.phaseEndsAt
+      const phaseEndsAt = seats.every((item) => item.status !== 'recording')
+        ? nowMs
+        : snapshot.phaseEndsAt
       const next = RoomSnapshot.parse({
         ...snapshot,
         seq: snapshot.seq + 1,

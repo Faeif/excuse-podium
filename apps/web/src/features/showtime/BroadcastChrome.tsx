@@ -45,10 +45,14 @@ export function seatTheme(seat: number) {
   return SEAT_THEMES[(Math.max(1, seat) - 1) % SEAT_THEMES.length] ?? SEAT_THEMES[0]
 }
 
-export function defendantAvatarUrl(avatarId: string | undefined, seat: number): string | null {
+export function defendantAvatarUrl(
+  avatarId: string | undefined,
+  seat: number,
+  width: 256 | 1024 = 256,
+): string | null {
   const candidate = (avatarId ??
     AVATAR_POOL[(Math.max(1, seat) - 1) % AVATAR_POOL.length]) as AssetId
-  return hasAsset(candidate) ? assetUrl(candidate, 256) : null
+  return hasAsset(candidate) ? assetUrl(candidate, width) : null
 }
 
 export function formatBroadcastClock(seconds: number): string {

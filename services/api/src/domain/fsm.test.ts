@@ -82,7 +82,11 @@ describe('pure FSM transitions & rules.json durations', () => {
 
   test('walks full happy-path loop using rules.json durations and seats 1..N', () => {
     const t0 = 1_767_580_000_000
-    let snap = makeSnapshot({ phase: 'LOBBY', serverNow: t0 })
+    let snap = makeSnapshot({
+      rules: { ...rules, turnOrder: 'together' },
+      phase: 'LOBBY',
+      serverNow: t0,
+    })
 
     // Host starts game from LOBBY -> EYECATCH (3s)
     const r1 = applyHostPhaseAction(snap, { kind: 'advance' }, t0)
@@ -222,6 +226,46 @@ describe('pure FSM transitions & rules.json durations', () => {
     expect(result.next.phaseEndsAt).toBe(
       deadline + (rules.seconds.recordUpload ?? rules.seconds.reconnect) * 1000,
     )
+  })
+
+  test('one at a time: the mic opens again for the next connected speaker after each verdict', () => {
+    const now = 1_767_580_000_000
+    const show = makeSnapshot({
+      phase: 'SHOWTIME',
+      phaseEndsAt: now,
+      activeDefendantSeat: 1,
+      recordingWindow: null,
+      recordingSeats: [{ seat: 1, status: 'uploaded' }],
+      rules: { ...rules, turnOrder: 'oneByOne' },
+      players: [
+        { id: 'def-1', seat: 1, role: 'defendant', displayName: 'บีม', connected: true },
+        { id: 'def-2', seat: 2, role: 'defendant', displayName: 'นนท์', connected: false },
+        { id: 'def-3', seat: 3, role: 'defendant', displayName: 'ฟ้า', connected: true },
+      ],
+    })
+    const second = advanceOnTimeout(show, now)
+    if (!second.ok) throw new Error(second.code)
+    expect(second.next).toMatchObject({
+      phase: 'SHOWTIME',
+      activeDefendantSeat: 3,
+      recordingSeats: [{ seat: 3, status: 'recording' }],
+      recordingWindow: { stage: 'capturing' },
+    })
+    expect(second.event).toMatchObject({ recordingSeats: [{ seat: 3, status: 'recording' }] })
+
+    const last = advanceOnTimeout({ ...second.next, recordingWindow: null, phaseEndsAt: now }, now)
+    expect(last.ok && last.next.phase).toBe('RESULTS')
+  })
+
+  test('together: every speaker records in one window and only verdicts follow', () => {
+    const now = 1_767_580_000_000
+    const together = { ...rules, turnOrder: 'together' as const }
+    const prep = makeSnapshot({ phase: 'PREP', rules: { ...together, flow: ['PREP'] } })
+    const show = applyHostPhaseAction(prep, { kind: 'advance' }, now)
+    if (!show.ok) throw new Error(show.code)
+    expect(show.next.recordingSeats.map(({ seat }) => seat)).toEqual([1, 2])
+    const next = advanceOnTimeout({ ...show.next, recordingWindow: null, phaseEndsAt: now }, now)
+    expect(next.ok && next.next).toMatchObject({ activeDefendantSeat: 2, recordingWindow: null })
   })
 
   test('does not wait for uploads when no seats are eligible', () => {
