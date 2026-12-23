@@ -1,12 +1,8 @@
 {
   "wizard": {
-    "step1": "1. AI Idea & Draft",
-    "step2": "2. Cast & Backdrop",
-    "step3": "3. Story Board",
-    "step4": "4. Test & Publish",
-    "ideaLabel": "Describe your episode idea (1–2 sentences)",
+    "ideaLabel": "What do you want to talk your way out of?",
     "ideaPlaceholder": "e.g., Forgot our anniversary dinner and have to improvise an excuse at a rooftop barbecue",
-    "generateCta": "Generate Episode Draft",
+    "generateCta": "Let AI draft it",
     "generating": "Drafting premise and casting characters…",
     "draftReady": "Draft ready! Customize the cast and story branches below.",
     "titleLabel": "Episode Title",
@@ -70,7 +66,8 @@
     "untitled": "Untitled episode",
     "deleteEpisode": "Delete",
     "deleteConfirm": "Tap again to delete for good",
-    "errorDelete": "Couldn't delete it. The episode is still there, try again"
+    "errorDelete": "Couldn't delete it. The episode is still there, try again",
+    "randomIdea": "Random idea"
   },
   "shared": {
     "loading": "Raising the curtain…",
@@ -93,5 +90,10 @@
     "draft": "Draft",
     "share": "Copy link",
     "copyFailed": "Could not copy the link. Open the episode and copy it from the address bar."
+  },
+  "preview": {
+    "label": "Preview of your episode",
+    "editCast": "Edit all three characters",
+    "edit": "Edit →"
   }
 }

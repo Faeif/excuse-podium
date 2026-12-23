@@ -345,13 +345,9 @@
       "stepsNavAria": "Create Episode Steps",
       "stepCounter": "Step {{step}} / 4",
       "step1Label": "1. Story & Stage",
-      "step2Label": "2. Cast & Voices",
+      "step2Label": "2. Characters",
       "step3Label": "3. Rules & Endings",
-      "step4Label": "4. Test & Publish",
-      "step1Desc": "Set the episode title, opening situation, and stage backdrop (or draft with AI).",
-      "step2Desc": "Configure 3 characters, personalities, voices/dialects, and relationships.",
-      "step3Desc": "Pick meter axes, sabotage word rules, and multi-ending story branches.",
-      "step4Desc": "Test live with AI, pick background music (Built-in Library / YouTube / Upload), and choose remix policy.",
+      "step4Label": "4. Check & publish",
       "directorNotesTitle": "Secret AI Director notes",
       "directorNotesLock": "Hidden from players",
       "directorNotesLockBody": "These rules go only to the AI Director. Players and remixers never see them.",
@@ -518,9 +514,6 @@
     "errorInsufficientCoins": "Not enough coins ({{cost}} required). Top up or redeem a promo code first.",
     "errorMicDenied": "Microphone access denied. Allow mic permission or upload an audio file instead.",
     "errorRefunded": "Voice cloning failed for this clip (your 50 coins were refunded). Try a quieter recording.",
-    "errorGeneric": "Something went wrong. Please try again.",
-    "createEntryHint": "Want characters to speak in your voice or a friend's? Open Voice Cloning Studio here.",
-    "createEntryToggleOpen": "Open Voice Cloning Studio (50 coins)",
-    "createEntryToggleClose": "Hide Voice Cloning Studio"
+    "errorGeneric": "Something went wrong. Please try again."
   }
 }
