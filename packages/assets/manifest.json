@@ -5,7 +5,8 @@
     "height": 1024,
     "src": {
       "256": "files/avatar/f1-creator@256.webp",
-      "512": "files/avatar/f1-creator@512.webp"
+      "512": "files/avatar/f1-creator@512.webp",
+      "1024": "files/avatar/f1-creator@1024.webp"
     }
   },
   "avatar.f2-cafe": {
@@ -14,7 +15,8 @@
     "height": 1024,
     "src": {
       "256": "files/avatar/f2-cafe@256.webp",
-      "512": "files/avatar/f2-cafe@512.webp"
+      "512": "files/avatar/f2-cafe@512.webp",
+      "1024": "files/avatar/f2-cafe@1024.webp"
     }
   },
   "avatar.f3-scholar": {
@@ -23,7 +25,8 @@
     "height": 1024,
     "src": {
       "256": "files/avatar/f3-scholar@256.webp",
-      "512": "files/avatar/f3-scholar@512.webp"
+      "512": "files/avatar/f3-scholar@512.webp",
+      "1024": "files/avatar/f3-scholar@1024.webp"
     }
   },
   "avatar.f4-chaotic": {
@@ -32,7 +35,8 @@
     "height": 1024,
     "src": {
       "256": "files/avatar/f4-chaotic@256.webp",
-      "512": "files/avatar/f4-chaotic@512.webp"
+      "512": "files/avatar/f4-chaotic@512.webp",
+      "1024": "files/avatar/f4-chaotic@1024.webp"
     }
   },
   "avatar.m1-eng": {
@@ -41,7 +45,8 @@
     "height": 1024,
     "src": {
       "256": "files/avatar/m1-eng@256.webp",
-      "512": "files/avatar/m1-eng@512.webp"
+      "512": "files/avatar/m1-eng@512.webp",
+      "1024": "files/avatar/m1-eng@1024.webp"
     }
   },
   "avatar.m2-street": {
@@ -50,7 +55,8 @@
     "height": 1024,
     "src": {
       "256": "files/avatar/m2-street@256.webp",
-      "512": "files/avatar/m2-street@512.webp"
+      "512": "files/avatar/m2-street@512.webp",
+      "1024": "files/avatar/m2-street@1024.webp"
     }
   },
   "avatar.m3-sporty": {
@@ -59,7 +65,8 @@
     "height": 1024,
     "src": {
       "256": "files/avatar/m3-sporty@256.webp",
-      "512": "files/avatar/m3-sporty@512.webp"
+      "512": "files/avatar/m3-sporty@512.webp",
+      "1024": "files/avatar/m3-sporty@1024.webp"
     }
   },
   "avatar.m4-biz": {
@@ -68,7 +75,8 @@
     "height": 1024,
     "src": {
       "256": "files/avatar/m4-biz@256.webp",
-      "512": "files/avatar/m4-biz@512.webp"
+      "512": "files/avatar/m4-biz@512.webp",
+      "1024": "files/avatar/m4-biz@1024.webp"
     }
   },
   "avatar.u1-highschool": {
@@ -77,7 +85,8 @@
     "height": 1024,
     "src": {
       "256": "files/avatar/u1-highschool@256.webp",
-      "512": "files/avatar/u1-highschool@512.webp"
+      "512": "files/avatar/u1-highschool@512.webp",
+      "1024": "files/avatar/u1-highschool@1024.webp"
     }
   },
   "avatar.u2-sleepy": {
@@ -86,7 +95,8 @@
     "height": 1024,
     "src": {
       "256": "files/avatar/u2-sleepy@256.webp",
-      "512": "files/avatar/u2-sleepy@512.webp"
+      "512": "files/avatar/u2-sleepy@512.webp",
+      "1024": "files/avatar/u2-sleepy@1024.webp"
     }
   },
   "avatar.x1-cat": {
@@ -95,7 +105,8 @@
     "height": 1024,
     "src": {
       "256": "files/avatar/x1-cat@256.webp",
-      "512": "files/avatar/x1-cat@512.webp"
+      "512": "files/avatar/x1-cat@512.webp",
+      "1024": "files/avatar/x1-cat@1024.webp"
     }
   },
   "avatar.x2-bot": {
@@ -104,7 +115,8 @@
     "height": 1024,
     "src": {
       "256": "files/avatar/x2-bot@256.webp",
-      "512": "files/avatar/x2-bot@512.webp"
+      "512": "files/avatar/x2-bot@512.webp",
+      "1024": "files/avatar/x2-bot@1024.webp"
     }
   },
   "backdrop.airport-gate": {
@@ -863,15 +875,6 @@
       "1024": "files/cast/classroom-r301.gossip-queen.speaking@1024.webp"
     }
   },
-  "cast.dorm-night.jay.neutral": {
-    "kind": "cast",
-    "width": 1024,
-    "height": 1024,
-    "src": {
-      "512": "files/cast/dorm-night.jay.neutral@512.webp",
-      "1024": "files/cast/dorm-night.jay.neutral@1024.webp"
-    }
-  },
   "cast.dorm-night.jay.facepalm-done": {
     "kind": "cast",
     "width": 1024,
@@ -879,6 +882,15 @@
     "src": {
       "512": "files/cast/dorm-night.jay.facepalm-done@512.webp",
       "1024": "files/cast/dorm-night.jay.facepalm-done@1024.webp"
+    }
+  },
+  "cast.dorm-night.jay.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/dorm-night.jay.neutral@512.webp",
+      "1024": "files/cast/dorm-night.jay.neutral@1024.webp"
     }
   },
   "cast.dorm-night.jay.roast-laugh": {
@@ -899,15 +911,6 @@
       "1024": "files/cast/dorm-night.jay.shocked-rage@1024.webp"
     }
   },
-  "cast.dorm-night.somjeed.neutral": {
-    "kind": "cast",
-    "width": 1024,
-    "height": 1024,
-    "src": {
-      "512": "files/cast/dorm-night.somjeed.neutral@512.webp",
-      "1024": "files/cast/dorm-night.somjeed.neutral@1024.webp"
-    }
-  },
   "cast.dorm-night.somjeed.facepalm-done": {
     "kind": "cast",
     "width": 1024,
@@ -915,6 +918,15 @@
     "src": {
       "512": "files/cast/dorm-night.somjeed.facepalm-done@512.webp",
       "1024": "files/cast/dorm-night.somjeed.facepalm-done@1024.webp"
+    }
+  },
+  "cast.dorm-night.somjeed.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/dorm-night.somjeed.neutral@512.webp",
+      "1024": "files/cast/dorm-night.somjeed.neutral@1024.webp"
     }
   },
   "cast.dorm-night.somjeed.roast-laugh": {
@@ -935,15 +947,6 @@
       "1024": "files/cast/dorm-night.somjeed.shocked-rage@1024.webp"
     }
   },
-  "cast.dorm-night.ton.neutral": {
-    "kind": "cast",
-    "width": 1024,
-    "height": 1024,
-    "src": {
-      "512": "files/cast/dorm-night.ton.neutral@512.webp",
-      "1024": "files/cast/dorm-night.ton.neutral@1024.webp"
-    }
-  },
   "cast.dorm-night.ton.facepalm-done": {
     "kind": "cast",
     "width": 1024,
@@ -951,6 +954,15 @@
     "src": {
       "512": "files/cast/dorm-night.ton.facepalm-done@512.webp",
       "1024": "files/cast/dorm-night.ton.facepalm-done@1024.webp"
+    }
+  },
+  "cast.dorm-night.ton.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/dorm-night.ton.neutral@512.webp",
+      "1024": "files/cast/dorm-night.ton.neutral@1024.webp"
     }
   },
   "cast.dorm-night.ton.roast-laugh": {
@@ -971,15 +983,6 @@
       "1024": "files/cast/dorm-night.ton.shocked-rage@1024.webp"
     }
   },
-  "cast.fantasy-throne.king.neutral": {
-    "kind": "cast",
-    "width": 1024,
-    "height": 1024,
-    "src": {
-      "512": "files/cast/fantasy-throne.king.neutral@512.webp",
-      "1024": "files/cast/fantasy-throne.king.neutral@1024.webp"
-    }
-  },
   "cast.fantasy-throne.king.facepalm-done": {
     "kind": "cast",
     "width": 1024,
@@ -987,6 +990,15 @@
     "src": {
       "512": "files/cast/fantasy-throne.king.facepalm-done@512.webp",
       "1024": "files/cast/fantasy-throne.king.facepalm-done@1024.webp"
+    }
+  },
+  "cast.fantasy-throne.king.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/fantasy-throne.king.neutral@512.webp",
+      "1024": "files/cast/fantasy-throne.king.neutral@1024.webp"
     }
   },
   "cast.fantasy-throne.king.roast-laugh": {
@@ -1007,15 +1019,6 @@
       "1024": "files/cast/fantasy-throne.king.shocked-rage@1024.webp"
     }
   },
-  "cast.fantasy-throne.mage.neutral": {
-    "kind": "cast",
-    "width": 1024,
-    "height": 1024,
-    "src": {
-      "512": "files/cast/fantasy-throne.mage.neutral@512.webp",
-      "1024": "files/cast/fantasy-throne.mage.neutral@1024.webp"
-    }
-  },
   "cast.fantasy-throne.mage.facepalm-done": {
     "kind": "cast",
     "width": 1024,
@@ -1023,6 +1026,15 @@
     "src": {
       "512": "files/cast/fantasy-throne.mage.facepalm-done@512.webp",
       "1024": "files/cast/fantasy-throne.mage.facepalm-done@1024.webp"
+    }
+  },
+  "cast.fantasy-throne.mage.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/fantasy-throne.mage.neutral@512.webp",
+      "1024": "files/cast/fantasy-throne.mage.neutral@1024.webp"
     }
   },
   "cast.fantasy-throne.mage.roast-laugh": {
@@ -1043,15 +1055,6 @@
       "1024": "files/cast/fantasy-throne.mage.shocked-rage@1024.webp"
     }
   },
-  "cast.fantasy-throne.pawn-uncle.neutral": {
-    "kind": "cast",
-    "width": 1024,
-    "height": 1024,
-    "src": {
-      "512": "files/cast/fantasy-throne.pawn-uncle.neutral@512.webp",
-      "1024": "files/cast/fantasy-throne.pawn-uncle.neutral@1024.webp"
-    }
-  },
   "cast.fantasy-throne.pawn-uncle.facepalm-done": {
     "kind": "cast",
     "width": 1024,
@@ -1059,6 +1062,15 @@
     "src": {
       "512": "files/cast/fantasy-throne.pawn-uncle.facepalm-done@512.webp",
       "1024": "files/cast/fantasy-throne.pawn-uncle.facepalm-done@1024.webp"
+    }
+  },
+  "cast.fantasy-throne.pawn-uncle.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/fantasy-throne.pawn-uncle.neutral@512.webp",
+      "1024": "files/cast/fantasy-throne.pawn-uncle.neutral@1024.webp"
     }
   },
   "cast.fantasy-throne.pawn-uncle.roast-laugh": {
@@ -1079,15 +1091,6 @@
       "1024": "files/cast/fantasy-throne.pawn-uncle.shocked-rage@1024.webp"
     }
   },
-  "cast.office-meeting.hr-head.neutral": {
-    "kind": "cast",
-    "width": 1024,
-    "height": 1024,
-    "src": {
-      "512": "files/cast/office-meeting.hr-head.neutral@512.webp",
-      "1024": "files/cast/office-meeting.hr-head.neutral@1024.webp"
-    }
-  },
   "cast.office-meeting.hr-head.facepalm-done": {
     "kind": "cast",
     "width": 1024,
@@ -1095,6 +1098,15 @@
     "src": {
       "512": "files/cast/office-meeting.hr-head.facepalm-done@512.webp",
       "1024": "files/cast/office-meeting.hr-head.facepalm-done@1024.webp"
+    }
+  },
+  "cast.office-meeting.hr-head.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/office-meeting.hr-head.neutral@512.webp",
+      "1024": "files/cast/office-meeting.hr-head.neutral@1024.webp"
     }
   },
   "cast.office-meeting.hr-head.roast-laugh": {
@@ -1115,15 +1127,6 @@
       "1024": "files/cast/office-meeting.hr-head.shocked-rage@1024.webp"
     }
   },
-  "cast.office-meeting.senior-hype.neutral": {
-    "kind": "cast",
-    "width": 1024,
-    "height": 1024,
-    "src": {
-      "512": "files/cast/office-meeting.senior-hype.neutral@512.webp",
-      "1024": "files/cast/office-meeting.senior-hype.neutral@1024.webp"
-    }
-  },
   "cast.office-meeting.senior-hype.facepalm-done": {
     "kind": "cast",
     "width": 1024,
@@ -1131,6 +1134,15 @@
     "src": {
       "512": "files/cast/office-meeting.senior-hype.facepalm-done@512.webp",
       "1024": "files/cast/office-meeting.senior-hype.facepalm-done@1024.webp"
+    }
+  },
+  "cast.office-meeting.senior-hype.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/office-meeting.senior-hype.neutral@512.webp",
+      "1024": "files/cast/office-meeting.senior-hype.neutral@1024.webp"
     }
   },
   "cast.office-meeting.senior-hype.roast-laugh": {
@@ -1151,15 +1163,6 @@
       "1024": "files/cast/office-meeting.senior-hype.shocked-rage@1024.webp"
     }
   },
-  "cast.office-meeting.vip-client.neutral": {
-    "kind": "cast",
-    "width": 1024,
-    "height": 1024,
-    "src": {
-      "512": "files/cast/office-meeting.vip-client.neutral@512.webp",
-      "1024": "files/cast/office-meeting.vip-client.neutral@1024.webp"
-    }
-  },
   "cast.office-meeting.vip-client.facepalm-done": {
     "kind": "cast",
     "width": 1024,
@@ -1167,6 +1170,15 @@
     "src": {
       "512": "files/cast/office-meeting.vip-client.facepalm-done@512.webp",
       "1024": "files/cast/office-meeting.vip-client.facepalm-done@1024.webp"
+    }
+  },
+  "cast.office-meeting.vip-client.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/office-meeting.vip-client.neutral@512.webp",
+      "1024": "files/cast/office-meeting.vip-client.neutral@1024.webp"
     }
   },
   "cast.office-meeting.vip-client.roast-laugh": {
@@ -1187,15 +1199,6 @@
       "1024": "files/cast/office-meeting.vip-client.shocked-rage@1024.webp"
     }
   },
-  "cast.rooftop-mookata.guy.neutral": {
-    "kind": "cast",
-    "width": 1024,
-    "height": 1024,
-    "src": {
-      "512": "files/cast/rooftop-mookata.guy.neutral@512.webp",
-      "1024": "files/cast/rooftop-mookata.guy.neutral@1024.webp"
-    }
-  },
   "cast.rooftop-mookata.guy.facepalm-done": {
     "kind": "cast",
     "width": 1024,
@@ -1203,6 +1206,15 @@
     "src": {
       "512": "files/cast/rooftop-mookata.guy.facepalm-done@512.webp",
       "1024": "files/cast/rooftop-mookata.guy.facepalm-done@1024.webp"
+    }
+  },
+  "cast.rooftop-mookata.guy.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/rooftop-mookata.guy.neutral@512.webp",
+      "1024": "files/cast/rooftop-mookata.guy.neutral@1024.webp"
     }
   },
   "cast.rooftop-mookata.guy.roast-laugh": {
@@ -1223,15 +1235,6 @@
       "1024": "files/cast/rooftop-mookata.guy.shocked-rage@1024.webp"
     }
   },
-  "cast.rooftop-mookata.mind.neutral": {
-    "kind": "cast",
-    "width": 1024,
-    "height": 1024,
-    "src": {
-      "512": "files/cast/rooftop-mookata.mind.neutral@512.webp",
-      "1024": "files/cast/rooftop-mookata.mind.neutral@1024.webp"
-    }
-  },
   "cast.rooftop-mookata.mind.facepalm-done": {
     "kind": "cast",
     "width": 1024,
@@ -1239,6 +1242,15 @@
     "src": {
       "512": "files/cast/rooftop-mookata.mind.facepalm-done@512.webp",
       "1024": "files/cast/rooftop-mookata.mind.facepalm-done@1024.webp"
+    }
+  },
+  "cast.rooftop-mookata.mind.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/rooftop-mookata.mind.neutral@512.webp",
+      "1024": "files/cast/rooftop-mookata.mind.neutral@1024.webp"
     }
   },
   "cast.rooftop-mookata.mind.roast-laugh": {
@@ -1259,15 +1271,6 @@
       "1024": "files/cast/rooftop-mookata.mind.shocked-rage@1024.webp"
     }
   },
-  "cast.rooftop-mookata.palm.neutral": {
-    "kind": "cast",
-    "width": 1024,
-    "height": 1024,
-    "src": {
-      "512": "files/cast/rooftop-mookata.palm.neutral@512.webp",
-      "1024": "files/cast/rooftop-mookata.palm.neutral@1024.webp"
-    }
-  },
   "cast.rooftop-mookata.palm.facepalm-done": {
     "kind": "cast",
     "width": 1024,
@@ -1275,6 +1278,15 @@
     "src": {
       "512": "files/cast/rooftop-mookata.palm.facepalm-done@512.webp",
       "1024": "files/cast/rooftop-mookata.palm.facepalm-done@1024.webp"
+    }
+  },
+  "cast.rooftop-mookata.palm.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/rooftop-mookata.palm.neutral@512.webp",
+      "1024": "files/cast/rooftop-mookata.palm.neutral@1024.webp"
     }
   },
   "cast.rooftop-mookata.palm.roast-laugh": {
@@ -1293,6 +1305,51 @@
     "src": {
       "512": "files/cast/rooftop-mookata.palm.shocked-rage@512.webp",
       "1024": "files/cast/rooftop-mookata.palm.shocked-rage@1024.webp"
+    }
+  },
+  "character.bride": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/bride@512.webp",
+      "1024": "files/character/bride@1024.webp"
+    }
+  },
+  "character.chairman": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/chairman@512.webp",
+      "1024": "files/character/chairman@1024.webp"
+    }
+  },
+  "character.charm-uncle": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/charm-uncle@512.webp",
+      "1024": "files/character/charm-uncle@1024.webp"
+    }
+  },
+  "character.chef": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/chef@512.webp",
+      "1024": "files/character/chef@1024.webp"
+    }
+  },
+  "character.detective": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/detective@512.webp",
+      "1024": "files/character/detective@1024.webp"
     }
   },
   "character.gen-1c00f7": {
@@ -1403,6 +1460,51 @@
       "1024": "files/character/glasses-guy@1024.webp"
     }
   },
+  "character.head-nurse": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/head-nurse@512.webp",
+      "1024": "files/character/head-nurse@1024.webp"
+    }
+  },
+  "character.market-auntie": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/market-auntie@512.webp",
+      "1024": "files/character/market-auntie@1024.webp"
+    }
+  },
+  "character.monk": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/monk@512.webp",
+      "1024": "files/character/monk@1024.webp"
+    }
+  },
+  "character.moto-rider": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/moto-rider@512.webp",
+      "1024": "files/character/moto-rider@1024.webp"
+    }
+  },
+  "character.sergeant": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/sergeant@512.webp",
+      "1024": "files/character/sergeant@1024.webp"
+    }
+  },
   "character.shark-founder": {
     "kind": "character",
     "width": 1024,
@@ -1428,6 +1530,78 @@
     "src": {
       "512": "files/character/shark-vc@512.webp",
       "1024": "files/character/shark-vc@1024.webp"
+    }
+  },
+  "character.street-vendor": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/street-vendor@512.webp",
+      "1024": "files/character/street-vendor@1024.webp"
+    }
+  },
+  "character.teacher": {
+    "kind": "character",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/character/teacher@512.webp",
+      "1024": "files/character/teacher@1024.webp"
+    }
+  },
+  "coin.legend-149": {
+    "kind": "coin",
+    "width": 512,
+    "height": 512,
+    "src": {
+      "256": "files/coin/legend-149@256.webp",
+      "512": "files/coin/legend-149@512.webp"
+    }
+  },
+  "coin.mic-39": {
+    "kind": "coin",
+    "width": 512,
+    "height": 512,
+    "src": {
+      "256": "files/coin/mic-39@256.webp",
+      "512": "files/coin/mic-39@512.webp"
+    }
+  },
+  "coin.mogul-599": {
+    "kind": "coin",
+    "width": 512,
+    "height": 512,
+    "src": {
+      "256": "files/coin/mogul-599@256.webp",
+      "512": "files/coin/mogul-599@512.webp"
+    }
+  },
+  "coin.pass-99": {
+    "kind": "coin",
+    "width": 512,
+    "height": 512,
+    "src": {
+      "256": "files/coin/pass-99@256.webp",
+      "512": "files/coin/pass-99@512.webp"
+    }
+  },
+  "coin.showrunner-299": {
+    "kind": "coin",
+    "width": 512,
+    "height": 512,
+    "src": {
+      "256": "files/coin/showrunner-299@256.webp",
+      "512": "files/coin/showrunner-299@512.webp"
+    }
+  },
+  "coin.smooth-79": {
+    "kind": "coin",
+    "width": 512,
+    "height": 512,
+    "src": {
+      "256": "files/coin/smooth-79@256.webp",
+      "512": "files/coin/smooth-79@512.webp"
     }
   },
   "poster.academic-court": {
@@ -1891,60 +2065,6 @@
     "src": {
       "128": "files/sticker/tv@128.webp",
       "256": "files/sticker/tv@256.webp"
-    }
-  },
-  "coin.mic-39": {
-    "kind": "coin",
-    "width": 512,
-    "height": 512,
-    "src": {
-      "256": "files/coin/mic-39@256.webp",
-      "512": "files/coin/mic-39@512.webp"
-    }
-  },
-  "coin.smooth-79": {
-    "kind": "coin",
-    "width": 512,
-    "height": 512,
-    "src": {
-      "256": "files/coin/smooth-79@256.webp",
-      "512": "files/coin/smooth-79@512.webp"
-    }
-  },
-  "coin.legend-149": {
-    "kind": "coin",
-    "width": 512,
-    "height": 512,
-    "src": {
-      "256": "files/coin/legend-149@256.webp",
-      "512": "files/coin/legend-149@512.webp"
-    }
-  },
-  "coin.showrunner-299": {
-    "kind": "coin",
-    "width": 512,
-    "height": 512,
-    "src": {
-      "256": "files/coin/showrunner-299@256.webp",
-      "512": "files/coin/showrunner-299@512.webp"
-    }
-  },
-  "coin.mogul-599": {
-    "kind": "coin",
-    "width": 512,
-    "height": 512,
-    "src": {
-      "256": "files/coin/mogul-599@256.webp",
-      "512": "files/coin/mogul-599@512.webp"
-    }
-  },
-  "coin.pass-99": {
-    "kind": "coin",
-    "width": 512,
-    "height": 512,
-    "src": {
-      "256": "files/coin/pass-99@256.webp",
-      "512": "files/coin/pass-99@512.webp"
     }
   },
   "vip.lv1-bronze": {

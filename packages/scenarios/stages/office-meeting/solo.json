@@ -40,14 +40,14 @@
       {
         "id": "vip-client",
         "assetId": "cast.office-meeting.vip-client.neutral",
-        "nameTh": "คุณวิคเตอร์ ลูกค้า VIP",
-        "nameEn": "Victor, the VIP Client",
+        "nameTh": "คุณวิคตอเรีย ลูกค้า VIP",
+        "nameEn": "Victoria, the VIP Client",
         "personalityTh": "รวยเงียบ พูดน้อย กลั้นขำไม่เก่ง",
         "personalityEn": "Quietly rich, says little, bad at hiding a laugh",
         "relationshipTh": "ลูกค้าที่มาดูงานผิดวันพอดี",
         "relationshipEn": "The client who picked the wrong day to visit",
-        "secretTipTh": "บริษัทเขาเองกำลังจะไม่มีเงินจ่ายงวดหน้า",
-        "secretTipEn": "His own company cannot afford the next payment"
+        "secretTipTh": "บริษัทเธอเองกำลังจะไม่มีเงินจ่ายงวดหน้า",
+        "secretTipEn": "Her own company cannot afford the next payment"
       }
     ],
     "chapters": [
@@ -92,8 +92,8 @@
         "backdropId": "backdrop.company-meeting-room",
         "locationHeaderTh": "ห้องประชุมใหญ่ ต่อหน้าลูกค้า",
         "locationHeaderEn": "The boardroom, in front of the client",
-        "narrationTh": "คุณวิคเตอร์นั่งหัวโต๊ะ พี่บอลเปิดสไลด์ต้อนรับที่เขียนว่า \"ข้อมูลของคุณปลอดภัยกับเรา 100%\" ตัวเลขศูนย์สองตัวหลังค่อยๆ หลุดจากจอไปทีละตัว",
-        "narrationEn": "Victor sits at the head of the table. Ball opens the welcome slide: \"Your data is 100% safe with us.\" The two zeros slide off the screen one after the other.",
+        "narrationTh": "คุณวิคตอเรียนั่งหัวโต๊ะ พี่บอลเปิดสไลด์ต้อนรับที่เขียนว่า \"ข้อมูลของคุณปลอดภัยกับเรา 100%\" ตัวเลขศูนย์สองตัวหลังค่อยๆ หลุดจากจอไปทีละตัว",
+        "narrationEn": "Victoria sits at the head of the table. Ball opens the welcome slide: \"Your data is 100% safe with us.\" The two zeros slide off the screen one after the other.",
         "leadLineTh": "ลูกค้าถามว่าเหลือหนึ่งเปอร์เซ็นต์นี่หมายถึงอะไรคะ น้องช่วยตอบแทนบริษัทหน่อยค่ะ ยิ้มด้วยนะคะ",
         "leadLineEn": "Our client is asking what \"1% safe\" means. Please answer for the company. And smile.",
         "choices": [
@@ -219,8 +219,8 @@
         "kind": "chaotic_save",
         "titleTh": "ลูกค้าต่อสัญญาเพราะขำ",
         "titleEn": "Renewed for the Laughs",
-        "epilogueTh": "ข้อมูลหายไปครึ่งหนึ่ง แต่คุณวิคเตอร์ต่อสัญญาสองปี เงื่อนไขเดียวคือคุณต้องเป็นคนพรีเซนต์ทุกครั้ง และห้ามซ้อมมาก่อน",
-        "epilogueEn": "Half the data is gone, but Victor renews for two years on one condition: you present every time, and you are not allowed to rehearse."
+        "epilogueTh": "ข้อมูลหายไปครึ่งหนึ่ง แต่คุณวิคตอเรียต่อสัญญาสองปี เงื่อนไขเดียวคือคุณต้องเป็นคนพรีเซนต์ทุกครั้ง และห้ามซ้อมมาก่อน",
+        "epilogueEn": "Half the data is gone, but Victoria renews for two years on one condition: you present every time, and you are not allowed to rehearse."
       },
       {
         "kind": "busted",
@@ -256,12 +256,12 @@
       },
       "c1-microwave": {
         "who": "gossip",
-        "th": "(กระแอมกลบเสียงขำ) ผม... มาดูงานวันนี้พอดีเลยครับ เชิญต่อ",
+        "th": "(กระแอมกลบเสียงขำ) ดิฉัน... มาดูงานวันนี้พอดีเลยค่ะ เชิญต่อ",
         "en": "(coughing to hide a laugh) I... happen to be visiting today. Please, continue."
       },
       "c2-honest": {
         "who": "gossip",
-        "th": "บริษัทอื่นไม่เคยบอกผมตรงขนาดนี้ (จดลงสมุด) น่ากลัว แต่ตรงดี",
+        "th": "บริษัทอื่นไม่เคยบอกดิฉันตรงขนาดนี้ (จดลงสมุด) น่ากลัว แต่ตรงดี",
         "en": "No other company has been this honest with me. (writes it down) Terrifying, but honest."
       },
       "c2-plan": {
@@ -286,7 +286,7 @@
       },
       "c3-deal": {
         "who": "gossip",
-        "th": "(ยืนอยู่ในลิฟต์ตั้งแต่แรก) ผมไม่ได้ยินอะไรเลยครับ ปิดประตูให้หน่อย",
+        "th": "(ยืนอยู่ในลิฟต์ตั้งแต่แรก) ดิฉันไม่ได้ยินอะไรเลยค่ะ ปิดประตูให้หน่อย",
         "en": "(who was in the lift the whole time) I heard nothing at all. Could you press close?"
       },
       "c4-own": {
@@ -296,7 +296,7 @@
       },
       "c4-hero": {
         "who": "gossip",
-        "th": "(กลั้นขำไม่อยู่) ขอโทษครับ... ผมต้องเอาประโยคนี้ไปพูดในบอร์ดตัวเอง",
+        "th": "(กลั้นขำไม่อยู่) ขอโทษค่ะ... ดิฉันต้องเอาประโยคนี้ไปพูดในบอร์ดตัวเอง",
         "en": "(fails to hold it in) Forgive me... I am using that line in my own boardroom."
       },
       "c4-senior": {
@@ -312,7 +312,7 @@
       },
       {
         "th": "ลูกค้าพยักหน้าค่ะ พี่ไม่รู้ว่าเขาเข้าใจไหม แต่พยักหน้าค่ะ",
-        "en": "The client nodded. I doubt he understood, but he nodded."
+        "en": "The client nodded. I doubt she understood, but she nodded."
       },
       {
         "th": "พี่ฟังคำแก้ตัวมาสิบปี อันนี้พี่ขอเก็บไว้ใช้เองนะคะ",
@@ -373,32 +373,32 @@
     },
     "gossip": {
       "open": {
-        "th": "ผมมีเวลาห้านาที และมีเหตุผลสิบข้อที่จะยกเลิกสัญญา เชิญครับ",
+        "th": "ดิฉันมีเวลาห้านาที และมีเหตุผลสิบข้อที่จะยกเลิกสัญญา เชิญค่ะ",
         "en": "I have five minutes and ten reasons to cancel this contract. Go ahead."
       },
       "right": {
         "label": {
-          "th": "เสนอยืดงวดจ่ายให้ แลกกับการที่เขาช่วยพูดว่าทีมนี้คุ้ม",
-          "en": "Offer him easier payment dates if he tells them this team is worth it"
+          "th": "เสนอยืดงวดจ่ายให้ แลกกับการที่เธอช่วยพูดว่าทีมนี้คุ้ม",
+          "en": "Offer her easier payment dates if she tells them this team is worth it"
         },
         "reply": {
-          "th": "...คุณรู้ได้ยังไงว่าผมกำลังอยากได้แบบนั้น ไม่ต้องตอบครับ ตกลง",
+          "th": "...คุณรู้ได้ยังไงว่าดิฉันกำลังอยากได้แบบนั้น ไม่ต้องตอบค่ะ ตกลง",
           "en": "...How did you know I needed exactly that? Do not answer. Deal."
         }
       },
       "wrong": {
         "label": {
           "th": "เล่ามุกเรื่องลูกค้าขี้เหนียว",
-          "en": "Tell him a joke about stingy clients"
+          "en": "Tell her a joke about stingy clients"
         },
         "reply": {
-          "th": "(เงียบเจ็ดวินาที) ผมจะเล่ามุกนี้ให้ฝ่ายบัญชีผมฟัง เขาจะร้องไห้ครับ",
+          "th": "(เงียบเจ็ดวินาที) ดิฉันจะเล่ามุกนี้ให้ฝ่ายบัญชีฟัง เขาจะร้องไห้ค่ะ",
           "en": "(seven seconds of silence) I will tell that one to my accountant. He will cry."
         }
       },
       "payoff": {
-        "th": "คุณวิคเตอร์ยกมือ \"ผมดูงานมาสี่บริษัท ที่นี่ที่เดียวที่กล้าพังต่อหน้าผม ผมอยู่ต่อครับ\" พี่นกเผลอทำปากกาหล่น",
-        "en": "Victor raises a hand. \"I have visited four companies. Only this one dared to crash in front of me. I am staying.\" Nok drops her pen."
+        "th": "คุณวิคตอเรียยกมือ \"ดิฉันดูงานมาสี่บริษัท ที่นี่ที่เดียวที่กล้าพังต่อหน้าดิฉัน ดิฉันอยู่ต่อค่ะ\" พี่นกเผลอทำปากกาหล่น",
+        "en": "Victoria raises a hand. \"I have visited four companies. Only this one dared to crash in front of me. I am staying.\" Nok drops her pen."
       }
     },
     "secret": {

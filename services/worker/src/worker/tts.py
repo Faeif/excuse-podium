@@ -237,8 +237,8 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
     ),
     "vip-client": VoiceProfile(
         cast_id="vip-client",
-        voice_id="Dominic",
-        style_hint="Demanding deep-voiced VIP client who secretly softens for genuinely funny wit",
+        voice_id="Victoria",
+        style_hint="Demanding, composed VIP client who secretly softens for genuinely funny wit",
         cadence_sample=(
             "I did not wire this budget for bedtime stories... though that pitch was creative."
         ),
