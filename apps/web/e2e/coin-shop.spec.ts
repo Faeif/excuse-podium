@@ -1,9 +1,9 @@
 import { expect, type Page, test } from '@playwright/test'
 
-const tier = (level: number, minPoints: number) => ({
+const tier = (level: number, minPoints: number, badgeAssetId: string | null) => ({
   level,
   minPoints,
-  badgeAssetId: null,
+  badgeAssetId,
   rankUpBonusCoins: 20 * level,
   freeCloneGrant: 0,
   maxClonedVoices: 2,
@@ -14,6 +14,7 @@ const tier = (level: number, minPoints: number) => ({
   activeProAudioTags: false,
 })
 const pack = (id: string, coins: number, amount: number) => ({
+  assetId: `coin.${id.replace('_', '-')}`,
   id,
   coins,
   baseCoins: coins,
@@ -31,7 +32,12 @@ const CATALOG = {
   currency: 'thb',
   costs: { voiceNote: 2 },
   checkin: { dailyCoins: 20, day7BonusCoins: 50 },
-  vipTiers: [tier(0, 0), tier(1, 79), tier(2, 149), tier(3, 299)],
+  vipTiers: [
+    tier(0, 0, null),
+    tier(1, 79, 'vip.lv1-bronze'),
+    tier(2, 149, 'vip.lv2-silver'),
+    tier(3, 299, 'vip.lv3-gold'),
+  ],
   packs: [pack('mic_39', 200, 39), pack('smooth_79', 440, 79), pack('legend_149', 950, 149)],
 }
 const wallet = (level: number, lifetimePoints: number, nextLevelPoints: number | null) => ({
@@ -96,6 +102,7 @@ for (const [size, width, height] of [
     await shop.getByRole('button', { name: /Lv\.2/ }).click()
     const club = page.getByRole('dialog').last()
     await expect(club.locator('[aria-current="true"]')).toContainText('Lv.2')
+    await expect(club.getByRole('listitem').getByRole('img')).toHaveCount(3)
     await shoot(page, `${size}-m-vip`)
   })
 }
