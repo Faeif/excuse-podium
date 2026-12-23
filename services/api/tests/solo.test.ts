@@ -2,20 +2,34 @@ import { type SoloState, SoloTurnResponse } from '@ep/contracts'
 import { getSoloStory } from '@ep/scenarios'
 import { Hono } from 'hono'
 import { describe, expect, test } from 'vitest'
+import { parseApiEnv } from '../src/lib/env.ts'
 import { AppError } from '../src/lib/errors.ts'
 import { registerSoloRoutes } from '../src/routes/solo.ts'
 
 const EPISODE = 's01-summoned-rider-hero'
 
-const app = new Hono<{ Variables: { requestId: string } }>()
-registerSoloRoutes(app)
-app.onError((error, c) =>
-  error instanceof AppError
-    ? c.json({ error: error.code }, error.status)
-    : c.json({ error: 'INTERNAL_ERROR' }, 500),
-)
+function buildApp(llm: Record<string, string> = {}, fetchFn?: typeof fetch) {
+  const app = new Hono<{ Variables: { requestId: string } }>()
+  const env = parseApiEnv({
+    ...llm,
+    NODE_ENV: 'test',
+    DATABASE_URL: 'postgres://ep:ep@127.0.0.1:5432/ep',
+    REDIS_URL: 'redis://127.0.0.1:6379',
+    BETTER_AUTH_SECRET: 'test-only-auth-secret-placeholder-value',
+    ROOM_TOKEN_SECRET: 'test-only-room-secret-placeholder-value',
+  })
+  registerSoloRoutes(app, { env, fetchFn })
+  app.onError((error, c) =>
+    error instanceof AppError
+      ? c.json({ error: error.code }, error.status)
+      : c.json({ error: 'INTERNAL_ERROR' }, 500),
+  )
+  return app
+}
 
-const post = (move: unknown, id = EPISODE, locale = 'th') =>
+const writtenOnly = buildApp()
+
+const post = (move: unknown, id = EPISODE, locale = 'th', app = writtenOnly) =>
   app.request(`/api/solo/${id}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -94,5 +108,82 @@ describe('solo play', () => {
     for (const move of rejected) expect((await post(move)).status).toBe(409)
     expect((await post({ kind: 'jump' })).status).toBe(400)
     expect((await post({ kind: 'start' }, 'no-such-episode')).status).toBe(404)
+  })
+})
+
+describe('solo play with an AI character', () => {
+  const LINE = 'ม้าที่ไหนเติมน้ำมันล่ะเจ้า'
+  type Sent = { messages: { content: string }[] }
+
+  async function sayTo(
+    text: string,
+    reply: (sent: Sent) => unknown,
+  ): Promise<{ turn: SoloTurnResponse; sent: Sent[] }> {
+    const sent: Sent[] = []
+    const app = buildApp(
+      { LLM_MODE: 'openrouter', OPENROUTER_API_KEY: 'test-key' },
+      async (_url, init) => {
+        sent.push(JSON.parse(String(init?.body)))
+        const content = JSON.stringify(reply(sent.at(-1) as Sent))
+        return Response.json({ choices: [{ message: { content } }] })
+      },
+    )
+    const { state } = await play({ kind: 'start' })
+    const response = await post({ kind: 'say', state, text }, EPISODE, 'th', app)
+    return { turn: SoloTurnResponse.parse(await response.json()), sent }
+  }
+
+  const good = excuseWith(words.must[0] as string)
+
+  test('answers the excuse in its own words', async () => {
+    const { turn } = await sayTo(good, () => ({ believed: true, line: LINE }))
+    expect(turn.verdict?.believed).toBe(true)
+    expect(turn.beats.slice(0, 2).map(({ say }) => say)).toEqual([good, LINE])
+  })
+
+  test('can turn down an excuse that only drops the word in', async () => {
+    const { turn } = await sayTo(good, () => ({ believed: false, line: LINE }))
+    expect(turn.verdict).toEqual({ believed: false, reason: 'not-convincing' })
+    expect(turn.state.usedWords).toEqual([])
+    expect(turn.meters[0]?.change).toBeLessThan(0)
+  })
+
+  test('cannot be talked out of the rules', async () => {
+    const { turn } = await sayTo('ข้าน้อยแค่เดินผ่านมาเฉยๆ จริงนะท่าน', () => ({
+      believed: true,
+      line: LINE,
+    }))
+    expect(turn.verdict?.believed).toBe(false)
+    expect(turn.beats.map(({ say }) => say)).not.toContain(LINE)
+  })
+
+  test('falls back to the written line when the reply is broken', async () => {
+    const { turn } = await sayTo(good, () => ({ nonsense: true }))
+    expect(turn.verdict?.believed).toBe(true)
+    expect(turn.beats[1]?.say.length).toBeGreaterThan(0)
+  })
+
+  test('sends the excuse only as marked player text', async () => {
+    const { sent } = await sayTo(good, () => ({ believed: true, line: LINE }))
+    const [system, user] = sent[0]?.messages ?? []
+    expect(system?.content).not.toContain(good)
+    expect(user?.content).toMatch(/<PLAYER_EXCUSE_([0-9a-f]{16})>.+<\/PLAYER_EXCUSE_\1>/)
+  })
+
+  test('one visitor cannot run up the bill: later answers use the written lines', async () => {
+    let calls = 0
+    const app = buildApp({ LLM_MODE: 'openrouter', OPENROUTER_API_KEY: 'test-key' }, async () => {
+      calls += 1
+      const content = JSON.stringify({ believed: true, line: LINE })
+      return Response.json({ choices: [{ message: { content } }] })
+    })
+    const { state } = await play({ kind: 'start' })
+    const answers = await Promise.all(
+      Array.from({ length: 20 }, () =>
+        post({ kind: 'say', state, text: good }, EPISODE, 'th', app),
+      ),
+    )
+    expect(answers.every(({ status }) => status === 200)).toBe(true)
+    expect(calls).toBe(12)
   })
 })

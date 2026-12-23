@@ -20,6 +20,10 @@ describe('parseFeatureFlags', () => {
     })
   })
 
+  test('accepts play modes joined with a plus', () => {
+    expect(parseFeatureFlags({ PLAY_MODES: 'party+solo' }).playModes).toEqual(['party', 'solo'])
+  })
+
   test('rejects unknown modes or invalid toggle strings', () => {
     expect(() => parseFeatureFlags({ PLAY_MODES: 'party,invalid' })).toThrow()
     expect(() => parseFeatureFlags({ LIVE_MODE: 'true' })).toThrow()

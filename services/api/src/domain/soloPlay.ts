@@ -13,10 +13,12 @@ import {
   startStory,
 } from '@ep/contracts'
 import type { SoloStory } from '@ep/scenarios'
+import type { HeardExcuse, SoloReaction } from './soloJudge.ts'
 
 type Verdict = NonNullable<SoloTurnResponse['verdict']>
 type Move = SoloTurnRequest['move']
-type Played = { input: StoryInput; said: string; verdict?: Verdict }
+type Played = { input: StoryInput; said: string; verdict?: Verdict; reply?: string }
+type Ask = (heard: HeardExcuse) => Promise<SoloReaction | null>
 
 const METER_MIDDLE = 50
 const toMeter = (bond: number) => METER_MIDDLE + (bond * METER_MIDDLE) / BOND_LIMIT
@@ -46,11 +48,12 @@ function decisionAt(story: SoloStory, state: SoloState) {
   return node
 }
 
-function playMove(
+async function playMove(
   story: SoloStory,
   move: Exclude<Move, { kind: 'start' }>,
   rules: SoloRules,
-): Played {
+  ask: Ask,
+): Promise<Played> {
   const node = decisionAt(story, move.state)
   if (move.kind === 'choice') {
     const option = node.options[move.option]
@@ -58,8 +61,20 @@ function playMove(
     return { input: { kind: 'choice', option: move.option }, said: option.label }
   }
   if (!node.say || move.text.length > rules.maxExcuseChars) throw new InvalidSoloMoveError()
-  const verdict = judgeExcuse(move.text, story.words, move.state.usedWords, rules)
-  return { input: { kind: 'verdict', believed: verdict.believed }, said: move.text, verdict }
+  const ruling = judgeExcuse(move.text, story.words, move.state.usedWords, rules)
+  const heard = { act: node.act, listenerId: node.say.to, excuse: move.text }
+  const reaction =
+    ruling.reason === 'too-short' ? null : await ask({ ...heard, mustDoubt: !ruling.believed })
+  const verdict: Verdict =
+    ruling.believed && reaction?.believed === false
+      ? { believed: false, reason: 'not-convincing' }
+      : ruling
+  return {
+    input: { kind: 'verdict', believed: verdict.believed },
+    said: move.text,
+    verdict,
+    ...(reaction && { reply: reaction.line }),
+  }
 }
 
 function placeOf(story: SoloStory, placeId: string): SoloBeat['place'] {
@@ -112,13 +127,19 @@ function describeNext(
   }
 }
 
-export function playSoloTurn(story: SoloStory, move: Move, rules: SoloRules): SoloTurnResponse {
+export async function playSoloTurn(
+  story: SoloStory,
+  move: Move,
+  rules: SoloRules,
+  ask: Ask,
+): Promise<SoloTurnResponse> {
   const before: StoryState = move.kind === 'start' ? startStory(story) : move.state
-  const played = move.kind === 'start' ? undefined : playMove(story, move, rules)
+  const played = move.kind === 'start' ? undefined : await playMove(story, move, rules, ask)
   const { beats, state, node } = playScenes(
     story,
     played ? advanceStory(story, before, played.input) : before,
   )
+  const [answer, ...later] = beats
   const alreadyUsed = move.kind === 'start' ? [] : move.state.usedWords
   const newWord = played?.verdict?.believed ? played.verdict.word : undefined
   const usedWords = newWord ? [...alreadyUsed, newWord] : alreadyUsed
@@ -141,8 +162,9 @@ export function playSoloTurn(story: SoloStory, move: Move, rules: SoloRules): So
     ),
     ...(played?.verdict && { verdict: played.verdict }),
     beats: [
-      ...(played && beats[0] ? [{ who: 'you', say: played.said, place: beats[0].place }] : []),
-      ...beats,
+      ...(played && answer ? [{ who: 'you', say: played.said, place: answer.place }] : []),
+      ...(answer ? [{ ...answer, say: played?.reply ?? answer.say }] : []),
+      ...later,
     ],
     next: describeNext(story, node, usedWords, rules),
   }
