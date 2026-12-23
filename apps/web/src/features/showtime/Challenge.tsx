@@ -9,7 +9,7 @@ import { motion as motionTokens } from '@ep/tokens'
 import { motion, useReducedMotion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { challengeDeck, situationText } from '../../content.ts'
+import { gameDecks, situationText } from '../../content.ts'
 import { useServerCountdown } from '../../lib/useServerCountdown.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
@@ -53,7 +53,7 @@ export function ChallengeStage({
               aria-label={t('challenge.deck')}
               className="relative flex w-full max-w-md items-center justify-center py-8"
             >
-              {challengeDeck.slice(0, choicesCount).map(({ id }, idx) => {
+              {gameDecks[snapshot.locale].challenges.slice(0, choicesCount).map(({ id }, idx) => {
                 const fan = FAN_STYLE[idx % FAN_STYLE.length] ?? FAN_STYLE[1]
                 const isFront = idx === 1
                 return (
@@ -174,7 +174,9 @@ function SelectedChallenge({
 }) {
   const { t } = useTranslation('cards')
   const reducedMotion = Boolean(useReducedMotion())
-  const challenge = challengeDeck.find((item) => item.id === selection.challengeId)
+  const challenge = gameDecks[snapshot.locale].challenges.find(
+    (item) => item.id === selection.challengeId,
+  )
   const player = snapshot.players.find((item) => item.seat === selection.seat)
   if (!challenge) return null
   return (
@@ -249,7 +251,10 @@ export function ChallengePhone({
     if (fakeMode) {
       setState({
         status: 'ready',
-        options: challengeDeck.slice(0, snapshot.rules.limits.challengeChoices),
+        options: gameDecks[snapshot.locale].challenges.slice(
+          0,
+          snapshot.rules.limits.challengeChoices,
+        ),
         selected: null,
       })
       return
@@ -275,7 +280,7 @@ export function ChallengePhone({
         if (!controller.signal.aborted) setState({ status: 'failed' })
       })
     return () => controller.abort()
-  }, [fakeMode, playerToken, roomCode, snapshot.rules.limits.challengeChoices])
+  }, [fakeMode, playerToken, roomCode, snapshot.locale, snapshot.rules.limits.challengeChoices])
 
   const effectiveSelected =
     (state.status === 'ready' ? state.selected : null) ?? selectedFromSnapshot
@@ -347,7 +352,9 @@ export function ChallengePhone({
           const safeIdx = state.options.length > 0 ? activeIndex % state.options.length : 0
           const current = effectiveSelected
             ? (state.options.find((opt) => opt.id === effectiveSelected.challengeId) ??
-              challengeDeck.find((opt) => opt.id === effectiveSelected.challengeId) ??
+              gameDecks[snapshot.locale].challenges.find(
+                (opt) => opt.id === effectiveSelected.challengeId,
+              ) ??
               state.options[0])
             : state.options[safeIdx]
           if (!current) return null

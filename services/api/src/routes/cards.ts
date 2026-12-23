@@ -6,6 +6,7 @@ import {
   ChallengePickRequest,
   ChallengePickResponse,
   DeckContent,
+  type Locale,
   RoomCode,
   RoomSnapshot,
   SabotageCardEntry,
@@ -25,12 +26,13 @@ type CardRouteDeps = {
 const IDEM_KEY_RE = /^[a-zA-Z0-9._:-]{1,32}$/
 const SabotageRequest = SabotageCardEntry.omit({ id: true, thrownByPlayerId: true })
 
-export function loadGameContent(): DeckContent {
-  const root = new URL('../../../../packages/scenarios/', import.meta.url)
-  const deck = DeckContent.parse(
-    JSON.parse(readFileSync(fileURLToPath(new URL('deck/th.json', root)), 'utf8')),
-  )
-  return deck
+export function loadGameDecks(): Record<Locale, DeckContent> {
+  const root = new URL('../../../../packages/scenarios/deck/', import.meta.url)
+  const load = (locale: Locale) =>
+    DeckContent.parse(
+      JSON.parse(readFileSync(fileURLToPath(new URL(`${locale}.json`, root)), 'utf8')),
+    )
+  return { th: load('th'), en: load('en') }
 }
 
 export function challengeOptions(
@@ -65,7 +67,7 @@ export function registerCardRoutes<E extends { Variables: { requestId: string } 
   app: Hono<E>,
   deps: CardRouteDeps,
 ): void {
-  const deck = loadGameContent()
+  const decks = loadGameDecks()
   const sabotageLimiter = new SlidingWindowLimiter(60, 60_000)
   const challengeOptionsLimiter = new SlidingWindowLimiter(20, 60_000)
   const challengePickLimiter = new SlidingWindowLimiter(20, 60_000)
@@ -92,7 +94,11 @@ export function registerCardRoutes<E extends { Variables: { requestId: string } 
     }
     const parsed = SabotageRequest.safeParse(rawBody)
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
-    if (!deck.sabotage[parsed.data.kind].includes(parsed.data.word)) {
+    if (
+      !Object.values(decks).some(({ sabotage }) =>
+        sabotage[parsed.data.kind].includes(parsed.data.word),
+      )
+    ) {
       throw new AppError(400, 'BAD_REQUEST')
     }
     const result = await deps.store.throwSabotage({
@@ -150,7 +156,7 @@ export function registerCardRoutes<E extends { Variables: { requestId: string } 
       challengeRound: snapshot.challengeRound,
       phaseEndsAt: snapshot.phaseEndsAt,
       options: challengeOptions(
-        deck,
+        decks[snapshot.locale],
         roomCode,
         snapshot.challengeRound,
         player.seat,
@@ -209,7 +215,7 @@ export function registerCardRoutes<E extends { Variables: { requestId: string } 
         throw new AppError(409, 'INVALID_PHASE')
       }
       const options = challengeOptions(
-        deck,
+        decks[snapshot.locale],
         roomCode,
         snapshot.challengeRound,
         player.seat,

@@ -21,6 +21,14 @@ test('PO content pack loads: 5 stages, 33 situations, 20 challenges, 20 twists',
   expect(s.rules.scoring.aiWeight).toBe(0.85)
 })
 
+test('every language offers the same challenges and twists, in its own words', () => {
+  const { th, en } = loadScenarios().deck
+  const ids = (items?: { id: string }[]) => items?.map(({ id }) => id)
+  expect(ids(en?.challenges)).toEqual(ids(th?.challenges))
+  expect(ids(en?.twists)).toEqual(ids(th?.twists))
+  expect(JSON.stringify(en)).not.toMatch(/\p{Script=Thai}/u)
+})
+
 test('content that drifts from stage.json is rejected', () => {
   const dir = mkdtempSync(join(tmpdir(), 'scn-'))
   cpSync(SCENARIOS_DIR, dir, { recursive: true, filter: (p) => !p.includes('node_modules') })

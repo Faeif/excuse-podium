@@ -1,6 +1,6 @@
 import type { RoomSnapshot } from '@ep/contracts'
 import { useTranslation } from 'react-i18next'
-import { challengeDeck } from '../../content.ts'
+import { gameDecks } from '../../content.ts'
 
 /** Everything a speaker has to work into their excuse, readable before the clock starts. */
 export function SpeakerBrief({ snapshot, seat }: { snapshot: RoomSnapshot; seat: number }) {
@@ -14,7 +14,9 @@ export function SpeakerBrief({ snapshot, seat }: { snapshot: RoomSnapshot; seat:
   const must = wordsOf('must')
   const banned = wordsOf('banned')
   const picked = snapshot.challengeSelections.find((selection) => selection.seat === seat)
-  const challenge = challengeDeck.find(({ id }) => id === picked?.challengeId)
+  const challenge = gameDecks[snapshot.locale].challenges.find(
+    ({ id }) => id === picked?.challengeId,
+  )
   if (!must && !banned && !challenge) return null
 
   return (

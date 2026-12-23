@@ -1,7 +1,7 @@
 import { type Player, type RoomSnapshot, SabotageThrowResponse } from '@ep/contracts'
 import { useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { gameDeck, situationText } from '../../content.ts'
+import { gameDecks, situationText } from '../../content.ts'
 import { useServerCountdown } from '../../lib/useServerCountdown.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
@@ -174,17 +174,14 @@ export function SabotageStage({
 }
 
 /** One table never throws the same word twice, until the deck runs out. */
-function wordsLeft(
-  kind: 'must' | 'banned',
-  thrown: RoomSnapshot['sabotageCards'],
-): readonly string[] {
-  const words = gameDeck.sabotage[kind]
-  const unused = words.filter((word) => !thrown.some((card) => card.word === word))
+function wordsLeft(kind: 'must' | 'banned', room: RoomSnapshot): readonly string[] {
+  const words = gameDecks[room.locale].sabotage[kind]
+  const unused = words.filter((word) => !room.sabotageCards.some((card) => card.word === word))
   return unused.length > 0 ? unused : words
 }
 
-function freshWord(kind: 'must' | 'banned', thrown: RoomSnapshot['sabotageCards']): string {
-  const pool = wordsLeft(kind, thrown)
+function freshWord(kind: 'must' | 'banned', room: RoomSnapshot): string {
+  const pool = wordsLeft(kind, room)
   return pool[Math.floor(Math.random() * pool.length)] ?? ''
 }
 
@@ -209,7 +206,7 @@ export function SabotagePhone({
 }) {
   const { t } = useTranslation('cards')
   const [kind, setKind] = useState<'must' | 'banned'>('must')
-  const [word, setWord] = useState(() => freshWord('must', snapshot.sabotageCards))
+  const [word, setWord] = useState(() => freshWord('must', snapshot))
   const [state, setState] = useState<ThrowState>({ status: 'idle' })
   const [sentCardIds, setSentCardIds] = useState<string[]>([])
   const retry = useRef<{ body: string; key: string } | null>(null)
@@ -248,7 +245,7 @@ export function SabotagePhone({
     : (connectedDefendants.find((p) => (targetCounts.get(p.seat) ?? 0) < perDefLimit)?.seat ??
       connectedDefendants[0]?.seat ??
       null)
-  const currentWordList = wordsLeft(kind, snapshot.sabotageCards)
+  const currentWordList = wordsLeft(kind, snapshot)
   const selectedWord = currentWordList.includes(word) ? word : (currentWordList[0] ?? '')
 
   const onThrow = async (selected: string) => {
@@ -283,7 +280,7 @@ export function SabotagePhone({
       if (!response.ok) throw new Error('sabotage request failed')
       const result = SabotageThrowResponse.parse(await response.json())
       retry.current = null
-      setWord(freshWord(kind, result.snapshot.sabotageCards))
+      setWord(freshWord(kind, result.snapshot))
       setSentCardIds((prev) => (prev.includes(result.card.id) ? prev : [...prev, result.card.id]))
       const target = result.snapshot.players.find(
         (candidate) => candidate.seat === result.card.targetSeat,
@@ -302,9 +299,8 @@ export function SabotagePhone({
 
   const mustPts = snapshot.rules.points.mustSay
   const bannedPts = snapshot.rules.points.banned
-  const mustPreview = kind === 'must' ? selectedWord : wordsLeft('must', snapshot.sabotageCards)[0]
-  const bannedPreview =
-    kind === 'banned' ? selectedWord : wordsLeft('banned', snapshot.sabotageCards)[0]
+  const mustPreview = kind === 'must' ? selectedWord : wordsLeft('must', snapshot)[0]
+  const bannedPreview = kind === 'banned' ? selectedWord : wordsLeft('banned', snapshot)[0]
 
   return (
     <div className="flex flex-col gap-4 py-1">
@@ -341,7 +337,7 @@ export function SabotagePhone({
                 onClick={() => {
                   if (active) return
                   setKind(choice)
-                  setWord(freshWord(choice, snapshot.sabotageCards))
+                  setWord(freshWord(choice, snapshot))
                 }}
                 variant={active ? (isMust ? 'primary' : 'danger') : 'secondary'}
                 size="tile"

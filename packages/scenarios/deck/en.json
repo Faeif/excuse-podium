@@ -1,0 +1,243 @@
+{
+  "sabotage": {
+    "must": [
+      "pineapple pizza",
+      "my horoscope",
+      "sea monster",
+      "bubble tea",
+      "trust me",
+      "parallel universe",
+      "for my country",
+      "it was art",
+      "fried egg",
+      "my goldfish",
+      "Saturn",
+      "no kidding",
+      "I was hungry",
+      "too handsome",
+      "free dinner",
+      "ninja",
+      "grandma's recipe",
+      "time travel",
+      "world record"
+    ],
+    "banned": [
+      "sorry",
+      "forgot",
+      "because",
+      "honestly",
+      "actually",
+      "really",
+      "literally",
+      "basically",
+      "accident",
+      "maybe",
+      "swear",
+      "promise"
+    ]
+  },
+  "challenges": [
+    {
+      "id": "c01",
+      "category": "self-sabotage",
+      "title": "Nonstop self-praise",
+      "rule": "Never apologise. Slip in a compliment to yourself, like \"good-looking people are never wrong!\""
+    },
+    {
+      "id": "c02",
+      "category": "self-sabotage",
+      "title": "Confess something unrelated",
+      "rule": "Admit one embarrassing thing, like \"I didn't shower yesterday...\", then talk your way back!"
+    },
+    {
+      "id": "c03",
+      "category": "self-sabotage",
+      "title": "Sales pitch mid-drama",
+      "rule": "Sell one random thing (toothpaste, hotpot) in the middle, as if it sponsors your excuse"
+    },
+    {
+      "id": "c04",
+      "category": "self-sabotage",
+      "title": "Borrow money at the end",
+      "rule": "The moment you finish, add \"By the way... can I borrow ten bucks?\""
+    },
+    {
+      "id": "c05",
+      "category": "self-sabotage",
+      "title": "Proudly guilty",
+      "rule": "Admit it with total confidence: \"Yes, I did it, and I'm proud!\""
+    },
+    {
+      "id": "c06",
+      "category": "voice",
+      "title": "Out of breath",
+      "rule": "Pant like you just outran the police, for all 15 seconds!"
+    },
+    {
+      "id": "c07",
+      "category": "voice",
+      "title": "About to burst into tears",
+      "rule": "Let your voice shake like you're sobbing, but never say sorry"
+    },
+    {
+      "id": "c08",
+      "category": "voice",
+      "title": "Village loudspeaker",
+      "rule": "Open like a public announcement: \"Ladies and gentlemen of the village...\""
+    },
+    {
+      "id": "c09",
+      "category": "voice",
+      "title": "Panicked stutter",
+      "rule": "Stumble the whole way: \"W-w-well... I-I...\""
+    },
+    {
+      "id": "c10",
+      "category": "voice",
+      "title": "Villain laugh ending",
+      "rule": "Finish with a full two-second anime villain laugh. Mwahahaha!"
+    },
+    {
+      "id": "c11",
+      "category": "voice",
+      "title": "ASMR whisper",
+      "rule": "Whisper right into the mic as if you're hiding in a wardrobe"
+    },
+    {
+      "id": "c12",
+      "category": "voice",
+      "title": "Rhyme or rap",
+      "rule": "Make it rhyme, or rap it with barely a breath"
+    },
+    {
+      "id": "c13",
+      "category": "odd-rule",
+      "title": "Animal noises",
+      "rule": "End every sentence with \"meow!\", \"woof!\" or \"quack!\""
+    },
+    {
+      "id": "c14",
+      "category": "odd-rule",
+      "title": "Glitching",
+      "rule": "Say the last word of each sentence three times: \"...it vanished, vanished, vanished\""
+    },
+    {
+      "id": "c15",
+      "category": "odd-rule",
+      "title": "Blame someone in this room",
+      "rule": "Name one friend who is here and say they talked you into it!"
+    },
+    {
+      "id": "c16",
+      "category": "odd-rule",
+      "title": "Name-drop a superstar",
+      "rule": "Claim you were on a mission with a world-famous star"
+    },
+    {
+      "id": "c17",
+      "category": "constraint",
+      "title": "Eight words, no more",
+      "rule": "Short and blunt, but you still have to survive!"
+    },
+    {
+      "id": "c18",
+      "category": "constraint",
+      "title": "Questions only",
+      "rule": "No statements. Fire questions back for all 15 seconds"
+    },
+    {
+      "id": "c19",
+      "category": "constraint",
+      "title": "No pauses",
+      "rule": "One long rush of words, never stopping for more than half a second"
+    },
+    {
+      "id": "c20",
+      "category": "constraint",
+      "title": "Sing one line",
+      "rule": "Break into one line of a hit song to change the mood!"
+    }
+  ],
+  "twists": [
+    {
+      "id": "t01",
+      "text": "Someone filmed the whole thing and is about to play it on the big screen"
+    },
+    {
+      "id": "t02",
+      "text": "Your mom just called, and she's on speaker"
+    },
+    {
+      "id": "t03",
+      "text": "The key witness just said, \"I saw them laughing about it a minute ago\""
+    },
+    {
+      "id": "t04",
+      "text": "The best friend who was covering for you just told a different story"
+    },
+    {
+      "id": "t05",
+      "text": "They found a receipt in your bag, timed at the exact moment it happened"
+    },
+    {
+      "id": "t06",
+      "text": "You posted a story while it happened, and everyone here has watched it"
+    },
+    {
+      "id": "t07",
+      "text": "Your crush just walked in and is listening from the back"
+    },
+    {
+      "id": "t08",
+      "text": "Someone else already confessed for you, but wants 15 dollars to stay quiet"
+    },
+    {
+      "id": "t09",
+      "text": "Someone used your exact excuse yesterday, and it didn't work"
+    },
+    {
+      "id": "t10",
+      "text": "Your dog just carried in the last piece of evidence and dropped it here"
+    },
+    {
+      "id": "t11",
+      "text": "Someone has screenshots of every message you deleted"
+    },
+    {
+      "id": "t12",
+      "text": "Everyone just learned this isn't the first time. It's the third"
+    },
+    {
+      "id": "t13",
+      "text": "Someone recognised your perfume at the scene"
+    },
+    {
+      "id": "t14",
+      "text": "The other side will drop it if you tell them one true thing"
+    },
+    {
+      "id": "t15",
+      "text": "The cousin who looks just like you flew to Japan yesterday"
+    },
+    {
+      "id": "t16",
+      "text": "The clock in this room is an hour slow, so every time you gave is wrong"
+    },
+    {
+      "id": "t17",
+      "text": "Someone is livestreaming this to three thousand people, and Grandma is watching"
+    },
+    {
+      "id": "t18",
+      "text": "This morning a fortune teller said you would lie today"
+    },
+    {
+      "id": "t19",
+      "text": "The missing item just started ringing inside your own bag"
+    },
+    {
+      "id": "t20",
+      "text": "The person you're blaming has been standing behind you the whole time"
+    }
+  ]
+}

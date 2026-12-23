@@ -57,6 +57,8 @@ class CastReply(BaseModel):
 
 # Notes 1000 + three cast lines + title and tagline + JSON escaping
 CREATOR_BRIEF_MAX_CHARS = 4000
+# A story round (300) plus its plot twist and challenge.
+SITUATION_MAX_CHARS = 1000
 
 
 class CastPromptInput(BaseModel):
@@ -65,7 +67,7 @@ class CastPromptInput(BaseModel):
     cast_id: str = Field(min_length=1, max_length=64)
     cast_name: str = Field(min_length=1, max_length=64)
     system_prompt: str = Field(min_length=1, max_length=4000)
-    situation: str = Field(min_length=1, max_length=400)
+    situation: str = Field(min_length=1, max_length=SITUATION_MAX_CHARS)
     creator_brief: str = Field(default="", max_length=CREATOR_BRIEF_MAX_CHARS)
     transcript: str = Field(max_length=2000)
     display_name: str = Field(default="", max_length=32)

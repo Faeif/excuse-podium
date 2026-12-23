@@ -39,7 +39,7 @@ export function SpotlightSpeaker({
         initial={reducedMotion ? false : { x: -80, opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         transition={{ type: 'spring', stiffness: 220, damping: 22 }}
-        className={`relative h-64 overflow-hidden rounded-card border-3 bg-ink-soft md:h-96 ${theme.frame}`}
+        className={`relative h-64 overflow-hidden rounded-card border-3 bg-ink-soft md:h-[min(24rem,42dvh)] ${theme.frame}`}
       >
         {portrait && <img src={portrait} alt="" className="size-full object-cover object-top" />}
         <h3 className="absolute inset-x-0 bottom-0 truncate bg-gradient-to-t from-ink to-transparent px-5 pt-12 pb-4 font-display text-heading font-black text-cream">
@@ -51,7 +51,7 @@ export function SpotlightSpeaker({
         <div
           role="img"
           aria-label={t('record.waveform')}
-          className="flex h-28 items-center gap-1.5 md:h-36"
+          className="flex h-28 items-center gap-1.5 md:h-[min(9rem,12dvh)]"
         >
           {bars.map((height, slot) => (
             <span
