@@ -50,6 +50,7 @@
     "juryRule1": "Send live crowd roasts to the big screen",
     "juryRule2": "Throw {{limit}} sabotage cards at defendants",
     "juryRule3": "Create custom cards for the deck",
+    "stageQueue": "You are in line for the stage. New speakers rotate in next round.",
     "juryRule4": "Predict who survives to top the Jury leaderboard",
     "waitingHost": "Waiting for host to start...",
     "yourName": "Signed in as: {{name}}",

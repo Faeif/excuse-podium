@@ -158,6 +158,7 @@ class PlayerContract(_StrictContractModel):
     displayName: str
     connected: StrictBool
     avatarId: str | None = None
+    wantsStage: StrictBool = False
 
     @field_validator("displayName")
     @classmethod

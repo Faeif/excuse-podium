@@ -124,6 +124,7 @@ export const Player = z
     displayName: DisplayName,
     connected: z.boolean(),
     avatarId: AssetId.optional(),
+    wantsStage: z.boolean().optional(),
   })
   .strict()
 export type Player = z.infer<typeof Player>

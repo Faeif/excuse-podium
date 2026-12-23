@@ -14,7 +14,7 @@ import {
 } from '../../src/adapters/pubsub.ts'
 import { createRedisClient, createRedisSubscriberClient } from '../../src/adapters/redis.ts'
 import { createApp } from '../../src/app.ts'
-import { signPlayerToken } from '../../src/domain/roomToken.ts'
+import { signPlayerToken, verifyPlayerToken } from '../../src/domain/roomToken.ts'
 import { parseApiEnv } from '../../src/lib/env.ts'
 import { createLogger } from '../../src/lib/logger.ts'
 
@@ -214,6 +214,90 @@ describe.runIf(shouldRunRedisTests)('2-instance Hono SSE fan-out & Redis FSM int
     }
     await instanceA?.close()
     await instanceB?.close()
+  })
+
+  test('the next round puts a waiting player on stage with a token for the new seat', async () => {
+    const waiting = {
+      id: 'jury-1',
+      seat: 4,
+      role: 'jury' as const,
+      displayName: 'มิ้นท์',
+      connected: true,
+      wantsStage: true,
+    }
+    const base = makeSnapshot(roomCode, { phase: 'RESULTS' })
+    const speakers = [1, 2, 3].map((seat) => ({
+      ...waiting,
+      id: `def-${seat}`,
+      seat,
+      role: 'defendant' as const,
+      displayName: `จำเลย${seat}`,
+    }))
+    const [host] = base.players
+    if (!host) throw new Error('missing host')
+    const room = {
+      ...base,
+      players: [host, ...speakers, waiting],
+      rules: { ...rules, defendantsPerRound: 3 },
+      scores: [
+        {
+          playerId: 'def-1',
+          aiScore: 700,
+          crowdScore: 0,
+          totalScore: 700,
+          mysteryHidden: false,
+          titles: [],
+        },
+      ],
+    }
+    await instanceA.pub.set(roomStateKey(roomCode), JSON.stringify(room), 'EX', 300)
+    await instanceA.pub.set(roomSeqKey(roomCode), '1', 'EX', 300)
+    const oldToken = signPlayerToken(
+      {
+        roomCode,
+        playerId: 'jury-1',
+        seat: 4,
+        role: 'jury',
+        exp: Math.floor(Date.now() / 1000) + 60,
+      },
+      ROOM_TOKEN_SECRET,
+    )
+    const stream = await instanceB.app.request(`/api/rooms/${roomCode}/stream?token=${oldToken}`)
+    const reader = stream.body?.getReader()
+    if (!reader) throw new Error('missing stream')
+    await readChunksUntil(reader, (raw) => raw.includes('room.snapshot'))
+
+    const advanced = await instanceA.app.request(`/api/rooms/${roomCode}/phase`, {
+      method: 'POST',
+      headers: {
+        cookie: 'host-session=ok',
+        origin: 'http://localhost:5173',
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ kind: 'advance', targetPhase: 'LOBBY' }),
+    })
+    expect(advanced.status).toBe(200)
+    const events = parseSseDataEvents(
+      await readChunksUntil(reader, (raw) => /room\.snapshot[\s\S]*\n\n/.test(raw)),
+    )
+    await reader.cancel()
+    const synced = events.find((event) => event.type === 'room.snapshot')
+    if (synced?.type !== 'room.snapshot') throw new Error('phones never saw the new seats')
+    expect(synced.snapshot.scores).toEqual([])
+    expect(synced.snapshot.players.find((p) => p.id === 'jury-1')).toMatchObject({
+      role: 'defendant',
+      seat: 1,
+    })
+
+    const rejoined = await instanceB.app.request(`/api/rooms/${roomCode}/join`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${oldToken}` },
+    })
+    const result = JoinRoomResponse.parse(await rejoined.json())
+    expect(verifyPlayerToken(result.playerToken, ROOM_TOKEN_SECRET)).toMatchObject({
+      role: 'defendant',
+      seat: 1,
+    })
   })
 
   test('rejects a ready or challenge commit that reaches Redis after the server deadline', async () => {

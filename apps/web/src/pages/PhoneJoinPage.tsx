@@ -68,7 +68,7 @@ export function PhoneJoinPage() {
 
   const queryToken = qs.get('token')
   const tokenStorageKey = getRoomTokenStorageKey(roomCode)
-  const [joinedToken, setJoinedToken] = useState<string | null>(() => {
+  const [playerToken, setPlayerToken] = useState<string | null>(() => {
     if (queryToken) return queryToken
     if (typeof window === 'undefined') return null
     try {
@@ -77,7 +77,6 @@ export function PhoneJoinPage() {
       return null
     }
   })
-  const playerToken = queryToken ?? joinedToken
 
   const uploadRecording = useCallback(
     async (submission: RecorderSubmission, recordingId: number): Promise<boolean> => {
@@ -230,8 +229,14 @@ export function PhoneJoinPage() {
     enabled: !fakeMode && !directLiveMode && Boolean(playerToken),
   })
 
+  const seatInRoom = liveStream.snapshot?.players.find((player) => player.id === joinedPlayer?.id)
+  const seatChanged =
+    seatInRoom !== undefined &&
+    (seatInRoom.seat !== joinedPlayer?.seat || seatInRoom.role !== joinedPlayer.role)
+
   useEffect(() => {
-    if (fakeMode || directLiveMode || !playerToken || joinedPlayer) return
+    // The token names a seat, so a new seat needs a new token.
+    if (fakeMode || directLiveMode || !playerToken || (joinedPlayer && !seatChanged)) return
     const controller = new AbortController()
     setReconnecting(true)
     setReconnectError(null)
@@ -249,7 +254,7 @@ export function PhoneJoinPage() {
             } catch {
               // Ignore storage restrictions
             }
-            setJoinedToken(null)
+            setPlayerToken(null)
           }
           const body = (await response.json().catch(() => ({}))) as { error?: string }
           setReconnectError(body.error ?? 'INVALID_ROOM_TOKEN')
@@ -262,7 +267,7 @@ export function PhoneJoinPage() {
         } catch {
           // Ignore storage restrictions
         }
-        setJoinedToken(result.playerToken)
+        setPlayerToken(result.playerToken)
         setJoinedPlayer(result.player)
       })
       .catch(() => {
@@ -272,7 +277,7 @@ export function PhoneJoinPage() {
         if (!controller.signal.aborted) setReconnecting(false)
       })
     return () => controller.abort()
-  }, [directLiveMode, fakeMode, joinedPlayer, playerToken, roomCode, tokenStorageKey])
+  }, [directLiveMode, fakeMode, joinedPlayer, playerToken, roomCode, seatChanged, tokenStorageKey])
 
   const requestSttConfig = useCallback(async () => {
     if (!playerToken) return null
@@ -298,12 +303,12 @@ export function PhoneJoinPage() {
 
   const handleJoined = useCallback((result: { player: Player; playerToken: string }) => {
     setReconnectError(null)
-    setJoinedToken(result.playerToken)
+    setPlayerToken(result.playerToken)
     setJoinedPlayer(result.player)
   }, [])
 
   const handleLeave = useCallback(() => {
-    setJoinedToken(null)
+    setPlayerToken(null)
     setJoinedPlayer(null)
   }, [])
 
