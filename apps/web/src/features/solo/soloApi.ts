@@ -22,7 +22,11 @@ export async function sendSoloMove(
   return SoloTurnResponse.parse(await response.json())
 }
 
-export const soloVoiceUrl = (line: string) => `/api/solo/voice?line=${encodeURIComponent(line)}`
+/** Lets the server stop a skipped line when this page asks for the next one. Needs https. */
+const listener = globalThis.isSecureContext ? crypto.randomUUID() : ''
+
+export const soloVoiceUrl = (line: string) =>
+  `/api/solo/voice?line=${encodeURIComponent(line)}&listener=${listener}`
 
 const SoloMic = z.looseObject({
   speakSeconds: z.number().int().positive(),
