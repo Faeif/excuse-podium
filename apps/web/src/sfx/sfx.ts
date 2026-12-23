@@ -35,7 +35,7 @@ function audio(): AudioContext | undefined {
 }
 
 export function envelope(
-  a: AudioContext,
+  a: BaseAudioContext,
   peak: number,
   attack: number,
   release: number,

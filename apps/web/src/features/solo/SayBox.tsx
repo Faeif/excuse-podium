@@ -16,12 +16,13 @@ interface SayBoxProps {
   sending: boolean
   /** Opens the microphone without a tap, for a player who is already talking. */
   handsFree: boolean
-  onListen: () => void
+  /** The room goes quiet while the microphone is open, or it would hear the music. */
+  onListening: (listening: boolean) => void
   onSay: (text: string, spoken: boolean) => void
 }
 
 /** Speak or type to the character. Speaking sends itself when the player stops talking. */
-export function SayBox({ storyId, say, sending, handsFree, onListen, onSay }: SayBoxProps) {
+export function SayBox({ storyId, say, sending, handsFree, onListening, onSay }: SayBoxProps) {
   const { t, i18n } = useTranslation('solo')
   const [text, setText] = useState('')
   const [hasMic] = useState(canDictate)
@@ -35,10 +36,15 @@ export function SayBox({ storyId, say, sending, handsFree, onListen, onSay }: Sa
   const problem = mic.status === 'failed' || mic.status === 'silent' ? mic.status : null
 
   const listen = () => {
-    onListen()
     setText('')
     void start()
   }
+  useEffect(() => {
+    if (!micBusy) return
+    onListening(true)
+    return () => onListening(false)
+  }, [micBusy, onListening])
+
   const listenRef = useRef(listen)
   listenRef.current = listen
   useEffect(() => {
