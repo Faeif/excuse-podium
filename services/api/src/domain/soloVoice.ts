@@ -13,10 +13,9 @@ export const SPEAK_TIMEOUT_MS = 25_000
 const BUSY_WAITS_MS = [300, 700, 1500]
 
 const BYTES_PER_MS = (SOLO_VOICE_SAMPLE_RATE * 2) / 1000
-/** Finished lines measured 64 to 118 ms a letter, and end in a silence of at least 100 ms. */
+/** Finished lines measured 60 to 118 ms a letter, and all end in at least 50 ms of pure zeros. */
 const MIN_MS_PER_LETTER = 45
-const CLOSING_SILENCE_MS = 100
-const SILENCE_LOUDNESS = 200
+const CLOSING_SILENCE_MS = 50
 
 const SpokenLine = z
   .object({
@@ -90,10 +89,7 @@ export function spokenLineFile({ text, voice, locale }: SpokenLine): string {
 /** The voice provider cannot tell us that it stopped halfway, and a cut line would be kept forever. */
 function isWholeLine(sound: Buffer, text: string): boolean {
   if (sound.length < text.length * MIN_MS_PER_LETTER * BYTES_PER_MS) return false
-  let sum = 0
-  const from = sound.length - CLOSING_SILENCE_MS * BYTES_PER_MS
-  for (let at = from; at < sound.length; at += 2) sum += sound.readInt16LE(at) ** 2
-  return Math.sqrt((sum * 2) / (sound.length - from)) < SILENCE_LOUDNESS
+  return sound.subarray(-CLOSING_SILENCE_MS * BYTES_PER_MS).every((byte) => byte === 0)
 }
 
 /** Passes the sound on untouched, and saves it before the reply ends: afterwards the CPU is gone. */
