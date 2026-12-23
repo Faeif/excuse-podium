@@ -1,6 +1,14 @@
 import { expect, type Page, test } from '@playwright/test'
 
-const ROUTES = ['/', '/login', '/episodes', '/episodes/classroom-r301', '/create', '/settings']
+const ROUTES = [
+  '/',
+  '/login',
+  '/episodes',
+  '/episodes/classroom-r301',
+  '/create',
+  '/settings',
+  '/terms',
+]
 
 async function mockConfig(page: Page, google: boolean) {
   await page.route('**/api/config', (route) =>
