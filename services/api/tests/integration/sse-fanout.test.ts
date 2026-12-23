@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { createConnection } from 'node:net'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { GameRules, type RoomSnapshot, SSEEvent } from '@ep/contracts'
+import { GameRules, JoinRoomResponse, type RoomSnapshot, SSEEvent } from '@ep/contracts'
 import { afterAll, beforeAll, describe, expect, test, vi } from 'vitest'
 import {
   DEADLINES_ZSET_KEY,
@@ -646,6 +646,43 @@ describe.runIf(shouldRunRedisTests)('2-instance Hono SSE fan-out & Redis FSM int
       expect(joined.snapshot.seq).toBe(2)
     } finally {
       await instanceA.pub.del(roomStateKey(newCode), roomSeqKey(newCode))
+    }
+  })
+
+  test('a whole class behind one Wi-Fi can scan, join and reload at the same moment', async () => {
+    const code = 'K7N9'
+    const classmates = Array.from({ length: 60 }, (_, index) => `Mint${index}`)
+    await instanceA.pub.del(roomStateKey(code), roomSeqKey(code))
+    const join = (index: number, init: RequestInit) =>
+      (index % 2 ? instanceA : instanceB).app.request(`/api/rooms/${code}/join`, {
+        method: 'POST',
+        ...init,
+      })
+    try {
+      await instanceA.store.createRoom(makeSnapshot(code, { phase: 'LOBBY', seq: 1 }))
+      const joined = await Promise.all(
+        classmates.map((displayName, index) =>
+          join(index, {
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ displayName, preferredRole: 'jury' }),
+          }),
+        ),
+      )
+      expect(joined.filter((response) => response.status !== 201)).toHaveLength(0)
+      const tokens = await Promise.all(
+        joined.map(async (response) => JoinRoomResponse.parse(await response.json()).playerToken),
+      )
+      const seats = (await instanceA.store.getSnapshot(code))?.players.map(({ seat }) => seat)
+      expect(new Set(seats).size).toBe(classmates.length + 3)
+
+      const reloaded = await Promise.all(
+        tokens.map((token, index) =>
+          join(index, { headers: { authorization: `Bearer ${token}` } }),
+        ),
+      )
+      expect(reloaded.filter((response) => response.status !== 200)).toHaveLength(0)
+    } finally {
+      await instanceA.pub.del(roomStateKey(code), roomSeqKey(code))
     }
   })
 })
