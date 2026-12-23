@@ -1,6 +1,7 @@
 import type { AssetId } from '@ep/assets'
 import {
   type PlayMode,
+  type RoomScoring,
   type RoundFlow,
   type SharedEpisode,
   STANDARD_SCORING,
@@ -141,7 +142,7 @@ export function RoomSetup({
   const mode = modes.includes(selectedMode) ? selectedMode : modes[0]
   const [chosenFlow, setChosenFlow] = useState<RoundFlow>()
   const [turnOrder, setTurnOrder] = useState<TurnOrder>(defaultTurnOrder)
-  const [scoring, setScoring] = useState(STANDARD_SCORING)
+  const [scoring, setScoring] = useState<RoomScoring>()
   const [status, setStatus] = useState<SubmitState>('idle')
   const busy = useRef(false)
   const active = useRef(false)
@@ -210,7 +211,7 @@ export function RoomSetup({
               selected={locale}
               select={setLocale}
             />
-            <ScoringEditor scoring={scoring} onChange={setScoring} />
+            <ScoringEditor scoring={scoring ?? STANDARD_SCORING} onChange={setScoring} />
             <FlowEditor flow={chosenFlow ?? defaultFlow} onChange={setChosenFlow} />
           </div>
           {import.meta.env.DEV && previewCode && (
