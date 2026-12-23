@@ -5,23 +5,55 @@ import { type Dictation, startDictation } from './dictation.ts'
 export type MicState =
   { status: 'off' | 'opening' | 'finishing' | 'failed' | 'silent' } | { status: 'on'; left: number }
 
-export function useDictation(storyId: string, locale: Locale, onText: (heard: string) => void) {
+interface Listener {
+  onText: (heard: string) => void
+  /** Everything the player said, once they stop talking, tap stop or run out of time. */
+  onDone: (heard: string) => void
+}
+
+export function useDictation(storyId: string, locale: Locale, listener: Listener) {
   const [mic, setMic] = useState<MicState>({ status: 'off' })
   const running = useRef<Dictation | null>(null)
+  const pause = useRef<ReturnType<typeof setTimeout>>(undefined)
   const mounted = useRef(true)
+  const latest = useRef(listener)
+  latest.current = listener
 
   useEffect(() => {
     mounted.current = true
     return () => {
       mounted.current = false
+      clearTimeout(pause.current)
       running.current?.cancel()
     }
   }, [])
 
+  const stop = async () => {
+    const dictation = running.current
+    if (!dictation) return
+    running.current = null
+    clearTimeout(pause.current)
+    setMic({ status: 'finishing' })
+    const heard = await dictation.stop()
+    if (!mounted.current) return
+    setMic({ status: heard ? 'off' : 'silent' })
+    if (heard) latest.current.onDone(heard)
+  }
+  const stopRef = useRef(stop)
+  stopRef.current = stop
+
   const start = async () => {
     setMic({ status: 'opening' })
+    let said = ''
+    const hear = (heard: string) => {
+      if (heard === said) return
+      said = heard
+      latest.current.onText(heard)
+      clearTimeout(pause.current)
+      pause.current = setTimeout(() => void stopRef.current(), running.current?.pauseMs)
+    }
     try {
-      const dictation = await startDictation(storyId, locale, onText)
+      const dictation = await startDictation(storyId, locale, hear)
       if (!mounted.current) return dictation.cancel()
       running.current = dictation
       setMic({ status: 'on', left: dictation.speakSeconds })
@@ -29,19 +61,6 @@ export function useDictation(storyId: string, locale: Locale, onText: (heard: st
       if (mounted.current) setMic({ status: 'failed' })
     }
   }
-
-  const stop = async () => {
-    const dictation = running.current
-    if (!dictation) return
-    running.current = null
-    setMic({ status: 'finishing' })
-    const heard = await dictation.stop()
-    if (!mounted.current) return
-    if (heard) onText(heard)
-    setMic({ status: heard ? 'off' : 'silent' })
-  }
-  const stopRef = useRef(stop)
-  stopRef.current = stop
 
   const left = mic.status === 'on' ? mic.left : null
   useEffect(() => {

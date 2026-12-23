@@ -9,8 +9,10 @@ function getCatalogRoom() {
 }
 
 async function answerFirst(page: Page) {
+  const line = page.locator('main [aria-live]')
+  const before = (await line.textContent()) ?? ''
   await answers(page).first().click()
-  await expect(next(page)).toBeVisible()
+  await expect(line).not.toHaveText(before)
   await readUntilAnswer(page)
 }
 
@@ -41,7 +43,6 @@ test('own words are judged and the character is never covered', async ({ page })
   await serveSolo(page)
   await page.goto(`/stories/${ID}/play?lang=th`)
   await readUntilAnswer(page)
-  await page.getByRole('button', { name: /^แถเอง/ }).click()
 
   const face = await page.locator('[data-front="true"] img').boundingBox()
   const bubble = await page.locator('main [aria-live]').boundingBox()

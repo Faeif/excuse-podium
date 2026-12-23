@@ -17,6 +17,9 @@ export type SoloGame =
 
 type Decision = { kind: 'choice'; option: number } | { kind: 'say'; text: string }
 
+/** The player knows what they just said, so the story picks up at the reaction to it. */
+const firstBeat = ({ beats }: SoloTurnResponse) => (beats[0]?.who === 'you' ? 1 : 0)
+
 function resumed(id: string): SoloGame {
   const { turn } = readSoloSave(id)
   if (!turn) return { status: 'loading' }
@@ -33,7 +36,13 @@ export function useSoloGame(id: string) {
       const turn = await sendSoloMove(id, { locale, move })
       setGame(
         turn
-          ? { status: 'playing', turn, beat: 0, sending: 'no', newEnding: saveSoloTurn(id, turn) }
+          ? {
+              status: 'playing',
+              turn,
+              beat: firstBeat(turn),
+              sending: 'no',
+              newEnding: saveSoloTurn(id, turn),
+            }
           : { status: 'missing' },
       )
     },

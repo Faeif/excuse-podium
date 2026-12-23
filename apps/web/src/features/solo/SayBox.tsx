@@ -1,0 +1,150 @@
+import { matchesLiveWord, type SoloTurnResponse } from '@ep/contracts'
+import { normalizeLocale } from '@ep/i18n'
+import { useEffect, useId, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Button } from '../../ui/Button.tsx'
+import { TextArea } from '../../ui/Field.tsx'
+import { Sticker } from '../../ui/Sticker.tsx'
+import { canDictate } from './dictation.ts'
+import { type MicState, useDictation } from './useDictation.ts'
+
+export type Say = NonNullable<Extract<SoloTurnResponse['next'], { kind: 'answer' }>['say']>
+
+interface SayBoxProps {
+  storyId: string
+  say: Say
+  sending: boolean
+  /** Opens the microphone without a tap, for a player who is already talking. */
+  handsFree: boolean
+  onListen: () => void
+  onSay: (text: string, spoken: boolean) => void
+}
+
+/** Speak or type to the character. Speaking sends itself when the player stops talking. */
+export function SayBox({ storyId, say, sending, handsFree, onListen, onSay }: SayBoxProps) {
+  const { t, i18n } = useTranslation('solo')
+  const [text, setText] = useState('')
+  const [hasMic] = useState(canDictate)
+  const { mic, start, stop } = useDictation(storyId, normalizeLocale(i18n.language), {
+    onText: (heard) => setText(heard.slice(0, say.maxChars)),
+    onDone: (heard) => onSay(heard.slice(0, say.maxChars), true),
+  })
+  const micBusy = mic.status === 'opening' || mic.status === 'on' || mic.status === 'finishing'
+  const words = useId()
+  const ready = text.trim() !== '' && !sending && !micBusy
+  const problem = mic.status === 'failed' || mic.status === 'silent' ? mic.status : null
+
+  const listen = () => {
+    onListen()
+    setText('')
+    void start()
+  }
+  const listenRef = useRef(listen)
+  listenRef.current = listen
+  useEffect(() => {
+    if (handsFree) listenRef.current()
+  }, [handsFree])
+
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault()
+        if (ready) onSay(text.trim(), false)
+      }}
+      className="flex w-full flex-col gap-2"
+    >
+      <WordHints id={words} say={say} text={text} />
+      <div className="flex items-end gap-2">
+        <TextArea
+          rows={1}
+          value={text}
+          maxLength={say.maxChars}
+          readOnly={micBusy}
+          aria-label={t('placeholder', { name: say.to })}
+          aria-describedby={words}
+          placeholder={t(mic.status === 'on' ? 'mic.listening' : 'placeholder', { name: say.to })}
+          onChange={(event) => setText(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return
+            event.preventDefault()
+            event.currentTarget.form?.requestSubmit()
+          }}
+          className="field-sizing-content max-h-28 min-h-13 resize-none text-lead"
+        />
+        {hasMic && (text.trim() === '' || micBusy) ? (
+          <MicButton mic={mic} disabled={sending} onStart={listen} onStop={stop} />
+        ) : (
+          <Button type="submit" variant="danger" size="lg" disabled={!ready} className="shrink-0">
+            {t('send')}
+          </Button>
+        )}
+      </div>
+      {problem && (
+        <p role="alert" className="text-small text-cream">
+          {t(`mic.${problem}`)}
+        </p>
+      )}
+    </form>
+  )
+}
+
+function WordHints({ id, say, text }: { id: string; say: Say; text: string }) {
+  const { t } = useTranslation('solo')
+  return (
+    <div id={id} className="flex flex-col gap-0.5 text-small md:flex-row md:gap-4">
+      <p className="overflow-x-auto whitespace-nowrap text-cream">
+        <strong className="font-display text-saved">{t('bonusWords')}</strong>{' '}
+        {say.must.map(({ word, used }) => (
+          <span
+            key={word}
+            className={`mr-1 inline-block rounded-md px-1.5 ${used ? 'text-muted line-through' : matchesLiveWord(text, word) ? 'bg-saved text-ink' : 'bg-ink-soft'}`}
+          >
+            {word}
+          </span>
+        ))}
+      </p>
+      <p className="overflow-x-auto whitespace-nowrap text-cream-dim">
+        <strong className="font-display text-onair">{t('bannedWords')}</strong>{' '}
+        {say.banned.join(' · ')}
+      </p>
+    </div>
+  )
+}
+
+function MicButton({
+  mic,
+  disabled,
+  onStart,
+  onStop,
+}: {
+  mic: MicState
+  disabled: boolean
+  onStart: () => void
+  onStop: () => void
+}) {
+  const { t } = useTranslation('solo')
+  if (mic.status === 'on') {
+    return (
+      <Button variant="saved" size="lg" onClick={onStop} className="shrink-0">
+        <span
+          aria-hidden="true"
+          className="size-3 animate-pulse rounded-pill bg-onair motion-reduce:animate-none"
+        />
+        {t('mic.stop', { left: mic.left })}
+      </Button>
+    )
+  }
+  const waiting = mic.status === 'opening' || mic.status === 'finishing' ? mic.status : null
+  return (
+    <Button
+      variant="danger"
+      size="lg"
+      disabled={disabled || waiting !== null}
+      onClick={onStart}
+      className="shrink-0"
+    >
+      <Sticker id="sticker.mic" size="xs" />
+      {t(`mic.${waiting ?? 'start'}`)}
+    </Button>
+  )
+}

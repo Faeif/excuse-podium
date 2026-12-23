@@ -2,7 +2,7 @@ import type { SoloTurnResponse } from '@ep/contracts'
 import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
-import { buttonClass } from '../../ui/Button.tsx'
+import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Pill } from '../../ui/Pill.tsx'
 import { storyPath } from './storyPath.ts'
 
@@ -10,7 +10,17 @@ const FILL = ['bg-drama', 'bg-chaos'] as const
 const VALUE = ['text-drama', 'text-chaos'] as const
 
 /** Where the player is in the story and how close each meter is to its goal. */
-export function SoloHud({ storyId, turn }: { storyId: string; turn: SoloTurnResponse }) {
+export function SoloHud({
+  storyId,
+  turn,
+  soundOn,
+  onToggleSound,
+}: {
+  storyId: string
+  turn: SoloTurnResponse
+  soundOn: boolean
+  onToggleSound: () => void
+}) {
   const { t } = useTranslation('solo')
   const { now, total } = turn.act
   return (
@@ -20,6 +30,9 @@ export function SoloHud({ storyId, turn }: { storyId: string; turn: SoloTurnResp
         <h1 className="min-w-0 flex-1 truncate font-display text-label font-bold text-cream md:max-w-sm">
           {turn.title}
         </h1>
+        <Button variant="secondary" size="sm" aria-pressed={soundOn} onClick={onToggleSound}>
+          {t(soundOn ? 'sound.on' : 'sound.off')}
+        </Button>
         <Link href={storyPath(storyId)} className={buttonClass('secondary', 'sm')}>
           {t('leave')}
         </Link>

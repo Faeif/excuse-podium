@@ -7,6 +7,7 @@ import {
   PHASE_MIX,
 } from './mix.ts'
 import { resolveBgmUrl, StageAudioBank } from './music.ts'
+import { playPcmStream } from './pcmStream.ts'
 import { type Cue, playSfxOnBus, setMuted as setSfxMuted } from './sfx.ts'
 
 export interface MixerState {
@@ -263,6 +264,30 @@ export class HostAudioMixer {
     return this.state.phase === 'RECORD' || this.state.phase === 'CLOSED'
   }
 
+  /** Speaks a line as it streams in. False when it was cut off, blocked or never arrived. */
+  async playVoiceStream(url: string): Promise<boolean> {
+    const ctx = this.ensureUnlocked()
+    if (!ctx || !this.voiceGain || this.isSilentPhase()) return false
+    this.stopVoice()
+    const playbackId = this.voicePlaybackId
+    const abort = new AbortController()
+    this.activeVoiceAbort = abort
+    try {
+      await waitUntilAudible(ctx)
+      const res = await fetch(url, { signal: abort.signal })
+      if (!res.ok || !res.body || playbackId !== this.voicePlaybackId) return false
+      this.setVoiceActive(true)
+      return await playPcmStream(ctx, this.voiceGain, res.body, abort.signal)
+    } catch {
+      return false
+    } finally {
+      if (playbackId === this.voicePlaybackId) {
+        this.activeVoiceAbort = null
+        this.setVoiceActive(false)
+      }
+    }
+  }
+
   async playVoiceUrl(url: string, timeoutMs = 4000): Promise<boolean> {
     if (this.isSilentPhase()) return false
     const ctx = this.ensureUnlocked()
@@ -434,6 +459,17 @@ export class HostAudioMixer {
       }
     }
   }
+}
+
+const UNLOCK_TIMEOUT_MS = 400
+
+/** Browsers keep a page silent until it is touched; then a line must not wait forever. */
+async function waitUntilAudible(ctx: AudioContext): Promise<void> {
+  if (ctx.state === 'running') return
+  const timeout = new Promise<never>((_, reject) => {
+    setTimeout(() => reject(new Error('sound is blocked')), UNLOCK_TIMEOUT_MS)
+  })
+  await Promise.race([ctx.resume(), timeout])
 }
 
 function defaultCreateContext(): AudioContext | null {
