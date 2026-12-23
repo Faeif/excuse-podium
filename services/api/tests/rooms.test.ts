@@ -55,6 +55,11 @@ class FakeRoomStore {
     return this.kicked.get(code)?.has(playerId) ?? false
   }
 
+  close(code: string): void {
+    const cur = this.rooms.get(code)
+    if (cur) this.rooms.set(code, { ...cur, phase: 'CLOSED' })
+  }
+
   kick(code: string, playerId: string): void {
     const set = this.kicked.get(code) ?? new Set<string>()
     set.add(playerId)
@@ -324,6 +329,24 @@ describe('POST /api/rooms & POST /api/rooms/:code/join', () => {
       headers: { authorization: `Bearer ${tokens[0]}` },
     })
     expect(kickedRes.status).toBe(401)
+  })
+
+  test('a phone can ask whether a room is open before typing a name', async () => {
+    const { app, store } = makeTestApp()
+    const created = await app.request('/api/rooms', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ stageId: 'classroom-r301' }),
+    })
+    const { roomCode } = (await created.json()) as { roomCode: string }
+    const look = (code: string) => app.request(`/api/rooms/${code}`)
+
+    expect((await look(roomCode.toLowerCase())).status).toBe(204)
+    expect((await look('ZZZZ')).status).toBe(404)
+    expect((await look('not-a-code')).status).toBe(404)
+
+    store.close(roomCode)
+    expect((await look(roomCode)).status).toBe(409)
   })
 
   test('enforces ROOM_FULL capacity and 429 RATE_LIMITED', async () => {

@@ -4,6 +4,7 @@ import { motion } from 'motion/react'
 import { type ReactNode, useEffect } from 'react'
 import { preload } from 'react-dom'
 import { useTranslation } from 'react-i18next'
+import { keepThaiWords } from '../../lib/thaiWrap.ts'
 import { SceneCast } from '../../stage/SceneCast.tsx'
 import { Pill, type PillTone } from '../../ui/Pill.tsx'
 
@@ -105,7 +106,9 @@ export function SoloLine({ turn, beat: at }: { turn: SoloTurnResponse; beat: num
     return (
       <div className="flex w-full max-w-3xl flex-col gap-2 rounded-card bg-ink/80 p-4">
         {asked && <Asked text={asked} className="text-marquee" />}
-        <p className="text-lead text-cream md:text-title">{beat.say}</p>
+        <p className="text-lead text-cream md:text-title">
+          <Script text={beat.say} />
+        </p>
       </div>
     )
   }
@@ -113,9 +116,18 @@ export function SoloLine({ turn, beat: at }: { turn: SoloTurnResponse; beat: num
     <Bubble>
       {asked && <Asked text={asked} className="text-ink/70" />}
       <Pill tone={NAME_TONES[index % NAME_TONES.length]}>{turn.cast[index]?.name}</Pill>
-      <p className="font-display text-lead font-bold md:text-title">“{beat.say}”</p>
+      <p className="font-display text-lead font-bold md:text-title">
+        “<Script text={beat.say} />”
+      </p>
     </Bubble>
   )
+}
+
+/** Stories mark stage directions with asterisks. */
+function Script({ text }: { text: string }) {
+  return keepThaiWords(text)
+    .split('*')
+    .map((part, index) => (index % 2 ? <em key={part}>{part}</em> : part))
 }
 
 function Asked({ text, className }: { text: string; className: string }) {

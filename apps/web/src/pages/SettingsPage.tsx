@@ -143,7 +143,7 @@ export function SettingsPage() {
                           value={pct}
                           aria-label={row.label}
                           onChange={(e) => row.onChange(Number(e.target.value) / 100)}
-                          className="col-span-6 h-2 cursor-pointer accent-marquee"
+                          className="col-span-6 h-11 cursor-pointer accent-marquee"
                         />
                         <span className="col-span-2 text-right font-display text-body font-bold tabular-nums text-cream-dim">
                           {pct}%

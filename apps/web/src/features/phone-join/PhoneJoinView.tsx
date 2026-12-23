@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { BrandLogo } from '../../ui/BrandLogo.tsx'
 import { Input } from '../../ui/Field.tsx'
-import { Button, Card, Sticker, Toast } from '../../ui/index.ts'
+import { Button, buttonClass, Card, Sticker, Toast } from '../../ui/index.ts'
 import { PhoneWaitingView } from './PhoneWaitingView.tsx'
 
 export interface PhoneJoinViewProps {
@@ -42,6 +42,8 @@ const AVATAR_POOL: readonly AssetId[] = [
   'avatar.x1-cat',
   'avatar.x2-bot',
 ]
+
+const ROOM_CHECK_TIMEOUT_MS = 5000
 
 const KNOWN_ERROR_CODES = new Set([
   'ROOM_FULL',
@@ -99,6 +101,7 @@ export function PhoneJoinView({
   const [submitting, setSubmitting] = useState(false)
   const [reconnecting, setReconnecting] = useState(false)
   const [errorCode, setErrorCode] = useState<string | null>(null)
+  const [closedDoor, setClosedDoor] = useState<string | null>(null)
 
   const activePlayer = externalManagedReconnect ? (externalPlayer ?? joinedPlayer) : joinedPlayer
   const isReconnecting = externalManagedReconnect ? externalReconnecting : reconnecting
@@ -150,6 +153,28 @@ export function PhoneJoinView({
       cancelled = true
     }
   }, [roomCode, fakeMode, externalManagedReconnect, base, onJoined])
+
+  useEffect(() => {
+    if (fakeMode || readStoredToken(roomCode)) return
+    const controller = new AbortController()
+    const giveUp = setTimeout(() => controller.abort(), ROOM_CHECK_TIMEOUT_MS)
+    setClosedDoor(null)
+    fetch(`${base}/api/rooms/${encodeURIComponent(roomCode)}`, {
+      signal: controller.signal,
+    })
+      .then((res) => {
+        if (controller.signal.aborted) return
+        if (res.status === 404) setClosedDoor('ROOM_NOT_FOUND')
+        if (res.status === 409) setClosedDoor('INVALID_PHASE')
+      })
+      .catch(() => {
+        // The join request itself reports a connection problem.
+      })
+    return () => {
+      clearTimeout(giveUp)
+      controller.abort()
+    }
+  }, [roomCode, fakeMode, base])
 
   const resolveErrorText = (code: string): string => {
     const safeCode = KNOWN_ERROR_CODES.has(code) ? code : 'UNKNOWN'
@@ -231,6 +256,21 @@ export function PhoneJoinView({
         fallbackAvatarId={selectedAvatarId}
         onLeave={handleLeave}
       />
+    )
+  }
+
+  if (closedDoor) {
+    return (
+      <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
+        <Sticker id="sticker.search" size="lg" />
+        <p className="font-display text-hero font-black tracking-widest text-marquee">{roomCode}</p>
+        <h1 role="alert" className="font-display text-title font-bold text-balance text-cream">
+          {resolveErrorText(closedDoor)}
+        </h1>
+        <Link href="/" className={buttonClass('primary', 'lg')}>
+          {t('phone.changeCode')}
+        </Link>
+      </div>
     )
   }
 
@@ -359,6 +399,9 @@ export function PhoneJoinView({
               {t('phone.roleJury')}
             </Button>
           </div>
+          <p className="-mt-1 text-center text-small text-cream-dim">
+            {t(`phone.roleHint.${preferredRole}`)}
+          </p>
 
           <Button
             type="submit"

@@ -2,6 +2,7 @@ import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
 import type { SabotageCardEntry } from '@ep/contracts'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { keepThaiWords } from '../../lib/thaiWrap.ts'
 import { Card } from '../../ui/Card.tsx'
 import { Pill } from '../../ui/Pill.tsx'
 
@@ -83,11 +84,11 @@ export function SituationCard({
       <p
         className={`break-words font-display leading-snug font-black ${compact ? 'text-body' : 'text-title'}`}
       >
-        {text}
+        {keepThaiWords(text)}
       </p>
       {twist && (
         <p className="break-words font-display text-body leading-snug font-bold text-onair">
-          {t('twist.line', { text: twist })}
+          {t('twist.line', { text: keepThaiWords(twist) })}
         </p>
       )}
     </Card>

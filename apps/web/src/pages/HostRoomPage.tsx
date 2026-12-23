@@ -93,7 +93,7 @@ export function HostRoomPage() {
   const snapshot = fakeMode ? fakeSnapshot : liveStream.snapshot
   const activePhase: FakeDisplayPhase = fakeMode ? fakePhase : (snapshot?.phase ?? 'LOBBY')
   const stageView = stageViewFor(snapshot ?? { stageId })
-  usePreloadExpressions(stageView?.spec.id)
+  usePreloadExpressions(stageView?.spec)
   const situation = snapshot ? situationText(snapshot) : undefined
   const activeSeat = snapshot?.activeDefendantSeat ?? null
   const turnResult = useMemo(() => {

@@ -1,6 +1,7 @@
 import type { SoloTurnResponse } from '@ep/contracts'
 import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
+import { keepThaiWords } from '../../lib/thaiWrap.ts'
 import { play } from '../../sfx/sfx.ts'
 import { SayBox } from './SayBox.tsx'
 
@@ -61,7 +62,7 @@ export function SoloAnswer({ answer, sending, onPick, ...talking }: SoloAnswerPr
                   {t(`tone.${tone}`)}
                 </span>
               )}
-              {label}
+              {keepThaiWords(label)}
             </button>
           </motion.li>
         ))}

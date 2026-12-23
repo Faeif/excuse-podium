@@ -24,6 +24,7 @@
       "tally": "CAP {{cap}} · SAVED {{saved}}",
       "alreadyVoted": "You already voted on this turn",
       "waiting": "Waiting for the next defendant",
+      "listening": "Hear the excuse first. You vote right after.",
       "error": "Could not submit vote. Please retry."
     },
     "react": {
@@ -57,7 +58,7 @@
       "rankLabel": "Rank #{{rank}}",
       "totalBonus": "Total Bonus +{{points}}",
       "predictHit": "Correct winner pick (+{{points}})",
-      "predictMiss": "Missed prediction (0)",
+      "predictMiss": "Wrong guess this time. Try again next round.",
       "predictNone": "No prediction sent (0)",
       "snipeSummary": "{{count}} snipes landed (+{{points}})",
       "rankBonus": "Rank {{rank}} bonus (+{{points}})",

@@ -45,7 +45,7 @@ export function JuryResult({
             {t('jury.result.rankLabel', { rank: me.rank })}
           </p>
         )}
-        {!loading && !errorText && (
+        {!loading && !errorText && totalBonus > 0 && (
           <p className="rounded-pill bg-ink px-4 py-1.5 font-display text-lead font-black text-marquee">
             {t('jury.result.totalBonus', { points: totalBonus })}
           </p>
@@ -86,7 +86,9 @@ export function JuryResult({
               {me && me.rankBonus > 0 && (
                 <p>{t('jury.result.rankBonus', { points: me.rankBonus, rank: me.rank })}</p>
               )}
-              <p>{t('jury.result.snipeSummary', { count: snipeCount, points: snipeBonus })}</p>
+              {snipeCount > 0 && (
+                <p>{t('jury.result.snipeSummary', { count: snipeCount, points: snipeBonus })}</p>
+              )}
             </div>
           </div>
 
@@ -129,7 +131,10 @@ export function JuryResult({
         </>
       )}
 
-      <Button size="lg" variant="primary" onClick={() => setLocation('/episodes')}>
+      <p className="text-center text-body text-cream-dim">
+        {t('results.waitForHost', { ns: 'host' })}
+      </p>
+      <Button variant="ghost" onClick={() => setLocation('/episodes')}>
         {t('jury.result.backToEpisodes')}
       </Button>
     </div>

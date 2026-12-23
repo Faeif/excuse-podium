@@ -51,12 +51,23 @@ def _challenge_bonus(
     return points if lead.challenge_done and not cheated else 0
 
 
-def _unheard_reply(prompt: CastPromptInput, locale: str) -> CastReply:
-    line = (
-        "เสียงไม่เข้าเลย กรรมการไม่ได้ยินที่คุณพูด รอบหน้าลองพิมพ์แทนนะ"
-        if locale == "th"
-        else "Your mic didn't reach us, so we couldn't hear that one. Try typing next time."
-    )
+_UNHEARD_LINES = {
+    "th": (
+        "เสียงไม่เข้าเลย กรรมการไม่ได้ยินที่คุณพูด รอบหน้าลองพิมพ์แทนนะ",
+        "เห็นปากขยับนะ แต่ไม่ได้ยินสักคำ",
+        "เงียบกริบขนาดนี้ จะให้เชื่ออะไรล่ะ",
+    ),
+    "en": (
+        "Your mic didn't reach us, so we couldn't hear that one. Try typing next time.",
+        "I saw your lips move, but I heard nothing.",
+        "That quiet? What am I supposed to believe?",
+    ),
+}
+
+
+def _unheard_reply(prompt: CastPromptInput, locale: str, place: int) -> CastReply:
+    lines = _UNHEARD_LINES["th" if locale == "th" else "en"]
+    line = lines[place % len(lines)]
     return CastReply(
         cast_id=prompt.cast_id,
         line=line,
@@ -165,7 +176,7 @@ class TurnPipeline:
 
         try:
             cast_replies = (
-                [_unheard_reply(prompt, req.locale) for prompt in prompts]
+                [_unheard_reply(prompt, req.locale, place) for place, prompt in enumerate(prompts)]
                 if _is_unheard(req)
                 else run_cast_fanout(
                     self._llm,

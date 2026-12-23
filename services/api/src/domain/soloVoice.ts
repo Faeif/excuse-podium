@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
+import { setTimeout as sleep } from 'node:timers/promises'
 import { Locale, type SoloTurnResponse } from '@ep/contracts'
 import type { StoryVoices } from '@ep/scenarios'
 import { z } from 'zod'
@@ -8,6 +9,8 @@ import { SONIOX_TTS_MODEL } from './voice.ts'
 export const SOLO_VOICE_SAMPLE_RATE = 24_000
 const LINE_TTL_MS = 24 * 60 * 60_000
 const SPEAK_TIMEOUT_MS = 25_000
+/** Only a few lines can be spoken at once, and each takes a second or two. */
+const BUSY_WAITS_MS = [300, 700, 1500]
 
 const SpokenLine = z
   .object({ text: z.string().min(1), voice: z.string().min(1), locale: Locale, expMs: z.number() })
@@ -68,18 +71,27 @@ export async function speakLine(
   hangUp: AbortSignal,
   fetchFn: typeof fetch = fetch,
 ): Promise<ReadableStream<Uint8Array> | null> {
-  const response = await fetchFn(SONIOX_TTS_REST_URL, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      model: SONIOX_TTS_MODEL,
-      language: locale,
-      voice,
-      audio_format: 'pcm_s16le',
-      sample_rate: SOLO_VOICE_SAMPLE_RATE,
-      text,
-    }),
-    signal: AbortSignal.any([hangUp, AbortSignal.timeout(SPEAK_TIMEOUT_MS)]),
-  })
-  return response.ok ? response.body : null
+  const signal = AbortSignal.any([hangUp, AbortSignal.timeout(SPEAK_TIMEOUT_MS)])
+  const ask = () =>
+    fetchFn(SONIOX_TTS_REST_URL, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: SONIOX_TTS_MODEL,
+        language: locale,
+        voice,
+        audio_format: 'pcm_s16le',
+        sample_rate: SOLO_VOICE_SAMPLE_RATE,
+        text,
+      }),
+      signal,
+    })
+  let response = await ask()
+  for (const waitMs of BUSY_WAITS_MS) {
+    if (response.status !== 429) break
+    await sleep(waitMs, undefined, { signal })
+    response = await ask()
+  }
+  if (!response.ok) throw new Error(`voice provider answered ${response.status}`)
+  return response.body
 }

@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { pickLocale } from '../../components/StageLorePanels.tsx'
+import { keepThaiWords } from '../../lib/thaiWrap.ts'
 import { play } from '../../sfx/sfx.ts'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Pill } from '../../ui/Pill.tsx'
@@ -51,9 +52,9 @@ export function SoloEnding({ storyId, ending, isNew, onRestart }: SoloEndingProp
       </motion.p>
       <div className="flex w-full max-w-2xl flex-col gap-3 rounded-card border-3 border-ink bg-cream p-5 text-ink shadow-stage">
         <h2 id="solo-ending" className="font-display text-title font-black md:text-heading">
-          {ending.title}
+          {keepThaiWords(ending.title)}
         </h2>
-        <p className="text-lead">{ending.text}</p>
+        <p className="text-lead">{keepThaiWords(ending.text)}</p>
       </div>
       <p className="flex flex-wrap items-center justify-center gap-2">
         {isNew && <Pill tone="marquee">{t('newEnding')}</Pill>}

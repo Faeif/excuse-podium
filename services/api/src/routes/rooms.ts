@@ -178,6 +178,10 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
     deps.createRateLimitPerMin ?? DEFAULT_CREATE_LIMIT_PER_MIN,
     60_000,
   )
+  const lookupLimiter = new SlidingWindowLimiter(
+    deps.joinRateLimitPerMin ?? DEFAULT_JOIN_LIMIT_PER_MIN,
+    60_000,
+  )
   const joinLimiter = new SlidingWindowLimiter(
     deps.joinRateLimitPerMin ?? DEFAULT_JOIN_LIMIT_PER_MIN,
     60_000,
@@ -224,6 +228,14 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
       }
     }
     throw new AppError(500, 'INTERNAL_ERROR')
+  })
+
+  app.get('/api/rooms/:code', async (c) => {
+    if (!lookupLimiter.allow(extractClientIp(c.req.raw))) throw new AppError(429, 'RATE_LIMITED')
+    const snapshot = await deps.store.getSnapshot(parseRoomCodeParam(c.req.param('code')))
+    if (!snapshot) throw new AppError(404, 'ROOM_NOT_FOUND')
+    if (snapshot.phase === 'CLOSED') throw new AppError(409, 'INVALID_PHASE')
+    return c.body(null, 204)
   })
 
   app.post('/api/rooms/:code/join', async (c) => {

@@ -1,6 +1,7 @@
 import { matchesLiveWord, RECORDING_LEVEL_INTERVAL_MS } from '@ep/contracts'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { keepThaiWords } from '../lib/thaiWrap.ts'
 import { play } from '../sfx/sfx.ts'
 import { createCaptureMeter } from './captureMeter.ts'
 import {
@@ -391,16 +392,16 @@ export function DefendantRecorder({
 
   const statusBadge =
     mode === 'recording'
-      ? 'REC'
+      ? t('voice.recorder.badge.recording')
       : mode === 'submitted'
-        ? 'SENT'
+        ? t('voice.recorder.badge.sent')
         : mode === 'waiting-ready'
           ? `${readyCount}/${totalDefendants}`
           : mode === 'mic-blocked'
-            ? 'MIC OFF'
+            ? t('voice.recorder.badge.micOff')
             : mode === 'typing'
-              ? 'TEXT'
-              : 'PREP'
+              ? t('voice.recorder.badge.typing')
+              : t('voice.recorder.badge.ready')
 
   return (
     <section
@@ -438,7 +439,7 @@ export function DefendantRecorder({
           <p className="font-display text-micro font-bold text-marquee">
             {t('voice.recorder.promptLabel')}
           </p>
-          <p className="mt-1 text-small text-cream">{situation}</p>
+          <p className="mt-1 text-small text-cream">{keepThaiWords(situation)}</p>
           {twist && (
             <p className="mt-1 text-small font-bold text-marquee">
               {t('twist.line', { ns: 'cards', text: twist })}

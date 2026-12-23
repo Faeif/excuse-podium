@@ -164,6 +164,7 @@ def test_unheard_recording_is_reported_not_judged_as_silence(stt: StubTranscribe
     result, heard = _judge(_voice_turn(), stt)
     assert heard == []
     assert all(r.fallback and r.provider == "unheard-fallback" for r in result.replies)
+    assert len({r.line for r in result.replies}) == len(result.replies)
     assert "ไม่ได้ยิน" in result.replies[0].line
 
 

@@ -34,6 +34,10 @@
     "roleLabel": "Choose role",
     "roleDefendant": "Defendant (On Stage)",
     "roleJury": "Jury (Sabotage)",
+    "roleHint": {
+      "defendant": "Go on stage and talk your way out of trouble.",
+      "jury": "No speaking. Throw cards at the speakers and guess who survives."
+    },
     "joinCta": "Join Room →",
     "joining": "Joining...",
     "reconnecting": "Reconnecting to your seat...",

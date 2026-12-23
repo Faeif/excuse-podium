@@ -33,4 +33,8 @@
   #root {
     @apply h-full bg-ink font-body text-cream;
   }
+  /* Keeps a focused field clear of the floating header and the phone menu. */
+  html {
+    @apply scroll-pt-20 scroll-pb-28 md:scroll-pb-10;
+  }
 }
