@@ -4,6 +4,7 @@ import {
   getCatalogEpisodeById,
   toPublicCatalogEpisode,
 } from '../../../packages/scenarios/src/catalog.ts'
+import { catalogRoomEpisode } from '../../../packages/scenarios/src/catalogRoom.ts'
 import { getSoloStory, loadSoloRules } from '../../../packages/scenarios/src/soloStory.ts'
 import { playSoloTurn } from '../../../services/api/src/domain/soloPlay.ts'
 
@@ -21,6 +22,12 @@ async function serveSolo(page: Page) {
     const { move } = SoloTurnRequest.parse(route.request().postDataJSON())
     return route.fulfill({ json: playSoloTurn(story, move, loadSoloRules()) })
   })
+}
+
+function getCatalogRoom() {
+  const room = catalogRoomEpisode(ID, 'th')
+  if (!room) throw new Error('missing story')
+  return room
 }
 
 const next = (page: Page) => page.getByRole('button', { name: 'ต่อไป', exact: true })
@@ -100,4 +107,16 @@ test('the next button holds still while the pointer rests elsewhere', async ({ p
   await page.mouse.move(20, 300)
   // A trial click only passes once the button has stopped moving.
   await next(page).click({ trial: true, timeout: 10_000 })
+})
+
+test('a story can be opened as a room for friends', async ({ page }) => {
+  await serveSolo(page)
+  const room = getCatalogRoom()
+  await page.route('**/api/shared-episodes/*', (route) => route.fulfill({ json: room.episode }))
+  await page.goto(`/stories/${ID}?lang=th`)
+  const friends = page.getByRole('link', { name: 'เล่นกับเพื่อน' })
+  expect((await friends.boundingBox())?.height).toBeGreaterThanOrEqual(44)
+  await friends.click()
+  await expect(page).toHaveURL(new RegExp(`/room/new/setup\\?stage=${ID}`))
+  await expect(page.getByText(room.episode.text.title).first()).toBeVisible()
 })

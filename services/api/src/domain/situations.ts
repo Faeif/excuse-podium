@@ -1,10 +1,7 @@
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { type RoomSnapshot, Slug, StageSpec } from '@ep/contracts'
-
-/** A player-made episode has one situation; the worker looks it up under the same id. */
-const CREATED_SITUATION_ID = 's1'
+import { episodeSituations, type RoomSnapshot, Slug, StageSpec } from '@ep/contracts'
 
 const cache = new Map<string, readonly string[]>()
 
@@ -24,7 +21,8 @@ export function loadSituationIds(stageId: string): readonly string[] {
 export function roomSituationIds(
   room: Pick<RoomSnapshot, 'stageId' | 'customEpisode'>,
 ): readonly string[] {
-  return room.customEpisode ? [CREATED_SITUATION_ID] : loadSituationIds(room.stageId)
+  if (!room.customEpisode) return loadSituationIds(room.stageId)
+  return episodeSituations(room.customEpisode).map((_, index) => `s${index + 1}`)
 }
 
 /** Walks a per-room shuffle, so nothing repeats until every id has been played. */

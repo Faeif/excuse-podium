@@ -380,6 +380,10 @@ class SharedEpisodeContract(_StrictContractModel):
     backdrop: str = Field(pattern=r"^[a-z]+(?:\.[a-z0-9-]+)+$")
     cast: list[CreatedCastMemberContract] = Field(min_length=1, max_length=3)
     text: CreatedEpisodeTextContract
+    roundSituations: (
+        list[Annotated[str, StringConstraints(strip_whitespace=True, min_length=8, max_length=300)]]
+        | None
+    ) = Field(default=None, min_length=1, max_length=8)
 
 
 class RoomSnapshotContract(_StrictContractModel):

@@ -1,5 +1,6 @@
 import {
   DeckContent,
+  episodeSituations,
   type RoomSnapshot,
   type SharedEpisode,
   StageContent,
@@ -36,10 +37,14 @@ export const stages: StageView[] = Object.entries(specs)
 
 type RoomStage = Pick<RoomSnapshot, 'stageId' | 'customEpisode'>
 
+const createdSituations = (episode: SharedEpisode): Record<string, string> =>
+  Object.fromEntries(episodeSituations(episode).map((text, index) => [`s${index + 1}`, text]))
+
 function createdStageView(episode: SharedEpisode): StageView {
   const { shareSlug: id, backdrop, cast, text } = episode
+  const situations = createdSituations(episode)
   return {
-    spec: { id, backdrop, cast, situations: ['s1'] },
+    spec: { id, backdrop, cast, situations: Object.keys(situations) },
     text: {
       title: text.title,
       tagline: text.tagline,
@@ -49,7 +54,7 @@ function createdStageView(episode: SharedEpisode): StageView {
           { name, criterion: bio },
         ]),
       ),
-      situations: { s1: text.situation },
+      situations,
       words: { must: [], banned: [] },
     },
   }
@@ -63,7 +68,9 @@ export function stageViewFor({ stageId, customEpisode }: RoomStage): StageView |
 export function situationText(
   room: RoomStage & Pick<RoomSnapshot, 'situationId'>,
 ): string | undefined {
-  if (room.customEpisode) return room.customEpisode.text.situation
+  if (room.customEpisode) {
+    return createdSituations(room.customEpisode)[room.situationId ?? 's1']
+  }
   if (!room.situationId) return undefined
   return stages.find((stage) => stage.spec.id === room.stageId)?.text.situations[room.situationId]
 }

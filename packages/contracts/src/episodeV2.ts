@@ -10,6 +10,8 @@ import {
 } from './episode.ts'
 import { AssetId, CastMember, Locale, Slug, StageSpec } from './scenario.ts'
 
+const ROOM_SITUATION_MAX = 300
+
 const line = (max: number, min = 1) => z.string().trim().min(min).max(max)
 
 export const StoryBoard = z
@@ -80,8 +82,14 @@ export const SharedEpisode = z.object({
   backdrop: AssetId,
   cast: z.array(CastMember).min(1).max(3),
   text: CreatedEpisodeText,
+  /** One per round, for a story with more than the single situation in its text. */
+  roundSituations: z.array(line(ROOM_SITUATION_MAX, 8)).min(1).max(8).optional(),
 })
 export type SharedEpisode = z.infer<typeof SharedEpisode>
+
+/** In order: the first is `s1`, the next `s2`. The worker numbers them the same way. */
+export const episodeSituations = ({ roundSituations, text }: SharedEpisode): readonly string[] =>
+  roundSituations ?? [text.situation]
 
 export const StoryDecision = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('vote'), meters: z.record(z.string(), z.number().finite()) }),
