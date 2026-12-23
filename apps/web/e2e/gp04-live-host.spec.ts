@@ -50,6 +50,18 @@ test('live host renders ShowtimeStage when a real turn.scored SSE event arrives'
   const stage = page.getByLabel('Showtime Stage')
   await expect(stage).toBeVisible()
   await expect(stage.locator('[data-front="true"]')).toHaveCount(1)
+  await expect(stage.locator('mark')).toHaveText('Wi-Fi')
+  await expect(stage.getByText('ไม่เชื่อ!')).toHaveCount(0)
+  await expect(stage.getByText(/600/)).toHaveCount(0)
+  if (process.env.SHOT_DIR)
+    await page.screenshot({ path: `${process.env.SHOT_DIR}/beat-excuse.png` })
+
+  await expect(stage.getByText('ไม่เชื่อ!')).toBeVisible()
+  await expect(stage.getByText('600 / 1000')).toBeVisible()
+  if (process.env.SHOT_DIR) {
+    await page.waitForTimeout(2500)
+    await page.screenshot({ path: `${process.env.SHOT_DIR}/beat-verdict.png` })
+  }
   const speaker = await stage.locator('[data-front="true"] img').boundingBox()
   expect(speaker?.height).toBeGreaterThan((page.viewportSize()?.height ?? 0) * 0.6)
 })

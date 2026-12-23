@@ -37,6 +37,9 @@ import { Pill } from '../ui/Pill.tsx'
 import { StageFrame } from '../ui/StageFrame.tsx'
 import { Sticker } from '../ui/Sticker.tsx'
 
+/** Long enough to read a 15-second excuse from the back of the room. */
+const EXCUSE_READING_MS = 3_000
+
 export function HostRoomPage() {
   const { t } = useTranslation()
   const { t: tCards } = useTranslation('cards')
@@ -117,7 +120,7 @@ export function HostRoomPage() {
     })
     mixer.setClarityOptions({ autoDuckOnVoice: prefs.autoDuckOnVoice })
   }, [mixer, prefs.autoDuckOnVoice, prefs.musicVolume, prefs.sfxVolume, prefs.voiceVolume])
-  const [livePlaybackMs, setLivePlaybackMs] = useState(0)
+  const [shownTurnId, setShownTurnId] = useState<string | null>(null)
   const [liveCastSpeaking, setLiveCastSpeaking] = useState(false)
   const [textModeForced, setTextModeForced] = useState(false)
   const [replayNonce, setReplayNonce] = useState(0)
@@ -184,31 +187,17 @@ export function HostRoomPage() {
     [fakeMode, roomCode],
   )
 
+  const judgedTurnId =
+    activePhase === 'SHOWTIME' && !snapshot?.recordingWindow ? turnResult?.turnId : undefined
+  const verdictShown = judgedTurnId !== undefined && shownTurnId === judgedTurnId
   useEffect(() => {
-    if (fakeMode || activePhase !== 'SHOWTIME' || snapshot?.recordingWindow || !turnResult) {
-      setLivePlaybackMs(0)
-      setLiveCastSpeaking(false)
-      return
-    }
-    const startedAt = performance.now() + replayNonce * 0
-    let rafId = 0
-    const step = (now: number) => {
-      setLivePlaybackMs(Math.max(0, Math.round(now - startedAt)))
-      rafId = requestAnimationFrame(step)
-    }
-    rafId = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(rafId)
-  }, [activePhase, fakeMode, replayNonce, snapshot?.recordingWindow, turnResult])
+    if (!judgedTurnId) return
+    const timer = setTimeout(() => setShownTurnId(judgedTurnId), EXCUSE_READING_MS)
+    return () => clearTimeout(timer)
+  }, [judgedTurnId])
 
   useEffect(() => {
-    if (
-      fakeMode ||
-      !audioEnabled ||
-      audioMuted ||
-      activePhase !== 'SHOWTIME' ||
-      snapshot?.recordingWindow ||
-      !turnResult?.leadTtsAudioKey
-    ) {
+    if (fakeMode || !audioEnabled || audioMuted || !verdictShown || !turnResult?.leadTtsAudioKey) {
       return
     }
     const playKey = `${turnResult.turnId}:${replayNonce}`
@@ -229,18 +218,9 @@ export function HostRoomPage() {
       cancelled = true
       setLiveCastSpeaking(false)
     }
-  }, [
-    activePhase,
-    audioEnabled,
-    audioMuted,
-    fakeMode,
-    mixer,
-    roomCode,
-    snapshot?.recordingWindow,
-    turnResult,
-    replayNonce,
-  ])
+  }, [audioEnabled, audioMuted, fakeMode, mixer, roomCode, verdictShown, turnResult, replayNonce])
 
+  const scoreHeld = cues.serial?.kind === 'score' && judgedTurnId !== undefined && !verdictShown
   const heardSerial = useRef<number | null>(null)
   const heardParallel = useRef(new Set<number>())
   const recording = Boolean(snapshot?.recordingWindow)
@@ -260,7 +240,7 @@ export function HostRoomPage() {
   }, [fakeMode, mixer])
   useEffect(() => {
     if (!audioEnabled || fakeMode) return
-    const seq = cues.serial?.event.seq ?? null
+    const seq = scoreHeld ? null : (cues.serial?.event.seq ?? null)
     if (seq !== null && seq !== heardSerial.current) {
       mixer.playSfx(cues.serial?.kind === 'score' ? 'sting' : 'whoosh')
     }
@@ -269,7 +249,7 @@ export function HostRoomPage() {
       if (!heardParallel.current.has(cue.event.seq) && cue.kind === 'card') mixer.playSfx('whoosh')
     }
     heardParallel.current = new Set(cues.parallel.map((cue) => cue.event.seq))
-  }, [audioEnabled, cues, fakeMode, mixer])
+  }, [audioEnabled, cues, fakeMode, mixer, scoreHeld])
 
   const phaseDesc =
     activePhase === 'LOBBY'
@@ -316,7 +296,7 @@ export function HostRoomPage() {
           onComplete={fakeMode ? () => setFakePhase('SABOTAGE') : onSerialComplete}
         />
 
-        {!snapshot?.recordingWindow && cues.serial?.kind === 'score' && (
+        {!snapshot?.recordingWindow && cues.serial?.kind === 'score' && !scoreHeld && (
           <motion.div
             key={cues.serial.event.seq}
             aria-hidden="true"
@@ -371,22 +351,22 @@ export function HostRoomPage() {
                 defendantSeat={turnResult.seat}
                 durationSeconds={snapshot?.rules.seconds.record ?? 15}
                 believabilityPole={snapshot?.believabilityPole ?? 24}
-                playbackMs={fakeMode ? 4000 : livePlaybackMs}
-                phase="verdict"
-                tokens={[]}
+                phase={verdictShown ? 'verdict' : 'excuse'}
                 result={turnResult}
                 isCastSpeaking={fakeMode ? true : liveCastSpeaking}
                 getVoiceRmsLevel={fakeMode ? undefined : getVoiceRmsLevel}
-                scoreChips={(snapshot?.scores ?? []).map((s, idx) => ({
-                  playerId: s.playerId,
-                  displayName:
-                    snapshot?.players.find((p) => p.id === s.playerId)?.displayName ??
-                    t('pages.hostRoom.defaultPlayer', { index: idx + 1 }),
-                  totalScore: s.totalScore,
-                  mysteryHidden: s.mysteryHidden,
-                  active:
-                    snapshot?.players.find((p) => p.id === s.playerId)?.seat === turnResult.seat,
-                }))}
+                scoreChips={(snapshot?.scores ?? []).map((s, idx) => {
+                  const player = snapshot?.players.find((p) => p.id === s.playerId)
+                  const active = player?.seat === turnResult.seat
+                  return {
+                    playerId: s.playerId,
+                    displayName:
+                      player?.displayName ?? t('pages.hostRoom.defaultPlayer', { index: idx + 1 }),
+                    totalScore: s.totalScore,
+                    mysteryHidden: s.mysteryHidden || (active && !verdictShown),
+                    active,
+                  }
+                })}
                 reactions={liveStream.reactions}
                 onNext={fakeMode ? () => setFakePhase('RESULTS') : undefined}
               />
