@@ -33,7 +33,7 @@ function CastLineup({ stage }: { stage: StageView }) {
               initial={{ y: '30%', opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ type: 'spring', stiffness: 220, damping: 20, delay: index * 0.07 }}
-              className={`h-auto shrink-0 ${isLead ? 'z-10 w-1/2' : 'w-2/5'} ${index > 0 ? '-ml-10 lg:-ml-16' : ''}`}
+              className={`h-auto shrink-0 ${isLead ? 'z-10 w-1/2 lg:w-[68%]' : 'w-2/5 lg:w-1/2'} ${index > 0 ? '-ml-10 lg:-ml-28' : ''}`}
             />
           )
         )

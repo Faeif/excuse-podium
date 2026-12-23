@@ -19,13 +19,15 @@ export function EpisodesPage() {
 
   return (
     <StageFrame>
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-8 max-sm:gap-5">
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="font-display text-display font-bold text-balance text-cream">
+            <h1 className="font-display text-title font-bold text-balance text-cream sm:text-display">
               {t('pages.episodes.heading')}
             </h1>
-            <p className="mt-1 text-body text-cream-dim">{t('pages.episodes.subtitle')}</p>
+            <p className="mt-1 text-body text-cream-dim max-sm:hidden">
+              {t('pages.episodes.subtitle')}
+            </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 max-sm:hidden">
             {import.meta.env.DEV && (
@@ -76,15 +78,14 @@ function Spotlight({ stage }: { stage: StageView }) {
           </h2>
           <p className="mt-1 text-lead text-cream-dim">{stage.text.tagline}</p>
         </div>
-        <CastSummary stage={stage} />
-        <div className="flex w-full flex-wrap gap-3">
-          <Button size="lg" className="max-sm:w-full" onClick={() => setSetupOpen(true)}>
+        <div className="max-sm:hidden">
+          <CastSummary stage={stage} />
+        </div>
+        <div className="flex w-full gap-3">
+          <Button size="lg" className="max-sm:flex-1" onClick={() => setSetupOpen(true)}>
             {t('pages.detail.hostPartyCta')}
           </Button>
-          <Link
-            href={`/episodes/${stage.spec.id}`}
-            className={`${buttonClass('secondary', 'lg')} max-sm:w-full`}
-          >
+          <Link href={`/episodes/${stage.spec.id}`} className={buttonClass('secondary', 'lg')}>
             {t('pages.episodes.detailsCta')}
           </Link>
         </div>

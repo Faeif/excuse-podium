@@ -11,7 +11,7 @@ import {
   SupportingCastPanel,
 } from '../components/StageLorePanels.tsx'
 import { type StageView, stages } from '../content.ts'
-import { CastAvatar, EpisodeBanner } from '../features/episodes/EpisodeCast.tsx'
+import { castPortrait, EpisodeBanner } from '../features/episodes/EpisodeCast.tsx'
 import { ModePills } from '../features/episodes/ModePills.tsx'
 import { RoomSetup } from '../features/room-setup/RoomSetup.tsx'
 import { usePlayModes } from '../features/room-setup/usePlayModes.ts'
@@ -110,7 +110,7 @@ export function EpisodeDetailPage() {
 
   return (
     <StageFrame>
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-8">
         <Link
           href="/episodes"
           className="inline-flex min-h-11 items-center self-start font-display text-label font-bold text-cream-dim hover:text-marquee"
@@ -120,10 +120,11 @@ export function EpisodeDetailPage() {
 
         <EpisodeHero stage={stage} />
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <CastPersonalities stage={stage} />
+        <CastPersonalities stage={stage} />
+        <SituationList stage={stage} />
 
-          <div className="flex flex-col gap-4 lg:col-span-7">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <div className="flex flex-col gap-4">
             {/* Khui AI-inspired BGM Mini Player Card */}
             <BgmPlayerCard
               spec={bgmSpec}
@@ -152,7 +153,8 @@ export function EpisodeDetailPage() {
               />
               <span className="text-micro text-cream-dim">{t('pages.detail.nameHint')}</span>
             </label>
-
+          </div>
+          <div className="flex flex-col gap-4">
             {loreState.status === 'offline' && (
               <p
                 role="status"
@@ -230,45 +232,86 @@ function EpisodeHero({ stage }: { stage: StageView }) {
   )
 }
 
+const CAST_TONE = [
+  { art: 'bg-logic', shadow: 'shadow-offset-logic' },
+  { art: 'bg-chaos', shadow: 'shadow-offset-chaos' },
+  { art: 'bg-drama', shadow: 'shadow-offset-drama' },
+] as const
+
 function CastPersonalities({ stage }: { stage: StageView }) {
   const { t } = useTranslation()
   return (
-    <section className="lg:col-span-5">
+    <section>
       <h2 className="mb-4 font-display text-title font-bold text-cream">
         {t('pages.detail.castHeading')}
       </h2>
-      <ul className="flex flex-col gap-3">
+      <ul className="grid gap-5 md:grid-cols-3">
         {stage.spec.cast.map(({ id, asset, role }, index) => {
           const member = stage.text.cast[id]
+          const art = castPortrait(asset, 512)
+          const tone = CAST_TONE[index % CAST_TONE.length] ?? CAST_TONE[0]
           if (!member) return null
           return (
             <motion.li
               key={id}
-              initial={{ x: -24, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{
-                type: 'spring',
-                stiffness: 260,
-                damping: 24,
-                delay: 0.1 + index * 0.07,
-              }}
-              className="flex items-center gap-4 rounded-card border-2 border-ink-soft bg-ink-soft p-3"
+              initial={{ y: 24, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 24, delay: index * 0.07 }}
+              className={`flex overflow-hidden rounded-card border-3 border-ink bg-cream text-ink md:flex-col ${tone.shadow}`}
             >
-              <CastAvatar asset={asset} className="size-20 rounded-md" />
-              <div className="min-w-0 flex-1">
-                <p className="font-display text-lead font-bold text-cream">{member.name}</p>
-                <p className="text-small text-cream-dim">
+              <div className={`w-2/5 shrink-0 overflow-hidden md:h-52 md:w-full ${tone.art}`}>
+                {art && (
+                  <img
+                    src={art}
+                    alt=""
+                    width={512}
+                    height={512}
+                    loading="lazy"
+                    className="size-full origin-top scale-125 object-cover object-top md:scale-100 md:object-contain md:object-bottom"
+                  />
+                )}
+              </div>
+              <div className="min-w-0 flex-1 p-4">
+                <h3 className="font-display text-lead font-black">{member.name}</h3>
+                <p className="text-label text-muted-on-cream">
                   {t(`episodes.${role}`, { ns: 'entry' })}
                 </p>
-                <p className="mt-1.5 text-label text-cream">
+                <p className="mt-2 text-body">
                   {t('pages.detail.criterionLabel')}{' '}
-                  <strong className="font-display text-marquee">{member.criterion}</strong>
+                  <strong className="font-display">{member.criterion}</strong>
                 </p>
               </div>
             </motion.li>
           )
         })}
       </ul>
+    </section>
+  )
+}
+
+function SituationList({ stage }: { stage: StageView }) {
+  const { t } = useTranslation()
+  return (
+    <section>
+      <h2 className="mb-4 font-display text-title font-bold text-cream">
+        {t('pages.detail.situationsHeading', { count: stage.spec.situations.length })}
+      </h2>
+      <ol className="grid gap-3 sm:grid-cols-2">
+        {stage.spec.situations.map((id, index) => (
+          <li
+            key={id}
+            className="flex items-center gap-4 rounded-card border-2 border-cream/15 bg-ink-soft px-4 py-3"
+          >
+            <span
+              aria-hidden="true"
+              className="font-display text-display font-black text-marquee italic"
+            >
+              {index + 1}
+            </span>
+            <span className="text-body text-cream">{stage.text.situations[id]}</span>
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }
