@@ -14,7 +14,7 @@ test('navigates catalog -> episode detail -> create remix -> settings -> privacy
   await expect(page.getByLabel('แผงควบคุมเพลงพื้นหลัง')).toBeVisible()
 
   await page.getByRole('link', { name: /ก๊อปไปแก้/ }).click()
-  await expect(page).toHaveURL(/\/create\?remixOf=/)
+  await expect(page).toHaveURL(/\/create\/party\?remixOf=/)
   await expect(page.getByText('ก๊อปเฉพาะโครง · ไม่สปอยล์')).toBeVisible()
 
   await page.goto('/settings')

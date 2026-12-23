@@ -1,0 +1,124 @@
+import { type CreatedStory, CREATED_STORY_LIMITS as LIMITS } from '@ep/contracts'
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Button } from '../../ui/Button.tsx'
+import { Input } from '../../ui/Field.tsx'
+import { Choice, Labelled } from './Labelled.tsx'
+import type { Edit } from './storyEdit.ts'
+import { useStudioContext } from './studioContext.ts'
+
+const ROUNDS = ['1', '2', '3', '4', '5'] as const
+
+const patchRules =
+  (patch: Partial<CreatedStory['rules']>): Edit =>
+  (story) => ({ ...story, rules: { ...story.rules, ...patch } })
+
+/** The name of the story and how hard it is to talk anyone round. */
+export function RulesPanel() {
+  const { story, edit } = useStudioContext()
+  const { t } = useTranslation('studio')
+  const { rules, title, tagline } = story
+  return (
+    <>
+      <Labelled label={t('rules.title')}>
+        <Input
+          value={title}
+          maxLength={LIMITS.title}
+          onChange={(event) => {
+            const next = event.target.value
+            edit((current) => ({ ...current, title: next }), 'title')
+          }}
+        />
+      </Labelled>
+      <Labelled label={t('rules.tagline')}>
+        <Input
+          value={tagline}
+          maxLength={LIMITS.tagline}
+          onChange={(event) => {
+            const next = event.target.value
+            edit((current) => ({ ...current, tagline: next }), 'tagline')
+          }}
+        />
+      </Labelled>
+      <Choice
+        label={t('rules.judge')}
+        value={rules.judge}
+        options={(['ai', 'words'] as const).map((value) => ({
+          value,
+          text: t(`rules.judges.${value}`),
+        }))}
+        onPick={(judge) => edit(patchRules({ judge }))}
+      />
+      <p className="text-small text-cream-dim">{t(`rules.judgeHint.${rules.judge}`)}</p>
+      <Choice
+        label={t('rules.strictness')}
+        value={rules.strictness}
+        options={(['easy', 'normal', 'strict'] as const).map((value) => ({
+          value,
+          text: t(`rules.strict.${value}`),
+        }))}
+        onPick={(strictness) => edit(patchRules({ strictness }))}
+      />
+      {rules.judge === 'ai' && (
+        <Choice
+          label={t('rules.rounds')}
+          value={ROUNDS[rules.rounds - 1]}
+          options={ROUNDS.map((value) => ({ value, text: value }))}
+          onPick={(value) => edit(patchRules({ rounds: Number(value) }))}
+        />
+      )}
+      <WordList kind="must" />
+      <WordList kind="banned" />
+    </>
+  )
+}
+
+function WordList({ kind }: { kind: 'must' | 'banned' }) {
+  const { story, edit } = useStudioContext()
+  const { t } = useTranslation('studio')
+  const [word, setWord] = useState('')
+  const words = story.words[kind]
+  const set = (next: string[]) =>
+    edit((current) => ({ ...current, words: { ...current.words, [kind]: next } }))
+  const isFull = words.length >= LIMITS.words
+  const add = word.trim()
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault()
+        if (!add || isFull || words.includes(add)) return
+        set([...words, add])
+        setWord('')
+      }}
+      className="flex flex-col gap-2"
+    >
+      <Labelled label={t(`rules.${kind}`)}>
+        <span className="flex gap-2">
+          <Input
+            value={word}
+            maxLength={LIMITS.word}
+            disabled={isFull}
+            onChange={(event) => setWord(event.target.value)}
+          />
+          <Button type="submit" size="sm" variant="secondary" disabled={!add || isFull}>
+            {t('rules.addWord')}
+          </Button>
+        </span>
+      </Labelled>
+      <ul className="flex flex-wrap gap-2">
+        {words.map((item) => (
+          <li key={item}>
+            <button
+              type="button"
+              aria-label={t('rules.removeWord', { word: item })}
+              onClick={() => set(words.filter((other) => other !== item))}
+              className={`min-h-11 cursor-pointer rounded-pill border-2 px-3 text-label focus-visible:outline-3 focus-visible:outline-cream ${kind === 'must' ? 'border-saved text-saved' : 'border-onair text-onair'}`}
+            >
+              {item} ✕
+            </button>
+          </li>
+        ))}
+      </ul>
+    </form>
+  )
+}

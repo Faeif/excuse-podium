@@ -6,6 +6,7 @@ const ROUTES = [
   '/episodes',
   '/episodes/classroom-r301',
   '/create',
+  '/create/party',
   '/settings',
   '/terms',
 ]

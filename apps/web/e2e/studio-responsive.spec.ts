@@ -1,0 +1,181 @@
+import { CreatedStory, type SavedStory } from '@ep/contracts'
+import { expect, type Page, test } from '@playwright/test'
+import { copyWrittenStory } from '../../../packages/scenarios/src/storyCopy.ts'
+
+const ID = '55555555-5555-4555-8555-555555555555'
+const SLUG = '66666666-6666-4666-8666-666666666666'
+const SESSION = {
+  user: { id: 'u1', name: 'Mint', email: 'mint@example.com' },
+  session: { id: 's', userId: 'u1' },
+}
+
+/** Keeps the story the way the server would, and says what was sent to it. */
+async function account(page: Page, { finished = false } = {}) {
+  let saved: SavedStory | null = null
+  await page.route('**/api/auth/get-session', (route) => route.fulfill({ json: SESSION }))
+  await page.route('**/api/my-stories', (route) => {
+    if (route.request().method() === 'GET') return route.fulfill({ json: [] })
+    const draft = CreatedStory.parse(route.request().postDataJSON())
+    saved = { id: ID, slug: SLUG, draft, finished, version: null }
+    return route.fulfill({ status: 201, json: saved })
+  })
+  await page.route(`**/api/my-stories/${ID}`, (route) => {
+    if (!saved) return route.fulfill({ status: 404, json: {} })
+    if (route.request().method() === 'PUT') {
+      saved = { ...saved, draft: CreatedStory.parse(route.request().postDataJSON()) }
+    }
+    return route.fulfill({ json: saved })
+  })
+  await page.route(`**/api/my-stories/${ID}/publish`, (route) =>
+    route.fulfill({ json: { ...saved, version: 1 } }),
+  )
+  return () => saved?.draft
+}
+
+const tab = (page: Page, name: string) =>
+  page.getByRole('navigation', { name: 'ส่วนของเรื่อง' }).getByRole('button', { name })
+const panel = (page: Page) => page.getByRole('region', { name: /ฉาก|ตัวละคร|หลอดใจ|กติกา/ })
+
+async function writeWholeStory(page: Page) {
+  await page.getByLabel('บทที่ 1', { exact: true }).fill('เค้กแม่หายไป')
+  await page.keyboard.press('Enter')
+  await page.keyboard.type('ใครกินบอกมา')
+  await expect(page.getByLabel('บทที่ 2', { exact: true })).toHaveValue('ใครกินบอกมา')
+  await page.getByRole('button', { name: 'ให้ผู้เล่นตอบ' }).click()
+  await page.getByLabel('คำตอบ', { exact: true }).first().pressSequentially('แมวกิน')
+  await page.getByRole('button', { name: 'ขึ้นมาก' }).first().click()
+  await page.getByLabel('คำตอบ', { exact: true }).last().fill('ขอโทษครับ')
+  await tab(page, 'ตัวละคร').click()
+  await page.getByLabel(/^นิสัย/).fill('ดุแต่ใจอ่อนเรื่องแมว')
+  await tab(page, 'ฉากจบ').click()
+  await page.getByLabel('ชื่อฉากจบ').fill('แม่ให้อภัย')
+  await page.getByLabel('เกิดอะไรขึ้น').fill('แม่หัวเราะ')
+  await page.getByRole('button', { name: /ยังไม่มีชื่อ.*ที่เหลือทั้งหมด/ }).click()
+  await page.getByLabel('ชื่อฉากจบ').fill('ล้างจาน')
+  await page.getByLabel('เกิดอะไรขึ้น').fill('ล้างทั้งเดือน')
+  await tab(page, 'กติกา').click()
+  await page.getByLabel('ชื่อเรื่อง').fill('เค้กของแม่')
+  await page.getByLabel('คำโปรย').fill('ใครกินเค้ก')
+}
+
+test('a story is written, saved by itself and published', async ({ page }) => {
+  const stored = await account(page, { finished: true })
+  await page.goto('/create/new')
+  await writeWholeStory(page)
+  await expect(page).toHaveURL(new RegExp(`/create/${ID}$`))
+  await expect(page.getByRole('status').filter({ hasText: 'บันทึกแล้ว' })).toBeVisible()
+  expect(stored()?.title).toBe('เค้กของแม่')
+  await expect(page.getByLabel('คำโปรย')).toHaveValue('ใครกินเค้ก')
+
+  await page.getByRole('button', { name: /^เผยแพร่/ }).click()
+  await page.getByRole('button', { name: 'เผยแพร่และรับลิงก์' }).click()
+  await expect(page.getByText(`/s/${SLUG}`)).toBeVisible()
+})
+
+test('what is missing is named, and tapping it goes there', async ({ page }) => {
+  await account(page)
+  await page.goto('/create/new')
+  await page.getByRole('button', { name: 'ลองเล่น' }).click()
+  const dialog = page.getByRole('dialog', { name: 'เผยแพร่เรื่องนี้' })
+  await expect(dialog.getByRole('button', { name: 'เผยแพร่และรับลิงก์' })).toBeDisabled()
+  await dialog.getByRole('button', { name: /ตัวละคร/ }).click()
+  await expect(dialog).toHaveCount(0)
+  await expect(page.getByLabel(/^นิสัย/)).toBeVisible()
+})
+
+test('any character and place can be picked, and undone', async ({ page }) => {
+  await account(page)
+  await page.goto('/create/new')
+  await page.getByRole('button', { name: 'เปลี่ยนฉากหลัง' }).click()
+  const places = page.getByRole('dialog', { name: 'เลือกฉากหลัง' })
+  await expect(places.getByRole('listitem')).toHaveCount(60)
+  await places.getByRole('searchbox').fill('หมูกระทะ')
+  await places.getByRole('button', { name: 'หมูกระทะดาดฟ้า' }).click()
+  await expect(places).toHaveCount(0)
+
+  await tab(page, 'ตัวละคร').click()
+  await page.getByRole('button', { name: '+ เพิ่ม' }).click()
+  const people = page.getByRole('dialog', { name: 'เลือกตัวละคร' })
+  await expect(people.getByRole('listitem')).toHaveCount(54)
+  await people.getByRole('button', { name: 'ทนายปากแดง' }).click()
+  await expect(page.getByLabel('ชื่อในเรื่อง')).toHaveValue('ทนายปากแดง')
+  await page.getByRole('button', { name: 'ย้อนกลับ' }).click()
+  await expect(panel(page).getByRole('button', { name: 'ทนายปากแดง' })).toHaveCount(0)
+})
+
+test('new scenes appear on the map and every tab fits the screen', async ({ page }) => {
+  await account(page)
+  await page.goto('/create/new')
+  const map = page.getByRole('navigation', { name: 'ผังเรื่อง' })
+  await page.getByRole('button', { name: '+ ฉากต่อจากนี้' }).click()
+  await page.getByLabel('ชื่อฉาก').fill('ห้องครัว')
+  await expect(map.getByRole('button', { name: /ห้องครัว/ })).toHaveAttribute('aria-current', 'true')
+  for (const name of ['ฉาก', 'ตัวละคร', 'หลอดใจ', 'ฉากจบ', 'กติกา']) {
+    await tab(page, name).first().click()
+    const spill = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    )
+    expect(spill, name).toBe(0)
+    if (process.env.SHOT_DIR) {
+      await page.waitForTimeout(400)
+      await page.screenshot({
+        path: `${process.env.SHOT_DIR}/studio-${page.viewportSize()?.width}-${name}.png`,
+      })
+    }
+  }
+})
+
+test('a visitor can write first and sign in later', async ({ page }) => {
+  await page.route('**/api/auth/get-session', (route) => route.fulfill({ json: null }))
+  await page.goto('/create/new')
+  await page.getByLabel('บทที่ 1', { exact: true }).fill('ยังไม่ได้ล็อกอิน')
+  await expect(page.getByText('เก็บไว้ในเครื่องนี้')).toBeVisible()
+  await page.reload()
+  await expect(page.getByLabel('บทที่ 1', { exact: true })).toHaveValue('ยังไม่ได้ล็อกอิน')
+  await page.getByRole('button', { name: /^เผยแพร่/ }).click()
+  await expect(page.getByRole('dialog').getByRole('link', { name: 'เข้าสู่ระบบ' })).toHaveAttribute(
+    'href',
+    /next=%2Fcreate%2Fnew/,
+  )
+})
+
+test('a failed save says so and can be retried', async ({ page }) => {
+  await account(page)
+  let down = true
+  await page.route('**/api/my-stories', (route) =>
+    down ? route.fulfill({ status: 503, json: {} }) : route.fallback(),
+  )
+  await page.goto('/create/new')
+  await page.getByLabel('บทที่ 1', { exact: true }).fill('เน็ตหลุด')
+  await expect(page.getByText('ยังไม่ได้บันทึก')).toBeVisible()
+  down = false
+  await page.getByRole('button', { name: 'ลองอีกครั้ง' }).click()
+  await expect(page).toHaveURL(new RegExp(`/create/${ID}$`))
+  await expect(page.getByLabel('บทที่ 1', { exact: true })).toHaveValue('เน็ตหลุด')
+})
+
+test('any built-in story opens whole, ready to change', async ({ page }) => {
+  await account(page)
+  await page.route('**/api/solo/classroom-r301/copy?*', (route) =>
+    route.fulfill({ json: copyWrittenStory('classroom-r301', 'th') }),
+  )
+  await page.goto('/create')
+  await expect(page.getByRole('link', { name: 'เริ่มจากหน้าเปล่า' })).toBeVisible()
+  if (process.env.SHOT_DIR) {
+    await page.screenshot({
+      path: `${process.env.SHOT_DIR}/start-${page.viewportSize()?.width}.png`,
+      fullPage: true,
+    })
+  }
+  await page.locator('a[href="/create/new?from=classroom-r301"]').click()
+  const map = page.getByRole('navigation', { name: 'ผังเรื่อง' })
+  await expect(map.getByRole('button')).toHaveCount(11)
+  await expect(page.getByRole('button', { name: /^เผยแพร่$/ })).toBeVisible()
+  if (process.env.SHOT_DIR) {
+    await map.getByRole('button').nth(3).click()
+    await page.waitForTimeout(500)
+    await page.screenshot({
+      path: `${process.env.SHOT_DIR}/copy-${page.viewportSize()?.width}.png`,
+    })
+  }
+})

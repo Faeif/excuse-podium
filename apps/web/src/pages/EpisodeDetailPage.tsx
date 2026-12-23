@@ -216,7 +216,7 @@ function EpisodeHero({ stage }: { stage: StageView }) {
             {t('pages.detail.hostPartyCta')}
           </Button>
           <Link
-            href={`/create?remixOf=${stage.spec.id}`}
+            href={`/create/party?remixOf=${stage.spec.id}`}
             className={`${buttonClass('ghost')} max-sm:w-full`}
           >
             {t('pages.detail.remixTemplateCta')}
