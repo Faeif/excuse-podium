@@ -1,0 +1,1573 @@
+{
+  "s02-rooftop-mookata-overtime-lie": {
+    "reactions": {
+      "c1-client": {
+        "who": "lead",
+        "th": "ลูกค้า... ญี่ปุ่น... เข้าห้องน้ำ... พร้อมกันทั้งบริษัทเลยเนอะ อ๋อ เหรอ",
+        "en": "Japanese... clients... in the bathroom... all of them at once. Oh... really."
+      },
+      "c1-hungry": {
+        "who": "lead",
+        "th": "หิว... ก็เลย... ย่างหมูสามถาด... คนเดียว ...ที่รักหิวแบบมีน้ำจิ้มสองถ้วยด้วยเนอะ",
+        "en": "Hungry... so you grilled... three trays... alone. ...Hungry enough for two sauce bowls, I see."
+      },
+      "c1-guy": {
+        "who": "ally",
+        "th": "ใช่! อกหัก! ประมาณว่า! เจ็บมาก! ประมาณว่าเขาทิ้งผม! ประมาณว่า... ใครนะ",
+        "en": "Yes! Heartbroken! Like, so hurt! Like, she dumped me! Like... who was it again?"
+      },
+      "c2-work": {
+        "who": "gossip",
+        "th": "เพื่อนๆ ในไลฟ์ดูนี่ แผนเปิดตัวสินค้ามีหัวใจดวงเล็กๆ วาดอยู่ตรงมุมด้วยค่ะ",
+        "en": "Guys, look at this! The product launch plan has tiny hearts drawn in the corner."
+      },
+      "c2-guy-crush": {
+        "who": "ally",
+        "th": "ผมจะขอ... แต่งงาน?! ประมาณว่าใช่! ประมาณว่าเมื่อกี้เพิ่งอกหัก ประมาณว่าฟื้นไว!",
+        "en": "I'm proposing?! Like, yes! Like, I was just dumped, like, I bounce back fast!"
+      },
+      "c3-wink": {
+        "who": "narrator",
+        "th": "หัวหน้ามองคุณขยิบตาครั้งที่หก แล้วเลื่อนขวดน้ำตาเทียมข้ามโต๊ะมาให้อย่างเห็นใจ",
+        "en": "Your boss watches the sixth wink, then kindly slides a bottle of eye drops across the table."
+      },
+      "c3-dignity": {
+        "who": "lead",
+        "th": "ยอมรับ... ง่ายๆ... แบบนี้เลยเหรอ ...แพรวเตรียมคำด่าไว้ตั้งสามหน้า ตอนนี้ไม่รู้จะใช้หน้าไหน",
+        "en": "You just... admit it? ...I prepared three pages of shouting and now I don't know which one to use."
+      },
+      "c3-boss-ally": {
+        "who": "narrator",
+        "th": "หัวหน้าวางม็อกเทลลง ยืดตัวตรง แล้วพูดเสียงเครียด 'ผมเป็นคนสั่งเองครับ โอทีบนดาดฟ้า ลับมาก'",
+        "en": "Your boss sets down his mocktail and straightens up. \"I ordered it myself. Rooftop overtime. Highly classified.\""
+      },
+      "c4-countdown": {
+        "who": "lead",
+        "th": "สิบห้านาที... ได้ แต่ถ้าครบแล้วเป็นแค่หมูกระทะ แพรวจะโยนเตาลงไปข้างล่าง",
+        "en": "Fifteen minutes... fine. But if it ends in more pork, I'm throwing the grill off this roof."
+      },
+      "c4-livestream": {
+        "who": "gossip",
+        "th": "เพื่อนๆ ในไลฟ์ดูนี่! โดนแย่งมือถือสดๆ! ยอดพุ่งเป็นพันแล้วค่ะ แย่งต่อเลย!",
+        "en": "Guys, look! My phone got stolen live! We just hit a thousand viewers, keep going!"
+      }
+    },
+    "believed": [
+      {
+        "th": "อ๋อ... เหรอ... (เงียบ) ...ครั้งนี้แพรวถามเพราะเชื่อนะ ไม่ได้จับผิด",
+        "en": "Oh... really... (silence) ...This time I'm asking because I believe you."
+      },
+      {
+        "th": "พูด... มา... เต็มปาก... ไม่สะดุดเลย ปกติที่รักสะดุดคำที่สาม",
+        "en": "You said that... without... tripping once. You usually trip on the third word."
+      },
+      {
+        "th": "หัวหน้า... พยักหน้าด้วย... ก็ได้ แพรววางขนมลงก่อนก็ได้",
+        "en": "Even your boss... is nodding. Fine. I'll put the snacks down."
+      },
+      {
+        "th": "แพรวไม่รู้ว่าเรื่องไหนจริง... แต่หน้าที่รักตอนพูดเมื่อกี้... จริง",
+        "en": "I don't know which part is true... but your face just now... that was."
+      }
+    ],
+    "doubted": [
+      {
+        "th": "อ๋อ... เหรอ... (เงียบ) ...ต่อสิ แพรวรออยู่",
+        "en": "Oh... really... (silence) ...Go on. I'm waiting."
+      },
+      {
+        "th": "ที่รัก... พูด... กับแพรว... หรือพูดกับหมูสามชั้น",
+        "en": "Darling... are you talking... to me... or to the pork belly?"
+      },
+      {
+        "th": "หัวหน้า... กลั้นขำอยู่... ที่รักเห็นไหม แพรวเห็น",
+        "en": "Your boss... is trying not to laugh. Do you see it? I do."
+      },
+      {
+        "th": "ลิฟต์... อยู่ทางนั้น... แพรวจำทางได้นะ",
+        "en": "The lift... is that way. I remember where it is."
+      }
+    ],
+    "ally": {
+      "open": {
+        "th": "พี่! ประมาณว่าผมซ่อนดอกไม้ไว้ในลังผัก! ประมาณว่าไม่มีใครรู้! ประมาณว่าผมบอกไปแล้วสามคน!",
+        "en": "Dude! Like, I hid the flowers in the veg crate! Like, nobody knows! Like, I told three people!"
+      },
+      "right": {
+        "label": {
+          "th": "ยื่นที่คีบให้ แล้วสั่งว่าห้ามพูด ย่างอย่างเดียว",
+          "en": "Hand him the tongs: no talking, only grilling"
+        },
+        "reply": {
+          "th": "(พยักหน้าเงียบๆ พลิกหมูอย่างสง่างาม) ...ประมาณว่... (เอามือปิดปากตัวเอง)",
+          "en": "(nods silently, flips pork with great dignity) ...Like, I... (covers his own mouth)"
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ให้กายช่วยอธิบายแทนคุณ",
+          "en": "Ask Guy to explain it for you"
+        },
+        "reply": {
+          "th": "ได้เลย! ประมาณว่าเขาไม่ได้จะเซอร์... เซอร์... เซอร์เวย์! ประมาณว่าเซอร์เวย์ตลาด!",
+          "en": "Sure! Like, he's not planning a surpr... surp... survey! Like, a market survey!"
+        }
+      },
+      "payoff": {
+        "th": "กายยืนถือลังผักนิ่งไม่พูดสักคำ แพรวมองเขานานมาก 'กาย... ไม่พูด... แปลว่าเรื่องนี้สำคัญจริง'",
+        "en": "Guy holds the crate without a word. Praew studies him. \"Guy... is quiet. So this really matters.\""
+      }
+    },
+    "gossip": {
+      "open": {
+        "th": "เพื่อนๆ ในไลฟ์ดูนี่ เจ้าของเรื่องมาเองค่ะ! มีคนพิมพ์ถามว่าเลิกกันหรือยัง สองร้อยคนรอคำตอบอยู่",
+        "en": "Guys, look who's here! Two hundred people are asking if you've broken up yet."
+      },
+      "right": {
+        "label": {
+          "th": "ชวนไปถ่ายหมูสามชั้นมุมควันลอย แสงกำลังสวย",
+          "en": "Send her to film the pork belly, the smoke is catching the light"
+        },
+        "reply": {
+          "th": "เพื่อนๆ ในไลฟ์ดูนี่... โอ้โห มันเยิ้ม... เรื่องเมื่อกี้อะไรนะคะ ช่างมันก่อน",
+          "en": "Guys, look at this... wow, it's glistening... what were we on about? Never mind."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ขอให้ปิดไลฟ์เดี๋ยวนี้",
+          "en": "Tell her to stop streaming right now"
+        },
+        "reply": {
+          "th": "เพื่อนๆ ในไลฟ์ดูนี่! เขาขอให้ปิด! แปลว่ามีของดี! กดแชร์ค่ะกดแชร์!",
+          "en": "Guys, look! He wants it off! That means it's juicy! Share it, share it!"
+        }
+      },
+      "payoff": {
+        "th": "ปาล์มหันกล้องออกไปที่วิวเมือง 'เพื่อนๆ ในไลฟ์ มาช่วยนับถอยหลังกันค่ะ' หัวใจสามร้อยดวงลอยขึ้นพร้อมกัน",
+        "en": "Palm turns her camera to the skyline. \"Everyone, count down with us!\" Three hundred hearts float up at once."
+      }
+    },
+    "secret": {
+      "picks": ["c3-boss-ally", "c4-countdown"]
+    },
+    "wordsEn": {
+      "must": ["overtime", "pork belly", "boss", "midnight", "flowers"],
+      "banned": ["surprise", "anniversary", "lie", "sorry", "forgot"]
+    }
+  },
+  "s02-rainy-cafe-anonymous-notes": {
+    "reactions": {
+      "c1-font": {
+        "who": "gossip",
+        "th": "คำแถเรื่องฟอนต์ประถม ให้สองดาวครึ่งครับ พล็อตดี แต่ผมเรียนประถมเหมือนกัน ลายมือไม่ใช่แบบนี้",
+        "en": "The school-font defence: two and a half stars. Good plot, but I went to school too."
+      },
+      "c1-umbrella": {
+        "who": "lead",
+        "th": "ชอบไหม... ก็เหมือนลาเต้แก้วแรกของวันค่ะ ไม่ต้องหวาน แต่ถ้าไม่มีก็นึกถึง",
+        "en": "Do I like it?... Like the first latte of the day. Not sweet, but I notice when it's missing."
+      },
+      "c1-copycat": {
+        "who": "ally",
+        "th": "อือ... ตามหาคนเขียน... ลองเริ่มหาจากกระจกก่อนไหม... คร่อก",
+        "en": "Mmh... looking for the writer... maybe start with a mirror... zzz."
+      },
+      "c2-khaotu": {
+        "who": "ally",
+        "th": "อือ... ใช่... เราเขียนเอง... สี่สิบเจ็ดแผ่น... ตอนหลับ... คร่อก",
+        "en": "Mmh... yes... I wrote them... all forty-seven... in my sleep... zzz."
+      },
+      "c2-rain-fan": {
+        "who": "lead",
+        "th": "คนชอบฝนมีเยอะค่ะ เหมือนคนชอบเอสเปรสโซ แต่คนที่สั่งทุกครั้งที่ฝนตก มีคนเดียว",
+        "en": "Many people like rain, like many like espresso. Only one orders every single time it falls."
+      },
+      "c3-read": {
+        "who": "narrator",
+        "th": "กระดาษสั่นตามมือคุณ ข้าวตูที่คุณบอกว่าอ่านให้ หลับสนิทพิงเสาอยู่ มินท์ไม่ได้มองข้าวตูเลย",
+        "en": "The paper trembles in your hand. Khaotu, for whom you're 'reading', is fast asleep. Mint never once looks at him."
+      },
+      "c3-nerd": {
+        "who": "gossip",
+        "th": "สกู๊ปพิเศษ... ผมอ่านให้ก็ได้ แต่น้ำเสียงผมให้ได้แค่สามดาว ประโยคนี้มันของคนอื่นครับ",
+        "en": "An exclusive... I'll read it, but my voice is three stars at best. That line belongs to someone else."
+      },
+      "c3-recite": {
+        "who": "narrator",
+        "th": "คุณท่องจบโดยไม่ได้มองกระดาษ เสียงฝนดังอยู่ครู่ใหญ่ มินท์พูดเบาๆ 'แผ่นนั้น... หนูไม่เคยโพสต์ลงที่ไหนเลยนะคะ'",
+        "en": "You finish without looking at the paper. Rain fills the silence. Mint says softly, \"I never posted that one anywhere.\""
+      },
+      "c4-umbrella": {
+        "who": "lead",
+        "th": "ร่มคันนี้... มีรอยเย็บตรงมุม คุณเคยเล่าตอนเดือนมิถุนา ว่าคุณยายเย็บให้ มินท์จำได้เหมือนกันค่ะ",
+        "en": "This umbrella... has a stitch in the corner. You told me in June your grandma sewed it. I remember things too."
+      },
+      "c4-weather": {
+        "who": "gossip",
+        "th": "ร้อยเปอร์เซ็นต์! กรมอุตุยังไม่กล้าขนาดนี้ ความมั่นใจห้าดาว ความจริงหนึ่งดาวครับ",
+        "en": "One hundred percent! Even the weather bureau wouldn't dare. Confidence five stars, accuracy one."
+      }
+    },
+    "believed": [
+      {
+        "th": "คำตอบนี้คั่วมาพอดีค่ะ ไม่ไหม้ ไม่เปรี้ยว",
+        "en": "That answer is roasted just right. Not burnt, not sour."
+      },
+      {
+        "th": "พี่เนิร์ดจดไม่ทันเลย ปกติแกจดทันทุกคน",
+        "en": "P'Nerd couldn't keep up with that. He keeps up with everyone."
+      },
+      {
+        "th": "เสียงฝนดังมาก แต่มินท์ได้ยินทุกคำค่ะ",
+        "en": "The rain is loud, but I heard every word."
+      },
+      {
+        "th": "รถเมล์รอได้ค่ะ คนขับสั่งมอคค่าทุกเช้า เขาติดหนี้มินท์อยู่",
+        "en": "The bus can wait. The driver has a mocha every morning. He owes me."
+      }
+    ],
+    "doubted": [
+      {
+        "th": "คำแถนี้ขมเกินไปนะคะ มินท์ขอเติมนมให้ไหม",
+        "en": "That excuse is too bitter. Shall I add milk?"
+      },
+      {
+        "th": "เหมือนกาแฟที่ชงทิ้งไว้ค่ะ ดูโอเค แต่จิบแล้วรู้เลย",
+        "en": "Like coffee left standing. Looks fine, then you taste it."
+      },
+      {
+        "th": "มินท์ถามหาเสียงจริง... แต่อันนี้เสียงดีแคฟค่ะ",
+        "en": "I asked for the real voice... that one was decaf."
+      },
+      {
+        "th": "ไฟหน้ารถเมล์ส่องหน้าคุณอยู่นะคะ เห็นหมดเลย",
+        "en": "The bus lights are right on your face, you know. I can see everything."
+      }
+    ],
+    "ally": {
+      "open": {
+        "th": "อือ... มาพอดี... เรามีแผน... แผนเอ... คือบอกเขาไป... ไม่มีแผนบี... คร่อก",
+        "en": "Mmh... good timing... I have a plan... Plan A: tell her... there's no plan B... zzz."
+      },
+      "right": {
+        "label": {
+          "th": "ขอแค่ให้เขาช่วยปลุกความกล้าตอนรถเมล์มา",
+          "en": "Ask him just to nudge you when the bus comes"
+        },
+        "reply": {
+          "th": "อือ... ได้... เราหลับได้ทุกที่... แต่เรื่องนี้เราจะตื่น",
+          "en": "Mmh... okay... I can sleep anywhere... but I'll stay awake for this one."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ขอให้เขารับว่าเป็นคนเขียนให้ถึงที่สุด",
+          "en": "Ask him to claim the notes all the way"
+        },
+        "reply": {
+          "th": "อือ... ได้... เราคือคน... คน... คร่อก",
+          "en": "Mmh... sure... I am the one who... who... zzz."
+        }
+      },
+      "payoff": {
+        "th": "ข้าวตูลืมตาเต็มสองข้างเป็นครั้งแรกในรอบปี ดันหลังคุณเบาๆ หนึ่งที 'อือ... ตอนนี้แหละ'",
+        "en": "Khaotu opens both eyes for the first time this year and gives your back one gentle push. \"Mmh... now.\""
+      }
+    },
+    "gossip": {
+      "open": {
+        "th": "คดีนี้ผมให้สี่ดาวครึ่งแล้วครับ ขาดแค่ตอนจบ คุณพอจะมีตอนจบไหม",
+        "en": "I rate this case four and a half stars. It only lacks an ending. Do you have one?"
+      },
+      "right": {
+        "label": {
+          "th": "สัญญาว่าจะเล่าเรื่องทั้งหมดให้ฟังคนแรก หลังจากมินท์รู้แล้ว",
+          "en": "Promise he'll be first to hear it all, right after Mint"
+        },
+        "reply": {
+          "th": "หลังจากมินท์... มารยาทห้าดาว ผมปิดสมุดก่อนก็ได้ครับ",
+          "en": "After Mint... five-star manners. I'll close the notebook."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ขอให้เขาฉีกหน้าคดีโพสต์อิททิ้ง",
+          "en": "Ask him to tear out the Post-it Case page"
+        },
+        "reply": {
+          "th": "หนึ่งดาวครับ นักรีวิวที่ลบรีวิว ไม่ใช่นักรีวิว",
+          "en": "One star. A reviewer who deletes reviews is no reviewer."
+        }
+      },
+      "payoff": {
+        "th": "พี่เนิร์ดปิดสมุดแล้วกางเสื้อกันฝนบังแสงถนนให้ 'ฉากนี้ต้องแสงนุ่มครับ ห้าดาวรออยู่'",
+        "en": "P'Nerd shuts his notebook and holds up his raincoat to soften the streetlight. \"This scene needs gentle light. Five stars are waiting.\""
+      }
+    },
+    "secret": {
+      "picks": ["c3-recite", "c4-umbrella"]
+    },
+    "wordsEn": {
+      "must": ["rain", "umbrella", "latte", "handwriting", "bus"],
+      "banned": ["post-it", "crush", "wrote", "love", "admit"]
+    }
+  },
+  "s02-wedding-crash-emergency-best-man": {
+    "reactions": {
+      "c1-childhood": {
+        "who": "ally",
+        "th": "ฮือ... อนุบาลหมีน้อย! นายแบ่งนมฉันทุกวัน! ฉันจำได้! ...หรือฉันแบ่งนาย ฮือ กอดหน่อย",
+        "en": "*Sob*... Little Bear Kindergarten! You shared your milk! I remember! ...Or I shared mine! Hug me!"
+      },
+      "c1-caterer": {
+        "who": "lead",
+        "th": "ข้อหนึ่ง ผู้ตรวจกุ้งไม่ใส่กุ้งในกระเป๋าเสื้อ ข้อสอง หนวดมันโผล่ออกมาแล้ว",
+        "en": "Point one: inspectors don't keep lobster in their jacket. Point two: its feelers are showing."
+      },
+      "c1-lobster-offer": {
+        "who": "lead",
+        "th": "ข้อหนึ่ง ฉันไม่... ข้อสอง... (เคี้ยว) ...ข้อสามรอแป๊บ",
+        "en": "Point one, I don't... Point two... (chewing) ...Point three, give me a second."
+      },
+      "c2-napkin-speech": {
+        "who": "lead",
+        "th": "ข้อหนึ่ง เจ้าสาวชื่อแนน ข้อสอง อย่าอ่านด้านที่เปื้อนซอส ข้อสาม... โชคดีนะ",
+        "en": "Point one: the bride is Nan. Point two: not the side with sauce on it. Point three... good luck."
+      },
+      "c2-envelope": {
+        "who": "gossip",
+        "th": "ซองเบาจังนะหนู ป้าจับซองมาสี่สิบปี เบาแบบนี้มีแต่ความหวังอยู่ข้างใน",
+        "en": "Such a light envelope, dear. Forty years of envelopes, and this one holds only hope."
+      },
+      "c3-backup": {
+        "who": "ally",
+        "th": "ใช่! ฮือ! ฉันจ้างไว้! ฉันจำไม่ได้ว่าจ้าง แต่ฉันรอบคอบมากเลยใช่ไหม! ฮือ!",
+        "en": "Yes! *Sob*! I hired him! I don't remember, but how thoughtful of me! *Sob*!"
+      },
+      "c3-honest-lobster": {
+        "who": "narrator",
+        "th": "เฟิร์นเปิดปากจะพูดข้อหนึ่ง แล้วปิด เปิดอีกครั้งจะพูดข้อสอง แล้วก็ปิด ครั้งแรกของคืนนี้ที่เธอไม่มีข้อไหนเลย",
+        "en": "Fern opens her mouth for point one, closes it, tries point two, closes it. For the first time tonight she has no points at all."
+      },
+      "c3-towel": {
+        "who": "narrator",
+        "th": "เพื่อนเจ้าบ่าวตัวจริงรับผ้าไป แล้วยื่นรองเท้าเปียกพร้อมทิปยี่สิบบาทให้คุณ",
+        "en": "The real best man takes the towel, then hands you his wet shoes and a twenty-baht tip."
+      },
+      "c4-dance": {
+        "who": "lead",
+        "th": "ข้อหนึ่ง ฉันเต้นไม่เป็น ข้อสอง ฉันจะนำ ข้อสาม ห้ามเหยียบชุด",
+        "en": "Point one: I can't dance. Point two: I'm leading. Point three: do not step on the dress."
+      },
+      "c4-auntie": {
+        "who": "gossip",
+        "th": "หลานบุญธรรม! ป้ามีสิบสองคนแล้วหนู แต่ปากหวานแบบนี้ป้าเพิ่มโควตาให้",
+        "en": "An adopted grandchild! I have twelve already, dear, but for that tongue I'll open a new slot."
+      }
+    },
+    "believed": [
+      {
+        "th": "ข้อหนึ่ง ฟังขึ้น ข้อสอง ฉันไม่มีเวลาสงสัย ข้อสาม ยืดหลังตรง",
+        "en": "Point one: plausible. Point two: I have no time for doubt. Point three: stand up straight."
+      },
+      {
+        "th": "ข้อเดียว... ดี ขึ้นเวทีได้",
+        "en": "One point only... good. Get on that stage."
+      },
+      {
+        "th": "ข้อหนึ่ง นั่นจริงใจกว่าสุนทรพจน์เจ้าบ่าว ข้อสอง อย่าบอกบอส",
+        "en": "Point one: that was more sincere than the groom's vows. Point two: don't tell Boss."
+      },
+      {
+        "th": "ฉันติ๊กชื่อคุณในแท็บเล็ตแล้ว ในช่อง 'แขกที่อยากให้อยู่ต่อ'",
+        "en": "I ticked you on my tablet. Under \"guests I'd like to stay\"."
+      }
+    ],
+    "doubted": [
+      {
+        "th": "ข้อหนึ่ง ไม่ใช่ ข้อสอง กุ้งในมือคุณยังส่ายหน้าเลย",
+        "en": "Point one: no. Point two: even the lobster in your hand is shaking its head."
+      },
+      {
+        "th": "ข้อหนึ่ง พิธีกรเรียกรอบที่สาม ข้อสอง นั่นไม่ใช่คำตอบ",
+        "en": "Point one: the emcee has called three times. Point two: that was no answer."
+      },
+      {
+        "th": "ข้อหนึ่ง ฉันจัดงานแต่งมายี่สิบงาน ข้อสอง ฉันรู้จักหน้าคนแอบเอาของกลับบ้าน",
+        "en": "Point one: I have run twenty weddings. Point two: I know a face that takes food home."
+      },
+      {
+        "th": "ข้อสุดท้าย ป้าจิ๋วหยิบมือถือแล้วนะ",
+        "en": "Final point: Auntie Jiw has picked up her phone."
+      }
+    ],
+    "ally": {
+      "open": {
+        "th": "เพื่อนรัก... ฮือ... ฉันตื่นเต้น... ฉันจำอะไรไม่ได้เลย เราเจอกันครั้งแรกที่ไหนนะ",
+        "en": "My best friend... *sob*... I'm so nervous... I can't remember anything. Where did we first meet?"
+      },
+      "right": {
+        "label": {
+          "th": "เล่าความทรงจำว่าเคยหลบฝนใต้ใบตองด้วยกันตอนเด็ก",
+          "en": "Tell him you two once hid from the rain under one banana leaf"
+        },
+        "reply": {
+          "th": "ใบตอง! ฮือ! ใบใหญ่มาก! นายให้ฉันอยู่ตรงกลาง! ฉันจะเล่าให้ทุกคนฟัง!",
+          "en": "The banana leaf! *Sob*! It was huge! You gave me the dry side! I'm telling everyone!"
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "กระซิบความจริงว่าไม่เคยรู้จักกันมาก่อน",
+          "en": "Whisper that you two have never met"
+        },
+        "reply": {
+          "th": "ไม่เคย... รู้จัก...? ฮืออออ! เพื่อนรักลืมฉัน! ในวันแต่งงานฉัน!",
+          "en": "Never... met...? WAAAH! My best friend forgot me! On my wedding day!"
+        }
+      },
+      "payoff": {
+        "th": "บอสตะโกนลงมาจากบันได 'คนนี้แหละที่ให้ฉันหลบฝนใต้ใบตอง!' แขกทั้งล็อบบี้ปรบมือ เพื่อนเจ้าบ่าวตัวจริงน้ำตาซึม",
+        "en": "Boss yells down the stairs, \"That's the one who shared his banana leaf!\" The whole lobby claps. The real best man tears up."
+      }
+    },
+    "gossip": {
+      "open": {
+        "th": "หนูจ๊ะ มานั่งใกล้ๆ ป้าสิ ป้าแค่อยากรู้ว่าหนูเป็นลูกบ้านไหน แล้วโสดไหม ไม่ต้องเรียงลำดับก็ได้",
+        "en": "Sit by me, dear. I only want to know whose child you are, and if you're single. Any order."
+      },
+      "right": {
+        "label": {
+          "th": "บอกว่าเฟิร์นยังไม่ได้กินข้าวเลย ขอฝากจานไว้ให้เธอหน่อย",
+          "en": "Say Fern hasn't eaten all day and ask her to save Fern a plate"
+        },
+        "reply": {
+          "th": "ตายจริง หลานป้าเอง! หนูสังเกตด้วยเหรอ... ลิสต์แขกน่ะ ป้าตาไม่ค่อยดีแล้วจ้ะ",
+          "en": "Goodness, that's my niece! And you noticed... That guest list, dear, my eyes aren't what they were."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ถามว่าใส่ซองขั้นต่ำเท่าไหร่",
+          "en": "Ask what the minimum envelope is"
+        },
+        "reply": {
+          "th": "ถามแบบนี้... แปลว่ายังไม่ได้ใส่สินะหนู",
+          "en": "If you're asking, dear... then you haven't given one."
+        }
+      },
+      "payoff": {
+        "th": "ป้าจิ๋วหยิบปากกาเขียนชื่อคุณลงในลิสต์แขกช้าๆ 'อ้าว อยู่ตรงนี้เอง ข้างชื่อเฟิร์นเลย'",
+        "en": "Auntie Jiw takes out a pen and slowly writes your name on the list. \"Oh, here you are. Right next to Fern.\""
+      }
+    },
+    "secret": {
+      "picks": ["c1-lobster-offer", "c3-honest-lobster"]
+    },
+    "wordsEn": {
+      "must": ["lobster", "guest list", "envelope", "dance", "best friend"],
+      "banned": ["buffet", "free", "not invited", "sneak", "hungry"]
+    }
+  },
+  "s02-loy-krathong-secret-date": {
+    "reactions": {
+      "c1-phum-name": {
+        "who": "gossip",
+        "th": "พี่ภูมิเป็นผู้หญิงเหรอคะ แป้งว่าเสียงทุ้มดีนะคะ จะให้แป้งเชื่อเท่าไหร่ดีคะ",
+        "en": "Phum is a girl? With that deep voice? How much would you like me to believe it?"
+      },
+      "c1-wish": {
+        "who": "lead",
+        "th": "สอบติดเหรอลูกดีๆ สมัยป้าสาวๆ ป้าก็ขอแต่ชื่อที่ป้าขอเขาไม่ได้สอบด้วยนะเขาขับสามล้อ",
+        "en": "To pass exams, how lovely, when I was young I wished too, only the name I wrote wasn't taking exams, he drove a tricycle."
+      },
+      "c1-auntie-story": {
+        "who": "lead",
+        "th": "โอ๊ยลูกถามถูกคนแล้วสมัยนั้นป้าเอวยี่สิบสองนะเขียนชื่อหนุ่มโรงสีลอยไปติดเรือตำรวจน้ำเขาอ่านออกเสียงกันทั้งท่า",
+        "en": "Oh child, you asked the right woman, I had a tiny waist, wrote the miller's son's name, and the river police read it out to the whole pier!"
+      },
+      "c2-volunteer": {
+        "who": "ally",
+        "th": "ใช่ครับ ผมจิตอาสาครับ เก็บกระทงครับ จับมือกันตกน้ำครับ ผมว่ายน้ำเป็นครับ แต่ก็จับไว้ก่อนครับ",
+        "en": "Yes ma'am, volunteer ma'am, collecting floats ma'am. We held hands for safety ma'am. I can swim ma'am. Still held them ma'am."
+      },
+      "c2-bribe": {
+        "who": "gossip",
+        "th": "ลูกชิ้นหนึ่งไม้ลบหนึ่งรูปค่ะ แป้งมีสี่รูป พี่คำนวณเองนะคะ",
+        "en": "One skewer deletes one photo. I have four photos. I'll let you do the maths."
+      },
+      "c3-temple": {
+        "who": "lead",
+        "th": "เออจริงด้วยลูกนี่ก็วัดจริงๆ ป้าเถียงไม่ออกเลยแต่ป้ารู้สึกว่าป้าแพ้ตรงไหนสักที่",
+        "en": "Well that's true, this is a temple, I can't argue, though I feel I lost somewhere along the way."
+      },
+      "c3-introduce": {
+        "who": "narrator",
+        "th": "มือของภูมิเย็นเฉียบแต่ไม่ปล่อย แม่มองมือที่จับกันอยู่ แล้วค่อยๆ วางไม้ลูกชิ้นลงหนึ่งไม้",
+        "en": "Phum's hand is ice cold but doesn't let go. Mom looks at your joined hands and slowly sets down one skewer."
+      },
+      "c3-help-stall": {
+        "who": "ally",
+        "th": "ใช่ครับ พนักงานใหม่ครับ เริ่มงานวันนี้ครับ เฮ้ยครับ ร้อนครับ",
+        "en": "Yes ma'am, new staff ma'am, first day ma'am. Whoa ma'am. Hot ma'am."
+      },
+      "c4-help-grill": {
+        "who": "narrator",
+        "th": "คุณพัดเตาข้างแม่เงียบๆ เหมือนตอนเด็ก ผ่านไปสามไม้ แม่ขยับที่ให้ภูมิยืนด้วย",
+        "en": "You fan the grill beside Mom like when you were small. Three skewers later, she shifts over to make room for Phum."
+      },
+      "c4-moon": {
+        "who": "lead",
+        "th": "จริงลูกโบราณว่าไว้ป้าเพิ่งได้ยินครั้งแรกเหมือนกันแต่คืนนี้พระจันทร์สวยป้าให้ผ่าน",
+        "en": "True, the ancients said so, first I've heard of it too, but the moon's so pretty I'll allow it."
+      }
+    },
+    "believed": [
+      {
+        "th": "ฟังแล้วเหมือนละครหลังข่าวเลยลูกป้าเชื่อป้าร้องไห้ทุกตอนอยู่แล้ว",
+        "en": "That's just like my evening drama, child, I believe it, I cry at every episode anyway."
+      },
+      {
+        "th": "พูดเพราะไหว้ก็สวยป้าว่าป้าไม่โทรก็ได้มั้งแบตป้าก็จะหมดด้วย",
+        "en": "So well spoken, and such a lovely wai, maybe I needn't call, my battery's low anyway."
+      },
+      {
+        "th": "แม่เขาฟังอยู่นะลูกแต่ป้าเห็นมุมปากแม่เขายกขึ้นนิดนึงป้าตาไวเรื่องนี้",
+        "en": "Your mom's listening, and I saw the corner of her mouth go up, I'm quick with these things."
+      },
+      {
+        "th": "โอ๊ยลูกพูดแบบนี้ป้าอยากกลับไปลอยกระทงใหม่อีกใบเลย",
+        "en": "Oh child, that makes me want to go back and float another one."
+      }
+    ],
+    "doubted": [
+      {
+        "th": "เดี๋ยวนะลูกป้าแก่แต่ป้าไม่ได้แก่ขนาดนั้น",
+        "en": "Hold on, child, I'm old, but I'm not that old."
+      },
+      {
+        "th": "ป้าถือโทรศัพท์อยู่นะลูกเบอร์แม่หนูอยู่บนสุดเลยป้าโทรบ่อย",
+        "en": "I'm holding my phone, dear, your mom's at the very top, I call her often."
+      },
+      {
+        "th": "โกหกหน้าโบสถ์นี่บาปคูณสองนะลูกป้าคิดเลขเป็น",
+        "en": "Fibbing in front of the chapel counts double, dear, I can do the sums."
+      },
+      {
+        "th": "แม่เขาเลิกพัดเตาแล้วลูกตอนแม่เขาหยุดพัดนี่ไม่ดีเลยป้ารู้จักเขามาสามสิบปี",
+        "en": "Your mom stopped fanning, child, that's never good, I've known her thirty years."
+      }
+    ],
+    "ally": {
+      "open": {
+        "th": "เฮ้ยครับ ผมตื่นเต้นครับ ผมไหว้ไปสิบสี่รอบแล้วครับ ไหว้ถังขยะไปด้วยหนึ่งรอบครับ",
+        "en": "Whoa. I'm so nervous, sir-ma'am. I've done fourteen wais. One was to a bin."
+      },
+      "right": {
+        "label": {
+          "th": "ให้เขาบอกว่ามาเก็บกระทงในแม่น้ำจริงๆ แล้วลงมือเก็บเลย",
+          "en": "Have him really collect floats from the river, starting now"
+        },
+        "reply": {
+          "th": "ได้ครับ ผมว่ายน้ำเก่งครับ เดี๋ยวผมเก็บให้หมดท่าเลยครับ จะได้ไม่ใช่เรื่องโกหกครับ",
+          "en": "Yes. I swim well. I'll clear the whole pier, so it won't be a lie."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "บอกให้เขาวิ่งหนีไปก่อน",
+          "en": "Tell him to run for it"
+        },
+        "reply": {
+          "th": "วิ่งครับ?! ผมวิ่งแล้วใครจะไหว้แม่ครับ ไม่ครับ ผมไม่ทิ้งครับ เฮ้ยครับ เสียงดังไปครับ",
+          "en": "Run?! Then who greets your mom? No. I won't leave you. Whoa, that was loud."
+        }
+      },
+      "payoff": {
+        "th": "ลุงขายกระทงเดินมาตบบ่าภูมิที่ยังเปียกน้ำ 'ไอ้หนุ่มนี่เก็บกระทงให้ลุงทั้งท่าเลย' แม่มองผมเปียกๆ ของเขานานขึ้น",
+        "en": "The float seller claps Phum's soaked shoulder. \"This lad cleared the whole pier for me.\" Mom looks at his wet hair a little longer."
+      }
+    },
+    "gossip": {
+      "open": {
+        "th": "พี่มาหาแป้งเองเลยเหรอคะ ดีค่ะ ราคาหน้าร้านกับราคาพิเศษไม่เท่ากันนะคะ",
+        "en": "You came to me yourself? Good. Walk-in price and special price are different, you know."
+      },
+      "right": {
+        "label": {
+          "th": "ยื่นลูกชิ้นปิ้งร้อนๆ พร้อมน้ำจิ้มแยก",
+          "en": "Offer a hot meatball skewer with sauce on the side"
+        },
+        "reply": {
+          "th": "น้ำจิ้มแยก... พี่เป็นมืออาชีพค่ะ (กด กด กด) ลบแล้วค่ะ ถังขยะก็ลบแล้วค่ะ",
+          "en": "Sauce on the side... you're a professional. (tap tap tap) Deleted. Emptied the bin too."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ขู่ว่าจะฟ้องป้ามาลีเรื่องเธอไม่ทำการบ้าน",
+          "en": "Threaten to tell Auntie she skipped homework"
+        },
+        "reply": {
+          "th": "ป้ารู้แล้วค่ะ แป้งขายข้อมูลนั้นให้ป้าไปเมื่อวาน",
+          "en": "Auntie knows. I sold her that information yesterday."
+        }
+      },
+      "payoff": {
+        "th": "น้องแป้งกระตุกแขนแม่ 'หนูเห็นพี่เขาแบ่งกระทงให้เด็กที่กระทงจมด้วยค่ะ' แล้วหันมาชูสองนิ้ว สองไม้นะคะ",
+        "en": "Little Paeng tugs Mom's sleeve. \"I saw them give their spare float to a kid whose float sank.\" She turns and holds up two fingers. Two skewers."
+      }
+    },
+    "secret": {
+      "picks": ["c1-auntie-story", "c3-introduce"]
+    },
+    "wordsEn": {
+      "must": ["float", "moon", "meatball", "temple", "wai"],
+      "banned": ["boyfriend", "date", "lie", "sneak", "holding hands"]
+    }
+  },
+  "s02-beach-sunset-surf-jealousy": {
+    "reactions": {
+      "c1-fitness": {
+        "who": "lead",
+        "th": "หัวเราะบำบัดวันละสิบสี่ครั้ง... สามวันสี่สิบสอง... ตัวเลขลงตัวพอดี ผมเกลียดที่มันลงตัว",
+        "en": "Fourteen laughs a day... three days, forty-two... the maths checks out. I hate that it checks out."
+      },
+      "c1-funny-fall": {
+        "who": "ally",
+        "th": "จริงพี่ชาย! ท่าเมื่อกี้เหมือนกุ้งโดนไฟช็อตเลย คลื่นยังอายแทน ชิลๆ",
+        "en": "True, bro! That last one looked like an electrocuted shrimp. Even the wave was embarrassed. Chill."
+      },
+      "c1-stats": {
+        "who": "lead",
+        "th": "ค่าเฉลี่ยยี่สิบ... งั้นที่รักต่ำกว่าเกณฑ์ (จิบน้ำมะพร้าว) ห้าวินาทีนี้ผมไม่มีอะไรจะพูด",
+        "en": "An average of twenty... so you're below the norm. (sips coconut) I have nothing to say for five seconds."
+      },
+      "c2-jellyfish": {
+        "who": "ally",
+        "th": "ใช่พี่ชาย! น้ำส้มสายชู! กล่องกำมะหยี่... เอ้ย ขวด! ขวดกำมะหยี่! คลื่นมา!",
+        "en": "Yeah bro! Vinegar! In a velvet box... bottle! Velvet bottle! Wave's coming!"
+      },
+      "c2-jenny-hint": {
+        "who": "gossip",
+        "th": "และนี่คือช่วงเวลาที่ผู้บรรยายได้รับข้อมูลวงใน! ผู้ชมทางบ้านโปรดอย่าเปลี่ยนช่อง!",
+        "en": "And here the commentator receives inside information! Viewers at home, do not change the channel!"
+      },
+      "c3-off-key": {
+        "who": "narrator",
+        "th": "คีย์แรกหลุดไปทางทิศเหนือ คีย์สองหลุดลงทะเล ครูซันเอามือปิดหู เต้กดบันทึกในมือถือว่า 'เคมี ศูนย์'",
+        "en": "The first note goes north, the second into the sea. Coach Sun covers his ears. Tae types into his phone: \"Chemistry: zero.\""
+      },
+      "c3-dedicate": {
+        "who": "lead",
+        "th": "เนื้อร้องมีชื่อผมเก้าครั้ง ในเพลงสามนาที นั่นคือทุกๆ ยี่สิบวินาที... (มองทะเล) ฝุ่นเข้าตา",
+        "en": "My name, nine times in three minutes. Once every twenty seconds... (looks at the sea) There's sand in my eye."
+      },
+      "c3-swap-mic": {
+        "who": "narrator",
+        "th": "เต้มองไมค์ในมือเหมือนมันเป็นตัวแปรที่ไม่เคยเจอ แล้วร้องท่อนแรกเบามาก ตรงคีย์ทุกตัว",
+        "en": "Tae looks at the mic like an unknown variable, then sings the first line very quietly, every note in tune."
+      },
+      "c4-kneel": {
+        "who": "gossip",
+        "th": "และนี่คือ... นี่คือ... ผู้บรรยายขอเวลาสักครู่ค่ะ ผู้บรรยายร้องไห้",
+        "en": "And this is... this is... your commentator needs a moment. Your commentator is crying."
+      },
+      "c4-coach-ring": {
+        "who": "ally",
+        "th": "แหวนผมครับพี่ชาย! ผมจะขอแฟน! ชื่อ... ชื่อคลื่น! แฟนผมชื่อคลื่น!",
+        "en": "My ring, bro! I'm proposing! To... to Wave! My girlfriend is called Wave!"
+      }
+    },
+    "believed": [
+      {
+        "th": "ความน่าเชื่อถือแปดสิบเจ็ดเปอร์เซ็นต์ ผมปัดขึ้นให้เพราะรัก",
+        "en": "Credibility: eighty-seven percent. I rounded up, out of love."
+      },
+      {
+        "th": "สมมติฐานนี้ผมยังหักล้างไม่ได้ ผมลองแล้วสามวิธีในหัว",
+        "en": "I can't disprove that hypothesis. I just tried three ways in my head."
+      },
+      {
+        "th": "ผมจับจังหวะหายใจตอนที่รักตอบ ปกติทุกอย่าง น่าประหลาดใจมาก",
+        "en": "I timed your breathing as you answered. All normal. Remarkable."
+      },
+      {
+        "th": "ข้อมูลชุดใหม่... ผมต้องเขียนกราฟใหม่ทั้งหมดเลย",
+        "en": "New data... I'll have to redraw the entire chart."
+      }
+    ],
+    "doubted": [
+      {
+        "th": "กะพริบตาเจ็ดครั้งในสี่วินาที ค่าปกติของที่รักคือสอง",
+        "en": "Seven blinks in four seconds. Your baseline is two."
+      },
+      {
+        "th": "หมดสิบวินาที สมมติฐานตกไป เหลืออีกหนึ่งข้อที่ผมไม่อยากพูด",
+        "en": "Ten seconds up. Hypothesis rejected. The one left is one I don't want to say."
+      },
+      {
+        "th": "เสียงประสานไม่ตรง เรื่องที่เล่าก็ไม่ตรง ความคลาดเคลื่อนร้อยเปอร์เซ็นต์",
+        "en": "The harmony was off and so is the story. Margin of error: one hundred percent."
+      },
+      {
+        "th": "ผมวางมะพร้าวลงแล้วนะ ผมไม่เคยวางมะพร้าว",
+        "en": "I put down my coconut. I never put down my coconut."
+      }
+    ],
+    "ally": {
+      "open": {
+        "th": "พี่ชาย! ของยังอยู่ในกางเกงผม ชิลๆ! แต่มันเริ่มจะ... ลื่น คลื่นมาแรงแล้วพี่ชาย",
+        "en": "Bro! It's still in my shorts, chill! But it's getting... slippery. Big wave coming, bro."
+      },
+      "right": {
+        "label": {
+          "th": "บอกให้เขานั่งเฉยๆ ห้ามกระโดด ห้ามเต้น",
+          "en": "Tell him to sit still: no jumping, no dancing"
+        },
+        "reply": {
+          "th": "นั่งเฉยๆ... ยากสุดในชีวิตเลยพี่ชาย แต่เพื่อความรัก ผมเป็นหินโสโครกให้ก็ได้",
+          "en": "Sit still... hardest thing I've ever done, bro. But for love, I'll be a reef."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ให้เขาวิ่งเอาของไปซ่อนที่อื่น",
+          "en": "Have him run and hide it somewhere else"
+        },
+        "reply": {
+          "th": "วิ่ง! ได้! คลื่นม... โอ๊ะ... เฮ้ย มันเลื่อนไปขาซ้ายแล้วพี่ชาย",
+          "en": "Run! On it! Wave's c... oops... bro, it slid down the left leg."
+        }
+      },
+      "payoff": {
+        "th": "ครูซันนั่งลงข้างเต้ 'พี่ชาย เขาล้มร้อยยี่สิบรอบ ลุกร้อยยี่สิบเอ็ด ผมไม่เคยมีนักเรียนแบบนี้' เต้หยุดนับอะไรบางอย่างในใจ",
+        "en": "Coach Sun sits by Tae. \"Bro, a hundred twenty falls, a hundred twenty-one times back up. Never had a student like that.\" Tae stops counting."
+      }
+    },
+    "gossip": {
+      "open": {
+        "th": "และนี่คือช่วงเวลาที่ผู้ต้องสงสัยเดินเข้าหาผู้บรรยายเอง! จะเกิดอะไรขึ้นคะ!",
+        "en": "And here the suspect approaches the commentator! What will happen next!"
+      },
+      "right": {
+        "label": {
+          "th": "บอกว่าคืนนี้มีช็อตใหญ่ ขอให้เธอคุมมุมกล้องกับแสงให้",
+          "en": "Say the big shot is tonight, and you need her on camera and lighting"
+        },
+        "reply": {
+          "th": "ผู้กำกับภาพ... ดิฉันเหรอคะ... เต้! นั่งตรงนี้! ห้ามหันหลัง! แสงตรงนี้ดีค่ะ!",
+          "en": "Director of photography... me?... Tae! Sit here! Don't turn around! The light is perfect!"
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ขอให้เธอเลิกพากย์สักพัก",
+          "en": "Ask her to stop commentating for a bit"
+        },
+        "reply": {
+          "th": "และนี่คือช่วงเวลาที่เขาพยายามปิดปากสื่อค่ะ! สื่อไม่ยอมค่ะ!",
+          "en": "And here he tries to silence the press! The press refuses!"
+        }
+      },
+      "payoff": {
+        "th": "เจนนี่ปิดเสียงพากย์แล้วหรี่ไฟคาราโอเกะลงเหลือสีส้ม เธอกระซิบเบามาก 'ผู้บรรยายขอเงียบเพื่อความรักค่ะ'",
+        "en": "Jenny dims the karaoke lights to sunset orange and whispers, \"The commentator will now be silent, for love.\""
+      }
+    },
+    "secret": {
+      "picks": ["c3-swap-mic", "c4-kneel"]
+    },
+    "wordsEn": {
+      "must": ["surf", "wave", "coconut", "statistics", "sunset"],
+      "banned": ["ring", "marry", "jealous", "sorry", "hot coach"]
+    }
+  },
+  "s02-misty-mountain-fake-couple": {
+    "reactions": {
+      "c1-university": {
+        "who": "lead",
+        "th": "แย่งหนังสือเล่มเดียวกัน! ตอนสิบสองเลยลูก! แล้วมือแตะกันไหม ต้องมือแตะกันสิ",
+        "en": "Reaching for the same book! That's episode twelve! Did your hands touch? They have to touch."
+      },
+      "c1-truth-ish": {
+        "who": "ally",
+        "th": "ตามข้อสอง ห้ามพูดเรื่องจริงเกินจำเป็น ...แต่ประถมสามครับแม่ เขาผูกเชือกรองเท้าไม่เป็น",
+        "en": "Clause two: no unnecessary truth. ...But it was third grade, ma'am. They couldn't tie their shoes."
+      },
+      "c1-app": {
+        "who": "gossip",
+        "th": "แอปหาคู่... อ้าปากกว้างๆ นะครับ แล้วบอกชื่อแอปมา หมอเล่นครบทุกแอป ไม่เคยเจอโปรไฟล์คุณ",
+        "en": "A dating app... open wide and tell me which. I'm on all of them, and I never saw your profile."
+      },
+      "c2-scarf": {
+        "who": "narrator",
+        "th": "ผ้าพันคอสั้นกว่าที่คิดมาก หน้าผากคุณกับชินชนกันดังโป๊ก ไม่มีใครขยับออก แม่จดลงสมุดสองบรรทัด",
+        "en": "The scarf is far shorter than you thought. Your foreheads bump. Neither of you moves away. Mom writes two whole lines."
+      },
+      "c2-recruit-pan": {
+        "who": "gossip",
+        "th": "ไม่ต้องถูกจับคู่... หมอขอสารภาพว่าหมอถอนหายใจแรงมากครับ ตกลง บ้วนปากแล้วเริ่มกันเลย",
+        "en": "No more matchmaking... I just sighed with my whole chest. Deal. Rinse and let's begin."
+      },
+      "c3-shrimp": {
+        "who": "ally",
+        "th": "ตามข้อห้า ห้ามตอบมั่ว ผมแพ้กุ้งจริง ...แต่ที่หน้าบวมวันนั้นคือผึ้งต่อย",
+        "en": "Clause five: no guessing. I am allergic to shrimp. ...But that day it was a bee."
+      },
+      "c3-feelings": {
+        "who": "narrator",
+        "th": "กองไฟแตกเปรี๊ยะหนึ่งที ชินไม่อ้างข้อไหนเลย เขาพยักหน้าช้าๆ แล้วหันไปมองหมอก หูแดงถึงปลาย",
+        "en": "The fire cracks once. Chin quotes no clause at all. He nods slowly and turns to the fog, red to the tips of his ears."
+      },
+      "c3-pan-vouch": {
+        "who": "gossip",
+        "th": "ในฐานะแพทย์ ขอยืนยันว่าผิดจรรยาบรรณครับ ในฐานะคนโสด ขอฟังคำตอบด้วยครับ",
+        "en": "As a doctor I confirm it's unethical. As a single man, I'd still like to hear the answer."
+      },
+      "c4-read-seven": {
+        "who": "ally",
+        "th": "...ตามข้อแปด ห้ามอ่านข้อเจ็ดออกเสียง ...ข้อแปดผมเพิ่งแต่งเมื่อกี้ครับ อ่านเถอะ",
+        "en": "...Clause eight says never read clause seven aloud. ...I just made up clause eight. Go on, read it."
+      },
+      "c4-script": {
+        "who": "lead",
+        "th": "บทละคร! แม่ขอเล่นเป็นแม่นะลูก! ...เดี๋ยว ในบทมีลายเซ็นพยานด้วยเหรอ",
+        "en": "A script! Let me play the mother! ...Wait, why does a script need a witness signature?"
+      }
+    },
+    "believed": [
+      {
+        "th": "ในละครตอนนี้ แม่ต้องน้ำตาซึมนะลูก (ซึม) แม่ทำทันพอดี",
+        "en": "At this point in the drama the mother gets teary. (tears up) Right on cue."
+      },
+      {
+        "th": "โอ๊ย หวาน แม่ต้องไปวัดน้ำตาลแล้วเนี่ย",
+        "en": "Oh, so sweet. I'll need my blood sugar checked."
+      },
+      {
+        "th": "แม่เก็บการ์ดใบนี้ไว้ก่อนนะ แม่ว่าเราข้ามไปรอบสะสมคะแนนได้",
+        "en": "I'm putting that card away. I think we can skip to the bonus round."
+      },
+      {
+        "th": "ลูกพูดเหมือนพระเอกตอนจบเลย ต่างกันแค่ในละครเขาไม่ได้ใส่ถุงเท้าคนละสี",
+        "en": "You sound like the final episode. Only, in dramas the socks match."
+      }
+    ],
+    "doubted": [
+      {
+        "th": "ในละครน่ะลูก คนที่ตอบแบบนี้จะอยู่ได้อีกแค่สองตอน",
+        "en": "In dramas, sweetie, whoever answers like that lasts two more episodes."
+      },
+      {
+        "th": "แม่จดไว้แล้วนะ จดด้วยปากกาแดง",
+        "en": "Mother wrote that down. In red pen."
+      },
+      {
+        "th": "หมอปัณณ์คะ พรุ่งนี้ว่างกี่โมงนะคะ",
+        "en": "Dr. Pan, what time are you free tomorrow?"
+      },
+      {
+        "th": "หน้าชินซีดกว่าหมอกแล้วลูก หนูลองตอบใหม่ให้เขาหายซีดซิ",
+        "en": "Chin is paler than the fog, dear. Try an answer that brings his colour back."
+      }
+    ],
+    "ally": {
+      "open": {
+        "th": "ตามข้อสี่ เราต้องซ้อมคำตอบทุกคืน เราไม่ได้ซ้อม คุณหลับก่อนสองคืนติด ผมห่มผ้าให้ด้วย",
+        "en": "Clause four: rehearse every night. We didn't. You fell asleep twice. I put a blanket on you."
+      },
+      "right": {
+        "label": {
+          "th": "ให้ชินเป็นคนตอบแม่ เพราะเขาจำทุกอย่างได้ดีกว่า",
+          "en": "Let Chin answer Mom, since he remembers everything better"
+        },
+        "reply": {
+          "th": "ได้ครับ ผมจำได้หมด ...ไม่ได้ท่องมา ตามข้อหก ผมไม่ต้องอธิบายว่าทำไม",
+          "en": "Okay. I remember all of it. ...I didn't study it. Under clause six I don't have to say why."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "เสนอจ่ายค่าจ้างเพิ่มให้เขาเล่นสมจริงกว่านี้",
+          "en": "Offer him more money to act more convincingly"
+        },
+        "reply": {
+          "th": "...ตามข้อหนึ่ง เรื่องเงินผมไม่เคยขอสักบาท ผมไปเติมฟืนนะ",
+          "en": "...Under clause one, I never asked for a single baht. I'm going to get firewood."
+        }
+      },
+      "payoff": {
+        "th": "ชินตอบแม่ยาวเป็นครั้งแรก 'เขาชอบโกโก้ไม่ใส่มาร์ชเมลโลว์ เพราะมาร์ชเมลโลว์ละลายแล้วเขาเสียดาย' แม่ปิดการ์ดคำถามทั้งสำรับ",
+        "en": "Chin gives Mom his longest answer ever: \"Cocoa, no marshmallow. They get sad when it melts.\" Mom puts the whole deck of cards away."
+      }
+    },
+    "gossip": {
+      "open": {
+        "th": "อ้าปากกว้างๆ นะครับ... ขอโทษ ติดปาก หมอแค่จะถามว่าคุณก็ไม่อยากถูกจับคู่ใช่ไหม",
+        "en": "Open wide... sorry, habit. I only wanted to ask: you don't want to be matched either, do you?"
+      },
+      "right": {
+        "label": {
+          "th": "ชวนเขาเป็นพวกเดียวกัน แลกกับการบอกแม่เขาว่าเขาเป็นคู่ที่แย่มาก",
+          "en": "Team up: you'll tell his mother he was a terrible match"
+        },
+        "reply": {
+          "th": "แย่มาก... ช่วยใส่ว่ากรนด้วยได้ไหมครับ ขอบคุณครับ หมอไม่เคยมีความสุขขนาดนี้",
+          "en": "Terrible... could you add that I snore? Thank you. I have never been this happy."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ขอให้เขาออกใบรับรองแพทย์ว่าคุณกับชินรักกันจริง",
+          "en": "Ask for a medical certificate proving you and Chin are in love"
+        },
+        "reply": {
+          "th": "หมอฟันครับ หมอรับรองได้แค่ว่าคุณมีหินปูน",
+          "en": "I'm a dentist. I can only certify that you have tartar."
+        }
+      },
+      "payoff": {
+        "th": "หมอปัณณ์ยกมือ 'คุณแม่ครับ หมอดูคนมาหลายปาก สองคนนี้ไม่ได้แสดง' เขาหยุด 'อย่างน้อยก็หนึ่งในสองคน'",
+        "en": "Dr. Pan raises a hand. \"Ma'am, I've looked into many mouths. These two aren't acting.\" He pauses. \"At least one of them isn't.\""
+      }
+    },
+    "secret": {
+      "picks": ["c3-feelings", "c4-read-seven"]
+    },
+    "wordsEn": {
+      "must": ["fog", "cocoa", "campfire", "scarf", "drama"],
+      "banned": ["fake", "contract", "hire", "friend", "pretend"]
+    }
+  },
+  "s02-rooftop-bar-fake-durian-heir": {
+    "reactions": {
+      "c1-secret-location": {
+        "who": "lead",
+        "th": "ความลับทางการค้า... รอบคอบดีนะคะ ดิฉันจะไม่ถามต่อค่ะ ดิฉันจะให้คนไปหาค่าาา",
+        "en": "A trade secret... how prudent. I shan't ask further, dear. I shall have someone look into iiit."
+      },
+      "c1-modest": {
+        "who": "lead",
+        "th": "ไม่ถึงพันไร่... คนส่วนใหญ่ที่มานั่งตรงนี้มีแต่เพิ่มค่ะ คุณเป็นคนแรกที่ลด",
+        "en": "Not quite a thousand... Everyone who sits there adds, dear. You are the first to subtract."
+      },
+      "c1-tip-tom": {
+        "who": "gossip",
+        "th": "รับน้ำแร่เพิ่มไหมครับ... เฮ้ยมึง ห้าร้อยเลยเหรอ... เอ่อ คืนนี้ลมดีนะครับคุณนาย",
+        "en": "More sparkling water, sir?... Dude, five hundred?! ...Ahem. Lovely breeze tonight, madam."
+      },
+      "c2-employee": {
+        "who": "gossip",
+        "th": "ใช่ครับ ผมเคยเป็นคนงาน ลาออกมาตามฝัน... ฝันอะไรวะ... ฝันเป็นบาร์เทนเดอร์ครับคุณนาย",
+        "en": "Yes madam, former farmhand, left to chase my dream... what dream, bro?... Bartending, madam."
+      },
+      "c2-cousin": {
+        "who": "lead",
+        "th": "ญาติ... และไม่อายที่จะพูดต่อหน้าดิฉัน ...รับข้าวเหนียวทุเรียนเพิ่มไหมคะ",
+        "en": "A cousin... and not ashamed to say so in front of me. ...More durian and sticky rice, dear?"
+      },
+      "c3-flagship": {
+        "who": "lead",
+        "th": "แฟล็กชิปสโตร์... ใต้ร่มแม่ค้าสีฟ้าขาวนะคะ มินิมอลดีค่าาา",
+        "en": "A flagship store... under a blue and white umbrella. How very minimaliiist."
+      },
+      "c3-mom-intro": {
+        "who": "narrator",
+        "th": "แม่เช็ดมือกับผ้ากันเปื้อนก่อนยื่นออกไป คุณนายเพ็ญมองมือที่มีรอยหนามทุเรียนคู่นั้น นานกว่ามองนาฬิกาทุกเรือนในบาร์",
+        "en": "Your mom wipes her hands before offering one. Madam Pen looks at those thorn-scarred fingers longer than at any watch in the bar."
+      },
+      "c3-open-fruit": {
+        "who": "ally",
+        "th": "Oh my god... เขาผ่าได้จริง (เตะขาคุณเบาๆ) นี่เตะเพราะภูมิใจนะ",
+        "en": "Oh my god... you can actually do it. (gentle kick) That one was a proud kick."
+      },
+      "c4-proud": {
+        "who": "ally",
+        "th": "(ไม่เตะขาแล้ว จับมือคุณแทน) That's him, Mom. คนนี้แหละค่ะที่หนูรัก ไม่ใช่สวน",
+        "en": "(no kick this time; she takes your hand) That's him, Mom. He's the one I love. Not the orchard."
+      },
+      "c4-envelope": {
+        "who": "lead",
+        "th": "รับซองดิฉันไปลงทุน... คนอื่นรับไปแล้ววิ่งหนีค่ะ คุณเป็นคนแรกที่ขอใบเสร็จ",
+        "en": "Take my envelope to invest... Others take it and run, dear. You're the first to ask for a receipt."
+      }
+    },
+    "believed": [
+      {
+        "th": "ค่ะ... (วางช้อนลงเบาๆ) ดิฉันกำลังฟังอยู่จริงๆ เป็นครั้งแรกของคืนนี้",
+        "en": "Yes... (sets down her spoon) I am truly listening now, for the first time tonight."
+      },
+      {
+        "th": "คนโกหกจะพูดถึงกำไรค่ะ คุณพูดถึงหนาม ดิฉันชอบ",
+        "en": "Liars talk about profit, dear. You talked about thorns. I like that."
+      },
+      {
+        "th": "ตอบไม่สะดุดเลยนะคะ คนขายของจริงๆ จะตอบแบบนี้",
+        "en": "Not one stumble. That is how people who really sell things answer."
+      },
+      {
+        "th": "ดิฉันกินทุเรียนมาหกสิบปี เพิ่งเคยอยากฟังเรื่องของคนขาย",
+        "en": "Sixty years of eating durian, and only now do I want to hear about the seller."
+      }
+    ],
+    "doubted": [
+      {
+        "th": "ค่าาา...",
+        "en": "Yeeees..."
+      },
+      {
+        "th": "คุณหลบตาดิฉันไปมองไอริน ไอรินหลบตาไปมองเพดานค่ะ",
+        "en": "You looked away to Irin. Irin looked away to the ceiling, dear."
+      },
+      {
+        "th": "ทุเรียนสุกฟังจากเสียงเคาะค่ะ คำพูดคุณ... ยังดิบอยู่",
+        "en": "One taps a durian to hear if it's ripe. Your words, dear... are still raw."
+      },
+      {
+        "th": "ดิฉันขอซองคืนนะคะ... ล้อเล่นค่ะ ยังไม่ได้ให้เลย",
+        "en": "I'd like my envelope back, please... I joke. I never gave it to you."
+      }
+    ],
+    "ally": {
+      "open": {
+        "th": "I know, okay? เรารู้ตั้งแต่เดือนที่สาม ป้ายหลังรถเธอเขียนว่า 'ทุเรียนแม่แต๋ว' ตัวเบ้อเริ่ม",
+        "en": "I know, okay? I've known since month three. Your truck says \"MAE TAEW DURIAN\" in giant letters."
+      },
+      "right": {
+        "label": {
+          "th": "ขอโทษเธอตรงๆ แล้วตกลงรหัสเตะขาสองทีให้เปลี่ยนเรื่อง",
+          "en": "Apologise to her, and agree on two kicks to change the subject"
+        },
+        "reply": {
+          "th": "Finally. เราไม่เคยอยากได้ทายาท เราอยากได้คนที่ปอกให้กิน ...สองที deal",
+          "en": "Finally. I never wanted an heir. I wanted someone who peels it for me. ...Two kicks. Deal."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ขอให้เธอช่วยยืนยันว่าพันไร่มีจริง",
+          "en": "Ask her to swear the thousand acres are real"
+        },
+        "reply": {
+          "th": "No way. เราโกหกแม่ไม่เคยรอดเลย แม่ดมกลิ่นได้ honestly",
+          "en": "No way. I have never once lied to Mom and lived. She can smell it, honestly."
+        }
+      },
+      "payoff": {
+        "th": "คุณเตะขาไอรินสองที เธอลุกพรวด 'Mom! หนูรู้ทุกอย่างมาตั้งแต่ต้น และหนูเลือกเขาอยู่ดี' ซองสีทองหยุดสั่น",
+        "en": "Two kicks. Irin shoots up. \"Mom! I knew everything from the start, and I chose him anyway.\" The gold envelope stops trembling."
+      }
+    },
+    "gossip": {
+      "open": {
+        "th": "รับอะไรเพิ่มไหมครับ... เฮ้ยมึง กูจะหลุดแล้วนะ คุณนายจ้องกูจนกูจะเรียกแกว่าป้า",
+        "en": "Anything else, sir?... Dude, I'm about to crack. She stares so hard I nearly called her auntie."
+      },
+      "right": {
+        "label": {
+          "th": "ยัดทิปล่วงหน้า แล้วขอให้คุยแต่เรื่องลมฟ้าอากาศ",
+          "en": "Tip him in advance and ask him to talk only about the weather"
+        },
+        "reply": {
+          "th": "อากาศเย็นสบายครับ ความชื้นหกสิบ... มึงวางใจได้ กูพูดเรื่องเมฆได้ยันเช้า",
+          "en": "Pleasantly cool tonight, humidity sixty... Relax, bro. I can do clouds till dawn."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ขอให้เขาลาป่วยกลับบ้านไปเลย",
+          "en": "Ask him to call in sick and go home"
+        },
+        "reply": {
+          "th": "ลาป่วย?! เฮ้ยมึง วันนี้วันศุกร์ ทิปดีสุดในสัปดาห์! ...ขออภัยครับคุณนาย เสียงดังไปครับ",
+          "en": "Sick?! Dude, it's Friday, best tips of the week! ...Apologies, madam. That was loud."
+        }
+      },
+      "payoff": {
+        "th": "ต้อมโค้งให้คุณนาย 'พายุกำลังจะเข้าครับ แต่ร้านแม่แต๋วกางร่มให้ลูกค้าก่อนตัวเองทุกครั้งครับ' นี่คือข่าวอากาศที่ดีที่สุดที่เขาเคยพูด",
+        "en": "Tom bows. \"Storm coming, madam. Mae Taew always covers her customers before herself.\" It is the finest weather report of his life."
+      }
+    },
+    "secret": {
+      "picks": ["c3-mom-intro", "c4-proud"]
+    },
+    "wordsEn": {
+      "must": ["durian", "envelope", "Monthong", "market", "heir"],
+      "banned": ["rich", "lie", "money", "poor", "thousand acres"]
+    }
+  },
+  "s02-board-game-cafe-catfish": {
+    "reactions": {
+      "c1-taper": {
+        "who": "lead",
+        "th": "โค้ชห้ามเกินห้าร้อย... แล้วถ้าไปเข้าห้องน้ำล่ะ แล้วโค้ชชื่ออะไร แล้วเขานับยังไง น่าสนใจนะ",
+        "en": "No more than five hundred... what about bathroom trips? What's his name? How does he count? Interesting."
+      },
+      "c1-nervous": {
+        "who": "narrator",
+        "th": "ฟ้าใสกำลังจะถามคำถามต่อไป แต่ลืม เธอเปิดสมุดเมนูกลับหัวอยู่สิบวินาที",
+        "en": "Fahsai is about to fire the next question and forgets it. She reads the menu upside down for ten seconds."
+      },
+      "c1-watch": {
+        "who": "ally",
+        "th": "(มือถือสั่น) 'นาฬิกาพัง! กลยุทธ์ดี!' 'แต่มันบอกเวลาตรงอยู่นะ' (สติกเกอร์แมวยกนิ้ว)",
+        "en": "(phone buzzes) \"Broken watch! Great strategy!\" \"But it's showing the right time btw\" (cat thumbs-up sticker)"
+      },
+      "c2-bew-french": {
+        "who": "gossip",
+        "th": "กติกาข้อหนึ่ง ภาษาฝรั่งเศสไม่มีคำว่า 'ครัวซองต์ปารีสเมอร์ซี่' เดินถอยหลังสามช่อง",
+        "en": "Rule one: \"croissant Paris merci\" is not a French sentence. Go back three spaces."
+      },
+      "c2-joe-game": {
+        "who": "gossip",
+        "th": "กล้าท้าเจ้าถิ่น... กติกาคือแพ้แล้วต้องยิ้ม คนแพ้เป็นมีน้อยนะ ทอยเลย",
+        "en": "You challenge the house... The rule is, losers must smile. Few people lose well. Roll."
+      },
+      "c3-run": {
+        "who": "narrator",
+        "th": "นาทีแรกคุณวิ่งเหมือนมีคนไล่ นาทีที่สองคุณวิ่งเหมือนไม่มีขา ฟ้าใสเปิดฝาขวดน้ำรอไว้แล้ว",
+        "en": "Minute one, you run like you're being chased. Minute two, like you have no legs. Fahsai already has the water bottle open."
+      },
+      "c3-injury": {
+        "who": "lead",
+        "th": "บาดเจ็บ... ข้างขวา... เมื่อกี้จับข้างซ้าย น่าสนใจนะ ย้ายข้างได้ด้วย",
+        "en": "Injured... the right one... you held the left a moment ago. Interesting. It travels."
+      },
+      "c3-walk-together": {
+        "who": "lead",
+        "th": "เดินคุย... ไม่มีใครเคยชวนเราแบบนี้ ทุกคนวิ่งนำไปหมด ...เมื่อกี้เราไม่ได้ถามคำถามนะ",
+        "en": "Walk and talk... nobody ever asked me that. They all run ahead. ...Notice I didn't ask a question."
+      },
+      "c4-confess-funny": {
+        "who": "lead",
+        "th": "เวอร์ชันที่อยากเป็น... (ปิดแอปหาคู่) โอเค งั้นตีห้าครึ่งพรุ่งนี้ รองเท้าผูกเชือก ไม่สาย",
+        "en": "The version you want to be... (closes the dating app) Okay. Half past five tomorrow. Laces tied. Don't be late."
+      },
+      "c4-bew-blame": {
+        "who": "ally",
+        "th": "(มือถือสั่น) 'แฮ็ก???' 'นายบอกรหัสเราเอง' 'รหัสคือ 1234' (สติกเกอร์แมวร้องไห้)",
+        "en": "(phone buzzes) \"HACKED???\" \"you GAVE me the password\" \"it's 1234\" (crying cat sticker)"
+      }
+    },
+    "believed": [
+      {
+        "th": "น่าสนใจนะ... อันนี้น่าสนใจจริงๆ ไม่ใช่น่าสนใจแบบเมื่อกี้",
+        "en": "Interesting... properly interesting, not the other kind."
+      },
+      {
+        "th": "เรามีคำถามต่ออีกหกข้อ แต่คำตอบเมื่อกี้ตอบไปแล้วห้า",
+        "en": "I had six follow-ups. That answer covered five."
+      },
+      {
+        "th": "เขียนชื่อครึ่งนึงไว้ก่อนนะ เหลือนามสกุล",
+        "en": "I'll write half your name on the form for now. Surname to follow."
+      },
+      {
+        "th": "พี่โจ้พยักหน้า พี่โจ้ไม่เคยพยักหน้าให้ใครตั้งแต่ปี 2019",
+        "en": "P'Joe nodded. P'Joe hasn't nodded at anyone since 2019."
+      }
+    ],
+    "doubted": [
+      {
+        "th": "น่าสนใจนะ แล้วทำไมตอบช้า แล้วทำไมมองชั้นเกม แล้วใครอยู่หลังชั้นเกม",
+        "en": "Interesting. Why the pause? Why look at that shelf? Who is behind the shelf?"
+      },
+      {
+        "th": "พี่โจ้หยิบตัวหมากของคุณถอยหลังแล้ว เกมยังไม่เริ่มเลย",
+        "en": "P'Joe just moved your piece backwards, and the game hasn't started."
+      },
+      {
+        "th": "ชีพจรขึ้นตอนตอบ ไม่ใช่ตอนเดิน น่าสนใจนะ",
+        "en": "Your pulse went up when you answered, not when you walked. Interesting."
+      },
+      {
+        "th": "ลองใหม่ เราเจอคนสมบูรณ์แบบมาสิบเอ็ดคนแล้ว น่าเบื่อทุกคน",
+        "en": "Try again. I've dated eleven perfect people. All boring."
+      }
+    ],
+    "ally": {
+      "open": {
+        "th": "(แชตรัว) 'เพื่อน' 'กลยุทธ์ที่ 4' 'เป็นลม' (สติกเกอร์แมวล้ม)",
+        "en": "(rapid texts) \"bro\" \"strategy no. 4\" \"faint\" (falling cat sticker)"
+      },
+      "right": {
+        "label": {
+          "th": "บอกให้เขาเลิกส่งบท แล้วเอาโบรชัวร์คอร์สทำอาหารจริงมาให้",
+          "en": "Tell him to drop the script and bring a real beginner cooking brochure"
+        },
+        "reply": {
+          "th": "(แชต) 'เรียนจริงเหรอ' '...กลยุทธ์นี้ไม่เคยลอง' 'ชื่อกลยุทธ์อะไร' 'ความจริง???' (แมวตกใจ)",
+          "en": "(texts) \"learn it FOR REAL?\" \"...never tried this strategy\" \"what's it called\" \"the truth???\" (shocked cat)"
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ขอคำฝรั่งเศสเพิ่มอีกสามคำ",
+          "en": "Ask for three more French words"
+        },
+        "reply": {
+          "th": "(แชต) 'หมดคลังแล้ว' 'เหลือแต่ บาแก็ต' 'พูดช้าๆ ให้เซ็กซี่'",
+          "en": "(texts) \"out of stock\" \"only baguette left\" \"say it slowly\""
+        }
+      },
+      "payoff": {
+        "th": "บิวพูดด้วยปากตัวเองเป็นครั้งแรก 'เขาจองคอร์สจริงครับ ผมเห็นสลิป เริ่มวันเสาร์' ฟ้าใสหยิบโบรชัวร์ไปอ่านจนจบหน้า",
+        "en": "Bew speaks out loud for the first time. \"He really booked it. I saw the receipt. Starts Saturday.\" Fahsai reads the brochure to the last line."
+      }
+    },
+    "gossip": {
+      "open": {
+        "th": "กติกาบ้านนี้ง่ายมาก จีบน้องพี่ต้องผ่านพี่ก่อน แต่พี่ให้เลือกเกมได้",
+        "en": "House rules are simple. To date my sister you get past me. You may choose the game."
+      },
+      "right": {
+        "label": {
+          "th": "ท้าเล่นลูกเต๋าหนึ่งตา แล้วยอมแพ้อย่างมีศักดิ์ศรี",
+          "en": "Challenge him to one round of dice and lose with dignity"
+        },
+        "reply": {
+          "th": "แพ้แล้วจับมือ... แถมเก็บลูกเต๋าให้ด้วย เดินหน้าไปห้าช่อง",
+          "en": "Lost, shook hands... and put the dice back in the box. Advance five spaces."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "แอบถามว่ามีสูตรโกงไหม",
+          "en": "Quietly ask if there's a cheat"
+        },
+        "reply": {
+          "th": "กลับไปจุดเริ่มต้น ไม่ผ่านจุดสตาร์ต ไม่ได้รับสองร้อย",
+          "en": "Go back to the beginning. Do not pass start. Do not collect two hundred."
+        }
+      },
+      "payoff": {
+        "th": "พี่โจ้คลายแขนที่กอดอก 'คนนี้แพ้เป็น ฟ้าใส คนวิ่งเก่งหาง่าย คนแพ้เป็นหายาก'",
+        "en": "P'Joe unfolds his arms. \"This one knows how to lose, Fahsai. Fast runners are easy to find. Good losers aren't.\""
+      }
+    },
+    "secret": {
+      "picks": ["c3-walk-together", "c4-confess-funny"],
+      "via": "gossip"
+    },
+    "wordsEn": {
+      "must": ["marathon", "dice", "treadmill", "French", "pace"],
+      "banned": ["profile", "lie", "tired", "app", "lazy"]
+    }
+  },
+  "s02-airport-forgotten-birthday": {
+    "reactions": {
+      "c1-trip-day": {
+        "who": "lead",
+        "th": "วันเริ่มทริป... ใช่ครับ แล้ว... มีอย่างอื่นอีกไหมนะ ผมถามเฉยๆ ถามแบบไม่ได้หวังอะไรเลย",
+        "en": "The day our trip starts... right. And... anything else? Just asking. Not hoping for anything at all."
+      },
+      "c1-surprise-waiting": {
+        "who": "gossip",
+        "th": "ของขวัญลึกลับ! ได้ยินไหมคะทุกคน! แล้วใหญ่แค่ไหน! แล้วอยู่ไหน! แล้วทำไมพี่เหงื่อออก!",
+        "en": "A mystery gift! Did everyone hear! How big! Where is it! Why are you sweating!"
+      },
+      "c1-hug": {
+        "who": "narrator",
+        "th": "ภาคินยิ้มกว้างจนแก้มชนแก้มคุณ เขาไม่เห็นว่าคุณกำลังพิมพ์คำว่า 'ของขวัญด่วนสนามบิน' อยู่ข้างหลังเขา",
+        "en": "Pakin smiles so wide his cheek bumps yours. He can't see you behind his back, typing \"urgent gift airport\"."
+      },
+      "c2-checked-bag": {
+        "who": "gossip",
+        "th": "กระเป๋าโหลดเหรอคะ! งั้นของพี่คงไม่ใช่ของสดนะคะ! ใช่ไหมคะ! ไม่ใช่ใช่ไหมคะ!",
+        "en": "In the checked bag! So it's nothing fresh, right! Right?! It isn't, is it!"
+      },
+      "c2-ask-air": {
+        "who": "ally",
+        "th": "ผู้โดยสารโปรดทราบ... (กระซิบ) ร้านสะดวกซื้อชั้นล่าง ตู้แช่ที่สอง เหลือเค้กหนึ่งชิ้นค่ะ ขอบคุณค่ะ",
+        "en": "Attention, passenger... (whisper) Shop downstairs, second fridge, one slice of cake remaining. Thank you."
+      },
+      "c3-store-cake": {
+        "who": "narrator",
+        "th": "คุณกับนักท่องเที่ยวหนึ่งคนเอื้อมถึงตู้แช่พร้อมกัน เขาเห็นหน้าคุณ แล้วค่อยๆ ถอยไปหยิบแซนด์วิชแทน",
+        "en": "You and a tourist reach the fridge together. He sees your face, then slowly backs away and takes a sandwich instead."
+      },
+      "c3-coupon-book": {
+        "who": "lead",
+        "th": "นวดฟรีสิบครั้ง... 'ไม่มีวันหมดอายุ' ...ขอเคลือบพลาสติกได้ไหม ผมกลัวมันยับ",
+        "en": "Ten free massages... \"never expires\"... Can I laminate these? I'm scared they'll crease."
+      },
+      "c3-pink-gift": {
+        "who": "gossip",
+        "th": "ซื้อร่วมกัน! ใช่ค่ะ! ซื้อ! ร่วม! กัน! (เสียงดังเกินไป ทั้งร้านหันมา)",
+        "en": "We bought it together! Yes! TO! GE! THER! (too loud; the whole shop turns around)"
+      },
+      "c4-honest": {
+        "who": "lead",
+        "th": "ห้านาที... ผมเห็นนะ วิ่งจนรองเท้าหลุดข้างนึง ผมเก็บไว้ให้แล้ว อยู่ในแฟ้มพาสปอร์ต",
+        "en": "Five minutes... I saw. You ran right out of one shoe. I kept it for you. It's in the passport folder."
+      },
+      "c4-planned-delay": {
+        "who": "ally",
+        "th": "ประกาศจากสายการบิน เที่ยวบินล่าช้าเนื่องจาก... ความรักค่ะ ขออภัยในความไม่สะดวก",
+        "en": "Announcement: this flight is delayed due to... love. We apologise for the inconvenience."
+      }
+    },
+    "believed": [
+      {
+        "th": "จริงเหรอ... (ยิ้ม) ผมถามเพราะอยากฟังอีกรอบเฉยๆ",
+        "en": "Really?... (smiles) I only asked because I want to hear it again."
+      },
+      {
+        "th": "ผมจดใส่แฟ้มไว้เลยนะ หน้าถัดจากพาสปอร์ต",
+        "en": "I'm filing that. Right behind the passports."
+      },
+      {
+        "th": "ห้าชั่วโมงไม่นานเลย ถ้าได้ฟังแบบนี้ทุกชั่วโมง",
+        "en": "Five hours is nothing if every hour sounds like that."
+      },
+      {
+        "th": "พนักงานร้านตบมือให้ด้วย... เขาดูอินกว่าผมอีก",
+        "en": "The clerk is clapping... he's more moved than I am."
+      }
+    ],
+    "doubted": [
+      {
+        "th": "อ๋อ... ครับ (ลูบแฟ้มพาสปอร์ตเบาๆ) ไม่เป็นไรเลย จริงๆ นะ",
+        "en": "Oh... okay. (strokes the passport folder) It's fine. Really."
+      },
+      {
+        "th": "แล้ว... ทำไมถึงมองป้ายไฟลต์ตอนพูดล่ะ ผมอยู่ตรงนี้นะ",
+        "en": "And... why did you look at the flight board as you said it? I'm over here."
+      },
+      {
+        "th": "พิงค์เงียบไปเลย ปกติพิงค์ไม่เงียบ",
+        "en": "Pink's gone quiet. Pink never goes quiet."
+      },
+      {
+        "th": "ผมถามใหม่ก็ได้นะ ผมมีเวลาอีกตั้งห้าชั่วโมง",
+        "en": "I can ask again. I've got five hours."
+      }
+    ],
+    "ally": {
+      "open": {
+        "th": "ผู้โดยสารที่ลืมวันสำคัญ โปรดติดต่อเคาน์เตอร์ (กระซิบ) ดิฉันเห็นหน้าคุณตอนมือถือเด้งค่ะ",
+        "en": "Would the passenger who forgot an important date please approach the counter. (whisper) I saw your face when it buzzed."
+      },
+      "right": {
+        "label": {
+          "th": "ขอให้ช่วยพิมพ์ใบประกาศขึ้นเครื่องพิเศษชื่อภาคิน",
+          "en": "Ask her to print a special boarding pass with Pakin's name"
+        },
+        "reply": {
+          "th": "จาก 'ปีที่แล้ว' ไป 'ปีที่ดีกว่า' ที่นั่งริมหน้าต่างข้างคุณ กำลังพิมพ์ค่ะ",
+          "en": "From \"Last Year\" to \"A Better Year\", window seat, next to you. Now printing."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ขอให้ประกาศดีเลย์เพิ่มอีกสักชั่วโมง",
+          "en": "Ask her to delay the flight another hour"
+        },
+        "reply": {
+          "th": "ผู้โดยสารสองร้อยสิบสองท่านกำลังมองคุณอยู่ค่ะ คำตอบคือไม่ค่ะ ขอบคุณค่ะ",
+          "en": "Two hundred twelve passengers are looking at you. The answer is no. Thank you."
+        }
+      },
+      "payoff": {
+        "th": "พี่แอร์คลี่กระดาษออก เป็นบัตรขึ้นเครื่อง 'ผู้โดยสาร ภาคิน ปลายทาง ปีที่ดีกว่า' เขาอ่านสองรอบแล้วเอามือปิดปาก",
+        "en": "P'Air unfolds the sheet: \"Passenger: Pakin. Destination: A Better Year.\" He reads it twice and covers his mouth."
+      }
+    },
+    "gossip": {
+      "open": {
+        "th": "พี่! พิงค์รู้นะ! ว่าพี่ลืม! (ทั้งเกตหันมา) อุ๊ย! พิงค์พูดเบาแล้วนะ!",
+        "en": "I KNOW! You FORGOT! (the whole gate turns) Oops! That was my quiet voice!"
+      },
+      "right": {
+        "label": {
+          "th": "ยอมรับกับเธอตรงๆ แล้วขอให้ช่วยทำให้พี่ชายเธอยิ้ม",
+          "en": "Admit it to her and ask her help to make her brother smile"
+        },
+        "reply": {
+          "th": "...พี่คนแรกเลยนะที่บอกพิงค์ตรงๆ (เสียงเบาจริงๆ เป็นครั้งแรก) เอาเทียนไป พิงค์พกไว้สามเล่ม",
+          "en": "...You're the first who ever told me straight. (truly quiet, for once) Take the candles. I brought three."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ขอซื้อของขวัญต่อจากเธอหนึ่งชิ้น",
+          "en": "Offer to buy one of her gifts"
+        },
+        "reply": {
+          "th": "ซื้อ! ของขวัญ! ของพี่ชายหนู! ต่อหน้าพี่ชายหนู! เท่าไหร่คะ!",
+          "en": "BUY! My brother's gift! In front of my brother! ...How much!"
+        }
+      },
+      "payoff": {
+        "th": "พิงค์ยกมือถือแล้วพูดด้วยเสียงคนปกติ 'พี่คิน หนูถ่ายไว้ตั้งแต่เขาวิ่งแล้วนะ ไม่มีใครวิ่งแบบนั้นให้คนที่ไม่สำคัญหรอก'",
+        "en": "Pink lowers her phone and speaks at normal volume. \"I filmed the whole sprint, Kin. Nobody runs like that for someone who doesn't matter.\""
+      }
+    },
+    "secret": {
+      "picks": ["c2-ask-air", "c3-store-cake"]
+    },
+    "wordsEn": {
+      "must": ["flight", "cake", "candle", "Japan", "2 a.m."],
+      "banned": ["forgot", "birthday", "sorry", "didn't buy", "busy"]
+    }
+  },
+  "s02-concert-kiss-cam-wrong-couple": {
+    "reactions": {
+      "c1-lookalike": {
+        "who": "lead",
+        "th": "หน้าเหมือน... ใส่เสื้อ... ที่เค้า... ซื้อให้... ด้วยเนอะ... (กำลังพิมพ์...)",
+        "en": "a lookalike... wearing... the shirt... I bought you... huh... (typing...)"
+      },
+      "c1-high-five": {
+        "who": "narrator",
+        "th": "สองหมื่นคนร้อง 'โห่' พร้อมกัน แล้วเปลี่ยนเป็นเสียงหัวเราะ ในช่องไลฟ์มีคนพิมพ์ว่า 'เพื่อนแท้ปี 2026'",
+        "en": "Twenty thousand people go \"booo\", then burst out laughing. Someone in the stream types: \"friendship of the year\"."
+      },
+      "c1-call": {
+        "who": "lead",
+        "th": "เธอโทรมาเอง... ปกติคนผิดเขาปิดเครื่องกันนะ โอเค เค้าฟังอยู่ พูดดังๆ คอนเสิร์ตมันดัง",
+        "en": "You called me... guilty people switch off their phones. Fine. I'm listening. Shout, that concert's loud."
+      },
+      "c2-mission": {
+        "who": "ally",
+        "th": "ขอโทษนะโอปอ ขอโทษจริงๆ เราขอร้องเขาเอง ขอโทษที่ขอร้อง ขอโทษที่ตะโกน ขอโทษที่ขอโทษ",
+        "en": "I'm sorry, Opal, really sorry, I begged him. Sorry for begging. Sorry for shouting. Sorry for being sorry."
+      },
+      "c2-mike-villain": {
+        "who": "gossip",
+        "th": "มาดูกันว่า... เอ๊ะ เดี๋ยวนะครับ คอมเมนต์แรกเขียนว่า 'คนถ่ายน่ากลัวกว่า'",
+        "en": "Let's find out if... wait. The top comment says \"the guy filming is scarier\"."
+      },
+      "c3-grandma-first": {
+        "who": "narrator",
+        "th": "ยายไอหนึ่งที ไอแบบคนที่เพิ่งนึกได้ว่าต้องไอ แท่งไฟในมือยังกะพริบตามจังหวะเพลงอังกอร์",
+        "en": "Grandma coughs once, the cough of someone who just remembered to. Her light stick still blinks to the encore."
+      },
+      "c3-taengthai-phone": {
+        "who": "lead",
+        "th": "(เลื่อนอ่าน) 'ขอร้องล่ะ' สี่สิบเอ็ดครั้ง... เธอตอบว่า 'ถามโอปอก่อน' ตั้งสามรอบ ทำไมไม่ถามเค้าล่ะ",
+        "en": "(scrolling) \"Please\" forty-one times... and you said \"let me ask Opal first\" three times. So why didn't you?"
+      },
+      "c3-undercover": {
+        "who": "lead",
+        "th": "สืบ... ใส่เสื้อวง... ร้องตามทุกเพลง... สายลับทุ่มเทมากเลยนะ คุณชื่อเต็ม",
+        "en": "Undercover... in a band shirt... singing every song. What a dedicated spy you are, Mister Full Name."
+      },
+      "c4-full-truth": {
+        "who": "lead",
+        "th": "...โอเค ครั้งหน้าบอกเค้าก่อน เค้าจะไปเป็นแฟนปลอมให้แตงไทยเอง เค้าเล่นเก่งกว่า",
+        "en": "...Okay. Next time tell me first. I'll be Taengthai's fake date myself. I'm the better actor."
+      },
+      "c4-kiss-cam-redo": {
+        "who": "narrator",
+        "th": "ยายยกแท่งไฟขึ้นมาทำเป็นกรอบหัวใจ คนทั้งชานชาลาร้อง 'คิสแคม' โอปอกลั้นยิ้มไม่อยู่แล้ว",
+        "en": "Grandma raises her light stick to frame a heart. The whole platform chants \"kiss cam\". Opal loses the fight with her smile."
+      }
+    },
+    "believed": [
+      {
+        "th": "อืม... เค้า... เชื่อ... ครึ่งนึง... (กำลังพิมพ์...) ...โอเค สามในสี่",
+        "en": "hmm... I... believe... half... (typing...) ...ok, three quarters"
+      },
+      {
+        "th": "พูดจบแล้วไม่หลบกล้อง ดี ปกติเธอหลบกล้องแม้แต่ตอนถ่ายพาสปอร์ต",
+        "en": "You didn't dodge the camera. Good. You dodge it even in passport photos."
+      },
+      {
+        "th": "ยายพยักหน้า เค้าไม่ได้เชื่อเธอนะ เค้าเชื่อยาย",
+        "en": "Grandma nodded. I don't trust you. I trust Grandma."
+      },
+      {
+        "th": "รถไฟมาแล้ว... ขึ้นคันหน้าก็ได้ เค้าอยากฟังต่อ",
+        "en": "The train's here... we can take the next one. I want to hear the rest."
+      }
+    ],
+    "doubted": [
+      {
+        "th": "ชื่อเต็มนามสกุลเต็ม คะ",
+        "en": "Your. Full. Name. Mister."
+      },
+      {
+        "th": "พูดได้ดีค่ะ ยายตบมือให้... เดี๋ยว นั่นยายเธอตัวจริงที่ไหน",
+        "en": "Well said. Grandma applauds... oh wait, that isn't Grandma behind you."
+      },
+      {
+        "th": "ยายคะ หนูขอยืมแท่งไฟหน่อย หนูจะเอาไปตีคน",
+        "en": "Grandma, may I borrow your light stick? I need to hit someone."
+      },
+      {
+        "th": "อีกสองนาทีรถไฟมา เธอใช้ไปแล้วหนึ่งนาทีกับคำว่า 'เอ่อ'",
+        "en": "Two minutes till the train. You spent one of them saying \"um\"."
+      }
+    ],
+    "ally": {
+      "open": {
+        "th": "ขอโทษนะ ขอโทษจริงๆ เป็นเพราะเราหมดเลย ขอโทษที่ชวน ขอโทษที่เพลงเพราะด้วย",
+        "en": "I'm sorry, really sorry, this is all my fault. Sorry I asked you. Sorry the songs were good."
+      },
+      "right": {
+        "label": {
+          "th": "บอกว่าไม่ต้องขอโทษแล้ว แค่เปิดแชตให้โอปอดูก็พอ",
+          "en": "Tell her to stop apologising and just show Opal the chat"
+        },
+        "reply": {
+          "th": "ไม่ต้อง... ขอโทษเหรอ... ขอโท... ได้! เราแคปไว้ครบเลย เรียงวันที่ด้วย",
+          "en": "No more... sorry?... Sor... Okay! I have every screenshot. Sorted by date."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "ขอให้เธอบอกโอปอว่าเป็นญาติกัน",
+          "en": "Ask her to say you two are cousins"
+        },
+        "reply": {
+          "th": "ขอโทษนะ เราโกหกไม่เป็นเลย ขอโทษ เมื่อกี้เราก็เพิ่งบอกพนักงานไปว่าเราไม่ได้เป็นญาติกัน ขอโทษ",
+          "en": "I'm sorry, I can't lie. Sorry. I also just told the usher we're not related. Sorry."
+        }
+      },
+      "payoff": {
+        "th": "แตงไทยยื่นมือถือให้โอปอโดยไม่ขอโทษสักคำ ทุกคนตกใจ 'เขาทำเพื่อเรา แล้วเขาพูดถึงเธอทั้งคืน'",
+        "en": "Taengthai hands Opal the phone without one apology. Everyone gasps. \"He did it for me. And he talked about you all night.\""
+      }
+    },
+    "gossip": {
+      "open": {
+        "th": "มาดูกันว่าเขาจะมาขอให้ผมลบคลิปไหม! ยอดวิวสี่พันแล้วครับ ยินดีด้วย",
+        "en": "Let's see if he's here to beg me to delete it! Four thousand views. Congratulations."
+      },
+      "right": {
+        "label": {
+          "th": "ให้เขาอ่านคอมเมนต์ที่ถามว่าทำไมตามถ่ายแฟนเก่า",
+          "en": "Show him the comments asking why he films his ex"
+        },
+        "reply": {
+          "th": "'คนนี้ยังไม่มูฟออนเหรอ' ...สองร้อยไลก์... ผม... ผมแค่ผ่านมา ลบแล้วครับ",
+          "en": "\"This guy hasn't moved on?\"... two hundred likes... I... was just passing by. Deleted."
+        }
+      },
+      "wrong": {
+        "label": {
+          "th": "เสนอเงินแลกกับการลบคลิป",
+          "en": "Offer him cash to delete the clip"
+        },
+        "reply": {
+          "th": "มาดูกันว่าเขาเสนอเท่าไหร่! อัดอยู่นะครับ! พูดใส่ไมค์เลย!",
+          "en": "Let's see how much he's offering! Still recording! Speak into the mic!"
+        }
+      },
+      "payoff": {
+        "th": "ไมค์ลดมือถือลง 'คลิปเต็ม... เขาไม่ได้แตะมือกันด้วยซ้ำ ผมตัดตรงนั้นออกเอง' ยายยื่นแท่งไฟจ่อหน้าเขา 'พูดดังๆ ลูก'",
+        "en": "Mike lowers his phone. \"In the full clip... they never even held hands. I cut that part.\" Grandma aims her light stick. \"Louder, dear.\""
+      }
+    },
+    "secret": {
+      "picks": ["c3-grandma-first", "c4-kiss-cam-redo"]
+    },
+    "wordsEn": {
+      "must": ["kiss cam", "light stick", "Grandma", "platform", "big screen"],
+      "banned": ["fake date", "lie", "sick", "cheat", "smooch"]
+    }
+  }
+}

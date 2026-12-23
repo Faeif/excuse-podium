@@ -308,8 +308,8 @@
         "badgeTh": "เทพแห่งจังหวะเวลา",
         "badgeEn": "God of Perfect Timing",
         "secret": true,
-        "unlockHintTh": "อ้างเรื่องของขวัญวันเกิดในล็อบบี้แล้วยื้อเวลาไว้จนถึงเที่ยงคืน",
-        "unlockHintEn": "Use the birthday-gift excuse in the lobby and stall until midnight"
+        "unlockHintTh": "บอกว่าไปซื้อของขวัญวันเกิดให้หัวหน้า แล้วอาสาปลุกทุกห้องตอนตีสี่",
+        "unlockHintEn": "Say you were buying the boss a birthday gift, then volunteer to wake every room at 4 AM"
       }
     ],
     "situationsTh": [
@@ -643,8 +643,8 @@
         "badgeTh": "รองประธานขนมครก",
         "badgeEn": "Coconut Pancake Vice President",
         "secret": true,
-        "unlockHintTh": "เหมาขนมแจกทั้งตลาดแล้วให้ป้าเป็นคนแจกด้วยตัวเอง",
-        "unlockHintEn": "Buy out the market's pancakes and let Auntie hand them out herself"
+        "unlockHintTh": "ชมน้ำพริกของป้า แล้วเหมาขนมครกทั้งตลาดให้ป้าเป็นคนแจก",
+        "unlockHintEn": "Praise Auntie's chili dip, then buy out the market's pancakes and let her hand them out"
       }
     ],
     "situationsTh": [
@@ -978,8 +978,8 @@
         "badgeTh": "แก๊งแมวส้มอโศก",
         "badgeEn": "Asok Orange Cat Gang",
         "secret": true,
-        "unlockHintTh": "ชวนคู่แข่งเข้าห้องแล้วชมเธอต่อหน้ากรรมการ",
-        "unlockHintEn": "Invite your rival in and praise her in front of the panel"
+        "unlockHintTh": "คืนสมุดโดยไม่เปิดอ่าน แล้วเชิญคู่แข่งเข้ามาพร้อมชมต่อหน้ากรรมการ",
+        "unlockHintEn": "Return the notebook unread, then invite your rival in and praise her in front of the panel"
       }
     ],
     "situationsTh": [
@@ -1648,8 +1648,8 @@
         "badgeTh": "ทูตแมวส้มหน้าฝน",
         "badgeEn": "Rainy Season Cat Envoy",
         "secret": true,
-        "unlockHintTh": "ประกาศบริจาคค่าตัวกลางรายการสดตอนหัวหน้าโทรเข้ามา",
-        "unlockHintEn": "Pledge your fee to charity live while the boss is on the line"
+        "unlockHintTh": "ช่วยแมวตั้งแต่แรก แล้วประกาศบริจาคค่าตัวกลางรายการสด",
+        "unlockHintEn": "Rescue the cat from the start, then pledge your appearance fee to charity live on air"
       }
     ],
     "situationsTh": [
@@ -1983,8 +1983,8 @@
         "badgeTh": "ผู้จัดการดารายาย",
         "badgeEn": "Grandma's Talent Manager",
         "secret": true,
-        "unlockHintTh": "ยื่นปืนฉีดน้ำให้ยายในห้องนั่งเล่นและเชื่อในพลังของยาย",
-        "unlockHintEn": "Hand Grandma the water gun in the living room and trust her"
+        "unlockHintTh": "พูดถึงน้ำอบกลิ่นโปรดของยายตั้งแต่แรก แล้วเชื่อใจยายกับปืนฉีดน้ำ",
+        "unlockHintEn": "Mention Grandma's favourite scented water early, then trust her with the water gun"
       }
     ],
     "situationsTh": [
@@ -2318,8 +2318,8 @@
         "badgeTh": "หุ้นส่วนลาเต้ขี้อาย",
         "badgeEn": "Shy Latte Co-Owner",
         "secret": true,
-        "unlockHintTh": "ชมระบบกล้องของโบว์แล้วขอซื้อคลิปเป็นที่ระลึก",
-        "unlockHintEn": "Compliment Bow's cameras and offer to buy the clip"
+        "unlockHintTh": "ซื้อร่มของลุงมากางให้มายด์ แล้วขอซื้อคลิปกล้องไว้เป็นที่ระลึก",
+        "unlockHintEn": "Buy Uncle's umbrella for Mind, then offer to buy Bow's camera clip as a keepsake"
       }
     ],
     "situationsTh": [
@@ -2653,8 +2653,8 @@
         "badgeTh": "ปรมาจารย์ข้ามทวีป",
         "badgeEn": "Intercontinental Grandmaster",
         "secret": true,
-        "unlockHintTh": "ท้าให้ลูคัสขึ้นชกแทนในนามการส่งต่อมรดก",
-        "unlockHintEn": "Challenge Lukas to fight in your place as your legacy"
+        "unlockHintTh": "ให้ต้นพูดเรื่องเทคนิค แล้วท้าให้ลูคัสขึ้นชกแทนคุณ",
+        "unlockHintEn": "Leave the technical talk to Ton, then challenge Lukas to fight in your place"
       }
     ],
     "situationsTh": [
@@ -2988,8 +2988,8 @@
         "badgeTh": "กวีเอกงานวัด",
         "badgeEn": "Temple Fair Poet Laureate",
         "secret": true,
-        "unlockHintTh": "แต่งกลอนขอโทษให้พี่โจ้อ่านในช่วงท้ายงาน",
-        "unlockHintEn": "Compose an apology poem for Joe to read near the end"
+        "unlockHintTh": "เอาชนะใจครูภาษาไทยด้วยสำนวน แล้วปิดท้ายด้วยกลอนสี่สดๆ",
+        "unlockHintEn": "Win over the language teacher with a proverb, then finish with a poem made up on the spot"
       }
     ],
     "situationsTh": [
@@ -3323,8 +3323,8 @@
         "badgeTh": "หุ้นส่วนโฮสเทลริมหาด",
         "badgeEn": "Beach Hostel Co-Founder",
         "secret": true,
-        "unlockHintTh": "ให้ขิมค้นหาที่พักเองแล้วชมเธอตอนพระอาทิตย์ขึ้น",
-        "unlockHintEn": "Let Khim search for a stay herself and praise her at sunrise"
+        "unlockHintTh": "ยอมรับพร้อมแผนสำรองที่มีตัวเลข แล้วให้ขิมเป็นคนค้นหาที่พักเอง",
+        "unlockHintEn": "Own up with a costed backup plan, then let Khim hunt down a place to stay"
       }
     ],
     "situationsTh": [

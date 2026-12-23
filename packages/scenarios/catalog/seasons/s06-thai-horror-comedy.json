@@ -308,8 +308,8 @@
         "badgeTh": "แขกพิเศษชั้นลับ",
         "badgeEn": "Guest of the Hidden Floor",
         "secret": true,
-        "unlockHintTh": "เล่นเรื่องผีชั้น 13 ให้สุดทางแทนที่จะปฏิเสธมัน",
-        "unlockHintEn": "Lean all the way into the Floor 13 legend instead of denying it"
+        "unlockHintTh": "อย่าปฏิเสธเรื่องผี เชื่อตำนานชั้น 13 ตั้งแต่ต้นจนจบ",
+        "unlockHintEn": "Never deny the ghost. Believe in Floor 13 from start to finish"
       }
     ],
     "situationsTh": [
@@ -643,8 +643,8 @@
         "badgeTh": "ทายาทตำนานตึกเก่า",
         "badgeEn": "Heir of the Old Building",
         "secret": true,
-        "unlockHintTh": "ทำให้ครูนึกถึงตัวเองสมัยเป็นนักเรียนตั้งแต่ต้นจนจบ",
-        "unlockHintEn": "Keep reminding the teacher of her own student days from start to finish"
+        "unlockHintTh": "บอกครูว่าคุณเดินตามรอยรุ่นพี่ในตำนาน แล้วคืนเวทีให้รุ่นพี่สองคนนั้น",
+        "unlockHintEn": "Tell the teacher you follow in a legend's footsteps, then give those two old seniors a stage"
       }
     ],
     "situationsTh": [
@@ -978,8 +978,8 @@
         "badgeTh": "นักสืบความทรงจำผี",
         "badgeEn": "Ghost Memory Detective",
         "secret": true,
-        "unlockHintTh": "เดาว่าพี่สมจีดหายไปไหนในคืนก่อนจบให้ถูก",
-        "unlockHintEn": "Correctly guess where Somjeed went on her final night"
+        "unlockHintTh": "ทายให้ถูกว่าคืนสุดท้ายพี่เขาหายไปไหน แล้วเล่าชีวิตนอกหอให้พี่เขาฟัง",
+        "unlockHintEn": "Guess where she went on her last night, then tell her about life outside the dorm"
       }
     ],
     "situationsTh": [
@@ -1983,8 +1983,8 @@
         "badgeTh": "ผู้เชื่อมรุ่นพี่รุ่นน้อง",
         "badgeEn": "Bridge Between Generations",
         "secret": true,
-        "unlockHintTh": "ส่งต่อข้อความห่วงใยจากรุ่นพี่และให้ลุงชวนช่วยเล่าเรื่องเก่า",
-        "unlockHintEn": "Pass on the senior's caring message and let Uncle Chuan tell his old stories"
+        "unlockHintTh": "ให้ลุงชวนเล่าเรื่องสมัยเก่า แล้วฝากความห่วงใยของรุ่นพี่ถึงหัวหน้าพยาบาล",
+        "unlockHintEn": "Let Uncle Chuan tell his old stories, and pass the senior's caring message to the head nurse"
       }
     ],
     "situationsTh": [
@@ -2318,8 +2318,8 @@
         "badgeTh": "ผู้ต่อสายนัดที่ขาดหาย",
         "badgeEn": "Reconnector of a Lost Date",
         "secret": true,
-        "unlockHintTh": "เดาว่าคนที่คุณพิมพ์ใจรอคือใครให้ถูกระหว่างแวะสถานีบนดอย",
-        "unlockHintEn": "Correctly guess who Khun Pimjai was waiting for during the mountain stop"
+        "unlockHintTh": "ทายว่าคุณพิมพ์ใจรอใคร แล้วฝากหมอนไว้ให้เธอที่สถานี",
+        "unlockHintEn": "Guess who Khun Pimjai was waiting for, then leave the pillow for her at the station"
       }
     ],
     "situationsTh": [
@@ -3323,8 +3323,8 @@
         "badgeTh": "ผู้ส่งเสียงข้ามกาลเวลา",
         "badgeEn": "Voice Across the Decades",
         "secret": true,
-        "unlockHintTh": "สารภาพความจริงและเปิดไฟล์เสียงจริงของพี่อรดาออกอากาศ",
-        "unlockHintEn": "Confess the truth and broadcast Orada's real recorded voice"
+        "unlockHintTh": "ให้โดมเตรียมไฟล์เสียงจริงไว้ แล้วพูดความจริงออกอากาศ",
+        "unlockHintEn": "Get Dome to ready the real recording, then tell the truth on air"
       }
     ],
     "situationsTh": [

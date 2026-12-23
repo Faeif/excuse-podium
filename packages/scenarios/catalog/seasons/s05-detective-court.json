@@ -308,8 +308,8 @@
         "badgeTh": "นักพลิกคดีหนามแหลม",
         "badgeEn": "Spiky Turnabout Master",
         "secret": true,
-        "unlockHintTh": "ใช้คำถามเรื่องน้ำหนักเปลือกและขอดูคลิปลับของนักข่าว",
-        "unlockHintEn": "Question the husk weight and get the reporter to share her secret clip"
+        "unlockHintTh": "หาทางให้นักข่าวแอบช่วยคุณ แล้วถามอัยการเรื่องน้ำหนักเปลือก",
+        "unlockHintEn": "Win the reporter over in private, then ask the prosecutor about the weight of the husk"
       }
     ],
     "situationsTh": [
@@ -689,10 +689,10 @@
     "relationship": {
       "primaryLabelTh": "ความไว้ใจของตระกูล",
       "primaryLabelEn": "Family Trust",
-      "secondaryLabelTh": "ความสงสัยของนักสืบ",
-      "secondaryLabelEn": "Detective's Suspicion",
+      "secondaryLabelTh": "ความเอ็นดูของนักสืบ",
+      "secondaryLabelEn": "Detective's Goodwill",
       "startPrimary": 45,
-      "startSecondary": 60,
+      "startSecondary": 40,
       "initialStatusTh": "ทุกสายตาในล็อบบี้หันมาที่ไมค์ในมือคุณ",
       "initialStatusEn": "Every eye in the lobby turns to the mic in your hand"
     },
@@ -781,7 +781,7 @@
             "labelEn": "Raise the mic to show both hands gripped it because you fear the dark",
             "tone": "sweet",
             "primaryDelta": 10,
-            "secondaryDelta": -5,
+            "secondaryDelta": 5,
             "nextChapterId": "act-2"
           },
           {
@@ -790,7 +790,7 @@
             "labelEn": "Claim you were leading Happy Birthday in the dark to keep the party alive",
             "tone": "playful",
             "primaryDelta": 5,
-            "secondaryDelta": 5,
+            "secondaryDelta": -5,
             "nextChapterId": "act-2"
           },
           {
@@ -799,7 +799,7 @@
             "labelEn": "Answer with a metaphor: you are just the broth, not the one who took the fish",
             "tone": "bold",
             "primaryDelta": 5,
-            "secondaryDelta": -15,
+            "secondaryDelta": 15,
             "nextChapterId": "act-2"
           }
         ],
@@ -823,7 +823,7 @@
             "labelEn": "Loudly demand your emcee fee from Tonkla until he spills the truth",
             "tone": "risky",
             "primaryDelta": -5,
-            "secondaryDelta": -20,
+            "secondaryDelta": 20,
             "nextChapterId": "act-3"
           },
           {
@@ -832,7 +832,7 @@
             "labelEn": "Admit you tasted the frosting to check for nuts since Grandma is allergic",
             "tone": "sweet",
             "primaryDelta": 15,
-            "secondaryDelta": -5,
+            "secondaryDelta": 5,
             "nextChapterId": "act-3"
           }
         ],
@@ -856,7 +856,7 @@
             "labelEn": "Gently ask Grandma whether her bag holds a gift she wanted to keep herself",
             "tone": "sweet",
             "primaryDelta": 20,
-            "secondaryDelta": -15,
+            "secondaryDelta": 15,
             "nextChapterId": "act-4"
           },
           {
@@ -865,7 +865,7 @@
             "labelEn": "Praise Auntie Boonmee's curry as the world's best and wait for what she saw",
             "tone": "playful",
             "primaryDelta": 10,
-            "secondaryDelta": -20,
+            "secondaryDelta": 20,
             "nextChapterId": "act-4"
           },
           {
@@ -874,7 +874,7 @@
             "labelEn": "Announce across the rooftop that the cake diamond was fake all along",
             "tone": "bold",
             "primaryDelta": -10,
-            "secondaryDelta": -25,
+            "secondaryDelta": 25,
             "nextChapterId": "act-4"
           }
         ],
@@ -898,7 +898,7 @@
             "labelEn": "Take the blame for Grandma, saying you suggested storing the gem safely",
             "tone": "sweet",
             "primaryDelta": 20,
-            "secondaryDelta": -10,
+            "secondaryDelta": 10,
             "nextChapterId": "act-5"
           },
           {
@@ -907,7 +907,7 @@
             "labelEn": "Reply with a three-line fish-kidney-curry metaphor that wins the detective's applause",
             "tone": "bold",
             "primaryDelta": 10,
-            "secondaryDelta": -25,
+            "secondaryDelta": 25,
             "nextChapterId": "act-5"
           }
         ],
@@ -2362,11 +2362,11 @@
     "secondaryBackdropId": "backdrop.school-football-field",
     "bgmId": "audio.bgm.lobby",
     "relationship": {
-      "primaryLabelTh": "ความมั่นใจของนักสืบจิ๋ว",
-      "primaryLabelEn": "Teen Detective's Certainty",
+      "primaryLabelTh": "ความเชื่อใจของนักสืบ",
+      "primaryLabelEn": "Teen Detective's Trust",
       "secondaryLabelTh": "เสียงหัวเราะทั้งโรงเรียน",
       "secondaryLabelEn": "Whole-School Laughter",
-      "startPrimary": 60,
+      "startPrimary": 40,
       "startSecondary": 40,
       "initialStatusTh": "นักสืบชมรมชี้นิ้วมาที่ไม้กวาดขนไก่ในมือคุณ",
       "initialStatusEn": "The club detective points at the duster in your hand"
@@ -2455,7 +2455,7 @@
             "labelTh": "ชูตารางเวรทำความสะอาดให้ดูว่าวันนี้คุณต้องปัดฝุ่นห้อง ผอ.จริงๆ",
             "labelEn": "Show the cleaning roster proving you had to dust the principal's office today",
             "tone": "sweet",
-            "primaryDelta": -10,
+            "primaryDelta": 10,
             "secondaryDelta": 5,
             "nextChapterId": "act-2"
           },
@@ -2464,7 +2464,7 @@
             "labelTh": "อ้างว่าไม้กวาดขนไก่ของคุณขนฟูเกินไป ใครเห็นก็นึกว่าวิก",
             "labelEn": "Claim your duster is so fluffy that people mistake it for the toupee",
             "tone": "playful",
-            "primaryDelta": 5,
+            "primaryDelta": -5,
             "secondaryDelta": 20,
             "nextChapterId": "act-2"
           },
@@ -2506,7 +2506,7 @@
             "labelTh": "ช่วยกัปตันโจ๊กนึกว่านกที่บินผ่านเสาธงตัวดำ ปากแหลม และชอบของฟู",
             "labelEn": "Help Captain Joke recall the bird was black, sharp-beaked and loves fluffy things",
             "tone": "sweet",
-            "primaryDelta": -15,
+            "primaryDelta": 15,
             "secondaryDelta": 10,
             "nextChapterId": "act-3"
           }
@@ -2530,7 +2530,7 @@
             "labelTh": "ขอให้ฝนซูมรูปเสาธงตอนเพลงชาติเพื่อหาเงาอีกาคาบของ",
             "labelEn": "Ask Fon to zoom her anthem photo to find the crow carrying something",
             "tone": "bold",
-            "primaryDelta": -20,
+            "primaryDelta": 20,
             "secondaryDelta": 15,
             "nextChapterId": "act-4"
           },
@@ -2539,7 +2539,7 @@
             "labelTh": "อาสาปีนเสาประตูขึ้นไปเอาวิกคืนเองต่อหน้านักเรียนทั้งโรงเรียน",
             "labelEn": "Volunteer to climb the goalpost yourself in front of the whole school",
             "tone": "risky",
-            "primaryDelta": -5,
+            "primaryDelta": 5,
             "secondaryDelta": 30,
             "nextChapterId": "act-4"
           },
@@ -2548,7 +2548,7 @@
             "labelTh": "บอกเต้ว่าเขาใกล้ไขคดีได้แล้ว และควรเป็นคนเฉลยเรื่องอีกาเอง",
             "labelEn": "Tell Tae he's close to solving it and should be the one to reveal the crow",
             "tone": "sweet",
-            "primaryDelta": -10,
+            "primaryDelta": 10,
             "secondaryDelta": 10,
             "nextChapterId": "act-4"
           }
@@ -2572,7 +2572,7 @@
             "labelTh": "ปลอบเต้ว่านักสืบเก่งๆ ทุกคนเคยพลาด และชวนเขาเข้าชมรมกับคุณ",
             "labelEn": "Comfort Tae that every great detective errs, and offer to join his club",
             "tone": "sweet",
-            "primaryDelta": -15,
+            "primaryDelta": 15,
             "secondaryDelta": 10,
             "nextChapterId": "act-5"
           },
@@ -2581,7 +2581,7 @@
             "labelTh": "ปิดคดีด้วยมุกของกัปตันโจ๊กว่าอีกาตัวนี้แค่อยากได้ทรงผมใหม่",
             "labelEn": "Close with Captain Joke's pun that the crow just wanted a new hairstyle",
             "tone": "playful",
-            "primaryDelta": -5,
+            "primaryDelta": 5,
             "secondaryDelta": 25,
             "nextChapterId": "act-5"
           }
@@ -2699,8 +2699,8 @@
     "relationship": {
       "primaryLabelTh": "ความใจดีของตำรวจดี",
       "primaryLabelEn": "Good Cop's Kindness",
-      "secondaryLabelTh": "ความโหดของตำรวจร้าย",
-      "secondaryLabelEn": "Bad Cop's Fury",
+      "secondaryLabelTh": "ความใจเย็นของตำรวจร้าย",
+      "secondaryLabelEn": "Bad Cop's Calm",
       "startPrimary": 50,
       "startSecondary": 50,
       "initialStatusTh": "ตะกร้าของคุณมีข้าวปั้นสี่สิบก้อนเรียงเป็นภูเขา",
@@ -2791,7 +2791,7 @@
             "labelEn": "Say you're hosting a 3 AM football watch party for forty friends",
             "tone": "playful",
             "primaryDelta": 0,
-            "secondaryDelta": 10,
+            "secondaryDelta": -10,
             "nextChapterId": "act-2"
           },
           {
@@ -2800,7 +2800,7 @@
             "labelEn": "Hand over every night's receipt proving you paid for every rice ball",
             "tone": "sweet",
             "primaryDelta": 15,
-            "secondaryDelta": -10,
+            "secondaryDelta": 10,
             "nextChapterId": "act-2"
           },
           {
@@ -2809,7 +2809,7 @@
             "labelEn": "Buy Ning an iced coffee to wake her up as your regular-customer witness",
             "tone": "risky",
             "primaryDelta": 10,
-            "secondaryDelta": 5,
+            "secondaryDelta": -5,
             "nextChapterId": "act-2"
           }
         ],
@@ -2833,7 +2833,7 @@
             "labelEn": "Confess you hand them out to riders who work all night without a meal",
             "tone": "sweet",
             "primaryDelta": 20,
-            "secondaryDelta": -10,
+            "secondaryDelta": 10,
             "nextChapterId": "act-3"
           },
           {
@@ -2842,7 +2842,7 @@
             "labelEn": "Ask whether his cap is on right now until he gets confused and leaks the case",
             "tone": "playful",
             "primaryDelta": 5,
-            "secondaryDelta": 15,
+            "secondaryDelta": -15,
             "nextChapterId": "act-3"
           }
         ],
@@ -2866,7 +2866,7 @@
             "labelEn": "Ask about the back door so Tong describes the cat gang he sees nightly",
             "tone": "bold",
             "primaryDelta": 15,
-            "secondaryDelta": -20,
+            "secondaryDelta": 20,
             "nextChapterId": "act-4"
           },
           {
@@ -2875,7 +2875,7 @@
             "labelEn": "Confess mafia-movie style that you're the alley's stray-cat godfather",
             "tone": "risky",
             "primaryDelta": -10,
-            "secondaryDelta": 25,
+            "secondaryDelta": -25,
             "nextChapterId": "act-4"
           },
           {
@@ -2884,7 +2884,7 @@
             "labelEn": "Offer to adopt all seven cats so the store stops losing stock",
             "tone": "sweet",
             "primaryDelta": 20,
-            "secondaryDelta": -10,
+            "secondaryDelta": 10,
             "nextChapterId": "act-4"
           }
         ],
@@ -2908,7 +2908,7 @@
             "labelEn": "Tell him you just want the real him, worn out from covering a partner",
             "tone": "sweet",
             "primaryDelta": 20,
-            "secondaryDelta": -15,
+            "secondaryDelta": 15,
             "nextChapterId": "act-5"
           },
           {
@@ -2917,7 +2917,7 @@
             "labelEn": "Put the cap on yourself and interrogate him for not checking CCTV first",
             "tone": "bold",
             "primaryDelta": -5,
-            "secondaryDelta": 20,
+            "secondaryDelta": -20,
             "nextChapterId": "act-5"
           }
         ],

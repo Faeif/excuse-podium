@@ -643,8 +643,8 @@
         "badgeTh": "ผู้บุกเบิกมนุษย์ในลูป",
         "badgeEn": "Human-in-the-Loop Pioneer",
         "secret": true,
-        "unlockHintTh": "ออกอากาศสดแล้วพลิกเรื่องให้เป็นแคมเปญสร้างงานให้คน",
-        "unlockHintEn": "On live news, flip the scandal into a campaign that creates human jobs"
+        "unlockHintTh": "พลิกข่าวฉาวให้เป็นแคมเปญสร้างงาน แล้วยกหุ้นให้คนที่นั่งพิมพ์",
+        "unlockHintEn": "Flip the scandal into a job-creation campaign, then give equity to the one doing the typing"
       }
     ],
     "situationsTh": [
@@ -978,8 +978,8 @@
         "badgeTh": "ทีมแถสองภาษา",
         "badgeEn": "Bilingual Bluff Squad",
         "secret": true,
-        "unlockHintTh": "ชวนมิ้นต์เข้าห้องประธานแล้วเสนอว่าคุณสองคนทำงานเป็นทีม",
-        "unlockHintEn": "Bring Mint into the CEO office and pitch yourselves as a team"
+        "unlockHintTh": "พามิ้นต์เข้าห้องซีอีโอไปด้วยกัน แล้วตอบเรื่องคุณป้าหอบแฟ้มให้ดี",
+        "unlockHintEn": "Bring Mint into the CEO office with you, then do right by the lady with the folders"
       }
     ],
     "situationsTh": [
@@ -1313,8 +1313,8 @@
         "badgeTh": "ผู้นำเทรนด์ทรงผม",
         "badgeEn": "Haircut Trendsetter",
         "secret": true,
-        "unlockHintTh": "ประกาศต่อหน้าทุกคนว่าจะไปตัดทรงเดียวกับหัวหน้าเพื่อพรีเซนต์ด้วยกัน",
-        "unlockHintEn": "Publicly vow to get the boss's haircut and pitch alongside him"
+        "unlockHintTh": "ปล่อยสติกเกอร์ล้อทุกคนรวมตัวเอง แล้วประกาศไปตัดทรงเดียวกับหัวหน้า",
+        "unlockHintEn": "Release the stickers that roast everyone including you, then vow to get the boss's haircut"
       }
     ],
     "situationsTh": [
@@ -1983,8 +1983,8 @@
         "badgeTh": "สายตาสะกดผู้ร้าย",
         "badgeEn": "The Stare That Breaks Suspects",
         "secret": true,
-        "unlockHintTh": "ในห้องสอบสวน จ้องผู้ต้องสงสัยผ่านกระจกโดยไม่พูดอะไร",
-        "unlockHintEn": "In the interview room, stare at the suspect through the glass without saying a word"
+        "unlockHintTh": "ถามลุงเล็กเรื่องถังขยะแดง แล้วในห้องสอบอย่าพูดอะไรเลยสักคำ",
+        "unlockHintEn": "Ask Uncle Lek about the red bin, then in the interview room say nothing at all"
       }
     ],
     "situationsTh": [
@@ -2318,8 +2318,8 @@
         "badgeTh": "แถจนเป็นจริง",
         "badgeEn": "Bluffed It Into Reality",
         "secret": true,
-        "unlockHintTh": "ที่งานเลี้ยงส่ง หันไปพิตช์ผลงานกับผู้บริหารคู่แข่งตัวจริงจนเขาอยากได้ตัว",
-        "unlockHintEn": "At the farewell party, pitch the real rival executive until he wants you"
+        "unlockHintTh": "เล่าผลงานจริงทีละโปรเจกต์ แล้วพิตช์ผู้บริหารตัวจริงกลางงานเลี้ยง",
+        "unlockHintEn": "Walk through your real results, then pitch the real executive at the farewell party"
       }
     ],
     "situationsTh": [
@@ -2653,8 +2653,8 @@
         "badgeTh": "คู่หูลาป่วยระดับตำนาน",
         "badgeEn": "Legendary Sick-Day Duo",
         "secret": true,
-        "unlockHintTh": "ข้างเตียงคนไข้ ชวนหัวหน้ามาลงเตะทีมศิษย์เก่าแทนการลงโทษ",
-        "unlockHintEn": "At your bedside, invite the boss to play for the alumni team instead of punishing you"
+        "unlockHintTh": "สารภาพก่อนหมอกดท้อง แล้วชวนหัวหน้ามาเตะด้วยกัน",
+        "unlockHintEn": "Confess before the doctor presses, then invite the boss to play"
       }
     ],
     "situationsTh": [
@@ -2988,8 +2988,8 @@
         "badgeTh": "นักร้องสำนึกผิด",
         "badgeEn": "The Remorseful Singer",
         "secret": true,
-        "unlockHintTh": "ในห้องคาราโอเกะ ร้องเพลงขอโทษแต่งสดแล้วยกรางวัลให้คนอื่น",
-        "unlockHintEn": "In the karaoke room, improvise an apology song and give the prize away"
+        "unlockHintTh": "ร้องเพลงแต่งสดในห้องคาราโอเกะ แล้วเปิดประกวดชิงรางวัลกันใหม่",
+        "unlockHintEn": "Improvise a song in the karaoke room, then put the scooter up for a fresh contest"
       }
     ],
     "situationsTh": [
@@ -3323,8 +3323,8 @@
         "badgeTh": "คู่หูหนีงานไปทะเล",
         "badgeEn": "Beach Escape Partners",
         "secret": true,
-        "unlockHintTh": "ที่ประตูขึ้นเครื่อง เสนอข้อตกลงลับกับหัวหน้าแล้วชวนคุยเรื่องการพักผ่อน",
-        "unlockHintEn": "At the gate, propose a secret pact with the boss and talk about the value of rest"
+        "unlockHintTh": "ทำข้อตกลงลับที่เกต แล้วชวนหัวหน้าประกาศนโยบายทำงานจากที่ไหนก็ได้",
+        "unlockHintEn": "Make a secret pact at the gate, then get the boss to announce a work-from-anywhere policy"
       }
     ],
     "situationsTh": [
