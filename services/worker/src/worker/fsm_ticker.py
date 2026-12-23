@@ -193,8 +193,17 @@ def _defendant_seats(snapshot: RoomSnapshotContract) -> list[int]:
     )
 
 
+def _has_connected_jury(snapshot: RoomSnapshotContract) -> bool:
+    return any(p.role == "jury" and p.connected for p in snapshot.players)
+
+
+def _can_anyone_sabotage(snapshot: RoomSnapshotContract) -> bool:
+    """Without an audience the speakers sabotage each other, which takes two of them."""
+    return _has_connected_jury(snapshot) or sum(map(_can_record, snapshot.players)) > 1
+
+
 def _should_trigger_runoff(snapshot: RoomSnapshotContract) -> bool:
-    if snapshot.mode == "solo" or len(snapshot.scores) < 2:
+    if snapshot.mode == "solo" or len(snapshot.scores) < 2 or not _has_connected_jury(snapshot):
         return False
     ordered = sorted(snapshot.scores, key=lambda s: s.aiScore, reverse=True)
     return abs(ordered[0].aiScore - ordered[1].aiScore) < snapshot.rules.scoring.runoffGap
@@ -204,7 +213,7 @@ def _next_flow_step(snapshot: RoomSnapshotContract) -> FlowStep | None:
     flow = snapshot.rules.flow
     remaining = flow[flow.index(snapshot.phase) + 1 :] if snapshot.phase in flow else flow
     for step in remaining:
-        if step == "SABOTAGE" and snapshot.mode == "solo":
+        if step == "SABOTAGE" and (snapshot.mode == "solo" or not _can_anyone_sabotage(snapshot)):
             continue
         if step == "TWIST" and snapshot.rules.limits.twistsPerRound == 0:
             continue

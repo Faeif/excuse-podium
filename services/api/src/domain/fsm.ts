@@ -76,6 +76,15 @@ function hasConnectedDefendant(snapshot: RoomSnapshot): boolean {
   return snapshot.players.some((player) => player.role === 'defendant' && player.connected)
 }
 
+function hasConnectedJury(snapshot: RoomSnapshot): boolean {
+  return snapshot.players.some((player) => player.role === 'jury' && player.connected)
+}
+
+/** Without an audience the speakers sabotage each other, which takes two of them. */
+function canAnyoneSabotage(snapshot: RoomSnapshot): boolean {
+  return hasConnectedJury(snapshot) || snapshot.players.filter(canRecord).length > 1
+}
+
 function nextShowtimeSeat(snapshot: RoomSnapshot): number | null {
   const seats = activeDefendantSeats(snapshot)
   const firstSeat = seats[0]
@@ -85,7 +94,7 @@ function nextShowtimeSeat(snapshot: RoomSnapshot): number | null {
 }
 
 function isStepPlayed(step: FlowStep, snapshot: RoomSnapshot): boolean {
-  if (step === 'SABOTAGE') return snapshot.mode !== 'solo'
+  if (step === 'SABOTAGE') return snapshot.mode !== 'solo' && canAnyoneSabotage(snapshot)
   if (step === 'TWIST') return snapshot.rules.limits.twistsPerRound > 0
   return true
 }
@@ -116,6 +125,7 @@ function resolveNextStep(
       if (nextSeat !== null) return { phase: 'SHOWTIME', activeDefendantSeat: nextSeat }
       const needsRunoff =
         snapshot.mode !== 'solo' &&
+        hasConnectedJury(snapshot) &&
         shouldTriggerRunoff(snapshot.scores, snapshot.rules.scoring.runoffGap)
       return { phase: needsRunoff ? 'RUNOFF' : 'RESULTS', activeDefendantSeat: null }
     }

@@ -10,6 +10,7 @@
   "sabotage": {
     "title": "Sabotage cards",
     "eyebrow": "ACT 1 · JURY THROWS SABOTAGE CARDS",
+    "eyebrowSpeakers": "ACT 1 · SABOTAGE EACH OTHER",
     "headline": "Hit hard, no dogpiling",
     "seatLabel": "Defendant {{seat}} · Cards {{count}}/{{limit}}",
     "seatFull": "Full",

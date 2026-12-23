@@ -533,3 +533,48 @@ def test_one_at_a_time_opens_the_mic_for_the_next_connected_speaker():
     assert room.recordingWindow is not None and room.recordingWindow.stage == "capturing"
     assert [(s.seat, s.status) for s in room.recordingSeats] == [(3, "recording")]
     assert event.recordingSeats == room.recordingSeats
+
+
+@pytest.mark.parametrize(
+    ("phase", "roles", "expected"),
+    [
+        ("EYECATCH", ["defendant"], "CHALLENGE"),
+        ("EYECATCH", ["defendant", "defendant"], "SABOTAGE"),
+        ("EYECATCH", ["defendant", "jury"], "SABOTAGE"),
+        ("SHOWTIME", ["defendant", "defendant"], "RESULTS"),
+        ("SHOWTIME", ["defendant", "defendant", "jury"], "RUNOFF"),
+    ],
+)
+def test_small_groups_skip_the_steps_nobody_could_take_part_in(phase, roles, expected):
+    now = 1_767_580_000_000
+    room = _load_room(
+        mode="party",
+        phase=phase,
+        phaseEndsAt=now,
+        activeDefendantSeat=2,
+        recordingWindow=None,
+        players=[
+            {
+                "id": f"p{seat}",
+                "seat": seat,
+                "role": role,
+                "displayName": f"P{seat}",
+                "connected": True,
+            }
+            for seat, role in enumerate(roles, start=1)
+        ],
+        scores=[
+            {
+                "playerId": player_id,
+                "aiScore": 600,
+                "crowdScore": 0,
+                "totalScore": 600,
+                "mysteryHidden": False,
+                "titles": [],
+            }
+            for player_id in ("p1", "p2")
+        ],
+    )
+    result = compute_timeout_transition(room, now)
+    assert result is not None
+    assert result[0].phase == expected

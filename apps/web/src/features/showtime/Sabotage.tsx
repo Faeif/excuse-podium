@@ -16,6 +16,21 @@ import {
   seatTheme,
 } from './BroadcastChrome.tsx'
 
+/** Without an audience, the speakers throw cards at each other. */
+function speakersThrow(snapshot: RoomSnapshot): boolean {
+  return !snapshot.players.some((player) => player.role === 'jury' && player.connected)
+}
+
+export function canThrowSabotage(snapshot: RoomSnapshot, player: Player): boolean {
+  if (player.role !== 'defendant') return player.role === 'jury'
+  return (
+    speakersThrow(snapshot) &&
+    snapshot.players.some(({ id, role, connected }) => {
+      return role === 'defendant' && connected && id !== player.id
+    })
+  )
+}
+
 export function SabotageStage({
   snapshot,
   stageTitle,
@@ -70,7 +85,7 @@ export function SabotageStage({
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
             <p className="font-display text-label font-bold text-marquee">
-              {t('sabotage.eyebrow')}
+              {t(speakersThrow(snapshot) ? 'sabotage.eyebrowSpeakers' : 'sabotage.eyebrow')}
             </p>
             <h1 className="font-display text-display leading-none font-black italic text-cream md:text-heading">
               {t('sabotage.headline')}
@@ -195,7 +210,9 @@ export function SabotagePhone({
   const targetPlayers = snapshot.players
     .filter(
       (candidate) =>
-        (candidate.role === 'defendant' || candidate.role === 'bot') && candidate.connected,
+        (candidate.role === 'defendant' || candidate.role === 'bot') &&
+        candidate.connected &&
+        candidate.id !== player.id,
     )
     .sort((a, b) => a.seat - b.seat)
   const targetCounts = new Map(
@@ -348,9 +365,7 @@ export function SabotagePhone({
 
       <div className="flex flex-col gap-3">
         <h2 className="font-body text-lead font-bold text-cream">{t('sabotage.stepPickTarget')}</h2>
-        <div
-          className={`grid gap-2.5 ${targetPlayers.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}
-        >
+        <div className={`grid gap-2.5 ${targetPlayers.length < 3 ? 'grid-cols-2' : 'grid-cols-3'}`}>
           {targetPlayers.map((defendant) => {
             const count = targetCounts.get(defendant.seat) ?? 0
             const isBot = defendant.role === 'bot'
@@ -432,9 +447,11 @@ export function SabotagePhone({
       >
         <span className="font-body text-title font-bold">{t('sabotage.throw')}</span>
       </Button>
-      <p className="text-center font-body text-label text-cream-dim">
-        {t('sabotage.safeLimitHint', { limit: perDefLimit })}
-      </p>
+      {targetPlayers.length > 1 && (
+        <p className="text-center font-body text-label text-cream-dim">
+          {t('sabotage.safeLimitHint', { limit: perDefLimit })}
+        </p>
+      )}
     </div>
   )
 }

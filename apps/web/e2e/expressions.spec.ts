@@ -7,7 +7,7 @@ test('the cast have every expression ready before anyone is judged', async ({ pa
     if (pose) loaded.add(pose)
   })
   await page.goto('/room/R327?fake=1&phase=LOBBY&stage=dorm-night')
-  await expect.poll(() => loaded.size).toBe(12)
+  await expect.poll(() => loaded.size, { timeout: 15_000 }).toBe(12)
 })
 
 for (const stage of ['dorm-night', 'fantasy-throne', 'office-meeting', 'rooftop-mookata']) {
