@@ -238,7 +238,7 @@ export function CastRig({
             alt={castName}
             draggable={false}
             onError={() => setBrokenSrc(resolved.src)}
-            className={`h-full w-full object-contain object-bottom ${
+            className={`h-full w-full origin-bottom animate-breathe object-contain object-bottom motion-reduce:animate-none ${
               isSpeaking ? 'drop-shadow-lg' : 'drop-shadow-md'
             }`}
           />

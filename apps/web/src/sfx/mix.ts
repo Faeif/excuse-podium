@@ -1,10 +1,11 @@
 import type { RoomPhase } from '@ep/contracts'
 
 export type MusicTrack = 'lobby' | 'tension' | 'bed' | 'ending'
-export type MixPhase = RoomPhase | 'RECORD'
+export type MixPhase = RoomPhase | 'RECORD' | 'STORY'
 
 export interface PhaseMixCue {
-  track: MusicTrack | null
+  /** `scene` is made on the spot for the place shown, see sceneSound.ts. */
+  track: MusicTrack | 'scene' | null
   level: number
   allowSfx: boolean
   duckOnVoice: boolean
@@ -27,6 +28,7 @@ export const PHASE_MIX: Record<MixPhase, PhaseMixCue> = {
   SHOWTIME: { track: 'bed', level: 0.55, allowSfx: true, duckOnVoice: true },
   RUNOFF: { track: 'tension', level: 0.7, allowSfx: true, duckOnVoice: false },
   RESULTS: { track: 'ending', level: 0.8, allowSfx: true, duckOnVoice: true },
+  STORY: { track: 'scene', level: 0.8, allowSfx: true, duckOnVoice: true },
   CLOSED: { track: null, level: 0, allowSfx: false, duckOnVoice: false },
 }
 

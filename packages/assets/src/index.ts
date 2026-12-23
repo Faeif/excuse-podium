@@ -1,5 +1,6 @@
 import audioManifestJson from '../audio-manifest.json' with { type: 'json' }
 import manifest from '../manifest.json' with { type: 'json' }
+import sceneSoundJson from '../scene-sound.json' with { type: 'json' }
 
 export type AssetId = keyof typeof manifest
 export type AssetEntry = {
@@ -18,6 +19,31 @@ export type AudioAssetEntry = {
   license: string
   source: string
 }
+
+/** Steps are eighth notes: a digit plays that note of the chord, `k` a kick, `h` a hat, `.` rests. */
+export interface SceneTheme {
+  bpm: number
+  wave: 'sine' | 'triangle'
+  /** MIDI notes; each chord lasts one pattern. */
+  chords: readonly (readonly number[])[]
+  pluck: string
+  bass: string
+  beat: string
+}
+/** `cycles` and `depth` make a layer swell that many times per loop, so the loop has no seam. */
+export type AirLayer = { hz: number; gain: number; cycles: number; depth: number } & (
+  | { source: 'tone' }
+  | { source: 'noise'; filter: 'lowpass' | 'highpass' | 'bandpass'; q: number }
+)
+type ThemeId = keyof typeof sceneSoundJson.themes
+type AirId = keyof typeof sceneSoundJson.air
+
+export const sceneThemes = sceneSoundJson.themes as Record<ThemeId, SceneTheme>
+export const sceneAir = sceneSoundJson.air as Record<AirId, AirLayer[]>
+const scenePlaces = sceneSoundJson.places as Record<string, { theme: ThemeId; air: AirId }>
+
+/** The music and background noise of a place, or null for a picture we know nothing about. */
+export const sceneSoundOf = (backdrop: string) => scenePlaces[backdrop] ?? null
 
 const entries: Record<string, AssetEntry> = manifest
 export const audioManifest: Record<AudioAssetId, AudioAssetEntry> = audioManifestJson as Record<

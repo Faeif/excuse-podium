@@ -54,17 +54,21 @@ export function SoloStage({
   return (
     <main className="relative isolate flex min-h-dvh flex-col overflow-hidden bg-ink text-cream">
       {hasAsset(place.backdrop) && (
-        <motion.img
+        <motion.div
           key={place.backdrop}
-          src={assetUrl(place.backdrop as AssetId, 1536)}
-          srcSet={assetSrcSet(place.backdrop as AssetId)}
-          sizes="100vw"
-          alt=""
           initial={{ opacity: 0, scale: 1.06 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
-          className={`absolute inset-0 -z-20 size-full object-cover transition-[filter] duration-normal ${opensScene ? 'brightness-50' : ''}`}
-        />
+          className={`absolute inset-0 -z-20 transition-[filter] duration-normal ${opensScene ? 'brightness-50' : ''}`}
+        >
+          <img
+            src={assetUrl(place.backdrop as AssetId, 1536)}
+            srcSet={assetSrcSet(place.backdrop as AssetId)}
+            sizes="100vw"
+            alt=""
+            className="size-full animate-drift object-cover motion-reduce:animate-none"
+          />
+        </motion.div>
       )}
       <div className="absolute inset-x-0 bottom-0 -z-10 h-3/5 bg-gradient-to-t from-ink via-ink/70 to-transparent" />
       <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-ink/80 to-transparent" />

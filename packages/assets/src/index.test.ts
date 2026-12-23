@@ -12,6 +12,8 @@ import {
   audioManifest,
   hasAsset,
   hasAudioAsset,
+  sceneSoundOf,
+  sceneThemes,
 } from './index.ts'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -56,5 +58,21 @@ test('every stage has a backdrop, and every cast member can show every expressio
     for (const c of s.spec.cast)
       for (const pose of CAST_POSES)
         expect(hasAsset(`${c.asset}.${pose}`), `${c.asset}.${pose}`).toBe(true)
+  }
+})
+
+test('every backdrop has its own music and background noise', () => {
+  const silent = Object.keys(manifest).filter(
+    (id) => id.startsWith('backdrop.') && !sceneSoundOf(id),
+  )
+  expect(silent).toEqual([])
+})
+
+test.each(Object.entries(sceneThemes))('theme %s only plays notes its chords have', (_, theme) => {
+  const steps = theme.pluck.length
+  expect([theme.bass.length, theme.beat.length]).toEqual([steps, steps])
+  const smallest = Math.min(...theme.chords.map((chord) => chord.length))
+  for (const step of `${theme.pluck}${theme.bass}`.replaceAll('.', '')) {
+    expect(Number(step)).toBeLessThan(smallest)
   }
 })

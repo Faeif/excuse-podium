@@ -65,5 +65,6 @@
   },
   "newEnding": "New ending!",
   "again": "Play again",
-  "seeEndings": "See all endings"
+  "seeEndings": "See all endings",
+  "upNext": "Next: {{title}}"
 }

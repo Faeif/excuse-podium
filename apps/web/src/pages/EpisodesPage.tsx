@@ -50,7 +50,7 @@ export function EpisodesPage() {
           <h2 className="mb-4 font-display text-title font-bold text-cream">
             {t('pages.episodes.moreHeading')}
           </h2>
-          <div className="grid gap-5 max-sm:-mx-4 max-sm:snap-x max-sm:auto-cols-[72%] max-sm:grid-flow-col max-sm:gap-4 max-sm:overflow-x-auto max-sm:scroll-px-4 max-sm:px-4 max-sm:py-2 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-5 max-sm:-mx-4 max-sm:snap-x max-sm:auto-cols-[44%] max-sm:grid-flow-col max-sm:gap-3 max-sm:overflow-x-auto max-sm:scroll-px-4 max-sm:px-4 max-sm:py-2 sm:grid-cols-2 lg:grid-cols-4">
             {others.map((stage) => (
               <EpisodeCard key={stage.spec.id} stage={stage} />
             ))}
@@ -142,14 +142,16 @@ function EpisodeCard({ stage }: { stage: StageView }) {
           />
         )}
       </div>
-      <div className="flex flex-1 flex-col gap-3 p-4">
+      <div className="flex flex-1 flex-col gap-3 p-4 max-sm:p-3">
         <div>
-          <h3 className="font-display text-title font-bold text-balance text-cream">
+          <h3 className="font-display text-title font-bold text-balance text-cream max-sm:text-label">
             {stage.text.title}
           </h3>
-          <p className="mt-1 text-body text-cream-dim">{stage.text.tagline}</p>
+          <p className="mt-1 text-body text-cream-dim max-sm:hidden">{stage.text.tagline}</p>
         </div>
-        <CastSummary stage={stage} />
+        <div className="max-sm:hidden">
+          <CastSummary stage={stage} />
+        </div>
         <span className="mt-auto font-display text-label font-bold text-marquee">
           {t('pages.episodes.cardCta')}
         </span>

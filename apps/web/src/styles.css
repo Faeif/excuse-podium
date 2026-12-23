@@ -11,6 +11,22 @@
   }
 }
 
+@theme {
+  --animate-breathe: breathe 4.5s ease-in-out infinite;
+  --animate-drift: drift 40s ease-in-out infinite alternate;
+
+  @keyframes breathe {
+    50% {
+      transform: translateY(-0.4%) scale(1.004, 1.014);
+    }
+  }
+  @keyframes drift {
+    to {
+      transform: scale(1.07) translateX(1.2%);
+    }
+  }
+}
+
 @layer base {
   html,
   body,

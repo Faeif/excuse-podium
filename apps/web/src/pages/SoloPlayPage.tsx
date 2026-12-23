@@ -7,6 +7,7 @@ import { SoloAnswer } from '../features/solo/SoloAnswer.tsx'
 import { SoloEnding } from '../features/solo/SoloEnding.tsx'
 import { SoloHud } from '../features/solo/SoloHud.tsx'
 import { SoloLine, SoloStage } from '../features/solo/SoloStage.tsx'
+import { useSceneSound } from '../features/solo/useSceneSound.ts'
 import { type SoloGame, useSoloGame } from '../features/solo/useSoloGame.ts'
 import { useSoloVoice } from '../features/solo/useSoloVoice.ts'
 import { play } from '../sfx/sfx.ts'
@@ -53,6 +54,9 @@ function Playing({
   const voice = useSoloVoice(line, () => {
     if (!isLast) readTo(beat + 1)
   })
+  const place = (line ?? beats.at(-1))?.place.backdrop
+  const isLastTry = next.kind === 'answer' && next.say?.talk?.left === 1
+  useSceneSound(voice.mixer, voice.soundOn, place, isLastTry ? 'tense' : undefined)
   return (
     <SoloStage
       turn={turn}
@@ -97,7 +101,7 @@ function Playing({
                 answer={next}
                 sending={sending === 'yes'}
                 handsFree={talksOutLoud && state.talk !== undefined && !voice.isSpeaking}
-                onListen={voice.hush}
+                onListening={voice.setListening}
                 onPick={(option) => {
                   voice.hush()
                   decide({ kind: 'choice', option })

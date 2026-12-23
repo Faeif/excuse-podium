@@ -14,7 +14,8 @@ export function useSoloVoice(beat: SoloBeat | undefined, onHeard: () => void) {
   heard.current = onHeard
 
   useEffect(() => {
-    mixer.setPhase('SHOWTIME')
+    mixer.setMuted(isMuted())
+    mixer.setPhase('STORY')
     return () => mixer.dispose()
   }, [mixer])
 
@@ -35,5 +36,9 @@ export function useSoloVoice(beat: SoloBeat | undefined, onHeard: () => void) {
   const toggleSound = () => setSoundOn(!mixer.toggleMute())
   const getVoiceRmsLevel = useCallback(() => mixer.getVoiceRmsLevel(), [mixer])
   const hush = useCallback(() => mixer.stopVoice(), [mixer])
-  return { soundOn, toggleSound, isSpeaking, getVoiceRmsLevel, hush }
+  const setListening = useCallback(
+    (listening: boolean) => mixer.setPhase(listening ? 'RECORD' : 'STORY'),
+    [mixer],
+  )
+  return { mixer, soundOn, toggleSound, isSpeaking, getVoiceRmsLevel, hush, setListening }
 }

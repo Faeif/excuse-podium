@@ -3,8 +3,8 @@
     "heading": "Talk your way out",
     "hostHeading": "For hosts",
     "signIn": "Sign in",
-    "browseEpisodes": "See all episodes first",
-    "joinHeading": "For players",
+    "browseEpisodes": "See every story",
+    "joinHeading": "Got a room code?",
     "code": "Room code",
     "join": "Join a room",
     "invalidCode": "Enter the 4-character room code from your host.",
@@ -13,7 +13,13 @@
     "joinHint": "Find the 4-character code on the host’s big screen.",
     "codePlaceholder": "R327",
     "hostHint": "Put the stage on a big screen and let friends join from their phones.",
-    "hostCta": "Host a room"
+    "hostCta": "Host a room",
+    "playHeading": "Play now, no sign-in",
+    "playHint": "Talk to the characters out loud or by typing, and see if you survive",
+    "playCta": "Start talking",
+    "resumeCta": "Pick up where you left off",
+    "shelfHeading": "Today's picks",
+    "shuffle": "Shuffle"
   },
   "login": {
     "eyebrow": "For room hosts",

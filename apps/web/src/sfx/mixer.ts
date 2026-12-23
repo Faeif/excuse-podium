@@ -169,7 +169,7 @@ export class HostAudioMixer {
     const track = PHASE_MIX[this.state.phase].track
     if (track === this.musicTrack) return
     this.stopMusic()
-    if (!track) return
+    if (!track || track === 'scene') return
     this.musicTrack = track
     const generation = this.musicGeneration
     const ctx = this.ctx

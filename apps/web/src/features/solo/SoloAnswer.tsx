@@ -19,7 +19,7 @@ interface SoloAnswerProps {
   answer: Answer
   sending: boolean
   handsFree: boolean
-  onListen: () => void
+  onListening: (listening: boolean) => void
   onPick: (option: number) => void
   onSay: (text: string, spoken: boolean) => void
 }
