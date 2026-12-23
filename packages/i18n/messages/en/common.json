@@ -280,17 +280,17 @@
         "lv6": "Lv.6 Podium Legend"
       },
       "permPerk": {
-        "lv1": "Permanent: +{{bonus}} coins rank-up bonus · Persistent Secret DM history",
+        "lv1": "Permanent: +{{bonus}} coins rank-up bonus",
         "lv2": "Permanent: +{{bonus}} coins bonus · Store up to {{slots}} cloned voices",
-        "lv3": "Permanent: +{{bonus}} coins bonus · 1 Free Voice Clone slot ({{slots}} max) · {{notes}} Director Notes",
-        "lv4": "Permanent: +{{bonus}} coins bonus · +1 Free Voice Clone slot ({{slots}} max) · {{notes}} Director Notes",
-        "lv5": "Permanent: +{{bonus}} coins bonus · Store up to {{slots}} cloned voices · {{notes}} Director Notes",
-        "lv6": "Permanent: +{{bonus}} coins bonus · +1 Free Voice Clone slot ({{slots}} max) · {{notes}} Director Notes"
+        "lv3": "Permanent: +{{bonus}} coins bonus · 1 Free Voice Clone slot ({{slots}} max)",
+        "lv4": "Permanent: +{{bonus}} coins bonus · +1 Free Voice Clone slot ({{slots}} max)",
+        "lv5": "Permanent: +{{bonus}} coins bonus · Store up to {{slots}} cloned voices",
+        "lv6": "Permanent: +{{bonus}} coins bonus · +1 Free Voice Clone slot ({{slots}} max)"
       },
       "activePerk": {
         "lv1": "30d Active: Secret DM Voice Note 50% off ({{vnCost}} coins)",
         "lv2": "30d Active: Voice Cloning 30% off ({{cloneCost}} coins) + Voice Note {{vnCost}} coins",
-        "lv3": "30d Active: Unlock Pro Expressive Tags + Daily check-in +{{checkinPct}}%",
+        "lv3": "30d Active: Daily check-in +{{checkinPct}}%",
         "lv4": "30d Active: Daily check-in +{{checkinPct}}% + Voice Cloning {{cloneCost}} coins",
         "lv5": "30d Active: Voice Cloning 50% off ({{cloneCost}} coins) + Daily check-in +{{checkinPct}}%",
         "lv6": "30d Active: Maximum discounts (Voice Note {{vnCost}} coins · Clone {{cloneCost}} coins · Check-in +{{checkinPct}}%)"
