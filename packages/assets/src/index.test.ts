@@ -1,5 +1,6 @@
 import { existsSync, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { CAST_POSES } from '@ep/contracts'
 import { loadScenarios } from '@ep/scenarios'
 import { expect, test } from 'vitest'
 import manifest from '../manifest.json' with { type: 'json' }
@@ -49,9 +50,11 @@ test('assetPath, assetUrl and assetSrcSet resolve valid renditions', () => {
   expect(assetSrcSet('sticker.mic')).toContain('256w')
 })
 
-test('every stage backdrop and cast neutral pose exists', () => {
+test('every stage has a backdrop, and every cast member can show every expression', () => {
   for (const s of loadScenarios().stages) {
     expect(hasAsset(s.spec.backdrop), s.spec.backdrop).toBe(true)
-    for (const c of s.spec.cast) expect(hasAsset(`${c.asset}.neutral`), c.asset).toBe(true)
+    for (const c of s.spec.cast)
+      for (const pose of CAST_POSES)
+        expect(hasAsset(`${c.asset}.${pose}`), `${c.asset}.${pose}`).toBe(true)
   }
 })

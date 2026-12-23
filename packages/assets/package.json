@@ -6,6 +6,7 @@
     ".": "./src/index.ts"
   },
   "devDependencies": {
+    "@ep/contracts": "workspace:*",
     "@ep/scenarios": "workspace:*"
   }
 }

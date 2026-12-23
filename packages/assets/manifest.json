@@ -872,6 +872,33 @@
       "1024": "files/cast/dorm-night.jay.neutral@1024.webp"
     }
   },
+  "cast.dorm-night.jay.facepalm-done": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/dorm-night.jay.facepalm-done@512.webp",
+      "1024": "files/cast/dorm-night.jay.facepalm-done@1024.webp"
+    }
+  },
+  "cast.dorm-night.jay.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/dorm-night.jay.roast-laugh@512.webp",
+      "1024": "files/cast/dorm-night.jay.roast-laugh@1024.webp"
+    }
+  },
+  "cast.dorm-night.jay.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/dorm-night.jay.shocked-rage@512.webp",
+      "1024": "files/cast/dorm-night.jay.shocked-rage@1024.webp"
+    }
+  },
   "cast.dorm-night.somjeed.neutral": {
     "kind": "cast",
     "width": 1024,
@@ -879,6 +906,33 @@
     "src": {
       "512": "files/cast/dorm-night.somjeed.neutral@512.webp",
       "1024": "files/cast/dorm-night.somjeed.neutral@1024.webp"
+    }
+  },
+  "cast.dorm-night.somjeed.facepalm-done": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/dorm-night.somjeed.facepalm-done@512.webp",
+      "1024": "files/cast/dorm-night.somjeed.facepalm-done@1024.webp"
+    }
+  },
+  "cast.dorm-night.somjeed.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/dorm-night.somjeed.roast-laugh@512.webp",
+      "1024": "files/cast/dorm-night.somjeed.roast-laugh@1024.webp"
+    }
+  },
+  "cast.dorm-night.somjeed.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/dorm-night.somjeed.shocked-rage@512.webp",
+      "1024": "files/cast/dorm-night.somjeed.shocked-rage@1024.webp"
     }
   },
   "cast.dorm-night.ton.neutral": {
@@ -890,6 +944,33 @@
       "1024": "files/cast/dorm-night.ton.neutral@1024.webp"
     }
   },
+  "cast.dorm-night.ton.facepalm-done": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/dorm-night.ton.facepalm-done@512.webp",
+      "1024": "files/cast/dorm-night.ton.facepalm-done@1024.webp"
+    }
+  },
+  "cast.dorm-night.ton.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/dorm-night.ton.roast-laugh@512.webp",
+      "1024": "files/cast/dorm-night.ton.roast-laugh@1024.webp"
+    }
+  },
+  "cast.dorm-night.ton.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/dorm-night.ton.shocked-rage@512.webp",
+      "1024": "files/cast/dorm-night.ton.shocked-rage@1024.webp"
+    }
+  },
   "cast.fantasy-throne.king.neutral": {
     "kind": "cast",
     "width": 1024,
@@ -897,6 +978,33 @@
     "src": {
       "512": "files/cast/fantasy-throne.king.neutral@512.webp",
       "1024": "files/cast/fantasy-throne.king.neutral@1024.webp"
+    }
+  },
+  "cast.fantasy-throne.king.facepalm-done": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/fantasy-throne.king.facepalm-done@512.webp",
+      "1024": "files/cast/fantasy-throne.king.facepalm-done@1024.webp"
+    }
+  },
+  "cast.fantasy-throne.king.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/fantasy-throne.king.roast-laugh@512.webp",
+      "1024": "files/cast/fantasy-throne.king.roast-laugh@1024.webp"
+    }
+  },
+  "cast.fantasy-throne.king.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/fantasy-throne.king.shocked-rage@512.webp",
+      "1024": "files/cast/fantasy-throne.king.shocked-rage@1024.webp"
     }
   },
   "cast.fantasy-throne.mage.neutral": {
@@ -908,6 +1016,33 @@
       "1024": "files/cast/fantasy-throne.mage.neutral@1024.webp"
     }
   },
+  "cast.fantasy-throne.mage.facepalm-done": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/fantasy-throne.mage.facepalm-done@512.webp",
+      "1024": "files/cast/fantasy-throne.mage.facepalm-done@1024.webp"
+    }
+  },
+  "cast.fantasy-throne.mage.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/fantasy-throne.mage.roast-laugh@512.webp",
+      "1024": "files/cast/fantasy-throne.mage.roast-laugh@1024.webp"
+    }
+  },
+  "cast.fantasy-throne.mage.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/fantasy-throne.mage.shocked-rage@512.webp",
+      "1024": "files/cast/fantasy-throne.mage.shocked-rage@1024.webp"
+    }
+  },
   "cast.fantasy-throne.pawn-uncle.neutral": {
     "kind": "cast",
     "width": 1024,
@@ -915,6 +1050,33 @@
     "src": {
       "512": "files/cast/fantasy-throne.pawn-uncle.neutral@512.webp",
       "1024": "files/cast/fantasy-throne.pawn-uncle.neutral@1024.webp"
+    }
+  },
+  "cast.fantasy-throne.pawn-uncle.facepalm-done": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/fantasy-throne.pawn-uncle.facepalm-done@512.webp",
+      "1024": "files/cast/fantasy-throne.pawn-uncle.facepalm-done@1024.webp"
+    }
+  },
+  "cast.fantasy-throne.pawn-uncle.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/fantasy-throne.pawn-uncle.roast-laugh@512.webp",
+      "1024": "files/cast/fantasy-throne.pawn-uncle.roast-laugh@1024.webp"
+    }
+  },
+  "cast.fantasy-throne.pawn-uncle.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/fantasy-throne.pawn-uncle.shocked-rage@512.webp",
+      "1024": "files/cast/fantasy-throne.pawn-uncle.shocked-rage@1024.webp"
     }
   },
   "cast.office-meeting.hr-head.neutral": {
@@ -926,6 +1088,33 @@
       "1024": "files/cast/office-meeting.hr-head.neutral@1024.webp"
     }
   },
+  "cast.office-meeting.hr-head.facepalm-done": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/office-meeting.hr-head.facepalm-done@512.webp",
+      "1024": "files/cast/office-meeting.hr-head.facepalm-done@1024.webp"
+    }
+  },
+  "cast.office-meeting.hr-head.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/office-meeting.hr-head.roast-laugh@512.webp",
+      "1024": "files/cast/office-meeting.hr-head.roast-laugh@1024.webp"
+    }
+  },
+  "cast.office-meeting.hr-head.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/office-meeting.hr-head.shocked-rage@512.webp",
+      "1024": "files/cast/office-meeting.hr-head.shocked-rage@1024.webp"
+    }
+  },
   "cast.office-meeting.senior-hype.neutral": {
     "kind": "cast",
     "width": 1024,
@@ -933,6 +1122,33 @@
     "src": {
       "512": "files/cast/office-meeting.senior-hype.neutral@512.webp",
       "1024": "files/cast/office-meeting.senior-hype.neutral@1024.webp"
+    }
+  },
+  "cast.office-meeting.senior-hype.facepalm-done": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/office-meeting.senior-hype.facepalm-done@512.webp",
+      "1024": "files/cast/office-meeting.senior-hype.facepalm-done@1024.webp"
+    }
+  },
+  "cast.office-meeting.senior-hype.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/office-meeting.senior-hype.roast-laugh@512.webp",
+      "1024": "files/cast/office-meeting.senior-hype.roast-laugh@1024.webp"
+    }
+  },
+  "cast.office-meeting.senior-hype.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/office-meeting.senior-hype.shocked-rage@512.webp",
+      "1024": "files/cast/office-meeting.senior-hype.shocked-rage@1024.webp"
     }
   },
   "cast.office-meeting.vip-client.neutral": {
@@ -944,6 +1160,33 @@
       "1024": "files/cast/office-meeting.vip-client.neutral@1024.webp"
     }
   },
+  "cast.office-meeting.vip-client.facepalm-done": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/office-meeting.vip-client.facepalm-done@512.webp",
+      "1024": "files/cast/office-meeting.vip-client.facepalm-done@1024.webp"
+    }
+  },
+  "cast.office-meeting.vip-client.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/office-meeting.vip-client.roast-laugh@512.webp",
+      "1024": "files/cast/office-meeting.vip-client.roast-laugh@1024.webp"
+    }
+  },
+  "cast.office-meeting.vip-client.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/office-meeting.vip-client.shocked-rage@512.webp",
+      "1024": "files/cast/office-meeting.vip-client.shocked-rage@1024.webp"
+    }
+  },
   "cast.rooftop-mookata.guy.neutral": {
     "kind": "cast",
     "width": 1024,
@@ -951,6 +1194,33 @@
     "src": {
       "512": "files/cast/rooftop-mookata.guy.neutral@512.webp",
       "1024": "files/cast/rooftop-mookata.guy.neutral@1024.webp"
+    }
+  },
+  "cast.rooftop-mookata.guy.facepalm-done": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/rooftop-mookata.guy.facepalm-done@512.webp",
+      "1024": "files/cast/rooftop-mookata.guy.facepalm-done@1024.webp"
+    }
+  },
+  "cast.rooftop-mookata.guy.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/rooftop-mookata.guy.roast-laugh@512.webp",
+      "1024": "files/cast/rooftop-mookata.guy.roast-laugh@1024.webp"
+    }
+  },
+  "cast.rooftop-mookata.guy.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/rooftop-mookata.guy.shocked-rage@512.webp",
+      "1024": "files/cast/rooftop-mookata.guy.shocked-rage@1024.webp"
     }
   },
   "cast.rooftop-mookata.mind.neutral": {
@@ -962,6 +1232,33 @@
       "1024": "files/cast/rooftop-mookata.mind.neutral@1024.webp"
     }
   },
+  "cast.rooftop-mookata.mind.facepalm-done": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/rooftop-mookata.mind.facepalm-done@512.webp",
+      "1024": "files/cast/rooftop-mookata.mind.facepalm-done@1024.webp"
+    }
+  },
+  "cast.rooftop-mookata.mind.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/rooftop-mookata.mind.roast-laugh@512.webp",
+      "1024": "files/cast/rooftop-mookata.mind.roast-laugh@1024.webp"
+    }
+  },
+  "cast.rooftop-mookata.mind.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/rooftop-mookata.mind.shocked-rage@512.webp",
+      "1024": "files/cast/rooftop-mookata.mind.shocked-rage@1024.webp"
+    }
+  },
   "cast.rooftop-mookata.palm.neutral": {
     "kind": "cast",
     "width": 1024,
@@ -969,6 +1266,33 @@
     "src": {
       "512": "files/cast/rooftop-mookata.palm.neutral@512.webp",
       "1024": "files/cast/rooftop-mookata.palm.neutral@1024.webp"
+    }
+  },
+  "cast.rooftop-mookata.palm.facepalm-done": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/rooftop-mookata.palm.facepalm-done@512.webp",
+      "1024": "files/cast/rooftop-mookata.palm.facepalm-done@1024.webp"
+    }
+  },
+  "cast.rooftop-mookata.palm.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/rooftop-mookata.palm.roast-laugh@512.webp",
+      "1024": "files/cast/rooftop-mookata.palm.roast-laugh@1024.webp"
+    }
+  },
+  "cast.rooftop-mookata.palm.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/rooftop-mookata.palm.shocked-rage@512.webp",
+      "1024": "files/cast/rooftop-mookata.palm.shocked-rage@1024.webp"
     }
   },
   "character.gen-1c00f7": {
