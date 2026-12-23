@@ -432,6 +432,7 @@
       "error": "Couldn't load the story library. Try refreshing.",
       "empty": "No stories match that search. Try another word.",
       "searchPlaceholder": "Search stories, e.g. \"last noodle pot\"",
+      "showMore": "Show {{count}} more",
       "seasonFilter": "Filter by season",
       "allSeasons": "All ({{count}})",
       "minutes": "≈ {{count}} min",

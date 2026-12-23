@@ -5,12 +5,15 @@ import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { pickLocale } from '../../components/StageLorePanels.tsx'
+import { Button } from '../../ui/index.ts'
 import { ACCENT_TAG, fetchCatalogList } from './catalogApi.ts'
 
 type CatalogState =
   { status: 'loading' } | { status: 'error' } | { status: 'ready'; catalog: CatalogListResponse }
 
 const MotionLink = motion.create(Link)
+const FIRST_POSTERS = 10
+const MORE_POSTERS = 20
 
 function useCatalog(): CatalogState {
   const [state, setState] = useState<CatalogState>({ status: 'loading' })
@@ -61,6 +64,11 @@ function CatalogGrid({ catalog }: { catalog: CatalogListResponse }) {
   const { t, i18n } = useTranslation()
   const [season, setSeason] = useState<CatalogSeasonId | 'all'>('all')
   const [query, setQuery] = useState('')
+  const [visible, setVisible] = useState(FIRST_POSTERS)
+  const pickSeason = (next: CatalogSeasonId | 'all') => {
+    setSeason(next)
+    setVisible(FIRST_POSTERS)
+  }
   const seasons = useMemo(() => new Map(catalog.seasons.map((s) => [s.id, s])), [catalog])
 
   const items = useMemo(() => {
@@ -86,7 +94,10 @@ function CatalogGrid({ catalog }: { catalog: CatalogListResponse }) {
       <input
         type="search"
         value={query}
-        onChange={(event) => setQuery(event.target.value)}
+        onChange={(event) => {
+          setQuery(event.target.value)
+          setVisible(FIRST_POSTERS)
+        }}
         placeholder={t('pages.catalog.searchPlaceholder')}
         aria-label={t('pages.catalog.searchPlaceholder')}
         maxLength={80}
@@ -100,7 +111,7 @@ function CatalogGrid({ catalog }: { catalog: CatalogListResponse }) {
           type="button"
           aria-pressed={season === 'all'}
           className={chip(season === 'all')}
-          onClick={() => setSeason('all')}
+          onClick={() => pickSeason('all')}
         >
           {t('pages.catalog.allSeasons', { count: catalog.total })}
         </button>
@@ -110,7 +121,7 @@ function CatalogGrid({ catalog }: { catalog: CatalogListResponse }) {
             type="button"
             aria-pressed={season === s.id}
             className={chip(season === s.id)}
-            onClick={() => setSeason(s.id)}
+            onClick={() => pickSeason(s.id)}
           >
             {pickLocale(i18n.language, s.titleTh, s.titleEn)}
           </button>
@@ -120,7 +131,7 @@ function CatalogGrid({ catalog }: { catalog: CatalogListResponse }) {
         <p className="text-body text-cream-dim">{t('pages.catalog.empty')}</p>
       ) : (
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          {items.map((item) => {
+          {items.slice(0, visible).map((item) => {
             const meta = seasons.get(item.seasonId)
             return (
               <li key={item.id}>
@@ -133,6 +144,15 @@ function CatalogGrid({ catalog }: { catalog: CatalogListResponse }) {
             )
           })}
         </ul>
+      )}
+      {items.length > visible && (
+        <Button
+          variant="secondary"
+          className="self-center max-sm:w-full"
+          onClick={() => setVisible((count) => count + MORE_POSTERS)}
+        >
+          {t('pages.catalog.showMore', { count: items.length - visible })}
+        </Button>
       )}
     </>
   )
