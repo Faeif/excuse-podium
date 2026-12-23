@@ -5,7 +5,14 @@
     "previewBadge": "Preview",
     "roomBadge": "Room {{code}}",
     "secondsUnit": "s",
-    "situationLabel": "This round, you got caught..."
+    "situationLabel": "This round, you got caught...",
+    "skip": "Skip",
+    "credits": {
+      "starring": "Starring",
+      "with": "With",
+      "and": "And"
+    },
+    "excuseIn": "You have {{seconds}} seconds to talk your way out"
   },
   "sabotage": {
     "title": "Sabotage cards",
@@ -97,7 +104,6 @@
     "uploading": "Uploading clip",
     "uploaded": "Clip uploaded",
     "result": "AI judge score",
-    "awaitingResult": "Waiting for the result",
     "uploadFailed": "Could not upload the clip. Reconnect and try again.",
     "failed": "Use text mode instead of voice",
     "quietBadge": "Big screen muted while recording (no feedback)",
@@ -111,7 +117,9 @@
     "youAreNext": "You're next. Get that excuse ready!",
     "yourTurnIn": "{{count}} more before your turn",
     "yourTurnDone": "You've had your turn. Watch your friends squirm",
-    "yourVerdict": "Look at the big screen, your verdict is coming"
+    "yourVerdict": "Look at the big screen, your verdict is coming",
+    "judging": "The judges are conferring…",
+    "judgingSpeaker": "Will {{name}} get away with it?"
   },
   "phase": {
     "LOBBY": "Waiting",
@@ -130,6 +138,7 @@
   "twist": {
     "title": "Hold on! Plot twist",
     "hint": "Your excuse has to deal with this too",
-    "line": "Twist: {{text}}"
+    "line": "Twist: {{text}}",
+    "tag": "Twist!"
   }
 }

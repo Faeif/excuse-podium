@@ -156,7 +156,7 @@ test('runs the same room on the host and three phones through upload finalizatio
     }
     await expect(second.getByRole('heading', { name: /คนต่อไปคือคุณ/ })).toBeVisible()
     await first.getByRole('button', { name: 'ส่งคำแก้ตัวเลย!' }).click()
-    await expect(stage.getByRole('heading', { name: 'กำลังรอผลการแสดง' })).toBeVisible({
+    await expect(stage.getByRole('heading', { name: 'กรรมการกำลังปรึกษากัน…' })).toBeVisible({
       timeout: 25_000,
     })
 
@@ -167,7 +167,7 @@ test('runs the same room on the host and three phones through upload finalizatio
     await second.getByRole('button', { name: 'พิมพ์ข้ออ้างแทน' }).click()
     await second.getByRole('textbox').fill('ขออธิบายเหตุการณ์ทดสอบ')
     await second.getByRole('button', { name: 'ส่งคำแก้ตัวเลย!' }).click()
-    await expect(stage.getByRole('heading', { name: 'กำลังรอผลการแสดง' })).toBeVisible({
+    await expect(stage.getByRole('heading', { name: 'กรรมการกำลังปรึกษากัน…' })).toBeVisible({
       timeout: 10_000,
     })
     await expect(stage.getByText('ขออธิบายเหตุการณ์ทดสอบ')).toHaveCount(0)

@@ -20,10 +20,8 @@ export interface HostControlPanelProps {
   showSoundButton: boolean
   onToggleSound: () => void
   audioMuted: boolean
-  textModeForced: boolean
   onUnlockAudio: () => void
   onToggleMute: () => void
-  onToggleTextMode: () => void
   onReplaySegment: () => void
   onLoadSampleClip: () => void
   onPhaseAction: (
@@ -48,10 +46,8 @@ export function HostControlPanel({
   showSoundButton,
   onToggleSound,
   audioMuted,
-  textModeForced,
   onUnlockAudio,
   onToggleMute,
-  onToggleTextMode,
   onReplaySegment,
   onLoadSampleClip,
   onPhaseAction,
@@ -143,9 +139,6 @@ export function HostControlPanel({
         void triggerAdvance()
       } else if (key === 'p') {
         void triggerPause()
-      } else if (key === 't') {
-        onToggleTextMode()
-        flash(textModeForced ? t('panel.toastTextOff') : t('panel.toastTextOn'))
       } else if (key === 'r') {
         onReplaySegment()
         flash(t('panel.toastReplay'))
@@ -162,10 +155,8 @@ export function HostControlPanel({
     onLoadSampleClip,
     onReplaySegment,
     onToggleMute,
-    onToggleTextMode,
     onUnlockAudio,
     t,
-    textModeForced,
     triggerAdvance,
     triggerPause,
   ])
@@ -280,16 +271,6 @@ export function HostControlPanel({
                   }}
                 >
                   {t('panel.actionMute')}
-                </Button>
-                <Button
-                  size="sm"
-                  variant={textModeForced ? 'primary' : 'secondary'}
-                  onClick={() => {
-                    onToggleTextMode()
-                    flash(textModeForced ? t('panel.toastTextOff') : t('panel.toastTextOn'))
-                  }}
-                >
-                  {t('panel.actionTextMode')}
                 </Button>
                 <Button
                   size="sm"
