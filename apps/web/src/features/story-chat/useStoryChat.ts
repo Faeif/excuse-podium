@@ -46,12 +46,13 @@ export function useStoryChat({ storyId, story, edit, onChange }: Studio) {
       entries.map((entry) => (entry.id === id && entry.from === 'ai' ? change(entry) : entry)),
     )
 
-  async function run(order: Order, before: CreatedStory, talk: readonly ChatEntry[]) {
+  async function run(wanted: Order, before: CreatedStory, talk: readonly ChatEntry[]) {
     if (latest.current.working) return
     const id = crypto.randomUUID()
     const control = new AbortController()
     const since = Date.now()
-    const { chatModel, chatBudget, chatEffort } = getPreferences()
+    const { chatModel, chatBudget, chatEffort, chatMode } = getPreferences()
+    const order = { mode: chatMode, skills: [], ...wanted }
     setWorking(control)
     setLog([
       ...talk,
@@ -85,7 +86,11 @@ export function useStoryChat({ storyId, story, edit, onChange }: Studio) {
             steps: endThought(entry.steps, Date.now()),
             doing: event.tool,
           }))
-        if (event.kind !== 'tool') continue
+        if (event.kind === 'text' || event.kind === 'thought' || event.kind === 'doing') continue
+        if (event.kind !== 'tool') {
+          patch(id, (entry) => addStep(entry, event, Date.now()))
+          continue
+        }
         const result = runStoryTool(now, event.name, event.input, { hasPicture: hasAsset })
         if (!result.ok) continue
         now = result.story

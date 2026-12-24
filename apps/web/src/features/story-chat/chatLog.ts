@@ -1,10 +1,20 @@
 import type {
+  ChatMode,
   CreatedStory,
+  SkillId as Skill,
   StoryChatEvent,
   StoryChatMessage,
   StoryChatRequest,
 } from '@ep/contracts'
-import { RecipeId, STORY_CHAT_LIMITS } from '@ep/contracts'
+import {
+  ChatPlan,
+  ChatQuestions,
+  NextIdeas,
+  Played,
+  RecipeId,
+  SkillId,
+  STORY_CHAT_LIMITS,
+} from '@ep/contracts'
 import type { StoryChange } from '@ep/contracts/story-tools'
 import { z } from 'zod'
 
@@ -12,13 +22,20 @@ export interface Order {
   text: string
   recipe?: RecipeId | undefined
   only?: StoryChatRequest['only']
+  skills?: Skill[]
+  /** The one that is switched on, unless this order needs another. */
+  mode?: ChatMode
 }
 
 export type StopReason =
   Extract<StoryChatEvent, { kind: 'end' }>['why'] | 'stopped' | 'busy' | 'too-often'
 
+/** Something the AI shows or asks, besides words and changes. */
+export type Card = Extract<StoryChatEvent, { kind: 'plan' | 'ask' | 'skill' | 'played' | 'next' }>
+
 /** What the AI did, in the order it did it. */
 export type Step =
+  | Card
   | { kind: 'thought'; text: string; since: number; ms?: number }
   | { kind: 'text'; text: string }
   | { kind: 'change'; change: StoryChange }
@@ -42,23 +59,45 @@ export type ChatEntry =
     }
 export type AiEntry = Extract<ChatEntry, { from: 'ai' }>
 
+function wordsOf(step: Step): string {
+  if (step.kind === 'text') return step.text.trim()
+  if (step.kind === 'plan') {
+    const steps = step.plan.steps.map(({ title, detail = '', state }, i) =>
+      `${i + 1}. [${state}] ${title}. ${detail}`.trim(),
+    )
+    return `Plan: ${step.plan.summary}\n${steps.join('\n')}`
+  }
+  if (step.kind === 'ask')
+    return step.questions
+      .map(({ question, options }) => `${question} (${options.map((o) => o.label).join(' / ')})`)
+      .join('\n')
+  return ''
+}
+
+/** What the AI should remember of its own answer. */
 export const textOf = ({ steps }: AiEntry) =>
   steps
-    .flatMap((step) => (step.kind === 'text' ? [step.text.trim()] : []))
+    .map(wordsOf)
+    .filter((words) => words)
     .join('\n\n')
-    .trim()
 
 type Arrival =
   | { kind: 'thought'; text: string }
   | { kind: 'text'; text: string }
   | { kind: 'change'; change: StoryChange }
+  | Card
 
 /** Adds what just arrived. Pieces of one text or thought join, and a new step ends the thought. */
 export function addStep(entry: AiEntry, added: Arrival, now: number): AiEntry {
   const last = entry.steps.at(-1)
-  if (added.kind !== 'change' && last?.kind === added.kind) {
+  if ((added.kind === 'text' || added.kind === 'thought') && last?.kind === added.kind) {
     const joined = { ...last, text: last.text + added.text }
     return { ...entry, doing: undefined, steps: [...entry.steps.slice(0, -1), joined] }
+  }
+  // A plan is ticked off where it stands, instead of being shown again and again.
+  if (added.kind === 'plan' && entry.steps.some(({ kind }) => kind === 'plan')) {
+    const steps = entry.steps.map((step) => (step.kind === 'plan' ? added : step))
+    return { ...entry, doing: undefined, steps: endThought(steps, now) }
   }
   const step = added.kind === 'thought' ? { ...added, since: now } : added
   return { ...entry, doing: undefined, steps: [...endThought(entry.steps, now), step] }
@@ -86,6 +125,11 @@ const Kept = z.array(
         z.discriminatedUnion('kind', [
           z.object({ kind: z.literal('text'), text: z.string() }),
           z.object({ kind: z.literal('change'), change: Change }),
+          z.object({ kind: z.literal('plan'), plan: ChatPlan }),
+          z.object({ kind: z.literal('ask'), questions: ChatQuestions }),
+          z.object({ kind: z.literal('skill'), skill: SkillId }),
+          z.object({ kind: z.literal('played'), played: Played }),
+          z.object({ kind: z.literal('next'), ideas: NextIdeas }),
         ]),
       )
       .optional(),

@@ -127,7 +127,9 @@ test('one answer is taken back in one go, and only the open scene can be asked f
   await page.getByRole('button', { name: 'ย้อนทั้งหมด' }).click()
   await expect(page.getByRole('heading', { name: 'เค้กที่หายไป' })).toHaveCount(0)
 
+  await page.getByRole('button', { name: 'เพิ่มในข้อความ' }).click()
   await page.getByRole('button', { name: /^เฉพาะ/ }).click()
+  await page.getByRole('button', { name: 'เสร็จ', exact: true }).click()
   await chatBox(page).fill('ตลกกว่านี้')
   await chatBox(page).press('Enter')
   await expect(page.getByText('ขำขึ้นแล้ว')).toBeVisible()
@@ -157,6 +159,99 @@ test('the chosen model and budget go along, and being refused is explained', asy
   await page.getByRole('button', { name: 'ตลกกว่านี้' }).click()
   await expect(page.getByText('สั่งถี่เกินไป')).toBeVisible()
   expect(await isFlat(page)).toBe(true)
+})
+
+test('plan first: the AI asks, lays out a plan, and starts when told to', async ({ page }) => {
+  const plan = (state: 'todo' | 'done') => ({
+    kind: 'plan' as const,
+    plan: {
+      summary: 'แม่รู้แต่แรก แค่รอดูว่าจะกล้ายอมรับไหม',
+      steps: [
+        { title: 'ครัวตอนตีสอง', detail: 'แม่ถามเรื่องเค้ก เลือกโทษแมวหรือยอมรับ', state },
+        { title: 'ฉากจบ 2 แบบ', state },
+      ],
+    },
+  })
+  const done = { kind: 'end' as const, why: 'done' as const, coins: 1, model: 'Quick' }
+  const { sent } = await studio(page, [
+    [
+      { kind: 'skill', skill: 'comedy' },
+      {
+        kind: 'ask',
+        questions: [
+          {
+            question: 'ใครเป็นพยาน',
+            several: false,
+            options: [
+              { label: 'แมว', detail: 'พูดไม่ได้ แต่ชี้ได้' },
+              { label: 'ครัว', picture: 'backdrop.dorm-kitchen' },
+            ],
+          },
+        ],
+      },
+      done,
+    ],
+    [plan('todo'), done],
+    [
+      plan('todo'),
+      ...WRITES.slice(0, -2),
+      plan('done'),
+      {
+        kind: 'played',
+        played: {
+          runs: 400,
+          lines: 2,
+          choices: 2,
+          endings: [
+            { id: 'ending-1', title: 'จบแบบ 1', share: 75 },
+            { id: 'ending-2', title: 'จบแบบ 2', share: 25 },
+          ],
+        },
+      },
+      { kind: 'next', ideas: ['ให้แมวโป๊ะแตกตอนท้าย'] },
+      done,
+    ],
+    [done],
+  ])
+  const shot = async (name: string) => {
+    expect(await isFlat(page)).toBe(true)
+    const dir = process.env.SHOT_DIR
+    if (dir) await page.screenshot({ path: `${dir}/${name}-${page.viewportSize()?.width}.png` })
+  }
+  await page.goto('/create')
+  await page.getByLabel('อยากเล่นเรื่องอะไร').fill('เค้กแม่')
+  await page.getByRole('button', { name: 'วางแผนก่อน' }).click()
+  await page.getByRole('button', { name: 'สร้างเลย' }).click()
+  await expect(page.getByText('ใช้สกิล มุกตลก')).toBeVisible()
+  expect(sent[0]).toMatchObject({ mode: 'plan' })
+  await shot('ask')
+  await page.getByRole('button', { name: /^แมว/ }).click()
+
+  const card = page.getByRole('region', { name: 'แผน' })
+  await expect(card.getByText('ครัวตอนตีสอง')).toBeVisible()
+  expect(sent[1]).toMatchObject({ mode: 'plan', text: 'ใครเป็นพยาน → แมว' })
+  await shot('plan')
+  await card.getByRole('button', { name: 'ลงมือตามแผนนี้' }).click()
+
+  await expect(page.getByRole('heading', { name: 'เค้กที่หายไป' })).toBeVisible()
+  expect(sent[2]).toMatchObject({ mode: 'auto' })
+  expect(JSON.stringify(sent[2]?.earlier)).toContain('แม่รู้แต่แรก')
+  await expect(page.getByRole('button', { name: 'วางแผนก่อน' })).toHaveAttribute(
+    'aria-pressed',
+    'false',
+  )
+  await expect(page.getByText('เสร็จแล้ว')).toHaveCount(2)
+  await page.getByRole('button', { name: /ลองเล่น 400 รอบ/ }).click()
+  await expect(page.getByRole('listitem').filter({ hasText: 'จบแบบ 1' })).toContainText('75%')
+  await shot('done')
+
+  await chatBox(page).fill('/')
+  await page.getByRole('button', { name: /^ผี/ }).click()
+  await shot('skills')
+  await page.getByRole('button', { name: 'เสร็จ', exact: true }).click()
+  await page.getByRole('button', { name: 'ให้แมวโป๊ะแตกตอนท้าย' }).click()
+  await expect.poll(() => sent.length).toBe(4)
+  expect(sent[3]).toMatchObject({ skills: ['spooky'], text: 'ให้แมวโป๊ะแตกตอนท้าย' })
 })
 
 test('an idea waits while its writer signs in', async ({ page }) => {

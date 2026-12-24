@@ -17,6 +17,8 @@ export const StoryChatRules = z.strictObject({
   recommended: z.array(z.string()).min(1),
   /** For the price shown before anything is sent. */
   typicalTokens: z.strictObject({ edit: Tokens, story: Tokens }),
+  /** Added to the instructions while the creator wants a plan first. */
+  planning: z.string().min(1),
   recipes: z.record(z.enum(RECIPE_IDS), z.string().min(1)),
 })
 export type StoryChatRules = z.infer<typeof StoryChatRules>

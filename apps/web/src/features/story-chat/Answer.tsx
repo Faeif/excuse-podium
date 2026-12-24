@@ -2,11 +2,15 @@ import type { StoryChange } from '@ep/contracts/story-tools'
 import { type ReactNode, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
+import { PlanCard, PlayedCard, QuestionCard, SkillRow } from './Cards.tsx'
 import type { AiEntry, Step, StopReason } from './chatLog.ts'
+import { Fold } from './Fold.tsx'
 import { Rich } from './Rich.tsx'
 
 export interface AnswerActions {
   isLatest: (entry: AiEntry) => boolean
+  /** Answers a question, or lets the AI start on its plan. */
+  onReply: (text: string, mode?: 'auto') => void
   onUndo: (entry: AiEntry) => void
   onRetry: (entry: AiEntry) => void
   onShow: (change: StoryChange) => void
@@ -35,12 +39,14 @@ function blocksOf(steps: readonly Step[]): Block[] {
 /** What the AI thought, said and did, in the order it happened. */
 export function Answer({
   entry,
+  isLast,
   onGoOn,
   ...actions
-}: { entry: AiEntry; onGoOn: () => void } & AnswerActions) {
+}: { entry: AiEntry; isLast: boolean; onGoOn: () => void } & AnswerActions) {
   const { t } = useTranslation('studio')
   const { steps, end } = entry
   const blocks = blocksOf(steps)
+  const isWaiting = isLast && end !== undefined
   const why = end && end.why !== 'done' ? t(`chat.why.${end.why}`) : ''
   return (
     <div className="flex flex-col gap-3">
@@ -49,7 +55,24 @@ export function Answer({
         const isLive = !end && i === blocks.length - 1
         if (block.kind === 'thought') return <Thought key={key} thought={block} />
         if (block.kind === 'text') return <Rich key={key} text={block.text} />
-        return <Changes key={key} changes={block.changes} isLive={isLive} {...actions} />
+        if (block.kind === 'changes')
+          return <Changes key={key} changes={block.changes} isLive={isLive} {...actions} />
+        if (block.kind === 'skill') return <SkillRow key={key} skill={block.skill} />
+        if (block.kind === 'played') return <PlayedCard key={key} played={block.played} />
+        if (block.kind === 'plan')
+          return (
+            <PlanCard key={key} plan={block.plan} isWaiting={isWaiting} onReply={actions.onReply} />
+          )
+        if (block.kind === 'ask')
+          return (
+            <QuestionCard
+              key={key}
+              questions={block.questions}
+              isWaiting={isWaiting}
+              onReply={actions.onReply}
+            />
+          )
+        return null
       })}
       {!end && <Working entry={entry} />}
       {why && (
@@ -108,38 +131,6 @@ function Foot({
           {seconds > 0 && ` · ${t('chat.seconds', { count: seconds })}`}
         </span>
       )}
-    </div>
-  )
-}
-
-function Fold({
-  title,
-  isOpen,
-  onToggle,
-  children,
-}: {
-  title: ReactNode
-  isOpen: boolean
-  onToggle: () => void
-  children: ReactNode
-}) {
-  return (
-    <div>
-      <button
-        type="button"
-        aria-expanded={isOpen}
-        onClick={onToggle}
-        className="flex min-h-11 cursor-pointer items-center gap-1.5 rounded-sm text-left text-label text-cream-dim hover:text-cream focus-visible:outline-3 focus-visible:outline-cream"
-      >
-        {title}
-        <span
-          aria-hidden="true"
-          className={`transition-transform motion-reduce:transition-none ${isOpen ? 'rotate-90' : ''}`}
-        >
-          ›
-        </span>
-      </button>
-      {isOpen && children}
     </div>
   )
 }
@@ -252,6 +243,11 @@ const TOOLS = [
   'put_ending',
   'remove_ending',
   'direct_line',
+  'plan_work',
+  'ask_creator',
+  'read_skill',
+  'play_test',
+  'suggest_next',
 ] as const
 
 /** What it is busy with right now, and for how long it has been at it. */
@@ -263,8 +259,7 @@ function Working({ entry: { doing, steps, since } }: { entry: AiEntry }) {
     return () => clearInterval(timer)
   }, [])
   const tool = TOOLS.find((name) => name === doing)
-  const last = steps.at(-1)
-  const isThinking = !last || last.kind === 'thought' || last.kind === 'change'
+  const isThinking = steps.at(-1)?.kind !== 'text'
   return (
     <p className="flex items-center gap-2 text-label">
       <span role="status" className="animate-sheen text-sheen font-bold motion-reduce:animate-none">

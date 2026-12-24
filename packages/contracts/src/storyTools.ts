@@ -134,9 +134,14 @@ export const STORY_TOOLS = {
   }),
   put_ending: tool({
     description:
-      'Add an ending, or replace the one with the same id. Endings are tried from first to last. The last one catches everyone, so its `when` is dropped. A new ending is tried before the others.',
+      'Add an ending, or replace the one with the same id. Endings are tried from first to last, and the first that fits wins. The last one catches everyone, so its `when` is dropped. A new ending is tried before the others, so it needs a `when`; to change what everyone else gets, replace the last one.',
     input: EndingWords,
     target: ({ id }) => ({ part: 'ending', id }),
+    refuse: ({ endings }, { id, when }) => {
+      const last = endings.at(-1)
+      if (when || !last || id === last.id) return
+      return `"${last.id}" already catches everyone who gets no other ending, and "${id}" would hide it. Give "${id}" a \`when\`, or replace "${last.id}" instead`
+    },
     run: (story, words) => {
       const lines = keepStaging(linesOf(story.endings, words.id), words.lines)
       const ending = { ...words, lines }

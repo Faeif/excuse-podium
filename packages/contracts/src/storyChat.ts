@@ -22,6 +22,80 @@ export const CHAT_EFFORTS = ['low', 'medium', 'high'] as const
 export const ChatEffort = z.enum(CHAT_EFFORTS)
 export type ChatEffort = z.infer<typeof ChatEffort>
 
+/** `plan` only talks and lays out what it would do; it has nothing to change the story with. */
+export const CHAT_MODES = ['auto', 'plan'] as const
+export const ChatMode = z.enum(CHAT_MODES)
+export type ChatMode = z.infer<typeof ChatMode>
+
+/** What experienced writers know about one craft. The AI reads one when it needs it. */
+export const SKILL_IDS = [
+  'comedy',
+  'thai-talk',
+  'branches',
+  'directing',
+  'mystery',
+  'spooky',
+  'romance',
+  'critique',
+] as const
+export const SkillId = z.enum(SKILL_IDS)
+export type SkillId = z.infer<typeof SkillId>
+
+export const ChatPlan = z
+  .object({
+    summary: z.string().trim().min(1).max(600),
+    steps: z
+      .array(
+        z
+          .object({
+            title: z.string().trim().min(1).max(160),
+            detail: z.string().trim().max(600).optional(),
+            state: z.enum(['todo', 'doing', 'done']).default('todo'),
+          })
+          .strict(),
+      )
+      .min(1)
+      .max(12),
+  })
+  .strict()
+export type ChatPlan = z.infer<typeof ChatPlan>
+
+export const ChatQuestion = z
+  .object({
+    question: z.string().trim().min(1).max(300),
+    options: z
+      .array(
+        z
+          .object({
+            label: z.string().trim().min(1).max(100),
+            detail: z.string().trim().max(200).optional(),
+            /** A character or a place from the library. */
+            picture: z.string().max(100).optional(),
+          })
+          .strict(),
+      )
+      .min(2)
+      .max(6),
+    several: z.boolean().default(false),
+  })
+  .strict()
+export type ChatQuestion = z.infer<typeof ChatQuestion>
+export const ChatQuestions = z.array(ChatQuestion).min(1).max(3)
+
+export const Played = z
+  .object({
+    runs: z.number().int(),
+    endings: z.array(z.object({ id: z.string(), title: z.string(), share: z.number() })),
+    lines: z.number(),
+    choices: z.number(),
+  })
+  .strict()
+
+export type Played = z.infer<typeof Played>
+
+/** What the creator could ask for next, in their own words. */
+export const NextIdeas = z.array(z.string().trim().min(1).max(100)).min(1).max(3)
+
 /** What the creator and the AI said so far. The story itself is always sent as it is now. */
 export const StoryChatMessage = z
   .object({
@@ -44,6 +118,9 @@ export const StoryChatRequest = z
       .optional(),
     model: z.string().max(100).optional(),
     effort: ChatEffort.default('medium'),
+    mode: ChatMode.default('auto'),
+    /** Picked by the creator, on top of what the AI reads by itself. */
+    skills: z.array(SkillId).max(3).default([]),
     budget: z.number().int().positive().optional(),
   })
   .strict()
@@ -60,6 +137,13 @@ export const StoryChatEvent = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('thought'), text: z.string() }).strict(),
   /** It has started to write out this tool, which can take a while. */
   z.object({ kind: z.literal('doing'), tool: z.string() }).strict(),
+  /** What it is going to do, and later how far it got. A newer plan takes the older one's place. */
+  z.object({ kind: z.literal('plan'), plan: ChatPlan }).strict(),
+  /** It waits for the creator to answer. */
+  z.object({ kind: z.literal('ask'), questions: ChatQuestions }).strict(),
+  z.object({ kind: z.literal('skill'), skill: SkillId }).strict(),
+  z.object({ kind: z.literal('played'), played: Played }).strict(),
+  z.object({ kind: z.literal('next'), ideas: NextIdeas }).strict(),
   z
     .object({
       kind: z.literal('end'),

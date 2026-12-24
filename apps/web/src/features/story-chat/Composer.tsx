@@ -1,7 +1,10 @@
 import { type ChatModels, STORY_CHAT_LIMITS, type StoryChatRequest } from '@ep/contracts'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { AddMenu, type Extras } from './AddMenu.tsx'
+import type { Step } from './chatLog.ts'
 import { ModelPicker } from './ModelPicker.tsx'
+import { PlanFirst } from './PlanFirst.tsx'
 import type { StoryChat } from './useStoryChat.ts'
 
 const IDEAS = ['opinion', 'funny', 'twist', 'harder', 'secret', 'shorter', 'dialogue'] as const
@@ -13,19 +16,37 @@ export interface ComposerProps {
   target: { only: NonNullable<StoryChatRequest['only']>; name: string }
 }
 
+const NOTHING_EXTRA: Extras = { isNarrow: false, skills: [] }
+
 const chip =
   'min-h-11 shrink-0 cursor-pointer rounded-pill border-2 px-3 text-caption transition-colors focus-visible:outline-3 focus-visible:outline-cream'
+
+/** What the AI would do next. Nothing while it waits for an answer of its own. */
+function ideasFor(steps: readonly Step[]): readonly string[] | undefined {
+  if (steps.some(({ kind }) => kind === 'ask')) return []
+  return steps.find((step) => step.kind === 'next')?.ideas
+}
 
 /** One box for everything that goes with a message: the words, where they apply and who answers. */
 export function Composer({ chat, offer, target }: ComposerProps) {
   const { t } = useTranslation('studio')
   const [text, setText] = useState('')
-  const [isNarrow, setIsNarrow] = useState(false)
-  const { isWorking } = chat
+  const [extras, setExtras] = useState(NOTHING_EXTRA)
+  const [isAdding, setIsAdding] = useState(false)
+  const { isNarrow, skills } = extras
+  const { isWorking, log } = chat
+  const last = log.at(-1)
+  const ideas =
+    ideasFor(last?.from === 'ai' ? last.steps : []) ?? IDEAS.map((idea) => t(`chat.ideas.${idea}`))
   const send = (words: string) => {
     if (!words.trim() || isWorking) return
-    void chat.send({ text: words.trim(), only: isNarrow ? target.only : undefined })
+    void chat.send({
+      text: words.trim(),
+      only: isNarrow ? target.only : undefined,
+      skills: [...skills],
+    })
     setText('')
+    setExtras({ ...extras, skills: [] })
   }
   return (
     <form
@@ -35,28 +56,51 @@ export function Composer({ chat, offer, target }: ComposerProps) {
         send(text)
       }}
     >
-      {!isWorking && !text && (
+      {!isWorking && !text && ideas.length > 0 && (
         <div className="flex gap-2 overflow-x-auto pb-1">
-          {IDEAS.map((idea) => (
+          {ideas.map((idea) => (
             <button
               key={idea}
               type="button"
-              onClick={() => send(t(`chat.ideas.${idea}`))}
+              onClick={() => send(idea)}
               className={`${chip} border-cream/20 text-cream-dim hover:border-cream/50 hover:text-cream`}
             >
-              {t(`chat.ideas.${idea}`)}
+              {idea}
             </button>
           ))}
         </div>
       )}
       <div className="rounded-card border-2 border-cream/25 bg-ink-soft p-2 focus-within:border-marquee">
+        {(isNarrow || skills.length > 0) && (
+          <div className="flex flex-wrap gap-1.5">
+            {isNarrow && (
+              <Extra
+                name={t('chat.only', { name: target.name })}
+                onRemove={() => setExtras({ ...extras, isNarrow: false })}
+              />
+            )}
+            {skills.map((id) => (
+              <Extra
+                key={id}
+                name={t(`chat.skill.${id}.name`)}
+                onRemove={() =>
+                  setExtras({ ...extras, skills: skills.filter((one) => one !== id) })
+                }
+              />
+            ))}
+          </div>
+        )}
         <textarea
           rows={1}
           value={text}
           maxLength={STORY_CHAT_LIMITS.text}
           aria-label={t('chat.ask')}
           placeholder={t('chat.placeholder')}
-          onChange={(event) => setText(event.target.value)}
+          onChange={({ target: { value } }) => {
+            // A slash opens the skills, as in other chats.
+            if (value === '/') setIsAdding(true)
+            else setText(value)
+          }}
           onKeyDown={(event) => {
             // Thai keyboards use Enter to accept a word too.
             if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return
@@ -68,13 +112,14 @@ export function Composer({ chat, offer, target }: ComposerProps) {
         <div className="flex items-center gap-1">
           <button
             type="button"
-            aria-pressed={isNarrow}
-            onClick={() => setIsNarrow(!isNarrow)}
-            className={`${chip} max-w-36 truncate border-transparent text-cream-dim hover:text-cream aria-pressed:border-marquee aria-pressed:text-marquee`}
+            aria-label={t('chat.add.heading')}
+            aria-haspopup="dialog"
+            onClick={() => setIsAdding(true)}
+            className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-pill text-heading text-cream-dim hover:text-cream focus-visible:outline-3 focus-visible:outline-cream"
           >
-            {isNarrow && <span aria-hidden="true">✓ </span>}
-            {t('chat.only', { name: target.name })}
+            <span aria-hidden="true">+</span>
           </button>
+          <PlanFirst />
           <span className="flex min-w-0 flex-1 justify-end">
             <ModelPicker offer={offer} />
           </span>
@@ -90,7 +135,28 @@ export function Composer({ chat, offer, target }: ComposerProps) {
         </div>
       </div>
       <p className="text-center text-caption text-cream-dim">{t('chat.free')}</p>
+      <AddMenu
+        isOpen={isAdding}
+        onClose={() => setIsAdding(false)}
+        target={target.name}
+        extras={extras}
+        onChange={setExtras}
+      />
     </form>
+  )
+}
+
+function Extra({ name, onRemove }: { name: string; onRemove: () => void }) {
+  const { t } = useTranslation('studio')
+  return (
+    <button
+      type="button"
+      aria-label={t('chat.add.remove', { name })}
+      onClick={onRemove}
+      className={`${chip} max-w-full truncate border-marquee text-marquee`}
+    >
+      {name} <span aria-hidden="true">✕</span>
+    </button>
   )
 }
 

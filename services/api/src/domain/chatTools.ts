@@ -1,0 +1,112 @@
+import {
+  ChatPlan,
+  type ChatQuestion,
+  ChatQuestions,
+  type CreatedStory,
+  findStoryProblems,
+  NextIdeas,
+  playTest,
+  SkillId,
+  type StoryChatEvent,
+} from '@ep/contracts'
+import type { Skill } from '@ep/scenarios'
+import { z } from 'zod'
+
+/** What the AI can do besides changing the story. */
+const TALK_TOOLS = {
+  plan_work: {
+    description:
+      'Show the creator what you are going to do, step by step, or how far you are: send the whole list again with the new states.',
+    input: ChatPlan,
+  },
+  ask_creator: {
+    description:
+      'Ask the creator one to three questions with 2-6 options each. They can also answer in their own words. `several` lets them pick more than one; `picture` shows a character or place from the library. Your turn ends here.',
+    input: z.object({ questions: ChatQuestions }).strict(),
+  },
+  read_skill: {
+    description: 'Read what experienced writers know about one craft.',
+    input: z.object({ skill: SkillId }).strict(),
+  },
+  play_test: {
+    description:
+      'Play the story as it is now a few hundred times with random answers. Shows how often each ending comes up and how much an average player reads and decides.',
+    input: z.object({}).strict(),
+  },
+  suggest_next: {
+    description:
+      'Offer the creator one to three things they could ask you for next, each a short order in their words and about this very story. Use it as the last thing, in the same reply as your closing words. Your turn ends here.',
+    input: z.object({ ideas: NextIdeas }).strict(),
+  },
+} as const
+type TalkToolName = keyof typeof TALK_TOOLS
+
+export const talkTools = Object.entries(TALK_TOOLS).map(([name, tool]) => ({ name, ...tool }))
+export const isTalkTool = (name: string): name is TalkToolName => Object.hasOwn(TALK_TOOLS, name)
+
+interface TalkResult {
+  /** What the AI reads. */
+  answer: string
+  event?: StoryChatEvent
+  /** It is the creator's turn now. */
+  isOver?: boolean
+}
+interface TalkContext {
+  story: CreatedStory
+  skills: Record<SkillId, Skill>
+  hasPicture: (id: string) => boolean
+  isPlanning: boolean
+}
+
+const drawnOnly = (questions: ChatQuestion[], hasPicture: (id: string) => boolean) =>
+  questions.map((question) => ({
+    ...question,
+    options: question.options.map(({ picture, ...option }) =>
+      picture && hasPicture(picture) ? { ...option, picture } : option,
+    ),
+  }))
+
+const problemsOf = (story: CreatedStory) =>
+  findStoryProblems(story)
+    .map(({ code, at }) => `${at}: ${code}`)
+    .join(', ')
+
+function runPlayTest(story: CreatedStory): TalkResult {
+  const problems = problemsOf(story)
+  if (problems) return { answer: `it cannot be played yet: ${problems}` }
+  const played = playTest(story)
+  return { answer: JSON.stringify(played), event: { kind: 'played', played } }
+}
+
+export function runTalkTool(name: TalkToolName, rawInput: unknown, context: TalkContext) {
+  const parsed = TALK_TOOLS[name].input.safeParse(rawInput)
+  if (!parsed.success) return { answer: `not done: ${z.prettifyError(parsed.error)}` }
+  return runners[name](parsed.data as never, context)
+}
+
+const runners: {
+  [Name in TalkToolName]: (
+    input: z.output<(typeof TALK_TOOLS)[Name]['input']>,
+    context: TalkContext,
+  ) => TalkResult
+} = {
+  plan_work: (plan, { isPlanning }) => ({
+    answer: 'shown',
+    event: { kind: 'plan', plan },
+    isOver: isPlanning,
+  }),
+  ask_creator: ({ questions }, { hasPicture }) => ({
+    answer: 'shown',
+    event: { kind: 'ask', questions: drawnOnly(questions, hasPicture) },
+    isOver: true,
+  }),
+  read_skill: ({ skill }, { skills }) => ({
+    answer: skills[skill].text,
+    event: { kind: 'skill', skill },
+  }),
+  play_test: (_, { story }) => runPlayTest(story),
+  suggest_next: ({ ideas }, { story, isPlanning }) =>
+    problemsOf(story) && !isPlanning
+      ? { answer: 'noted; first finish what still keeps the story from being played' }
+      : { answer: 'shown', event: { kind: 'next', ideas }, isOver: true },
+}
