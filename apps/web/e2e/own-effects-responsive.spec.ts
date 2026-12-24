@@ -35,12 +35,13 @@ async function openEffects(page: Page, session: object | null = null) {
     .fill('ใครกินเค้กวันเกิดของแม่ไปหมดทั้งก้อนเลยเนี่ย ออกมารับผิดเดี๋ยวนี้นะ')
   await page.getByRole('button', { name: 'กำกับบทที่ 1' }).click()
   await page.getByRole('button', { name: '+ เขียนโค้ดเอง' }).click()
-  await page.getByRole('button', { name: 'เอฟเฟกต์ใหม่' }).click()
+  await page.getByRole('button', { name: 'เอฟเฟกต์ใหม่', exact: true }).click()
 }
 
 async function useCode(page: Page, code: string) {
   const field = page.getByRole('textbox', { name: 'โค้ด' })
-  if (!(await field.isVisible())) await page.getByRole('button', { name: 'โค้ด' }).click()
+  if (!(await field.isVisible()))
+    await page.getByRole('button', { name: 'โค้ด', exact: true }).click()
   await field.fill(code)
   await page.getByRole('button', { name: 'ใช้โค้ดนี้' }).click()
 }
