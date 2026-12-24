@@ -60,6 +60,7 @@ async function serve(page: Page) {
         backdrop: 'backdrop.dorm-kitchen',
         cast: story.cast,
         endings: 2,
+        party: true,
         remix: true,
         basedOn: { slug: ID, title: 'เรื่องต้นฉบับ' },
       },
@@ -128,4 +129,13 @@ test('a link that leads nowhere says so', async ({ page }) => {
   await page.goto(`/s/${SLUG}`)
   await expect(page.getByRole('heading').first()).toBeVisible()
   await expect(page.getByRole('link', { name: 'เล่นคนเดียว' })).toHaveCount(0)
+})
+
+test('the same story opens a room for friends', async ({ page }) => {
+  await serve(page)
+  await page.goto(`/s/${SLUG}?lang=th`)
+  await expect(page.getByRole('link', { name: 'เล่นกับเพื่อน' })).toHaveAttribute(
+    'href',
+    `/room/new/setup?stage=${SLUG}`,
+  )
 })

@@ -42,6 +42,7 @@ test('a list that fails to load can be tried again', async ({ page }) => {
 test('a creator can delete an episode, and only after confirming', async ({ page }) => {
   let deletes = 0
   await page.route('**/api/auth/get-session', (route) => route.fulfill({ json: SESSION }))
+  await page.route('**/api/my-stories', (route) => route.fulfill({ json: [] }))
   await page.route('**/api/episodes', (route) =>
     route.fulfill({ json: { episodes: [saved(FIRST)], history: [], endings: [] } }),
   )
@@ -59,8 +60,10 @@ test('a creator can delete an episode, and only after confirming', async ({ page
   await page.getByRole('button', { name: 'ลบ', exact: true }).click()
   expect(deletes).toBe(0)
   await page.getByRole('main').getByRole('listitem').getByRole('button').last().click()
-  await expect(page.getByText('ยังไม่มีตอนของคุณ')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'ลบ', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('main').getByRole('listitem')).toHaveCount(0)
   expect(deletes).toBe(1)
+  await expect(page.getByRole('link', { name: 'สร้างตอนแรก' })).toBeVisible()
 })
 
 test('a host sees finished games, even without any episode of their own', async ({ page }) => {

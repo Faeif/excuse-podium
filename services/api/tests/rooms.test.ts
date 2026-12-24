@@ -1,4 +1,10 @@
-import { CustomEpisode, type RoomSnapshot, type SSEEvent } from '@ep/contracts'
+import {
+  CreatedStory,
+  CustomEpisode,
+  partyStory,
+  type RoomSnapshot,
+  type SSEEvent,
+} from '@ep/contracts'
 import { Hono } from 'hono'
 import { describe, expect, test } from 'vitest'
 import type {
@@ -209,6 +215,59 @@ describe('POST /api/rooms & POST /api/rooms/:code/join', () => {
     expect(sent).not.toContain('แมวสารภาพ')
     expect(store.directorNotes).toEqual(['แมวเป็นคนทำ'])
     expect((await create('no-such-episode')).status).toBe(400)
+  })
+
+  test('a room can play a story somebody made for one player', async () => {
+    const slug = '6f1c2b34-8d5e-4a7b-9c0d-1e2f3a4b5c6e'
+    const ask = {
+      kind: 'ask' as const,
+      prompt: 'ใครกินเค้ก',
+      options: [{ id: 'cat', label: 'แมวกิน', next: 'finish' }],
+    }
+    const story = CreatedStory.parse({
+      locale: 'th',
+      title: 'เค้กหาย',
+      tagline: 'แมวเป็นพยาน',
+      cast: [
+        {
+          id: 'mom',
+          name: 'แม่',
+          portrait: 'avatar.f2-cafe',
+          about: 'ดุแต่ใจอ่อน',
+          secret: 'แม่กินเอง',
+        },
+      ],
+      meters: [],
+      scenes: [
+        {
+          id: 'kitchen',
+          name: 'ครัว',
+          backdrop: 'backdrop.dorm-night',
+          lines: [{ who: 'mom', say: 'เค้กหาย' }],
+          after: ask,
+        },
+      ],
+      endings: [{ id: 'end', title: 'จบ', text: 'ล้างจาน', tone: 'bad' }],
+    })
+    const store = new FakeRoomStore()
+    const app = new Hono<{ Variables: { requestId: string } }>()
+    registerRoomRoutes(app, {
+      store: store as unknown as RedisRoomStore,
+      roomTokenSecret: TEST_SECRET,
+      getHostSession: async () => ({ userId: 'host_1' }),
+      findStory: async (asked) => (asked === slug ? partyStory(slug, story) : null),
+    })
+    const response = await app.request('/api/rooms', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ stageId: slug }),
+    })
+    expect(response.status).toBe(201)
+    const sent = await response.text()
+    expect(sent).not.toContain('แม่กินเอง')
+    expect(store.directorNotes).toEqual(['แม่: แม่กินเอง'])
+    const { snapshot } = JSON.parse(sent) as { snapshot: RoomSnapshot }
+    expect(snapshot.customEpisode?.roundSituations).toEqual(['ใครกินเค้ก'])
   })
 
   test('a catalogue story opens as a room in the language the host chose', async () => {

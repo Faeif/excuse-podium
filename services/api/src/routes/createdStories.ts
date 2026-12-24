@@ -3,6 +3,8 @@ import {
   CreatedStory,
   DRAFT_VERSION,
   findStoryProblems,
+  type PartyStory,
+  partyStory,
   type SavedStory,
   type StoryCard,
   type StoryPoster,
@@ -126,6 +128,13 @@ export async function findPublishedStory(pool: Pool, slug: string, version?: num
   return { story: CreatedStory.parse(rows[0].story), version: rows[0].version as number }
 }
 
+/** The story in the shape a room plays, if it asks its players anything. */
+export async function findPartyStory(pool: Pool, slug: string): Promise<PartyStory | null> {
+  if (!z.uuid().safeParse(slug).success) return null
+  const published = await findPublishedStory(pool, slug)
+  return published && partyStory(slug, published.story)
+}
+
 const findDraft = (pool: Pool, user: string, slug: string) =>
   withUserScope(pool, user, async (db) => {
     const { rows } = await db.query(
@@ -190,6 +199,7 @@ function toPoster(slug: string, story: CreatedStory): StoryPoster {
     backdrop: scenes[0]?.backdrop as string,
     cast: cast.map(({ id, name, portrait, about }) => ({ id, name, portrait, about })),
     endings: endings.length,
+    party: partyStory(slug, story) !== null,
     remix,
     basedOn,
   }

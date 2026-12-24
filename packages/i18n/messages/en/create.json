@@ -1,73 +1,13 @@
 {
   "wizard": {
-    "ideaLabel": "What do you want to talk your way out of?",
-    "ideaPlaceholder": "e.g., Forgot our anniversary dinner and have to improvise an excuse at a rooftop barbecue",
-    "generateCta": "Let AI draft it",
-    "generating": "Drafting premise and casting characters…",
-    "draftReady": "Draft ready! Customize the cast and story branches below.",
-    "titleLabel": "Episode Title",
-    "taglineLabel": "Short Tagline",
-    "situationLabel": "Crisis Prompt",
-    "backdropLabel": "Select Stage Backdrop",
-    "castHeading": "In-Scene Cast (3 Characters)",
-    "castLead": "Lead (Voiced)",
-    "castBubble": "Sidekick (Comic Bubble)",
-    "castName": "Character Name",
-    "castBio": "Personality & Roast Style",
-    "castAvatar": "Character Portrait",
-    "boardHeading": "Story board",
-    "boardSubtitle": "Sketch your branches and endings here. For now, rooms play only the situation from step 1 and do not follow these paths yet.",
-    "addScene": "+ Add Scene",
-    "addBranch": "+ Add Branch",
-    "addEnding": "+ Add Ending",
-    "connectTo": "Next block",
-    "removeBlock": "Remove",
-    "quickFixEnding": "Link to Ending",
-    "validationOk": "Story graph valid! Reaches {{count}} ending(s).",
-    "validationErrors": "{{count}} issue(s) to fix before publishing",
-    "publishHeading": "Validate & Publish Episode",
-    "publishCta": "Publish & Create Share Link",
-    "publishing": "Validating & publishing…",
-    "publishedSuccess": "Published! Send the link to friends, then open a room and play it",
     "copyShareLink": "Copy Share Link",
     "copiedLink": "Link copied!",
     "openEpisode": "Open Episode",
-    "myEpisodesHeading": "My Created Episodes",
-    "errorSafety": "Content did not pass family-friendly safety checks. Please revise and try again.",
-    "errorAuth": "Please sign in before publishing your episode.",
-    "errorDisabled": "Episode publishing is currently disabled on this server (you can still draft and validate locally).",
-    "errorGeneric": "Something went wrong. Please try again.",
-    "kindNarrator": "Narrator",
-    "kindScene": "Scene",
-    "kindInterlude": "Interlude",
-    "kindBranch": "Branch",
-    "kindEnding": "Ending",
-    "defaults": {
-      "title": "My Custom Excuse Stage",
-      "tagline": "Survive the spotlight before the cast catches your loophole!",
-      "situation": "You showed up 40 minutes late holding iced coffee. Explain yourself in 15 seconds!",
-      "leadName": "Inspector Sharp",
-      "leadBio": "Checks every timeline detail with zero mercy.",
-      "hypeName": "Max Hype",
-      "hypeBio": "Turns any small excuse into a dramatic twist.",
-      "catName": "Mochi Witness",
-      "catBio": "Deadpan observer who remembers every receipt.",
-      "blockIntro": "Opening Hook",
-      "blockScene": "Main Excuse Round",
-      "blockBranch": "Verdict Split",
-      "blockEndingSaved": "Smooth Escape",
-      "blockEndingBusted": "Caught Red-Handed"
-    },
-    "errorDraftAuth": "Sign in first and the AI can draft your episode",
-    "errorDraftLimit": "That was a lot of drafts. Take a short break and try again",
-    "errorDraftUnavailable": "The AI can't draft right now. You can keep writing below, nothing was lost",
-    "errorFull": "You can keep up to 50 episodes. Delete an old one and try again",
     "errorMyEpisodes": "Couldn't load your episodes. Reopen this page to try again",
     "untitled": "Untitled episode",
     "deleteEpisode": "Delete",
     "deleteConfirm": "Tap again to delete for good",
-    "errorDelete": "Couldn't delete it. The episode is still there, try again",
-    "randomIdea": "Random idea"
+    "errorDelete": "Couldn't delete it. The episode is still there, try again"
   },
   "shared": {
     "loading": "Raising the curtain…",
@@ -85,7 +25,7 @@
     "signedOut": "Sign in to see the episodes you made, share them, or open a room.",
     "signIn": "Sign in",
     "retry": "Try again",
-    "empty": "No episodes yet. Describe a situation to talk your way out of, and AI can draft it.",
+    "empty": "Type one line and let the AI write the whole story if you like.",
     "public": "Published · anyone with the link can play",
     "draft": "Draft",
     "share": "Copy link",
@@ -93,12 +33,8 @@
     "history": "Games you hosted",
     "historyEmpty": "No finished games yet. Open a room and get your friends in.",
     "historyWinner": "{{name}} won · {{score}} points",
-    "historyCreated": "Created episode"
-  },
-  "preview": {
-    "label": "Preview of your episode",
-    "editCast": "Edit all three characters",
-    "edit": "Edit →"
+    "historyCreated": "Created episode",
+    "older": "Group episodes from before"
   },
   "published": {
     "heading": "Your episode is on stage!",
@@ -108,6 +44,7 @@
   "made": {
     "note": "Talk to the characters out loud or by typing. This story can end {{count}} ways.",
     "remix": "Make this story mine",
-    "basedOn": "Based on “{{title}}”"
+    "basedOn": "Based on “{{title}}”",
+    "party": "Play with friends"
   }
 }

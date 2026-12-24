@@ -39,7 +39,15 @@ export function MyEpisodesPage() {
           <p role="status">{t('mine.loading')}</p>
         ) : signedIn ? (
           <>
-            <MyStories />
+            <MyStories
+              empty={
+                <Prompt sticker="sticker.clapper" text={t('mine.empty')}>
+                  <Link href="/create" className={buttonClass('primary', 'lg')}>
+                    {t('mine.createFirst')}
+                  </Link>
+                </Prompt>
+              }
+            />
             <EpisodeLibrary />
           </>
         ) : (
@@ -101,23 +109,20 @@ function EpisodeLibrary() {
   const { episodes, history } = library
   const forget = (id: string) =>
     setLibrary({ ...library, episodes: episodes.filter((ep) => ep.id !== id) })
-  const list =
-    episodes.length === 0 ? (
-      <Prompt sticker="sticker.clapper" text={t('mine.empty')}>
-        <Link href="/create" className={buttonClass('primary', 'lg')}>
-          {t('mine.createFirst')}
-        </Link>
-      </Prompt>
-    ) : (
-      <ul className="flex flex-col gap-4">
-        {episodes.map((episode) => (
-          <EpisodeRow key={episode.id} episode={episode} onDeleted={() => forget(episode.id)} />
-        ))}
-      </ul>
-    )
   return (
     <div className="flex flex-col gap-10">
-      {list}
+      {episodes.length > 0 && (
+        <section aria-labelledby="group-episodes" className="flex flex-col gap-4">
+          <h2 id="group-episodes" className="font-display text-heading font-black italic">
+            {t('mine.older')}
+          </h2>
+          <ul className="flex flex-col gap-4">
+            {episodes.map((episode) => (
+              <EpisodeRow key={episode.id} episode={episode} onDeleted={() => forget(episode.id)} />
+            ))}
+          </ul>
+        </section>
+      )}
       <MatchHistory matches={history} episodes={episodes} />
     </div>
   )

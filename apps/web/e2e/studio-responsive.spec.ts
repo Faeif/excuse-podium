@@ -279,3 +279,18 @@ test('a creator sees where players leave a published story', async ({ page }) =>
   await expect(dialog.getByRole('progressbar', { name: 'ห้องครัว' })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
+
+test('the rules show what friends get from the same story', async ({ page }) => {
+  await account(page)
+  await page.goto('/create/new?lang=th')
+  await writeWholeStory(page)
+  await tab(page, 'กติกา').click()
+  const friends = page.getByRole('region', { name: 'เล่นกับเพื่อน' })
+  await friends.scrollIntoViewIfNeeded()
+  await expect(friends.getByRole('listitem')).toHaveCount(1)
+  await expect(friends).toContainText('กรรมการ:')
+  if (process.env.SHOT_DIR) {
+    const width = page.viewportSize()?.width
+    await page.screenshot({ path: `${process.env.SHOT_DIR}/friends-${width}.png` })
+  }
+})

@@ -9,6 +9,7 @@ import {
   JoinRoomRequest,
   JoinRoomResponse,
   type Locale,
+  type PartyStory,
   type Player,
   RoomCode,
   type RoomSnapshot,
@@ -40,6 +41,7 @@ export type RoomRouteDeps = {
   createRateLimitPerMin?: number
   joinRateLimitPerMin?: number
   findEpisode?: (shareSlug: string) => Promise<CustomEpisode | null>
+  findStory?: (slug: string) => Promise<PartyStory | null>
 }
 
 const PLAYER_TOKEN_TTL_SEC = 4 * 60 * 60
@@ -116,7 +118,7 @@ function allocateSeat(
 
 /** Block titles would give the plot away, and nobody in the room needs them. */
 async function loadCreatedEpisode(deps: RoomRouteDeps, stageId: string, locale: Locale) {
-  const story = catalogRoomEpisode(stageId, locale)
+  const story = catalogRoomEpisode(stageId, locale) ?? (await deps.findStory?.(stageId))
   if (story) return { customEpisode: story.episode, directorNotes: story.directorNotes }
   const episode = await deps.findEpisode?.(stageId)
   const shared = SharedEpisode.safeParse(episode)

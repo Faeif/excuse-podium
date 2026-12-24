@@ -1,0 +1,64 @@
+import type { CreatedStory } from './createdStory.ts'
+import { CREATE_TEXT_LIMITS } from './episode.ts'
+import { SharedEpisode } from './episodeV2.ts'
+
+const ROOM_CAST = 3
+const ROOM_ROUNDS = 8
+const ROUND_LETTERS = 300
+
+export interface PartyStory {
+  episode: SharedEpisode
+  /** Server only: the secrets the cast plays with. */
+  directorNotes: string
+}
+
+const clip = (text: string, max: number) =>
+  text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`
+
+/** What just happened and what is being asked, so a round makes sense to someone who joins there. */
+function roundsOf({ scenes }: CreatedStory): string[] {
+  return scenes
+    .flatMap(({ lines, after }) => {
+      if (after.kind !== 'ask') return []
+      const told = lines.findLast(({ who, say }) => !who && say)?.say ?? ''
+      return [clip([told, after.prompt].filter(Boolean).join(' '), ROUND_LETTERS)]
+    })
+    .slice(0, ROOM_ROUNDS)
+}
+
+/** A room has three seats for the cast: whoever talks most sits in the middle. */
+function roomCastOf({ cast, scenes, endings }: CreatedStory) {
+  const spoken = [...scenes, ...endings].flatMap(({ lines }) => lines)
+  const linesOf = (id: string) => spoken.filter(({ who }) => who === id).length
+  return cast.toSorted((a, b) => linesOf(b.id) - linesOf(a.id)).slice(0, ROOM_CAST)
+}
+
+/** The same story for a group: each scene that asks something is a round. Nothing if none does. */
+export function partyStory(slug: string, story: CreatedStory): PartyStory | null {
+  const cast = roomCastOf(story)
+  const rounds = roundsOf(story)
+  const parsed = SharedEpisode.safeParse({
+    shareSlug: slug,
+    backdrop: story.scenes[0]?.backdrop,
+    cast: cast.map(({ id, portrait }, index) => ({
+      id,
+      role: index === 0 ? 'lead' : 'bubble',
+      // The stage adds the expression to the picture's name itself.
+      asset: portrait.replace(/\.neutral$/, ''),
+    })),
+    text: {
+      locale: story.locale,
+      title: story.title,
+      tagline: story.tagline,
+      situation: clip(rounds[0] ?? '', CREATE_TEXT_LIMITS.situation),
+      cast: Object.fromEntries(
+        cast.map(({ id, name, about }) => [id, { name, bio: clip(about, CREATE_TEXT_LIMITS.bio) }]),
+      ),
+      blockTitles: {},
+    },
+    roundSituations: rounds,
+  })
+  if (!parsed.success) return null
+  const secrets = story.cast.flatMap(({ name, secret }) => (secret ? [`${name}: ${secret}`] : []))
+  return { episode: parsed.data, directorNotes: secrets.join('\n') }
+}

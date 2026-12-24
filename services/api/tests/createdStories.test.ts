@@ -9,6 +9,7 @@ import { AppError } from '../src/lib/errors.ts'
 import { deleteAllUserAccountData } from '../src/routes/account.ts'
 import {
   createdStorySource,
+  findPartyStory,
   MAX_STORIES_PER_USER,
   registerCreatedStoryRoutes,
 } from '../src/routes/createdStories.ts'
@@ -221,7 +222,10 @@ describe.skipIf(!local)('stories people make', () => {
     await playDraft(slug)
     await publish(id)
     const poster = await (await call('', 'GET', `shared-stories/${slug}`)).json()
-    expect(StoryPoster.parse(poster)).toMatchObject({ endings: 1 })
+    expect(StoryPoster.parse(poster)).toMatchObject({ endings: 1, party: true })
+    const party = await findPartyStory(pool, slug)
+    expect(party?.directorNotes).toContain('กินเค้กเอง')
+    expect(JSON.stringify(party?.episode)).not.toContain('กินเค้กเอง')
     expect(JSON.stringify(poster)).not.toContain('กินเค้กเอง')
     expect((await call(owner, 'DELETE', `my-stories/${id}`)).status).toBe(204)
     expect((await turn('', slug, { kind: 'start' })).status).toBe(404)

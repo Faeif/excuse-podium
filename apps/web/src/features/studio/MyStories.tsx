@@ -1,16 +1,16 @@
 import { assetUrl, hasAsset } from '@ep/assets'
 import type { StoryCard } from '@ep/contracts'
-import { useEffect, useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { deleteMyStory, fetchMyStories } from '../create/madeStories.ts'
 import { PlaysDialog } from './PlaysDialog.tsx'
 
-/** Everything this account has written. Shows nothing until there is something. */
-export function MyStories() {
+/** Everything this account has written, or `empty` when that is nothing. */
+export function MyStories({ empty = null }: { empty?: ReactNode }) {
   const { t } = useTranslation('studio')
-  const [stories, setStories] = useState<StoryCard[] | 'failed'>([])
+  const [stories, setStories] = useState<StoryCard[] | 'loading' | 'failed'>('loading')
   useEffect(() => {
     let current = true
     fetchMyStories().then(
@@ -22,7 +22,8 @@ export function MyStories() {
     }
   }, [])
   if (stories === 'failed') return <p role="alert">{t('mine.failed')}</p>
-  if (stories.length === 0) return null
+  if (stories === 'loading') return null
+  if (stories.length === 0) return empty
   return (
     <section aria-labelledby="my-stories" className="flex flex-col gap-4">
       <h2 id="my-stories" className="font-display text-heading font-black italic">
