@@ -58,7 +58,7 @@ describe.skipIf(!local)('pictures drawn by AI', () => {
   }
   const wallet = new InMemoryWalletStore()
   let drawn: Buffer | 'down'
-  let filmed: { status: string; file: string }
+  let filmed: { status: string; file: string; error?: string }
   let refuse: string | null
   let hasMoney: boolean
   let ordered: {
@@ -87,7 +87,7 @@ describe.skipIf(!local)('pictures drawn by AI', () => {
         return Response.json({ id: 'job-1', status: 'pending' })
       }
       if (String(to).endsWith('/videos/job-1'))
-        return Response.json({ status: filmed.status, usage: { cost: 0.05 } })
+        return Response.json({ ...filmed, usage: { cost: 0.05 } })
       if (String(to).includes('/videos/job-1/content')) return new Response(filmed.file)
       if (!String(to).endsWith('/images')) {
         watched.push(String(init?.body))
@@ -189,7 +189,7 @@ describe.skipIf(!local)('pictures drawn by AI', () => {
     expect((await film(clip, key)).body).toEqual({ id: body.id })
     expect([ordered.length, await coins()]).toEqual([1, before - price])
     expect(ordered[0]).toMatchObject({ duration: 5 })
-    expect(ordered[0]?.prompt).toContain('"ไฟกะพริบแล้วประตูเปิด"')
+    expect(ordered[0]?.prompt).toMatch(/^ไฟกะพริบแล้วประตูเปิด\. /)
     const [, frame = ''] = ordered[0]?.frame_images[0]?.image_url.url.split('base64,') ?? []
     const { width, height } = await sharp(Buffer.from(frame, 'base64')).metadata()
     expect([width, height]).toEqual([1280, 720])
@@ -200,6 +200,8 @@ describe.skipIf(!local)('pictures drawn by AI', () => {
     const before = await coins()
     filmed = { status: 'failed', file: '' }
     expect((await film()).body.error).toBe('INTERNAL_ERROR')
+    filmed = { status: 'failed', file: '', error: 'the prompt was blocked by the content policy' }
+    expect((await film()).body.error).toBe('CONTENT_REFUSED')
     filmed = { status: 'completed', file: 'not a film at all' }
     expect((await film()).body.error).toBe('INTERNAL_ERROR')
     filmed = { status: 'completed', file: '0000ftypisom' }

@@ -19,6 +19,8 @@ import { checkSafeText } from './textSafety.ts'
 
 const FRAME_WIDTH = 1536
 const PLACE = /^backdrop\./
+/** The service has rules of its own about what it films. */
+const AGAINST_ITS_RULES = /content policy|moderat/i
 
 interface FilmJob {
   user: string
@@ -144,7 +146,13 @@ export function createFilmer(deps: Deps): Filmer | null {
     try {
       const filmed = await filmClip(wanted, job.model, { apiKey, rules, fetchFn })
       usd = filmed.usd
-      if (!filmed.bytes) throw new AppError(502, 'INTERNAL_ERROR')
+      if (!filmed.bytes) {
+        const { why } = filmed
+        logger.warn({ model: job.model.id, why }, 'clip_not_made')
+        throw AGAINST_ITS_RULES.test(why ?? '')
+          ? new AppError(422, 'CONTENT_REFUSED')
+          : new AppError(502, 'INTERNAL_ERROR')
+      }
       result = { id: await keep(job, filmed.bytes) }
     } catch (error) {
       result = { error: error instanceof AppError ? error.code : 'INTERNAL_ERROR' }
