@@ -23,9 +23,8 @@ export function CreatePage() {
   const { data: session } = useSession()
   const [left] = useState(readLocalDraft)
   const offer = useChatModels()
-  // Links from before party episodes had a page of their own.
-  if (new URLSearchParams(search).has('remixOf'))
-    return <Redirect to={`/create/party?${search}`} replace />
+  const remixOf = new URLSearchParams(search).get('remixOf')
+  if (remixOf) return <Redirect to={`/create/new?from=${encodeURIComponent(remixOf)}`} replace />
   return (
     <StageFrame>
       <div className="flex flex-col gap-10">
@@ -39,28 +38,18 @@ export function CreatePage() {
         ) : (
           <IdeaStart offer={offer === 'loading' ? null : offer} signedIn={Boolean(session?.user)} />
         )}
-        <div className="grid gap-4 md:grid-cols-[1.6fr_1fr]">
-          <Door
-            href="/create/new"
-            title={t(left ? 'start.continue' : 'start.blank')}
-            hint={
-              left
-                ? t('start.continueHint', { title: left.title || t('empty.title') })
-                : t('start.blankHint')
-            }
-            tone={offer === 'off' ? LOUD : QUIET}
-          >
-            <Sticker id="sticker.clapper" size="lg" />
-          </Door>
-          <Door
-            href="/create/party"
-            title={t('start.party')}
-            hint={t('start.partyHint')}
-            tone={QUIET}
-          >
-            <Sticker id="sticker.party" size="lg" />
-          </Door>
-        </div>
+        <Door
+          href="/create/new"
+          title={t(left ? 'start.continue' : 'start.blank')}
+          hint={
+            left
+              ? t('start.continueHint', { title: left.title || t('empty.title') })
+              : t('start.blankHint')
+          }
+          tone={offer === 'off' ? LOUD : QUIET}
+        >
+          <Sticker id="sticker.clapper" size="lg" />
+        </Door>
         {session?.user && <MyStories />}
         <CopyShelf />
       </div>

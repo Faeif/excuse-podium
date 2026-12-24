@@ -1,6 +1,6 @@
-import { type CreatedStory, CREATED_STORY_LIMITS as LIMITS } from '@ep/contracts'
+import { type CreatedStory, CREATED_STORY_LIMITS as LIMITS, partyStory } from '@ep/contracts'
 import type { Edit } from '@ep/contracts/story-edit'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
 import { Choice } from '../../ui/Choice.tsx'
@@ -70,7 +70,44 @@ export function RulesPanel() {
       )}
       <WordList kind="must" />
       <WordList kind="banned" />
+      <WithFriends />
     </>
+  )
+}
+
+/** What a group gets out of the same story, so nobody has to make it twice. */
+function WithFriends() {
+  const { story } = useStudioContext()
+  const { t } = useTranslation('studio')
+  const party = useMemo(() => partyStory('preview', story)?.episode, [story])
+  return (
+    <section
+      aria-labelledby="with-friends"
+      className="flex flex-col gap-3 rounded-card border-2 border-logic p-4"
+    >
+      <h3 id="with-friends" className="font-display text-lead font-black">
+        {t('friends.heading')}
+      </h3>
+      <p className="text-small text-cream-dim">{t(party ? 'friends.hint' : 'friends.none')}</p>
+      <ol className="flex flex-col gap-2">
+        {party?.roundSituations?.map((round, index) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: rounds are only ever listed in order
+          <li key={index} className="flex gap-3 text-label">
+            <span className="flex size-7 shrink-0 items-center justify-center rounded-pill bg-logic font-display font-black">
+              {index + 1}
+            </span>
+            {round}
+          </li>
+        ))}
+      </ol>
+      {party && (
+        <p className="text-small text-cream-dim">
+          {t('friends.cast', {
+            names: party.cast.map(({ id }) => party.text.cast[id]?.name).join(', '),
+          })}
+        </p>
+      )}
+    </section>
   )
 }
 

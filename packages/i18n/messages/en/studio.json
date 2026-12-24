@@ -241,13 +241,11 @@
   },
   "start": {
     "heading": "Make your own story",
-    "intro": "Pick the cast, the places and the twists, then send friends the link.",
+    "intro": "Pick the cast, the places and the twists, then send friends the link. Play it alone or with friends.",
     "blank": "Start from scratch",
     "blankHint": "One scene, one character, then build",
     "continue": "Carry on writing",
     "continueHint": "“{{title}}” is on this device",
-    "party": "A party episode",
-    "partyHint": "One situation, three characters, played in a room",
     "copyHeading": "Or change one that exists",
     "copyHint": "You get the whole story. Change the cast, the twists or the endings.",
     "copyFailed": "The list could not be loaded. Open this page again.",
@@ -323,7 +321,7 @@
   },
   "idea": {
     "heading": "What do you want to play?",
-    "hint": "Type one line. The AI writes the whole story, ready to play or change",
+    "hint": "Type one line. The AI writes the whole story, ready to play or change Play it alone or with friends.",
     "placeholder": "e.g. my report is late and a friend gives me away in class",
     "go": "Make it",
     "surprise": "Surprise me",
@@ -374,5 +372,11 @@
     "endings": "How it ended",
     "stops": "Left at this scene",
     "remixes": "{{count}} people made their own version"
+  },
+  "friends": {
+    "heading": "With friends",
+    "hint": "This story can be played in a room too. Every scene that asks the player something becomes a round.",
+    "none": "Not ready for a group yet. It needs a title, a tagline, characters with a personality, and at least one scene that asks the player something.",
+    "cast": "Judges: {{names}}"
   }
 }

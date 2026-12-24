@@ -12,8 +12,11 @@ import { type BillingRouteDeps, registerBillingRoutes } from './routes/billing.t
 import { registerCardRoutes } from './routes/cards.ts'
 import { registerCatalogRoutes } from './routes/catalog.ts'
 import { registerCommentRoutes } from './routes/comments.ts'
-import { type CreateRouteDeps, registerCreateRoutes } from './routes/create.ts'
-import { createdStorySource, registerCreatedStoryRoutes } from './routes/createdStories.ts'
+import {
+  createdStorySource,
+  findPartyStory,
+  registerCreatedStoryRoutes,
+} from './routes/createdStories.ts'
 import { findPublishedEpisode, registerEpisodeRoutes } from './routes/episodes.ts'
 import { type LiveTalkRouteDeps, registerLiveTalkRoutes } from './routes/liveTalk.ts'
 import { registerRecordingRoutes } from './routes/recording.ts'
@@ -39,7 +42,6 @@ export type AppDeps = {
   liveTalk?: Omit<LiveTalkRouteDeps, 'env'>
   billing?: Omit<BillingRouteDeps, 'env'>
   voiceClone?: Omit<VoiceCloneRouteDeps, 'env'>
-  create?: Omit<CreateRouteDeps, 'env'>
   account?: AccountRouteDeps
   roomRealtime?: RoomRealtimeDeps
 }
@@ -174,13 +176,6 @@ export function createApp(deps: AppDeps) {
     getUserId,
     created: deps.pool && getUserId ? createdStorySource(deps.pool, getUserId) : undefined,
   })
-  registerCreateRoutes(app, {
-    env: deps.env,
-    getAuthUserId: deps.billing?.getAuthUserId,
-    fetchFn: deps.fetchFn,
-    logger: deps.logger,
-    ...deps.create,
-  })
   registerStoryChatRoutes(app, {
     env: deps.env,
     logger: deps.logger,
@@ -210,7 +205,10 @@ export function createApp(deps: AppDeps) {
     const { pool } = deps
     registerRoomRoutes(app, {
       ...deps.roomRealtime,
-      ...(pool && { findEpisode: (slug: string) => findPublishedEpisode(pool, slug) }),
+      ...(pool && {
+        findEpisode: (slug: string) => findPublishedEpisode(pool, slug),
+        findStory: (slug: string) => findPartyStory(pool, slug),
+      }),
     })
     registerCardRoutes(app, deps.roomRealtime)
     const env = deps.env

@@ -32,6 +32,8 @@ export const StoryPoster = z
       z.object({ id: Slug, name: z.string(), portrait: AssetId, about: z.string() }).strict(),
     ),
     endings: z.number().int().positive(),
+    /** Whether a group can play it in a room too. */
+    party: z.boolean(),
     remix: z.boolean(),
     basedOn: CreatedStory.shape.basedOn,
   })

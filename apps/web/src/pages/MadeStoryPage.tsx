@@ -49,9 +49,17 @@ export function MadeStoryPage() {
   return (
     <StoryPoster {...story} note={t('made.note', { count: story.endings })}>
       <SoloPlayLinks storyId={slug} />
+      {story.party && (
+        <Link
+          href={`/room/new/setup?stage=${slug}`}
+          className={`${buttonClass('secondary', 'lg')} max-sm:w-full`}
+        >
+          {t('made.party')}
+        </Link>
+      )}
       <Link
         href={story.remix ? `/create/new?from=${slug}` : '/create'}
-        className={buttonClass('secondary', 'lg')}
+        className={`${buttonClass('ghost', 'lg')} max-sm:w-full`}
       >
         {t(story.remix ? 'made.remix' : 'shared.makeYourOwn')}
       </Link>

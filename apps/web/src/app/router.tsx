@@ -1,11 +1,10 @@
 import { Suspense } from 'react'
-import { Route, Switch } from 'wouter'
+import { Redirect, Route, Switch } from 'wouter'
 import { HomePage } from '../features/entry/HomePage.tsx'
 import { lazyPage } from './lazyPage.ts'
 
 const DraftPlayPage = lazyPage('DraftPlayPage', () => import('../pages/DraftPlayPage.tsx'))
 const MadeStoryPage = lazyPage('MadeStoryPage', () => import('../pages/MadeStoryPage.tsx'))
-const PartyCreatePage = lazyPage('PartyCreatePage', () => import('../pages/PartyCreatePage.tsx'))
 const StudioPage = lazyPage('StudioPage', () => import('../pages/StudioPage.tsx'))
 const CreatePage = lazyPage('CreatePage', () => import('../pages/CreatePage.tsx'))
 const EpisodeDetailPage = lazyPage(
@@ -47,7 +46,10 @@ export function AppRouter() {
         <Route path="/shared/:slug" component={SharedEpisodePage} />
         <Route path="/s/:slug" component={MadeStoryPage} />
         <Route path="/create" component={CreatePage} />
-        <Route path="/create/party" component={PartyCreatePage} />
+        {/* Group episodes had a creator of their own once. */}
+        <Route path="/create/party">
+          <Redirect to="/create" replace />
+        </Route>
         <Route path="/create/:id" component={StudioPage} />
         <Route path="/create/:id/play" component={DraftPlayPage} />
         <Route path="/room/:code/setup" component={RoomSetupPage} />

@@ -8,6 +8,7 @@ import { withUserScope } from '../adapters/postgres.ts'
 import { checkSafeText } from '../domain/textSafety.ts'
 import { AppError } from '../lib/errors.ts'
 import type { AccountRouteDeps } from './account.ts'
+import { findPartyStory } from './createdStories.ts'
 
 export const MAX_EPISODES_PER_USER = 50
 
@@ -213,6 +214,8 @@ export function registerEpisodeRoutes<E extends { Variables: { requestId: string
     const story = catalogRoomEpisode(slug.data, Locale.catch('th').parse(c.req.query('locale')))
     if (story) return c.json(story.episode)
     if (!deps.pool) throw new AppError(503, 'INTERNAL_ERROR')
+    const made = await findPartyStory(deps.pool, slug.data)
+    if (made) return c.json(made.episode)
     const shared = SharedEpisode.safeParse(await findPublishedEpisode(deps.pool, slug.data))
     if (!shared.success) throw new AppError(404, 'NOT_FOUND')
     return c.json(shared.data)
