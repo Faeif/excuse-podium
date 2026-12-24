@@ -4,7 +4,6 @@ import { motion } from 'motion/react'
 import { type ReactNode, useEffect } from 'react'
 import { preload } from 'react-dom'
 import { useTranslation } from 'react-i18next'
-import { keepThaiWords } from '../../lib/thaiWrap.ts'
 import { SceneCast } from '../../stage/SceneCast.tsx'
 import { Pill, type PillTone } from '../../ui/Pill.tsx'
 
@@ -97,7 +96,18 @@ export function SoloStage({
 const NAME_TONES: readonly PillTone[] = ['drama', 'logic', 'chaos', 'saved']
 
 /** The line being said, under what the player said to bring it on. */
-export function SoloLine({ turn, beat: at }: { turn: SoloTurnResponse; beat: number }) {
+export function SoloLine({
+  turn,
+  beat: at,
+  words,
+  shown,
+}: {
+  turn: SoloTurnResponse
+  beat: number
+  words: string
+  /** The start of `words` that has come up so far. */
+  shown: string
+}) {
   const beat = turn.beats[at] as SoloBeat
   const before = turn.beats[at - 1]
   const asked = before?.who === 'you' ? before.say : null
@@ -107,7 +117,7 @@ export function SoloLine({ turn, beat: at }: { turn: SoloTurnResponse; beat: num
       <div className="flex w-full max-w-3xl flex-col gap-2 rounded-card bg-ink/80 p-4">
         {asked && <Asked text={asked} className="text-marquee" />}
         <p className="text-lead text-cream md:text-title">
-          <Script text={beat.say} />
+          <Script text={words} shown={shown.length} />
         </p>
       </div>
     )
@@ -117,17 +127,27 @@ export function SoloLine({ turn, beat: at }: { turn: SoloTurnResponse; beat: num
       {asked && <Asked text={asked} className="text-ink/70" />}
       <Pill tone={NAME_TONES[index % NAME_TONES.length]}>{turn.cast[index]?.name}</Pill>
       <p className="font-display text-lead font-bold md:text-title">
-        “<Script text={beat.say} />”
+        “<Script text={words} shown={shown.length} />”
       </p>
     </Bubble>
   )
 }
 
-/** Stories mark stage directions with asterisks. */
-function Script({ text }: { text: string }) {
-  return keepThaiWords(text)
-    .split('*')
-    .map((part, index) => (index % 2 ? <em key={part}>{part}</em> : part))
+/** Stories mark stage directions with asterisks. The rest of the line holds its place unseen. */
+function Script({ text, shown }: { text: string; shown: number }) {
+  let start = 0
+  return text.split('*').map((part, index) => {
+    const seen = Math.max(0, shown - start)
+    const key = start
+    start += part.length + 1
+    const Tag = index % 2 ? 'em' : 'span'
+    return (
+      <Tag key={key}>
+        {part.slice(0, seen)}
+        <span className="opacity-0">{part.slice(seen)}</span>
+      </Tag>
+    )
+  })
 }
 
 function Asked({ text, className }: { text: string; className: string }) {

@@ -1,0 +1,52 @@
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import type { TextSpeed } from '../settings/preferencesStore.ts'
+
+const LETTER_MS = 32
+const SCALE: Record<TextSpeed, number> = { slow: 1.7, normal: 1, fast: 0.45, instant: 0 }
+/** How long a storyteller breathes, in letters. */
+const BREATHS: readonly [RegExp, number][] = [
+  [/…|\.{2,}$/, 14],
+  [/[.!?]$/, 9],
+  [/[,;:—]$/, 5],
+]
+const REST_LETTER_MS = 28
+const REST_AT_LEAST_MS = 1000
+
+const letters = new Intl.Segmenter('th', { granularity: 'grapheme' })
+
+/** Thai vowels and tone marks stay with their letter, so nothing appears half-written. */
+export const splitLetters = (text: string) => [...letters.segment(text)].map((part) => part.segment)
+
+/** When each letter comes up, in milliseconds from the start of the line. */
+export function letterTimes(text: string, speed: TextSpeed): number[] {
+  const parts = splitLetters(text)
+  let at = 0
+  return parts.map((letter, index) => {
+    const time = at
+    const isMidPause = letter === '.' && parts[index + 1] === '.'
+    const said = parts.slice(Math.max(0, index - 1), index + 1).join('')
+    const breath = isMidPause ? 0 : (BREATHS.find(([mark]) => mark.test(said))?.[1] ?? 0)
+    at += LETTER_MS * SCALE[speed] * (1 + breath)
+    return time
+  })
+}
+
+/** How long a finished line stays up when nobody reads it aloud. */
+export const restTime = (text: string) =>
+  Math.max(REST_AT_LEAST_MS, splitLetters(text).length * REST_LETTER_MS)
+
+/** Brings a line up letter by letter. `finish` shows the rest at once. */
+export function useLineReveal(text: string, speed: TextSpeed) {
+  const parts = useMemo(() => splitLetters(text), [text])
+  const times = useMemo(() => letterTimes(text, speed), [text, speed])
+  const [count, setCount] = useState(0)
+  const isDone = speed === 'instant' || count >= times.length
+  useEffect(() => {
+    if (isDone) return
+    const wait = (times[count] ?? 0) - (times[count - 1] ?? 0)
+    const timer = setTimeout(() => setCount(count + 1), wait)
+    return () => clearTimeout(timer)
+  }, [times, count, isDone])
+  const finish = useCallback(() => setCount(times.length), [times])
+  return { shown: isDone ? text : parts.slice(0, count).join(''), isDone, finish }
+}

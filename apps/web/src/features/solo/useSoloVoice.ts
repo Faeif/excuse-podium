@@ -1,17 +1,16 @@
 import type { SoloBeat } from '@ep/contracts'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { HostAudioMixer } from '../../sfx/mixer.ts'
 import { isMuted } from '../../sfx/sfx.ts'
 import { soloVoiceUrl } from './soloApi.ts'
 
 /** Reads each line out loud as it comes up, and says when it has been heard to the end. */
-export function useSoloVoice(beat: SoloBeat | undefined, onHeard: () => void) {
+export function useSoloVoice(beat: SoloBeat | undefined) {
   const [mixer] = useState(() => new HostAudioMixer())
   const [soundOn, setSoundOn] = useState(() => !isMuted())
-  const [finished, setFinished] = useState<SoloBeat>()
-  const isSpeaking = soundOn && beat?.voice !== undefined && finished !== beat
-  const heard = useRef(onHeard)
-  heard.current = onHeard
+  const [finished, setFinished] = useState<{ beat: SoloBeat; heardAll: boolean }>()
+  const isSpeaking = soundOn && beat?.voice !== undefined && finished?.beat !== beat
+  const isHeard = finished?.beat === beat && finished?.heardAll === true
 
   useEffect(() => {
     mixer.setMuted(isMuted())
@@ -23,9 +22,7 @@ export function useSoloVoice(beat: SoloBeat | undefined, onHeard: () => void) {
     if (!beat?.voice || !soundOn) return
     let current = true
     void mixer.playVoiceStream(soloVoiceUrl(beat.voice)).then((heardAll) => {
-      if (!current) return
-      setFinished(beat)
-      if (heardAll) heard.current()
+      if (current) setFinished({ beat, heardAll })
     })
     return () => {
       current = false
@@ -40,5 +37,5 @@ export function useSoloVoice(beat: SoloBeat | undefined, onHeard: () => void) {
     (listening: boolean) => mixer.setPhase(listening ? 'RECORD' : 'STORY'),
     [mixer],
   )
-  return { mixer, soundOn, toggleSound, isSpeaking, getVoiceRmsLevel, hush, setListening }
+  return { mixer, soundOn, toggleSound, isSpeaking, isHeard, getVoiceRmsLevel, hush, setListening }
 }

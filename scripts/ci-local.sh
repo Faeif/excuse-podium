@@ -45,7 +45,8 @@ run big-files   node -e '
   if (bad.length) { console.error("Files > 2MB:\n" + bad.join("\n")); process.exit(1); }
 '
 if [ -f services/api/package.json ] && [ "$require_redis" = 1 ]; then
-  run api-integration env REQUIRE_REDIS=1 pnpm -s --filter ./services/api test:integration
+  # Its own database: the worker tests tick every room that is due, these included.
+  run api-integration env REQUIRE_REDIS=1 REDIS_URL="${REDIS_URL:-redis://127.0.0.1:6379/1}" pnpm -s --filter ./services/api test:integration
 fi
 if [ -f services/worker/pyproject.toml ]; then
   run worker env REQUIRE_REDIS="$require_redis" bash -c 'cd services/worker && uv run --frozen ruff check . && uv run --frozen ruff format --check . && uv run --frozen pytest -q'

@@ -11,10 +11,18 @@ export const SOLO_ID = 's01-summoned-rider-hero'
 
 type Reply = Parameters<typeof playSoloTurn>[3]
 
+/** Lines stand still for a test unless it asks for more; the last call wins. */
+export const setPace = (page: Page, pace: { textSpeed: string; autoPlay: boolean }) =>
+  page.addInitScript(
+    (saved) => localStorage.setItem('ep.preferences.v1', saved),
+    JSON.stringify(pace),
+  )
+
 /** Answers with the real game rules, so only the network is replaced. */
 export async function serveSolo(page: Page, id = SOLO_ID, reply: Reply = async () => null) {
   const story = getSoloStory(id, 'th')
   if (!story) throw new Error('missing story')
+  await setPace(page, { textSpeed: 'instant', autoPlay: false })
   await page.route('**/api/config', (route) =>
     route.fulfill({
       json: { flags: { playModes: ['party', 'solo'], liveMode: 'off', createMode: 'off' } },

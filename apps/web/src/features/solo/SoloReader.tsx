@@ -1,0 +1,156 @@
+import type { SoloBeat, SoloTurnResponse } from '@ep/contracts'
+import { useReducedMotion } from 'motion/react'
+import { type ReactNode, useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { keepThaiWords } from '../../lib/thaiWrap.ts'
+import { play } from '../../sfx/sfx.ts'
+import { Button } from '../../ui/Button.tsx'
+import { Modal } from '../../ui/Modal.tsx'
+import { updatePreferences, usePreferences } from '../settings/preferencesStore.ts'
+import { StoryPace } from '../settings/StoryPace.tsx'
+import { restTime, useLineReveal } from './lineReveal.ts'
+import { SoloLine } from './SoloStage.tsx'
+import type { PastLine } from './useSoloGame.ts'
+
+const BREATH_AFTER_VOICE_MS = 350
+
+/** One line coming up on stage: a tap finishes it, the next tap goes on. */
+export function SoloReader({
+  turn,
+  beat,
+  lines,
+  voice,
+  onReadTo,
+  children,
+}: {
+  turn: SoloTurnResponse
+  beat: number
+  /** Everything said so far. */
+  lines: PastLine[]
+  voice: { isSpeaking: boolean; isHeard: boolean }
+  onReadTo: (beat: number) => void
+  /** The player's answer, once the last line is up. */
+  children: ReactNode
+}) {
+  const { textSpeed, autoPlay, reducedMotion } = usePreferences()
+  const isCalm = useReducedMotion() || reducedMotion
+  const words = keepThaiWords((turn.beats[beat] as SoloBeat).say)
+  const { shown, isDone, finish } = useLineReveal(words, isCalm ? 'instant' : textSpeed)
+  const [isLookingBack, setIsLookingBack] = useState(false)
+  const isLast = beat >= turn.beats.length - 1
+  const goesOn = autoPlay && !isLast && isDone && !voice.isSpeaking && !isLookingBack
+
+  useEffect(() => {
+    if (!goesOn) return
+    const wait = voice.isHeard ? BREATH_AFTER_VOICE_MS : restTime(words)
+    const timer = setTimeout(() => onReadTo(beat + 1), wait)
+    return () => clearTimeout(timer)
+  }, [goesOn, voice.isHeard, words, beat, onReadTo])
+
+  const tap = () => {
+    if (!isDone) return finish()
+    play('tap')
+    onReadTo(beat + 1)
+  }
+  return (
+    <>
+      <ReaderTools
+        lines={lines}
+        isOpen={isLookingBack}
+        onOpen={setIsLookingBack}
+        onSkip={isLast ? undefined : () => onReadTo(turn.beats.length - 1)}
+      />
+      {/* The page reads the whole line out to screen readers once, not letter by letter. */}
+      <div aria-hidden="true" data-line className="flex w-full flex-col items-center">
+        <SoloLine turn={turn} beat={beat} words={words} shown={shown} />
+      </div>
+      {isLast && isDone && turn.next.kind === 'answer' ? (
+        <div className="flex w-full animate-arrive flex-col items-center gap-3">{children}</div>
+      ) : (
+        !isLookingBack && <NextLine onNext={tap} />
+      )}
+    </>
+  )
+}
+
+function ReaderTools({
+  lines,
+  isOpen,
+  onOpen,
+  onSkip,
+}: {
+  lines: PastLine[]
+  isOpen: boolean
+  onOpen: (isOpen: boolean) => void
+  onSkip: (() => void) | undefined
+}) {
+  const { t } = useTranslation('solo')
+  const { autoPlay } = usePreferences()
+  return (
+    <>
+      {/* No height of its own, so the tools float over the stage instead of pushing it up. */}
+      <div className="relative z-20 h-0 w-full max-w-3xl">
+        <div className="absolute right-0 bottom-0 flex gap-2">
+          <Button variant="secondary" size="sm" onClick={() => onOpen(true)}>
+            {t('pace.back')}
+          </Button>
+          {onSkip && (
+            <>
+              <Button
+                variant="secondary"
+                size="sm"
+                aria-pressed={autoPlay}
+                onClick={() => updatePreferences({ autoPlay: !autoPlay })}
+              >
+                {t(autoPlay ? 'pace.pause' : 'pace.resume')}
+              </Button>
+              <Button variant="secondary" size="sm" onClick={onSkip}>
+                {t('pace.skip')}
+              </Button>
+            </>
+          )}
+        </div>
+      </div>
+      <Modal open={isOpen} title={t('pace.back')} onClose={() => onOpen(false)}>
+        <ol
+          ref={(list) => list?.scrollTo(0, list.scrollHeight)}
+          className="flex max-h-[45dvh] flex-col gap-3 overflow-y-auto"
+        >
+          {lines.map((line, index) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: lines are only ever added at the end
+            <li key={index} className="text-body text-cream">
+              {(line.isYou || line.name) && (
+                <strong className="mr-2 font-display text-marquee">
+                  {line.isYou ? t('you') : line.name}
+                </strong>
+              )}
+              {keepThaiWords(line.say)}
+            </li>
+          ))}
+        </ol>
+        <div className="mt-4 border-t-2 border-ink pt-4">
+          <StoryPace />
+        </div>
+      </Modal>
+    </>
+  )
+}
+
+/** The whole stage is a tap target; it stays apart from the button, which moves on hover. */
+function NextLine({ onNext }: { onNext: () => void }) {
+  const { t } = useTranslation('solo')
+  return (
+    <>
+      <button
+        type="button"
+        aria-hidden="true"
+        tabIndex={-1}
+        onClick={onNext}
+        className="absolute inset-0 z-10 cursor-pointer"
+      />
+      <Button size="lg" autoFocus className="relative z-10" onClick={onNext}>
+        {t('next')}
+      </Button>
+    </>
+  )
+}

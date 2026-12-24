@@ -3,12 +3,17 @@ import { z } from 'zod'
 
 const STORAGE_KEY = 'ep.preferences.v1'
 
+export const TEXT_SPEEDS = ['slow', 'normal', 'fast', 'instant'] as const
+export type TextSpeed = (typeof TEXT_SPEEDS)[number]
+
 const UserPreferencesSchema = z.object({
   voiceVolume: z.number().min(0).max(1).default(1),
   sfxVolume: z.number().min(0).max(1).default(0.75),
   musicVolume: z.number().min(0).max(1).default(0.35),
   autoDuckOnVoice: z.boolean().default(true),
   reducedMotion: z.boolean().default(false),
+  textSpeed: z.enum(TEXT_SPEEDS).default('normal'),
+  autoPlay: z.boolean().default(true),
 })
 
 export type UserPreferences = z.infer<typeof UserPreferencesSchema>
@@ -19,6 +24,8 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   musicVolume: 0.35,
   autoDuckOnVoice: true,
   reducedMotion: false,
+  textSpeed: 'normal',
+  autoPlay: true,
 }
 
 let cachedSnapshot: UserPreferences = readFromStorage()

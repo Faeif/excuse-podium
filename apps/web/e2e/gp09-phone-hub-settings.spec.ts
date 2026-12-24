@@ -20,7 +20,7 @@ test('GP-09 Phone Hub bottom nav and all 6 Settings tabs work with persistence a
   // Display tab reduced-motion toggle persists
   await page.getByRole('link', { name: '← กลับไปตั้งค่า' }).click()
   await page.getByRole('link', { name: 'การแสดงผล' }).click()
-  const motionToggle = page.getByRole('switch')
+  const motionToggle = page.getByRole('switch', { name: /ลดการเคลื่อนไหว/ })
   await motionToggle.check()
   await expect(page.locator('html')).toHaveAttribute('data-reduced-motion', 'true')
 

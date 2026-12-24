@@ -70,5 +70,18 @@
   "draft": {
     "finished": "Finished! You can publish it now",
     "back": "Back to editing"
+  },
+  "pace": {
+    "back": "Earlier lines",
+    "pause": "Stop auto-play",
+    "resume": "Auto-play",
+    "skip": "Skip ahead",
+    "speed": "Text speed",
+    "slow": "Slow",
+    "normal": "Normal",
+    "fast": "Fast",
+    "instant": "All at once",
+    "auto": "Go to the next line by itself",
+    "autoHint": "Waits until the line has been spoken or you've had time to read it, and always stops for your answer"
   }
 }
