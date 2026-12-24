@@ -33,12 +33,78 @@ USER 101
 
 ENV PORT=8080
 ENV API_UPSTREAM=http://127.0.0.1:3001
-# Restrict envsubst to our two vars so Nginx runtime variables ($uri, $host, etc.) stay intact
-ENV NGINX_ENVSUBST_FILTER="^(API_UPSTREAM|PORT)$"
+# Restrict envsubst to parsed upstream vars and PORT so Nginx runtime variables ($uri, $host, etc.) stay intact
+ENV NGINX_ENVSUBST_FILTER="^(API_UPSTREAM_SCHEME|API_UPSTREAM_HOST|API_UPSTREAM_SNI|PORT)$"
 
 COPY --from=build /app/apps/web/dist /usr/share/nginx/html
 
+# Sourced before 20-envsubst-on-templates.sh so API_UPSTREAM keeps its full URL contract while feeding an upstream keepalive pool
+COPY --chmod=0755 <<'EOF' /docker-entrypoint.d/15-parse-upstream.envsh
+#!/bin/sh
+set -eu
+
+raw="${API_UPSTREAM:-http://127.0.0.1:3001}"
+case "$raw" in
+  https://*)
+    API_UPSTREAM_SCHEME="https"
+    rest="${raw#https://}"
+    default_port="443"
+    ;;
+  http://*)
+    API_UPSTREAM_SCHEME="http"
+    rest="${raw#http://}"
+    default_port="80"
+    ;;
+  *)
+    echo "ERROR: API_UPSTREAM must start with http:// or https:// (got: $raw)" >&2
+    exit 1
+    ;;
+esac
+
+authority="${rest%%/*}"
+case "$authority" in
+  ""|*[!A-Za-z0-9.:-]*)
+    echo "ERROR: invalid API_UPSTREAM host: $raw" >&2
+    exit 1
+    ;;
+esac
+
+case "$authority" in
+  *:*)
+    API_UPSTREAM_SNI="${authority%:*}"
+    port="${authority##*:}"
+    case "$port" in
+      ""|*[!0-9]*)
+        echo "ERROR: invalid API_UPSTREAM port: $raw" >&2
+        exit 1
+        ;;
+    esac
+    API_UPSTREAM_HOST="${API_UPSTREAM_SNI}:${port}"
+    ;;
+  *)
+    API_UPSTREAM_SNI="$authority"
+    API_UPSTREAM_HOST="${authority}:${default_port}"
+    ;;
+esac
+
+case "$API_UPSTREAM_SNI" in
+  ""|*:*)
+    echo "ERROR: invalid API_UPSTREAM hostname: $raw" >&2
+    exit 1
+    ;;
+esac
+
+export API_UPSTREAM_SCHEME API_UPSTREAM_HOST API_UPSTREAM_SNI
+EOF
+
 COPY <<'EOF' /etc/nginx/templates/default.conf.template
+upstream ep_api {
+  server ${API_UPSTREAM_HOST};
+  keepalive 32;
+  keepalive_requests 1000;
+  keepalive_timeout 60s;
+}
+
 map $http_x_forwarded_proto $ep_forwarded_proto {
   default $http_x_forwarded_proto;
   ""      $scheme;
@@ -68,11 +134,13 @@ server {
   location /api/ {
     # Allow up to 16 MB so Soniox Voice Cloning audio uploads (max 15 MB) succeed cleanly
     client_max_body_size 16m;
-    proxy_pass ${API_UPSTREAM};
+    proxy_pass ${API_UPSTREAM_SCHEME}://ep_api;
     proxy_http_version 1.1;
     proxy_set_header Connection "";
     proxy_ssl_server_name on;
-    proxy_set_header Host $proxy_host;
+    proxy_ssl_name ${API_UPSTREAM_SNI};
+    proxy_ssl_session_reuse on;
+    proxy_set_header Host ${API_UPSTREAM_SNI};
     proxy_set_header X-Forwarded-Host $host;
     proxy_set_header X-Forwarded-Proto $ep_forwarded_proto;
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -84,19 +152,23 @@ server {
   }
 
   location = /healthz {
-    proxy_pass ${API_UPSTREAM};
+    proxy_pass ${API_UPSTREAM_SCHEME}://ep_api;
     proxy_http_version 1.1;
     proxy_set_header Connection "";
     proxy_ssl_server_name on;
-    proxy_set_header Host $proxy_host;
+    proxy_ssl_name ${API_UPSTREAM_SNI};
+    proxy_ssl_session_reuse on;
+    proxy_set_header Host ${API_UPSTREAM_SNI};
   }
 
   location = /readyz {
-    proxy_pass ${API_UPSTREAM};
+    proxy_pass ${API_UPSTREAM_SCHEME}://ep_api;
     proxy_http_version 1.1;
     proxy_set_header Connection "";
     proxy_ssl_server_name on;
-    proxy_set_header Host $proxy_host;
+    proxy_ssl_name ${API_UPSTREAM_SNI};
+    proxy_ssl_session_reuse on;
+    proxy_set_header Host ${API_UPSTREAM_SNI};
   }
 
   location /assets/ {
