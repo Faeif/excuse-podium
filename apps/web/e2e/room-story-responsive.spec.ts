@@ -93,12 +93,13 @@ test('an ending closes the story, and the next game begins with the opening', as
     again: opening,
   })
   await expect(page.getByText('บีม แถไม่รอด · ได้แค่ 120 คะแนน')).toBeVisible()
-  // One tap finishes the line, the next one goes on.
+  const ending = page.getByRole('heading', { name: 'ล้างจานทั้งเดือน' })
+  // One tap finishes the line, the next one goes on, and then there is nothing left to tap.
   await expect(async () => {
+    if (await ending.isVisible()) return
     await page.getByRole('button', { name: 'ต่อไป', exact: true }).click({ timeout: 500 })
-    await expect(page.getByRole('heading', { name: 'ล้างจานทั้งเดือน' })).toBeVisible({ timeout: 500 })
+    await expect(ending).toBeVisible({ timeout: 500 })
   }).toPass()
-  await expect(page.getByRole('heading', { name: 'ล้างจานทั้งเดือน' })).toBeVisible()
   await shot(page, 'ending')
   await page.getByRole('button', { name: 'เล่นใหม่ตั้งแต่ต้น' }).click()
   await page.getByTestId('lobby-start-btn').click()
