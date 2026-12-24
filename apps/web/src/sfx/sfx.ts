@@ -1,5 +1,5 @@
 // Synthesised SFX via Web Audio: no audio files, no licensing. AudioContext starts on the first user gesture.
-export type Cue = 'tap' | 'whoosh' | 'boing' | 'sting'
+export type Cue = 'tap' | 'whoosh' | 'boing' | 'sting' | 'boom' | 'riser' | 'sparkle' | 'heartbeat'
 
 const MUTE_KEY = 'ep.sfx.muted'
 let ctx: AudioContext | undefined
@@ -96,6 +96,21 @@ const CUES: Record<Cue, (a: AudioContext, output: AudioNode) => void> = {
   sting: (a, output) => {
     tone(a, output, 'square', 523, 523, 0.12, 0.08)
     tone(a, output, 'square', 784, 784, 0.22, 0.08, 0.1)
+  },
+  boom: (a, output) => {
+    tone(a, output, 'sine', 150, 38, 0.42, 0.55)
+    tone(a, output, 'triangle', 320, 60, 0.12, 0.2)
+  },
+  riser: (a, output) => {
+    tone(a, output, 'sawtooth', 110, 880, 0.55, 0.06)
+    tone(a, output, 'sine', 220, 1320, 0.55, 0.12)
+  },
+  sparkle: (a, output) => {
+    for (const [i, note] of [1319, 1568, 2093, 2637].entries())
+      tone(a, output, 'sine', note, note, 0.2, 0.07, i * 0.07)
+  },
+  heartbeat: (a, output) => {
+    for (const at of [0, 0.22, 0.95, 1.17]) tone(a, output, 'sine', 70, 42, 0.14, 0.45, at)
   },
 }
 

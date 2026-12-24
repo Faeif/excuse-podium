@@ -82,6 +82,28 @@
     "fast": "Fast",
     "instant": "All at once",
     "auto": "Go to the next line by itself",
-    "autoHint": "Waits until the line has been spoken or you've had time to read it, and always stops for your answer"
+    "autoHint": "Waits until the line has been spoken or you've had time to read it, and always stops for your answer",
+    "effects": "Stage effects",
+    "effect": {
+      "full": "Full",
+      "light": "Light",
+      "off": "None"
+    }
+  },
+  "crowd": {
+    "label": "The crowd in this story",
+    "laughs": ["LOL", "ha ha", "LMAO", "hahaha"],
+    "comments": [
+      "no way",
+      "who believes this",
+      "LOOOOL",
+      "smooth liar",
+      "I believe you",
+      "one more!!",
+      "you're doomed",
+      "that poker face",
+      "somebody stop this",
+      "sus"
+    ]
   }
 }
