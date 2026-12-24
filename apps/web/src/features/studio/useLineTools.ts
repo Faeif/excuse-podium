@@ -16,7 +16,7 @@ function readCopied(): StoryLine[] {
 }
 
 /** What can be done to the ticked lines, or to the one being worked on when none is ticked. */
-export function useLineTools(studio: Omit<Studio, 'lineTools' | 'library'>) {
+export function useLineTools(studio: Pick<Studio, 'story' | 'edit' | 'spot' | 'goTo'>) {
   const { edit, goTo, spot } = studio
   const { part, id, lines, at } = chosenLine(studio)
   const [copied, setCopied] = useState(readCopied)

@@ -4,6 +4,7 @@ import { runStoryTool, STORY_TOOLS } from '@ep/contracts/story-tools'
 import type { Skill } from '@ep/scenarios'
 import { type CallToolResult, McpServer } from '@modelcontextprotocol/server'
 import { z } from 'zod'
+import { codeError } from './effectCode.ts'
 import type { PictureShelf } from './pictureLibrary.ts'
 
 type Changed = ReturnType<typeof runStoryTool>
@@ -147,7 +148,7 @@ function addWritingTools(server: McpServer, { desk, blank }: ConnectorOptions) {
         spendingAnEdit(async () => {
           const { has: hasPicture } = await desk.shelf()
           const result = await desk.change(story_id, (story) =>
-            runStoryTool(story, name, change, { hasPicture }),
+            runStoryTool(story, name, change, { hasPicture, codeError }),
           )
           if (!result) return refuse(NOT_FOUND)
           if (!result.ok) return refuse(`not done: ${result.why}`)

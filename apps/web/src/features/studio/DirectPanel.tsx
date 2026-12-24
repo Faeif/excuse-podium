@@ -21,6 +21,7 @@ import { Slider } from '../../ui/Slider.tsx'
 import { EffectsEditor } from './EffectsEditor.tsx'
 import { Labelled } from './Labelled.tsx'
 import { MovesEditor } from './MovesEditor.tsx'
+import { OwnEffectsEditor } from './OwnEffectsEditor.tsx'
 import { DIRECT_PARTS, useStudioContext } from './studioContext.ts'
 import { ToggleRow } from './ToggleRow.tsx'
 import { useDirectedLine } from './useDirectedLine.ts'
@@ -74,11 +75,17 @@ export function DirectPanel() {
         onPick={(directing) => goTo({ directing })}
       />
       {part === 'effects' && (
-        <EffectsEditor
-          effects={direction.effects}
-          isChosen={stage.effects !== undefined}
-          onChange={(effects: StagedEffect[] | undefined, field) => set({ effects }, field)}
-        />
+        <>
+          <EffectsEditor
+            effects={direction.effects}
+            isChosen={stage.effects !== undefined}
+            onChange={(effects: StagedEffect[] | undefined, field) => set({ effects }, field)}
+          />
+          <OwnEffectsEditor
+            playing={stage.own ?? []}
+            onChange={(own, field) => set({ own }, field)}
+          />
+        </>
       )}
       {part === 'moves' && <MovesEditor />}
       {part === 'camera' && (

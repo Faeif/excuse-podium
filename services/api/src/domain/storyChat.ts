@@ -28,6 +28,7 @@ import {
   isDrawTool,
 } from './chatDrawing.ts'
 import { isTalkTool, runTalkTool, talkTools } from './chatTools.ts'
+import { codeError } from './effectCode.ts'
 import { GAME_SHELF, type PictureShelf, shelfWith } from './pictureLibrary.ts'
 
 /** A shorter reply is not worth starting. */
@@ -219,7 +220,7 @@ export async function chatAboutStory(
       return void answers.set(call.id, answer)
     }
     if (isPlanning) return void answers.set(call.id, 'not done: the creator wants a plan first')
-    const limits = { hasPicture: shelf.has, only: request.only }
+    const limits = { hasPicture: shelf.has, codeError, only: request.only }
     const result = runStoryTool(story, call.name, input, limits)
     if (!result.ok) return void answers.set(call.id, `not done: ${result.why}`)
     story = result.story

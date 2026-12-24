@@ -44,7 +44,7 @@ async function library(
   await page.route('**/api/auth/get-session', (route) => route.fulfill({ json: SESSION }))
   await page.route('**/api/my-stories', (route) => route.fulfill({ status: 503, json: {} }))
   await page.route('**/api/library', (route) => {
-    const view: LibraryView = { pictures, moves, used: files.size, limit, styles }
+    const view: LibraryView = { pictures, moves, effects: [], used: files.size, limit, styles }
     return route.fulfill({ json: view })
   })
   await page.route('**/api/library/pictures', (route) => {

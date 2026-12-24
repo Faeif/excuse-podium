@@ -47,6 +47,32 @@ describe('story tools', () => {
     expect(result.story.endings.at(-1)?.when).toBeUndefined()
   })
 
+  test('an effect is written, played by a line, and leaves no trace when removed', () => {
+    const effect = { id: 'glass', name: 'กระจกแตก', code: 'function draw() {}' }
+    const line = { part: 'scene', id: 'scene-1', line: 0, stage: { own: [{ id: 'glass' }] } }
+    const early = runStoryTool(story, 'direct_line', line, limits)
+    expect(early).toEqual({ ok: false, why: expect.stringContaining('put_effect first') })
+    const codeError = (code: string) => (code.includes('draw') ? undefined : 'needs draw')
+    const bad = runStoryTool(
+      story,
+      'put_effect',
+      { ...effect, code: '1' },
+      { ...limits, codeError },
+    )
+    expect(bad).toEqual({ ok: false, why: 'needs draw' })
+
+    const written = runStoryTool(story, 'put_effect', effect, { ...limits, codeError })
+    if (!written.ok) throw new Error(written.why)
+    expect(written.change).toEqual({ part: 'effect', id: 'glass', did: 'added', name: 'กระจกแตก' })
+    const played = runStoryTool(written.story, 'direct_line', line, limits)
+    if (!played.ok) throw new Error(played.why)
+    expect(played.story.scenes[0]?.lines[0]?.stage).toEqual({ own: [{ id: 'glass' }] })
+    const removed = runStoryTool(played.story, 'remove_effect', { id: 'glass' }, limits)
+    if (!removed.ok) throw new Error(removed.why)
+    expect(removed.story.effects).toEqual([])
+    expect(removed.story.scenes[0]?.lines[0]).not.toHaveProperty('stage')
+  })
+
   test('refusals say why, and leave the story as it was', () => {
     const refused = (name: string, input: unknown, more = {}) => {
       const result = runStoryTool(story, name, input, { ...limits, ...more })

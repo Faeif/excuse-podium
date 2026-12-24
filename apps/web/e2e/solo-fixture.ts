@@ -1,4 +1,4 @@
-import { SoloTurnRequest } from '@ep/contracts'
+import { SoloTurnRequest, type SoloTurnResponse } from '@ep/contracts'
 import type { Page } from '@playwright/test'
 import {
   getCatalogEpisodeById,
@@ -19,7 +19,13 @@ export const setPace = (page: Page, pace: { textSpeed: string; autoPlay: boolean
   )
 
 /** Answers with the real game rules, so only the network is replaced. */
-export async function serveSolo(page: Page, id = SOLO_ID, reply: Reply = async () => null) {
+export async function serveSolo(
+  page: Page,
+  id = SOLO_ID,
+  reply: Reply = async () => null,
+  /** Changes how the lines are staged, which no built-in story does by hand. */
+  stageIt = (turn: SoloTurnResponse) => turn,
+) {
   const story = getSoloStory(id, 'th')
   if (!story) throw new Error('missing story')
   await setPace(page, { textSpeed: 'instant', autoPlay: false })
@@ -36,7 +42,7 @@ export async function serveSolo(page: Page, id = SOLO_ID, reply: Reply = async (
   })
   await page.route('**/api/solo/*', async (route) => {
     const { move } = SoloTurnRequest.parse(route.request().postDataJSON())
-    const json = await playSoloTurn(story, move, loadSoloRules(), reply)
+    const json = stageIt(await playSoloTurn(story, move, loadSoloRules(), reply))
     return route.fulfill({ json })
   })
 }

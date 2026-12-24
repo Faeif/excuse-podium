@@ -7,11 +7,11 @@ import { readPictureRow, uploadOf } from './ownPictures.ts'
 
 /** Every expression takes one place. */
 export const COUNT_PICTURES = `SELECT count(*)::int AS used FROM library_items, jsonb_object_keys(data->'files')
-  WHERE user_id=$1 AND kind<>'move'`
+  WHERE user_id=$1 AND kind IN ('character','place')`
 
 export async function findPicture(db: PoolClient, user: string, id: string, lock = '') {
   const { rows } = await db.query(
-    `SELECT id,kind,name,data FROM library_items WHERE id=$1 AND user_id=$2 AND kind<>'move' ${lock}`,
+    `SELECT id,kind,name,data FROM library_items WHERE id=$1 AND user_id=$2 AND kind IN ('character','place') ${lock}`,
     [id, user],
   )
   if (!rows[0]) throw new AppError(404, 'NOT_FOUND')

@@ -7,6 +7,7 @@ import {
   type CreatedStory,
   compileCreatedStory,
   type Locale,
+  type OwnEffect,
   type SoloEpisode,
   SoloRules,
   SoloScript,
@@ -24,6 +25,8 @@ export type SoloStory = StoryGraph & {
   acts: number
   /** Set by the creator of a player-made story; the built-in ones share one set. */
   rules?: StoryRules
+  /** Written for this story; its lines name them. */
+  effects?: readonly OwnEffect[]
 }
 
 const STAGES_DIR = fileURLToPath(new URL('../stages', import.meta.url))
@@ -382,5 +385,6 @@ export function getSoloStory(id: string, locale: Locale): SoloStory | null {
 }
 
 export function createdSoloStory(story: CreatedStory): SoloStory {
-  return { ...compileCreatedStory(story), words: story.words, acts: 1, rules: story.rules }
+  const { words, rules, effects } = story
+  return { ...compileCreatedStory(story), words, acts: 1, rules, ...(effects && { effects }) }
 }

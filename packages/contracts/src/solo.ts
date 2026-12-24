@@ -8,6 +8,7 @@ import {
   CatalogEpisode,
   CatalogRelationshipSpec,
 } from './catalog.ts'
+import { OWN_EFFECT_LIMITS, OwnEffect } from './ownEffect.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
 import { Staging } from './staging.ts'
@@ -267,6 +268,8 @@ export const SoloTurnResponse = z
       .strict()
       .optional(),
     beats: z.array(SoloBeat).min(1).max(400),
+    /** The story's own effects that these beats play. */
+    effects: z.array(OwnEffect).max(OWN_EFFECT_LIMITS.effects).optional(),
     next: z.discriminatedUnion('kind', [
       z
         .object({

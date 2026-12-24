@@ -1,4 +1,10 @@
-import { type CastPose, LibraryView, type NewMove, type NewPicture } from '@ep/contracts'
+import {
+  type CastPose,
+  LibraryView,
+  type NewEffect,
+  type NewMove,
+  type NewPicture,
+} from '@ep/contracts'
 import { useCallback, useEffect, useState } from 'react'
 import { z } from 'zod'
 import { SaveRejected } from '../create/savedEpisodes.ts'
@@ -17,7 +23,11 @@ async function call(path: string, init: RequestInit = {}, timeoutMs = REQUEST_TI
   return response
 }
 
-async function add(path: string, item: NewPicture | NewMove, key: string): Promise<string> {
+async function add(
+  path: string,
+  item: NewPicture | NewMove | NewEffect,
+  key: string,
+): Promise<string> {
   const response = await call(path, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'X-Idempotency-Key': key },
@@ -30,6 +40,8 @@ async function add(path: string, item: NewPicture | NewMove, key: string): Promi
 /** `key` stays the same for one new item, so retrying never adds it twice. */
 export const addPicture = (picture: NewPicture, key: string) => add('/pictures', picture, key)
 export const addMove = (move: NewMove, key: string) => add('/moves', move, key)
+export const addEffect = (effect: NewEffect, key: string) => add('/effects', effect, key)
+export const removeKeptEffect = (id: string) => call(`/effects/${id}`, { method: 'DELETE' })
 export const removeMove = (id: string) => call(`/moves/${id}`, { method: 'DELETE' })
 
 export async function uploadPose(id: string, pose: CastPose, file: Blob): Promise<void> {
@@ -56,7 +68,7 @@ export async function removePicture(id: string, isSure: boolean): Promise<string
 
 export type OwnLibrary = LibraryView | 'loading' | 'failed' | 'signed-out'
 
-const NOTHING: LibraryView = { pictures: [], moves: [], used: 0, limit: 0, styles: 0 }
+const NOTHING: LibraryView = { pictures: [], moves: [], effects: [], used: 0, limit: 0, styles: 0 }
 /** What there is to use right now. */
 export const ownIn = (library: OwnLibrary) => (typeof library === 'object' ? library : NOTHING)
 

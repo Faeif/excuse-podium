@@ -185,6 +185,8 @@ const metersOf = ({ cast, meters = [] }: SoloStory) => [
 function describeTurn(story: SoloStory, rules: SoloRules, shown: Shown): SoloTurnResponse {
   const { before, state, node, beats, usedWords, talk, verdict } = shown
   const { nodeId, bonds, clues, flags } = state
+  const played = new Set(beats.flatMap(({ stage }) => stage?.own?.map(({ id }) => id) ?? []))
+  const effects = story.effects?.filter(({ id }) => played.has(id)) ?? []
   return {
     title: story.title,
     state: {
@@ -207,6 +209,7 @@ function describeTurn(story: SoloStory, rules: SoloRules, shown: Shown): SoloTur
     }),
     ...(verdict && { verdict }),
     beats,
+    ...(effects.length > 0 && { effects }),
     next: describeNext(story, node, { state, usedWords, talk }, rules),
   }
 }

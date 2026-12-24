@@ -5,6 +5,7 @@ import { Button } from '../../ui/Button.tsx'
 import { Input } from '../../ui/Field.tsx'
 import { SaveRejected } from '../create/savedEpisodes.ts'
 import { addMove, ownIn, removeMove } from '../library/libraryApi.ts'
+import { OwnList } from './OwnList.tsx'
 import { useStudioContext } from './studioContext.ts'
 import { useMover } from './useMover.ts'
 
@@ -40,34 +41,16 @@ export function OwnMoves() {
     await library.refresh()
   }
   return (
-    <fieldset className="min-w-0">
-      <legend className="mb-1 font-display text-caption font-bold text-cream-dim">
-        {t('moves.own')}
-      </legend>
-      <ul className="flex flex-wrap gap-1.5">
-        {moves.map((own) => (
-          <li key={own.id} className="flex max-w-full rounded-md bg-ink-soft">
-            <button
-              type="button"
-              onClick={() => {
-                setMove(mover, moveOf(own, { who: mover, stands, frames }))
-                goTo({ replay: spot.replay + 1 })
-              }}
-              className="min-h-11 min-w-0 cursor-pointer truncate rounded-l-md bg-cream px-3 font-display text-label font-black text-ink hover:bg-marquee focus-visible:outline-3 focus-visible:outline-cream"
-            >
-              {own.name}
-            </button>
-            <button
-              type="button"
-              aria-label={t('own.removeNamed', { name: own.name })}
-              onClick={() => void remove(own.id)}
-              className="size-11 shrink-0 cursor-pointer rounded-r-md text-cream-dim hover:text-cream focus-visible:outline-3 focus-visible:outline-cream"
-            >
-              ✕
-            </button>
-          </li>
-        ))}
-      </ul>
+    <div className="min-w-0">
+      <OwnList
+        label={t('moves.own')}
+        items={moves}
+        onPick={(own) => {
+          setMove(mover, moveOf(own, { who: mover, stands, frames }))
+          goTo({ replay: spot.replay + 1 })
+        }}
+        onRemove={(id) => void remove(id)}
+      />
       {isMoved && keeping === 'no' && (
         <Button size="sm" variant="secondary" onClick={() => setKeeping('naming')} className="mt-2">
           {t('moves.keep')}
@@ -93,6 +76,6 @@ export function OwnMoves() {
           {t(`moves.keep_${keeping}`)}
         </p>
       )}
-    </fieldset>
+    </div>
   )
 }

@@ -10,6 +10,7 @@ import {
   type StoryOutcome,
 } from './createdStory.ts'
 import { readOwnAsset } from './library.ts'
+import type { OwnEffect } from './ownEffect.ts'
 import type { Locale } from './scenario.ts'
 import type { Staging } from './staging.ts'
 
@@ -26,8 +27,10 @@ const METER_START = -2
 /** One good answer away, so a story with a single question can already end well. */
 const METER_GOAL = 1
 
-const idsOf = ({ cast, meters, scenes, endings }: CreatedStory) =>
-  new Set([cast, meters, scenes, endings, scenes.flatMap(optionsOf)].flat().map(({ id }) => id))
+const idsOf = ({ cast, meters, scenes, endings, effects = [] }: CreatedStory) =>
+  new Set(
+    [cast, meters, scenes, endings, effects, scenes.flatMap(optionsOf)].flat().map(({ id }) => id),
+  )
 
 export function freeId(story: CreatedStory, prefix: string): string {
   const taken = idsOf(story)
@@ -90,12 +93,20 @@ export const removeLines = (part: LinePart, id: string, at: readonly number[]): 
     return left.length === 0 && part === 'scene' ? [{ say: '' }] : left
   })
 
-/** A line from another story may name somebody who is not in this one. */
-function fitCast({ who, pose, stage, ...line }: StoryLine, { cast }: CreatedStory): StoryLine {
+/** A line from another story may name somebody or an effect that is not in this one. */
+function fitStory(
+  { who, pose, stage, ...line }: StoryLine,
+  { cast, effects = [] }: CreatedStory,
+): StoryLine {
   const isHere = (id: string) => cast.some((member) => member.id === id)
-  const { moves, ...kept } = stage ?? {}
+  const { moves, own, ...kept } = stage ?? {}
   const left = moves?.filter((move) => isHere(move.who)) ?? []
-  const next = { ...kept, ...(left.length > 0 && { moves: left }) }
+  const known = own?.filter(({ id }) => effects.some((effect) => effect.id === id)) ?? []
+  const next = {
+    ...kept,
+    ...(left.length > 0 && { moves: left }),
+    ...(known.length > 0 && { own: known }),
+  }
   const speaks = who !== undefined && (who === 'you' || isHere(who))
   return {
     ...line,
@@ -113,7 +124,7 @@ export const pasteLines = (
 ): Edit =>
   editLines(part, id, (lines, story) => {
     const room = CREATED_STORY_LIMITS.lines - lines.length
-    const pasted = copied.slice(0, Math.max(0, room)).map((line) => fitCast(line, story))
+    const pasted = copied.slice(0, Math.max(0, room)).map((line) => fitStory(line, story))
     return [...lines.slice(0, after + 1), ...pasted, ...lines.slice(after + 1)]
   })
 
@@ -454,3 +465,27 @@ export function withoutPicturesOfOthers(story: CreatedStory, own: readonly strin
     ),
   }
 }
+
+export const patchEffect =
+  (id: string, patch: Partial<OwnEffect>): Edit =>
+  (story) => ({ ...story, effects: patchById(story.effects ?? [], id, patch) })
+
+/** The lines that played it go on without it. */
+export const removeEffect =
+  (id: string): Edit =>
+  (story) => {
+    const without = ({ stage, ...line }: StoryLine): StoryLine => {
+      const { own, ...kept } = stage ?? {}
+      const left = own?.filter((effect) => effect.id !== id) ?? []
+      const next = { ...kept, ...(left.length > 0 && { own: left }) }
+      return { ...line, ...(Object.keys(next).length > 0 && { stage: next }) }
+    }
+    const inLines = <T extends { lines: StoryLine[] }>(list: readonly T[]) =>
+      list.map((item) => ({ ...item, lines: item.lines.map(without) }))
+    return {
+      ...story,
+      effects: story.effects?.filter((effect) => effect.id !== id),
+      scenes: inLines(story.scenes),
+      endings: inLines(story.endings),
+    }
+  }

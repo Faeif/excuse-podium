@@ -5,10 +5,12 @@ import { useTranslation } from 'react-i18next'
 import { keepThaiWords } from '../../lib/thaiWrap.ts'
 import { Air, MoodTint } from '../../stage/effects/Air.tsx'
 import { timeOf } from '../../stage/effects/moves.ts'
+import { OwnEffects } from '../../stage/effects/OwnEffects.tsx'
 import { useMoves } from '../../stage/effects/useMoves.ts'
 import { SceneCast } from '../../stage/SceneCast.tsx'
 import { Button } from '../../ui/Button.tsx'
 import { Pill } from '../../ui/Pill.tsx'
+import { usePreferences } from '../settings/preferencesStore.ts'
 import { letterTimes, splitLetters } from '../solo/lineReveal.ts'
 import { isLook, Script } from '../solo/Script.tsx'
 import { StageCard } from '../solo/StageCard.tsx'
@@ -25,7 +27,8 @@ import { useMover } from './useMover.ts'
 /** The scene exactly as a player will see it, following whatever is being edited. */
 export function StudioStage() {
   const studio = useStudioContext()
-  const { story, edit, spot, goTo } = studio
+  const { story, edit, spot, goTo, onEffectEnd } = studio
+  const { effects } = usePreferences()
   const { t } = useTranslation('studio')
   const [picking, setPicking] = useState(false)
   const { scene, member, ending } = chosen(studio)
@@ -33,11 +36,18 @@ export function StudioStage() {
   const { backdrop } = place
   const isEnding = spot.tab === 'endings'
   const stage = useRef<HTMLElement>(null)
+  // Turning a knob plays the line again, like every other change to how it is staged.
+  const played = line?.stage?.own?.map(({ id, at }) => [
+    at,
+    story.effects?.find((effect) => effect.id === id),
+  ])
+  const ownLook = JSON.stringify(played)
   const { take, start, stop } = useLinePreview(stage, line, direction, {
     placeName: place.name,
     // Moving somebody is seen as it happens; the rest would only be in the way.
     isDirecting: spot.directing !== null && spot.directing !== 'moves',
     replay: spot.replay,
+    own: ownLook,
   })
   const mover = useMover()
   const isMoving = spot.directing === 'moves' && line !== undefined
@@ -110,6 +120,16 @@ export function StudioStage() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-1 overflow-clip"
         />
+        {take && effects === 'full' && (
+          <OwnEffects
+            stage={stage}
+            effects={story.effects}
+            line={line}
+            run={take}
+            lineMs={take.ms}
+            onEnd={onEffectEnd}
+          />
+        )}
         {isMoving && (!isPlaying || isDragged) && (
           <MoverHandle
             stage={stage}

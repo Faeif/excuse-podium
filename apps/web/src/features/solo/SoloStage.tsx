@@ -6,6 +6,7 @@ import { preload } from 'react-dom'
 import type { Cue } from '../../sfx/sfx.ts'
 import { Air, MoodTint } from '../../stage/effects/Air.tsx'
 import type { Direction } from '../../stage/effects/direct.ts'
+import { OwnEffects } from '../../stage/effects/OwnEffects.tsx'
 import { useCrowdWords, useEffectStrength } from '../../stage/effects/useEffectSettings.ts'
 import { useMoves } from '../../stage/effects/useMoves.ts'
 import { useStageEffects } from '../../stage/effects/useStageEffects.ts'
@@ -126,6 +127,15 @@ export function SoloStage({
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-1 overflow-clip"
       />
+      {effects === 'full' && strength > 0 && !isHeld && (
+        <OwnEffects
+          stage={stage}
+          effects={turn.effects}
+          line={line}
+          run={line}
+          lineMs={lineLength(line, isVoiced)}
+        />
+      )}
       {shadow && (
         <div
           data-front="true"

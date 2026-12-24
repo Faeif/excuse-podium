@@ -1,6 +1,7 @@
 import type { CreatedStory } from '@ep/contracts'
 import type { Edit } from '@ep/contracts/story-edit'
 import { createContext, useContext } from 'react'
+import type { EffectEnd } from '../../stage/effects/OwnEffects.tsx'
 import type { useLibrary } from '../library/libraryApi.ts'
 import type { LineTools } from './useLineTools.ts'
 
@@ -40,6 +41,9 @@ export interface Studio {
   spot: Spot
   goTo: (spot: Partial<Omit<Spot, 'hand'>>) => void
   lineTools: LineTools
+  /** Why effects of the story's own stopped the last time they played. */
+  brokenEffects: Readonly<Record<string, string>>
+  onEffectEnd: EffectEnd
   /** The pictures they brought themselves. */
   library: ReturnType<typeof useLibrary>
 }

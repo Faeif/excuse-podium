@@ -34,6 +34,7 @@ export const SKILL_IDS = [
   'thai-talk',
   'branches',
   'directing',
+  'own-effects',
   'mystery',
   'spooky',
   'romance',

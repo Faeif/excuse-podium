@@ -23,11 +23,14 @@ export function useLinePreview(
     placeName,
     isDirecting,
     replay,
+    own,
   }: {
     placeName: string
     isDirecting: boolean
     /** Another number plays the line. */
     replay: number
+    /** The story's own effects on this line, as they are now. */
+    own: string | undefined
   },
 ) {
   const [take, setTake] = useState<Take | null>(null)
@@ -38,7 +41,7 @@ export function useLinePreview(
   const stop = useCallback(() => setTake(null), [])
 
   const { effects, shots, cut, opening } = direction
-  const look = JSON.stringify([effects, shots, cut, opening])
+  const look = JSON.stringify([effects, shots, cut, opening, own])
   const shown = useRef(look)
   // biome-ignore lint/correctness/useExhaustiveDependencies: only a change of the staging plays it
   useEffect(() => {

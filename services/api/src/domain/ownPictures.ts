@@ -49,7 +49,7 @@ export function readPictureRow(row: Record<string, unknown>) {
 /** Everything somebody brought that can be shown, newest first. */
 export async function listOwn(db: PoolClient, user: string) {
   const { rows } = await db.query(
-    `SELECT id,kind,name,data FROM library_items WHERE user_id=$1 AND kind<>'move' ORDER BY created_at DESC`,
+    `SELECT id,kind,name,data FROM library_items WHERE user_id=$1 AND kind IN ('character','place') ORDER BY created_at DESC`,
     [user],
   )
   return rows.map(readPictureRow).filter(({ poses }) => poses.includes('neutral'))
@@ -59,7 +59,7 @@ export async function listOwn(db: PoolClient, user: string) {
 export async function findOwn(db: PoolClient, user: string, ids: readonly string[]) {
   if (ids.length === 0) return []
   const { rows } = await db.query(
-    `SELECT id,kind,name,data FROM library_items WHERE user_id=$1 AND id=ANY($2::uuid[]) AND kind<>'move'`,
+    `SELECT id,kind,name,data FROM library_items WHERE user_id=$1 AND id=ANY($2::uuid[]) AND kind IN ('character','place')`,
     [user, ids],
   )
   return rows.map(readPictureRow).filter(({ poses }) => poses.includes('neutral'))

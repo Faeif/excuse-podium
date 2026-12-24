@@ -176,7 +176,7 @@ async function removeAllPictures(pool: Pool, files: FileStore, userId: string): 
   const pictures = await withUserScope(pool, userId, async (client) => {
     if (!(await tableExists(client, 'public.library_items'))) return []
     const { rows } = await client.query(
-      "SELECT id,kind,name,data FROM library_items WHERE user_id = $1 AND kind <> 'move'",
+      "SELECT id,kind,name,data FROM library_items WHERE user_id = $1 AND kind IN ('character','place')",
       [userId],
     )
     return rows.map(readPictureRow)

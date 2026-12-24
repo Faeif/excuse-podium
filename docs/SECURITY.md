@@ -82,6 +82,18 @@ Scope: a public-room party game. Anyone with the room code or QR can join from a
 - Headers: HSTS, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: microphone=(self)`, `frame-ancestors 'none'`.
 - All inputs (HTTP bodies, SSE payloads, Redis reads, Pub/Sub messages) are parsed with Zod or Pydantic at the boundary.
 
+### Code written by players
+
+Effects of a story (`effects[].code`) are untrusted code, whether a person or the AI wrote them.
+
+- The API only checks that the code can be read (`effectCode.ts` compiles it and never runs it).
+- It runs in a worker inside `effect-box.html`: a frame with `sandbox="allow-scripts"` and no `allow-same-origin`, so it has an origin of its own and no page, cookies or storage. The policy in the file blocks every request.
+- It is given a canvas, pictures of the speaker and the place, knob values and touches. All the page takes back is that it ended and why, as text.
+- It cannot catch clicks or typing, so a painted form cannot collect anything.
+- A frame over one second, too many messages or the end of the line ends the worker. The story goes on.
+- Whoever chose fewer effects or less motion does not get them.
+- Publishing sends the code to the story check. A public listing needs a person to look first.
+
 ## 6. Voice clips and personal data
 
 - Uploads use a signed URL that allows `PUT` only, restricts `Content-Type` to **`audio/webm`, `audio/ogg`, or `audio/mp4`** (iOS Safari MediaRecorder outputs `audio/mp4`), caps size at `1 MB`, and expires in `60 s`.
