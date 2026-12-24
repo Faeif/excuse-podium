@@ -10,6 +10,10 @@ export type TextSpeed = (typeof TEXT_SPEEDS)[number]
 export const EFFECT_LEVELS = ['full', 'light', 'off'] as const
 export type EffectLevel = (typeof EFFECT_LEVELS)[number]
 
+/** What is under the stage, and what is next to it. */
+export const DOCK = { min: 140, usual: 240, max: 640 }
+export const PANEL = { min: 320, usual: 400, max: 720 }
+
 const UserPreferencesSchema = z.object({
   voiceVolume: z.number().min(0).max(1).default(1),
   sfxVolume: z.number().min(0).max(1).default(0.75),
@@ -24,6 +28,9 @@ const UserPreferencesSchema = z.object({
   chatBudget: z.number().int().positive().optional(),
   chatEffort: ChatEffort.default('medium'),
   chatMode: ChatMode.default('auto'),
+  /** How a creator divided the studio, in pixels. */
+  studioDock: z.number().default(DOCK.usual),
+  studioPanel: z.number().default(PANEL.usual),
 })
 
 export type UserPreferences = z.infer<typeof UserPreferencesSchema>
@@ -39,6 +46,8 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   effects: 'full',
   chatEffort: 'medium',
   chatMode: 'auto',
+  studioDock: DOCK.usual,
+  studioPanel: PANEL.usual,
 }
 
 let cachedSnapshot: UserPreferences = readFromStorage()

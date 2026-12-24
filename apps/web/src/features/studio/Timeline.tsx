@@ -1,5 +1,5 @@
 import type { StagedMove } from '@ep/contracts'
-import { type PointerEvent, type ReactNode, useRef } from 'react'
+import { type PointerEvent, type ReactNode, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Direction } from '../../stage/effects/direct.ts'
 import { frameAt, retime, timeOf } from '../../stage/effects/moves.ts'
@@ -9,6 +9,10 @@ import { useStudioContext } from './studioContext.ts'
 import { Thumb } from './Thumb.tsx'
 import type { Recording } from './useDragRecorder.ts'
 import type { Mover } from './useMover.ts'
+
+const LONGEST = 8
+/** From the edge to where time begins: a button, a gap and half a handle. */
+const INSET = 62
 
 interface TimelineProps {
   mover: Mover
@@ -30,18 +34,19 @@ export function Timeline({
   onRecord,
 }: TimelineProps) {
   const { t } = useTranslation('studio')
-  const { story, goTo } = useStudioContext()
+  const { story, spot, goTo } = useStudioContext()
   const { move, moves, ms, frame, frames, setMove } = mover
   const stops = move.keys.map(({ at }) => frameAt(at, frames))
   const before = stops.findLast((stop) => stop < frame)
   const after = stops.find((stop) => stop > frame)
   const rows = moves.some(({ who }) => who === move.who) ? moves : [...moves, move]
   const seconds = ((frame / frames) * ms) / 1000
+  const { scroller, zoom, setZoom } = useTimeZoom(timeOf(frame, frames))
   const jump = (to: number | undefined) => to !== undefined && goTo({ frame: to })
   return (
     <section
       aria-label={t('moves.timeline')}
-      className="shrink-0 border-cream/10 border-t-2 bg-ink px-3 pb-2 lg:max-h-64 lg:overflow-y-auto"
+      className={`flex shrink-0 flex-col bg-ink px-3 pb-2 lg:max-h-[70%] ${spot.isWide ? 'lg:h-[45%]' : 'lg:h-(--dock)'}`}
     >
       <div className="flex items-center gap-1">
         <TextButton onClick={onPlay} isOn={false}>
@@ -68,6 +73,26 @@ export function Timeline({
           >
             ⇥
           </IconButton>
+          <IconButton
+            label={t('moves.farther')}
+            disabled={zoom === 1}
+            onClick={() => setZoom(zoom / 2)}
+          >
+            −
+          </IconButton>
+          <IconButton
+            label={t('moves.closer')}
+            disabled={zoom === LONGEST}
+            onClick={() => setZoom(zoom * 2)}
+          >
+            +
+          </IconButton>
+          <IconButton
+            label={t(spot.isWide ? 'moves.shrink' : 'moves.grow')}
+            onClick={() => goTo({ isWide: !spot.isWide })}
+          >
+            ⤢
+          </IconButton>
         </div>
       </div>
       {recording !== 'off' ? (
@@ -83,63 +108,112 @@ export function Timeline({
           onChange={(next) => goTo({ frame: next })}
         />
       )}
-      <div className="relative">
-        {rows.map((row) => {
-          const member = story.cast.find(({ id }) => id === row.who)
-          const isChosen = row.who === move.who
-          return (
-            <Row
-              key={row.who}
-              isChosen={isChosen}
-              head={
-                <button
-                  type="button"
-                  aria-label={member?.name}
-                  aria-pressed={isChosen}
-                  onClick={() => goTo({ mover: row.who })}
-                  className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md border-2 border-transparent focus-visible:outline-3 focus-visible:outline-cream aria-pressed:border-marquee"
-                >
-                  <Thumb id={member?.portrait ?? ''} />
-                </button>
-              }
-              tail={
-                <IconButton
-                  label={t('moves.clear', { name: member?.name })}
-                  disabled={!moves.includes(row)}
-                  onClick={() => setMove(row.who, null)}
-                >
-                  ✕
-                </IconButton>
-              }
-            >
-              <Keys row={row} name={member?.name ?? ''} mover={mover} />
-            </Row>
-          )
-        })}
-        <Row
-          head={
-            <span className="w-11 shrink-0 text-center text-micro text-cream-dim">
-              {t('direct.part.effects')}
-            </span>
-          }
-          tail={<span className="w-11 shrink-0" />}
-        >
-          <EffectMarks effects={direction.effects} />
-        </Row>
-        {playingMs !== null && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-15.5 left-15.5 overflow-clip"
+      <div ref={scroller} className="min-h-0 flex-1 overflow-auto overscroll-contain">
+        <div className="relative" style={{ width: `${zoom * 100}%` }}>
+          <Ruler ms={ms} zoom={zoom} />
+          {rows.map((row) => {
+            const member = story.cast.find(({ id }) => id === row.who)
+            const isChosen = row.who === move.who
+            return (
+              <Row
+                key={row.who}
+                isChosen={isChosen}
+                head={
+                  <button
+                    type="button"
+                    aria-label={member?.name}
+                    aria-pressed={isChosen}
+                    onClick={() => goTo({ mover: row.who })}
+                    className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-md border-2 border-transparent focus-visible:outline-3 focus-visible:outline-cream aria-pressed:border-marquee"
+                  >
+                    <Thumb id={member?.portrait ?? ''} />
+                  </button>
+                }
+                tail={
+                  <IconButton
+                    label={t('moves.clear', { name: member?.name })}
+                    disabled={!moves.includes(row)}
+                    onClick={() => setMove(row.who, null)}
+                  >
+                    ✕
+                  </IconButton>
+                }
+              >
+                <Keys row={row} name={member?.name ?? ''} mover={mover} />
+              </Row>
+            )
+          })}
+          <Row
+            head={
+              <span className="w-11 shrink-0 text-center text-micro text-cream-dim">
+                {t('direct.part.effects')}
+              </span>
+            }
+            tail={<span className="w-11 shrink-0" />}
           >
+            <EffectMarks effects={direction.effects} />
+          </Row>
+          {playingMs !== null && (
             <div
-              key={playingMs}
-              style={{ animationDuration: `${playingMs}ms` }}
-              className="h-full w-full animate-playhead border-marquee border-l-2"
-            />
-          </div>
-        )}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-15.5 left-15.5 overflow-clip"
+            >
+              <div
+                key={playingMs}
+                style={{ animationDuration: `${playingMs}ms` }}
+                className="h-full w-full animate-playhead border-marquee border-l-2"
+              />
+            </div>
+          )}
+          {playingMs === null && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-15.5 left-15.5"
+            >
+              <div
+                style={{ left: `${timeOf(frame, frames) * 100}%` }}
+                className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-marquee/70"
+              />
+            </div>
+          )}
+        </div>
       </div>
     </section>
+  )
+}
+
+/** How far time is stretched, with the chosen moment always in sight. */
+function useTimeZoom(at: number) {
+  const scroller = useRef<HTMLDivElement>(null)
+  const [zoom, setZoom] = useState(1)
+  useEffect(() => {
+    const box = scroller.current
+    if (!box || zoom === 1) return
+    const x = INSET + at * (box.scrollWidth - 2 * INSET)
+    const isSeen = x > box.scrollLeft + INSET && x < box.scrollLeft + box.clientWidth - INSET
+    if (!isSeen) box.scrollLeft = x - box.clientWidth / 2
+  }, [at, zoom])
+  return { scroller, zoom, setZoom }
+}
+
+const TICKS_AT_ONCE = 10
+
+/** Seconds along the top, closer together the more there is room for. */
+function Ruler({ ms, zoom }: { ms: number; zoom: number }) {
+  const step = [100, 250, 500, 1000, 2000, 5000].find((n) => ms / n <= TICKS_AT_ONCE * zoom) ?? 5000
+  const ticks = Array.from({ length: Math.floor(ms / step) + 1 }, (_, index) => index * step)
+  return (
+    <div aria-hidden="true" className="relative mx-15.5 h-5 text-micro text-cream-dim">
+      {ticks.map((tick) => (
+        <span
+          key={tick}
+          style={{ left: `${(tick / ms) * 100}%` }}
+          className="absolute inset-y-0 border-cream/25 border-l pl-1 tabular-nums"
+        >
+          {tick / 1000}
+        </span>
+      ))}
+    </div>
   )
 }
 
@@ -179,9 +253,9 @@ function Row({
 }) {
   return (
     <div className={`flex items-center gap-1 ${isChosen ? '' : 'max-lg:hidden'}`}>
-      {head}
+      <div className="sticky left-0 z-10 flex shrink-0 bg-ink">{head}</div>
       <div className="h-11 min-w-0 flex-1 rounded-md bg-ink-soft px-3.5">{children}</div>
-      {tail}
+      <div className="sticky right-0 z-10 flex shrink-0 bg-ink">{tail}</div>
     </div>
   )
 }

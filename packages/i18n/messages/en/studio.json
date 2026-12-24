@@ -26,7 +26,9 @@
     "publish": "Publish",
     "problems": "things to fix",
     "tabs": "Parts of the story",
-    "asPhone": "Phone view"
+    "asPhone": "Phone view",
+    "panelWidth": "Width of the editing panel",
+    "dockHeight": "Height of the part under the stage"
   },
   "save": {
     "new": "Start writing. It saves itself.",
@@ -63,7 +65,9 @@
     "label": "Story map",
     "endings": "{{count}} endings",
     "scene": "Scene {{number}}",
-    "broken": "Needs fixing"
+    "broken": "Needs fixing",
+    "grow": "Enlarge the story map",
+    "shrink": "Shrink the story map"
   },
   "pick": {
     "backdrop": "Pick a place",
@@ -673,7 +677,11 @@
     "keepName": "Name this move",
     "keepSave": "Keep",
     "keep_failed": "The move was not kept. Try again.",
-    "keep_full": "No room for more moves. Delete an old one first."
+    "keep_full": "No room for more moves. Delete an old one first.",
+    "grow": "Use all the room",
+    "shrink": "Back to normal size",
+    "closer": "Zoom in on time",
+    "farther": "Zoom out on time"
   },
   "moveSet": {
     "fromLeft": "In from left",

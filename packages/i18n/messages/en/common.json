@@ -505,5 +505,10 @@
     "errorMicDenied": "Microphone access denied. Allow mic permission or upload an audio file instead.",
     "errorRefunded": "Voice cloning failed for this clip (your 50 coins were refunded). Try a quieter recording.",
     "errorGeneric": "Something went wrong. Please try again."
+  },
+  "board": {
+    "in": "Zoom in",
+    "out": "Zoom out",
+    "fit": "Show everything"
   }
 }
