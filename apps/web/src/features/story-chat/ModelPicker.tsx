@@ -37,7 +37,11 @@ export function ModelPicker({ offer }: { offer: ChatModels }) {
         onClick={() => setIsOpen(true)}
         className="min-h-11 min-w-0 cursor-pointer truncate rounded-pill px-2 text-left text-caption text-cream-dim hover:text-cream focus-visible:outline-3 focus-visible:outline-cream"
       >
-        {t('chat.model.button', { name: chosen.name, coins: chosen.editCoins })} ▾
+        {t('chat.model.button', {
+          name: chosen.name.replace(/^.*: /, ''),
+          coins: chosen.editCoins,
+        })}{' '}
+        ▾
       </button>
       <Modal open={isOpen} title={t('chat.model.heading')} onClose={() => setIsOpen(false)}>
         <div className="flex flex-col gap-4">

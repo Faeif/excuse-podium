@@ -96,7 +96,7 @@ export function SoloStage({
   return (
     <main
       ref={stage}
-      className="relative isolate flex min-h-dvh flex-col overflow-hidden bg-ink text-cream"
+      className="relative isolate flex min-h-dvh flex-col overflow-clip bg-ink text-cream"
     >
       {hasAsset(place.backdrop) && (
         <motion.div
@@ -124,7 +124,7 @@ export function SoloStage({
       <div
         data-stage="front"
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-1 overflow-hidden"
+        className="pointer-events-none absolute inset-0 -z-1 overflow-clip"
       />
       {shadow && (
         <div

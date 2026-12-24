@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { TextArea } from '../../ui/Field.tsx'
-import type { AiEntry } from './chatLog.ts'
+import type { AiEntry, StopReason } from './chatLog.ts'
 import { ModelPicker } from './ModelPicker.tsx'
 import type { StoryChat } from './useStoryChat.ts'
 
@@ -51,7 +51,12 @@ export function ChatPanel({ chat, offer, target, signIn, ...actions }: ChatPanel
               {entry.text}
             </p>
           ) : (
-            <Answer key={entry.id} entry={entry} {...actions} />
+            <Answer
+              key={entry.id}
+              entry={entry}
+              {...actions}
+              onGoOn={() => void chat.send({ text: t('chat.goOnOrder') })}
+            />
           ),
         )}
         <div ref={end} />
@@ -70,12 +75,15 @@ export function ChatPanel({ chat, offer, target, signIn, ...actions }: ChatPanel
 type AnswerProps = { entry: AiEntry } & Pick<
   ChatPanelProps,
   'isLatest' | 'onUndo' | 'onShow' | 'onPlay'
->
+> & { onGoOn: () => void }
 
-function Answer({ entry, isLatest, onUndo, onShow, onPlay }: AnswerProps) {
+const UNFINISHED = new Set<StopReason>(['budget', 'too-long', 'failed', 'stopped'])
+
+function Answer({ entry, isLatest, onUndo, onShow, onPlay, onGoOn }: AnswerProps) {
   const { t } = useTranslation('studio')
   const { text, changes, end } = entry
   const why = end && end.why !== 'done' ? t(`chat.why.${end.why}`) : ''
+  const canGoOn = end && UNFINISHED.has(end.why) && changes.length > 0
   return (
     <div className="flex flex-col gap-2">
       {text && <p className="whitespace-pre-wrap break-words text-body">{text}</p>}
@@ -97,7 +105,12 @@ function Answer({ entry, isLatest, onUndo, onShow, onPlay }: AnswerProps) {
         <div className="flex flex-wrap items-center gap-2">
           {isLatest(entry) && changes.length > 0 && (
             <>
-              <Button size="sm" onClick={onPlay}>
+              {canGoOn && (
+                <Button size="sm" onClick={onGoOn}>
+                  {t('chat.goOn')}
+                </Button>
+              )}
+              <Button size="sm" variant={canGoOn ? 'secondary' : 'primary'} onClick={onPlay}>
                 {t('chat.play')}
               </Button>
               <Button size="sm" variant="secondary" onClick={() => onUndo(entry)}>
@@ -107,7 +120,7 @@ function Answer({ entry, isLatest, onUndo, onShow, onPlay }: AnswerProps) {
           )}
           {end.coins > 0 && (
             <span className="text-caption text-cream-dim">
-              {end.model} · {t('chat.coins', { count: end.coins })}
+              {end.model.replace(/^.*: /, '')} · {t('chat.coins', { count: end.coins })}
             </span>
           )}
         </div>

@@ -145,6 +145,7 @@ test('an idea waits while its writer signs in', async ({ page }) => {
   await page.getByLabel('อยากเล่นเรื่องอะไร').fill('ผีหอพัก')
   await page.getByRole('button', { name: 'สร้างเลย' }).click()
   await expect(page).toHaveURL(/\/login\?next=%2Fcreate%2Fnew%3Fidea%3D1/)
+  await expect(page.getByRole('heading', { name: 'เปิดโชว์คืนนี้' })).toBeVisible()
   await studio(page, [WRITES])
   await page.goto('/create/new?idea=1')
   await expect(page.getByText('ผีหอพัก')).toBeVisible()
@@ -157,4 +158,19 @@ test('without the AI the studio and the start page still work', async ({ page })
   await page.goto('/create/new')
   await expect(page.getByRole('button', { name: 'ฉาก', exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'สั่ง AI', exact: true })).toHaveCount(0)
+})
+
+test('a story that was cut short goes on with one tap', async ({ page }) => {
+  const cut = [
+    ...WRITES.slice(0, 3),
+    { kind: 'end', why: 'too-long', coins: 2, model: 'Lab: Quick' },
+  ]
+  const { sent } = await studio(page, [cut as StoryChatEvent[], WRITES])
+  await page.goto('/create')
+  await page.getByLabel('อยากเล่นเรื่องอะไร').fill('เค้กแม่')
+  await page.getByRole('button', { name: 'สร้างเลย' }).click()
+  await page.getByRole('button', { name: 'ทำต่อ', exact: true }).click()
+  await expect(page.getByText('เขียนเสร็จแล้ว ลองเล่นได้เลย')).toBeVisible()
+  expect(sent[1]).toMatchObject({ story: { title: 'เค้กที่หายไป' } })
+  await expect(page.getByRole('button', { name: 'ทำต่อ', exact: true })).toHaveCount(0)
 })
