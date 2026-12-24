@@ -3,7 +3,7 @@ import type { CastMember } from '@ep/contracts'
 import { AnimatePresence, motion, useAnimationControls } from 'motion/react'
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { type StageView, stages } from '../content.ts'
+import { type StageView, stagesIn } from '../content.ts'
 import { isMuted, play, setMuted } from '../sfx/sfx.ts'
 import { Stage } from './Stage.tsx'
 
@@ -113,6 +113,8 @@ function CastFigure({
     </motion.figure>
   )
 }
+
+const stages = stagesIn('th')
 
 export function StagePreview() {
   const { t } = useTranslation()

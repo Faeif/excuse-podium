@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { fetchReviews, sendDecision } from '../features/community/listings.ts'
 import { SaveRejected } from '../features/create/savedEpisodes.ts'
+import { RowBones } from '../ui/Bones.tsx'
 import { Button, buttonClass, Pill, StageFrame } from '../ui/index.ts'
 import { NotFoundPage } from './NotFoundPage.tsx'
 
@@ -24,7 +25,9 @@ export function ReviewPage() {
   return (
     <StageFrame>
       <h1 className="font-display text-display font-bold text-cream">{t('review.heading')}</h1>
-      {Array.isArray(queue) && queue.length > 0 ? (
+      {queue === 'loading' ? (
+        <RowBones label={t('review.loading')} count={3} className="mt-6 flex flex-col gap-5" />
+      ) : Array.isArray(queue) && queue.length > 0 ? (
         <ul className="mt-6 flex flex-col gap-5">
           {queue.map((item) => (
             <ReviewCard key={`${item.slug}-${item.version}`} item={item} onDecided={load} />
@@ -32,7 +35,7 @@ export function ReviewPage() {
         </ul>
       ) : (
         <p role="status" className="py-12 text-center text-lead text-cream-dim">
-          {t(Array.isArray(queue) ? 'review.empty' : `review.${queue}`)}
+          {t(Array.isArray(queue) ? 'review.empty' : 'review.failed')}
         </p>
       )}
     </StageFrame>

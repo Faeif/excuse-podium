@@ -1,10 +1,11 @@
 import { hasAsset } from '@ep/assets'
+import { normalizeLocale } from '@ep/i18n'
 import { motion as motionTokens, space } from '@ep/tokens'
 import { motion, useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams, useSearch } from 'wouter'
-import { situationText, stages, stageViewFor } from '../content.ts'
+import { situationText, stageSpecs, stageViewFor } from '../content.ts'
 import { CommentFeed } from '../features/crowd/CommentFeed.tsx'
 import { HostControlPanel } from '../features/host-panel/HostControlPanel.tsx'
 import { HostLobbyView } from '../features/lobby/HostLobbyView.tsx'
@@ -45,13 +46,13 @@ import { Sticker } from '../ui/Sticker.tsx'
 const EXCUSE_READING_MS = 3_000
 
 export function HostRoomPage() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { t: tCards } = useTranslation('cards')
   const params = useParams<{ code: string }>()
   const search = useSearch()
   const qs = new URLSearchParams(search)
   const roomCode = (params.code ?? 'R327').toUpperCase()
-  const stageId = qs.get('stage') ?? stages[0]?.spec.id ?? 'classroom-r301'
+  const stageId = qs.get('stage') ?? stageSpecs[0]?.id ?? 'classroom-r301'
   const fakeMode = isFakeRoomEnabled(search)
   const reducedMotion = useReducedMotion()
   const [cues, setCues] = useState<DirectorState>({ serial: null, parallel: [] })
@@ -96,7 +97,7 @@ export function HostRoomPage() {
   const activePhase: FakeDisplayPhase = fakeMode ? fakePhase : (snapshot?.phase ?? 'LOBBY')
   const tale = useRoomStory(snapshot)
   const isTelling = tale.telling !== undefined
-  const stageView = stageViewFor(snapshot ?? { stageId })
+  const stageView = stageViewFor(snapshot ?? { stageId, locale: normalizeLocale(i18n.language) })
   usePreloadExpressions(stageView?.spec)
   const situation = snapshot ? situationText(snapshot) : undefined
   const activeSeat = snapshot?.activeDefendantSeat ?? null

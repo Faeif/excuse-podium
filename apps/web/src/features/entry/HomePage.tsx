@@ -38,8 +38,7 @@ const ENTRANCE = { type: 'spring', stiffness: 200, damping: 20 } as const
 export function HomePage() {
   const { t } = useTranslation(['entry', 'common'])
   const copy = t('home', { returnObjects: true })
-  const state = useCatalog()
-  const catalog = state.status === 'ready' ? state.catalog : null
+  const { catalog } = useCatalog()
   const [seed, setSeed] = useState(() => Math.floor(Date.now() / DAY_MS))
   const { unfinished, fresh } = useMemo(
     () => stockShelf(catalog?.items ?? [], readSoloSave, seed),

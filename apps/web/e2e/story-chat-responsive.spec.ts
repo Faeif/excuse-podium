@@ -434,3 +434,41 @@ test('models are found by who makes them, by price and by name', async ({ page }
   await expect(rows).toHaveAttribute('aria-pressed', 'true')
   expect(await isFlat(page)).toBe(true)
 })
+
+test('a long talk scrolls while the place to type stays where it is', async ({ page }) => {
+  const steps = ['ครัว', 'โต๊ะกินข้าว', 'ฉากจบ'].map((title) => ({ title, state: 'done' as const }))
+  const long: StoryChatEvent[] = [
+    { kind: 'text', text: 'แม่เดินเข้ามาในครัว\n\n'.repeat(60) },
+    { kind: 'plan', plan: { summary: 'จบแล้ว', steps } },
+    { kind: 'end', why: 'done', coins: 3, model: 'Quick' },
+  ]
+  await studio(page, [long])
+  await page.goto('/create/new?lang=th')
+  await page.getByRole('button', { name: 'สั่ง AI' }).click()
+  await chatBox(page).fill('เล่ายาวๆ')
+  await chatBox(page).press('Enter')
+  await expect(page.getByText('จบแล้ว')).toBeVisible()
+  const typing = chatBox(page)
+  const before = await typing.boundingBox()
+  await page.getByRole('log').evaluate((log) => {
+    const panel = log.closest('section')
+    if (panel) panel.scrollTop = 9999
+    log.scrollTop = 0
+  })
+  expect(await typing.boundingBox()).toEqual(before)
+  await expect(page.getByRole('button', { name: 'ไปข้อความล่าสุด' })).toBeVisible()
+})
+
+test('a new story does not begin with the talk about the last one', async ({ page }) => {
+  await studio(page, [WRITES])
+  await page.goto('/create/new?lang=th')
+  await page.getByRole('button', { name: 'สั่ง AI' }).click()
+  await chatBox(page).fill('แต่งให้หน่อย')
+  await chatBox(page).press('Enter')
+  await expect(page).toHaveURL(new RegExp(`/create/${ID}$`))
+  await expect(page.getByRole('log').getByText('เขียนเสร็จแล้ว')).toBeVisible()
+  await page.goto('/create/new?lang=th')
+  await page.getByRole('button', { name: 'สั่ง AI' }).click()
+  await expect(page.getByRole('log').getByRole('heading')).toBeVisible()
+  await expect(page.getByRole('log').getByText('แต่งให้หน่อย')).toHaveCount(0)
+})

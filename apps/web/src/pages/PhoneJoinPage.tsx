@@ -1,10 +1,11 @@
 import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
 import { JoinRoomResponse, type Player } from '@ep/contracts'
+import { normalizeLocale } from '@ep/i18n'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams, useSearch } from 'wouter'
 import { z } from 'zod'
-import { gameDecks, situationText, stages, stageViewFor, twistText } from '../content.ts'
+import { gameDecks, situationText, stageSpecs, stageViewFor, twistText } from '../content.ts'
 import { CommentBar } from '../features/crowd/CommentBar.tsx'
 import { getRoomTokenStorageKey, PhoneJoinView } from '../features/phone-join/PhoneJoinView.tsx'
 import { JuryPhaseRouter, JuryReconnectBanner } from '../features/phone-jury/JuryPhaseRouter.tsx'
@@ -78,7 +79,7 @@ export function PhoneJoinPage() {
   const search = useSearch()
   const qs = new URLSearchParams(search)
   const roomCode = (params.code ?? 'R327').toUpperCase()
-  const stageId = qs.get('stage') ?? stages[0]?.spec.id ?? 'classroom-r301'
+  const stageId = qs.get('stage') ?? stageSpecs[0]?.id ?? 'classroom-r301'
   const fakeMode = isFakeRoomEnabled(search)
 
   const initialFakePhase = (qs.get('phase') as FakeDisplayPhase | null) ?? 'RECORD'
@@ -383,7 +384,7 @@ export function PhoneJoinPage() {
   const activePhase: FakeDisplayPhase = fakeMode
     ? fakePhase
     : (snapshot?.phase ?? (directLiveMode ? 'LIVE' : 'LOBBY'))
-  const stageView = stageViewFor(snapshot ?? { stageId })
+  const stageView = stageViewFor(snapshot ?? { stageId, locale: normalizeLocale(i18n.language) })
   const situation = snapshot ? situationText(snapshot) : undefined
   const twist = snapshot ? twistText(snapshot) : undefined
   const order = snapshot ? speakingOrder(snapshot) : null

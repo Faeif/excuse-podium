@@ -535,6 +535,18 @@ export interface WalletStore {
     now?: Date,
   ): Promise<{ applied: boolean; wallet: WalletSnapshot }>
   redeemPromoCode(userId: string, rawCode: string, now?: Date): Promise<RedeemPromoResult>
+  /** Bought coins from one person to another, once per key. Nothing back when there are too few. */
+  giveCoins(gift: CoinGift, now?: Date): Promise<{ paidBalance: number } | null>
+}
+
+export interface CoinGift {
+  from: string
+  to: string
+  key: string
+  price: number
+  /** How much of the price arrives. */
+  arrives: number
+  refId: string
 }
 
 interface MemoryWalletRow {
@@ -706,6 +718,17 @@ export class InMemoryWalletStore implements WalletStore {
     const spent = usedOf(hold, used)
     row.aiTrialBalance += hold.trial - spent.trial
     row.paidBalance += hold.paid - spent.paid
+  }
+
+  async giveCoins({ from, to, key, price, arrives }: CoinGift, now = new Date()) {
+    const giver = this.ensureAccount(from, now)
+    if (!this.seenKeys.has(`gift:${from}:${key}`)) {
+      if (giver.paidBalance < price) return null
+      this.seenKeys.add(`gift:${from}:${key}`)
+      giver.paidBalance -= price
+      this.ensureAccount(to, now).paidBalance += arrives
+    }
+    return { paidBalance: giver.paidBalance }
   }
 
   async claimDailyCheckin(userId: string, now = new Date()): Promise<DailyCheckinResult> {

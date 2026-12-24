@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { useSession } from '../../lib/auth-client.ts'
+import { Bone, Bones } from '../../ui/Bones.tsx'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
 import { Choice } from '../../ui/Choice.tsx'
@@ -37,13 +38,23 @@ export function ConnectedApps() {
     return (
       <Card variant="stage" className="flex flex-col items-start gap-4 p-6">
         <Heading />
-        <p role="status" className="text-body text-cream-dim">
-          {t(state === 'failed' ? 'agents.failed' : 'agents.loading')}
-        </p>
-        {state === 'failed' && (
-          <Button variant="secondary" onClick={() => void refresh()}>
-            {t('agents.retry')}
-          </Button>
+        {state === 'failed' ? (
+          <>
+            <p role="alert" className="text-body text-cream-dim">
+              {t('agents.failed')}
+            </p>
+            <Button variant="secondary" onClick={() => void refresh()}>
+              {t('agents.retry')}
+            </Button>
+          </>
+        ) : (
+          <Bones label={t('agents.loading')} className="flex w-full items-center gap-4">
+            <Bone className="size-12 shrink-0" />
+            <span className="flex flex-1 flex-col gap-2">
+              <Bone className="h-5 w-1/3" />
+              <Bone className="h-3 w-2/3" />
+            </span>
+          </Bones>
         )}
       </Card>
     )

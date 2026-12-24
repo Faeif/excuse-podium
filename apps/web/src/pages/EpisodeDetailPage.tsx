@@ -9,7 +9,7 @@ import {
   RelationshipPanel,
   SupportingCastPanel,
 } from '../components/StageLorePanels.tsx'
-import { type StageView, stages } from '../content.ts'
+import { type StageView, stagesIn } from '../content.ts'
 import { castPortrait, EpisodeBanner } from '../features/episodes/EpisodeCast.tsx'
 import { ModePills } from '../features/episodes/ModePills.tsx'
 import { RoomSetup } from '../features/room-setup/RoomSetup.tsx'
@@ -61,7 +61,7 @@ function useStageLore(stageId: string | undefined): LoreState {
 export function EpisodeDetailPage() {
   const { t, i18n } = useTranslation()
   const params = useParams<{ id: string }>()
-  const stage = stages.find((s) => s.spec.id === params.id)
+  const stage = stagesIn(i18n.language).find((s) => s.spec.id === params.id)
   const loreState = useStageLore(stage?.spec.id)
   const lore = loreState.status === 'ready' ? loreState.lore : null
   const [playerName, setPlayerName] = useState(readSavedPlayerName)

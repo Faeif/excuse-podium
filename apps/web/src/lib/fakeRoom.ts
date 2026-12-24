@@ -6,8 +6,11 @@ import {
   type TurnResponse,
 } from '@ep/contracts'
 import rulesJson from '../../../../packages/scenarios/rules.json' with { type: 'json' }
-import { stages } from '../content.ts'
+import { stagesIn } from '../content.ts'
 import type { WalletView } from './billing.ts'
+
+/** The pretend room is a Thai one. */
+const FAKE_STAGES = stagesIn('th')
 
 export type FakeDisplayPhase = RoomPhase | 'RECORD' | 'LIVE'
 
@@ -137,7 +140,7 @@ export function buildFakePhaseEvent(code: string, seq: number, phase: RoomPhase)
 }
 
 export function buildFakeTurnResult(roomCode = 'R327', stageId = 'classroom-r301'): TurnResponse {
-  const view = stages.find((s) => s.spec.id === stageId) ?? stages[0]
+  const view = FAKE_STAGES.find((s) => s.spec.id === stageId) ?? FAKE_STAGES[0]
   const cast = view?.spec.cast ?? []
   const leadId = cast[0]?.id ?? 'ajarn-pae'
   const sideAId = cast[1]?.id ?? 'captain-joke'
@@ -191,7 +194,7 @@ export function buildFakeTurnResult(roomCode = 'R327', stageId = 'classroom-r301
 }
 
 export function buildFakeLiveDemoPayload(stageId = 'rooftop-mookata') {
-  const stageView = stages.find((s) => s.spec.id === stageId) ?? stages[0]
+  const stageView = FAKE_STAGES.find((s) => s.spec.id === stageId) ?? FAKE_STAGES[0]
   const lead = stageView?.spec.cast[0]
   const sideA = stageView?.spec.cast[1]
   const sideB = stageView?.spec.cast[2]

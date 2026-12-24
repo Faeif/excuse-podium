@@ -84,9 +84,9 @@ const NOTHING: LibraryView = {
 /** What there is to use right now. */
 export const ownIn = (library: OwnLibrary) => (typeof library === 'object' ? library : NOTHING)
 
-/** The pictures somebody brought themselves. */
-export function useLibrary(isSignedIn: boolean) {
-  const [state, setState] = useState<OwnLibrary>(isSignedIn ? 'loading' : 'signed-out')
+/** The pictures somebody brought themselves. `undefined`: not known yet who this is. */
+export function useLibrary(isSignedIn: boolean | undefined) {
+  const [state, setState] = useState<OwnLibrary>(isSignedIn === false ? 'signed-out' : 'loading')
   const refresh = useCallback(async () => {
     try {
       setState(LibraryView.parse(await (await call('')).json()))
@@ -96,6 +96,7 @@ export function useLibrary(isSignedIn: boolean) {
   }, [])
   useEffect(() => {
     if (isSignedIn) void refresh()
+    else if (isSignedIn === false) setState('signed-out')
   }, [isSignedIn, refresh])
   return { state, refresh }
 }

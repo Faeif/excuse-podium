@@ -1,0 +1,66 @@
+import { z } from 'zod'
+import { cleanSingleLineText } from './player.ts'
+import { ListedStory } from './storyListing.ts'
+
+export const CREATOR_LIMITS = { name: 24, greeting: 120 } as const
+
+/** What somebody chooses to be known by. Never filled in from their account. */
+export const CreatorProfile = z
+  .object({
+    name: cleanSingleLineText(2, CREATOR_LIMITS.name),
+    /** A character of the game: nobody's own photo ends up here. */
+    face: z.string().regex(/^(?:avatar|cast|character)(?:\.[a-z0-9-]+)+$/),
+    greeting: cleanSingleLineText(2, CREATOR_LIMITS.greeting),
+    /** The story shown first. */
+    pinned: z.uuid().nullable().default(null),
+  })
+  .strict()
+export type CreatorProfile = z.infer<typeof CreatorProfile>
+
+export const OwnCreator = CreatorProfile.extend({ id: z.uuid() }).strict().nullable()
+export type OwnCreator = z.infer<typeof OwnCreator>
+
+const Total = z.number().int().nonnegative()
+/** What a present costs, where presents can be given. */
+const Price = z.number().int().positive().nullable()
+
+export const CreatorPage = CreatorProfile.extend({
+  id: z.uuid(),
+  followers: Total,
+  plays: Total,
+  hearts: Total,
+  isFollowing: z.boolean(),
+  isMine: z.boolean(),
+  gift: Price,
+  stories: z.array(ListedStory),
+}).strict()
+export type CreatorPage = z.infer<typeof CreatorPage>
+
+export const CreatorRanking = z.array(
+  CreatorProfile.pick({ name: true, face: true })
+    .extend({ id: z.uuid(), stories: Total, followers: Total })
+    .strict(),
+)
+export type CreatorRanking = z.infer<typeof CreatorRanking>
+
+/** What people think of one story, and where the one who asks stands. */
+export const StoryStanding = z
+  .object({
+    creator: CreatorProfile.pick({ name: true, face: true, greeting: true })
+      .extend({ id: z.uuid(), followers: Total })
+      .strict()
+      .nullable(),
+    hearts: Total,
+    isHearted: z.boolean(),
+    isFollowing: z.boolean(),
+    isMine: z.boolean(),
+    gift: Price,
+  })
+  .strict()
+export type StoryStanding = z.infer<typeof StoryStanding>
+
+export const GiftResult = z.object({ paidBalance: Total }).strict()
+export type GiftResult = z.infer<typeof GiftResult>
+
+export const PopularStories = z.array(z.object({ id: z.string(), plays: Total }).strict())
+export type PopularStories = z.infer<typeof PopularStories>

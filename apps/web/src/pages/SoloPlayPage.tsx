@@ -8,6 +8,7 @@ import { SoloEnding } from '../features/solo/SoloEnding.tsx'
 import { StoryTeller } from '../features/solo/StoryTeller.tsx'
 import { storyPath } from '../features/solo/storyPath.ts'
 import { type SoloGame, useSoloGame } from '../features/solo/useSoloGame.ts'
+import { Curtain } from '../ui/Curtain.tsx'
 import { Button, buttonClass, StageFrame } from '../ui/index.ts'
 
 export function SoloPlayPage() {
@@ -28,8 +29,15 @@ export function SoloPlayer({ id, home, isDraft = false }: SoloPlayerProps) {
   const solo = useSoloGame(id, isDraft)
   const { game, restart } = solo
 
-  if (game.status === 'playing') {
-    return <Playing id={id} home={home} isDraft={isDraft} game={game} solo={solo} />
+  if (game.status === 'playing' || game.status === 'loading') {
+    return (
+      <>
+        <Curtain label={t('loading')} isOpen={game.status === 'playing'} />
+        {game.status === 'playing' && (
+          <Playing id={id} home={home} isDraft={isDraft} game={game} solo={solo} />
+        )}
+      </>
+    )
   }
   return (
     <StageFrame>

@@ -414,6 +414,30 @@ test('a drawing starts from pictures of the game and their own, and the next goe
 }) => {
   const orders: DrawOrder[] = []
   await library(page, { orders })
+  await page.route('**/api/billing/wallet', (route) => {
+    const paidBalance = 80 - 25 * orders.length
+    const wallet = {
+      paidBalance,
+      promoBalance: 0,
+      totalBalance: paidBalance,
+      aiTrialBalance: 0,
+      liveMinutesRemaining: 0,
+      promoExpiresAt: null,
+      canClaimDaily: false,
+      checkinStreak: 0,
+      firstTopupAvailable: false,
+      passActiveUntil: null,
+    }
+    return route.fulfill({ json: { wallet, costs: { voiceNote: 2 } } })
+  })
+  let showPicture = () => {}
+  const isShown = new Promise<void>((done) => {
+    showPicture = done
+  })
+  await page.route('**/api/pictures/**/neutral-1024.webp', async (route) => {
+    await isShown
+    return route.fallback()
+  })
   await page.goto('/library')
   await page.getByRole('button', { name: 'วาดตัวละครด้วย AI' }).click()
   const dialog = page.getByRole('dialog', { name: 'วาดตัวละครใหม่' })
@@ -444,6 +468,9 @@ test('a drawing starts from pictures of the game and their own, and the next goe
   await shot(page, 'refs-form')
   expect(await dialog.evaluate((it) => it.scrollWidth <= it.clientWidth)).toBe(true)
   await dialog.getByRole('button', { name: 'วาดเลย · 25 เหรียญ' }).click()
+  await expect(dialog.getByRole('status')).toHaveText('กำลังเปิดรูป…')
+  showPicture()
+  await expect(dialog.getByRole('status')).toHaveCount(0)
   await dialog.getByRole('button', { name: 'วาดต่อจากรูปนี้' }).click()
   await expect(dialog.getByRole('img', { name: 'ภาพ 1: เจคนใหม่' })).toBeVisible()
   await expect(dialog.getByRole('button', { name: 'วาดใหม่อีกแบบ · 17 เหรียญ' })).toBeDisabled()
@@ -458,6 +485,8 @@ test('a drawing starts from pictures of the game and their own, and the next goe
   ])
   await dialog.getByRole('button', { name: 'ปิด' }).first().click()
 
+  // The balance in the menu went down without opening the page again.
+  await expect(page.getByRole('button', { name: /กระเป๋าเหรียญ 55 เหรียญ/ })).toBeVisible()
   await page.getByRole('button', { name: 'กระดาน' }).click()
   const cards = page.getByRole('list', { name: 'กระดานรูป' }).getByRole('listitem')
   await expect(cards).toHaveCount(4)

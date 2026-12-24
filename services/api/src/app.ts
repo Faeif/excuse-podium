@@ -29,6 +29,7 @@ import {
   findPublishedStory,
   registerCreatedStoryRoutes,
 } from './routes/createdStories.ts'
+import { registerCreatorRoutes } from './routes/creators.ts'
 import { registerDrawRoutes } from './routes/draw.ts'
 import { findPublishedEpisode, registerEpisodeRoutes } from './routes/episodes.ts'
 import { registerLibraryRoutes } from './routes/library.ts'
@@ -210,6 +211,7 @@ export function createApp(deps: AppDeps) {
     registerAgeRoutes(app, { pool, getUserId })
     const { STORY_REVIEWERS: reviewers, ROOM_TOKEN_SECRET: secret } = env
     registerStoryListingRoutes(app, { pool, getUserId, reviewers, secret })
+    registerCreatorRoutes(app, { pool, getUserId, walletStore: deps.billing?.walletStore })
   }
   registerLibraryRoutes(app, { pool: deps.pool, files, getAuthUserId: getUserId, limitsOf })
   const drawRules = loadDrawRules()

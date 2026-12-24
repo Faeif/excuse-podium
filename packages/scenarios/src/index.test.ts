@@ -29,6 +29,22 @@ test('every language offers the same challenges and twists, in its own words', (
   expect(JSON.stringify(en)).not.toMatch(/\p{Script=Thai}/u)
 })
 
+test('every stage speaks both languages, and its English has no Thai in it', () => {
+  for (const { spec, content } of loadScenarios().stages) {
+    expect(content.en, spec.id).toBeDefined()
+    expect(JSON.stringify(content.en)).not.toMatch(/\p{Script=Thai}/u)
+    expect(JSON.stringify(content.en)).not.toBe(JSON.stringify(content.th))
+  }
+})
+
+test('a stage without one of its languages is rejected', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'scn-'))
+  onTestFinished(() => rmSync(dir, { recursive: true }))
+  cpSync(SCENARIOS_DIR, dir, { recursive: true, filter: (p) => !p.includes('node_modules') })
+  rmSync(join(dir, 'stages', 'dorm-night', 'en.json'))
+  expect(() => loadScenarios(dir)).toThrow(/dorm-night: no text in en/)
+})
+
 test('content that drifts from stage.json is rejected', () => {
   const dir = mkdtempSync(join(tmpdir(), 'scn-'))
   onTestFinished(() => rmSync(dir, { recursive: true }))

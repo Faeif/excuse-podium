@@ -7,6 +7,7 @@ import {
   StageContent,
   StageSpec,
 } from '@ep/contracts'
+import { normalizeLocale } from '@ep/i18n'
 import enDeck from '../../../packages/scenarios/deck/en.json' with { type: 'json' }
 import thDeck from '../../../packages/scenarios/deck/th.json' with { type: 'json' }
 
@@ -14,7 +15,7 @@ const specs = import.meta.glob('../../../packages/scenarios/stages/*/stage.json'
   eager: true,
   import: 'default',
 })
-const texts = import.meta.glob('../../../packages/scenarios/stages/*/th.json', {
+const texts = import.meta.glob('../../../packages/scenarios/stages/*/{th,en}.json', {
   eager: true,
   import: 'default',
 })
@@ -28,18 +29,25 @@ export const gameDecks: Record<Locale, DeckContent> = {
 
 const DEFAULT_STAGE_ID = 'classroom-r301'
 
-export const stages: StageView[] = Object.entries(specs)
-  .map(([path, raw]) => ({
-    spec: StageSpec.parse(raw),
-    text: StageContent.parse(texts[path.replace('stage.json', 'th.json')]),
-  }))
-  .sort((a, b) => {
-    if (a.spec.id === DEFAULT_STAGE_ID) return -1
-    if (b.spec.id === DEFAULT_STAGE_ID) return 1
-    return a.spec.id.localeCompare(b.spec.id)
-  })
+const viewsIn = (locale: Locale): StageView[] =>
+  Object.entries(specs)
+    .map(([path, raw]) => ({
+      spec: StageSpec.parse(raw),
+      text: StageContent.parse(texts[path.replace('stage.json', `${locale}.json`)]),
+    }))
+    .sort((a, b) => {
+      if (a.spec.id === DEFAULT_STAGE_ID) return -1
+      if (b.spec.id === DEFAULT_STAGE_ID) return 1
+      return a.spec.id.localeCompare(b.spec.id)
+    })
 
-type RoomStage = Pick<RoomSnapshot, 'stageId' | 'customEpisode'>
+const views: Record<Locale, StageView[]> = { th: viewsIn('th'), en: viewsIn('en') }
+
+/** The words of a stage exist per language, so nobody gets them without saying which one. */
+export const stagesIn = (language: string): StageView[] => views[normalizeLocale(language)]
+export const stageSpecs: StageSpec[] = views.th.map(({ spec }) => spec)
+
+type RoomStage = Pick<RoomSnapshot, 'stageId' | 'customEpisode' | 'locale'>
 
 const createdSituations = (episode: SharedEpisode): Record<string, string> =>
   Object.fromEntries(episodeSituations(episode).map((text, index) => [`s${index + 1}`, text]))
@@ -64,8 +72,9 @@ function createdStageView(episode: SharedEpisode): StageView {
   }
 }
 
-export function stageViewFor({ stageId, customEpisode }: RoomStage): StageView | undefined {
+export function stageViewFor({ stageId, customEpisode, locale }: RoomStage): StageView | undefined {
   if (customEpisode) return createdStageView(customEpisode)
+  const stages = stagesIn(locale)
   return stages.find((stage) => stage.spec.id === stageId) ?? stages[0]
 }
 
@@ -76,7 +85,9 @@ export function situationText(
     return createdSituations(room.customEpisode)[room.situationId ?? 's1']
   }
   if (!room.situationId) return undefined
-  return stages.find((stage) => stage.spec.id === room.stageId)?.text.situations[room.situationId]
+  return stagesIn(room.locale).find((stage) => stage.spec.id === room.stageId)?.text.situations[
+    room.situationId
+  ]
 }
 
 export function twistText(room: Pick<RoomSnapshot, 'twistId' | 'locale'>): string | undefined {

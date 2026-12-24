@@ -8,7 +8,9 @@ import {
   type StoryListing,
   type StoryReport,
 } from '@ep/contracts'
+import type { CommunityRules } from '@ep/scenarios'
 import type { Pool, PoolClient } from 'pg'
+import { genresApart } from '../domain/genresApart.ts'
 import { AppError } from '../lib/errors.ts'
 
 const PAGE_SIZE = 24
@@ -74,35 +76,76 @@ export async function relist(db: PoolClient, slug: string, version: number): Pro
   if (rows[0]?.state === 'blocked') throw new AppError(422, 'CONTENT_REFUSED')
 }
 
-interface Wanted {
+export interface Wanted {
   locale: string
-  after: { at: string; slug: string } | null
+  /** Where the page before stopped. Everybody's order stays as it was at `asOf` while they scroll. */
+  after: { asOf: string; score: number; slug: string } | null
   withAdult: boolean
+  sort: 'hot' | 'new'
+  genre?: string | undefined
+  creator?: string | undefined
+  /** Only creators this person follows. */
+  follower?: string | undefined
 }
 
-export async function listedStories(pool: Pool, wanted: Wanted): Promise<ListedPage> {
-  const { locale, after, withAdult } = wanted
-  const { rows } = await pool.query(
-    `SELECT l.slug,v.story,
-       to_char(l.decided_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS at,
-       (SELECT count(*)::int FROM story_plays p WHERE p.slug=l.slug::text) AS plays
-     FROM story_listings l JOIN created_story_versions v ON v.slug=l.slug AND v.version=l.version
-     WHERE l.state='listed' AND v.story->>'locale'=$1
-       AND ($2 OR COALESCE(v.story->>'adult','false')='false')
-       AND ($3::timestamptz IS NULL OR (l.decided_at,l.slug)<($3::timestamptz,$4::uuid))
-     ORDER BY l.decided_at DESC,l.slug DESC LIMIT ${PAGE_SIZE + 1}`,
-    [locale, withAdult, after?.at ?? null, after?.slug ?? null],
-  )
+/**
+ * A story starts high because it is new and sinks with time, unless people finish and like it.
+ * shortcut: works out every listed story on each request, keep the scores when there are thousands.
+ */
+const RANKED = `SELECT l.slug,l.version,l.author_id,p.plays,h.hearts,t.as_of,
+    (CASE WHEN $6='new' THEN extract(epoch FROM l.decided_at)
+     ELSE (1+p.plays*$7::float8+p.finished*$8::float8+h.hearts*$9::float8)
+       / power(extract(epoch FROM t.as_of-l.decided_at)::float8/3600+2,$10::float8) END)::float8 AS score
+  FROM story_listings l
+  CROSS JOIN (SELECT COALESCE($3::timestamptz,now()) AS as_of) t
+  CROSS JOIN LATERAL (SELECT count(*)::int AS plays,
+      count(ending) FILTER (WHERE updated_at<=t.as_of)::int AS finished
+    FROM story_plays WHERE slug=l.slug::text AND started_at<=t.as_of) p
+  CROSS JOIN LATERAL (SELECT count(*)::int AS hearts
+    FROM story_hearts WHERE slug=l.slug AND created_at<=t.as_of) h
+  WHERE l.state='listed' AND l.decided_at<=t.as_of`
+
+const PAGE = `SELECT r.slug,r.plays,r.hearts,r.score::text AS score,v.story,
+    to_char(r.as_of AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS as_of,
+    CASE WHEN c.id IS NOT NULL
+      THEN json_build_object('id',c.id,'name',c.name,'face',c.face) END AS creator
+  FROM (${RANKED}) r
+  JOIN created_story_versions v ON v.slug=r.slug AND v.version=r.version
+  LEFT JOIN creators c ON c.user_id=r.author_id
+  WHERE v.story->>'locale'=$1
+    AND ($2 OR COALESCE(v.story->>'adult','false')='false')
+    AND ($4::float8 IS NULL OR (r.score,r.slug)<($4::float8,$5::uuid))
+    AND ($11::text IS NULL OR v.story->>'genre'=$11)
+    AND ($12::uuid IS NULL OR c.id=$12)
+    AND ($13::text IS NULL OR EXISTS
+      (SELECT 1 FROM creator_followers f WHERE f.creator_id=c.id AND f.user_id=$13))
+  ORDER BY r.score DESC,r.slug DESC LIMIT ${PAGE_SIZE + 1}`
+
+export async function listedStories(
+  pool: Pool,
+  { locale, after, withAdult, sort, genre, creator, follower }: Wanted,
+  { play, finish, heart, gravity }: CommunityRules['ranking'],
+): Promise<ListedPage> {
+  const place = [after?.asOf, after?.score, after?.slug]
+  const worth = [play, finish, heart, gravity]
+  const { rows } = await pool.query(PAGE, [
+    ...[locale, withAdult, ...place, sort, ...worth],
+    ...[genre, creator, follower],
+  ])
   const page = rows.slice(0, PAGE_SIZE)
   const last = rows.length > PAGE_SIZE ? page.at(-1) : undefined
+  const stories = page.map(toCard)
   return {
-    stories: page.map(({ slug, story, plays }) => toCard(slug, CreatedStory.parse(story), plays)),
-    next: last ? `${last.at}_${last.slug}` : null,
+    stories: sort === 'hot' ? genresApart(stories) : stories,
+    next: last ? `${last.as_of}_${last.score}_${last.slug}` : null,
   }
 }
 
-function toCard(slug: string, story: CreatedStory, plays: number): ListedStory {
-  const { locale, title, tagline, scenes, cast, adult } = story
+type ListedRow = Pick<ListedStory, 'slug' | 'plays' | 'hearts' | 'creator'> & { story: unknown }
+
+function toCard({ slug, plays, hearts, creator, story: kept }: ListedRow): ListedStory {
+  const story = CreatedStory.parse(kept)
+  const { locale, title, tagline, scenes, cast, adult, genre } = story
   return {
     slug,
     locale,
@@ -112,7 +155,10 @@ function toCard(slug: string, story: CreatedStory, plays: number): ListedStory {
     portrait: cast[0]?.portrait as string,
     adult: adult ?? false,
     party: partyStory(slug, story) !== null,
+    genre: genre ?? null,
+    creator,
     plays,
+    hearts,
   }
 }
 

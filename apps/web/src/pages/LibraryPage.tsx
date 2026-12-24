@@ -12,10 +12,14 @@ import { StageFrame } from '../ui/index.ts'
 export function LibraryPage() {
   const { data: session, isPending } = useSession()
   // Only once it is known who this is, so that nobody is asked to sign in who already has.
-  return <StageFrame>{!isPending && <Shelves signedIn={Boolean(session?.user)} />}</StageFrame>
+  return (
+    <StageFrame>
+      <Shelves signedIn={isPending ? undefined : Boolean(session?.user)} />
+    </StageFrame>
+  )
 }
 
-function Shelves({ signedIn }: { signedIn: boolean }) {
+function Shelves({ signedIn }: { signedIn: boolean | undefined }) {
   const { t } = useTranslation('studio')
   const library = useLibrary(signedIn)
   const { libraryLook } = usePreferences()

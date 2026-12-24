@@ -32,6 +32,18 @@
       pointer-events: none;
     }
   }
+  --animate-bone: bone-in 200ms 300ms backwards, bone 1.6s 500ms ease-in-out infinite;
+  --animate-bone-still: bone-in 1ms 300ms backwards;
+  @keyframes bone-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes bone {
+    50% {
+      opacity: 0.45;
+    }
+  }
   --animate-sheen: sheen 1.8s linear infinite;
 
   /* A light that runs over the words while something is being worked on. */

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { CatalogSeasonId } from './catalog.ts'
 import { CreatedStory } from './createdStory.ts'
 import { StoryPoster } from './createdStoryApi.ts'
 import { cleanSingleLineText } from './player.ts'
@@ -31,7 +32,13 @@ export const ListedStory = StoryPoster.pick({
   adult: true,
   party: true,
 })
-  .extend({ portrait: z.string(), plays: z.number().int().nonnegative() })
+  .extend({
+    portrait: z.string(),
+    genre: CatalogSeasonId.nullable(),
+    creator: z.object({ id: z.uuid(), name: z.string(), face: z.string() }).strict().nullable(),
+    plays: z.number().int().nonnegative(),
+    hearts: z.number().int().nonnegative(),
+  })
   .strict()
 export type ListedStory = z.infer<typeof ListedStory>
 

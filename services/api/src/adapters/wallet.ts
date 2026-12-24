@@ -2,6 +2,7 @@ import type { Pool, PoolClient } from 'pg'
 import {
   buildWalletVipView,
   COIN_COSTS,
+  type CoinGift,
   type CreditCoinsInput,
   computeVipLevel,
   DAILY_CHECKIN_COINS,
@@ -317,6 +318,42 @@ export class PostgresWalletStore implements WalletStore {
         key,
       ])
       if (rows[0]) await this.settleHold(client, row, rows[0], used, spentOn)
+    })
+  }
+
+  async giveCoins(gift: CoinGift, now = new Date()): Promise<{ paidBalance: number } | null> {
+    const { from, to, key, price, arrives, refId } = gift
+    return this.withUserTx(from, async (client) => {
+      const actAs = (user: string) =>
+        client.query("SELECT set_config('app.current_user_id',$1,true)", [user])
+      const lock = async (user: string) => {
+        await actAs(user)
+        return this.ensureLockedAccount(client, user, now)
+      }
+      // Always in the same order, so two people giving to each other cannot block one another.
+      const [first, second] = from < to ? [from, to] : [to, from]
+      const locked = { [first]: await lock(first), [second]: await lock(second) }
+      const [giver, creator] = [locked[from], locked[to]]
+      if (!giver || !creator) throw new Error('a present needs two wallets')
+      const move = async (row: AccountRow, delta: number, reason: string) => {
+        await actAs(row.user_id)
+        await client.query(
+          `INSERT INTO wallet_ledger (user_id, delta_paid, reason, idempotency_key, ref_id, created_at)
+           VALUES ($1, $2, $3, $4, $5, $6)`,
+          [row.user_id, delta, reason, `${reason}:${from}:${key}`, refId, now],
+        )
+        row.paid_balance += delta
+        await this.saveAiBalances(client, row)
+      }
+      await actAs(from)
+      const given = await client.query('SELECT 1 FROM wallet_ledger WHERE idempotency_key = $1', [
+        `gift_sent:${from}:${key}`,
+      ])
+      if (given.rowCount) return { paidBalance: giver.paid_balance }
+      if (giver.paid_balance < price) return null
+      await move(giver, -price, 'gift_sent')
+      await move(creator, arrives, 'gift_received')
+      return { paidBalance: giver.paid_balance }
     })
   }
 

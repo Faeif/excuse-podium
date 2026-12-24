@@ -67,7 +67,7 @@
     "subtitle": "Somebody read every story here before it went up",
     "all": "See all",
     "create": "Make my own",
-    "more": "Show more",
+    "more": "More from players",
     "loading": "Loading stories…",
     "failed": "The stories did not load. Try opening this page again",
     "empty": "No stories here yet. Yours can be the first",
@@ -118,5 +118,56 @@
     "refuse": "Keep it off",
     "block": "Close it everywhere",
     "changed": "That did not work. The creator may have changed the story or taken it back. Open this page again and retry"
+  },
+  "creator": {
+    "by": "Made by",
+    "byName": "by {{name}}",
+    "followers": "{{count}} followers",
+    "follow": "Follow",
+    "following": "Following",
+    "heart": "{{count}} likes",
+    "mineHearts": "Your story. {{count}} people like it",
+    "publishedAs": "Published as",
+    "myPage": "My page",
+    "loading": "Opening the creator's page…",
+    "edit": "Edit my page",
+    "stopEditing": "Close",
+    "works": "{{count}} stories",
+    "none": "No stories on the public page yet",
+    "noneMine": "No stories on the public page yet. Publish one, then ask to have it listed",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "pinned": "Pinned",
+    "shelf": "Creators to follow",
+    "fromFollowed": "From people you follow",
+    "total": {
+      "followers": "followers",
+      "plays": "plays",
+      "hearts": "likes"
+    },
+    "form": {
+      "heading": "What should players call you?",
+      "hint": "Nothing from your account is used. You can also do this later",
+      "name": "Pen name",
+      "namePlaceholder": "e.g. Orange Cat Tales",
+      "face": "Your character",
+      "greeting": "The greeting on your page",
+      "hello": "Come make excuses with me",
+      "save": "Save",
+      "saving": "Saving…",
+      "failed": "Could not save. Try again",
+      "refused": "This name or greeting cannot be used. Try other words"
+    }
+  },
+  "gift": {
+    "give": "Buy a bubble tea · {{price}} coins",
+    "again": "Another one · {{price}} coins",
+    "sure": "Yes, give {{name}} {{price}} coins",
+    "sending": "Sending…",
+    "no": "No",
+    "sent": "{{name}} got the tea. Thank you!",
+    "poor": "Not enough bought coins",
+    "coins": "Get coins",
+    "failed": "That did not work. Try again, you will not pay twice"
   }
 }

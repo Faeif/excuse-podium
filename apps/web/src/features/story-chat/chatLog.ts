@@ -179,6 +179,11 @@ export function keepChat(storyId: string, log: readonly ChatEntry[]) {
   }
 }
 
+/** A talk that already changed a story belongs to that one, which has an address by now. */
+export const isAboutAnother = (log: readonly ChatEntry[]): boolean =>
+  log.some((entry) => entry.from === 'ai' && entry.steps.some(({ kind }) => kind === 'change'))
+export const forgetChat = (storyId: string) => localStorage.removeItem(keyFor(storyId))
+
 export const forAi = (log: readonly ChatEntry[]): StoryChatMessage[] =>
   log
     .map((entry) => ({

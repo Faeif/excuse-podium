@@ -186,6 +186,9 @@ export const CatalogSummaryItem = z
     leadNameTh: cleanSingleLineText(1, 48),
     leadNameEn: cleanSingleLineText(1, 48),
     leadAssetId: AssetId,
+    /** What the main character says from the poster. */
+    leadLineTh: cleanSingleLineText(1, 200),
+    leadLineEn: cleanSingleLineText(1, 200),
     endingCount: z.number().int().min(1).max(6),
     chapterCount: z.number().int().min(1).max(6),
   })

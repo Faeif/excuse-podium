@@ -14,7 +14,9 @@ import { ListingRequest } from '../community/ListingRequest.tsx'
 import { publishMyStory } from '../create/madeStories.ts'
 import { PublishedCard } from '../create/PublishedCard.tsx'
 import { SaveRejected } from '../create/savedEpisodes.ts'
+import { PenName } from '../creators/PenName.tsx'
 import { loginPath } from '../entry/returnPath.ts'
+import { GenrePicker } from './GenrePicker.tsx'
 import { type Spot, useStudioContext } from './studioContext.ts'
 
 interface PublishDialogProps {
@@ -75,6 +77,7 @@ export function PublishDialog(props: PublishDialogProps) {
       {state === 'done' && saved ? (
         <>
           <PublishedCard sharePath={`/s/${saved.slug}`} />
+          <PenName />
           <ListingRequest storyId={saved.id} />
         </>
       ) : (
@@ -96,6 +99,7 @@ export function PublishDialog(props: PublishDialogProps) {
               </Link>
             </Check>
           )}
+          <GenrePicker />
           <Switch isOn={story.remix} onChange={(remix) => edit((now) => ({ ...now, remix }))}>
             <strong className="block font-display text-label">{t('publish.remix')}</strong>
             <span className="text-caption text-cream-dim">{t('publish.remixHint')}</span>

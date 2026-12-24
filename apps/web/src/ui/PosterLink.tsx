@@ -12,12 +12,25 @@ interface PosterLinkProps {
   hook: string
   backdrop: string
   portrait: string
+  /** What the character says when somebody points at the poster or holds it. */
+  line?: string | undefined
+  /** Who made it. */
+  by?: string | null
   /** What lies over the picture. */
   children?: ReactNode
 }
 
 /** A story as a poster: its place, its main character, and what it is about. */
-export function PosterLink({ href, title, hook, backdrop, portrait, children }: PosterLinkProps) {
+export function PosterLink({
+  href,
+  title,
+  hook,
+  backdrop,
+  portrait,
+  line,
+  by,
+  children,
+}: PosterLinkProps) {
   return (
     <MotionLink
       href={href}
@@ -25,7 +38,7 @@ export function PosterLink({ href, title, hook, backdrop, portrait, children }: 
       animate="rest"
       whileHover="lift"
       whileFocus="lift"
-      whileTap={{ scale: 0.97 }}
+      whileTap="lift"
       variants={{ rest: { y: 0 }, lift: { y: -6 } }}
       transition={{ type: 'spring', stiffness: 380, damping: 22 }}
       className="group flex flex-col gap-2 rounded-card focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-cream"
@@ -48,11 +61,21 @@ export function PosterLink({ href, title, hook, backdrop, portrait, children }: 
             className="absolute inset-x-0 bottom-0 mx-auto h-[88%] origin-bottom object-contain"
           />
         )}
+        {line && (
+          <motion.span
+            aria-hidden="true"
+            variants={{ rest: { opacity: 0, scale: 0.6 }, lift: { opacity: 1, scale: 1 } }}
+            className="absolute inset-x-2 top-2 z-10 line-clamp-4 origin-bottom rounded-md border-2 border-ink bg-cream px-2 py-1.5 font-display text-caption font-bold text-ink"
+          >
+            {keepThaiWords(line)}
+          </motion.span>
+        )}
         {children}
       </div>
       <h3 className="font-display text-label font-bold text-balance text-cream">
         {keepThaiWords(title)}
       </h3>
+      {by && <p className="-mt-1 line-clamp-1 text-caption font-bold text-marquee">{by}</p>}
       <p className="line-clamp-2 text-caption text-cream-dim max-sm:hidden">
         {keepThaiWords(hook)}
       </p>

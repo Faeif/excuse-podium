@@ -48,8 +48,14 @@ test('the room watches the opening before its first round', async ({ page }) => 
   await page.getByTestId('lobby-start-btn').click()
   await expect(page.locator('[data-line]')).toContainText('เช้าวันเกิดแม่')
   expect(steps).toEqual([])
-  await page.getByRole('button', { name: 'ข้ามบทพูด' }).click()
-  await page.getByRole('button', { name: 'เริ่มรอบแรก →' }).click()
+  const begin = page.getByRole('button', { name: 'เริ่มรอบแรก →' })
+  // The lines also go on by themselves, and then there is nothing left to skip.
+  await expect(async () => {
+    if (!(await begin.isVisible()))
+      await page.getByRole('button', { name: 'ข้ามบทพูด' }).click({ timeout: 500 })
+    await expect(begin).toBeVisible({ timeout: 1000 })
+  }).toPass()
+  await begin.click()
   await expect.poll(() => steps).toEqual([{ kind: 'advance' }])
 })
 
@@ -57,7 +63,14 @@ test('between rounds the big screen shows where the best excuse took the story',
   page,
 }) => {
   const steps = await openRoom(page, sample.story)
-  await expect(page.getByText('บีม แถสำเร็จ · 640 คะแนน')).toBeVisible()
+  const stamp = page.getByText('บีม แถสำเร็จ · 640 คะแนน')
+  await expect(stamp).toBeVisible()
+  // The stamp lands with a bounce, so its place is asked for again until it rests.
+  await expect(async () => {
+    const seal = await stamp.boundingBox()
+    const back = await page.getByRole('button', { name: 'บทก่อนหน้า' }).boundingBox()
+    expect((seal?.y ?? 0) + (seal?.height ?? 0)).toBeLessThanOrEqual(back?.y ?? 0)
+  }).toPass({ timeout: 4000 })
   await expect(page.getByRole('heading', { name: 'จะเอาเค้กที่ไหนมาแทน' })).toBeVisible()
   await shot(page, 'between')
   await page.getByRole('button', { name: 'ไปรอบต่อไป →' }).click()

@@ -3,6 +3,7 @@ import { CAST_POSES, type OwnPicture, ownAsset, type PictureKind } from '@ep/con
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
+import { PosterBones } from '../../ui/Bones.tsx'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { loginPath } from '../entry/returnPath.ts'
 import { DrawDialog } from './DrawDialog.tsx'
@@ -17,6 +18,11 @@ interface OwnPicturesProps {
   value?: string | undefined
   /** Without this they are only shown and looked after. */
   onPick?: (asset: string, name: string) => void
+}
+
+const GRID = {
+  place: 'grid gap-3 grid-cols-2 md:grid-cols-4',
+  character: 'grid gap-3 grid-cols-2 sm:grid-cols-3 md:grid-cols-5',
 }
 
 /** What somebody brought themselves, and the way to bring more. */
@@ -37,7 +43,8 @@ export function OwnPictures({ kind, library, search, value, onPick }: OwnPicture
         </Link>
       </div>
     )
-  if (state === 'loading') return <p role="status">{t('own.loading')}</p>
+  if (state === 'loading')
+    return <PosterBones label={t('own.loading')} count={5} className={GRID[kind]} />
   if (state === 'failed')
     return (
       <div role="alert" className="flex flex-col items-center gap-3 py-10">
@@ -70,9 +77,7 @@ export function OwnPictures({ kind, library, search, value, onPick }: OwnPicture
           {t(search ? 'pick.nothing' : `own.none.${kind}`)}
         </p>
       )}
-      <ul
-        className={`grid min-h-0 flex-1 content-start gap-3 overflow-y-auto p-1 ${kind === 'place' ? 'grid-cols-2 md:grid-cols-4' : 'grid-cols-2 sm:grid-cols-3 md:grid-cols-5'}`}
-      >
+      <ul className={`min-h-0 flex-1 content-start overflow-y-auto p-1 ${GRID[kind]}`}>
         {shown.map((own) => (
           <OwnTile
             key={own.id}

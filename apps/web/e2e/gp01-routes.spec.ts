@@ -6,10 +6,7 @@ test('navigates catalog -> episode detail -> create remix -> settings -> privacy
   await page.goto('/episodes')
   await expect(page.getByRole('heading', { level: 1 })).toContainText('คลังด่าน')
 
-  await page
-    .getByRole('link', { name: /ดูรายละเอียด/ })
-    .first()
-    .click()
+  await page.getByRole('region', { name: 'เล่นกับเพื่อน' }).getByRole('link').first().click()
   await expect(page).toHaveURL(/\/episodes\//)
   await expect(page.getByLabel('แผงควบคุมเพลงพื้นหลัง')).toBeVisible()
 

@@ -3,6 +3,7 @@ import { expect, type Page, test } from '@playwright/test'
 
 const slugAt = (index: number) => `77777777-7777-4777-8777-${String(index).padStart(12, '0')}`
 const SLUG = slugAt(0)
+const CREATOR = '88888888-8888-4888-8888-888888888888'
 
 const listed = (index: number, more: Partial<ListedStory> = {}): ListedStory => ({
   slug: slugAt(index),
@@ -13,6 +14,9 @@ const listed = (index: number, more: Partial<ListedStory> = {}): ListedStory => 
   portrait: index % 2 ? 'avatar.x1-cat' : 'character.market-auntie',
   adult: false,
   party: true,
+  genre: null,
+  creator: { id: CREATOR, name: 'แมวส้มเล่าเรื่อง', face: 'avatar.x1-cat' },
+  hearts: index,
   plays: index * 3,
   ...more,
 })
@@ -60,7 +64,7 @@ test('stories of players are on the episode page and all together on their own',
   })
   await page.goto('/episodes?lang=th')
   const shelf = page.getByRole('region', { name: 'เรื่องจากผู้เล่น' })
-  await expect(shelf.getByRole('listitem')).toHaveCount(6)
+  await expect(shelf.getByRole('listitem')).toHaveCount(12)
   await shelf.scrollIntoViewIfNeeded()
   await shot(page, 'made-shelf')
   await fitsTheScreen(page)
@@ -70,7 +74,7 @@ test('stories of players are on the episode page and all together on their own',
   await expect(cards).toHaveCount(24)
   await expect(cards.nth(1)).toContainText('18+')
   await shot(page, 'community')
-  await page.getByRole('button', { name: 'ดูเพิ่ม' }).click()
+  await cards.nth(23).scrollIntoViewIfNeeded()
   await expect(cards).toHaveCount(25)
   await expect(page.getByRole('button', { name: 'ดูเพิ่ม' })).toHaveCount(0)
   await fitsTheScreen(page)

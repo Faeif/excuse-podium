@@ -1,5 +1,6 @@
 import { createHmac } from 'node:crypto'
-import { Locale, ReviewDecision, StoryReport } from '@ep/contracts'
+import { CatalogSeasonId, Locale, ReviewDecision, StoryReport } from '@ep/contracts'
+import { loadCommunityRules } from '@ep/scenarios'
 import type { Context, Hono } from 'hono'
 import type { Pool, PoolClient } from 'pg'
 import { z } from 'zod'
@@ -26,9 +27,12 @@ const PageQuery = z.object({
   after: z
     .string()
     .transform((text) => text.split('_'))
-    .pipe(z.tuple([z.iso.datetime(), z.uuid()]))
-    .transform(([at, slug]) => ({ at, slug }))
+    .pipe(z.tuple([z.iso.datetime(), z.coerce.number<string>(), z.uuid()]))
+    .transform(([asOf, score, slug]) => ({ asOf, score, slug }))
     .optional(),
+  sort: z.enum(['hot', 'new']).default('hot'),
+  genre: CatalogSeasonId.optional(),
+  following: z.literal('1').optional(),
 })
 
 interface Deps {
@@ -56,14 +60,18 @@ export function registerStoryListingRoutes<E extends { Variables: { requestId: s
   app: Hono<E>,
   { pool, getUserId, reviewers, secret }: Deps,
 ): void {
+  const { ranking } = loadCommunityRules()
   const reportLimiter = new SlidingWindowLimiter(REPORTS_PER_HOUR, HOUR_MS)
 
   app.get('/api/listed-stories', async (c) => {
     const query = PageQuery.safeParse(c.req.query())
     if (!query.success) throw new AppError(400, 'BAD_REQUEST')
-    const { locale, after = null } = query.data
-    const withAdult = await isAdult(pool, await getUserId(c.req.raw))
-    return c.json(await listedStories(pool, { locale, after, withAdult }))
+    const { after = null, following, ...rest } = query.data
+    const user = await getUserId(c.req.raw)
+    if (following && !user) throw new AppError(401, 'UNAUTHORIZED')
+    const follower = following && user ? user : undefined
+    const withAdult = await isAdult(pool, user)
+    return c.json(await listedStories(pool, { ...rest, after, withAdult, follower }, ranking))
   })
   registerCreatorSide(app, { pool, getUserId, reviewers })
   app.post('/api/shared-stories/:slug/report', async (c) => {
