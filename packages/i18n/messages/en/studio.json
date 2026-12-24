@@ -365,7 +365,9 @@
       "ask_creator": "Thinking of a question",
       "read_skill": "Opening a skill",
       "play_test": "Playing it",
-      "suggest_next": "Thinking of what could come next"
+      "suggest_next": "Thinking of what could come next",
+      "draw_picture": "Drawing, about half a minute",
+      "draw_face": "Drawing a face, about half a minute"
     },
     "effort": {
       "heading": "How long to think",
@@ -438,7 +440,8 @@
       }
     },
     "left": "{{count}} coins left for the AI",
-    "topUp": "Get coins"
+    "topUp": "Get coins",
+    "drawn": "Newly drawn, and in your library"
   },
   "idea": {
     "heading": "What do you want to play?",

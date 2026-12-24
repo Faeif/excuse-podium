@@ -370,6 +370,15 @@ test('the creator sees what the AI thinks, says and does while it is at it', asy
       path: `${process.env.SHOT_DIR}/chat-${page.viewportSize()?.width}.png`,
     })
 
+  await answer({ kind: 'doing', tool: 'draw_picture' })
+  await expect(status).toHaveText('กำลังวาดภาพ ราวครึ่งนาที')
+  const asset = `own.${'7'.repeat(32)}.neutral`
+  await answer({ kind: 'picture', picture: { asset, name: 'ลุงยาม', pose: 'neutral' } })
+  await expect(page.getByRole('img', { name: 'ลุงยาม' })).toHaveAttribute(
+    'src',
+    new RegExp(`${'7'.repeat(32)}/neutral-512`),
+  )
+  await expect(page.getByText('วาดใหม่ อยู่ในคลังของคุณแล้ว')).toBeVisible()
   await answer({ kind: 'end', why: 'done', coins: 3, model: 'Quick' })
   await expect(status).toHaveCount(0)
   await page.getByRole('button', { name: /^คิด \d+ วินาที/ }).click()

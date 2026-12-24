@@ -1,10 +1,20 @@
-import { StoryChatEvent } from '@ep/contracts'
+import {
+  type DrawOrder,
+  type OwnPicture,
+  ownAsset,
+  StoryChatEvent,
+  StoryChatRequest,
+} from '@ep/contracts'
 import { blankStory } from '@ep/contracts/story-edit'
+import { loadDrawRules, loadSkills, loadStoryChatPrompt, loadStoryChatRules } from '@ep/scenarios'
 import { Hono } from 'hono'
 import { describe, expect, test, vi } from 'vitest'
 import type { ChatPurse } from '../src/adapters/chatPurse.ts'
 import { SILENCE_MS } from '../src/adapters/openRouterChat.ts'
 import { AI_TRIAL_COINS, InMemoryWalletStore } from '../src/domain/billing.ts'
+import type { Drawer } from '../src/domain/drawer.ts'
+import { GAME_SHELF } from '../src/domain/pictureLibrary.ts'
+import { chatAboutStory } from '../src/domain/storyChat.ts'
 import { parseApiEnv } from '../src/lib/env.ts'
 import { AppError } from '../src/lib/errors.ts'
 import { registerStoryChatRoutes } from '../src/routes/storyChat.ts'
@@ -67,7 +77,12 @@ const LISTED = {
 
 function setUp(
   replies: Reply[],
-  { user = 'user-1' as string | null, hasMoney = true, bought = 1000 } = {},
+  {
+    user = 'user-1' as string | null,
+    hasMoney = true,
+    bought = 1000,
+    drawer = null as Drawer | null,
+  } = {},
 ) {
   const asked: {
     messages: { role: string; content: unknown }[]
@@ -107,6 +122,8 @@ function setUp(
     purse,
     walletStore,
     getAuthUserId: async () => user,
+    drawer,
+    drawRules: loadDrawRules(),
     fetchFn: async (url, init) => {
       if (String(url).endsWith('/models')) return Response.json(LISTED)
       asked.push(JSON.parse(String(init?.body)))
@@ -135,7 +152,117 @@ function setUp(
   return { app, asked, settled, say, coins }
 }
 
+/** Says what it was asked to draw, and what each picture cost us. */
+function drawerStub(usd = 0.036) {
+  const orders: DrawOrder[] = []
+  const drawer: Drawer = {
+    prepare: async (user, key, order) => {
+      orders.push(order)
+      return { user, key, order } as never
+    },
+    // Takes a while, so that several are under way at once.
+    draw: async () => {
+      await new Promise((resolve) => setTimeout(resolve, 50))
+      return { usd, result: { error: 'CONTENT_REFUSED' } }
+    },
+  }
+  return { orders, drawer }
+}
+const drawing = (wish: string): Call => ({
+  name: 'draw_picture',
+  input: { kind: 'character', name: 'ลุงยาม', wish },
+})
+
 describe('the story chat', () => {
+  test('pictures are paid from what the message may cost, and never more than that', async () => {
+    const { orders, drawer } = drawerStub()
+    const calls = [drawing('old guard'), drawing('young guard'), drawing('third guard')]
+    const { say, asked, settled } = setUp([{ calls }, { text: 'วาดไม่ได้เลย' }], { drawer })
+    const { events } = await say({ budget: 40 })
+    expect(orders.map((order) => 'wish' in order && order.wish)).toEqual([
+      'old guard',
+      'young guard',
+    ])
+    const told = JSON.stringify(asked[1]?.messages)
+    expect(told).toContain('CONTENT_REFUSED')
+    expect(told).toMatch(/costs 17 coins and only \d are left/)
+    // Neither turned out, so only the two replies are paid, while we count what it cost us.
+    expect(events.at(-1)).toMatchObject({ kind: 'end', why: 'done', coins: 1 })
+    expect(settled[0]?.[1]).toBeCloseTo(0.074)
+  })
+
+  test('a picture that turned out is shown, usable at once, and costs its listed price', async () => {
+    const id = '0f8fad5b-d9cb-469f-a165-70867728950e'
+    const asset = ownAsset(id, 'character')
+    const own = { id, kind: 'character', name: 'ลุงยาม', poses: ['neutral'], isDrawn: true }
+    const drawer: Drawer = {
+      prepare: async (user, key, order) => ({ user, key, order }) as never,
+      draw: async () => ({ usd: 0.036, result: { id } }),
+    }
+    const replies = [
+      { calls: [drawing('old guard')] },
+      {
+        calls: [
+          {
+            name: 'put_character',
+            input: { id: 'guard', name: 'ลุงยาม', portrait: asset, about: 'เฝ้าตึก' },
+          },
+        ],
+      },
+      { text: 'ได้ลุงยามแล้ว' },
+    ]
+    const events: StoryChatEvent[] = []
+    let round = 0
+    const rules = loadStoryChatRules()
+    const result = await chatAboutStory(
+      StoryChatRequest.parse({ story: titled, text: 'อยากได้ลุงยาม' }),
+      {
+        apiKey: 'test-key',
+        model: { id: MODEL, name: 'Haiku', input: 1e-7, output: 1e-7, canThink: false },
+        prompt: loadStoryChatPrompt(),
+        rules,
+        skills: loadSkills(),
+        shelf: GAME_SHELF,
+        drawing: {
+          drawer,
+          rules: loadDrawRules(),
+          usdPerCoin: rules.usdPerCoin,
+          user: 'user-1',
+          listOwn: async () => [own as OwnPicture],
+        },
+        budgetUsd: 60 * rules.usdPerCoin,
+        signal: AbortSignal.timeout(5000),
+        fetchFn: async () => streamed(replies[round++] ?? {}),
+        send: (event) => void events.push(event),
+        onFailure: () => {},
+      },
+    )
+    expect(events).toContainEqual({
+      kind: 'picture',
+      picture: { asset, name: 'ลุงยาม', pose: 'neutral' },
+    })
+    expect(events.some((event) => event.kind === 'tool' && event.name === 'put_character')).toBe(
+      true,
+    )
+    expect(result.pictures.costUsd).toBeCloseTo(0.036)
+    expect(result.pictures.priceUsd).toBeCloseTo(17 * rules.usdPerCoin)
+  })
+
+  test('nothing can be drawn while planning, or where no drawing is set up', async () => {
+    const { orders, drawer } = drawerStub()
+    const names = async (more: { drawer: Drawer | null }, body: object) => {
+      const { say, asked } = setUp([{ text: 'ได้' }], more)
+      await say(body)
+      return asked[0]?.tools.map((tool) => tool.function.name)
+    }
+    expect(await names({ drawer }, { mode: 'plan' })).not.toContain('draw_picture')
+    expect(await names({ drawer: null }, {})).not.toContain('draw_picture')
+    expect(await names({ drawer }, {})).toEqual(
+      expect.arrayContaining(['draw_picture', 'draw_face']),
+    )
+    expect(orders).toEqual([])
+  })
+
   test('sends each change on, tells the AI what was refused, and charges what it cost', async () => {
     const { say, asked, settled } = setUp([
       {

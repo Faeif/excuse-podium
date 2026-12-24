@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { CreatedStory } from './createdStory.ts'
 import { Slug } from './scenario.ts'
+import { CastPose } from './turn.ts'
 
 export const RECIPE_IDS = [
   'caught',
@@ -93,6 +94,12 @@ export const Played = z
 
 export type Played = z.infer<typeof Played>
 
+/** A picture drawn while they talked, by the name a story uses for it. */
+export const DrawnPicture = z
+  .object({ asset: z.string().max(100), name: z.string(), pose: CastPose })
+  .strict()
+export type DrawnPicture = z.infer<typeof DrawnPicture>
+
 /** What the creator could ask for next, in their own words. */
 export const NextIdeas = z.array(z.string().trim().min(1).max(100)).min(1).max(3)
 
@@ -144,6 +151,8 @@ export const StoryChatEvent = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('skill'), skill: SkillId }).strict(),
   z.object({ kind: z.literal('played'), played: Played }).strict(),
   z.object({ kind: z.literal('next'), ideas: NextIdeas }).strict(),
+  /** It had this drawn, and it is in the creator's library now. */
+  z.object({ kind: z.literal('picture'), picture: DrawnPicture }).strict(),
   z
     .object({
       kind: z.literal('end'),

@@ -10,6 +10,8 @@ const perKind = <T extends z.ZodType>(item: T) => z.strictObject({ character: it
 export const DrawRules = z.strictObject({
   timeoutMs: Count,
   perHour: Count,
+  /** How many the AI may have drawn for one message in the chat. */
+  perMessage: Count,
   models: z
     .array(
       z.strictObject({

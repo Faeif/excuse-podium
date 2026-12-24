@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { type ChatModels, type StoryChatEvent, StoryChatRequest } from '@ep/contracts'
-import { loadSkills, loadStoryChatPrompt, loadStoryChatRules } from '@ep/scenarios'
+import { type DrawRules, loadSkills, loadStoryChatPrompt, loadStoryChatRules } from '@ep/scenarios'
 import type { Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { stream } from 'hono/streaming'
@@ -9,6 +9,7 @@ import type { ChatPurse } from '../adapters/chatPurse.ts'
 import { modelList, type PricedModel } from '../adapters/openRouterChat.ts'
 import { withUserScope } from '../adapters/postgres.ts'
 import type { WalletStore } from '../domain/billing.ts'
+import type { Drawer } from '../domain/drawer.ts'
 import { listOwn } from '../domain/ownPictures.ts'
 import { shelfWith } from '../domain/pictureLibrary.ts'
 import { chatAboutStory, type StoryChatResult } from '../domain/storyChat.ts'
@@ -30,6 +31,8 @@ export interface StoryChatRouteDeps {
   purse?: ChatPurse | undefined
   walletStore?: Pick<WalletStore, 'holdAiCoins' | 'settleAiCoins'> | undefined
   getAuthUserId?: ((req: Request) => Promise<string | null>) | undefined
+  drawer?: Drawer | null
+  drawRules?: DrawRules
 }
 
 const priceOf = (model: PricedModel, tokens: { input: number; output: number }) =>
@@ -37,8 +40,9 @@ const priceOf = (model: PricedModel, tokens: { input: number; output: number }) 
 
 export function registerStoryChatRoutes(
   app: Hono<{ Variables: { requestId: string } }>,
-  { env, logger, fetchFn = fetch, pool, purse, walletStore, getAuthUserId }: StoryChatRouteDeps,
+  deps: StoryChatRouteDeps,
 ): void {
+  const { env, logger, fetchFn = fetch, pool, purse, walletStore, getAuthUserId } = deps
   const rules = loadStoryChatRules()
   const prompt = loadStoryChatPrompt()
   const skills = loadSkills()
@@ -131,9 +135,16 @@ export function registerStoryChatRoutes(
         if (held === 0) return void (await end('no-coins'))
         const budgetUsd = held * rules.usdPerCoin
         if (!(await purse.hold(budgetUsd))) return void (await end('day-full'))
-        const own = pool ? await withUserScope(pool, user, (db) => listOwn(db, user)) : []
+        const ownPictures = async () =>
+          pool ? withUserScope(pool, user, (db) => listOwn(db, user)) : []
+        const { drawer, drawRules } = deps
+        const { usdPerCoin } = rules
         const result = await chatAboutStory(request, {
-          shelf: shelfWith(own),
+          shelf: shelfWith(await ownPictures()),
+          drawing:
+            drawer && drawRules
+              ? { drawer, rules: drawRules, usdPerCoin, user, listOwn: ownPictures }
+              : undefined,
           apiKey,
           model,
           prompt,
@@ -149,10 +160,11 @@ export function registerStoryChatRoutes(
               'story_chat_failed',
             ),
         })
-        await purse.settle(budgetUsd, result.usd)
+        const { usd, pictures } = result
+        await purse.settle(budgetUsd, usd + pictures.costUsd)
         await record(user, model.id, request.recipe, Math.round(performance.now() - start), result)
         // An answer that broke is on us.
-        used = result.why === 'failed' ? 0 : Math.min(held, inCoins(result.usd))
+        used = result.why === 'failed' ? 0 : Math.min(held, inCoins(usd + pictures.priceUsd))
         const isBroke = result.why === 'budget' && held < wish
         await end(isBroke ? 'no-coins' : result.why, used)
       } finally {

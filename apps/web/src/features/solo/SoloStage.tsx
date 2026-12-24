@@ -153,7 +153,7 @@ export function SoloStage({
               speakerId={speaker?.who ?? null}
               isSpeaking={isSpeaking && speaker?.who === who}
               getVoiceRmsLevel={getVoiceRmsLevel}
-              className="absolute inset-x-0 top-0 h-full min-h-96 md:h-[calc(100dvh-5rem)]"
+              className="absolute inset-x-0 top-0 h-[calc(100%+3.5rem)] min-h-96 md:h-[calc(100dvh-5rem)]"
             />
           </div>
         )}
