@@ -14,17 +14,25 @@ interface ChatPanelProps extends ComposerProps, Omit<AnswerActions, 'onRetry' | 
 const NEAR_END_PX = 80
 
 /** Follows what is being written, until the reader scrolls up to read something else. */
-function useFollow(news: unknown) {
+function useFollow(news: readonly unknown[]) {
   const list = useRef<HTMLDivElement>(null)
+  const wasAt = useRef(0)
   const [isFollowing, setIsFollowing] = useState(true)
   const toEnd = () => list.current?.scrollTo({ top: list.current.scrollHeight })
   // biome-ignore lint/correctness/useExhaustiveDependencies: anything new in the log scrolls it
   useEffect(() => {
     if (isFollowing) toEnd()
   }, [news, isFollowing])
+  // Whoever sends something wants to see the answer.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new message, not a longer one
+  useEffect(() => setIsFollowing(true), [news.length])
   const onScroll = () => {
     const box = list.current
-    if (box) setIsFollowing(box.scrollHeight - box.scrollTop - box.clientHeight < NEAR_END_PX)
+    if (!box) return
+    const isNearEnd = box.scrollHeight - box.scrollTop - box.clientHeight < NEAR_END_PX
+    // Text that grows faster than it scrolls also leaves the end behind. Only going up is a reader.
+    if (isNearEnd || box.scrollTop < wasAt.current) setIsFollowing(isNearEnd)
+    wasAt.current = box.scrollTop
   }
   return { list, onScroll, isFollowing, follow: () => setIsFollowing(true) }
 }

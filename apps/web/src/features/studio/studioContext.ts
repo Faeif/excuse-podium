@@ -4,6 +4,8 @@ import { createContext, useContext } from 'react'
 
 export const STUDIO_TABS = ['chat', 'scenes', 'cast', 'meters', 'endings', 'rules'] as const
 export type StudioTab = (typeof STUDIO_TABS)[number]
+export const DIRECT_PARTS = ['effects', 'moves', 'camera', 'air'] as const
+export type DirectPart = (typeof DIRECT_PARTS)[number]
 export type HandTab = Exclude<StudioTab, 'chat'>
 
 /** What the creator is working on. The stage, the map and the panel all follow it. */
@@ -15,8 +17,14 @@ export interface Spot {
   line: number
   cast: string
   ending: string
-  /** The panel shows how the chosen line is staged, instead of what is said. */
-  directing: boolean
+  /** The part of its staging the panel shows, instead of what is said. */
+  directing: DirectPart | null
+  /** Who is being moved. Empty until somebody is chosen. */
+  mover: string
+  /** The moment of the chosen line that is being worked on. */
+  frame: number
+  /** Another number plays the line. */
+  replay: number
 }
 
 interface Studio {
@@ -67,7 +75,14 @@ export function chosenLine(studio: Pick<Studio, 'story' | 'spot'>) {
 }
 
 export const moveTo = (from: Spot, to: Partial<Omit<Spot, 'hand'>>): Spot => {
-  const leaves = to.tab !== undefined && to.tab !== from.tab
-  const spot = { ...from, ...(leaves && { directing: false }), ...to }
+  const differs = (key: 'tab' | 'scene' | 'ending' | 'line') =>
+    to[key] !== undefined && to[key] !== from[key]
+  const isOtherLine = differs('scene') || differs('ending') || differs('line')
+  const spot = {
+    ...from,
+    ...(differs('tab') && { directing: null }),
+    ...((isOtherLine || differs('tab')) && { frame: 0 }),
+    ...to,
+  }
   return spot.tab === 'chat' ? spot : { ...spot, hand: spot.tab }
 }

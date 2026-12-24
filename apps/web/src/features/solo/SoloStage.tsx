@@ -7,6 +7,7 @@ import type { Cue } from '../../sfx/sfx.ts'
 import { Air, MoodTint } from '../../stage/effects/Air.tsx'
 import type { Direction } from '../../stage/effects/direct.ts'
 import { useCrowdWords, useEffectStrength } from '../../stage/effects/useEffectSettings.ts'
+import { useMoves } from '../../stage/effects/useMoves.ts'
 import { useStageEffects } from '../../stage/effects/useStageEffects.ts'
 import { SceneCast } from '../../stage/SceneCast.tsx'
 import { usePreferences } from '../settings/preferencesStore.ts'
@@ -82,6 +83,13 @@ export function SoloStage({
     words,
     onCue,
   })
+  const moves = line?.stage?.moves
+  const poses = useMoves(stage, moves, {
+    run: line,
+    ms: lineLength(line, isVoiced),
+    // Without motion, everybody is where they end up.
+    still: strength === 0 ? 1 : isHeld ? 0 : undefined,
+  })
   const sound = sceneSoundOf(place.backdrop)
   const shadow = direction?.shots?.includes('shade') && nextSpeaker(turn, beat)
   return (
@@ -138,8 +146,9 @@ export function SoloStage({
           <div data-stage="view" className="absolute inset-0 -z-10">
             <SceneCast
               actors={turn.cast.map(({ id, name, portrait }) => {
-                const pose = (id === speaker?.who && speaker?.pose) || 'neutral'
-                return { id, name, pose, asset: artFor(portrait, pose) }
+                const pose = poses[id] ?? ((id === speaker?.who && speaker?.pose) || 'neutral')
+                const isPlaced = moves?.some((move) => move.who === id) ?? false
+                return { id, name, pose, isPlaced, asset: artFor(portrait, pose) }
               })}
               speakerId={speaker?.who ?? null}
               isSpeaking={isSpeaking && speaker?.who === who}

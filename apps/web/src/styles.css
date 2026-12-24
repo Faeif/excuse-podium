@@ -50,6 +50,12 @@
   --animate-mote: mote 9s ease-in-out infinite;
   --animate-fog: fog 16s ease-in-out infinite;
 
+  --animate-playhead: playhead 1s linear forwards;
+  @keyframes playhead {
+    to {
+      transform: translateX(100%);
+    }
+  }
   @keyframes pop-in {
     from {
       transform: scale(1.8);

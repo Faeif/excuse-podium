@@ -61,7 +61,10 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
     line: 0,
     cast: '',
     ending: '',
-    directing: false,
+    directing: null,
+    mover: '',
+    frame: 0,
+    replay: 0,
   })
   const goTo = useCallback((next: Parameters<typeof moveTo>[1]) => {
     setSpot((current) => moveTo(current, next))
@@ -100,15 +103,17 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
             onPick={(tab) => goTo({ tab })}
           />
           <div
-            className={`flex min-h-0 min-w-0 shrink-0 flex-col lg:h-auto ${isChatting ? 'h-[26dvh]' : 'h-[42dvh]'}`}
+            className={`flex min-h-0 min-w-0 shrink-0 flex-col lg:h-auto ${isChatting ? 'h-[26dvh]' : spot.directing === 'moves' ? 'h-[58dvh]' : 'h-[42dvh]'}`}
           >
             <StudioStage />
-            <div className={isChatting || spot.directing ? 'max-lg:hidden' : 'contents'}>
-              <StoryMap problems={problems} />
-            </div>
+            {spot.directing !== 'moves' && (
+              <div className={isChatting || spot.directing ? 'max-lg:hidden' : 'contents'}>
+                <StoryMap problems={problems} />
+              </div>
+            )}
           </div>
           <section
-            key={`${spot.tab}-${spot.directing}`}
+            key={`${spot.tab}-${spot.directing !== null}`}
             aria-labelledby="studio-panel"
             className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto border-cream/10 bg-ink p-4 max-lg:border-t-2 lg:border-l-2"
           >

@@ -295,6 +295,68 @@ test('the rules show what friends get from the same story', async ({ page }) => 
   }
 })
 
+test('a character is moved frame by frame, by hand and in one drag', async ({ page }) => {
+  const stored = await account(page)
+  const moves = () => stored()?.scenes[0]?.lines[0]?.stage?.moves
+  const shot = async (name: string) => {
+    const dir = process.env.SHOT_DIR
+    if (dir) await page.screenshot({ path: `${dir}/${name}-${page.viewportSize()?.width}.png` })
+  }
+  await page.goto('/create/new?lang=th')
+  await page.getByLabel('บทที่ 1', { exact: true }).fill('ใครกินเค้กของแม่ไปหมดเลย บอกมาเดี๋ยวนี้!')
+  await page.getByRole('button', { name: 'กำกับบทที่ 1' }).click()
+  await page.getByRole('button', { name: 'ขยับตัวละคร' }).click()
+  const time = page.getByRole('region', { name: 'ไทม์ไลน์ของบท' })
+  const keys = time.locator('[data-key]')
+  const actor = page.locator('[data-actor]').first()
+  const left = async () => (await actor.boundingBox())?.x ?? 0
+
+  await page.getByRole('button', { name: 'เข้าจากซ้าย' }).click()
+  await expect(keys).toHaveCount(2)
+  // It plays at once, then goes back to the chosen frame.
+  await expect(page.getByTestId('mover')).toHaveCount(0)
+  await expect(page.getByTestId('mover')).toBeVisible({ timeout: 8000 })
+  const outside = await left()
+  await time.getByRole('button', { name: 'จุดถัดไป' }).click()
+  await expect.poll(left).toBeGreaterThan(outside + 100)
+  await shot('moves')
+
+  await time.getByRole('slider', { name: 'เฟรม' }).fill('30')
+  const box = (await page.getByTestId('mover').boundingBox()) as { x: number; y: number }
+  const at = { x: box.x + 60, y: box.y + 60 }
+  const settled = await left()
+  await page.mouse.move(at.x, at.y)
+  await page.mouse.down()
+  await page.mouse.move(at.x + 80, at.y + 10, { steps: 6 })
+  await page.mouse.up()
+  await expect(keys).toHaveCount(3)
+  await expect.poll(left).toBeCloseTo(settled + 80, -1)
+  await page.getByRole('button', { name: 'ตกใจโกรธ' }).click()
+  await expect.poll(() => moves()?.[0]?.keys.at(-1)).toMatchObject({ pose: 'shocked-rage' })
+  await page.getByRole('button', { name: 'ลบจุดนี้' }).click()
+  await expect(keys).toHaveCount(2)
+
+  await time.getByRole('button', { name: 'อัดการลาก' }).click()
+  await page.mouse.move(at.x, at.y)
+  await page.mouse.down()
+  for (const step of [30, 80, 20, 90]) {
+    await page.mouse.move(at.x + step, at.y + step / 2, { steps: 4 })
+    await page.waitForTimeout(120)
+  }
+  await page.mouse.up()
+  await expect(time.getByRole('button', { name: 'อัดการลาก' })).toBeVisible()
+  await expect.poll(() => keys.count()).toBeGreaterThan(3)
+  await shot('recorded')
+  await time.getByRole('button', { name: 'เล่น', exact: true }).click()
+  await expect(page.getByTestId('mover')).toHaveCount(0)
+  await time
+    .getByRole('button', { name: /หยุดเดิน/ })
+    .first()
+    .click()
+  await expect.poll(moves).toBeUndefined()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+})
+
 test('a line is directed by hand, shown at once, and given back', async ({ page }) => {
   const stored = await account(page)
   await page.goto('/create/new?lang=th')

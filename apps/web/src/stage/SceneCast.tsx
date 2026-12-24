@@ -9,6 +9,8 @@ export interface SceneActor {
   pose: CastPose
   /** Picture for a character outside the official stages. */
   asset?: string
+  /** Goes where its moves say, instead of where the stage would put it. */
+  isPlaced?: boolean
 }
 
 interface SceneCastProps {
@@ -44,34 +46,42 @@ export function SceneCast({
         {marks.map((mark, index) => {
           const actor = actors[index]
           if (!actor) return null
-          const scale = closeUp && mark.id === speakerId ? CLOSE_UP_SCALE : mark.scale
+          const { isPlaced } = actor
+          const x = isPlaced ? 0 : mark.x
+          const usual = closeUp && mark.id === speakerId ? CLOSE_UP_SCALE : mark.scale
+          const scale = isPlaced ? 1 : usual
           const offstage = { x: `${mark.x + Math.sign(mark.x) * 12}%`, y: '6%', opacity: 0 }
           return (
             <motion.div
               key={mark.id}
               data-front={mark.front}
               initial={reducedMotion ? false : { ...offstage, scale }}
-              animate={{ x: `${mark.x}%`, y: '0%', opacity: 1, scale }}
+              animate={{ x: `${x}%`, y: '0%', opacity: 1, scale }}
               exit={reducedMotion ? { opacity: 0 } : offstage}
               transition={
-                reducedMotion
+                reducedMotion || isPlaced
                   ? { duration: 0 }
                   : { type: 'spring', stiffness: 210, damping: 24, delay: mark.front ? 0 : 0.12 }
               }
               className={`absolute inset-0 flex origin-bottom items-end justify-center ${
-                mark.front ? 'z-10' : 'brightness-50 max-md:hidden'
+                mark.front ? 'z-10' : isPlaced ? '' : 'brightness-50 max-md:hidden'
               }`}
             >
-              <CastRig
-                stageId={stageId}
-                castId={actor.id}
-                castName={actor.name}
-                pose={actor.pose}
-                asset={actor.asset}
-                isSpeaking={isSpeaking && mark.id === speakerId}
-                getVoiceRmsLevel={getVoiceRmsLevel}
-                size="scene"
-              />
+              <div
+                data-actor={actor.id}
+                className="flex size-full origin-bottom items-end justify-center transition-transform duration-normal motion-reduce:transition-none"
+              >
+                <CastRig
+                  stageId={stageId}
+                  castId={actor.id}
+                  castName={actor.name}
+                  pose={actor.pose}
+                  asset={actor.asset}
+                  isSpeaking={isSpeaking && mark.id === speakerId}
+                  getVoiceRmsLevel={getVoiceRmsLevel}
+                  size="scene"
+                />
+              </div>
             </motion.div>
           )
         })}
