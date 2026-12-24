@@ -1,6 +1,7 @@
 """End-to-end turn evaluation pipeline: parallel LLM I/O + ProcessPool deterministic M_det."""
 
 import logging
+import threading
 from concurrent.futures import Future, ProcessPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
 from typing import Self
@@ -118,9 +119,9 @@ class TurnPipeline:
         self._tts = tts_client or create_tts_client(settings)
         self._audio_uploader = audio_uploader
         self._transcriber = transcriber
-        self._use_process_pool = use_process_pool
         self._max_cpu_workers = max_cpu_workers
         self._pool: ProcessPoolExecutor | None = None
+        self._pool_lock = threading.Lock()
         if use_process_pool:
             try:
                 self._pool = ProcessPoolExecutor(max_workers=max_cpu_workers)
@@ -128,14 +129,13 @@ class TurnPipeline:
                 self.close()
                 raise
 
-    def _reset_pool(self) -> None:
-        if self._pool is not None:
-            self._pool.shutdown(wait=False, cancel_futures=True)
-        self._pool = (
-            ProcessPoolExecutor(max_workers=self._max_cpu_workers)
-            if self._use_process_pool
-            else None
-        )
+    def _replace_pool(self, broken: ProcessPoolExecutor) -> None:
+        """Several turns can meet the same broken pool; only the first one replaces it."""
+        with self._pool_lock:
+            if self._pool is not broken:
+                return
+            broken.shutdown(wait=False, cancel_futures=True)
+            self._pool = ProcessPoolExecutor(max_workers=self._max_cpu_workers)
 
     def close(self) -> None:
         if self._pool is not None:
@@ -188,12 +188,13 @@ class TurnPipeline:
         )
 
         cpu_future: Future[TurnCpuEvaluation] | None = None
-        if self._pool is not None:
+        pool = self._pool
+        if pool is not None:
             try:
-                cpu_future = self._pool.submit(evaluate_turn_cpu_job, *cpu_args)
+                cpu_future = pool.submit(evaluate_turn_cpu_job, *cpu_args)
             except BrokenProcessPool:
                 logger.warning("process pool broken on submit; recreating pool and running inline")
-                self._reset_pool()
+                self._replace_pool(pool)
                 cpu_future = None
 
         try:
@@ -211,12 +212,12 @@ class TurnPipeline:
                 cpu_future.cancel()
             raise
 
-        if cpu_future is not None:
+        if pool is not None and cpu_future is not None:
             try:
                 cpu_eval = cpu_future.result(timeout=5.0)
             except BrokenProcessPool:
                 logger.warning("process pool broken on result; recreating pool and running inline")
-                self._reset_pool()
+                self._replace_pool(pool)
                 cpu_eval = evaluate_turn_cpu_job(*cpu_args)
         else:
             cpu_eval = evaluate_turn_cpu_job(*cpu_args)

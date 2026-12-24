@@ -10,6 +10,7 @@ from worker.tts import (
     DEFAULT_VOICE_PROFILES,
     SONIOX_TTS_URL,
     SonioxTTSClient,
+    TTSResult,
     create_tts_client,
     get_voice_profile,
     sanitize_expressive_text,
@@ -152,6 +153,45 @@ def test_soniox_tts_client_uses_official_url_validates_audio_content_type_and_ha
     assert fb.fallback is True
     assert fb.provider == "tts-timeout-fallback"
     assert fb.audio_key is None
+
+
+def _speak_through(answers: list[int], monkeypatch: pytest.MonkeyPatch) -> tuple[TTSResult, int]:
+    """Speaks one line while the provider answers with these statuses, the last one repeating."""
+    clock = [0.0]
+    monkeypatch.setattr("worker.tts.time.monotonic", lambda: clock[0])
+    monkeypatch.setattr("worker.tts.time.sleep", lambda s: clock.__setitem__(0, clock[0] + s))
+    asked = 0
+
+    def answer(_request: httpx.Request) -> httpx.Response:
+        nonlocal asked
+        status = answers[min(asked, len(answers) - 1)]
+        asked += 1
+        return httpx.Response(status, content=b"MP3", headers={"content-type": "audio/mpeg"})
+
+    client = SonioxTTSClient("key", http_client=httpx.Client(transport=httpx.MockTransport(answer)))
+    said = client.synthesize(text="ว่าไงนะ", cast_id="ton", object_key="rooms/R327/s1-t.mp3")
+    return said, asked
+
+
+def test_a_line_waits_for_a_free_voice_instead_of_going_silent(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    said, asked = _speak_through([429, 429, 200], monkeypatch)
+    assert said.audio_bytes == b"MP3"
+    assert asked == 3
+
+
+def test_a_line_goes_silent_when_no_voice_frees_up(monkeypatch: pytest.MonkeyPatch) -> None:
+    said, asked = _speak_through([429], monkeypatch)
+    assert said.fallback is True
+    assert said.provider == "tts-busy-fallback"
+    assert 1 < asked < 10
+
+
+def test_a_refused_line_is_not_asked_again(monkeypatch: pytest.MonkeyPatch) -> None:
+    said, asked = _speak_through([401], monkeypatch)
+    assert said.provider == "tts-error-fallback"
+    assert asked == 1
 
 
 def test_pipeline_gates_tts_key_on_upload_and_handles_tag_only_replies() -> None:
