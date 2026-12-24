@@ -12,6 +12,7 @@ import { JuryRoomClosed } from '../features/phone-jury/JuryRoomClosed.tsx'
 import { SpeakerResult } from '../features/results/SpeakerResult.tsx'
 import { SituationCard } from '../features/showtime/BroadcastChrome.tsx'
 import { ChallengePhone } from '../features/showtime/Challenge.tsx'
+import { OnlineStageCard } from '../features/showtime/OnlineStageCard.tsx'
 import { PrepPhone } from '../features/showtime/Prep.tsx'
 import { canThrowSabotage, SabotagePhone } from '../features/showtime/Sabotage.tsx'
 import { speakingOrder } from '../features/showtime/speakingOrder.ts'
@@ -20,6 +21,7 @@ import { WaitingTurn } from '../features/showtime/WaitingTurn.tsx'
 import {
   buildFakeLiveDemoPayload,
   buildFakeRoomSnapshot,
+  buildFakeTurnResult,
   FAKE_PHASE_ORDER,
   type FakeDisplayPhase,
   isFakeRoomEnabled,
@@ -342,6 +344,7 @@ export function PhoneJoinPage() {
     setJoinedPlayer(null)
   }, [])
 
+  const fakeRoomMode = qs.get('mode') === 'online' ? 'online' : 'party'
   const snapshot = useMemo(
     () =>
       fakeMode
@@ -349,9 +352,10 @@ export function PhoneJoinPage() {
             roomCode,
             stageId,
             fakePhase === 'RECORD' || fakePhase === 'LIVE' ? 'PREP' : fakePhase,
+            fakeRoomMode,
           )
         : liveStream.snapshot,
-    [fakeMode, roomCode, stageId, fakePhase, liveStream.snapshot],
+    [fakeMode, roomCode, stageId, fakePhase, fakeRoomMode, liveStream.snapshot],
   )
 
   const phonePlayer = fakeMode
@@ -514,6 +518,30 @@ export function PhoneJoinPage() {
   const bannerReconnecting = showReconnectBanner && (reconnecting || streamReconnecting)
   const bannerError = showReconnectBanner ? (reconnectError ?? streamError) : null
 
+  const isActivelyRecording =
+    !fakeMode &&
+    Boolean(snapshot) &&
+    phonePlayer?.role === 'defendant' &&
+    Boolean(recordingWindow) &&
+    Boolean(
+      snapshot?.recordingSeats.some(
+        (item) => item.seat === phonePlayer.seat && item.status === 'recording',
+      ),
+    ) &&
+    activePhase === 'SHOWTIME'
+  const showOnlineStage =
+    Boolean(snapshot) &&
+    snapshot?.mode === 'online' &&
+    activePhase === 'SHOWTIME' &&
+    !isActivelyRecording
+  const onlineStageTurn = showOnlineStage
+    ? fakeMode
+      ? buildFakeTurnResult(roomCode, stageView?.spec.id ?? stageId)
+      : snapshot?.activeDefendantSeat != null
+        ? liveStream.turnResultsBySeat[snapshot.activeDefendantSeat]
+        : undefined
+    : undefined
+
   return (
     <PhoneShell
       backgroundUrl={darkSolidPhase ? null : bgUrl}
@@ -531,8 +559,13 @@ export function PhoneJoinPage() {
       }
     >
       {activePhase !== 'LOBBY' && (
-        <header className="flex items-center justify-between gap-2">
-          <Pill tone="marquee">{t('pages.phoneJoin.roomBadge', { code: roomCode })}</Pill>
+        <header className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5">
+            <Pill tone="marquee">{t('pages.phoneJoin.roomBadge', { code: roomCode })}</Pill>
+            {snapshot?.mode === 'online' && (
+              <Pill tone="saved">{t('online.modePill', { ns: 'phone' })}</Pill>
+            )}
+          </div>
           <Pill tone="logic">{tCards(`phase.${activePhase}`)}</Pill>
         </header>
       )}
@@ -540,6 +573,15 @@ export function PhoneJoinPage() {
       {situation && SITUATION_PHASES.has(activePhase) && <SituationCard text={situation} compact />}
 
       <div className="my-auto py-4">
+        {showOnlineStage && snapshot && (
+          <OnlineStageCard
+            snapshot={snapshot}
+            situation={situation}
+            turn={onlineStageTurn}
+            castNames={stageView?.text.cast ?? {}}
+            comments={liveStream.comments}
+          />
+        )}
         {activePhase === 'RECORD' ? (
           <DefendantRecorder
             displayName={demoPayload.recorderDefendantName}

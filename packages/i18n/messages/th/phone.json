@@ -96,5 +96,20 @@
       "saved": "เชื่อก็ได้",
       "again": "ขออีก!"
     }
+  },
+  "online": {
+    "modePill": "ออนไลน์",
+    "stageEyebrow": "เวทีสด · โหมดออนไลน์",
+    "speakingNow": "กำลังแถข้ออ้างอยู่…",
+    "waitingVerdict": "กรรมการกำลังให้คะแนน…",
+    "aiScore": "กรรมการ {{score}}",
+    "mustHit": "พูดครบ: {{word}}",
+    "bannedHit": "หลุดคำต้องห้าม: {{word}}",
+    "crowdChat": "เสียงแซวในห้อง",
+    "stamp": {
+      "saved": "รอด!",
+      "cap": "แถไม่เนียน!",
+      "chaos": "ป่วนสุดขีด!"
+    }
   }
 }

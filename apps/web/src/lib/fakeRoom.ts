@@ -1,5 +1,6 @@
 import {
   GameRules,
+  type RoomMode,
   type RoomPhase,
   type RoomSnapshot,
   type SSEEvent,
@@ -49,6 +50,7 @@ export function buildFakeRoomSnapshot(
   code = 'R327',
   stageId = 'classroom-r301',
   phase: RoomPhase = 'LOBBY',
+  mode: RoomMode = 'party',
 ): RoomSnapshot {
   const rules = GameRules.parse(rulesJson)
   const now = Date.now()
@@ -56,7 +58,7 @@ export function buildFakeRoomSnapshot(
     code: /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{4}$/.test(code.toUpperCase())
       ? code.toUpperCase()
       : 'R327',
-    mode: 'party',
+    mode,
     locale: 'th',
     stageId,
     situationId: 's1',

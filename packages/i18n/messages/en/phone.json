@@ -96,5 +96,20 @@
       "saved": "I buy it",
       "again": "Encore!"
     }
+  },
+  "online": {
+    "modePill": "Online",
+    "stageEyebrow": "Live stage · Online mode",
+    "speakingNow": "Delivering their excuse…",
+    "waitingVerdict": "Judges are scoring…",
+    "aiScore": "Judges {{score}}",
+    "mustHit": "Hit: {{word}}",
+    "bannedHit": "Slipped: {{word}}",
+    "crowdChat": "Room chatter",
+    "stamp": {
+      "saved": "SAVED!",
+      "cap": "CAP!",
+      "chaos": "CHAOS!"
+    }
   }
 }
