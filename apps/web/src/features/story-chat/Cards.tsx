@@ -1,4 +1,5 @@
-import type { ChatPlan, ChatQuestion, Played, SkillId } from '@ep/contracts'
+import { assetUrl, hasAsset } from '@ep/assets'
+import type { ChatPlan, ChatQuestion, DrawnPicture, Played, SkillId } from '@ep/contracts'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
@@ -16,6 +17,27 @@ export function SkillRow({ skill }: { skill: SkillId }) {
       <span aria-hidden="true">✦ </span>
       {t('chat.usesSkill', { name: t(`chat.skill.${skill}.name`) })}
     </p>
+  )
+}
+
+/** Something new to look at, which is in the library from now on. */
+export function PictureCard({ picture: { asset, name, pose } }: { picture: DrawnPicture }) {
+  const { t } = useTranslation('studio')
+  const shown = asset.replace(/\.neutral$/, `.${pose}`)
+  const isPlace = asset === shown && !asset.endsWith('.neutral')
+  if (!hasAsset(shown)) return null
+  return (
+    <figure className="w-full max-w-64 animate-arrive overflow-hidden rounded-md border-3 border-ink bg-cream motion-reduce:animate-none">
+      <img
+        src={assetUrl(shown, 512)}
+        alt={name}
+        className={`w-full object-cover ${isPlace ? 'aspect-3/2' : 'aspect-square'}`}
+      />
+      <figcaption className="bg-ink px-3 py-2 text-caption text-cream-dim">
+        <strong className="block truncate font-display text-label text-cream">{name}</strong>
+        {t('chat.drawn')}
+      </figcaption>
+    </figure>
   )
 }
 

@@ -27,10 +27,12 @@ interface Studio {
   edit: (change: Edit, field?: string) => void
   /** Lets the stage follow what is being written. */
   onChange: (change: StoryChange) => void
+  /** The library has a new picture. */
+  onDrawn: () => void
 }
 
 /** The talk with the AI about the open story. Each answer is one step for undo. */
-export function useStoryChat({ storyId, story, edit, onChange }: Studio) {
+export function useStoryChat({ storyId, story, edit, onChange, onDrawn }: Studio) {
   const [log, setLog] = useState<readonly ChatEntry[]>(() => readChat(storyId))
   const [working, setWorking] = useState<AbortController | null>(null)
   const latest = useRef({ story, log, onChange, working })
@@ -89,6 +91,7 @@ export function useStoryChat({ storyId, story, edit, onChange }: Studio) {
         if (event.kind === 'text' || event.kind === 'thought' || event.kind === 'doing') continue
         if (event.kind !== 'tool') {
           patch(id, (entry) => addStep(entry, event, Date.now()))
+          if (event.kind === 'picture') onDrawn()
           continue
         }
         const result = runStoryTool(now, event.name, event.input, { hasPicture: hasAsset })

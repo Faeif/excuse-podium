@@ -84,7 +84,9 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
   }, [])
   const [publishing, setPublishing] = useState(false)
   const problems = useMemo(() => findStoryProblems(story), [story])
-  const { chat, offer } = useStudioChat({ studio, idea, goTo })
+  const library = useLibrary(signedIn)
+  const onDrawn = () => void library.refresh()
+  const { chat, offer } = useStudioChat({ studio, idea, goTo, onDrawn })
   const { isWorking } = chat
   const base = useMemo(
     // The AI and a hand on the same story at once would undo each other.
@@ -92,7 +94,6 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
     [story, edit, isWorking, spot, goTo],
   )
   const lineTools = useLineTools(base)
-  const library = useLibrary(signedIn)
   const context = { ...base, lineTools, library }
   const [isHelping, setHelping] = useState(false)
   const play = async () => {

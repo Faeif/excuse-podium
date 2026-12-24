@@ -31,8 +31,9 @@ export function shelfWith(own: readonly OwnPicture[]): PictureShelf {
   const listed = (wanted: PictureKind) =>
     own
       .filter(({ kind }) => kind === wanted)
-      .map(({ id, kind, name, poses }) => {
-        const faces = kind === 'character' ? ` (only drawn ${poses.join(', ')})` : ''
+      .map(({ id, kind, name, poses, isDrawn }) => {
+        const by = isDrawn ? 'drawn by AI, so far' : 'only drawn'
+        const faces = kind === 'character' ? ` (${by} ${poses.join(', ')})` : ''
         return `${ownAsset(id, kind)} = ${name}${faces}`
       })
   const [characters, places] = [listed('character'), listed('place')]

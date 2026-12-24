@@ -9,6 +9,7 @@ import type {
 import {
   ChatPlan,
   ChatQuestions,
+  DrawnPicture,
   NextIdeas,
   Played,
   RecipeId,
@@ -31,7 +32,10 @@ export type StopReason =
   Extract<StoryChatEvent, { kind: 'end' }>['why'] | 'stopped' | 'busy' | 'too-often'
 
 /** Something the AI shows or asks, besides words and changes. */
-export type Card = Extract<StoryChatEvent, { kind: 'plan' | 'ask' | 'skill' | 'played' | 'next' }>
+export type Card = Extract<
+  StoryChatEvent,
+  { kind: 'plan' | 'ask' | 'skill' | 'played' | 'next' | 'picture' }
+>
 
 /** What the AI did, in the order it did it. */
 export type Step =
@@ -67,6 +71,7 @@ function wordsOf(step: Step): string {
     )
     return `Plan: ${step.plan.summary}\n${steps.join('\n')}`
   }
+  if (step.kind === 'picture') return `Drew "${step.picture.name}": ${step.picture.asset}`
   if (step.kind === 'ask')
     return step.questions
       .map(({ question, options }) => `${question} (${options.map((o) => o.label).join(' / ')})`)
@@ -130,6 +135,7 @@ const Kept = z.array(
           z.object({ kind: z.literal('skill'), skill: SkillId }),
           z.object({ kind: z.literal('played'), played: Played }),
           z.object({ kind: z.literal('next'), ideas: NextIdeas }),
+          z.object({ kind: z.literal('picture'), picture: DrawnPicture }),
         ]),
       )
       .optional(),

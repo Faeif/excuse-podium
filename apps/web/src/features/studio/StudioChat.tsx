@@ -30,10 +30,11 @@ interface StudioChatInput {
   studio: ReturnType<typeof useStudio>
   idea: Idea | null | undefined
   goTo: (to: Parameters<typeof moveTo>[1]) => void
+  onDrawn: () => void
 }
 
 /** Lives as long as the studio, so the AI goes on while other tabs are open. */
-export function useStudioChat({ studio, idea, goTo }: StudioChatInput) {
+export function useStudioChat({ studio, idea, goTo, onDrawn }: StudioChatInput) {
   const models = useChatModels()
   const offer = models === 'loading' || models === 'off' ? null : models
   const chat = useStoryChat({
@@ -41,6 +42,7 @@ export function useStudioChat({ studio, idea, goTo }: StudioChatInput) {
     story: studio.story,
     edit: studio.edit,
     onChange: (change) => goTo(placeOf(change)),
+    onDrawn,
   })
   const waiting = useRef(idea)
   useEffect(() => {

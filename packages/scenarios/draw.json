@@ -1,6 +1,7 @@
 {
   "timeoutMs": 150000,
   "perHour": 30,
+  "perMessage": 4,
   "models": [
     {
       "id": "bytedance-seed/seedream-5-5",

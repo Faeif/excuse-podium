@@ -57,6 +57,31 @@ test('own words are judged and the character is never covered', async ({ page })
   await expect(page.getByText(/^ไม่เชื่อ!/)).toBeVisible()
 })
 
+test('the cut waist of a character is hidden behind the words', async ({ page }) => {
+  // Seen on a tall phone while a line is read, when the panel below is short.
+  await page.setViewportSize({ width: 390, height: 844 })
+  await serveSolo(page, 'classroom-r301')
+  await page.goto('/stories/classroom-r301/play?lang=th')
+  const speaker = page.locator('[data-front="true"] img')
+  // What somebody says back is read on its own, without the answers below it.
+  await readUntilAnswer(page)
+  await answers(page).first().click()
+  await next(page).waitFor()
+  await speaker.waitFor()
+
+  let hidden = Number.NaN
+  // They walk in from below, so it only counts once they stand still.
+  const isStill = async () => {
+    const before = hidden
+    const body = await speaker.boundingBox()
+    const words = await page.locator('[data-line]').boundingBox()
+    hidden = (body?.y ?? 0) + (body?.height ?? 0) - (words?.y ?? 0)
+    return Math.abs(hidden - before) < 0.5
+  }
+  await expect.poll(isStill, { intervals: [400] }).toBe(true)
+  expect(hidden).toBeGreaterThan(0)
+})
+
 test('an answer that fails to send can be sent again', async ({ page }) => {
   await serveSolo(page)
   await page.goto(`/stories/${ID}/play?lang=th`)

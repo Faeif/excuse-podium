@@ -2,7 +2,7 @@ import type { StoryChange } from '@ep/contracts/story-tools'
 import { type ReactNode, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
-import { PlanCard, PlayedCard, QuestionCard, SkillRow } from './Cards.tsx'
+import { PictureCard, PlanCard, PlayedCard, QuestionCard, SkillRow } from './Cards.tsx'
 import type { AiEntry, Step, StopReason } from './chatLog.ts'
 import { Fold } from './Fold.tsx'
 import { Rich } from './Rich.tsx'
@@ -59,6 +59,7 @@ export function Answer({
         if (block.kind === 'changes')
           return <Changes key={key} changes={block.changes} isLive={isLive} {...actions} />
         if (block.kind === 'skill') return <SkillRow key={key} skill={block.skill} />
+        if (block.kind === 'picture') return <PictureCard key={key} picture={block.picture} />
         if (block.kind === 'played') return <PlayedCard key={key} played={block.played} />
         if (block.kind === 'plan')
           return (
@@ -259,6 +260,8 @@ const TOOLS = [
   'read_skill',
   'play_test',
   'suggest_next',
+  'draw_picture',
+  'draw_face',
 ] as const
 
 /** What it is busy with right now, and for how long it has been at it. */

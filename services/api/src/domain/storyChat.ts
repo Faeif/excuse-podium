@@ -20,8 +20,15 @@ import {
   type PricedModel,
   type ToolCall,
 } from '../adapters/openRouterChat.ts'
+import {
+  type ChatDrawer,
+  DRAW_TOOLS,
+  type DrawToolName,
+  drawForChat,
+  isDrawTool,
+} from './chatDrawing.ts'
 import { isTalkTool, runTalkTool, talkTools } from './chatTools.ts'
-import { GAME_SHELF, type PictureShelf } from './pictureLibrary.ts'
+import { GAME_SHELF, type PictureShelf, shelfWith } from './pictureLibrary.ts'
 
 /** A shorter reply is not worth starting. */
 const MIN_REPLY_TOKENS = 600
@@ -43,6 +50,7 @@ const TOOLS: Record<ChatMode, object[]> = {
   plan: talking,
   auto: [...talking, ...Object.entries(STORY_TOOLS).map(([name, tool]) => describe(name, tool))],
 }
+const DRAWING = Object.entries(DRAW_TOOLS).map(([name, tool]) => describe(name, tool))
 
 function systemText(prompt: AiPrompt, skills: StoryChatDeps['skills']): string {
   return [
@@ -137,6 +145,8 @@ export interface StoryChatDeps {
   rules: StoryChatRules
   skills: Record<SkillId, Skill>
   shelf: PictureShelf
+  /** Nothing when pictures cannot be drawn here. */
+  drawing?: ChatDrawer | undefined
   budgetUsd: number
   signal: AbortSignal
   fetchFn: typeof fetch
@@ -145,8 +155,11 @@ export interface StoryChatDeps {
 }
 export interface StoryChatResult {
   why: Extract<StoryChatEvent, { kind: 'end' }>['why']
+  /** What the talk itself cost. */
   usd: number
   tokens: { input: number; output: number }
+  /** The creator pays the listed price of what they got, we pay for every try. */
+  pictures: { priceUsd: number; costUsd: number }
 }
 
 /** Lets a model work on the story, round by round, until it has nothing more to change. */
@@ -154,22 +167,48 @@ export async function chatAboutStory(
   request: StoryChatRequest,
   deps: StoryChatDeps,
 ): Promise<StoryChatResult> {
-  const { model, prompt, rules, send, skills, shelf } = deps
+  const { model, prompt, rules, send, skills } = deps
+  let { shelf } = deps
+  const artist = deps.drawing && drawForChat(deps.drawing)
   const isPlanning = request.mode === 'plan'
   const isFresh = request.story.title === PLACEHOLDER_TITLE
   const known = new Set(findStoryProblems(request.story).map(({ code, at }) => `${at}: ${code}`))
   const messages = firstMessages(request, deps)
-  const spent = { usd: 0, tokens: { input: 0, output: 0 } }
+  const pictures = { priceUsd: 0, costUsd: 0 }
+  const spent = { usd: 0, tokens: { input: 0, output: 0 }, pictures }
+  /** Money that pictures under way may still need. */
+  let promisedUsd = 0
+  const leftUsd = () => deps.budgetUsd - spent.usd - pictures.priceUsd - promisedUsd
   let { story } = request
   let hasChanged = false
   let hasSpoken = false
   let isTheirTurn = false
   let breaks = 0
 
+  let drawings: Promise<void>[] = []
+  const drawCall = async (name: DrawToolName, input: unknown) => {
+    if (!artist || isPlanning) return 'not drawn: not now'
+    const price = artist.priceOf(name, input)
+    const left = leftUsd()
+    promisedUsd += price
+    const { answer, usd, picture } = await artist.draw(name, input, left)
+    promisedUsd -= price
+    pictures.costUsd += usd
+    if (picture) pictures.priceUsd += price
+    const own = artist.ownNow()
+    if (own) shelf = shelfWith(own)
+    if (picture) send({ kind: 'picture', picture })
+    return answer
+  }
+
   const runCall = (call: ToolCall, answers: Map<string, string>) => {
     const input = parseInput(call.input)
     if (input === undefined)
       return void answers.set(call.id, 'the input was cut off or is not JSON; send less at once')
+    if (isDrawTool(call.name)) {
+      const drawn = drawCall(call.name, input).then((answer) => void answers.set(call.id, answer))
+      return void drawings.push(drawn)
+    }
     if (isTalkTool(call.name)) {
       const context = { story, skills, hasPicture: shelf.has, isPlanning }
       const { answer, event, isOver } = runTalkTool(call.name, input, context)
@@ -194,7 +233,7 @@ export async function chatAboutStory(
 
   for (let round = 0; round < rules.maxRounds; round++) {
     const readUsd = (JSON.stringify(messages).length / LETTERS_PER_TOKEN) * model.input
-    const affordable = Math.floor((deps.budgetUsd - spent.usd - readUsd) / model.output)
+    const affordable = Math.floor((leftUsd() - readUsd) / model.output)
     if (affordable < MIN_REPLY_TOKENS) return { why: 'budget', ...spent }
 
     const answers = new Map<string, string>()
@@ -202,7 +241,7 @@ export async function chatAboutStory(
       ...deps,
       effort: request.effort,
       messages,
-      tools: TOOLS[request.mode],
+      tools: [...TOOLS[request.mode], ...(artist && !isPlanning ? DRAWING : [])],
       maxTokens: Math.min(prompt.maxOutputTokens, affordable),
       temperature: prompt.temperature,
       onCall: (call) => runCall(call, answers),
@@ -214,6 +253,9 @@ export async function chatAboutStory(
       deps.onFailure(error instanceof Error ? error.message : 'unknown')
       return null
     })
+    if (drawings.length > 0) send({ kind: 'doing', tool: 'draw_picture' })
+    await Promise.all(drawings)
+    drawings = []
     if (!reply) {
       if (isTheirTurn) return { why: 'done', ...spent }
       if (deps.signal.aborted) return { why: 'too-long', ...spent }

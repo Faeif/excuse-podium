@@ -1,8 +1,9 @@
-import { loadPlans } from '@ep/scenarios'
+import { loadDrawRules, loadPlans } from '@ep/scenarios'
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import type { ChatPurse } from './adapters/chatPurse.ts'
 import { createFileStore, type FileStore } from './adapters/fileStore.ts'
+import { createDrawer } from './domain/drawer.ts'
 import { buildReadinessReport, type ProbeResult } from './domain/health.ts'
 import { clearPictures } from './domain/ownPictures.ts'
 import { planOf } from './domain/plan.ts'
@@ -205,17 +206,28 @@ export function createApp(deps: AppDeps) {
         : [],
   })
   registerLibraryRoutes(app, { pool: deps.pool, files, getAuthUserId: getUserId, limitsOf })
-  registerDrawRoutes(app, {
-    env: deps.env,
-    logger: deps.logger,
-    fetchFn: deps.fetchFn,
-    pool: deps.pool,
-    files,
-    purse: deps.chatPurse,
-    walletStore: deps.billing?.walletStore,
-    getAuthUserId: getUserId,
-    limitsOf,
-  })
+  const drawRules = loadDrawRules()
+  const drawer =
+    deps.pool && files
+      ? createDrawer({
+          env: deps.env,
+          logger: deps.logger,
+          fetchFn: deps.fetchFn ?? fetch,
+          pool: deps.pool,
+          files,
+          rules: drawRules,
+          limitsOf,
+        })
+      : null
+  if (drawer && getUserId && deps.chatPurse && deps.billing?.walletStore) {
+    registerDrawRoutes(app, {
+      drawer,
+      rules: drawRules,
+      purse: deps.chatPurse,
+      walletStore: deps.billing.walletStore,
+      getAuthUserId: getUserId,
+    })
+  }
   registerSoloRoutes(app, {
     env: deps.env,
     logger: deps.logger,
@@ -231,6 +243,8 @@ export function createApp(deps: AppDeps) {
     purse: deps.chatPurse,
     walletStore: deps.billing?.walletStore,
     getAuthUserId: getUserId,
+    drawer,
+    drawRules,
   })
   if (deps.connector && deps.pool && getUserId && deps.billing?.walletStore) {
     registerConnectorRoutes(app, {

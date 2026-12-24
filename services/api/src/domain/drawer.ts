@@ -1,0 +1,157 @@
+import { randomUUID } from 'node:crypto'
+import type { ApiErrorCode, DrawOrder, PlanLimits } from '@ep/contracts'
+import { type DrawRules, loadDrawStyle } from '@ep/scenarios'
+import type { Pool, PoolClient } from 'pg'
+import type { FileStore } from '../adapters/fileStore.ts'
+import { withUserScope } from '../adapters/postgres.ts'
+import { type ApiEnv, chatKey } from '../lib/env.ts'
+import { AppError } from '../lib/errors.ts'
+import type { Logger } from '../lib/logger.ts'
+import { drawPicture, type Subject } from './drawing.ts'
+import { lookAt, type PictureData, uploadOf } from './ownPictures.ts'
+import { readPicture } from './pictureFile.ts'
+import { COUNT_PICTURES, findPicture, keepPicture } from './pictureKeeping.ts'
+import { checkSafeText } from './textSafety.ts'
+
+const SOURCE_WIDTH = 1024
+
+export interface DrawJob {
+  user: string
+  key: string
+  order: DrawOrder
+  model: DrawRules['models'][number]
+  subject: Subject
+  limit: number
+}
+
+export interface DrawOutcome {
+  /** What it cost us, also when nothing came of it. */
+  usd: number
+  result: { id: string } | { error: ApiErrorCode }
+}
+
+export interface Drawer {
+  /** Everything that can be said before it costs anything. An order that was filled gives its picture. */
+  prepare: (user: string, key: string, order: DrawOrder) => Promise<DrawJob | { id: string }>
+  /** The picture is in the library when this ends well. */
+  draw: (job: DrawJob) => Promise<DrawOutcome>
+}
+
+interface Deps {
+  env: ApiEnv
+  logger: Pick<Logger, 'info' | 'warn'>
+  fetchFn: typeof fetch
+  pool: Pool
+  files: FileStore
+  rules: DrawRules
+  limitsOf: (user: string) => Promise<PlanLimits>
+}
+
+const newPicture = (user: string, key: string, id: string, order: DrawOrder) => {
+  if (order.what === 'pose') return {}
+  const data: PictureData = { artist: '', files: {}, checked: [], isDrawn: true }
+  const first = (db: PoolClient) =>
+    db.query(
+      'INSERT INTO library_items(id,user_id,request_key,kind,name,data) VALUES($1,$2,$3,$4,$5,$6)',
+      [id, user, key, order.kind, order.name, data],
+    )
+  return { first }
+}
+
+/** Draws for the library, whoever pays for it. Nothing when this server cannot draw. */
+export function createDrawer({
+  env,
+  logger,
+  fetchFn,
+  pool,
+  files,
+  rules,
+  limitsOf,
+}: Deps): Drawer | null {
+  const found = env.flags.createMode === 'on' ? chatKey(env) : undefined
+  if (!found) return null
+  const apiKey: string = found
+  const style = loadDrawStyle(rules)
+  const run =
+    (user: string) =>
+    <T>(act: (db: PoolClient) => Promise<T>) =>
+      withUserScope(pool, user, act)
+
+  async function subjectOf(user: string, order: DrawOrder): Promise<Subject> {
+    if (order.what === 'new') {
+      if (checkSafeText(`${order.name} ${order.wish}`)) throw new AppError(422, 'CONTENT_REFUSED')
+      return { kind: order.kind, wish: order.wish }
+    }
+    const own = await run(user)((db) => findPicture(db, user, order.of))
+    // Somebody's own art is never shown to an AI that draws.
+    if (own.kind === 'place' || !own.isDrawn) throw new AppError(403, 'FORBIDDEN')
+    if (own.files[order.pose] || !own.files.neutral) throw new AppError(409, 'BAD_REQUEST')
+    const file = await files.read(uploadOf(order.of, own.files.neutral, SOURCE_WIDTH))
+    if (!file) throw new AppError(422, 'PICTURE_GONE')
+    const same = new Uint8Array(await new Response(file).arrayBuffer())
+    return { kind: 'character', pose: order.pose, same }
+  }
+
+  async function prepare(user: string, key: string, order: DrawOrder) {
+    const model = rules.models.find(({ id }) => id === order.model)
+    if (!model) throw new AppError(400, 'BAD_REQUEST')
+    const { prior, used } = await run(user)(async (db) => {
+      const { rows } = await db.query(
+        'SELECT id FROM library_items WHERE user_id=$1 AND request_key=$2',
+        [user, key],
+      )
+      const { rows: count } = await db.query(COUNT_PICTURES, [user])
+      return { prior: rows[0]?.id as string | undefined, used: count[0].used as number }
+    })
+    if (prior) return { id: prior }
+    const subject = await subjectOf(user, order)
+    const { pictures: limit } = await limitsOf(user)
+    if (used >= limit) throw new AppError(409, 'QUOTA_EXCEEDED')
+    return { user, key, order, model, subject, limit }
+  }
+
+  async function keep({ user, key, order, subject, limit }: DrawJob, bytes: Uint8Array | null) {
+    const drawn = bytes && (await readPicture(bytes, subject.kind))
+    const small = drawn?.values().next().value
+    if (!drawn || !small) throw new AppError(502, 'INTERNAL_ERROR')
+    const onFailure = (reason: string) => logger.warn({ reason }, 'drawing_not_looked_at')
+    // Nobody else sees it yet, so without an answer the look at publishing is enough.
+    const verdict = await lookAt({ env, fetchFn, onFailure }, small)
+    if (verdict?.refuse) throw new AppError(422, 'CONTENT_REFUSED')
+    const id = order.what === 'pose' ? order.of : randomUUID()
+    const pose = order.what === 'pose' ? order.pose : 'neutral'
+    const first = newPicture(user, key, id, order)
+    await keepPicture({ files, run: run(user) }, user, { id, pose, drawn, limit, ...first })
+    return id
+  }
+
+  const record = (user: string, model: string, outcome: string, usd: number, ms: number) => {
+    logger.info({ model, outcome, usd, durationMs: ms }, 'picture_drawn')
+    return run(user)((db) =>
+      db.query(
+        `INSERT INTO ai_usage(user_id,purpose,model,outcome,input_tokens,output_tokens,usd,duration_ms)
+         VALUES($1,'picture',$2,$3,0,0,$4,$5)`,
+        [user, model, outcome, usd.toFixed(6), ms],
+      ),
+    ).catch((error: unknown) => logger.warn({ err: error }, 'ai_usage_not_recorded'))
+  }
+
+  async function draw(job: DrawJob): Promise<DrawOutcome> {
+    const start = performance.now()
+    let usd = 0
+    let result: DrawOutcome['result']
+    try {
+      const drawing = await drawPicture(job.subject, job.model, { apiKey, rules, style, fetchFn })
+      usd = drawing.usd
+      result = { id: await keep(job, drawing.bytes) }
+    } catch (error) {
+      result = { error: error instanceof AppError ? error.code : 'INTERNAL_ERROR' }
+      logger.warn({ model: job.model.id, err: error }, 'drawing_failed')
+    }
+    const outcome = 'id' in result ? 'done' : result.error
+    await record(job.user, job.model.id, outcome, usd, Math.round(performance.now() - start))
+    return { usd, result }
+  }
+
+  return { prepare, draw }
+}
