@@ -454,9 +454,15 @@ export const SHOOT: Record<StageShot, (stage: Performance, ms: number) => void> 
         { delay: i * 260, fill: 'both', easing: 'cubic-bezier(.2,.9,.3,1)' },
       )
     })
-    stage.animate(box, [{ opacity: 1 }, { opacity: 1, offset: 0.88 }, { opacity: 0 }], ms, {
-      fill: 'forwards',
-    })
+    // The panels cover the dark ground the words stand on.
+    const ground = put(
+      stage,
+      'inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-ink via-ink/70 to-transparent',
+    )
+    for (const layer of [box, ground])
+      stage.animate(layer, [{ opacity: 1 }, { opacity: 1, offset: 0.88 }, { opacity: 0 }], ms, {
+        fill: 'forwards',
+      })
   },
   shade: (stage, ms) => {
     move([50, 40, 1.1], [50, 40, 1.22])(stage, ms)
