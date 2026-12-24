@@ -49,7 +49,7 @@ test('an app is found in the settings and disconnected after asking once more', 
 }) => {
   await signedIn(page, [HELPER])
   await page.goto('/settings')
-  await page.getByRole('link', { name: 'แอป AI ที่เชื่อมต่อ' }).click()
+  await page.getByRole('link', { name: 'แอป AI ของฉัน' }).click()
 
   await expect(page.getByText('ai.example')).toBeVisible()
   await expect(page.getByRole('progressbar', { name: /เดือนนี้/ })).toHaveAttribute(

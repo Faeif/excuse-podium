@@ -4,6 +4,7 @@ import {
   DRAFT_VERSION,
   findStoryProblems,
   type PartyStory,
+  type PlanLimits,
   partyStory,
   type SavedStory,
   type StoryCard,
@@ -19,7 +20,6 @@ import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
 import type { AccountRouteDeps } from './account.ts'
 
-export const MAX_STORIES_PER_USER = 50
 /** Older versions go, and only someone who stopped halfway through one of them has to start over. */
 const VERSIONS_KEPT = 20
 const MAX_STORY_BYTES = 1_000_000
@@ -47,7 +47,13 @@ async function readStory(c: Context): Promise<CreatedStory> {
   return story.data
 }
 
-export async function addStory(db: PoolClient, user: string, key: string, draft: CreatedStory) {
+export async function addStory(
+  db: PoolClient,
+  user: string,
+  key: string,
+  draft: CreatedStory,
+  limit: number,
+) {
   await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1,2))', [user])
   const prior = await db.query(
     'SELECT * FROM created_stories WHERE author_id=$1 AND request_key=$2',
@@ -58,7 +64,7 @@ export async function addStory(db: PoolClient, user: string, key: string, draft:
     'SELECT count(*)::int AS total FROM created_stories WHERE author_id=$1',
     [user],
   )
-  if (rows[0].total >= MAX_STORIES_PER_USER) throw new AppError(409, 'QUOTA_EXCEEDED')
+  if (rows[0].total >= limit) throw new AppError(409, 'QUOTA_EXCEEDED')
   const added = await db.query(
     'INSERT INTO created_stories(author_id,request_key,draft) VALUES($1,$2,$3) RETURNING *',
     [user, key, draft],
@@ -232,18 +238,23 @@ function toPoster(slug: string, story: CreatedStory): StoryPoster {
 
 type Deps = Pick<AccountRouteDeps, 'pool' | 'getAuthUserId'> & {
   createEnabled: boolean
+  limitsOf: (user: string) => Promise<PlanLimits>
   /** Why a story may not go out to everyone, or nothing. */
   whyNot: (story: CreatedStory, requestId: string) => Promise<string | null>
 }
 
 export function registerCreatedStoryRoutes<E extends { Variables: { requestId: string } }>(
   app: Hono<E>,
-  { pool, getAuthUserId, createEnabled, whyNot }: Deps,
+  { pool, getAuthUserId, createEnabled, limitsOf, whyNot }: Deps,
 ): void {
   const publishLimiter = new SlidingWindowLimiter(PUBLISHES_PER_HOUR, HOUR_MS)
-  async function asCreator<T>(c: Context, run: (db: PoolClient, user: string) => Promise<T>) {
+  async function creatorOf(c: Context) {
     const user = await getAuthUserId?.(c.req.raw)
     if (!user) throw new AppError(401, 'UNAUTHORIZED')
+    return user
+  }
+  async function asCreator<T>(c: Context, run: (db: PoolClient, user: string) => Promise<T>) {
+    const user = await creatorOf(c)
     if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
     return withUserScope(pool, user, (db) => run(db, user))
   }
@@ -263,8 +274,10 @@ export function registerCreatedStoryRoutes<E extends { Variables: { requestId: s
     if (!createEnabled) throw new AppError(403, 'FORBIDDEN')
     const key = uuid(c.req.header('X-Idempotency-Key'))
     const draft = await readStory(c)
+    const { stories } = await limitsOf(await creatorOf(c))
     c.header('ETag', '"1"')
-    return c.json(await asCreator(c, (db, user) => addStory(db, user, key, draft)), 201)
+    const added = await asCreator(c, (db, user) => addStory(db, user, key, draft, stories))
+    return c.json(added, 201)
   })
   app.get('/api/my-stories/:id', async (c) => {
     const id = uuid(c.req.param('id'))

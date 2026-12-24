@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { requireMcpAuth } from '@better-auth/mcp'
-import { CONNECTOR_SCOPES, type Connections, CreatedStory } from '@ep/contracts'
-import { loadPlans, loadSkills, loadStoryChatRules } from '@ep/scenarios'
+import { CONNECTOR_SCOPES, type Connections, CreatedStory, type PlanLimits } from '@ep/contracts'
+import { loadSkills, loadStoryChatRules } from '@ep/scenarios'
 import { type AuthInfo, createMcpHandler } from '@modelcontextprotocol/server'
 import type { Hono } from 'hono'
 import type { Pool, PoolClient } from 'pg'
@@ -15,8 +15,12 @@ import {
   listApps,
 } from '../adapters/connections.ts'
 import { withUserScope } from '../adapters/postgres.ts'
-import type { WalletStore } from '../domain/billing.ts'
-import { connectorServer, NoEditsLeftError, type StoryDesk } from '../domain/connectorTools.ts'
+import {
+  connectorServer,
+  NoEditsLeftError,
+  NoRoomLeftError,
+  type StoryDesk,
+} from '../domain/connectorTools.ts'
 import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { type AuthInstance, connectorUrl } from '../lib/auth.ts'
 import type { ApiEnv } from '../lib/env.ts'
@@ -32,14 +36,14 @@ export interface ConnectorRouteDeps {
   env: ApiEnv
   auth: AuthInstance
   pool: Pool
-  walletStore: Pick<WalletStore, 'getOrInitWallet'>
+  limitsOf: Limits
   getAuthUserId: (req: Request) => Promise<string | null>
   logger?: Pick<Logger, 'error'>
 }
 
-type Limit = (user: string) => Promise<number>
+type Limits = (user: string) => Promise<PlanLimits>
 
-function storyDesk(pool: Pool, user: string, origin: string, limitOf: Limit): StoryDesk {
+function storyDesk(pool: Pool, user: string, origin: string, limitsOf: Limits): StoryDesk {
   const asUser = <T>(run: (db: PoolClient) => Promise<T>) => withUserScope(pool, user, run)
   // In one transaction with the change itself: a change that fails is not counted.
   const count = async (db: PoolClient, limit: number) => {
@@ -56,17 +60,21 @@ function storyDesk(pool: Pool, user: string, origin: string, limitOf: Limit): St
         return rows[0] ? CreatedStory.parse(rows[0].draft) : null
       }),
     add: async (story) => {
-      const limit = await limitOf(user)
+      const { connectorEdits, stories } = await limitsOf(user)
       return asUser(async (db) => {
-        await count(db, limit)
-        return (await addStory(db, user, randomUUID(), story)).id
+        await count(db, connectorEdits)
+        return (await addStory(db, user, randomUUID(), story, stories)).id
+      }).catch((error) => {
+        if (error instanceof AppError && error.code === 'QUOTA_EXCEEDED')
+          throw new NoRoomLeftError()
+        throw error
       })
     },
     change: async (id, change) => {
-      const limit = await limitOf(user)
+      const { connectorEdits } = await limitsOf(user)
       return asUser(async (db) => {
         const result = await changeStory(db, user, id, change)
-        if (result?.ok) await count(db, limit)
+        if (result?.ok) await count(db, connectorEdits)
         return result
       })
     },
@@ -82,9 +90,8 @@ const refusal = (status: number, error: string, headers: Record<string, string> 
 
 export function registerConnectorRoutes(
   app: Hono<{ Variables: { requestId: string } }>,
-  { env, auth, pool, walletStore, getAuthUserId, logger }: ConnectorRouteDeps,
+  { env, auth, pool, limitsOf, getAuthUserId, logger }: ConnectorRouteDeps,
 ): void {
-  const plans = loadPlans()
   const skills = loadSkills()
   const { connector: instructions } = loadStoryChatRules()
   const blank = { th: thai.blank, en: english.blank }
@@ -92,16 +99,11 @@ export function registerConnectorRoutes(
   const url = connectorUrl(env)
   const signInAgain = `Bearer error="invalid_token", resource_metadata="${env.BETTER_AUTH_URL}/.well-known/oauth-protected-resource/api/mcp"`
 
-  const limitOf: Limit = async (user) => {
-    const { vip } = await walletStore.getOrInitWallet(user)
-    return (vip.isActive ? plans.member : plans.free).connectorEdits
-  }
-
   const handler = createMcpHandler(
     ({ authInfo }) => {
       const user = String(authInfo?.extra?.user)
       return connectorServer({
-        desk: storyDesk(pool, user, env.APP_ORIGIN, limitOf),
+        desk: storyDesk(pool, user, env.APP_ORIGIN, limitsOf),
         canEdit: authInfo?.scopes.includes('stories:write') ?? false,
         instructions,
         skills,
@@ -142,10 +144,10 @@ export function registerConnectorRoutes(
   }
   app.get('/api/connections', async (c) => {
     const user = await signedIn(c.req.raw)
-    const [apps, used, limit] = await Promise.all([
+    const [apps, used, { connectorEdits: limit }] = await Promise.all([
       listApps(pool, user),
       withUserScope(pool, user, (db) => editsThisMonth(db, user)),
-      limitOf(user),
+      limitsOf(user),
     ])
     return c.json({ url, apps, edits: { used, limit } } satisfies Connections)
   })

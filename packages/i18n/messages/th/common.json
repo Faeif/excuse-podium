@@ -398,7 +398,9 @@
       "groupAccount": "บัญชีและการเล่น",
       "groupCreate": "สร้างเรื่อง",
       "groupOther": "อื่นๆ",
-      "tabAgents": "แอป AI ที่เชื่อมต่อ"
+      "tabAgents": "แอป AI ของฉัน",
+      "groupPlan": "แพ็กเกจ",
+      "tabPlan": "แพ็กเกจและเหรียญ"
     },
     "privacy": {
       "badge": "PDPA & ความปลอดภัยข้อมูลเสียง",

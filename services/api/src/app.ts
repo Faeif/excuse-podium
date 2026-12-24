@@ -1,7 +1,9 @@
+import { loadPlans } from '@ep/scenarios'
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import type { ChatPurse } from './adapters/chatPurse.ts'
 import { buildReadinessReport, type ProbeResult } from './domain/health.ts'
+import { planOf } from './domain/plan.ts'
 import { isAllowedMutationOrigin, sanitizeRequestId } from './domain/security.ts'
 import { whyNotForEveryone } from './domain/storyCheck.ts'
 import type { ApiEnv } from './lib/env.ts'
@@ -20,6 +22,7 @@ import {
 } from './routes/createdStories.ts'
 import { findPublishedEpisode, registerEpisodeRoutes } from './routes/episodes.ts'
 import { type LiveTalkRouteDeps, registerLiveTalkRoutes } from './routes/liveTalk.ts'
+import { registerPlanRoutes } from './routes/plan.ts'
 import { registerRecordingRoutes } from './routes/recording.ts'
 import { registerRecordingLevelRoute } from './routes/recordingLevel.ts'
 import { persistMatchResults, registerResultsRoutes } from './routes/results.ts'
@@ -160,9 +163,16 @@ export function createApp(deps: AppDeps) {
   })
   registerCatalogRoutes(app)
   const getUserId = deps.billing?.getAuthUserId
+  const walletStore = deps.billing?.walletStore
+  const plans = loadPlans()
+  const limitsOf = async (user: string) =>
+    plans[walletStore ? planOf(await walletStore.getOrInitWallet(user)) : 'free']
+  if (walletStore && getUserId)
+    registerPlanRoutes(app, { pool: deps.pool, walletStore, getAuthUserId: getUserId })
   registerCreatedStoryRoutes(app, {
     pool: deps.pool,
     getAuthUserId: getUserId,
+    limitsOf,
     createEnabled: deps.env.flags.createMode === 'on',
     whyNot: (story, requestId) =>
       whyNotForEveryone(story, {
@@ -192,7 +202,7 @@ export function createApp(deps: AppDeps) {
       env: deps.env,
       auth: deps.connector.auth,
       pool: deps.pool,
-      walletStore: deps.billing.walletStore,
+      limitsOf,
       getAuthUserId: getUserId,
       logger: deps.logger,
     })

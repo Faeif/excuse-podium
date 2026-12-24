@@ -35,10 +35,11 @@
     "saving": "Saving…",
     "saved": "Saved",
     "failed": "Not saved",
-    "full": "You already have 50 stories. Delete an old one first.",
+    "full": "You keep as many stories as your plan allows. This one is not saved yet.",
     "refused": "Some words are not allowed. It saves once they are changed.",
     "retry": "Try again",
-    "elsewhere": "Updated from elsewhere. You can undo it."
+    "elsewhere": "Updated from elsewhere. You can undo it.",
+    "plans": "See plans"
   },
   "stage": {
     "label": "Stage",

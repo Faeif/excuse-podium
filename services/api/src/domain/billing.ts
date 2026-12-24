@@ -378,6 +378,7 @@ export interface WalletLedgerEntry {
   id: string
   deltaPaid: number
   deltaPromo: number
+  deltaAiTrial?: number
   reason: string
   refId: string | null
   createdAt: string
