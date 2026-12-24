@@ -37,6 +37,7 @@ const Spoken = z
   .object({ who: Id.optional(), say: text(LIMITS.say), pose: CastPose.optional() })
   .strict()
 const Lines = z.array(Spoken.extend({ stage: Staging.optional() })).max(LIMITS.lines)
+export const StoryLines = Lines
 export type StoryLine = z.infer<typeof Lines>[number]
 
 /** All of it has to be true. */

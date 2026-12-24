@@ -34,6 +34,7 @@ export function LinesEditor({
   onChange,
 }: LinesEditorProps) {
   const { t } = useTranslation('studio')
+  const { lineTools } = useStudioContext()
   const isFull = lines.length >= LIMITS.lines
   const added = useRef<number | null>(null)
   const replace = (index: number, line: Line, name?: string) =>
@@ -103,27 +104,108 @@ export function LinesEditor({
               }}
               className="field-sizing-content resize-none"
             />
-            <button
-              type="button"
-              aria-label={t('direct.open', { number: index + 1 })}
-              onClick={() => onDirect(index)}
-              className="flex min-h-11 cursor-pointer items-center gap-2 self-start rounded-md px-2 font-display text-caption font-bold text-cream-dim hover:bg-ink hover:text-cream focus-visible:outline-3 focus-visible:outline-cream"
-            >
-              <Sticker id="sticker.sparkles" size="xs" />
-              {line.stage ? t('direct.byHand') : t('direct.byItself')}
-            </button>
+            <div className="flex items-center justify-between gap-2">
+              <button
+                type="button"
+                aria-label={t('direct.open', { number: index + 1 })}
+                onClick={() => onDirect(index)}
+                className="flex min-h-11 cursor-pointer items-center gap-2 self-start rounded-md px-2 font-display text-caption font-bold text-cream-dim hover:bg-ink hover:text-cream focus-visible:outline-3 focus-visible:outline-cream"
+              >
+                <Sticker id="sticker.sparkles" size="xs" />
+                {line.stage ? t('direct.byHand') : t('direct.byItself')}
+              </button>
+              <PickLine
+                label={t('line.pick', { number: index + 1 })}
+                isOn={lineTools.picked.includes(index)}
+                onPick={(isRange) => lineTools.pick(index, isRange)}
+              />
+            </div>
           </li>
         ))}
       </ol>
-      <Button
-        size="sm"
-        variant="secondary"
-        disabled={isFull}
-        onClick={() => addAfter(lines.length - 1)}
-      >
-        {t('line.add')}
-      </Button>
+      <div className="flex flex-wrap gap-2">
+        <Button
+          size="sm"
+          variant="secondary"
+          className="flex-1"
+          disabled={isFull}
+          onClick={() => addAfter(lines.length - 1)}
+        >
+          {t('line.add')}
+        </Button>
+        {lineTools.copied > 0 && (
+          <Button
+            size="sm"
+            variant="secondary"
+            className="flex-1"
+            disabled={isFull}
+            onClick={lineTools.paste}
+          >
+            {t('line.paste', { count: lineTools.fits || lineTools.copied })}
+          </Button>
+        )}
+      </div>
+      {lineTools.picked.length > 0 && <PickedBar />}
     </div>
+  )
+}
+
+/** A tick box, so that several lines can be chosen with a finger as well as with Shift. */
+function PickLine({
+  label,
+  isOn,
+  onPick,
+}: {
+  label: string
+  isOn: boolean
+  onPick: (isRange: boolean) => void
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={isOn}
+      aria-label={label}
+      onClick={(event) => onPick(event.shiftKey)}
+      className="group flex size-11 cursor-pointer items-center justify-center rounded-md hover:bg-ink focus-visible:outline-3 focus-visible:outline-cream"
+    >
+      <span className="flex size-6 items-center justify-center rounded-sm border-2 border-cream/40 font-black text-caption group-aria-pressed:border-marquee group-aria-pressed:bg-marquee group-aria-pressed:text-ink">
+        {isOn && '✓'}
+      </span>
+    </button>
+  )
+}
+
+/** Stays in sight at the bottom of the panel while lines are ticked. */
+function PickedBar() {
+  const { t } = useTranslation('studio')
+  const { lineTools } = useStudioContext()
+  const { picked, copy, cut, duplicate, remove, pasteStaging, clear } = lineTools
+  const actions = [
+    { label: t('line.copy'), act: copy },
+    { label: t('line.cut'), act: cut },
+    { label: t('line.duplicate'), act: duplicate },
+    ...(pasteStaging ? [{ label: t('line.pasteStaging'), act: pasteStaging }] : []),
+    { label: t('line.removePicked'), act: remove },
+  ]
+  return (
+    <section
+      aria-label={t('line.picked', { count: picked.length })}
+      className="sticky bottom-0 z-10 flex flex-wrap items-center gap-1 rounded-card border-2 border-marquee bg-ink p-2 shadow-stage"
+    >
+      <p className="flex-1 pl-1 font-display text-label font-black">
+        {t('line.picked', { count: picked.length })}
+      </p>
+      <IconButton label={t('line.clear')} onClick={clear}>
+        ✕
+      </IconButton>
+      <div className="flex w-full flex-wrap gap-1">
+        {actions.map(({ label, act }) => (
+          <Button key={label} size="sm" variant="secondary" onClick={act}>
+            {label}
+          </Button>
+        ))}
+      </div>
+    </section>
   )
 }
 

@@ -1,5 +1,12 @@
 import { CREATED_STORY_LIMITS as LIMITS } from '@ep/contracts'
-import { addSceneAfter, freeId, patchScene, removeScene, setAsks } from '@ep/contracts/story-edit'
+import {
+  addSceneAfter,
+  copyScene,
+  freeId,
+  patchScene,
+  removeScene,
+  setAsks,
+} from '@ep/contracts/story-edit'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
 import { Choice } from '../../ui/Choice.tsx'
@@ -20,6 +27,11 @@ export function ScenePanel() {
   const addScene = () => {
     const next = freeId(story, 'scene')
     edit(addSceneAfter(id, next, ''))
+    goTo({ scene: next, line: 0 })
+  }
+  const addCopy = () => {
+    const next = freeId(story, 'scene')
+    edit(copyScene(id, next))
     goTo({ scene: next, line: 0 })
   }
   return (
@@ -62,6 +74,14 @@ export function ScenePanel() {
       <footer className="flex flex-wrap gap-2 border-t-2 border-cream/10 pt-4">
         <Button size="sm" disabled={story.scenes.length >= LIMITS.scenes} onClick={addScene}>
           {t('scene.add')}
+        </Button>
+        <Button
+          size="sm"
+          variant="secondary"
+          disabled={story.scenes.length >= LIMITS.scenes}
+          onClick={addCopy}
+        >
+          {t('scene.copy')}
         </Button>
         <Button
           size="sm"

@@ -94,6 +94,7 @@ export function Composer({ chat, offer, target, coins, onTopUp }: ComposerProps)
           </div>
         )}
         <textarea
+          data-own-keys=""
           rows={1}
           value={text}
           maxLength={STORY_CHAT_LIMITS.text}
