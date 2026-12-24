@@ -43,7 +43,11 @@ export function shortcutOf(event: KeyboardEvent): ShortcutId | undefined {
 }
 
 function isTaken(id: ShortcutId, target: Element | null): boolean {
-  if (document.querySelector('[role="dialog"]') || target?.closest(OWN_KEYS)) return true
+  // Closed pickers stay in the page, so only what can be seen counts.
+  const isAsking = [...document.querySelectorAll('[role="dialog"]')].some((el) =>
+    el.checkVisibility(),
+  )
+  if (isAsking || target?.closest(OWN_KEYS)) return true
   if (target?.matches(TEXT)) return !WHILE_TYPING.has(id)
   if (id === 'back' || id === 'forward') return target?.matches('[type="range"]') ?? false
   // Whoever walks the page by keyboard presses buttons with the space bar.
