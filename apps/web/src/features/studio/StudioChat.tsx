@@ -1,0 +1,75 @@
+import type { ChatModels } from '@ep/contracts'
+import type { StoryChange, StoryTarget } from '@ep/contracts/story-tools'
+import { useEffect, useRef } from 'react'
+import { ChatPanel } from '../story-chat/ChatPanel.tsx'
+import { useChatModels } from '../story-chat/chatApi.ts'
+import type { Idea } from '../story-chat/chatLog.ts'
+import { type StoryChat, useStoryChat } from '../story-chat/useStoryChat.ts'
+import { chosen, type HandTab, type moveTo, useStudioContext } from './studioContext.ts'
+import type { useStudio } from './useStudio.ts'
+
+const TAB_OF: Record<StoryChange['part'], HandTab> = {
+  story: 'rules',
+  cast: 'cast',
+  meter: 'meters',
+  scene: 'scenes',
+  ending: 'endings',
+}
+const placeOf = ({ part, id }: StoryTarget) => ({
+  ...(part === 'scene' && { scene: id, line: 0 }),
+  ...(part === 'cast' && { cast: id }),
+  ...(part === 'ending' && { ending: id }),
+})
+
+interface StudioChatInput {
+  studio: ReturnType<typeof useStudio>
+  idea: Idea | null | undefined
+  goTo: (to: Parameters<typeof moveTo>[1]) => void
+}
+
+/** Lives as long as the studio, so the AI goes on while other tabs are open. */
+export function useStudioChat({ studio, idea, goTo }: StudioChatInput) {
+  const models = useChatModels()
+  const offer = models === 'loading' || models === 'off' ? null : models
+  const chat = useStoryChat({
+    storyId: studio.saved?.id ?? 'new',
+    story: studio.story,
+    edit: studio.edit,
+    onChange: (change) => goTo(placeOf(change)),
+  })
+  const waiting = useRef(idea)
+  useEffect(() => {
+    if (!offer || !waiting.current) return
+    const order = waiting.current
+    waiting.current = null
+    void chat.send(order)
+  })
+  return { chat, offer }
+}
+
+interface StudioChatProps {
+  chat: StoryChat
+  offer: ChatModels
+  signIn: string | null
+  onPlay: () => void
+}
+
+export function StudioChat(props: StudioChatProps) {
+  const studio = useStudioContext()
+  const { story, edit, spot, goTo } = studio
+  const { scene, member, ending } = chosen(studio)
+  const targets = {
+    cast: { part: 'cast', id: member.id, name: member.name },
+    endings: { part: 'ending', id: ending.id, name: ending.title },
+    scene: { part: 'scene', id: scene.id, name: scene.name },
+  } as const
+  return (
+    <ChatPanel
+      {...props}
+      target={spot.hand === 'cast' || spot.hand === 'endings' ? targets[spot.hand] : targets.scene}
+      isLatest={({ after }) => after === story}
+      onUndo={({ before }) => before && edit(() => before)}
+      onShow={(change) => goTo({ tab: TAB_OF[change.part], ...placeOf(change) })}
+    />
+  )
+}

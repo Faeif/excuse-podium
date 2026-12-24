@@ -166,6 +166,6 @@ describe('the story chat', () => {
     const { app } = setUp([])
     const { models } = await (await app.request('/api/create/chat/models')).json()
     expect(models.map(({ id }: { id: string }) => id)).toEqual([MODEL, 'big/writer'])
-    expect(models[0]).toMatchObject({ isRecommended: true, editCoins: 1, storyCoins: 8 })
+    expect(models[0]).toMatchObject({ isRecommended: true, editCoins: 1, storyCoins: 3 })
   })
 })

@@ -1,9 +1,11 @@
 import { findStoryProblems } from '@ep/contracts'
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'wouter'
 import { Button } from '../../ui/Button.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
+import { loginPath } from '../entry/returnPath.ts'
+import type { Idea } from '../story-chat/chatLog.ts'
 import { CastPanel } from './CastPanel.tsx'
 import { EndingsPanel } from './EndingsPanel.tsx'
 import { PanelHeading } from './Labelled.tsx'
@@ -13,8 +15,9 @@ import { PublishDialog } from './PublishDialog.tsx'
 import { RulesPanel } from './RulesPanel.tsx'
 import { ScenePanel } from './ScenePanel.tsx'
 import { StoryMap } from './StoryMap.tsx'
+import { StudioChat, useStudioChat } from './StudioChat.tsx'
 import { StudioStage } from './StudioStage.tsx'
-import { type Spot, STUDIO_TABS, StudioContext, type StudioTab } from './studioContext.ts'
+import { moveTo, type Spot, STUDIO_TABS, StudioContext, type StudioTab } from './studioContext.ts'
 import { type Opening, useStudio } from './useStudio.ts'
 
 const PANELS = {
@@ -25,6 +28,7 @@ const PANELS = {
   rules: RulesPanel,
 } as const
 const TAB_STICKER = {
+  chat: 'sticker.sparkles',
   scenes: 'sticker.clapper',
   cast: 'sticker.masks',
   meters: 'sticker.heart',
@@ -35,64 +39,91 @@ const TAB_STICKER = {
 interface StudioProps {
   opening: Opening
   signedIn: boolean
+  /** What the creator typed before the studio opened. The AI starts on it right away. */
+  idea?: Idea | null
   onAdded: (id: string) => void
 }
 
 /** One screen: the stage on top, the story under it, and whatever is chosen next to them. */
-export function Studio({ opening, signedIn, onAdded }: StudioProps) {
+export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
   const { t } = useTranslation('studio')
   const [, navigate] = useLocation()
   const studio = useStudio(opening, signedIn, onAdded)
   const { story, edit, persist } = studio
   const [spot, setSpot] = useState<Spot>({
-    tab: 'scenes',
+    tab: idea ? 'chat' : 'scenes',
+    hand: 'scenes',
     scene: '',
     line: 0,
     cast: '',
     ending: '',
   })
+  const goTo = useCallback((next: Parameters<typeof moveTo>[1]) => {
+    setSpot((current) => moveTo(current, next))
+  }, [])
   const [publishing, setPublishing] = useState(false)
   const problems = useMemo(() => findStoryProblems(story), [story])
+  const { chat, offer } = useStudioChat({ studio, idea, goTo })
+  const { isWorking } = chat
   const context = useMemo(
-    () => ({
-      story,
-      edit,
-      spot,
-      goTo: (next: Partial<Spot>) => setSpot((current) => ({ ...current, ...next })),
-    }),
-    [story, edit, spot],
+    // The AI and a hand on the same story at once would undo each other.
+    () => ({ story, edit: isWorking ? () => {} : edit, spot, goTo }),
+    [story, edit, isWorking, spot, goTo],
   )
   const play = async () => {
     if (problems.length > 0 || !signedIn) return setPublishing(true)
     const saved = await persist()
     if (saved) navigate(`/create/${saved.id}/play`)
   }
-  const Panel = PANELS[spot.tab]
+  const Panel = PANELS[spot.hand]
+  // A phone has no room for the map and a talk at once.
+  const isChatting = spot.tab === 'chat' && offer !== null
   return (
     <StudioContext value={context}>
       <div className="flex h-dvh flex-col overflow-hidden bg-ink text-cream">
         <StudioBar
-          studio={studio}
+          studio={isWorking ? { ...studio, undo: null, redo: null } : studio}
           problems={problems.length}
           onPlay={() => void play()}
           onPublish={() => setPublishing(true)}
-          onRename={() => context.goTo({ tab: 'rules' })}
+          onRename={() => goTo({ tab: 'rules' })}
         />
         <main className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[5.5rem_1fr_25rem]">
-          <TabRail tab={spot.tab} onPick={(tab) => context.goTo({ tab })} />
-          <div className="flex h-[42dvh] min-h-0 min-w-0 shrink-0 flex-col lg:h-auto">
+          <TabRail
+            tab={spot.tab}
+            tabs={STUDIO_TABS.filter((tab) => tab !== 'chat' || offer)}
+            onPick={(tab) => goTo({ tab })}
+          />
+          <div
+            className={`flex min-h-0 min-w-0 shrink-0 flex-col lg:h-auto ${isChatting ? 'h-[26dvh]' : 'h-[42dvh]'}`}
+          >
             <StudioStage />
-            <StoryMap problems={problems} />
+            <div className={isChatting ? 'max-lg:hidden' : 'contents'}>
+              <StoryMap problems={problems} />
+            </div>
           </div>
           <section
             key={spot.tab}
             aria-labelledby="studio-panel"
             className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto border-cream/10 bg-ink p-4 max-lg:border-t-2 lg:border-l-2"
           >
-            <PanelHeading>
-              <span id="studio-panel">{t(`tab.${spot.tab}`)}</span>
-            </PanelHeading>
-            <Panel />
+            <div className={isChatting ? 'max-lg:sr-only' : 'contents'}>
+              <PanelHeading>
+                <span id="studio-panel">{t(`tab.${spot.tab}`)}</span>
+              </PanelHeading>
+            </div>
+            {isChatting ? (
+              <StudioChat
+                chat={chat}
+                offer={offer}
+                signIn={signedIn ? null : loginPath('/create/new')}
+                onPlay={() => void play()}
+              />
+            ) : (
+              <fieldset disabled={isWorking} className="contents">
+                <Panel />
+              </fieldset>
+            )}
           </section>
         </main>
         {publishing && (
@@ -180,14 +211,22 @@ function StudioBar({ studio, problems, onPlay, onPublish, onRename }: StudioBarP
   )
 }
 
-function TabRail({ tab, onPick }: { tab: StudioTab; onPick: (tab: StudioTab) => void }) {
+function TabRail({
+  tab,
+  tabs,
+  onPick,
+}: {
+  tab: StudioTab
+  tabs: readonly StudioTab[]
+  onPick: (tab: StudioTab) => void
+}) {
   const { t } = useTranslation('studio')
   return (
     <nav
       aria-label={t('bar.tabs')}
       className="flex gap-1 border-cream/10 p-1 max-lg:order-last max-lg:border-t-2 max-lg:pb-[max(0.25rem,env(safe-area-inset-bottom))] lg:flex-col lg:border-r-2 lg:p-2"
     >
-      {STUDIO_TABS.map((id) => (
+      {tabs.map((id) => (
         <button
           key={id}
           type="button"

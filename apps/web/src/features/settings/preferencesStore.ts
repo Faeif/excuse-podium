@@ -18,6 +18,9 @@ const UserPreferencesSchema = z.object({
   textSpeed: z.enum(TEXT_SPEEDS).default('normal'),
   autoPlay: z.boolean().default(true),
   effects: z.enum(EFFECT_LEVELS).default('full'),
+  /** Nothing means whatever is recommended today. */
+  chatModel: z.string().optional(),
+  chatBudget: z.number().int().positive().optional(),
 })
 
 export type UserPreferences = z.infer<typeof UserPreferencesSchema>
