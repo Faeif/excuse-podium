@@ -1,4 +1,4 @@
-import { type ChatModels, CreatedStory, type StoryChatEvent } from '@ep/contracts'
+import { type ChatModels, CreatedStory, type StoryChatEvent, StoryChatRequest } from '@ep/contracts'
 import { expect, type Page, test } from '@playwright/test'
 import { copyWrittenStory } from '../../../packages/scenarios/src/storyCopy.ts'
 
@@ -62,7 +62,8 @@ async function studio(page: Page, answers: StoryChatEvent[][], { signedIn = true
   await page.route('**/api/auth/get-session', (route) => route.fulfill({ json: session }))
   await page.route('**/api/create/chat/models', (route) => route.fulfill({ json: MODELS }))
   await page.route('**/api/create/chat', (route) => {
-    sent.push(route.request().postDataJSON())
+    // Read as strictly as the server does, so nothing extra slips through.
+    sent.push(StoryChatRequest.parse(route.request().postDataJSON()))
     const events = answers[sent.length - 1]
     if (!events) return route.fulfill({ status: 429, json: {} })
     return route.fulfill({ body: events.map((event) => `${JSON.stringify(event)}\n`).join('') })

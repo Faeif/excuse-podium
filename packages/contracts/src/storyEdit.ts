@@ -322,4 +322,5 @@ export const blankStory = (locale: Locale, copy: BlankCopy): CreatedStory => ({
   ],
   words: { must: [], banned: [] },
   rules: { judge: 'ai', rounds: 3, strictness: 'normal' },
+  remix: true,
 })

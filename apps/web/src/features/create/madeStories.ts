@@ -4,6 +4,7 @@ import {
   SavedStory,
   SoloTurnResponse,
   StoryCard,
+  StoryPlays,
   StoryPoster,
 } from '@ep/contracts'
 import { z } from 'zod'
@@ -11,8 +12,16 @@ import { SaveRejected } from './savedEpisodes.ts'
 
 /** Longer than the server lets a character think about an excuse. */
 const REQUEST_TIMEOUT_MS = 10_000
+/** An AI reads the whole story first, and another one if the first does not answer. */
+const PUBLISH_TIMEOUT_MS = 40_000
 
-async function call(path: string, method = 'GET', body?: unknown, key?: string) {
+async function call(
+  path: string,
+  method = 'GET',
+  body?: unknown,
+  key?: string,
+  timeoutMs = REQUEST_TIMEOUT_MS,
+) {
   const response = await fetch(path, {
     method,
     credentials: 'include',
@@ -21,7 +30,7 @@ async function call(path: string, method = 'GET', body?: unknown, key?: string) 
       ...(key && { 'X-Idempotency-Key': key }),
     },
     ...(body !== undefined && { body: JSON.stringify(body) }),
-    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    signal: AbortSignal.timeout(timeoutMs),
   })
   if (!response.ok) throw new SaveRejected(response.status)
   return response.status === 204 ? null : response.json()
@@ -39,7 +48,11 @@ export const saveMyStory = async (id: string, story: CreatedStory) =>
   SavedStory.parse(await call(mine(id), 'PUT', story))
 
 export const publishMyStory = async (id: string) =>
-  SavedStory.parse(await call(`${mine(id)}/publish`, 'POST'))
+  SavedStory.parse(
+    await call(`${mine(id)}/publish`, 'POST', undefined, undefined, PUBLISH_TIMEOUT_MS),
+  )
+
+export const fetchPlays = async (id: string) => StoryPlays.parse(await call(`${mine(id)}/plays`))
 
 export const deleteMyStory = (id: string) => call(mine(id), 'DELETE')
 

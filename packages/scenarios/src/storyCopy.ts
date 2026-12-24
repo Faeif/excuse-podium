@@ -215,5 +215,6 @@ export function copyWrittenStory(id: string, locale: Locale): CreatedStory | nul
     endings: copiedEndings(context, goals),
     words: locale === 'th' ? episode.words : script.wordsEn,
     rules: { judge: 'ai', rounds: rules.talk.rounds, strictness: 'normal' },
+    remix: true,
   }
 }

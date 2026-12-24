@@ -215,13 +215,16 @@
     "signInCta": "Sign in",
     "publish": "Publish and get the link",
     "again": "Update the published story",
-    "publishing": "Publishing…",
+    "publishing": "Checking and publishing…",
     "failed": "Publishing failed. Your story is safe. Try again.",
     "open": "See it the way others do",
     "done": "Done",
     "todo": "To do",
     "lostEndings": "No way of playing gets to this ending yet",
-    "fixEnding": "Fix “{{title}}”"
+    "fixEnding": "Fix “{{title}}”",
+    "refused": "This story cannot go out yet: it has explicit sexual content, attacks a real person, encourages self-harm or attacks a group of people. Change it and try again, or keep it to play yourself",
+    "remix": "Let others make their own version",
+    "remixHint": "They see every line and secret ending. Their page says it came from yours"
   },
   "problem": {
     "empty-text": "has empty fields",
@@ -359,5 +362,15 @@
         "example": "Boss forgot to mute and sang country songs in the middle of a meeting"
       }
     }
+  },
+  "plays": {
+    "open": "How far people get",
+    "loading": "Counting…",
+    "failed": "Could not load the numbers. Open this again",
+    "none": "Nobody has played it yet. Send the link to a friend",
+    "summary": "Played {{count}} times · finished {{percent}}%",
+    "endings": "How it ended",
+    "stops": "Left at this scene",
+    "remixes": "{{count}} people made their own version"
   }
 }

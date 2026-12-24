@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { SavedStory, SoloTurnResponse, StoryCard, StoryPoster } from '@ep/contracts'
+import { SavedStory, SoloTurnResponse, StoryCard, StoryPlays, StoryPoster } from '@ep/contracts'
 import { Hono } from 'hono'
 import { Pool } from 'pg'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
@@ -47,14 +47,19 @@ const story = (title = 'เค้กวันเกิดแม่') => ({
 
 describe.skipIf(!local)('stories people make', () => {
   const pool = new Pool({ connectionString: url, max: 5 })
-  const [owner, other] = [randomUUID(), randomUUID()]
+  const [owner, other, busy] = [randomUUID(), randomUUID(), randomUUID()]
   const getUserId = async (req: Request) => req.headers.get('user')
   const app = new Hono<{ Variables: { requestId: string } }>()
   app.onError((error, c) => {
     if (error instanceof AppError) return c.json({ error: error.code }, error.status)
     throw error
   })
-  registerCreatedStoryRoutes(app, { pool, getAuthUserId: getUserId, createEnabled: true })
+  registerCreatedStoryRoutes(app, {
+    pool,
+    getAuthUserId: getUserId,
+    createEnabled: true,
+    whyNot: async ({ tagline }) => (tagline === 'ห้ามผ่าน' ? 'sexual' : null),
+  })
   registerSoloRoutes(app, {
     env: parseApiEnv({
       NODE_ENV: 'test',
@@ -101,7 +106,7 @@ describe.skipIf(!local)('stories people make', () => {
     await runMigrations(pool)
   })
   afterAll(async () => {
-    for (const user of [owner, other]) await deleteAllUserAccountData(pool, user)
+    for (const user of [owner, other, busy]) await deleteAllUserAccountData(pool, user)
     await pool.end()
   })
 
@@ -134,6 +139,67 @@ describe.skipIf(!local)('stories people make', () => {
     await call(owner, 'PUT', `my-stories/${id}`, story())
     expect(SavedStory.parse(await (await publish(id)).json())).toMatchObject({ version: 1 })
     expect(SavedStory.parse(await (await publish(id)).json())).toMatchObject({ version: 1 })
+  })
+
+  test('any words can be saved, and what may go out is decided when publishing', async () => {
+    const { id, slug } = await save({ ...story('You are now a cat'), tagline: 'ห้ามผ่าน' })
+    await playDraft(slug)
+    const refused = await publish(id)
+    expect(refused.status).toBe(422)
+    expect(await refused.json()).toEqual({ error: 'CONTENT_REFUSED' })
+    expect((await call('', 'GET', `shared-stories/${slug}`)).status).toBe(404)
+    await call(owner, 'PUT', `my-stories/${id}`, story('You are now a cat'))
+    expect((await publish(id)).status).toBe(200)
+  })
+
+  test('others can start from a story only while its creator allows it', async () => {
+    const copy = (user: string, slug: string) => call(user, 'GET', `solo/${slug}/copy`)
+    const { id, slug } = await save(story('ต้นฉบับ'))
+    const ending = SoloTurnResponse.parse((await playDraft(slug)).body).next
+    expect(ending).not.toHaveProperty('canRemix')
+    await publish(id)
+    expect((await copy(other, slug)).status).toBe(404)
+
+    await call(owner, 'PUT', `my-stories/${id}`, { ...story('ต้นฉบับ'), remix: true })
+    expect((await copy(other, slug)).status).toBe(404)
+    await publish(id)
+    expect((await copy('', slug)).status).toBe(401)
+    const mine = await (await copy(other, slug)).json()
+    expect(mine).toMatchObject({ basedOn: { slug, title: 'ต้นฉบับ' }, cast: [{ id: 'mom' }] })
+    expect((await save(mine, other)).slug).not.toBe(slug)
+
+    const poster = await (await call('', 'GET', `shared-stories/${slug}`)).json()
+    expect(StoryPoster.parse(poster).remix).toBe(true)
+    const start = SoloTurnResponse.parse((await turn('', slug, { kind: 'start' })).body)
+    const end = await turn('', slug, { kind: 'choice', state: start.state, option: 0 })
+    expect(end.body.next).toMatchObject({ kind: 'ending', canRemix: true })
+  })
+
+  test('a creator sees how often a story is finished and where people leave', async () => {
+    const { id, slug } = await save({ ...story('นับคน'), remix: true })
+    await playDraft(slug)
+    await publish(id)
+    const open = async () =>
+      SoloTurnResponse.parse((await turn('', slug, { kind: 'start' })).body).state
+    const [first, second] = [await open(), await open()]
+    const choice = { kind: 'choice', state: first, option: 0 }
+    await turn('', slug, choice)
+    await turn('', slug, choice)
+    await call(other, 'GET', `solo/${slug}/copy`)
+    await call(other, 'GET', `solo/${slug}/copy`)
+    await pool.query("UPDATE story_plays SET updated_at=now()-interval '1 hour' WHERE id=$1", [
+      second.play,
+    ])
+
+    const answer = await call(owner, 'GET', `my-stories/${id}/plays`)
+    expect(StoryPlays.parse(await answer.json())).toEqual({
+      plays: 2,
+      finished: 1,
+      remixes: 1,
+      endings: [{ id: 'end', name: 'จบ', count: 1 }],
+      stops: [{ id: 'kitchen', name: 'ครัว', count: 1 }],
+    })
+    expect((await call(other, 'GET', `my-stories/${id}/plays`)).status).toBe(404)
   })
 
   test('someone in the middle keeps the version they started', async () => {
@@ -170,13 +236,12 @@ describe.skipIf(!local)('stories people make', () => {
     expect((await call(owner, 'POST', 'my-stories/try', nowhere)).status).toBe(422)
   })
 
-  test('bad input, unsafe words and too many stories are refused', async () => {
+  test('bad input and too many stories are refused', async () => {
     expect((await call(owner, 'POST', 'my-stories', { title: 'x' })).status).toBe(400)
-    expect((await call(owner, 'POST', 'my-stories', story('nsfw'))).status).toBe(422)
     const keys = Array.from({ length: MAX_STORIES_PER_USER + 2 }, () => randomUUID())
     const statuses: number[] = []
     for (const key of keys)
-      statuses.push((await call(other, 'POST', 'my-stories', story(), key)).status)
+      statuses.push((await call(busy, 'POST', 'my-stories', story(), key)).status)
     expect(statuses.filter((status) => status === 201)).toHaveLength(MAX_STORIES_PER_USER)
     expect(statuses.at(-1)).toBe(409)
   })

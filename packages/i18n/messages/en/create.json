@@ -106,6 +106,8 @@
     "qrAlt": "QR code for this episode's link"
   },
   "made": {
-    "note": "Talk to the characters out loud or by typing. This story can end {{count}} ways."
+    "note": "Talk to the characters out loud or by typing. This story can end {{count}} ways.",
+    "remix": "Make this story mine",
+    "basedOn": "Based on “{{title}}”"
   }
 }

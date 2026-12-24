@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { deleteMyStory, fetchMyStories } from '../create/madeStories.ts'
+import { PlaysDialog } from './PlaysDialog.tsx'
 
 /** Everything this account has written. Shows nothing until there is something. */
 export function MyStories() {
@@ -43,6 +44,7 @@ export function MyStories() {
 function StoryRow({ story, onDeleted }: { story: StoryCard; onDeleted: () => void }) {
   const { t } = useTranslation(['create', 'studio'])
   const [removal, setRemoval] = useState<'idle' | 'confirm' | 'pending' | 'failed'>('idle')
+  const [showsPlays, setShowsPlays] = useState(false)
   const { id, slug, title, backdrop, version } = story
   const remove = async () => {
     if (removal !== 'confirm') return setRemoval('confirm')
@@ -80,9 +82,14 @@ function StoryRow({ story, onDeleted }: { story: StoryCard; onDeleted: () => voi
             {t('studio:mine.edit')}
           </Link>
           {version && (
-            <Link href={`/s/${slug}`} className={buttonClass('secondary', 'sm')}>
-              {t('create:wizard.openEpisode')}
-            </Link>
+            <>
+              <Link href={`/s/${slug}`} className={buttonClass('secondary', 'sm')}>
+                {t('create:wizard.openEpisode')}
+              </Link>
+              <Button size="sm" variant="secondary" onClick={() => setShowsPlays(true)}>
+                {t('studio:plays.open')}
+              </Button>
+            </>
           )}
           <Button
             size="sm"
@@ -96,6 +103,7 @@ function StoryRow({ story, onDeleted }: { story: StoryCard; onDeleted: () => voi
           </Button>
         </div>
       </div>
+      {showsPlays && <PlaysDialog id={id} title={title} onClose={() => setShowsPlays(false)} />}
     </li>
   )
 }

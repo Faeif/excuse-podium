@@ -60,6 +60,8 @@ async function serve(page: Page) {
         backdrop: 'backdrop.dorm-kitchen',
         cast: story.cast,
         endings: 2,
+        remix: true,
+        basedOn: { slug: ID, title: 'เรื่องต้นฉบับ' },
       },
     }),
   )
@@ -77,7 +79,8 @@ async function serve(page: Page) {
       loadSoloRules(),
       async () => null,
     )
-    return route.fulfill({ json: turn })
+    const next = turn.next.kind === 'ending' ? { ...turn.next, canRemix: true } : turn.next
+    return route.fulfill({ json: { ...turn, next } })
   })
   return starts
 }
@@ -90,6 +93,9 @@ test('a shared story opens, plays to its own ending and remembers it', async ({ 
   await page.goto(`/s/${SLUG}`)
   await expect(page.getByRole('heading', { name: story.title })).toBeVisible()
   await expect(page.getByText('เรื่องนี้จบได้ 2 แบบ')).toBeVisible()
+  const remix = page.getByRole('link', { name: 'แก้เรื่องนี้เป็นของฉัน' })
+  await expect(remix).toHaveAttribute('href', `/create/new?from=${SLUG}`)
+  await expect(page.getByRole('link', { name: /เรื่องต้นฉบับ/ })).toHaveAttribute('href', `/s/${ID}`)
   expect(await fits(page)).toBe(true)
 
   await page.getByRole('link', { name: 'เล่นคนเดียว' }).click()
@@ -99,6 +105,7 @@ test('a shared story opens, plays to its own ending and remembers it', async ({ 
   await page.getByRole('button', { name: 'แมวกิน' }).click()
   await expect(page.getByRole('heading', { name: 'แม่ให้อภัย' })).toBeVisible()
   await expect(page.getByText('เจอฉากจบแล้ว 1/2')).toBeVisible()
+  await expect(remix).toBeVisible()
   await page.getByRole('link', { name: 'ดูฉากจบทั้งหมด' }).click()
   await expect(page).toHaveURL(new RegExp(`/s/${SLUG}$`))
 })

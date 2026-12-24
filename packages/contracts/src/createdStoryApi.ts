@@ -32,6 +32,8 @@ export const StoryPoster = z
       z.object({ id: Slug, name: z.string(), portrait: AssetId, about: z.string() }).strict(),
     ),
     endings: z.number().int().positive(),
+    remix: z.boolean(),
+    basedOn: CreatedStory.shape.basedOn,
   })
   .strict()
 export type StoryPoster = z.infer<typeof StoryPoster>
@@ -41,3 +43,20 @@ export const TryExcuseRequest = z
   .object({ story: CreatedStory, scene: Slug, text: z.string().trim().min(1).max(240) })
   .strict()
 export type TryExcuseRequest = z.infer<typeof TryExcuseRequest>
+
+const Counted = z
+  .object({ id: Slug, name: z.string(), count: z.number().int().positive() })
+  .strict()
+
+/** How a published story does, for the person who wrote it. */
+export const StoryPlays = z
+  .object({
+    plays: z.number().int().nonnegative(),
+    finished: z.number().int().nonnegative(),
+    remixes: z.number().int().nonnegative(),
+    endings: z.array(Counted),
+    /** Scenes where people left and did not come back. */
+    stops: z.array(Counted),
+  })
+  .strict()
+export type StoryPlays = z.infer<typeof StoryPlays>

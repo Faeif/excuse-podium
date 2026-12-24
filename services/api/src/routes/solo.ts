@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import {
   DRAFT_VERSION,
   findStoryProblems,
@@ -50,6 +51,8 @@ const MIC_STARTS_PER_VISITOR = 20
 const MIC_STARTS_PER_DAY = 2000
 const SPOKEN_LINES_PER_VISITOR = 60
 const SPOKEN_LINES_PER_DAY = 6000
+/** Opening a story over and over must not fill the count of plays. */
+const COUNTED_PLAYS_PER_VISITOR = 20
 /** Time to connect and to hear the last words, on top of the speaking time. */
 const MIC_SPARE_SECONDS = 5
 
@@ -84,6 +87,7 @@ export function registerSoloRoutes(
   const visitorMicLimiter = new SlidingWindowLimiter(MIC_STARTS_PER_VISITOR, MINUTE_MS)
   const totalMicLimiter = new SlidingWindowLimiter(MIC_STARTS_PER_DAY, DAY_MS)
   const visitorVoiceLimiter = new SlidingWindowLimiter(SPOKEN_LINES_PER_VISITOR, MINUTE_MS)
+  const playLimiter = new SlidingWindowLimiter(COUNTED_PLAYS_PER_VISITOR, MINUTE_MS)
   const totalVoiceLimiter = new SlidingWindowLimiter(SPOKEN_LINES_PER_DAY, DAY_MS)
   /** The host never tells us when a player hangs up, so their next line is what stops the last. */
   const speakingTo = new Map<string, AbortController>()
@@ -113,11 +117,13 @@ export function registerSoloRoutes(
   async function findStory(req: Request, rawId: unknown, asked: Locale, version?: number) {
     const id = Slug.safeParse(rawId)
     const written = id.success ? getSoloStory(id.data, asked) : null
-    if (written) return { story: written, locale: asked }
+    if (written) return { story: written, locale: asked, canRemix: true }
     const made = id.success ? await created?.find(req, id.data, version) : null
     if (!made) throw new AppError(404, 'NOT_FOUND')
     const { locale } = made.story
-    return { story: createdSoloStory(made.story), locale, version: made.version }
+    const { version: current, story } = made
+    const canRemix = story.remix && current !== DRAFT_VERSION
+    return { story: createdSoloStory(story), locale, version: current, canRemix }
   }
 
   const listenerFor =
@@ -146,10 +152,13 @@ export function registerSoloRoutes(
 
   /** Holds every secret of the story, so it is only for someone about to write their own. */
   app.get('/api/solo/:id/copy', async (c) => {
-    if (!(await getUserId?.(c.req.raw))) throw new AppError(401, 'UNAUTHORIZED')
+    const user = await getUserId?.(c.req.raw)
+    if (!user) throw new AppError(401, 'UNAUTHORIZED')
     const id = Slug.safeParse(c.req.param('id'))
     const locale = Locale.catch('th').parse(c.req.query('locale'))
-    const copy = id.success ? copyWrittenStory(id.data, locale) : null
+    const copy = id.success
+      ? (copyWrittenStory(id.data, locale) ?? (await created?.copy(user, id.data)))
+      : null
     if (!copy) throw new AppError(404, 'NOT_FOUND')
     return c.json(copy)
   })
@@ -161,7 +170,12 @@ export function registerSoloRoutes(
     const wanted =
       move.kind !== 'start' ? move.state.version : move.draft ? DRAFT_VERSION : undefined
     const { req } = c
-    const { story, locale, version } = await findStory(req.raw, req.param('id'), asked, wanted)
+    const { story, locale, version, canRemix } = await findStory(
+      req.raw,
+      req.param('id'),
+      asked,
+      wanted,
+    )
     try {
       const ask = listenerFor(req.raw, c.get('requestId'), story, locale)
       const played = await playSoloTurn(story, move, loadSoloRules(), ask)
@@ -174,8 +188,25 @@ export function registerSoloRoutes(
       const beats = voiceKey
         ? voiceBeats(played, loadStoryVoices(), locale, env.ROOM_TOKEN_SECRET, kept)
         : played.beats
-      const state = { ...played.state, ...(version !== undefined && { version }) }
-      return c.json(SoloTurnResponse.parse({ ...played, state, beats }))
+      const isStart = move.kind === 'start'
+      const isCounted =
+        !isDraft && created && (!isStart || playLimiter.allow(extractClientIp(req.raw)))
+      const play = isStart ? randomUUID() : move.state.play
+      if (isCounted && play) {
+        const turn = { play, slug: req.param('id'), version, isStart, at: played.state.nodeId }
+        await created.recordTurn({ ...turn, next: played.next }).catch((error: unknown) => {
+          const reason = error instanceof Error ? error.message : 'unknown'
+          logger?.warn({ requestId: c.get('requestId'), reason }, 'play_not_counted')
+        })
+      }
+      const state = {
+        ...played.state,
+        ...(version !== undefined && { version }),
+        ...(isCounted && play && { play }),
+      }
+      const next =
+        canRemix && played.next.kind === 'ending' ? { ...played.next, canRemix } : played.next
+      return c.json(SoloTurnResponse.parse({ ...played, state, beats, next }))
     } catch (error) {
       if (error instanceof InvalidSoloMoveError) throw new AppError(409, 'INVALID_PHASE')
       throw error

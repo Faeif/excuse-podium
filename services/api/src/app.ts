@@ -3,6 +3,7 @@ import { cors } from 'hono/cors'
 import type { ChatPurse } from './adapters/chatPurse.ts'
 import { buildReadinessReport, type ProbeResult } from './domain/health.ts'
 import { isAllowedMutationOrigin, sanitizeRequestId } from './domain/security.ts'
+import { whyNotForEveryone } from './domain/storyCheck.ts'
 import type { ApiEnv } from './lib/env.ts'
 import { AppError } from './lib/errors.ts'
 import type { Logger } from './lib/logger.ts'
@@ -159,6 +160,12 @@ export function createApp(deps: AppDeps) {
     pool: deps.pool,
     getAuthUserId: getUserId,
     createEnabled: deps.env.flags.createMode === 'on',
+    whyNot: (story, requestId) =>
+      whyNotForEveryone(story, {
+        env: deps.env,
+        fetchFn: deps.fetchFn,
+        onFailure: (reason) => deps.logger.warn({ requestId, reason }, 'story_check_failed'),
+      }),
   })
   registerSoloRoutes(app, {
     env: deps.env,
