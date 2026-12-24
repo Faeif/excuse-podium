@@ -46,7 +46,7 @@ test('own words are judged and the character is never covered', async ({ page })
   // Polled, because the character has no height until the picture has loaded.
   const faceAboveBubble = async () => {
     const face = await page.locator('[data-front="true"] img').boundingBox()
-    const bubble = await page.locator('main [aria-live]').boundingBox()
+    const bubble = await page.locator('[data-line]').boundingBox()
     return (bubble?.y ?? 0) - (face?.y ?? 0)
   }
   await expect.poll(faceAboveBubble).toBeGreaterThan(90)

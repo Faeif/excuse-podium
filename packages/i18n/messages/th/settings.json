@@ -10,6 +10,7 @@
     "openVipCta": "ดูยศ Podium Club"
   },
   "display": {
+    "paceHeading": "จังหวะของเรื่อง",
     "motionHeading": "การเคลื่อนไหวและแอนิเมชัน",
     "reducedMotionTitle": "ลดการเคลื่อนไหวของหน้าจอ",
     "reducedMotionDesc": "ลดแรงสั่นและเอฟเฟกต์เด้งเพื่อให้ดูสบายตาบนโปรเจกเตอร์และมือถือ",

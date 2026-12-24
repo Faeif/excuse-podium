@@ -4,6 +4,7 @@ import { Link, useLocation, useSearch } from 'wouter'
 import { ProfileCard } from '../features/settings/ProfileCard.tsx'
 import { updatePreferences, usePreferences } from '../features/settings/preferencesStore.ts'
 import { readSettingsTab, SettingsNav } from '../features/settings/SettingsNav.tsx'
+import { StoryPace } from '../features/settings/StoryPace.tsx'
 import { signOut, useSession } from '../lib/auth-client.ts'
 import { HostAudioMixer } from '../sfx/mixer.ts'
 import { Button, Card, LanguageSwitcher, Pill, StageFrame } from '../ui/index.ts'
@@ -182,6 +183,13 @@ export function SettingsPage() {
                   <p className="max-w-lg text-body text-cream-dim">{t('lang.description')}</p>
                   <LanguageSwitcher />
                 </div>
+              </Card>
+
+              <Card variant="stage" className="flex flex-col gap-4 p-6">
+                <h2 className="font-display text-title font-extrabold text-cream">
+                  {tSettings('display.paceHeading')}
+                </h2>
+                <StoryPace />
               </Card>
 
               <Card variant="stage" className="flex flex-col gap-4 p-6">

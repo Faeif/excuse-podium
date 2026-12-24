@@ -10,6 +10,7 @@
     "openVipCta": "View Podium Club"
   },
   "display": {
+    "paceHeading": "Story pace",
     "motionHeading": "Motion & Animations",
     "reducedMotionTitle": "Reduce screen motion",
     "reducedMotionDesc": "Calms screen shakes and bounce transitions for comfortable viewing on projectors and phones.",

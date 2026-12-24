@@ -14,10 +14,22 @@
 @theme {
   --animate-breathe: breathe 4.5s ease-in-out infinite;
   --animate-drift: drift 40s ease-in-out infinite alternate;
+  --animate-arrive: arrive 400ms ease-out;
 
   @keyframes breathe {
     50% {
       transform: translateY(-0.4%) scale(1.004, 1.014);
+    }
+  }
+  /* Takes no taps while it arrives, so a tap meant for the line before cannot pick an answer. */
+  @keyframes arrive {
+    from {
+      opacity: 0;
+      pointer-events: none;
+    }
+    99% {
+      opacity: 1;
+      pointer-events: none;
     }
   }
   @keyframes drift {

@@ -53,7 +53,7 @@ test('speaking sends itself once the player stops talking', async ({ page }) => 
   await expect(page.getByRole('textbox')).toHaveValue(SPOKEN)
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0)
   await expect(page.getByText(/^เชื่อแล้ว!/)).toBeVisible()
-  await expect(page.locator('main [aria-live]')).toContainText(SPOKEN)
+  await expect(page.locator('[data-line]')).toContainText(SPOKEN)
 })
 
 test('an undecided character asks back and the microphone opens by itself', async ({ page }) => {
@@ -61,7 +61,7 @@ test('an undecided character asks back and the microphone opens by itself', asyn
   await serveMic(page, SPOKEN.replace(word, ''))
   await openStory(page)
   await page.getByRole('button', { name: 'พูดเลย' }).click()
-  await expect(page.getByText('แล้วม้าไปไหนล่ะ')).toBeVisible()
+  await expect(page.locator('[data-line]')).toContainText('แล้วม้าไปไหนล่ะ')
   await expect(page.getByText('พูดได้อีก 2 ครั้ง')).toBeVisible()
   await expect(page.getByText('ครั้งสุดท้ายแล้ว!')).toBeVisible()
   await expect(page.getByText(/^เชื่อแล้ว!/)).toBeVisible()
