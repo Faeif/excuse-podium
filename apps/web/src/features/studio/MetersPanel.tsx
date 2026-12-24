@@ -1,11 +1,11 @@
 import { CREATED_STORY_LIMITS as LIMITS } from '@ep/contracts'
+import { addMeter, patchMeter, removeMeter, type StoryMeter } from '@ep/contracts/story-edit'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
 import { Input } from '../../ui/Field.tsx'
 import { Slider } from '../../ui/Slider.tsx'
 import { toPercent } from './ConditionEditor.tsx'
 import { Labelled } from './Labelled.tsx'
-import { addMeter, patchMeter, removeMeter, type StoryMeter } from './storyEdit.ts'
 import { useStudioContext } from './studioContext.ts'
 
 const TONES = ['text-drama', 'text-chaos', 'text-logic'] as const

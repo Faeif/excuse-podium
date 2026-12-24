@@ -1,5 +1,6 @@
 import { assetUrl } from '@ep/assets'
 import { CREATED_STORY_LIMITS as LIMITS } from '@ep/contracts'
+import { addCast, freeId, patchCast, removeCast } from '@ep/contracts/story-edit'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
@@ -7,7 +8,6 @@ import { Input, TextArea } from '../../ui/Field.tsx'
 import { Labelled } from './Labelled.tsx'
 import { LibraryPicker } from './LibraryPicker.tsx'
 import { isDrawn } from './library.ts'
-import { addCast, freeId, patchCast, removeCast } from './storyEdit.ts'
 import { chosen, useStudioContext } from './studioContext.ts'
 
 /** Who is in the story: any of the characters, under any name. */

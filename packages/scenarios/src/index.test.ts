@@ -1,7 +1,7 @@
-import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { expect, test } from 'vitest'
+import { expect, onTestFinished, test } from 'vitest'
 import { loadScenarios, SCENARIOS_DIR } from './index.ts'
 
 test('rooms provide positive reaction batching and cooldown intervals', () => {
@@ -31,6 +31,7 @@ test('every language offers the same challenges and twists, in its own words', (
 
 test('content that drifts from stage.json is rejected', () => {
   const dir = mkdtempSync(join(tmpdir(), 'scn-'))
+  onTestFinished(() => rmSync(dir, { recursive: true }))
   cpSync(SCENARIOS_DIR, dir, { recursive: true, filter: (p) => !p.includes('node_modules') })
   const th = join(dir, 'stages', 'dorm-night', 'th.json')
   const content = JSON.parse(readFileSync(th, 'utf8'))
@@ -52,6 +53,7 @@ test('bundled episodes retain their original scene and reach a published ending'
 
 test('a W1 pack remains readable and a broken story graph is rejected', () => {
   const dir = mkdtempSync(join(tmpdir(), 'scn-'))
+  onTestFinished(() => rmSync(dir, { recursive: true }))
   cpSync(SCENARIOS_DIR, dir, { recursive: true, filter: (p) => !p.includes('node_modules') })
   const id = loadScenarios().stages[0]?.spec.id
   if (!id) throw new Error('Missing stage')

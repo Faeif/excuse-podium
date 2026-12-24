@@ -1,4 +1,5 @@
 import { type CreatedEnding, CREATED_STORY_LIMITS as LIMITS } from '@ep/contracts'
+import { addEnding, freeId, patchEnding, removeEnding, setEndings } from '@ep/contracts/story-edit'
 import { Reorder, useDragControls } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
@@ -7,7 +8,6 @@ import { Input, TextArea } from '../../ui/Field.tsx'
 import { ConditionEditor } from './ConditionEditor.tsx'
 import { Labelled } from './Labelled.tsx'
 import { LinesEditor } from './LinesEditor.tsx'
-import { addEnding, freeId, patchEnding, removeEnding, setEndings } from './storyEdit.ts'
 import { chosen, useStudioContext } from './studioContext.ts'
 
 const TONES = ['good', 'funny', 'bad', 'secret'] as const

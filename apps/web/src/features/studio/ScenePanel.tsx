@@ -1,4 +1,5 @@
 import { CREATED_STORY_LIMITS as LIMITS } from '@ep/contracts'
+import { addSceneAfter, freeId, patchScene, removeScene, setAsks } from '@ep/contracts/story-edit'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
 import { Choice } from '../../ui/Choice.tsx'
@@ -7,7 +8,6 @@ import { AskEditor } from './AskEditor.tsx'
 import { Labelled } from './Labelled.tsx'
 import { LinesEditor } from './LinesEditor.tsx'
 import { NextPicker } from './OutcomeEditor.tsx'
-import { addSceneAfter, freeId, patchScene, removeScene, setAsks } from './storyEdit.ts'
 import { chosen, useStudioContext } from './studioContext.ts'
 
 /** One scene: where it is, what is said, and what happens after that. */

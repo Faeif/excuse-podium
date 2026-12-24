@@ -1,4 +1,5 @@
 import { assetSrcSet, assetUrl } from '@ep/assets'
+import { patchEnding, patchScene } from '@ep/contracts/story-edit'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { keepThaiWords } from '../../lib/thaiWrap.ts'
@@ -7,7 +8,6 @@ import { Button } from '../../ui/Button.tsx'
 import { Pill } from '../../ui/Pill.tsx'
 import { LibraryPicker } from './LibraryPicker.tsx'
 import { isDrawn } from './library.ts'
-import { patchEnding, patchScene } from './storyEdit.ts'
 import { chosen, useStudioContext } from './studioContext.ts'
 
 /** The scene exactly as a player will see it, following whatever is being edited. */

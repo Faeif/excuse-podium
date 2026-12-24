@@ -1,6 +1,6 @@
 import type { CreatedStory } from '@ep/contracts'
+import type { Edit } from '@ep/contracts/story-edit'
 import { createContext, useContext } from 'react'
-import type { Edit } from './storyEdit.ts'
 
 export const STUDIO_TABS = ['scenes', 'cast', 'meters', 'endings', 'rules'] as const
 export type StudioTab = (typeof STUDIO_TABS)[number]
