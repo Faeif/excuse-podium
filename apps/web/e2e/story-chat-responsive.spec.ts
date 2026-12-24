@@ -256,6 +256,7 @@ test('plan first: the AI asks, lays out a plan, and starts when told to', async 
     'false',
   )
   await expect(page.getByText('เสร็จแล้ว')).toHaveCount(2)
+  await expect(page.getByRole('button', { name: 'ไปข้อความล่าสุด' })).toHaveCount(0)
   await page.getByRole('button', { name: /ลองเล่น 400 รอบ/ }).click()
   await expect(page.getByRole('listitem').filter({ hasText: 'จบแบบ 1' })).toContainText('75%')
   await shot('done')

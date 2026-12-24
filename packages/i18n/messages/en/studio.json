@@ -496,7 +496,8 @@
     "part": {
       "effects": "Effects",
       "camera": "Camera and scene",
-      "air": "Sound and mood"
+      "air": "Sound and mood",
+      "moves": "Moves"
     },
     "giveBack": "Let the stage choose",
     "shots": "Camera over the scene",
@@ -611,5 +612,43 @@
     "epic": "Epic",
     "spooky": "Spooky",
     "quiet": "Silence"
+  },
+  "moves": {
+    "timeline": "Timeline of the line",
+    "play": "Play",
+    "record": "Record a drag",
+    "stop": "Stop recording",
+    "recordHint": "Drag them across the stage. The clock starts when you touch and stops when you let go.",
+    "keyBefore": "Point before",
+    "keyAfter": "Next point",
+    "key": "{{name}}, frame {{frame}}",
+    "frame": "Frame",
+    "frameOf": "{{frame}} / {{frames}} · {{seconds}} s",
+    "clear": "Stop moving {{name}}",
+    "who": "Who moves",
+    "sets": "Ready-made moves, yours to change",
+    "atFrame": "At frame {{frame}}",
+    "hint": "Drag on the stage or change it here. That sets a point at this frame, and the way between points is filled in.",
+    "full": "All {{count}} points are used. Remove one to add another.",
+    "x": "Left to right",
+    "y": "Up and down",
+    "size": "Size",
+    "tilt": "Tilt",
+    "asSaid": "As in the line",
+    "removeKey": "Remove this point",
+    "jerky": "Jerky, like anime",
+    "jerkyHint": "Jumps from point to point instead of gliding"
+  },
+  "moveSet": {
+    "fromLeft": "In from left",
+    "fromRight": "In from right",
+    "toLeft": "Out left",
+    "toRight": "Out right",
+    "hop": "Hop",
+    "lunge": "Lunge",
+    "sway": "Sway",
+    "float": "Float",
+    "faint": "Faint",
+    "sneak": "Sneak"
   }
 }

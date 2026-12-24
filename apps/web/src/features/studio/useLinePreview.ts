@@ -19,13 +19,23 @@ export function useLinePreview(
   stage: RefObject<HTMLElement | null>,
   line: Pick<SoloBeat, 'say' | 'stage'> | undefined,
   direction: Direction,
-  { placeName, isDirecting }: { placeName: string; isDirecting: boolean },
+  {
+    placeName,
+    isDirecting,
+    replay,
+  }: {
+    placeName: string
+    isDirecting: boolean
+    /** Another number plays the line. */
+    replay: number
+  },
 ) {
   const [take, setTake] = useState<Take | null>(null)
   const strength = useEffectStrength()
   const words = useCrowdWords()
   const ms = lineLength(line, false)
   const start = useCallback(() => setTake({ direction, ms }), [direction, ms])
+  const stop = useCallback(() => setTake(null), [])
 
   const { effects, shots, cut, opening } = direction
   const look = JSON.stringify([effects, shots, cut, opening])
@@ -36,6 +46,12 @@ export function useLinePreview(
     shown.current = look
     if (isNew && isDirecting) start()
   }, [look, isDirecting])
+  const played = useRef(replay)
+  useEffect(() => {
+    if (played.current === replay) return
+    played.current = replay
+    start()
+  }, [replay, start])
 
   useEffect(() => {
     if (!take) return
@@ -51,5 +67,5 @@ export function useLinePreview(
     words,
     onCue: play,
   })
-  return { take, start }
+  return { take, start, stop }
 }

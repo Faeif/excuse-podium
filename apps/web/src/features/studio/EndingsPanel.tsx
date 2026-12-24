@@ -161,7 +161,7 @@ function EndingEditor({ ending, isLast }: { ending: CreatedEnding; isLast: boole
         <LinesEditor
           lines={lines}
           field={id}
-          onDirect={(index) => goTo({ ending: id, line: index, directing: true })}
+          onDirect={(index) => goTo({ ending: id, line: index, directing: 'effects' })}
           onChange={(next, field) => edit(patchEnding(id, { lines: next }), field)}
         />
       </div>

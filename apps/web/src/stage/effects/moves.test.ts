@@ -1,6 +1,7 @@
-import type { StagedMove } from '@ep/contracts'
+import { type StagedMove, Staging } from '@ep/contracts'
 import { describe, expect, test } from 'vitest'
-import { framesIn, moveAt, putKey, thinOut } from './moves.ts'
+import { MOVE_SET_IDS, moveFrom } from './moveSets.ts'
+import { framesIn, keysAlong, moveAt, putKey, retime, standingAt, thinOut } from './moves.ts'
 
 const key = (at: number, x: number, more = {}) => ({ at, x, y: 0, size: 100, tilt: 0, ...more })
 const walk: StagedMove = { who: 'mom', keys: [key(0, -100), key(0.5, 0), key(1, 100)] }
@@ -52,5 +53,27 @@ describe('writing keys', () => {
     expect(Math.max(...kept.map(({ x }) => x))).toBe(99)
     const scribble = samples.map((sample, i) => ({ ...sample, y: (i % 7) * 10 }))
     expect(thinOut(scribble)).toHaveLength(24)
+  })
+
+  test('a key moves in time and takes the place of the one it lands on', () => {
+    expect(retime(walk, 18, 9, 36).keys.map(({ at, x }) => [at, x])).toEqual([
+      [0, -100],
+      [0.25, 0],
+      [1, 100],
+    ])
+    expect(retime(walk, 18, 36, 36).keys.map(({ x }) => x)).toEqual([-100, 0])
+    expect(retime(walk, 5, 9, 36)).toBe(walk)
+  })
+
+  test('whatever is dragged or chosen ready-made can be kept in a story', () => {
+    const far = Array.from({ length: 50 }, (_, i) => ({ at: i / 49, x: i * 9.123, y: -i * 7 }))
+    const keys = keysAlong(far, { x: 0, y: 0, size: 100, tilt: 0 })
+    expect(Staging.safeParse({ moves: [{ who: 'mom', keys }] }).success).toBe(true)
+    const stands = standingAt('mom', ['mom', 'cat'], 'cat')
+    expect(stands).toEqual({ x: -22, y: 0, size: 86, tilt: 0 })
+    for (const id of MOVE_SET_IDS) {
+      const moves = [moveFrom(id, 'mom', stands, 36)]
+      expect(Staging.safeParse({ moves }).success, id).toBe(true)
+    }
   })
 })

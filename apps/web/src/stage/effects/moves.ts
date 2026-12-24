@@ -1,4 +1,5 @@
 import { type CastPose, type MoveKey, STAGING_LIMITS, type StagedMove } from '@ep/contracts'
+import { blockScene } from '../blocking.ts'
 
 /** Drawn animation usually has this many pictures a second. */
 const FRAMES_PER_SECOND = 12
@@ -52,15 +53,49 @@ export function moveAt({ keys: unordered, jerky }: StagedMove, at: number): Plac
   return { ...still, ...moved }
 }
 
+const within = (value: number, least: number, most: number) =>
+  Math.min(most, Math.max(least, Math.round(value * 10) / 10))
+
+/** What the story can hold, however far somebody drags. */
+const fitted = ({ x, y, size, tilt, pose }: Placing): Placing => ({
+  x: within(x, -150, 150),
+  y: within(y, -150, 150),
+  size: within(size, 20, 300),
+  tilt: within(tilt, -360, 360),
+  ...(pose && { pose }),
+})
+
+/** Where the stage puts somebody who has no moves. */
+export function standingAt(who: string, cast: readonly string[], speaker: string | null): Placing {
+  const mark = blockScene(cast, speaker).find(({ id }) => id === who)
+  return { x: mark?.x ?? 0, y: 0, size: (mark?.scale ?? 1) * 100, tilt: 0 }
+}
+
 /** Sets where they are at this frame. A key that is already there is replaced. */
 export function putKey(move: StagedMove, at: number, placing: Placing, frames: number): StagedMove {
   const frame = frameAt(at, frames)
   const others = move.keys.filter((key) => frameAt(key.at, frames) !== frame)
   if (others.length >= STAGING_LIMITS.keys) return move
-  return { ...move, keys: inOrder([...others, { at: timeOf(frame, frames), ...placing }]) }
+  return { ...move, keys: inOrder([...others, { at: timeOf(frame, frames), ...fitted(placing) }]) }
 }
 
-const styleOf = ({ x, y, size, tilt }: Placing) =>
+/** Moves one key to another frame. A key that is already there gives way. */
+export function retime(move: StagedMove, from: number, to: number, frames: number): StagedMove {
+  const key = move.keys.find(({ at }) => frameAt(at, frames) === from)
+  if (!key || from === to) return move
+  const { at: _, ...placing } = key
+  const rest = { ...move, keys: move.keys.filter((other) => other !== key) }
+  return putKey(rest, timeOf(to, frames), placing, frames)
+}
+
+/** A dragged path as keys. What else they looked like stays as it was. */
+export const keysAlong = (samples: readonly Sample[], { size, tilt, pose }: Placing): MoveKey[] =>
+  thinOut(samples).map(({ at, x, y }) => ({
+    at: Math.round(at * 1000) / 1000,
+    ...fitted({ x, y, size, tilt, ...(pose && { pose }) }),
+  }))
+
+export const styleOf = ({ x, y, size, tilt }: Placing) =>
   `translate(${x}%, ${y}%) rotate(${tilt}deg) scale(${size / 100})`
 
 /** Puts everyone who moves in their place on this stage, and says which face each has now. */
@@ -73,14 +108,23 @@ export function applyMoves(
   for (const move of moves) {
     const actor = stage.querySelector<HTMLElement>(`[data-actor="${CSS.escape(move.who)}"]`)
     const placing = placingOf(move)
-    if (actor) actor.style.transform = styleOf(placing)
+    if (actor) {
+      actor.style.transition = 'none'
+      actor.style.transform = styleOf(placing)
+    }
     if (placing.pose) poses[move.who] = placing.pose
   }
   return poses
 }
-export { styleOf as styleOfPlacing }
 
-interface Sample {
+/** Lets the stage put them again. */
+export function clearMoves(stage: HTMLElement, moves: readonly StagedMove[]) {
+  for (const { who } of moves) {
+    stage.querySelector(`[data-actor="${CSS.escape(who)}"]`)?.removeAttribute('style')
+  }
+}
+
+export interface Sample {
   at: number
   x: number
   y: number

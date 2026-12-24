@@ -38,7 +38,7 @@ export function ScenePanel() {
         min={1}
         current={line}
         onFocus={(index) => goTo({ line: index })}
-        onDirect={(index) => goTo({ line: index, directing: true })}
+        onDirect={(index) => goTo({ line: index, directing: 'effects' })}
         onChange={(lines, field) => edit(patchScene(id, { lines }), field)}
       />
       <Choice

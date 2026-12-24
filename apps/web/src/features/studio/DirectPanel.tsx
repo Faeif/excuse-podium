@@ -12,7 +12,6 @@ import {
   Staging,
 } from '@ep/contracts'
 import { stageLine } from '@ep/contracts/story-edit'
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useEffectStrength } from '../../stage/effects/useEffectSettings.ts'
 import { Button } from '../../ui/Button.tsx'
@@ -21,11 +20,11 @@ import { Input } from '../../ui/Field.tsx'
 import { Slider } from '../../ui/Slider.tsx'
 import { EffectsEditor } from './EffectsEditor.tsx'
 import { Labelled } from './Labelled.tsx'
-import { useStudioContext } from './studioContext.ts'
+import { MovesEditor } from './MovesEditor.tsx'
+import { DIRECT_PARTS, useStudioContext } from './studioContext.ts'
 import { ToggleRow } from './ToggleRow.tsx'
 import { useDirectedLine } from './useDirectedLine.ts'
 
-const PARTS = ['effects', 'camera', 'air'] as const
 /** Stands for "nothing chosen here", which a row of options cannot show otherwise. */
 const BY_ITSELF = ''
 
@@ -33,12 +32,12 @@ type Change = { [Key in keyof Staging]: Staging[Key] | undefined }
 
 /** Everything the stage does while one line is said. What is not chosen here, the stage chooses. */
 export function DirectPanel() {
-  const { edit, goTo } = useStudioContext()
+  const { edit, goTo, spot } = useStudioContext()
   const { t } = useTranslation('studio')
-  const [part, setPart] = useState<(typeof PARTS)[number]>('effects')
+  const part = spot.directing
   const { part: owner, id, at, line, direction } = useDirectedLine()
   const strength = useEffectStrength()
-  if (!line) return null
+  if (!line || !part) return null
   const stage = line.stage ?? {}
   const set = (change: Change, field?: string) => {
     const kept = Object.entries({ ...stage, ...change }).filter(([, value]) => value !== undefined)
@@ -58,7 +57,7 @@ export function DirectPanel() {
           size="sm"
           variant="secondary"
           className="shrink-0"
-          onClick={() => goTo({ directing: false })}
+          onClick={() => goTo({ directing: null })}
         >
           {t('direct.done')}
         </Button>
@@ -71,8 +70,8 @@ export function DirectPanel() {
       <Choice
         label={t('direct.what')}
         value={part}
-        options={PARTS.map((value) => ({ value, label: t(`direct.part.${value}`) }))}
-        onPick={setPart}
+        options={DIRECT_PARTS.map((value) => ({ value, label: t(`direct.part.${value}`) }))}
+        onPick={(directing) => goTo({ directing })}
       />
       {part === 'effects' && (
         <EffectsEditor
@@ -81,6 +80,7 @@ export function DirectPanel() {
           onChange={(effects: StagedEffect[] | undefined, field) => set({ effects }, field)}
         />
       )}
+      {part === 'moves' && <MovesEditor />}
       {part === 'camera' && (
         <CameraEditor stage={stage} shots={direction.shots ?? []} cut={direction.cut} set={set} />
       )}
