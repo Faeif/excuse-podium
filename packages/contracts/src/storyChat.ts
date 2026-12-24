@@ -15,7 +15,12 @@ export const RECIPE_IDS = [
 export const RecipeId = z.enum(RECIPE_IDS)
 export type RecipeId = z.infer<typeof RecipeId>
 
-export const STORY_CHAT_LIMITS = { text: 2000, reply: 4000, messages: 20 } as const
+export const STORY_CHAT_LIMITS = { text: 8000, reply: 12_000, messages: 60 } as const
+
+/** How long the AI thinks before it acts. */
+export const CHAT_EFFORTS = ['low', 'medium', 'high'] as const
+export const ChatEffort = z.enum(CHAT_EFFORTS)
+export type ChatEffort = z.infer<typeof ChatEffort>
 
 /** What the creator and the AI said so far. The story itself is always sent as it is now. */
 export const StoryChatMessage = z
@@ -38,6 +43,7 @@ export const StoryChatRequest = z
       .strict()
       .optional(),
     model: z.string().max(100).optional(),
+    effort: ChatEffort.default('medium'),
     budget: z.number().int().positive().optional(),
   })
   .strict()
@@ -49,7 +55,11 @@ export const CHAT_STOPS = ['done', 'budget', 'too-long', 'failed', 'day-full'] a
 export const StoryChatEvent = z.discriminatedUnion('kind', [
   /** Run by the receiver on its own copy, with the same tools as the server. */
   z.object({ kind: z.literal('tool'), name: z.string(), input: z.unknown() }).strict(),
+  /** The next piece of what it says, and of what it thinks before that. */
   z.object({ kind: z.literal('text'), text: z.string() }).strict(),
+  z.object({ kind: z.literal('thought'), text: z.string() }).strict(),
+  /** It has started to write out this tool, which can take a while. */
+  z.object({ kind: z.literal('doing'), tool: z.string() }).strict(),
   z
     .object({
       kind: z.literal('end'),
@@ -66,6 +76,7 @@ export const ChatModel = z
     id: z.string(),
     name: z.string(),
     isRecommended: z.boolean(),
+    canThink: z.boolean(),
     /** Coins for a typical small change, and for writing a whole story. */
     editCoins: z.number().positive(),
     storyCoins: z.number().positive(),

@@ -8,8 +8,22 @@ const MODELS: ChatModels = {
   defaultModel: 'a/quick',
   budget: { min: 5, default: 60, max: 500 },
   models: [
-    { id: 'a/quick', name: 'Quick', isRecommended: true, editCoins: 2, storyCoins: 3 },
-    { id: 'b/deep', name: 'Deep', isRecommended: false, editCoins: 30, storyCoins: 90 },
+    {
+      id: 'a/quick',
+      name: 'Quick',
+      isRecommended: true,
+      canThink: true,
+      editCoins: 2,
+      storyCoins: 3,
+    },
+    {
+      id: 'b/deep',
+      name: 'Deep',
+      isRecommended: false,
+      canThink: true,
+      editCoins: 30,
+      storyCoins: 90,
+    },
   ],
 }
 const scene = (id: string, name: string, next: string) => ({
@@ -90,6 +104,7 @@ test('one line becomes a whole story that is saved and ready to play', async ({ 
   await page.getByRole('button', { name: 'สร้างเลย' }).click()
 
   await expect(page.getByText('เขียนเสร็จแล้ว ลองเล่นได้เลย')).toBeVisible()
+  await page.getByRole('button', { name: /1 ตัวละคร · 2 ฉาก · 2 ฉากจบ/ }).click()
   await expect(page.getByRole('button', { name: /เพิ่มฉาก.*โต๊ะกินข้าว/ })).toBeVisible()
   await expect(page.getByText('Quick · 3 เหรียญ')).toBeVisible()
   expect(sent).toHaveLength(1)
@@ -130,10 +145,15 @@ test('the chosen model and budget go along, and being refused is explained', asy
   await page.getByRole('button', { name: 'สั่ง AI', exact: true }).click()
   await page.getByRole('button', { name: /^Quick/ }).click()
   await page.getByRole('button', { name: /^Deep/ }).click()
+  await page.getByRole('button', { name: 'คิดลึก' }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'ปิด', exact: true }).last().click()
   await page.getByRole('button', { name: 'เพิ่มจุดหักมุม' }).click()
   await expect(page.getByText('ถึงงบที่ตั้งไว้แล้ว')).toBeVisible()
-  expect(sent[0]).toMatchObject({ model: 'b/deep', text: 'เพิ่มจุดหักมุม' })
+  expect(sent[0]).toMatchObject({
+    model: 'b/deep',
+    effort: 'high',
+    text: 'เพิ่มจุดหักมุม',
+  })
   await page.getByRole('button', { name: 'ตลกกว่านี้' }).click()
   await expect(page.getByText('สั่งถี่เกินไป')).toBeVisible()
   expect(await isFlat(page)).toBe(true)
@@ -173,4 +193,59 @@ test('a story that was cut short goes on with one tap', async ({ page }) => {
   await expect(page.getByText('เขียนเสร็จแล้ว ลองเล่นได้เลย')).toBeVisible()
   expect(sent[1]).toMatchObject({ story: { title: 'เค้กที่หายไป' } })
   await expect(page.getByRole('button', { name: 'ทำต่อ', exact: true })).toHaveCount(0)
+})
+
+test('the creator sees what the AI thinks, says and does while it is at it', async ({ page }) => {
+  await studio(page, [])
+  await page.addInitScript(() => {
+    const real = window.fetch
+    window.fetch = (input, init) => {
+      if (!String(input).endsWith('/api/create/chat')) return real(input, init)
+      const body = new ReadableStream({
+        start(pipe) {
+          const words = new TextEncoder()
+          Object.assign(window, {
+            answer: (event: object | null) =>
+              event ? pipe.enqueue(words.encode(`${JSON.stringify(event)}\n`)) : pipe.close(),
+          })
+        },
+      })
+      return Promise.resolve(new Response(body))
+    }
+  })
+  const answer = (event: StoryChatEvent) =>
+    page.evaluate(
+      (sent) => (window as unknown as { answer: (e: object) => void }).answer(sent),
+      event,
+    )
+  await page.goto('/create')
+  await page.getByLabel('อยากเล่นเรื่องอะไร').fill('เค้กแม่')
+  await page.getByRole('button', { name: 'สร้างเลย' }).click()
+  const status = page.getByRole('log').getByRole('status')
+  await expect(status).toHaveText('กำลังคิด')
+
+  await answer({ kind: 'thought', text: 'แม่ควรรู้อยู่แล้ว ' })
+  await answer({ kind: 'thought', text: 'แต่แกล้งถาม' })
+  await expect(page.getByText('แม่ควรรู้อยู่แล้ว แต่แกล้งถาม')).toBeVisible()
+  await answer({ kind: 'text', text: 'ขอเล่นมุก **แม่รู้แต่แรก** ' })
+  await answer({ kind: 'text', text: 'นะ\n- แม่แกล้งถาม\n- แมวหลุดปาก' })
+  await expect(page.getByText('ขอเล่นมุก แม่รู้แต่แรก นะ')).toBeVisible()
+  await expect(page.getByRole('listitem').filter({ hasText: 'แมวหลุดปาก' })).toBeVisible()
+  await expect(page.getByText('แม่ควรรู้อยู่แล้ว')).toHaveCount(0)
+  for (const event of WRITES.slice(0, 3)) await answer(event)
+  await answer({ kind: 'doing', tool: 'put_scene' })
+  await expect(status).toHaveText('กำลังเขียนฉาก')
+  await expect(page.getByRole('button', { name: /แก้ฉาก.*ครัวตอนตีสอง/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'หยุด' })).toBeVisible()
+  expect(await isFlat(page)).toBe(true)
+  if (process.env.SHOT_DIR)
+    await page.screenshot({
+      path: `${process.env.SHOT_DIR}/chat-${page.viewportSize()?.width}.png`,
+    })
+
+  await answer({ kind: 'end', why: 'done', coins: 3, model: 'Quick' })
+  await expect(status).toHaveCount(0)
+  await page.getByRole('button', { name: /^คิด \d+ วินาที/ }).click()
+  await expect(page.getByText('แม่ควรรู้อยู่แล้ว แต่แกล้งถาม')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'ลองใหม่' })).toBeVisible()
 })

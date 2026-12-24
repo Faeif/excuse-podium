@@ -1,8 +1,9 @@
 import { StoryChatEvent } from '@ep/contracts'
 import { blankStory } from '@ep/contracts/story-edit'
 import { Hono } from 'hono'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import type { ChatPurse } from '../src/adapters/chatPurse.ts'
+import { SILENCE_MS } from '../src/adapters/openRouterChat.ts'
 import { parseApiEnv } from '../src/lib/env.ts'
 import { AppError } from '../src/lib/errors.ts'
 import { registerStoryChatRoutes } from '../src/routes/storyChat.ts'
@@ -14,14 +15,26 @@ const titled = { ...story, title: 'เค้กหาย', tagline: 'ใคร�
 type Call = { name: string; input: unknown }
 interface Reply {
   text?: string
+  thought?: string[]
   calls?: Call[]
   cost?: number
+  /** Takes the request and is never heard of again. */
+  isSilent?: boolean
 }
 
 /** Writes a reply the way the provider streams it, each tool input in two pieces. */
-function streamed({ text = '', calls = [], cost = 0.001 }: Reply): Response {
+function streamed({ text = '', thought = [], calls = [], cost = 0.001 }: Reply): Response {
   const delta = (delta: object) => ({ choices: [{ delta }] })
   const chunks = [
+    ...thought.map((piece) =>
+      delta({
+        reasoning: piece,
+        reasoning_details: [{ type: 'reasoning.text', index: 0, text: piece }],
+      }),
+    ),
+    ...(thought.length > 0
+      ? [delta({ reasoning_details: [{ type: 'reasoning.text', index: 0, signature: 'sig' }] })]
+      : []),
     delta({ content: text }),
     ...calls.flatMap(({ name, input }, index) => {
       const json = JSON.stringify(input)
@@ -39,7 +52,7 @@ function streamed({ text = '', calls = [], cost = 0.001 }: Reply): Response {
 
 const LISTED = {
   data: [
-    { id: MODEL, name: 'Haiku', price: 0.0000001, tools: ['tools'] },
+    { id: MODEL, name: 'Haiku', price: 0.0000001, tools: ['tools', 'reasoning'] },
     { id: 'big/writer', name: 'Writer', price: 0.001, tools: ['tools'] },
     { id: 'no/tools', name: 'No tools', price: 0.0000001, tools: [] },
     { id: 'some/free', name: 'Free', price: 0, tools: ['tools'] },
@@ -79,6 +92,10 @@ function setUp(replies: Reply[], { user = 'user-1' as string | null, hasMoney = 
       if (String(url).endsWith('/models')) return Response.json(LISTED)
       asked.push(JSON.parse(String(init?.body)))
       const reply = replies[asked.length - 1]
+      if (reply?.isSilent)
+        return new Promise((_, reject) => {
+          init?.signal?.addEventListener('abort', () => reject(init.signal?.reason))
+        })
       return reply ? streamed(reply) : new Response('', { status: 500 })
     },
   })
@@ -115,12 +132,39 @@ describe('the story chat', () => {
     ])
     const { events } = await say()
     expect(events).toEqual([
+      { kind: 'doing', tool: 'set_story' },
       { kind: 'tool', name: 'set_story', input: { title: 'เค้กที่หายไป' } },
+      { kind: 'doing', tool: 'put_character' },
       { kind: 'text', text: 'เปลี่ยนชื่อเรื่องแล้ว' },
       { kind: 'end', why: 'done', coins: 3, model: 'Haiku' },
     ])
     expect(JSON.stringify(asked[1]?.messages.at(-1))).toContain('no picture called cast.no.one')
     expect(settled[0]?.[1]).toBeCloseTo(0.005)
+  })
+
+  test('shows what it thinks and says as it comes, and gets its own thoughts back', async () => {
+    const { say, asked } = setUp([
+      {
+        thought: ['แม่', 'ต้องดุ'],
+        text: 'ขอเปลี่ยนชื่อก่อนนะ',
+        calls: [{ name: 'set_story', input: { title: 'แม่มาแล้ว' } }],
+      },
+      { text: 'เรียบร้อย' },
+    ])
+    const { events } = await say({ effort: 'high' })
+    expect(events.map((event) => ('text' in event ? event.text : event.kind))).toEqual([
+      'แม่',
+      'ต้องดุ',
+      'ขอเปลี่ยนชื่อก่อนนะ',
+      'doing',
+      'tool',
+      'เรียบร้อย',
+      'end',
+    ])
+    expect(asked[0]).toMatchObject({ reasoning: { effort: 'high' } })
+    expect(asked[1]?.messages.at(-2)).toMatchObject({
+      reasoning_details: [{ type: 'reasoning.text', index: 0, text: 'แม่ต้องดุ', signature: 'sig' }],
+    })
   })
 
   test('a new story is not finished while it cannot be played', async () => {
@@ -160,12 +204,36 @@ describe('the story chat', () => {
     expect((await say()).status).toBe(200)
   })
 
+  test('asks again when the provider goes silent, from the story as far as it got', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    try {
+      const { say, asked } = setUp([
+        { calls: [{ name: 'set_story', input: { title: 'แม่มาแล้ว' } }] },
+        { isSilent: true },
+        { text: 'เสร็จแล้ว' },
+      ])
+      const answer = say()
+      await vi.waitFor(() => expect(asked).toHaveLength(2))
+      await vi.advanceTimersByTimeAsync(SILENCE_MS)
+      const { events } = await answer
+      expect(events.at(-1)).toMatchObject({ kind: 'end', why: 'done' })
+      expect(JSON.stringify(asked[2]?.messages.at(-1))).toContain('แม่มาแล้ว')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   test('needs an account and a model that can use tools', async () => {
     expect((await setUp([], { user: null }).say()).status).toBe(401)
     expect((await setUp([]).say({ model: 'no/tools' })).status).toBe(400)
     const { app } = setUp([])
     const { models } = await (await app.request('/api/create/chat/models')).json()
     expect(models.map(({ id }: { id: string }) => id)).toEqual([MODEL, 'big/writer'])
-    expect(models[0]).toMatchObject({ isRecommended: true, editCoins: 1, storyCoins: 3 })
+    expect(models[0]).toMatchObject({
+      isRecommended: true,
+      canThink: true,
+      editCoins: 1,
+      storyCoins: 3,
+    })
   })
 })

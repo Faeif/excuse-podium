@@ -262,13 +262,11 @@
   },
   "chat": {
     "log": "Chat with the AI",
-    "empty": "Say how you want the story to be. The AI changes it right away, and you can take anything back.",
-    "placeholder": "e.g. make Mum scarier",
+    "empty": "Ask for a change, an honest opinion, or just think out loud together. Changes show on the stage right away, and you can take them back.",
+    "placeholder": "Say anything…",
     "ask": "Ask the AI",
     "send": "Send",
     "stop": "Stop",
-    "working": "Thinking up the story…",
-    "workingOn": "Writing…",
     "only": "Only {{name}}",
     "undo": "Undo all",
     "play": "Try it",
@@ -297,6 +295,7 @@
       "too-often": "Too many requests. Take a short break and try again"
     },
     "ideas": {
+      "opinion": "What do you honestly think of this story?",
       "funny": "Make it funnier",
       "twist": "Add a twist",
       "harder": "Make it harder to survive",
@@ -306,7 +305,7 @@
     },
     "signIn": "Sign in first, then ask the AI",
     "model": {
-      "button": "{{name}} · about {{coins}} coins each",
+      "button": "{{name}} · ~{{coins}} coins",
       "heading": "Pick an AI model",
       "search": "Search models",
       "best": "Recommended",
@@ -318,7 +317,40 @@
       "none": "No model by that name"
     },
     "goOn": "Go on",
-    "goOnOrder": "Go on from where you stopped and finish it"
+    "goOnOrder": "Go on from where you stopped and finish it",
+    "hello": "What should the story be like?",
+    "thinking": "Thinking",
+    "talking": "Answering",
+    "thought": "Thought for {{count}}s",
+    "seconds": "{{count}}s",
+    "retry": "Try again",
+    "toEnd": "Go to the latest message",
+    "count": {
+      "story": "story details",
+      "cast": "{{count}} cast",
+      "meter": "{{count}} meters",
+      "scene": "{{count}} scenes",
+      "ending": "{{count}} endings"
+    },
+    "doing": {
+      "set_story": "Naming the story",
+      "put_character": "Shaping a character",
+      "remove_character": "Taking a character out",
+      "put_meter": "Setting up a meter",
+      "remove_meter": "Taking a meter out",
+      "put_scene": "Writing a scene",
+      "remove_scene": "Removing a scene",
+      "put_ending": "Writing an ending",
+      "remove_ending": "Removing an ending",
+      "direct_line": "Directing a line"
+    },
+    "effort": {
+      "heading": "How long to think",
+      "low": "Quick",
+      "medium": "Normal",
+      "high": "Deep",
+      "hint": "Deep thinking helps with tangled stories, but is slower and costs more coins"
+    }
   },
   "idea": {
     "heading": "What do you want to play?",

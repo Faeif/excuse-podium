@@ -77,6 +77,7 @@ export function registerStoryChatRoutes(
       models: listed.map((model) => ({
         id: model.id,
         name: model.name,
+        canThink: model.canThink,
         isRecommended: rules.recommended.includes(model.id),
         editCoins: inCoins(priceOf(model, rules.typicalTokens.edit)),
         storyCoins: inCoins(priceOf(model, rules.typicalTokens.story)),
