@@ -13,7 +13,14 @@ const HELPER = {
   site: 'ai.example',
   since: '2026-12-20T03:00:00.000Z',
   canEdit: true,
-}
+  last: null,
+} satisfies Connections['apps'][number]
+const lastAt = (isAtWork: boolean, id = ID) => ({
+  at: new Date(Date.now() - 180_000).toISOString(),
+  did: 'writing' as const,
+  isAtWork,
+  story: { id, title: 'เค้กที่หายไป' },
+})
 const ASKED = new URLSearchParams({
   client_id: 'app-1',
   redirect_uri: 'https://ai.example/callback',
@@ -25,6 +32,9 @@ for (const name of [...ASKED.keys()]) ASKED.append('ba_param', name)
 
 async function signedIn(page: Page, apps: Connections['apps'] = []) {
   let left = apps
+  const show = (now: Connections['apps']) => {
+    left = now
+  }
   await page.route('**/api/auth/get-session', (route) => route.fulfill({ json: SESSION }))
   await page.route('**/api/connections', (route) =>
     route.fulfill({
@@ -35,6 +45,7 @@ async function signedIn(page: Page, apps: Connections['apps'] = []) {
     left = []
     return route.fulfill({ status: 204 })
   })
+  return show
 }
 
 async function fitsTheScreen(page: Page) {
@@ -67,6 +78,30 @@ test('an app is found in the settings and disconnected after asking once more', 
   await expect(page.getByText('ai.example')).toBeVisible()
   await page.getByRole('button', { name: 'ตัดเลย' }).click()
   await expect(page.getByText('ยังไม่มีแอปที่เชื่อมต่อ')).toBeVisible()
+})
+
+test('an app that was just allowed in shows up by itself, and then what it does', async ({ page }, {
+  project,
+}) => {
+  const show = await signedIn(page)
+  await page.goto('/settings?tab=agents')
+  await expect(page.getByText('ยังไม่มีแอปที่เชื่อมต่อ')).toBeVisible()
+  const claude = { ...HELPER, id: 'c2', name: 'Claude', site: 'claude.ai' }
+  show([claude])
+  await expect(page.getByText('ยังไม่เคยใช้')).toBeVisible({ timeout: 15_000 })
+  show([{ ...claude, last: lastAt(true) }])
+  await expect(page.getByText('กำลังทำงาน')).toBeVisible({ timeout: 15_000 })
+  await expect(page.getByText(/ล่าสุดแก้เรื่อง เค้กที่หายไป · 3 นาที/)).toBeVisible()
+  await expect(page.getByRole('link', { name: 'เปิดดูเรื่องนี้' })).toHaveAttribute(
+    'href',
+    `/create/${ID}`,
+  )
+  await fitsTheScreen(page)
+  if (process.env.SHOT_DIR)
+    await page.screenshot({
+      path: `${process.env.SHOT_DIR}/app-new-${project.name}.png`,
+      fullPage: true,
+    })
 })
 
 test('the way to connect fits the app somebody has', async ({ page }) => {
@@ -116,8 +151,8 @@ test('signing in for an app leads on to its question, not to the episodes', asyn
 
 test('an open studio shows what an app changed, and undo brings the old text back', async ({
   page,
-}) => {
-  await signedIn(page, [HELPER])
+}, { project }) => {
+  const show = await signedIn(page, [HELPER])
   const draft = copyWrittenStory('classroom-r301', 'th') as CreatedStory
   let saved: SavedStory = { id: ID, slug: ID, draft, finished: false, version: null }
   let revision = 1
@@ -136,6 +171,13 @@ test('an open studio shows what an app changed, and undo brings the old text bac
   })
   await page.goto(`/create/${ID}`)
   await expect(page.getByRole('heading', { name: draft.title })).toBeVisible()
+  show([{ ...HELPER, last: lastAt(true) }])
+  await expect(page.getByRole('link', { name: 'Helper กำลังแก้เรื่องนี้' })).toBeVisible({
+    timeout: 15_000,
+  })
+  await fitsTheScreen(page)
+  if (process.env.SHOT_DIR)
+    await page.screenshot({ path: `${process.env.SHOT_DIR}/app-studio-${project.name}.png` })
 
   saved = { ...saved, draft: { ...draft, title: 'ชื่อที่แอปตั้งให้' } }
   revision += 1

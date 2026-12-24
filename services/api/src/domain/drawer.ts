@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import type { DrawOrder, PictureKind, PlanLimits } from '@ep/contracts'
+import { type DrawOrder, type PictureKind, type PlanLimits, readOwnAsset } from '@ep/contracts'
 import { type DrawRules, loadDrawStyle } from '@ep/scenarios'
 import type { Pool, PoolClient } from 'pg'
 import type { FileStore } from '../adapters/fileStore.ts'
@@ -9,6 +9,7 @@ import { AppError } from '../lib/errors.ts'
 import type { Logger } from '../lib/logger.ts'
 import type { OrderOutcome } from '../routes/paidOrder.ts'
 import { drawPicture, type Subject } from './drawing.ts'
+import { gameArt } from './gameArt.ts'
 import { listOwn, lookAt, type PictureData, type readPictureRow, uploadOf } from './ownPictures.ts'
 import { readPicture } from './pictureFile.ts'
 import { COUNT_PICTURES, findPicture, keepPicture } from './pictureKeeping.ts'
@@ -48,7 +49,15 @@ interface Deps {
 
 const newPicture = (user: string, key: string, id: string, order: DrawOrder) => {
   if (order.what === 'pose') return {}
-  const data: PictureData = { artist: '', files: {}, checked: [], isDrawn: true, isStyle: false }
+  const { wish, model, refs } = order
+  const data: PictureData = {
+    artist: '',
+    files: {},
+    checked: [],
+    isDrawn: true,
+    isStyle: false,
+    recipe: { wish, model, refs },
+  }
   const first = (db: PoolClient) =>
     db.query(
       'INSERT INTO library_items(id,user_id,request_key,kind,name,data) VALUES($1,$2,$3,$4,$5,$6)',
@@ -91,10 +100,30 @@ export function createDrawer({
     return own.length > 0 ? own : gameStyle[kind]
   }
 
+  const isRefused = async (picture: Uint8Array) => {
+    const onFailure = (reason: string) => logger.warn({ reason }, 'reference_not_looked_at')
+    const verdict = await lookAt({ env, fetchFn, onFailure }, picture)
+    if (!verdict) throw new AppError(503, 'INTERNAL_ERROR')
+    return verdict.refuse !== null
+  }
+
+  async function referenceOf(user: string, asset: string) {
+    const named = readOwnAsset(asset)
+    if (!named) return gameArt(asset, SOURCE_WIDTH)
+    const own = await run(user)((db) => findPicture(db, user, named.id))
+    const bytes = await bytesOf(own)
+    if (!bytes) throw new AppError(422, 'PICTURE_GONE')
+    // Nobody looked at an upload yet, and a photo of somebody is not to be drawn from.
+    const isKnown = own.isDrawn || own.checked.includes('neutral')
+    if (!isKnown && (await isRefused(bytes))) throw new AppError(422, 'CONTENT_REFUSED')
+    return bytes
+  }
+
   async function subjectOf(user: string, order: DrawOrder): Promise<Subject> {
     if (order.what === 'new') {
       if (checkSafeText(`${order.name} ${order.wish}`)) throw new AppError(422, 'CONTENT_REFUSED')
-      return { kind: order.kind, wish: order.wish }
+      const refs = await Promise.all(order.refs.map((asset) => referenceOf(user, asset)))
+      return { kind: order.kind, wish: order.wish, refs }
     }
     const own = await run(user)((db) => findPicture(db, user, order.of))
     // Somebody's own art is only shown to an AI that draws when they said so.

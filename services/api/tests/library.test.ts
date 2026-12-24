@@ -170,6 +170,7 @@ describe.skipIf(!local)('pictures people bring themselves', () => {
       id,
       isDrawn: false,
       isStyle: false,
+      recipe: null,
       kind: 'character',
       name: 'ลุงยาม',
       artist: 'พลอย',

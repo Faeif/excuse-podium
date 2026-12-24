@@ -144,7 +144,14 @@ export function registerLibraryRoutes<E extends { Variables: { requestId: string
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
     if (!uploads.allow(user)) throw new AppError(429, 'RATE_LIMITED')
     const { kind, name, artist } = parsed.data
-    const data: PictureData = { artist, files: {}, checked: [], isDrawn: false, isStyle: false }
+    const data: PictureData = {
+      artist,
+      files: {},
+      checked: [],
+      isDrawn: false,
+      isStyle: false,
+      recipe: null,
+    }
     const { rows } = await run((db) =>
       db.query(
         `INSERT INTO library_items(user_id,request_key,kind,name,data) VALUES($1,$2,$3,$4,$5)

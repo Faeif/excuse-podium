@@ -23,7 +23,7 @@ interface OwnPicturesProps {
 export function OwnPictures({ kind, library, search, value, onPick }: OwnPicturesProps) {
   const { t } = useTranslation('studio')
   const [importing, setImporting] = useState<'new' | OwnPicture | null>(null)
-  const [drawing, setDrawing] = useState<'new' | OwnPicture | null>(null)
+  const [drawing, setDrawing] = useState<{ from?: OwnPicture; refs?: string[] } | null>(null)
   const { state, refresh } = library
   if (state === 'signed-out')
     return (
@@ -51,7 +51,7 @@ export function OwnPictures({ kind, library, search, value, onPick }: OwnPicture
     <>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap gap-2">
-          <Button onClick={() => setDrawing('new')}>{t(`draw.open.${kind}`)}</Button>
+          <Button onClick={() => setDrawing({})}>{t(`draw.open.${kind}`)}</Button>
           <Button variant="secondary" onClick={() => setImporting('new')}>
             {t(`own.bring.${kind}`)}
           </Button>
@@ -80,7 +80,8 @@ export function OwnPictures({ kind, library, search, value, onPick }: OwnPicture
             isChosen={ownAsset(own.id, kind) === value}
             onPick={onPick && (() => onPick(ownAsset(own.id, kind), own.name))}
             canBeStyle={!onPick && state.styles > 0 && (own.isStyle || styles < state.styles)}
-            onAddPoses={(by) => (by === 'ai' ? setDrawing(own) : setImporting(own))}
+            onAddPoses={(by) => (by === 'ai' ? setDrawing({ from: own }) : setImporting(own))}
+            onGoOn={() => setDrawing({ refs: [ownAsset(own.id, kind)] })}
             onChanged={() => void refresh()}
           />
         ))}
@@ -89,7 +90,8 @@ export function OwnPictures({ kind, library, search, value, onPick }: OwnPicture
         <DrawDialog
           kind={kind}
           hasOwnStyle={state.styles > 0 && styles > 0}
-          {...(drawing !== 'new' && { from: drawing })}
+          own={state.pictures}
+          {...drawing}
           {...(onPick && { onPick })}
           onDrawn={() => void refresh()}
           onClose={() => setDrawing(null)}
@@ -116,10 +118,13 @@ interface OwnTileProps {
   onPick: (() => void) | undefined
   canBeStyle: boolean
   onAddPoses: (by: 'ai' | 'hand') => void
+  /** Draws something new that starts from this one. */
+  onGoOn: () => void
   onChanged: () => void
 }
 
-function OwnTile({ own, isChosen, onPick, canBeStyle, onAddPoses, onChanged }: OwnTileProps) {
+function OwnTile(props: OwnTileProps) {
+  const { own, isChosen, onPick, canBeStyle, onAddPoses, onGoOn, onChanged } = props
   const { t } = useTranslation('studio')
   const isPlace = own.kind === 'place'
   const canGrow = !isPlace && own.poses.length < CAST_POSES.length
@@ -146,6 +151,14 @@ function OwnTile({ own, isChosen, onPick, canBeStyle, onAddPoses, onChanged }: O
         remove={(isSure) => removePicture(own.id, isSure)}
         onRemoved={onChanged}
       >
+        <Button
+          size="sm"
+          variant="ghost"
+          aria-label={t('refs.goOnNamed', { name: own.name })}
+          onClick={onGoOn}
+        >
+          {t('refs.goOnShort')}
+        </Button>
         {canBeStyle && <StyleSwitch own={own} onChanged={onChanged} />}
         {canGrow && !own.isDrawn && (
           <Button size="sm" variant="ghost" onClick={() => onAddPoses('hand')}>

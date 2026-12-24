@@ -1,4 +1,4 @@
-import { type ClipModels, ClipOrder, type DrawModels, DrawOrder } from '@ep/contracts'
+import { type ClipModels, ClipOrder, type DrawModels, DrawOrder, drawCoins } from '@ep/contracts'
 import type { ClipRules, DrawRules } from '@ep/scenarios'
 import type { Hono } from 'hono'
 import type { Drawer } from '../domain/drawer.ts'
@@ -19,7 +19,12 @@ export function registerDrawRoutes<E extends { Variables: { requestId: string } 
   { drawer, rules, filmer, clipRules, ...deps }: Deps,
 ): void {
   app.get('/api/library/draw', (c) => {
-    const models: DrawModels = rules.models.map(({ id, name, coins }) => ({ id, name, coins }))
+    const models: DrawModels = rules.models.map(({ id, name, coins, coinsPerReference }) => ({
+      id,
+      name,
+      coins,
+      coinsPerReference,
+    }))
     return c.json(models)
   })
 
@@ -33,7 +38,8 @@ export function registerDrawRoutes<E extends { Variables: { requestId: string } 
         if (!order.success) throw new AppError(400, 'BAD_REQUEST')
         return drawer.prepare(user, key, order.data)
       },
-      coinsFor: ({ model, subject }) => model.coins[subject.kind],
+      coinsFor: ({ model, subject }) =>
+        drawCoins(model, subject.kind, 'refs' in subject ? subject.refs.length : 0),
       make: drawer.draw,
     }),
   )

@@ -15,6 +15,7 @@ import { usePreferences } from '../settings/preferencesStore.ts'
 import { BeforeLine } from '../solo/BeforeLine.tsx'
 import { letterTimes, splitLetters } from '../solo/lineReveal.ts'
 import { isLook, Script } from '../solo/Script.tsx'
+import { DockEdge } from './DockEdge.tsx'
 import { LibraryPicker } from './LibraryPicker.tsx'
 import { isDrawn } from './library.ts'
 import { MoverHandle } from './MoverHandle.tsx'
@@ -216,14 +217,17 @@ export function StudioStage() {
         )}
       </section>
       {isMoving && (
-        <Timeline
-          mover={mover}
-          direction={direction}
-          playingMs={isPlaying ? take.ms : null}
-          recording={drag.recording}
-          onPlay={start}
-          onRecord={drag.toggle}
-        />
+        <>
+          <DockEdge />
+          <Timeline
+            mover={mover}
+            direction={direction}
+            playingMs={isPlaying ? take.ms : null}
+            recording={drag.recording}
+            onPlay={start}
+            onRecord={drag.toggle}
+          />
+        </>
       )}
     </>
   )

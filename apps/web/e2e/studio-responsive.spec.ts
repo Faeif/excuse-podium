@@ -63,7 +63,7 @@ test('a story is written, saved by itself and published', async ({ page }) => {
   await page.goto('/create/new')
   await writeWholeStory(page)
   await expect(page).toHaveURL(new RegExp(`/create/${ID}$`))
-  await expect(page.getByRole('status').filter({ hasText: 'บันทึกแล้ว' })).toBeVisible()
+  await expect(page.getByRole('status').filter({ hasText: 'บันทึกอัตโนมัติแล้ว' })).toBeVisible()
   expect(stored()?.title).toBe('เค้กของแม่')
   await expect(page.getByLabel('คำโปรย')).toHaveValue('ใครกินเค้ก')
 
@@ -236,6 +236,8 @@ test('any built-in story opens whole, ready to change', async ({ page }) => {
   await expect(map.getByRole('button')).toHaveCount(11)
   await expect(page.getByRole('button', { name: /^เผยแพร่$/ })).toBeVisible()
   if (process.env.SHOT_DIR) {
+    await page.getByRole('button', { name: 'ขยายผังเรื่อง' }).click()
+    await page.getByRole('button', { name: 'ดูทั้งหมด' }).click()
     await map.getByRole('button').nth(3).click()
     await page.waitForTimeout(500)
     await page.screenshot({
@@ -507,4 +509,166 @@ test('a keyboard is enough on a large screen', async ({ page }, { project }) => 
   }
   await page.keyboard.press('Shift+Slash')
   await expect(page.getByRole('dialog', { name: 'คีย์ลัด' })).toBeVisible()
+})
+
+test('the map is a canvas to look around on, and takes the room it needs', async ({ page }) => {
+  await account(page)
+  await page.route('**/api/solo/classroom-r301/copy?*', (route) =>
+    route.fulfill({ json: copyWrittenStory('classroom-r301', 'th') }),
+  )
+  await page.goto('/create/new?from=classroom-r301')
+  const isPhone = (page.viewportSize()?.width ?? 0) < 1024
+  const map = page.getByRole('navigation', { name: 'ผังเรื่อง' })
+  const last = map.getByRole('button', { name: /^ฉากจบ/ })
+  const place = async () => (await last.boundingBox()) ?? { x: 0, y: 0, width: 0, height: 0 }
+  await page.getByRole('button', { name: 'ขยายผังเรื่อง' }).click()
+  await page.getByRole('button', { name: 'ดูทั้งหมด' }).click()
+  await expect(last).toBeInViewport({ ratio: 0.99 })
+  await expect(page.getByLabel('ชื่อฉาก')).toBeVisible({ visible: !isPhone })
+  if (process.env.SHOT_DIR)
+    await page.screenshot({
+      path: `${process.env.SHOT_DIR}/map-wide-${page.viewportSize()?.width}.png`,
+    })
+
+  const whole = await place()
+  await page.getByRole('button', { name: 'ซูมเข้า' }).click()
+  await expect.poll(async () => (await place()).width).toBeGreaterThan(whole.width * 1.2)
+
+  // A drag that begins on a card moves the map and does not open the card.
+  const card = map.getByRole('button').nth(1)
+  const from = (await card.boundingBox()) ?? { x: 0, y: 0, width: 0, height: 0 }
+  const [x, y] = [from.x + from.width / 2, from.y + from.height / 2]
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x + 60, y + 40, { steps: 6 })
+  await page.mouse.up()
+  const moved = async () => {
+    const now = (await card.boundingBox()) ?? from
+    return [Math.round(now.x - from.x), Math.round(now.y - from.y)]
+  }
+  await expect.poll(moved).toEqual([60, 40])
+  await expect(card).not.toHaveAttribute('aria-current', 'true')
+
+  await page.getByRole('button', { name: 'ดูทั้งหมด' }).click()
+  await card.click()
+  await expect(page.getByLabel('ชื่อฉาก')).toBeVisible()
+  if (isPhone) await expect(page.getByRole('button', { name: 'ขยายผังเรื่อง' })).toBeVisible()
+  else await expect(card).toHaveAttribute('aria-current', 'true')
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('region', { name: 'เวที' })).toBeVisible()
+})
+
+test('the edges of the studio can be dragged, and stay where they were put', async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) < 1024, 'a phone has no edges to drag')
+  await account(page)
+  await page.goto('/create/new')
+  const name = page.getByLabel('ชื่อฉาก')
+  const width = async () => (await name.boundingBox())?.width ?? 0
+  const edge = page.getByRole('separator', { name: 'ปรับความกว้างแผงแก้ไข' })
+  const [before, at] = [await width(), await edge.boundingBox()]
+  if (!at) throw new Error('no edge')
+  await page.mouse.move(at.x + 2, at.y + 200)
+  await page.mouse.down()
+  await page.mouse.move(at.x - 98, at.y + 200, { steps: 5 })
+  await page.mouse.up()
+  expect(Math.round((await width()) - before)).toBe(100)
+  await page.reload()
+  await expect.poll(async () => Math.round((await width()) - before)).toBe(100)
+
+  const under = page.getByRole('separator', { name: 'ปรับความสูงของส่วนใต้เวที' })
+  await under.focus()
+  await page.keyboard.press('ArrowUp')
+  await expect(under).toHaveAttribute('aria-valuenow', '264')
+})
+
+test('what was typed last is still there when the page closed before it was saved', async ({
+  page,
+}) => {
+  const stored = await account(page)
+  await page.goto('/create/new')
+  const line = page.getByLabel('บทที่ 1', { exact: true })
+  await line.fill('บันทึกแล้ว')
+  await expect(page).toHaveURL(new RegExp(`/create/${ID}$`))
+  await expect(page.getByText(/^บันทึกอัตโนมัติแล้ว \d/)).toBeVisible()
+
+  let isDown = true
+  await page.route(`**/api/my-stories/${ID}`, (route) =>
+    isDown && route.request().method() === 'PUT' ? route.abort() : route.fallback(),
+  )
+  await line.fill('พิมพ์แล้วแท็บปิดไปเลย')
+  // Not `reload`: a page that is thrown away does not get to run anything first.
+  const again = await page.context().newPage()
+  await account(again)
+  await again.route(`**/api/my-stories/${ID}`, (route) =>
+    route.request().method() === 'GET'
+      ? route.fulfill({
+          json: { id: ID, slug: SLUG, draft: stored(), finished: false, version: null },
+        })
+      : route.fulfill({
+          json: {
+            id: ID,
+            slug: SLUG,
+            draft: route.request().postDataJSON(),
+            finished: false,
+            version: null,
+          },
+        }),
+  )
+  await again.goto(`/create/${ID}`)
+  await expect(again.getByLabel('บทที่ 1', { exact: true })).toHaveValue('พิมพ์แล้วแท็บปิดไปเลย')
+  await expect(again.getByText(/^บันทึกอัตโนมัติแล้ว/)).toBeVisible()
+  await again.close()
+
+  await expect(page.getByText('ยังไม่ได้บันทึก')).toBeVisible()
+  isDown = false
+  await page.evaluate(() => window.dispatchEvent(new Event('online')))
+  await expect.poll(() => stored()?.scenes[0]?.lines[0]?.say).toBe('พิมพ์แล้วแท็บปิดไปเลย')
+})
+
+test('what was taken back right away does not return when the story is opened again', async ({
+  page,
+}) => {
+  await account(page)
+  await page.goto('/create/new')
+  const line = page.getByLabel('บทที่ 1', { exact: true })
+  await line.fill('เก็บไว้')
+  await expect(page.getByText(/^บันทึกอัตโนมัติแล้ว \d/)).toBeVisible()
+  const place = page.getByLabel('ชื่อฉาก', { exact: true })
+  const before = await place.inputValue()
+  await place.fill('ไม่เอาแล้ว')
+  await page.getByRole('button', { name: 'ย้อนกลับ' }).click()
+  await expect(place).toHaveValue(before)
+  await expect(page.getByText(/^บันทึกอัตโนมัติแล้ว \d/)).toBeVisible()
+  expect(await page.evaluate((id) => localStorage.getItem(`ep.studio.v1.${id}`), ID)).toBeNull()
+})
+
+test('the time of a line can be stretched and given the whole space, with the stage in sight', async ({
+  page,
+}, { project }) => {
+  await account(page)
+  await page.goto('/create/new?lang=th')
+  await page.getByLabel('บทที่ 1', { exact: true }).fill('ใครกินเค้กของแม่ไปหมดเลย')
+  await page.getByRole('button', { name: 'กำกับบทที่ 1' }).click()
+  await page.getByRole('button', { name: 'ขยับตัวละคร' }).click()
+  const time = page.getByRole('region', { name: 'ไทม์ไลน์ของบท' })
+  await page.getByRole('button', { name: 'เข้าจากซ้าย' }).click()
+  await expect(time.locator('[data-key]')).toHaveCount(2)
+  const heightOf = async () => (await time.boundingBox())?.height ?? 0
+  const low = await heightOf()
+  await time.getByRole('button', { name: 'ขยายเต็มพื้นที่' }).click()
+  await expect(time.getByRole('button', { name: 'ย่อกลับ' })).toBeVisible()
+  if (project.name === 'host' || project.name === 'projector')
+    await expect.poll(heightOf).toBeGreaterThan(low)
+  const rows = time.locator('[style*="width"]').first()
+  const widthOf = async () => (await rows.boundingBox())?.width ?? 0
+  const narrow = await widthOf()
+  await time.getByRole('button', { name: 'ขยายเวลา' }).click()
+  await time.getByRole('button', { name: 'ขยายเวลา' }).click()
+  await expect.poll(widthOf).toBeGreaterThan(narrow * 3.9)
+  await expect(page.getByRole('slider', { name: 'เฟรม' })).toBeInViewport()
+  if (process.env.SHOT_DIR)
+    await page.screenshot({ path: `${process.env.SHOT_DIR}/time-${project.name}.png` })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await page.keyboard.press('Escape')
+  await expect(time.getByRole('button', { name: 'ขยายเต็มพื้นที่' })).toBeVisible()
 })

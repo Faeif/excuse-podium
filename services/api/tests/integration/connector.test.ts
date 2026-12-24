@@ -191,6 +191,31 @@ describe.skipIf(!isLocal)('an AI app somebody connects', { timeout: 20_000 }, ()
     expect((await connections(cookie)).edits.used).toBe(1)
   })
 
+  test('its person sees what it did last, and to which story', async () => {
+    const { token, cookie } = await connect()
+    const last = async () => (await connections(cookie)).apps[0]?.last
+    await ask(token, 'tools/list')
+    expect(await last()).toBeNull()
+    const { story_id } = JSON.parse(
+      (await use(token, 'new_story', { locale: 'en', title: 'Cake' })).text,
+    )
+    expect(await last()).toMatchObject({ did: 'starting', isAtWork: true, story: null })
+    await use(token, 'set_story', { story_id, tagline: 'Who ate it' })
+    const story = { id: story_id, title: 'Cake' }
+    expect(await last()).toMatchObject({ did: 'writing', isAtWork: true, story })
+    await use(token, 'open_story', { story_id })
+    expect(await last()).toMatchObject({ did: 'reading', story })
+  })
+
+  test("another person's story is never named, whatever an app asks for", async () => {
+    const [mine, theirs] = [await connect(), await connect()]
+    const { story_id } = JSON.parse(
+      (await use(theirs.token, 'new_story', { locale: 'th', title: 'secret' })).text,
+    )
+    await use(mine.token, 'open_story', { story_id })
+    expect((await connections(mine.cookie)).apps[0]?.last).toMatchObject({ story: null })
+  })
+
   test("cannot reach anybody else's stories", async () => {
     const [mine, theirs] = [await connect(), await connect()]
     const { story_id } = JSON.parse(

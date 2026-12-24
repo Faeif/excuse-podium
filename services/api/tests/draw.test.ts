@@ -5,6 +5,7 @@ import {
   clipName,
   DrawModels,
   LibraryView,
+  ownAsset,
   type StoryLine,
 } from '@ep/contracts'
 import { blankStory } from '@ep/contracts/story-edit'
@@ -58,7 +59,7 @@ describe.skipIf(!local)('pictures drawn by AI', () => {
   }
   const wallet = new InMemoryWalletStore()
   let drawn: Buffer | 'down'
-  let filmed: { status: string; file: string }
+  let filmed: { status: string; file: string; error?: string }
   let refuse: string | null
   let hasMoney: boolean
   let ordered: {
@@ -87,7 +88,7 @@ describe.skipIf(!local)('pictures drawn by AI', () => {
         return Response.json({ id: 'job-1', status: 'pending' })
       }
       if (String(to).endsWith('/videos/job-1'))
-        return Response.json({ status: filmed.status, usage: { cost: 0.05 } })
+        return Response.json({ ...filmed, usage: { cost: 0.05 } })
       if (String(to).includes('/videos/job-1/content')) return new Response(filmed.file)
       if (!String(to).endsWith('/images')) {
         watched.push(String(init?.body))
@@ -189,7 +190,7 @@ describe.skipIf(!local)('pictures drawn by AI', () => {
     expect((await film(clip, key)).body).toEqual({ id: body.id })
     expect([ordered.length, await coins()]).toEqual([1, before - price])
     expect(ordered[0]).toMatchObject({ duration: 5 })
-    expect(ordered[0]?.prompt).toContain('"ไฟกะพริบแล้วประตูเปิด"')
+    expect(ordered[0]?.prompt).toMatch(/^ไฟกะพริบแล้วประตูเปิด\. /)
     const [, frame = ''] = ordered[0]?.frame_images[0]?.image_url.url.split('base64,') ?? []
     const { width, height } = await sharp(Buffer.from(frame, 'base64')).metadata()
     expect([width, height]).toEqual([1280, 720])
@@ -200,6 +201,8 @@ describe.skipIf(!local)('pictures drawn by AI', () => {
     const before = await coins()
     filmed = { status: 'failed', file: '' }
     expect((await film()).body.error).toBe('INTERNAL_ERROR')
+    filmed = { status: 'failed', file: '', error: 'the prompt was blocked by the content policy' }
+    expect((await film()).body.error).toBe('CONTENT_REFUSED')
     filmed = { status: 'completed', file: 'not a film at all' }
     expect((await film()).body.error).toBe('INTERNAL_ERROR')
     filmed = { status: 'completed', file: '0000ftypisom' }
@@ -342,6 +345,46 @@ describe.skipIf(!local)('pictures drawn by AI', () => {
       const { body } = await draw({ ...order, name: more })
       expect((await choose(true, body.id)).status).toBe(more === 'ก' ? 204 : 409)
     }
+  })
+
+  test('draws from pictures of the game and their own, and remembers which', async () => {
+    const { id } = (await draw()).body
+    const refs = [ownAsset(id, 'character'), 'backdrop.classroom-r301']
+    const before = await coins()
+    const { body } = await draw({ ...order, name: 'ชุดใหม่', wish: 'ให้ picture 1 ใส่สูท', refs })
+    expect(await coins()).toBe(before - 17 - 4)
+    expect(asked[1]?.input_references).toHaveLength(3)
+    expect(asked[1]?.prompt).toContain('picture 1 to picture 2')
+    expect(asked[1]?.prompt).not.toContain('do not copy their faces')
+    const drawnFrom = (await library()).pictures.find((picture) => picture.id === body.id)
+    expect(drawnFrom?.recipe).toEqual({ wish: 'ให้ picture 1 ใส่สูท', model: MODEL, refs })
+    for (const odd of ['../../secret', 'ui.logo', 'constructor'])
+      expect((await draw({ ...order, refs: [odd] })).status).toBe(400)
+    expect((await draw({ ...order, refs: Array(5).fill(refs[1]) })).status).toBe(400)
+  })
+
+  test('an upload is looked at before the AI draws from it, and stays with its owner', async () => {
+    const mine = { kind: 'character', name: 'ของฉัน', artist: '', mine: true }
+    const { id } = (await (await call('/pictures', mine)).json()) as { id: string }
+    const upload = await app.request(`/api/library/pictures/${id}/neutral`, {
+      method: 'PUT',
+      headers: { user, origin: 'http://localhost:5173', 'Content-Type': 'image/png' },
+      body: new Uint8Array(await figure('#00000000')),
+    })
+    expect(upload.status).toBe(204)
+    const from = { ...order, refs: [ownAsset(id, 'character')] }
+    const before = await coins()
+    refuse = 'real-person'
+    expect((await draw(from)).body).toMatchObject({ error: 'CONTENT_REFUSED' })
+    expect([asked.length, await coins()]).toEqual([0, before])
+    refuse = null
+    expect((await draw(from)).status).toBe(200)
+    expect(asked[0]?.input_references).toHaveLength(2)
+    user = randomUUID()
+    users.push(user)
+    await wallet.creditCoins({ userId: user, paidDelta: 80, reason: 'test', idempotencyKey: user })
+    expect((await draw(from)).status).toBe(404)
+    expect(asked).toHaveLength(1)
   })
 
   test("an artist's own picture is never given to it", async () => {

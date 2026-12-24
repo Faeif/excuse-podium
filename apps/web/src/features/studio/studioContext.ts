@@ -32,6 +32,8 @@ export interface Spot {
   picked: readonly number[]
   /** The stage has the shape of a phone. */
   asPhone: boolean
+  /** The map, or the stage with its timeline, takes the room of what is around it. */
+  isWide: boolean
 }
 
 export interface Studio {
@@ -91,8 +93,12 @@ export const moveTo = (from: Spot, to: Partial<Omit<Spot, 'hand'>>): Spot => {
   const differs = (key: 'tab' | 'scene' | 'ending' | 'line') =>
     to[key] !== undefined && to[key] !== from[key]
   const isOtherPart = differs('tab') || differs('scene') || differs('ending')
+  const isOtherWork =
+    differs('tab') || (to.directing !== undefined && to.directing !== from.directing)
+  const isMapStill = !from.directing && !to.directing
   const spot = {
     ...from,
+    ...(isOtherWork && !isMapStill && { isWide: false }),
     ...(differs('tab') && { directing: null }),
     ...((isOtherPart || differs('line')) && { frame: 0 }),
     ...(isOtherPart && { picked: [] }),

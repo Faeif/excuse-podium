@@ -1,15 +1,21 @@
-import { findStoryProblems } from '@ep/contracts'
-import { useCallback, useMemo, useState } from 'react'
+import { type ConnectedApp, findStoryProblems } from '@ep/contracts'
+import { type CSSProperties, useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'wouter'
 import { Button, buttonClass } from '../../ui/Button.tsx'
+import { Logo } from '../../ui/Logo.tsx'
+import { logoOfSite } from '../../ui/makers.ts'
+import { Splitter } from '../../ui/Splitter.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
+import { Dot } from '../connections/AppStatus.tsx'
 import { useConnections } from '../connections/connectionsApi.ts'
 import { loginPath } from '../entry/returnPath.ts'
 import { useLibrary } from '../library/libraryApi.ts'
+import { PANEL, updatePreferences, usePreferences } from '../settings/preferencesStore.ts'
 import type { Idea } from '../story-chat/chatLog.ts'
 import { CastPanel } from './CastPanel.tsx'
 import { DirectPanel } from './DirectPanel.tsx'
+import { DockEdge } from './DockEdge.tsx'
 import { EndingsPanel } from './EndingsPanel.tsx'
 import { PanelHeading } from './Labelled.tsx'
 import { IconButton } from './LinesEditor.tsx'
@@ -78,6 +84,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
     replay: 0,
     picked: [],
     asPhone: false,
+    isWide: false,
   })
   const goTo = useCallback((next: Parameters<typeof moveTo>[1]) => {
     setSpot((current) => moveTo(current, next))
@@ -125,12 +132,17 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
     remove: lineTools.picked.length > 0 && !isWorking ? lineTools.remove : null,
     save: () => void persist(),
     try: () => void play(),
-    leave: () => goTo(spot.picked.length > 0 ? { picked: [] } : { directing: null }),
+    leave: () =>
+      spot.isWide
+        ? goTo({ isWide: false })
+        : goTo(spot.picked.length > 0 ? { picked: [] } : { directing: null }),
     help: () => setHelping(true),
   })
   const Panel = spot.directing ? DirectPanel : PANELS[spot.hand]
   // A phone has no room for the map and a talk at once.
   const isChatting = spot.tab === 'chat' && offer !== null
+  const isMoving = spot.directing === 'moves'
+  const { studioDock, studioPanel } = usePreferences()
   return (
     <StudioContext value={context}>
       <div className="flex h-dvh flex-col overflow-hidden bg-ink text-cream">
@@ -143,27 +155,43 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
           asPhone={spot.asPhone}
           onPhone={() => goTo({ asPhone: !spot.asPhone })}
           onHelp={() => setHelping(true)}
+          apps={typeof connections === 'object' ? connections.apps : null}
         />
-        <main className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[5.5rem_1fr_25rem]">
+        <main
+          style={{ '--dock': `${studioDock}px`, '--panel': `${studioPanel}px` } as CSSProperties}
+          className={`flex min-h-0 flex-1 flex-col lg:grid ${spot.isWide && isMoving ? 'lg:grid-cols-[5.5rem_minmax(0,1fr)]' : 'lg:grid-cols-[5.5rem_minmax(20rem,1fr)_auto_minmax(20rem,var(--panel))]'}`}
+        >
           <TabRail
             tab={spot.tab}
             tabs={STUDIO_TABS.filter((tab) => tab !== 'chat' || offer)}
             onPick={(tab) => goTo({ tab })}
           />
           <div
-            className={`flex min-h-0 min-w-0 shrink-0 flex-col lg:h-auto ${isChatting ? 'h-[26dvh]' : spot.directing === 'moves' ? 'h-[58dvh]' : 'h-[42dvh]'}`}
+            className={`flex min-h-0 min-w-0 shrink-0 flex-col lg:h-auto ${spot.isWide ? 'flex-1' : isChatting ? 'h-[26dvh]' : isMoving ? 'h-[58dvh]' : 'h-[42dvh]'}`}
           >
-            <StudioStage />
-            {spot.directing !== 'moves' && (
+            <div className={spot.isWide && !isMoving ? 'hidden' : 'contents'}>
+              <StudioStage />
+            </div>
+            {!isMoving && (
               <div className={isChatting || spot.directing ? 'max-lg:hidden' : 'contents'}>
+                {!spot.isWide && <DockEdge />}
                 <StoryMap problems={problems} />
               </div>
             )}
           </div>
+          {!(spot.isWide && isMoving) && (
+            <Splitter
+              label={t('bar.panelWidth')}
+              axis="x"
+              value={studioPanel}
+              {...PANEL}
+              onChange={(next) => updatePreferences({ studioPanel: next })}
+            />
+          )}
           <section
             key={`${spot.tab}-${spot.directing !== null}`}
             aria-labelledby="studio-panel"
-            className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto border-cream/10 bg-ink p-4 max-lg:border-t-2 lg:border-l-2"
+            className={`flex min-h-0 min-w-0 flex-1 flex-col gap-4 overflow-y-auto border-cream/10 bg-ink p-4 max-lg:border-t-2 ${spot.isWide ? (isMoving ? 'hidden' : 'max-lg:hidden') : ''}`}
           >
             <div className={isChatting ? 'max-lg:sr-only' : 'contents'}>
               <PanelHeading>
@@ -212,6 +240,8 @@ interface StudioBarProps {
   asPhone: boolean
   onPhone: () => void
   onHelp: () => void
+  /** Nothing while it is not known, or without an account. */
+  apps: ConnectedApp[] | null
 }
 
 const NEEDS_CARE = ['failed', 'full', 'refused', 'not-on-device']
@@ -225,9 +255,11 @@ function StudioBar({
   asPhone,
   onPhone,
   onHelp,
+  apps,
 }: StudioBarProps) {
-  const { t } = useTranslation('studio')
-  const { story, status, undo, redo, persist } = studio
+  const { t, i18n } = useTranslation('studio')
+  const { story, status, savedAt, undo, redo, persist } = studio
+  const time = savedAt?.toLocaleTimeString(i18n.language, { timeStyle: 'short' })
   const isStuck = NEEDS_CARE.includes(status)
   return (
     <header className="flex items-center gap-1 border-b-2 border-cream/10 p-2 lg:gap-2 lg:px-4">
@@ -252,7 +284,7 @@ function StudioBar({
           role="status"
           className={`truncate text-caption ${isStuck ? 'font-bold text-onair' : 'text-cream-dim'}`}
         >
-          {t(`save.${status}`)}
+          {status === 'saved' && time ? t('save.savedAt', { time }) : t(`save.${status}`)}
         </p>
       </div>
       {status === 'full' && (
@@ -271,6 +303,7 @@ function StudioBar({
           {t('save.retry')}
         </Button>
       )}
+      {apps && <AppChip apps={apps} story={studio.saved?.id} />}
       <IconButton label={t('bar.undo')} disabled={!undo} onClick={() => undo?.()}>
         ↶
       </IconButton>
@@ -305,6 +338,30 @@ function StudioBar({
         )}
       </Button>
     </header>
+  )
+}
+
+/** Which AI app is connected, and whether it is at this story right now. */
+function AppChip({ apps, story }: { apps: ConnectedApp[]; story: string | undefined }) {
+  const { t } = useTranslation('studio')
+  const atWork = apps.find(({ last }) => last?.isAtWork && last.story?.id === story)
+  const app = atWork ?? apps[0]
+  const label = !app
+    ? t('bar.connect')
+    : t(atWork ? 'bar.appAtWork' : 'bar.app', { name: app.name })
+  return (
+    <a
+      href="/settings?tab=agents"
+      target="_blank"
+      rel="noreferrer"
+      aria-label={label}
+      title={label}
+      className={`flex min-h-11 min-w-0 items-center gap-2 rounded-pill px-2 font-display text-caption font-bold hover:bg-ink-soft focus-visible:outline-3 focus-visible:outline-cream ${atWork ? 'text-saved' : 'text-cream-dim max-lg:hidden'}`}
+    >
+      <Logo id={app ? logoOfSite(app.site) : 'mcp'} />
+      {app && <Dot isAtWork={atWork !== undefined} />}
+      <span className="max-w-48 truncate max-xl:hidden">{label}</span>
+    </a>
   )
 }
 

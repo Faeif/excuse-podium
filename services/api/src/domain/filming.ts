@@ -8,6 +8,7 @@ const CALL_TIMEOUT_MS = 30_000
 const Ordered = z.object({ id: z.string().regex(/^[\w-]+$/) })
 const Progress = z.object({
   status: z.string(),
+  error: z.string().nullish(),
   usage: z.object({ cost: z.number().nonnegative().optional() }).nullish(),
 })
 const OVER = ['completed', 'failed', 'cancelled', 'expired']
@@ -17,6 +18,8 @@ export interface Filmed {
   bytes: Uint8Array<ArrayBuffer> | null
   /** Null when it was given up on while it may still have cost something. */
   usd: number | null
+  /** What the service said when it would not film it. */
+  why?: string
 }
 
 interface FilmDeps {
@@ -60,7 +63,8 @@ export async function filmClip(
       .catch(() => null)
     if (progress && OVER.includes(progress.status)) {
       const usd = progress.usage?.cost ?? null
-      if (progress.status !== 'completed') return { bytes: null, usd: usd ?? 0 }
+      if (progress.status !== 'completed')
+        return { bytes: null, usd: usd ?? 0, why: progress.error ?? progress.status }
       const file = await ask(`/${id}/content?index=0`).then((response) => response.arrayBuffer())
       const bytes = new Uint8Array(file)
       return { bytes: isMp4(bytes) && bytes.length <= rules.maxBytes ? bytes : null, usd }

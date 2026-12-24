@@ -161,8 +161,9 @@ test('the chosen model and budget go along, and being refused is explained', asy
   await page.goto('/create/new?from=classroom-r301')
   await page.getByRole('button', { name: 'สั่ง AI', exact: true }).click()
   await page.getByRole('button', { name: /^Quick/ }).click()
-  await page.getByRole('button', { name: /^Deep/ }).click()
-  await page.getByRole('button', { name: 'คิดลึก' }).click()
+  await page.getByRole('navigation').getByRole('button', { name: /^Deep/ }).click()
+  await page.getByRole('list', { name: 'เลือกรุ่น AI' }).getByRole('button').click()
+  await page.getByRole('button', { name: 'คิดลึก', exact: true }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'ปิด', exact: true }).last().click()
   await page.getByRole('button', { name: 'เพิ่มจุดหักมุม' }).click()
   await expect(page.getByText('ถึงงบที่ตั้งไว้แล้ว')).toBeVisible()
@@ -384,4 +385,52 @@ test('the creator sees what the AI thinks, says and does while it is at it', asy
   await page.getByRole('button', { name: /^คิด \d+ วินาที/ }).click()
   await expect(page.getByText('แม่ควรรู้อยู่แล้ว แต่แกล้งถาม')).toBeVisible()
   await expect(page.getByRole('button', { name: 'ลองใหม่' })).toBeVisible()
+})
+
+test('models are found by who makes them, by price and by name', async ({ page }, { project }) => {
+  await studio(page, [])
+  const make = (id: string, name: string, editCoins: number, isRecommended = false) => ({
+    id,
+    name,
+    isRecommended,
+    canThink: true,
+    editCoins,
+    storyCoins: editCoins * 7,
+  })
+  const models = [
+    make('anthropic/claude-sonnet-5.6', 'Anthropic: Claude Sonnet 5.6', 25, true),
+    make('anthropic/claude-opus-5.6', 'Anthropic: Claude Opus 5.6', 50),
+    make('openai/gpt-6-luna', 'OpenAI: GPT-6 Luna', 2, true),
+    make('google/gemini-3.8-flash', 'Google: Gemini 3.8 Flash', 11),
+    make('deepseek/deepseek-v5', 'DeepSeek: DeepSeek V5', 1),
+    make('tbc/mischief-1', 'TBC: Mischief 1', 4),
+  ]
+  await page.route('**/api/create/chat/models', (route) =>
+    route.fulfill({ json: { ...MODELS, defaultModel: models[2]?.id, models } }),
+  )
+  await page.route('**/api/solo/*/copy*', (route) =>
+    route.fulfill({ json: copyWrittenStory('classroom-r301', 'th') }),
+  )
+  await page.goto('/create/new?from=classroom-r301')
+  await page.getByRole('button', { name: 'สั่ง AI', exact: true }).click()
+  await page.getByRole('button', { name: /GPT-6 Luna/ }).click()
+  const dialog = page.getByRole('dialog', { name: 'เลือกรุ่น AI' })
+  const rows = dialog.getByRole('list', { name: 'เลือกรุ่น AI' }).getByRole('button')
+  await expect(rows).toHaveText([/GPT-6 Luna/, /Claude Sonnet 5.6/])
+  if (process.env.SHOT_DIR)
+    await page.screenshot({ path: `${process.env.SHOT_DIR}/models-${project.name}.png` })
+  await dialog.getByRole('button', { name: 'ประหยัดสุด' }).click()
+  await expect(rows.first()).toHaveText(/DeepSeek V5/)
+  await dialog
+    .getByRole('button', { name: /^Claude/ })
+    .first()
+    .click()
+  await expect(rows).toHaveText([/Claude Sonnet 5.6/, /Claude Opus 5.6/])
+  await dialog.getByRole('searchbox').fill('mischief')
+  await rows.click()
+  await dialog.getByRole('button', { name: 'ปิด' }).last().click()
+  await page.getByRole('button', { name: /Mischief 1/ }).click()
+  await expect(rows).toHaveText([/Mischief 1/])
+  await expect(rows).toHaveAttribute('aria-pressed', 'true')
+  expect(await isFlat(page)).toBe(true)
 })

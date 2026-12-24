@@ -1,7 +1,13 @@
-import type { ConnectedApp } from '@ep/contracts'
+import { AppDeed, type ConnectedApp } from '@ep/contracts'
 import type { Pool, PoolClient } from 'pg'
+import { withUserScope } from './postgres.ts'
 
 const siteOf = (address: string) => (URL.canParse(address) ? new URL(address).host : address)
+
+export interface Deed {
+  did: AppDeed
+  story: string | null
+}
 
 interface ConsentRow {
   id: string
@@ -16,7 +22,10 @@ const CONSENTS = `SELECT c.id, c."clientId", c.scopes, c."createdAt", a.name, a.
   FROM "oauthConsent" c JOIN "oauthClient" a ON a."clientId"=c."clientId" WHERE c."userId"=$1`
 
 export async function listApps(pool: Pool, user: string): Promise<ConnectedApp[]> {
-  const { rows } = await pool.query<ConsentRow>(`${CONSENTS} ORDER BY c."createdAt" DESC`, [user])
+  const [{ rows }, last] = await Promise.all([
+    pool.query<ConsentRow>(`${CONSENTS} ORDER BY c."createdAt" DESC`, [user]),
+    withUserScope(pool, user, (db) => lastDeeds(db, user)),
+  ])
   return rows.map(({ id, clientId, name, redirectUris, scopes, createdAt }) => {
     const site = siteOf(redirectUris[0] ?? clientId)
     return {
@@ -25,9 +34,48 @@ export async function listApps(pool: Pool, user: string): Promise<ConnectedApp[]
       site,
       since: createdAt.toISOString(),
       canEdit: scopes.includes('stories:write'),
+      last: last.get(clientId) ?? null,
     }
   })
 }
+
+/** Nothing for this long, and an app is no longer said to be at work. */
+const AT_WORK = `interval '45 seconds'`
+
+async function lastDeeds(db: PoolClient, user: string) {
+  const { rows } = await db.query(
+    `SELECT a.client_id, a.at, a.did, a.at > now() - ${AT_WORK} AS "isAtWork",
+            s.id, s.draft->>'title' AS title
+     FROM connector_activity a
+     LEFT JOIN created_stories s ON s.id=a.story_id AND s.author_id=a.user_id
+     WHERE a.user_id=$1`,
+    [user],
+  )
+  return new Map<string, ConnectedApp['last']>(
+    rows.map(({ client_id, at, did, isAtWork, id, title }) => [
+      client_id,
+      {
+        at: at.toISOString(),
+        did: AppDeed.nullable().catch(null).parse(did),
+        isAtWork,
+        story: id ? { id, title } : null,
+      },
+    ]),
+  )
+}
+
+export const noteDeed = (
+  pool: Pool,
+  { user, clientId, did, story }: Deed & { user: string; clientId: string },
+) =>
+  withUserScope(pool, user, (db) =>
+    db.query(
+      `INSERT INTO connector_activity(user_id,client_id,did,story_id) VALUES($1,$2,$3,$4)
+       ON CONFLICT (user_id,client_id) DO UPDATE
+       SET at=now(), did=EXCLUDED.did, story_id=EXCLUDED.story_id`,
+      [user, clientId, did, story],
+    ),
+  )
 
 /** Checked on every call, so that disconnecting an app works at once and not when its token ends. */
 export async function isStillConnected(pool: Pool, user: string, clientId: string) {
@@ -49,6 +97,10 @@ export async function disconnectApp(pool: Pool, user: string, id: string): Promi
     user,
     rows[0].clientId,
   ])
+  const { clientId } = rows[0]
+  await withUserScope(pool, user, (db) =>
+    db.query('DELETE FROM connector_activity WHERE user_id=$1 AND client_id=$2', [user, clientId]),
+  )
   return true
 }
 

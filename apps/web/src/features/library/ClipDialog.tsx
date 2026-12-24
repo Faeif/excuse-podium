@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
 import { Choice } from '../../ui/Choice.tsx'
 import { Input, TextArea } from '../../ui/Field.tsx'
+import { MakerLogo } from '../../ui/Logo.tsx'
+import { makerOf } from '../../ui/makers.ts'
 import { ClipFilm } from './OwnClips.tsx'
 import { useClipModels, useFilming } from './useFilming.ts'
 
@@ -135,6 +137,7 @@ function WishForm({ models, isBusy, isAgain, onFilm }: WishFormProps) {
         options={models.map(({ id, hasSound, ...rest }) => ({
           value: id,
           label: t(hasSound ? 'clip.modelSound' : 'clip.model', rest),
+          picture: <MakerLogo maker={makerOf({ id, name: rest.name })} className="size-4" />,
         }))}
         onPick={setChosen}
       />

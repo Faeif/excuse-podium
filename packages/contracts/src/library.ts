@@ -66,6 +66,15 @@ export const NewPicture = z.strictObject({
 })
 export type NewPicture = z.infer<typeof NewPicture>
 
+/** What the AI was given to draw from. */
+export const PictureRecipe = z.strictObject({
+  wish: z.string(),
+  model: z.string(),
+  /** Pictures of the game or of its owner, by the names stories use for them. */
+  refs: z.array(z.string()),
+})
+export type PictureRecipe = z.infer<typeof PictureRecipe>
+
 export const OwnPicture = z.strictObject({
   id: z.uuid(),
   kind: PictureKind,
@@ -77,10 +86,15 @@ export const OwnPicture = z.strictObject({
   isDrawn: z.boolean(),
   /** Its owner lets the AI see it, as the way everything is to be drawn. */
   isStyle: z.boolean(),
+  /** Nothing for what was brought along, or drawn before this was kept. */
+  recipe: PictureRecipe.nullable(),
 })
 export type OwnPicture = z.infer<typeof OwnPicture>
 
 export const StyleChoice = z.strictObject({ isStyle: z.boolean() })
+
+/** As many pictures as one drawing can go by. */
+export const REFERENCE_LIMIT = 4
 
 /** Asks the AI for a new picture, or for another expression of one it drew. */
 export const DrawOrder = z.discriminatedUnion('what', [
@@ -90,6 +104,8 @@ export const DrawOrder = z.discriminatedUnion('what', [
     name: cleanSingleLineText(1, 40),
     wish: cleanSingleLineText(3, 400),
     model: z.string(),
+    /** Naming their own picture here is how somebody lets the AI see it, this once. */
+    refs: z.array(z.string().max(120)).max(REFERENCE_LIMIT).default([]),
   }),
   z.strictObject({
     what: z.literal('pose'),
@@ -106,9 +122,17 @@ export const DrawModels = z.array(
     id: z.string(),
     name: z.string(),
     coins: z.record(PictureKind, z.number().int()),
+    /** Every picture to start from after the first adds this. */
+    coinsPerReference: z.number().int(),
   }),
 )
 export type DrawModels = z.infer<typeof DrawModels>
+
+export const drawCoins = (
+  { coins, coinsPerReference }: Pick<DrawModels[number], 'coins' | 'coinsPerReference'>,
+  kind: PictureKind,
+  refs = 0,
+) => coins[kind] + coinsPerReference * Math.max(0, refs - 1)
 
 /** Comes at the end of an answer that is already under way, so it says itself how it went. */
 export const DrawResult = z.union([
