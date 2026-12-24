@@ -1,3 +1,4 @@
+import type { Locale } from '@ep/contracts'
 import type { Hono } from 'hono'
 import english from '../../../../packages/i18n/messages/en/common.json' with { type: 'json' }
 import thai from '../../../../packages/i18n/messages/th/common.json' with { type: 'json' }
@@ -41,8 +42,8 @@ export type BillingRouteDeps = {
 const PAID_DAYS = 31
 
 /** What a pack is called on the payment page. */
-function nameOf(pack: CoinPackSpec, currency: BillingCurrency): string {
-  const { packName, packCoins } = (currency === 'thb' ? thai : english).voice.billing
+function nameOf(pack: CoinPackSpec, locale: Locale): string {
+  const { packName, packCoins } = (locale === 'th' ? thai : english).voice.billing
   return `Excuse Podium · ${packName[pack.id]} · ${packCoins.replace('{{coins}}', String(pack.coins))}`
 }
 
@@ -219,7 +220,7 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
       { secretKey: deps.env.STRIPE_SECRET_KEY, fetchFn: deps.fetchFn },
       {
         pack,
-        name: nameOf(pack, parsed.data.currency),
+        name: nameOf(pack, parsed.data.locale),
         currency: parsed.data.currency,
         userId,
         successUrl,

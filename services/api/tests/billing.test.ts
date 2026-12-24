@@ -264,6 +264,22 @@ describe('Coin Wallet Ledger & Stripe Billing (THB + USD)', () => {
     expect(order.get('line_items[0][price_data][unit_amount]')).toBe('2900')
     expect(order.get('line_items[0][price_data][product_data][name]')).toContain('300 เหรียญ')
 
+    // Somebody reading English pays in baht too, and must not get a Thai receipt.
+    await app.request('/api/billing/checkout', {
+      method: 'POST',
+      headers: {
+        origin: 'http://localhost:5173',
+        authorization: `Bearer ${token}`,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({ packId: 'first_topup_29', currency: 'thb', locale: 'en' }),
+    })
+    const english = new URLSearchParams(capturedBody)
+    expect(english.get('line_items[0][price_data][currency]')).toBe('thb')
+    expect(english.get('line_items[0][price_data][product_data][name]')).not.toMatch(
+      /\p{Script=Thai}/u,
+    )
+
     // 2. Stripe Webhook delivers checkout.session.completed (no Origin header!)
     const eventPayload = JSON.stringify({
       id: 'evt_topup_001',

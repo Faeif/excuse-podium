@@ -1,4 +1,6 @@
+import { normalizeLocale } from '@ep/i18n'
 import { useCallback, useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import {
   type BillingCurrency,
   type BillingErrorCode,
@@ -59,6 +61,7 @@ export function buildCheckoutReturnPath(pathname: string, search: string): strin
 
 export function useCoinWallet(params: CoinWalletParams) {
   const { enabled, playerToken, apiBase } = params
+  const { i18n } = useTranslation()
   const [wallet, setWallet] = useState<WalletView | null>(null)
   const [walletUnauthorized, setWalletUnauthorized] = useState(false)
   const [catalog, setCatalog] = useState<CatalogResponse | null>(null)
@@ -195,6 +198,7 @@ export function useCoinWallet(params: CoinWalletParams) {
           body: JSON.stringify({
             packId,
             currency: checkoutCurrency,
+            locale: normalizeLocale(i18n.language),
             returnPath: buildCheckoutReturnPath(window.location.pathname, window.location.search),
           }),
           signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
@@ -212,7 +216,7 @@ export function useCoinWallet(params: CoinWalletParams) {
         setCheckoutPackId(null)
       }
     },
-    [apiBase, playerToken],
+    [apiBase, playerToken, i18n],
   )
 
   const redeemPromoCode = useCallback(

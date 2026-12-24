@@ -109,7 +109,11 @@ test('what is left is shown, and joining goes to the payment page', async ({ pag
 
   await page.getByRole('button', { name: /^สมัคร\D*99/ }).click()
   await expect(page).toHaveURL(/tab=about/)
-  expect(ordered).toMatchObject({ packId: 'pass_99', returnPath: '/settings?tab=plan' })
+  expect(ordered).toMatchObject({
+    packId: 'pass_99',
+    locale: 'th',
+    returnPath: '/settings?tab=plan',
+  })
 })
 
 test('a member can go and cancel, and is told when there is nothing to cancel', async ({ page }, {
