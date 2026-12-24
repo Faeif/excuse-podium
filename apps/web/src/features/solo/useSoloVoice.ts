@@ -9,7 +9,8 @@ export function useSoloVoice(beat: SoloBeat | undefined) {
   const [mixer] = useState(() => new HostAudioMixer())
   const [soundOn, setSoundOn] = useState(() => !isMuted())
   const [finished, setFinished] = useState<{ beat: SoloBeat; heardAll: boolean }>()
-  const isSpeaking = soundOn && beat?.voice !== undefined && finished?.beat !== beat
+  const isVoiced = soundOn && beat?.voice !== undefined
+  const isSpeaking = isVoiced && finished?.beat !== beat
   const isHeard = finished?.beat === beat && finished?.heardAll === true
 
   useEffect(() => {
@@ -37,5 +38,15 @@ export function useSoloVoice(beat: SoloBeat | undefined) {
     (listening: boolean) => mixer.setPhase(listening ? 'RECORD' : 'STORY'),
     [mixer],
   )
-  return { mixer, soundOn, toggleSound, isSpeaking, isHeard, getVoiceRmsLevel, hush, setListening }
+  return {
+    mixer,
+    soundOn,
+    toggleSound,
+    isVoiced,
+    isSpeaking,
+    isHeard,
+    getVoiceRmsLevel,
+    hush,
+    setListening,
+  }
 }

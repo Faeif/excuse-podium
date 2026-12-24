@@ -9,6 +9,8 @@ const BREATHS: readonly [RegExp, number][] = [
   [/[.!?]$/, 9],
   [/[,;:—]$/, 5],
 ]
+/** A voice takes 60 to 118 ms a letter; the words keep just ahead of it. */
+const VOICED_LETTER_MS = 62
 const REST_LETTER_MS = 28
 const REST_AT_LEAST_MS = 1000
 
@@ -18,7 +20,8 @@ const letters = new Intl.Segmenter('th', { granularity: 'grapheme' })
 export const splitLetters = (text: string) => [...letters.segment(text)].map((part) => part.segment)
 
 /** When each letter comes up, in milliseconds from the start of the line. */
-export function letterTimes(text: string, speed: TextSpeed): number[] {
+export function letterTimes(text: string, speed: TextSpeed, isVoiced = false): number[] {
+  const letterMs = (isVoiced ? VOICED_LETTER_MS : LETTER_MS) * SCALE[speed]
   const parts = splitLetters(text)
   let at = 0
   return parts.map((letter, index) => {
@@ -26,7 +29,7 @@ export function letterTimes(text: string, speed: TextSpeed): number[] {
     const isMidPause = letter === '.' && parts[index + 1] === '.'
     const said = parts.slice(Math.max(0, index - 1), index + 1).join('')
     const breath = isMidPause ? 0 : (BREATHS.find(([mark]) => mark.test(said))?.[1] ?? 0)
-    at += LETTER_MS * SCALE[speed] * (1 + breath)
+    at += letterMs * (1 + breath)
     return time
   })
 }
@@ -36,9 +39,9 @@ export const restTime = (text: string) =>
   Math.max(REST_AT_LEAST_MS, splitLetters(text).length * REST_LETTER_MS)
 
 /** Brings a line up letter by letter. `finish` shows the rest at once. */
-export function useLineReveal(text: string, speed: TextSpeed) {
+export function useLineReveal(text: string, speed: TextSpeed, isVoiced: boolean) {
   const parts = useMemo(() => splitLetters(text), [text])
-  const times = useMemo(() => letterTimes(text, speed), [text, speed])
+  const times = useMemo(() => letterTimes(text, speed, isVoiced), [text, speed, isVoiced])
   const [count, setCount] = useState(0)
   const isDone = speed === 'instant' || count >= times.length
   useEffect(() => {

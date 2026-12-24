@@ -1,8 +1,10 @@
+import { sceneSoundOf } from '@ep/assets'
 import type { SoloTurnResponse } from '@ep/contracts'
 import { motion } from 'motion/react'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'wouter'
+import { isLook } from '../features/solo/Script.tsx'
 import { SoloAnswer } from '../features/solo/SoloAnswer.tsx'
 import { SoloEnding } from '../features/solo/SoloEnding.tsx'
 import { SoloHud } from '../features/solo/SoloHud.tsx'
@@ -12,7 +14,10 @@ import { storyPath } from '../features/solo/storyPath.ts'
 import { useSceneSound } from '../features/solo/useSceneSound.ts'
 import { linesSoFar, type SoloGame, useSoloGame } from '../features/solo/useSoloGame.ts'
 import { useSoloVoice } from '../features/solo/useSoloVoice.ts'
+import { direct } from '../stage/effects/direct.ts'
 import { Button, buttonClass, StageFrame } from '../ui/index.ts'
+
+const themeOf = (backdrop: string) => sceneSoundOf(backdrop)?.theme ?? 'playful'
 
 export function SoloPlayPage() {
   const { id } = useParams<{ id: string }>()
@@ -67,6 +72,8 @@ function Playing({
   const line = beats[beat]
   const lines = linesSoFar(turn, beat, past)
   const said = lines.at(-1)
+  const directions = useMemo(() => direct(turn.beats, themeOf, turn.verdict), [turn])
+  const direction = directions[beat]
   const [talksOutLoud, setTalksOutLoud] = useState(false)
   const voice = useSoloVoice(line)
   const place = (line ?? beats.at(-1))?.place.backdrop
@@ -76,7 +83,10 @@ function Playing({
     <SoloStage
       turn={turn}
       beat={beat}
+      directions={directions}
       isSpeaking={voice.isSpeaking}
+      isVoiced={voice.isVoiced}
+      onCue={(cue) => voice.mixer.playSfx(cue)}
       getVoiceRmsLevel={voice.getVoiceRmsLevel}
       header={
         <SoloHud
@@ -108,6 +118,8 @@ function Playing({
             beat={beat}
             lines={lines}
             voice={voice}
+            look={direction?.effects.find(isLook)}
+            isOpening={direction?.opening !== undefined}
             onReadTo={readTo}
           >
             {next.kind === 'answer' && (

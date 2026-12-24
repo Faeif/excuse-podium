@@ -9,7 +9,8 @@ import { Modal } from '../../ui/Modal.tsx'
 import { updatePreferences, usePreferences } from '../settings/preferencesStore.ts'
 import { StoryPace } from '../settings/StoryPace.tsx'
 import { restTime, useLineReveal } from './lineReveal.ts'
-import { SoloLine } from './SoloStage.tsx'
+import type { LineLook } from './Script.tsx'
+import { SoloLine } from './SoloLine.tsx'
 import type { PastLine } from './useSoloGame.ts'
 
 const BREATH_AFTER_VOICE_MS = 350
@@ -20,6 +21,8 @@ export function SoloReader({
   beat,
   lines,
   voice,
+  look,
+  isOpening,
   onReadTo,
   children,
 }: {
@@ -27,7 +30,9 @@ export function SoloReader({
   beat: number
   /** Everything said so far. */
   lines: PastLine[]
-  voice: { isSpeaking: boolean; isHeard: boolean }
+  voice: { isVoiced: boolean; isSpeaking: boolean; isHeard: boolean }
+  look: LineLook | undefined
+  isOpening: boolean
   onReadTo: (beat: number) => void
   /** The player's answer, once the last line is up. */
   children: ReactNode
@@ -35,7 +40,11 @@ export function SoloReader({
   const { textSpeed, autoPlay, reducedMotion } = usePreferences()
   const isCalm = useReducedMotion() || reducedMotion
   const words = keepThaiWords((turn.beats[beat] as SoloBeat).say)
-  const { shown, isDone, finish } = useLineReveal(words, isCalm ? 'instant' : textSpeed)
+  const { shown, isDone, finish } = useLineReveal(
+    words,
+    isCalm ? 'instant' : textSpeed,
+    voice.isVoiced,
+  )
   const [isLookingBack, setIsLookingBack] = useState(false)
   const isLast = beat >= turn.beats.length - 1
   const goesOn = autoPlay && !isLast && isDone && !voice.isSpeaking && !isLookingBack
@@ -62,7 +71,14 @@ export function SoloReader({
       />
       {/* The page reads the whole line out to screen readers once, not letter by letter. */}
       <div aria-hidden="true" data-line className="flex w-full flex-col items-center">
-        <SoloLine turn={turn} beat={beat} words={words} shown={shown} />
+        <SoloLine
+          turn={turn}
+          beat={beat}
+          words={words}
+          shown={shown}
+          look={look}
+          isOpening={isOpening}
+        />
       </div>
       {isLast && isDone && turn.next.kind === 'answer' ? (
         <div className="flex w-full animate-arrive flex-col items-center gap-3">{children}</div>

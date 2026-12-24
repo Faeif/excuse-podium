@@ -6,6 +6,9 @@ const STORAGE_KEY = 'ep.preferences.v1'
 export const TEXT_SPEEDS = ['slow', 'normal', 'fast', 'instant'] as const
 export type TextSpeed = (typeof TEXT_SPEEDS)[number]
 
+export const EFFECT_LEVELS = ['full', 'light', 'off'] as const
+export type EffectLevel = (typeof EFFECT_LEVELS)[number]
+
 const UserPreferencesSchema = z.object({
   voiceVolume: z.number().min(0).max(1).default(1),
   sfxVolume: z.number().min(0).max(1).default(0.75),
@@ -14,6 +17,7 @@ const UserPreferencesSchema = z.object({
   reducedMotion: z.boolean().default(false),
   textSpeed: z.enum(TEXT_SPEEDS).default('normal'),
   autoPlay: z.boolean().default(true),
+  effects: z.enum(EFFECT_LEVELS).default('full'),
 })
 
 export type UserPreferences = z.infer<typeof UserPreferencesSchema>
@@ -26,6 +30,7 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   reducedMotion: false,
   textSpeed: 'normal',
   autoPlay: true,
+  effects: 'full',
 }
 
 let cachedSnapshot: UserPreferences = readFromStorage()
