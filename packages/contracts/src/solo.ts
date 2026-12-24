@@ -10,6 +10,7 @@ import {
 } from './catalog.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
+import { Staging } from './staging.ts'
 import { CastPose } from './turn.ts'
 
 const Said = z.object({ th: cleanSingleLineText(2, 240), en: cleanSingleLineText(2, 240) }).strict()
@@ -231,6 +232,7 @@ const SoloBeat = z
     who: Slug.optional(),
     say: z.string().min(1).max(SOLO_EXCUSE_MAX_CHARS),
     pose: CastPose.optional(),
+    stage: Staging.optional(),
     /** Fetches this line spoken out loud; missing when it is not spoken. */
     voice: z.string().max(6000).optional(),
     place: z.object({ name: z.string(), backdrop: AssetId }).strict(),

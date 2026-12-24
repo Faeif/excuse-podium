@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { BOND_LIMIT } from './branchingStory.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
+import { Staging } from './staging.ts'
 import { CastPose } from './turn.ts'
 
 /** Leads to whichever ending fits, instead of to another scene. */
@@ -35,7 +36,8 @@ const Change = z.record(Id, Level)
 const Spoken = z
   .object({ who: Id.optional(), say: text(LIMITS.say), pose: CastPose.optional() })
   .strict()
-const Lines = z.array(Spoken).max(LIMITS.lines)
+const Lines = z.array(Spoken.extend({ stage: Staging.optional() })).max(LIMITS.lines)
+export type StoryLine = z.infer<typeof Lines>[number]
 
 /** All of it has to be true. */
 const StoryCondition = z

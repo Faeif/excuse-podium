@@ -51,6 +51,28 @@ describe('story tools', () => {
     expect(refused('set_story', { title: 'ใหม่' }, { only })).toContain('scene-1')
   })
 
+  test('a line is staged, and stays so when its scene is rewritten around it', () => {
+    const run = (from: typeof story, name: string, input: unknown) => {
+      const result = runStoryTool(from, name, input, limits)
+      if (!result.ok) throw new Error(result.why)
+      return result.story
+    }
+    const stage = { effects: [{ id: 'lunge', at: 0.4, power: 'strong' }], music: 'tense' }
+    const at = { part: 'scene', id: 'scene-1', line: 0 }
+    const written = run(story, 'put_scene', { scene: scene('scene-1') })
+    const staged = run(written, 'direct_line', { ...at, stage })
+    expect(staged.scenes[0]?.lines[0]?.stage).toEqual(stage)
+
+    const longer = { ...scene('scene-1'), lines: [{ say: 'เงียบกริบ' }, { say: 'เค้กหาย' }] }
+    const rewritten = run(staged, 'put_scene', { scene: longer })
+    expect(rewritten.scenes[0]?.lines.map((line) => line.stage)).toEqual([undefined, stage])
+    expect(run(staged, 'direct_line', at).scenes[0]?.lines[0]).toEqual({ say: 'เค้กหาย' })
+    expect(runStoryTool(staged, 'direct_line', { ...at, line: 5, stage }, limits)).toMatchObject({
+      ok: false,
+      why: expect.stringContaining('1 lines'),
+    })
+  })
+
   test('every tool can be described to an AI', () => {
     for (const { input } of Object.values(STORY_TOOLS))
       expect(z.toJSONSchema(input, { io: 'input' })).toMatchObject({ type: 'object' })

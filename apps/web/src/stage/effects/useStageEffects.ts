@@ -1,3 +1,4 @@
+import type { StagedEffect } from '@ep/contracts'
 import { type RefObject, useLayoutEffect } from 'react'
 import type { Cue } from '../../sfx/sfx.ts'
 import { cueOf, layerOf } from './catalogue.ts'
@@ -24,6 +25,17 @@ function findParts(stage: HTMLElement): Performance['parts'] | null {
   }
 }
 
+const POWER = { soft: 0.5, normal: 1, strong: 1.6 } as const
+
+/** What starts together plays together, except that one layer only shows the last of its own. */
+function byStart(effects: readonly StagedEffect[]): [number, StagedEffect[]][] {
+  const starts = new Set(effects.map(({ at = 0 }) => at))
+  return [...starts].map((start) => {
+    const starting = effects.filter(({ at = 0 }) => at === start)
+    return [start, [...new Map(starting.map((one) => [layerOf(one.id), one])).values()]]
+  })
+}
+
 /** Plays the direction of one line, and clears the stage when the line changes. */
 export function useStageEffects(
   stage: RefObject<HTMLElement | null>,
@@ -40,7 +52,7 @@ export function useStageEffects(
     placeName: string
     /** 0 plays nothing. */
     strength: number
-    /** How long the line takes to come up; the shots share this time. */
+    /** How long the line takes; the shots share this time. */
     lineMs: number
     words: CrowdWords
     onCue: (cue: Cue) => void
@@ -67,20 +79,25 @@ export function useStageEffects(
       },
     }
     const timers: ReturnType<typeof setTimeout>[] = []
-    const { effects, opening } = direction
-    const byLayer = new Map(effects.map((id) => [layerOf(id), id]))
-    for (const id of byLayer.values()) PERFORM[id](performance)
-    for (const cue of new Set([...byLayer.values()].map(cueOf))) if (cue) onCue(cue)
-    if (opening) {
-      const ms = lineMs / opening.shots.length
-      opening.shots.forEach((shot, i) => {
-        if (i === 0) SHOOT[shot](performance, ms)
-        else timers.push(setTimeout(() => SHOOT[shot](performance, ms), ms * i))
-      })
-      uncover(performance, opening.cut)
-      showTitle(performance, placeName, opening.title)
-      onCue('whoosh')
+    const later = (ms: number, act: () => void) => {
+      if (ms > 0) timers.push(setTimeout(act, ms))
+      else act()
     }
+    const { effects, shots = [], cut, opening } = direction
+    for (const [at, starting] of byStart(effects)) {
+      later(at * lineMs, () => {
+        for (const { id, power = 'normal' } of starting)
+          PERFORM[id]({ ...performance, strength: strength * POWER[power] })
+        for (const cue of new Set(starting.map(({ id }) => cueOf(id)))) if (cue) onCue(cue)
+      })
+    }
+    const shotMs = lineMs / shots.length
+    shots.forEach((shot, i) => {
+      later(shotMs * i, () => SHOOT[shot](performance, shotMs))
+    })
+    if (cut) uncover(performance, cut)
+    if (opening) showTitle(performance, placeName, opening)
+    if (opening || (cut && cut !== 'none')) onCue('whoosh')
     return () => {
       timers.forEach(clearTimeout)
       for (const animation of running) animation.cancel()

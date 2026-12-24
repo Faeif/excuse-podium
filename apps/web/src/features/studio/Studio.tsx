@@ -7,6 +7,7 @@ import { Sticker } from '../../ui/Sticker.tsx'
 import { loginPath } from '../entry/returnPath.ts'
 import type { Idea } from '../story-chat/chatLog.ts'
 import { CastPanel } from './CastPanel.tsx'
+import { DirectPanel } from './DirectPanel.tsx'
 import { EndingsPanel } from './EndingsPanel.tsx'
 import { PanelHeading } from './Labelled.tsx'
 import { IconButton } from './LinesEditor.tsx'
@@ -57,6 +58,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
     line: 0,
     cast: '',
     ending: '',
+    directing: false,
   })
   const goTo = useCallback((next: Parameters<typeof moveTo>[1]) => {
     setSpot((current) => moveTo(current, next))
@@ -75,7 +77,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
     const saved = await persist()
     if (saved) navigate(`/create/${saved.id}/play`)
   }
-  const Panel = PANELS[spot.hand]
+  const Panel = spot.directing ? DirectPanel : PANELS[spot.hand]
   // A phone has no room for the map and a talk at once.
   const isChatting = spot.tab === 'chat' && offer !== null
   return (
@@ -98,18 +100,20 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
             className={`flex min-h-0 min-w-0 shrink-0 flex-col lg:h-auto ${isChatting ? 'h-[26dvh]' : 'h-[42dvh]'}`}
           >
             <StudioStage />
-            <div className={isChatting ? 'max-lg:hidden' : 'contents'}>
+            <div className={isChatting || spot.directing ? 'max-lg:hidden' : 'contents'}>
               <StoryMap problems={problems} />
             </div>
           </div>
           <section
-            key={spot.tab}
+            key={`${spot.tab}-${spot.directing}`}
             aria-labelledby="studio-panel"
             className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto border-cream/10 bg-ink p-4 max-lg:border-t-2 lg:border-l-2"
           >
             <div className={isChatting ? 'max-lg:sr-only' : 'contents'}>
               <PanelHeading>
-                <span id="studio-panel">{t(`tab.${spot.tab}`)}</span>
+                <span id="studio-panel">
+                  {t(spot.directing ? 'direct.heading' : `tab.${spot.tab}`)}
+                </span>
               </PanelHeading>
             </div>
             {isChatting ? (

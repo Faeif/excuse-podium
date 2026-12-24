@@ -1,3 +1,4 @@
+import type { StagedEffect, StageEffectId } from '@ep/contracts'
 import type { Cue } from '../../sfx/sfx.ts'
 
 /** Effects on different layers play together; on one layer the last one wins. */
@@ -10,8 +11,8 @@ interface EffectInfo {
   cue?: Cue
 }
 
-/** One entry is one effect. What it does on stage is in `perform.ts`, and the types keep the two in step. */
-export const EFFECTS = {
+/** What each effect does on stage is in `perform.ts`, and the types keep the two in step. */
+export const EFFECTS: Record<StageEffectId, EffectInfo> = {
   pop: { layer: 'words' },
   wave: { layer: 'words' },
   tremble: { layer: 'words' },
@@ -40,27 +41,9 @@ export const EFFECTS = {
   comments: { layer: 'crowd' },
   storm: { layer: 'crowd', strong: true },
   combo: { layer: 'crowd', strong: true },
-} as const satisfies Record<string, EffectInfo>
-export type EffectId = keyof typeof EFFECTS
+}
 
-/** How the camera tells of a place while nobody stands in it. */
-export const SHOTS = [
-  'pan',
-  'pull',
-  'closer',
-  'rise',
-  'cuts',
-  'blur',
-  'hand',
-  'manga',
-  'shade',
-] as const
-export type ShotId = (typeof SHOTS)[number]
-
-/** What hides the jump from one place to the next. */
-export type CutId = 'black' | 'curtain' | 'wipe'
-
-const info = (id: EffectId): EffectInfo => EFFECTS[id]
-export const isStrong = (effects: readonly EffectId[]) => effects.some((id) => info(id).strong)
-export const cueOf = (id: EffectId) => info(id).cue
-export const layerOf = (id: EffectId) => info(id).layer
+export const isStrong = (effects: readonly StagedEffect[]) =>
+  effects.some(({ id, power }) => power === 'strong' || (EFFECTS[id].strong && power !== 'soft'))
+export const cueOf = (id: StageEffectId) => EFFECTS[id].cue
+export const layerOf = (id: StageEffectId) => EFFECTS[id].layer

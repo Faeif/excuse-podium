@@ -46,15 +46,18 @@ export function SoloReader({
     voice.isVoiced,
   )
   const [isLookingBack, setIsLookingBack] = useState(false)
+  const [startedAt] = useState(() => performance.now())
+  const holdMs = turn.beats[beat]?.stage?.ms ?? 0
   const isLast = beat >= turn.beats.length - 1
   const goesOn = autoPlay && !isLast && isDone && !voice.isSpeaking && !isLookingBack
 
   useEffect(() => {
     if (!goesOn) return
-    const wait = voice.isHeard ? BREATH_AFTER_VOICE_MS : restTime(words)
+    const rest = voice.isHeard ? BREATH_AFTER_VOICE_MS : restTime(words)
+    const wait = Math.max(rest, startedAt + holdMs - performance.now())
     const timer = setTimeout(() => onReadTo(beat + 1), wait)
     return () => clearTimeout(timer)
-  }, [goesOn, voice.isHeard, words, beat, onReadTo])
+  }, [goesOn, voice.isHeard, words, beat, onReadTo, startedAt, holdMs])
 
   const tap = () => {
     if (!isDone) return finish()

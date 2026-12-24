@@ -294,3 +294,42 @@ test('the rules show what friends get from the same story', async ({ page }) => 
     await page.screenshot({ path: `${process.env.SHOT_DIR}/friends-${width}.png` })
   }
 })
+
+test('a line is directed by hand, shown at once, and given back', async ({ page }) => {
+  const stored = await account(page)
+  await page.goto('/create/new?lang=th')
+  await page.getByLabel('บทที่ 1', { exact: true }).fill('ใครกินเค้ก!')
+  await page.getByRole('button', { name: 'กำกับบทที่ 1' }).click()
+  const direct = page.getByRole('region', { name: 'กำกับบท' })
+  const stage = page.getByRole('region', { name: 'เวที' })
+  await direct.getByRole('button', { name: 'ช็อก', exact: true }).click()
+  await expect(stage.locator('[data-stage="front"]').getByText('!')).toHaveCount(1)
+  await direct.getByRole('slider', { name: 'เริ่มตอน' }).first().fill('50')
+  await direct.getByRole('button', { name: 'ซูมกระชาก', exact: true }).click()
+
+  await direct.getByRole('button', { name: 'เสียงและบรรยากาศ' }).click()
+  await direct.getByRole('button', { name: 'กลางคืน' }).click()
+  await expect(stage.locator('[data-mood="night"]')).toBeVisible()
+  await direct.getByRole('button', { name: 'กล้องและฉาก' }).click()
+  await direct.getByLabel('การ์ดคั่นก่อนบทนี้').fill('3 ชั่วโมงต่อมา')
+  await stage.getByRole('button', { name: 'เล่นบทนี้' }).click()
+  await stage.getByRole('button', { name: /3 ชั่วโมงต่อมา/ }).click()
+  await expect
+    .poll(() => stored()?.scenes[0]?.lines[0]?.stage)
+    .toMatchObject({
+      card: '3 ชั่วโมงต่อมา',
+      mood: 'night',
+    })
+  const effects = stored()?.scenes[0]?.lines[0]?.stage?.effects?.map(({ id }) => id)
+  expect(effects).not.toContain('snap')
+  if (process.env.SHOT_DIR) {
+    const width = page.viewportSize()?.width
+    await direct.getByRole('button', { name: 'เอฟเฟกต์', exact: true }).click()
+    await page.screenshot({ path: `${process.env.SHOT_DIR}/direct-${width}.png` })
+  }
+
+  await direct.getByRole('button', { name: 'ให้ระบบเลือกแทน' }).click()
+  await expect(stage.locator('[data-mood]')).toHaveCount(0)
+  await direct.getByRole('button', { name: 'เสร็จ' }).click()
+  await expect(page.getByLabel('บทที่ 1', { exact: true })).toHaveValue('ใครกินเค้ก!')
+})

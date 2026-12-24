@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
 import { Choice } from '../../ui/Choice.tsx'
 import { TextArea } from '../../ui/Field.tsx'
+import { Sticker } from '../../ui/Sticker.tsx'
 import { posesOf } from './library.ts'
 import { useStudioContext } from './studioContext.ts'
 import { Thumb } from './Thumb.tsx'
@@ -18,6 +19,7 @@ interface LinesEditorProps {
   min?: number
   current?: number
   onFocus?: (index: number) => void
+  onDirect: (index: number) => void
   onChange: (lines: Line[], field?: string) => void
 }
 
@@ -28,6 +30,7 @@ export function LinesEditor({
   min = 0,
   current,
   onFocus,
+  onDirect,
   onChange,
 }: LinesEditorProps) {
   const { t } = useTranslation('studio')
@@ -100,6 +103,15 @@ export function LinesEditor({
               }}
               className="field-sizing-content resize-none"
             />
+            <button
+              type="button"
+              aria-label={t('direct.open', { number: index + 1 })}
+              onClick={() => onDirect(index)}
+              className="flex min-h-11 cursor-pointer items-center gap-2 self-start rounded-md px-2 font-display text-caption font-bold text-cream-dim hover:bg-ink hover:text-cream focus-visible:outline-3 focus-visible:outline-cream"
+            >
+              <Sticker id="sticker.sparkles" size="xs" />
+              {line.stage ? t('direct.byHand') : t('direct.byItself')}
+            </button>
           </li>
         ))}
       </ol>

@@ -1,11 +1,12 @@
 import type { sceneSoundOf } from '@ep/assets'
+import type { StageMood } from '@ep/contracts'
 
 type Place = NonNullable<ReturnType<typeof sceneSoundOf>>
 
-/** Rain, fog or dust in the light, matching what the place sounds like. */
-export function Air({ place }: { place: Place }) {
-  const kind = place.air === 'rain' ? 'rain' : place.theme === 'spooky' ? 'fog' : 'dust'
-  if (kind === 'dust' && place.theme !== 'chill' && place.theme !== 'romantic') return null
+/** Rain, fog or dust in the light, matching what the place sounds like unless the story says so. */
+export function Air({ place, mood }: { place: Place | null; mood?: StageMood | undefined }) {
+  const kind = airOf(place, mood)
+  if (!kind) return null
   const { count, className } = LOOKS[kind]
   return (
     <div
@@ -18,6 +19,38 @@ export function Air({ place }: { place: Place }) {
         return <span key={key} className={`absolute ${className}`} style={spread(kind, i)} />
       })}
     </div>
+  )
+}
+
+function airOf(place: Place | null, mood: StageMood | undefined): keyof typeof LOOKS | null {
+  if (mood === 'rain' || mood === 'fog') return mood
+  if (!place || mood === 'clear') return null
+  if (place.air === 'rain') return 'rain'
+  if (place.theme === 'spooky') return 'fog'
+  return place.theme === 'chill' || place.theme === 'romantic' ? 'dust' : null
+}
+
+const TINTS: Partial<Record<StageMood, string>> = {
+  evening: 'bg-gradient-to-b from-drama/35 to-onair/35 mix-blend-multiply',
+  night: 'bg-gradient-to-b from-ink/80 to-logic/45 mix-blend-multiply',
+  dark: 'bg-ink/75',
+  rain: 'bg-logic/25 mix-blend-multiply',
+  fog: 'bg-cream/15',
+  memory: 'backdrop-grayscale-75 backdrop-sepia',
+  dream:
+    'bg-drama/15 backdrop-blur-sm [mask:radial-gradient(closest-side,transparent_55%,var(--color-ink))]',
+}
+
+/** Turns the same picture into another time, weather or memory. */
+export function MoodTint({ mood }: { mood: StageMood | undefined }) {
+  const tint = mood && TINTS[mood]
+  if (!tint) return null
+  return (
+    <div
+      aria-hidden="true"
+      data-mood={mood}
+      className={`pointer-events-none absolute inset-0 -z-1 animate-arrive ${tint}`}
+    />
   )
 }
 

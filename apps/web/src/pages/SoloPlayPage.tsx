@@ -1,7 +1,6 @@
-import { sceneSoundOf } from '@ep/assets'
-import type { SoloTurnResponse } from '@ep/contracts'
+import type { SoloBeat, SoloTurnResponse } from '@ep/contracts'
 import { motion } from 'motion/react'
-import { useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'wouter'
 import { isLook } from '../features/solo/Script.tsx'
@@ -10,14 +9,13 @@ import { SoloEnding } from '../features/solo/SoloEnding.tsx'
 import { SoloHud } from '../features/solo/SoloHud.tsx'
 import { SoloReader } from '../features/solo/SoloReader.tsx'
 import { SoloStage } from '../features/solo/SoloStage.tsx'
+import { StageCard } from '../features/solo/StageCard.tsx'
 import { storyPath } from '../features/solo/storyPath.ts'
 import { useSceneSound } from '../features/solo/useSceneSound.ts'
 import { linesSoFar, type SoloGame, useSoloGame } from '../features/solo/useSoloGame.ts'
 import { useSoloVoice } from '../features/solo/useSoloVoice.ts'
-import { direct } from '../stage/effects/direct.ts'
+import { direct, type Held, heldAt } from '../stage/effects/direct.ts'
 import { Button, buttonClass, StageFrame } from '../ui/index.ts'
-
-const themeOf = (backdrop: string) => sceneSoundOf(backdrop)?.theme ?? 'playful'
 
 export function SoloPlayPage() {
   const { id } = useParams<{ id: string }>()
@@ -72,18 +70,24 @@ function Playing({
   const line = beats[beat]
   const lines = linesSoFar(turn, beat, past)
   const said = lines.at(-1)
-  const directions = useMemo(() => direct(turn.beats, themeOf, turn.verdict), [turn])
+  const directions = useMemo(() => direct(turn.beats, turn.verdict), [turn])
   const direction = directions[beat]
   const [talksOutLoud, setTalksOutLoud] = useState(false)
-  const voice = useSoloVoice(line)
+  const [cardSeen, setCardSeen] = useState<SoloBeat>()
+  const card = line !== cardSeen && line?.stage?.card
+  const seeCard = useCallback(() => setCardSeen(line), [line])
+  const voice = useSoloVoice(card ? undefined : line)
+  const { music, mood } = useHeld(turn, beat)
   const place = (line ?? beats.at(-1))?.place.backdrop
   const isLastTry = next.kind === 'answer' && next.say?.talk?.left === 1
-  useSceneSound(voice.mixer, voice.soundOn, place, isLastTry ? 'tense' : undefined)
+  useSceneSound(voice.mixer, voice.soundOn, place, music ?? (isLastTry ? 'tense' : undefined))
   return (
     <SoloStage
       turn={turn}
       beat={beat}
       directions={directions}
+      mood={mood}
+      isHeld={Boolean(card)}
       isSpeaking={voice.isSpeaking}
       isVoiced={voice.isVoiced}
       onCue={(cue) => voice.mixer.playSfx(cue)}
@@ -97,7 +101,9 @@ function Playing({
         />
       }
     >
-      {!line && next.kind === 'ending' ? (
+      {card ? (
+        <StageCard text={card} onDone={seeCard} />
+      ) : !line && next.kind === 'ending' ? (
         <SoloEnding
           storyId={id}
           home={home}
@@ -118,7 +124,7 @@ function Playing({
             beat={beat}
             lines={lines}
             voice={voice}
-            look={direction?.effects.find(isLook)}
+            look={direction?.effects.map(({ id }) => id).find(isLook)}
             isOpening={direction?.opening !== undefined}
             onReadTo={readTo}
           >
@@ -153,6 +159,22 @@ function Playing({
       )}
     </SoloStage>
   )
+}
+
+/** The music and mood on stage now, carried over from the turn before while the place stays. */
+function useHeld({ beats }: SoloTurnResponse, beat: number): Held {
+  const latest = useRef<Held>(undefined)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: read once, when a new turn begins
+  const before = useMemo(() => latest.current, [beats])
+  const held = {
+    place: beats[Math.min(beat, beats.length - 1)]?.place.name,
+    music: heldAt(beats, beat, 'music', before),
+    mood: heldAt(beats, beat, 'mood', before),
+  }
+  useEffect(() => {
+    latest.current = held
+  })
+  return held
 }
 
 /** Tells the player whether their own words worked and which rule decided it. */

@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Slug } from './scenario.ts'
+import { Staging } from './staging.ts'
 import { CastPose } from './turn.ts'
 
 export const BOND_LIMIT = 10
@@ -31,7 +32,14 @@ const Effect = z
 type Effect = z.infer<typeof Effect>
 
 /** `who` is a cast id; leave it out for the narrator, or use "you" for the player's character. */
-const SpokenLine = z.object({ who: Slug.optional(), say: Line, pose: CastPose.optional() }).strict()
+const SpokenLine = z
+  .object({
+    who: Slug.optional(),
+    say: Line,
+    pose: CastPose.optional(),
+    stage: Staging.optional(),
+  })
+  .strict()
 
 /** `reply` is what somebody answers right away, before the story goes on. */
 const Outcome = z
