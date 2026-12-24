@@ -5,10 +5,20 @@ import {
   CreatedMeter,
   CreatedScene,
   CreatedStory,
+  CREATED_STORY_LIMITS as LIMITS,
+  type StoryLine,
   StoryRules,
   StoryWords,
 } from './createdStory.ts'
-import { removeCast, removeEnding, removeMeter, removeScene, setEndings } from './storyEdit.ts'
+import { Staging } from './staging.ts'
+import {
+  removeCast,
+  removeEnding,
+  removeMeter,
+  removeScene,
+  setEndings,
+  stageLine,
+} from './storyEdit.ts'
 
 export type StoryPart = 'story' | 'cast' | 'meter' | 'scene' | 'ending'
 /** One item of a story: what a change touched, or the only thing it may touch. */
@@ -25,6 +35,8 @@ interface Tool<Input extends z.ZodType> {
   description: string
   input: Input
   target: (input: z.output<Input>) => StoryTarget
+  /** Why this cannot be done to this story. */
+  refuse?: (story: CreatedStory, input: z.output<Input>) => string | undefined
   run: (story: CreatedStory, input: z.output<Input>) => CreatedStory
 }
 const tool = <Input extends z.ZodType>(definition: Tool<Input>) => definition
@@ -40,6 +52,23 @@ function put<T extends { id: string }>(list: readonly T[], item: T, after?: stri
   const index = after === undefined ? -1 : list.findIndex(({ id }) => id === after)
   return index < 0 ? [...list, item] : list.toSpliced(index + 1, 0, item)
 }
+
+// Rewriting a scene is about its words. How it is staged has a tool of its own, which also keeps
+// what the model has to read short.
+const WordsOnly = z
+  .array(z.object(CreatedScene.shape.lines.element.omit({ stage: true }).shape))
+  .max(LIMITS.lines)
+const SceneWords = CreatedScene.extend({ lines: WordsOnly.min(1) })
+const EndingWords = CreatedEnding.extend({ lines: WordsOnly.default([]) })
+
+/** Lines that are still said the same way stay staged the way they were. */
+const keepStaging = (before: readonly StoryLine[], after: readonly StoryLine[]): StoryLine[] =>
+  after.map((line) => {
+    const stage = before.find(({ who, say }) => who === line.who && say === line.say)?.stage
+    return stage ? { ...line, stage } : line
+  })
+const linesOf = (list: readonly { id: string; lines: StoryLine[] }[], id: string) =>
+  list.find((item) => item.id === id)?.lines ?? []
 
 /** Everything that can be done to a story from outside the studio's own panels. */
 export const STORY_TOOLS = {
@@ -90,9 +119,12 @@ export const STORY_TOOLS = {
   put_scene: tool({
     description:
       'Add a scene, or replace the one with the same id. The first scene opens the story. A new scene goes behind `after`, or at the end.',
-    input: z.object({ scene: CreatedScene, after: ItemId.optional() }).strict(),
+    input: z.object({ scene: SceneWords, after: ItemId.optional() }).strict(),
     target: ({ scene }) => ({ part: 'scene', id: scene.id }),
-    run: (story, { scene, after }) => ({ ...story, scenes: put(story.scenes, scene, after) }),
+    run: (story, { scene, after }) => {
+      const lines = keepStaging(linesOf(story.scenes, scene.id), scene.lines)
+      return { ...story, scenes: put(story.scenes, { ...scene, lines }, after) }
+    },
   }),
   remove_scene: tool({
     description: 'Remove a scene. What led to it leads on to where it led.',
@@ -103,9 +135,11 @@ export const STORY_TOOLS = {
   put_ending: tool({
     description:
       'Add an ending, or replace the one with the same id. Endings are tried from first to last. The last one catches everyone, so its `when` is dropped. A new ending is tried before the others.',
-    input: CreatedEnding,
+    input: EndingWords,
     target: ({ id }) => ({ part: 'ending', id }),
-    run: (story, ending) => {
+    run: (story, words) => {
+      const lines = keepStaging(linesOf(story.endings, words.id), words.lines)
+      const ending = { ...words, lines }
       const isNew = story.endings.every(({ id }) => id !== ending.id)
       const endings = isNew ? [ending, ...story.endings] : put(story.endings, ending)
       return setEndings(endings)(story)
@@ -116,6 +150,27 @@ export const STORY_TOOLS = {
     input: byId,
     target: ({ id }) => ({ part: 'ending', id }),
     run: (story, { id }) => removeEnding(id)(story),
+  }),
+  direct_line: tool({
+    description: [
+      'Decide what the stage does during one line of a scene or an ending. `line` counts from 0. This replaces how the line was staged before; whatever you leave out, the stage chooses from the words. Leave out `stage` to give all of it back.',
+      'effects (one per group plays at a time; `at` 0-1 is when it starts within the line): words: pop, wave, tremble, whisper. Speaker: hop, lunge (at the viewer), fear (shivers), knock (sent flying), aura (powers up). Camera: push (slow zoom), snap (sudden zoom), shake, tilt. Light: spot, flicker, flash. Screen: lines (speed lines), bars (cinema bars). Over the head: bang (!), ask (?), sweat, anger, love, stars, laugh. Crowd: comments, storm (hearts), combo (laugh counter). An empty list keeps the stage still.',
+      'shots move over the picture of the place: pan, pull, closer, rise, cuts, blur, hand (shaky), manga (panels), shade (a shadow appears). cut hides a change of place. card fills the screen before the line, like "three hours later". music and mood stay until the place changes.',
+    ].join(' '),
+    input: z
+      .object({
+        part: z.enum(['scene', 'ending']),
+        id: ItemId,
+        line: z.number().int().min(0),
+        stage: Staging.optional(),
+      })
+      .strict(),
+    target: ({ part, id }) => ({ part, id }),
+    refuse: (story, { part, id, line }) => {
+      const lines = linesOf(part === 'scene' ? story.scenes : story.endings, id)
+      if (!lines[line]) return `the ${part} "${id}" has ${lines.length} lines, counted from 0`
+    },
+    run: (story, { part, id, line, stage }) => stageLine(part, id, line, stage)(story),
   }),
 } as const
 export type StoryToolName = keyof typeof STORY_TOOLS
@@ -161,13 +216,16 @@ export function runStoryTool(
   limits: StoryToolLimits,
 ): ToolResult {
   if (!isToolName(name)) return no(`there is no tool called ${name}`)
-  const { input, target: targetOf, run } = STORY_TOOLS[name] as unknown as Tool<z.ZodType>
+  const { input, target: targetOf, refuse, run } = STORY_TOOLS[name] as unknown as Tool<z.ZodType>
   const parsed = input.safeParse(rawInput)
   if (!parsed.success) return no(whatIsWrong(parsed.error))
   const target = targetOf(parsed.data)
   const { only } = limits
   if (only && (only.part !== target.part || only.id !== target.id))
     return no(`only the ${only.part} "${only.id}" may change this time`)
+
+  const refusal = refuse?.(story, parsed.data)
+  if (refusal) return no(refusal)
 
   const next = CreatedStory.safeParse(run(story, parsed.data))
   if (!next.success) return no(whatIsWrong(next.error))

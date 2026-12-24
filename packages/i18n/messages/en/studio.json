@@ -43,7 +43,8 @@
     "label": "Stage",
     "changePlace": "Change place",
     "before": "Previous line",
-    "after": "Next line"
+    "after": "Next line",
+    "watch": "Play this line"
   },
   "who": {
     "narrator": "Narrator",
@@ -378,5 +379,133 @@
     "hint": "This story can be played in a room too. Every scene that asks the player something becomes a round.",
     "none": "Not ready for a group yet. It needs a title, a tagline, characters with a personality, and at least one scene that asks the player something.",
     "cast": "Judges: {{names}}"
+  },
+  "direct": {
+    "heading": "Direct a line",
+    "open": "Direct line {{number}}",
+    "byHand": "Directed by you",
+    "byItself": "Direct",
+    "line": "Line {{number}}",
+    "done": "Done",
+    "off": "You turned effects off or asked for less motion, so nothing plays here. Other players still see it.",
+    "what": "What to change",
+    "part": {
+      "effects": "Effects",
+      "camera": "Camera and scene",
+      "air": "Sound and mood"
+    },
+    "giveBack": "Let the stage choose",
+    "shots": "Camera over the scene",
+    "shotsHint": "Up to 3, played in the order of their numbers",
+    "cut": "How the scene opens",
+    "card": "Card before this line",
+    "cardHint": "Such as: 3 hours later",
+    "mood": "Mood",
+    "music": "Music",
+    "asBefore": "As before",
+    "stays": "Music and mood stay until the scene changes or a later line changes them.",
+    "hold": "Hold this line for at least",
+    "asLong": "As long as the line",
+    "sets": "A whole feeling in one tap",
+    "playsChosen": "This line plays (your choice)",
+    "playsItself": "This line plays (chosen for you, tap to change)",
+    "still": "Still, no effects",
+    "remove": "Remove {{name}}",
+    "starts": "Starts at",
+    "power": "Power",
+    "atStart": "The first word",
+    "atEnd": "The last word",
+    "atPercent": "{{percent}}% of the line",
+    "seconds": "{{seconds}} s"
+  },
+  "set": {
+    "shock": "Shock",
+    "rage": "Rage",
+    "funny": "Funny",
+    "shy": "Shy",
+    "suspense": "Tense",
+    "sad": "Sad",
+    "cool": "Cool",
+    "creepy": "Creepy"
+  },
+  "power": {
+    "soft": "Soft",
+    "normal": "Medium",
+    "strong": "Strong"
+  },
+  "layer": {
+    "words": "Words",
+    "cast": "Character",
+    "camera": "Camera",
+    "light": "Light",
+    "screen": "Whole screen",
+    "marks": "Over the head",
+    "crowd": "The crowd in the story"
+  },
+  "effect": {
+    "pop": "Slam word by word",
+    "wave": "Wave",
+    "tremble": "Tremble",
+    "whisper": "Whisper",
+    "hop": "Hop",
+    "lunge": "Lunge at the screen",
+    "fear": "Shiver",
+    "knock": "Sent flying",
+    "aura": "Power up",
+    "push": "Slow zoom",
+    "snap": "Snap zoom",
+    "shake": "Shake",
+    "tilt": "Tilt",
+    "spot": "Spotlight",
+    "flicker": "Flicker",
+    "flash": "Flash",
+    "lines": "Speed lines",
+    "bars": "Cinema bars",
+    "bang": "Shock !",
+    "ask": "Puzzled ?",
+    "sweat": "Sweat",
+    "anger": "Anger",
+    "love": "Hearts",
+    "stars": "Stars",
+    "laugh": "LOL",
+    "comments": "Flying comments",
+    "storm": "Heart storm",
+    "combo": "LOL counter"
+  },
+  "shot": {
+    "pan": "Pan across",
+    "pull": "Pull back",
+    "closer": "Move closer",
+    "rise": "Tilt up",
+    "cuts": "Three cuts",
+    "blur": "Blur to sharp",
+    "hand": "Handheld",
+    "manga": "Manga panels",
+    "shade": "A shadow appears"
+  },
+  "cut": {
+    "none": "Straight cut",
+    "black": "From black",
+    "curtain": "Curtain",
+    "wipe": "Wipe"
+  },
+  "mood": {
+    "clear": "Normal",
+    "evening": "Evening",
+    "night": "Night",
+    "dark": "Lights out",
+    "rain": "Rain",
+    "fog": "Fog",
+    "memory": "Memory",
+    "dream": "Dream"
+  },
+  "music": {
+    "playful": "Playful",
+    "tense": "Tense",
+    "romantic": "Romantic",
+    "chill": "Chill",
+    "epic": "Epic",
+    "spooky": "Spooky",
+    "quiet": "Silence"
   }
 }

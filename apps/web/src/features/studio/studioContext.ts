@@ -15,6 +15,8 @@ export interface Spot {
   line: number
   cast: string
   ending: string
+  /** The panel shows how the chosen line is staged, instead of what is said. */
+  directing: boolean
 }
 
 interface Studio {
@@ -46,7 +48,26 @@ export function chosen({ story, spot }: Pick<Studio, 'story' | 'spot'>) {
   }
 }
 
+/** The line being worked on: one of a scene, or one said before an ending. */
+export function chosenLine(studio: Pick<Studio, 'story' | 'spot'>) {
+  const { scene, ending } = chosen(studio)
+  const isEnding = studio.spot.tab === 'endings'
+  const { id, lines } = isEnding ? ending : scene
+  const at = Math.max(0, Math.min(studio.spot.line, lines.length - 1))
+  const backdrop = (isEnding && ending.backdrop) || scene.backdrop
+  const name = (isEnding ? ending.title : scene.name) || studio.story.title
+  return {
+    part: isEnding ? ('ending' as const) : ('scene' as const),
+    id,
+    lines,
+    at,
+    line: lines[at],
+    place: { name, backdrop },
+  }
+}
+
 export const moveTo = (from: Spot, to: Partial<Omit<Spot, 'hand'>>): Spot => {
-  const spot = { ...from, ...to }
+  const leaves = to.tab !== undefined && to.tab !== from.tab
+  const spot = { ...from, ...(leaves && { directing: false }), ...to }
   return spot.tab === 'chat' ? spot : { ...spot, hand: spot.tab }
 }

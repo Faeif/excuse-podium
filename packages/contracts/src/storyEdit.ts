@@ -5,9 +5,11 @@ import {
   FINISH,
   optionsOf,
   type StoryCondition,
+  type StoryLine,
   type StoryOutcome,
 } from './createdStory.ts'
 import type { Locale } from './scenario.ts'
+import type { Staging } from './staging.ts'
 
 /** One change to a story. Nothing is ever changed in place, so undo can keep the old one. */
 export type Edit = (story: CreatedStory) => CreatedStory
@@ -40,6 +42,29 @@ export const patchScene =
 export const patchEnding =
   (id: string, patch: Partial<CreatedEnding>): Edit =>
   (story) => ({ ...story, endings: patchById(story.endings, id, patch) })
+
+/** Without `stage`, the line is directed by its own words again. */
+export function stageLine(
+  part: 'scene' | 'ending',
+  id: string,
+  at: number,
+  stage: Staging | undefined,
+): Edit {
+  const restage = <T extends { id: string; lines: StoryLine[] }>(list: readonly T[]) =>
+    list.map((item) => {
+      if (item.id !== id) return item
+      const lines = item.lines.map(({ stage: old, ...line }, index) => {
+        const next = index === at ? stage : old
+        return next && Object.keys(next).length > 0 ? { ...line, stage: next } : line
+      })
+      return { ...item, lines }
+    })
+  return (story) =>
+    part === 'scene'
+      ? { ...story, scenes: restage(story.scenes) }
+      : { ...story, endings: restage(story.endings) }
+}
+
 export const patchCast =
   (id: string, patch: Partial<CastMember>): Edit =>
   (story) => ({ ...story, cast: patchById(story.cast, id, patch) })

@@ -115,7 +115,7 @@ function EndingRow({ ending, isLast, isChosen, onChoose, onMove }: EndingRowProp
 }
 
 function EndingEditor({ ending, isLast }: { ending: CreatedEnding; isLast: boolean }) {
-  const { story, edit } = useStudioContext()
+  const { story, edit, goTo } = useStudioContext()
   const { t } = useTranslation('studio')
   const { id, title, text, tone, lines, when } = ending
   return (
@@ -161,6 +161,7 @@ function EndingEditor({ ending, isLast }: { ending: CreatedEnding; isLast: boole
         <LinesEditor
           lines={lines}
           field={id}
+          onDirect={(index) => goTo({ ending: id, line: index, directing: true })}
           onChange={(next, field) => edit(patchEnding(id, { lines: next }), field)}
         />
       </div>

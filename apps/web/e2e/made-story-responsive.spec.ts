@@ -48,7 +48,7 @@ const story = CreatedStory.parse({
   ],
 })
 
-async function serve(page: Page) {
+async function serve(page: Page, told = story) {
   const starts: unknown[] = []
   await page.route(`**/api/shared-stories/${SLUG}`, (route) =>
     route.fulfill({
@@ -74,12 +74,7 @@ async function serve(page: Page) {
   await page.route(`**/api/solo/${SLUG}`, async (route) => {
     const { move } = SoloTurnRequest.parse(route.request().postDataJSON())
     if (move.kind === 'start') starts.push(move)
-    const turn = await playSoloTurn(
-      createdSoloStory(story),
-      move,
-      loadSoloRules(),
-      async () => null,
-    )
+    const turn = await playSoloTurn(createdSoloStory(told), move, loadSoloRules(), async () => null)
     const next = turn.next.kind === 'ending' ? { ...turn.next, canRemix: true } : turn.next
     return route.fulfill({ json: { ...turn, next } })
   })
@@ -138,4 +133,26 @@ test('the same story opens a room for friends', async ({ page }) => {
     'href',
     `/room/new/setup?stage=${SLUG}`,
   )
+})
+
+test('the stage does what the creator chose for a line', async ({ page }) => {
+  const [kitchen] = story.scenes
+  if (!kitchen) throw new Error('the story has no scene')
+  const stage = { card: 'สามชั่วโมงก่อน', mood: 'night' as const, effects: [{ id: 'bang' as const }] }
+  const lines = [
+    { who: 'mum', say: 'เค้กแม่หายไปไหน', stage },
+    { who: 'cat', say: 'เมี้ยว' },
+  ]
+  await serve(page, { ...story, scenes: [{ ...kitchen, lines }] })
+  await page.goto(`/stories/${SLUG}/play?lang=th`)
+  const card = page.getByRole('button', { name: /สามชั่วโมงก่อน/ })
+  await expect(card).toBeVisible()
+  await expect(page.locator('[data-line]')).toHaveCount(0)
+  await card.click()
+  await expect(page.locator('[data-line]')).toContainText('เค้กแม่หายไปไหน')
+  await expect(page.locator('[data-stage="front"]').getByText('!')).toHaveCount(1)
+  await expect(page.locator('[data-mood="night"]')).toBeVisible()
+  await page.getByRole('button', { name: 'ต่อไป' }).click()
+  await expect(page.locator('[data-line]')).toContainText('เมี้ยว')
+  await expect(page.locator('[data-mood="night"]')).toBeVisible()
 })

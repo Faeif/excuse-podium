@@ -1,3 +1,4 @@
+import type { SoloBeat } from '@ep/contracts'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { TextSpeed } from '../settings/preferencesStore.ts'
 
@@ -33,6 +34,16 @@ export function letterTimes(text: string, speed: TextSpeed, isVoiced = false): n
     return time
   })
 }
+
+const SHORTEST_LINE_MS = 3000
+
+/** How long the stage has for a line, however fast somebody reads. */
+export const lineLength = (line: Pick<SoloBeat, 'say' | 'stage'> | undefined, isVoiced: boolean) =>
+  Math.max(
+    SHORTEST_LINE_MS,
+    line?.stage?.ms ?? 0,
+    letterTimes(line?.say ?? '', 'normal', isVoiced).at(-1) ?? 0,
+  )
 
 /** How long a finished line stays up when nobody reads it aloud. */
 export const restTime = (text: string) =>

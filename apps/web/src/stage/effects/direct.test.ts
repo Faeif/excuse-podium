@@ -1,12 +1,11 @@
-import { sceneSoundOf } from '@ep/assets'
 import type { SoloBeat } from '@ep/contracts'
 import { describe, expect, test } from 'vitest'
 import { loadScenarios } from '../../../../../packages/scenarios/src/index.ts'
 import { getSoloStory, loadSoloScripts } from '../../../../../packages/scenarios/src/soloStory.ts'
 import { isStrong, layerOf } from './catalogue.ts'
-import { direct } from './direct.ts'
+import { direct, heldAt } from './direct.ts'
+import { STAGE_SETS } from './sets.ts'
 
-const themeOf = (backdrop: string) => sceneSoundOf(backdrop)?.theme ?? 'playful'
 const place = { name: 'ห้องเรียน', backdrop: 'backdrop.classroom-r301' }
 const says = (say: string, more: Partial<SoloBeat> = {}): SoloBeat => ({
   who: 'mom',
@@ -18,27 +17,60 @@ const says = (say: string, more: Partial<SoloBeat> = {}): SoloBeat => ({
 describe('how a turn is directed', () => {
   test('the player sees at once whether they were believed', () => {
     const reply = [says('ฉันแอบกินเค้ก', { who: 'you' }), says('อืม ก็ได้')]
-    const won = direct(reply, themeOf, { believed: true })[1]?.effects ?? []
-    const caught = direct(reply, themeOf, { believed: false })[1]?.effects ?? []
-    expect(won).toContain('stars')
-    expect(caught).toContain('anger')
+    const effectsWhen = (believed: boolean) =>
+      direct(reply, { believed })[1]?.effects.map(({ id }) => id)
+    expect(effectsWhen(true)).toContain('stars')
+    expect(effectsWhen(false)).toContain('anger')
   })
 
   test('a place is opened once, and not again by later narration in it', () => {
-    const [first, again] = direct(
-      [says('เช้าวันจันทร์', { who: undefined }), says('ทุกคนเงียบ', { who: undefined })],
-      themeOf,
-    )
-    expect(first?.opening?.shots.length).toBeGreaterThan(0)
+    const [first, again] = direct([
+      says('เช้าวันจันทร์', { who: undefined }),
+      says('ทุกคนเงียบ', { who: undefined }),
+    ])
+    expect(first?.shots?.length).toBeGreaterThan(0)
     expect(again?.opening).toBeUndefined()
   })
 
   test('the last way of every feeling can follow a strong line', () => {
     const angry = Array.from({ length: 12 }, (_, i) => says(`โกรธ ${i}`, { pose: 'shocked-rage' }))
-    const strong = direct(angry, themeOf).map(({ effects }) => isStrong(effects))
+    const strong = direct(angry).map(({ effects }) => isStrong(effects))
     expect(strong).toContain(true)
     expect(strong.some((is, i) => is && strong[i + 1])).toBe(false)
   })
+})
+
+describe('what the creator chose', () => {
+  const chosen = { effects: [{ id: 'aura' as const, at: 0.5 }], cut: 'none' as const }
+
+  test('comes before what the words suggest, and the rest is still chosen', () => {
+    const [opening] = direct([says('เช้าวันจันทร์', { who: undefined, stage: chosen })])
+    expect(opening).toMatchObject(chosen)
+    expect(opening?.shots?.length).toBeGreaterThan(0)
+  })
+
+  test('an empty list keeps the stage still', () => {
+    const angry = says('โกรธ!', { pose: 'shocked-rage', stage: { effects: [] } })
+    expect(direct([angry])[0]?.effects).toEqual([])
+  })
+
+  test('music stays until the place changes, over an answer too', () => {
+    const elsewhere = { ...place, name: 'ดาดฟ้า' }
+    const beats = [
+      says('เงียบ', { stage: { music: 'quiet' } }),
+      says('ยังเงียบ'),
+      says('ข้างบน', { place: elsewhere }),
+    ]
+    expect([0, 1, 2].map((at) => heldAt(beats, at, 'music'))).toEqual(['quiet', 'quiet', undefined])
+    const next = [says('ตอบแล้ว')]
+    expect(heldAt(next, 0, 'music', { place: place.name, music: 'quiet' })).toBe('quiet')
+    expect(heldAt(next, 0, 'music', { place: 'ดาดฟ้า', music: 'quiet' })).toBeUndefined()
+  })
+})
+
+test.each(Object.entries(STAGE_SETS))('the set %s shows all of its effects', (_, effects) => {
+  const slots = effects.map(({ id, ...more }) => `${layerOf(id)} ${'at' in more ? more.at : 0}`)
+  expect(new Set(slots).size).toBe(slots.length)
 })
 
 const shelves: [string, string[]][] = [
@@ -77,14 +109,14 @@ test.each(shelves)('%s: varied openings, never two strong lines in a row', (_, i
   for (const id of ids) {
     for (const locale of ['th', 'en'] as const) {
       const story = getSoloStory(id, locale) as Story
-      const turns = story.nodes.map((node) => direct(beatsFrom(story, node.id), themeOf))
-      const openings = turns.flat().flatMap(({ opening }) => opening?.shots.join() ?? [])
+      const turns = story.nodes.map((node) => direct(beatsFrom(story, node.id)))
+      const openings = turns.flat().flatMap(({ shots }) => shots?.join() ?? [])
       if (new Set(openings).size < 2) wrong.push(`${id} ${locale} opens every place the same way`)
       for (const turn of turns) {
         const strong = turn.map(({ effects }) => isStrong(effects))
         if (strong.some((is, i) => is && strong[i + 1])) wrong.push(`${id} ${locale} too strong`)
         const doubled = turn.some(
-          ({ effects }) => new Set(effects.map(layerOf)).size < effects.length,
+          ({ effects }) => new Set(effects.map(({ id }) => layerOf(id))).size < effects.length,
         )
         if (doubled) wrong.push(`${id} ${locale} two effects on one layer`)
       }
