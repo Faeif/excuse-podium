@@ -121,7 +121,7 @@ test('players see the effect over the stage, and it answers their touch', async 
     ...turn,
     beats: turn.beats.map((beat) => ({
       ...beat,
-      stage: { effects: [], clips: [], own: [{ id: 'paint' }], ms: 15_000 },
+      stage: { effects: [], own: [{ id: 'paint' }], ms: 15_000 },
     })),
     effects: [{ id: 'paint', name: 'สี', code: FILL, knobs: KNOBS }],
   }))
