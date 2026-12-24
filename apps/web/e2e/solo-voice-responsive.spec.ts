@@ -98,7 +98,8 @@ test('leaving in the middle of speaking switches the microphone off', async ({ p
     }
   })
   await serveSolo(page)
-  await serveMic(page, SPOKEN)
+  // Hears nothing: heard words send themselves after a pause, before a slow computer can leave.
+  await serveMic(page, '')
   await openStory(page)
   await page.getByRole('button', { name: 'พูดเลย' }).click()
   await expect(page.getByRole('button', { name: /^พูดจบแล้ว/ })).toBeVisible()
