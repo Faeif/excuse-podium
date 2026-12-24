@@ -2,7 +2,7 @@
 
 Party game for course 240-229 (SDA). Demo: 5 Jan 2026, room R301.
 **Source-of-Truth Precedence (if docs ever conflict):** `Code & packages/contracts & rules.json` > `GitHub Issues` > `AGENTS.md / ARCHITECTURE.md / SECURITY.md / AUDIO.md` > `ROADMAP.md` > `PLAN.md & docs/research/` (historical context only).
-Plan and decisions: `docs/PLAN.md`. Product: `docs/PRODUCT.md`. Architecture: `docs/ARCHITECTURE.md`. Roadmap and work split: `docs/ROADMAP.md`. Structure and test layers: `docs/STRUCTURE.md`. Security: `docs/SECURITY.md` (read before touching prompts, user input, auth, keys or uploads). Team workflow and review tiers: `CONTRIBUTING.md`.
+Plan and decisions: `docs/PLAN.md`. Product: `docs/PRODUCT.md`. Architecture: `docs/ARCHITECTURE.md`. Roadmap and work split: `docs/ROADMAP.md`. AI story creation (proposed next work): `docs/CREATE-PLAN.md`. Structure and test layers: `docs/STRUCTURE.md`. Security: `docs/SECURITY.md` (read before touching prompts, user input, auth, keys or uploads). Team workflow and review tiers: `CONTRIBUTING.md`.
 
 ## Workflow (`pstack` Ticket-to-Merge Loop — Mandatory on Every Task)
 
