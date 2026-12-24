@@ -1,5 +1,5 @@
-import { type ChatModels, STORY_CHAT_LIMITS } from '@ep/contracts'
-import type { StoryChange, StoryTarget } from '@ep/contracts/story-tools'
+import { type ChatModels, STORY_CHAT_LIMITS, type StoryChatRequest } from '@ep/contracts'
+import type { StoryChange } from '@ep/contracts/story-tools'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
@@ -15,7 +15,7 @@ interface ChatPanelProps {
   chat: StoryChat
   offer: ChatModels
   /** What is open next to the chat, and so what "only this" means. */
-  target: StoryTarget & { name: string }
+  target: { only: NonNullable<StoryChatRequest['only']>; name: string }
   /** Where to sign in, for someone who still has to. */
   signIn: string | null
   isLatest: (entry: AiEntry) => boolean
@@ -172,7 +172,7 @@ function Composer({
   const [isNarrow, setIsNarrow] = useState(false)
   const send = (words: string) => {
     if (!words.trim() || isWorking) return
-    void chat.send({ text: words.trim(), only: isNarrow ? target : undefined })
+    void chat.send({ text: words.trim(), only: isNarrow ? target.only : undefined })
     setText('')
   }
   return (

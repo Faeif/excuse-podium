@@ -1,7 +1,7 @@
 import { hasAsset } from '@ep/assets'
-import type { CreatedStory, RecipeId } from '@ep/contracts'
+import type { CreatedStory, RecipeId, StoryChatRequest } from '@ep/contracts'
 import type { Edit } from '@ep/contracts/story-edit'
-import { runStoryTool, type StoryChange, type StoryTarget } from '@ep/contracts/story-tools'
+import { runStoryTool, type StoryChange } from '@ep/contracts/story-tools'
 import { useEffect, useRef, useState } from 'react'
 import { getPreferences } from '../settings/preferencesStore.ts'
 import { askStoryAi, ChatRefused } from './chatApi.ts'
@@ -21,7 +21,7 @@ const reasonFor = (error: unknown): StopReason =>
 export interface Order {
   text: string
   recipe?: RecipeId | undefined
-  only?: StoryTarget | undefined
+  only?: StoryChatRequest['only']
 }
 
 interface Studio {
@@ -71,7 +71,7 @@ export function useStoryChat({ storyId, story, edit, onChange }: Studio) {
         text,
         earlier,
         recipe,
-        only: only?.part === 'story' ? undefined : (only as never),
+        only,
         model: chatModel,
         budget: chatBudget,
       }

@@ -59,9 +59,9 @@ export function StudioChat(props: StudioChatProps) {
   const { story, edit, spot, goTo } = studio
   const { scene, member, ending } = chosen(studio)
   const targets = {
-    cast: { part: 'cast', id: member.id, name: member.name },
-    endings: { part: 'ending', id: ending.id, name: ending.title },
-    scene: { part: 'scene', id: scene.id, name: scene.name },
+    cast: { only: { part: 'cast', id: member.id }, name: member.name },
+    endings: { only: { part: 'ending', id: ending.id }, name: ending.title },
+    scene: { only: { part: 'scene', id: scene.id }, name: scene.name },
   } as const
   return (
     <ChatPanel
