@@ -145,6 +145,7 @@ test('an idea waits while its writer signs in', async ({ page }) => {
   await page.getByLabel('อยากเล่นเรื่องอะไร').fill('ผีหอพัก')
   await page.getByRole('button', { name: 'สร้างเลย' }).click()
   await expect(page).toHaveURL(/\/login\?next=%2Fcreate%2Fnew%3Fidea%3D1/)
+  await expect(page.getByRole('heading', { name: 'เปิดโชว์คืนนี้' })).toBeVisible()
   await studio(page, [WRITES])
   await page.goto('/create/new?idea=1')
   await expect(page.getByText('ผีหอพัก')).toBeVisible()
