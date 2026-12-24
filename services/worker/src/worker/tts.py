@@ -14,6 +14,7 @@ import httpx
 from pydantic import SecretStr
 
 from worker.config import WorkerSettings
+from worker.spend import BeforeRequest, paid_client
 
 logger = logging.getLogger("worker.tts")
 
@@ -470,6 +471,7 @@ class SonioxTTSClient:
         endpoint_url: str = SONIOX_TTS_URL,
         timeout_s: float = TTS_DEFAULT_TIMEOUT_S,
         http_client: httpx.Client | None = None,
+        before_request: BeforeRequest | None = None,
     ) -> None:
         cleaned_key = api_key.strip()
         if not cleaned_key:
@@ -478,7 +480,7 @@ class SonioxTTSClient:
         self._endpoint_url = endpoint_url
         self._timeout_s = timeout_s
         self._owns_client = http_client is None
-        self._client = http_client or httpx.Client(timeout=timeout_s)
+        self._client = http_client or paid_client(timeout_s, before_request)
         self._finalizer = weakref.finalize(self, self._client.close) if self._owns_client else None
 
     def close(self) -> None:
@@ -605,10 +607,14 @@ class SonioxTTSClient:
             )
 
 
-def create_tts_client(settings: WorkerSettings) -> TTSClient:
+def create_tts_client(
+    settings: WorkerSettings, before_request: BeforeRequest | None = None
+) -> TTSClient:
     if settings.voice_mode == "mock" or not settings.soniox_api_key:
         return MockTTSClient()
     key = settings.soniox_api_key.get_secret_value().strip()
     if not key:
         return MockTTSClient()
-    return SonioxTTSClient(api_key=key, timeout_s=TTS_DEFAULT_TIMEOUT_S)
+    return SonioxTTSClient(
+        api_key=key, timeout_s=TTS_DEFAULT_TIMEOUT_S, before_request=before_request
+    )

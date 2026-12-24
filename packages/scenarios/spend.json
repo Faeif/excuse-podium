@@ -1,0 +1,8 @@
+{
+  "dailyUsd": 3,
+  "usdPerCall": {
+    "openrouter.ai": 0.001,
+    "generativelanguage.googleapis.com": 0.001,
+    "tts-rt.soniox.com": 0.003
+  }
+}

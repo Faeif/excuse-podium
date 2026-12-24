@@ -22,9 +22,12 @@ from worker.contracts import (
 )
 from worker.created_episode import load_created_stage
 from worker.fsm_ticker import FsmDeadlineTicker, run_ticker_loop
+from worker.llm.adapters import create_llm_client
 from worker.pipeline import TurnPipeline
 from worker.room_memory import RoomMemory
+from worker.spend import cap_daily_spend, load_spend_limits
 from worker.stt import SonioxClipTranscriber
+from worker.tts import create_tts_client
 
 logger = logging.getLogger("worker.consumer")
 
@@ -394,8 +397,11 @@ def run_worker() -> None:
         retry_on_timeout=True,
     )
     uploader = RedisAudioUploader(redis_binary)
+    count_cost = cap_daily_spend(redis_client, load_spend_limits())
     with TurnPipeline(
         settings=settings,
+        llm_client=create_llm_client(settings, count_cost),
+        tts_client=create_tts_client(settings, count_cost),
         audio_uploader=uploader,
         transcriber=_create_transcriber(settings, redis_binary),
         use_process_pool=True,

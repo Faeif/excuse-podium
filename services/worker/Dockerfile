@@ -23,6 +23,7 @@ WORKDIR /app/services/worker
 COPY --chown=worker:worker --from=builder /app/services/worker/.venv ./.venv
 COPY --chown=worker:worker --from=builder /app/services/worker/src ./src
 COPY --chown=worker:worker packages/scenarios/rules.json /app/packages/scenarios/rules.json
+COPY --chown=worker:worker packages/scenarios/spend.json /app/packages/scenarios/spend.json
 COPY --chown=worker:worker packages/scenarios/deck /app/packages/scenarios/deck
 COPY --chown=worker:worker packages/scenarios/stages /app/packages/scenarios/stages
 

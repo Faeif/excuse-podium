@@ -31,6 +31,7 @@ COPY packages/scenarios/package.json ./packages/scenarios/package.json
 COPY packages/scenarios/src ./packages/scenarios/src
 COPY packages/scenarios/catalog ./packages/scenarios/catalog
 COPY packages/scenarios/rules.json ./packages/scenarios/rules.json
+COPY packages/scenarios/spend.json ./packages/scenarios/spend.json
 COPY packages/scenarios/comment-filter.json ./packages/scenarios/comment-filter.json
 COPY packages/scenarios/deck ./packages/scenarios/deck
 COPY packages/scenarios/prompts ./packages/scenarios/prompts
