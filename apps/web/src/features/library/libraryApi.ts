@@ -38,6 +38,15 @@ export async function uploadPose(id: string, pose: CastPose, file: Blob): Promis
   if (response.status === 409) throw new SaveRejected(409)
 }
 
+export async function setStyle(id: string, isStyle: boolean): Promise<void> {
+  const response = await call(`/pictures/${id}/style`, {
+    method: 'PUT',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ isStyle }),
+  })
+  if (response.status === 409) throw new SaveRejected(409)
+}
+
 /** The stories that use it, when it has to be asked again. Nothing once it is gone. */
 export async function removePicture(id: string, isSure: boolean): Promise<string[] | null> {
   const response = await call(`/pictures/${id}${isSure ? '?sure=1' : ''}`, { method: 'DELETE' })
@@ -47,7 +56,7 @@ export async function removePicture(id: string, isSure: boolean): Promise<string
 
 export type OwnLibrary = LibraryView | 'loading' | 'failed' | 'signed-out'
 
-const NOTHING: LibraryView = { pictures: [], moves: [], used: 0, limit: 0 }
+const NOTHING: LibraryView = { pictures: [], moves: [], used: 0, limit: 0, styles: 0 }
 /** What there is to use right now. */
 export const ownIn = (library: OwnLibrary) => (typeof library === 'object' ? library : NOTHING)
 

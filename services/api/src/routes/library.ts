@@ -7,6 +7,7 @@ import {
   PICTURE_WIDTHS,
   type PlanLimits,
   readOwnAsset,
+  StyleChoice,
 } from '@ep/contracts'
 import type { Context, Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
@@ -23,7 +24,7 @@ import {
   uploadOf,
 } from '../domain/ownPictures.ts'
 import { readPicture } from '../domain/pictureFile.ts'
-import { COUNT_PICTURES, findPicture, keepPicture } from '../domain/pictureKeeping.ts'
+import { COUNT_PICTURES, findPicture, keepPicture, setStyle } from '../domain/pictureKeeping.ts'
 import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
 
@@ -48,7 +49,11 @@ const uuid = (input: unknown) => {
   return parsed.data
 }
 
-async function listLibrary(db: PoolClient, user: string, limit: number): Promise<LibraryView> {
+async function listLibrary(
+  db: PoolClient,
+  user: string,
+  { pictures: limit, styles }: PlanLimits,
+): Promise<LibraryView> {
   const own = await listOwn(db, user)
   const { rows: count } = await db.query(COUNT_PICTURES, [user])
   const { rows: moves } = await db.query(
@@ -60,6 +65,7 @@ async function listLibrary(db: PoolClient, user: string, limit: number): Promise
     moves: moves.map(({ id, name, data }) => OwnMove.parse({ id, name, ...data })),
     used: count[0].used,
     limit,
+    styles,
   }
 }
 
@@ -96,8 +102,8 @@ export function registerLibraryRoutes<E extends { Variables: { requestId: string
 
   app.get('/api/library', async (c) => {
     const { user, run } = await owner(c)
-    const { pictures } = await limitsOf(user)
-    return c.json(await run((db) => listLibrary(db, user, pictures)))
+    const limits = await limitsOf(user)
+    return c.json(await run((db) => listLibrary(db, user, limits)))
   })
 
   app.post('/api/library/pictures', async (c) => {
@@ -107,7 +113,7 @@ export function registerLibraryRoutes<E extends { Variables: { requestId: string
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
     if (!uploads.allow(user)) throw new AppError(429, 'RATE_LIMITED')
     const { kind, name, artist } = parsed.data
-    const data: PictureData = { artist, files: {}, checked: [], isDrawn: false }
+    const data: PictureData = { artist, files: {}, checked: [], isDrawn: false, isStyle: false }
     const { rows } = await run((db) =>
       db.query(
         `INSERT INTO library_items(user_id,request_key,kind,name,data) VALUES($1,$2,$3,$4,$5)
@@ -116,6 +122,16 @@ export function registerLibraryRoutes<E extends { Variables: { requestId: string
       ),
     )
     return c.json({ id: rows[0].id }, 201)
+  })
+
+  app.put('/api/library/pictures/:id/style', async (c) => {
+    const { user, run } = await owner(c)
+    const id = uuid(c.req.param('id'))
+    const parsed = StyleChoice.safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+    const { styles: limit } = await limitsOf(user)
+    await run((db) => setStyle(db, user, { id, limit, ...parsed.data }))
+    return c.body(null, 204)
   })
 
   app.put(

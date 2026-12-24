@@ -18,6 +18,6 @@ export const Connections = z.strictObject({
   /** The address to give to an AI app. */
   url: z.url(),
   apps: z.array(ConnectedApp),
-  edits: z.strictObject({ used: z.number().int(), limit: z.number().int() }),
+  edits: z.strictObject({ used: z.number().int(), limit: z.number().int().nullable() }),
 })
 export type Connections = z.infer<typeof Connections>

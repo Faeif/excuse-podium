@@ -1,7 +1,7 @@
 import type { Hono } from 'hono'
 import english from '../../../../packages/i18n/messages/en/common.json' with { type: 'json' }
 import thai from '../../../../packages/i18n/messages/th/common.json' with { type: 'json' }
-import { createCheckout, openMembershipPage } from '../adapters/stripe.ts'
+import { createCheckout, endMemberships, openMembershipPage } from '../adapters/stripe.ts'
 import {
   BillingCurrency,
   CheckoutRequestSchema,
@@ -21,6 +21,7 @@ import {
   verifyStripeWebhookSignature,
   type WalletStore,
 } from '../domain/billing.ts'
+import { isStepUp } from '../domain/plan.ts'
 import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
 import { getPublicStageLore } from '../domain/stageLore.ts'
 import { SlidingWindowLimiter } from '../domain/voice.ts'
@@ -35,6 +36,9 @@ export type BillingRouteDeps = {
   checkoutLimiter?: SlidingWindowLimiter
   spendLimiter?: SlidingWindowLimiter
 }
+
+/** A month, and a day in which the next payment can arrive. */
+const PAID_DAYS = 31
 
 /** What a pack is called on the payment page. */
 function nameOf(pack: CoinPackSpec, currency: BillingCurrency): string {
@@ -201,7 +205,7 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
 
     const pack = getCoinPack(parsed.data.packId)
     const wallet = await walletStore.getOrInitWallet(userId)
-    if (pack.firstTimeOnly && !wallet.firstTopupAvailable) {
+    if ((pack.firstTimeOnly && !wallet.firstTopupAvailable) || !isStepUp(wallet, pack.id)) {
       throw new AppError(409, 'QUOTA_EXCEEDED')
     }
 
@@ -299,9 +303,17 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
           idempotencyKey: `stripe:${event.id}`,
           refId: obj?.id ?? event.id,
           markFirstTopupClaimed: pack.firstTimeOnly,
-          extendPassDays: pack.mode === 'subscription' ? 31 : undefined,
+          ...(pack.id === 'pass_99' && { extendPassDays: PAID_DAYS }),
+          ...(pack.id === 'creator_299' && { extendCreatorDays: PAID_DAYS }),
           vipPointsDelta: pack.vipPoints,
         })
+        // Also when it was credited before: a try that broke off here is sent again.
+        if (pack.id === 'creator_299' && deps.env.STRIPE_SECRET_KEY)
+          await endMemberships(
+            { secretKey: deps.env.STRIPE_SECRET_KEY, fetchFn: deps.fetchFn },
+            userId,
+            pack.id,
+          )
         return c.json({
           received: true,
           applied: result.applied,

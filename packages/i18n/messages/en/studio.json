@@ -754,7 +754,13 @@
     "shelf": {
       "character": "Characters",
       "place": "Places"
-    }
+    },
+    "makeStyle": "Use as style",
+    "isStyle": "✓ My style",
+    "styleNamed": "Let the AI draw in the style of {{name}}",
+    "styleFailed": "That did not work. Try again.",
+    "morePosesByAi": "+ Faces by AI",
+    "styleHint": "Choose up to {{limit}} pictures for the AI to draw like ({{used}} chosen). It is shown the ones you choose, and may draw more faces for them. Choose none to use the style of the game."
   },
   "draw": {
     "open": {
@@ -795,6 +801,10 @@
       "full": "Your library is full.",
       "no-coins": "Not enough coins for this picture.",
       "closed": "Drawing is not available right now. Try again later."
+    },
+    "style": {
+      "own": "Drawn in your own style",
+      "game": "Drawn in the style of the game"
     }
   }
 }

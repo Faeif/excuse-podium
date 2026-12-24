@@ -7,7 +7,7 @@ import { Button, buttonClass } from '../../ui/Button.tsx'
 import { loginPath } from '../entry/returnPath.ts'
 import { DrawDialog } from './DrawDialog.tsx'
 import { ImportDialog } from './ImportDialog.tsx'
-import { removePicture, type useLibrary } from './libraryApi.ts'
+import { removePicture, setStyle, type useLibrary } from './libraryApi.ts'
 
 interface OwnPicturesProps {
   kind: PictureKind
@@ -45,6 +45,7 @@ export function OwnPictures({ kind, library, search, value, onPick }: OwnPicture
       </div>
     )
   const shown = state.pictures.filter((own) => own.kind === kind && own.name.includes(search))
+  const styles = state.pictures.filter(({ isStyle }) => isStyle).length
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -58,6 +59,11 @@ export function OwnPictures({ kind, library, search, value, onPick }: OwnPicture
           {t('own.used', { used: state.used, limit: state.limit })}
         </p>
       </div>
+      {!onPick && state.styles > 0 && shown.length > 0 && (
+        <p className="max-w-2xl text-label text-cream-dim">
+          {t('own.styleHint', { used: styles, limit: state.styles })}
+        </p>
+      )}
       {shown.length === 0 && (
         <p className="py-8 text-center text-body text-cream-dim">
           {t(search ? 'pick.nothing' : `own.none.${kind}`)}
@@ -72,14 +78,16 @@ export function OwnPictures({ kind, library, search, value, onPick }: OwnPicture
             own={own}
             isChosen={ownAsset(own.id, kind) === value}
             onPick={onPick && (() => onPick(ownAsset(own.id, kind), own.name))}
-            onAddPoses={() => (own.isDrawn ? setDrawing(own) : setImporting(own))}
-            onRemoved={() => void refresh()}
+            canBeStyle={!onPick && state.styles > 0 && (own.isStyle || styles < state.styles)}
+            onAddPoses={(by) => (by === 'ai' ? setDrawing(own) : setImporting(own))}
+            onChanged={() => void refresh()}
           />
         ))}
       </ul>
       {drawing && (
         <DrawDialog
           kind={kind}
+          hasOwnStyle={state.styles > 0 && styles > 0}
           {...(drawing !== 'new' && { from: drawing })}
           {...(onPick && { onPick })}
           onDrawn={() => void refresh()}
@@ -105,13 +113,14 @@ interface OwnTileProps {
   own: OwnPicture
   isChosen: boolean
   onPick: (() => void) | undefined
-  onAddPoses: () => void
-  onRemoved: () => void
+  canBeStyle: boolean
+  onAddPoses: (by: 'ai' | 'hand') => void
+  onChanged: () => void
 }
 
 type Leaving = 'no' | 'asked' | 'removing' | 'failed' | { usedIn: string[] }
 
-function OwnTile({ own, isChosen, onPick, onAddPoses, onRemoved }: OwnTileProps) {
+function OwnTile({ own, isChosen, onPick, canBeStyle, onAddPoses, onChanged }: OwnTileProps) {
   const { t } = useTranslation('studio')
   const [leaving, setLeaving] = useState<Leaving>('no')
   const remove = async () => {
@@ -120,12 +129,13 @@ function OwnTile({ own, isChosen, onPick, onAddPoses, onRemoved }: OwnTileProps)
     try {
       const usedIn = await removePicture(own.id, isSure)
       if (usedIn) return setLeaving({ usedIn })
-      onRemoved()
+      onChanged()
     } catch {
       setLeaving('failed')
     }
   }
   const isPlace = own.kind === 'place'
+  const canGrow = !isPlace && own.poses.length < CAST_POSES.length
   return (
     <li className="flex flex-col gap-1">
       <button
@@ -146,9 +156,15 @@ function OwnTile({ own, isChosen, onPick, onAddPoses, onRemoved }: OwnTileProps)
       </button>
       {leaving === 'no' ? (
         <div className="flex flex-wrap">
-          {!isPlace && own.poses.length < CAST_POSES.length && (
-            <Button size="sm" variant="ghost" onClick={onAddPoses}>
+          {canBeStyle && <StyleSwitch own={own} onChanged={onChanged} />}
+          {canGrow && !own.isDrawn && (
+            <Button size="sm" variant="ghost" onClick={() => onAddPoses('hand')}>
               {t('own.morePoses')}
+            </Button>
+          )}
+          {canGrow && (own.isDrawn || own.isStyle) && (
+            <Button size="sm" variant="ghost" onClick={() => onAddPoses('ai')}>
+              {t(own.isDrawn ? 'own.morePoses' : 'own.morePosesByAi')}
             </Button>
           )}
           <Button
@@ -183,5 +199,40 @@ function OwnTile({ own, isChosen, onPick, onAddPoses, onRemoved }: OwnTileProps)
         </div>
       )}
     </li>
+  )
+}
+
+/** Pressing it is how somebody lets the AI see their picture, so it says so. */
+function StyleSwitch({ own, onChanged }: { own: OwnPicture; onChanged: () => void }) {
+  const { t } = useTranslation('studio')
+  const [state, setState] = useState<'idle' | 'saving' | 'failed'>('idle')
+  const change = async () => {
+    setState('saving')
+    try {
+      await setStyle(own.id, !own.isStyle)
+      setState('idle')
+      onChanged()
+    } catch {
+      setState('failed')
+    }
+  }
+  return (
+    <>
+      <Button
+        size="sm"
+        variant={own.isStyle ? 'secondary' : 'ghost'}
+        aria-pressed={own.isStyle}
+        aria-label={t('own.styleNamed', { name: own.name })}
+        disabled={state === 'saving'}
+        onClick={() => void change()}
+      >
+        {t(own.isStyle ? 'own.isStyle' : 'own.makeStyle')}
+      </Button>
+      {state === 'failed' && (
+        <p role="alert" className="w-full text-caption text-marquee">
+          {t('own.styleFailed')}
+        </p>
+      )}
+    </>
   )
 }

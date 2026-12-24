@@ -6,8 +6,9 @@ const SESSION = {
   session: { id: 's', userId: 'u1' },
 }
 const PLANS = {
-  free: { stories: 3, pictures: 20, moves: 10, connectorEdits: 100 },
-  member: { stories: 20, pictures: 200, moves: 100, connectorEdits: 1000 },
+  free: { stories: 3, pictures: 20, moves: 10, connectorEdits: 100, styles: 0 },
+  member: { stories: 20, pictures: 200, moves: 100, connectorEdits: 1000, styles: 0 },
+  creator: { stories: null, pictures: 2000, moves: 1000, connectorEdits: null, styles: 4 },
 }
 const FREE: PlanView = {
   plan: 'free',
@@ -55,6 +56,8 @@ const CARD = {
   available: true,
 }
 
+const CREATOR = { ...CARD, id: 'creator_299', coins: 1000, amount: 299, dailyBonusCoins: 0 }
+
 async function signedIn(page: Page, plan: PlanView) {
   await page.route('**/api/auth/get-session', (route) => route.fulfill({ json: SESSION }))
   await page.route('**/api/plan', (route) => route.fulfill({ json: plan }))
@@ -67,7 +70,7 @@ async function signedIn(page: Page, plan: PlanView) {
         currency: 'thb',
         costs: { voiceNote: 2 },
         checkin: { dailyCoins: 10, day7BonusCoins: 50 },
-        packs: [CARD],
+        packs: [CARD, CREATOR],
       },
     }),
   )
@@ -101,10 +104,10 @@ test('what is left is shown, and joining goes to the payment page', async ({ pag
   )
   await expect(page.getByText('942')).toBeVisible()
   await expect(page.getByText('+950')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'จัดการบัตร' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'จัดการแพ็กเกจ' })).toHaveCount(0)
   await look(page, `plan-free-${project.name}`)
 
-  await page.getByRole('button', { name: /^สมัคร.*99/ }).click()
+  await page.getByRole('button', { name: /^สมัคร\D*99/ }).click()
   await expect(page).toHaveURL(/tab=about/)
   expect(ordered).toMatchObject({ packId: 'pass_99', returnPath: '/settings?tab=plan' })
 })
@@ -122,12 +125,29 @@ test('a member can go and cancel, and is told when there is nothing to cancel', 
   })
   await page.goto('/settings?tab=plan')
   await expect(page.getByText(/ใช้ได้ถึง/)).toBeVisible()
-  await expect(page.getByRole('button', { name: /^สมัคร/ })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /^สมัคร/ })).toHaveText(/299/)
+  await expect(page.getByText('บัตรเดิมหยุดตัดเงินทันที')).toBeVisible()
   await look(page, `plan-member-${project.name}`)
 
-  await page.getByRole('button', { name: 'จัดการบัตร' }).click()
+  await page.getByRole('button', { name: 'จัดการแพ็กเกจ' }).click()
   await expect(page.getByText('ไม่พบบัตรรายเดือน')).toBeVisible()
   hasMembership = true
-  await page.getByRole('button', { name: 'จัดการบัตร' }).click()
+  await page.getByRole('button', { name: 'จัดการแพ็กเกจ' }).click()
   await expect(page).toHaveURL(/tab=about/)
+})
+
+test('a creator sees that nothing runs out, and is offered nothing more', async ({ page }, {
+  project,
+}) => {
+  await signedIn(page, {
+    ...MEMBER,
+    plan: 'creator',
+    stories: { used: 41, limit: null },
+    edits: { used: 1200, limit: null },
+  })
+  await page.goto('/settings?tab=plan')
+  await expect(page.getByText('ใช้ไป 41 · ไม่จำกัด')).toBeVisible()
+  await expect(page.getByRole('button', { name: /^สมัคร/ })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'จัดการแพ็กเกจ' })).toBeVisible()
+  await look(page, `plan-creator-${project.name}`)
 })

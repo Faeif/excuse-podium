@@ -181,6 +181,8 @@ export async function chatAboutStory(
   const leftUsd = () => deps.budgetUsd - spent.usd - pictures.priceUsd - promisedUsd
   let { story } = request
   let hasChanged = false
+  /** Who only wants a character or a title is not given a whole story, who picks a recipe is. */
+  let hasWritten = request.recipe !== undefined
   let hasSpoken = false
   let isTheirTurn = false
   let breaks = 0
@@ -222,6 +224,7 @@ export async function chatAboutStory(
     if (!result.ok) return void answers.set(call.id, `not done: ${result.why}`)
     story = result.story
     hasChanged = true
+    hasWritten ||= result.change.part === 'scene' || result.change.part === 'ending'
     answers.set(call.id, 'done')
     send({ kind: 'tool', name: call.name, input })
   }
@@ -273,7 +276,7 @@ export async function chatAboutStory(
     spent.tokens.output += reply.tokens.output
     if (isTheirTurn) return { why: 'done', ...spent }
 
-    const left = hasChanged ? whatIsLeft(story, isFresh) : ''
+    const left = (isFresh ? hasWritten : hasChanged) ? whatIsLeft(story, isFresh) : ''
     const isTheirs = !isFresh && left.split(', ').every((problem) => known.has(problem))
     const toFix = request.only || isTheirs ? '' : left
     if (reply.calls.length === 0) {

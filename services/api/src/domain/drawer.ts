@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import type { ApiErrorCode, DrawOrder, PlanLimits } from '@ep/contracts'
+import type { ApiErrorCode, DrawOrder, PictureKind, PlanLimits } from '@ep/contracts'
 import { type DrawRules, loadDrawStyle } from '@ep/scenarios'
 import type { Pool, PoolClient } from 'pg'
 import type { FileStore } from '../adapters/fileStore.ts'
@@ -8,7 +8,7 @@ import { type ApiEnv, chatKey } from '../lib/env.ts'
 import { AppError } from '../lib/errors.ts'
 import type { Logger } from '../lib/logger.ts'
 import { drawPicture, type Subject } from './drawing.ts'
-import { lookAt, type PictureData, uploadOf } from './ownPictures.ts'
+import { listOwn, lookAt, type PictureData, type readPictureRow, uploadOf } from './ownPictures.ts'
 import { readPicture } from './pictureFile.ts'
 import { COUNT_PICTURES, findPicture, keepPicture } from './pictureKeeping.ts'
 import { checkSafeText } from './textSafety.ts'
@@ -22,6 +22,8 @@ export interface DrawJob {
   model: DrawRules['models'][number]
   subject: Subject
   limit: number
+  /** Pictures that show how to draw it. */
+  style: Uint8Array[]
 }
 
 export interface DrawOutcome {
@@ -49,7 +51,7 @@ interface Deps {
 
 const newPicture = (user: string, key: string, id: string, order: DrawOrder) => {
   if (order.what === 'pose') return {}
-  const data: PictureData = { artist: '', files: {}, checked: [], isDrawn: true }
+  const data: PictureData = { artist: '', files: {}, checked: [], isDrawn: true, isStyle: false }
   const first = (db: PoolClient) =>
     db.query(
       'INSERT INTO library_items(id,user_id,request_key,kind,name,data) VALUES($1,$2,$3,$4,$5,$6)',
@@ -71,11 +73,26 @@ export function createDrawer({
   const found = env.flags.createMode === 'on' ? chatKey(env) : undefined
   if (!found) return null
   const apiKey: string = found
-  const style = loadDrawStyle(rules)
+  const gameStyle = loadDrawStyle(rules)
   const run =
     (user: string) =>
     <T>(act: (db: PoolClient) => Promise<T>) =>
       withUserScope(pool, user, act)
+
+  async function bytesOf({ id, files: uploads }: ReturnType<typeof readPictureRow>) {
+    const file = uploads.neutral && (await files.read(uploadOf(id, uploads.neutral, SOURCE_WIDTH)))
+    return file ? new Uint8Array(await new Response(file).arrayBuffer()) : null
+  }
+
+  /** Their own way of drawing when they chose one, and that of the game for everybody else. */
+  async function styleOf(user: string, kind: PictureKind, limit: number) {
+    if (limit === 0) return gameStyle[kind]
+    const chosen = (await run(user)((db) => listOwn(db, user))).filter(({ isStyle }) => isStyle)
+    const alike = chosen.filter((own) => own.kind === kind)
+    const shown = (alike.length > 0 ? alike : chosen).slice(0, limit)
+    const own = (await Promise.all(shown.map(bytesOf))).filter((bytes) => bytes !== null)
+    return own.length > 0 ? own : gameStyle[kind]
+  }
 
   async function subjectOf(user: string, order: DrawOrder): Promise<Subject> {
     if (order.what === 'new') {
@@ -83,12 +100,11 @@ export function createDrawer({
       return { kind: order.kind, wish: order.wish }
     }
     const own = await run(user)((db) => findPicture(db, user, order.of))
-    // Somebody's own art is never shown to an AI that draws.
-    if (own.kind === 'place' || !own.isDrawn) throw new AppError(403, 'FORBIDDEN')
+    // Somebody's own art is only shown to an AI that draws when they said so.
+    if (own.kind === 'place' || !(own.isDrawn || own.isStyle)) throw new AppError(403, 'FORBIDDEN')
     if (own.files[order.pose] || !own.files.neutral) throw new AppError(409, 'BAD_REQUEST')
-    const file = await files.read(uploadOf(order.of, own.files.neutral, SOURCE_WIDTH))
-    if (!file) throw new AppError(422, 'PICTURE_GONE')
-    const same = new Uint8Array(await new Response(file).arrayBuffer())
+    const same = await bytesOf(own)
+    if (!same) throw new AppError(422, 'PICTURE_GONE')
     return { kind: 'character', pose: order.pose, same }
   }
 
@@ -105,9 +121,12 @@ export function createDrawer({
     })
     if (prior) return { id: prior }
     const subject = await subjectOf(user, order)
-    const { pictures: limit } = await limitsOf(user)
+    const { pictures: limit, styles } = await limitsOf(user)
     if (used >= limit) throw new AppError(409, 'QUOTA_EXCEEDED')
-    return { user, key, order, model, subject, limit }
+    // Another expression keeps the style its character already has.
+    const isOwnStyle = 'same' in subject && styles > 0
+    const style = isOwnStyle ? [subject.same] : await styleOf(user, subject.kind, styles)
+    return { user, key, order, model, subject, limit, style }
   }
 
   async function keep({ user, key, order, subject, limit }: DrawJob, bytes: Uint8Array | null) {
@@ -141,7 +160,12 @@ export function createDrawer({
     let usd = 0
     let result: DrawOutcome['result']
     try {
-      const drawing = await drawPicture(job.subject, job.model, { apiKey, rules, style, fetchFn })
+      const drawing = await drawPicture(job.subject, job.model, {
+        apiKey,
+        rules,
+        style: job.style,
+        fetchFn,
+      })
       usd = drawing.usd
       result = { id: await keep(job, drawing.bytes) }
     } catch (error) {

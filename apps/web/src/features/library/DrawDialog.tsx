@@ -20,13 +20,15 @@ interface DrawDialogProps {
   kind: PictureKind
   /** A character the AI drew before, which gets more expressions. */
   from?: OwnPicture
+  /** It draws like the pictures they chose, not like the game. */
+  hasOwnStyle: boolean
   onDrawn: () => void
   onPick?: (asset: string, name: string) => void
   onClose: () => void
 }
 
 /** Describe it, see what it costs, and it is drawn in the style of the game. */
-export function DrawDialog({ kind, from, onDrawn, onPick, onClose }: DrawDialogProps) {
+export function DrawDialog({ kind, from, hasOwnStyle, onDrawn, onPick, onClose }: DrawDialogProps) {
   const { t } = useTranslation('studio')
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => dialog.current?.showModal(), [])
@@ -55,6 +57,11 @@ export function DrawDialog({ kind, from, onDrawn, onPick, onClose }: DrawDialogP
       <div className="flex min-w-0 flex-col gap-4 md:grid md:grid-cols-2 md:gap-6">
         <Canvas kind={kind} picture={picture} pose={stage.at === 'drawing' ? stage.pose : null} />
         <div className="flex min-w-0 flex-col gap-4">
+          {!from && (
+            <p className="text-label text-cream-dim">
+              {t(hasOwnStyle ? 'draw.style.own' : 'draw.style.game')}
+            </p>
+          )}
           {models === 'closed' && <p role="alert">{t('draw.why.closed')}</p>}
           {picture && onPick && (
             <Button

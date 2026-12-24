@@ -182,6 +182,40 @@ describe.skipIf(!local)('pictures drawn by AI', () => {
     expect(asked).toHaveLength(1)
   })
 
+  test('a creator has it draw in their own style, others in that of the game', async () => {
+    const { id } = (await draw()).body
+    const choose = (isStyle: boolean, of = id) =>
+      app.request(`/api/library/pictures/${of}/style`, {
+        method: 'PUT',
+        headers: { user, origin: 'http://localhost:5173', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ isStyle }),
+      })
+    expect((await choose(true)).status).toBe(403)
+    await wallet.creditCoins({
+      userId: user,
+      paidDelta: 200,
+      reason: 'stripe:creator_299',
+      idempotencyKey: randomUUID(),
+      extendCreatorDays: 31,
+    })
+    expect((await choose(true)).status).toBe(204)
+    expect(await library()).toMatchObject({ styles: 4, pictures: [{ id, isStyle: true }] })
+
+    await draw({ ...order, name: 'ในลายเส้นฉัน' })
+    expect(asked.map(({ input_references: shown }) => shown.length)).toEqual([2, 1])
+    expect(asked[1]?.input_references[0]).not.toEqual(asked[0]?.input_references[0])
+    await choose(false)
+    await draw({ ...order, name: 'ลายเส้นเกม' })
+    expect(asked[2]?.input_references).toEqual(asked[0]?.input_references)
+
+    const others = (await library()).pictures.map((picture) => picture.id)
+    for (const other of others) expect((await choose(true, other)).status).toBe(204)
+    for (const more of ['ก', 'ข']) {
+      const { body } = await draw({ ...order, name: more })
+      expect((await choose(true, body.id)).status).toBe(more === 'ก' ? 204 : 409)
+    }
+  })
+
   test("an artist's own picture is never given to it", async () => {
     const mine = { kind: 'character', name: 'ของฉัน', artist: 'ป้าวาด', mine: true }
     const { id } = (await (await call('/pictures', mine)).json()) as { id: string }

@@ -164,10 +164,11 @@
     "retry": "Try again",
     "name": {
       "free": "Free",
-      "member": "Front-Row Pass"
+      "member": "Front-Row Pass",
+      "creator": "Creator"
     },
     "until": "Good until {{date}}",
-    "manage": "Manage membership",
+    "manage": "Manage plan",
     "manageNote": "Change your card, see receipts or cancel on Stripe’s page",
     "manageFailed": "The page could not be opened. Try again.",
     "manageNone": "There is no monthly membership that still charges you.",
@@ -193,13 +194,18 @@
       "free": "Edit by hand, play and publish without limits",
       "coins": "{{coins}} coins every month, and {{daily}} more each day you collect them",
       "cancel": "Cancel any time and keep the stories you have",
-      "pictures": "{{count}} pictures of your own"
+      "pictures": "{{count}} pictures of your own",
+      "anyStories": "Keep as many stories as you like",
+      "anyEdits": "No limit on changes through AI apps",
+      "style": "The AI draws in your own style",
+      "monthlyCoins": "{{coins}} coins every month",
+      "switch": "Your pass stops billing right away, and lasts until its month is over"
     },
     "history": "Latest",
     "historyNone": "Nothing yet",
     "kind": {
       "topup": "Coins bought",
-      "membership": "Front-Row Pass",
+      "membership": "Monthly plan",
       "checkin": "Daily check-in",
       "member-day": "Daily member coins",
       "gift": "Gift",
@@ -207,6 +213,7 @@
       "voice": "Voices and live talk",
       "other": "Other",
       "picture-ai": "AI picture"
-    }
+    },
+    "noLimit": "{{used}} used · no limit"
   }
 }

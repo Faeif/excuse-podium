@@ -58,8 +58,12 @@ export const OwnPicture = z.strictObject({
   poses: z.array(CastPose),
   /** Drawn here by AI, which may then also draw more expressions. */
   isDrawn: z.boolean(),
+  /** Its owner lets the AI see it, as the way everything is to be drawn. */
+  isStyle: z.boolean(),
 })
 export type OwnPicture = z.infer<typeof OwnPicture>
+
+export const StyleChoice = z.strictObject({ isStyle: z.boolean() })
 
 /** Asks the AI for a new picture, or for another expression of one it drew. */
 export const DrawOrder = z.discriminatedUnion('what', [
@@ -124,5 +128,7 @@ export const LibraryView = z.strictObject({
   /** How many pictures; every expression is one. */
   used: z.number().int(),
   limit: z.number().int(),
+  /** How many of them may show the AI how to draw. None without the plan for it. */
+  styles: z.number().int(),
 })
 export type LibraryView = z.infer<typeof LibraryView>

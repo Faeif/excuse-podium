@@ -22,7 +22,8 @@ export interface Drawing {
 interface DrawDeps {
   apiKey: string
   rules: DrawRules
-  style: Record<PictureKind, Uint8Array[]>
+  /** Pictures that show how it is to be drawn. */
+  style: Uint8Array[]
   fetchFn: typeof fetch
 }
 
@@ -41,14 +42,14 @@ const asReference = async (bytes: Uint8Array) => ({
   },
 })
 
-/** Has one picture drawn in the style of the game. */
+/** Has one picture drawn in the style of others. */
 export async function drawPicture(
   subject: Subject,
   model: DrawRules['models'][number],
   { apiKey, rules, style, fetchFn }: DrawDeps,
 ): Promise<Drawing> {
   const { kind } = subject
-  const shown = 'pose' in subject ? [subject.same, ...style[kind].slice(0, 1)] : style[kind]
+  const shown = 'pose' in subject ? [subject.same, ...style.slice(0, 1)] : style
   const response = await fetchFn(DRAW_URL, {
     method: 'POST',
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
