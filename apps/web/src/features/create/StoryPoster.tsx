@@ -19,11 +19,14 @@ interface StoryPosterProps {
   /** The one thing a player has to know before starting. */
   note: string
   cast: readonly PosterMember[]
+  /** Who drew it, when its creator brought the pictures. */
+  credit?: string | null
   children: ReactNode
 }
 
 /** What a shared link opens: the story, who is in it, and how to start. */
-export function StoryPoster({ title, tagline, backdrop, note, cast, children }: StoryPosterProps) {
+export function StoryPoster(props: StoryPosterProps) {
+  const { title, tagline, backdrop, note, cast, credit, children } = props
   return (
     <StageFrame fullBleed>
       <article className="relative isolate flex flex-1 flex-col justify-end overflow-hidden">
@@ -50,6 +53,7 @@ export function StoryPoster({ title, tagline, backdrop, note, cast, children }: 
               <PosterCast key={member.id} member={member} index={index} />
             ))}
           </ul>
+          {credit && <p className="text-label text-cream-dim">{credit}</p>}
           <div className="flex flex-wrap gap-3">{children}</div>
         </div>
       </article>

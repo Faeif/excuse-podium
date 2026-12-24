@@ -4,8 +4,8 @@ const STORAGE_URL = 'https://storage.googleapis.com'
 const READ_TIMEOUT_MS = 10_000
 const SAVE_TIMEOUT_MS = 5_000
 
-/** Keeps spoken story lines, so each one is paid for once. */
-export function createStoryVoiceStore(bucket: string, fetchFn: typeof fetch = fetch) {
+/** Private files the server keeps: spoken story lines and people's own pictures. */
+export function createFileStore(bucket: string, fetchFn: typeof fetch = fetch) {
   const objects = `storage/v1/b/${encodeURIComponent(bucket)}/o`
   const authorize = async () => ({
     Authorization: `Bearer ${await fetchMetadataAccessToken(fetchFn)}`,
@@ -18,7 +18,7 @@ export function createStoryVoiceStore(bucket: string, fetchFn: typeof fetch = fe
         signal: AbortSignal.timeout(READ_TIMEOUT_MS),
       })
       if (response.status === 404) return null
-      if (!response.ok) throw new Error(`story voice read answered ${response.status}`)
+      if (!response.ok) throw new Error(`file read answered ${response.status}`)
       return response.body
     },
     async save(name: string, sound: Uint8Array<ArrayBuffer>): Promise<void> {
@@ -29,7 +29,18 @@ export function createStoryVoiceStore(bucket: string, fetchFn: typeof fetch = fe
         body: sound,
         signal: AbortSignal.timeout(SAVE_TIMEOUT_MS),
       })
-      if (!response.ok) throw new Error(`story voice save answered ${response.status}`)
+      if (!response.ok) throw new Error(`file save answered ${response.status}`)
+    },
+    /** A file that is not there is as good as removed. */
+    async remove(name: string): Promise<void> {
+      const response = await fetchFn(`${STORAGE_URL}/${objects}/${encodeURIComponent(name)}`, {
+        method: 'DELETE',
+        headers: await authorize(),
+        signal: AbortSignal.timeout(SAVE_TIMEOUT_MS),
+      })
+      if (!response.ok && response.status !== 404)
+        throw new Error(`file remove answered ${response.status}`)
     },
   }
 }
+export type FileStore = ReturnType<typeof createFileStore>

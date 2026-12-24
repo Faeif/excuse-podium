@@ -36,6 +36,8 @@ export const StoryPoster = z
     party: z.boolean(),
     remix: z.boolean(),
     basedOn: CreatedStory.shape.basedOn,
+    /** Who drew the pictures its creator brought. */
+    artists: z.array(z.string()),
   })
   .strict()
 export type StoryPoster = z.infer<typeof StoryPoster>

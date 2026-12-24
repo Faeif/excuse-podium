@@ -5,8 +5,10 @@
   "exports": {
     ".": "./src/index.ts"
   },
+  "dependencies": {
+    "@ep/contracts": "workspace:*"
+  },
   "devDependencies": {
-    "@ep/contracts": "workspace:*",
     "@ep/scenarios": "workspace:*"
   }
 }

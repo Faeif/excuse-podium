@@ -27,9 +27,12 @@ export type SavedEpisode = z.infer<typeof SavedEpisode>
 
 export class SaveRejected extends Error {
   readonly status: number
-  constructor(status: number) {
+  /** What the server called it. */
+  readonly code: string | undefined
+  constructor(status: number, code?: string) {
     super(`save rejected ${status}`)
     this.status = status
+    this.code = code
   }
 }
 

@@ -6,6 +6,8 @@ export type PlanId = z.infer<typeof PlanId>
 export const PlanLimits = z.strictObject({
   /** How many stories somebody can keep. */
   stories: z.number().int().positive(),
+  /** How many own pictures; every expression of a character is one. */
+  pictures: z.number().int().positive(),
   /** How many changes a month somebody's own AI app may make. */
   connectorEdits: z.number().int().positive(),
 })

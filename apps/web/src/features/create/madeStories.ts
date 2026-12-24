@@ -12,8 +12,8 @@ import { SaveRejected } from './savedEpisodes.ts'
 
 /** Longer than the server lets a character think about an excuse. */
 const REQUEST_TIMEOUT_MS = 10_000
-/** An AI reads the whole story first, and another one if the first does not answer. */
-const PUBLISH_TIMEOUT_MS = 40_000
+/** An AI reads the whole story and looks at new pictures first, and another one if it does not answer. */
+const PUBLISH_TIMEOUT_MS = 60_000
 
 /** The version of each story this page last saw, so that saving never wipes out a newer one. */
 const seen = new Map<string, string>()
@@ -38,7 +38,10 @@ async function call(
     signal: AbortSignal.timeout(timeoutMs),
   })
   if (response.status === 204 || response.status === 304) return null
-  if (!response.ok) throw new SaveRejected(response.status)
+  if (!response.ok) {
+    const { error } = await response.json().catch(() => ({}))
+    throw new SaveRejected(response.status, error)
+  }
   const answer = await response.json()
   const version = response.headers.get('ETag')
   if (version && typeof answer.id === 'string') seen.set(answer.id, version)

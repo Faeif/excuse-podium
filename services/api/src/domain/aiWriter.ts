@@ -2,7 +2,10 @@ import type { AiPrompt } from '@ep/scenarios'
 import { z } from 'zod'
 import type { ApiEnv } from '../lib/env.ts'
 
-export type AiMessages = { system: string; user: string }
+/** `picture` is a WebP file, for a model that can see. */
+export type AiMessages = { system: string; user: string; picture?: Uint8Array }
+
+const base64 = (bytes: Uint8Array) => Buffer.from(bytes).toString('base64')
 
 export class UnsafeReplyError extends Error {
   override name = 'UnsafeReplyError'
@@ -20,7 +23,11 @@ const GeminiReply = z.object({
 })
 
 function openRouterWriter(env: ApiEnv, model: string, prompt: AiPrompt, http: typeof fetch) {
-  return async ({ system, user }: AiMessages): Promise<string> => {
+  return async ({ system, user, picture }: AiMessages): Promise<string> => {
+    const seen = picture && {
+      type: 'image_url',
+      image_url: { url: `data:image/webp;base64,${base64(picture)}` },
+    }
     const res = await http('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
       headers: {
@@ -35,7 +42,7 @@ function openRouterWriter(env: ApiEnv, model: string, prompt: AiPrompt, http: ty
         response_format: { type: 'json_object' },
         messages: [
           { role: 'system', content: system },
-          { role: 'user', content: user },
+          { role: 'user', content: seen ? [{ type: 'text', text: user }, seen] : user },
         ],
       }),
       signal: AbortSignal.timeout(prompt.timeoutMs),
@@ -46,7 +53,8 @@ function openRouterWriter(env: ApiEnv, model: string, prompt: AiPrompt, http: ty
 }
 
 function geminiWriter(env: ApiEnv, prompt: AiPrompt, http: typeof fetch) {
-  return async ({ system, user }: AiMessages): Promise<string> => {
+  return async ({ system, user, picture }: AiMessages): Promise<string> => {
+    const seen = picture && { inlineData: { mimeType: 'image/webp', data: base64(picture) } }
     const model = encodeURIComponent(env.GEMINI_MODEL)
     const res = await http(
       `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
@@ -55,7 +63,7 @@ function geminiWriter(env: ApiEnv, prompt: AiPrompt, http: typeof fetch) {
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY ?? '' },
         body: JSON.stringify({
           system_instruction: { parts: [{ text: system }] },
-          contents: [{ role: 'user', parts: [{ text: user }] }],
+          contents: [{ role: 'user', parts: [{ text: user }, ...(seen ? [seen] : [])] }],
           generationConfig: {
             maxOutputTokens: prompt.maxOutputTokens,
             temperature: prompt.temperature,

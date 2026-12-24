@@ -6,6 +6,7 @@ import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
 import { useConnections } from '../connections/connectionsApi.ts'
 import { loginPath } from '../entry/returnPath.ts'
+import { useLibrary } from '../library/libraryApi.ts'
 import type { Idea } from '../story-chat/chatLog.ts'
 import { CastPanel } from './CastPanel.tsx'
 import { DirectPanel } from './DirectPanel.tsx'
@@ -91,7 +92,8 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
     [story, edit, isWorking, spot, goTo],
   )
   const lineTools = useLineTools(base)
-  const context = { ...base, lineTools }
+  const library = useLibrary(signedIn)
+  const context = { ...base, lineTools, library }
   const [isHelping, setHelping] = useState(false)
   const play = async () => {
     if (problems.length > 0 || !signedIn) return setPublishing(true)

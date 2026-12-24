@@ -31,7 +31,9 @@ export function PublishDialog(props: PublishDialogProps) {
   const { t } = useTranslation('studio')
   const { story, edit } = useStudioContext()
   const dialog = useRef<HTMLDialogElement>(null)
-  const [state, setState] = useState<'idle' | 'publishing' | 'failed' | 'refused' | 'done'>('idle')
+  const [state, setState] = useState<
+    'idle' | 'publishing' | 'failed' | 'refused' | 'pictureGone' | 'done'
+  >('idle')
   useEffect(() => dialog.current?.showModal(), [])
   const isWritten = problems.length === 0
   const publish = async () => {
@@ -42,7 +44,8 @@ export function PublishDialog(props: PublishDialogProps) {
       onPublished(await publishMyStory(current.id))
       setState('done')
     } catch (error) {
-      setState(error instanceof SaveRejected && error.status === 422 ? 'refused' : 'failed')
+      const code = error instanceof SaveRejected && error.status === 422 ? error.code : null
+      setState(code === null ? 'failed' : code === 'PICTURE_GONE' ? 'pictureGone' : 'refused')
     }
   }
   return (
@@ -83,7 +86,7 @@ export function PublishDialog(props: PublishDialogProps) {
             <strong className="block font-display text-label">{t('publish.remix')}</strong>
             <span className="text-caption text-cream-dim">{t('publish.remixHint')}</span>
           </Switch>
-          {(state === 'failed' || state === 'refused') && (
+          {(state === 'failed' || state === 'refused' || state === 'pictureGone') && (
             <p role="alert" className="text-label font-bold text-onair">
               {t(`publish.${state}`)}
             </p>

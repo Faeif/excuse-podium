@@ -1,12 +1,15 @@
 import type { Hono } from 'hono'
 import type { Pool, PoolClient } from 'pg'
+import type { FileStore } from '../adapters/fileStore.ts'
 import { withUserScope } from '../adapters/postgres.ts'
 import { endMemberships, type StripeAccess } from '../adapters/stripe.ts'
+import { readPictureRow, removeFiles } from '../domain/ownPictures.ts'
 import { AppError } from '../lib/errors.ts'
 
 export type AccountRouteDeps = {
   pool?: Pool
   stripe?: StripeAccess
+  files?: FileStore
   getAuthUserId?: (req: Request) => Promise<string | null>
 }
 
@@ -127,6 +130,9 @@ export async function deleteAllUserAccountData(
     if (await tableExists(client, 'public.story_remixers')) {
       await client.query('DELETE FROM story_remixers WHERE user_id = $1', [userId])
     }
+    if (await tableExists(client, 'public.library_items')) {
+      await client.query('DELETE FROM library_items WHERE user_id = $1', [userId])
+    }
     if (await tableExists(client, 'public.connector_usage')) {
       await client.query('DELETE FROM connector_usage WHERE user_id = $1', [userId])
     }
@@ -165,6 +171,19 @@ export async function deleteAllUserAccountData(
   })
 }
 
+/** The files go before the rows that name them, so a failure halfway can be tried again. */
+async function removeAllPictures(pool: Pool, files: FileStore, userId: string): Promise<void> {
+  const pictures = await withUserScope(pool, userId, async (client) => {
+    if (!(await tableExists(client, 'public.library_items'))) return []
+    const { rows } = await client.query(
+      "SELECT id,kind,name,data FROM library_items WHERE user_id = $1 AND kind <> 'move'",
+      [userId],
+    )
+    return rows.map(readPictureRow)
+  })
+  for (const picture of pictures) await removeFiles(files, picture)
+}
+
 export function registerAccountRoutes<E extends { Variables: { requestId: string } }>(
   app: Hono<E>,
   deps: AccountRouteDeps,
@@ -188,6 +207,7 @@ export function registerAccountRoutes<E extends { Variables: { requestId: string
 
     // First: when this fails nothing is gone yet, and it can be tried again.
     if (deps.stripe) await endMemberships(deps.stripe, userId)
+    if (deps.files) await removeAllPictures(deps.pool, deps.files, userId)
     const deletedCounts = await deleteAllUserAccountData(deps.pool, userId)
     return c.json({ deleted: true, deletedCounts })
   })

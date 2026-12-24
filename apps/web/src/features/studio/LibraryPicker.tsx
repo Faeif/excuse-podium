@@ -2,7 +2,9 @@ import { assetUrl } from '@ep/assets'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Input } from '../../ui/Field.tsx'
+import { OwnPictures } from '../library/OwnPictures.tsx'
 import { BACKDROPS, CHARACTERS, isDrawn, libraryKey } from './library.ts'
+import { useStudioContext } from './studioContext.ts'
 
 interface LibraryPickerProps {
   kind: 'backdrop' | 'character'
@@ -15,12 +17,18 @@ interface LibraryPickerProps {
 export function LibraryPicker({ kind, value, onPick, onClose }: LibraryPickerProps) {
   const { t } = useTranslation('studio')
   const { t: name } = useTranslation('library')
+  const { library } = useStudioContext()
   const [search, setSearch] = useState('')
+  const [shelf, setShelf] = useState<'game' | 'own'>(value?.startsWith('own.') ? 'own' : 'game')
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => dialog.current?.showModal(), [])
   const items = (kind === 'backdrop' ? BACKDROPS : CHARACTERS)
     .map((id) => ({ id, name: name(libraryKey(id) as never) as string }))
     .filter((item) => item.name.toLowerCase().includes(search.trim().toLowerCase()))
+  const pick = (id: string, title: string) => {
+    onPick(id, title)
+    dialog.current?.close()
+  }
   return (
     <dialog
       ref={dialog}
@@ -29,7 +37,7 @@ export function LibraryPicker({ kind, value, onPick, onClose }: LibraryPickerPro
       className="m-auto h-[92dvh] max-h-none w-[min(64rem,96vw)] max-w-none flex-col gap-3 rounded-card border-3 border-ink bg-ink-soft p-4 text-cream shadow-stage backdrop:bg-ink/80 open:flex"
     >
       <header className="flex items-center gap-3">
-        <h2 className="font-display text-title font-black italic max-sm:sr-only">
+        <h2 className="shrink-0 font-display text-title font-black italic max-sm:sr-only">
           {t(`pick.${kind}`)}
         </h2>
         <Input
@@ -47,38 +55,61 @@ export function LibraryPicker({ kind, value, onPick, onClose }: LibraryPickerPro
           {t('close')}
         </button>
       </header>
-      {items.length === 0 && <p className="py-10 text-center text-body">{t('pick.nothing')}</p>}
-      <ul
-        className={`grid min-h-0 flex-1 content-start gap-3 overflow-y-auto p-1 ${kind === 'backdrop' ? 'grid-cols-2 md:grid-cols-4' : 'grid-cols-3 md:grid-cols-6'}`}
-      >
-        {items.map((item) => (
-          <li key={item.id}>
-            <button
-              type="button"
-              aria-pressed={item.id === value}
-              onClick={() => {
-                onPick(item.id, item.name)
-                dialog.current?.close()
-              }}
-              className="group flex w-full cursor-pointer flex-col overflow-hidden rounded-md border-3 border-ink bg-ink text-left transition-[border-color,translate] duration-fast hover:-translate-y-0.5 hover:border-cream focus-visible:outline-3 focus-visible:outline-cream aria-pressed:border-marquee motion-reduce:transition-none"
-            >
-              {isDrawn(item.id) && (
-                <img
-                  src={assetUrl(item.id, 512)}
-                  alt=""
-                  loading="lazy"
-                  className={
-                    kind === 'backdrop'
-                      ? 'aspect-video w-full object-cover'
-                      : 'aspect-square w-full bg-cream object-cover object-top'
-                  }
-                />
-              )}
-              <span className="px-2 py-1.5 font-display text-caption font-bold">{item.name}</span>
-            </button>
-          </li>
+      <div className="flex gap-1 self-start rounded-md bg-ink p-1">
+        {(['game', 'own'] as const).map((name) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={shelf === name}
+            onClick={() => setShelf(name)}
+            className="min-h-11 cursor-pointer rounded-sm px-4 font-display text-label font-bold text-cream-dim hover:text-cream focus-visible:outline-3 focus-visible:outline-cream aria-pressed:bg-marquee aria-pressed:text-ink"
+          >
+            {t(`pick.shelf.${name}`)}
+          </button>
         ))}
-      </ul>
+      </div>
+      {shelf === 'own' && (
+        <OwnPictures
+          kind={kind === 'backdrop' ? 'place' : 'character'}
+          library={library}
+          search={search.trim()}
+          value={value}
+          onPick={pick}
+        />
+      )}
+      {shelf === 'game' && items.length === 0 && (
+        <p className="py-10 text-center text-body">{t('pick.nothing')}</p>
+      )}
+      {shelf === 'game' && (
+        <ul
+          className={`grid min-h-0 flex-1 content-start gap-3 overflow-y-auto p-1 ${kind === 'backdrop' ? 'grid-cols-2 md:grid-cols-4' : 'grid-cols-3 md:grid-cols-6'}`}
+        >
+          {items.map((item) => (
+            <li key={item.id}>
+              <button
+                type="button"
+                aria-pressed={item.id === value}
+                onClick={() => pick(item.id, item.name)}
+                className="group flex w-full cursor-pointer flex-col overflow-hidden rounded-md border-3 border-ink bg-ink text-left transition-[border-color,translate] duration-fast hover:-translate-y-0.5 hover:border-cream focus-visible:outline-3 focus-visible:outline-cream aria-pressed:border-marquee motion-reduce:transition-none"
+              >
+                {isDrawn(item.id) && (
+                  <img
+                    src={assetUrl(item.id, 512)}
+                    alt=""
+                    loading="lazy"
+                    className={
+                      kind === 'backdrop'
+                        ? 'aspect-video w-full object-cover'
+                        : 'aspect-square w-full bg-cream object-cover object-top'
+                    }
+                  />
+                )}
+                <span className="px-2 py-1.5 font-display text-caption font-bold">{item.name}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </dialog>
   )
 }
