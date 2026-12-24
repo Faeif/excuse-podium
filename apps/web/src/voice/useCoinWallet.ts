@@ -20,6 +20,10 @@ const FETCH_TIMEOUT_MS = 8_000
 // Stripe webhook can land a few seconds after the redirect back; refetch once so new coins show up.
 const TOPUP_REFETCH_DELAY_MS = 3_000
 
+const COINS_SPENT = 'ep:coins-spent'
+/** Has every balance on the page counted again. */
+export const noteCoinsSpent = () => window.dispatchEvent(new Event(COINS_SPENT))
+
 export interface CoinWalletParams {
   enabled: boolean
   playerToken: string | null
@@ -87,6 +91,13 @@ export function useCoinWallet(params: CoinWalletParams) {
       if (playerToken) setBillingError('load')
     }
   }, [apiBase, playerToken])
+
+  useEffect(() => {
+    if (!enabled) return
+    const recount = () => void refreshWallet()
+    window.addEventListener(COINS_SPENT, recount)
+    return () => window.removeEventListener(COINS_SPENT, recount)
+  }, [enabled, refreshWallet])
 
   useEffect(() => {
     if (!enabled) return

@@ -154,6 +154,9 @@ function Canvas({ kind, picture, pose }: CanvasProps) {
     picture
       ? assetUrl(ownAsset(picture.id, kind).replace('neutral', face) as `own.${string}`, width)
       : ''
+  const url = urlOf(shown, 1024)
+  const [opened, setOpened] = useState('')
+  const isOpening = picture !== null && !pose && opened !== url
   return (
     <div
       ref={top}
@@ -163,10 +166,25 @@ function Canvas({ kind, picture, pose }: CanvasProps) {
         className={`relative ${shape} w-full shrink-0 overflow-hidden rounded-md border-3 border-ink bg-cream text-ink`}
       >
         {picture ? (
-          <img src={urlOf(shown, 1024)} alt={picture.name} className="size-full object-contain" />
+          <img
+            src={url}
+            alt={picture.name}
+            // Also when it cannot be opened, or this would never end.
+            onLoad={() => setOpened(url)}
+            onError={() => setOpened(url)}
+            className="size-full object-contain"
+          />
         ) : (
           <p className="flex size-full items-center justify-center p-8 text-center font-display text-lead font-bold">
             {pose ? '' : t(`draw.empty.${kind}`)}
+          </p>
+        )}
+        {isOpening && (
+          <p
+            role="status"
+            className="absolute inset-0 flex items-center justify-center font-display text-lead font-bold motion-safe:animate-pulse"
+          >
+            {t('own.opening')}
           </p>
         )}
         {pose && (

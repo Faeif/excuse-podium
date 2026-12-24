@@ -8,6 +8,7 @@ import {
   type PictureKind,
 } from '@ep/contracts'
 import { useEffect, useRef, useState } from 'react'
+import { noteCoinsSpent } from '../../voice/useCoinWallet.ts'
 import type { DrawDraft } from './references.ts'
 
 const LIST_TIMEOUT_MS = 10_000
@@ -44,7 +45,10 @@ export async function placeOrder(
     if (!response.ok)
       return body.error === 'INVALID_PHASE' ? 'busy' : (WHY[response.status] ?? 'failed')
     const result = DrawResult.parse(body)
-    if ('id' in result) return result
+    if ('id' in result) {
+      noteCoinsSpent()
+      return result
+    }
     return result.error === 'CONTENT_REFUSED' ? 'refused' : 'failed'
   } catch {
     return 'lost'
