@@ -1,5 +1,7 @@
 import { z } from 'zod'
 import { cleanSingleLineText } from './player.ts'
+import { Slug } from './scenario.ts'
+import { CastPose } from './turn.ts'
 
 // Published stories use these names, so one may be added but never taken away or renamed.
 export const STAGE_EFFECTS = [
@@ -76,7 +78,15 @@ export const STAGE_MOODS = [
 ] as const
 export type StageMood = (typeof STAGE_MOODS)[number]
 
-export const STAGING_LIMITS = { effects: 6, shots: 3, card: 80, minMs: 500, maxMs: 15_000 } as const
+export const STAGING_LIMITS = {
+  effects: 6,
+  shots: 3,
+  card: 80,
+  minMs: 500,
+  maxMs: 15_000,
+  moves: 6,
+  keys: 24,
+} as const
 
 const StagedEffect = z
   .object({
@@ -88,6 +98,35 @@ const StagedEffect = z
   .strict()
 export type StagedEffect = z.infer<typeof StagedEffect>
 
+/** Where somebody is at one moment. In the middle of the floor, x and y are 0. */
+const MoveKey = z
+  .object({
+    /** A part of the line, from 0 to 1. */
+    at: z.number().min(0).max(1),
+    /** Percent of the stage: right is more. */
+    x: z.number().min(-150).max(150),
+    /** Percent of the stage: down is more. */
+    y: z.number().min(-150).max(150),
+    /** Percent of their usual size. */
+    size: z.number().min(20).max(300).default(100),
+    /** Degrees, clockwise. */
+    tilt: z.number().min(-360).max(360).default(0),
+    /** From here on; without it, the face the line gives them. */
+    pose: CastPose.optional(),
+  })
+  .strict()
+export type MoveKey = z.infer<typeof MoveKey>
+
+const StagedMove = z
+  .object({
+    who: Slug.max(40),
+    keys: z.array(MoveKey).min(1).max(STAGING_LIMITS.keys),
+    /** Jumps from key to key, the way cheap animation does, instead of gliding. */
+    jerky: z.boolean().optional(),
+  })
+  .strict()
+export type StagedMove = z.infer<typeof StagedMove>
+
 /** What the stage does while one line is said. Whatever is left out, the stage chooses from the words. */
 export const Staging = z
   .object({
@@ -97,6 +136,8 @@ export const Staging = z
     cut: z.enum(STAGE_CUTS).optional(),
     /** Fills the screen before the line, such as "three hours later". */
     card: cleanSingleLineText(1, STAGING_LIMITS.card).optional(),
+    /** Whoever is named here goes where the keys say; everybody else stands where the stage puts them. */
+    moves: z.array(StagedMove).max(STAGING_LIMITS.moves).optional(),
     /** Stays until the place changes or a later line says otherwise. */
     music: z.enum(STAGE_MUSIC).optional(),
     /** Stays like the music does. */

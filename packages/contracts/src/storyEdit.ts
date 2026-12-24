@@ -243,8 +243,14 @@ export const removeCast =
     if (!heir) return story
     const unvoice = <T extends { who?: string | undefined }>({ who, ...line }: T) =>
       ({ ...line, ...(who && who !== id && { who }) }) as T
+    const leaves = ({ stage, ...line }: StoryLine): StoryLine => {
+      const { moves, ...kept } = stage ?? {}
+      const left = moves?.filter((move) => move.who !== id) ?? []
+      const next = { ...kept, ...(left.length > 0 && { moves: left }) }
+      return unvoice({ ...line, ...(Object.keys(next).length > 0 && { stage: next }) })
+    }
     const scenes = story.scenes.map((scene) => {
-      const read = mapOutcomes({ ...scene, lines: scene.lines.map(unvoice) }, (way) =>
+      const read = mapOutcomes({ ...scene, lines: scene.lines.map(leaves) }, (way) =>
         way.reply ? { ...way, reply: unvoice(way.reply) } : way,
       )
       const { after } = read
@@ -253,7 +259,7 @@ export const removeCast =
     })
     const endings = story.endings.map((ending) => ({
       ...ending,
-      lines: ending.lines.map(unvoice),
+      lines: ending.lines.map(leaves),
     }))
     return { ...story, cast, scenes, endings }
   }
