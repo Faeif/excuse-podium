@@ -17,7 +17,7 @@ const [NewOrder, FaceOrder] = DrawOrder.options
 export const DRAW_TOOLS = {
   draw_picture: {
     description:
-      'Have a new character or place drawn in the style of the game, for example when the creator asks for somebody the library has nothing like. It costs the creator coins, so do it only when they ask for a new picture or clearly want a look that no picture you can use comes close to. Describe in English what is to be seen: looks, clothes, things in hand, or the place, its light and what stands in it. You are told the name to use for it afterwards.',
+      'Have a new character or place drawn in the style of the game, for example when the creator asks for somebody the library has nothing like. It costs the creator coins, so do it only when they ask for a new picture or clearly want a look that no picture you can use comes close to. Describe in English, in at most 400 characters, what is to be seen: looks, clothes, things in hand, or the place, its light and what stands in it. You are told the name to use for it afterwards.',
     input: NewOrder.pick({ kind: true, name: true, wish: true }),
   },
   draw_face: {

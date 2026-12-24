@@ -248,6 +248,19 @@ describe('the story chat', () => {
     expect(result.pictures.priceUsd).toBeCloseTo(17 * rules.usdPerCoin)
   })
 
+  test('a new story is left as it is when only a character was asked for', async () => {
+    const character = { id: 'guard', name: 'ลุงยาม', portrait: story.cast[0]?.portrait, about: 'ดุ' }
+    const { say, asked } = setUp([
+      { calls: [{ name: 'put_character', input: character }] },
+      { text: 'ได้ลุงยามแล้ว' },
+      { text: 'ไม่ควรถูกถามอีก' },
+    ])
+    const { events } = await say({ story, text: 'เพิ่มลุงยาม ยังไม่ต้องแต่งเรื่อง' })
+    expect(events.at(-1)).toMatchObject({ kind: 'end', why: 'done' })
+    expect(asked).toHaveLength(2)
+    expect(JSON.stringify(asked[1]?.messages)).not.toContain('keeps the story from being played')
+  })
+
   test('nothing can be drawn while planning, or where no drawing is set up', async () => {
     const { orders, drawer } = drawerStub()
     const names = async (more: { drawer: Drawer | null }, body: object) => {
