@@ -641,3 +641,34 @@ test('what was taken back right away does not return when the story is opened ag
   await expect(page.getByText(/^บันทึกอัตโนมัติแล้ว \d/)).toBeVisible()
   expect(await page.evaluate((id) => localStorage.getItem(`ep.studio.v1.${id}`), ID)).toBeNull()
 })
+
+test('the time of a line can be stretched and given the whole space, with the stage in sight', async ({
+  page,
+}, { project }) => {
+  await account(page)
+  await page.goto('/create/new?lang=th')
+  await page.getByLabel('บทที่ 1', { exact: true }).fill('ใครกินเค้กของแม่ไปหมดเลย')
+  await page.getByRole('button', { name: 'กำกับบทที่ 1' }).click()
+  await page.getByRole('button', { name: 'ขยับตัวละคร' }).click()
+  const time = page.getByRole('region', { name: 'ไทม์ไลน์ของบท' })
+  await page.getByRole('button', { name: 'เข้าจากซ้าย' }).click()
+  await expect(time.locator('[data-key]')).toHaveCount(2)
+  const heightOf = async () => (await time.boundingBox())?.height ?? 0
+  const low = await heightOf()
+  await time.getByRole('button', { name: 'ขยายเต็มพื้นที่' }).click()
+  await expect(time.getByRole('button', { name: 'ย่อกลับ' })).toBeVisible()
+  if (project.name === 'host' || project.name === 'projector')
+    await expect.poll(heightOf).toBeGreaterThan(low)
+  const rows = time.locator('[style*="width"]').first()
+  const widthOf = async () => (await rows.boundingBox())?.width ?? 0
+  const narrow = await widthOf()
+  await time.getByRole('button', { name: 'ขยายเวลา' }).click()
+  await time.getByRole('button', { name: 'ขยายเวลา' }).click()
+  await expect.poll(widthOf).toBeGreaterThan(narrow * 3.9)
+  await expect(page.getByRole('slider', { name: 'เฟรม' })).toBeInViewport()
+  if (process.env.SHOT_DIR)
+    await page.screenshot({ path: `${process.env.SHOT_DIR}/time-${project.name}.png` })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await page.keyboard.press('Escape')
+  await expect(time.getByRole('button', { name: 'ขยายเต็มพื้นที่' })).toBeVisible()
+})

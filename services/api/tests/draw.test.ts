@@ -5,6 +5,7 @@ import {
   clipName,
   DrawModels,
   LibraryView,
+  ownAsset,
   type StoryLine,
 } from '@ep/contracts'
 import { blankStory } from '@ep/contracts/story-edit'
@@ -344,6 +345,46 @@ describe.skipIf(!local)('pictures drawn by AI', () => {
       const { body } = await draw({ ...order, name: more })
       expect((await choose(true, body.id)).status).toBe(more === 'ก' ? 204 : 409)
     }
+  })
+
+  test('draws from pictures of the game and their own, and remembers which', async () => {
+    const { id } = (await draw()).body
+    const refs = [ownAsset(id, 'character'), 'backdrop.classroom-r301']
+    const before = await coins()
+    const { body } = await draw({ ...order, name: 'ชุดใหม่', wish: 'ให้ picture 1 ใส่สูท', refs })
+    expect(await coins()).toBe(before - 17 - 4)
+    expect(asked[1]?.input_references).toHaveLength(3)
+    expect(asked[1]?.prompt).toContain('picture 1 to picture 2')
+    expect(asked[1]?.prompt).not.toContain('do not copy their faces')
+    const drawnFrom = (await library()).pictures.find((picture) => picture.id === body.id)
+    expect(drawnFrom?.recipe).toEqual({ wish: 'ให้ picture 1 ใส่สูท', model: MODEL, refs })
+    for (const odd of ['../../secret', 'ui.logo', 'constructor'])
+      expect((await draw({ ...order, refs: [odd] })).status).toBe(400)
+    expect((await draw({ ...order, refs: Array(5).fill(refs[1]) })).status).toBe(400)
+  })
+
+  test('an upload is looked at before the AI draws from it, and stays with its owner', async () => {
+    const mine = { kind: 'character', name: 'ของฉัน', artist: '', mine: true }
+    const { id } = (await (await call('/pictures', mine)).json()) as { id: string }
+    const upload = await app.request(`/api/library/pictures/${id}/neutral`, {
+      method: 'PUT',
+      headers: { user, origin: 'http://localhost:5173', 'Content-Type': 'image/png' },
+      body: new Uint8Array(await figure('#00000000')),
+    })
+    expect(upload.status).toBe(204)
+    const from = { ...order, refs: [ownAsset(id, 'character')] }
+    const before = await coins()
+    refuse = 'real-person'
+    expect((await draw(from)).body).toMatchObject({ error: 'CONTENT_REFUSED' })
+    expect([asked.length, await coins()]).toEqual([0, before])
+    refuse = null
+    expect((await draw(from)).status).toBe(200)
+    expect(asked[0]?.input_references).toHaveLength(2)
+    user = randomUUID()
+    users.push(user)
+    await wallet.creditCoins({ userId: user, paidDelta: 80, reason: 'test', idempotencyKey: user })
+    expect((await draw(from)).status).toBe(404)
+    expect(asked).toHaveLength(1)
   })
 
   test("an artist's own picture is never given to it", async () => {

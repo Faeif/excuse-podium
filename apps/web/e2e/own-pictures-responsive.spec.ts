@@ -2,15 +2,32 @@ import type { DrawModels, DrawOrder, LibraryView, OwnMove, OwnPicture } from '@e
 import { expect, type Page, test } from '@playwright/test'
 
 const ID = '77777777-7777-4777-8777-777777777777'
+const SECOND = '88888888-8888-4888-8888-888888888888'
+const OWN_PLACE = `own.${ID.replaceAll('-', '')}`
 const SESSION = {
   user: { id: 'u1', name: 'Mint', email: 'mint@example.com' },
   session: { id: 's', userId: 'u1' },
 }
 
 const MODELS: DrawModels = [
-  { id: 'cheap', name: 'Seedream 5.5', coins: { character: 17, place: 17 } },
-  { id: 'other', name: 'Nano Banana 3', coins: { character: 25, place: 22 } },
-  { id: 'third', name: 'GPT Image 2.6', coins: { character: 28, place: 21 } },
+  {
+    id: 'bytedance-seed/cheap',
+    name: 'Seedream 5.5',
+    coins: { character: 17, place: 17 },
+    coinsPerReference: 4,
+  },
+  {
+    id: 'google/other',
+    name: 'Nano Banana 3',
+    coins: { character: 25, place: 22 },
+    coinsPerReference: 3,
+  },
+  {
+    id: 'openai/third',
+    name: 'GPT Image 2.6',
+    coins: { character: 28, place: 21 },
+    coinsPerReference: 5,
+  },
 ]
 
 /** A drawing on white, painted by the browser itself. */
@@ -57,7 +74,9 @@ async function library(
   })
   await page.route('**/api/library/pictures', (route) => {
     const { kind, name, artist } = route.request().postDataJSON()
-    pictures = [{ id: ID, kind, name, artist, poses: [], isDrawn: false, isStyle: false }]
+    pictures = [
+      { id: ID, kind, name, artist, poses: [], isDrawn: false, isStyle: false, recipe: null },
+    ]
     return route.fulfill({ status: 201, json: { id: ID } })
   })
   await page.route(`**/api/library/pictures/${ID}/*`, (route) => {
@@ -88,20 +107,23 @@ async function library(
     const pose = order.what === 'pose' ? order.pose : 'neutral'
     const colour = pose === 'neutral' ? 'teal' : 'crimson'
     files.set(pose, (await drawing(page, '', colour)).buffer)
+    const id = order.what === 'new' && pictures.length > 0 ? SECOND : ID
     if (order.what === 'new')
       pictures = [
+        ...pictures,
         {
-          id: ID,
+          id,
           kind: order.kind,
           name: order.name,
           artist: '',
           poses: ['neutral'],
           isDrawn: true,
           isStyle: false,
+          recipe: { wish: order.wish, model: order.model, refs: order.refs },
         },
       ]
     else pictures = pictures.map((own) => ({ ...own, poses: [...own.poses, pose] }))
-    return route.fulfill({ body: `  {"id":"${ID}"}` })
+    return route.fulfill({ body: `  {"id":"${id}"}` })
   })
   await page.route('**/api/library/moves', (route) => {
     moves = [{ id: ID, ...route.request().postDataJSON() }]
@@ -376,8 +398,8 @@ test('a character is drawn from a description, gets more faces and joins the sto
   await expect(dialog.getByRole('button', { name: 'เอือมระอา', exact: true })).toBeVisible()
   await shot(page, 'draw-done')
   expect(orders.map((order) => (order.what === 'pose' ? order.pose : order.model))).toEqual([
-    'cheap',
-    'other',
+    'bytedance-seed/cheap',
+    'google/other',
     'roast-laugh',
     'shocked-rage',
     'facepalm-done',
@@ -385,4 +407,66 @@ test('a character is drawn from a description, gets more faces and joins the sto
   expect(await dialog.evaluate((it) => it.scrollWidth <= it.clientWidth)).toBe(true)
   await dialog.getByRole('button', { name: 'ใช้รูปนี้' }).click()
   await expect(page.getByLabel('ชื่อในเรื่อง')).toHaveValue('ลุงยาม')
+})
+
+test('a drawing starts from pictures of the game and their own, and the next goes on from it', async ({
+  page,
+}) => {
+  const orders: DrawOrder[] = []
+  await library(page, { orders })
+  await page.goto('/library')
+  await page.getByRole('button', { name: 'วาดตัวละครด้วย AI' }).click()
+  const dialog = page.getByRole('dialog', { name: 'วาดตัวละครใหม่' })
+  await dialog.getByRole('button', { name: 'เพิ่มภาพ' }).click()
+  const picker = dialog.getByRole('region', { name: 'เลือกภาพต้นแบบ' })
+  await picker.getByRole('searchbox').fill('เจ')
+  await picker.getByRole('listitem').getByRole('button').first().click()
+  await picker.getByRole('button', { name: 'ฉากในเกม' }).click()
+  await picker.getByRole('searchbox').fill('')
+  await picker.getByRole('listitem').getByRole('button').first().click()
+  await shot(page, 'refs-choose')
+  await picker.getByRole('button', { name: '+ จากเครื่อง' }).click()
+  const bring = page.getByRole('dialog', { name: 'นำฉากมาเอง' })
+  await bring.getByLabel('เลือกรูปจากเครื่อง').setInputFiles([await drawing(page, 'a.png', 'teal')])
+  await bring.getByLabel('ชื่อฉาก').fill('ห้องฉัน')
+  await bring.getByRole('checkbox', { name: /ฉันวาดเอง/ }).check()
+  await bring.getByRole('button', { name: /^เก็บเข้าคลัง/ }).click()
+  await picker.getByRole('button', { name: 'ใช้ 3/4 ภาพ' }).click()
+  await expect(dialog.getByRole('img', { name: 'ภาพ 3: ห้องฉัน' })).toBeVisible()
+  await expect(dialog.getByText(/จะถูกส่งให้ AI ดูสำหรับการวาดครั้งนี้/)).toBeVisible()
+
+  await dialog.getByLabel('อยากได้แบบไหน').fill('คนในภาพ 1 ยืนในห้องของภาพ 3')
+  await dialog.getByLabel('ชื่อตัวละคร').fill('เจคนใหม่')
+  await dialog.getByRole('button', { name: 'ปิด' }).first().click()
+  await page.getByRole('button', { name: 'วาดตัวละครด้วย AI' }).click()
+  await expect(dialog.getByLabel('อยากได้แบบไหน')).toHaveValue('คนในภาพ 1 ยืนในห้องของภาพ 3')
+  await expect(dialog.getByRole('img', { name: /^ภาพ \d:/ })).toHaveCount(3)
+  await shot(page, 'refs-form')
+  expect(await dialog.evaluate((it) => it.scrollWidth <= it.clientWidth)).toBe(true)
+  await dialog.getByRole('button', { name: 'วาดเลย · 25 เหรียญ' }).click()
+  await dialog.getByRole('button', { name: 'วาดต่อจากรูปนี้' }).click()
+  await expect(dialog.getByRole('img', { name: 'ภาพ 1: เจคนใหม่' })).toBeVisible()
+  await expect(dialog.getByRole('button', { name: 'วาดใหม่อีกแบบ · 17 เหรียญ' })).toBeDisabled()
+  expect(orders).toMatchObject([
+    {
+      refs: [
+        expect.stringMatching(/^(cast|character|avatar)\./),
+        expect.stringMatching(/^backdrop\./),
+        OWN_PLACE,
+      ],
+    },
+  ])
+  await dialog.getByRole('button', { name: 'ปิด' }).first().click()
+
+  await page.getByRole('button', { name: 'กระดาน' }).click()
+  const cards = page.getByRole('list', { name: 'กระดานรูป' }).getByRole('listitem')
+  await expect(cards).toHaveCount(4)
+  await cards.filter({ hasText: 'เจคนใหม่' }).getByRole('button').click()
+  await expect(page.getByText('วาดต่อจาก 1 ภาพที่เลือก')).toBeVisible()
+  await shot(page, 'board')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  await page.getByRole('button', { name: 'วาดฉากด้วย AI' }).click()
+  await expect(
+    page.getByRole('dialog', { name: 'วาดฉากใหม่' }).getByRole('img', { name: 'ภาพ 1: เจคนใหม่' }),
+  ).toBeVisible()
 })

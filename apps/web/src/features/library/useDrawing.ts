@@ -8,6 +8,7 @@ import {
   type PictureKind,
 } from '@ep/contracts'
 import { useEffect, useRef, useState } from 'react'
+import type { DrawDraft } from './references.ts'
 
 const LIST_TIMEOUT_MS = 10_000
 /** The server gives up on a drawing before this. */
@@ -87,9 +88,10 @@ export function useDrawing(kind: PictureKind, from: OwnPicture | undefined, onDr
     onDrawn()
     return result.id
   }
-  const drawNew = async (name: string, wish: string, model: string) => {
-    const id = await send({ what: 'new', kind, name, wish, model }, 'neutral')
-    if (id) setPicture({ id, name, poses: ['neutral'] })
+  const drawNew = async (wanted: DrawDraft, model: string) => {
+    const id = await send({ what: 'new', kind, ...wanted, model }, 'neutral')
+    if (id) setPicture({ id, name: wanted.name, poses: ['neutral'] })
+    return id !== null
   }
   const drawPoses = async (poses: readonly Exclude<CastPose, 'neutral'>[], model: string) => {
     if (!picture) return

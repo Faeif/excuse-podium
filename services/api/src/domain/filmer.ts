@@ -1,9 +1,7 @@
 import { randomUUID } from 'node:crypto'
-import { readFile } from 'node:fs/promises'
 import { type ClipOrder, type PlanLimits, readOwnAsset } from '@ep/contracts'
 import type { ClipRules } from '@ep/scenarios'
 import type { Pool, PoolClient } from 'pg'
-import manifest from '../../../../packages/assets/manifest.json' with { type: 'json' }
 import type { FileStore } from '../adapters/fileStore.ts'
 import { withUserScope } from '../adapters/postgres.ts'
 import { type ApiEnv, chatKey } from '../lib/env.ts'
@@ -11,6 +9,7 @@ import { AppError } from '../lib/errors.ts'
 import type { Logger } from '../lib/logger.ts'
 import type { OrderOutcome } from '../routes/paidOrder.ts'
 import { filmClip } from './filming.ts'
+import { gameArt } from './gameArt.ts'
 import { type ClipData, filmOf, removeFilm, watchClip } from './ownClips.ts'
 import { uploadOf } from './ownPictures.ts'
 import { asFirstFrame } from './pictureFile.ts'
@@ -48,16 +47,6 @@ interface Deps {
   limitsOf: (user: string) => Promise<PlanLimits>
 }
 
-/** A place of the game, the way the web app shows it. */
-async function gamePlace(asset: string) {
-  const entry = PLACE.test(asset)
-    ? (manifest as Record<string, { src: Record<string, string> }>)[asset]
-    : undefined
-  const path = entry?.src[FRAME_WIDTH]
-  if (!path) throw new AppError(400, 'BAD_REQUEST')
-  return readFile(new URL(`../../../../packages/assets/public/${path}`, import.meta.url))
-}
-
 const usedBy = async (db: PoolClient, user: string) =>
   (await db.query(COUNT_PICTURES, [user])).rows[0].used as number
 
@@ -74,7 +63,10 @@ export function createFilmer(deps: Deps): Filmer | null {
 
   async function placeOf(user: string, asset: string) {
     const own = readOwnAsset(asset)
-    if (!own) return gamePlace(asset)
+    if (!own) {
+      if (!PLACE.test(asset)) throw new AppError(400, 'BAD_REQUEST')
+      return gameArt(asset, FRAME_WIDTH)
+    }
     const place = await run(user)((db) => findPicture(db, user, own.id))
     // Somebody's own art is only shown to an AI when they said so.
     if (place.kind !== 'place' || !(place.isDrawn || place.isStyle))

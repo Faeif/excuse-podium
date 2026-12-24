@@ -6,6 +6,7 @@ import {
   ownPicturesIn,
   PICTURE_WIDTHS,
   PictureKind,
+  PictureRecipe,
 } from '@ep/contracts'
 import { loadPictureCheckPrompt } from '@ep/scenarios'
 import type { Pool, PoolClient } from 'pg'
@@ -24,6 +25,7 @@ export const PictureData = z.strictObject({
   checked: z.array(CastPose),
   isDrawn: z.boolean().default(false),
   isStyle: z.boolean().default(false),
+  recipe: PictureRecipe.nullable().default(null),
 })
 export type PictureData = z.infer<typeof PictureData>
 

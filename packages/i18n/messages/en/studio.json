@@ -886,5 +886,44 @@
       "no-coins": "Not enough coins for this clip.",
       "closed": "Filming is not available right now. Try again later."
     }
+  },
+  "refs": {
+    "heading": "Pictures to start from {{count}}/{{limit}}",
+    "add": "Add picture",
+    "choose": "Choose pictures to start from",
+    "from": "Choose from",
+    "shelf": {
+      "own": "Mine",
+      "characters": "Characters",
+      "places": "Places"
+    },
+    "bring": "+ From this device",
+    "noneOwn": "No pictures of your own yet. Choose one from the game or add one from this device.",
+    "done": "Use {{count}}/{{limit}} pictures",
+    "numbered": "Picture {{number}}: {{name}}",
+    "remove": "Take {{name}} out",
+    "example": "For example: the person in picture 1 in the clothes of picture 2, holding a cake",
+    "seen": "Pictures you brought yourself are shown to the AI for this drawing.",
+    "goOn": "Go on from this picture",
+    "goOnShort": "Go on",
+    "goOnNamed": "Go on from {{name}}",
+    "price": "The first one is included, each one after it adds {{coins}} coins"
+  },
+  "board": {
+    "look": "Show as",
+    "as": {
+      "shelves": "Shelves",
+      "board": "Board"
+    },
+    "label": "Picture board",
+    "hint": "Tap the pictures to start from, then draw",
+    "picked": "Drawing goes on from the {{count}} you chose",
+    "pick": "Start from {{name}}",
+    "empty": "No pictures yet. Draw the first one and see here what came from what.",
+    "from": {
+      "game": "From the game",
+      "ai": "Drawn by AI",
+      "brought": "Brought along"
+    }
   }
 }

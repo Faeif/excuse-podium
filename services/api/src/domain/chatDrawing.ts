@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import {
   type DrawnPicture,
   DrawOrder,
+  drawCoins,
   type OwnPicture,
   ownAsset,
   readOwnAsset,
@@ -17,8 +18,10 @@ const [NewOrder, FaceOrder] = DrawOrder.options
 export const DRAW_TOOLS = {
   draw_picture: {
     description:
-      'Have a new character or place drawn in the style of the game, for example when the creator asks for somebody the library has nothing like. It costs the creator coins, so do it only when they ask for a new picture or clearly want a look that no picture you can use comes close to. Describe in English, in at most 400 characters, what is to be seen: looks, clothes, things in hand, or the place, its light and what stands in it. You are told the name to use for it afterwards.',
-    input: NewOrder.pick({ kind: true, name: true, wish: true }),
+      'Have a new character or place drawn in the style of the game, for example when the creator asks for somebody the library has nothing like. It costs the creator coins, so do it only when they ask for a new picture or clearly want a look that no picture you can use comes close to. Describe in English, in at most 400 characters, what is to be seen: looks, clothes, things in hand, or the place, its light and what stands in it. To draw somebody or something they already have in another way, name up to 4 pictures in like: those drawn by AI and those of the game. They are called picture 1, picture 2 and so on in the description, and what you do not mention stays as it is in them. You are told the name to use for it afterwards.',
+    input: NewOrder.pick({ kind: true, name: true, wish: true }).extend({
+      like: NewOrder.shape.refs,
+    }),
   },
   draw_face: {
     description:
@@ -26,6 +29,7 @@ export const DRAW_TOOLS = {
     input: z.strictObject({ portrait: z.string(), pose: FaceOrder.shape.pose }),
   },
 } as const
+const Asks = DRAW_TOOLS.draw_picture.input.pick({ kind: true, like: true })
 export type DrawToolName = keyof typeof DRAW_TOOLS
 export const isDrawTool = (name: string): name is DrawToolName => Object.hasOwn(DRAW_TOOLS, name)
 
@@ -47,7 +51,10 @@ interface Asked {
 function orderOf(name: DrawToolName, input: unknown, model: string): DrawOrder | string {
   const parsed = DRAW_TOOLS[name].input.safeParse(input)
   if (!parsed.success) return z.prettifyError(parsed.error)
-  if ('kind' in parsed.data) return { what: 'new', ...parsed.data, model }
+  if ('kind' in parsed.data) {
+    const { like: refs, ...wanted } = parsed.data
+    return { what: 'new', ...wanted, refs, model }
+  }
   const of = readOwnAsset(parsed.data.portrait)?.id
   if (!of) return 'only characters drawn by AI can get more expressions'
   return { what: 'pose', of, pose: parsed.data.pose, model }
@@ -61,8 +68,9 @@ export function drawForChat({ drawer, rules, usdPerCoin, user, listOwn }: ChatDr
 
   /** What the most expensive outcome of this call would be. */
   const priceOf = (name: DrawToolName, input: unknown) => {
-    const isPlace = name === 'draw_picture' && (input as { kind?: unknown })?.kind === 'place'
-    return (model?.coins[isPlace ? 'place' : 'character'] ?? 0) * usdPerCoin
+    if (!model) return 0
+    const { kind, like } = (name === 'draw_picture' && Asks.safeParse(input).data) || {}
+    return drawCoins(model, kind ?? 'character', like?.length) * usdPerCoin
   }
 
   async function draw(name: DrawToolName, input: unknown, leftUsd: number): Promise<Asked> {
@@ -77,6 +85,17 @@ export function drawForChat({ drawer, rules, usdPerCoin, user, listOwn }: ChatDr
       )
     const order = orderOf(name, input, model.id)
     if (typeof order === 'string') return refuse(order)
+    // Only its owner can show the AI a picture they brought, and the AI cannot do that for them.
+    own ??= await listOwn()
+    const mayBeSeen = new Set(
+      own.flatMap(({ id, isDrawn, isStyle }) => (isDrawn || isStyle ? id : [])),
+    )
+    const isHidden = (asset: string) => {
+      const id = readOwnAsset(asset)?.id
+      return id !== undefined && !mayBeSeen.has(id)
+    }
+    if (order.what === 'new' && order.refs.some(isHidden))
+      return refuse('the creator brought one of these pictures and has not let the AI see it')
     asked += 1
     try {
       const job = await drawer.prepare(user, randomUUID(), order)

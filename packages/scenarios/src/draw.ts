@@ -19,6 +19,7 @@ export const DrawRules = z.strictObject({
         name: Text,
         /** What a picture costs, whatever the model asked for it in the end. */
         coins: perKind(Count),
+        coinsPerReference: Count,
         ask: perKind(Fields),
       }),
     )
@@ -26,7 +27,14 @@ export const DrawRules = z.strictObject({
   shape: perKind(Fields),
   /** Pictures from the game that show how it is drawn. */
   style: perKind(z.array(Text).min(1)),
-  prompts: z.strictObject({ character: Text, place: Text, pose: Text, look: Text }),
+  prompts: z.strictObject({
+    character: Text,
+    place: Text,
+    pose: Text,
+    look: Text,
+    styleOnly: perKind(Text),
+    workFrom: Text,
+  }),
   poses: z.record(CastPose.exclude(['neutral']), Text),
 })
 export type DrawRules = z.infer<typeof DrawRules>

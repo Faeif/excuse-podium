@@ -10,7 +10,7 @@ const Answer = z.object({
 })
 
 export type Subject =
-  | { kind: PictureKind; wish: string }
+  | { kind: PictureKind; wish: string; refs: Uint8Array[] }
   | { kind: 'character'; pose: Exclude<CastPose, 'neutral'>; same: Uint8Array }
 
 export interface Drawing {
@@ -28,11 +28,17 @@ interface DrawDeps {
 }
 
 function wordsFor({ prompts, poses }: DrawRules, subject: Subject) {
+  const slots: Record<string, string> =
+    'pose' in subject
+      ? { pose: poses[subject.pose] }
+      : {
+          wish: subject.wish.replaceAll('"', "'"),
+          references: subject.refs.length
+            ? prompts.workFrom.replaceAll('{count}', String(subject.refs.length))
+            : prompts.styleOnly[subject.kind],
+        }
   const text = 'pose' in subject ? prompts.pose : prompts[subject.kind]
-  return text.replace(/\{(\w+)\}/g, (_, slot: string) => {
-    if (slot === 'look') return prompts.look
-    return 'pose' in subject ? poses[subject.pose] : subject.wish.replaceAll('"', "'")
-  })
+  return text.replace(/\{(\w+)\}/g, (_, slot: string) => slots[slot] ?? prompts.look)
 }
 
 const asReference = async (bytes: Uint8Array) => ({
@@ -49,7 +55,8 @@ export async function drawPicture(
   { apiKey, rules, style, fetchFn }: DrawDeps,
 ): Promise<Drawing> {
   const { kind } = subject
-  const shown = 'pose' in subject ? [subject.same, ...style.slice(0, 1)] : style
+  const from = 'pose' in subject ? [subject.same] : subject.refs
+  const shown = [...from, ...(from.length > 0 ? style.slice(0, 1) : style)]
   const response = await fetchFn(DRAW_URL, {
     method: 'POST',
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },

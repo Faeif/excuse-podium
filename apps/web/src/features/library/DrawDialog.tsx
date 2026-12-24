@@ -7,11 +7,15 @@ import {
   ownAsset,
   type PictureKind,
 } from '@ep/contracts'
-import { type FormEvent, type ReactNode, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
 import { Choice } from '../../ui/Choice.tsx'
-import { Input, TextArea } from '../../ui/Field.tsx'
+import { MakerLogo } from '../../ui/Logo.tsx'
+import { makerOf } from '../../ui/makers.ts'
+import { DrawForm } from './DrawForm.tsx'
+import { ReferencePicker } from './ReferencePicker.tsx'
+import { type DrawDraft, useDrawDraft } from './references.ts'
 import { type NoDrawing, useDrawing, useDrawModels } from './useDrawing.ts'
 
 const FACES = CAST_POSES.filter((pose) => pose !== 'neutral')
@@ -20,6 +24,10 @@ interface DrawDialogProps {
   kind: PictureKind
   /** A character the AI drew before, which gets more expressions. */
   from?: OwnPicture
+  /** Pictures to start from. Without them it goes on with what was typed the last time. */
+  refs?: string[]
+  /** Everything of theirs that can be drawn from. */
+  own: readonly OwnPicture[]
   /** It draws like the pictures they chose, not like the game. */
   hasOwnStyle: boolean
   onDrawn: () => void
@@ -28,7 +36,8 @@ interface DrawDialogProps {
 }
 
 /** Describe it, see what it costs, and it is drawn in the style of the game. */
-export function DrawDialog({ kind, from, hasOwnStyle, onDrawn, onPick, onClose }: DrawDialogProps) {
+export function DrawDialog(props: DrawDialogProps) {
+  const { kind, from, refs, own, hasOwnStyle, onDrawn, onPick, onClose } = props
   const { t } = useTranslation('studio')
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => dialog.current?.showModal(), [])
@@ -36,6 +45,11 @@ export function DrawDialog({ kind, from, hasOwnStyle, onDrawn, onPick, onClose }
   const [chosen, setChosen] = useState<string>()
   const drawing = useDrawing(kind, from, onDrawn)
   const { stage, picture } = drawing
+  const { draft, change, forget } = useDrawDraft(kind, refs)
+  const [isChoosing, setIsChoosing] = useState(false)
+  const draw = async (wanted: DrawDraft, model: string) => {
+    if (await drawing.drawNew(wanted, model)) forget()
+  }
   const model = typeof models === 'object' && (models.find(({ id }) => id === chosen) ?? models[0])
   const modelChoice = typeof models === 'object' && model && (
     <ModelChoice kind={kind} models={models} chosen={model.id} onPick={setChosen} />
@@ -45,7 +59,8 @@ export function DrawDialog({ kind, from, hasOwnStyle, onDrawn, onPick, onClose }
     <dialog
       ref={dialog}
       aria-label={heading}
-      onClose={onClose}
+      // React also tells this one when a dialog inside it closes.
+      onClose={({ target }) => target === dialog.current && onClose()}
       className="m-auto max-h-[94dvh] w-[min(56rem,96vw)] max-w-none flex-col gap-4 overflow-y-auto rounded-card border-3 border-ink bg-ink-soft p-4 text-cream shadow-stage backdrop:bg-ink/80 open:flex sm:p-5"
     >
       <header className="flex items-center justify-between gap-3">
@@ -54,7 +69,18 @@ export function DrawDialog({ kind, from, hasOwnStyle, onDrawn, onPick, onClose }
           {t('close')}
         </Button>
       </header>
-      <div className="flex min-w-0 flex-col gap-4 md:grid md:grid-cols-2 md:gap-6">
+      {isChoosing && (
+        <ReferencePicker
+          own={own}
+          chosen={draft.refs}
+          onChange={(refs) => change({ refs })}
+          onBrought={onDrawn}
+          onDone={() => setIsChoosing(false)}
+        />
+      )}
+      <div
+        className={`min-w-0 flex-col gap-4 md:grid-cols-2 md:gap-6 ${isChoosing ? 'hidden' : 'flex md:grid'}`}
+      >
         <Canvas kind={kind} picture={picture} pose={stage.at === 'drawing' ? stage.pose : null} />
         <div className="flex min-w-0 flex-col gap-4">
           {!from && (
@@ -76,10 +102,28 @@ export function DrawDialog({ kind, from, hasOwnStyle, onDrawn, onPick, onClose }
           )}
           {model && picture && kind === 'character' && <Faces drawing={drawing} model={model} />}
           {model && from && modelChoice}
+          {picture && !from && (
+            <Button
+              variant="secondary"
+              onClick={() => change({ refs: [ownAsset(picture.id, kind)], wish: '' })}
+            >
+              {t('refs.goOn')}
+            </Button>
+          )}
           {model && !from && (
-            <Wish kind={kind} drawing={drawing} model={model}>
+            <DrawForm
+              kind={kind}
+              own={own}
+              draft={draft}
+              model={model}
+              isBusy={stage.at === 'drawing'}
+              isAgain={picture !== null}
+              onChange={change}
+              onAddReference={() => setIsChoosing(true)}
+              onDraw={(wanted) => void draw(wanted, model.id)}
+            >
               {modelChoice}
-            </Wish>
+            </DrawForm>
           )}
           <Why why={stage.at} />
         </div>
@@ -160,59 +204,9 @@ function ModelChoice({ kind, models, chosen, onPick }: ModelChoiceProps) {
   const options = models.map(({ id, name, coins }) => ({
     value: id,
     label: t('draw.model', { name, coins: coins[kind] }),
+    picture: <MakerLogo maker={makerOf({ id, name })} className="size-4" />,
   }))
   return <Choice label={t('draw.with')} value={chosen} options={options} onPick={onPick} />
-}
-
-interface WishProps {
-  kind: PictureKind
-  drawing: Drawing
-  model: Model
-  children: ReactNode
-}
-
-function Wish({ kind, drawing, model, children }: WishProps) {
-  const { t } = useTranslation('studio')
-  const { stage, picture, drawNew } = drawing
-  const [wish, setWish] = useState('')
-  const [name, setName] = useState('')
-  const submit = (event: FormEvent) => {
-    event.preventDefault()
-    void drawNew(name.trim(), wish.trim(), model.id)
-  }
-  const isReady = wish.trim().length > 2 && name.trim().length > 0 && stage.at !== 'drawing'
-  return (
-    <form onSubmit={submit} className="flex flex-col gap-3">
-      {/* biome-ignore lint/a11y/noLabelWithoutControl: the control is inside */}
-      <label className="flex flex-col gap-1">
-        <span className="font-display text-caption font-bold text-cream-dim">{t('draw.wish')}</span>
-        <TextArea
-          rows={3}
-          value={wish}
-          maxLength={400}
-          placeholder={t(`draw.example.${kind}`)}
-          onChange={(event) => setWish(event.target.value)}
-        />
-      </label>
-      {/* biome-ignore lint/a11y/noLabelWithoutControl: the control is inside */}
-      <label className="flex flex-col gap-1">
-        <span className="font-display text-caption font-bold text-cream-dim">
-          {t(`own.name.${kind}`)}
-        </span>
-        <Input value={name} maxLength={40} onChange={(event) => setName(event.target.value)} />
-      </label>
-      {children}
-      <Button
-        type="submit"
-        size="lg"
-        variant={picture ? 'secondary' : 'primary'}
-        disabled={!isReady}
-      >
-        {t(picture ? 'draw.again' : 'draw.go', { coins: model.coins[kind] })}
-      </Button>
-      <p className="text-caption text-cream-dim">{t('draw.fair')}</p>
-    </form>
-  )
 }
 
 function Faces({ drawing, model }: { drawing: Drawing; model: Model }) {

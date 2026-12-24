@@ -31,6 +31,8 @@ const UserPreferencesSchema = z.object({
   /** How a creator divided the studio, in pixels. */
   studioDock: z.number().default(DOCK.usual),
   studioPanel: z.number().default(PANEL.usual),
+  /** The library as shelves, or as a board that shows what came from what. */
+  libraryLook: z.enum(['shelves', 'board']).default('shelves'),
 })
 
 export type UserPreferences = z.infer<typeof UserPreferencesSchema>
@@ -48,6 +50,7 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   chatMode: 'auto',
   studioDock: DOCK.usual,
   studioPanel: PANEL.usual,
+  libraryLook: 'shelves',
 }
 
 let cachedSnapshot: UserPreferences = readFromStorage()
