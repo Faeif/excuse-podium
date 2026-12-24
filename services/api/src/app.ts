@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
+import type { ChatPurse } from './adapters/chatPurse.ts'
 import { buildReadinessReport, type ProbeResult } from './domain/health.ts'
 import { isAllowedMutationOrigin, sanitizeRequestId } from './domain/security.ts'
 import type { ApiEnv } from './lib/env.ts'
@@ -20,6 +21,7 @@ import { persistMatchResults, registerResultsRoutes } from './routes/results.ts'
 import { registerRoomRoutes } from './routes/rooms.ts'
 import { registerSoloRoutes } from './routes/solo.ts'
 import { type RoomRealtimeDeps, registerRoomSseRoutes } from './routes/sse.ts'
+import { registerStoryChatRoutes } from './routes/storyChat.ts'
 import { registerVoiceRoutes } from './routes/voice.ts'
 import { registerVoiceCloneRoutes, type VoiceCloneRouteDeps } from './routes/voiceClone.ts'
 import { registerVoteRoutes } from './routes/votes.ts'
@@ -32,6 +34,7 @@ export type AppDeps = {
   checkRedis: () => Promise<ProbeResult>
   authHandler: (req: Request) => Promise<Response> | Response
   fetchFn?: typeof fetch
+  chatPurse?: ChatPurse
   liveTalk?: Omit<LiveTalkRouteDeps, 'env'>
   billing?: Omit<BillingRouteDeps, 'env'>
   voiceClone?: Omit<VoiceCloneRouteDeps, 'env'>
@@ -170,6 +173,14 @@ export function createApp(deps: AppDeps) {
     fetchFn: deps.fetchFn,
     logger: deps.logger,
     ...deps.create,
+  })
+  registerStoryChatRoutes(app, {
+    env: deps.env,
+    logger: deps.logger,
+    fetchFn: deps.fetchFn,
+    pool: deps.pool,
+    purse: deps.chatPurse,
+    getAuthUserId: getUserId,
   })
   registerEpisodeRoutes(app, {
     pool: deps.pool,

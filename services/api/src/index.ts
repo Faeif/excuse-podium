@@ -1,8 +1,9 @@
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { loadSpendLimits } from '@ep/scenarios'
+import { loadSpendLimits, loadStoryChatRules } from '@ep/scenarios'
 import { serve } from '@hono/node-server'
+import { chatPurse } from './adapters/chatPurse.ts'
 import { PostgresClonedVoiceStore } from './adapters/clonedVoices.ts'
 import { capDailySpend } from './adapters/dailySpend.ts'
 import { PostgresDmHistoryStore } from './adapters/dmHistory.ts'
@@ -61,6 +62,7 @@ const app = createApp({
   checkRedis: () => checkRedis(redis, logger),
   authHandler: (req) => auth.handler(req),
   fetchFn: capDailySpend(redis, loadSpendLimits()),
+  chatPurse: chatPurse(redis, loadStoryChatRules().dailyUsd),
   billing: {
     walletStore,
     getAuthUserId,

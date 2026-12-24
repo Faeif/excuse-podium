@@ -11,6 +11,7 @@
     "loading": "Opening the studio…"
   },
   "tab": {
+    "chat": "Ask AI",
     "scenes": "Scenes",
     "cast": "Cast",
     "meters": "Meters",
@@ -256,5 +257,107 @@
     "public": "Published",
     "draft": "Draft",
     "failed": "Your stories could not be loaded. Open this page again."
+  },
+  "chat": {
+    "log": "Chat with the AI",
+    "empty": "Say how you want the story to be. The AI changes it right away, and you can take anything back.",
+    "placeholder": "e.g. make Mum scarier",
+    "ask": "Ask the AI",
+    "send": "Send",
+    "stop": "Stop",
+    "working": "Thinking up the story…",
+    "workingOn": "Writing…",
+    "only": "Only {{name}}",
+    "undo": "Undo all",
+    "play": "Try it",
+    "changes": "What changed",
+    "coins": "{{count}} coins",
+    "free": "Trial period, no coins are taken",
+    "did": {
+      "added": "Added",
+      "changed": "Changed",
+      "removed": "Removed"
+    },
+    "part": {
+      "story": "story details",
+      "cast": "character",
+      "meter": "meter",
+      "scene": "scene",
+      "ending": "ending"
+    },
+    "why": {
+      "budget": "That is the budget you set. Keep going, or raise it",
+      "too-long": "This took too long, so it stopped here. Say “go on” to continue",
+      "failed": "The AI could not answer. Send it again or pick another model",
+      "day-full": "Today's AI quota is used up. It opens again tomorrow; you can still edit by hand",
+      "stopped": "Stopped. What was written is still here",
+      "busy": "The AI is still writing in another window. Wait for it to finish",
+      "too-often": "Too many requests. Take a short break and try again"
+    },
+    "ideas": {
+      "funny": "Make it funnier",
+      "twist": "Add a twist",
+      "harder": "Make it harder to survive",
+      "secret": "Add a secret ending",
+      "shorter": "Shorter lines",
+      "dialogue": "Let the characters argue"
+    },
+    "signIn": "Sign in first, then ask the AI",
+    "model": {
+      "button": "{{name}} · about {{coins}} coins each",
+      "heading": "Pick an AI model",
+      "search": "Search models",
+      "best": "Recommended",
+      "all": "All",
+      "price": "Change ~{{edit}} · story ~{{story}}",
+      "unit": "Numbers are estimated coins. Pricier models tend to write better",
+      "budget": "At most per message",
+      "budgetText": "{{count}} coins",
+      "none": "No model by that name"
+    }
+  },
+  "idea": {
+    "heading": "What do you want to play?",
+    "hint": "Type one line. The AI writes the whole story, ready to play or change",
+    "placeholder": "e.g. my report is late and a friend gives me away in class",
+    "go": "Make it",
+    "surprise": "Surprise me",
+    "cost": "About {{coins}} coins and a minute · nothing is taken during the trial",
+    "recipes": "Pick a kind of story",
+    "self": "Or write it yourself",
+    "recipe": {
+      "caught": {
+        "name": "Caught!",
+        "example": "I ate Mum's birthday cake and the cat saw it"
+      },
+      "whodunit": {
+        "name": "Whodunit",
+        "example": "Who drank the bubble tea in the office fridge with the boss's name on it"
+      },
+      "love-triangle": {
+        "name": "Love triangle",
+        "example": "Two people asked me to the fair on the same night and I said yes to both"
+      },
+      "ghost": {
+        "name": "Haunted",
+        "example": "The dorm ghost needs help with an overdue report"
+      },
+      "court": {
+        "name": "In court",
+        "example": "On trial for sneaking coriander into a friend's lunch"
+      },
+      "survive": {
+        "name": "Survive",
+        "example": "Stuck in a lift with the boss I just gossiped about, one bottle of water left"
+      },
+      "leaked-chat": {
+        "name": "Leaked chat",
+        "example": "I complained about my partner's mum in her own family group"
+      },
+      "our-gang": {
+        "name": "Our gang",
+        "example": "Boss forgot to mute and sang country songs in the middle of a meeting"
+      }
+    }
   }
 }

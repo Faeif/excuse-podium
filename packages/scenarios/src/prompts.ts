@@ -19,3 +19,4 @@ function loadPrompt(name: string): AiPrompt {
 
 export const loadEpisodeDraftPrompt = (): AiPrompt => loadPrompt('episode-draft')
 export const loadSoloJudgePrompt = (): AiPrompt => loadPrompt('solo-judge')
+export const loadStoryChatPrompt = (): AiPrompt => loadPrompt('story-chat')

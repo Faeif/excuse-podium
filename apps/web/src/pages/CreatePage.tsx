@@ -5,6 +5,8 @@ import { Link, Redirect, useSearch } from 'wouter'
 import { pickLocale } from '../components/StageLorePanels.tsx'
 import { stages } from '../content.ts'
 import { useCatalog } from '../features/catalog/useCatalog.ts'
+import { useChatModels } from '../features/story-chat/chatApi.ts'
+import { IdeaStart } from '../features/story-chat/IdeaStart.tsx'
 import { MyStories } from '../features/studio/MyStories.tsx'
 import { readLocalDraft } from '../features/studio/useStudio.ts'
 import { useSession } from '../lib/auth-client.ts'
@@ -20,18 +22,23 @@ export function CreatePage() {
   const search = useSearch()
   const { data: session } = useSession()
   const [left] = useState(readLocalDraft)
+  const offer = useChatModels()
   // Links from before party episodes had a page of their own.
   if (new URLSearchParams(search).has('remixOf'))
     return <Redirect to={`/create/party?${search}`} replace />
   return (
     <StageFrame>
       <div className="flex flex-col gap-10">
-        <header className="flex flex-col gap-2">
-          <h1 className="font-display text-display font-black text-balance italic sm:text-hero">
-            {t('start.heading')}
-          </h1>
-          <p className="max-w-2xl text-lead text-cream-dim">{t('start.intro')}</p>
-        </header>
+        {offer === 'off' ? (
+          <header className="flex flex-col gap-2">
+            <h1 className="font-display text-display font-black text-balance italic sm:text-hero">
+              {t('start.heading')}
+            </h1>
+            <p className="max-w-2xl text-lead text-cream-dim">{t('start.intro')}</p>
+          </header>
+        ) : (
+          <IdeaStart offer={offer === 'loading' ? null : offer} signedIn={Boolean(session?.user)} />
+        )}
         <div className="grid gap-4 md:grid-cols-[1.6fr_1fr]">
           <Door
             href="/create/new"
@@ -41,7 +48,7 @@ export function CreatePage() {
                 ? t('start.continueHint', { title: left.title || t('empty.title') })
                 : t('start.blankHint')
             }
-            tone="border-ink bg-marquee text-ink shadow-offset-onair"
+            tone={offer === 'off' ? LOUD : QUIET}
           >
             <Sticker id="sticker.clapper" size="lg" />
           </Door>
@@ -49,7 +56,7 @@ export function CreatePage() {
             href="/create/party"
             title={t('start.party')}
             hint={t('start.partyHint')}
-            tone="border-cream/25 bg-ink-soft hover:border-marquee"
+            tone={QUIET}
           >
             <Sticker id="sticker.party" size="lg" />
           </Door>
@@ -60,6 +67,9 @@ export function CreatePage() {
     </StageFrame>
   )
 }
+
+const LOUD = 'border-ink bg-marquee text-ink shadow-offset-onair'
+const QUIET = 'border-cream/25 bg-ink-soft hover:border-marquee'
 
 function Door({
   href,

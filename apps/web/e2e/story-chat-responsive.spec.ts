@@ -1,0 +1,159 @@
+import { type ChatModels, CreatedStory, type StoryChatEvent } from '@ep/contracts'
+import { expect, type Page, test } from '@playwright/test'
+import { copyWrittenStory } from '../../../packages/scenarios/src/storyCopy.ts'
+
+const ID = '55555555-5555-4555-8555-555555555555'
+const SLUG = '66666666-6666-4666-8666-666666666666'
+const MODELS: ChatModels = {
+  defaultModel: 'a/quick',
+  budget: { min: 5, default: 60, max: 500 },
+  models: [
+    { id: 'a/quick', name: 'Quick', isRecommended: true, editCoins: 2, storyCoins: 3 },
+    { id: 'b/deep', name: 'Deep', isRecommended: false, editCoins: 30, storyCoins: 90 },
+  ],
+}
+const scene = (id: string, name: string, next: string) => ({
+  scene: {
+    id,
+    name,
+    backdrop: 'backdrop.dorm-kitchen',
+    lines: [{ who: 'cast-1', say: 'ใครกินเค้ก', pose: 'shocked-rage' }],
+    after: {
+      kind: 'ask',
+      prompt: 'ตอบว่าอะไร',
+      options: [
+        { id: `${id}-a`, label: 'แมวกิน', change: { 'meter-1': 3 }, next },
+        { id: `${id}-b`, label: 'ขอโทษ', change: { 'meter-1': -1 }, next },
+      ],
+    },
+  },
+})
+const WRITES: StoryChatEvent[] = [
+  { kind: 'tool', name: 'set_story', input: { title: 'เค้กที่หายไป', tagline: 'แมวเห็นหมด' } },
+  {
+    kind: 'tool',
+    name: 'put_character',
+    input: { id: 'cast-1', name: 'แม่', portrait: 'cast.dorm-night.jay.neutral', about: 'ดุ' },
+  },
+  { kind: 'tool', name: 'put_scene', input: scene('scene-1', 'ครัวตอนตีสอง', 'scene-2') },
+  { kind: 'tool', name: 'put_scene', input: scene('scene-2', 'โต๊ะกินข้าว', 'finish') },
+  ...['ending-1', 'ending-2'].map((id, i) => ({
+    kind: 'tool' as const,
+    name: 'put_ending',
+    input: {
+      id,
+      title: `จบแบบ ${i + 1}`,
+      text: 'แม่ยิ้ม',
+      tone: 'funny',
+      ...(i === 0 && { when: { meters: [{ id: 'meter-1', min: 1 }] } }),
+    },
+  })),
+  { kind: 'text', text: 'เขียนเสร็จแล้ว ลองเล่นได้เลย' },
+  { kind: 'end', why: 'done', coins: 3, model: 'Quick' },
+]
+
+/** An account whose stories are kept, and an AI that answers with the given events in turn. */
+async function studio(page: Page, answers: StoryChatEvent[][], { signedIn = true } = {}) {
+  const sent: Record<string, unknown>[] = []
+  let draft: unknown
+  const saved = () => ({ id: ID, slug: SLUG, draft, finished: false, version: null })
+  const user = { id: 'u1', name: 'Mint', email: 'mint@example.com' }
+  const session = signedIn ? { user, session: { id: 's', userId: 'u1' } } : null
+  await page.route('**/api/auth/get-session', (route) => route.fulfill({ json: session }))
+  await page.route('**/api/create/chat/models', (route) => route.fulfill({ json: MODELS }))
+  await page.route('**/api/create/chat', (route) => {
+    sent.push(route.request().postDataJSON())
+    const events = answers[sent.length - 1]
+    if (!events) return route.fulfill({ status: 429, json: {} })
+    return route.fulfill({ body: events.map((event) => `${JSON.stringify(event)}\n`).join('') })
+  })
+  await page.route(/\/api\/my-stories(\/[^/]+)?$/, (route) => {
+    const method = route.request().method()
+    if (method === 'GET' && route.request().url().endsWith('my-stories'))
+      return route.fulfill({ json: [] })
+    if (method !== 'GET') draft = CreatedStory.parse(route.request().postDataJSON())
+    return route.fulfill({ status: method === 'POST' ? 201 : 200, json: saved() })
+  })
+  return { sent, stored: () => draft as CreatedStory | undefined }
+}
+const chatBox = (page: Page) => page.getByRole('textbox', { name: 'สั่ง AI' })
+const isFlat = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)
+
+test('one line becomes a whole story that is saved and ready to play', async ({ page }) => {
+  const { sent, stored } = await studio(page, [WRITES])
+  await page.goto('/create')
+  await page.getByRole('button', { name: 'โดนจับได้' }).click()
+  await expect(page.getByLabel('อยากเล่นเรื่องอะไร')).toHaveValue(/เค้กวันเกิดแม่/)
+  expect(await isFlat(page)).toBe(true)
+  await page.getByRole('button', { name: 'สร้างเลย' }).click()
+
+  await expect(page.getByText('เขียนเสร็จแล้ว ลองเล่นได้เลย')).toBeVisible()
+  await expect(page.getByRole('button', { name: /เพิ่มฉาก.*โต๊ะกินข้าว/ })).toBeVisible()
+  await expect(page.getByText('Quick · 3 เหรียญ')).toBeVisible()
+  expect(sent).toHaveLength(1)
+  expect(sent[0]).toMatchObject({ recipe: 'caught' })
+  await expect(page).toHaveURL(new RegExp(`/create/${ID}$`))
+  await expect.poll(() => stored()?.title).toBe('เค้กที่หายไป')
+  expect(await isFlat(page)).toBe(true)
+  await page.getByRole('log').getByRole('button', { name: 'ลองเล่น' }).click()
+  await expect(page).toHaveURL(new RegExp(`/create/${ID}/play$`))
+})
+
+test('one answer is taken back in one go, and only the open scene can be asked for', async ({
+  page,
+}) => {
+  const { sent } = await studio(page, [WRITES, [{ kind: 'text', text: 'ขำขึ้นแล้ว' }]])
+  await page.goto('/create')
+  await page.getByLabel('อยากเล่นเรื่องอะไร').fill('เค้กแม่')
+  await page.getByRole('button', { name: 'สร้างเลย' }).click()
+  await expect(page.getByRole('heading', { name: 'เค้กที่หายไป' })).toBeVisible()
+  await page.getByRole('button', { name: 'ย้อนทั้งหมด' }).click()
+  await expect(page.getByRole('heading', { name: 'เค้กที่หายไป' })).toHaveCount(0)
+
+  await page.getByRole('button', { name: /^เฉพาะ/ }).click()
+  await chatBox(page).fill('ตลกกว่านี้')
+  await chatBox(page).press('Enter')
+  await expect(page.getByText('ขำขึ้นแล้ว')).toBeVisible()
+  expect(sent[1]).toMatchObject({ text: 'ตลกกว่านี้', only: { part: 'scene', id: 'scene-1' } })
+  // The answer broke off before it said it was done.
+  await expect(page.getByRole('alert').filter({ hasText: 'AI ตอบไม่สำเร็จ' })).toBeVisible()
+})
+
+test('the chosen model and budget go along, and being refused is explained', async ({ page }) => {
+  const { sent } = await studio(page, [[{ kind: 'end', why: 'budget', coins: 5, model: 'Deep' }]])
+  await page.route('**/api/solo/*/copy*', (route) =>
+    route.fulfill({ json: copyWrittenStory('classroom-r301', 'th') }),
+  )
+  await page.goto('/create/new?from=classroom-r301')
+  await page.getByRole('button', { name: 'สั่ง AI', exact: true }).click()
+  await page.getByRole('button', { name: /^Quick/ }).click()
+  await page.getByRole('button', { name: /^Deep/ }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'ปิด', exact: true }).last().click()
+  await page.getByRole('button', { name: 'เพิ่มจุดหักมุม' }).click()
+  await expect(page.getByText('ถึงงบที่ตั้งไว้แล้ว')).toBeVisible()
+  expect(sent[0]).toMatchObject({ model: 'b/deep', text: 'เพิ่มจุดหักมุม' })
+  await page.getByRole('button', { name: 'ตลกกว่านี้' }).click()
+  await expect(page.getByText('สั่งถี่เกินไป')).toBeVisible()
+  expect(await isFlat(page)).toBe(true)
+})
+
+test('an idea waits while its writer signs in', async ({ page }) => {
+  await studio(page, [], { signedIn: false })
+  await page.goto('/create')
+  await page.getByLabel('อยากเล่นเรื่องอะไร').fill('ผีหอพัก')
+  await page.getByRole('button', { name: 'สร้างเลย' }).click()
+  await expect(page).toHaveURL(/\/login\?next=%2Fcreate%2Fnew%3Fidea%3D1/)
+  await studio(page, [WRITES])
+  await page.goto('/create/new?idea=1')
+  await expect(page.getByText('ผีหอพัก')).toBeVisible()
+  await expect(page.getByText('เขียนเสร็จแล้ว ลองเล่นได้เลย')).toBeVisible()
+})
+
+test('without the AI the studio and the start page still work', async ({ page }) => {
+  await page.goto('/create')
+  await expect(page.getByRole('heading', { name: 'สร้างเรื่องของคุณ' })).toBeVisible()
+  await page.goto('/create/new')
+  await expect(page.getByRole('button', { name: 'ฉาก', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'สั่ง AI', exact: true })).toHaveCount(0)
+})

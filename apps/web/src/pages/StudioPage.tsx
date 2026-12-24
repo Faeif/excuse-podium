@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useParams, useSearch } from 'wouter'
 import { copyStory, fetchMyStory } from '../features/create/madeStories.ts'
 import { loginPath } from '../features/entry/returnPath.ts'
+import { forgetIdea, readIdea } from '../features/story-chat/chatLog.ts'
 import { Studio } from '../features/studio/Studio.tsx'
 import { type Opening, readLocalDraft } from '../features/studio/useStudio.ts'
 import { useSession } from '../lib/auth-client.ts'
@@ -17,6 +18,7 @@ const NEW = 'new'
 async function open(
   id: string,
   copyOf: string | null,
+  hasIdea: boolean,
   locale: Locale,
   copy: BlankCopy,
 ): Promise<Opening> {
@@ -25,13 +27,16 @@ async function open(
     return { story: saved.draft, saved }
   }
   if (copyOf) return { story: await copyStory(copyOf, locale), saved: null }
-  const left = readLocalDraft()
+  const left = hasIdea ? null : readLocalDraft()
   return { story: left ?? blankStory(locale, copy), saved: null, isBlank: !left }
 }
 
 export function StudioPage() {
   const { id } = useParams<{ id: string }>()
-  const copyOf = new URLSearchParams(useSearch()).get('from')
+  const query = new URLSearchParams(useSearch())
+  const copyOf = query.get('from')
+  // Kept from the first look at it: once the story has an address, the idea is used up.
+  const [idea] = useState(() => (id === NEW && query.has('idea') ? readIdea() : null))
   const { t, i18n } = useTranslation('studio')
   const [path, navigate] = useLocation()
   const { data: session, isPending } = useSession()
@@ -40,7 +45,7 @@ export function StudioPage() {
   const [attempt, setAttempt] = useState(0)
   const added = useRef<string | null>(null)
   const locale = normalizeLocale(i18n.language)
-  const needsAccount = !signedIn && (id !== NEW || copyOf !== null)
+  const needsAccount = !signedIn && (id !== NEW || copyOf !== null || idea !== null)
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: the language only matters when opening
   useEffect(() => {
@@ -49,8 +54,12 @@ export function StudioPage() {
     let current = true
     setOpening('loading')
     const copy = { scene: t('blank.scene'), lead: t('blank.lead'), meter: t('blank.meter') }
-    open(id, copyOf, locale, copy).then(
-      (next) => current && setOpening(next),
+    open(id, copyOf, idea !== null, locale, copy).then(
+      (next) => {
+        if (!current) return
+        forgetIdea()
+        setOpening(next)
+      },
       () => current && setOpening('failed'),
     )
     return () => {
@@ -62,7 +71,7 @@ export function StudioPage() {
     return (
       <Notice text={t('open.signIn')}>
         <Link
-          href={loginPath(copyOf ? `${path}?from=${copyOf}` : path)}
+          href={loginPath(query.size > 0 ? `${path}?${query}` : path)}
           className={buttonClass('primary', 'lg')}
         >
           {t('publish.signInCta')}
@@ -83,6 +92,7 @@ export function StudioPage() {
       key={opening.saved?.id ?? NEW}
       opening={opening}
       signedIn={signedIn}
+      idea={idea}
       onAdded={(next) => {
         added.current = next
         navigate(`/create/${next}`, { replace: true })
