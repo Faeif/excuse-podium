@@ -1,4 +1,4 @@
 {
-  "free": { "connectorEdits": 100 },
-  "member": { "connectorEdits": 1000 }
+  "free": { "stories": 3, "connectorEdits": 100 },
+  "member": { "stories": 20, "connectorEdits": 1000 }
 }

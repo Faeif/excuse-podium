@@ -2,7 +2,7 @@ import { findStoryProblems } from '@ep/contracts'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'wouter'
-import { Button } from '../../ui/Button.tsx'
+import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
 import { useConnections } from '../connections/connectionsApi.ts'
 import { loginPath } from '../entry/returnPath.ts'
@@ -189,7 +189,18 @@ function StudioBar({ studio, problems, onPlay, onPublish, onRename }: StudioBarP
           {t(`save.${status}`)}
         </p>
       </div>
-      {status === 'failed' && (
+      {status === 'full' && (
+        // In a new tab, because this story is not saved anywhere yet.
+        <a
+          href="/settings?tab=plan"
+          target="_blank"
+          rel="noreferrer"
+          className={buttonClass('secondary', 'sm')}
+        >
+          {t('save.plans')}
+        </a>
+      )}
+      {(status === 'failed' || status === 'full') && (
         <Button size="sm" variant="secondary" onClick={() => void persist()}>
           {t('save.retry')}
         </Button>

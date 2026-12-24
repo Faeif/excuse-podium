@@ -398,7 +398,9 @@
       "groupAccount": "Account and play",
       "groupCreate": "Creating",
       "groupOther": "More",
-      "tabAgents": "Connected AI apps"
+      "tabAgents": "Connected AI apps",
+      "groupPlan": "Plan",
+      "tabPlan": "Plan and coins"
     },
     "privacy": {
       "badge": "PDPA & Voice Privacy",

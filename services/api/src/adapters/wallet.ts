@@ -51,6 +51,7 @@ interface LedgerRow {
   id: string
   delta_paid: number
   delta_promo: number
+  delta_ai_trial: number
   reason: string
   ref_id: string | null
   created_at: Date
@@ -311,7 +312,7 @@ export class PostgresWalletStore implements WalletStore {
     now: Date,
   ): Promise<WalletSnapshot> {
     const ledgerRes = await client.query<LedgerRow>(
-      `SELECT id, delta_paid, delta_promo, reason, ref_id, created_at
+      `SELECT id, delta_paid, delta_promo, delta_ai_trial, reason, ref_id, created_at
        FROM wallet_ledger
        WHERE user_id = $1
        ORDER BY created_at DESC
@@ -322,6 +323,7 @@ export class PostgresWalletStore implements WalletStore {
       id: r.id,
       deltaPaid: r.delta_paid,
       deltaPromo: r.delta_promo,
+      deltaAiTrial: r.delta_ai_trial,
       reason: r.reason,
       refId: r.ref_id,
       createdAt: r.created_at.toISOString(),

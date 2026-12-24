@@ -1,5 +1,5 @@
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
-import { Connections } from '@ep/contracts'
+import { Connections, PlanView } from '@ep/contracts'
 import { loadPlans } from '@ep/scenarios'
 import { getMigrations } from 'better-auth/db/migration'
 import { Pool } from 'pg'
@@ -238,5 +238,45 @@ describe.skipIf(!isLocal)('an AI app somebody connects', () => {
     const refused = await use(token, 'set_story', { story_id, title: 'after' })
     expect(refused).toMatchObject({ isError: true, text: expect.stringContaining('used up') })
     expect((await use(token, 'open_story', { story_id })).text).toContain('"title":"before"')
+  })
+
+  test('the monthly card makes room for more stories, buying coins does not', async () => {
+    const { token, cookie } = await connect()
+    const plan = async () =>
+      PlanView.parse(await (await call('/api/plan', { headers: { cookie } })).json())
+    const start = () => use(token, 'new_story', { locale: 'th', title: 'one more' })
+    const { free, member } = loadPlans()
+    for (let i = 0; i < free.stories; i++) expect((await start()).isError).toBeFalsy()
+    expect(await start()).toMatchObject({ isError: true, text: expect.stringContaining('keeps') })
+    expect(await plan()).toMatchObject({
+      plan: 'free',
+      stories: { used: free.stories, limit: free.stories },
+      edits: { used: free.stories, limit: free.connectorEdits },
+    })
+
+    const { rows } = await pool.query(`SELECT "userId" FROM "oauthConsent" WHERE id=$1`, [
+      (await connections(cookie)).apps[0]?.id,
+    ])
+    const userId = rows[0].userId
+    const wallets = new PostgresWalletStore(pool)
+    const bought = { userId, paidDelta: 950, vipPointsDelta: 149 }
+    await wallets.creditCoins({
+      ...bought,
+      reason: 'stripe:legend_149',
+      idempotencyKey: randomUUID(),
+    })
+    expect((await plan()).plan).toBe('free')
+    await wallets.creditCoins({
+      ...bought,
+      reason: 'stripe:pass_99',
+      idempotencyKey: randomUUID(),
+      extendPassDays: 31,
+    })
+    expect((await start()).isError).toBeFalsy()
+    const now = await plan()
+    expect(now).toMatchObject({ plan: 'member', stories: { limit: member.stories } })
+    expect(now.history.map(({ kind }) => kind)).toEqual(
+      expect.arrayContaining(['topup', 'membership', 'gift']),
+    )
   })
 })

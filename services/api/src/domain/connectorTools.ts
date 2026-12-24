@@ -16,6 +16,7 @@ export interface StoryDesk {
   linkTo: (id: string) => string
 }
 export class NoEditsLeftError extends Error {}
+export class NoRoomLeftError extends Error {}
 
 interface ConnectorOptions {
   desk: StoryDesk
@@ -99,12 +100,16 @@ function addReadingTools(server: McpServer, { desk, skills }: ConnectorOptions) 
 const NO_EDITS_LEFT =
   'the changes for this month are used up. Tell the person: they can go on by hand or with the chat in the studio, and a membership has more'
 
+const NO_ROOM_LEFT =
+  'this person already keeps as many stories as their plan allows. Change one of those, or ask them to delete one in the app; a membership has room for more'
+
 /** Runs something that counts as a change. */
 async function spendingAnEdit(run: () => Promise<CallToolResult>): Promise<CallToolResult> {
   try {
     return await run()
   } catch (error) {
     if (error instanceof NoEditsLeftError) return refuse(NO_EDITS_LEFT)
+    if (error instanceof NoRoomLeftError) return refuse(NO_ROOM_LEFT)
     throw error
   }
 }

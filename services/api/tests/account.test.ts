@@ -30,6 +30,26 @@ describe('GP-09 PDPA account summary & deletion routes', () => {
     expect(res.status).toBe(401)
   })
 
+  it('keeps the account when its membership could not be ended, so nobody pays for nothing', async () => {
+    const app = new Hono<{ Variables: { requestId: string } }>()
+    app.onError((_err, c) => c.json({}, 500))
+    let queries = 0
+    const connect = async () => {
+      queries += 1
+      throw new Error('must not be reached')
+    }
+    registerAccountRoutes(app, {
+      pool: { connect } as unknown as Pool,
+      getAuthUserId: async () => 'u1',
+      stripe: {
+        secretKey: 'sk_test_x',
+        fetchFn: async () => new Response('down', { status: 503 }),
+      },
+    })
+    expect((await app.request('/api/account/data', { method: 'DELETE' })).status).toBe(500)
+    expect(queries).toBe(0)
+  })
+
   it('genuinely deletes user rows from local PostgreSQL 16 under RLS', async () => {
     if (!isLocalPg(LOCAL_PG_URL)) return
     const pool = new Pool({ connectionString: LOCAL_PG_URL, max: 2 })

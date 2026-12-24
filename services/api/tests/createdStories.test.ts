@@ -10,12 +10,12 @@ import { deleteAllUserAccountData } from '../src/routes/account.ts'
 import {
   createdStorySource,
   findPartyStory,
-  MAX_STORIES_PER_USER,
   registerCreatedStoryRoutes,
 } from '../src/routes/createdStories.ts'
 import { registerSoloRoutes } from '../src/routes/solo.ts'
 
 const url = process.env.TEST_DATABASE_URL
+const ROOM = { busy: 3, others: 50 }
 const local = url && ['localhost', '127.0.0.1'].includes(new URL(url).hostname)
 
 const story = (title = 'เค้กวันเกิดแม่') => ({
@@ -59,6 +59,10 @@ describe.skipIf(!local)('stories people make', () => {
     pool,
     getAuthUserId: getUserId,
     createEnabled: true,
+    limitsOf: async (user) => ({
+      stories: user === busy ? ROOM.busy : ROOM.others,
+      connectorEdits: 1,
+    }),
     whyNot: async ({ tagline }) => (tagline === 'ห้ามผ่าน' ? 'sexual' : null),
   })
   registerSoloRoutes(app, {
@@ -242,11 +246,11 @@ describe.skipIf(!local)('stories people make', () => {
 
   test('bad input and too many stories are refused', async () => {
     expect((await call(owner, 'POST', 'my-stories', { title: 'x' })).status).toBe(400)
-    const keys = Array.from({ length: MAX_STORIES_PER_USER + 2 }, () => randomUUID())
+    const keys = Array.from({ length: ROOM.busy + 2 }, () => randomUUID())
     const statuses: number[] = []
     for (const key of keys)
       statuses.push((await call(busy, 'POST', 'my-stories', story(), key)).status)
-    expect(statuses.filter((status) => status === 201)).toHaveLength(MAX_STORIES_PER_USER)
+    expect(statuses.filter((status) => status === 201)).toHaveLength(ROOM.busy)
     expect(statuses.at(-1)).toBe(409)
   })
 

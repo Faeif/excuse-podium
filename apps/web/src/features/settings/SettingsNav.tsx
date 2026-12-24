@@ -17,6 +17,10 @@ const SETTINGS_GROUPS = [
     tabs: [{ id: 'agents', labelKey: 'pages.settings.tabAgents', sticker: 'sticker.pencil' }],
   },
   {
+    labelKey: 'pages.settings.groupPlan',
+    tabs: [{ id: 'plan', labelKey: 'pages.settings.tabPlan', sticker: 'coin.mic-39' }],
+  },
+  {
     labelKey: 'pages.settings.groupOther',
     tabs: [
       { id: 'safety', labelKey: 'pages.settings.tabSafety', sticker: 'sticker.shield' },

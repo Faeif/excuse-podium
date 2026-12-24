@@ -28,9 +28,7 @@ COPY package.json pnpm-workspace.yaml tsconfig.base.json ./
 COPY packages/contracts/package.json ./packages/contracts/package.json
 COPY packages/contracts/src ./packages/contracts/src
 COPY packages/assets/manifest.json ./packages/assets/manifest.json
-COPY packages/i18n/messages/en/library.json ./packages/i18n/messages/en/library.json
-COPY packages/i18n/messages/en/studio.json ./packages/i18n/messages/en/studio.json
-COPY packages/i18n/messages/th/studio.json ./packages/i18n/messages/th/studio.json
+COPY packages/i18n/messages ./packages/i18n/messages
 COPY packages/scenarios ./packages/scenarios
 COPY services/api/package.json services/api/tsconfig.json ./services/api/
 COPY services/api/src ./services/api/src

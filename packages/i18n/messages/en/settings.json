@@ -155,5 +155,56 @@
     "brokenTitle": "This link does not work",
     "broken": "Start connecting from your AI app again.",
     "toSettings": "See how to connect"
+  },
+  "plan": {
+    "heading": "Your plan",
+    "signIn": "Sign in to see your plan and coins",
+    "loading": "Loading…",
+    "failed": "This could not be loaded right now.",
+    "retry": "Try again",
+    "name": {
+      "free": "Free",
+      "member": "Front-Row Pass"
+    },
+    "until": "Good until {{date}}",
+    "manage": "Manage membership",
+    "manageNote": "Change your card, see receipts or cancel on Stripe’s page",
+    "manageFailed": "The page could not be opened. Try again.",
+    "manageNone": "There is no monthly membership that still charges you.",
+    "stories": "Stories you keep",
+    "edits": "Changes by AI apps this month",
+    "coins": "Coins",
+    "bought": "Bought",
+    "boughtNote": "For everything, never expire",
+    "bonus": "Bonus",
+    "bonusNote": "For playing, gone after 7 days without a new one",
+    "trial": "Story AI trial",
+    "trialNote": "Given once at the start",
+    "topUp": "Get coins",
+    "compare": "Choose a plan",
+    "perMonth": "{{price}} a month",
+    "noCost": "No cost",
+    "current": "Your plan now",
+    "join": "Join for {{price}} a month",
+    "notYet": "Joining is not possible right now",
+    "has": {
+      "stories": "Keep {{count}} stories",
+      "edits": "{{count}} changes a month by AI apps",
+      "free": "Edit by hand, play and publish without limits",
+      "coins": "{{coins}} coins every month, and {{daily}} more each day you collect them",
+      "cancel": "Cancel any time and keep the stories you have"
+    },
+    "history": "Latest",
+    "historyNone": "Nothing yet",
+    "kind": {
+      "topup": "Coins bought",
+      "membership": "Front-Row Pass",
+      "checkin": "Daily check-in",
+      "member-day": "Daily member coins",
+      "gift": "Gift",
+      "story-ai": "Story AI",
+      "voice": "Voices and live talk",
+      "other": "Other"
+    }
   }
 }
