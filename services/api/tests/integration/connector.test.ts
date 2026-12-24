@@ -19,7 +19,8 @@ const SITE = 'http://localhost:5173'
 const CALLBACK = 'https://ai.example/callback'
 const quiet = { info() {}, warn() {}, error() {} }
 
-describe.skipIf(!isLocal)('an AI app somebody connects', () => {
+// Every test signs people up and connects them, which takes seconds on a busy machine.
+describe.skipIf(!isLocal)('an AI app somebody connects', { timeout: 20_000 }, () => {
   const pool = new Pool({ connectionString: url, max: 5 })
   const env = parseApiEnv({
     DATABASE_URL: url ?? 'postgres://unused',

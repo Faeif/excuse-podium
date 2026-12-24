@@ -1,5 +1,6 @@
 import { assetUrl } from '@ep/assets'
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { Input } from '../../ui/Field.tsx'
 import { OwnPictures } from '../library/OwnPictures.tsx'
@@ -25,9 +26,14 @@ export function LibraryPicker({ kind, value, onPick, onClose }: LibraryPickerPro
   const items = (kind === 'backdrop' ? BACKDROPS : CHARACTERS)
     .map((id) => ({ id, name: name(libraryKey(id) as never) as string }))
     .filter((item) => item.name.toLowerCase().includes(search.trim().toLowerCase()))
+  // The browser says a dialog has closed a moment later, which would close one opened by then.
+  const close = () => {
+    dialog.current?.close()
+    flushSync(onClose)
+  }
   const pick = (id: string, title: string) => {
     onPick(id, title)
-    dialog.current?.close()
+    close()
   }
   return (
     <dialog
@@ -50,7 +56,7 @@ export function LibraryPicker({ kind, value, onPick, onClose }: LibraryPickerPro
         />
         <button
           type="button"
-          onClick={() => dialog.current?.close()}
+          onClick={close}
           className="min-h-11 shrink-0 cursor-pointer rounded-pill border-2 border-cream/30 px-4 font-display text-label font-bold hover:border-marquee focus-visible:outline-3 focus-visible:outline-cream"
         >
           {t('close')}

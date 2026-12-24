@@ -233,6 +233,33 @@ test('closing the import leaves the library open', async ({ page }) => {
   await expect(page.getByRole('dialog', { name: 'เลือกตัวละคร' })).toBeVisible()
 })
 
+test('the library opens again the moment it has closed', async ({ page }) => {
+  await page.goto('/create/new')
+  await page.getByRole('button', { name: 'ตัวละคร', exact: true }).first().click()
+  const swap = page.getByRole('button', { name: 'เปลี่ยนหน้าตา' })
+  await swap.click()
+  const picker = page.getByRole('dialog', { name: 'เลือกตัวละคร' })
+  // Sooner than any hand: before the browser has even said that it is closed.
+  await picker.evaluate(
+    (dialog, button) => {
+      new MutationObserver((_, watch) => {
+        watch.disconnect()
+        ;(button as HTMLElement).click()
+      }).observe(dialog.parentElement as Element, {
+        attributes: true,
+        childList: true,
+        subtree: true,
+        attributeFilter: ['open'],
+      })
+    },
+    await swap.elementHandle(),
+  )
+  await picker.getByRole('listitem').nth(2).getByRole('button').click()
+  await expect(picker).toBeVisible()
+  await page.waitForTimeout(300)
+  await expect(picker).toBeVisible()
+})
+
 test('deleting one that a story uses names the story first', async ({ page }) => {
   await library(page, { usedIn: ['เค้กของแม่'] })
   await openMine(page)

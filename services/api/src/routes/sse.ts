@@ -14,6 +14,7 @@ import {
   type SseSubscriber,
 } from '../adapters/pubsub.ts'
 import { applyHostPhaseAction, type HostPhaseAction, markDefendantReady } from '../domain/fsm.ts'
+import { followStory, type StoryMaps } from '../domain/roomStory.ts'
 import {
   extractBearerToken,
   type PlayerTokenClaims,
@@ -34,6 +35,7 @@ export type RoomRealtimeDeps = {
   onResultsReached?: (snapshot: RoomSnapshot, hostUserId: string) => Promise<void> | void
   pingIntervalMs?: number
   maxConnectionsPerIp?: number
+  storyMaps?: StoryMaps
 }
 
 const PhaseActionBody = z.discriminatedUnion('kind', [
@@ -156,6 +158,7 @@ async function commitWithRetry(
     }
 
     if (snapshot.phase === 'RESULTS' && next.phase === 'LOBBY') {
+      if (deps.storyMaps) next = await followStory(next, snapshot, deps.storyMaps)
       // A phase event cannot say that seats and scores changed, so send the whole room too.
       const { code: roomCode, seq, serverNow } = next
       extraEvents.push({ type: 'room.snapshot', roomCode, seq, serverNow, snapshot: next })

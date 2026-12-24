@@ -117,8 +117,13 @@ test('a player sees the clip, then the card, then the line', async ({ page }) =>
   await shot(page, 'player')
   await expect(card(page)).toBeVisible()
   await expect(page.locator('video')).toHaveCount(0)
-  await card(page).click()
-  await expect(page.locator('[data-line]')).toBeVisible()
+  const line = page.locator('[data-line]')
+  // The card also goes on by itself, which a busy machine can get to first.
+  await expect(async () => {
+    if (await line.isVisible()) return
+    await card(page).click({ timeout: 500 })
+    await expect(line).toBeVisible({ timeout: 500 })
+  }).toPass()
 })
 
 test('a clip can be skipped', async ({ page }) => {

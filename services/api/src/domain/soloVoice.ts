@@ -1,9 +1,10 @@
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { Locale, type SoloTurnResponse } from '@ep/contracts'
-import type { StoryVoices } from '@ep/scenarios'
+import type { SoloStory, StoryVoices } from '@ep/scenarios'
 import { z } from 'zod'
 import { SONIOX_TTS_REST_URL } from './liveTalk.ts'
+import { questionAt } from './soloJudge.ts'
 import { SONIOX_TTS_MODEL } from './voice.ts'
 
 export const SOLO_VOICE_SAMPLE_RATE = 24_000
@@ -79,6 +80,20 @@ export function voiceBeats(
     }
   })
 }
+
+/** The lines the story itself brings, which are worth keeping once spoken. */
+export const writtenLines = (story: SoloStory) =>
+  new Set(
+    story.nodes.flatMap((node) => {
+      if (node.kind === 'scene') return node.lines.map(({ say }) => say)
+      const question = questionAt(node)
+      if (!question) return []
+      const { options, say } = question
+      return [...options, ...(say ? [say.believed, say.doubted] : [])].flatMap(
+        ({ reply }) => reply?.say ?? [],
+      )
+    }),
+  )
 
 /** Changes with the words, the voice or the model, so an edited line is spoken again. */
 export function spokenLineFile({ text, voice, locale }: SpokenLine): string {

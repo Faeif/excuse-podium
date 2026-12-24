@@ -21,7 +21,8 @@
     "startFailed": "Could not start the show. Please try again.",
     "offlineBadge": "Offline",
     "qrAlt": "QR Code to join room {{code}}",
-    "scoring": "Winner: judges {{judges}}% · votes {{votes}}%"
+    "scoring": "Winner: judges {{judges}}% · votes {{votes}}%",
+    "tickerStory": "★ {{stage}} ★ The best excuse of each round moves the story, and every vote counts ★"
   },
   "phone": {
     "joinTitle": "Join Room",

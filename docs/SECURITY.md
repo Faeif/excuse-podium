@@ -100,6 +100,14 @@ Effects of a story (`effects[].code`) are untrusted code, whether a person or th
 - `adult` on a story is set only by its creator in the publish dialog; no AI tool can set it. The API lets a published story with it be played, spoken to or copied only by an account that said it is 18 or older (`requireAdult`). Rooms refuse such a story, as players there have no account.
 - The birthday is asked once, is never sent back to the browser, cannot be changed and goes with the account. Anyone can still lie about it, which is why explicit content is refused at every level.
 
+## Public page of stories
+
+- A story gets on the page only after a person listed in `STORY_REVIEWERS` let that exact version through. A new version waits again, and a decision about a version that is no longer the newest is refused.
+- Reviewers are named by account id, never by e-mail: addresses are not confirmed yet, so anyone could sign up with somebody else's.
+- Everyone else gets 404 from the reviewing routes. The browser page shows the script and the code of own effects as plain text.
+- Anyone may report. The database keeps a keyed fingerprint of the account or address, only to count each person once. Three people take a story off the page until somebody has looked.
+- `blocked` closes a story everywhere: page, link, solo play, new rooms and copies.
+
 ## 6. Voice clips and personal data
 
 - Uploads use a signed URL that allows `PUT` only, restricts `Content-Type` to **`audio/webm`, `audio/ogg`, or `audio/mp4`** (iOS Safari MediaRecorder outputs `audio/mp4`), caps size at `1 MB`, and expires in `60 s`.

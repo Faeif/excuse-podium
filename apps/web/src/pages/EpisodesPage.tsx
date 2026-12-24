@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { type StageView, stages } from '../content.ts'
 import { CatalogBrowser } from '../features/catalog/CatalogBrowser.tsx'
+import { MadeShelf } from '../features/community/MadeShelf.tsx'
 import { CastAvatar, castPortrait, EpisodeBanner } from '../features/episodes/EpisodeCast.tsx'
 import { ModePills } from '../features/episodes/ModePills.tsx'
 import { RoomSetup } from '../features/room-setup/RoomSetup.tsx'
@@ -56,6 +57,8 @@ export function EpisodesPage() {
             ))}
           </div>
         </section>
+
+        <MadeShelf />
 
         <CatalogBrowser />
       </div>

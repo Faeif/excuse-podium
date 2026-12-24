@@ -73,6 +73,27 @@ test('a story is written, saved by itself and published', async ({ page }) => {
   await expect(page.getByText(`/s/${SLUG}`)).toBeVisible()
 })
 
+test('a published story asks for the public page and is taken off it again', async ({ page }) => {
+  await account(page, { finished: true })
+  await page.route(`**/api/my-stories/${ID}/listing`, (route) => {
+    const state = route.request().method() === 'PUT' ? 'waiting' : 'link'
+    return route.fulfill({ json: { state, reason: null } })
+  })
+  await page.goto('/create/new')
+  await writeWholeStory(page)
+  await page.getByRole('button', { name: /^เผยแพร่/ }).click()
+  await expect(page.getByText('หน้ารวมเรื่องจากผู้เล่น')).toHaveCount(0)
+  await page.getByRole('button', { name: 'เผยแพร่และรับลิงก์' }).click()
+  await page.getByRole('button', { name: 'ขอขึ้นหน้ารวม' }).click()
+  await expect(page.getByText('รอคนอ่าน')).toBeVisible()
+  if (process.env.SHOT_DIR)
+    await page.screenshot({
+      path: `${process.env.SHOT_DIR}/listing-${test.info().project.name}.png`,
+    })
+  await page.getByRole('button', { name: 'ไม่เอาขึ้นหน้ารวมแล้ว' }).click()
+  await expect(page.getByRole('button', { name: 'ขอขึ้นหน้ารวม' })).toBeVisible()
+})
+
 test('a story only fit for adults is marked before it goes out', async ({ page }) => {
   const stored = await account(page, { finished: true })
   await page.route(`**/api/my-stories/${ID}/publish`, (route) =>

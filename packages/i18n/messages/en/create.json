@@ -61,5 +61,62 @@
     "born": "Birthday",
     "confirm": "Confirm",
     "once": "Asked once and cannot be changed. Nobody sees your birthday."
+  },
+  "wall": {
+    "heading": "Stories from players",
+    "subtitle": "Somebody read every story here before it went up",
+    "all": "See all",
+    "create": "Make my own",
+    "more": "Show more",
+    "loading": "Loading stories…",
+    "failed": "The stories did not load. Try opening this page again",
+    "empty": "No stories here yet. Yours can be the first",
+    "plays": "Plays: {{count}}"
+  },
+  "report": {
+    "open": "Report this story",
+    "heading": "Report this story",
+    "kind": "What is wrong?",
+    "kinds": {
+      "sexual": "Sexual",
+      "violent": "Violent",
+      "hateful": "Hateful",
+      "realPerson": "About a real person",
+      "stolen": "Someone else's work",
+      "other": "Something else"
+    },
+    "note": "Tell us more (optional)",
+    "send": "Send report",
+    "sent": "Got it, thank you. Somebody will look at this story",
+    "failed": "That did not go through. Try again"
+  },
+  "listing": {
+    "heading": "Stories from players",
+    "link": "Only people with the link can open it. Ask for a place on the public page and somebody will read it first",
+    "waiting": "Waiting to be read. The link keeps working",
+    "listed": "It is on the public page. After an update somebody has to read it again",
+    "refused": "It cannot go on the public page yet. Change and update it, then ask again. The link keeps working",
+    "blocked": "This story has been closed. Nobody can open it",
+    "ask": "Ask for the public page",
+    "leave": "Take it off the public page",
+    "failed": "That did not work. Try again"
+  },
+  "review": {
+    "heading": "Stories to review",
+    "empty": "Nothing is waiting",
+    "loading": "Loading…",
+    "failed": "That did not load. Try opening this page again",
+    "asked": "Wants the public page",
+    "onlyReported": "Reported",
+    "hasCode": "Has effect code",
+    "reports": "Reports",
+    "read": "Read the whole script",
+    "reason": "Reason (the creator sees it)",
+    "list": "Put it on the page",
+    "keep": "All fine, close reports",
+    "play": "Open the story page",
+    "refuse": "Keep it off",
+    "block": "Close it everywhere",
+    "changed": "That did not work. The creator may have changed the story or taken it back. Open this page again and retry"
   }
 }

@@ -13,6 +13,7 @@ from pydantic import (
     BaseModel,
     ConfigDict,
     Field,
+    JsonValue,
     StrictBool,
     StrictFloat,
     StrictInt,
@@ -401,6 +402,8 @@ class RoomSnapshotContract(_StrictContractModel):
     locale: Locale
     stageId: SlugText
     customEpisode: SharedEpisodeContract | None = None
+    # Only the API moves the story along; the worker hands it back untouched.
+    story: dict[str, JsonValue] | None = None
     situationId: SlugText | None = None
     twistId: SlugText | None = None
     phase: RoomPhase
@@ -423,7 +426,7 @@ class RoomSnapshotContract(_StrictContractModel):
     episodeRun: EpisodeRunStateContract | None
     rules: GameRulesContract
 
-    @field_validator("customEpisode", "situationId", "twistId", mode="before")
+    @field_validator("customEpisode", "story", "situationId", "twistId", mode="before")
     @classmethod
     def reject_explicit_null_round_content(cls, value: object) -> object:
         if value is None:

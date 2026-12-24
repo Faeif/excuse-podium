@@ -22,6 +22,7 @@ import { catalogRoomEpisode } from '@ep/scenarios'
 import type { Hono } from 'hono'
 import type { RedisRoomStore } from '../adapters/pubsub.ts'
 import { prepareDisplayName } from '../domain/displayName.ts'
+import { openStory, type StoryMaps } from '../domain/roomStory.ts'
 import {
   extractBearerToken,
   generateRoomCode,
@@ -42,6 +43,7 @@ export type RoomRouteDeps = {
   joinRateLimitPerMin?: number
   findEpisode?: (shareSlug: string) => Promise<CustomEpisode | null>
   findStory?: (slug: string) => Promise<PartyStory | null>
+  storyMaps?: StoryMaps
 }
 
 const PLAYER_TOKEN_TTL_SEC = 4 * 60 * 60
@@ -118,8 +120,16 @@ function allocateSeat(
 
 /** Block titles would give the plot away, and nobody in the room needs them. */
 async function loadCreatedEpisode(deps: RoomRouteDeps, stageId: string, locale: Locale) {
-  const story = catalogRoomEpisode(stageId, locale) ?? (await deps.findStory?.(stageId))
-  if (story) return { customEpisode: story.episode, directorNotes: story.directorNotes }
+  const written = catalogRoomEpisode(stageId, locale)
+  const story = written ?? (await deps.findStory?.(stageId))
+  if (story) {
+    const { episode: customEpisode, directorNotes } = story
+    return {
+      customEpisode,
+      directorNotes,
+      map: written ? null : await deps.storyMaps?.find(stageId),
+    }
+  }
   const episode = await deps.findEpisode?.(stageId)
   const shared = SharedEpisode.safeParse(episode)
   if (!episode || !shared.success) throw new AppError(400, 'BAD_REQUEST')
@@ -213,7 +223,7 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
     const nowMs = Date.now()
     for (let attempt = 0; attempt < CREATE_CODE_ATTEMPTS; attempt++) {
       const code = generateRoomCode()
-      const snapshot = buildInitialSnapshot({
+      const room = buildInitialSnapshot({
         code,
         stageId: parsed.data.stageId,
         customEpisode: created?.customEpisode,
@@ -227,6 +237,10 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
         },
         nowMs,
       })
+      const snapshot =
+        created?.map && deps.storyMaps
+          ? await openStory(room, created.map, deps.storyMaps.speak)
+          : room
       if (await deps.store.createRoom(snapshot, created?.directorNotes)) {
         return c.json({ roomCode: code, snapshot }, 201)
       }

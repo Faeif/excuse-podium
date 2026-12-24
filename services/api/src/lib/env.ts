@@ -51,6 +51,11 @@ const RawEnv = z
     GCS_SIGNER_EMAIL: z.string().trim().optional(),
     GCS_SIGNER_PRIVATE_KEY: z.string().trim().optional(),
     STORY_VOICE_BUCKET: z.string().trim().optional(),
+    /** Account ids, joined by `+`, of the people who review stories for the public page. */
+    STORY_REVIEWERS: z
+      .string()
+      .default('')
+      .transform((ids) => ids.split('+').filter(Boolean)),
     GCP_PROJECT_ID: z.string().trim().optional(),
     PUBSUB_GAME_ENDED_TOPIC: z.string().trim().default('game-ended'),
     LIVEKIT_URL: z.string().trim().optional(),
