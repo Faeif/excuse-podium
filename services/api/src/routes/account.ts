@@ -122,6 +122,9 @@ export async function deleteAllUserAccountData(
       const r = await client.query('DELETE FROM created_stories WHERE author_id=$1', [userId])
       deleted.customEpisodes += r.rowCount ?? 0
     }
+    if (await tableExists(client, 'public.ai_usage')) {
+      await client.query('DELETE FROM ai_usage WHERE user_id = $1', [userId])
+    }
     if (await tableExists(client, 'public.custom_episodes')) {
       const r = await client.query('DELETE FROM custom_episodes WHERE owner_user_id = $1', [userId])
       deleted.customEpisodes += r.rowCount ?? 0

@@ -27,11 +27,14 @@ ENV PORT=8080
 COPY package.json pnpm-workspace.yaml tsconfig.base.json ./
 COPY packages/contracts/package.json ./packages/contracts/package.json
 COPY packages/contracts/src ./packages/contracts/src
+COPY packages/assets/manifest.json ./packages/assets/manifest.json
+COPY packages/i18n/messages/en/library.json ./packages/i18n/messages/en/library.json
 COPY packages/scenarios/package.json ./packages/scenarios/package.json
 COPY packages/scenarios/src ./packages/scenarios/src
 COPY packages/scenarios/catalog ./packages/scenarios/catalog
 COPY packages/scenarios/rules.json ./packages/scenarios/rules.json
 COPY packages/scenarios/spend.json ./packages/scenarios/spend.json
+COPY packages/scenarios/story-chat.json ./packages/scenarios/story-chat.json
 COPY packages/scenarios/comment-filter.json ./packages/scenarios/comment-filter.json
 COPY packages/scenarios/deck ./packages/scenarios/deck
 COPY packages/scenarios/prompts ./packages/scenarios/prompts

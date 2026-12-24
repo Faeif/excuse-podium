@@ -41,6 +41,8 @@ const RawEnv = z
     GEMINI_API_KEY: z.string().trim().optional(),
     GEMINI_MODEL: z.string().trim().default('gemini-3.5-flash-lite'),
     OPENROUTER_API_KEY: z.string().trim().optional(),
+    /** The story chat's own key, so that writers cannot use up what games need. */
+    OPENROUTER_CHAT_API_KEY: z.string().trim().optional(),
     OPENROUTER_MODEL: z.string().trim().default('google/gemini-3.1-flash-lite'),
     OPENROUTER_FALLBACK_MODEL: z.string().trim().default('anthropic/claude-haiku-5.5'),
     VOICE_MODE: z.enum(['mock', 'soniox']).default('mock'),

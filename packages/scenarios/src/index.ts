@@ -18,6 +18,7 @@ export * from './catalogRoom.ts'
 export * from './prompts.ts'
 export * from './soloStory.ts'
 export * from './spend.ts'
+export * from './storyChat.ts'
 export * from './storyCopy.ts'
 export * from './voices.ts'
 export const SCENARIOS_DIR = fileURLToPath(new URL('..', import.meta.url))

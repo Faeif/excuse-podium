@@ -1,0 +1,30 @@
+{
+  "usdPerCoin": 0.002222,
+  "dailyUsd": 0.5,
+  "maxRounds": 8,
+  "budgetCoins": { "min": 5, "default": 60, "max": 500 },
+  "messagesPerHour": 40,
+  "defaultModel": "openai/gpt-6-luna",
+  "recommended": [
+    "openai/gpt-6-luna",
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.8-flash",
+    "anthropic/claude-sonnet-5.6",
+    "openai/gpt-6.2-sol",
+    "anthropic/claude-opus-5.6"
+  ],
+  "typicalTokens": {
+    "edit": { "input": 20000, "output": 1500 },
+    "story": { "input": 150000, "output": 12000 }
+  },
+  "recipes": {
+    "caught": "Someone catches the player red-handed at home or at work. 4 scenes. One meter: how much they believe the player. The proof of guilt lies in plain sight, and a side character nearly gives it away.",
+    "whodunit": "Something has gone missing or been ruined and the player looks guilty. 5 scenes. Three suspects, each with a reason. Meters: suspicion and evidence. The real culprit can be worked out from what they say.",
+    "love-triangle": "Two people turn up for the same date, or the same person. 5 scenes. One meter for each of the two. It must be possible to end with either of them, with both angry, or with a surprise.",
+    "ghost": "A night with something that should not be there. 5 scenes. Meters: courage and how much the ghost likes you. It is funny more than frightening, and the ghost has a very human problem.",
+    "court": "A silly case is treated like a great trial. 5 scenes: charge, witness, evidence, closing words, verdict. Meters: the judge's patience and the audience. The strangest witness decides it.",
+    "survive": "Stuck somewhere with the wrong people and little time. 5 scenes. Meters: supplies and trust. Every choice costs something, and an early choice comes back later through `picked`.",
+    "leaked-chat": "A private chat was sent to the wrong group. 4 scenes. Meter: how much of it people already read. Characters quote the messages out loud, and every excuse makes one of them sound worse.",
+    "our-gang": "The player's own group of friends, with the true story they typed. 4 scenes. Use the names and habits from their text for the characters. Exaggerate what happened, but never be cruel."
+  }
+}

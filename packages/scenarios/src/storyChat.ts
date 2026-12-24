@@ -1,0 +1,27 @@
+import { readFileSync } from 'node:fs'
+import { RECIPE_IDS } from '@ep/contracts'
+import { z } from 'zod'
+
+const Usd = z.number().positive()
+const Count = z.number().int().positive()
+const Tokens = z.strictObject({ input: Count, output: Count })
+
+export const StoryChatRules = z.strictObject({
+  /** What a coin is worth in AI cost. */
+  usdPerCoin: Usd,
+  dailyUsd: Usd,
+  maxRounds: Count,
+  budgetCoins: z.strictObject({ min: Count, default: Count, max: Count }),
+  messagesPerHour: Count,
+  defaultModel: z.string(),
+  recommended: z.array(z.string()).min(1),
+  /** For the price shown before anything is sent. */
+  typicalTokens: z.strictObject({ edit: Tokens, story: Tokens }),
+  recipes: z.record(z.enum(RECIPE_IDS), z.string().min(1)),
+})
+export type StoryChatRules = z.infer<typeof StoryChatRules>
+
+export const loadStoryChatRules = (): StoryChatRules =>
+  StoryChatRules.parse(
+    JSON.parse(readFileSync(new URL('../story-chat.json', import.meta.url), 'utf8')),
+  )
