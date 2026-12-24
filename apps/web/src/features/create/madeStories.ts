@@ -54,6 +54,9 @@ const when = (header: 'If-Match' | 'If-None-Match', id: string) => {
   return version ? { [header]: version } : undefined
 }
 
+/** Changes with every change of the story, wherever it was made. */
+export const versionOf = (id: string) => seen.get(id) ?? null
+
 export const mine = (id: string) => `/api/my-stories/${encodeURIComponent(id)}`
 
 export const fetchMyStory = async (id: string) => SavedStory.parse(await call(mine(id)))

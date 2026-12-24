@@ -136,7 +136,21 @@
           "Sign in and allow it"
         ]
       }
-    }
+    },
+    "isNew": "{{name}} is connected and ready",
+    "isNewHint": "Start a new chat in that app and type, for example, “Write a story in Excuse Podium about a cat that ate the birthday cake”",
+    "connected": "Connected",
+    "atWork": "At work",
+    "unused": "Not used yet. Start a new chat in that app and ask away.",
+    "since": "Connected on {{date}}",
+    "did": {
+      "reading": "read a story",
+      "testing": "played through a story",
+      "starting": "started a story",
+      "writing": "changed a story"
+    },
+    "lastDid": "Last {{did}} {{title}} · {{ago}}",
+    "openStory": "Open this story"
   },
   "connect": {
     "title": "Let {{app}} help write your stories?",

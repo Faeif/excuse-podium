@@ -1,13 +1,16 @@
 import type { ConnectedApp, Connections } from '@ep/contracts'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { useSession } from '../../lib/auth-client.ts'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
 import { Choice } from '../../ui/Choice.tsx'
+import { Logo } from '../../ui/Logo.tsx'
+import { logoOfSite } from '../../ui/makers.ts'
 import { loginPath } from '../entry/returnPath.ts'
 import { Allowance } from '../plan/Allowance.tsx'
+import { AppStatus, ago } from './AppStatus.tsx'
 import { disconnectApp, useConnections } from './connectionsApi.ts'
 
 const GUIDES = ['claude', 'claudeCode', 'chatgpt', 'other'] as const
@@ -69,6 +72,9 @@ function Heading() {
 
 function AppList({ apps, onChanged }: { apps: ConnectedApp[]; onChanged: () => Promise<void> }) {
   const { t } = useTranslation('settings')
+  // The ones that were there when the page opened are nothing new.
+  const known = useRef(new Set(apps.map(({ id }) => id)))
+  const added = apps.find(({ id }) => !known.current.has(id))
   if (apps.length === 0) {
     return (
       <p className="rounded-md border-2 border-dashed border-cream/25 p-4 text-body text-cream-dim">
@@ -77,11 +83,26 @@ function AppList({ apps, onChanged }: { apps: ConnectedApp[]; onChanged: () => P
     )
   }
   return (
-    <ul className="flex flex-col divide-y-2 divide-cream/10">
-      {apps.map((app) => (
-        <AppRow key={app.id} app={app} onChanged={onChanged} />
-      ))}
-    </ul>
+    <>
+      <div role="status">
+        {added && (
+          <div className="flex items-start gap-3 rounded-md border-3 border-saved bg-ink p-4">
+            <Logo id={logoOfSite(added.site)} className="size-8" />
+            <div>
+              <p className="font-display text-lead font-bold text-saved">
+                {t('agents.isNew', { name: added.name })}
+              </p>
+              <p className="text-body text-cream">{t('agents.isNewHint')}</p>
+            </div>
+          </div>
+        )}
+      </div>
+      <ul className="flex flex-col divide-y-2 divide-cream/10">
+        {apps.map((app) => (
+          <AppRow key={app.id} app={app} onChanged={onChanged} />
+        ))}
+      </ul>
+    </>
   )
 }
 
@@ -101,10 +122,21 @@ function AppRow({ app, onChanged }: { app: ConnectedApp; onChanged: () => Promis
   }
   return (
     <li className="flex flex-wrap items-center justify-between gap-3 py-3">
-      <div className="min-w-0">
-        <p className="font-display text-lead font-bold wrap-anywhere text-cream">{app.name}</p>
+      <span className="flex size-12 shrink-0 items-center justify-center rounded-md bg-ink text-cream">
+        <Logo id={logoOfSite(app.site)} className="size-6" />
+      </span>
+      <div className="min-w-0 flex-1 basis-48">
+        <p className="flex flex-wrap items-center gap-x-3 font-display text-lead font-bold wrap-anywhere text-cream">
+          {app.name}
+          <AppStatus app={app} />
+        </p>
+        <LastDeed last={app.last} />
         <p className="text-small wrap-anywhere text-cream-dim">
-          {[app.site, t(app.canEdit ? 'agents.canEdit' : 'agents.canRead'), since].join(' · ')}
+          {[
+            app.site,
+            t(app.canEdit ? 'agents.canEdit' : 'agents.canRead'),
+            t('agents.since', { date: since }),
+          ].join(' · ')}
         </p>
         {step === 'failed' && (
           <p role="alert" className="text-small font-bold text-onair">
@@ -131,6 +163,27 @@ function AppRow({ app, onChanged }: { app: ConnectedApp; onChanged: () => Promis
         </Button>
       )}
     </li>
+  )
+}
+
+function LastDeed({ last }: Pick<ConnectedApp, 'last'>) {
+  const { t, i18n } = useTranslation('settings')
+  if (!last) return <p className="text-body text-cream">{t('agents.unused')}</p>
+  const { did, story, at } = last
+  return (
+    <p className="text-body wrap-anywhere text-cream">
+      {did &&
+        t('agents.lastDid', {
+          did: t(`agents.did.${did}`),
+          title: story?.title ?? '',
+          ago: ago(at, i18n.language),
+        })}{' '}
+      {story && (
+        <Link href={`/create/${story.id}`} className="font-bold text-marquee underline">
+          {t('agents.openStory')}
+        </Link>
+      )}
+    </p>
   )
 }
 

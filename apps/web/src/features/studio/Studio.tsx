@@ -1,10 +1,13 @@
-import { findStoryProblems } from '@ep/contracts'
+import { type ConnectedApp, findStoryProblems } from '@ep/contracts'
 import { type CSSProperties, useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'wouter'
 import { Button, buttonClass } from '../../ui/Button.tsx'
+import { Logo } from '../../ui/Logo.tsx'
+import { logoOfSite } from '../../ui/makers.ts'
 import { Splitter } from '../../ui/Splitter.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
+import { Dot } from '../connections/AppStatus.tsx'
 import { useConnections } from '../connections/connectionsApi.ts'
 import { loginPath } from '../entry/returnPath.ts'
 import { useLibrary } from '../library/libraryApi.ts'
@@ -152,6 +155,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
           asPhone={spot.asPhone}
           onPhone={() => goTo({ asPhone: !spot.asPhone })}
           onHelp={() => setHelping(true)}
+          apps={typeof connections === 'object' ? connections.apps : null}
         />
         <main
           style={{ '--dock': `${studioDock}px`, '--panel': `${studioPanel}px` } as CSSProperties}
@@ -236,6 +240,8 @@ interface StudioBarProps {
   asPhone: boolean
   onPhone: () => void
   onHelp: () => void
+  /** Nothing while it is not known, or without an account. */
+  apps: ConnectedApp[] | null
 }
 
 const NEEDS_CARE = ['failed', 'full', 'refused', 'not-on-device']
@@ -249,9 +255,11 @@ function StudioBar({
   asPhone,
   onPhone,
   onHelp,
+  apps,
 }: StudioBarProps) {
-  const { t } = useTranslation('studio')
-  const { story, status, undo, redo, persist } = studio
+  const { t, i18n } = useTranslation('studio')
+  const { story, status, savedAt, undo, redo, persist } = studio
+  const time = savedAt?.toLocaleTimeString(i18n.language, { timeStyle: 'short' })
   const isStuck = NEEDS_CARE.includes(status)
   return (
     <header className="flex items-center gap-1 border-b-2 border-cream/10 p-2 lg:gap-2 lg:px-4">
@@ -276,7 +284,7 @@ function StudioBar({
           role="status"
           className={`truncate text-caption ${isStuck ? 'font-bold text-onair' : 'text-cream-dim'}`}
         >
-          {t(`save.${status}`)}
+          {status === 'saved' && time ? t('save.savedAt', { time }) : t(`save.${status}`)}
         </p>
       </div>
       {status === 'full' && (
@@ -295,6 +303,7 @@ function StudioBar({
           {t('save.retry')}
         </Button>
       )}
+      {apps && <AppChip apps={apps} story={studio.saved?.id} />}
       <IconButton label={t('bar.undo')} disabled={!undo} onClick={() => undo?.()}>
         ↶
       </IconButton>
@@ -329,6 +338,30 @@ function StudioBar({
         )}
       </Button>
     </header>
+  )
+}
+
+/** Which AI app is connected, and whether it is at this story right now. */
+function AppChip({ apps, story }: { apps: ConnectedApp[]; story: string | undefined }) {
+  const { t } = useTranslation('studio')
+  const atWork = apps.find(({ last }) => last?.isAtWork && last.story?.id === story)
+  const app = atWork ?? apps[0]
+  const label = !app
+    ? t('bar.connect')
+    : t(atWork ? 'bar.appAtWork' : 'bar.app', { name: app.name })
+  return (
+    <a
+      href="/settings?tab=agents"
+      target="_blank"
+      rel="noreferrer"
+      aria-label={label}
+      title={label}
+      className={`flex min-h-11 min-w-0 items-center gap-2 rounded-pill px-2 font-display text-caption font-bold hover:bg-ink-soft focus-visible:outline-3 focus-visible:outline-cream ${atWork ? 'text-saved' : 'text-cream-dim max-lg:hidden'}`}
+    >
+      <Logo id={app ? logoOfSite(app.site) : 'mcp'} />
+      {app && <Dot isAtWork={atWork !== undefined} />}
+      <span className="max-w-48 truncate max-xl:hidden">{label}</span>
+    </a>
   )
 }
 

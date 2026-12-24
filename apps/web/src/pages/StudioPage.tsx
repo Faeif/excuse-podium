@@ -8,7 +8,8 @@ import { copyStory, fetchMyStory } from '../features/create/madeStories.ts'
 import { loginPath } from '../features/entry/returnPath.ts'
 import { forgetIdea, readIdea } from '../features/story-chat/chatLog.ts'
 import { Studio } from '../features/studio/Studio.tsx'
-import { type Opening, readLocalDraft } from '../features/studio/useStudio.ts'
+import { readLocalDraft, withUnsaved } from '../features/studio/unsavedDraft.ts'
+import type { Opening } from '../features/studio/useStudio.ts'
 import { useSession } from '../lib/auth-client.ts'
 import { Button, buttonClass, StageFrame } from '../ui/index.ts'
 
@@ -23,8 +24,7 @@ async function open(
   copy: BlankCopy,
 ): Promise<Opening> {
   if (id !== NEW) {
-    const saved = await fetchMyStory(id)
-    return { story: saved.draft, saved }
+    return withUnsaved(await fetchMyStory(id))
   }
   if (copyOf) return { story: await copyStory(copyOf, locale), saved: null }
   const left = hasIdea ? null : readLocalDraft()

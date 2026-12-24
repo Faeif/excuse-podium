@@ -28,7 +28,10 @@
     "tabs": "Parts of the story",
     "asPhone": "Phone view",
     "panelWidth": "Width of the editing panel",
-    "dockHeight": "Height of the part under the stage"
+    "dockHeight": "Height of the part under the stage",
+    "app": "{{name}} is connected",
+    "appAtWork": "{{name}} is changing this story",
+    "connect": "Connect an AI app"
   },
   "save": {
     "new": "Start writing. It saves itself.",
@@ -37,12 +40,13 @@
     "waiting": "Edited…",
     "saving": "Saving…",
     "saved": "Saved",
-    "failed": "Not saved",
+    "failed": "Not saved yet, trying again",
     "full": "You keep as many stories as your plan allows. This one is not saved yet.",
     "refused": "Some words are not allowed. It saves once they are changed.",
     "retry": "Try again",
     "elsewhere": "Updated from elsewhere. You can undo it.",
-    "plans": "See plans"
+    "plans": "See plans",
+    "savedAt": "Saved automatically {{time}}"
   },
   "stage": {
     "label": "Stage",
@@ -337,12 +341,14 @@
       "heading": "Pick an AI model",
       "search": "Search models",
       "best": "Recommended",
-      "all": "All",
       "price": "Change ~{{edit}} · story ~{{story}}",
       "unit": "Numbers are estimated coins. Pricier models tend to write better",
       "budget": "At most per message",
       "budgetText": "{{count}} coins",
-      "none": "No model by that name"
+      "none": "No model by that name",
+      "cheap": "Cheapest",
+      "shelves": "Kinds of AI models",
+      "thinks": "can think longer"
     },
     "goOn": "Go on",
     "goOnOrder": "Go on from where you stopped and finish it",

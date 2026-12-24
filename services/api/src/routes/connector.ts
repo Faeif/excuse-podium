@@ -5,14 +5,17 @@ import { loadSkills, loadStoryChatRules } from '@ep/scenarios'
 import { type AuthInfo, createMcpHandler } from '@modelcontextprotocol/server'
 import type { Hono } from 'hono'
 import type { Pool, PoolClient } from 'pg'
+import { z } from 'zod'
 import english from '../../../../packages/i18n/messages/en/studio.json' with { type: 'json' }
 import thai from '../../../../packages/i18n/messages/th/studio.json' with { type: 'json' }
 import {
   countEdit,
+  type Deed,
   disconnectApp,
   editsThisMonth,
   isStillConnected,
   listApps,
+  noteDeed,
 } from '../adapters/connections.ts'
 import { withUserScope } from '../adapters/postgres.ts'
 import {
@@ -85,6 +88,30 @@ function storyDesk(pool: Pool, user: string, origin: string, limitsOf: Limits): 
   }
 }
 
+const ToolCall = z.object({
+  method: z.literal('tools/call'),
+  params: z.object({
+    name: z.string(),
+    arguments: z.object({ story_id: z.uuid().nullable().catch(null) }).catch({ story_id: null }),
+  }),
+})
+const DEEDS: Record<string, Deed['did']> = {
+  list_stories: 'reading',
+  open_story: 'reading',
+  find_pictures: 'reading',
+  read_skill: 'reading',
+  play_test: 'testing',
+  new_story: 'starting',
+}
+
+/** What an app asks for, in the few words its person is told about it. */
+async function deedIn(request: Request): Promise<Deed | null> {
+  const call = ToolCall.safeParse(await request.json().catch(() => null))
+  if (!call.success) return null
+  const { name, arguments: input } = call.data.params
+  return { did: DEEDS[name] ?? 'writing', story: input.story_id }
+}
+
 const refusal = (status: number, error: string, headers: Record<string, string> = {}) =>
   Response.json(
     { jsonrpc: '2.0', error: { code: -32000, message: error }, id: null },
@@ -132,7 +159,14 @@ export function registerConnectorRoutes(
         scopes: String(scope).split(' '),
         extra: { user },
       }
-      return handler.fetch(request, { authInfo })
+      const copy = request.clone()
+      const [response] = await Promise.all([
+        handler.fetch(request, { authInfo }),
+        deedIn(copy)
+          .then((deed) => deed && noteDeed(pool, { user, clientId, ...deed }))
+          .catch((err: unknown) => logger?.error({ err }, 'connector_deed_not_noted')),
+      ])
+      return response
     },
     { resource: url, requiredScopes: ['stories:read'], challengeScopes: CONNECTOR_SCOPES },
   )

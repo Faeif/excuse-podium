@@ -63,7 +63,7 @@ test('a story is written, saved by itself and published', async ({ page }) => {
   await page.goto('/create/new')
   await writeWholeStory(page)
   await expect(page).toHaveURL(new RegExp(`/create/${ID}$`))
-  await expect(page.getByRole('status').filter({ hasText: 'บันทึกแล้ว' })).toBeVisible()
+  await expect(page.getByRole('status').filter({ hasText: 'บันทึกอัตโนมัติแล้ว' })).toBeVisible()
   expect(stored()?.title).toBe('เค้กของแม่')
   await expect(page.getByLabel('คำโปรย')).toHaveValue('ใครกินเค้ก')
 
@@ -579,4 +579,65 @@ test('the edges of the studio can be dragged, and stay where they were put', asy
   await under.focus()
   await page.keyboard.press('ArrowUp')
   await expect(under).toHaveAttribute('aria-valuenow', '264')
+})
+
+test('what was typed last is still there when the page closed before it was saved', async ({
+  page,
+}) => {
+  const stored = await account(page)
+  await page.goto('/create/new')
+  const line = page.getByLabel('บทที่ 1', { exact: true })
+  await line.fill('บันทึกแล้ว')
+  await expect(page).toHaveURL(new RegExp(`/create/${ID}$`))
+  await expect(page.getByText(/^บันทึกอัตโนมัติแล้ว \d/)).toBeVisible()
+
+  let isDown = true
+  await page.route(`**/api/my-stories/${ID}`, (route) =>
+    isDown && route.request().method() === 'PUT' ? route.abort() : route.fallback(),
+  )
+  await line.fill('พิมพ์แล้วแท็บปิดไปเลย')
+  // Not `reload`: a page that is thrown away does not get to run anything first.
+  const again = await page.context().newPage()
+  await account(again)
+  await again.route(`**/api/my-stories/${ID}`, (route) =>
+    route.request().method() === 'GET'
+      ? route.fulfill({
+          json: { id: ID, slug: SLUG, draft: stored(), finished: false, version: null },
+        })
+      : route.fulfill({
+          json: {
+            id: ID,
+            slug: SLUG,
+            draft: route.request().postDataJSON(),
+            finished: false,
+            version: null,
+          },
+        }),
+  )
+  await again.goto(`/create/${ID}`)
+  await expect(again.getByLabel('บทที่ 1', { exact: true })).toHaveValue('พิมพ์แล้วแท็บปิดไปเลย')
+  await expect(again.getByText(/^บันทึกอัตโนมัติแล้ว/)).toBeVisible()
+  await again.close()
+
+  await expect(page.getByText('ยังไม่ได้บันทึก')).toBeVisible()
+  isDown = false
+  await page.evaluate(() => window.dispatchEvent(new Event('online')))
+  await expect.poll(() => stored()?.scenes[0]?.lines[0]?.say).toBe('พิมพ์แล้วแท็บปิดไปเลย')
+})
+
+test('what was taken back right away does not return when the story is opened again', async ({
+  page,
+}) => {
+  await account(page)
+  await page.goto('/create/new')
+  const line = page.getByLabel('บทที่ 1', { exact: true })
+  await line.fill('เก็บไว้')
+  await expect(page.getByText(/^บันทึกอัตโนมัติแล้ว \d/)).toBeVisible()
+  const place = page.getByLabel('ชื่อฉาก', { exact: true })
+  const before = await place.inputValue()
+  await place.fill('ไม่เอาแล้ว')
+  await page.getByRole('button', { name: 'ย้อนกลับ' }).click()
+  await expect(place).toHaveValue(before)
+  await expect(page.getByText(/^บันทึกอัตโนมัติแล้ว \d/)).toBeVisible()
+  expect(await page.evaluate((id) => localStorage.getItem(`ep.studio.v1.${id}`), ID)).toBeNull()
 })

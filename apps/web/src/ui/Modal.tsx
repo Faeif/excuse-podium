@@ -5,10 +5,11 @@ export interface ModalProps {
   open: boolean
   title: string
   onClose: () => void
+  isWide?: boolean
   children: ReactNode
 }
 
-export function Modal({ open, title, onClose, children }: ModalProps) {
+export function Modal({ open, title, onClose, isWide = false, children }: ModalProps) {
   const { t } = useTranslation()
 
   useEffect(() => {
@@ -37,7 +38,7 @@ export function Modal({ open, title, onClose, children }: ModalProps) {
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="relative z-10 flex w-full max-w-md flex-col gap-4 rounded-card border-3 border-ink bg-ink-soft p-5 text-cream shadow-stage"
+        className={`relative z-10 flex max-h-full w-full ${isWide ? 'max-w-3xl' : 'max-w-md'} flex-col gap-4 overflow-y-auto rounded-card border-3 border-ink bg-ink-soft p-5 text-cream shadow-stage`}
       >
         <header className="flex items-center justify-between gap-2">
           <h2 className="font-display text-title font-extrabold text-marquee">{title}</h2>
