@@ -37,7 +37,8 @@
     "failed": "Not saved",
     "full": "You already have 50 stories. Delete an old one first.",
     "refused": "Some words are not allowed. It saves once they are changed.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "elsewhere": "Updated from elsewhere. You can undo it."
   },
   "stage": {
     "label": "Stage",

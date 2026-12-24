@@ -47,7 +47,7 @@ async function readStory(c: Context): Promise<CreatedStory> {
   return story.data
 }
 
-async function addStory(db: PoolClient, user: string, key: string, draft: CreatedStory) {
+export async function addStory(db: PoolClient, user: string, key: string, draft: CreatedStory) {
   await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1,2))', [user])
   const prior = await db.query(
     'SELECT * FROM created_stories WHERE author_id=$1 AND request_key=$2',
@@ -66,7 +66,7 @@ async function addStory(db: PoolClient, user: string, key: string, draft: Create
   return savedStory(added.rows[0])
 }
 
-async function listStories(db: PoolClient, user: string): Promise<StoryCard[]> {
+export async function listStories(db: PoolClient, user: string): Promise<StoryCard[]> {
   const { rows } = await db.query(
     `SELECT id,slug,finished,version,updated_at,draft->>'title' AS title,
       draft->'scenes'->0->>'backdrop' AS backdrop
@@ -75,6 +75,31 @@ async function listStories(db: PoolClient, user: string): Promise<StoryCard[]> {
   )
   return rows.map(({ updated_at, ...card }) => ({ ...card, updatedAt: updated_at.toISOString() }))
 }
+
+/** Changes the newest version of a story, whoever changed it last. Nothing back when it is not theirs. */
+export async function changeStory<Result extends { ok: boolean; story?: CreatedStory }>(
+  db: PoolClient,
+  user: string,
+  id: string,
+  change: (story: CreatedStory) => Result,
+): Promise<Result | null> {
+  const { rows } = await db.query(
+    'SELECT draft FROM created_stories WHERE id=$1 AND author_id=$2 FOR UPDATE',
+    [id, user],
+  )
+  if (!rows[0]) return null
+  const result = change(CreatedStory.parse(rows[0].draft))
+  if (result.ok && result.story)
+    await db.query(
+      'UPDATE created_stories SET draft=$3,rev=rev+1,updated_at=now() WHERE id=$1 AND author_id=$2',
+      [id, user, result.story],
+    )
+  return result
+}
+
+const revisionOf = (row: Record<string, unknown>) => `"${row.rev}"`
+/** A proxy that compresses the answer marks its revision as weak. */
+const revisionIn = (header: string | undefined) => header?.replace(/^W\//, '')
 
 /** The story as saved, and whether it is out already just like this. */
 async function readyToPublish(db: PoolClient, user: string, id: string) {
@@ -238,18 +263,21 @@ export function registerCreatedStoryRoutes<E extends { Variables: { requestId: s
     if (!createEnabled) throw new AppError(403, 'FORBIDDEN')
     const key = uuid(c.req.header('X-Idempotency-Key'))
     const draft = await readStory(c)
+    c.header('ETag', '"1"')
     return c.json(await asCreator(c, (db, user) => addStory(db, user, key, draft)), 201)
   })
   app.get('/api/my-stories/:id', async (c) => {
     const id = uuid(c.req.param('id'))
-    const saved = await asCreator(c, async (db, user) => {
+    const row = await asCreator(c, async (db, user) => {
       const { rows } = await db.query(
         'SELECT * FROM created_stories WHERE id=$1 AND author_id=$2',
         [id, user],
       )
-      return savedStory(found(rows[0]))
+      return found(rows[0])
     })
-    return c.json(saved)
+    c.header('ETag', revisionOf(row))
+    if (revisionIn(c.req.header('If-None-Match')) === revisionOf(row)) return c.body(null, 304)
+    return c.json(savedStory(row))
   })
   app.get('/api/my-stories/:id/plays', async (c) => {
     const id = uuid(c.req.param('id'))
@@ -266,14 +294,23 @@ export function registerCreatedStoryRoutes<E extends { Variables: { requestId: s
   app.put('/api/my-stories/:id', limitBody, async (c) => {
     const id = uuid(c.req.param('id'))
     const draft = await readStory(c)
-    const saved = await asCreator(c, async (db, user) => {
+    const expected = revisionIn(c.req.header('If-Match'))
+    const row = await asCreator(c, async (db, user) => {
       const { rows } = await db.query(
-        'UPDATE created_stories SET draft=$3,updated_at=now() WHERE id=$1 AND author_id=$2 RETURNING *',
+        'SELECT rev FROM created_stories WHERE id=$1 AND author_id=$2 FOR UPDATE',
+        [id, user],
+      )
+      // Somebody's AI app or another tab changed it since, and this would wipe that out.
+      if (expected && expected !== revisionOf(found(rows[0])))
+        throw new AppError(412, 'BAD_REQUEST')
+      const changed = await db.query(
+        'UPDATE created_stories SET draft=$3,rev=rev+1,updated_at=now() WHERE id=$1 AND author_id=$2 RETURNING *',
         [id, user, draft],
       )
-      return savedStory(found(rows[0]))
+      return found(changed.rows[0])
     })
-    return c.json(saved)
+    c.header('ETag', revisionOf(row))
+    return c.json(savedStory(row))
   })
   app.delete('/api/my-stories/:id', async (c) => {
     const id = uuid(c.req.param('id'))

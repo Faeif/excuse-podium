@@ -79,5 +79,81 @@
       "coins": "Coins work only in this game and cannot be exchanged for cash.",
       "change": "By continuing to play, you accept these terms and the privacy policy."
     }
+  },
+  "agents": {
+    "heading": "Connected AI apps",
+    "intro": "Let Claude, ChatGPT or another AI app you already use help you write and change your stories. It costs no coins.",
+    "loading": "Loading…",
+    "failed": "This could not be loaded right now.",
+    "retry": "Try again",
+    "none": "No app is connected yet. The steps are below.",
+    "canEdit": "Can read and change stories",
+    "canRead": "Can only read",
+    "disconnect": "Disconnect",
+    "disconnectApp": "Disconnect {{name}}",
+    "disconnectSure": "Yes, disconnect",
+    "keep": "Keep it",
+    "disconnectFailed": "That did not work. Try again.",
+    "usage": "Changes made by AI apps this month",
+    "usageNote": "Only changes that worked count. Reading does not. It starts again every month.",
+    "addHeading": "Connect an app",
+    "link": "Connection link",
+    "copy": "Copy",
+    "copied": "Copied",
+    "whichApp": "Which app do you use?",
+    "command": "Command",
+    "guides": {
+      "claude": {
+        "name": "Claude",
+        "steps": [
+          "Open Claude and go to Settings › Connectors",
+          "Choose Add custom connector and paste the link above",
+          "Choose Connect, then allow it on the page that opens",
+          "Start a new chat and ask, for example: “Write a story in Excuse Podium about the cat that ate Mom’s birthday cake”"
+        ]
+      },
+      "claudeCode": {
+        "name": "Claude Code",
+        "steps": [
+          "Copy the command below into your terminal",
+          "Open Claude Code and type /mcp",
+          "Pick excuse-podium and sign in"
+        ]
+      },
+      "chatgpt": {
+        "name": "ChatGPT",
+        "steps": [
+          "Turn on developer mode in ChatGPT’s settings (not every plan has it)",
+          "Add a new app and paste the link above",
+          "Sign in and allow it"
+        ]
+      },
+      "other": {
+        "name": "Another app",
+        "steps": [
+          "Find where the app lets you add an MCP server or connector",
+          "Choose a link (HTTP) and paste the one above",
+          "Sign in and allow it"
+        ]
+      }
+    }
+  },
+  "connect": {
+    "title": "Let {{app}} help write your stories?",
+    "unnamed": "this app",
+    "from": "The request comes from {{site}}. Only allow it if you started connecting yourself.",
+    "fromComputer": "The request comes from a program on this computer. Only allow it if you started connecting yourself.",
+    "read": "Read the stories you made",
+    "saves": "You can disconnect it at any time in the settings",
+    "never": "It cannot publish, delete a story or spend coins for you",
+    "mayEdit": "Let it make and change stories too",
+    "mayEditNote": "Turn this off to let it read only",
+    "allow": "Allow",
+    "refuse": "Do not allow",
+    "failed": "Your answer could not be sent. Go back to the app and connect again.",
+    "as": "Signed in as {{email}}",
+    "brokenTitle": "This link does not work",
+    "broken": "Start connecting from your AI app again.",
+    "toSettings": "See how to connect"
   }
 }

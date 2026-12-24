@@ -11,9 +11,13 @@
     "auth:migrate": "pnpm exec auth migrate --config src/lib/auth-cli.ts"
   },
   "dependencies": {
+    "@better-auth/cimd": "1.7.31",
+    "@better-auth/mcp": "1.7.31",
+    "@better-auth/oauth-provider": "1.7.31",
     "@ep/contracts": "workspace:*",
     "@ep/scenarios": "workspace:*",
     "@hono/node-server": "^2.1.13",
+    "@modelcontextprotocol/server": "^2.6.0",
     "better-auth": "^1.7.31",
     "hono": "^5.0.3",
     "ioredis": "^6.2.0",

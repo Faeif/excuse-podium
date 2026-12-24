@@ -83,6 +83,15 @@ server {
     proxy_send_timeout 3600s;
   }
 
+  # Tells AI apps where to sign in.
+  location /.well-known/ {
+    proxy_pass ${API_UPSTREAM};
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_ssl_server_name on;
+    proxy_set_header Host $proxy_host;
+  }
+
   location = /healthz {
     proxy_pass ${API_UPSTREAM};
     proxy_http_version 1.1;

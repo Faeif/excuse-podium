@@ -1,6 +1,7 @@
 export * from './branchingStory.ts'
 export * from './catalog.ts'
 export * from './comments.ts'
+export * from './connections.ts'
 export * from './createdStory.ts'
 export * from './createdStoryApi.ts'
 export * from './createdStoryCheck.ts'

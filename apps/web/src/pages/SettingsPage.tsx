@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useSearch } from 'wouter'
+import { ConnectedApps } from '../features/connections/ConnectedApps.tsx'
 import { ProfileCard } from '../features/settings/ProfileCard.tsx'
 import { updatePreferences, usePreferences } from '../features/settings/preferencesStore.ts'
 import { readSettingsTab, SettingsNav } from '../features/settings/SettingsNav.tsx'
@@ -172,6 +173,8 @@ export function SettingsPage() {
               <ProfileCard />
             </Card>
           )}
+
+          {tab === 'agents' && <ConnectedApps />}
 
           {tab === 'display' && (
             <div className="flex flex-col gap-4">

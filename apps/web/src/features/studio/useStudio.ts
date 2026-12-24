@@ -1,11 +1,14 @@
 import { CreatedStory, type SavedStory } from '@ep/contracts'
 import type { Edit } from '@ep/contracts/story-edit'
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
-import { addMyStory, saveMyStory } from '../create/madeStories.ts'
+import { addMyStory, fetchNewerStory, saveMyStory } from '../create/madeStories.ts'
 import { SaveRejected } from '../create/savedEpisodes.ts'
 
 const SAVE_AFTER_MS = 1200
 const HISTORY_STEPS = 100
+/** How often to look whether somebody's AI app changed the story while it is open here. */
+const LOOK_AGAIN_MS = 4_000
+const CHANGED_ELSEWHERE = 412
 const LOCAL_KEY = 'ep.studio.v1'
 
 export function readLocalDraft(): CreatedStory | null {
@@ -68,6 +71,7 @@ export type SaveStatus =
   | 'waiting'
   | 'saving'
   | 'saved'
+  | 'elsewhere'
   | 'failed'
   | 'full'
   | 'refused'
@@ -83,8 +87,15 @@ export interface Opening {
   isBlank?: boolean
 }
 
+interface StudioOptions {
+  signedIn: boolean
+  /** An AI app may be changing the same story from outside. */
+  isShared: boolean
+  onAdded: (id: string) => void
+}
+
 /** The story being written: every change can be undone, and all of them save themselves. */
-export function useStudio(opening: Opening, signedIn: boolean, onAdded: (id: string) => void) {
+export function useStudio(opening: Opening, { signedIn, isShared, onAdded }: StudioOptions) {
   const [history, step] = useReducer(stepHistory, {
     story: opening.story,
     past: [],
@@ -103,6 +114,17 @@ export function useStudio(opening: Opening, signedIn: boolean, onAdded: (id: str
   const latest = useRef({ story, onAdded, mounted: true })
   latest.current = { ...latest.current, story, onAdded }
 
+  /** Takes over what was changed elsewhere. What was here before is one undo away. */
+  const takeOver = useCallback(async () => {
+    const { saved } = server.current
+    const newer = saved && (await fetchNewerStory(saved.id).catch(() => null))
+    if (!newer) return
+    server.current = { saved: newer, story: newer.draft }
+    setSaved(newer)
+    step({ kind: 'edit', edit: () => newer.draft })
+    setStatus('elsewhere')
+  }, [])
+
   const persist = useCallback(async (): Promise<SavedStory | null> => {
     while (running.current) await running.current
     const { story } = latest.current
@@ -120,12 +142,22 @@ export function useStudio(opening: Opening, signedIn: boolean, onAdded: (id: str
       if (!saved && latest.current.mounted) latest.current.onAdded(result.id)
       return result
     } catch (error) {
-      setStatus(problemOf(error))
+      if (error instanceof SaveRejected && error.status === CHANGED_ELSEWHERE) await takeOver()
+      else setStatus(problemOf(error))
       return null
     } finally {
       running.current = null
     }
-  }, [requestKey])
+  }, [requestKey, takeOver])
+
+  useEffect(() => {
+    if (!isShared || !signedIn) return
+    const look = setInterval(() => {
+      const isBusy = running.current || latest.current.story !== server.current.story
+      if (!isBusy && document.visibilityState === 'visible') void takeOver()
+    }, LOOK_AGAIN_MS)
+    return () => clearInterval(look)
+  }, [isShared, signedIn, takeOver])
 
   useEffect(() => {
     if (story === server.current.story) return
