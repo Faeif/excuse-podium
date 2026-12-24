@@ -18,6 +18,7 @@ from worker.llm.schema import (
     read_cast_reply,
 )
 from worker.scoring.deterministic import normalize_transcript
+from worker.spend import BeforeRequest, paid_client
 
 logger = logging.getLogger("worker.llm")
 
@@ -112,13 +113,19 @@ class GeminiDirectClient:
         timeout_s: float,
         max_output_tokens: int,
         genai_client: genai.Client | None = None,
+        before_request: BeforeRequest | None = None,
     ) -> None:
         self._model = model
         self._max_output_tokens = max_output_tokens
         self._owns_client = genai_client is None
         self._client = genai_client or genai.Client(
             api_key=api_key,
-            http_options=types.HttpOptions(timeout=int(timeout_s * 1000)),
+            http_options=types.HttpOptions(
+                timeout=int(timeout_s * 1000),
+                client_args={"event_hooks": {"request": [before_request]}}
+                if before_request
+                else None,
+            ),
         )
 
     def close(self) -> None:
@@ -161,13 +168,14 @@ class OpenRouterClient:
         max_output_tokens: int,
         base_url: str = "https://openrouter.ai/api/v1",
         http_client: httpx.Client | None = None,
+        before_request: BeforeRequest | None = None,
     ) -> None:
         self._api_key = api_key
         self._model = model
         self._max_output_tokens = max_output_tokens
         self._base_url = base_url.rstrip("/")
         self._owns_client = http_client is None
-        self._client = http_client or httpx.Client(timeout=timeout_s)
+        self._client = http_client or paid_client(timeout_s, before_request)
 
     def close(self) -> None:
         if self._owns_client:
@@ -311,7 +319,9 @@ class FallbackLLMClient:
             )
 
 
-def create_llm_client(settings: WorkerSettings) -> LLMClient:
+def create_llm_client(
+    settings: WorkerSettings, before_request: BeforeRequest | None = None
+) -> LLMClient:
     if settings.llm_mode == "mock":
         return MockLLMClient()
 
@@ -350,6 +360,7 @@ def create_llm_client(settings: WorkerSettings) -> LLMClient:
             timeout_s=primary_timeout,
             max_output_tokens=settings.llm_max_output_tokens,
             base_url=settings.openrouter_base_url,
+            before_request=before_request,
         )
         if has_paid_fallback:
             openrouter_fallback = OpenRouterClient(
@@ -358,6 +369,7 @@ def create_llm_client(settings: WorkerSettings) -> LLMClient:
                 timeout_s=secondary_timeout,
                 max_output_tokens=settings.llm_max_output_tokens,
                 base_url=settings.openrouter_base_url,
+                before_request=before_request,
             )
 
     gemini: LLMClient | None = None
@@ -367,6 +379,7 @@ def create_llm_client(settings: WorkerSettings) -> LLMClient:
             model=settings.gemini_model,
             timeout_s=secondary_timeout if has_failover else primary_timeout,
             max_output_tokens=settings.llm_max_output_tokens,
+            before_request=before_request,
         )
 
     if settings.llm_mode == "gemini":

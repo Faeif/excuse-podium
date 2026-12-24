@@ -1,8 +1,10 @@
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { loadSpendLimits } from '@ep/scenarios'
 import { serve } from '@hono/node-server'
 import { PostgresClonedVoiceStore } from './adapters/clonedVoices.ts'
+import { capDailySpend } from './adapters/dailySpend.ts'
 import { PostgresDmHistoryStore } from './adapters/dmHistory.ts'
 import { checkPostgres, createPgPool } from './adapters/postgres.ts'
 import { RedisRoomStore, RoomPubSubHub } from './adapters/pubsub.ts'
@@ -58,6 +60,7 @@ const app = createApp({
   checkPostgres: () => checkPostgres(pool, logger),
   checkRedis: () => checkRedis(redis, logger),
   authHandler: (req) => auth.handler(req),
+  fetchFn: capDailySpend(redis, loadSpendLimits()),
   billing: {
     walletStore,
     getAuthUserId,
