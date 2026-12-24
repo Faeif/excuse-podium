@@ -1,4 +1,4 @@
-import type { LibraryView, OwnPicture } from '@ep/contracts'
+import type { DrawModels, DrawOrder, LibraryView, OwnMove, OwnPicture } from '@ep/contracts'
 import { expect, type Page, test } from '@playwright/test'
 
 const ID = '77777777-7777-4777-8777-777777777777'
@@ -6,6 +6,12 @@ const SESSION = {
   user: { id: 'u1', name: 'Mint', email: 'mint@example.com' },
   session: { id: 's', userId: 'u1' },
 }
+
+const MODELS: DrawModels = [
+  { id: 'cheap', name: 'Seedream 5.5', coins: { character: 17, place: 17 } },
+  { id: 'other', name: 'Nano Banana 3', coins: { character: 25, place: 22 } },
+  { id: 'third', name: 'GPT Image 2.6', coins: { character: 28, place: 21 } },
+]
 
 /** A drawing on white, painted by the browser itself. */
 async function drawing(page: Page, name: string, colour: string) {
@@ -28,18 +34,22 @@ async function drawing(page: Page, name: string, colour: string) {
 }
 
 /** A library that keeps what it is sent, and can refuse. */
-async function library(page: Page, { limit = 20, usedIn = [] as string[] } = {}) {
+async function library(
+  page: Page,
+  { limit = 20, usedIn = [] as string[], orders = [] as DrawOrder[] } = {},
+) {
   const files = new Map<string, Buffer>()
   let pictures: OwnPicture[] = []
+  let moves: OwnMove[] = []
   await page.route('**/api/auth/get-session', (route) => route.fulfill({ json: SESSION }))
   await page.route('**/api/my-stories', (route) => route.fulfill({ status: 503, json: {} }))
   await page.route('**/api/library', (route) => {
-    const view: LibraryView = { pictures, used: files.size, limit }
+    const view: LibraryView = { pictures, moves, used: files.size, limit }
     return route.fulfill({ json: view })
   })
   await page.route('**/api/library/pictures', (route) => {
     const { kind, name, artist } = route.request().postDataJSON()
-    pictures = [{ id: ID, kind, name, artist, poses: [] }]
+    pictures = [{ id: ID, kind, name, artist, poses: [], isDrawn: false }]
     return route.fulfill({ status: 201, json: { id: ID } })
   })
   await page.route(`**/api/library/pictures/${ID}/*`, (route) => {
@@ -53,6 +63,38 @@ async function library(page: Page, { limit = 20, usedIn = [] as string[] } = {})
     const isSure = route.request().url().includes('sure=1')
     if (usedIn.length > 0 && !isSure) return route.fulfill({ status: 409, json: { usedIn } })
     pictures = []
+    return route.fulfill({ status: 204 })
+  })
+  await page.route('**/api/library/draw', async (route) => {
+    if (route.request().method() === 'GET') return route.fulfill({ json: MODELS })
+    const order: DrawOrder = route.request().postDataJSON()
+    orders.push(order)
+    await new Promise((done) => setTimeout(done, 400))
+    if (order.what === 'new' && order.wish.includes('พัง'))
+      return route.fulfill({ body: ' {"error":"INTERNAL_ERROR"}' })
+    const pose = order.what === 'pose' ? order.pose : 'neutral'
+    const colour = pose === 'neutral' ? 'teal' : 'crimson'
+    files.set(pose, (await drawing(page, '', colour)).buffer)
+    if (order.what === 'new')
+      pictures = [
+        {
+          id: ID,
+          kind: order.kind,
+          name: order.name,
+          artist: '',
+          poses: ['neutral'],
+          isDrawn: true,
+        },
+      ]
+    else pictures = pictures.map((own) => ({ ...own, poses: [...own.poses, pose] }))
+    return route.fulfill({ body: `  {"id":"${ID}"}` })
+  })
+  await page.route('**/api/library/moves', (route) => {
+    moves = [{ id: ID, ...route.request().postDataJSON() }]
+    return route.fulfill({ status: 201, json: { id: ID } })
+  })
+  await page.route(`**/api/library/moves/${ID}`, (route) => {
+    moves = []
     return route.fulfill({ status: 204 })
   })
   await page.route('**/api/pictures/**', (route) => {
@@ -183,4 +225,87 @@ test('deleting one that a story uses names the story first', async ({ page }) =>
   await shot(page, 'delete')
   await page.getByRole('button', { name: 'ลบ', exact: true }).click()
   await expect(page.getByText('ยังไม่มีตัวละครของคุณ')).toBeVisible()
+})
+
+test('a move is kept under a name and used again on another line', async ({ page }) => {
+  await library(page)
+  await page.goto('/create/new')
+  await page.getByLabel('บทที่ 1', { exact: true }).fill('ใครกินเค้กของแม่ไปหมดเลย')
+  await page.keyboard.press('Enter')
+  await page.keyboard.type('บอกมาเดี๋ยวนี้')
+  await page.getByRole('button', { name: 'กำกับบทที่ 1' }).click()
+  await page.getByRole('button', { name: 'ขยับตัวละคร' }).click()
+  await expect(page.getByRole('button', { name: 'เก็บท่านี้ไว้ใช้ซ้ำ' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'กระโดด' }).click()
+  await page.getByRole('button', { name: 'เก็บท่านี้ไว้ใช้ซ้ำ' }).click()
+  await page.getByLabel('ตั้งชื่อท่า').fill('ดีใจสุดๆ')
+  await shot(page, 'keep-move')
+  await page.getByRole('button', { name: 'เก็บ', exact: true }).click()
+  const kept = page.getByRole('button', { name: 'ดีใจสุดๆ', exact: true })
+  await expect(kept).toBeVisible()
+
+  const keys = page.getByRole('region', { name: 'ไทม์ไลน์ของบท' }).locator('[data-key]')
+  const before = await keys.count()
+  await page.getByRole('button', { name: 'พุ่งเข้าจอ' }).click()
+  await expect(keys).not.toHaveCount(before)
+  await kept.click()
+  await expect(keys).toHaveCount(before)
+  await page.getByRole('button', { name: 'ลบ ดีใจสุดๆ' }).click()
+  await expect(kept).toHaveCount(0)
+})
+
+test('the library page keeps characters and places apart', async ({ page }) => {
+  await library(page)
+  await page.goto('/create')
+  await page.getByRole('link', { name: /คลังของฉัน/ }).click()
+  const places = page.getByRole('region', { name: 'ฉาก' })
+  await places.getByRole('button', { name: '+ นำฉากมาเอง' }).click()
+  const dialog = page.getByRole('dialog', { name: 'นำฉากมาเอง' })
+  await dialog.getByLabel('เลือกรูปจากเครื่อง').setInputFiles([await drawing(page, 'a.png', 'teal')])
+  await dialog.getByLabel('ชื่อฉาก').fill('ดาดฟ้า')
+  await dialog.getByRole('checkbox', { name: /ฉันวาดเอง/ }).check()
+  await shot(page, 'place')
+  await dialog.getByRole('button', { name: 'เก็บเข้าคลังและใช้เลย' }).click()
+  await expect(places.getByText('ดาดฟ้า')).toBeVisible()
+  await expect(page.getByRole('region', { name: 'ตัวละคร' }).getByText('ดาดฟ้า')).toHaveCount(0)
+  await shot(page, 'page')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+})
+
+test('a character is drawn from a description, gets more faces and joins the story', async ({
+  page,
+}) => {
+  const orders: DrawOrder[] = []
+  await library(page, { orders })
+  await openMine(page)
+  await page.getByRole('button', { name: 'วาดตัวละครด้วย AI' }).click()
+  const dialog = page.getByRole('dialog', { name: 'วาดตัวละครใหม่' })
+  const go = dialog.getByRole('button', { name: 'วาดเลย · 17 เหรียญ' })
+  await expect(go).toBeDisabled()
+  await dialog.getByLabel('อยากได้แบบไหน').fill('ยามแก่ๆ ที่วาดแล้วพัง')
+  await dialog.getByLabel('ชื่อตัวละคร').fill('ลุงยาม')
+  await shot(page, 'draw-ask')
+  await go.click()
+  await expect(dialog.getByRole('alert')).toContainText('ไม่คิดเหรียญ')
+
+  await dialog.getByLabel('อยากได้แบบไหน').fill('ยามแก่ๆ ถือไฟฉาย')
+  await dialog.getByRole('button', { name: 'Nano Banana 3 · 25 เหรียญ' }).click()
+  await dialog.getByRole('button', { name: 'วาดเลย · 25 เหรียญ' }).click()
+  await expect(dialog.getByRole('status')).toContainText('กำลังวาด')
+  await shot(page, 'draw-busy')
+  await expect(dialog.getByRole('img', { name: 'ลุงยาม' })).toBeVisible()
+  await dialog.getByRole('button', { name: 'ครบทุกหน้า · 75 เหรียญ' }).click()
+  await dialog.getByRole('button', { name: 'หัวเราะ', exact: true }).click()
+  await expect(dialog.getByRole('button', { name: 'เอือมระอา', exact: true })).toBeVisible()
+  await shot(page, 'draw-done')
+  expect(orders.map((order) => (order.what === 'pose' ? order.pose : order.model))).toEqual([
+    'cheap',
+    'other',
+    'roast-laugh',
+    'shocked-rage',
+    'facepalm-done',
+  ])
+  expect(await dialog.evaluate((it) => it.scrollWidth <= it.clientWidth)).toBe(true)
+  await dialog.getByRole('button', { name: 'ใช้รูปนี้' }).click()
+  await expect(page.getByLabel('ชื่อในเรื่อง')).toHaveValue('ลุงยาม')
 })

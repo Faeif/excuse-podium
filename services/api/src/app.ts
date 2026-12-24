@@ -22,6 +22,7 @@ import {
   findPartyStory,
   registerCreatedStoryRoutes,
 } from './routes/createdStories.ts'
+import { registerDrawRoutes } from './routes/draw.ts'
 import { findPublishedEpisode, registerEpisodeRoutes } from './routes/episodes.ts'
 import { registerLibraryRoutes } from './routes/library.ts'
 import { type LiveTalkRouteDeps, registerLiveTalkRoutes } from './routes/liveTalk.ts'
@@ -204,6 +205,17 @@ export function createApp(deps: AppDeps) {
         : [],
   })
   registerLibraryRoutes(app, { pool: deps.pool, files, getAuthUserId: getUserId, limitsOf })
+  registerDrawRoutes(app, {
+    env: deps.env,
+    logger: deps.logger,
+    fetchFn: deps.fetchFn,
+    pool: deps.pool,
+    files,
+    purse: deps.chatPurse,
+    walletStore: deps.billing?.walletStore,
+    getAuthUserId: getUserId,
+    limitsOf,
+  })
   registerSoloRoutes(app, {
     env: deps.env,
     logger: deps.logger,

@@ -137,3 +137,9 @@ export function parseApiEnv(raw: Record<string, string | undefined>): ApiEnv {
   const googleAuthEnabled = Boolean(rest.GOOGLE_CLIENT_ID && rest.GOOGLE_CLIENT_SECRET)
   return { ...rest, port: PORT ?? API_PORT, flags, googleAuthEnabled }
 }
+
+/** Pays for what creators ask of the AI, apart from what games need. */
+export const chatKey = ({ LLM_MODE, OPENROUTER_CHAT_API_KEY, OPENROUTER_API_KEY }: ApiEnv) =>
+  LLM_MODE === 'openrouter' || LLM_MODE === 'auto'
+    ? OPENROUTER_CHAT_API_KEY || OPENROUTER_API_KEY
+    : undefined

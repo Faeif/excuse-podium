@@ -6,6 +6,7 @@ import { Button } from '../../ui/Button.tsx'
 import { Choice } from '../../ui/Choice.tsx'
 import { TextArea } from '../../ui/Field.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
+import { ownIn } from '../library/libraryApi.ts'
 import { posesOf } from './library.ts'
 import { useStudioContext } from './studioContext.ts'
 import { Thumb } from './Thumb.tsx'
@@ -224,8 +225,7 @@ export function LineHead({ line, label, onChange, children }: LineHeadProps) {
   const { t } = useTranslation('studio')
   const { who, pose, ...rest } = line
   const portrait = story.cast.find(({ id }) => id === who)?.portrait
-  const own = typeof library.state === 'object' ? library.state.pictures : []
-  const poses = portrait ? posesOf(portrait, own) : []
+  const poses = portrait ? posesOf(portrait, ownIn(library.state).pictures) : []
   return (
     <div className="flex items-end gap-1">
       <div className="flex min-w-0 flex-1 flex-col gap-2">

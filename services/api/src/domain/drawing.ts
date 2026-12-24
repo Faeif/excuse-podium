@@ -1,0 +1,69 @@
+import type { CastPose, PictureKind } from '@ep/contracts'
+import type { DrawRules } from '@ep/scenarios'
+import { z } from 'zod'
+import { asPng, isCutOut } from './pictureFile.ts'
+
+const DRAW_URL = 'https://openrouter.ai/api/v1/images'
+const Answer = z.object({
+  data: z.array(z.object({ b64_json: z.string().min(1) })).min(1),
+  usage: z.object({ cost: z.number().nonnegative() }),
+})
+
+export type Subject =
+  | { kind: PictureKind; wish: string }
+  | { kind: 'character'; pose: Exclude<CastPose, 'neutral'>; same: Uint8Array }
+
+export interface Drawing {
+  /** Nothing when it did not turn out as a picture the game can use. */
+  bytes: Uint8Array | null
+  usd: number
+}
+
+interface DrawDeps {
+  apiKey: string
+  rules: DrawRules
+  style: Record<PictureKind, Uint8Array[]>
+  fetchFn: typeof fetch
+}
+
+function wordsFor({ prompts, poses }: DrawRules, subject: Subject) {
+  const text = 'pose' in subject ? prompts.pose : prompts[subject.kind]
+  return text.replace(/\{(\w+)\}/g, (_, slot: string) => {
+    if (slot === 'look') return prompts.look
+    return 'pose' in subject ? poses[subject.pose] : subject.wish.replaceAll('"', "'")
+  })
+}
+
+const asReference = async (bytes: Uint8Array) => ({
+  type: 'image_url',
+  image_url: {
+    url: `data:image/png;base64,${Buffer.from(await asPng(bytes)).toString('base64')}`,
+  },
+})
+
+/** Has one picture drawn in the style of the game. */
+export async function drawPicture(
+  subject: Subject,
+  model: DrawRules['models'][number],
+  { apiKey, rules, style, fetchFn }: DrawDeps,
+): Promise<Drawing> {
+  const { kind } = subject
+  const shown = 'pose' in subject ? [subject.same, ...style[kind].slice(0, 1)] : style[kind]
+  const response = await fetchFn(DRAW_URL, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: model.id,
+      ...rules.shape[kind],
+      ...model.ask[kind],
+      prompt: wordsFor(rules, subject),
+      input_references: await Promise.all(shown.map(asReference)),
+    }),
+    signal: AbortSignal.timeout(rules.timeoutMs),
+  })
+  if (!response.ok) throw new Error(`drawing refused with ${response.status}`)
+  const { data, usage } = Answer.parse(await response.json())
+  const bytes = new Uint8Array(Buffer.from(data[0]?.b64_json ?? '', 'base64'))
+  const isUsable = kind === 'place' || (await isCutOut(bytes).catch(() => false))
+  return { bytes: isUsable ? bytes : null, usd: usage.cost }
+}

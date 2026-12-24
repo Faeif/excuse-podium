@@ -1,0 +1,36 @@
+import { PictureKind } from '@ep/contracts'
+import { useTranslation } from 'react-i18next'
+import { useLibrary } from '../features/library/libraryApi.ts'
+import { OwnPictures } from '../features/library/OwnPictures.tsx'
+import { useSession } from '../lib/auth-client.ts'
+import { StageFrame } from '../ui/index.ts'
+
+export function LibraryPage() {
+  const { data: session, isPending } = useSession()
+  // Only once it is known who this is, so that nobody is asked to sign in who already has.
+  return <StageFrame>{!isPending && <Shelves signedIn={Boolean(session?.user)} />}</StageFrame>
+}
+
+function Shelves({ signedIn }: { signedIn: boolean }) {
+  const { t } = useTranslation('studio')
+  const library = useLibrary(signedIn)
+  const kinds = typeof library.state === 'object' ? PictureKind.options : (['character'] as const)
+  return (
+    <div className="flex flex-col gap-10">
+      <header className="flex flex-col gap-2">
+        <h1 className="font-display text-display font-black text-balance italic sm:text-hero">
+          {t('own.heading.page')}
+        </h1>
+        <p className="max-w-2xl text-lead text-cream-dim">{t('own.intro')}</p>
+      </header>
+      {kinds.map((kind) => (
+        <section key={kind} aria-labelledby={`own-${kind}`} className="flex flex-col gap-4">
+          <h2 id={`own-${kind}`} className="font-display text-heading font-black italic">
+            {t(`own.shelf.${kind}`)}
+          </h2>
+          <OwnPictures kind={kind} library={library} search="" />
+        </section>
+      ))}
+    </div>
+  )
+}

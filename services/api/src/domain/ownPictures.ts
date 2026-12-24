@@ -22,6 +22,7 @@ export const PictureData = z.strictObject({
   files: z.partialRecord(CastPose, z.uuid()),
   /** Expressions that passed the check, and have a copy everyone can see. */
   checked: z.array(CastPose),
+  isDrawn: z.boolean().default(false),
 })
 export type PictureData = z.infer<typeof PictureData>
 
@@ -33,15 +34,25 @@ export const publicOf = (id: string, pose: CastPose, width: number) =>
   `own/${id}/out/${pose}-${width}.webp`
 
 export function readPictureRow(row: Record<string, unknown>) {
-  const { artist, files, checked } = PictureData.parse(row.data)
+  const { artist, files, checked, isDrawn } = PictureData.parse(row.data)
   const picture = OwnPicture.parse({
     id: row.id,
     kind: PictureKind.parse(row.kind),
     name: row.name,
     artist,
     poses: CAST_POSES.filter((pose) => files[pose]),
+    isDrawn,
   })
   return { ...picture, files, checked }
+}
+
+/** Everything somebody brought that can be shown, newest first. */
+export async function listOwn(db: PoolClient, user: string) {
+  const { rows } = await db.query(
+    `SELECT id,kind,name,data FROM library_items WHERE user_id=$1 AND kind<>'move' ORDER BY created_at DESC`,
+    [user],
+  )
+  return rows.map(readPictureRow).filter(({ poses }) => poses.includes('neutral'))
 }
 
 /** Those of these pictures that are theirs and can be shown. */
@@ -78,7 +89,11 @@ interface Check {
   onFailure: (reason: string) => void
 }
 
-async function lookAt({ env, fetchFn, onFailure }: Check, picture: Uint8Array) {
+/** Nothing when no AI answered. */
+export async function lookAt(
+  { env, fetchFn, onFailure }: Pick<Check, 'env' | 'fetchFn' | 'onFailure'>,
+  picture: Uint8Array,
+) {
   const prompt = loadPictureCheckPrompt()
   return askAi({
     env,

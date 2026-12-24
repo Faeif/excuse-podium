@@ -40,3 +40,18 @@ export function readPicture(bytes: Uint8Array, kind: PictureKind) {
   line = drawn
   return drawn
 }
+
+const CORNER = 24
+
+/** Whether the upper corners are empty, where a character never reaches. */
+export async function isCutOut(bytes: Uint8Array): Promise<boolean> {
+  const { data, info } = await sharp(bytes, { limitInputPixels: MAX_PIXELS })
+    .ensureAlpha()
+    .extractChannel('alpha')
+    .raw()
+    .toBuffer({ resolveWithObject: true })
+  const clear = (x: number) => (data[CORNER * info.width + x] ?? 255) < CORNER
+  return clear(CORNER) && clear(info.width - CORNER)
+}
+
+export const asPng = (bytes: Uint8Array): Promise<Uint8Array> => sharp(bytes).png().toBuffer()

@@ -1,6 +1,6 @@
 import { type StagedMove, Staging } from '@ep/contracts'
 import { describe, expect, test } from 'vitest'
-import { MOVE_SET_IDS, moveFrom } from './moveSets.ts'
+import { MOVE_SET_IDS, moveFrom, moveOf, stepsOf } from './moveSets.ts'
 import { framesIn, keysAlong, moveAt, putKey, retime, standingAt, thinOut } from './moves.ts'
 
 const key = (at: number, x: number, more = {}) => ({ at, x, y: 0, size: 100, tilt: 0, ...more })
@@ -65,6 +65,24 @@ describe('writing keys', () => {
     expect(retime(walk, 5, 9, 36)).toBe(walk)
   })
 
+  test('a kept move is the same for somebody who stands elsewhere, at another size', () => {
+    const [mom, cat] = [
+      { x: -20, y: 0, size: 80, tilt: 0 },
+      { x: 40, y: 0, size: 120, tilt: 0 },
+    ]
+    const made: StagedMove = {
+      who: 'mom',
+      keys: [key(0, -20, { size: 80 }), key(1, 10, { size: 160, pose: 'shocked-rage' })],
+    }
+    const steps = stepsOf(made, mom)
+    expect(moveOf({ steps, jerky: false }, { who: 'mom', stands: mom, frames: 36 })).toEqual(made)
+    const { keys } = moveOf({ steps, jerky: true }, { who: 'cat', stands: cat, frames: 36 })
+    expect(keys.map(({ x, size }) => [x, size])).toEqual([
+      [40, 120],
+      [70, 240],
+    ])
+  })
+
   test('whatever is dragged or chosen ready-made can be kept in a story', () => {
     const far = Array.from({ length: 50 }, (_, i) => ({ at: i / 49, x: i * 9.123, y: -i * 7 }))
     const keys = keysAlong(far, { x: 0, y: 0, size: 100, tilt: 0 })
@@ -72,7 +90,7 @@ describe('writing keys', () => {
     const stands = standingAt('mom', ['mom', 'cat'], 'cat')
     expect(stands).toEqual({ x: -22, y: 0, size: 86, tilt: 0 })
     for (const id of MOVE_SET_IDS) {
-      const moves = [moveFrom(id, 'mom', stands, 36)]
+      const moves = [moveFrom(id, { who: 'mom', stands, frames: 36 })]
       expect(Staging.safeParse({ moves }).success, id).toBe(true)
     }
   })

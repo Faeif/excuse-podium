@@ -493,7 +493,13 @@ export interface WalletStore {
   /** Sets aside up to `most` coins for the AI. Says how many there were. */
   holdAiCoins(userId: string, key: string, most: number, now?: Date): Promise<number>
   /** Pays for what was used and gives the rest back. Doing it twice changes nothing. */
-  settleAiCoins(userId: string, key: string, used: number, now?: Date): Promise<void>
+  settleAiCoins(
+    userId: string,
+    key: string,
+    used: number,
+    spentOn?: 'story_chat' | 'picture',
+    now?: Date,
+  ): Promise<void>
   getOrInitWallet(userId: string, now?: Date): Promise<WalletSnapshot>
   claimDailyCheckin(userId: string, now?: Date): Promise<DailyCheckinResult>
   claimPassDaily(userId: string, now?: Date): Promise<PassDailyClaimResult>
@@ -659,7 +665,13 @@ export class InMemoryWalletStore implements WalletStore {
     return hold.trial + hold.paid
   }
 
-  async settleAiCoins(userId: string, key: string, used: number, now = new Date()): Promise<void> {
+  async settleAiCoins(
+    userId: string,
+    key: string,
+    used: number,
+    _spentOn: 'story_chat' | 'picture' = 'story_chat',
+    now = new Date(),
+  ): Promise<void> {
     const hold = this.holds.get(key)
     if (!hold) return
     this.holds.delete(key)

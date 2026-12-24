@@ -1,3 +1,5 @@
+export * from './draw.ts'
+
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'

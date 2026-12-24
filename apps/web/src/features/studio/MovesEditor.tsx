@@ -1,4 +1,4 @@
-import { CAST_POSES, type CastPose, STAGING_LIMITS } from '@ep/contracts'
+import { type CastPose, STAGING_LIMITS } from '@ep/contracts'
 import { useTranslation } from 'react-i18next'
 import { MOVE_SET_IDS, moveFrom } from '../../stage/effects/moveSets.ts'
 import { frameAt, moveAt, timeOf } from '../../stage/effects/moves.ts'
@@ -6,6 +6,9 @@ import { Button } from '../../ui/Button.tsx'
 import { Choice } from '../../ui/Choice.tsx'
 import { Slider } from '../../ui/Slider.tsx'
 import { Switch } from '../../ui/Switch.tsx'
+import { ownIn } from '../library/libraryApi.ts'
+import { posesOf } from './library.ts'
+import { OwnMoves } from './OwnMoves.tsx'
 import { useStudioContext } from './studioContext.ts'
 import { Thumb } from './Thumb.tsx'
 import { useMover } from './useMover.ts'
@@ -21,10 +24,12 @@ const DIMENSIONS = [
 /** Everything dragging does, in numbers: who moves, and where they are at the chosen frame. */
 export function MovesEditor() {
   const { t } = useTranslation('studio')
-  const { story, spot } = useStudioContext()
+  const { story, spot, library } = useStudioContext()
   const { mover, move, placing, stands, frame, frames, isKey, isMoved, setMove, place, goTo } =
     useMover()
   const hasEarlierFace = frame > 0 && moveAt(move, timeOf(frame - 1, frames)).pose !== undefined
+  const portrait = story.cast.find(({ id }) => id === mover)?.portrait ?? ''
+  const poses = posesOf(portrait, ownIn(library.state).pictures)
   const isFull = move.keys.length >= STAGING_LIMITS.keys && !isKey
   return (
     <>
@@ -48,7 +53,7 @@ export function MovesEditor() {
               key={id}
               type="button"
               onClick={() => {
-                setMove(mover, moveFrom(id, mover, stands, frames))
+                setMove(mover, moveFrom(id, { who: mover, stands, frames }))
                 goTo({ replay: spot.replay + 1 })
               }}
               className="min-h-11 cursor-pointer rounded-md bg-cream px-1 font-display text-label font-black text-ink hover:bg-marquee focus-visible:outline-3 focus-visible:outline-cream"
@@ -58,6 +63,7 @@ export function MovesEditor() {
           ))}
         </div>
       </fieldset>
+      <OwnMoves />
       <section aria-labelledby="this-frame" className="flex flex-col gap-2">
         <h3 id="this-frame" className="font-display text-body font-black">
           {t('moves.atFrame', { frame })}
@@ -80,16 +86,18 @@ export function MovesEditor() {
               />
             )
           })}
-          <Choice<CastPose | ''>
-            label={t('line.pose')}
-            value={placing.pose ?? AS_SAID}
-            options={[
-              // A face stays until another one, so there is no way back to the one in the script.
-              ...(hasEarlierFace ? [] : [{ value: AS_SAID, label: t('moves.asSaid') }]),
-              ...CAST_POSES.map((value) => ({ value, label: t(`pose.${value}`) })),
-            ]}
-            onPick={(next) => place({ pose: next || undefined }, 'pose')}
-          />
+          {poses.length > 1 && (
+            <Choice<CastPose | ''>
+              label={t('line.pose')}
+              value={placing.pose ?? AS_SAID}
+              options={[
+                // A face stays until another one, so there is no way back to the one in the script.
+                ...(hasEarlierFace ? [] : [{ value: AS_SAID, label: t('moves.asSaid') }]),
+                ...poses.map((value) => ({ value, label: t(`pose.${value}`) })),
+              ]}
+              onPick={(next) => place({ pose: next || undefined }, 'pose')}
+            />
+          )}
         </fieldset>
         <Button
           size="sm"

@@ -1,0 +1,195 @@
+import { randomUUID } from 'node:crypto'
+import { DrawModels, LibraryView } from '@ep/contracts'
+import { Pool } from 'pg'
+import sharp from 'sharp'
+import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest'
+import type { FileStore } from '../src/adapters/fileStore.ts'
+import { createApp } from '../src/app.ts'
+import { runMigrations } from '../src/db/migrate.ts'
+import { InMemoryWalletStore } from '../src/domain/billing.ts'
+import { parseApiEnv } from '../src/lib/env.ts'
+
+const url = process.env.TEST_DATABASE_URL
+const local = url && ['localhost', '127.0.0.1'].includes(new URL(url).hostname)
+const quiet = { info() {}, warn() {}, error() {} }
+const MODEL = 'bytedance-seed/seedream-5-5'
+
+/** A figure at the bottom of an empty square, or one with its background left in. */
+const figure = (background: string) =>
+  sharp({ create: { width: 1024, height: 1024, channels: 4, background } })
+    .composite([
+      {
+        input: { create: { width: 500, height: 800, channels: 4, background: 'teal' } },
+        gravity: 'south',
+      },
+    ])
+    .png()
+    .toBuffer()
+
+describe.skipIf(!local)('pictures drawn by AI', () => {
+  const pool = new Pool({ connectionString: url, max: 5 })
+  const kept = new Map<string, Uint8Array<ArrayBuffer>>()
+  const files: FileStore = {
+    read: async (name) => {
+      const file = kept.get(name)
+      return file ? new Blob([file]).stream() : null
+    },
+    save: async (name, file) => void kept.set(name, file),
+    remove: async (name) => void kept.delete(name),
+  }
+  const wallet = new InMemoryWalletStore()
+  let drawn: Buffer | 'down'
+  let refuse: string | null
+  let hasMoney: boolean
+  let asked: { prompt: string; input_references: unknown[]; background?: string }[]
+  let settled: number[][]
+  let user: string
+  const users: string[] = []
+  const app = createApp({
+    env: parseApiEnv({
+      DATABASE_URL: url ?? 'postgres://unused',
+      REDIS_URL: 'redis://unused',
+      BETTER_AUTH_SECRET: 'a'.repeat(40),
+      ROOM_TOKEN_SECRET: 'b'.repeat(40),
+      CREATE_MODE: 'on',
+      LLM_MODE: 'openrouter',
+      OPENROUTER_API_KEY: 'test',
+    }),
+    logger: quiet as never,
+    pool,
+    files,
+    checkPostgres: async () => ({ ok: true, rttMs: 0 }),
+    checkRedis: async () => ({ ok: true, rttMs: 0 }),
+    authHandler: () => new Response(null, { status: 404 }),
+    billing: { getAuthUserId: async ({ headers }) => headers.get('user'), walletStore: wallet },
+    chatPurse: { hold: async () => hasMoney, settle: async (...usd) => void settled.push(usd) },
+    fetchFn: async (to, init) => {
+      if (!String(to).endsWith('/images')) {
+        const message = { content: JSON.stringify({ refuse }) }
+        return Response.json({ choices: [{ message }] })
+      }
+      asked.push(JSON.parse(String(init?.body)))
+      if (drawn === 'down') return new Response('', { status: 500 })
+      return Response.json({
+        data: [{ b64_json: drawn.toString('base64') }],
+        usage: { cost: 0.036 },
+      })
+    },
+  })
+  const call = (path: string, body?: unknown, key: string = randomUUID()) =>
+    app.request(`/api/library${path}`, {
+      method: body ? 'POST' : 'GET',
+      headers: {
+        user,
+        origin: 'http://localhost:5173',
+        'Content-Type': 'application/json',
+        'X-Idempotency-Key': key,
+      },
+      ...(body !== undefined && { body: JSON.stringify(body) }),
+    })
+  const order = {
+    what: 'new',
+    kind: 'character',
+    name: 'ลุงยาม',
+    wish: 'ยามแก่ถือไฟฉาย',
+    model: MODEL,
+  }
+  const draw = async (body: object = order, key?: string) => {
+    const response = await call('/draw', body, key)
+    return {
+      status: response.status,
+      body: (await response.json()) as { id: string; error?: string },
+    }
+  }
+  const library = async () => LibraryView.parse(await (await call('')).json())
+  const coins = async () => {
+    const { paidBalance, aiTrialBalance } = await wallet.getOrInitWallet(user)
+    return paidBalance + aiTrialBalance
+  }
+
+  beforeAll(async () => void (await runMigrations(pool)))
+  beforeEach(async () => {
+    user = randomUUID()
+    users.push(user)
+    kept.clear()
+    asked = []
+    settled = []
+    hasMoney = true
+    refuse = null
+    drawn = await figure('#00000000')
+    const bought = { userId: user, paidDelta: 80, reason: 'test', idempotencyKey: user }
+    await wallet.creditCoins(bought)
+  })
+  afterAll(async () => {
+    await pool.query('DELETE FROM library_items WHERE user_id=ANY($1)', [users])
+    await pool.query('DELETE FROM ai_usage WHERE user_id=ANY($1)', [users])
+    await pool.end()
+  })
+
+  test('costs what the list says, once, and is kept in the library', async () => {
+    const models = DrawModels.parse(await (await call('/draw')).json())
+    const price = models.find(({ id }) => id === MODEL)?.coins.character ?? 0
+    const before = await coins()
+    const key = randomUUID()
+    const { body } = await draw(order, key)
+    expect(await coins()).toBe(before - price)
+    expect(settled).toEqual([[expect.any(Number), 0.036]])
+    expect((await library()).pictures).toMatchObject([
+      { id: body.id, name: 'ลุงยาม', poses: ['neutral'], isDrawn: true },
+    ])
+    expect((await draw(order, key)).body).toEqual({ id: body.id })
+    expect([asked.length, await coins()]).toEqual([1, before - price])
+    expect(asked[0]).toMatchObject({ background: 'transparent' })
+    expect(asked[0]?.prompt).toContain('"ยามแก่ถือไฟฉาย"')
+  })
+
+  test('draws another expression of the same character from its picture', async () => {
+    const { id } = (await draw()).body
+    const pose = { what: 'pose', of: id, pose: 'roast-laugh', model: MODEL }
+    expect((await draw(pose)).body).toEqual({ id })
+    expect(asked[1]?.input_references).toHaveLength(2)
+    expect((await library()).pictures[0]?.poses).toEqual(['neutral', 'roast-laugh'])
+    expect((await draw(pose)).status).toBe(409)
+  })
+
+  test('what did not turn out costs nothing and leaves nothing behind', async () => {
+    const before = await coins()
+    drawn = 'down'
+    expect((await draw()).body).toEqual({ error: 'INTERNAL_ERROR' })
+    drawn = await figure('white')
+    expect((await draw()).body).toEqual({ error: 'INTERNAL_ERROR' })
+    drawn = await figure('#00000000')
+    refuse = 'sexual'
+    expect((await draw()).body).toEqual({ error: 'CONTENT_REFUSED' })
+    expect([await coins(), kept.size]).toEqual([before, 0])
+    expect((await library()).pictures).toEqual([])
+    refuse = null
+    expect((await draw()).body.id).toBeDefined()
+  })
+
+  test('nothing is drawn without the coins, the money of the day or decent words', async () => {
+    expect((await draw({ ...order, wish: 'ภาพโป๊' })).status).toBe(422)
+    hasMoney = false
+    const before = await coins()
+    expect((await draw()).status).toBe(503)
+    expect(await coins()).toBe(before)
+    hasMoney = true
+    user = randomUUID()
+    users.push(user)
+    await wallet.getOrInitWallet(user)
+    expect((await draw()).status).toBe(200)
+    expect((await draw()).status).toBe(402)
+    expect(asked).toHaveLength(1)
+  })
+
+  test("an artist's own picture is never given to it", async () => {
+    const mine = { kind: 'character', name: 'ของฉัน', artist: 'ป้าวาด', mine: true }
+    const { id } = (await (await call('/pictures', mine)).json()) as { id: string }
+    const pose = { what: 'pose', of: id, pose: 'roast-laugh', model: MODEL }
+    expect((await draw(pose)).status).toBe(403)
+    user = randomUUID()
+    users.push(user)
+    expect((await draw(pose)).status).toBe(404)
+    expect(asked).toHaveLength(0)
+  })
+})

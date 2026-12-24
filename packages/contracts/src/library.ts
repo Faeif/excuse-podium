@@ -1,6 +1,8 @@
 import { z } from 'zod'
 import type { CreatedStory } from './createdStory.ts'
+import { ApiErrorCode } from './errors.ts'
 import { cleanSingleLineText } from './player.ts'
+import { STAGING_LIMITS } from './staging.ts'
 import { CAST_POSES, CastPose } from './turn.ts'
 
 export const PictureKind = z.enum(['character', 'place'])
@@ -54,11 +56,72 @@ export const OwnPicture = z.strictObject({
   artist: z.string(),
   /** The expressions it is drawn with. A place only has the first. */
   poses: z.array(CastPose),
+  /** Drawn here by AI, which may then also draw more expressions. */
+  isDrawn: z.boolean(),
 })
 export type OwnPicture = z.infer<typeof OwnPicture>
 
+/** Asks the AI for a new picture, or for another expression of one it drew. */
+export const DrawOrder = z.discriminatedUnion('what', [
+  z.strictObject({
+    what: z.literal('new'),
+    kind: PictureKind,
+    name: cleanSingleLineText(1, 40),
+    wish: cleanSingleLineText(3, 400),
+    model: z.string(),
+  }),
+  z.strictObject({
+    what: z.literal('pose'),
+    of: z.uuid(),
+    pose: CastPose.exclude(['neutral']),
+    model: z.string(),
+  }),
+])
+export type DrawOrder = z.infer<typeof DrawOrder>
+
+/** The models to choose from, cheapest first, with what a picture costs. */
+export const DrawModels = z.array(
+  z.strictObject({
+    id: z.string(),
+    name: z.string(),
+    coins: z.record(PictureKind, z.number().int()),
+  }),
+)
+export type DrawModels = z.infer<typeof DrawModels>
+
+/** Comes at the end of an answer that is already under way, so it says itself how it went. */
+export const DrawResult = z.union([
+  z.strictObject({ id: z.uuid() }),
+  z.strictObject({ error: ApiErrorCode }),
+])
+export type DrawResult = z.infer<typeof DrawResult>
+
+/** One moment of a saved move, counted from where a character stands, so it fits everybody. */
+export const MoveStep = z.strictObject({
+  at: z.number().min(0).max(1),
+  x: z.number().min(-300).max(300),
+  y: z.number().min(-300).max(300),
+  /** Percent of the size they stand at. */
+  size: z.number().min(1).max(1500),
+  tilt: z.number().min(-720).max(720),
+  pose: CastPose.optional(),
+})
+export type MoveStep = z.infer<typeof MoveStep>
+
+export const NewMove = z.strictObject({
+  name: cleanSingleLineText(1, 40),
+  steps: z.array(MoveStep).min(1).max(STAGING_LIMITS.keys),
+  jerky: z.boolean(),
+})
+export type NewMove = z.infer<typeof NewMove>
+
+export const OwnMove = NewMove.extend({ id: z.uuid() })
+export type OwnMove = z.infer<typeof OwnMove>
+
 export const LibraryView = z.strictObject({
   pictures: z.array(OwnPicture),
+  moves: z.array(OwnMove),
+  /** How many pictures; every expression is one. */
   used: z.number().int(),
   limit: z.number().int(),
 })

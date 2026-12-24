@@ -62,6 +62,7 @@ describe.skipIf(!local)('stories people make', () => {
     limitsOf: async (user) => ({
       stories: user === busy ? ROOM.busy : ROOM.others,
       pictures: 1,
+      moves: 1,
       connectorEdits: 1,
     }),
     whyNot: async ({ tagline }) => (tagline === 'ห้ามผ่าน' ? 'sexual' : null),

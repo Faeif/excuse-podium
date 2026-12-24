@@ -256,14 +256,20 @@ export class PostgresWalletStore implements WalletStore {
   }
 
   /** Turns a hold into what was really used, and puts the rest back where it came from. */
-  private async settleHold(client: PoolClient, row: AccountRow, hold: HoldRow, used: number) {
+  private async settleHold(
+    client: PoolClient,
+    row: AccountRow,
+    hold: HoldRow,
+    used: number,
+    spentOn = 'story_chat',
+  ) {
     const held = { trial: -hold.delta_ai_trial, paid: -hold.delta_paid }
     const spent = usedOf(held, used)
     row.ai_trial_balance += held.trial - spent.trial
     row.paid_balance += held.paid - spent.paid
     await client.query(
-      `UPDATE wallet_ledger SET reason = 'story_chat', delta_paid = $2, delta_ai_trial = $3 WHERE id = $1`,
-      [hold.id, -spent.paid, -spent.trial],
+      `UPDATE wallet_ledger SET reason = $4, delta_paid = $2, delta_ai_trial = $3 WHERE id = $1`,
+      [hold.id, -spent.paid, -spent.trial, spentOn],
     )
     await this.saveAiBalances(client, row)
   }
@@ -295,14 +301,20 @@ export class PostgresWalletStore implements WalletStore {
     })
   }
 
-  async settleAiCoins(userId: string, key: string, used: number, now = new Date()): Promise<void> {
+  async settleAiCoins(
+    userId: string,
+    key: string,
+    used: number,
+    spentOn: 'story_chat' | 'picture' = 'story_chat',
+    now = new Date(),
+  ): Promise<void> {
     await this.withUserTx(userId, async (client) => {
       const row = await this.ensureLockedAccount(client, userId, now)
       const { rows } = await client.query<HoldRow>(`${HOLDS} AND idempotency_key = $2`, [
         userId,
         key,
       ])
-      if (rows[0]) await this.settleHold(client, row, rows[0], used)
+      if (rows[0]) await this.settleHold(client, row, rows[0], used, spentOn)
     })
   }
 

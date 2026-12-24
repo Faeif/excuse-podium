@@ -14,6 +14,7 @@ const KINDS: readonly [prefix: string, kind: CoinEventKind][] = [
   ['promo_code:', 'gift'],
   ['vip_rank_up:', 'gift'],
   ['story_chat', 'story-ai'],
+  ['picture', 'picture-ai'],
   ['live_voice', 'voice'],
   ['voice_', 'voice'],
 ]

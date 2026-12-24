@@ -4,7 +4,7 @@ import { runStoryTool, STORY_TOOLS } from '@ep/contracts/story-tools'
 import type { Skill } from '@ep/scenarios'
 import { type CallToolResult, McpServer } from '@modelcontextprotocol/server'
 import { z } from 'zod'
-import { isPicture, listCharacters, listPlaces } from './pictureLibrary.ts'
+import type { PictureShelf } from './pictureLibrary.ts'
 
 type Changed = ReturnType<typeof runStoryTool>
 /** The stories of the person an app is connected to, and nobody else's. */
@@ -13,6 +13,8 @@ export interface StoryDesk {
   open: (id: string) => Promise<CreatedStory | null>
   add: (story: CreatedStory) => Promise<string>
   change: (id: string, change: (story: CreatedStory) => Changed) => Promise<Changed | null>
+  /** The game's pictures and their own. */
+  shelf: () => Promise<PictureShelf>
   linkTo: (id: string) => string
 }
 export class NoEditsLeftError extends Error {}
@@ -67,7 +69,7 @@ function addReadingTools(server: McpServer, { desk, skills }: ConnectorOptions) 
       inputSchema: z.object({ of: z.enum(['characters', 'places']) }),
       annotations: READS,
     },
-    async ({ of }) => say(of === 'characters' ? listCharacters() : listPlaces()),
+    async ({ of }) => say((await desk.shelf())[of]),
   )
   server.registerTool(
     'read_skill',
@@ -143,8 +145,9 @@ function addWritingTools(server: McpServer, { desk, blank }: ConnectorOptions) {
       },
       ({ story_id, ...change }: { story_id: string }) =>
         spendingAnEdit(async () => {
+          const { has: hasPicture } = await desk.shelf()
           const result = await desk.change(story_id, (story) =>
-            runStoryTool(story, name, change, { hasPicture: isPicture }),
+            runStoryTool(story, name, change, { hasPicture }),
           )
           if (!result) return refuse(NOT_FOUND)
           if (!result.ok) return refuse(`not done: ${result.why}`)

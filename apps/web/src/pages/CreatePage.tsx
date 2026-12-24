@@ -50,7 +50,14 @@ export function CreatePage() {
         >
           <Sticker id="sticker.clapper" size="lg" />
         </Door>
-        {session?.user && <MyStories />}
+        {session?.user && (
+          <>
+            <MyStories />
+            <Door href="/library" title={t('own.heading.page')} hint={t('own.intro')} tone={QUIET}>
+              <Sticker id="sticker.masks" size="lg" />
+            </Door>
+          </>
+        )}
         <CopyShelf />
       </div>
     </StageFrame>
