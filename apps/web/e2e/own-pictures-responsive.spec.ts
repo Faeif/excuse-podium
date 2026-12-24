@@ -215,6 +215,16 @@ test('a file that is not a picture is named as the problem', async ({ page }) =>
   await expect(page.getByRole('alert')).toContainText('เปิดไฟล์นี้ไม่ได้')
 })
 
+test('closing the import leaves the library open', async ({ page }) => {
+  await library(page)
+  await openMine(page)
+  await page.getByRole('button', { name: '+ นำตัวละครมาเอง' }).click()
+  const dialog = page.getByRole('dialog', { name: 'นำตัวละครมาเอง' })
+  await dialog.getByRole('button', { name: 'ปิด' }).click()
+  await expect(dialog).toHaveCount(0)
+  await expect(page.getByRole('dialog', { name: 'เลือกตัวละคร' })).toBeVisible()
+})
+
 test('deleting one that a story uses names the story first', async ({ page }) => {
   await library(page, { usedIn: ['เค้กของแม่'] })
   await openMine(page)

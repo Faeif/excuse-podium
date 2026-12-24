@@ -33,7 +33,8 @@ export function LibraryPicker({ kind, value, onPick, onClose }: LibraryPickerPro
     <dialog
       ref={dialog}
       aria-label={t(`pick.${kind}`)}
-      onClose={onClose}
+      // React also tells this one when a dialog inside it closes.
+      onClose={({ target }) => target === dialog.current && onClose()}
       className="m-auto h-[92dvh] max-h-none w-[min(64rem,96vw)] max-w-none flex-col gap-3 rounded-card border-3 border-ink bg-ink-soft p-4 text-cream shadow-stage backdrop:bg-ink/80 open:flex"
     >
       <header className="flex items-center gap-3">
