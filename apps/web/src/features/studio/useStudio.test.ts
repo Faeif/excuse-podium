@@ -1,5 +1,5 @@
+import { blankStory, type Edit } from '@ep/contracts/story-edit'
 import { expect, test } from 'vitest'
-import { blankStory, type Edit } from './storyEdit.ts'
 import { stepHistory } from './useStudio.ts'
 
 const story = blankStory('th', { scene: 'ฉาก', lead: 'แม่', meter: 'ใจ' })

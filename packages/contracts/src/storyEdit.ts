@@ -3,11 +3,11 @@ import {
   type CreatedScene,
   type CreatedStory,
   FINISH,
-  type Locale,
   optionsOf,
   type StoryCondition,
   type StoryOutcome,
-} from '@ep/contracts'
+} from './createdStory.ts'
+import type { Locale } from './scenario.ts'
 
 /** One change to a story. Nothing is ever changed in place, so undo can keep the old one. */
 export type Edit = (story: CreatedStory) => CreatedStory

@@ -1,5 +1,4 @@
 import { CreatedStory, FINISH, findStoryProblems, unreachedEndings } from '@ep/contracts'
-import { describe, expect, test } from 'vitest'
 import {
   addCast,
   addEnding,
@@ -21,7 +20,8 @@ import {
   setEndings,
   setPrompt,
   setSay,
-} from './storyEdit.ts'
+} from '@ep/contracts/story-edit'
+import { describe, expect, test } from 'vitest'
 import { mapStory } from './storyMap.ts'
 
 const blank = blankStory('th', { scene: 'ฉากแรก', lead: 'แม่', meter: 'ความเชื่อใจ' })

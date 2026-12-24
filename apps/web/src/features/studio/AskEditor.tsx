@@ -1,12 +1,4 @@
 import { CREATED_STORY_LIMITS as LIMITS, type StoryOutcome } from '@ep/contracts'
-import { useState } from 'react'
-import { useTranslation } from 'react-i18next'
-import { Button } from '../../ui/Button.tsx'
-import { Choice } from '../../ui/Choice.tsx'
-import { Input } from '../../ui/Field.tsx'
-import { ConditionEditor } from './ConditionEditor.tsx'
-import { Labelled } from './Labelled.tsx'
-import { OutcomeEditor } from './OutcomeEditor.tsx'
 import {
   type Ask,
   addOption,
@@ -15,7 +7,15 @@ import {
   removeOption,
   setPrompt,
   setSay,
-} from './storyEdit.ts'
+} from '@ep/contracts/story-edit'
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Button } from '../../ui/Button.tsx'
+import { Choice } from '../../ui/Choice.tsx'
+import { Input } from '../../ui/Field.tsx'
+import { ConditionEditor } from './ConditionEditor.tsx'
+import { Labelled } from './Labelled.tsx'
+import { OutcomeEditor } from './OutcomeEditor.tsx'
 import { useStudioContext } from './studioContext.ts'
 import { Thumb } from './Thumb.tsx'
 import { TryExcuse } from './TryExcuse.tsx'

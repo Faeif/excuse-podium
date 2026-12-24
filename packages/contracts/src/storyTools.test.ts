@@ -1,0 +1,58 @@
+import { describe, expect, test } from 'vitest'
+import { z } from 'zod'
+import { blankStory } from './storyEdit.ts'
+import { runStoryTool, STORY_TOOLS } from './storyTools.ts'
+
+const story = blankStory('th', { scene: 'ครัว', lead: 'แม่', meter: 'ความเชื่อ' })
+const limits = { hasPicture: (id: string) => id.startsWith('backdrop.') || id.startsWith('cast.') }
+const scene = (id: string, backdrop = 'backdrop.dorm-kitchen') => ({
+  id,
+  name: 'ห้องครัว',
+  backdrop,
+  lines: [{ say: 'เค้กหาย' }],
+  after: { kind: 'go', next: 'finish' },
+})
+
+describe('story tools', () => {
+  test('a scene is added behind another one, and replaced under the same id', () => {
+    const added = runStoryTool(story, 'put_scene', { scene: scene('two') }, limits)
+    if (!added.ok) throw new Error(added.why)
+    expect(added.change).toEqual({ part: 'scene', id: 'two', did: 'added', name: 'ห้องครัว' })
+    const between = runStoryTool(
+      added.story,
+      'put_scene',
+      { scene: scene('between'), after: 'scene-1' },
+      limits,
+    )
+    if (!between.ok) throw new Error(between.why)
+    expect(between.story.scenes.map(({ id }) => id)).toEqual(['scene-1', 'between', 'two'])
+    const again = runStoryTool(between.story, 'put_scene', { scene: scene('two') }, limits)
+    expect(again).toMatchObject({ ok: true, change: { did: 'changed' } })
+  })
+
+  test('the last ending always stays open for everyone', () => {
+    const last = { ...story.endings[1], when: { meters: [{ id: 'meter-1', min: 1 }] } }
+    const result = runStoryTool(story, 'put_ending', last, limits)
+    if (!result.ok) throw new Error(result.why)
+    expect(result.story.endings.at(-1)?.when).toBeUndefined()
+  })
+
+  test('refusals say why, and leave the story as it was', () => {
+    const refused = (name: string, input: unknown, more = {}) => {
+      const result = runStoryTool(story, name, input, { ...limits, ...more })
+      return result.ok ? 'was allowed' : result.why
+    }
+    expect(refused('publish', {})).toContain('no tool')
+    expect(refused('put_scene', { scene: { id: 'x' } })).toContain('scene.')
+    expect(refused('put_scene', { scene: scene('x', 'photo.me') })).toContain('photo.me')
+    expect(refused('remove_scene', { id: 'scene-1' })).toContain('at least one')
+    expect(refused('remove_scene', { id: 'nowhere' })).toContain('nowhere')
+    const only = { part: 'scene', id: 'scene-1' } as const
+    expect(refused('set_story', { title: 'ใหม่' }, { only })).toContain('scene-1')
+  })
+
+  test('every tool can be described to an AI', () => {
+    for (const { input } of Object.values(STORY_TOOLS))
+      expect(z.toJSONSchema(input, { io: 'input' })).toMatchObject({ type: 'object' })
+  })
+})

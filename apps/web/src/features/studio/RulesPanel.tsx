@@ -1,11 +1,11 @@
 import { type CreatedStory, CREATED_STORY_LIMITS as LIMITS } from '@ep/contracts'
+import type { Edit } from '@ep/contracts/story-edit'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
 import { Choice } from '../../ui/Choice.tsx'
 import { Input } from '../../ui/Field.tsx'
 import { Labelled } from './Labelled.tsx'
-import type { Edit } from './storyEdit.ts'
 import { useStudioContext } from './studioContext.ts'
 
 const ROUNDS = ['1', '2', '3', '4', '5'] as const

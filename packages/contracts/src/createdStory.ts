@@ -75,7 +75,7 @@ const After = z.discriminatedUnion('kind', [
     .strict(),
 ])
 
-const CreatedScene = z
+export const CreatedScene = z
   .object({
     id: Id,
     name: text(LIMITS.sceneName),
@@ -86,7 +86,7 @@ const CreatedScene = z
   .strict()
 export type CreatedScene = z.infer<typeof CreatedScene>
 
-const CreatedEnding = z
+export const CreatedEnding = z
   .object({
     id: Id,
     title: text(LIMITS.title),
@@ -100,6 +100,21 @@ const CreatedEnding = z
 export type CreatedEnding = z.infer<typeof CreatedEnding>
 
 const Words = z.array(text(LIMITS.word)).max(LIMITS.words).default([])
+export const StoryWords = z.object({ must: Words, banned: Words }).strict()
+
+export const CreatedCastMember = z
+  .object({
+    id: Id,
+    name: text(LIMITS.name),
+    portrait: AssetId,
+    about: text(LIMITS.about),
+    secret: text(LIMITS.about).optional(),
+  })
+  .strict()
+
+export const CreatedMeter = z
+  .object({ id: Id, label: text(LIMITS.name), start: Level, goal: Level })
+  .strict()
 
 export const StoryRules = z
   .object({
@@ -117,26 +132,11 @@ export const CreatedStory = z
     locale: Locale,
     title: text(LIMITS.title),
     tagline: text(LIMITS.tagline),
-    cast: z
-      .array(
-        z
-          .object({
-            id: Id,
-            name: text(LIMITS.name),
-            portrait: AssetId,
-            about: text(LIMITS.about),
-            secret: text(LIMITS.about).optional(),
-          })
-          .strict(),
-      )
-      .min(1)
-      .max(LIMITS.cast),
-    meters: z
-      .array(z.object({ id: Id, label: text(LIMITS.name), start: Level, goal: Level }).strict())
-      .max(LIMITS.meters),
+    cast: z.array(CreatedCastMember).min(1).max(LIMITS.cast),
+    meters: z.array(CreatedMeter).max(LIMITS.meters),
     scenes: z.array(CreatedScene).min(1).max(LIMITS.scenes),
     endings: z.array(CreatedEnding).min(1).max(LIMITS.endings),
-    words: z.object({ must: Words, banned: Words }).strict().prefault({}),
+    words: StoryWords.prefault({}),
     rules: StoryRules.prefault({}),
   })
   .strict()

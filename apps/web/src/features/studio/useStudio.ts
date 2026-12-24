@@ -1,8 +1,8 @@
 import { CreatedStory, type SavedStory } from '@ep/contracts'
+import type { Edit } from '@ep/contracts/story-edit'
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
 import { addMyStory, saveMyStory } from '../create/madeStories.ts'
 import { SaveRejected } from '../create/savedEpisodes.ts'
-import type { Edit } from './storyEdit.ts'
 
 const SAVE_AFTER_MS = 1200
 const HISTORY_STEPS = 100

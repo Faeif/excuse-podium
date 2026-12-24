@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./story-edit": "./src/storyEdit.ts",
+    "./story-tools": "./src/storyTools.ts"
   },
   "dependencies": {
     "zod": "^4.6.7"

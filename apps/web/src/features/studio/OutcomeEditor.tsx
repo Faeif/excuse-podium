@@ -1,10 +1,10 @@
 import { FINISH, CREATED_STORY_LIMITS as LIMITS, type StoryOutcome } from '@ep/contracts'
+import { addSceneAfter, freeId } from '@ep/contracts/story-edit'
 import { useTranslation } from 'react-i18next'
 import { Choice } from '../../ui/Choice.tsx'
 import { TextArea } from '../../ui/Field.tsx'
 import { Picker } from '../../ui/Picker.tsx'
 import { LineHead } from './LinesEditor.tsx'
-import { addSceneAfter, freeId } from './storyEdit.ts'
 import { useStudioContext } from './studioContext.ts'
 import { Thumb } from './Thumb.tsx'
 
