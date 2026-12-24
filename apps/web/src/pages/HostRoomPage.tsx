@@ -11,6 +11,8 @@ import { HostLobbyView } from '../features/lobby/HostLobbyView.tsx'
 import { ResultsStage } from '../features/results/ResultsStage.tsx'
 import { RoomClosed } from '../features/results/RoomClosed.tsx'
 import { RunoffStage } from '../features/results/RunoffStage.tsx'
+import { RoomStoryStage } from '../features/room-story/RoomStoryStage.tsx'
+import { useRoomStory } from '../features/room-story/useRoomStory.ts'
 import { usePreferences } from '../features/settings/preferencesStore.ts'
 import { StageShell } from '../features/showtime/BroadcastChrome.tsx'
 import { ChallengeStage } from '../features/showtime/Challenge.tsx'
@@ -92,6 +94,8 @@ export function HostRoomPage() {
 
   const snapshot = fakeMode ? fakeSnapshot : liveStream.snapshot
   const activePhase: FakeDisplayPhase = fakeMode ? fakePhase : (snapshot?.phase ?? 'LOBBY')
+  const tale = useRoomStory(snapshot)
+  const isTelling = tale.telling !== undefined
   const stageView = stageViewFor(snapshot ?? { stageId })
   usePreloadExpressions(stageView?.spec)
   const situation = snapshot ? situationText(snapshot) : undefined
@@ -230,8 +234,10 @@ export function HostRoomPage() {
   const heardParallel = useRef(new Set<number>())
   const recording = Boolean(snapshot?.recordingWindow)
   useLayoutEffect(() => {
-    mixer.setPhase(recording ? 'RECORD' : activePhase === 'LIVE' ? 'SHOWTIME' : activePhase)
-  }, [activePhase, mixer, recording])
+    // The story brings music of its own.
+    if (isTelling) mixer.setPhase('STORY')
+    else mixer.setPhase(recording ? 'RECORD' : activePhase === 'LIVE' ? 'SHOWTIME' : activePhase)
+  }, [activePhase, isTelling, mixer, recording])
   useEffect(() => {
     if (fakeMode) return
     const initialMuted = isMuted()
@@ -376,6 +382,17 @@ export function HostRoomPage() {
               />
             )}
           </div>
+        ) : tale.story && tale.telling ? (
+          <RoomStoryStage
+            key={`${tale.story.round}-${tale.isOpening}`}
+            story={tale.story}
+            turn={tale.telling}
+            isOpening={tale.isOpening}
+            onDone={() => {
+              tale.close()
+              if (tale.isOpening) skipPhase()
+            }}
+          />
         ) : activePhase === 'LOBBY' ? (
           <HostLobbyView
             roomCode={roomCode}
@@ -383,6 +400,7 @@ export function HostRoomPage() {
             snapshot={snapshot}
             fakeMode={fakeMode}
             onStartFake={() => setFakePhase('EYECATCH')}
+            onOpening={tale.hasOpening ? tale.open : undefined}
           />
         ) : snapshot && activePhase === 'SABOTAGE' ? (
           <SabotageStage
@@ -466,7 +484,9 @@ export function HostRoomPage() {
           snapshot={snapshot}
           fakeMode={fakeMode}
           soundOn={audioEnabled && !audioMuted}
-          showSoundButton={Boolean(snapshot) && !recording && activePhase !== 'CLOSED'}
+          showSoundButton={
+            Boolean(snapshot) && !recording && !isTelling && activePhase !== 'CLOSED'
+          }
           onToggleSound={toggleSound}
           audioMuted={audioMuted}
           onUnlockAudio={() => {

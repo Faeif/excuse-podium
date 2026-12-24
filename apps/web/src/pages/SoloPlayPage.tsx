@@ -1,23 +1,13 @@
-import type { SoloBeat, SoloTurnResponse } from '@ep/contracts'
+import type { SoloTurnResponse } from '@ep/contracts'
 import { motion } from 'motion/react'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { preload } from 'react-dom'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'wouter'
-import { clipUrl } from '../features/library/useFilming.ts'
-import { BeforeLine } from '../features/solo/BeforeLine.tsx'
-import { isLook } from '../features/solo/Script.tsx'
 import { SoloAnswer } from '../features/solo/SoloAnswer.tsx'
 import { SoloEnding } from '../features/solo/SoloEnding.tsx'
-import { SoloHud } from '../features/solo/SoloHud.tsx'
-import { SoloReader } from '../features/solo/SoloReader.tsx'
-import { SoloStage } from '../features/solo/SoloStage.tsx'
+import { StoryTeller } from '../features/solo/StoryTeller.tsx'
 import { storyPath } from '../features/solo/storyPath.ts'
-import { useSceneSound } from '../features/solo/useSceneSound.ts'
-import { linesSoFar, type SoloGame, useSoloGame } from '../features/solo/useSoloGame.ts'
-import { useSoloVoice } from '../features/solo/useSoloVoice.ts'
-import { direct, type Held, heldAt } from '../stage/effects/direct.ts'
-import { useEffectStrength } from '../stage/effects/useEffectSettings.ts'
+import { type SoloGame, useSoloGame } from '../features/solo/useSoloGame.ts'
 import { Button, buttonClass, StageFrame } from '../ui/index.ts'
 
 export function SoloPlayPage() {
@@ -74,136 +64,66 @@ function Playing({
   const { t } = useTranslation('solo')
   const { restart, decide, readTo } = solo
   const { turn, beat, past, sending, newEnding } = game
-  const { next, beats, state } = turn
-  const line = beats[beat]
-  const lines = linesSoFar(turn, beat, past)
-  const said = lines.at(-1)
-  const directions = useMemo(() => direct(turn.beats, turn.verdict), [turn])
-  const direction = directions[beat]
+  const { next, state } = turn
   const [talksOutLoud, setTalksOutLoud] = useState(false)
-  const { before, passBefore } = useBefore(turn, line)
-  const voice = useSoloVoice(before ? undefined : line)
-  const { music, mood } = useHeld(turn, beat)
-  const place = (line ?? beats.at(-1))?.place.backdrop
-  const isLastTry = next.kind === 'answer' && next.say?.talk?.left === 1
-  useSceneSound(voice.mixer, voice.soundOn, place, music ?? (isLastTry ? 'tense' : undefined))
   return (
-    <SoloStage
+    <StoryTeller
       turn={turn}
       beat={beat}
-      directions={directions}
-      mood={mood}
-      isHeld={before !== null}
-      isSpeaking={voice.isSpeaking}
-      isVoiced={voice.isVoiced}
-      onCue={(cue) => voice.mixer.playSfx(cue)}
-      getVoiceRmsLevel={voice.getVoiceRmsLevel}
-      header={
-        <SoloHud
-          home={home}
-          turn={turn}
-          soundOn={voice.soundOn}
-          onToggleSound={voice.toggleSound}
-        />
+      past={past}
+      onReadTo={readTo}
+      home={home}
+      verdict={<Verdict turn={turn} />}
+      ending={
+        next.kind === 'ending' && (
+          <SoloEnding
+            storyId={id}
+            home={home}
+            isDraft={isDraft}
+            ending={next}
+            isNew={newEnding}
+            onRestart={restart}
+          />
+        )
       }
     >
-      {before ? (
-        <BeforeLine key={beat} {...before} hasSound={voice.soundOn} onDone={passBefore} />
-      ) : !line && next.kind === 'ending' ? (
-        <SoloEnding
-          storyId={id}
-          home={home}
-          isDraft={isDraft}
-          ending={next}
-          isNew={newEnding}
-          onRestart={restart}
-        />
-      ) : (
-        <div className="flex flex-col items-center gap-3 p-3 pb-5 md:p-6">
-          <Verdict turn={turn} beat={beat} />
-          <p aria-live="polite" className="sr-only">
-            {said?.name} {said?.say}
-          </p>
-          <SoloReader
-            key={`${state.nodeId}-${state.talk?.said.length ?? 0}-${beat}`}
-            turn={turn}
-            beat={beat}
-            lines={lines}
-            voice={voice}
-            look={direction?.effects.map(({ id }) => id).find(isLook)}
-            isOpening={direction?.opening !== undefined}
-            onReadTo={readTo}
-          >
-            {next.kind === 'answer' && (
-              <>
-                {sending === 'failed' && (
-                  <p role="alert" className="text-body text-onair">
-                    {t('sendFailed')}
-                  </p>
-                )}
-                <SoloAnswer
-                  key={`${state.nodeId}-${state.talk?.said.length ?? 0}`}
-                  story={{ id, version: state.version }}
-                  answer={next}
-                  sending={sending === 'yes'}
-                  handsFree={talksOutLoud && state.talk !== undefined && !voice.isSpeaking}
-                  onListening={voice.setListening}
-                  onPick={(option) => {
-                    voice.hush()
-                    decide({ kind: 'choice', option })
-                  }}
-                  onSay={(text, spoken) => {
-                    voice.hush()
-                    setTalksOutLoud(spoken)
-                    decide({ kind: 'say', text })
-                  }}
-                />
-              </>
+      {(voice) =>
+        next.kind === 'answer' && (
+          <>
+            {sending === 'failed' && (
+              <p role="alert" className="text-body text-onair">
+                {t('sendFailed')}
+              </p>
             )}
-          </SoloReader>
-        </div>
-      )}
-    </SoloStage>
+            <SoloAnswer
+              key={`${state.nodeId}-${state.talk?.said.length ?? 0}`}
+              story={{ id, version: state.version }}
+              answer={next}
+              sending={sending === 'yes'}
+              handsFree={talksOutLoud && state.talk !== undefined && !voice.isSpeaking}
+              onListening={voice.setListening}
+              onPick={(option) => {
+                voice.hush()
+                decide({ kind: 'choice', option })
+              }}
+              onSay={(text, spoken) => {
+                voice.hush()
+                setTalksOutLoud(spoken)
+                decide({ kind: 'say', text })
+              }}
+            />
+          </>
+        )
+      }
+    </StoryTeller>
   )
 }
 
-/** What still has to be shown before the line. Clips that come later are fetched already. */
-function useBefore({ beats }: SoloTurnResponse, line: SoloBeat | undefined) {
-  const [seen, setSeen] = useState<SoloBeat>()
-  const passBefore = useCallback(() => setSeen(line), [line])
-  // Without motion there are no clips either.
-  const hasMotion = useEffectStrength() > 0
-  useEffect(() => {
-    if (!hasMotion) return
-    for (const { stage } of beats)
-      if (stage?.clip) preload(clipUrl(stage.clip), { as: 'fetch', crossOrigin: 'anonymous' })
-  }, [beats, hasMotion])
-  const card = line?.stage?.card
-  const clip = hasMotion ? line?.stage?.clip : undefined
-  return { before: line !== seen && (clip || card) ? { clip, card } : null, passBefore }
-}
-
-/** The music and mood on stage now, carried over from the turn before while the place stays. */
-function useHeld({ beats }: SoloTurnResponse, beat: number): Held {
-  const latest = useRef<Held>(undefined)
-  // biome-ignore lint/correctness/useExhaustiveDependencies: read once, when a new turn begins
-  const before = useMemo(() => latest.current, [beats])
-  const held = {
-    place: beats[Math.min(beat, beats.length - 1)]?.place.name,
-    music: heldAt(beats, beat, 'music', before),
-    mood: heldAt(beats, beat, 'mood', before),
-  }
-  useEffect(() => {
-    latest.current = held
-  })
-  return held
-}
-
 /** Tells the player whether their own words worked and which rule decided it. */
-function Verdict({ turn, beat }: { turn: SoloTurnResponse; beat: number }) {
+function Verdict({ turn }: { turn: SoloTurnResponse }) {
   const { t } = useTranslation('solo')
   const { verdict } = turn
-  if (!verdict || beat > 1) return null
+  if (!verdict) return null
   return (
     <motion.p
       role="status"

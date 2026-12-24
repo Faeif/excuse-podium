@@ -23,7 +23,7 @@ import type { Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { z } from 'zod'
 import { createFileStore } from '../adapters/fileStore.ts'
-import { askListener, questionAt } from '../domain/soloJudge.ts'
+import { askListener } from '../domain/soloJudge.ts'
 import { type Ask, InvalidSoloMoveError, playSoloTurn } from '../domain/soloPlay.ts'
 import {
   keepWholeLine,
@@ -32,6 +32,7 @@ import {
   speakLine,
   spokenLineFile,
   voiceBeats,
+  writtenLines,
 } from '../domain/soloVoice.ts'
 import { mintSonioxTempKey, SlidingWindowLimiter } from '../domain/voice.ts'
 import type { ApiEnv } from '../lib/env.ts'
@@ -63,19 +64,6 @@ interface SoloRouteDeps {
   created?: CreatedStorySource | undefined
   getUserId?: ((req: Request) => Promise<string | null>) | undefined
 }
-
-const writtenLines = (story: SoloStory) =>
-  new Set(
-    story.nodes.flatMap((node) => {
-      if (node.kind === 'scene') return node.lines.map(({ say }) => say)
-      const question = questionAt(node)
-      if (!question) return []
-      const { options, say } = question
-      return [...options, ...(say ? [say.believed, say.doubted] : [])].flatMap(
-        ({ reply }) => reply?.say ?? [],
-      )
-    }),
-  )
 
 /** Stateless: the player's device keeps the position, so a turn can be repeated safely. */
 export function registerSoloRoutes(

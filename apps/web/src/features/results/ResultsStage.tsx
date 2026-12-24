@@ -68,7 +68,11 @@ export function ResultsStage({
             </ol>
           )}
           {awards.length > 0 && <Awards awards={awards} />}
-          <ResultsActions onPlayAgain={onPlayAgain} onCloseRoom={onCloseRoom} />
+          <ResultsActions
+            hasStory={snapshot.story !== undefined}
+            onPlayAgain={onPlayAgain}
+            onCloseRoom={onCloseRoom}
+          />
         </div>
       </div>
     </StageShell>
@@ -206,9 +210,10 @@ function Awards({ awards }: { awards: readonly RoundAward[] }) {
 }
 
 function ResultsActions({
+  hasStory,
   onPlayAgain,
   onCloseRoom,
-}: Pick<ResultsStageProps, 'onPlayAgain' | 'onCloseRoom'>) {
+}: Pick<ResultsStageProps, 'onPlayAgain' | 'onCloseRoom'> & { hasStory: boolean }) {
   const { t } = useTranslation('host')
   const [busy, setBusy] = useState<'play' | 'close' | null>(null)
 
@@ -224,7 +229,7 @@ function ResultsActions({
   return (
     <div className="flex flex-wrap items-center gap-3 pt-2">
       <Button size="lg" disabled={busy !== null} onClick={() => void run('play', onPlayAgain)}>
-        {t('results.playAgain')}
+        {t(hasStory ? 'story.goOn' : 'results.playAgain')}
       </Button>
       <Link href="/episodes" className={buttonClass('secondary', 'lg')}>
         {t('results.changeStage')}

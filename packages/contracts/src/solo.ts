@@ -124,6 +124,8 @@ export const SoloRules = z
     goalAboveStart: Swing,
     minExcuseChars: z.number().int().positive(),
     maxExcuseChars: z.number().int().positive(),
+    /** In a room, the points the best excuse needs for the character to believe it. */
+    roomPass: z.number().int().min(1).max(1000),
     speakSeconds: z.number().int().positive(),
     /** How long a pause ends the player's turn to speak. */
     pauseMs: z.number().int().min(500).max(3000),

@@ -15,8 +15,8 @@ export function SoloHud({
   soundOn,
   onToggleSound,
 }: {
-  /** Where leaving goes. */
-  home: string
+  /** Where leaving goes, if this is the place to leave from. */
+  home?: string | undefined
   turn: SoloTurnResponse
   soundOn: boolean
   onToggleSound: () => void
@@ -33,9 +33,11 @@ export function SoloHud({
         <Button variant="secondary" size="sm" aria-pressed={soundOn} onClick={onToggleSound}>
           {t(soundOn ? 'sound.on' : 'sound.off')}
         </Button>
-        <Link href={home} className={buttonClass('secondary', 'sm')}>
-          {t('leave')}
-        </Link>
+        {home && (
+          <Link href={home} className={buttonClass('secondary', 'sm')}>
+            {t('leave')}
+          </Link>
+        )}
       </div>
       <ul className="flex gap-2 md:w-96">
         {turn.meters.map(({ label, value, goal, change }, index) => (

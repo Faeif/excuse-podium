@@ -108,3 +108,9 @@ def test_an_english_room_is_judged_on_the_english_twist() -> None:
     llm, _ = _judge(redis, locale="en", twistId="t02")
 
     assert "Your mom just called" in llm.prompts[0].situation
+
+
+def test_the_worker_hands_the_story_of_a_room_back_untouched() -> None:
+    room = _load("room-snapshot-story.valid.json")
+    snapshot = RoomSnapshotContract.model_validate(room)
+    assert snapshot.model_dump(mode="json", exclude_unset=True)["story"] == room["story"]

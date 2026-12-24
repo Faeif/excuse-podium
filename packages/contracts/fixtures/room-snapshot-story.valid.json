@@ -1,0 +1,181 @@
+{
+  "code": "R327",
+  "mode": "party",
+  "locale": "th",
+  "stageId": "6f1c2b34-8d5e-4a7b-9c0d-1e2f3a4b5c6d",
+  "customEpisode": {
+    "shareSlug": "6f1c2b34-8d5e-4a7b-9c0d-1e2f3a4b5c6d",
+    "backdrop": "backdrop.dorm-kitchen",
+    "cast": [
+      {
+        "id": "mum",
+        "role": "lead",
+        "asset": "avatar.f2-cafe"
+      }
+    ],
+    "text": {
+      "locale": "th",
+      "title": "เค้กหาย",
+      "tagline": "แมวเป็นพยาน",
+      "situation": "เช้าวันเกิดแม่ ใครกินเค้กของแม่",
+      "cast": {
+        "mum": {
+          "name": "แม่",
+          "bio": "ดุแต่ใจอ่อน"
+        }
+      },
+      "blockTitles": {}
+    },
+    "roundSituations": ["แม่ให้ช่วยจัดงาน จะเอาเค้กที่ไหนมาแทน"]
+  },
+  "story": {
+    "version": 2,
+    "round": 1,
+    "turn": {
+      "title": "เค้กหาย",
+      "state": {
+        "nodeId": "q-party",
+        "bonds": {
+          "mum": 0,
+          "love": 0
+        },
+        "clues": [],
+        "flags": [],
+        "usedWords": []
+      },
+      "act": {
+        "now": 1,
+        "total": 1
+      },
+      "cast": [
+        {
+          "id": "mum",
+          "name": "แม่",
+          "portrait": "avatar.f2-cafe"
+        }
+      ],
+      "meters": [
+        {
+          "label": "ความรัก",
+          "value": 50,
+          "goal": 65,
+          "change": 0
+        }
+      ],
+      "verdict": {
+        "believed": true
+      },
+      "beats": [
+        {
+          "say": "แม่ให้ช่วยจัดงาน",
+          "voice": "signed",
+          "place": {
+            "name": "party",
+            "backdrop": "backdrop.dorm-kitchen"
+          }
+        }
+      ],
+      "next": {
+        "kind": "answer",
+        "prompt": "จะเอาเค้กที่ไหนมาแทน",
+        "options": [
+          {
+            "index": 0,
+            "label": "หนีเลย"
+          },
+          {
+            "index": 1,
+            "label": "อบเอง"
+          }
+        ]
+      }
+    },
+    "champion": {
+      "name": "บีม",
+      "points": 640
+    },
+    "believed": true
+  },
+  "situationId": "s1",
+  "twistId": "t02",
+  "phase": "LOBBY",
+  "seq": 1,
+  "serverNow": 1797768000000,
+  "phaseEndsAt": null,
+  "players": [
+    {
+      "id": "p_host",
+      "seat": 0,
+      "role": "host",
+      "displayName": "อาจารย์เป้",
+      "connected": true
+    },
+    {
+      "id": "p_def1",
+      "seat": 1,
+      "role": "defendant",
+      "displayName": "บีม",
+      "connected": true,
+      "avatarId": "cast.classroom.ajarn-pae"
+    },
+    {
+      "id": "p_jury1",
+      "seat": 4,
+      "role": "jury",
+      "displayName": "บีม #2",
+      "connected": true
+    }
+  ],
+  "activeDefendantSeat": null,
+  "readyPlayerIds": [],
+  "sabotageRound": 0,
+  "challengeRound": 0,
+  "challengeSelections": [],
+  "recordingSeats": [],
+  "believabilityPole": 0,
+  "sabotageCards": [],
+  "scores": [],
+  "episodeRun": null,
+  "rules": {
+    "defendantsPerRound": 3,
+    "flow": ["SABOTAGE", "CHALLENGE", "PREP", "TWIST"],
+    "turnOrder": "together",
+    "seconds": {
+      "eyecatch": 3,
+      "sabotage": 15,
+      "challengePick": 5,
+      "prep": 30,
+      "record": 15,
+      "twist": 5,
+      "reconnect": 60
+    },
+    "points": {
+      "mustSay": 3,
+      "banned": -3,
+      "challenge": 5,
+      "snipeBonus": 200,
+      "predictCorrect": 300,
+      "juryTop": [300, 200, 100]
+    },
+    "limits": {
+      "sabotagePerJuror": 2,
+      "sabotagePerDefendant": 2,
+      "challengeChoices": 3,
+      "heckleMaxChars": 30,
+      "heckleCooldownSeconds": 5,
+      "createCardMaxChars": 40,
+      "twistsPerRound": 1
+    },
+    "scoring": {
+      "aiWeight": 0.85,
+      "crowdWeight": 0.15,
+      "crowdPriorVotes": 4,
+      "runoffGap": 30,
+      "inputMultipliers": {
+        "voice": 1,
+        "text": 0.9,
+        "choice": 0.6
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import type { CreatedStory, SoloTurnResponse } from '@ep/contracts'
 import { loadClipRules, loadDrawRules, loadPlans } from '@ep/scenarios'
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
@@ -9,6 +10,7 @@ import { buildReadinessReport, type ProbeResult } from './domain/health.ts'
 import { clearClips } from './domain/ownClips.ts'
 import { clearPictures } from './domain/ownPictures.ts'
 import { planOf } from './domain/plan.ts'
+import { withVoices } from './domain/roomStory.ts'
 import { isAllowedMutationOrigin, sanitizeRequestId } from './domain/security.ts'
 import { whyNotForPlayers } from './domain/storyCheck.ts'
 import type { ApiEnv } from './lib/env.ts'
@@ -24,6 +26,7 @@ import { type ConnectorRouteDeps, registerConnectorRoutes } from './routes/conne
 import {
   createdStorySource,
   findPartyStory,
+  findPublishedStory,
   registerCreatedStoryRoutes,
 } from './routes/createdStories.ts'
 import { registerDrawRoutes } from './routes/draw.ts'
@@ -38,6 +41,7 @@ import { registerRoomRoutes } from './routes/rooms.ts'
 import { registerSoloRoutes } from './routes/solo.ts'
 import { type RoomRealtimeDeps, registerRoomSseRoutes } from './routes/sse.ts'
 import { registerStoryChatRoutes } from './routes/storyChat.ts'
+import { registerStoryListingRoutes } from './routes/storyListings.ts'
 import { registerVoiceRoutes } from './routes/voice.ts'
 import { registerVoiceCloneRoutes, type VoiceCloneRouteDeps } from './routes/voiceClone.ts'
 import { registerVoteRoutes } from './routes/votes.ts'
@@ -201,7 +205,12 @@ export function createApp(deps: AppDeps) {
       return clearPictures(check, user, story)
     },
   })
-  if (deps.pool && getUserId) registerAgeRoutes(app, { pool: deps.pool, getUserId })
+  if (deps.pool && getUserId) {
+    const { pool, env } = deps
+    registerAgeRoutes(app, { pool, getUserId })
+    const { STORY_REVIEWERS: reviewers, ROOM_TOKEN_SECRET: secret } = env
+    registerStoryListingRoutes(app, { pool, getUserId, reviewers, secret })
+  }
   registerLibraryRoutes(app, { pool: deps.pool, files, getAuthUserId: getUserId, limitsOf })
   const drawRules = loadDrawRules()
   const clipRules = loadClipRules()
@@ -278,11 +287,20 @@ export function createApp(deps: AppDeps) {
   })
   if (deps.roomRealtime) {
     const { pool } = deps
+    const { VOICE_MODE, SONIOX_API_KEY, ROOM_TOKEN_SECRET } = deps.env
+    const hasVoice = VOICE_MODE === 'soniox' && SONIOX_API_KEY !== undefined
+    const storyMaps = pool && {
+      find: (slug: string, version?: number) => findPublishedStory(pool, slug, version),
+      speak: hasVoice
+        ? withVoices(ROOM_TOKEN_SECRET)
+        : (_story: CreatedStory, { beats }: SoloTurnResponse) => beats,
+    }
     registerRoomRoutes(app, {
       ...deps.roomRealtime,
       ...(pool && {
         findEpisode: (slug: string) => findPublishedEpisode(pool, slug),
         findStory: (slug: string) => findPartyStory(pool, slug),
+        storyMaps,
       }),
     })
     registerCardRoutes(app, deps.roomRealtime)
@@ -320,6 +338,7 @@ export function createApp(deps: AppDeps) {
     })
     registerRoomSseRoutes(app, {
       ...deps.roomRealtime,
+      ...(storyMaps && { storyMaps }),
       maxConnectionsPerIp: deps.roomRealtime.maxConnectionsPerIp ?? env.MAX_SSE_PER_IP,
       onResultsReached:
         deps.roomRealtime.onResultsReached ??
