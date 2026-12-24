@@ -184,7 +184,7 @@ export const STORY_TOOLS = {
         part: z.enum(['scene', 'ending']),
         id: ItemId,
         line: z.number().int().min(0),
-        stage: Staging.optional(),
+        stage: Staging.omit({ clip: true }).optional(),
       })
       .strict(),
     target: ({ part, id }) => ({ part, id }),
@@ -194,7 +194,11 @@ export const STORY_TOOLS = {
       const lost = stage?.own?.find((own) => !story.effects?.some((effect) => effect.id === own.id))
       if (lost) return `there is no own effect "${lost.id}"; write it with put_effect first`
     },
-    run: (story, { part, id, line, stage }) => stageLine(part, id, line, stage)(story),
+    run: (story, { part, id, line, stage }) => {
+      // Its creator paid for the clip and put it there, so new directions leave it in place.
+      const clip = linesOf(part === 'scene' ? story.scenes : story.endings, id)[line]?.stage?.clip
+      return stageLine(part, id, line, clip ? { ...stage, clip } : stage)(story)
+    },
   }),
 } as const
 export type StoryToolName = keyof typeof STORY_TOOLS

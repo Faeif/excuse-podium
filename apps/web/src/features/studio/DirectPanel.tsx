@@ -18,6 +18,7 @@ import { Button } from '../../ui/Button.tsx'
 import { Choice } from '../../ui/Choice.tsx'
 import { Input } from '../../ui/Field.tsx'
 import { Slider } from '../../ui/Slider.tsx'
+import { ClipPicker } from './ClipPicker.tsx'
 import { EffectsEditor } from './EffectsEditor.tsx'
 import { Labelled } from './Labelled.tsx'
 import { MovesEditor } from './MovesEditor.tsx'
@@ -137,6 +138,7 @@ function CameraEditor({
         options={STAGE_CUTS.map((value) => ({ value, label: t(`cut.${value}`) }))}
         onPick={(next) => set({ cut: next })}
       />
+      <ClipPicker value={stage.clip} onPick={(clip) => set({ clip })} />
       <Labelled label={t('direct.card')}>
         <Input
           value={stage.card ?? ''}

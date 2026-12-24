@@ -1,4 +1,5 @@
 import { assetSrcSet, assetUrl, sceneSoundOf } from '@ep/assets'
+import type { Staging } from '@ep/contracts'
 import { patchEnding, patchScene } from '@ep/contracts/story-edit'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -11,9 +12,9 @@ import { SceneCast } from '../../stage/SceneCast.tsx'
 import { Button } from '../../ui/Button.tsx'
 import { Pill } from '../../ui/Pill.tsx'
 import { usePreferences } from '../settings/preferencesStore.ts'
+import { BeforeLine } from '../solo/BeforeLine.tsx'
 import { letterTimes, splitLetters } from '../solo/lineReveal.ts'
 import { isLook, Script } from '../solo/Script.tsx'
-import { StageCard } from '../solo/StageCard.tsx'
 import { LibraryPicker } from './LibraryPicker.tsx'
 import { isDrawn } from './library.ts'
 import { MoverHandle } from './MoverHandle.tsx'
@@ -67,11 +68,13 @@ export function StudioStage() {
     still: isPlaying ? undefined : isMoving ? timeOf(mover.frame, mover.frames) : 1,
   })
   const isPlaced = (id: string) => shownMoves?.some(({ who }) => who === id) ?? false
-  const [card, setCard] = useState<string | null>(null)
-  const seeCard = useCallback(() => {
-    setCard(null)
+  const [before, setBefore] = useState<Pick<Staging, 'clip' | 'card'> | null>(null)
+  const passBefore = useCallback(() => {
+    setBefore(null)
     start()
   }, [start])
+  const watch = ({ clip, card }: Staging = {}) =>
+    clip || card ? setBefore({ clip, card }) : start()
   const speaker = spot.tab === 'cast' ? member.id : (line?.who ?? null)
   const name = story.cast.find(({ id }) => id === line?.who)?.name
   const turn = (step: number) => goTo({ tab: isEnding ? 'endings' : 'scenes', line: at + step })
@@ -144,11 +147,7 @@ export function StudioStage() {
           className={`absolute inset-x-2 top-2 flex flex-wrap justify-end gap-2 ${isMoving ? 'hidden' : ''}`}
         >
           {line && spot.tab !== 'cast' && (
-            <Button
-              size="sm"
-              variant="secondary"
-              onClick={() => (line.stage?.card ? setCard(line.stage.card) : start())}
-            >
+            <Button size="sm" variant="secondary" onClick={() => watch(line.stage)}>
               <span aria-hidden="true">▶</span> {t('stage.watch')}
             </Button>
           )}
@@ -156,7 +155,7 @@ export function StudioStage() {
             {t('stage.changePlace')}
           </Button>
         </div>
-        {card && <StageCard text={card} onDone={seeCard} />}
+        {before && <BeforeLine {...before} hasSound onDone={passBefore} />}
         {isEnding && !(spot.directing && line) ? (
           <p className="m-3 self-center rounded-card border-3 border-ink bg-cream px-5 py-3 text-center font-display text-title font-black text-ink">
             {keepThaiWords(ending.title || t('empty.title'))}

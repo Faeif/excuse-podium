@@ -1,5 +1,13 @@
 import { randomUUID } from 'node:crypto'
-import { DrawModels, LibraryView } from '@ep/contracts'
+import {
+  ClipModels,
+  type CreatedStory,
+  clipName,
+  DrawModels,
+  LibraryView,
+  type StoryLine,
+} from '@ep/contracts'
+import { blankStory } from '@ep/contracts/story-edit'
 import { Pool } from 'pg'
 import sharp from 'sharp'
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest'
@@ -7,12 +15,23 @@ import type { FileStore } from '../src/adapters/fileStore.ts'
 import { createApp } from '../src/app.ts'
 import { runMigrations } from '../src/db/migrate.ts'
 import { InMemoryWalletStore } from '../src/domain/billing.ts'
+import { clearClips } from '../src/domain/ownClips.ts'
 import { parseApiEnv } from '../src/lib/env.ts'
 
 const url = process.env.TEST_DATABASE_URL
 const local = url && ['localhost', '127.0.0.1'].includes(new URL(url).hostname)
 const quiet = { info() {}, warn() {}, error() {} }
 const MODEL = 'bytedance-seed/seedream-5-5'
+
+const TEST_ENV = {
+  DATABASE_URL: url ?? 'postgres://unused',
+  REDIS_URL: 'redis://unused',
+  BETTER_AUTH_SECRET: 'a'.repeat(40),
+  ROOM_TOKEN_SECRET: 'b'.repeat(40),
+  CREATE_MODE: 'on',
+  LLM_MODE: 'openrouter',
+  OPENROUTER_API_KEY: 'test',
+}
 
 /** A figure at the bottom of an empty square, or one with its background left in. */
 const figure = (background: string) =>
@@ -39,22 +58,21 @@ describe.skipIf(!local)('pictures drawn by AI', () => {
   }
   const wallet = new InMemoryWalletStore()
   let drawn: Buffer | 'down'
+  let filmed: { status: string; file: string }
   let refuse: string | null
   let hasMoney: boolean
+  let ordered: {
+    prompt: string
+    duration: number
+    frame_images: { image_url: { url: string } }[]
+  }[]
+  let watched: string[]
   let asked: { prompt: string; input_references: unknown[]; background?: string }[]
   let settled: number[][]
   let user: string
   const users: string[] = []
   const app = createApp({
-    env: parseApiEnv({
-      DATABASE_URL: url ?? 'postgres://unused',
-      REDIS_URL: 'redis://unused',
-      BETTER_AUTH_SECRET: 'a'.repeat(40),
-      ROOM_TOKEN_SECRET: 'b'.repeat(40),
-      CREATE_MODE: 'on',
-      LLM_MODE: 'openrouter',
-      OPENROUTER_API_KEY: 'test',
-    }),
+    env: parseApiEnv(TEST_ENV),
     logger: quiet as never,
     pool,
     files,
@@ -64,7 +82,15 @@ describe.skipIf(!local)('pictures drawn by AI', () => {
     billing: { getAuthUserId: async ({ headers }) => headers.get('user'), walletStore: wallet },
     chatPurse: { hold: async () => hasMoney, settle: async (...usd) => void settled.push(usd) },
     fetchFn: async (to, init) => {
+      if (String(to).endsWith('/videos')) {
+        ordered.push(JSON.parse(String(init?.body)))
+        return Response.json({ id: 'job-1', status: 'pending' })
+      }
+      if (String(to).endsWith('/videos/job-1'))
+        return Response.json({ status: filmed.status, usage: { cost: 0.05 } })
+      if (String(to).includes('/videos/job-1/content')) return new Response(filmed.file)
       if (!String(to).endsWith('/images')) {
+        watched.push(String(init?.body))
         const message = { content: JSON.stringify({ refuse }) }
         return Response.json({ choices: [{ message }] })
       }
@@ -113,6 +139,9 @@ describe.skipIf(!local)('pictures drawn by AI', () => {
     users.push(user)
     kept.clear()
     asked = []
+    ordered = []
+    watched = []
+    filmed = { status: 'completed', file: '0000ftypisom' }
     settled = []
     hasMoney = true
     refuse = null
@@ -124,6 +153,105 @@ describe.skipIf(!local)('pictures drawn by AI', () => {
     await pool.query('DELETE FROM library_items WHERE user_id=ANY($1)', [users])
     await pool.query('DELETE FROM ai_usage WHERE user_id=ANY($1)', [users])
     await pool.end()
+  })
+
+  const clip = {
+    place: 'backdrop.classroom-r301',
+    name: 'ประตูเปิดเอง',
+    wish: 'ไฟกะพริบแล้วประตูเปิด',
+    model: 'tbc/mischief-1',
+  }
+  const film = async (body: object = clip, key?: string) => {
+    const response = await call('/film', body, key)
+    return {
+      status: response.status,
+      body: (await response.json()) as { id: string; error?: string },
+    }
+  }
+  const watch = (id: string, as?: string) =>
+    app.request(`/api/clips/${id.replaceAll('-', '')}.mp4`, { headers: as ? { user: as } : {} })
+
+  const withLine = (line: StoryLine): CreatedStory => {
+    const story = blankStory('th', { scene: 'ห้อง', lead: 'ผี', meter: 'กลัว' })
+    const scenes = story.scenes.map((scene) => ({ ...scene, lines: [line] }))
+    return { ...story, title: 'ห้องผี', scenes }
+  }
+
+  test('a clip begins with the picture of its place, and is paid and kept once', async () => {
+    const models = ClipModels.parse(await (await call('/film')).json())
+    const price = models.find(({ id }) => id === clip.model)?.coins ?? 0
+    const before = await coins()
+    const key = randomUUID()
+    const { body } = await film(clip, key)
+    expect(await coins()).toBe(before - price)
+    expect(settled).toEqual([[expect.any(Number), 0.05]])
+    expect(await library()).toMatchObject({ clips: [{ id: body.id, name: clip.name }], used: 1 })
+    expect((await film(clip, key)).body).toEqual({ id: body.id })
+    expect([ordered.length, await coins()]).toEqual([1, before - price])
+    expect(ordered[0]).toMatchObject({ duration: 5 })
+    expect(ordered[0]?.prompt).toContain('"ไฟกะพริบแล้วประตูเปิด"')
+    const [, frame = ''] = ordered[0]?.frame_images[0]?.image_url.url.split('base64,') ?? []
+    const { width, height } = await sharp(Buffer.from(frame, 'base64')).metadata()
+    expect([width, height]).toEqual([1280, 720])
+    expect(watched[0]).toContain('data:video/mp4;base64,')
+  })
+
+  test('a clip that did not turn out, or may not be shown, costs nothing', async () => {
+    const before = await coins()
+    filmed = { status: 'failed', file: '' }
+    expect((await film()).body.error).toBe('INTERNAL_ERROR')
+    filmed = { status: 'completed', file: 'not a film at all' }
+    expect((await film()).body.error).toBe('INTERNAL_ERROR')
+    filmed = { status: 'completed', file: '0000ftypisom' }
+    refuse = 'flashing'
+    expect((await film()).body.error).toBe('CONTENT_REFUSED')
+    expect([await coins(), (await library()).clips, kept.size]).toEqual([before, [], 0])
+  })
+
+  test('only a place of the game, or one the AI may see, begins a clip', async () => {
+    const strange = ['cast.classroom-r301.ajarn-pae.neutral', 'backdrop.../../secret', 'nothing']
+    for (const place of strange) expect((await film({ ...clip, place })).status).toBe(400)
+    const added = await call('/pictures', { kind: 'place', name: 'บ้าน', artist: '', mine: true })
+    const { id } = (await added.json()) as { id: string }
+    const place = `own.${id.replaceAll('-', '')}`
+    expect((await film({ ...clip, place })).status).toBe(403)
+    expect(ordered).toEqual([])
+  })
+
+  test('nobody else sees a clip, and one that a story plays is not deleted unasked', async () => {
+    const { id } = (await film()).body
+    expect((await watch(id, user)).headers.get('content-type')).toBe('video/mp4')
+    expect([(await watch(id, randomUUID())).status, (await watch(id)).status]).toEqual([404, 404])
+    const line = { say: 'ใครอยู่ตรงนั้น', stage: { clip: clipName(id) } }
+    const story = withLine(line)
+    await app.request('/api/my-stories', {
+      method: 'POST',
+      headers: { user, 'Content-Type': 'application/json', 'X-Idempotency-Key': randomUUID() },
+      body: JSON.stringify(story),
+    })
+    const remove = (sure: string) =>
+      app.request(`/api/library/clips/${id}${sure}`, { method: 'DELETE', headers: { user } })
+    const asking = await remove('')
+    expect([asking.status, await asking.json()]).toEqual([409, { usedIn: ['ห้องผี'] }])
+    expect([(await remove('?sure=1')).status, kept.size]).toEqual([204, 0])
+  })
+
+  test('publishing lets a clip out to everyone, once it was watched', async () => {
+    const env = parseApiEnv(TEST_ENV)
+    const answer = (content: string) => async () =>
+      Response.json({ choices: [{ message: { content } }] })
+    const clear = (content: string, story: CreatedStory) =>
+      clearClips({ pool, files, env, fetchFn: answer(content), onFailure() {} }, user, story)
+    refuse = 'an answer that is none'
+    const { id } = (await film()).body
+    const story = withLine({ say: 'ใครน่ะ', stage: { clip: clipName(id) } })
+    await expect(clear('no answer', story)).rejects.toMatchObject({ status: 503 })
+    await expect(clear('{"refuse":"gore"}', story)).rejects.toMatchObject({ status: 422 })
+    expect((await watch(id)).status).toBe(404)
+    await clear('{"refuse":null}', story)
+    expect([(await watch(id)).status, await (await watch(id)).text()]).toEqual([200, filmed.file])
+    const lost = withLine({ say: 'ใครน่ะ', stage: { clip: clipName(randomUUID()) } })
+    await expect(clear('{"refuse":null}', lost)).rejects.toMatchObject({ code: 'PICTURE_GONE' })
   })
 
   test('costs what the list says, once, and is kept in the library', async () => {

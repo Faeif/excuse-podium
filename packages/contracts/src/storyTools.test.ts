@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { z } from 'zod'
-import { blankStory } from './storyEdit.ts'
+import { blankStory, stageLine, withoutPicturesOfOthers } from './storyEdit.ts'
 import { runStoryTool, STORY_TOOLS } from './storyTools.ts'
 
 const story = blankStory('th', { scene: 'ครัว', lead: 'แม่', meter: 'ความเชื่อ' })
@@ -28,6 +28,24 @@ describe('story tools', () => {
     expect(between.story.scenes.map(({ id }) => id)).toEqual(['scene-1', 'between', 'two'])
     const again = runStoryTool(between.story, 'put_scene', { scene: scene('two') }, limits)
     expect(again).toMatchObject({ ok: true, change: { did: 'changed' } })
+  })
+
+  test('a clip stays where its creator put it, and is not lent to others', () => {
+    const id = '3f0c6f0e-7a51-4b7c-9d52-0e6a1b2c3d4e'
+    const clip = 'clip.3f0c6f0e7a514b7c9d520e6a1b2c3d4e'
+    const filmed = stageLine('scene', 'scene-1', 0, { clip })(story)
+    const line = { part: 'scene', id: 'scene-1', line: 0 }
+    const directed = runStoryTool(
+      filmed,
+      'direct_line',
+      { ...line, stage: { card: 'ตีสอง' } },
+      limits,
+    )
+    if (!directed.ok) throw new Error(directed.why)
+    expect(directed.story.scenes[0]?.lines[0]?.stage).toEqual({ card: 'ตีสอง', clip })
+    expect(runStoryTool(story, 'direct_line', { ...line, stage: { clip } }, limits).ok).toBe(false)
+    expect(withoutPicturesOfOthers(filmed, [id]).scenes[0]?.lines[0]?.stage).toEqual({ clip })
+    expect(withoutPicturesOfOthers(filmed, []).scenes[0]?.lines[0]?.stage).toEqual({})
   })
 
   test('an ending that would hide the others is refused, with a way out', () => {

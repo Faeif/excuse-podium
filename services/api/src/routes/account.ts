@@ -3,6 +3,7 @@ import type { Pool, PoolClient } from 'pg'
 import type { FileStore } from '../adapters/fileStore.ts'
 import { withUserScope } from '../adapters/postgres.ts'
 import { endMemberships, type StripeAccess } from '../adapters/stripe.ts'
+import { removeFilm } from '../domain/ownClips.ts'
 import { readPictureRow, removeFiles } from '../domain/ownPictures.ts'
 import { AppError } from '../lib/errors.ts'
 
@@ -173,15 +174,18 @@ export async function deleteAllUserAccountData(
 
 /** The files go before the rows that name them, so a failure halfway can be tried again. */
 async function removeAllPictures(pool: Pool, files: FileStore, userId: string): Promise<void> {
-  const pictures = await withUserScope(pool, userId, async (client) => {
+  const kept = await withUserScope(pool, userId, async (client) => {
     if (!(await tableExists(client, 'public.library_items'))) return []
     const { rows } = await client.query(
-      "SELECT id,kind,name,data FROM library_items WHERE user_id = $1 AND kind IN ('character','place')",
+      "SELECT id,kind,name,data FROM library_items WHERE user_id = $1 AND kind IN ('character','place','clip')",
       [userId],
     )
-    return rows.map(readPictureRow)
+    return rows
   })
-  for (const picture of pictures) await removeFiles(files, picture)
+  for (const row of kept)
+    await (row.kind === 'clip'
+      ? removeFilm(files, row.id)
+      : removeFiles(files, readPictureRow(row)))
 }
 
 export function registerAccountRoutes<E extends { Variables: { requestId: string } }>(

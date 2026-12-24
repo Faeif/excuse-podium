@@ -67,7 +67,15 @@ test('an effect is kept in the library and used in another story', async ({ page
   const user = { id: 'u1', name: 'Mint', email: 'mint@example.com' }
   await page.route('**/api/my-stories', (route) => route.fulfill({ status: 503, json: {} }))
   await page.route('**/api/library', (route) => {
-    const view: LibraryView = { pictures: [], moves: [], effects, used: 0, limit: 20, styles: 0 }
+    const view: LibraryView = {
+      pictures: [],
+      moves: [],
+      effects,
+      clips: [],
+      used: 0,
+      limit: 20,
+      styles: 0,
+    }
     return route.fulfill({ json: view })
   })
   await page.route('**/api/library/effects', (route) => {
@@ -113,7 +121,7 @@ test('players see the effect over the stage, and it answers their touch', async 
     ...turn,
     beats: turn.beats.map((beat) => ({
       ...beat,
-      stage: { effects: [], own: [{ id: 'paint' }], ms: 15_000 },
+      stage: { effects: [], clips: [], own: [{ id: 'paint' }], ms: 15_000 },
     })),
     effects: [{ id: 'paint', name: 'สี', code: FILL, knobs: KNOBS }],
   }))

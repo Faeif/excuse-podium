@@ -60,15 +60,27 @@ export async function setStyle(id: string, isStyle: boolean): Promise<void> {
 }
 
 /** The stories that use it, when it has to be asked again. Nothing once it is gone. */
-export async function removePicture(id: string, isSure: boolean): Promise<string[] | null> {
-  const response = await call(`/pictures/${id}${isSure ? '?sure=1' : ''}`, { method: 'DELETE' })
+export async function removePicture(
+  id: string,
+  isSure: boolean,
+  shelf: 'pictures' | 'clips' = 'pictures',
+): Promise<string[] | null> {
+  const response = await call(`/${shelf}/${id}${isSure ? '?sure=1' : ''}`, { method: 'DELETE' })
   if (response.status !== 409) return null
   return z.object({ usedIn: z.array(z.string()) }).parse(await response.json()).usedIn
 }
 
 export type OwnLibrary = LibraryView | 'loading' | 'failed' | 'signed-out'
 
-const NOTHING: LibraryView = { pictures: [], moves: [], effects: [], used: 0, limit: 0, styles: 0 }
+const NOTHING: LibraryView = {
+  pictures: [],
+  moves: [],
+  effects: [],
+  clips: [],
+  used: 0,
+  limit: 0,
+  styles: 0,
+}
 /** What there is to use right now. */
 export const ownIn = (library: OwnLibrary) => (typeof library === 'object' ? library : NOTHING)
 

@@ -1,5 +1,6 @@
 import {
   type CastPose,
+  type ClipOrder,
   DrawModels,
   type DrawOrder,
   DrawResult,
@@ -23,15 +24,20 @@ const WHY: Record<number, NoDrawing> = {
   503: 'closed',
 }
 
-/** The picture's id, or why there is none. Only `lost` may still end up in the library. */
-async function order(wanted: DrawOrder, key: string): Promise<{ id: string } | NoDrawing> {
+/** The id of what was made, or why there is none. Only `lost` may still end up in the library. */
+export async function placeOrder(
+  what: 'draw' | 'film',
+  wanted: DrawOrder | ClipOrder,
+  key: string,
+  timeoutMs = DRAW_TIMEOUT_MS,
+): Promise<{ id: string } | NoDrawing> {
   try {
-    const response = await fetch('/api/library/draw', {
+    const response = await fetch(`/api/library/${what}`, {
       method: 'POST',
       credentials: 'include',
       headers: { 'content-type': 'application/json', 'X-Idempotency-Key': key },
       body: JSON.stringify(wanted),
-      signal: AbortSignal.timeout(DRAW_TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     })
     const body = await response.json()
     if (!response.ok)
@@ -71,7 +77,7 @@ export function useDrawing(kind: PictureKind, from: OwnPicture | undefined, onDr
     const text = JSON.stringify(wanted)
     if (sent.current.text !== text) sent.current = { text, key: crypto.randomUUID() }
     setStage({ at: 'drawing', pose })
-    const result = await order(wanted, sent.current.key)
+    const result = await placeOrder('draw', wanted, sent.current.key)
     if (typeof result === 'string') {
       setStage({ at: result })
       return null

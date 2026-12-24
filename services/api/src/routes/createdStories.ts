@@ -1,6 +1,7 @@
 import { isDeepStrictEqual } from 'node:util'
 import {
   CreatedStory,
+  clipsIn,
   DRAFT_VERSION,
   findStoryProblems,
   ownPicturesIn,
@@ -18,6 +19,7 @@ import type { Pool, PoolClient } from 'pg'
 import { z } from 'zod'
 import { withUserScope } from '../adapters/postgres.ts'
 import { countPlays, recordTurn } from '../adapters/storyPlays.ts'
+import { findClips } from '../domain/ownClips.ts'
 import { findOwn } from '../domain/ownPictures.ts'
 import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
@@ -211,7 +213,10 @@ export function createdStorySource(
       const published = await findPublishedStory(pool, slug)
       if (!published?.story.remix) return null
       const { story } = published
-      const own = await withUserScope(pool, user, (db) => findOwn(db, user, ownPicturesIn(story)))
+      const own = await withUserScope(pool, user, async (db) => [
+        ...(await findOwn(db, user, ownPicturesIn(story))),
+        ...(await findClips(db, user, clipsIn(story))),
+      ])
       await withUserScope(pool, user, (db) =>
         db.query('INSERT INTO story_remixers(slug,user_id) VALUES($1,$2) ON CONFLICT DO NOTHING', [
           slug,

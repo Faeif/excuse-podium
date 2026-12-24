@@ -1,10 +1,12 @@
-import { loadDrawRules, loadPlans } from '@ep/scenarios'
+import { loadClipRules, loadDrawRules, loadPlans } from '@ep/scenarios'
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import type { ChatPurse } from './adapters/chatPurse.ts'
 import { createFileStore, type FileStore } from './adapters/fileStore.ts'
 import { createDrawer } from './domain/drawer.ts'
+import { createFilmer } from './domain/filmer.ts'
 import { buildReadinessReport, type ProbeResult } from './domain/health.ts'
+import { clearClips } from './domain/ownClips.ts'
 import { clearPictures } from './domain/ownPictures.ts'
 import { planOf } from './domain/plan.ts'
 import { isAllowedMutationOrigin, sanitizeRequestId } from './domain/security.ts'
@@ -189,40 +191,35 @@ export function createApp(deps: AppDeps) {
         fetchFn: deps.fetchFn,
         onFailure: (reason) => deps.logger.warn({ requestId, reason }, 'story_check_failed'),
       }),
-    clearPictures: async (user, story, requestId) =>
-      deps.pool
-        ? clearPictures(
-            {
-              pool: deps.pool,
-              files,
-              env: deps.env,
-              fetchFn: deps.fetchFn,
-              onFailure: (reason) =>
-                deps.logger.warn({ requestId, reason }, 'picture_check_failed'),
-            },
-            user,
-            story,
-          )
-        : [],
+    clearPictures: async (user, story, requestId) => {
+      if (!deps.pool) return []
+      const onFailure = (reason: string) =>
+        deps.logger.warn({ requestId, reason }, 'picture_check_failed')
+      const check = { pool: deps.pool, files, env: deps.env, fetchFn: deps.fetchFn, onFailure }
+      await clearClips(check, user, story)
+      return clearPictures(check, user, story)
+    },
   })
   registerLibraryRoutes(app, { pool: deps.pool, files, getAuthUserId: getUserId, limitsOf })
   const drawRules = loadDrawRules()
-  const drawer =
-    deps.pool && files
-      ? createDrawer({
-          env: deps.env,
-          logger: deps.logger,
-          fetchFn: deps.fetchFn ?? fetch,
-          pool: deps.pool,
-          files,
-          rules: drawRules,
-          limitsOf,
-        })
-      : null
-  if (drawer && getUserId && deps.chatPurse && deps.billing?.walletStore) {
+  const clipRules = loadClipRules()
+  const making = deps.pool &&
+    files && {
+      env: deps.env,
+      logger: deps.logger,
+      fetchFn: deps.fetchFn ?? fetch,
+      pool: deps.pool,
+      files,
+      limitsOf,
+    }
+  const drawer = making ? createDrawer({ ...making, rules: drawRules }) : null
+  const filmer = making ? createFilmer({ ...making, rules: clipRules }) : null
+  if (drawer && filmer && getUserId && deps.chatPurse && deps.billing?.walletStore) {
     registerDrawRoutes(app, {
       drawer,
       rules: drawRules,
+      filmer,
+      clipRules,
       purse: deps.chatPurse,
       walletStore: deps.billing.walletStore,
       getAuthUserId: getUserId,

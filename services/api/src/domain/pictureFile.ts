@@ -55,3 +55,10 @@ export async function isCutOut(bytes: Uint8Array): Promise<boolean> {
 }
 
 export const asPng = (bytes: Uint8Array): Promise<Uint8Array> => sharp(bytes).png().toBuffer()
+
+/** The part of a place that a wide clip begins with. */
+export const asFirstFrame = (bytes: Uint8Array): Promise<Uint8Array> =>
+  sharp(bytes, { limitInputPixels: MAX_PIXELS })
+    .resize({ width: 1280, height: 720, fit: 'cover' })
+    .jpeg({ quality: 92 })
+    .toBuffer()

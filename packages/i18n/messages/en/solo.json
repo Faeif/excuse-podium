@@ -106,5 +106,7 @@
       "sus"
     ]
   },
-  "remix": "Make this story mine"
+  "remix": "Make this story mine",
+  "clipLoading": "Opening the clip…",
+  "clipSkip": "Skip the clip"
 }

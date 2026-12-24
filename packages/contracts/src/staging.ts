@@ -128,6 +128,9 @@ const StagedMove = z
   .strict()
 export type StagedMove = z.infer<typeof StagedMove>
 
+/** The name a story uses for one of its creator's clips. */
+export const ClipName = z.string().regex(/^clip\.[0-9a-f]{32}$/)
+
 /** What the stage does while one line is said. Whatever is left out, the stage chooses from the words. */
 export const Staging = z
   .object({
@@ -135,6 +138,8 @@ export const Staging = z
     effects: z.array(StagedEffect).max(STAGING_LIMITS.effects).optional(),
     shots: z.array(z.enum(STAGE_SHOTS)).min(1).max(STAGING_LIMITS.shots).optional(),
     cut: z.enum(STAGE_CUTS).optional(),
+    /** Plays over the whole screen before the line, and before its card. */
+    clip: ClipName.optional(),
     /** Fills the screen before the line, such as "three hours later". */
     card: cleanSingleLineText(1, STAGING_LIMITS.card).optional(),
     /** Whoever is named here goes where the keys say; everybody else stands where the stage puts them. */

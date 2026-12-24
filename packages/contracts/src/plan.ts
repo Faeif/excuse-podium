@@ -25,6 +25,7 @@ export const CoinEventKind = z.enum([
   'gift',
   'story-ai',
   'picture-ai',
+  'clip-ai',
   'voice',
   'other',
 ])

@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import type { ApiErrorCode, DrawOrder, PictureKind, PlanLimits } from '@ep/contracts'
+import type { DrawOrder, PictureKind, PlanLimits } from '@ep/contracts'
 import { type DrawRules, loadDrawStyle } from '@ep/scenarios'
 import type { Pool, PoolClient } from 'pg'
 import type { FileStore } from '../adapters/fileStore.ts'
@@ -7,6 +7,7 @@ import { withUserScope } from '../adapters/postgres.ts'
 import { type ApiEnv, chatKey } from '../lib/env.ts'
 import { AppError } from '../lib/errors.ts'
 import type { Logger } from '../lib/logger.ts'
+import type { OrderOutcome } from '../routes/paidOrder.ts'
 import { drawPicture, type Subject } from './drawing.ts'
 import { listOwn, lookAt, type PictureData, type readPictureRow, uploadOf } from './ownPictures.ts'
 import { readPicture } from './pictureFile.ts'
@@ -26,11 +27,7 @@ export interface DrawJob {
   style: Uint8Array[]
 }
 
-export interface DrawOutcome {
-  /** What it cost us, also when nothing came of it. */
-  usd: number
-  result: { id: string } | { error: ApiErrorCode }
-}
+export type DrawOutcome = OrderOutcome & { usd: number }
 
 export interface Drawer {
   /** Everything that can be said before it costs anything. An order that was filled gives its picture. */

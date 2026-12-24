@@ -1,13 +1,16 @@
 import {
   CastPose,
+  clipName,
   KeptEffect,
   type LibraryView,
   NewEffect,
   NewMove,
   NewPicture,
+  OwnClip,
   OwnMove,
   PICTURE_WIDTHS,
   type PlanLimits,
+  readClipName,
   readOwnAsset,
   StyleChoice,
 } from '@ep/contracts'
@@ -17,6 +20,7 @@ import type { Pool, PoolClient } from 'pg'
 import { z } from 'zod'
 import type { FileStore } from '../adapters/fileStore.ts'
 import { withUserScope } from '../adapters/postgres.ts'
+import { filmOf, findClips, publicFilmOf, removeFilm } from '../domain/ownClips.ts'
 import {
   findOwn,
   listOwn,
@@ -62,20 +66,33 @@ async function listLibrary(
   const own = await listOwn(db, user)
   const { rows: count } = await db.query(COUNT_PICTURES, [user])
   const { rows } = await db.query(
-    `SELECT id,kind,name,data FROM library_items WHERE user_id=$1 AND kind IN ('move','effect')
+    `SELECT id,kind,name,data FROM library_items WHERE user_id=$1 AND kind IN ('move','effect','clip')
      ORDER BY created_at DESC`,
     [user],
   )
-  const kept = (kind: Made) =>
+  const kept = (kind: Made | 'clip') =>
     rows.filter((row) => row.kind === kind).map(({ id, name, data }) => ({ id, name, ...data }))
   return {
     pictures: own.map(({ checked: _, files: __, ...picture }) => picture),
     moves: kept('move').map((move) => OwnMove.parse(move)),
     effects: kept('effect').map((effect) => KeptEffect.parse(effect)),
+    clips: kept('clip').map(({ id, name }) => OwnClip.parse({ id, name })),
     used: count[0].used,
     limit,
     styles,
   }
+}
+
+/** The stories that show this picture or clip, as a draft or for everyone. */
+async function storiesWith(db: PoolClient, user: string, name: string) {
+  const { rows } = await db.query<{ title: string }>(
+    `SELECT s.draft->>'title' AS title FROM created_stories s
+     LEFT JOIN created_story_versions v ON v.slug=s.slug AND v.version=s.version
+     WHERE s.author_id=$1 AND (strpos(s.draft::text,$2)>0 OR strpos(v.story::text,$2)>0)
+     ORDER BY s.updated_at DESC`,
+    [user, name],
+  )
+  return rows.map(({ title }) => title)
 }
 
 /** Saving the same one again after a lost answer keeps one. */
@@ -178,14 +195,7 @@ export function registerLibraryRoutes<E extends { Variables: { requestId: string
     const isSure = c.req.query('sure') === '1'
     const { picture, usedIn } = await run(async (db) => {
       const picture = await findPicture(db, user, id, 'FOR UPDATE')
-      const { rows } = await db.query<{ title: string }>(
-        `SELECT s.draft->>'title' AS title FROM created_stories s
-         LEFT JOIN created_story_versions v ON v.slug=s.slug AND v.version=s.version
-         WHERE s.author_id=$1 AND (strpos(s.draft::text,$2)>0 OR strpos(v.story::text,$2)>0)
-         ORDER BY s.updated_at DESC`,
-        [user, `own.${id.replaceAll('-', '')}`],
-      )
-      const usedIn = rows.map(({ title }) => title)
+      const usedIn = await storiesWith(db, user, `own.${id.replaceAll('-', '')}`)
       if (usedIn.length === 0 || isSure)
         await db.query('DELETE FROM library_items WHERE id=$1 AND user_id=$2', [id, user])
       return { picture, usedIn }
@@ -193,6 +203,39 @@ export function registerLibraryRoutes<E extends { Variables: { requestId: string
     if (usedIn.length > 0 && !isSure) return c.json({ usedIn }, 409)
     await removeFiles(files, picture)
     return c.body(null, 204)
+  })
+
+  app.delete('/api/library/clips/:id', async (c) => {
+    const { user, files, run } = await owner(c)
+    const id = uuid(c.req.param('id'))
+    const isSure = c.req.query('sure') === '1'
+    const usedIn = await run(async (db) => {
+      if (!(await findClips(db, user, [id]))[0]) throw new AppError(404, 'NOT_FOUND')
+      const usedIn = await storiesWith(db, user, clipName(id))
+      if (usedIn.length === 0 || isSure)
+        await db.query('DELETE FROM library_items WHERE id=$1 AND user_id=$2', [id, user])
+      return usedIn
+    })
+    if (usedIn.length > 0 && !isSure) return c.json({ usedIn }, 409)
+    await removeFilm(files, id)
+    return c.body(null, 204)
+  })
+
+  /** Whoever knows the address of a published clip may see it; it cannot be guessed. */
+  app.get('/api/clips/:file', async (c) => {
+    const id = readClipName(`clip.${c.req.param('file').replace(/\.mp4$/, '')}`)
+    if (!id || !files) throw new AppError(404, 'NOT_FOUND')
+    const exact = await files.read(publicFilmOf(id))
+    const user = exact ? null : await getAuthUserId?.(c.req.raw)
+    const isTheirs =
+      user &&
+      pool &&
+      (await withUserScope(pool, user, (db) => findClips(db, user, [id]))).length > 0
+    const file = exact ?? (isTheirs ? await files.read(filmOf(id)) : null)
+    if (!file) throw new AppError(404, 'NOT_FOUND')
+    c.header('Content-Type', 'video/mp4')
+    c.header('Cache-Control', exact ? KEPT_BY_BROWSERS : KEPT_SHORTLY)
+    return c.body(file)
   })
 
   for (const [kind, shape] of Object.entries(MADE) as [Made, (typeof MADE)[Made]][]) {

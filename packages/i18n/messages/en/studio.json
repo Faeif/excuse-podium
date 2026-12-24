@@ -831,5 +831,41 @@
     "isKept": "✓ In your library",
     "keep_full": "Your library is full. Remove one first.",
     "keep_failed": "That did not work. Try again."
+  },
+  "clip": {
+    "label": "Clip before this line",
+    "none": "No clip",
+    "new": "Film a clip with AI",
+    "heading": "Film a new clip",
+    "first": "The clip begins with this place",
+    "firstAlt": "First picture of the clip",
+    "wish": "What happens in the clip?",
+    "example": "The lights flicker, papers lift off the desks, the camera moves towards a door that slowly opens",
+    "name": "Clip name",
+    "with": "Filmed with",
+    "model": "{{name}} · {{seconds}} s · {{coins}} coins",
+    "modelSound": "{{name}} · {{seconds}} s with sound · {{coins}} coins",
+    "go": "Film it · {{coins}} coins",
+    "again": "Film another one · {{coins}} coins",
+    "fair": "It keeps the drawing style of the place. If it does not work out, it costs nothing.",
+    "filming": "Filming… half a minute to a minute",
+    "leave": "You can close this box. The clip will be in your library when it is done.",
+    "use": "Use this clip",
+    "watch": "Watch {{name}}",
+    "loading": "Opening the clip…",
+    "gone": "This clip would not open",
+    "signIn": "Sign in first. Your clips stay in your account.",
+    "shelf": "Clips",
+    "empty": "No clips of your own yet. Film one while you direct a line, under camera and scene.",
+    "lost": "This clip is no longer in your library",
+    "why": {
+      "failed": "The filming did not work out and cost nothing. Try again or describe it differently.",
+      "lost": "The connection dropped. Press film again to get the same clip without paying twice.",
+      "busy": "The clip before is still being filmed. Wait a moment and try again.",
+      "refused": "This cannot be filmed, and it cost nothing. Try describing something else.",
+      "full": "Your library is full.",
+      "no-coins": "Not enough coins for this clip.",
+      "closed": "Filming is not available right now. Try again later."
+    }
   }
 }

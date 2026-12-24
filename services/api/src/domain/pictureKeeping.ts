@@ -5,9 +5,10 @@ import type { FileStore } from '../adapters/fileStore.ts'
 import { AppError } from '../lib/errors.ts'
 import { readPictureRow, uploadOf } from './ownPictures.ts'
 
-/** Every expression takes one place. */
-export const COUNT_PICTURES = `SELECT count(*)::int AS used FROM library_items, jsonb_object_keys(data->'files')
-  WHERE user_id=$1 AND kind IN ('character','place')`
+/** Every expression takes one place, and so does a clip. */
+export const COUNT_PICTURES = `SELECT coalesce(sum(CASE WHEN kind='clip' THEN 1
+  ELSE (SELECT count(*) FROM jsonb_object_keys(data->'files')) END),0)::int AS used
+  FROM library_items WHERE user_id=$1 AND kind IN ('character','place','clip')`
 
 export async function findPicture(db: PoolClient, user: string, id: string, lock = '') {
   const { rows } = await db.query(

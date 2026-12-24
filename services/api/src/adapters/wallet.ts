@@ -307,7 +307,7 @@ export class PostgresWalletStore implements WalletStore {
     userId: string,
     key: string,
     used: number,
-    spentOn: 'story_chat' | 'picture' = 'story_chat',
+    spentOn: 'story_chat' | 'picture' | 'clip' = 'story_chat',
     now = new Date(),
   ): Promise<void> {
     await this.withUserTx(userId, async (client) => {

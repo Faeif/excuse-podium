@@ -28,6 +28,8 @@ COPY package.json pnpm-workspace.yaml tsconfig.base.json ./
 COPY packages/contracts/package.json ./packages/contracts/package.json
 COPY packages/contracts/src ./packages/contracts/src
 COPY packages/assets/manifest.json ./packages/assets/manifest.json
+# A clip begins with the picture of its place.
+COPY packages/assets/public/files/backdrop ./packages/assets/public/files/backdrop
 COPY packages/i18n/messages ./packages/i18n/messages
 COPY packages/scenarios ./packages/scenarios
 COPY services/api/package.json services/api/tsconfig.json ./services/api/
