@@ -6,8 +6,8 @@ import { useSession } from '../../lib/auth-client.ts'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
 import { Choice } from '../../ui/Choice.tsx'
-import { Meter } from '../../ui/Meter.tsx'
 import { loginPath } from '../entry/returnPath.ts'
+import { Allowance } from '../plan/Allowance.tsx'
 import { disconnectApp, useConnections } from './connectionsApi.ts'
 
 const GUIDES = ['claude', 'claudeCode', 'chatgpt', 'other'] as const
@@ -134,16 +134,11 @@ function AppRow({ app, onChanged }: { app: ConnectedApp; onChanged: () => Promis
   )
 }
 
-function Usage({ edits: { used, limit } }: Pick<Connections, 'edits'>) {
+function Usage({ edits }: Pick<Connections, 'edits'>) {
   const { t } = useTranslation('settings')
   return (
     <div className="border-t-2 border-ink pt-4">
-      <Meter
-        label={t('agents.usage')}
-        value={used}
-        max={limit}
-        tone={used >= limit ? 'onair' : 'marquee'}
-      />
+      <Allowance label={t('agents.usage')} {...edits} />
       <p className="mt-2 text-small text-cream-dim">{t('agents.usageNote')}</p>
     </div>
   )

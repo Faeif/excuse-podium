@@ -64,6 +64,7 @@ describe.skipIf(!local)('stories people make', () => {
       pictures: 1,
       moves: 1,
       connectorEdits: 1,
+      styles: 0,
     }),
     whyNot: async ({ tagline }) => (tagline === 'ห้ามผ่าน' ? 'sexual' : null),
     clearPictures: async () => [],

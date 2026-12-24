@@ -233,7 +233,8 @@
         "legend_149": "Stage Legend",
         "showrunner_299": "Showrunner",
         "mogul_599": "Prime-Time Icon",
-        "pass_99": "Front-Row Pass"
+        "pass_99": "Front-Row Pass",
+        "creator_299": "Creator"
       },
       "packCoins": "{{coins}} coins",
       "packMinutes": "~{{minutes}} min",

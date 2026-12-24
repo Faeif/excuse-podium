@@ -48,7 +48,7 @@ type Limits = (user: string) => Promise<PlanLimits>
 function storyDesk(pool: Pool, user: string, origin: string, limitsOf: Limits): StoryDesk {
   const asUser = <T>(run: (db: PoolClient) => Promise<T>) => withUserScope(pool, user, run)
   // In one transaction with the change itself: a change that fails is not counted.
-  const count = async (db: PoolClient, limit: number) => {
+  const count = async (db: PoolClient, limit: number | null) => {
     if (!(await countEdit(db, user, limit))) throw new NoEditsLeftError()
   }
   return {

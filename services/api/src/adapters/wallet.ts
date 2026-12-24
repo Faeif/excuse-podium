@@ -40,6 +40,7 @@ interface AccountRow {
   last_checkin_date: string | null
   checkin_streak: number
   pass_active_until: Date | null
+  creator_active_until: Date | null
   last_pass_daily_date: string | null
   lifetime_vip_points: number
   vip_level: number
@@ -84,6 +85,7 @@ CREATE TABLE IF NOT EXISTS wallet_accounts (
 );
 
 ALTER TABLE wallet_accounts ADD COLUMN IF NOT EXISTS last_pass_daily_date TEXT;
+ALTER TABLE wallet_accounts ADD COLUMN IF NOT EXISTS creator_active_until TIMESTAMPTZ;
 ALTER TABLE wallet_accounts ADD COLUMN IF NOT EXISTS ai_trial_balance INTEGER NOT NULL DEFAULT 20 CHECK (ai_trial_balance >= 0);
 ALTER TABLE wallet_accounts ADD COLUMN IF NOT EXISTS lifetime_vip_points INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE wallet_accounts ADD COLUMN IF NOT EXISTS vip_level INTEGER NOT NULL DEFAULT 0;
@@ -228,7 +230,7 @@ export class PostgresWalletStore implements WalletStore {
       `SELECT user_id, paid_balance, promo_balance, promo_expires_at,
               first_topup_claimed, last_checkin_date, checkin_streak, pass_active_until,
               last_pass_daily_date, lifetime_vip_points, vip_level, vip_active_until,
-              free_voice_clones_remaining, ai_trial_balance
+              free_voice_clones_remaining, ai_trial_balance, creator_active_until
        FROM wallet_accounts
        WHERE user_id = $1
        FOR UPDATE`,
@@ -356,6 +358,10 @@ export class PostgresWalletStore implements WalletStore {
       passActiveUntil:
         row.pass_active_until && row.pass_active_until > now
           ? row.pass_active_until.toISOString()
+          : null,
+      creatorActiveUntil:
+        row.creator_active_until && row.creator_active_until > now
+          ? row.creator_active_until.toISOString()
           : null,
       vip: buildWalletVipView({
         vipLevel: row.vip_level,
@@ -621,6 +627,10 @@ export class PostgresWalletStore implements WalletStore {
         const baseMs = Math.max(now.getTime(), row.pass_active_until?.getTime() ?? 0)
         row.pass_active_until = new Date(baseMs + input.extendPassDays * 86_400_000)
       }
+      if (input.extendCreatorDays) {
+        const baseMs = Math.max(now.getTime(), row.creator_active_until?.getTime() ?? 0)
+        row.creator_active_until = new Date(baseMs + input.extendCreatorDays * 86_400_000)
+      }
 
       const vipDelta = Math.max(0, Math.floor(input.vipPointsDelta ?? 0))
       if (vipDelta > 0) {
@@ -672,7 +682,8 @@ export class PostgresWalletStore implements WalletStore {
              vip_level = $8,
              vip_active_until = $9,
              free_voice_clones_remaining = $10,
-             updated_at = $11
+             updated_at = $11,
+             creator_active_until = $12
          WHERE user_id = $1`,
         [
           input.userId,
@@ -686,6 +697,7 @@ export class PostgresWalletStore implements WalletStore {
           row.vip_active_until,
           row.free_voice_clones_remaining,
           now,
+          row.creator_active_until,
         ],
       )
 

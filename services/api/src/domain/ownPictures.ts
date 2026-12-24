@@ -23,6 +23,7 @@ export const PictureData = z.strictObject({
   /** Expressions that passed the check, and have a copy everyone can see. */
   checked: z.array(CastPose),
   isDrawn: z.boolean().default(false),
+  isStyle: z.boolean().default(false),
 })
 export type PictureData = z.infer<typeof PictureData>
 
@@ -34,14 +35,13 @@ export const publicOf = (id: string, pose: CastPose, width: number) =>
   `own/${id}/out/${pose}-${width}.webp`
 
 export function readPictureRow(row: Record<string, unknown>) {
-  const { artist, files, checked, isDrawn } = PictureData.parse(row.data)
+  const { files, checked, ...data } = PictureData.parse(row.data)
   const picture = OwnPicture.parse({
     id: row.id,
     kind: PictureKind.parse(row.kind),
     name: row.name,
-    artist,
+    ...data,
     poses: CAST_POSES.filter((pose) => files[pose]),
-    isDrawn,
   })
   return { ...picture, files, checked }
 }

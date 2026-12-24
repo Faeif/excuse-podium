@@ -34,6 +34,7 @@ export const PackId = z.enum([
   'showrunner_299',
   'mogul_599',
   'pass_99',
+  'creator_299',
 ])
 export type PackId = z.infer<typeof PackId>
 
@@ -177,6 +178,24 @@ export const COIN_PACKS: readonly CoinPackSpec[] = [
     unlocksVipLevel: 1,
     dailyBonusCoins: PASS_DAILY_BONUS_COINS,
     assetId: 'coin.pass-99',
+    mode: 'subscription',
+    firstTimeOnly: false,
+    promptpayOnlyThb: false,
+    popular: false,
+    bestValue: false,
+  },
+  {
+    id: 'creator_299',
+    coins: 1000,
+    baseCoins: 1000,
+    bonusPct: 0,
+    liveMinutes: 100,
+    thbAmount: 299,
+    usdAmount: 9.99,
+    vipPoints: 299,
+    unlocksVipLevel: 3,
+    dailyBonusCoins: 0,
+    assetId: 'coin.showrunner-299',
     mode: 'subscription',
     firstTimeOnly: false,
     promptpayOnlyThb: false,
@@ -408,6 +427,7 @@ export interface WalletSnapshot {
   checkinStreak: number
   firstTopupAvailable: boolean
   passActiveUntil: string | null
+  creatorActiveUntil: string | null
   vip: WalletVipView
   recentLedger: WalletLedgerEntry[]
 }
@@ -436,6 +456,7 @@ export interface CreditCoinsInput {
   refId?: string | null
   markFirstTopupClaimed?: boolean
   extendPassDays?: number
+  extendCreatorDays?: number
   vipPointsDelta?: number
 }
 
@@ -526,6 +547,7 @@ interface MemoryWalletRow {
   lastCheckinDate: string | null
   checkinStreak: number
   passActiveUntilMs: number | null
+  creatorActiveUntilMs: number | null
   lastPassDailyDate: string | null
   lifetimeVipPoints: number
   vipLevel: number
@@ -598,6 +620,7 @@ export class InMemoryWalletStore implements WalletStore {
       lastCheckinDate: null,
       checkinStreak: 0,
       passActiveUntilMs: null,
+      creatorActiveUntilMs: null,
       lastPassDailyDate: null,
       lifetimeVipPoints: 0,
       vipLevel: 0,
@@ -637,6 +660,10 @@ export class InMemoryWalletStore implements WalletStore {
       passActiveUntil:
         row.passActiveUntilMs && row.passActiveUntilMs > now.getTime()
           ? new Date(row.passActiveUntilMs).toISOString()
+          : null,
+      creatorActiveUntil:
+        row.creatorActiveUntilMs && row.creatorActiveUntilMs > now.getTime()
+          ? new Date(row.creatorActiveUntilMs).toISOString()
           : null,
       vip: buildWalletVipView({
         vipLevel: row.vipLevel,
@@ -816,6 +843,10 @@ export class InMemoryWalletStore implements WalletStore {
     if (input.extendPassDays && input.extendPassDays > 0) {
       const baseMs = Math.max(now.getTime(), row.passActiveUntilMs ?? 0)
       row.passActiveUntilMs = baseMs + input.extendPassDays * 86_400_000
+    }
+    if (input.extendCreatorDays) {
+      const baseMs = Math.max(now.getTime(), row.creatorActiveUntilMs ?? 0)
+      row.creatorActiveUntilMs = baseMs + input.extendCreatorDays * 86_400_000
     }
     this.seenKeys.add(input.idempotencyKey)
     row.ledger.unshift({

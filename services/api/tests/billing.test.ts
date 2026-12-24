@@ -11,6 +11,7 @@ import {
   verifyStripeWebhookSignature,
   WELCOME_PROMO_COINS,
 } from '../src/domain/billing.ts'
+import { planOf } from '../src/domain/plan.ts'
 import { signPlayerToken } from '../src/domain/roomToken.ts'
 import { parseApiEnv } from '../src/lib/env.ts'
 import { createLogger } from '../src/lib/logger.ts'
@@ -384,6 +385,50 @@ describe('Coin Wallet Ledger & Stripe Billing (THB + USD)', () => {
       const longer =
         Date.parse(second.passActiveUntil ?? '') - Date.parse(first.passActiveUntil ?? '')
       expect(longer).toBe(31 * 86_400_000)
+    })
+
+    test('moving up to the creator plan ends the card, and nobody pays for less', async () => {
+      const bought = (pack_id: string) => ({
+        id: `in_${pack_id}`,
+        parent: { subscription_details: { metadata: { ...about, pack_id } } },
+      })
+      const { app, asked, tell, walletStore } = appWith({
+        'GET subscriptions/search': {
+          data: [
+            {
+              id: 'sub_new',
+              customer: 'c',
+              status: 'active',
+              metadata: { pack_id: 'creator_299' },
+            },
+            { id: 'sub_card', customer: 'c', status: 'active', metadata: { pack_id: 'pass_99' } },
+          ],
+        },
+        'DELETE subscriptions/sub_card': { id: 'sub_card' },
+        'POST checkout/sessions': { id: 'cs_1', url: 'https://checkout.stripe.com/1' },
+      })
+      const buy = async (packId: string) => {
+        const answer = await app.request('/api/billing/checkout', {
+          method: 'POST',
+          headers: { ...HEADERS, 'content-type': 'application/json' },
+          body: JSON.stringify({ packId, currency: 'thb' }),
+        })
+        return answer.status
+      }
+      await tell('evt_1', 'invoice.paid', bought('pass_99'))
+      expect(asked).toEqual([])
+      expect([await buy('pass_99'), await buy('creator_299')]).toEqual([409, 200])
+
+      await tell('evt_2', 'invoice.paid', bought('creator_299'))
+      expect(asked.filter(({ method }) => method === 'DELETE')).toMatchObject([
+        { path: 'subscriptions/sub_card' },
+      ])
+      expect([await buy('pass_99'), await buy('creator_299'), await buy('mic_39')]).toEqual([
+        409, 409, 200,
+      ])
+      const wallet = await walletStore.getOrInitWallet('player:p_coin_1')
+      expect(planOf(wallet)).toBe('creator')
+      expect(wallet.passActiveUntil).not.toBeNull()
     })
 
     test('a member gets to the page where they can cancel', async () => {

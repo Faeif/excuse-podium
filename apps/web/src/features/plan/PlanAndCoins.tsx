@@ -1,4 +1,5 @@
-import type { PlanId, PlanView } from '@ep/contracts'
+import type { PlanId, PlanLimits, PlanView } from '@ep/contracts'
+import type { TFunction } from 'i18next'
 import { type ReactNode, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'wouter'
@@ -7,9 +8,9 @@ import { useSession } from '../../lib/auth-client.ts'
 import { formatPackPrice } from '../../lib/billing.ts'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
-import { Meter } from '../../ui/Meter.tsx'
 import { type CoinWallet, useCoinWallet } from '../../voice/useCoinWallet.ts'
 import { loginPath } from '../entry/returnPath.ts'
+import { Allowance } from './Allowance.tsx'
 import { openMembership, usePlan } from './planApi.ts'
 
 const PLAN_PATH = '/settings?tab=plan'
@@ -55,7 +56,7 @@ export function PlanAndCoins() {
   return (
     <>
       <Mine plan={plan} />
-      <Coins billing={billing} isMember={plan.plan === 'member'} />
+      <Coins billing={billing} isMember={plan.plan !== 'free'} />
       <Compare plan={plan} billing={billing} />
       <History history={plan.history} />
       <BillingModals billing={billing} onSignIn={() => navigate(loginPath(PLAN_PATH))} />
@@ -85,9 +86,8 @@ function Section({
 
 function Mine({ plan: { plan, until, stories, edits } }: { plan: PlanView }) {
   const { t, i18n } = useTranslation('settings')
-  const tone = ({ used, limit }: PlanView['stories']) => (used >= limit ? 'onair' : 'marquee')
   return (
-    <Section title={t('plan.heading')} aside={plan === 'member' && <ManageMembership />}>
+    <Section title={t('plan.heading')} aside={plan !== 'free' && <ManageMembership />}>
       <div>
         <p className="font-display text-display font-black text-marquee italic">
           {t(`plan.name.${plan}`)}
@@ -100,13 +100,8 @@ function Mine({ plan: { plan, until, stories, edits } }: { plan: PlanView }) {
           </p>
         )}
       </div>
-      <Meter
-        label={t('plan.stories')}
-        value={stories.used}
-        max={stories.limit}
-        tone={tone(stories)}
-      />
-      <Meter label={t('plan.edits')} value={edits.used} max={edits.limit} tone={tone(edits)} />
+      <Allowance label={t('plan.stories')} {...stories} />
+      <Allowance label={t('plan.edits')} {...edits} />
     </Section>
   )
 }
@@ -173,50 +168,73 @@ function Coins({ billing, isMember }: { billing: CoinWallet; isMember: boolean }
   )
 }
 
+const PACKS = { member: 'pass_99', creator: 'creator_299' } as const
+/** The one plan that is pointed at: the next one up. */
+const NEXT: Record<PlanId, PlanId | null> = { free: 'member', member: 'creator', creator: null }
+
 function Compare({ plan, billing }: { plan: PlanView; billing: CoinWallet }) {
-  const { t, i18n } = useTranslation('settings')
-  const card = billing.catalog?.packs.find(({ mode }) => mode === 'subscription')
-  const price = card && formatPackPrice(card.amount, card.currency, i18n.language)
-  const has = (id: PlanId) => [
-    t('plan.has.stories', { count: plan.plans[id].stories }),
-    t('plan.has.pictures', { count: plan.plans[id].pictures }),
-    t('plan.has.edits', { count: plan.plans[id].connectorEdits }),
-  ]
+  const { t } = useTranslation('settings')
   return (
     <Section title={t('plan.compare')}>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-3">
         <Offer
           name={t('plan.name.free')}
           price={t('plan.noCost')}
-          lines={[t('plan.has.free'), ...has('free')]}
+          lines={[t('plan.has.free'), ...allowancesOf(t, plan.plans.free)]}
         >
           {plan.plan === 'free' && <Current />}
         </Offer>
-        <Offer
-          name={t('plan.name.member')}
-          price={price ? t('plan.perMonth', { price }) : ''}
-          lines={[
-            ...(card
-              ? [t('plan.has.coins', { coins: card.coins, daily: card.dailyBonusCoins ?? 0 })]
-              : []),
-            ...has('member'),
-            t('plan.has.cancel'),
-          ]}
-          isBest
-        >
-          {plan.plan === 'member' ? (
-            <Current />
-          ) : (
-            <Button
-              disabled={!card?.available || billing.checkoutPackId !== null}
-              onClick={() => card && void billing.startCheckout(card.id, billing.currency)}
-            >
-              {card?.available && price ? t('plan.join', { price }) : t('plan.notYet')}
-            </Button>
-          )}
-        </Offer>
+        <MonthlyOffer id="member" plan={plan} billing={billing} />
+        <MonthlyOffer id="creator" plan={plan} billing={billing} />
       </div>
     </Section>
+  )
+}
+
+const allowancesOf = (
+  t: TFunction<'settings'>,
+  { stories, pictures, connectorEdits, styles }: PlanLimits,
+) => [
+  stories === null ? t('plan.has.anyStories') : t('plan.has.stories', { count: stories }),
+  t('plan.has.pictures', { count: pictures }),
+  connectorEdits === null ? t('plan.has.anyEdits') : t('plan.has.edits', { count: connectorEdits }),
+  ...(styles > 0 ? [t('plan.has.style')] : []),
+]
+
+interface MonthlyOfferProps {
+  id: keyof typeof PACKS
+  plan: PlanView
+  billing: CoinWallet
+}
+
+function MonthlyOffer({ id, plan, billing }: MonthlyOfferProps) {
+  const { t, i18n } = useTranslation('settings')
+  const card = billing.catalog?.packs.find((pack) => pack.id === PACKS[id])
+  const price = card && formatPackPrice(card.amount, card.currency, i18n.language)
+  const isNext = NEXT[plan.plan] === id
+  const { coins = 0, dailyBonusCoins: daily = 0 } = card ?? {}
+  return (
+    <Offer
+      name={t(`plan.name.${id}`)}
+      price={price ? t('plan.perMonth', { price }) : ''}
+      lines={[
+        ...(card ? [t(daily ? 'plan.has.coins' : 'plan.has.monthlyCoins', { coins, daily })] : []),
+        ...allowancesOf(t, plan.plans[id]),
+        t(id === 'creator' && plan.plan === 'member' ? 'plan.has.switch' : 'plan.has.cancel'),
+      ]}
+      isBest={isNext}
+    >
+      {plan.plan === id && <Current />}
+      {(isNext || plan.plan === 'free') && (
+        <Button
+          variant={isNext ? 'primary' : 'secondary'}
+          disabled={!card?.available || billing.checkoutPackId !== null}
+          onClick={() => card && void billing.startCheckout(card.id, billing.currency)}
+        >
+          {card?.available && price ? t('plan.join', { price }) : t('plan.notYet')}
+        </Button>
+      )}
+    </Offer>
   )
 }
 

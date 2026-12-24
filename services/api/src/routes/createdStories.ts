@@ -55,7 +55,7 @@ export async function addStory(
   user: string,
   key: string,
   draft: CreatedStory,
-  limit: number,
+  limit: number | null,
 ) {
   await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1,2))', [user])
   const prior = await db.query(
@@ -67,7 +67,7 @@ export async function addStory(
     'SELECT count(*)::int AS total FROM created_stories WHERE author_id=$1',
     [user],
   )
-  if (rows[0].total >= limit) throw new AppError(409, 'QUOTA_EXCEEDED')
+  if (limit !== null && rows[0].total >= limit) throw new AppError(409, 'QUOTA_EXCEEDED')
   const added = await db.query(
     'INSERT INTO created_stories(author_id,request_key,draft) VALUES($1,$2,$3) RETURNING *',
     [user, key, draft],

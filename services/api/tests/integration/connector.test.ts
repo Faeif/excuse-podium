@@ -246,7 +246,7 @@ describe.skipIf(!isLocal)('an AI app somebody connects', () => {
       PlanView.parse(await (await call('/api/plan', { headers: { cookie } })).json())
     const start = () => use(token, 'new_story', { locale: 'th', title: 'one more' })
     const { free, member } = loadPlans()
-    for (let i = 0; i < free.stories; i++) expect((await start()).isError).toBeFalsy()
+    for (let i = 0; i < (free.stories ?? 0); i++) expect((await start()).isError).toBeFalsy()
     expect(await start()).toMatchObject({ isError: true, text: expect.stringContaining('keeps') })
     expect(await plan()).toMatchObject({
       plan: 'free',
@@ -275,6 +275,18 @@ describe.skipIf(!isLocal)('an AI app somebody connects', () => {
     expect((await start()).isError).toBeFalsy()
     const now = await plan()
     expect(now).toMatchObject({ plan: 'member', stories: { limit: member.stories } })
+
+    await wallets.creditCoins({
+      userId,
+      reason: 'stripe:creator_299',
+      idempotencyKey: randomUUID(),
+      extendCreatorDays: 31,
+    })
+    await withUserScope(pool, userId, (db) =>
+      db.query('UPDATE connector_usage SET edits=$1', [member.connectorEdits]),
+    )
+    expect((await start()).isError).toBeFalsy()
+    expect(await plan()).toMatchObject({ plan: 'creator', edits: { limit: null } })
     expect(now.history.map(({ kind }) => kind)).toEqual(
       expect.arrayContaining(['topup', 'membership', 'gift']),
     )

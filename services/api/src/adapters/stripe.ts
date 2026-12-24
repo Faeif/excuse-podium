@@ -2,6 +2,7 @@ import { z } from 'zod'
 import {
   type BillingCurrency,
   type CoinPackSpec,
+  type PackId,
   resolveCheckoutPaymentMethods,
 } from '../domain/billing.ts'
 
@@ -84,7 +85,14 @@ export async function createCheckout(access: StripeAccess, order: Order) {
 }
 
 const Memberships = z.object({
-  data: z.array(z.object({ id: z.string(), customer: z.string(), status: z.string() })),
+  data: z.array(
+    z.object({
+      id: z.string(),
+      customer: z.string(),
+      status: z.string(),
+      metadata: z.object({ pack_id: z.string().optional() }).optional(),
+    }),
+  ),
 })
 const ENDED = ['canceled', 'incomplete_expired']
 
@@ -129,8 +137,14 @@ export async function openMembershipPage(
   return url
 }
 
-/** For somebody who deletes their account: nothing may be charged after that. */
-export async function endMemberships(access: StripeAccess, userId: string): Promise<void> {
-  for (const { id } of await membershipsOf(access, userId))
+/** For somebody who deletes their account or moves to another plan: only that one is charged after. */
+export async function endMemberships(
+  access: StripeAccess,
+  userId: string,
+  except?: PackId,
+): Promise<void> {
+  const open = await membershipsOf(access, userId)
+  const ending = open.filter(({ metadata }) => !except || metadata?.pack_id !== except)
+  for (const { id } of ending)
     await stripe(access, z.object({ id: z.string() }), 'DELETE', `subscriptions/${id}`)
 }

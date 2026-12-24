@@ -55,10 +55,14 @@ export async function disconnectApp(pool: Pool, user: string, id: string): Promi
 const THIS_MONTH = `to_char(now() AT TIME ZONE 'Asia/Bangkok','YYYY-MM')`
 
 /** Counts one change, or says that this month's are used up. */
-export async function countEdit(db: PoolClient, user: string, limit: number): Promise<boolean> {
+export async function countEdit(
+  db: PoolClient,
+  user: string,
+  limit: number | null,
+): Promise<boolean> {
   const { rowCount } = await db.query(
     `INSERT INTO connector_usage AS u (user_id,month,edits) VALUES($1,${THIS_MONTH},1)
-     ON CONFLICT (user_id,month) DO UPDATE SET edits=u.edits+1 WHERE u.edits<$2`,
+     ON CONFLICT (user_id,month) DO UPDATE SET edits=u.edits+1 WHERE $2::int IS NULL OR u.edits<$2`,
     [user, limit],
   )
   return Boolean(rowCount)

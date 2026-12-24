@@ -36,7 +36,7 @@ async function drawing(page: Page, name: string, colour: string) {
 /** A library that keeps what it is sent, and can refuse. */
 async function library(
   page: Page,
-  { limit = 20, usedIn = [] as string[], orders = [] as DrawOrder[] } = {},
+  { limit = 20, styles = 0, usedIn = [] as string[], orders = [] as DrawOrder[] } = {},
 ) {
   const files = new Map<string, Buffer>()
   let pictures: OwnPicture[] = []
@@ -44,12 +44,12 @@ async function library(
   await page.route('**/api/auth/get-session', (route) => route.fulfill({ json: SESSION }))
   await page.route('**/api/my-stories', (route) => route.fulfill({ status: 503, json: {} }))
   await page.route('**/api/library', (route) => {
-    const view: LibraryView = { pictures, moves, used: files.size, limit }
+    const view: LibraryView = { pictures, moves, used: files.size, limit, styles }
     return route.fulfill({ json: view })
   })
   await page.route('**/api/library/pictures', (route) => {
     const { kind, name, artist } = route.request().postDataJSON()
-    pictures = [{ id: ID, kind, name, artist, poses: [], isDrawn: false }]
+    pictures = [{ id: ID, kind, name, artist, poses: [], isDrawn: false, isStyle: false }]
     return route.fulfill({ status: 201, json: { id: ID } })
   })
   await page.route(`**/api/library/pictures/${ID}/*`, (route) => {
@@ -57,6 +57,11 @@ async function library(
     if (files.size >= limit) return route.fulfill({ status: 409, json: {} })
     files.set(pose, route.request().postDataBuffer() ?? Buffer.alloc(0))
     pictures = pictures.map((own) => ({ ...own, poses: [...own.poses, pose] }))
+    return route.fulfill({ status: 204 })
+  })
+  await page.route(`**/api/library/pictures/${ID}/style`, (route) => {
+    const { isStyle } = route.request().postDataJSON()
+    pictures = pictures.map((own) => ({ ...own, isStyle }))
     return route.fulfill({ status: 204 })
   })
   await page.route(`**/api/library/pictures/${ID}*`, (route) => {
@@ -84,6 +89,7 @@ async function library(
           artist: '',
           poses: ['neutral'],
           isDrawn: true,
+          isStyle: false,
         },
       ]
     else pictures = pictures.map((own) => ({ ...own, poses: [...own.poses, pose] }))
@@ -270,6 +276,32 @@ test('the library page keeps characters and places apart', async ({ page }) => {
   await expect(page.getByRole('region', { name: 'ตัวละคร' }).getByText('ดาดฟ้า')).toHaveCount(0)
   await shot(page, 'page')
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+})
+
+test('a creator lets the AI draw like their own picture, and nobody else is offered it', async ({
+  page,
+}, { project }) => {
+  await library(page, { styles: 4 })
+  await page.goto('/library')
+  const characters = page.getByRole('region', { name: 'ตัวละคร' })
+  await characters.getByRole('button', { name: '+ นำตัวละครมาเอง' }).click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByLabel('เลือกรูปจากเครื่อง').setInputFiles(await drawing(page, 'me.png', 'purple'))
+  await dialog.getByLabel('ชื่อตัวละคร').fill('ลุงยาม')
+  await dialog.getByRole('checkbox', { name: /ฉันวาดเอง/ }).check()
+  await dialog.getByRole('button', { name: /^เก็บเข้าคลัง/ }).click()
+
+  const style = page.getByRole('button', { name: 'ให้ AI วาดตามลายเส้นของ ลุงยาม' })
+  await expect(page.getByText(/รูปที่เลือกจะถูกส่งให้ AI ดู/)).toBeVisible()
+  await expect(page.getByRole('button', { name: '+ สีหน้าด้วย AI' })).toHaveCount(0)
+  await style.click()
+  await expect(style).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('button', { name: '+ สีหน้าด้วย AI' })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0)
+  if (process.env.SHOT_DIR)
+    await page.screenshot({ path: `${process.env.SHOT_DIR}/own-style-${project.name}.png` })
+  await characters.getByRole('button', { name: 'วาดตัวละครด้วย AI' }).click()
+  await expect(page.getByText('วาดตามลายเส้นของคุณ')).toBeVisible()
 })
 
 test('a character is drawn from a description, gets more faces and joins the story', async ({

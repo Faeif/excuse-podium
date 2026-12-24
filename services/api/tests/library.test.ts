@@ -169,6 +169,7 @@ describe.skipIf(!local)('pictures people bring themselves', () => {
     expect((await library(artist)).pictures.find((one) => one.id === id)).toEqual({
       id,
       isDrawn: false,
+      isStyle: false,
       kind: 'character',
       name: 'ลุงยาม',
       artist: 'พลอย',

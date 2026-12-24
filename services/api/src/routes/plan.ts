@@ -36,7 +36,7 @@ export function registerPlanRoutes<E extends { Variables: { requestId: string } 
     const plan = planOf(wallet)
     return c.json({
       plan,
-      until: wallet.passActiveUntil,
+      until: wallet.creatorActiveUntil ?? wallet.passActiveUntil,
       stories: { used: used.stories, limit: plans[plan].stories },
       edits: { used: used.edits, limit: plans[plan].connectorEdits },
       plans,

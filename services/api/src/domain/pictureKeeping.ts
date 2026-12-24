@@ -3,7 +3,7 @@ import type { CastPose } from '@ep/contracts'
 import type { PoolClient } from 'pg'
 import type { FileStore } from '../adapters/fileStore.ts'
 import { AppError } from '../lib/errors.ts'
-import { type PictureData, readPictureRow, uploadOf } from './ownPictures.ts'
+import { readPictureRow, uploadOf } from './ownPictures.ts'
 
 /** Every expression takes one place. */
 export const COUNT_PICTURES = `SELECT count(*)::int AS used FROM library_items, jsonb_object_keys(data->'files')
@@ -31,10 +31,34 @@ async function setUpload(
   if (rest.checked.includes(pose)) throw new AppError(409, 'BAD_REQUEST')
   const { rows } = await db.query(COUNT_PICTURES, [user])
   if (!files[pose] && rows[0].used >= limit) throw new AppError(409, 'QUOTA_EXCEEDED')
-  const { artist, checked, isDrawn } = rest
-  const data: PictureData = { artist, files: { ...files, [pose]: upload }, checked, isDrawn }
-  await db.query('UPDATE library_items SET data=$3 WHERE id=$1 AND user_id=$2', [id, user, data])
+  await db.query(
+    `UPDATE library_items SET data=jsonb_set(data,ARRAY['files',$3::text],to_jsonb($4::text)) WHERE id=$1 AND user_id=$2`,
+    [id, user, pose, upload],
+  )
   return files[pose]
+}
+
+/** Lets the AI see a picture as the way to draw, or no longer. */
+export async function setStyle(
+  db: PoolClient,
+  user: string,
+  { id, isStyle, limit }: { id: string; isStyle: boolean; limit: number },
+) {
+  await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1,3))', [user])
+  await findPicture(db, user, id, 'FOR UPDATE')
+  if (isStyle) {
+    if (limit === 0) throw new AppError(403, 'FORBIDDEN')
+    const { rows } = await db.query(
+      `SELECT count(*)::int AS used FROM library_items
+       WHERE user_id=$1 AND id<>$2 AND data->>'isStyle'='true'`,
+      [user, id],
+    )
+    if (rows[0].used >= limit) throw new AppError(409, 'QUOTA_EXCEEDED')
+  }
+  await db.query(
+    `UPDATE library_items SET data=jsonb_set(data,'{isStyle}',to_jsonb($3::boolean)) WHERE id=$1 AND user_id=$2`,
+    [id, user, isStyle],
+  )
 }
 
 interface Keeper {
