@@ -18,6 +18,7 @@ import { bodyLimit } from 'hono/body-limit'
 import type { Pool, PoolClient } from 'pg'
 import { z } from 'zod'
 import { withUserScope } from '../adapters/postgres.ts'
+import { relist } from '../adapters/storyListings.ts'
 import { countPlays, recordTurn } from '../adapters/storyPlays.ts'
 import { findClips } from '../domain/ownClips.ts'
 import { findOwn } from '../domain/ownPictures.ts'
@@ -152,14 +153,17 @@ async function publish(
     version - VERSIONS_KEPT,
   ])
   await db.query('UPDATE created_stories SET version=$2 WHERE id=$1', [id, version])
+  await relist(db, saved.slug, version)
   return { ...saved, version }
 }
 
-/** The newest version, or the exact one a player started with. */
+/** The newest version, or the exact one a player started with. Not when a reviewer has blocked it. */
 export async function findPublishedStory(pool: Pool, slug: string, version?: number) {
   const { rows } = await pool.query(
     `SELECT story,version,artists FROM created_story_versions
-     WHERE slug=$1 AND ($2::int IS NULL OR version=$2) ORDER BY version DESC LIMIT 1`,
+     WHERE slug=$1 AND ($2::int IS NULL OR version=$2)
+       AND NOT EXISTS (SELECT 1 FROM story_listings WHERE slug=$1 AND state='blocked')
+     ORDER BY version DESC LIMIT 1`,
     [slug, version ?? null],
   )
   if (!rows[0]) return null

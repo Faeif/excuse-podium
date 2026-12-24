@@ -1,0 +1,121 @@
+import { createHmac } from 'node:crypto'
+import { Locale, ReviewDecision, StoryReport } from '@ep/contracts'
+import type { Context, Hono } from 'hono'
+import type { Pool, PoolClient } from 'pg'
+import { z } from 'zod'
+import { withUserScope } from '../adapters/postgres.ts'
+import {
+  askForListing,
+  decide,
+  leaveListing,
+  listedStories,
+  readListing,
+  reportStory,
+  reviewQueue,
+} from '../adapters/storyListings.ts'
+import { SlidingWindowLimiter } from '../domain/voice.ts'
+import { AppError } from '../lib/errors.ts'
+import { isAdult } from './age.ts'
+import { extractClientIp } from './rooms.ts'
+
+const REPORTS_PER_HOUR = 10
+const HOUR_MS = 60 * 60_000
+
+const PageQuery = z.object({
+  locale: Locale,
+  after: z
+    .string()
+    .transform((text) => text.split('_'))
+    .pipe(z.tuple([z.iso.datetime(), z.uuid()]))
+    .transform(([at, slug]) => ({ at, slug }))
+    .optional(),
+})
+
+interface Deps {
+  pool: Pool
+  getUserId: (req: Request) => Promise<string | null>
+  reviewers: readonly string[]
+  /** Keeps the people who report unreadable in the database. */
+  secret: string
+}
+
+async function parsed<T>(c: Context, shape: z.ZodType<T>): Promise<T> {
+  const given = shape.safeParse(await c.req.json().catch(() => null))
+  if (!given.success) throw new AppError(400, 'BAD_REQUEST')
+  return given.data
+}
+
+const uuid = (input: unknown) => {
+  const given = z.uuid().safeParse(input)
+  if (!given.success) throw new AppError(404, 'NOT_FOUND')
+  return given.data
+}
+
+/** The public page of stories people made. Nothing gets on it before a person has looked. */
+export function registerStoryListingRoutes<E extends { Variables: { requestId: string } }>(
+  app: Hono<E>,
+  { pool, getUserId, reviewers, secret }: Deps,
+): void {
+  const reportLimiter = new SlidingWindowLimiter(REPORTS_PER_HOUR, HOUR_MS)
+
+  app.get('/api/listed-stories', async (c) => {
+    const query = PageQuery.safeParse(c.req.query())
+    if (!query.success) throw new AppError(400, 'BAD_REQUEST')
+    const { locale, after = null } = query.data
+    const withAdult = await isAdult(pool, await getUserId(c.req.raw))
+    return c.json(await listedStories(pool, { locale, after, withAdult }))
+  })
+  registerCreatorSide(app, { pool, getUserId, reviewers })
+  app.post('/api/shared-stories/:slug/report', async (c) => {
+    const slug = uuid(c.req.param('slug'))
+    const report = await parsed(c, StoryReport)
+    const ip = extractClientIp(c.req.raw)
+    if (!reportLimiter.allow(ip)) throw new AppError(429, 'RATE_LIMITED')
+    const who = (await getUserId(c.req.raw)) ?? ip
+    const reporter = createHmac('sha256', secret).update(`report:${who}`).digest('hex')
+    await withUserScope(pool, reporter, (db) => reportStory(db, slug, reporter, report))
+    return c.body(null, 204)
+  })
+  registerReviewing(app, { pool, getUserId, reviewers })
+}
+
+function registerCreatorSide<E extends { Variables: { requestId: string } }>(
+  app: Hono<E>,
+  { pool, getUserId, reviewers }: Omit<Deps, 'secret'>,
+): void {
+  const asCreator =
+    (run: (db: PoolClient, user: string, id: string) => Promise<unknown>) => async (c: Context) => {
+      // With nobody to review there is no page to ask for.
+      if (reviewers.length === 0) throw new AppError(404, 'NOT_FOUND')
+      const user = await getUserId(c.req.raw)
+      if (!user) throw new AppError(401, 'UNAUTHORIZED')
+      const id = uuid(c.req.param('id'))
+      return c.json(await withUserScope(pool, user, (db) => run(db, user, id)))
+    }
+  app.get('/api/my-stories/:id/listing', asCreator(readListing))
+  app.put('/api/my-stories/:id/listing', asCreator(askForListing))
+  app.delete('/api/my-stories/:id/listing', asCreator(leaveListing))
+}
+
+function registerReviewing<E extends { Variables: { requestId: string } }>(
+  app: Hono<E>,
+  { pool, getUserId, reviewers }: Omit<Deps, 'secret'>,
+): void {
+  /** Anyone else learns nothing, not even that this exists. */
+  const reviewerOf = async (c: Context) => {
+    const user = await getUserId(c.req.raw)
+    if (!user || !reviewers.includes(user)) throw new AppError(404, 'NOT_FOUND')
+    return user
+  }
+  app.get('/api/story-reviews', async (c) => {
+    await reviewerOf(c)
+    return c.json(await reviewQueue(pool))
+  })
+  app.post('/api/story-reviews/:slug', async (c) => {
+    const reviewer = await reviewerOf(c)
+    const slug = uuid(c.req.param('slug'))
+    const decision = await parsed(c, ReviewDecision)
+    await withUserScope(pool, reviewer, (db) => decide(db, reviewer, slug, decision))
+    return c.body(null, 204)
+  })
+}

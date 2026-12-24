@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'wouter'
 import { AgeGate } from '../features/age/AgeGate.tsx'
+import { ReportStory } from '../features/community/ReportStory.tsx'
 import { fetchPoster } from '../features/create/madeStories.ts'
 import { StoryPoster } from '../features/create/StoryPoster.tsx'
 import { SoloPlayLinks } from '../features/solo/SoloPlayLinks.tsx'
@@ -84,6 +85,9 @@ export function MadeStoryPage() {
           {t('made.basedOn', { title: story.basedOn.title })}
         </Link>
       )}
+      <div className="basis-full">
+        <ReportStory slug={slug} />
+      </div>
     </StoryPoster>
   )
 }

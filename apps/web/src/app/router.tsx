@@ -6,6 +6,8 @@ import { lazyPage } from './lazyPage.ts'
 const DraftPlayPage = lazyPage('DraftPlayPage', () => import('../pages/DraftPlayPage.tsx'))
 const MadeStoryPage = lazyPage('MadeStoryPage', () => import('../pages/MadeStoryPage.tsx'))
 const StudioPage = lazyPage('StudioPage', () => import('../pages/StudioPage.tsx'))
+const CommunityPage = lazyPage('CommunityPage', () => import('../pages/CommunityPage.tsx'))
+const ReviewPage = lazyPage('ReviewPage', () => import('../pages/ReviewPage.tsx'))
 const ConnectPage = lazyPage('ConnectPage', () => import('../pages/ConnectPage.tsx'))
 const CreatePage = lazyPage('CreatePage', () => import('../pages/CreatePage.tsx'))
 const EpisodeDetailPage = lazyPage(
@@ -47,6 +49,8 @@ export function AppRouter() {
         <Route path="/stories/:id/play" component={SoloPlayPage} />
         <Route path="/shared/:slug" component={SharedEpisodePage} />
         <Route path="/s/:slug" component={MadeStoryPage} />
+        <Route path="/community" component={CommunityPage} />
+        <Route path="/review" component={ReviewPage} />
         <Route path="/library" component={LibraryPage} />
         <Route path="/create" component={CreatePage} />
         {/* Group episodes had a creator of their own once. */}

@@ -18,7 +18,7 @@ const PUBLISH_TIMEOUT_MS = 60_000
 /** The version of each story this page last saw, so that saving never wipes out a newer one. */
 const seen = new Map<string, string>()
 
-async function call(
+export async function call(
   path: string,
   method = 'GET',
   body?: unknown,
@@ -54,7 +54,7 @@ const when = (header: 'If-Match' | 'If-None-Match', id: string) => {
   return version ? { [header]: version } : undefined
 }
 
-const mine = (id: string) => `/api/my-stories/${encodeURIComponent(id)}`
+export const mine = (id: string) => `/api/my-stories/${encodeURIComponent(id)}`
 
 export const fetchMyStory = async (id: string) => SavedStory.parse(await call(mine(id)))
 

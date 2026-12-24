@@ -15,10 +15,14 @@ async function readAge(db: PoolClient, user: string): Promise<Age['age']> {
   return rows[0].adult ? 'adult' : 'minor'
 }
 
+export async function isAdult(pool: Pool, user: string | null): Promise<boolean> {
+  if (!user) return false
+  return (await withUserScope(pool, user, (db) => readAge(db, user))) === 'adult'
+}
+
 /** Lets only people through who said they are 18 or older. */
 export async function requireAdult(pool: Pool, user: string | null): Promise<void> {
-  const age = user && (await withUserScope(pool, user, (db) => readAge(db, user)))
-  if (age !== 'adult') throw new AppError(403, 'ADULTS_ONLY')
+  if (!(await isAdult(pool, user))) throw new AppError(403, 'ADULTS_ONLY')
 }
 
 export function registerAgeRoutes<E extends { Variables: { requestId: string } }>(

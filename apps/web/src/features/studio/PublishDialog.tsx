@@ -10,6 +10,7 @@ import { Link } from 'wouter'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Switch } from '../../ui/Switch.tsx'
 import { AgeGate } from '../age/AgeGate.tsx'
+import { ListingRequest } from '../community/ListingRequest.tsx'
 import { publishMyStory } from '../create/madeStories.ts'
 import { PublishedCard } from '../create/PublishedCard.tsx'
 import { SaveRejected } from '../create/savedEpisodes.ts'
@@ -72,7 +73,10 @@ export function PublishDialog(props: PublishDialogProps) {
         </Button>
       </header>
       {state === 'done' && saved ? (
-        <PublishedCard sharePath={`/s/${saved.slug}`} />
+        <>
+          <PublishedCard sharePath={`/s/${saved.slug}`} />
+          <ListingRequest storyId={saved.id} />
+        </>
       ) : (
         <>
           <Check isDone={isWritten} text={t('publish.written')}>
@@ -130,6 +134,7 @@ export function PublishDialog(props: PublishDialogProps) {
               {t('publish.open')}
             </Link>
           )}
+          {saved?.version && <ListingRequest storyId={saved.id} />}
         </>
       )}
     </dialog>
