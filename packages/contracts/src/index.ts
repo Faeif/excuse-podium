@@ -1,3 +1,4 @@
+export * from './age.ts'
 export * from './branchingStory.ts'
 export * from './catalog.ts'
 export * from './comments.ts'

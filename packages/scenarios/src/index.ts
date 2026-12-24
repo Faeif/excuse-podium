@@ -1,3 +1,4 @@
+export * from './clip.ts'
 export * from './draw.ts'
 
 import { existsSync, readdirSync, readFileSync } from 'node:fs'

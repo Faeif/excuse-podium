@@ -1,20 +1,23 @@
 import type { SoloBeat, SoloTurnResponse } from '@ep/contracts'
 import { motion } from 'motion/react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { preload } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'wouter'
+import { clipUrl } from '../features/library/useFilming.ts'
+import { BeforeLine } from '../features/solo/BeforeLine.tsx'
 import { isLook } from '../features/solo/Script.tsx'
 import { SoloAnswer } from '../features/solo/SoloAnswer.tsx'
 import { SoloEnding } from '../features/solo/SoloEnding.tsx'
 import { SoloHud } from '../features/solo/SoloHud.tsx'
 import { SoloReader } from '../features/solo/SoloReader.tsx'
 import { SoloStage } from '../features/solo/SoloStage.tsx'
-import { StageCard } from '../features/solo/StageCard.tsx'
 import { storyPath } from '../features/solo/storyPath.ts'
 import { useSceneSound } from '../features/solo/useSceneSound.ts'
 import { linesSoFar, type SoloGame, useSoloGame } from '../features/solo/useSoloGame.ts'
 import { useSoloVoice } from '../features/solo/useSoloVoice.ts'
 import { direct, type Held, heldAt } from '../stage/effects/direct.ts'
+import { useEffectStrength } from '../stage/effects/useEffectSettings.ts'
 import { Button, buttonClass, StageFrame } from '../ui/index.ts'
 
 export function SoloPlayPage() {
@@ -43,6 +46,11 @@ export function SoloPlayer({ id, home, isDraft = false }: SoloPlayerProps) {
       <div role="status" className="flex flex-col items-center gap-4 py-16 text-center">
         <p className="font-display text-title font-bold text-cream">{t(game.status)}</p>
         {game.status === 'failed' && <Button onClick={restart}>{t('retry')}</Button>}
+        {game.status === 'adults' && (
+          <Link href={home} className={buttonClass()}>
+            {t('adultsAsk')}
+          </Link>
+        )}
         {game.status === 'missing' && (
           <Link href={isDraft ? home : '/episodes'} className={buttonClass()}>
             {t(isDraft ? 'draft.back' : 'browse')}
@@ -73,10 +81,8 @@ function Playing({
   const directions = useMemo(() => direct(turn.beats, turn.verdict), [turn])
   const direction = directions[beat]
   const [talksOutLoud, setTalksOutLoud] = useState(false)
-  const [cardSeen, setCardSeen] = useState<SoloBeat>()
-  const card = line !== cardSeen && line?.stage?.card
-  const seeCard = useCallback(() => setCardSeen(line), [line])
-  const voice = useSoloVoice(card ? undefined : line)
+  const { before, passBefore } = useBefore(turn, line)
+  const voice = useSoloVoice(before ? undefined : line)
   const { music, mood } = useHeld(turn, beat)
   const place = (line ?? beats.at(-1))?.place.backdrop
   const isLastTry = next.kind === 'answer' && next.say?.talk?.left === 1
@@ -87,7 +93,7 @@ function Playing({
       beat={beat}
       directions={directions}
       mood={mood}
-      isHeld={Boolean(card)}
+      isHeld={before !== null}
       isSpeaking={voice.isSpeaking}
       isVoiced={voice.isVoiced}
       onCue={(cue) => voice.mixer.playSfx(cue)}
@@ -101,8 +107,8 @@ function Playing({
         />
       }
     >
-      {card ? (
-        <StageCard text={card} onDone={seeCard} />
+      {before ? (
+        <BeforeLine key={beat} {...before} hasSound={voice.soundOn} onDone={passBefore} />
       ) : !line && next.kind === 'ending' ? (
         <SoloEnding
           storyId={id}
@@ -159,6 +165,22 @@ function Playing({
       )}
     </SoloStage>
   )
+}
+
+/** What still has to be shown before the line. Clips that come later are fetched already. */
+function useBefore({ beats }: SoloTurnResponse, line: SoloBeat | undefined) {
+  const [seen, setSeen] = useState<SoloBeat>()
+  const passBefore = useCallback(() => setSeen(line), [line])
+  // Without motion there are no clips either.
+  const hasMotion = useEffectStrength() > 0
+  useEffect(() => {
+    if (!hasMotion) return
+    for (const { stage } of beats)
+      if (stage?.clip) preload(clipUrl(stage.clip), { as: 'fetch', crossOrigin: 'anonymous' })
+  }, [beats, hasMotion])
+  const card = line?.stage?.card
+  const clip = hasMotion ? line?.stage?.clip : undefined
+  return { before: line !== seen && (clip || card) ? { clip, card } : null, passBefore }
 }
 
 /** The music and mood on stage now, carried over from the turn before while the place stays. */

@@ -24,4 +24,5 @@ test('every shared file the server imports is copied into its image', () => {
   expect(missing).toEqual([])
   // Its files are read by path while the server starts, so a list of them would go out of date.
   expect(copied).toContain('packages/scenarios')
+  expect(copied).toContain('packages/assets/public/files/backdrop')
 })

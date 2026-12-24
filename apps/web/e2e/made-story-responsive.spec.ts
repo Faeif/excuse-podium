@@ -48,7 +48,7 @@ const story = CreatedStory.parse({
   ],
 })
 
-async function serve(page: Page, told = story) {
+async function serve(page: Page, told = story, adult = false) {
   const starts: unknown[] = []
   await page.route(`**/api/shared-stories/${SLUG}`, (route) =>
     route.fulfill({
@@ -63,6 +63,7 @@ async function serve(page: Page, told = story) {
         endings: 2,
         party: true,
         remix: true,
+        adult,
         basedOn: { slug: ID, title: 'เรื่องต้นฉบับ' },
       },
     }),
@@ -157,4 +158,52 @@ test('the stage does what the creator chose for a line', async ({ page }) => {
   await page.getByRole('button', { name: 'ต่อไป' }).click()
   await expect(page.locator('[data-line]')).toContainText('เมี้ยว')
   await expect(page.locator('[data-mood="night"]')).toBeVisible()
+})
+
+test('a story for adults asks for the birthday once, before anything can be played', async ({
+  page,
+}) => {
+  await serve(page, story, true)
+  let age = 'signed-out'
+  await page.route('**/api/age', (route) => {
+    if (age === 'signed-out') return route.fulfill({ status: 401, json: {} })
+    const born = route.request().postDataJSON()?.born
+    if (born) age = born < '2000' ? 'adult' : 'minor'
+    return route.fulfill({ json: { age } })
+  })
+  const gate = page.getByRole('region', { name: 'ยืนยันอายุ' })
+  const play = page.getByRole('link', { name: 'เล่นคนเดียว' })
+  await page.goto(`/s/${SLUG}`)
+  await expect(page.getByText('18+', { exact: true })).toBeVisible()
+  await expect(gate.getByRole('link', { name: 'เข้าสู่ระบบ' })).toHaveAttribute(
+    'href',
+    new RegExp(encodeURIComponent(`/s/${SLUG}`)),
+  )
+  await expect(play).toHaveCount(0)
+
+  age = 'unknown'
+  await page.reload()
+  await expect(gate.getByLabel('วันเกิด')).toBeVisible()
+  if (process.env.SHOT_DIR)
+    await page.screenshot({ path: `${process.env.SHOT_DIR}/age-${test.info().project.name}.png` })
+  await gate.getByLabel('วันเกิด').fill('2015-04-01')
+  await gate.getByRole('button', { name: 'ยืนยัน' }).click()
+  await expect(gate.getByRole('link', { name: 'ดูเรื่องอื่น' })).toBeVisible()
+  await expect(play).toHaveCount(0)
+
+  age = 'unknown'
+  await page.reload()
+  await gate.getByLabel('วันเกิด').fill('1995-04-01')
+  await gate.getByRole('button', { name: 'ยืนยัน' }).click()
+  await expect(play).toBeVisible()
+  await expect(gate).toHaveCount(0)
+  expect(await fits(page)).toBe(true)
+})
+
+test('playing a story for adults by its address leads to the question', async ({ page }) => {
+  await page.route(`**/api/solo/${SLUG}`, (route) =>
+    route.fulfill({ status: 403, json: { error: 'ADULTS_ONLY' } }),
+  )
+  await page.goto(`/stories/${SLUG}/play?lang=th`)
+  await expect(page.getByRole('link', { name: 'ยืนยันอายุ' })).toHaveAttribute('href', `/s/${SLUG}`)
 })

@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Switch } from '../../ui/Switch.tsx'
+import { AgeGate } from '../age/AgeGate.tsx'
 import { publishMyStory } from '../create/madeStories.ts'
 import { PublishedCard } from '../create/PublishedCard.tsx'
 import { SaveRejected } from '../create/savedEpisodes.ts'
@@ -25,15 +26,25 @@ interface PublishDialogProps {
   onClose: () => void
 }
 
+const REFUSALS = ['failed', 'refused', 'pictureGone', 'adultWords', 'adultFront', 'age'] as const
+
+function whyRefused(error: unknown, isAdult: boolean): (typeof REFUSALS)[number] {
+  if (!(error instanceof SaveRejected)) return 'failed'
+  if (error.code === 'ADULTS_ONLY' && error.status === 403) return 'age'
+  if (error.code === 'ADULTS_ONLY') return isAdult ? 'adultFront' : 'adultWords'
+  if (error.status !== 422 || !error.code) return 'failed'
+  return error.code === 'PICTURE_GONE' ? 'pictureGone' : 'refused'
+}
+
 /** The way out to other players: fix what is missing, play it once, publish. */
 export function PublishDialog(props: PublishDialogProps) {
   const { problems, saved, signedIn, persist, onPublished, onPlay, onClose } = props
   const { t } = useTranslation('studio')
   const { story, edit } = useStudioContext()
   const dialog = useRef<HTMLDialogElement>(null)
-  const [state, setState] = useState<
-    'idle' | 'publishing' | 'failed' | 'refused' | 'pictureGone' | 'done'
-  >('idle')
+  const [state, setState] = useState<'idle' | 'publishing' | 'done' | (typeof REFUSALS)[number]>(
+    'idle',
+  )
   useEffect(() => dialog.current?.showModal(), [])
   const isWritten = problems.length === 0
   const publish = async () => {
@@ -44,8 +55,7 @@ export function PublishDialog(props: PublishDialogProps) {
       onPublished(await publishMyStory(current.id))
       setState('done')
     } catch (error) {
-      const code = error instanceof SaveRejected && error.status === 422 ? error.code : null
-      setState(code === null ? 'failed' : code === 'PICTURE_GONE' ? 'pictureGone' : 'refused')
+      setState(whyRefused(error, story.adult ?? false))
     }
   }
   return (
@@ -86,7 +96,18 @@ export function PublishDialog(props: PublishDialogProps) {
             <strong className="block font-display text-label">{t('publish.remix')}</strong>
             <span className="text-caption text-cream-dim">{t('publish.remixHint')}</span>
           </Switch>
-          {(state === 'failed' || state === 'refused' || state === 'pictureGone') && (
+          <Switch
+            isOn={story.adult ?? false}
+            onChange={(isOn) => {
+              setState('idle')
+              edit(({ adult: _, ...now }) => (isOn ? { ...now, adult: true } : now))
+            }}
+          >
+            <strong className="block font-display text-label">{t('publish.adult')}</strong>
+            <span className="text-caption text-cream-dim">{t('publish.adultHint')}</span>
+          </Switch>
+          {story.adult && signedIn && <AgeGate here="/create" />}
+          {state !== 'idle' && state !== 'publishing' && state !== 'done' && (
             <p role="alert" className="text-label font-bold text-onair">
               {t(`publish.${state}`)}
             </p>

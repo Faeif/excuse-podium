@@ -3,7 +3,7 @@ import type { CreatedStory } from './createdStory.ts'
 import { ApiErrorCode } from './errors.ts'
 import { KeptEffect } from './ownEffect.ts'
 import { cleanSingleLineText } from './player.ts'
-import { STAGING_LIMITS } from './staging.ts'
+import { ClipName, STAGING_LIMITS } from './staging.ts'
 import { CAST_POSES, CastPose } from './turn.ts'
 
 export const PictureKind = z.enum(['character', 'place'])
@@ -11,6 +11,9 @@ export type PictureKind = z.infer<typeof PictureKind>
 
 /** How wide each kind is kept. The names of their files end in one of these. */
 export const PICTURE_WIDTHS = { character: [512, 1024], place: [512, 1024, 1536] } as const
+
+const withDashes = (hex: string) =>
+  hex.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5')
 
 const OWN = new RegExp(`^own\\.([0-9a-f]{32})(?:\\.(${CAST_POSES.join('|')}))?$`)
 
@@ -22,9 +25,8 @@ export const ownAsset = (id: string, kind: PictureKind): `own.${string}` =>
 export function readOwnAsset(asset: string) {
   const [, hex, pose] = OWN.exec(asset) ?? []
   if (!hex) return null
-  const id = hex.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5')
   return {
-    id,
+    id: withDashes(hex),
     kind: pose ? ('character' as const) : ('place' as const),
     pose: (pose ?? 'neutral') as CastPose,
   }
@@ -38,6 +40,20 @@ const assetsIn = ({ cast, scenes, endings }: CreatedStory) => [
 /** Every own picture a story shows. */
 export const ownPicturesIn = (story: CreatedStory): string[] => [
   ...new Set(assetsIn(story).flatMap((asset) => readOwnAsset(asset)?.id ?? [])),
+]
+
+export const clipName = (id: string) => `clip.${id.replaceAll('-', '')}`
+/** Which clip a name means, or nothing when it is not the name of one. */
+export const readClipName = (name: string) =>
+  ClipName.safeParse(name).success ? withDashes(name.slice('clip.'.length)) : null
+
+/** Every clip a story plays. */
+export const clipsIn = ({ scenes, endings }: CreatedStory): string[] => [
+  ...new Set(
+    [...scenes, ...endings]
+      .flatMap(({ lines }) => lines)
+      .flatMap(({ stage }) => (stage?.clip && readClipName(stage.clip)) || []),
+  ),
 ]
 
 export const NewPicture = z.strictObject({
@@ -101,6 +117,30 @@ export const DrawResult = z.union([
 ])
 export type DrawResult = z.infer<typeof DrawResult>
 
+/** Asks the AI to film a few seconds that begin with a picture of a place. */
+export const ClipOrder = z.strictObject({
+  place: z.string().max(120),
+  name: cleanSingleLineText(1, 40),
+  wish: cleanSingleLineText(3, 400),
+  model: z.string(),
+})
+export type ClipOrder = z.infer<typeof ClipOrder>
+
+/** The models that film, cheapest first, with what a clip costs. */
+export const ClipModels = z.array(
+  z.strictObject({
+    id: z.string(),
+    name: z.string(),
+    coins: z.number().int(),
+    seconds: z.number(),
+    hasSound: z.boolean(),
+  }),
+)
+export type ClipModels = z.infer<typeof ClipModels>
+
+export const OwnClip = z.strictObject({ id: z.uuid(), name: z.string() })
+export type OwnClip = z.infer<typeof OwnClip>
+
 /** One moment of a saved move, counted from where a character stands, so it fits everybody. */
 export const MoveStep = z.strictObject({
   at: z.number().min(0).max(1),
@@ -127,7 +167,8 @@ export const LibraryView = z.strictObject({
   pictures: z.array(OwnPicture),
   moves: z.array(OwnMove),
   effects: z.array(KeptEffect),
-  /** How many pictures; every expression is one. */
+  clips: z.array(OwnClip),
+  /** How many pictures; every expression is one, and so is a clip. */
   used: z.number().int(),
   limit: z.number().int(),
   /** How many of them may show the AI how to draw. None without the plan for it. */

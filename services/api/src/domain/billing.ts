@@ -518,7 +518,7 @@ export interface WalletStore {
     userId: string,
     key: string,
     used: number,
-    spentOn?: 'story_chat' | 'picture',
+    spentOn?: 'story_chat' | 'picture' | 'clip',
     now?: Date,
   ): Promise<void>
   getOrInitWallet(userId: string, now?: Date): Promise<WalletSnapshot>
@@ -696,7 +696,7 @@ export class InMemoryWalletStore implements WalletStore {
     userId: string,
     key: string,
     used: number,
-    _spentOn: 'story_chat' | 'picture' = 'story_chat',
+    _spentOn: 'story_chat' | 'picture' | 'clip' = 'story_chat',
     now = new Date(),
   ): Promise<void> {
     const hold = this.holds.get(key)

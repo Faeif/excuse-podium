@@ -9,7 +9,7 @@ import {
   type StoryLine,
   type StoryOutcome,
 } from './createdStory.ts'
-import { readOwnAsset } from './library.ts'
+import { clipName, readOwnAsset } from './library.ts'
 import type { OwnEffect } from './ownEffect.ts'
 import type { Locale } from './scenario.ts'
 import type { Staging } from './staging.ts'
@@ -446,23 +446,36 @@ export const blankStory = (locale: Locale, copy: BlankCopy): CreatedStory => ({
   remix: true,
 })
 
-/** The story for somebody else to change: pictures are only lent to the story they were drawn for. */
+const withoutClip = ({ clip: _, ...stage }: Staging): Staging => stage
+
+/** The story for somebody else to change: pictures and clips are only lent to the story they were made for. */
 export function withoutPicturesOfOthers(story: CreatedStory, own: readonly string[]): CreatedStory {
   const isLent = (asset: string | undefined) => {
     const picture = asset === undefined ? null : readOwnAsset(asset)
     return picture !== null && !own.includes(picture.id)
   }
+  const ownClips = own.map(clipName)
+  const lines = (all: readonly StoryLine[]) =>
+    all.map((line) =>
+      line.stage?.clip && !ownClips.includes(line.stage.clip)
+        ? { ...line, stage: withoutClip(line.stage) }
+        : line,
+    )
   return {
     ...story,
     cast: story.cast.map((member) =>
       isLent(member.portrait) ? { ...member, portrait: DEFAULT_PORTRAIT } : member,
     ),
-    scenes: story.scenes.map((scene) =>
-      isLent(scene.backdrop) ? { ...scene, backdrop: DEFAULT_BACKDROP } : scene,
-    ),
-    endings: story.endings.map((ending) =>
-      isLent(ending.backdrop) ? { ...ending, backdrop: DEFAULT_BACKDROP } : ending,
-    ),
+    scenes: story.scenes.map((scene) => ({
+      ...scene,
+      lines: lines(scene.lines),
+      ...(isLent(scene.backdrop) && { backdrop: DEFAULT_BACKDROP }),
+    })),
+    endings: story.endings.map((ending) => ({
+      ...ending,
+      lines: lines(ending.lines),
+      ...(isLent(ending.backdrop) && { backdrop: DEFAULT_BACKDROP }),
+    })),
   }
 }
 

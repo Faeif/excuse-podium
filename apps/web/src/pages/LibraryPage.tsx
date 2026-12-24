@@ -1,6 +1,7 @@
 import { PictureKind } from '@ep/contracts'
 import { useTranslation } from 'react-i18next'
 import { useLibrary } from '../features/library/libraryApi.ts'
+import { OwnClips } from '../features/library/OwnClips.tsx'
 import { OwnPictures } from '../features/library/OwnPictures.tsx'
 import { useSession } from '../lib/auth-client.ts'
 import { StageFrame } from '../ui/index.ts'
@@ -31,6 +32,14 @@ function Shelves({ signedIn }: { signedIn: boolean }) {
           <OwnPictures kind={kind} library={library} search="" />
         </section>
       ))}
+      {typeof library.state === 'object' && (
+        <section aria-labelledby="own-clips" className="flex flex-col gap-4">
+          <h2 id="own-clips" className="font-display text-heading font-black italic">
+            {t('clip.shelf')}
+          </h2>
+          <OwnClips clips={library.state.clips} onChanged={() => void library.refresh()} />
+        </section>
+      )}
     </div>
   )
 }

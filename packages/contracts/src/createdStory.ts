@@ -146,6 +146,8 @@ export const CreatedStory = z
     rules: StoryRules.prefault({}),
     /** Others may start their own story from this one, and then see all of it, secrets included. */
     remix: z.boolean().default(false),
+    /** Only for players who said they are 18 or older. */
+    adult: z.literal(true).optional(),
     /** The story this one was started from. */
     basedOn: z
       .object({ slug: Slug, title: z.string().max(LIMITS.title) })

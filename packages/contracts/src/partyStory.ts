@@ -35,6 +35,8 @@ function roomCastOf({ cast, scenes, endings }: CreatedStory) {
 
 /** The same story for a group: each scene that asks something is a round. Nothing if none does. */
 export function partyStory(slug: string, story: CreatedStory): PartyStory | null {
+  // Players join a room without an account, so nobody there can say how old they are.
+  if (story.adult) return null
   const cast = roomCastOf(story)
   const rounds = roundsOf(story)
   const parsed = SharedEpisode.safeParse({

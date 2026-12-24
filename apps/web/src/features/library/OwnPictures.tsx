@@ -8,6 +8,7 @@ import { loginPath } from '../entry/returnPath.ts'
 import { DrawDialog } from './DrawDialog.tsx'
 import { ImportDialog } from './ImportDialog.tsx'
 import { removePicture, setStyle, type useLibrary } from './libraryApi.ts'
+import { RemoveOwn } from './RemoveOwn.tsx'
 
 interface OwnPicturesProps {
   kind: PictureKind
@@ -118,22 +119,8 @@ interface OwnTileProps {
   onChanged: () => void
 }
 
-type Leaving = 'no' | 'asked' | 'removing' | 'failed' | { usedIn: string[] }
-
 function OwnTile({ own, isChosen, onPick, canBeStyle, onAddPoses, onChanged }: OwnTileProps) {
   const { t } = useTranslation('studio')
-  const [leaving, setLeaving] = useState<Leaving>('no')
-  const remove = async () => {
-    const isSure = typeof leaving === 'object'
-    setLeaving('removing')
-    try {
-      const usedIn = await removePicture(own.id, isSure)
-      if (usedIn) return setLeaving({ usedIn })
-      onChanged()
-    } catch {
-      setLeaving('failed')
-    }
-  }
   const isPlace = own.kind === 'place'
   const canGrow = !isPlace && own.poses.length < CAST_POSES.length
   return (
@@ -154,50 +141,23 @@ function OwnTile({ own, isChosen, onPick, canBeStyle, onAddPoses, onChanged }: O
           {own.name}
         </span>
       </button>
-      {leaving === 'no' ? (
-        <div className="flex flex-wrap">
-          {canBeStyle && <StyleSwitch own={own} onChanged={onChanged} />}
-          {canGrow && !own.isDrawn && (
-            <Button size="sm" variant="ghost" onClick={() => onAddPoses('hand')}>
-              {t('own.morePoses')}
-            </Button>
-          )}
-          {canGrow && (own.isDrawn || own.isStyle) && (
-            <Button size="sm" variant="ghost" onClick={() => onAddPoses('ai')}>
-              {t(own.isDrawn ? 'own.morePoses' : 'own.morePosesByAi')}
-            </Button>
-          )}
-          <Button
-            size="sm"
-            variant="ghost"
-            aria-label={t('own.removeNamed', { name: own.name })}
-            onClick={() => setLeaving('asked')}
-          >
-            {t('own.remove')}
+      <RemoveOwn
+        name={own.name}
+        remove={(isSure) => removePicture(own.id, isSure)}
+        onRemoved={onChanged}
+      >
+        {canBeStyle && <StyleSwitch own={own} onChanged={onChanged} />}
+        {canGrow && !own.isDrawn && (
+          <Button size="sm" variant="ghost" onClick={() => onAddPoses('hand')}>
+            {t('own.morePoses')}
           </Button>
-        </div>
-      ) : (
-        <div role="alert" className="flex flex-col gap-1 rounded-md bg-ink p-2 text-caption">
-          <p>
-            {typeof leaving === 'object'
-              ? t('own.usedIn', { titles: leaving.usedIn.join(', ') })
-              : t(leaving === 'failed' ? 'own.removeFailed' : 'own.sure')}
-          </p>
-          <div className="flex flex-wrap gap-1">
-            <Button
-              size="sm"
-              variant="danger"
-              disabled={leaving === 'removing'}
-              onClick={() => void remove()}
-            >
-              {t('own.remove')}
-            </Button>
-            <Button size="sm" variant="ghost" onClick={() => setLeaving('no')}>
-              {t('own.keep')}
-            </Button>
-          </div>
-        </div>
-      )}
+        )}
+        {canGrow && (own.isDrawn || own.isStyle) && (
+          <Button size="sm" variant="ghost" onClick={() => onAddPoses('ai')}>
+            {t(own.isDrawn ? 'own.morePoses' : 'own.morePosesByAi')}
+          </Button>
+        )}
+      </RemoveOwn>
     </li>
   )
 }

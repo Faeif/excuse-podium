@@ -6,11 +6,11 @@ const REQUEST_TIMEOUT_MS = 10_000
 
 export type SoloMove = SoloTurnRequest['move']
 
-/** Nothing when this story cannot be played alone. */
+/** Nothing when this story cannot be played alone, and `adults` when it asks how old they are first. */
 export async function sendSoloMove(
   id: string,
   request: SoloTurnRequest,
-): Promise<SoloTurnResponse | null> {
+): Promise<SoloTurnResponse | 'adults' | null> {
   const response = await fetch(`/api/solo/${encodeURIComponent(id)}`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
@@ -18,6 +18,7 @@ export async function sendSoloMove(
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   })
   if (response.status === 404) return null
+  if (response.status === 403) return 'adults'
   if (!response.ok) throw new Error(`solo turn ${response.status}`)
   return SoloTurnResponse.parse(await response.json())
 }

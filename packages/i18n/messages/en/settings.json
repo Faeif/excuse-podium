@@ -212,7 +212,8 @@
       "story-ai": "Story AI",
       "voice": "Voices and live talk",
       "other": "Other",
-      "picture-ai": "AI picture"
+      "picture-ai": "AI picture",
+      "clip-ai": "AI clip"
     },
     "noLimit": "{{used}} used · no limit"
   }

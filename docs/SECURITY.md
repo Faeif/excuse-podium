@@ -94,6 +94,12 @@ Effects of a story (`effects[].code`) are untrusted code, whether a person or th
 - Whoever chose fewer effects or less motion does not get them.
 - Publishing sends the code to the story check. A public listing needs a person to look first.
 
+## Clips and stories for adults
+
+- A clip starts from a built-in place, never from an upload. The file from the provider has to be an MP4 below the size limit in `clip.json`, is kept in our own bucket and is served from `/api/clips/`. An AI watches it (sex, minors, gore, real people, hate, flashing) before a story with it goes out.
+- `adult` on a story is set only by its creator in the publish dialog; no AI tool can set it. The API lets a published story with it be played, spoken to or copied only by an account that said it is 18 or older (`requireAdult`). Rooms refuse such a story, as players there have no account.
+- The birthday is asked once, is never sent back to the browser, cannot be changed and goes with the account. Anyone can still lie about it, which is why explicit content is refused at every level.
+
 ## 6. Voice clips and personal data
 
 - Uploads use a signed URL that allows `PUT` only, restricts `Content-Type` to **`audio/webm`, `audio/ogg`, or `audio/mp4`** (iOS Safari MediaRecorder outputs `audio/mp4`), caps size at `1 MB`, and expires in `60 s`.

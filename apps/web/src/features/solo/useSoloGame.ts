@@ -13,7 +13,7 @@ export interface PastLine {
 }
 
 export type SoloGame =
-  | { status: 'loading' | 'missing' | 'failed' }
+  | { status: 'loading' | 'missing' | 'failed' | 'adults' }
   | {
       status: 'playing'
       turn: SoloTurnResponse
@@ -59,6 +59,7 @@ export function useSoloGame(id: string, isDraft = false) {
       const turn = await sendSoloMove(id, { locale, move })
       if (!turn && !isDraft) dropSoloTurn(id)
       if (!turn) return setGame({ status: 'missing' })
+      if (turn === 'adults') return setGame({ status: 'adults' })
       const newEnding = !isDraft && saveSoloTurn(id, turn)
       setGame((before) => ({
         status: 'playing',

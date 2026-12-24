@@ -73,6 +73,27 @@ test('a story is written, saved by itself and published', async ({ page }) => {
   await expect(page.getByText(`/s/${SLUG}`)).toBeVisible()
 })
 
+test('a story only fit for adults is marked before it goes out', async ({ page }) => {
+  const stored = await account(page, { finished: true })
+  await page.route(`**/api/my-stories/${ID}/publish`, (route) =>
+    stored()?.adult
+      ? route.fallback()
+      : route.fulfill({ status: 422, json: { error: 'ADULTS_ONLY' } }),
+  )
+  await page.route('**/api/age', (route) => route.fulfill({ json: { age: 'adult' } }))
+  await page.goto('/create/new')
+  await writeWholeStory(page)
+  await page.getByRole('button', { name: /^เผยแพร่/ }).click()
+  await page.getByRole('button', { name: 'เผยแพร่และรับลิงก์' }).click()
+  await expect(page.getByRole('alert')).toContainText('เปิด “เรื่องนี้สำหรับ 18+”')
+  await page.getByRole('switch', { name: /เรื่องนี้สำหรับ 18\+/ }).click()
+  await expect(page.getByRole('alert')).toHaveCount(0)
+  if (process.env.SHOT_DIR)
+    await page.screenshot({ path: `${process.env.SHOT_DIR}/adult-${test.info().project.name}.png` })
+  await page.getByRole('button', { name: 'เผยแพร่และรับลิงก์' }).click()
+  await expect(page.getByText(`/s/${SLUG}`)).toBeVisible()
+})
+
 test('an ending that a new one took the place of is pointed out before publishing', async ({
   page,
 }) => {

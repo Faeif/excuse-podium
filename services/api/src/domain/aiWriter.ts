@@ -2,8 +2,13 @@ import type { AiPrompt } from '@ep/scenarios'
 import { z } from 'zod'
 import type { ApiEnv } from '../lib/env.ts'
 
-/** `picture` is a WebP file, for a model that can see. */
-export type AiMessages = { system: string; user: string; picture?: Uint8Array }
+/** `picture` is a WebP file and `film` an MP4, for a model that can see. */
+export type AiMessages = {
+  system: string
+  user: string
+  picture?: Uint8Array
+  film?: Uint8Array
+}
 
 const base64 = (bytes: Uint8Array) => Buffer.from(bytes).toString('base64')
 
@@ -23,11 +28,13 @@ const GeminiReply = z.object({
 })
 
 function openRouterWriter(env: ApiEnv, model: string, prompt: AiPrompt, http: typeof fetch) {
-  return async ({ system, user, picture }: AiMessages): Promise<string> => {
-    const seen = picture && {
-      type: 'image_url',
-      image_url: { url: `data:image/webp;base64,${base64(picture)}` },
-    }
+  return async ({ system, user, picture, film }: AiMessages): Promise<string> => {
+    const seen = film
+      ? { type: 'video_url', video_url: { url: `data:video/mp4;base64,${base64(film)}` } }
+      : picture && {
+          type: 'image_url',
+          image_url: { url: `data:image/webp;base64,${base64(picture)}` },
+        }
     const res = await http('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
       headers: {
@@ -53,8 +60,10 @@ function openRouterWriter(env: ApiEnv, model: string, prompt: AiPrompt, http: ty
 }
 
 function geminiWriter(env: ApiEnv, prompt: AiPrompt, http: typeof fetch) {
-  return async ({ system, user, picture }: AiMessages): Promise<string> => {
-    const seen = picture && { inlineData: { mimeType: 'image/webp', data: base64(picture) } }
+  return async ({ system, user, picture, film }: AiMessages): Promise<string> => {
+    const seen = film
+      ? { inlineData: { mimeType: 'video/mp4', data: base64(film) } }
+      : picture && { inlineData: { mimeType: 'image/webp', data: base64(picture) } }
     const model = encodeURIComponent(env.GEMINI_MODEL)
     const res = await http(
       `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
