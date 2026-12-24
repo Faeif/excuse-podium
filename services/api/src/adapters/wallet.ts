@@ -11,12 +11,15 @@ import {
   getBangkokDateKey,
   getPreviousBangkokDateKey,
   getVipTier,
+  holdFor,
+  LOST_HOLD_MS,
   PASS_DAILY_BONUS_COINS,
   type PassDailyClaimResult,
   PROMO_COINS_TTL_DAYS,
   type RedeemPromoResult,
   type SpendCoinsInput,
   type SpendCoinsResult,
+  usedOf,
   VIP_ACTIVE_DAYS,
   VIP_RENEW_MIN_POINTS,
   type WalletLedgerEntry,
@@ -31,6 +34,7 @@ interface AccountRow {
   user_id: string
   paid_balance: number
   promo_balance: number
+  ai_trial_balance: number
   promo_expires_at: Date | null
   first_topup_claimed: boolean
   last_checkin_date: string | null
@@ -52,6 +56,14 @@ interface LedgerRow {
   created_at: Date
 }
 
+interface HoldRow {
+  id: string
+  delta_paid: number
+  delta_ai_trial: number
+}
+const HOLDS = `SELECT id, delta_paid, delta_ai_trial FROM wallet_ledger
+  WHERE user_id = $1 AND reason = 'story_chat_hold'`
+
 export const WALLET_SCHEMA_SQL = `
 CREATE TABLE IF NOT EXISTS wallet_accounts (
   user_id TEXT PRIMARY KEY,
@@ -71,6 +83,7 @@ CREATE TABLE IF NOT EXISTS wallet_accounts (
 );
 
 ALTER TABLE wallet_accounts ADD COLUMN IF NOT EXISTS last_pass_daily_date TEXT;
+ALTER TABLE wallet_accounts ADD COLUMN IF NOT EXISTS ai_trial_balance INTEGER NOT NULL DEFAULT 20 CHECK (ai_trial_balance >= 0);
 ALTER TABLE wallet_accounts ADD COLUMN IF NOT EXISTS lifetime_vip_points INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE wallet_accounts ADD COLUMN IF NOT EXISTS vip_level INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE wallet_accounts ADD COLUMN IF NOT EXISTS vip_active_until TIMESTAMPTZ;
@@ -86,6 +99,8 @@ CREATE TABLE IF NOT EXISTS wallet_ledger (
   ref_id TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE wallet_ledger ADD COLUMN IF NOT EXISTS delta_ai_trial INTEGER NOT NULL DEFAULT 0;
 
 CREATE INDEX IF NOT EXISTS wallet_ledger_user_created_idx
   ON wallet_ledger (user_id, created_at DESC);
@@ -212,7 +227,7 @@ export class PostgresWalletStore implements WalletStore {
       `SELECT user_id, paid_balance, promo_balance, promo_expires_at,
               first_topup_claimed, last_checkin_date, checkin_streak, pass_active_until,
               last_pass_daily_date, lifetime_vip_points, vip_level, vip_active_until,
-              free_voice_clones_remaining
+              free_voice_clones_remaining, ai_trial_balance
        FROM wallet_accounts
        WHERE user_id = $1
        FOR UPDATE`,
@@ -231,7 +246,63 @@ export class PostgresWalletStore implements WalletStore {
       row.promo_balance = 0
       row.promo_expires_at = null
     }
+    const lost = await client.query<HoldRow>(`${HOLDS} AND created_at < $2`, [
+      userId,
+      new Date(now.getTime() - LOST_HOLD_MS),
+    ])
+    for (const hold of lost.rows) await this.settleHold(client, row, hold, 0)
     return row
+  }
+
+  /** Turns a hold into what was really used, and puts the rest back where it came from. */
+  private async settleHold(client: PoolClient, row: AccountRow, hold: HoldRow, used: number) {
+    const held = { trial: -hold.delta_ai_trial, paid: -hold.delta_paid }
+    const spent = usedOf(held, used)
+    row.ai_trial_balance += held.trial - spent.trial
+    row.paid_balance += held.paid - spent.paid
+    await client.query(
+      `UPDATE wallet_ledger SET reason = 'story_chat', delta_paid = $2, delta_ai_trial = $3 WHERE id = $1`,
+      [hold.id, -spent.paid, -spent.trial],
+    )
+    await this.saveAiBalances(client, row)
+  }
+
+  private saveAiBalances(client: PoolClient, row: AccountRow) {
+    return client.query(
+      'UPDATE wallet_accounts SET paid_balance = $2, ai_trial_balance = $3, updated_at = NOW() WHERE user_id = $1',
+      [row.user_id, row.paid_balance, row.ai_trial_balance],
+    )
+  }
+
+  async holdAiCoins(userId: string, key: string, most: number, now = new Date()): Promise<number> {
+    return this.withUserTx(userId, async (client) => {
+      const row = await this.ensureLockedAccount(client, userId, now)
+      const hold = holdFor(
+        { aiTrialBalance: row.ai_trial_balance, paidBalance: row.paid_balance },
+        most,
+      )
+      if (hold.trial + hold.paid === 0) return 0
+      row.ai_trial_balance -= hold.trial
+      row.paid_balance -= hold.paid
+      await client.query(
+        `INSERT INTO wallet_ledger (user_id, delta_paid, delta_ai_trial, reason, idempotency_key, created_at)
+         VALUES ($1, $2, $3, 'story_chat_hold', $4, $5)`,
+        [userId, -hold.paid, -hold.trial, key, now],
+      )
+      await this.saveAiBalances(client, row)
+      return hold.trial + hold.paid
+    })
+  }
+
+  async settleAiCoins(userId: string, key: string, used: number, now = new Date()): Promise<void> {
+    await this.withUserTx(userId, async (client) => {
+      const row = await this.ensureLockedAccount(client, userId, now)
+      const { rows } = await client.query<HoldRow>(`${HOLDS} AND idempotency_key = $2`, [
+        userId,
+        key,
+      ])
+      if (rows[0]) await this.settleHold(client, row, rows[0], used)
+    })
   }
 
   private async buildSnapshot(
@@ -262,6 +333,7 @@ export class PostgresWalletStore implements WalletStore {
       paidBalance: row.paid_balance,
       promoBalance: row.promo_balance,
       totalBalance: total,
+      aiTrialBalance: row.ai_trial_balance,
       liveMinutesRemaining: Math.floor(total / COIN_COSTS.liveVoicePerMin),
       promoExpiresAt: row.promo_expires_at ? row.promo_expires_at.toISOString() : null,
       canClaimDaily: row.last_checkin_date !== today,

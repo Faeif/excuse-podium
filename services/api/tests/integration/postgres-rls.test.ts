@@ -188,6 +188,32 @@ describe.runIf(shouldRun)('PostgreSQL Defense-in-Depth Row-Level Security (RLS)'
     expect((await send('DELETE', `/api/episodes/${id}`)).status).toBe(204)
   })
 
+  test('coins for the AI are set aside, charged once, and come back when an answer is lost', async () => {
+    const wallets = new PostgresWalletStore(rlsPool)
+    const user = `ai-${randomUUID()}`
+    const have = async (now?: Date) => {
+      const { aiTrialBalance, paidBalance } = await wallets.getOrInitWallet(user, now)
+      return [aiTrialBalance, paidBalance]
+    }
+    await wallets.creditCoins({
+      userId: user,
+      paidDelta: 50,
+      reason: 'test',
+      idempotencyKey: `bought:${user}`,
+    })
+    expect(await wallets.holdAiCoins(user, `a:${user}`, 60)).toBe(60)
+    expect(await have()).toEqual([0, 10])
+    expect(await wallets.holdAiCoins(user, `b:${user}`, 60)).toBe(10)
+    expect(await wallets.holdAiCoins(user, `c:${user}`, 60)).toBe(0)
+    await wallets.settleAiCoins(user, `a:${user}`, 22.2)
+    await wallets.settleAiCoins(user, `a:${user}`, 0)
+    expect(await have()).toEqual([0, 37])
+    // Nobody ever settled b: its answer was lost.
+    expect(await have(new Date(Date.now() + 16 * 60_000))).toEqual([0, 47])
+    await wallets.settleAiCoins(user, `b:${user}`, 10)
+    expect(await have()).toEqual([0, 47])
+  })
+
   test('enforces fail-closed zero-row reads, cross-user isolation without WHERE, and rejects spoofed writes across stores', async () => {
     const walletStore = new PostgresWalletStore(rlsPool)
     const voiceStore = new PostgresClonedVoiceStore(rlsPool)

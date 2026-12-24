@@ -272,7 +272,6 @@
     "play": "Try it",
     "changes": "What changed",
     "coins": "{{count}} coins",
-    "free": "Trial period, no coins are taken",
     "did": {
       "added": "Added",
       "changed": "Changed",
@@ -292,7 +291,8 @@
       "day-full": "Today's AI quota is used up. It opens again tomorrow; you can still edit by hand",
       "stopped": "Stopped. What was written is still here",
       "busy": "The AI is still writing in another window. Wait for it to finish",
-      "too-often": "Too many requests. Take a short break and try again"
+      "too-often": "Too many requests. Take a short break and try again",
+      "no-coins": "No coins left for the AI. Your story is safe, and editing by hand stays free (check-in coins are for playing only)"
     },
     "ideas": {
       "opinion": "What do you honestly think of this story?",
@@ -418,7 +418,9 @@
         "name": "Critique",
         "about": "Honest notes on what works and what does not"
       }
-    }
+    },
+    "left": "{{count}} coins left for the AI",
+    "topUp": "Get coins"
   },
   "idea": {
     "heading": "What do you want to play?",
@@ -426,7 +428,7 @@
     "placeholder": "e.g. my report is late and a friend gives me away in class",
     "go": "Make it",
     "surprise": "Surprise me",
-    "cost": "About {{coins}} coins and a minute · nothing is taken during the trial",
+    "cost": "About {{coins}} coins and one or two minutes",
     "recipes": "Pick a kind of story",
     "self": "Or write it yourself",
     "recipe": {

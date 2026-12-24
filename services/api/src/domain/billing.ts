@@ -3,6 +3,10 @@ import { z } from 'zod'
 import { normalizePromoCode } from './storyFormat.ts'
 
 export const WELCOME_PROMO_COINS = 100
+/** Coins for the story AI that everyone gets once. Keep in step with migration 007. */
+export const AI_TRIAL_COINS = 20
+/** A hold this old belongs to an answer that never got to its end, so it is given back. */
+export const LOST_HOLD_MS = 15 * 60_000
 export const DAILY_CHECKIN_COINS = 20
 export const DAY7_STREAK_BONUS_COINS = 50
 export const PASS_DAILY_BONUS_COINS = 15
@@ -410,6 +414,8 @@ export interface WalletSnapshot {
   paidBalance: number
   promoBalance: number
   totalBalance: number
+  /** Left of the coins to try the story AI with. They pay for nothing else. */
+  aiTrialBalance: number
   liveMinutesRemaining: number
   promoExpiresAt: string | null
   canClaimDaily: boolean
@@ -480,7 +486,28 @@ export interface RedeemPromoResult {
   wallet: WalletSnapshot | null
 }
 
+/** Coins set aside while the AI works: how many came from where. */
+export interface AiHold {
+  trial: number
+  paid: number
+}
+const takeFrom = (trial: number, paid: number, amount: number): AiHold => {
+  const fromTrial = Math.min(trial, amount)
+  return { trial: fromTrial, paid: Math.min(paid, amount - fromTrial) }
+}
+/** The coins to try with go first, then bought ones. Coins that were given away stay for playing. */
+export const holdFor = (
+  { aiTrialBalance, paidBalance }: Pick<WalletSnapshot, 'aiTrialBalance' | 'paidBalance'>,
+  most: number,
+): AiHold => takeFrom(aiTrialBalance, paidBalance, Math.max(0, Math.floor(most)))
+export const usedOf = (hold: AiHold, used: number): AiHold =>
+  takeFrom(hold.trial, hold.paid, Math.max(0, Math.ceil(used)))
+
 export interface WalletStore {
+  /** Sets aside up to `most` coins for the AI. Says how many there were. */
+  holdAiCoins(userId: string, key: string, most: number, now?: Date): Promise<number>
+  /** Pays for what was used and gives the rest back. Doing it twice changes nothing. */
+  settleAiCoins(userId: string, key: string, used: number, now?: Date): Promise<void>
   getOrInitWallet(userId: string, now?: Date): Promise<WalletSnapshot>
   claimDailyCheckin(userId: string, now?: Date): Promise<DailyCheckinResult>
   claimPassDaily(userId: string, now?: Date): Promise<PassDailyClaimResult>
@@ -501,6 +528,7 @@ interface MemoryWalletRow {
   userId: string
   paidBalance: number
   promoBalance: number
+  aiTrialBalance: number
   promoExpiresAtMs: number | null
   firstTopupClaimed: boolean
   lastCheckinDate: string | null
@@ -552,6 +580,7 @@ export class InMemoryWalletStore implements WalletStore {
     ]),
   )
   private readonly promoRedemptions = new Set<string>()
+  private readonly holds = new Map<string, AiHold>()
 
   private expirePromo(row: MemoryWalletRow, nowMs: number) {
     if (row.promoBalance > 0 && row.promoExpiresAtMs !== null && row.promoExpiresAtMs <= nowMs) {
@@ -571,6 +600,7 @@ export class InMemoryWalletStore implements WalletStore {
       userId,
       paidBalance: 0,
       promoBalance: WELCOME_PROMO_COINS,
+      aiTrialBalance: AI_TRIAL_COINS,
       promoExpiresAtMs: expiresAtMs,
       firstTopupClaimed: false,
       lastCheckinDate: null,
@@ -606,6 +636,7 @@ export class InMemoryWalletStore implements WalletStore {
       paidBalance: row.paidBalance,
       promoBalance: row.promoBalance,
       totalBalance: total,
+      aiTrialBalance: row.aiTrialBalance,
       liveMinutesRemaining: Math.floor(total / COIN_COSTS.liveVoicePerMin),
       promoExpiresAt: row.promoExpiresAtMs ? new Date(row.promoExpiresAtMs).toISOString() : null,
       canClaimDaily: row.lastCheckinDate !== today,
@@ -631,6 +662,25 @@ export class InMemoryWalletStore implements WalletStore {
   async getOrInitWallet(userId: string, now = new Date()): Promise<WalletSnapshot> {
     const row = this.ensureAccount(userId, now)
     return this.toSnapshot(row, now)
+  }
+
+  async holdAiCoins(userId: string, key: string, most: number, now = new Date()): Promise<number> {
+    const row = this.ensureAccount(userId, now)
+    const hold = holdFor(row, most)
+    row.aiTrialBalance -= hold.trial
+    row.paidBalance -= hold.paid
+    this.holds.set(key, hold)
+    return hold.trial + hold.paid
+  }
+
+  async settleAiCoins(userId: string, key: string, used: number, now = new Date()): Promise<void> {
+    const hold = this.holds.get(key)
+    if (!hold) return
+    this.holds.delete(key)
+    const row = this.ensureAccount(userId, now)
+    const spent = usedOf(hold, used)
+    row.aiTrialBalance += hold.trial - spent.trial
+    row.paidBalance += hold.paid - spent.paid
   }
 
   async claimDailyCheckin(userId: string, now = new Date()): Promise<DailyCheckinResult> {

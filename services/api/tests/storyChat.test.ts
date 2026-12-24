@@ -4,6 +4,7 @@ import { Hono } from 'hono'
 import { describe, expect, test, vi } from 'vitest'
 import type { ChatPurse } from '../src/adapters/chatPurse.ts'
 import { SILENCE_MS } from '../src/adapters/openRouterChat.ts'
+import { AI_TRIAL_COINS, InMemoryWalletStore } from '../src/domain/billing.ts'
 import { parseApiEnv } from '../src/lib/env.ts'
 import { AppError } from '../src/lib/errors.ts'
 import { registerStoryChatRoutes } from '../src/routes/storyChat.ts'
@@ -64,12 +65,26 @@ const LISTED = {
   })),
 }
 
-function setUp(replies: Reply[], { user = 'user-1' as string | null, hasMoney = true } = {}) {
+function setUp(
+  replies: Reply[],
+  { user = 'user-1' as string | null, hasMoney = true, bought = 1000 } = {},
+) {
   const asked: {
     messages: { role: string; content: unknown }[]
     tools: { function: { name: string } }[]
   }[] = []
   const settled: number[][] = []
+  const walletStore = new InMemoryWalletStore()
+  const isPaid = walletStore.creditCoins({
+    userId: 'user-1',
+    paidDelta: bought,
+    reason: 'test',
+    idempotencyKey: 'bought',
+  })
+  const coins = async () => {
+    const wallet = await walletStore.getOrInitWallet('user-1')
+    return { trial: wallet.aiTrialBalance, paid: wallet.paidBalance, given: wallet.promoBalance }
+  }
   const purse: ChatPurse = {
     hold: async () => hasMoney,
     settle: async (...amounts) => void settled.push(amounts),
@@ -90,6 +105,7 @@ function setUp(replies: Reply[], { user = 'user-1' as string | null, hasMoney = 
       OPENROUTER_API_KEY: 'test-key',
     }),
     purse,
+    walletStore,
     getAuthUserId: async () => user,
     fetchFn: async (url, init) => {
       if (String(url).endsWith('/models')) return Response.json(LISTED)
@@ -103,6 +119,7 @@ function setUp(replies: Reply[], { user = 'user-1' as string | null, hasMoney = 
     },
   })
   const say = async (body: object = {}) => {
+    await isPaid
     const response = await app.request('/api/create/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -115,7 +132,7 @@ function setUp(replies: Reply[], { user = 'user-1' as string | null, hasMoney = 
       events: lines.map((line) => StoryChatEvent.parse(JSON.parse(line))),
     }
   }
-  return { app, asked, settled, say }
+  return { app, asked, settled, say, coins }
 }
 
 describe('the story chat', () => {
@@ -180,6 +197,39 @@ describe('the story chat', () => {
     expect(asked.length).toBeGreaterThan(2)
     expect(JSON.stringify(asked[2]?.messages.at(-1))).toContain('scene-1: empty-text')
     expect(JSON.stringify(asked[0]?.messages[0])).toContain('red-handed')
+  })
+
+  test('the coins to try with go first, then bought ones, and never the given ones', async () => {
+    // 0.0556 dollars are 25.02 coins, which is one more than 25.
+    const { say, coins } = setUp([
+      { text: 'ยาวมาก', cost: 0.0556 },
+      { text: 'สั้น', cost: 0.003 },
+    ])
+    const { events } = await say()
+    expect(events.at(-1)).toMatchObject({ why: 'done', coins: 26 })
+    expect(await coins()).toEqual({ trial: 0, paid: 1000 - (26 - AI_TRIAL_COINS), given: 100 })
+    await say()
+    expect(await coins()).toMatchObject({ trial: 0, paid: 1000 - 6 - 2 })
+  })
+
+  test('without coins nothing is asked, and running out on the way is said', async () => {
+    const broke = setUp([{ text: 'หมดตัว', cost: 0.0445 }, { text: 'ไม่ควรถึง' }], { bought: 0 })
+    expect((await broke.say()).events.at(-1)).toMatchObject({ why: 'done', coins: 20 })
+    const { events } = await broke.say()
+    expect(events).toEqual([{ kind: 'end', why: 'no-coins', coins: 0, model: 'Haiku' }])
+    expect(broke.asked).toHaveLength(1)
+
+    const dear = setUp([], { bought: 0 })
+    expect((await dear.say({ model: 'big/writer' })).events.at(-1)).toMatchObject({
+      why: 'no-coins',
+    })
+    expect(await dear.coins()).toMatchObject({ trial: AI_TRIAL_COINS })
+  })
+
+  test('an answer that breaks costs nothing', async () => {
+    const { say, coins } = setUp([])
+    expect((await say()).events.at(-1)).toMatchObject({ why: 'failed', coins: 0 })
+    expect(await coins()).toMatchObject({ trial: AI_TRIAL_COINS, paid: 1000 })
   })
 
   test('while planning, the story cannot change, and a plan ends the turn', async () => {

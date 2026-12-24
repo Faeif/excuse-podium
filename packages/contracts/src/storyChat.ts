@@ -126,7 +126,7 @@ export const StoryChatRequest = z
   .strict()
 export type StoryChatRequest = z.infer<typeof StoryChatRequest>
 
-export const CHAT_STOPS = ['done', 'budget', 'too-long', 'failed', 'day-full'] as const
+export const CHAT_STOPS = ['done', 'budget', 'too-long', 'failed', 'no-coins', 'day-full'] as const
 
 /** One line of the answer, which arrives while the AI is still working. */
 export const StoryChatEvent = z.discriminatedUnion('kind', [

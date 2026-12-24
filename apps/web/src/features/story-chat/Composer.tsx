@@ -12,6 +12,9 @@ const IDEAS = ['opinion', 'funny', 'twist', 'harder', 'secret', 'shorter', 'dial
 export interface ComposerProps {
   chat: StoryChat
   offer: ChatModels
+  /** What the creator can still spend on the AI. Unknown until the wallet has loaded. */
+  coins: number | null
+  onTopUp: () => void
   /** What is open next to the chat, and so what "only this" means. */
   target: { only: NonNullable<StoryChatRequest['only']>; name: string }
 }
@@ -28,7 +31,7 @@ function ideasFor(steps: readonly Step[]): readonly string[] | undefined {
 }
 
 /** One box for everything that goes with a message: the words, where they apply and who answers. */
-export function Composer({ chat, offer, target }: ComposerProps) {
+export function Composer({ chat, offer, target, coins, onTopUp }: ComposerProps) {
   const { t } = useTranslation('studio')
   const [text, setText] = useState('')
   const [extras, setExtras] = useState(NOTHING_EXTRA)
@@ -134,7 +137,18 @@ export function Composer({ chat, offer, target }: ComposerProps) {
           )}
         </div>
       </div>
-      <p className="text-center text-caption text-cream-dim">{t('chat.free')}</p>
+      {coins !== null && (
+        <p className="flex items-center justify-center gap-1 text-caption text-cream-dim tabular-nums">
+          {t('chat.left', { count: coins })}
+          <button
+            type="button"
+            onClick={onTopUp}
+            className="min-h-11 cursor-pointer rounded-pill px-2 font-bold text-marquee hover:underline focus-visible:outline-3 focus-visible:outline-cream"
+          >
+            {t('chat.topUp')}
+          </button>
+        </p>
+      )}
       <AddMenu
         isOpen={isAdding}
         onClose={() => setIsAdding(false)}
