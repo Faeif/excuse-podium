@@ -129,4 +129,6 @@ test.skipIf(!local)(
       await pool.end()
     }
   },
+  // Around sixty requests against a real database, which a busy computer does not finish in 5 seconds.
+  30_000,
 )
