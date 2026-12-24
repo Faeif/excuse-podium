@@ -10,8 +10,9 @@ import {
 } from '../features/create/savedEpisodes.ts'
 import { loginPath } from '../features/entry/returnPath.ts'
 import { MatchHistory } from '../features/episodes/MatchHistory.tsx'
-import { MyStories } from '../features/studio/MyStories.tsx'
+import { MyStories, STORY_ROWS } from '../features/studio/MyStories.tsx'
 import { useSession } from '../lib/auth-client.ts'
+import { RowBones } from '../ui/Bones.tsx'
 import { Button, buttonClass } from '../ui/Button.tsx'
 import { StageFrame } from '../ui/StageFrame.tsx'
 import { Sticker } from '../ui/Sticker.tsx'
@@ -36,7 +37,7 @@ export function MyEpisodesPage() {
           )}
         </header>
         {isPending ? (
-          <p role="status">{t('mine.loading')}</p>
+          <RowBones label={t('mine.loading')} count={4} className={STORY_ROWS} />
         ) : signedIn ? (
           <>
             <MyStories
@@ -98,7 +99,8 @@ function EpisodeLibrary() {
     }
   }, [attempt])
 
-  if (library.status === 'loading') return <p role="status">{t('mine.loading')}</p>
+  // The rows above already say that something is on its way.
+  if (library.status === 'loading') return null
   if (library.status === 'failed') {
     return (
       <Prompt sticker="sticker.refresh" text={t('wizard.errorMyEpisodes')}>

@@ -37,7 +37,7 @@ export function SoloEnding({ storyId, home, isDraft, ending, isNew, onRestart }:
   const catalog = useCatalog()
   const upNext =
     !isDraft &&
-    catalog.status === 'ready' &&
+    catalog.catalog &&
     stockShelf(catalog.catalog.items, readSoloSave, found).fresh.find(({ id }) => id !== storyId)
   return (
     <section

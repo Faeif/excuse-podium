@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 import { Redirect, Route, Switch } from 'wouter'
 import { HomePage } from '../features/entry/HomePage.tsx'
+import { BrandLogo } from '../ui/BrandLogo.tsx'
 import { lazyPage } from './lazyPage.ts'
 
 const DraftPlayPage = lazyPage('DraftPlayPage', () => import('../pages/DraftPlayPage.tsx'))
@@ -35,9 +36,19 @@ const StagePreview = import.meta.env.DEV
   ? lazyPage('StagePreview', () => import('../stage/StagePreview.tsx'))
   : null
 
+/** Any page may be behind it, so it promises none in particular. */
+const PageOnItsWay = () => (
+  <div className="flex min-h-dvh animate-bone items-center justify-center bg-ink motion-reduce:animate-bone-still">
+    <BrandLogo />
+  </div>
+)
+
+/** A page somebody opens starts at its top. Going back stays with the browser. */
+window.addEventListener('pushState', () => window.scrollTo(0, 0))
+
 export function AppRouter() {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<PageOnItsWay />}>
       <Switch>
         <Route path="/" component={HomePage} />
         {StagePreview && <Route path="/preview" component={StagePreview} />}

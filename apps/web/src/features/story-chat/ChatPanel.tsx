@@ -51,7 +51,8 @@ export function ChatPanel({ chat, offer, target, signIn, coins, ...actions }: Ch
           aria-label={t('chat.log')}
           aria-busy={isWorking}
           onScroll={onScroll}
-          className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto pr-1"
+          // Positioned, or labels only read aloud escape it and make the whole panel scroll.
+          className="relative flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto pr-1"
         >
           {log.length === 0 && (
             <div className="my-auto flex flex-col gap-2 text-center">

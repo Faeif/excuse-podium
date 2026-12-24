@@ -2,20 +2,35 @@ import type { CatalogListResponse } from '@ep/contracts'
 import { useEffect, useState } from 'react'
 import { fetchCatalogList } from './catalogApi.ts'
 
-type CatalogState =
-  { status: 'loading' } | { status: 'error' } | { status: 'ready'; catalog: CatalogListResponse }
+/** Stays for the visit: the list only changes with a new release. */
+let known: CatalogListResponse | null = null
 
-export function useCatalog(): CatalogState {
-  const [state, setState] = useState<CatalogState>({ status: 'loading' })
+export function useCatalog() {
+  const [catalog, setCatalog] = useState(known)
+  const [hasFailed, setHasFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: attempt is the retry trigger
   useEffect(() => {
+    if (known) return
     let active = true
+    setHasFailed(false)
     fetchCatalogList().then(
-      (catalog) => active && setState({ status: 'ready', catalog }),
-      () => active && setState({ status: 'error' }),
+      (loaded) => {
+        known = loaded
+        if (active) setCatalog(loaded)
+      },
+      () => active && setHasFailed(true),
     )
     return () => {
       active = false
     }
-  }, [])
-  return state
+  }, [attempt])
+
+  const waiting = hasFailed ? 'error' : 'loading'
+  return {
+    status: catalog ? ('ready' as const) : (waiting as 'error' | 'loading'),
+    catalog,
+    retry: () => setAttempt((count) => count + 1),
+  }
 }

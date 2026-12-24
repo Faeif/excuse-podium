@@ -171,6 +171,8 @@ export function toCatalogSummary(ep: CatalogEpisode): CatalogSummaryItem {
     leadNameTh: lead.nameTh,
     leadNameEn: lead.nameEn,
     leadAssetId: lead.assetId,
+    leadLineTh: lead.catchphraseTh,
+    leadLineEn: lead.catchphraseEn,
     endingCount: ep.endings.length,
     chapterCount: ep.chapters.length,
   }

@@ -23,12 +23,15 @@ export function PosterCard({ item, seasonLabel, accent }: PosterCardProps) {
       hook={pickLocale(i18n.language, item.hookTh, item.hookEn)}
       backdrop={item.primaryBackdropId}
       portrait={item.leadAssetId}
+      line={pickLocale(i18n.language, item.leadLineTh, item.leadLineEn)}
     >
-      <span
-        className={`absolute top-2 left-2 max-w-[calc(100%-1rem)] truncate rounded-sm px-2 py-0.5 font-display text-caption font-extrabold max-sm:hidden ${accent}`}
-      >
-        {seasonLabel}
-      </span>
+      {seasonLabel && (
+        <span
+          className={`absolute top-2 left-2 max-w-[calc(100%-1rem)] truncate rounded-sm px-2 py-0.5 font-display text-caption font-extrabold max-sm:hidden ${accent}`}
+        >
+          {seasonLabel}
+        </span>
+      )}
       {found > 0 && (
         <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-pill bg-cream px-2 py-0.5 font-display text-caption font-bold text-ink">
           <Sticker id="sticker.star" size="xs" alt={t('endingFound', { ns: 'solo' })} />

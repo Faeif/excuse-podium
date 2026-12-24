@@ -109,7 +109,7 @@ function CopyShelf() {
       backdrop: spec.backdrop as string,
       lead: undefined as string | undefined,
     })),
-    ...(catalog.status === 'ready' ? catalog.catalog.items : []).map((item) => ({
+    ...(catalog.catalog ? catalog.catalog.items : []).map((item) => ({
       id: item.id,
       title: pickLocale(i18n.language, item.titleTh, item.titleEn),
       backdrop: item.primaryBackdropId as string,

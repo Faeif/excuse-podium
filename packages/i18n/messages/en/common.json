@@ -414,15 +414,11 @@
       "s3Body": "Hosts can delete their account and all created episodes anytime from Settings → Data & Privacy."
     },
     "catalog": {
-      "heading": "What are we playing tonight?",
-      "subtitle": "Short survive-the-excuse stories, grouped by season. Pick a scene and meet the cast before you play.",
       "loading": "Loading stories…",
       "error": "Couldn't load the story library. Try refreshing.",
       "empty": "No stories match that search. Try another word.",
       "searchPlaceholder": "Search stories, e.g. \"last noodle pot\"",
       "showMore": "Show {{count}} more",
-      "seasonFilter": "Filter by season",
-      "allSeasons": "All ({{count}})",
       "back": "← Back to episodes",
       "notFound": "This story isn't in the library.",
       "episodeNumber": "Episode {{count}}",
@@ -430,6 +426,30 @@
       "castHeading": "Cast",
       "situationsHeading": "Situations to talk your way out of",
       "secretEnding": "??? Secret ending"
+    },
+    "explore": {
+      "genres": "Kinds of stories",
+      "forYou": "For you",
+      "forYouHint": "A new mix every day",
+      "friends": "Play with friends",
+      "friendsHint": "Put it on a big screen and let friends join on their phones",
+      "playNow": "Play now →",
+      "shuffle": "Another one",
+      "goOn": "Pick up where you left off",
+      "because": "Because you played {{title}}",
+      "easy": "Easy to start",
+      "easyHint": "Kind characters, forgiving judges",
+      "all": "Every story",
+      "count": "{{count}} stories",
+      "found": "Results for “{{wanted}}”",
+      "next": "Scroll right",
+      "back": "Scroll left",
+      "order": {
+        "label": "Sort by",
+        "forYou": "Suggested",
+        "easy": "Easiest first",
+        "hard": "Hardest first"
+      }
     }
   },
   "story": {

@@ -4,6 +4,7 @@ import { Link, useParams, useSearch } from 'wouter'
 import { stages } from '../content.ts'
 import { useSharedEpisode } from '../features/create/useSharedEpisode.ts'
 import { RoomSetup } from '../features/room-setup/RoomSetup.tsx'
+import { HeroBones } from '../ui/Bones.tsx'
 import { Button, StageFrame } from '../ui/index.ts'
 
 export function RoomSetupPage() {
@@ -46,7 +47,7 @@ function CreatedEpisodeSetup({ slug }: { slug: string }) {
   if (loaded.status === 'ready') {
     return <RoomSetup initialStage={slug} createdEpisode={loaded.episode} />
   }
-  if (loaded.status === 'loading') return <p role="status">{t('shared.loading')}</p>
+  if (loaded.status === 'loading') return <HeroBones label={t('shared.loading')} />
   return (
     <div role="alert" className="flex flex-col items-start gap-3">
       <p>{t(loaded.status === 'missing' ? 'shared.gone' : 'shared.failed')}</p>

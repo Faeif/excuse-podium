@@ -37,27 +37,67 @@ test('catalog lists stories, filters by season and search, and opens a story', a
   await serveCatalog(page)
   await page.goto('/episodes?lang=th')
 
-  const grid = page.getByRole('region', { name: /คืนนี้เล่นเรื่องไหนดี/ })
-  await expect(grid.getByRole('link')).toHaveCount(12)
-  const showMore = grid.getByRole('button', { name: /^ดูอีก/ })
-  await expect(showMore).toHaveText(`ดูอีก ${items.length - 12} เรื่อง`)
-  while (await showMore.isVisible()) await showMore.click()
-  await expect(grid.getByRole('link')).toHaveCount(items.length)
-
   const season = CATALOG_SEASON_METADATA.find((s) => s.id === first?.seasonId)
-  await grid.getByRole('button', { name: season?.titleTh }).click()
+  await page
+    .getByRole('navigation', { name: 'หมวดเรื่อง' })
+    .getByRole('link', { name: season?.titleTh })
+    .click()
+  await expect(page).toHaveURL(/genre=/)
+  const grid = page.getByRole('region', { name: season?.titleTh })
   await expect(grid.getByRole('link')).toHaveCount(
-    Math.min(10, items.filter((item) => item.seasonId === first?.seasonId).length),
+    items.filter((item) => item.seasonId === first?.seasonId).length,
   )
 
-  await grid.getByRole('searchbox').fill('zzzz-no-match')
-  await expect(grid.getByRole('link')).toHaveCount(0)
-  await grid.getByRole('searchbox').fill(first?.titleTh ?? '')
-  await grid.getByRole('link', { name: first?.titleTh }).click()
+  await page.getByRole('searchbox').fill('zzzz-no-match')
+  await expect(page.getByText('ไม่เจอเรื่องที่ตรงกับคำค้น')).toBeVisible()
+  await page.getByRole('searchbox').fill(first?.titleTh ?? '')
+  await page.getByRole('main').getByRole('link', { name: first?.titleTh }).click()
 
   await expect(page).toHaveURL(new RegExp(`/stories/${first?.id}`))
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(first?.titleTh ?? '')
   await expect(page.getByText('??? ฉากจบลับ')).toBeVisible()
+})
+
+test('more stories come while scrolling, and going back finds the same place', async ({ page }) => {
+  await serveCatalog(page)
+  await page.goto('/episodes?lang=th')
+  const all = page.getByRole('region', { name: 'ทุกเรื่อง' })
+  const cards = all.getByRole('link')
+  const toEnd = () => page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+  await expect(async () => {
+    await toEnd()
+    expect(await cards.count()).toBeGreaterThanOrEqual(72)
+  }).toPass()
+  // From here on somebody has to ask, so the end of the page can be reached.
+  await toEnd()
+  await expect(cards).toHaveCount(72)
+  await all.getByRole('button', { name: 'ดูอีก 28 เรื่อง' }).click()
+  await expect(async () => {
+    await toEnd()
+    expect(await cards.count()).toBe(items.length)
+  }).toPass()
+  const names = await cards.evaluateAll((links) => links.map((link) => link.getAttribute('href')))
+  expect(new Set(names).size).toBe(items.length)
+
+  await cards.nth(60).click()
+  await expect(page).toHaveURL(/\/stories\//)
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await page.goBack()
+  await expect(cards.nth(60)).toBeInViewport()
+})
+
+test('the catalogue can be asked for again when it does not come', async ({ page }) => {
+  await serveCatalog(page)
+  let isDown = true
+  await page.route('**/api/catalog', (route) =>
+    isDown ? route.fulfill({ status: 503, json: {} }) : route.fallback(),
+  )
+  await page.goto('/episodes?lang=th')
+  const again = page.getByRole('alert').getByRole('button')
+  await expect(again).toBeVisible()
+  isDown = false
+  await again.click()
+  await expect(page.getByRole('region', { name: 'สำหรับคุณ' })).toBeVisible()
 })
 
 test('unknown story shows not-found instead of crashing', async ({ page }) => {

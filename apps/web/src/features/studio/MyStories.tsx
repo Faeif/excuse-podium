@@ -3,13 +3,16 @@ import type { StoryCard } from '@ep/contracts'
 import { type ReactNode, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
+import { RowBones } from '../../ui/Bones.tsx'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { deleteMyStory, fetchMyStories } from '../create/madeStories.ts'
 import { PlaysDialog } from './PlaysDialog.tsx'
 
+export const STORY_ROWS = 'grid gap-3 md:grid-cols-2'
+
 /** Everything this account has written, or `empty` when that is nothing. */
 export function MyStories({ empty = null }: { empty?: ReactNode }) {
-  const { t } = useTranslation('studio')
+  const { t } = useTranslation(['studio', 'create'])
   const [stories, setStories] = useState<StoryCard[] | 'loading' | 'failed'>('loading')
   useEffect(() => {
     let current = true
@@ -22,14 +25,15 @@ export function MyStories({ empty = null }: { empty?: ReactNode }) {
     }
   }, [])
   if (stories === 'failed') return <p role="alert">{t('mine.failed')}</p>
-  if (stories === 'loading') return null
+  if (stories === 'loading')
+    return <RowBones label={t('mine.loading', { ns: 'create' })} count={4} className={STORY_ROWS} />
   if (stories.length === 0) return empty
   return (
     <section aria-labelledby="my-stories" className="flex flex-col gap-4">
       <h2 id="my-stories" className="font-display text-heading font-black italic">
         {t('mine.heading')}
       </h2>
-      <ul className="grid gap-3 md:grid-cols-2">
+      <ul className={STORY_ROWS}>
         {stories.map((story) => (
           <StoryRow
             key={story.id}

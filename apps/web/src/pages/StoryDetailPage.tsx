@@ -8,6 +8,7 @@ import { fetchCatalogEpisode } from '../features/catalog/catalogApi.ts'
 import { SoloPlayLinks } from '../features/solo/SoloPlayLinks.tsx'
 import { readSoloSave } from '../features/solo/soloSave.ts'
 import { keepThaiWords } from '../lib/thaiWrap.ts'
+import { HeroBones } from '../ui/Bones.tsx'
 import { buttonClass, Pill, StageFrame, Sticker } from '../ui/index.ts'
 
 type StoryState =
@@ -48,9 +49,7 @@ export function StoryDetailPage() {
         >
           {t('pages.catalog.back')}
         </Link>
-        {state.status === 'loading' && (
-          <p className="text-body text-cream-dim">{t('pages.catalog.loading')}</p>
-        )}
+        {state.status === 'loading' && <HeroBones label={t('pages.catalog.loading')} />}
         {state.status === 'missing' && (
           <p className="text-body text-cream-dim">{t('pages.catalog.notFound')}</p>
         )}

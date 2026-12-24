@@ -18,6 +18,8 @@ import { Sticker } from './Sticker.tsx'
 export interface StageFrameProps {
   children: ReactNode
   fullBleed?: boolean
+  /** For pages with a lot to show side by side. */
+  wide?: boolean
   hideNav?: boolean
 }
 
@@ -30,7 +32,13 @@ const NAV_ITEMS = [
 const DOCK_BUTTON_CLASS =
   'min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-pill border-2 border-ink-soft bg-ink-soft px-3 font-display text-caption font-bold whitespace-nowrap text-marquee transition-colors hover:border-marquee focus-visible:outline-3 focus-visible:outline-cream'
 
-export function StageFrame({ children, fullBleed = false, hideNav = false }: StageFrameProps) {
+export function StageFrame({
+  children,
+  fullBleed = false,
+  wide = false,
+  hideNav = false,
+}: StageFrameProps) {
+  const width = wide ? 'max-w-[100rem]' : 'max-w-6xl'
   const [location, navigate] = useLocation()
   const search = useSearch()
   const { t, i18n } = useTranslation()
@@ -51,7 +59,7 @@ export function StageFrame({ children, fullBleed = false, hideNav = false }: Sta
       {!hideNav && (
         <motion.header
           layoutRoot
-          className="sticky top-3 z-30 mx-auto mt-3 flex w-[calc(100%-1.5rem)] max-w-6xl items-center justify-between gap-2 rounded-pill border-2 border-ink-soft bg-ink/90 p-1.5 pl-3 shadow-float backdrop-blur-md"
+          className={`sticky top-3 z-30 mx-auto mt-3 flex w-[calc(100%-1.5rem)] ${width} items-center justify-between gap-2 rounded-pill border-2 border-ink-soft bg-ink/90 p-1.5 pl-3 shadow-float backdrop-blur-md`}
         >
           <Link
             href="/"
@@ -149,7 +157,7 @@ export function StageFrame({ children, fullBleed = false, hideNav = false }: Sta
         className={
           fullBleed
             ? 'flex flex-1 flex-col'
-            : 'mx-auto w-full max-w-6xl flex-1 px-4 pt-6 pb-28 sm:px-6 md:pb-10'
+            : `mx-auto w-full ${width} flex-1 px-4 pt-6 pb-28 sm:px-6 md:pb-10`
         }
       >
         {children}
