@@ -6,6 +6,9 @@ const gp04ApiPort = process.env.GP04_API_PORT ?? '5204'
 
 export default defineConfig({
   testDir: 'e2e',
+  // The merge gate builds and runs every other check at the same time, so a first page can take over 5 s.
+  timeout: 60_000,
+  expect: { timeout: 15_000 },
   reporter: 'line',
   use: { baseURL: `http://localhost:${port}` },
   projects: [
