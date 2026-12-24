@@ -11,7 +11,7 @@ export function Air({ place }: { place: Place }) {
     <div
       aria-hidden="true"
       data-air={kind}
-      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden motion-reduce:hidden"
+      className="pointer-events-none absolute inset-0 -z-10 overflow-clip motion-reduce:hidden"
     >
       {Array.from({ length: count }, (_, i) => {
         const key = `${kind}-${i}`

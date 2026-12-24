@@ -55,3 +55,18 @@ test('effects can be switched off, and stay off with reduced motion', async ({ p
   await expect(page.locator('[data-line]')).toBeVisible()
   await expect(front(page).locator('*')).toHaveCount(0)
 })
+
+test('nothing an effect throws off the edge can drag the stage along', async ({ page }) => {
+  await serveSolo(page)
+  await page.goto(`/stories/${SOLO_ID}/play?lang=th`)
+  await readUntilAnswer(page)
+  const moved = await page.evaluate(() => {
+    const stage = document.querySelector('main') as HTMLElement
+    const thrown = document.createElement('div')
+    thrown.style.cssText = 'position:absolute;left:200%;top:0;width:200px;height:20px'
+    stage.append(thrown)
+    thrown.scrollIntoView({ inline: 'center' })
+    return [stage.scrollLeft, window.scrollX]
+  })
+  expect(moved).toEqual([0, 0])
+})
