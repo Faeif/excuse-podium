@@ -1,3 +1,4 @@
+import { ChatEffort } from '@ep/contracts'
 import { useSyncExternalStore } from 'react'
 import { z } from 'zod'
 
@@ -21,6 +22,7 @@ const UserPreferencesSchema = z.object({
   /** Nothing means whatever is recommended today. */
   chatModel: z.string().optional(),
   chatBudget: z.number().int().positive().optional(),
+  chatEffort: ChatEffort.default('medium'),
 })
 
 export type UserPreferences = z.infer<typeof UserPreferencesSchema>
@@ -34,6 +36,7 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   textSpeed: 'normal',
   autoPlay: true,
   effects: 'full',
+  chatEffort: 'medium',
 }
 
 let cachedSnapshot: UserPreferences = readFromStorage()

@@ -15,6 +15,7 @@ import {
   askModel,
   BrokenReplyError,
   type ChatMessage,
+  type ModelReply,
   type PricedModel,
   type ToolCall,
 } from '../adapters/openRouterChat.ts'
@@ -23,6 +24,8 @@ import {
 const MIN_REPLY_TOKENS = 600
 const LETTERS_PER_TOKEN = 2.5
 const PLACEHOLDER_TITLE = ''
+/** How many replies in a row may break off before the creator is told. */
+const MAX_BREAKS = 2
 
 const isPicture = (id: string) => Object.hasOwn(manifest, id)
 const isCharacter = (id: string) => /^(cast\..+\.neutral|character\..+|avatar\..+)$/.test(id)
@@ -117,6 +120,9 @@ const parseInput = (input: string): unknown => {
   }
 }
 
+const thoughtsOf = ({ thoughts }: ModelReply) =>
+  thoughts.length > 0 ? { reasoning_details: thoughts } : {}
+
 export interface StoryChatDeps {
   apiKey: string
   model: PricedModel
@@ -146,6 +152,8 @@ export async function chatAboutStory(
   const spent = { usd: 0, tokens: { input: 0, output: 0 } }
   let { story } = request
   let hasChanged = false
+  let hasSpoken = false
+  let breaks = 0
 
   const runCall = (call: ToolCall, answers: Map<string, string>) => {
     const input = parseInput(call.input)
@@ -160,6 +168,11 @@ export async function chatAboutStory(
     send({ kind: 'tool', name: call.name, input })
   }
 
+  const speak = (text: string) => {
+    hasSpoken ||= text.trim() !== ''
+    if (hasSpoken) send({ kind: 'text', text })
+  }
+
   for (let round = 0; round < rules.maxRounds; round++) {
     const readUsd = (JSON.stringify(messages).length / LETTERS_PER_TOKEN) * model.input
     const affordable = Math.floor((deps.budgetUsd - spent.usd - readUsd) / model.output)
@@ -168,17 +181,31 @@ export async function chatAboutStory(
     const answers = new Map<string, string>()
     const reply = await askModel({
       ...deps,
+      effort: request.effort,
       messages,
       tools: chatTools,
       maxTokens: Math.min(prompt.maxOutputTokens, affordable),
       temperature: prompt.temperature,
       onCall: (call) => runCall(call, answers),
+      onText: speak,
+      onThought: (text) => send({ kind: 'thought', text }),
+      onCallStart: (tool) => send({ kind: 'doing', tool }),
     }).catch((error: unknown) => {
       if (error instanceof BrokenReplyError) spent.usd += error.usd
       deps.onFailure(error instanceof Error ? error.message : 'unknown')
       return null
     })
-    if (!reply) return { why: deps.signal.aborted ? 'too-long' : 'failed', ...spent }
+    if (!reply) {
+      if (deps.signal.aborted) return { why: 'too-long', ...spent }
+      if (++breaks > MAX_BREAKS) return { why: 'failed', ...spent }
+      if (hasChanged)
+        messages.push({
+          role: 'user',
+          content: `Your reply broke off. The story as it is now: ${showStory(story)} Go on from there.`,
+        })
+      continue
+    }
+    breaks = 0
     spent.usd += reply.usd
     spent.tokens.input += reply.tokens.input
     spent.tokens.output += reply.tokens.output
@@ -187,19 +214,21 @@ export async function chatAboutStory(
     const isTheirs = !isFresh && left.split(', ').every((problem) => known.has(problem))
     const toFix = request.only || isTheirs ? '' : left
     if (reply.calls.length === 0) {
-      if (!toFix) {
-        if (reply.text.trim()) send({ kind: 'text', text: reply.text.trim() })
-        return { why: 'done', ...spent }
-      }
+      if (!toFix) return { why: 'done', ...spent }
+      speak('\n\n')
       messages.push(
-        { role: 'assistant', content: reply.text },
-        { role: 'user', content: `This keeps the story from being played: ${toFix}` },
+        { role: 'assistant', content: reply.text, ...thoughtsOf(reply) },
+        {
+          role: 'user',
+          content: `This still keeps the story from being played: ${toFix}. Put it right, and do not repeat what you already told the creator.`,
+        },
       )
       continue
     }
     messages.push({
       role: 'assistant',
       content: reply.text,
+      ...thoughtsOf(reply),
       tool_calls: reply.calls.map(({ id, name, input }) => ({
         id,
         type: 'function',

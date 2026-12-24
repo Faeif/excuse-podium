@@ -1,8 +1,8 @@
-import type { ChatModel, ChatModels } from '@ep/contracts'
+import { CHAT_EFFORTS, type ChatModel, type ChatModels } from '@ep/contracts'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
-import { Tick } from '../../ui/Choice.tsx'
+import { Choice, Tick } from '../../ui/Choice.tsx'
 import { Input } from '../../ui/Field.tsx'
 import { Modal } from '../../ui/Modal.tsx'
 import { Slider } from '../../ui/Slider.tsx'
@@ -19,7 +19,7 @@ export function ModelPicker({ offer }: { offer: ChatModels }) {
   const { t } = useTranslation('studio')
   const [isOpen, setIsOpen] = useState(false)
   const [search, setSearch] = useState('')
-  const { chatBudget = offer.budget.default } = usePreferences()
+  const { chatBudget = offer.budget.default, chatEffort } = usePreferences()
   const chosen = useChosenModel(offer)
   const wanted = search.trim().toLowerCase()
   const found = offer.models
@@ -45,6 +45,17 @@ export function ModelPicker({ offer }: { offer: ChatModels }) {
       </button>
       <Modal open={isOpen} title={t('chat.model.heading')} onClose={() => setIsOpen(false)}>
         <div className="flex flex-col gap-4">
+          {chosen.canThink && (
+            <div>
+              <Choice
+                label={t('chat.effort.heading')}
+                value={chatEffort}
+                options={CHAT_EFFORTS.map((value) => ({ value, label: t(`chat.effort.${value}`) }))}
+                onPick={(value) => updatePreferences({ chatEffort: value })}
+              />
+              <p className="mt-1 text-caption text-cream-dim">{t('chat.effort.hint')}</p>
+            </div>
+          )}
           <Slider
             label={t('chat.model.budget')}
             value={chatBudget}

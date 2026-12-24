@@ -1,4 +1,4 @@
-import type { ChatModels } from '@ep/contracts'
+import type { ChatModels, CreatedStory } from '@ep/contracts'
 import type { StoryChange, StoryTarget } from '@ep/contracts/story-tools'
 import { useEffect, useRef } from 'react'
 import { ChatPanel } from '../story-chat/ChatPanel.tsx'
@@ -6,6 +6,7 @@ import { useChatModels } from '../story-chat/chatApi.ts'
 import type { Idea } from '../story-chat/chatLog.ts'
 import { type StoryChat, useStoryChat } from '../story-chat/useStoryChat.ts'
 import { chosen, type HandTab, type moveTo, useStudioContext } from './studioContext.ts'
+import { Thumb } from './Thumb.tsx'
 import type { useStudio } from './useStudio.ts'
 
 const TAB_OF: Record<StoryChange['part'], HandTab> = {
@@ -47,6 +48,13 @@ export function useStudioChat({ studio, idea, goTo }: StudioChatInput) {
   return { chat, offer }
 }
 
+function pictureOf({ cast, scenes }: CreatedStory, { part, id }: StoryChange) {
+  const member = part === 'cast' && cast.find((one) => one.id === id)
+  if (member) return <Thumb id={member.portrait} />
+  const scene = part === 'scene' && scenes.find((one) => one.id === id)
+  return scene ? <Thumb id={scene.backdrop} isPlace /> : null
+}
+
 interface StudioChatProps {
   chat: StoryChat
   offer: ChatModels
@@ -68,6 +76,7 @@ export function StudioChat(props: StudioChatProps) {
       {...props}
       target={spot.hand === 'cast' || spot.hand === 'endings' ? targets[spot.hand] : targets.scene}
       isLatest={({ after }) => after === story}
+      pictureOf={(change) => pictureOf(story, change)}
       onUndo={({ before }) => before && edit(() => before)}
       onShow={(change) => goTo({ tab: TAB_OF[change.part], ...placeOf(change) })}
     />
