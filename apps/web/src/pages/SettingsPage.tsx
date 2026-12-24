@@ -7,6 +7,8 @@ import { readSettingsTab, SettingsNav } from '../features/settings/SettingsNav.t
 import { signOut, useSession } from '../lib/auth-client.ts'
 import { HostAudioMixer } from '../sfx/mixer.ts'
 import { Button, Card, LanguageSwitcher, Pill, StageFrame } from '../ui/index.ts'
+import { Slider } from '../ui/Slider.tsx'
+import { Switch } from '../ui/Switch.tsx'
 import { VoiceCloneStudio } from '../voice/VoiceCloneStudio.tsx'
 
 interface AccountSummary {
@@ -131,43 +133,30 @@ export function SettingsPage() {
                   ).map((row) => {
                     const pct = Math.round(row.val * 100)
                     return (
-                      <label key={row.key} className="grid grid-cols-12 items-center gap-4">
-                        <span className="col-span-4 font-display text-body font-bold text-cream">
-                          {row.label}
-                        </span>
-                        <input
-                          type="range"
-                          min={0}
-                          max={100}
-                          step={1}
-                          value={pct}
-                          aria-label={row.label}
-                          onChange={(e) => row.onChange(Number(e.target.value) / 100)}
-                          className="col-span-6 h-11 cursor-pointer accent-marquee"
-                        />
-                        <span className="col-span-2 text-right font-display text-body font-bold tabular-nums text-cream-dim">
-                          {pct}%
-                        </span>
-                      </label>
+                      <Slider
+                        key={row.key}
+                        label={row.label}
+                        step={5}
+                        value={pct}
+                        text={`${pct}%`}
+                        onChange={(next) => row.onChange(next / 100)}
+                      />
                     )
                   })}
                 </div>
 
                 <div className="border-t-2 border-ink pt-4">
-                  <label className="flex cursor-pointer items-center justify-between gap-4">
-                    <div>
-                      <p className="font-display text-body font-bold text-cream">
-                        {t('pages.settings.duckTitle')}
-                      </p>
-                      <p className="text-small text-cream-dim">{t('pages.settings.duckDesc')}</p>
-                    </div>
-                    <input
-                      type="checkbox"
-                      checked={prefs.autoDuckOnVoice}
-                      onChange={(e) => updatePreferences({ autoDuckOnVoice: e.target.checked })}
-                      className="size-6 cursor-pointer accent-saved"
-                    />
-                  </label>
+                  <Switch
+                    isOn={prefs.autoDuckOnVoice}
+                    onChange={(autoDuckOnVoice) => updatePreferences({ autoDuckOnVoice })}
+                  >
+                    <span className="block font-display text-body font-bold text-cream">
+                      {t('pages.settings.duckTitle')}
+                    </span>
+                    <span className="text-small text-cream-dim">
+                      {t('pages.settings.duckDesc')}
+                    </span>
+                  </Switch>
                 </div>
               </Card>
               <VoiceCloneStudio />
@@ -199,22 +188,17 @@ export function SettingsPage() {
                 <h2 className="font-display text-title font-extrabold text-cream">
                   {tSettings('display.motionHeading')}
                 </h2>
-                <label className="flex cursor-pointer items-center justify-between gap-4">
-                  <div>
-                    <p className="font-display text-body font-bold text-cream">
-                      {tSettings('display.reducedMotionTitle')}
-                    </p>
-                    <p className="text-small text-cream-dim">
-                      {tSettings('display.reducedMotionDesc')}
-                    </p>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={prefs.reducedMotion}
-                    onChange={(e) => updatePreferences({ reducedMotion: e.target.checked })}
-                    className="size-6 cursor-pointer accent-marquee"
-                  />
-                </label>
+                <Switch
+                  isOn={prefs.reducedMotion}
+                  onChange={(reducedMotion) => updatePreferences({ reducedMotion })}
+                >
+                  <span className="block font-display text-body font-bold text-cream">
+                    {tSettings('display.reducedMotionTitle')}
+                  </span>
+                  <span className="text-small text-cream-dim">
+                    {tSettings('display.reducedMotionDesc')}
+                  </span>
+                </Switch>
                 <p className="border-t border-ink-soft pt-3 text-caption text-cream-dim">
                   {tSettings('display.themeNote')}
                 </p>

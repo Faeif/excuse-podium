@@ -128,7 +128,6 @@
     "picked": "Answer they picked",
     "pickedAnswer": "Picked “{{answer}}”",
     "remove": "Remove condition",
-    "compare": "Compare",
     "atLeast": "at least",
     "atMost": "at most",
     "level": "Level"
@@ -147,8 +146,8 @@
     "hint": "Answers move these up and down, and endings depend on them.",
     "name": "Meter name",
     "nameHint": "e.g. Mum’s love",
-    "start": "Starts at {{value}}",
-    "goal": "Goal {{value}}",
+    "start": "Starts at",
+    "goal": "Goal",
     "add": "+ Add meter",
     "remove": "Remove meter"
   },

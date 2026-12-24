@@ -12,7 +12,7 @@ test('GP-09 Phone Hub bottom nav and all 6 Settings tabs work with persistence a
   await page.getByRole('link', { name: 'เสียง & เสียงพากย์' }).click()
 
   // Audio tab persists preferences across reload
-  const duckToggle = page.getByRole('checkbox', { name: /ลดเสียงเพลงตอนมีคนพูด/ })
+  const duckToggle = page.getByRole('switch', { name: /ลดเสียงเพลงตอนมีคนพูด/ })
   await expect(duckToggle).toBeChecked()
   await duckToggle.uncheck()
   await expect(duckToggle).not.toBeChecked()
@@ -20,7 +20,7 @@ test('GP-09 Phone Hub bottom nav and all 6 Settings tabs work with persistence a
   // Display tab reduced-motion toggle persists
   await page.getByRole('link', { name: '← กลับไปตั้งค่า' }).click()
   await page.getByRole('link', { name: 'การแสดงผล' }).click()
-  const motionToggle = page.getByRole('checkbox')
+  const motionToggle = page.getByRole('switch')
   await motionToggle.check()
   await expect(page.locator('html')).toHaveAttribute('data-reduced-motion', 'true')
 

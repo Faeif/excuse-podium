@@ -2,9 +2,10 @@ import { type CreatedEnding, CREATED_STORY_LIMITS as LIMITS } from '@ep/contract
 import { Reorder, useDragControls } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
+import { Choice } from '../../ui/Choice.tsx'
 import { Input, TextArea } from '../../ui/Field.tsx'
 import { ConditionEditor } from './ConditionEditor.tsx'
-import { Choice, Labelled } from './Labelled.tsx'
+import { Labelled } from './Labelled.tsx'
 import { LinesEditor } from './LinesEditor.tsx'
 import { addEnding, freeId, patchEnding, removeEnding, setEndings } from './storyEdit.ts'
 import { chosen, useStudioContext } from './studioContext.ts'
@@ -139,7 +140,7 @@ function EndingEditor({ ending, isLast }: { ending: CreatedEnding; isLast: boole
       <Choice
         label={t('ending.tone')}
         value={tone}
-        options={TONES.map((value) => ({ value, text: t(`endingTone.${value}`) }))}
+        options={TONES.map((value) => ({ value, label: t(`endingTone.${value}`) }))}
         onPick={(next) => edit(patchEnding(id, { tone: next }))}
       />
       {isLast ? (
@@ -148,7 +149,9 @@ function EndingEditor({ ending, isLast }: { ending: CreatedEnding; isLast: boole
         <ConditionEditor
           label={t('ending.when')}
           value={when}
-          onChange={(next) => edit(patchEnding(id, { when: next }))}
+          onChange={(next, field) =>
+            edit(patchEnding(id, { when: next }), field && `${id}-${field}`)
+          }
         />
       )}
       <div className="flex flex-col gap-1">

@@ -6,7 +6,8 @@ import {
   tasteShares,
 } from '@ep/contracts'
 import { useTranslation } from 'react-i18next'
-import { Choice } from './Choice.tsx'
+import { Choice } from '../../ui/Choice.tsx'
+import { Slider } from '../../ui/Slider.tsx'
 
 const EVEN: JudgeTaste = { believable: 50, funny: 50, creative: 50, inCharacter: 50 }
 
@@ -44,22 +45,14 @@ export function JudgeEditor({
       {taste &&
         shares &&
         JUDGE_TASTES.map((name) => (
-          <label key={name} className="flex items-center gap-3 text-label font-bold">
-            <span className="w-28 shrink-0">{t(`scoring.taste.${name}`)}</span>
-            <input
-              type="range"
-              min={0}
-              max={100}
-              step={10}
-              value={taste[name]}
-              aria-valuetext={`${shares[name]}%`}
-              onChange={(event) => reward({ ...taste, [name]: Number(event.target.value) })}
-              className="min-h-11 min-w-0 flex-1 accent-marquee"
-            />
-            <span aria-hidden="true" className="w-12 text-right tabular-nums">
-              {shares[name]}%
-            </span>
-          </label>
+          <Slider
+            key={name}
+            label={t(`scoring.taste.${name}`)}
+            step={10}
+            value={taste[name]}
+            text={`${shares[name]}%`}
+            onChange={(next) => reward({ ...taste, [name]: next })}
+          />
         ))}
     </>
   )

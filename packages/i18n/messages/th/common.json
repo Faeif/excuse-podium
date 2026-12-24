@@ -28,6 +28,8 @@
   },
   "common": {
     "close": "ปิด",
+    "less": "ลด{{label}}",
+    "more": "เพิ่ม{{label}}",
     "closeDialog": "ปิดหน้าต่าง",
     "dismissToast": "ปิดการแจ้งเตือน",
     "back": "← กลับ",

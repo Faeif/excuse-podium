@@ -28,6 +28,8 @@
   },
   "common": {
     "close": "Close",
+    "less": "Less {{label}}",
+    "more": "More {{label}}",
     "closeDialog": "Close dialog",
     "dismissToast": "Dismiss notification",
     "back": "← Back",

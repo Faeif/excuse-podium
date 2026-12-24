@@ -1,11 +1,13 @@
-import type { CastPose, CreatedScene } from '@ep/contracts'
+import type { CreatedScene } from '@ep/contracts'
 import { CREATED_STORY_LIMITS as LIMITS } from '@ep/contracts'
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
-import { Select, TextArea } from '../../ui/Field.tsx'
+import { Choice } from '../../ui/Choice.tsx'
+import { TextArea } from '../../ui/Field.tsx'
 import { posesOf } from './library.ts'
 import { useStudioContext } from './studioContext.ts'
+import { Thumb } from './Thumb.tsx'
 
 type Line = CreatedScene['lines'][number]
 
@@ -113,6 +115,8 @@ export function LinesEditor({
   )
 }
 
+const NARRATOR = ''
+
 interface LineHeadProps {
   line: Line
   label: string
@@ -128,37 +132,31 @@ export function LineHead({ line, label, onChange, children }: LineHeadProps) {
   const portrait = story.cast.find(({ id }) => id === who)?.portrait
   const poses = portrait ? posesOf(portrait) : []
   return (
-    <div className="flex flex-wrap items-center gap-1">
-      <Select
-        value={who ?? ''}
-        aria-label={label}
-        onChange={(event) =>
-          onChange({ ...rest, ...(event.target.value && { who: event.target.value }) })
-        }
-        className="w-auto! flex-1"
-      >
-        <option value="">{t('who.narrator')}</option>
-        <option value="you">{t('who.you')}</option>
-        {story.cast.map(({ id, name }) => (
-          <option key={id} value={id}>
-            {name || t('empty.name')}
-          </option>
-        ))}
-      </Select>
-      {poses.length > 1 && (
-        <Select
-          value={pose ?? 'neutral'}
-          aria-label={t('line.pose')}
-          onChange={(event) => onChange({ ...line, pose: event.target.value as CastPose })}
-          className="w-auto! flex-1"
-        >
-          {poses.map((option) => (
-            <option key={option} value={option}>
-              {t(`pose.${option}`)}
-            </option>
-          ))}
-        </Select>
-      )}
+    <div className="flex items-end gap-1">
+      <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <Choice
+          label={label}
+          value={who ?? NARRATOR}
+          options={[
+            { value: NARRATOR, label: t('who.narrator') },
+            { value: 'you', label: t('who.you') },
+            ...story.cast.map(({ id, name, portrait }) => ({
+              value: id,
+              label: name || t('empty.name'),
+              picture: <Thumb id={portrait} />,
+            })),
+          ]}
+          onPick={(next) => onChange({ ...rest, ...(next !== NARRATOR && { who: next }) })}
+        />
+        {poses.length > 1 && (
+          <Choice
+            label={t('line.pose')}
+            value={pose ?? 'neutral'}
+            options={poses.map((value) => ({ value, label: t(`pose.${value}`) }))}
+            onPick={(next) => onChange({ ...line, pose: next })}
+          />
+        )}
+      </div>
       {children}
     </div>
   )
