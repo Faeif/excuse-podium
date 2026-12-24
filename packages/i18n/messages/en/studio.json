@@ -289,8 +289,8 @@
       "ending": "ending"
     },
     "why": {
-      "budget": "That is the budget you set. Keep going, or raise it",
-      "too-long": "This took too long, so it stopped here. Say “go on” to continue",
+      "budget": "That is the budget you set. Go on, or raise it",
+      "too-long": "This took too long, so it stopped here",
       "failed": "The AI could not answer. Send it again or pick another model",
       "day-full": "Today's AI quota is used up. It opens again tomorrow; you can still edit by hand",
       "stopped": "Stopped. What was written is still here",
@@ -317,7 +317,9 @@
       "budget": "At most per message",
       "budgetText": "{{count}} coins",
       "none": "No model by that name"
-    }
+    },
+    "goOn": "Go on",
+    "goOnOrder": "Go on from where you stopped and finish it"
   },
   "idea": {
     "heading": "What do you want to play?",
