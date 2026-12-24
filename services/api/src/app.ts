@@ -2,7 +2,9 @@ import { loadPlans } from '@ep/scenarios'
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import type { ChatPurse } from './adapters/chatPurse.ts'
+import { createFileStore, type FileStore } from './adapters/fileStore.ts'
 import { buildReadinessReport, type ProbeResult } from './domain/health.ts'
+import { clearPictures } from './domain/ownPictures.ts'
 import { planOf } from './domain/plan.ts'
 import { isAllowedMutationOrigin, sanitizeRequestId } from './domain/security.ts'
 import { whyNotForEveryone } from './domain/storyCheck.ts'
@@ -21,6 +23,7 @@ import {
   registerCreatedStoryRoutes,
 } from './routes/createdStories.ts'
 import { findPublishedEpisode, registerEpisodeRoutes } from './routes/episodes.ts'
+import { registerLibraryRoutes } from './routes/library.ts'
 import { type LiveTalkRouteDeps, registerLiveTalkRoutes } from './routes/liveTalk.ts'
 import { registerPlanRoutes } from './routes/plan.ts'
 import { registerRecordingRoutes } from './routes/recording.ts'
@@ -43,6 +46,8 @@ export type AppDeps = {
   authHandler: (req: Request) => Promise<Response> | Response
   fetchFn?: typeof fetch
   chatPurse?: ChatPurse
+  /** Where people's own pictures are kept. The bucket, unless a test brings its own. */
+  files?: FileStore
   liveTalk?: Omit<LiveTalkRouteDeps, 'env'>
   billing?: Omit<BillingRouteDeps, 'env'>
   voiceClone?: Omit<VoiceCloneRouteDeps, 'env'>
@@ -169,6 +174,8 @@ export function createApp(deps: AppDeps) {
     plans[walletStore ? planOf(await walletStore.getOrInitWallet(user)) : 'free']
   if (walletStore && getUserId)
     registerPlanRoutes(app, { pool: deps.pool, walletStore, getAuthUserId: getUserId })
+  const { STORY_VOICE_BUCKET: bucket } = deps.env
+  const files = deps.files ?? (bucket ? createFileStore(bucket, deps.fetchFn) : undefined)
   registerCreatedStoryRoutes(app, {
     pool: deps.pool,
     getAuthUserId: getUserId,
@@ -180,7 +187,23 @@ export function createApp(deps: AppDeps) {
         fetchFn: deps.fetchFn,
         onFailure: (reason) => deps.logger.warn({ requestId, reason }, 'story_check_failed'),
       }),
+    clearPictures: async (user, story, requestId) =>
+      deps.pool
+        ? clearPictures(
+            {
+              pool: deps.pool,
+              files,
+              env: deps.env,
+              fetchFn: deps.fetchFn,
+              onFailure: (reason) =>
+                deps.logger.warn({ requestId, reason }, 'picture_check_failed'),
+            },
+            user,
+            story,
+          )
+        : [],
   })
+  registerLibraryRoutes(app, { pool: deps.pool, files, getAuthUserId: getUserId, limitsOf })
   registerSoloRoutes(app, {
     env: deps.env,
     logger: deps.logger,
@@ -217,6 +240,7 @@ export function createApp(deps: AppDeps) {
     stripe: deps.env.STRIPE_SECRET_KEY
       ? { secretKey: deps.env.STRIPE_SECRET_KEY, fetchFn: deps.fetchFn }
       : undefined,
+    files,
     getAuthUserId: deps.billing?.getAuthUserId,
     ...deps.account,
   })

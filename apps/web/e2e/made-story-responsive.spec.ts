@@ -59,6 +59,7 @@ async function serve(page: Page, told = story) {
         tagline: story.tagline,
         backdrop: 'backdrop.dorm-kitchen',
         cast: story.cast,
+        artists: ['ป้าวาด'],
         endings: 2,
         party: true,
         remix: true,
@@ -89,6 +90,7 @@ test('a shared story opens, plays to its own ending and remembers it', async ({ 
   await page.goto(`/s/${SLUG}`)
   await expect(page.getByRole('heading', { name: story.title })).toBeVisible()
   await expect(page.getByText('เรื่องนี้จบได้ 2 แบบ')).toBeVisible()
+  await expect(page.getByText('ภาพโดย ป้าวาด')).toBeVisible()
   const remix = page.getByRole('link', { name: 'แก้เรื่องนี้เป็นของฉัน' })
   await expect(remix).toHaveAttribute('href', `/create/new?from=${SLUG}`)
   await expect(page.getByRole('link', { name: /เรื่องต้นฉบับ/ })).toHaveAttribute('href', `/s/${ID}`)

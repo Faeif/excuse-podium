@@ -3,6 +3,7 @@ import {
   CreatedStory,
   DRAFT_VERSION,
   findStoryProblems,
+  ownPicturesIn,
   type PartyStory,
   type PlanLimits,
   partyStory,
@@ -10,12 +11,14 @@ import {
   type StoryCard,
   type StoryPoster,
 } from '@ep/contracts'
+import { withoutPicturesOfOthers } from '@ep/contracts/story-edit'
 import type { Context, Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import type { Pool, PoolClient } from 'pg'
 import { z } from 'zod'
 import { withUserScope } from '../adapters/postgres.ts'
 import { countPlays, recordTurn } from '../adapters/storyPlays.ts'
+import { findOwn } from '../domain/ownPictures.ts'
 import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
 import type { AccountRouteDeps } from './account.ts'
@@ -130,6 +133,7 @@ async function publish(
   user: string,
   id: string,
   checked: CreatedStory,
+  artists: readonly string[],
 ): Promise<SavedStory> {
   const { saved, isOut } = await readyToPublish(db, user, id)
   if (isOut) return saved
@@ -137,8 +141,8 @@ async function publish(
   if (!isDeepStrictEqual(saved.draft, checked)) throw new AppError(409, 'BAD_REQUEST')
   const version = (saved.version ?? 0) + 1
   await db.query(
-    'INSERT INTO created_story_versions(story_id,author_id,slug,version,story) VALUES($1,$2,$3,$4,$5)',
-    [id, user, saved.slug, version, saved.draft],
+    'INSERT INTO created_story_versions(story_id,author_id,slug,version,story,artists) VALUES($1,$2,$3,$4,$5,$6)',
+    [id, user, saved.slug, version, saved.draft, artists],
   )
   await db.query('DELETE FROM created_story_versions WHERE slug=$1 AND version<=$2', [
     saved.slug,
@@ -151,12 +155,16 @@ async function publish(
 /** The newest version, or the exact one a player started with. */
 export async function findPublishedStory(pool: Pool, slug: string, version?: number) {
   const { rows } = await pool.query(
-    `SELECT story,version FROM created_story_versions
+    `SELECT story,version,artists FROM created_story_versions
      WHERE slug=$1 AND ($2::int IS NULL OR version=$2) ORDER BY version DESC LIMIT 1`,
     [slug, version ?? null],
   )
   if (!rows[0]) return null
-  return { story: CreatedStory.parse(rows[0].story), version: rows[0].version as number }
+  return {
+    story: CreatedStory.parse(rows[0].story),
+    version: rows[0].version as number,
+    artists: rows[0].artists as string[],
+  }
 }
 
 /** The story in the shape a room plays, if it asks its players anything. */
@@ -203,13 +211,18 @@ export function createdStorySource(
       const published = await findPublishedStory(pool, slug)
       if (!published?.story.remix) return null
       const { story } = published
+      const own = await withUserScope(pool, user, (db) => findOwn(db, user, ownPicturesIn(story)))
       await withUserScope(pool, user, (db) =>
         db.query('INSERT INTO story_remixers(slug,user_id) VALUES($1,$2) ON CONFLICT DO NOTHING', [
           slug,
           user,
         ]),
       )
-      return { ...story, basedOn: { slug, title: story.title } }
+      const kept = withoutPicturesOfOthers(
+        story,
+        own.map(({ id }) => id),
+      )
+      return { ...kept, basedOn: { slug, title: story.title } }
     },
     recordTurn: (turn: Parameters<typeof recordTurn>[1]) => recordTurn(pool, turn),
     async finishDraft(req: Request, slug: string) {
@@ -220,7 +233,7 @@ export function createdStorySource(
 }
 export type CreatedStorySource = ReturnType<typeof createdStorySource>
 
-function toPoster(slug: string, story: CreatedStory): StoryPoster {
+function toPoster(slug: string, story: CreatedStory, artists: string[]): StoryPoster {
   const { locale, title, tagline, cast, scenes, endings, remix, basedOn } = story
   return {
     slug,
@@ -233,6 +246,7 @@ function toPoster(slug: string, story: CreatedStory): StoryPoster {
     party: partyStory(slug, story) !== null,
     remix,
     basedOn,
+    artists,
   }
 }
 
@@ -241,11 +255,13 @@ type Deps = Pick<AccountRouteDeps, 'pool' | 'getAuthUserId'> & {
   limitsOf: (user: string) => Promise<PlanLimits>
   /** Why a story may not go out to everyone, or nothing. */
   whyNot: (story: CreatedStory, requestId: string) => Promise<string | null>
+  /** Checks the pictures somebody brought themselves, and says who drew them. */
+  clearPictures: (user: string, story: CreatedStory, requestId: string) => Promise<string[]>
 }
 
 export function registerCreatedStoryRoutes<E extends { Variables: { requestId: string } }>(
   app: Hono<E>,
-  { pool, getAuthUserId, createEnabled, limitsOf, whyNot }: Deps,
+  { pool, getAuthUserId, createEnabled, limitsOf, whyNot, clearPictures }: Deps,
 ): void {
   const publishLimiter = new SlidingWindowLimiter(PUBLISHES_PER_HOUR, HOUR_MS)
   async function creatorOf(c: Context) {
@@ -347,13 +363,14 @@ export function registerCreatedStoryRoutes<E extends { Variables: { requestId: s
     if (!publishLimiter.allow(user)) throw new AppError(429, 'RATE_LIMITED')
     // Asked in between two transactions, so a slow AI never keeps a connection busy.
     if (await whyNot(saved.draft, c.get('requestId'))) throw new AppError(422, 'CONTENT_REFUSED')
-    return c.json(await asCreator(c, (db) => publish(db, user, id, saved.draft)))
+    const artists = await clearPictures(user, saved.draft, c.get('requestId'))
+    return c.json(await asCreator(c, (db) => publish(db, user, id, saved.draft, artists)))
   })
   app.get('/api/shared-stories/:slug', async (c) => {
     if (!pool) throw new AppError(503, 'INTERNAL_ERROR')
     const slug = z.uuid().safeParse(c.req.param('slug'))
     const published = slug.success ? await findPublishedStory(pool, slug.data) : null
     if (!slug.success || !published) throw new AppError(404, 'NOT_FOUND')
-    return c.json(toPoster(slug.data, published.story))
+    return c.json(toPoster(slug.data, published.story, published.artists))
   })
 }

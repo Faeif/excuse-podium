@@ -1,8 +1,10 @@
+import { PICTURE_WIDTHS, readOwnAsset } from '@ep/contracts'
 import audioManifestJson from '../audio-manifest.json' with { type: 'json' }
 import manifest from '../manifest.json' with { type: 'json' }
 import sceneSoundJson from '../scene-sound.json' with { type: 'json' }
 
-export type AssetId = keyof typeof manifest
+/** One of the game's pictures, or one somebody brought themselves. */
+export type AssetId = keyof typeof manifest | `own.${string}`
 export type AssetEntry = {
   kind: string
   width: number
@@ -52,12 +54,17 @@ export const audioManifest: Record<AudioAssetId, AudioAssetEntry> = audioManifes
 >
 
 export const assetIds = Object.keys(manifest) as AssetId[]
-export const hasAsset = (id: string): id is AssetId => id in entries
+export const hasAsset = (id: string): id is AssetId => id in entries || readOwnAsset(id) !== null
 export const hasAudioAsset = (id: string): id is AudioAssetId => id in audioManifest
 
 export const audioAssetUrl = (id: AudioAssetId): string => `/${audioManifest[id].path}`
 
 function sortedRenditions(id: AssetId): readonly (readonly [width: number, path: string])[] {
+  const own = readOwnAsset(id)
+  if (own) {
+    const file = `api/pictures/${own.id.replaceAll('-', '')}/${own.pose}`
+    return PICTURE_WIDTHS[own.kind].map((width) => [width, `${file}-${width}.webp`] as const)
+  }
   return Object.entries(entries[id]?.src ?? {})
     .map(([w, path]) => [Number(w), path] as const)
     .sort(([a], [b]) => a - b)

@@ -61,9 +61,11 @@ describe.skipIf(!local)('stories people make', () => {
     createEnabled: true,
     limitsOf: async (user) => ({
       stories: user === busy ? ROOM.busy : ROOM.others,
+      pictures: 1,
       connectorEdits: 1,
     }),
     whyNot: async ({ tagline }) => (tagline === 'ห้ามผ่าน' ? 'sexual' : null),
+    clearPictures: async () => [],
   })
   registerSoloRoutes(app, {
     env: parseApiEnv({

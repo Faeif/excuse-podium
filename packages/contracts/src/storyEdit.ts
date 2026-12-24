@@ -9,6 +9,7 @@ import {
   type StoryLine,
   type StoryOutcome,
 } from './createdStory.ts'
+import { readOwnAsset } from './library.ts'
 import type { Locale } from './scenario.ts'
 import type { Staging } from './staging.ts'
 
@@ -20,6 +21,7 @@ export type Option = ReturnType<typeof optionsOf>[number]
 export type Ask = Extract<CreatedScene['after'], { kind: 'ask' }>
 
 const DEFAULT_BACKDROP = 'backdrop.classroom-r301'
+const DEFAULT_PORTRAIT = 'cast.classroom-r301.ajarn-pae.neutral'
 const METER_START = -2
 /** One good answer away, so a story with a single question can already end well. */
 const METER_GOAL = 1
@@ -414,9 +416,7 @@ export const blankStory = (locale: Locale, copy: BlankCopy): CreatedStory => ({
   locale,
   title: '',
   tagline: '',
-  cast: [
-    { id: 'cast-1', name: copy.lead, portrait: 'cast.classroom-r301.ajarn-pae.neutral', about: '' },
-  ],
+  cast: [{ id: 'cast-1', name: copy.lead, portrait: DEFAULT_PORTRAIT, about: '' }],
   meters: [{ id: 'meter-1', label: copy.meter, start: METER_START, goal: METER_GOAL }],
   scenes: [emptyScene('scene-1', copy.scene, DEFAULT_BACKDROP, FINISH)],
   endings: [
@@ -434,3 +434,23 @@ export const blankStory = (locale: Locale, copy: BlankCopy): CreatedStory => ({
   rules: { judge: 'ai', rounds: 3, strictness: 'normal' },
   remix: true,
 })
+
+/** The story for somebody else to change: pictures are only lent to the story they were drawn for. */
+export function withoutPicturesOfOthers(story: CreatedStory, own: readonly string[]): CreatedStory {
+  const isLent = (asset: string | undefined) => {
+    const picture = asset === undefined ? null : readOwnAsset(asset)
+    return picture !== null && !own.includes(picture.id)
+  }
+  return {
+    ...story,
+    cast: story.cast.map((member) =>
+      isLent(member.portrait) ? { ...member, portrait: DEFAULT_PORTRAIT } : member,
+    ),
+    scenes: story.scenes.map((scene) =>
+      isLent(scene.backdrop) ? { ...scene, backdrop: DEFAULT_BACKDROP } : scene,
+    ),
+    endings: story.endings.map((ending) =>
+      isLent(ending.backdrop) ? { ...ending, backdrop: DEFAULT_BACKDROP } : ending,
+    ),
+  }
+}

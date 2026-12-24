@@ -45,6 +45,7 @@
     "note": "Talk to the characters out loud or by typing. This story can end {{count}} ways.",
     "remix": "Make this story mine",
     "basedOn": "Based on “{{title}}”",
-    "party": "Play with friends"
+    "party": "Play with friends",
+    "artists": "Art by {{names}}"
   }
 }

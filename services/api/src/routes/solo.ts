@@ -22,7 +22,7 @@ import {
 import type { Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { z } from 'zod'
-import { createStoryVoiceStore } from '../adapters/storyVoiceStore.ts'
+import { createFileStore } from '../adapters/fileStore.ts'
 import { askListener, questionAt } from '../domain/soloJudge.ts'
 import { type Ask, InvalidSoloMoveError, playSoloTurn } from '../domain/soloPlay.ts'
 import {
@@ -101,7 +101,7 @@ export function registerSoloRoutes(
     return mine.signal
   }
   const voiceStore = env.STORY_VOICE_BUCKET
-    ? createStoryVoiceStore(env.STORY_VOICE_BUCKET, fetchFn)
+    ? createFileStore(env.STORY_VOICE_BUCKET, fetchFn)
     : undefined
   const voiceKey = env.VOICE_MODE === 'soniox' ? env.SONIOX_API_KEY : undefined
   const limitTo = (maxSize: number) =>

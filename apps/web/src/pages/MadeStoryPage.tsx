@@ -47,7 +47,13 @@ export function MadeStoryPage() {
   }
   const { story } = loaded
   return (
-    <StoryPoster {...story} note={t('made.note', { count: story.endings })}>
+    <StoryPoster
+      {...story}
+      note={t('made.note', { count: story.endings })}
+      credit={
+        story.artists.length > 0 ? t('made.artists', { names: story.artists.join(', ') }) : null
+      }
+    >
       <SoloPlayLinks storyId={slug} />
       {story.party && (
         <Link

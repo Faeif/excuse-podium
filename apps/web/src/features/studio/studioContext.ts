@@ -1,6 +1,7 @@
 import type { CreatedStory } from '@ep/contracts'
 import type { Edit } from '@ep/contracts/story-edit'
 import { createContext, useContext } from 'react'
+import type { useLibrary } from '../library/libraryApi.ts'
 import type { LineTools } from './useLineTools.ts'
 
 export const STUDIO_TABS = ['chat', 'scenes', 'cast', 'meters', 'endings', 'rules'] as const
@@ -39,6 +40,8 @@ export interface Studio {
   spot: Spot
   goTo: (spot: Partial<Omit<Spot, 'hand'>>) => void
   lineTools: LineTools
+  /** The pictures they brought themselves. */
+  library: ReturnType<typeof useLibrary>
 }
 
 export const StudioContext = createContext<Studio | null>(null)

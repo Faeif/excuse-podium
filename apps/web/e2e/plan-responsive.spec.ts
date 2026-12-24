@@ -6,8 +6,8 @@ const SESSION = {
   session: { id: 's', userId: 'u1' },
 }
 const PLANS = {
-  free: { stories: 3, connectorEdits: 100 },
-  member: { stories: 20, connectorEdits: 1000 },
+  free: { stories: 3, pictures: 20, connectorEdits: 100 },
+  member: { stories: 20, pictures: 200, connectorEdits: 1000 },
 }
 const FREE: PlanView = {
   plan: 'free',

@@ -69,7 +69,11 @@
     "backdrop": "Pick a place",
     "character": "Pick a character",
     "search": "Search by name",
-    "nothing": "Nothing by that name. Try another word."
+    "nothing": "Nothing by that name. Try another word.",
+    "shelf": {
+      "game": "From the game",
+      "own": "Mine"
+    }
   },
   "line": {
     "who": "Who says line {{number}}",
@@ -238,7 +242,8 @@
     "fixEnding": "Fix “{{title}}”",
     "refused": "This story cannot go out yet: it has explicit sexual content, attacks a real person, encourages self-harm or attacks a group of people. Change it and try again, or keep it to play yourself",
     "remix": "Let others make their own version",
-    "remixHint": "They see every line and secret ending. Their page says it came from yours"
+    "remixHint": "They see every line and secret ending. Their page says it came from yours",
+    "pictureGone": "A picture in this story was deleted or is not yours. Swap it and try again."
   },
   "problem": {
     "empty-text": "has empty fields",
@@ -678,5 +683,62 @@
     "try": "Try the whole story",
     "leave": "Clear the selection, or stop directing",
     "help": "Open this list"
+  },
+  "own": {
+    "signIn": "Sign in first. Your pictures stay in your account and work in every story.",
+    "loading": "Opening your library…",
+    "loadFailed": "Your library would not open",
+    "bring": {
+      "character": "+ Bring a character",
+      "place": "+ Bring a place"
+    },
+    "addPoses": "More expressions for {{name}}",
+    "used": "{{used}} of {{limit}} pictures used",
+    "none": {
+      "character": "No characters of your own yet. Bring one you have drawn.",
+      "place": "No places of your own yet. Bring one you have drawn."
+    },
+    "morePoses": "+ Expression",
+    "remove": "Delete",
+    "removeNamed": "Delete {{name}}",
+    "sure": "This cannot be undone",
+    "usedIn": "Used in {{titles}}. Deleting it takes the picture out of there too.",
+    "removeFailed": "Could not delete it. Try again.",
+    "keep": "Keep it",
+    "drop": "Drop your pictures here",
+    "choose": "Choose from this device",
+    "hint": {
+      "character": "A waist-up PNG, WebP or JPG. Drop several at once, one per expression. A file called laugh or angry finds its own place.",
+      "place": "A wide PNG, WebP or JPG. 1536 pixels or more across looks sharpest."
+    },
+    "opening": "Opening the picture…",
+    "unreadable": "This file would not open. Use PNG, WebP or JPG.",
+    "failed": "Not saved yet. Press save again to go on.",
+    "full": "Your picture library is full.",
+    "drag": "Drag to move it",
+    "lineUp": "Drag it over the first picture",
+    "size": "Size",
+    "move": {
+      "x": "Left, right",
+      "y": "Up, down"
+    },
+    "cut": "Remove the background colour",
+    "cutHint": "Only the colour around the character goes",
+    "chooseFor": "Choose the picture for: {{pose}}",
+    "takeOut": "Take out: {{pose}}",
+    "name": {
+      "character": "Character name",
+      "place": "Place name"
+    },
+    "artist": "Drawn by (optional)",
+    "artistHint": "Shown on the story page",
+    "mine": "I drew this, or its owner lets me use it, and it is not a photo of a real person",
+    "whoSees": "Only you can see it until you publish a story with it. An AI then looks at it once to check it suits everyone. People who remix the story do not get this picture.",
+    "save": "Save and use it",
+    "saving": "Saving {{done}}/{{total}}…",
+    "heading": {
+      "character": "Bring your own character",
+      "place": "Bring your own place"
+    }
   }
 }
