@@ -1,7 +1,7 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, onTestFinished, test } from 'vitest'
 import {
   findHardcodedColors,
   findHardcodedThai,
@@ -58,6 +58,7 @@ describe('findHardcodedColors', () => {
 describe('scanDir', () => {
   test('reports offending files, accepts single file path, and ignores tests and other extensions', () => {
     const root = mkdtempSync(join(tmpdir(), 'nohc-'))
+    onTestFinished(() => rmSync(root, { recursive: true }))
     mkdirSync(join(root, 'ui'))
     const card = join(root, 'ui', 'Card.tsx')
     writeFileSync(card, 'const s = { color: "#14110F" }')
@@ -77,6 +78,7 @@ describe('scanDir', () => {
     expect(findHardcodedThai(src)).toEqual([{ line: 2, match: 'เริ่มเกมเลย' }])
 
     const root = mkdtempSync(join(tmpdir(), 'nohc-i18n-'))
+    onTestFinished(() => rmSync(root, { recursive: true }))
     const page = join(root, 'Page.tsx')
     writeFileSync(page, 'export const Page = () => <h1>เลือกตอน</h1>')
     writeFileSync(join(root, 'fakeRoom.ts'), 'export const demo = "บอส"')
@@ -116,6 +118,7 @@ describe('scanDir', () => {
     ])
 
     const root = mkdtempSync(join(tmpdir(), 'nohc-jargon-'))
+    onTestFinished(() => rmSync(root, { recursive: true }))
     const msg = join(root, 'common.json')
     writeFileSync(msg, json)
     const hits = scanDir(root)
