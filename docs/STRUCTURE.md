@@ -26,7 +26,7 @@ infra/                    terraform/, k3s/, proxmox/, cloudbuild.yaml
 migrations/               SQL migrations (เรียงเลข 001_init.sql)
 loadtest/                 k6 scripts (LLM_MODE=mock เสมอ)
 scripts/                  เครื่องมือ repo (CI, merge, assets, tier, no-hardcode)
-docs/                     PLAN, PRODUCT, ARCHITECTURE, SECURITY, ROADMAP, DEMO-RUNBOOK, adr/
+docs/                     PLAN, PRODUCT, ARCHITECTURE, SECURITY, ROADMAP, CREATE-PLAN, DEMO-RUNBOOK, adr/
 ```
 
 หลักแบ่ง: **ตาม feature ไม่ใช่ตามชนิดไฟล์** — แยก `ui/` ไว้เฉพาะ dumb primitives ที่ใช้ร่วมกันระหว่างจอโฮสต์และมือถือ ห้ามทำ barrel file (`index.ts` re-export ทั้งโฟลเดอร์) ข้างใน `apps/web/src/`
