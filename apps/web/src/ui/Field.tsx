@@ -11,7 +11,3 @@ export function Input({ className = '', type, ...props }: ComponentProps<'input'
 export function TextArea({ className = '', ...props }: ComponentProps<'textarea'>) {
   return <textarea className={`${field} ${className}`} {...props} />
 }
-
-export function Select({ className = '', ...props }: ComponentProps<'select'>) {
-  return <select className={`${field} ${className}`} {...props} />
-}

@@ -2,8 +2,9 @@ import { type CreatedStory, CREATED_STORY_LIMITS as LIMITS } from '@ep/contracts
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
+import { Choice } from '../../ui/Choice.tsx'
 import { Input } from '../../ui/Field.tsx'
-import { Choice, Labelled } from './Labelled.tsx'
+import { Labelled } from './Labelled.tsx'
 import type { Edit } from './storyEdit.ts'
 import { useStudioContext } from './studioContext.ts'
 
@@ -45,7 +46,7 @@ export function RulesPanel() {
         value={rules.judge}
         options={(['ai', 'words'] as const).map((value) => ({
           value,
-          text: t(`rules.judges.${value}`),
+          label: t(`rules.judges.${value}`),
         }))}
         onPick={(judge) => edit(patchRules({ judge }))}
       />
@@ -55,7 +56,7 @@ export function RulesPanel() {
         value={rules.strictness}
         options={(['easy', 'normal', 'strict'] as const).map((value) => ({
           value,
-          text: t(`rules.strict.${value}`),
+          label: t(`rules.strict.${value}`),
         }))}
         onPick={(strictness) => edit(patchRules({ strictness }))}
       />
@@ -63,7 +64,7 @@ export function RulesPanel() {
         <Choice
           label={t('rules.rounds')}
           value={ROUNDS[rules.rounds - 1]}
-          options={ROUNDS.map((value) => ({ value, text: value }))}
+          options={ROUNDS.map((value) => ({ value, label: value }))}
           onPick={(value) => edit(patchRules({ rounds: Number(value) }))}
         />
       )}

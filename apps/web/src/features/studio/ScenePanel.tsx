@@ -1,9 +1,10 @@
 import { CREATED_STORY_LIMITS as LIMITS } from '@ep/contracts'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
+import { Choice } from '../../ui/Choice.tsx'
 import { Input } from '../../ui/Field.tsx'
 import { AskEditor } from './AskEditor.tsx'
-import { Choice, Labelled } from './Labelled.tsx'
+import { Labelled } from './Labelled.tsx'
 import { LinesEditor } from './LinesEditor.tsx'
 import { NextPicker } from './OutcomeEditor.tsx'
 import { addSceneAfter, freeId, patchScene, removeScene, setAsks } from './storyEdit.ts'
@@ -43,8 +44,8 @@ export function ScenePanel() {
         label={t('scene.after')}
         value={after.kind}
         options={[
-          { value: 'go', text: t('scene.goesOn') },
-          { value: 'ask', text: t('scene.asks') },
+          { value: 'go', label: t('scene.goesOn') },
+          { value: 'ask', label: t('scene.asks') },
         ]}
         onPick={(kind) => edit(setAsks(id, kind === 'ask', t('scene.defaultPrompt')))}
       />

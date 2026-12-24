@@ -2,12 +2,13 @@ import { CREATED_STORY_LIMITS as LIMITS } from '@ep/contracts'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
 import { Input } from '../../ui/Field.tsx'
+import { Slider } from '../../ui/Slider.tsx'
 import { toPercent } from './ConditionEditor.tsx'
 import { Labelled } from './Labelled.tsx'
 import { addMeter, patchMeter, removeMeter, type StoryMeter } from './storyEdit.ts'
 import { useStudioContext } from './studioContext.ts'
 
-const TONES = ['accent-drama', 'accent-chaos', 'accent-logic'] as const
+const TONES = ['text-drama', 'text-chaos', 'text-logic'] as const
 
 /** What the player is trying to win over, under any name the creator likes. */
 export function MetersPanel() {
@@ -45,19 +46,16 @@ function MeterEditor({ meter, tone }: { meter: StoryMeter; tone: string }) {
         />
       </Labelled>
       {(['start', 'goal'] as const).map((field) => (
-        <Labelled key={field} label={t(`meter.${field}`, { value: toPercent(meter[field]) })}>
-          <input
-            type="range"
-            min={-10}
-            max={10}
-            value={meter[field]}
-            aria-valuetext={String(toPercent(meter[field]))}
-            onChange={(event) =>
-              edit(patchMeter(id, { [field]: Number(event.target.value) }), `${id}-${field}`)
-            }
-            className={`h-11 w-full cursor-pointer ${tone}`}
-          />
-        </Labelled>
+        <Slider
+          key={field}
+          label={t(`meter.${field}`)}
+          min={-10}
+          max={10}
+          value={meter[field]}
+          text={String(toPercent(meter[field]))}
+          tone={tone}
+          onChange={(level) => edit(patchMeter(id, { [field]: level }), `${id}-${field}`)}
+        />
       ))}
       <Button size="sm" variant="ghost" onClick={() => edit(removeMeter(id))}>
         {t('meter.remove')}

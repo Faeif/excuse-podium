@@ -1,6 +1,7 @@
 import type { EpisodeBgmSpec } from '@ep/contracts'
 import { useTranslation } from 'react-i18next'
 import { sanitizePortraitUrl } from '../stage/CastRig.tsx'
+import { Slider } from '../ui/Slider.tsx'
 
 export interface BgmPlayerCardProps {
   spec: EpisodeBgmSpec
@@ -92,25 +93,13 @@ export function BgmPlayerCard({
         </button>
       </div>
 
-      {/* Khui AI-style inline volume slider */}
-      <label className="flex items-center gap-3">
-        <span aria-hidden="true" className="text-label text-cream-dim">
-          {pct === 0 ? '🔇' : '🔊'}
-        </span>
-        <input
-          type="range"
-          min={0}
-          max={100}
-          step={1}
-          value={pct}
-          aria-label={t('bgm.volumeAria')}
-          onChange={(e) => onVolumeChange(Number(e.target.value) / 100)}
-          className="h-11 flex-1 cursor-pointer accent-marquee"
-        />
-        <span className="w-10 text-right font-display text-caption font-bold tabular-nums text-cream-dim">
-          {pct}%
-        </span>
-      </label>
+      <Slider
+        label={t('bgm.volumeAria')}
+        step={5}
+        value={pct}
+        text={`${pct}%`}
+        onChange={(next) => onVolumeChange(next / 100)}
+      />
     </section>
   )
 }

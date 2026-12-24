@@ -1,10 +1,12 @@
 import { FINISH, CREATED_STORY_LIMITS as LIMITS, type StoryOutcome } from '@ep/contracts'
 import { useTranslation } from 'react-i18next'
-import { Select, TextArea } from '../../ui/Field.tsx'
-import { Choice, Labelled } from './Labelled.tsx'
+import { Choice } from '../../ui/Choice.tsx'
+import { TextArea } from '../../ui/Field.tsx'
+import { Picker } from '../../ui/Picker.tsx'
 import { LineHead } from './LinesEditor.tsx'
 import { addSceneAfter, freeId } from './storyEdit.ts'
 import { useStudioContext } from './studioContext.ts'
+import { Thumb } from './Thumb.tsx'
 
 const SWINGS = [
   { value: 'way-down', amount: -3 },
@@ -50,7 +52,7 @@ export function OutcomeEditor<T extends StoryOutcome>({
           key={id}
           label={label || t('empty.name')}
           value={swingOf(change[id] ?? 0)}
-          options={SWINGS.map(({ value }) => ({ value, text: t(`swing.${value}`) }))}
+          options={SWINGS.map(({ value }) => ({ value, label: t(`swing.${value}`) }))}
           onPick={(value) => {
             const amount = SWINGS.find((swing) => swing.value === value)?.amount ?? 0
             onChange({ ...outcome, change: { ...change, [id]: amount } })
@@ -111,24 +113,29 @@ export function NextPicker({
   const { t } = useTranslation('studio')
   const isFull = story.scenes.length >= LIMITS.scenes
   return (
-    <Labelled label={t('outcome.next')}>
-      <Select
+    <div className="flex min-w-0 flex-col gap-1">
+      <span aria-hidden="true" className="font-display text-caption font-bold text-cream-dim">
+        {t('outcome.next')}
+      </span>
+      <Picker
+        label={t('outcome.next')}
         value={value}
-        onChange={(event) => {
-          if (event.target.value !== NEW_SCENE) return onPick(event.target.value)
+        options={[
+          { value: FINISH, label: t('outcome.finish') },
+          ...story.scenes.map(({ id, name, backdrop }, index) => ({
+            value: id,
+            label: `${index + 1}. ${name || t('map.scene', { number: index + 1 })}`,
+            picture: <Thumb id={backdrop} isPlace />,
+          })),
+          ...(isFull ? [] : [{ value: NEW_SCENE, label: t('outcome.newScene') }]),
+        ]}
+        onPick={(next) => {
+          if (next !== NEW_SCENE) return onPick(next)
           const id = freeId(story, 'scene')
           edit(addSceneAfter(scene, id, '', false))
           onPick(id)
         }}
-      >
-        <option value={FINISH}>{t('outcome.finish')}</option>
-        {story.scenes.map(({ id, name }, index) => (
-          <option key={id} value={id}>
-            {`${index + 1}. ${name || t('map.scene', { number: index + 1 })}`}
-          </option>
-        ))}
-        {!isFull && <option value={NEW_SCENE}>{t('outcome.newScene')}</option>}
-      </Select>
-    </Labelled>
+      />
+    </div>
   )
 }

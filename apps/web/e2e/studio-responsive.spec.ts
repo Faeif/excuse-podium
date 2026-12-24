@@ -201,3 +201,50 @@ test('any built-in story opens whole, ready to change', async ({ page }) => {
     })
   }
 })
+
+test('every choice is a tap, a drag or a list of our own', async ({ page }) => {
+  const stored = await account(page)
+  await page.goto('/create/new?lang=th')
+  const shot = async (name: string) => {
+    if (!process.env.SHOT_DIR) return
+    const { width = 0 } = page.viewportSize() ?? {}
+    await page.screenshot({ path: `${process.env.SHOT_DIR}/${name}-${width}.png` })
+  }
+
+  const speaker = page.getByRole('group', { name: 'ใครพูดบทที่ 1' })
+  await speaker.getByRole('button', { name: 'ผู้เล่น' }).click()
+  await expect(speaker.getByRole('button', { name: 'ผู้เล่น' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await page.getByLabel('บทที่ 1', { exact: true }).fill('ผมไม่ได้กิน')
+  await shot('speaker')
+
+  const next = page.getByRole('button', { name: /^แล้วไปที่:/ }).first()
+  await next.click()
+  const list = page.getByRole('dialog', { name: 'แล้วไปที่' })
+  await expect(list.getByRole('button', { pressed: true })).toBeFocused()
+  await shot('next-scene')
+  await page.keyboard.press('Escape')
+  await expect(list).toBeHidden()
+  await expect(next).toBeFocused()
+  await next.click()
+  await list.getByRole('button', { name: '+ สร้างฉากใหม่' }).click()
+  await expect(list).toBeHidden()
+  await expect(next).toHaveAccessibleName(/ฉาก 2/)
+
+  await tab(page, 'ฉากจบ').click()
+  const level = page.getByRole('slider', { name: 'ค่า' })
+  const before = Number(await level.inputValue())
+  await page.getByRole('button', { name: 'เพิ่มค่า' }).click()
+  await expect(level).toHaveValue(String(before + 1))
+  await level.press('ArrowRight')
+  await page.getByRole('button', { name: 'ย้อนกลับ' }).click()
+  await expect(level).toHaveValue(String(before))
+  await page.getByRole('button', { name: 'เพิ่มค่า' }).click()
+  await page.getByRole('button', { name: 'ไม่เกิน' }).click()
+  await shot('condition')
+  await expect.poll(() => stored()?.endings[0]?.when?.meters[0]).toMatchObject({ max: before + 1 })
+  await expect(page.locator('select')).toHaveCount(0)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+})

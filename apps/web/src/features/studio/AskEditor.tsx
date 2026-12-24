@@ -2,7 +2,8 @@ import { CREATED_STORY_LIMITS as LIMITS, type StoryOutcome } from '@ep/contracts
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
-import { Input, Select } from '../../ui/Field.tsx'
+import { Choice } from '../../ui/Choice.tsx'
+import { Input } from '../../ui/Field.tsx'
 import { ConditionEditor } from './ConditionEditor.tsx'
 import { Labelled } from './Labelled.tsx'
 import { OutcomeEditor } from './OutcomeEditor.tsx'
@@ -16,8 +17,10 @@ import {
   setSay,
 } from './storyEdit.ts'
 import { useStudioContext } from './studioContext.ts'
+import { Thumb } from './Thumb.tsx'
 import { TryExcuse } from './TryExcuse.tsx'
 
+const NONE = ''
 const TONES = ['sweet', 'playful', 'risky', 'bold'] as const
 const fold =
   'group rounded-md border-2 border-cream/15 bg-ink-soft open:border-cream/40 [&>div]:flex [&>div]:flex-col [&>div]:gap-3 [&>div]:p-3 [&>div]:pt-0'
@@ -88,21 +91,15 @@ function OptionEditor({
             onChange={(event) => patch({ label: event.target.value }, `${id}-label`)}
           />
         </Labelled>
-        <Labelled label={t('ask.tone')}>
-          <Select
-            value={tone ?? ''}
-            onChange={(event) =>
-              patch({ tone: (event.target.value || undefined) as Option['tone'] })
-            }
-          >
-            <option value="">{t('ask.noTone')}</option>
-            {TONES.map((value) => (
-              <option key={value} value={value}>
-                {t(`tone.${value}`, { ns: 'solo' })}
-              </option>
-            ))}
-          </Select>
-        </Labelled>
+        <Choice
+          label={t('ask.tone')}
+          value={tone ?? NONE}
+          options={[
+            { value: NONE, label: t('ask.noTone') },
+            ...TONES.map((value) => ({ value, label: t(`tone.${value}`, { ns: 'solo' }) })),
+          ]}
+          onPick={(next) => patch({ tone: next === NONE ? undefined : next })}
+        />
         <OutcomeEditor
           scene={scene}
           outcome={option}
@@ -115,7 +112,7 @@ function OptionEditor({
           label={t('ask.needs')}
           value={needs}
           except={id}
-          onChange={(next) => patch({ needs: next })}
+          onChange={(next, field) => patch({ needs: next }, field && `${id}-${field}`)}
         />
         <Button size="sm" variant="ghost" onClick={() => edit(removeOption(scene, id))}>
           {t('ask.remove')}
@@ -141,22 +138,21 @@ function SayEditor({ scene, ask }: { scene: string; ask: Ask }) {
   }
   return (
     <div className="flex flex-col gap-3 rounded-card border-3 border-drama bg-ink-soft p-3">
-      <Labelled label={t('say.heading')}>
-        <Select
-          value={say?.to ?? ''}
-          onChange={(event) => {
-            const to = event.target.value
-            edit(setSay(scene, to ? { ...(say ?? turnOn(to)), to } : undefined))
-          }}
-        >
-          <option value="">{t('say.off')}</option>
-          {story.cast.map(({ id, name }) => (
-            <option key={id} value={id}>
-              {t('say.to', { name: name || t('empty.name') })}
-            </option>
-          ))}
-        </Select>
-      </Labelled>
+      <Choice
+        label={t('say.heading')}
+        value={say?.to ?? NONE}
+        options={[
+          { value: NONE, label: t('say.off') },
+          ...story.cast.map(({ id, name, portrait }) => ({
+            value: id,
+            label: t('say.to', { name: name || t('empty.name') }),
+            picture: <Thumb id={portrait} />,
+          })),
+        ]}
+        onPick={(to) =>
+          edit(setSay(scene, to === NONE ? undefined : { ...(say ?? turnOn(to)), to }))
+        }
+      />
       {say && (
         <>
           {(['believed', 'doubted'] as const).map((side) => (

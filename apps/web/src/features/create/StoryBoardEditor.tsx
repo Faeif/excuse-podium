@@ -7,7 +7,8 @@ import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
-import { Input, Select } from '../../ui/Field.tsx'
+import { Input } from '../../ui/Field.tsx'
+import { Picker } from '../../ui/Picker.tsx'
 import { Pill } from '../../ui/Pill.tsx'
 
 export interface StoryBoardEditorProps {
@@ -208,27 +209,23 @@ export function StoryBoardEditor({ blocks, blockTitles, onChange }: StoryBoardEd
                       ? (['a'] as const)
                       : []
                   ).map((slotKey, slotIdx) => (
-                    <label
-                      htmlFor={`next-${node.id}-${slotIdx}`}
+                    <div
                       key={`${node.id}-next-${slotKey}`}
                       className="flex flex-col gap-1 text-micro text-cream-dim"
                     >
-                      <span>{t('wizard.connectTo')}</span>
-                      <Select
-                        id={`next-${node.id}-${slotIdx}`}
+                      <span aria-hidden="true">{t('wizard.connectTo')}</span>
+                      <Picker
+                        label={t('wizard.connectTo')}
                         value={node.nextBlockIds[slotIdx] ?? ''}
-                        onChange={(e) => updateNext(node.id, slotIdx, e.target.value)}
-                      >
-                        <option value="">—</option>
-                        {blocks
-                          .filter((candidate) => candidate.id !== node.id)
-                          .map((candidate) => (
-                            <option key={candidate.id} value={candidate.id}>
-                              {blockTitles[candidate.id] ?? candidate.id}
-                            </option>
-                          ))}
-                      </Select>
-                    </label>
+                        options={[
+                          { value: '', label: '—' },
+                          ...blocks
+                            .filter((candidate) => candidate.id !== node.id)
+                            .map(({ id }) => ({ value: id, label: blockTitles[id] ?? id })),
+                        ]}
+                        onPick={(next) => updateNext(node.id, slotIdx, next)}
+                      />
+                    </div>
                   ))}
 
                   {isBroken && node.kind !== 'ending' && (

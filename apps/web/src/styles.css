@@ -38,3 +38,34 @@
     @apply scroll-pt-20 scroll-pb-28 md:scroll-pb-10;
   }
 }
+
+/* One look for every slider. The lit side takes the text colour of the slider. */
+@utility slider {
+  @apply h-11 cursor-pointer appearance-none bg-transparent;
+  --slider-track: linear-gradient(
+    to right,
+    currentColor var(--slider-at),
+    var(--color-ink) var(--slider-at)
+  );
+  &[data-lit="above"] {
+    --slider-track: linear-gradient(
+      to right,
+      var(--color-ink) var(--slider-at),
+      currentColor var(--slider-at)
+    );
+  }
+  &::-webkit-slider-runnable-track {
+    @apply h-3 rounded-pill border-2 border-cream/30;
+    background: var(--slider-track) border-box no-repeat;
+  }
+  &::-moz-range-track {
+    @apply h-3 rounded-pill border-2 border-cream/30;
+    background: var(--slider-track) border-box no-repeat;
+  }
+  &::-webkit-slider-thumb {
+    @apply -mt-2.5 size-7 appearance-none rounded-pill border-3 border-ink bg-cream;
+  }
+  &::-moz-range-thumb {
+    @apply size-7 rounded-pill border-3 border-ink bg-cream;
+  }
+}
