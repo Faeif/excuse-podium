@@ -129,8 +129,11 @@ test('players see the effect over the stage, and it answers their touch', async 
   const middle = (page.viewportSize()?.width ?? 0) / 2
   const seen = () => colourAt(page, middle, 100)
   await expect.poll(seen).toBe('red')
-  await page.locator('main').dispatchEvent('pointerdown', { clientX: middle, clientY: 100 })
-  await expect.poll(seen).toBe('blue')
+  // The page asks for the story twice while developing, and the second answer begins the line again.
+  await expect(async () => {
+    await page.locator('main').dispatchEvent('pointerdown', { clientX: middle, clientY: 100 })
+    expect(await seen()).toBe('blue')
+  }).toPass({ timeout: 15_000 })
 })
 
 test('who asked for less motion gets no effects of strangers', async ({ page }) => {
