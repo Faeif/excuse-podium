@@ -8,8 +8,10 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { Button, buttonClass } from '../../ui/Button.tsx'
+import { Switch } from '../../ui/Switch.tsx'
 import { publishMyStory } from '../create/madeStories.ts'
 import { PublishedCard } from '../create/PublishedCard.tsx'
+import { SaveRejected } from '../create/savedEpisodes.ts'
 import { loginPath } from '../entry/returnPath.ts'
 import { type Spot, useStudioContext } from './studioContext.ts'
 
@@ -27,8 +29,9 @@ interface PublishDialogProps {
 export function PublishDialog(props: PublishDialogProps) {
   const { problems, saved, signedIn, persist, onPublished, onPlay, onClose } = props
   const { t } = useTranslation('studio')
+  const { story, edit } = useStudioContext()
   const dialog = useRef<HTMLDialogElement>(null)
-  const [state, setState] = useState<'idle' | 'publishing' | 'failed' | 'done'>('idle')
+  const [state, setState] = useState<'idle' | 'publishing' | 'failed' | 'refused' | 'done'>('idle')
   useEffect(() => dialog.current?.showModal(), [])
   const isWritten = problems.length === 0
   const publish = async () => {
@@ -38,8 +41,8 @@ export function PublishDialog(props: PublishDialogProps) {
     try {
       onPublished(await publishMyStory(current.id))
       setState('done')
-    } catch {
-      setState('failed')
+    } catch (error) {
+      setState(error instanceof SaveRejected && error.status === 422 ? 'refused' : 'failed')
     }
   }
   return (
@@ -76,9 +79,13 @@ export function PublishDialog(props: PublishDialogProps) {
               </Link>
             </Check>
           )}
-          {state === 'failed' && (
+          <Switch isOn={story.remix} onChange={(remix) => edit((now) => ({ ...now, remix }))}>
+            <strong className="block font-display text-label">{t('publish.remix')}</strong>
+            <span className="text-caption text-cream-dim">{t('publish.remixHint')}</span>
+          </Switch>
+          {(state === 'failed' || state === 'refused') && (
             <p role="alert" className="text-label font-bold text-onair">
-              {t('publish.failed')}
+              {t(`publish.${state}`)}
             </p>
           )}
           <Button

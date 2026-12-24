@@ -195,6 +195,8 @@ export const SoloState = z
     /** The argument going on right now, if the listener has not made up their mind. */
     talk: SoloTalk.optional(),
     version: StoryVersion.optional(),
+    /** This one time of playing it, so that a creator can see where people stop. */
+    play: z.uuid().optional(),
   })
   .strict()
 export type SoloState = z.infer<typeof SoloState>
@@ -308,6 +310,8 @@ export const SoloTurnResponse = z
           text: z.string(),
           /** How many endings the story has. */
           total: z.number().int().positive().optional(),
+          /** The player may take the story and change it into their own. */
+          canRemix: z.literal(true).optional(),
         })
         .strict(),
     ]),

@@ -138,6 +138,13 @@ export const CreatedStory = z
     endings: z.array(CreatedEnding).min(1).max(LIMITS.endings),
     words: StoryWords.prefault({}),
     rules: StoryRules.prefault({}),
+    /** Others may start their own story from this one, and then see all of it, secrets included. */
+    remix: z.boolean().default(false),
+    /** The story this one was started from. */
+    basedOn: z
+      .object({ slug: Slug, title: z.string().max(LIMITS.title) })
+      .strict()
+      .optional(),
   })
   .strict()
 export type CreatedStory = z.infer<typeof CreatedStory>

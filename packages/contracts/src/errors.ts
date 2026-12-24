@@ -10,6 +10,7 @@ export const ApiErrorCode = z.enum([
   'ROOM_FULL',
   'INVALID_ROOM_TOKEN',
   'QUOTA_EXCEEDED',
+  'CONTENT_REFUSED',
   'ALREADY_VOTED',
   'INVALID_PHASE',
   'RATE_LIMITED',

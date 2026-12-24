@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from 'node:util'
 import {
   CreatedStory,
   DRAFT_VERSION,
@@ -11,7 +12,8 @@ import { bodyLimit } from 'hono/body-limit'
 import type { Pool, PoolClient } from 'pg'
 import { z } from 'zod'
 import { withUserScope } from '../adapters/postgres.ts'
-import { checkSafeText } from '../domain/textSafety.ts'
+import { countPlays, recordTurn } from '../adapters/storyPlays.ts'
+import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
 import type { AccountRouteDeps } from './account.ts'
 
@@ -19,6 +21,9 @@ export const MAX_STORIES_PER_USER = 50
 /** Older versions go, and only someone who stopped halfway through one of them has to start over. */
 const VERSIONS_KEPT = 20
 const MAX_STORY_BYTES = 1_000_000
+/** Each one has an AI read the whole story. */
+const PUBLISHES_PER_HOUR = 20
+const HOUR_MS = 60 * 60_000
 
 const uuid = (input: unknown) => {
   const parsed = z.uuid().safeParse(input)
@@ -37,7 +42,6 @@ const savedStory = (row: Record<string, unknown>): SavedStory => ({
 async function readStory(c: Context): Promise<CreatedStory> {
   const story = CreatedStory.safeParse(await c.req.json().catch(() => null))
   if (!story.success) throw new AppError(400, 'BAD_REQUEST')
-  if (checkSafeText(JSON.stringify(story.data))) throw new AppError(422, 'BAD_REQUEST')
   return story.data
 }
 
@@ -70,8 +74,8 @@ async function listStories(db: PoolClient, user: string): Promise<StoryCard[]> {
   return rows.map(({ updated_at, ...card }) => ({ ...card, updatedAt: updated_at.toISOString() }))
 }
 
-/** Publishing the same draft twice changes nothing. */
-async function publish(db: PoolClient, user: string, id: string): Promise<SavedStory> {
+/** The story as saved, and whether it is out already just like this. */
+async function readyToPublish(db: PoolClient, user: string, id: string) {
   const { rows } = await db.query(
     `SELECT s.*, v.story IS NOT DISTINCT FROM s.draft AS unchanged FROM created_stories s
      LEFT JOIN created_story_versions v ON v.slug=s.slug AND v.version=s.version
@@ -81,10 +85,23 @@ async function publish(db: PoolClient, user: string, id: string): Promise<SavedS
   const row = rows[0]
   if (!row) throw new AppError(404, 'NOT_FOUND')
   const saved = savedStory(row)
-  if (row.unchanged) return saved
-  if (!saved.finished || findStoryProblems(saved.draft).length > 0) {
+  if (!row.unchanged && (!saved.finished || findStoryProblems(saved.draft).length > 0)) {
     throw new AppError(422, 'BAD_REQUEST')
   }
+  return { saved, isOut: row.unchanged as boolean }
+}
+
+/** Publishing the same draft twice changes nothing. */
+async function publish(
+  db: PoolClient,
+  user: string,
+  id: string,
+  checked: CreatedStory,
+): Promise<SavedStory> {
+  const { saved, isOut } = await readyToPublish(db, user, id)
+  if (isOut) return saved
+  // Saved again while it was being checked, so this is not the story that passed.
+  if (!isDeepStrictEqual(saved.draft, checked)) throw new AppError(409, 'BAD_REQUEST')
   const version = (saved.version ?? 0) + 1
   await db.query(
     'INSERT INTO created_story_versions(story_id,author_id,slug,version,story) VALUES($1,$2,$3,$4,$5)',
@@ -140,6 +157,21 @@ export function createdStorySource(
       if (!story || findStoryProblems(story).length > 0) return null
       return { story, version }
     },
+    /** For someone about to change it into their own. Its creator has to allow that. */
+    async copy(user: string, slug: string): Promise<CreatedStory | null> {
+      if (!z.uuid().safeParse(slug).success) return null
+      const published = await findPublishedStory(pool, slug)
+      if (!published?.story.remix) return null
+      const { story } = published
+      await withUserScope(pool, user, (db) =>
+        db.query('INSERT INTO story_remixers(slug,user_id) VALUES($1,$2) ON CONFLICT DO NOTHING', [
+          slug,
+          user,
+        ]),
+      )
+      return { ...story, basedOn: { slug, title: story.title } }
+    },
+    recordTurn: (turn: Parameters<typeof recordTurn>[1]) => recordTurn(pool, turn),
     async finishDraft(req: Request, slug: string) {
       const user = await getUserId(req)
       if (user) await markFinished(pool, user, slug)
@@ -149,7 +181,7 @@ export function createdStorySource(
 export type CreatedStorySource = ReturnType<typeof createdStorySource>
 
 function toPoster(slug: string, story: CreatedStory): StoryPoster {
-  const { locale, title, tagline, cast, scenes, endings } = story
+  const { locale, title, tagline, cast, scenes, endings, remix, basedOn } = story
   return {
     slug,
     locale,
@@ -158,15 +190,22 @@ function toPoster(slug: string, story: CreatedStory): StoryPoster {
     backdrop: scenes[0]?.backdrop as string,
     cast: cast.map(({ id, name, portrait, about }) => ({ id, name, portrait, about })),
     endings: endings.length,
+    remix,
+    basedOn,
   }
 }
 
-type Deps = Pick<AccountRouteDeps, 'pool' | 'getAuthUserId'> & { createEnabled: boolean }
+type Deps = Pick<AccountRouteDeps, 'pool' | 'getAuthUserId'> & {
+  createEnabled: boolean
+  /** Why a story may not go out to everyone, or nothing. */
+  whyNot: (story: CreatedStory, requestId: string) => Promise<string | null>
+}
 
 export function registerCreatedStoryRoutes<E extends { Variables: { requestId: string } }>(
   app: Hono<E>,
-  { pool, getAuthUserId, createEnabled }: Deps,
+  { pool, getAuthUserId, createEnabled, whyNot }: Deps,
 ): void {
+  const publishLimiter = new SlidingWindowLimiter(PUBLISHES_PER_HOUR, HOUR_MS)
   async function asCreator<T>(c: Context, run: (db: PoolClient, user: string) => Promise<T>) {
     const user = await getAuthUserId?.(c.req.raw)
     if (!user) throw new AppError(401, 'UNAUTHORIZED')
@@ -202,6 +241,18 @@ export function registerCreatedStoryRoutes<E extends { Variables: { requestId: s
     })
     return c.json(saved)
   })
+  app.get('/api/my-stories/:id/plays', async (c) => {
+    const id = uuid(c.req.param('id'))
+    const plays = await asCreator(c, async (db, user) => {
+      const { rows } = await db.query(
+        'SELECT slug,draft FROM created_stories WHERE id=$1 AND author_id=$2',
+        [id, user],
+      )
+      const { slug, draft } = found(rows[0])
+      return countPlays(db, slug, CreatedStory.parse(draft))
+    })
+    return c.json(plays)
+  })
   app.put('/api/my-stories/:id', limitBody, async (c) => {
     const id = uuid(c.req.param('id'))
     const draft = await readStory(c)
@@ -228,7 +279,15 @@ export function registerCreatedStoryRoutes<E extends { Variables: { requestId: s
   app.post('/api/my-stories/:id/publish', async (c) => {
     if (!createEnabled) throw new AppError(403, 'FORBIDDEN')
     const id = uuid(c.req.param('id'))
-    return c.json(await asCreator(c, (db, user) => publish(db, user, id)))
+    const { saved, isOut, user } = await asCreator(c, async (db, user) => ({
+      ...(await readyToPublish(db, user, id)),
+      user,
+    }))
+    if (isOut) return c.json(saved)
+    if (!publishLimiter.allow(user)) throw new AppError(429, 'RATE_LIMITED')
+    // Asked in between two transactions, so a slow AI never keeps a connection busy.
+    if (await whyNot(saved.draft, c.get('requestId'))) throw new AppError(422, 'CONTENT_REFUSED')
+    return c.json(await asCreator(c, (db) => publish(db, user, id, saved.draft)))
   })
   app.get('/api/shared-stories/:slug', async (c) => {
     if (!pool) throw new AppError(503, 'INTERNAL_ERROR')

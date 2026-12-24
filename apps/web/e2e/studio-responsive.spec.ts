@@ -248,3 +248,34 @@ test('every choice is a tap, a drag or a list of our own', async ({ page }) => {
   await expect(page.locator('select')).toHaveCount(0)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
 })
+
+test('a creator sees where players leave a published story', async ({ page }) => {
+  await account(page)
+  const card = {
+    id: ID,
+    slug: SLUG,
+    title: 'เค้กวันเกิดแม่',
+    backdrop: 'backdrop.dorm-kitchen',
+    finished: true,
+    version: 1,
+    updatedAt: '2026-12-24T00:00:00.000Z',
+  }
+  await page.route('**/api/my-stories', (route) => route.fulfill({ json: [card] }))
+  await page.route('**/api/my-stories/*/plays', (route) =>
+    route.fulfill({
+      json: {
+        plays: 12,
+        finished: 7,
+        remixes: 2,
+        endings: [{ id: 'end', name: 'แม่ให้อภัย', count: 7 }],
+        stops: [{ id: 'kitchen', name: 'ห้องครัว', count: 5 }],
+      },
+    }),
+  )
+  await page.goto('/create')
+  await page.getByRole('button', { name: 'คนเล่นถึงไหน' }).click()
+  const dialog = page.getByRole('dialog', { name: 'เค้กวันเกิดแม่' })
+  await expect(dialog.getByText('เล่น 12 ครั้ง · เล่นจนจบ 58%')).toBeVisible()
+  await expect(dialog.getByRole('progressbar', { name: 'ห้องครัว' })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+})

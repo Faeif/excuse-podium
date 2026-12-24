@@ -74,13 +74,18 @@ export function SoloEnding({ storyId, home, isDraft, ending, isNew, onRestart }:
           </span>
         </Link>
       )}
-      <div className="flex w-full max-w-md flex-col gap-3 sm:flex-row sm:justify-center">
+      <div className="flex w-full max-w-2xl flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
         <Button size="lg" onClick={onRestart}>
           {t('again')}
         </Button>
         <Link href={home} className={buttonClass(isDraft ? 'danger' : 'secondary', 'lg')}>
           {t(isDraft ? 'draft.back' : 'seeEndings')}
         </Link>
+        {ending.canRemix && (
+          <Link href={`/create/new?from=${storyId}`} className={buttonClass('secondary', 'lg')}>
+            {t('remix')}
+          </Link>
+        )}
       </div>
     </section>
   )
