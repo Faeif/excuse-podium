@@ -37,13 +37,6 @@ function makeEnv(extra: Record<string, string> = {}) {
     LIVE_MODE: 'on',
     STRIPE_SECRET_KEY: 'sk_test_mock_key',
     STRIPE_WEBHOOK_SECRET: WEBHOOK_SECRET,
-    STRIPE_PRICE_FIRST_29: 'price_first_29',
-    STRIPE_PRICE_MIC_39: 'price_mic_39',
-    STRIPE_PRICE_SMOOTH_79: 'price_smooth_79',
-    STRIPE_PRICE_LEGEND_149: 'price_legend_149',
-    STRIPE_PRICE_SHOWRUNNER_299: 'price_showrunner_299',
-    STRIPE_PRICE_MOGUL_599: 'price_mogul_599',
-    STRIPE_PRICE_PASS_99: 'price_pass_99',
     ...extra,
   })
 }
@@ -266,6 +259,9 @@ describe('Coin Wallet Ledger & Stripe Billing (THB + USD)', () => {
     expect(coJson.paymentMethods).toEqual(['promptpay'])
     expect(capturedBody).toContain('payment_method_types%5B0%5D=promptpay')
     expect(capturedBody).not.toContain('card')
+    const order = new URLSearchParams(capturedBody)
+    expect(order.get('line_items[0][price_data][unit_amount]')).toBe('2900')
+    expect(order.get('line_items[0][price_data][product_data][name]')).toContain('300 เหรียญ')
 
     // 2. Stripe Webhook delivers checkout.session.completed (no Origin header!)
     const eventPayload = JSON.stringify({
@@ -336,5 +332,88 @@ describe('Coin Wallet Ledger & Stripe Billing (THB + USD)', () => {
     expect(vnJson.spent).toBe(COIN_COSTS.voiceNote)
     expect(vnJson.voiceNoteAudioUrl).toMatch(/^data:audio\/mpeg;base64,/)
     expect(vnJson.wallet.totalBalance).toBe(398)
+  })
+
+  describe('membership', () => {
+    const about = { user_id: 'player:p_coin_1', pack_id: 'pass_99' }
+    const token = makeToken('p_coin_1', 'R329')
+    const HEADERS = { origin: 'http://localhost:5173', authorization: `Bearer ${token}` }
+
+    function appWith(answers: Record<string, unknown> = {}) {
+      const asked: { path: string; method: string; body: URLSearchParams }[] = []
+      const walletStore = new InMemoryWalletStore()
+      const app = createApp({
+        env: makeEnv(),
+        logger: createLogger('silent'),
+        checkPostgres: async () => ({ ok: true, rttMs: 1 }),
+        checkRedis: async () => ({ ok: true, rttMs: 1 }),
+        authHandler: () => new Response('ok'),
+        billing: { walletStore },
+        fetchFn: async (input, init) => {
+          const { pathname, searchParams } = new URL(String(input))
+          const path = pathname.replace('/v1/', '')
+          const method = init?.method ?? 'GET'
+          const body = method === 'GET' ? searchParams : new URLSearchParams(String(init?.body))
+          asked.push({ path, method, body })
+          return Response.json(answers[`${method} ${path}`] ?? { data: [] })
+        },
+      })
+      const tell = async (id: string, type: string, object: unknown) => {
+        const body = JSON.stringify({ id, type, data: { object } })
+        const headers = { 'stripe-signature': makeStripeSig(body, WEBHOOK_SECRET) }
+        const answer = await app.request('/api/billing/webhook', { method: 'POST', headers, body })
+        return (await answer.json()) as { applied: boolean }
+      }
+      return { app, asked, tell, walletStore }
+    }
+    const invoice = (id: string) => ({ id, parent: { subscription_details: { metadata: about } } })
+
+    test('every paid month gives the coins once, the first one included', async () => {
+      const { tell, walletStore } = appWith()
+      const before = (await walletStore.getOrInitWallet('player:p_coin_1')).paidBalance
+      const checkout = { id: 'cs_1', payment_status: 'paid', metadata: about }
+      expect((await tell('evt_1', 'checkout.session.completed', checkout)).applied).toBe(false)
+      expect((await tell('evt_2', 'invoice.paid', invoice('in_1'))).applied).toBe(true)
+      expect((await tell('evt_2', 'invoice.paid', invoice('in_1'))).applied).toBe(false)
+      const first = await walletStore.getOrInitWallet('player:p_coin_1')
+      expect((await tell('evt_3', 'invoice.paid', invoice('in_2'))).applied).toBe(true)
+      const second = await walletStore.getOrInitWallet('player:p_coin_1')
+
+      expect(first.paidBalance - before).toBeGreaterThanOrEqual(300)
+      expect(second.paidBalance - first.paidBalance).toBeGreaterThanOrEqual(300)
+      const longer =
+        Date.parse(second.passActiveUntil ?? '') - Date.parse(first.passActiveUntil ?? '')
+      expect(longer).toBe(31 * 86_400_000)
+    })
+
+    test('a member gets to the page where they can cancel', async () => {
+      const { app, asked } = appWith({
+        'GET subscriptions/search': {
+          data: [
+            { id: 'sub_old', customer: 'cus_old', status: 'canceled' },
+            { id: 'sub_1', customer: 'cus_1', status: 'active' },
+          ],
+        },
+        'POST billing_portal/configurations': { id: 'bpc_1' },
+        'POST billing_portal/sessions': { url: 'https://billing.stripe.com/p/session/1' },
+      })
+      const answer = await app.request('/api/billing/membership', {
+        method: 'POST',
+        headers: HEADERS,
+      })
+      expect(await answer.json()).toEqual({ url: 'https://billing.stripe.com/p/session/1' })
+      const settings = asked.find(({ method, path }) => method === 'POST' && /config/.test(path))
+      expect(settings?.body.get('features[subscription_cancel][enabled]')).toBe('true')
+      expect(asked.at(-1)?.body.get('customer')).toBe('cus_1')
+    })
+
+    test('there is no such page without a membership', async () => {
+      const { app } = appWith()
+      const answer = await app.request('/api/billing/membership', {
+        method: 'POST',
+        headers: HEADERS,
+      })
+      expect(answer.status).toBe(404)
+    })
   })
 })

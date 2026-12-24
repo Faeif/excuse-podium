@@ -1,10 +1,12 @@
 import type { Hono } from 'hono'
 import type { Pool, PoolClient } from 'pg'
 import { withUserScope } from '../adapters/postgres.ts'
+import { endMemberships, type StripeAccess } from '../adapters/stripe.ts'
 import { AppError } from '../lib/errors.ts'
 
 export type AccountRouteDeps = {
   pool?: Pool
+  stripe?: StripeAccess
   getAuthUserId?: (req: Request) => Promise<string | null>
 }
 
@@ -184,6 +186,8 @@ export function registerAccountRoutes<E extends { Variables: { requestId: string
     if (!userId) throw new AppError(401, 'UNAUTHORIZED')
     if (!deps.pool) throw new AppError(503, 'INTERNAL_ERROR')
 
+    // First: when this fails nothing is gone yet, and it can be tried again.
+    if (deps.stripe) await endMemberships(deps.stripe, userId)
     const deletedCounts = await deleteAllUserAccountData(deps.pool, userId)
     return c.json({ deleted: true, deletedCounts })
   })

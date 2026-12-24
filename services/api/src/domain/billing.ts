@@ -54,14 +54,6 @@ export interface CoinPackSpec {
   promptpayOnlyThb: boolean
   popular: boolean
   bestValue: boolean
-  priceEnvKey:
-    | 'STRIPE_PRICE_FIRST_29'
-    | 'STRIPE_PRICE_MIC_39'
-    | 'STRIPE_PRICE_SMOOTH_79'
-    | 'STRIPE_PRICE_LEGEND_149'
-    | 'STRIPE_PRICE_SHOWRUNNER_299'
-    | 'STRIPE_PRICE_MOGUL_599'
-    | 'STRIPE_PRICE_PASS_99'
 }
 
 export const COIN_PACKS: readonly CoinPackSpec[] = [
@@ -82,7 +74,6 @@ export const COIN_PACKS: readonly CoinPackSpec[] = [
     promptpayOnlyThb: true,
     popular: false,
     bestValue: false,
-    priceEnvKey: 'STRIPE_PRICE_FIRST_29',
   },
   {
     id: 'mic_39',
@@ -101,7 +92,6 @@ export const COIN_PACKS: readonly CoinPackSpec[] = [
     promptpayOnlyThb: true,
     popular: false,
     bestValue: false,
-    priceEnvKey: 'STRIPE_PRICE_MIC_39',
   },
   {
     id: 'smooth_79',
@@ -120,7 +110,6 @@ export const COIN_PACKS: readonly CoinPackSpec[] = [
     promptpayOnlyThb: true,
     popular: false,
     bestValue: false,
-    priceEnvKey: 'STRIPE_PRICE_SMOOTH_79',
   },
   {
     id: 'legend_149',
@@ -139,7 +128,6 @@ export const COIN_PACKS: readonly CoinPackSpec[] = [
     promptpayOnlyThb: false,
     popular: true,
     bestValue: false,
-    priceEnvKey: 'STRIPE_PRICE_LEGEND_149',
   },
   {
     id: 'showrunner_299',
@@ -158,7 +146,6 @@ export const COIN_PACKS: readonly CoinPackSpec[] = [
     promptpayOnlyThb: false,
     popular: false,
     bestValue: false,
-    priceEnvKey: 'STRIPE_PRICE_SHOWRUNNER_299',
   },
   {
     id: 'mogul_599',
@@ -177,7 +164,6 @@ export const COIN_PACKS: readonly CoinPackSpec[] = [
     promptpayOnlyThb: false,
     popular: false,
     bestValue: true,
-    priceEnvKey: 'STRIPE_PRICE_MOGUL_599',
   },
   {
     id: 'pass_99',
@@ -196,7 +182,6 @@ export const COIN_PACKS: readonly CoinPackSpec[] = [
     promptpayOnlyThb: false,
     popular: false,
     bestValue: false,
-    priceEnvKey: 'STRIPE_PRICE_PASS_99',
   },
 ] as const
 
@@ -935,70 +920,6 @@ export function verifyStripeWebhookSignature(params: {
     const providedBuf = Buffer.from(sig, 'hex')
     return providedBuf.length === expectedBuf.length && timingSafeEqual(providedBuf, expectedBuf)
   })
-}
-
-export interface CreateStripeCheckoutParams {
-  stripeSecretKey: string
-  priceId: string
-  pack: CoinPackSpec
-  currency: BillingCurrency
-  userId: string
-  successUrl: string
-  cancelUrl: string
-  idempotencyKey?: string
-  fetchFn?: typeof fetch
-}
-
-export async function createStripeCheckoutSession(
-  params: CreateStripeCheckoutParams,
-): Promise<{ sessionId: string; checkoutUrl: string }> {
-  const doFetch = params.fetchFn ?? fetch
-  const methods = resolveCheckoutPaymentMethods(params.pack, params.currency)
-  const form = new URLSearchParams()
-  form.set('mode', params.pack.mode)
-  form.set('currency', params.currency)
-  form.set('line_items[0][price]', params.priceId)
-  form.set('line_items[0][quantity]', '1')
-  form.set('success_url', params.successUrl)
-  form.set('cancel_url', params.cancelUrl)
-  form.set('client_reference_id', params.userId)
-  form.set('metadata[user_id]', params.userId)
-  form.set('metadata[pack_id]', params.pack.id)
-  form.set('metadata[coins]', String(params.pack.coins))
-  form.set('metadata[vip_points]', String(params.pack.vipPoints))
-  methods.forEach((m, idx) => {
-    form.set(`payment_method_types[${idx}]`, m)
-  })
-  if (params.pack.mode === 'subscription') {
-    form.set('subscription_data[metadata][user_id]', params.userId)
-    form.set('subscription_data[metadata][pack_id]', params.pack.id)
-    form.set('subscription_data[metadata][coins]', String(params.pack.coins))
-    form.set('subscription_data[metadata][vip_points]', String(params.pack.vipPoints))
-  }
-
-  const headers: Record<string, string> = {
-    Authorization: `Bearer ${params.stripeSecretKey}`,
-    'Content-Type': 'application/x-www-form-urlencoded',
-  }
-  if (params.idempotencyKey) {
-    headers['Idempotency-Key'] = params.idempotencyKey
-  }
-
-  const res = await doFetch('https://api.stripe.com/v1/checkout/sessions', {
-    method: 'POST',
-    headers,
-    body: form.toString(),
-    signal: AbortSignal.timeout(10_000),
-  })
-  if (!res.ok) {
-    const errText = await res.text().catch(() => '')
-    throw new Error(`Stripe checkout creation failed (${res.status}): ${errText.slice(0, 200)}`)
-  }
-  const json = (await res.json()) as { id?: string; url?: string }
-  if (!json.id || !json.url) {
-    throw new Error('Stripe checkout response missing id or url')
-  }
-  return { sessionId: json.id, checkoutUrl: json.url }
 }
 
 export const CheckoutRequestSchema = z

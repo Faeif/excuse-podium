@@ -204,6 +204,9 @@ export function createApp(deps: AppDeps) {
   })
   registerAccountRoutes(app, {
     pool: deps.pool,
+    stripe: deps.env.STRIPE_SECRET_KEY
+      ? { secretKey: deps.env.STRIPE_SECRET_KEY, fetchFn: deps.fetchFn }
+      : undefined,
     getAuthUserId: deps.billing?.getAuthUserId,
     ...deps.account,
   })
