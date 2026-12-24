@@ -30,7 +30,7 @@ function useFollow(news: unknown) {
 }
 
 /** Say what the story should be, watch it change, and take back what you do not like. */
-export function ChatPanel({ chat, offer, target, signIn, ...actions }: ChatPanelProps) {
+export function ChatPanel({ chat, offer, target, signIn, coins, ...actions }: ChatPanelProps) {
   const { t } = useTranslation('studio')
   const { log, isWorking } = chat
   const { list, onScroll, isFollowing, follow } = useFollow(log)
@@ -91,7 +91,13 @@ export function ChatPanel({ chat, offer, target, signIn, ...actions }: ChatPanel
           {t('chat.signIn')}
         </Link>
       ) : (
-        <Composer chat={chat} offer={offer} target={target} />
+        <Composer
+          chat={chat}
+          offer={offer}
+          target={target}
+          coins={coins}
+          onTopUp={actions.onTopUp}
+        />
       )}
     </>
   )

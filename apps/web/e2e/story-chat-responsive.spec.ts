@@ -26,6 +26,18 @@ const MODELS: ChatModels = {
     },
   ],
 }
+const WALLET = {
+  paidBalance: 120,
+  promoBalance: 100,
+  totalBalance: 220,
+  aiTrialBalance: 20,
+  liveMinutesRemaining: 22,
+  promoExpiresAt: null,
+  canClaimDaily: false,
+  checkinStreak: 1,
+  firstTopupAvailable: true,
+  passActiveUntil: null,
+}
 const scene = (id: string, name: string, next: string) => ({
   scene: {
     id,
@@ -74,6 +86,9 @@ async function studio(page: Page, answers: StoryChatEvent[][], { signedIn = true
   const user = { id: 'u1', name: 'Mint', email: 'mint@example.com' }
   const session = signedIn ? { user, session: { id: 's', userId: 'u1' } } : null
   await page.route('**/api/auth/get-session', (route) => route.fulfill({ json: session }))
+  await page.route('**/api/billing/wallet', (route) =>
+    route.fulfill({ json: { wallet: WALLET, costs: { voiceNote: 2 } } }),
+  )
   await page.route('**/api/create/chat/models', (route) => route.fulfill({ json: MODELS }))
   await page.route('**/api/create/chat', (route) => {
     // Read as strictly as the server does, so nothing extra slips through.
@@ -252,6 +267,22 @@ test('plan first: the AI asks, lays out a plan, and starts when told to', async 
   await page.getByRole('button', { name: 'ให้แมวโป๊ะแตกตอนท้าย' }).click()
   await expect.poll(() => sent.length).toBe(4)
   expect(sent[3]).toMatchObject({ skills: ['spooky'], text: 'ให้แมวโป๊ะแตกตอนท้าย' })
+})
+
+test('what is left for the AI is shown, and running out leads to the coin shop', async ({
+  page,
+}) => {
+  await studio(page, [
+    [...WRITES.slice(0, 3), { kind: 'end', why: 'no-coins', coins: 20, model: 'Quick' }],
+  ])
+  await page.goto('/create')
+  await page.getByLabel('อยากเล่นเรื่องอะไร').fill('เค้กแม่')
+  await page.getByRole('button', { name: 'สร้างเลย' }).click()
+  await expect(page.getByText('ใช้กับ AI ได้อีก 140 เหรียญ')).toBeVisible()
+  await expect(page.getByRole('alert').filter({ hasText: 'เหรียญสำหรับ AI หมดแล้ว' })).toBeVisible()
+  expect(await isFlat(page)).toBe(true)
+  await page.getByRole('log').getByRole('button', { name: 'เติมเหรียญ' }).click()
+  await expect(page.getByRole('dialog')).toBeVisible()
 })
 
 test('an idea waits while its writer signs in', async ({ page }) => {

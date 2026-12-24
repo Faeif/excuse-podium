@@ -244,6 +244,7 @@ export function buildFakeLiveDemoPayload(stageId = 'rooftop-mookata') {
       paidBalance: 0,
       promoBalance: 100,
       totalBalance: 100,
+      aiTrialBalance: 0,
       liveMinutesRemaining: 10,
       promoExpiresAt: null,
       canClaimDaily: true,

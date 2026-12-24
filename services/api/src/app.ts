@@ -182,6 +182,7 @@ export function createApp(deps: AppDeps) {
     fetchFn: deps.fetchFn,
     pool: deps.pool,
     purse: deps.chatPurse,
+    walletStore: deps.billing?.walletStore,
     getAuthUserId: getUserId,
   })
   registerEpisodeRoutes(app, {

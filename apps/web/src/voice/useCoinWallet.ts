@@ -244,6 +244,7 @@ export function useCoinWallet(params: CoinWalletParams) {
 
   return {
     wallet,
+    refreshWallet,
     walletUnauthorized,
     setWallet,
     catalog,
@@ -270,3 +271,4 @@ export function useCoinWallet(params: CoinWalletParams) {
     closeVipModal,
   }
 }
+export type CoinWallet = ReturnType<typeof useCoinWallet>

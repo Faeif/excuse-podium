@@ -15,6 +15,7 @@ export interface AnswerActions {
   onRetry: (entry: AiEntry) => void
   onShow: (change: StoryChange) => void
   onPlay: () => void
+  onTopUp: () => void
   /** A small picture of what was changed. */
   pictureOf: (change: StoryChange) => ReactNode
 }
@@ -92,6 +93,7 @@ function Foot({
   onUndo,
   onRetry,
   onPlay,
+  onTopUp,
 }: { entry: AiEntry; onGoOn: () => void } & AnswerActions) {
   const { t } = useTranslation('studio')
   const { steps, end, order } = entry
@@ -103,6 +105,11 @@ function Foot({
     <div className="flex flex-wrap items-center gap-2">
       {isLatest(entry) && (
         <>
+          {end.why === 'no-coins' && (
+            <Button size="sm" onClick={onTopUp}>
+              {t('chat.topUp')}
+            </Button>
+          )}
           {canGoOn && (
             <Button size="sm" onClick={onGoOn}>
               {t('chat.goOn')}
@@ -110,7 +117,11 @@ function Foot({
           )}
           {hasChanged && (
             <>
-              <Button size="sm" variant={canGoOn ? 'secondary' : 'primary'} onClick={onPlay}>
+              <Button
+                size="sm"
+                variant={canGoOn || end.why === 'no-coins' ? 'secondary' : 'primary'}
+                onClick={onPlay}
+              >
                 {t('chat.play')}
               </Button>
               <Button size="sm" variant="ghost" onClick={() => onUndo(entry)}>

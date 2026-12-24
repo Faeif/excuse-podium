@@ -3,10 +3,8 @@ import { motion } from 'motion/react'
 import { type ReactNode, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useSearch } from 'wouter'
+import { BillingModals } from '../components/BillingModals.tsx'
 import { CoinEnergyBar } from '../components/CoinEnergyBar.tsx'
-import { CoinShopModal } from '../components/CoinShopModal.tsx'
-import { PromoCodeModal } from '../components/PromoCodeModal.tsx'
-import { VipClubModal } from '../components/VipClubModal.tsx'
 import { loginPath } from '../features/entry/returnPath.ts'
 import { PhoneBottomNav } from '../features/phone-hub/PhoneBottomNav.tsx'
 import { useLiveTalkEnabled } from '../features/room-setup/useLiveTalkEnabled.ts'
@@ -159,43 +157,7 @@ export function StageFrame({ children, fullBleed = false, hideNav = false }: Sta
 
       {!hideNav && <PhoneBottomNav />}
 
-      {!hideNav && (
-        <CoinShopModal
-          open={billing.coinShopOpen}
-          wallet={billing.wallet}
-          liveTalkEnabled={liveTalkEnabled}
-          unauthorized={billing.walletUnauthorized}
-          onSignIn={() => navigate(signInPath)}
-          catalog={billing.catalog}
-          currency={billing.currency}
-          onCurrencyChange={billing.setCurrency}
-          isClaimingDaily={billing.isClaimingDaily}
-          isClaimingPassDaily={billing.isClaimingPassDaily}
-          onClaimDaily={() => void billing.claimDailyCheckin()}
-          onClaimPassDaily={() => void billing.claimPassDaily()}
-          checkoutPackId={billing.checkoutPackId}
-          errorCode={billing.billingError}
-          onBuy={(packId) => void billing.startCheckout(packId, billing.currency)}
-          onOpenPromo={billing.openPromoModal}
-          onOpenVip={billing.openVipModal}
-          onClose={billing.closeCoinShop}
-        />
-      )}
-      {!hideNav && (
-        <VipClubModal
-          open={billing.vipModalOpen}
-          vip={billing.wallet?.vip ?? null}
-          tiers={billing.catalog?.vipTiers ?? []}
-          onClose={billing.closeVipModal}
-        />
-      )}
-      {!hideNav && (
-        <PromoCodeModal
-          open={billing.promoModalOpen}
-          onRedeem={billing.redeemPromoCode}
-          onClose={billing.closePromoModal}
-        />
-      )}
+      {!hideNav && <BillingModals billing={billing} onSignIn={() => navigate(signInPath)} />}
     </div>
   )
 }

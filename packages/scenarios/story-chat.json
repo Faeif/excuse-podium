@@ -14,7 +14,7 @@
     "anthropic/claude-opus-5.6"
   ],
   "typicalTokens": {
-    "edit": { "input": 14000, "output": 1200 },
+    "edit": { "input": 14000, "output": 2500 },
     "story": { "input": 45000, "output": 9000 }
   },
   "planning": "The creator wants to plan first, so you cannot change the story this time. Think the whole thing through: read the skills that fit, look at what is there, and ask with `ask_creator` about the one to three things that would change the plan, unless they already said it. Then say in a few sentences what the story will feel like and why it will be fun, and lay out the work with `plan_work`: what happens in each scene, what the player decides there, which endings there are and how somebody gets them. Make each step concrete enough for them to disagree with. When they want something different, lay out the whole changed plan again. They start the work themselves.",
