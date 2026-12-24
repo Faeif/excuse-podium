@@ -46,6 +46,11 @@ export function SoloPlayer({ id, home, isDraft = false }: SoloPlayerProps) {
       <div role="status" className="flex flex-col items-center gap-4 py-16 text-center">
         <p className="font-display text-title font-bold text-cream">{t(game.status)}</p>
         {game.status === 'failed' && <Button onClick={restart}>{t('retry')}</Button>}
+        {game.status === 'adults' && (
+          <Link href={home} className={buttonClass()}>
+            {t('adultsAsk')}
+          </Link>
+        )}
         {game.status === 'missing' && (
           <Link href={isDraft ? home : '/episodes'} className={buttonClass()}>
             {t(isDraft ? 'draft.back' : 'browse')}

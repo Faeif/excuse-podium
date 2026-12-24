@@ -108,5 +108,7 @@
   },
   "remix": "Make this story mine",
   "clipLoading": "Opening the clip…",
-  "clipSkip": "Skip the clip"
+  "clipSkip": "Skip the clip",
+  "adults": "This story is for ages 18 and up",
+  "adultsAsk": "Confirm your age"
 }

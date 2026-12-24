@@ -243,7 +243,12 @@
     "refused": "This story cannot go out yet: it has explicit sexual content, attacks a real person, encourages self-harm or attacks a group of people. Change it and try again, or keep it to play yourself",
     "remix": "Let others make their own version",
     "remixHint": "They see every line and secret ending. Their page says it came from yours",
-    "pictureGone": "A picture in this story was deleted or is not yours. Swap it and try again."
+    "pictureGone": "A picture in this story was deleted or is not yours. Swap it and try again.",
+    "adult": "This story is for 18+",
+    "adultHint": "Strong language, heavy flirting, alcohol and dark turns are fine. Characters must be adults, and explicit sex is not allowed. Only players who confirmed their age can play it, and not in rooms with friends yet.",
+    "adultWords": "This story is only right for adults. Turn on “This story is for 18+” and publish again.",
+    "adultFront": "Everyone sees the title, the tagline and who the characters are. Make those right for all ages.",
+    "age": "Confirm your age first, then publish again."
   },
   "problem": {
     "empty-text": "has empty fields",

@@ -131,6 +131,9 @@ export async function deleteAllUserAccountData(
     if (await tableExists(client, 'public.story_remixers')) {
       await client.query('DELETE FROM story_remixers WHERE user_id = $1', [userId])
     }
+    if (await tableExists(client, 'public.birthdays')) {
+      await client.query('DELETE FROM birthdays WHERE user_id = $1', [userId])
+    }
     if (await tableExists(client, 'public.library_items')) {
       await client.query('DELETE FROM library_items WHERE user_id = $1', [userId])
     }

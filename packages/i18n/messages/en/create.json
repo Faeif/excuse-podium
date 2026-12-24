@@ -47,5 +47,19 @@
     "basedOn": "Based on “{{title}}”",
     "party": "Play with friends",
     "artists": "Art by {{names}}"
+  },
+  "age": {
+    "label": "Confirm your age",
+    "badge": "18+",
+    "loading": "Checking whether you can play this…",
+    "signed-out": "This story is for ages 18 and up. Sign in to confirm your age first.",
+    "signIn": "Sign in",
+    "failed": "Couldn't check your age. Try again.",
+    "unknown": "This story is for ages 18 and up. Enter your birthday to confirm.",
+    "minor": "This story is for ages 18 and up. There are plenty of others to play.",
+    "others": "See other stories",
+    "born": "Birthday",
+    "confirm": "Confirm",
+    "once": "Asked once and cannot be changed. Nobody sees your birthday."
   }
 }

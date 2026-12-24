@@ -35,6 +35,7 @@ export const StoryPoster = z
     /** Whether a group can play it in a room too. */
     party: z.boolean(),
     remix: z.boolean(),
+    adult: z.boolean(),
     basedOn: CreatedStory.shape.basedOn,
     /** Who drew the pictures its creator brought. */
     artists: z.array(z.string()),

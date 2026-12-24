@@ -2,6 +2,7 @@ import type { StoryPoster as Poster } from '@ep/contracts'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'wouter'
+import { AgeGate } from '../features/age/AgeGate.tsx'
 import { fetchPoster } from '../features/create/madeStories.ts'
 import { StoryPoster } from '../features/create/StoryPoster.tsx'
 import { SoloPlayLinks } from '../features/solo/SoloPlayLinks.tsx'
@@ -46,14 +47,8 @@ export function MadeStoryPage() {
     )
   }
   const { story } = loaded
-  return (
-    <StoryPoster
-      {...story}
-      note={t('made.note', { count: story.endings })}
-      credit={
-        story.artists.length > 0 ? t('made.artists', { names: story.artists.join(', ') }) : null
-      }
-    >
+  const links = (
+    <>
       <SoloPlayLinks storyId={slug} />
       {story.party && (
         <Link
@@ -69,6 +64,18 @@ export function MadeStoryPage() {
       >
         {t(story.remix ? 'made.remix' : 'shared.makeYourOwn')}
       </Link>
+    </>
+  )
+  return (
+    <StoryPoster
+      {...story}
+      note={t('made.note', { count: story.endings })}
+      badge={story.adult ? t('age.badge') : undefined}
+      credit={
+        story.artists.length > 0 ? t('made.artists', { names: story.artists.join(', ') }) : null
+      }
+    >
+      {story.adult ? <AgeGate here={`/s/${slug}`}>{links}</AgeGate> : links}
       {story.basedOn && (
         <Link
           href={`/s/${story.basedOn.slug}`}

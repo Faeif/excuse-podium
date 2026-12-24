@@ -2,6 +2,7 @@ import { assetUrl, hasAsset } from '@ep/assets'
 import { motion } from 'motion/react'
 import type { ReactNode } from 'react'
 import { keepThaiWords } from '../../lib/thaiWrap.ts'
+import { Pill } from '../../ui/Pill.tsx'
 import { StageFrame } from '../../ui/StageFrame.tsx'
 
 interface PosterMember {
@@ -21,12 +22,13 @@ interface StoryPosterProps {
   cast: readonly PosterMember[]
   /** Who drew it, when its creator brought the pictures. */
   credit?: string | null
+  badge?: string | undefined
   children: ReactNode
 }
 
 /** What a shared link opens: the story, who is in it, and how to start. */
 export function StoryPoster(props: StoryPosterProps) {
-  const { title, tagline, backdrop, note, cast, credit, children } = props
+  const { title, tagline, backdrop, note, cast, credit, badge, children } = props
   return (
     <StageFrame fullBleed>
       <article className="relative isolate flex flex-1 flex-col justify-end overflow-hidden">
@@ -40,6 +42,7 @@ export function StoryPoster(props: StoryPosterProps) {
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/85 to-ink/70 md:via-ink/80 md:to-ink/20" />
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pt-40 pb-28 sm:px-6 md:pb-12">
           <header className="max-w-3xl">
+            {badge && <Pill tone="onair">{badge}</Pill>}
             <h1 className="font-display text-display font-black text-balance text-cream sm:text-hero">
               {keepThaiWords(title)}
             </h1>

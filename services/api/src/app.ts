@@ -10,11 +10,12 @@ import { clearClips } from './domain/ownClips.ts'
 import { clearPictures } from './domain/ownPictures.ts'
 import { planOf } from './domain/plan.ts'
 import { isAllowedMutationOrigin, sanitizeRequestId } from './domain/security.ts'
-import { whyNotForEveryone } from './domain/storyCheck.ts'
+import { whyNotForPlayers } from './domain/storyCheck.ts'
 import type { ApiEnv } from './lib/env.ts'
 import { AppError } from './lib/errors.ts'
 import type { Logger } from './lib/logger.ts'
 import { type AccountRouteDeps, registerAccountRoutes } from './routes/account.ts'
+import { registerAgeRoutes } from './routes/age.ts'
 import { type BillingRouteDeps, registerBillingRoutes } from './routes/billing.ts'
 import { registerCardRoutes } from './routes/cards.ts'
 import { registerCatalogRoutes } from './routes/catalog.ts'
@@ -186,7 +187,7 @@ export function createApp(deps: AppDeps) {
     limitsOf,
     createEnabled: deps.env.flags.createMode === 'on',
     whyNot: (story, requestId) =>
-      whyNotForEveryone(story, {
+      whyNotForPlayers(story, {
         env: deps.env,
         fetchFn: deps.fetchFn,
         onFailure: (reason) => deps.logger.warn({ requestId, reason }, 'story_check_failed'),
@@ -200,6 +201,7 @@ export function createApp(deps: AppDeps) {
       return clearPictures(check, user, story)
     },
   })
+  if (deps.pool && getUserId) registerAgeRoutes(app, { pool: deps.pool, getUserId })
   registerLibraryRoutes(app, { pool: deps.pool, files, getAuthUserId: getUserId, limitsOf })
   const drawRules = loadDrawRules()
   const clipRules = loadClipRules()

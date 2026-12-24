@@ -24,6 +24,7 @@ import { findOwn } from '../domain/ownPictures.ts'
 import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
 import type { AccountRouteDeps } from './account.ts'
+import { requireAdult } from './age.ts'
 
 /** Older versions go, and only someone who stopped halfway through one of them has to start over. */
 const VERSIONS_KEPT = 20
@@ -201,7 +202,11 @@ export function createdStorySource(
   return {
     async find(req: Request, slug: string, version?: number) {
       if (!z.uuid().safeParse(slug).success) return null
-      if (version !== DRAFT_VERSION) return findPublishedStory(pool, slug, version)
+      if (version !== DRAFT_VERSION) {
+        const published = await findPublishedStory(pool, slug, version)
+        if (published?.story.adult) await requireAdult(pool, await getUserId(req))
+        return published
+      }
       const user = await getUserId(req)
       const story = user && (await findDraft(pool, user, slug))
       if (!story || findStoryProblems(story).length > 0) return null
@@ -213,6 +218,7 @@ export function createdStorySource(
       const published = await findPublishedStory(pool, slug)
       if (!published?.story.remix) return null
       const { story } = published
+      if (story.adult) await requireAdult(pool, user)
       const own = await withUserScope(pool, user, async (db) => [
         ...(await findOwn(db, user, ownPicturesIn(story))),
         ...(await findClips(db, user, clipsIn(story))),
@@ -239,7 +245,7 @@ export function createdStorySource(
 export type CreatedStorySource = ReturnType<typeof createdStorySource>
 
 function toPoster(slug: string, story: CreatedStory, artists: string[]): StoryPoster {
-  const { locale, title, tagline, cast, scenes, endings, remix, basedOn } = story
+  const { locale, title, tagline, cast, scenes, endings, remix, adult, basedOn } = story
   return {
     slug,
     locale,
@@ -250,6 +256,7 @@ function toPoster(slug: string, story: CreatedStory, artists: string[]): StoryPo
     endings: endings.length,
     party: partyStory(slug, story) !== null,
     remix,
+    adult: adult ?? false,
     basedOn,
     artists,
   }
@@ -366,8 +373,10 @@ export function registerCreatedStoryRoutes<E extends { Variables: { requestId: s
     }))
     if (isOut) return c.json(saved)
     if (!publishLimiter.allow(user)) throw new AppError(429, 'RATE_LIMITED')
+    if (saved.draft.adult && pool) await requireAdult(pool, user)
     // Asked in between two transactions, so a slow AI never keeps a connection busy.
-    if (await whyNot(saved.draft, c.get('requestId'))) throw new AppError(422, 'CONTENT_REFUSED')
+    const why = await whyNot(saved.draft, c.get('requestId'))
+    if (why) throw new AppError(422, why === 'adult' ? 'ADULTS_ONLY' : 'CONTENT_REFUSED')
     const artists = await clearPictures(user, saved.draft, c.get('requestId'))
     return c.json(await asCreator(c, (db) => publish(db, user, id, saved.draft, artists)))
   })

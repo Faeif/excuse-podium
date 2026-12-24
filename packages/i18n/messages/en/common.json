@@ -409,7 +409,7 @@
       "s1Title": "1. Voice clips auto-delete within 24 hours",
       "s1Body": "Excuse voice clips recorded during gameplay are stored temporarily in encrypted cloud storage solely for stage playback and transcription. All voice files are automatically deleted within 1 day and are never used to train AI models.",
       "s2Title": "2. Mobile players need no account",
-      "s2Body": "Players joining via QR code only use a nickname and a temporary room token (auto-expires after 4 hours). Only hosts who create and save episodes use a host account.",
+      "s2Body": "Players joining via QR code only use a nickname and a temporary room token (auto-expires after 4 hours). Only hosts who create and save episodes use a host account. We ask for your birthday only when you open or publish a story for 18+, use it only to check your age, and delete it with your account.",
       "s3Title": "3. Deleting your data",
       "s3Body": "Hosts can delete their account and all created episodes anytime from Settings → Data & Privacy."
     },

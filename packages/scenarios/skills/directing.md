@@ -12,4 +12,6 @@ The stage already picks something fitting for every line. Direct by hand only wh
 
 If nothing on the list does it, the skill "own-effects" tells you how to write a new one. Do that for one moment of a story, not for every line.
 
+A short filmed clip can play before a line, but only the creator can have one filmed, in the camera panel. Suggest it at most once, for the biggest moment.
+
 Avoid: strong effects on lines next to each other, shaking anything longer than a line, flashes more than once in a scene.
