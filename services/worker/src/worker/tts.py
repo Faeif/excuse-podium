@@ -22,6 +22,9 @@ SONIOX_TTS_URL = "https://tts-rt.soniox.com/tts"
 TTS_MAX_CHARS = 115
 # Audio arrives barely faster than it plays, so this has to fit a full-length line.
 TTS_DEFAULT_TIMEOUT_S = 9.0
+# The provider allows few lines at once; the verdict still has to fit its time on screen.
+TTS_BUSY_WAIT_S = 3.0
+TTS_BUSY_RETRY_S = 0.5
 TTS_MAX_AUDIO_BYTES = 2 * 1024 * 1024
 TTS_SPEED_MIN = 0.7
 TTS_SPEED_MAX = 1.3
@@ -453,6 +456,10 @@ class MockTTSClient:
         return None
 
 
+def _is_busy(err: Exception) -> bool:
+    return isinstance(err, httpx.HTTPStatusError) and err.response.status_code == 429
+
+
 class SonioxTTSClient:
     """Real Soniox `tts-rt-v2` expressive TTS client with total deadline & size guards."""
 
@@ -484,6 +491,44 @@ class SonioxTTSClient:
 
     def __exit__(self, *_: object) -> None:
         self.close()
+
+    def _speak(self, payload: dict[str, object]) -> tuple[bytes, str]:
+        deadline = time.monotonic() + self._timeout_s
+        with self._client.stream(
+            "POST",
+            self._endpoint_url,
+            headers={
+                "Authorization": f"Bearer {self._api_key.get_secret_value()}",
+                "Content-Type": "application/json",
+            },
+            json=payload,
+        ) as res:
+            res.raise_for_status()
+            content_type = res.headers.get("content-type", "")
+            if not content_type.lower().startswith("audio/"):
+                raise ValueError(f"Unexpected Soniox TTS content-type: {content_type!r}")
+            chunks: list[bytes] = []
+            total = 0
+            for chunk in res.iter_bytes():
+                if time.monotonic() > deadline:
+                    raise httpx.ReadTimeout("Soniox TTS total deadline exceeded")
+                total += len(chunk)
+                if total > TTS_MAX_AUDIO_BYTES:
+                    raise ValueError("Soniox TTS audio exceeded max size cap")
+                chunks.append(chunk)
+        if not total:
+            raise ValueError("Soniox TTS returned empty audio body")
+        return b"".join(chunks), content_type
+
+    def _speak_when_free(self, payload: dict[str, object]) -> tuple[bytes, str]:
+        give_up_at = time.monotonic() + TTS_BUSY_WAIT_S
+        while True:
+            try:
+                return self._speak(payload)
+            except httpx.HTTPStatusError as err:
+                if not _is_busy(err) or time.monotonic() >= give_up_at:
+                    raise
+            time.sleep(TTS_BUSY_RETRY_S)
 
     def synthesize(
         self,
@@ -521,33 +566,8 @@ class SonioxTTSClient:
         if language:
             payload["language"] = language
 
-        deadline = time.monotonic() + self._timeout_s
         try:
-            with self._client.stream(
-                "POST",
-                self._endpoint_url,
-                headers={
-                    "Authorization": f"Bearer {self._api_key.get_secret_value()}",
-                    "Content-Type": "application/json",
-                },
-                json=payload,
-            ) as res:
-                res.raise_for_status()
-                content_type = res.headers.get("content-type", "")
-                if not content_type.lower().startswith("audio/"):
-                    raise ValueError(f"Unexpected Soniox TTS content-type: {content_type!r}")
-                chunks: list[bytes] = []
-                total = 0
-                for chunk in res.iter_bytes():
-                    if time.monotonic() > deadline:
-                        raise httpx.ReadTimeout("Soniox TTS total deadline exceeded")
-                    total += len(chunk)
-                    if total > TTS_MAX_AUDIO_BYTES:
-                        raise ValueError("Soniox TTS audio exceeded max size cap")
-                    chunks.append(chunk)
-                audio_bytes = b"".join(chunks)
-            if not audio_bytes:
-                raise ValueError("Soniox TTS returned empty audio body")
+            audio_bytes, content_type = self._speak_when_free(payload)
             return TTSResult(
                 audio_bytes=audio_bytes,
                 content_type=content_type,
@@ -569,9 +589,10 @@ class SonioxTTSClient:
                 fallback=True,
             )
         except Exception as err:
+            busy = _is_busy(err)
             logger.warning(
                 "soniox tts failed; falling back to subtitle-only",
-                extra={"cast_id": cast_id, "error_type": type(err).__name__},
+                extra={"cast_id": cast_id, "error_type": type(err).__name__, "busy": busy},
             )
             return TTSResult(
                 audio_bytes=None,
@@ -579,7 +600,7 @@ class SonioxTTSClient:
                 audio_key=None,
                 spoken_text=spoken,
                 voice_id=profile.voice_id,
-                provider="tts-error-fallback",
+                provider="tts-busy-fallback" if busy else "tts-error-fallback",
                 fallback=True,
             )
 

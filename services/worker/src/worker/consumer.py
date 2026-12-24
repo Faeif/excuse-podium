@@ -108,6 +108,7 @@ return encodeScores(score)
 """
 
 MEDIA_TTL_SECONDS = 3 * 60 * 60
+TURNS_AT_ONCE = 4
 
 
 class RedisAudioUploader:
@@ -337,18 +338,38 @@ class RedisTurnConsumer:
         return self.process_raw_payload(raw_payload)
 
     def run_forever(self, block_timeout_s: int = 5, max_backoff_s: float = 5.0) -> None:
+        """Judges several rooms side by side, so one room never waits for another's verdict."""
+        helpers = [
+            threading.Thread(target=self._take_turns, args=(block_timeout_s, max_backoff_s))
+            for _ in range(TURNS_AT_ONCE - 1)
+        ]
+        for helper in helpers:
+            helper.start()
+        try:
+            self._take_turns(block_timeout_s, max_backoff_s)
+        finally:
+            for helper in helpers:
+                helper.join()
+
+    def _take_turns(self, block_timeout_s: int, max_backoff_s: float) -> None:
         logger.info("worker consumer started", extra={"queue": self._queue_key})
         backoff = 0.5
-        while self._running:
-            try:
-                self.process_next_once(block_timeout_s=block_timeout_s)
-                backoff = 0.5
-            except redis.RedisError:
-                logger.warning("redis transient error; backing off", extra={"backoff_s": backoff})
-                deadline = time.monotonic() + backoff
-                while self._running and time.monotonic() < deadline:
-                    time.sleep(0.1)
-                backoff = min(max_backoff_s, backoff * 2.0)
+        try:
+            while self._running:
+                try:
+                    self.process_next_once(block_timeout_s=block_timeout_s)
+                    backoff = 0.5
+                except redis.RedisError:
+                    logger.warning(
+                        "redis transient error; backing off", extra={"backoff_s": backoff}
+                    )
+                    deadline = time.monotonic() + backoff
+                    while self._running and time.monotonic() < deadline:
+                        time.sleep(0.1)
+                    backoff = min(max_backoff_s, backoff * 2.0)
+        finally:
+            # One dead helper would go unnoticed, so all of them stop and the worker is restarted.
+            self.stop()
         logger.info("worker consumer stopped cleanly")
 
 
