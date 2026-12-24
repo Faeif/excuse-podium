@@ -15,6 +15,7 @@ import { z } from 'zod'
 
 export * from './catalog.ts'
 export * from './catalogRoom.ts'
+export * from './plans.ts'
 export * from './prompts.ts'
 export * from './skills.ts'
 export * from './soloStory.ts'

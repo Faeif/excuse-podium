@@ -12,6 +12,7 @@ import { type BillingRouteDeps, registerBillingRoutes } from './routes/billing.t
 import { registerCardRoutes } from './routes/cards.ts'
 import { registerCatalogRoutes } from './routes/catalog.ts'
 import { registerCommentRoutes } from './routes/comments.ts'
+import { type ConnectorRouteDeps, registerConnectorRoutes } from './routes/connector.ts'
 import {
   createdStorySource,
   findPartyStory,
@@ -43,6 +44,7 @@ export type AppDeps = {
   billing?: Omit<BillingRouteDeps, 'env'>
   voiceClone?: Omit<VoiceCloneRouteDeps, 'env'>
   account?: AccountRouteDeps
+  connector?: Pick<ConnectorRouteDeps, 'auth'>
   roomRealtime?: RoomRealtimeDeps
 }
 
@@ -185,6 +187,16 @@ export function createApp(deps: AppDeps) {
     walletStore: deps.billing?.walletStore,
     getAuthUserId: getUserId,
   })
+  if (deps.connector && deps.pool && getUserId && deps.billing?.walletStore) {
+    registerConnectorRoutes(app, {
+      env: deps.env,
+      auth: deps.connector.auth,
+      pool: deps.pool,
+      walletStore: deps.billing.walletStore,
+      getAuthUserId: getUserId,
+      logger: deps.logger,
+    })
+  }
   registerEpisodeRoutes(app, {
     pool: deps.pool,
     getAuthUserId: deps.billing?.getAuthUserId,

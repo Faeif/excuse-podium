@@ -67,6 +67,7 @@ const app = createApp({
     walletStore,
     getAuthUserId,
   },
+  connector: { auth },
   voiceClone: {
     clonedVoiceStore,
     walletStore,

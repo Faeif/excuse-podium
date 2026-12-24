@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'wouter'
 import { Button } from '../../ui/Button.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
+import { useConnections } from '../connections/connectionsApi.ts'
 import { loginPath } from '../entry/returnPath.ts'
 import type { Idea } from '../story-chat/chatLog.ts'
 import { CastPanel } from './CastPanel.tsx'
@@ -49,7 +50,9 @@ interface StudioProps {
 export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
   const { t } = useTranslation('studio')
   const [, navigate] = useLocation()
-  const studio = useStudio(opening, signedIn, onAdded)
+  const { state: connections } = useConnections(signedIn)
+  const isShared = typeof connections === 'object' && connections.apps.length > 0
+  const studio = useStudio(opening, { signedIn, isShared, onAdded })
   const { story, edit, persist } = studio
   const [spot, setSpot] = useState<Spot>({
     tab: idea ? 'chat' : 'scenes',

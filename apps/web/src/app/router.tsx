@@ -6,6 +6,7 @@ import { lazyPage } from './lazyPage.ts'
 const DraftPlayPage = lazyPage('DraftPlayPage', () => import('../pages/DraftPlayPage.tsx'))
 const MadeStoryPage = lazyPage('MadeStoryPage', () => import('../pages/MadeStoryPage.tsx'))
 const StudioPage = lazyPage('StudioPage', () => import('../pages/StudioPage.tsx'))
+const ConnectPage = lazyPage('ConnectPage', () => import('../pages/ConnectPage.tsx'))
 const CreatePage = lazyPage('CreatePage', () => import('../pages/CreatePage.tsx'))
 const EpisodeDetailPage = lazyPage(
   'EpisodeDetailPage',
@@ -56,6 +57,7 @@ export function AppRouter() {
         <Route path="/room/:code" component={HostRoomPage} />
         <Route path="/j/:code" component={PhoneJoinPage} />
         <Route path="/settings" component={SettingsPage} />
+        <Route path="/connect" component={ConnectPage} />
         <Route path="/terms" component={TermsPage} />
         <Route path="/privacy" component={PrivacyPage} />
         <Route component={NotFoundPage} />

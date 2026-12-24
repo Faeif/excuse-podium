@@ -394,7 +394,11 @@
       "musicLabel": "Background Music",
       "duckTitle": "Lower music when someone speaks",
       "duckDesc": "Automatically keeps AI voices and player clips crisp and clear",
-      "slotPrefix": "More options for this section are coming soon — view our privacy policy at"
+      "slotPrefix": "More options for this section are coming soon — view our privacy policy at",
+      "groupAccount": "Account and play",
+      "groupCreate": "Creating",
+      "groupOther": "More",
+      "tabAgents": "Connected AI apps"
     },
     "privacy": {
       "badge": "PDPA & Voice Privacy",

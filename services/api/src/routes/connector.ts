@@ -1,0 +1,157 @@
+import { randomUUID } from 'node:crypto'
+import { requireMcpAuth } from '@better-auth/mcp'
+import { CONNECTOR_SCOPES, type Connections, CreatedStory } from '@ep/contracts'
+import { loadPlans, loadSkills, loadStoryChatRules } from '@ep/scenarios'
+import { type AuthInfo, createMcpHandler } from '@modelcontextprotocol/server'
+import type { Hono } from 'hono'
+import type { Pool, PoolClient } from 'pg'
+import english from '../../../../packages/i18n/messages/en/studio.json' with { type: 'json' }
+import thai from '../../../../packages/i18n/messages/th/studio.json' with { type: 'json' }
+import {
+  countEdit,
+  disconnectApp,
+  editsThisMonth,
+  isStillConnected,
+  listApps,
+} from '../adapters/connections.ts'
+import { withUserScope } from '../adapters/postgres.ts'
+import type { WalletStore } from '../domain/billing.ts'
+import { connectorServer, NoEditsLeftError, type StoryDesk } from '../domain/connectorTools.ts'
+import { SlidingWindowLimiter } from '../domain/voice.ts'
+import { type AuthInstance, connectorUrl } from '../lib/auth.ts'
+import type { ApiEnv } from '../lib/env.ts'
+import { AppError } from '../lib/errors.ts'
+import type { Logger } from '../lib/logger.ts'
+import { addStory, changeStory, listStories } from './createdStories.ts'
+
+const MAX_BODY_BYTES = 1_000_000
+const CALLS_PER_MINUTE = 120
+const MINUTE_MS = 60_000
+
+export interface ConnectorRouteDeps {
+  env: ApiEnv
+  auth: AuthInstance
+  pool: Pool
+  walletStore: Pick<WalletStore, 'getOrInitWallet'>
+  getAuthUserId: (req: Request) => Promise<string | null>
+  logger?: Pick<Logger, 'error'>
+}
+
+type Limit = (user: string) => Promise<number>
+
+function storyDesk(pool: Pool, user: string, origin: string, limitOf: Limit): StoryDesk {
+  const asUser = <T>(run: (db: PoolClient) => Promise<T>) => withUserScope(pool, user, run)
+  // In one transaction with the change itself: a change that fails is not counted.
+  const count = async (db: PoolClient, limit: number) => {
+    if (!(await countEdit(db, user, limit))) throw new NoEditsLeftError()
+  }
+  return {
+    list: () => asUser((db) => listStories(db, user)),
+    open: (id) =>
+      asUser(async (db) => {
+        const { rows } = await db.query(
+          'SELECT draft FROM created_stories WHERE id=$1 AND author_id=$2',
+          [id, user],
+        )
+        return rows[0] ? CreatedStory.parse(rows[0].draft) : null
+      }),
+    add: async (story) => {
+      const limit = await limitOf(user)
+      return asUser(async (db) => {
+        await count(db, limit)
+        return (await addStory(db, user, randomUUID(), story)).id
+      })
+    },
+    change: async (id, change) => {
+      const limit = await limitOf(user)
+      return asUser(async (db) => {
+        const result = await changeStory(db, user, id, change)
+        if (result?.ok) await count(db, limit)
+        return result
+      })
+    },
+    linkTo: (id) => `${origin}/create/${id}`,
+  }
+}
+
+const refusal = (status: number, error: string, headers: Record<string, string> = {}) =>
+  Response.json(
+    { jsonrpc: '2.0', error: { code: -32000, message: error }, id: null },
+    { status, headers },
+  )
+
+export function registerConnectorRoutes(
+  app: Hono<{ Variables: { requestId: string } }>,
+  { env, auth, pool, walletStore, getAuthUserId, logger }: ConnectorRouteDeps,
+): void {
+  const plans = loadPlans()
+  const skills = loadSkills()
+  const { connector: instructions } = loadStoryChatRules()
+  const blank = { th: thai.blank, en: english.blank }
+  const limiter = new SlidingWindowLimiter(CALLS_PER_MINUTE, MINUTE_MS)
+  const url = connectorUrl(env)
+  const signInAgain = `Bearer error="invalid_token", resource_metadata="${env.BETTER_AUTH_URL}/.well-known/oauth-protected-resource/api/mcp"`
+
+  const limitOf: Limit = async (user) => {
+    const { vip } = await walletStore.getOrInitWallet(user)
+    return (vip.isActive ? plans.member : plans.free).connectorEdits
+  }
+
+  const handler = createMcpHandler(
+    ({ authInfo }) => {
+      const user = String(authInfo?.extra?.user)
+      return connectorServer({
+        desk: storyDesk(pool, user, env.APP_ORIGIN, limitOf),
+        canEdit: authInfo?.scopes.includes('stories:write') ?? false,
+        instructions,
+        skills,
+        blank,
+      })
+    },
+    {
+      maxRequestBodySize: MAX_BODY_BYTES,
+      onerror: (err) => logger?.error({ err }, 'connector_failed'),
+    },
+  )
+
+  const answer = requireMcpAuth(
+    auth,
+    async (request, { sub, azp, scope }) => {
+      const [user, clientId] = [String(sub), String(azp)]
+      if (!(await isStillConnected(pool, user, clientId)))
+        return refusal(401, 'disconnected', { 'WWW-Authenticate': signInAgain })
+      if (!limiter.allow(user)) return refusal(429, 'too many calls', { 'Retry-After': '60' })
+      const authInfo: AuthInfo = {
+        token: '',
+        clientId,
+        scopes: String(scope).split(' '),
+        extra: { user },
+      }
+      return handler.fetch(request, { authInfo })
+    },
+    { resource: url, requiredScopes: ['stories:read'], challengeScopes: CONNECTOR_SCOPES },
+  )
+
+  app.all('/api/mcp', (c) => answer(c.req.raw))
+  app.get('/.well-known/*', (c) => auth.handler(c.req.raw))
+
+  const signedIn = async (request: Request) => {
+    const user = await getAuthUserId(request)
+    if (!user) throw new AppError(401, 'UNAUTHORIZED')
+    return user
+  }
+  app.get('/api/connections', async (c) => {
+    const user = await signedIn(c.req.raw)
+    const [apps, used, limit] = await Promise.all([
+      listApps(pool, user),
+      withUserScope(pool, user, (db) => editsThisMonth(db, user)),
+      limitOf(user),
+    ])
+    return c.json({ url, apps, edits: { used, limit } } satisfies Connections)
+  })
+  app.delete('/api/connections/:id', async (c) => {
+    const user = await signedIn(c.req.raw)
+    if (!(await disconnectApp(pool, user, c.req.param('id')))) throw new AppError(404, 'NOT_FOUND')
+    return c.body(null, 204)
+  })
+}

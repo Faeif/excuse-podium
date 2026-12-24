@@ -125,6 +125,13 @@ export async function deleteAllUserAccountData(
     if (await tableExists(client, 'public.story_remixers')) {
       await client.query('DELETE FROM story_remixers WHERE user_id = $1', [userId])
     }
+    if (await tableExists(client, 'public.connector_usage')) {
+      await client.query('DELETE FROM connector_usage WHERE user_id = $1', [userId])
+    }
+    if (await tableExists(client, 'public."oauthConsent"')) {
+      for (const table of ['oauthAccessToken', 'oauthRefreshToken', 'oauthConsent'])
+        await client.query(`DELETE FROM "${table}" WHERE "userId" = $1`, [userId])
+    }
     if (await tableExists(client, 'public.ai_usage')) {
       await client.query('DELETE FROM ai_usage WHERE user_id = $1', [userId])
     }
