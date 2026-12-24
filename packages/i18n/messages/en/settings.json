@@ -192,7 +192,8 @@
       "edits": "{{count}} changes a month by AI apps",
       "free": "Edit by hand, play and publish without limits",
       "coins": "{{coins}} coins every month, and {{daily}} more each day you collect them",
-      "cancel": "Cancel any time and keep the stories you have"
+      "cancel": "Cancel any time and keep the stories you have",
+      "pictures": "{{count}} pictures of your own"
     },
     "history": "Latest",
     "historyNone": "Nothing yet",
@@ -204,7 +205,8 @@
       "gift": "Gift",
       "story-ai": "Story AI",
       "voice": "Voices and live talk",
-      "other": "Other"
+      "other": "Other",
+      "picture-ai": "AI picture"
     }
   }
 }

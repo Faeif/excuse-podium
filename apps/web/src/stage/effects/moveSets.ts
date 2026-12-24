@@ -1,8 +1,8 @@
-import type { MoveKey, StagedMove } from '@ep/contracts'
+import type { MoveStep, StagedMove } from '@ep/contracts'
 import { type Placing, putKey } from './moves.ts'
 
 /** Added to where they stand; size is a part of their own. */
-type Step = { at: number } & Partial<Omit<MoveKey, 'at' | 'pose'>>
+type Step = Pick<MoveStep, 'at'> & Partial<MoveStep>
 
 /** Ready-made moves, to be changed key by key. */
 const MOVE_SETS = {
@@ -32,16 +32,42 @@ const MOVE_SETS = {
 export type MoveSetId = keyof typeof MOVE_SETS
 export const MOVE_SET_IDS = Object.keys(MOVE_SETS) as MoveSetId[]
 
-export function moveFrom(id: MoveSetId, who: string, stands: Placing, frames: number): StagedMove {
-  const steps: readonly Step[] = MOVE_SETS[id]
-  const empty: StagedMove = { who, keys: [], ...(id === 'sneak' && { jerky: true }) }
-  return steps.reduce((move, { at, x = 0, y = 0, size = 100, tilt = 0 }) => {
+interface Stage {
+  who: string
+  stands: Placing
+  frames: number
+}
+
+/** Plays steps from where somebody stands, however large they are there. */
+export function moveOf(
+  { steps, jerky }: { steps: readonly Step[]; jerky: boolean },
+  { who, stands, frames }: Stage,
+): StagedMove {
+  const empty: StagedMove = { who, keys: [], ...(jerky && { jerky }) }
+  return steps.reduce((move, { at, x = 0, y = 0, size = 100, tilt = 0, pose }) => {
     const placing = {
       x: stands.x + x,
       y: stands.y + y,
       size: (stands.size * size) / 100,
       tilt: stands.tilt + tilt,
+      ...(pose && { pose }),
     }
     return putKey(move, at, placing, frames)
   }, empty)
 }
+
+export const moveFrom = (id: MoveSetId, stage: Stage): StagedMove =>
+  moveOf({ steps: MOVE_SETS[id], jerky: id === 'sneak' }, stage)
+
+const rounded = (value: number) => Math.round(value * 10) / 10
+
+/** A move somebody made, without the place and size it was made at. */
+export const stepsOf = ({ keys }: StagedMove, stands: Placing): MoveStep[] =>
+  keys.map(({ at, x, y, size, tilt, pose }) => ({
+    at,
+    x: rounded(x - stands.x),
+    y: rounded(y - stands.y),
+    size: rounded((size / stands.size) * 100),
+    tilt: rounded(tilt - stands.tilt),
+    ...(pose && { pose }),
+  }))

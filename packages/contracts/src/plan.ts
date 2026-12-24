@@ -8,6 +8,8 @@ export const PlanLimits = z.strictObject({
   stories: z.number().int().positive(),
   /** How many own pictures; every expression of a character is one. */
   pictures: z.number().int().positive(),
+  /** How many saved moves. */
+  moves: z.number().int().positive(),
   /** How many changes a month somebody's own AI app may make. */
   connectorEdits: z.number().int().positive(),
 })
@@ -20,6 +22,7 @@ export const CoinEventKind = z.enum([
   'member-day',
   'gift',
   'story-ai',
+  'picture-ai',
   'voice',
   'other',
 ])

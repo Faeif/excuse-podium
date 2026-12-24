@@ -179,6 +179,7 @@ function Compare({ plan, billing }: { plan: PlanView; billing: CoinWallet }) {
   const price = card && formatPackPrice(card.amount, card.currency, i18n.language)
   const has = (id: PlanId) => [
     t('plan.has.stories', { count: plan.plans[id].stories }),
+    t('plan.has.pictures', { count: plan.plans[id].pictures }),
     t('plan.has.edits', { count: plan.plans[id].connectorEdits }),
   ]
   return (

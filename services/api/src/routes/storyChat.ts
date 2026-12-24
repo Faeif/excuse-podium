@@ -9,9 +9,11 @@ import type { ChatPurse } from '../adapters/chatPurse.ts'
 import { modelList, type PricedModel } from '../adapters/openRouterChat.ts'
 import { withUserScope } from '../adapters/postgres.ts'
 import type { WalletStore } from '../domain/billing.ts'
+import { listOwn } from '../domain/ownPictures.ts'
+import { shelfWith } from '../domain/pictureLibrary.ts'
 import { chatAboutStory, type StoryChatResult } from '../domain/storyChat.ts'
 import { SlidingWindowLimiter } from '../domain/voice.ts'
-import type { ApiEnv } from '../lib/env.ts'
+import { type ApiEnv, chatKey } from '../lib/env.ts'
 import { AppError } from '../lib/errors.ts'
 import type { Logger } from '../lib/logger.ts'
 
@@ -29,11 +31,6 @@ export interface StoryChatRouteDeps {
   walletStore?: Pick<WalletStore, 'holdAiCoins' | 'settleAiCoins'> | undefined
   getAuthUserId?: ((req: Request) => Promise<string | null>) | undefined
 }
-
-const chatKey = ({ LLM_MODE, OPENROUTER_CHAT_API_KEY, OPENROUTER_API_KEY }: ApiEnv) =>
-  LLM_MODE === 'openrouter' || LLM_MODE === 'auto'
-    ? OPENROUTER_CHAT_API_KEY || OPENROUTER_API_KEY
-    : undefined
 
 const priceOf = (model: PricedModel, tokens: { input: number; output: number }) =>
   tokens.input * model.input + tokens.output * model.output
@@ -134,7 +131,9 @@ export function registerStoryChatRoutes(
         if (held === 0) return void (await end('no-coins'))
         const budgetUsd = held * rules.usdPerCoin
         if (!(await purse.hold(budgetUsd))) return void (await end('day-full'))
+        const own = pool ? await withUserScope(pool, user, (db) => listOwn(db, user)) : []
         const result = await chatAboutStory(request, {
+          shelf: shelfWith(own),
           apiKey,
           model,
           prompt,

@@ -1,8 +1,9 @@
-import { randomUUID } from 'node:crypto'
 import {
   CastPose,
   type LibraryView,
+  NewMove,
   NewPicture,
+  OwnMove,
   PICTURE_WIDTHS,
   type PlanLimits,
   readOwnAsset,
@@ -15,13 +16,14 @@ import type { FileStore } from '../adapters/fileStore.ts'
 import { withUserScope } from '../adapters/postgres.ts'
 import {
   findOwn,
+  listOwn,
   type PictureData,
   publicOf,
-  readPictureRow,
   removeFiles,
   uploadOf,
 } from '../domain/ownPictures.ts'
 import { readPicture } from '../domain/pictureFile.ts'
+import { COUNT_PICTURES, findPicture, keepPicture } from '../domain/pictureKeeping.ts'
 import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { AppError } from '../lib/errors.ts'
 
@@ -46,49 +48,37 @@ const uuid = (input: unknown) => {
   return parsed.data
 }
 
-const COUNT = `SELECT count(*)::int AS used FROM library_items, jsonb_object_keys(data->'files')
-  WHERE user_id=$1 AND kind<>'move'`
-
 async function listLibrary(db: PoolClient, user: string, limit: number): Promise<LibraryView> {
-  const { rows } = await db.query(
-    `SELECT id,kind,name,data FROM library_items WHERE user_id=$1 AND kind<>'move' ORDER BY created_at DESC`,
+  const own = await listOwn(db, user)
+  const { rows: count } = await db.query(COUNT_PICTURES, [user])
+  const { rows: moves } = await db.query(
+    `SELECT id,name,data FROM library_items WHERE user_id=$1 AND kind='move' ORDER BY created_at DESC`,
     [user],
   )
-  const all = rows.map(readPictureRow)
   return {
-    pictures: all
-      .filter(({ poses }) => poses.includes('neutral'))
-      .map(({ checked: _, files: __, ...picture }) => picture),
-    used: all.reduce((sum, { poses }) => sum + poses.length, 0),
+    pictures: own.map(({ checked: _, files: __, ...picture }) => picture),
+    moves: moves.map(({ id, name, data }) => OwnMove.parse({ id, name, ...data })),
+    used: count[0].used,
     limit,
   }
 }
 
-async function findPicture(db: PoolClient, user: string, id: string, lock = '') {
-  const { rows } = await db.query(
-    `SELECT id,kind,name,data FROM library_items WHERE id=$1 AND user_id=$2 AND kind<>'move' ${lock}`,
-    [id, user],
-  )
-  if (!rows[0]) throw new AppError(404, 'NOT_FOUND')
-  return readPictureRow(rows[0])
-}
-
-/** Shows this upload for an expression from now on, and says which one it replaced. */
-async function setUpload(
-  db: PoolClient,
-  user: string,
-  { id, pose, upload, limit }: { id: string; pose: CastPose; upload: string; limit: number },
-) {
-  // Counted under a lock, so two uploads cannot share the last place.
+/** Saving the same move again after a lost answer keeps one. */
+async function addMove(db: PoolClient, user: string, key: string, move: NewMove, limit: number) {
   await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1,3))', [user])
-  const { artist, files, checked } = await findPicture(db, user, id, 'FOR UPDATE')
-  // Published stories show it, and a change would go out to everyone unseen.
-  if (checked.includes(pose)) throw new AppError(409, 'BAD_REQUEST')
-  const { rows } = await db.query(COUNT, [user])
-  if (!files[pose] && rows[0].used >= limit) throw new AppError(409, 'QUOTA_EXCEEDED')
-  const data: PictureData = { artist, files: { ...files, [pose]: upload }, checked }
-  await db.query('UPDATE library_items SET data=$3 WHERE id=$1 AND user_id=$2', [id, user, data])
-  return files[pose]
+  const { rows: kept } = await db.query(
+    `SELECT id,request_key FROM library_items WHERE user_id=$1 AND kind='move'`,
+    [user],
+  )
+  const prior = kept.find(({ request_key }) => request_key === key)
+  if (prior) return prior.id as string
+  if (kept.length >= limit) throw new AppError(409, 'QUOTA_EXCEEDED')
+  const { name, ...data } = move
+  const { rows } = await db.query(
+    `INSERT INTO library_items(user_id,request_key,kind,name,data) VALUES($1,$2,'move',$3,$4) RETURNING id`,
+    [user, key, name, data],
+  )
+  return rows[0].id as string
 }
 
 export function registerLibraryRoutes<E extends { Variables: { requestId: string } }>(
@@ -117,7 +107,7 @@ export function registerLibraryRoutes<E extends { Variables: { requestId: string
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
     if (!uploads.allow(user)) throw new AppError(429, 'RATE_LIMITED')
     const { kind, name, artist } = parsed.data
-    const data: PictureData = { artist, files: {}, checked: [] }
+    const data: PictureData = { artist, files: {}, checked: [], isDrawn: false }
     const { rows } = await run((db) =>
       db.query(
         `INSERT INTO library_items(user_id,request_key,kind,name,data) VALUES($1,$2,$3,$4,$5)
@@ -147,20 +137,7 @@ export function registerLibraryRoutes<E extends { Variables: { requestId: string
       const drawn = await readPicture(new Uint8Array(await c.req.arrayBuffer()), kind)
       if (!drawn) throw new AppError(422, 'BAD_REQUEST')
       const { pictures } = await limitsOf(user)
-      const upload = randomUUID()
-      // The files first: a note about a file that is missing would show a hole on the stage.
-      await Promise.all(
-        [...drawn].map(([width, file]) => files.save(uploadOf(id, upload, width), file)),
-      )
-      const keep = { id, pose: pose.data, upload, limit: pictures }
-      const old = await run((db) => setUpload(db, user, keep)).catch(async (error) => {
-        await Promise.all(
-          [...drawn.keys()].map((width) => files.remove(uploadOf(id, upload, width))),
-        )
-        throw error
-      })
-      if (old)
-        await Promise.all([...drawn.keys()].map((width) => files.remove(uploadOf(id, old, width))))
+      await keepPicture({ files, run }, user, { id, pose: pose.data, drawn, limit: pictures })
       return c.body(null, 204)
     },
   )
@@ -185,6 +162,25 @@ export function registerLibraryRoutes<E extends { Variables: { requestId: string
     })
     if (usedIn.length > 0 && !isSure) return c.json({ usedIn }, 409)
     await removeFiles(files, picture)
+    return c.body(null, 204)
+  })
+
+  app.post('/api/library/moves', async (c) => {
+    const { user, run } = await owner(c)
+    const key = uuid(c.req.header('X-Idempotency-Key'))
+    const parsed = NewMove.safeParse(await c.req.json().catch(() => null))
+    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+    const { moves } = await limitsOf(user)
+    return c.json({ id: await run((db) => addMove(db, user, key, parsed.data, moves)) }, 201)
+  })
+
+  /** Lines it was used on have a copy of their own. */
+  app.delete('/api/library/moves/:id', async (c) => {
+    const { user, run } = await owner(c)
+    const id = uuid(c.req.param('id'))
+    await run((db) =>
+      db.query("DELETE FROM library_items WHERE id=$1 AND user_id=$2 AND kind='move'", [id, user]),
+    )
     return c.body(null, 204)
   })
 

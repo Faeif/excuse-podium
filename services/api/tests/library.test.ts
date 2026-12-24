@@ -4,8 +4,11 @@ import { Pool } from 'pg'
 import sharp from 'sharp'
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest'
 import type { FileStore } from '../src/adapters/fileStore.ts'
+import { withUserScope } from '../src/adapters/postgres.ts'
 import { createApp } from '../src/app.ts'
 import { runMigrations } from '../src/db/migrate.ts'
+import { listOwn } from '../src/domain/ownPictures.ts'
+import { shelfWith } from '../src/domain/pictureLibrary.ts'
 import { parseApiEnv } from '../src/lib/env.ts'
 
 const url = process.env.TEST_DATABASE_URL
@@ -165,6 +168,7 @@ describe.skipIf(!local)('pictures people bring themselves', () => {
     })
     expect((await library(artist)).pictures.find((one) => one.id === id)).toEqual({
       id,
+      isDrawn: false,
       kind: 'character',
       name: 'ลุงยาม',
       artist: 'พลอย',
@@ -280,6 +284,35 @@ describe.skipIf(!local)('pictures people bring themselves', () => {
     // Nothing is left behind of the two that did not fit.
     const files = [...kept.keys()].filter((name) => ids.some((id) => name.includes(id)))
     expect(files).toHaveLength(20 * 2)
+  })
+
+  test('a kept move comes back as it was, up to what the plan has room for', async () => {
+    const step = { at: 0.5, x: -10, y: 0, size: 150, tilt: 4, pose: 'roast-laugh' }
+    const move = { name: 'พุ่ง', steps: [step], jerky: true }
+    const added = await call(artist, 'POST', 'library/moves', move)
+    const { id } = (await added.json()) as { id: string }
+    expect((await library(artist)).moves).toEqual([{ id, ...move }])
+    expect((await library(other)).moves).toEqual([])
+    const bad = { ...move, steps: [{ ...step, at: 2 }] }
+    expect((await call(artist, 'POST', 'library/moves', bad)).status).toBe(400)
+    for (let i = 1; i < 10; i++) await call(artist, 'POST', 'library/moves', move)
+    expect((await call(artist, 'POST', 'library/moves', move)).status).toBe(409)
+    await call(other, 'DELETE', `library/moves/${id}`)
+    expect((await library(artist)).moves).toHaveLength(10)
+    await call(artist, 'DELETE', `library/moves/${id}`)
+    expect((await library(artist)).moves).toHaveLength(9)
+  })
+
+  test('the AI is told of own pictures by name, and only of those', async () => {
+    const id = await bring()
+    await bring(other)
+    const shelf = shelfWith(await withUserScope(pool, artist, (db) => listOwn(db, artist)))
+    const asset = ownAsset(id, 'character')
+    expect(shelf.own).toBe(`As portrait:\n${asset} = ลุงยาม (only drawn neutral)`)
+    expect([shelf.has(asset), shelf.has(ownAsset(randomUUID(), 'character'))]).toEqual([
+      true,
+      false,
+    ])
   })
 
   test('deleting the account takes the files along', async () => {

@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { loginPath } from '../entry/returnPath.ts'
+import { DrawDialog } from './DrawDialog.tsx'
 import { ImportDialog } from './ImportDialog.tsx'
 import { removePicture, type useLibrary } from './libraryApi.ts'
 
@@ -12,20 +13,25 @@ interface OwnPicturesProps {
   kind: PictureKind
   library: ReturnType<typeof useLibrary>
   search: string
-  value: string | undefined
-  onPick: (asset: string, name: string) => void
+  value?: string | undefined
+  /** Without this they are only shown and looked after. */
+  onPick?: (asset: string, name: string) => void
 }
 
 /** What somebody brought themselves, and the way to bring more. */
 export function OwnPictures({ kind, library, search, value, onPick }: OwnPicturesProps) {
   const { t } = useTranslation('studio')
   const [importing, setImporting] = useState<'new' | OwnPicture | null>(null)
+  const [drawing, setDrawing] = useState<'new' | OwnPicture | null>(null)
   const { state, refresh } = library
   if (state === 'signed-out')
     return (
       <div className="flex flex-col items-center gap-3 py-10 text-center">
         <p className="text-body">{t('own.signIn')}</p>
-        <Link href={loginPath('/create/new')} className={buttonClass('secondary')}>
+        <Link
+          href={loginPath(onPick ? '/create/new' : '/library')}
+          className={buttonClass('secondary')}
+        >
           {t('publish.signInCta')}
         </Link>
       </div>
@@ -42,7 +48,12 @@ export function OwnPictures({ kind, library, search, value, onPick }: OwnPicture
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Button onClick={() => setImporting('new')}>{t(`own.bring.${kind}`)}</Button>
+        <div className="flex flex-wrap gap-2">
+          <Button onClick={() => setDrawing('new')}>{t(`draw.open.${kind}`)}</Button>
+          <Button variant="secondary" onClick={() => setImporting('new')}>
+            {t(`own.bring.${kind}`)}
+          </Button>
+        </div>
         <p className="text-caption text-cream-dim">
           {t('own.used', { used: state.used, limit: state.limit })}
         </p>
@@ -60,12 +71,21 @@ export function OwnPictures({ kind, library, search, value, onPick }: OwnPicture
             key={own.id}
             own={own}
             isChosen={ownAsset(own.id, kind) === value}
-            onPick={() => onPick(ownAsset(own.id, kind), own.name)}
-            onAddPoses={() => setImporting(own)}
+            onPick={onPick && (() => onPick(ownAsset(own.id, kind), own.name))}
+            onAddPoses={() => (own.isDrawn ? setDrawing(own) : setImporting(own))}
             onRemoved={() => void refresh()}
           />
         ))}
       </ul>
+      {drawing && (
+        <DrawDialog
+          kind={kind}
+          {...(drawing !== 'new' && { from: drawing })}
+          {...(onPick && { onPick })}
+          onDrawn={() => void refresh()}
+          onClose={() => setDrawing(null)}
+        />
+      )}
       {importing && (
         <ImportDialog
           kind={kind}
@@ -73,7 +93,7 @@ export function OwnPictures({ kind, library, search, value, onPick }: OwnPicture
           onClose={() => setImporting(null)}
           onSaved={async (asset, name) => {
             await refresh()
-            if (importing === 'new') onPick(asset, name)
+            if (importing === 'new') onPick?.(asset, name)
           }}
         />
       )}
@@ -84,7 +104,7 @@ export function OwnPictures({ kind, library, search, value, onPick }: OwnPicture
 interface OwnTileProps {
   own: OwnPicture
   isChosen: boolean
-  onPick: () => void
+  onPick: (() => void) | undefined
   onAddPoses: () => void
   onRemoved: () => void
 }
@@ -111,8 +131,9 @@ function OwnTile({ own, isChosen, onPick, onAddPoses, onRemoved }: OwnTileProps)
       <button
         type="button"
         aria-pressed={isChosen}
+        disabled={!onPick}
         onClick={onPick}
-        className="flex w-full cursor-pointer flex-col overflow-hidden rounded-md border-3 border-ink bg-ink text-left hover:border-cream focus-visible:outline-3 focus-visible:outline-cream aria-pressed:border-marquee"
+        className="disabled:cursor-default disabled:hover:border-ink flex w-full cursor-pointer flex-col overflow-hidden rounded-md border-3 border-ink bg-ink text-left hover:border-cream focus-visible:outline-3 focus-visible:outline-cream aria-pressed:border-marquee"
       >
         <img
           src={assetUrl(ownAsset(own.id, own.kind), 512)}

@@ -21,6 +21,8 @@ import {
   NoRoomLeftError,
   type StoryDesk,
 } from '../domain/connectorTools.ts'
+import { listOwn } from '../domain/ownPictures.ts'
+import { shelfWith } from '../domain/pictureLibrary.ts'
 import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { type AuthInstance, connectorUrl } from '../lib/auth.ts'
 import type { ApiEnv } from '../lib/env.ts'
@@ -78,6 +80,7 @@ function storyDesk(pool: Pool, user: string, origin: string, limitsOf: Limits): 
         return result
       })
     },
+    shelf: async () => shelfWith(await asUser((db) => listOwn(db, user))),
     linkTo: (id) => `${origin}/create/${id}`,
   }
 }
