@@ -3,7 +3,7 @@ import { type ReactNode, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Redirect, useSearch } from 'wouter'
 import { pickLocale } from '../components/StageLorePanels.tsx'
-import { stages } from '../content.ts'
+import { stagesIn } from '../content.ts'
 import { useCatalog } from '../features/catalog/useCatalog.ts'
 import { useChatModels } from '../features/story-chat/chatApi.ts'
 import { IdeaStart } from '../features/story-chat/IdeaStart.tsx'
@@ -103,7 +103,7 @@ function CopyShelf() {
   const [search, setSearch] = useState('')
   const [isOpen, setIsOpen] = useState(false)
   const items = [
-    ...stages.map(({ spec, text }) => ({
+    ...stagesIn(i18n.language).map(({ spec, text }) => ({
       id: spec.id,
       title: text.title,
       backdrop: spec.backdrop as string,

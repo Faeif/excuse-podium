@@ -2,19 +2,21 @@ import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
 import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
-import { type StageView, stages } from '../../content.ts'
+import { type StageView, stagesIn } from '../../content.ts'
 import { castPortrait } from '../episodes/EpisodeCast.tsx'
 
 const MotionLink = motion.create(Link)
 const LIFT = { rest: { y: 0 }, lift: { y: -6 } }
 
 /** The places made for a room full of friends, one `li` each. */
-export const StageCards = () =>
-  stages.map((stage) => (
+export function StageCards() {
+  const { i18n } = useTranslation()
+  return stagesIn(i18n.language).map((stage) => (
     <li key={stage.spec.id}>
       <StageCard stage={stage} />
     </li>
   ))
+}
 
 function StageCard({ stage: { spec, text } }: { stage: StageView }) {
   const { t } = useTranslation()

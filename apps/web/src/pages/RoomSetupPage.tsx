@@ -1,7 +1,7 @@
 import { RoomCode } from '@ep/contracts'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams, useSearch } from 'wouter'
-import { stages } from '../content.ts'
+import { stageSpecs } from '../content.ts'
 import { useSharedEpisode } from '../features/create/useSharedEpisode.ts'
 import { RoomSetup } from '../features/room-setup/RoomSetup.tsx'
 import { HeroBones } from '../ui/Bones.tsx'
@@ -11,7 +11,7 @@ export function RoomSetupPage() {
   const { t } = useTranslation()
   const params = useParams<{ code: string }>()
   const stageId = new URLSearchParams(useSearch()).get('stage')
-  const official = stages.find((s) => s.spec.id === stageId)
+  const official = stageSpecs.find(({ id }) => id === stageId)
   const code = RoomCode.safeParse(params.code?.toUpperCase())
   return (
     <StageFrame>
@@ -31,8 +31,8 @@ export function RoomSetupPage() {
           <CreatedEpisodeSetup slug={stageId} />
         ) : (
           <RoomSetup
-            key={official?.spec.id}
-            initialStage={official?.spec.id ?? stages[0]?.spec.id ?? ''}
+            key={official?.id}
+            initialStage={official?.id ?? stageSpecs[0]?.id ?? ''}
             previewCode={code.data}
           />
         )}

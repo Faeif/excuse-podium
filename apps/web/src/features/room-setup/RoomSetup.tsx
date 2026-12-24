@@ -11,7 +11,7 @@ import { normalizeLocale, SUPPORTED_LOCALES } from '@ep/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'wouter'
-import { stages, stageViewFor } from '../../content.ts'
+import { stagesIn, stageViewFor } from '../../content.ts'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
 import { loginPath } from '../entry/returnPath.ts'
@@ -177,7 +177,8 @@ export function RoomSetup({
   }
 
   const createdStage =
-    createdEpisode && stageViewFor({ stageId: initialStage, customEpisode: createdEpisode })
+    createdEpisode && stageViewFor({ stageId: initialStage, customEpisode: createdEpisode, locale })
+  const stages = stagesIn(i18n.language)
   const options = createdStage ? [createdStage, ...stages] : stages
   const stage = options.find(({ spec }) => spec.id === stageId)
 
