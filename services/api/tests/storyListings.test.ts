@@ -1,9 +1,21 @@
 import { randomUUID } from 'node:crypto'
-import { CreatedStory, ListedPage, ReviewItem, StoryListing } from '@ep/contracts'
+import {
+  CreatedStory,
+  CreatorPage,
+  CreatorRanking,
+  ListedPage,
+  OwnCreator,
+  PopularStories,
+  ReviewItem,
+  StoryListing,
+  StoryStanding,
+} from '@ep/contracts'
 import { Hono } from 'hono'
 import { Pool } from 'pg'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import { withUserScope } from '../src/adapters/postgres.ts'
+import { recordTurn } from '../src/adapters/storyPlays.ts'
+import { PostgresWalletStore } from '../src/adapters/wallet.ts'
 import { runMigrations } from '../src/db/migrate.ts'
 import { AppError } from '../src/lib/errors.ts'
 import { deleteAllUserAccountData } from '../src/routes/account.ts'
@@ -13,17 +25,19 @@ import {
   findPublishedStory,
   registerCreatedStoryRoutes,
 } from '../src/routes/createdStories.ts'
+import { registerCreatorRoutes } from '../src/routes/creators.ts'
 import { registerStoryListingRoutes } from '../src/routes/storyListings.ts'
 
 const url = process.env.TEST_DATABASE_URL
 const local = url && ['localhost', '127.0.0.1'].includes(new URL(url).hostname)
 
-const story = (title: string, adult = false) =>
+const story = (title: string, adult = false, genre?: CreatedStory['genre']) =>
   CreatedStory.parse({
     locale: 'th',
     title,
     tagline: 'แมวเห็นทุกอย่าง',
     ...(adult && { adult }),
+    ...(genre && { genre }),
     cast: [{ id: 'mom', name: 'แม่', portrait: 'avatar.f2-cafe', about: 'ดุแต่ใจดี' }],
     meters: [],
     scenes: [
@@ -70,6 +84,8 @@ describe.skipIf(!local)('the public page of stories people made', () => {
   })
   registerAgeRoutes(app, { pool, getUserId })
   registerStoryListingRoutes(app, { pool, getUserId, reviewers: [reviewer], secret: 'test' })
+  const wallets = new PostgresWalletStore(pool)
+  registerCreatorRoutes(app, { pool, getUserId, walletStore: wallets })
 
   const call = (user: string, method: string, path: string, body?: unknown) =>
     app.request(`/api/${path}`, {
@@ -83,8 +99,8 @@ describe.skipIf(!local)('the public page of stories people made', () => {
     )
     expect((await call(creator, 'POST', `my-stories/${id}/publish`)).status).toBe(200)
   }
-  const published = async (title: string, adult = false) => {
-    const draft = story(title, adult)
+  const published = async (title: string, adult = false, genre?: CreatedStory['genre']) => {
+    const draft = story(title, adult, genre)
     const { id, slug } = await withUserScope(pool, creator, (db) =>
       addStory(db, creator, randomUUID(), draft, null),
     )
@@ -93,8 +109,19 @@ describe.skipIf(!local)('the public page of stories people made', () => {
   }
   const listing = async (method: string, id: string, user = creator) =>
     StoryListing.parse(await (await call(user, method, `my-stories/${id}/listing`)).json())
-  const page = async (user = '') =>
-    ListedPage.parse(await (await call(user, 'GET', 'listed-stories?locale=th')).json())
+  const page = async (user = '', more = '') =>
+    ListedPage.parse(await (await call(user, 'GET', `listed-stories?locale=th${more}`)).json())
+  const listed = async (title: string, genre?: CreatedStory['genre']) => {
+    const made = await published(title, false, genre)
+    await listing('PUT', made.id)
+    await decide(made.slug, 'list')
+    return made
+  }
+  const profile = { name: 'ครูดึก', face: 'avatar.f2-cafe', greeting: 'มาแถกันเถอะ' }
+  const becomeCreator = async (pinned: string | null = null) =>
+    OwnCreator.parse(await (await call(creator, 'PUT', 'creator', { ...profile, pinned })).json())
+  const standing = async (slug: string, user = '') =>
+    StoryStanding.parse(await (await call(user, 'GET', `shared-stories/${slug}/standing`)).json())
   const isOnPage = async (slug: string, user?: string) =>
     (await page(user)).stories.some((one) => one.slug === slug)
   const queue = async () =>
@@ -205,20 +232,132 @@ describe.skipIf(!local)('the public page of stories people made', () => {
     expect(await isOnPage(slug, creator)).toBe(true)
   })
 
-  test('the page goes on where it stopped, and refuses a place it does not know', async () => {
-    const { id, slug } = await published('หน้าถัดไป')
-    await listing('PUT', id)
-    await decide(slug, 'list')
-    const { stories } = await page()
-    expect(stories[0]?.slug).toBe(slug)
+  test('the order stays as it was when somebody began to scroll', async () => {
+    const first = await listed('มาก่อน')
+    const second = await listed('มาทีหลัง')
     const { rows } = await pool.query(
-      'SELECT to_char(decided_at AT TIME ZONE \'UTC\',\'YYYY-MM-DD"T"HH24:MI:SS.US"Z"\') AS at FROM story_listings WHERE slug=$1',
-      [slug],
+      `SELECT to_char(now() AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS now`,
     )
-    const after = encodeURIComponent(`${rows[0].at}_${slug}`)
-    const rest = await call('', 'GET', `listed-stories?locale=th&after=${after}`)
-    const { stories: older } = ListedPage.parse(await rest.json())
-    expect(older.map((one) => one.slug)).toEqual(stories.slice(1).map((one) => one.slug))
+    const from = `&sort=new&after=${encodeURIComponent(`${rows[0].now}_99999999999_${second.slug}`)}`
+    const before = await page('', from)
+    expect(before.stories[0]?.slug).toBe(second.slug)
+    await call(player, 'PUT', `shared-stories/${first.slug}/heart`)
+    const late = await listed('ขึ้นระหว่างเลื่อน')
+    expect(await page('', from)).toEqual(before)
+    expect((await page('', '&sort=new')).stories[0]?.slug).toBe(late.slug)
     expect((await call('', 'GET', 'listed-stories?locale=th&after=nope')).status).toBe(400)
+  })
+
+  test('hearts and finished plays lift a story, and one genre is shown when asked for', async () => {
+    const quiet = await listed('เงียบ', 's08-family-squad')
+    const loved = await listed('คนรัก', 's08-family-squad')
+    await pool.query(
+      "UPDATE story_listings SET decided_at=now()-interval '1 day' WHERE slug=ANY($1)",
+      [[quiet.slug, loved.slug]],
+    )
+    await call(player, 'PUT', `shared-stories/${quiet.slug}/heart`)
+    await call(player, 'DELETE', `shared-stories/${quiet.slug}/heart`)
+    for (let press = 0; press < 2; press++)
+      await call(player, 'PUT', `shared-stories/${loved.slug}/heart`)
+    const { stories } = await page('', '&genre=s08-family-squad')
+    expect(stories.map(({ slug, hearts }) => [slug, hearts])).toEqual([
+      [loved.slug, 1],
+      [quiet.slug, 0],
+    ])
+  })
+
+  test('a creator has a page under a name of their own, without their account on it', async () => {
+    expect((await call('', 'PUT', 'creator', profile)).status).toBe(401)
+    expect((await call(player, 'PUT', 'creator', { ...profile, face: 'own.abc' })).status).toBe(400)
+    const { id, slug } = await listed('ปักหมุด')
+    const linkOnly = await published('แค่คนมีลิงก์')
+    const mine = await becomeCreator(slug)
+    expect(mine).toMatchObject({ ...profile, pinned: slug })
+    const answer = await call(player, 'GET', `creators/${mine?.id}?locale=th`)
+    const text = await answer.text()
+    expect(text).not.toContain(creator)
+    const shown = CreatorPage.parse(JSON.parse(text))
+    expect(shown).toMatchObject({ ...profile, pinned: slug, isMine: false, isFollowing: false })
+    expect(shown.stories[0]).toMatchObject({ slug, creator: { id: mine?.id, name: 'ครูดึก' } })
+    expect(shown.stories.map((one) => one.slug)).not.toContain(linkOnly.slug)
+    const ranked = CreatorRanking.parse(await (await call('', 'GET', 'creators?locale=th')).json())
+    expect(ranked.map((one) => one.id)).toContain(mine?.id)
+    await listing('DELETE', id)
+  })
+
+  test('following brings the stories of that creator, and nobody follows themselves', async () => {
+    const { slug } = await listed('ของคนที่ตาม')
+    const mine = await becomeCreator()
+    expect((await call('', 'GET', 'listed-stories?locale=th&following=1')).status).toBe(401)
+    expect((await page(player, '&following=1')).stories).toEqual([])
+    await call(creator, 'PUT', `creators/${mine?.id}/follow`)
+    await call(player, 'PUT', `creators/${mine?.id}/follow`)
+    expect((await page(player, '&following=1&sort=new')).stories[0]?.slug).toBe(slug)
+    expect(await standing(slug, player)).toMatchObject({
+      creator: { id: mine?.id, followers: 1 },
+      isFollowing: true,
+      isMine: false,
+    })
+    await call(player, 'DELETE', `creators/${mine?.id}/follow`)
+    expect((await standing(slug, player)).creator?.followers).toBe(0)
+  })
+
+  test('each person likes a story once, and never their own', async () => {
+    const { slug } = await published('ถูกใจ')
+    expect((await call('', 'PUT', `shared-stories/${slug}/heart`)).status).toBe(401)
+    for (const user of [creator, player, player])
+      await call(user, 'PUT', `shared-stories/${slug}/heart`)
+    expect(await standing(slug, player)).toMatchObject({ hearts: 1, isHearted: true })
+    expect(await standing(slug, creator)).toMatchObject({ isHearted: false, isMine: true })
+    expect((await call(player, 'GET', `shared-stories/${randomUUID()}/standing`)).status).toBe(404)
+  })
+
+  test('a present is paid with bought coins, once, and most of it arrives', async () => {
+    const mine = await becomeCreator()
+    const paid = async (user: string) => (await wallets.getOrInitWallet(user)).paidBalance
+    const give = (key: string, user: string = player) =>
+      app.request(`/api/creators/${mine?.id}/gift`, {
+        method: 'POST',
+        headers: { user, 'x-idempotency-key': key },
+      })
+    // The coins everybody starts with are not enough: they were never bought.
+    expect((await give(randomUUID())).status).toBe(409)
+    await wallets.creditCoins({
+      userId: player,
+      paidDelta: 30,
+      reason: 'test',
+      idempotencyKey: randomUUID(),
+    })
+    const before = await paid(creator)
+    const key = randomUUID()
+    const answers = await Promise.all([give(key), give(key), give(key)])
+    expect(answers.map(({ status }) => status)).toEqual([200, 200, 200])
+    expect([await paid(player), await paid(creator)]).toEqual([10, before + 16])
+    expect((await give(randomUUID())).status).toBe(409)
+    expect((await give('again')).status).toBe(400)
+    expect((await give(randomUUID(), creator)).status).toBe(400)
+    expect([await paid(player), await paid(creator)]).toEqual([10, before + 16])
+  })
+
+  test('a story of the game is popular only once enough people played it', async () => {
+    const slug = `test-${randomUUID()}`
+    const start = () =>
+      recordTurn(pool, {
+        play: randomUUID(),
+        slug,
+        version: undefined,
+        isStart: true,
+        at: 'q-1',
+        next: { kind: 'ending' } as Parameters<typeof recordTurn>[1]['next'],
+      })
+    const popular = async () =>
+      PopularStories.parse(await (await call('', 'GET', 'popular-stories')).json())
+    for (let play = 0; play < 4; play++) await start()
+    expect((await popular()).map(({ id }) => id)).not.toContain(slug)
+    await start()
+    expect(await popular()).toContainEqual({ id: slug, plays: 5 })
+    await pool.query("UPDATE story_plays SET started_at=now()-interval '99 days' WHERE slug=$1", [
+      slug,
+    ])
   })
 })

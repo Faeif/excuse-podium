@@ -3,9 +3,11 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'wouter'
 import { AgeGate } from '../features/age/AgeGate.tsx'
+import { MadeShelf } from '../features/community/MadeShelf.tsx'
 import { ReportStory } from '../features/community/ReportStory.tsx'
 import { fetchPoster } from '../features/create/madeStories.ts'
 import { StoryPoster } from '../features/create/StoryPoster.tsx'
+import { StandingBar } from '../features/creators/StandingBar.tsx'
 import { SoloPlayLinks } from '../features/solo/SoloPlayLinks.tsx'
 import { Curtain } from '../ui/Curtain.tsx'
 import { Button, buttonClass, StageFrame } from '../ui/index.ts'
@@ -91,8 +93,12 @@ function MadeStory({ slug, story }: { slug: string; story: Poster }) {
           {t('made.basedOn', { title: story.basedOn.title })}
         </Link>
       )}
+      <StandingBar slug={slug} className="max-w-3xl" />
       <div className="basis-full">
         <ReportStory slug={slug} />
+      </div>
+      <div className="min-w-0 basis-full pt-6">
+        <MadeShelf title={t('wall.more')} without={slug} />
       </div>
     </StoryPoster>
   )

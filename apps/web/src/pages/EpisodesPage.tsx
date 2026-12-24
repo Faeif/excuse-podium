@@ -6,6 +6,7 @@ import { pickLocale } from '../components/StageLorePanels.tsx'
 import { useCatalog } from '../features/catalog/useCatalog.ts'
 import { MadeShelf } from '../features/community/MadeShelf.tsx'
 import { FOR_YOU, GenreRail, genrePath, WITH_FRIENDS } from '../features/explore/GenreRail.tsx'
+import { CreatorsShelf, PopularShelf } from '../features/explore/PeopleShelves.tsx'
 import { LaterShelf, Shelf } from '../features/explore/Shelf.tsx'
 import { StageCards } from '../features/explore/StageCards.tsx'
 import { StoryCard } from '../features/explore/StoryCard.tsx'
@@ -14,6 +15,7 @@ import { type Shelves, shelvesOf } from '../features/explore/shelves.ts'
 import { TodaysPick } from '../features/explore/TodaysPick.tsx'
 import { useKeepPlace } from '../features/explore/useGrowingList.ts'
 import { readSoloSave } from '../features/solo/soloSave.ts'
+import { useSession } from '../lib/auth-client.ts'
 import { Bone, PosterBones } from '../ui/Bones.tsx'
 import { Button, buttonClass, StageFrame } from '../ui/index.ts'
 
@@ -77,6 +79,9 @@ function TopBar({ wanted }: { wanted: string }) {
         maxLength={80}
         className="min-h-12 w-full min-w-0 rounded-pill border-2 border-cream/15 bg-ink-soft px-5 text-body text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none"
       />
+      <Link href="/swipe" className={`${buttonClass('secondary')} shrink-0 md:hidden`}>
+        {t('pages.explore.swipe.open')}
+      </Link>
       <Link href="/episodes/mine" className={`${buttonClass('secondary')} shrink-0 max-md:hidden`}>
         {t('mine.heading', { ns: 'create' })}
       </Link>
@@ -126,10 +131,15 @@ function Stories({
   if (chosen) {
     const { season, items } = chosen
     const title = pickLocale(i18n.language, season.titleTh, season.titleEn)
-    return <StoryGrid key={season.id} title={title} items={items} seasons={seasons} />
+    return (
+      <div key={season.id} className="contents">
+        <MadeShelf genre={season.id} />
+        <StoryGrid title={title} items={items} seasons={seasons} />
+      </div>
+    )
   }
   return (
-    <ForYou shelves={shelves} seasons={seasons} onShuffle={() => setSeed((value) => value + 1)} />
+    <ForYou catalog={catalog} shelves={shelves} onShuffle={() => setSeed((value) => value + 1)} />
   )
 }
 
@@ -143,15 +153,17 @@ function FriendsShelf() {
 }
 
 function ForYou({
+  catalog,
   shelves,
-  seasons,
   onShuffle,
 }: {
+  catalog: CatalogListResponse
   shelves: Shelves
-  seasons: CatalogListResponse['seasons']
   onShuffle: () => void
 }) {
   const { t, i18n } = useTranslation()
+  const { data: session } = useSession()
+  const { seasons } = catalog
   const say = (th: string, en: string) => pickLocale(i18n.language, th, en)
   const { pick, unfinished, forYou, because, easy, genres, all } = shelves
   const seasonOf = (id: string) => seasons.find((season) => season.id === id)
@@ -172,9 +184,13 @@ function ForYou({
         />
       )}
       {unfinished.length > 0 && <Shelf title={t('pages.explore.goOn')}>{cards(unfinished)}</Shelf>}
+      {session?.user && (
+        <MadeShelf title={t('creator.fromFollowed', { ns: 'create' })} following="1" />
+      )}
       <Shelf title={t('pages.explore.forYou')} hint={t('pages.explore.forYouHint')}>
         {cards(forYou)}
       </Shelf>
+      <PopularShelf catalog={catalog} />
       <FriendsShelf />
       {because && because.items.length > 0 && (
         <Shelf
@@ -186,6 +202,7 @@ function ForYou({
         </Shelf>
       )}
       <MadeShelf />
+      <CreatorsShelf />
       <LaterShelf>
         <Shelf title={t('pages.explore.easy')} hint={t('pages.explore.easyHint')}>
           {cards(easy)}

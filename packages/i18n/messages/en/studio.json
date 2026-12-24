@@ -256,7 +256,9 @@
     "adultHint": "Strong language, heavy flirting, alcohol and dark turns are fine. Characters must be adults, and explicit sex is not allowed. Only players who confirmed their age can play it, and not in rooms with friends yet.",
     "adultWords": "This story is only right for adults. Turn on “This story is for 18+” and publish again.",
     "adultFront": "Everyone sees the title, the tagline and who the characters are. Make those right for all ages.",
-    "age": "Confirm your age first, then publish again."
+    "age": "Confirm your age first, then publish again.",
+    "genre": "Genre",
+    "genreNone": "Not chosen"
   },
   "problem": {
     "empty-text": "has empty fields",

@@ -310,21 +310,13 @@
   },
   "pages": {
     "episodes": {
-      "badge": "Pick your episode",
       "heading": "Excuse Podium Episodes",
-      "subtitle": "Pick an episode, open the big screen, and invite friends to talk their way out.",
-      "previewHost": "Host Demo",
-      "previewPhone": "Phone Demo",
       "createNew": "Create Episode →",
-      "officialBadge": "Official",
       "castCount": "{{count}} characters",
-      "cardCta": "Details & Play →",
-      "detailsCta": "View details",
       "modesLabel": "Available play modes",
       "modeParty": "Big-screen party",
       "modeSolo": "Solo",
-      "modeOnline": "Online",
-      "moreHeading": "Pick the next stage"
+      "modeOnline": "Online"
     },
     "detail": {
       "backToCatalog": "← Back to episodes",
@@ -449,6 +441,16 @@
         "forYou": "Suggested",
         "easy": "Easiest first",
         "hard": "Hardest first"
+      },
+      "popular": "Popular right now",
+      "popularHint": "Counted from real plays in the last 14 days",
+      "more": "You may also like",
+      "swipe": {
+        "open": "Swipe",
+        "heading": "One story at a time",
+        "close": "Back to all episodes",
+        "answer": "Answer →",
+        "details": "Details"
       }
     }
   },

@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { BOND_LIMIT } from './branchingStory.ts'
+import { CatalogSeasonId } from './catalog.ts'
 import { OWN_EFFECT_LIMITS, OwnEffect } from './ownEffect.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
@@ -146,6 +147,8 @@ export const CreatedStory = z
     rules: StoryRules.prefault({}),
     /** Others may start their own story from this one, and then see all of it, secrets included. */
     remix: z.boolean().default(false),
+    /** Where it stands on the public page, next to the stories of the game. */
+    genre: CatalogSeasonId.optional(),
     /** Only for players who said they are 18 or older. */
     adult: z.literal(true).optional(),
     /** The story this one was started from. */

@@ -11,9 +11,17 @@ import { call, mine } from '../create/madeStories.ts'
 
 const shared = (slug: string) => `/api/shared-stories/${encodeURIComponent(slug)}`
 
-export const fetchListed = async (locale: Locale, after?: string) =>
+export interface ListedQuery {
+  genre?: string
+  /** Only creators this person follows. */
+  following?: '1'
+}
+
+export const fetchListed = async (locale: Locale, query: ListedQuery, after?: string) =>
   ListedPage.parse(
-    await call(`/api/listed-stories?${new URLSearchParams({ locale, ...(after && { after }) })}`),
+    await call(
+      `/api/listed-stories?${new URLSearchParams({ locale, ...query, ...(after && { after }) })}`,
+    ),
   )
 
 export const fetchListing = async (id: string) =>

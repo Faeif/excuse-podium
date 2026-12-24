@@ -10,6 +10,8 @@ const StudioPage = lazyPage('StudioPage', () => import('../pages/StudioPage.tsx'
 const CommunityPage = lazyPage('CommunityPage', () => import('../pages/CommunityPage.tsx'))
 const ReviewPage = lazyPage('ReviewPage', () => import('../pages/ReviewPage.tsx'))
 const ConnectPage = lazyPage('ConnectPage', () => import('../pages/ConnectPage.tsx'))
+const CreatorPage = lazyPage('CreatorPage', () => import('../pages/CreatorPage.tsx'))
+const SwipePage = lazyPage('SwipePage', () => import('../pages/SwipePage.tsx'))
 const CreatePage = lazyPage('CreatePage', () => import('../pages/CreatePage.tsx'))
 const EpisodeDetailPage = lazyPage(
   'EpisodeDetailPage',
@@ -61,6 +63,8 @@ export function AppRouter() {
         <Route path="/shared/:slug" component={SharedEpisodePage} />
         <Route path="/s/:slug" component={MadeStoryPage} />
         <Route path="/community" component={CommunityPage} />
+        <Route path="/c/:id" component={CreatorPage} />
+        <Route path="/swipe" component={SwipePage} />
         <Route path="/review" component={ReviewPage} />
         <Route path="/library" component={LibraryPage} />
         <Route path="/create" component={CreatePage} />

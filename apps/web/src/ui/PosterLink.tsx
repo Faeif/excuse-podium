@@ -14,6 +14,8 @@ interface PosterLinkProps {
   portrait: string
   /** What the character says when somebody points at the poster or holds it. */
   line?: string | undefined
+  /** Who made it. */
+  by?: string | null
   /** What lies over the picture. */
   children?: ReactNode
 }
@@ -26,6 +28,7 @@ export function PosterLink({
   backdrop,
   portrait,
   line,
+  by,
   children,
 }: PosterLinkProps) {
   return (
@@ -72,6 +75,7 @@ export function PosterLink({
       <h3 className="font-display text-label font-bold text-balance text-cream">
         {keepThaiWords(title)}
       </h3>
+      {by && <p className="-mt-1 line-clamp-1 text-caption font-bold text-marquee">{by}</p>}
       <p className="line-clamp-2 text-caption text-cream-dim max-sm:hidden">
         {keepThaiWords(hook)}
       </p>

@@ -8,7 +8,7 @@ const AHEAD = '800px'
 
 /** Kept with the page in the browser's history, so going back finds it as it was left. */
 function keptNumber(name: 'shown' | 'y', without: number): number {
-  const kept = (window.history.state ?? {})[name]
+  const kept = window.history.state?.[name]
   return typeof kept === 'number' ? kept : without
 }
 const keepNumber = (name: 'shown' | 'y', value: number) =>

@@ -3,6 +3,7 @@ import { expect, type Page, test } from '@playwright/test'
 
 const slugAt = (index: number) => `77777777-7777-4777-8777-${String(index).padStart(12, '0')}`
 const SLUG = slugAt(0)
+const CREATOR = '88888888-8888-4888-8888-888888888888'
 
 const listed = (index: number, more: Partial<ListedStory> = {}): ListedStory => ({
   slug: slugAt(index),
@@ -13,6 +14,9 @@ const listed = (index: number, more: Partial<ListedStory> = {}): ListedStory => 
   portrait: index % 2 ? 'avatar.x1-cat' : 'character.market-auntie',
   adult: false,
   party: true,
+  genre: null,
+  creator: { id: CREATOR, name: 'แมวส้มเล่าเรื่อง', face: 'avatar.x1-cat' },
+  hearts: index,
   plays: index * 3,
   ...more,
 })
