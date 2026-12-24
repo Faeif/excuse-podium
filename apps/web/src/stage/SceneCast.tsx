@@ -21,6 +21,8 @@ interface SceneCastProps {
   getVoiceRmsLevel?: () => number
   /** Snaps in on the speaker, for the moment they are caught out. */
   closeUp?: boolean
+  /** Has the shape of a phone on a large screen: only whoever is in front fits. */
+  isNarrow?: boolean
   className?: string
 }
 
@@ -33,6 +35,7 @@ export function SceneCast({
   isSpeaking = false,
   getVoiceRmsLevel,
   closeUp = false,
+  isNarrow = false,
   className = '',
 }: SceneCastProps) {
   const reducedMotion = useReducedMotion()
@@ -64,7 +67,11 @@ export function SceneCast({
                   : { type: 'spring', stiffness: 210, damping: 24, delay: mark.front ? 0 : 0.12 }
               }
               className={`absolute inset-0 flex origin-bottom items-end justify-center ${
-                mark.front ? 'z-10' : isPlaced ? '' : 'brightness-50 max-md:hidden'
+                mark.front
+                  ? 'z-10'
+                  : isPlaced
+                    ? ''
+                    : `brightness-50 ${isNarrow ? 'hidden' : 'max-md:hidden'}`
               }`}
             >
               <div

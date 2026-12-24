@@ -395,3 +395,74 @@ test('a line is directed by hand, shown at once, and given back', async ({ page 
   await direct.getByRole('button', { name: 'เสร็จ' }).click()
   await expect(page.getByLabel('บทที่ 1', { exact: true })).toHaveValue('ใครกินเค้ก!')
 })
+
+test('several lines are copied into another scene, and undone in one step', async ({ page }) => {
+  const stored = await account(page)
+  await page.goto('/create/new?lang=th')
+  const line = (number: number) => page.getByLabel(`บทที่ ${number}`, { exact: true })
+  await line(1).fill('หนึ่ง')
+  await line(1).press('Enter')
+  await line(2).fill('สอง')
+  await line(2).press('Enter')
+  await line(3).fill('สาม')
+  await page.getByRole('button', { name: 'เลือกบทที่ 1' }).click()
+  await page.getByRole('button', { name: 'เลือกบทที่ 3' }).click({ modifiers: ['Shift'] })
+  const bar = page.getByRole('region', { name: 'เลือกไว้ 3 บท' })
+  if (process.env.SHOT_DIR) {
+    const width = page.viewportSize()?.width
+    await page.screenshot({ path: `${process.env.SHOT_DIR}/picked-${width}.png` })
+  }
+  await bar.getByRole('button', { name: 'คัดลอก', exact: true }).click()
+  await page.getByRole('button', { name: '+ ฉากต่อจากนี้' }).click()
+  await page.getByRole('button', { name: 'วาง 3 บท' }).click()
+  await expect(line(4)).toHaveValue('สาม')
+  await page.getByRole('button', { name: 'ย้อนกลับ', exact: true }).click()
+  await expect(line(4)).toHaveCount(0)
+  await expect.poll(() => stored()?.scenes[1]?.lines.length).toBe(1)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+})
+
+test('a keyboard is enough on a large screen', async ({ page }, { project }) => {
+  test.skip(!['host', 'projector'].includes(project.name), 'phones have no keyboard')
+  await account(page)
+  await page.goto('/create/new?lang=th')
+  const line = (number: number) => page.getByLabel(`บทที่ ${number}`, { exact: true })
+  await line(1).fill('หนึ่ง')
+  await line(1).press('Control+z')
+  await expect(line(1)).toHaveValue('')
+  await line(1).press('Control+Shift+z')
+  await expect(line(1)).toHaveValue('หนึ่ง')
+  await line(1).blur()
+  await page.keyboard.press('Control+d')
+  await page.keyboard.press('Control+c')
+  await page.keyboard.press('Control+v')
+  await expect(line(3)).toHaveValue('หนึ่ง')
+  await page.keyboard.press('Backspace')
+  await expect(line(3)).toBeVisible()
+  await page.getByRole('button', { name: 'เลือกบทที่ 3' }).click()
+  await page.keyboard.press('Backspace')
+  await expect(line(3)).toHaveCount(0)
+
+  await page.getByRole('button', { name: 'กำกับบทที่ 1' }).click()
+  await page.getByRole('button', { name: 'ขยับตัวละคร' }).click()
+  await page.getByRole('button', { name: 'กระโดด' }).click()
+  await expect(page.getByTestId('mover')).toHaveCount(0)
+  await expect(page.getByTestId('mover')).toBeVisible({ timeout: 8000 })
+  await page.keyboard.press('ArrowRight')
+  await expect(page.getByText(/^1 \/ \d+/)).toBeVisible()
+  await page.keyboard.press('Space')
+  await expect(page.getByTestId('mover')).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('region', { name: 'ไทม์ไลน์ของบท' })).toHaveCount(0)
+
+  await page.getByRole('button', { name: 'จอมือถือ' }).click()
+  const { width, height } = (await page.getByRole('region', { name: 'เวที' }).boundingBox()) ?? {}
+  expect((width ?? 0) / (height ?? 1)).toBeCloseTo(9 / 16, 1)
+  if (process.env.SHOT_DIR) {
+    await page.screenshot({
+      path: `${process.env.SHOT_DIR}/as-phone-${page.viewportSize()?.width}.png`,
+    })
+  }
+  await page.keyboard.press('Shift+Slash')
+  await expect(page.getByRole('dialog', { name: 'คีย์ลัด' })).toBeVisible()
+})

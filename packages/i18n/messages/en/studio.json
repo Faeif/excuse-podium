@@ -25,7 +25,8 @@
     "play": "Play",
     "publish": "Publish",
     "problems": "things to fix",
-    "tabs": "Parts of the story"
+    "tabs": "Parts of the story",
+    "asPhone": "Phone view"
   },
   "save": {
     "new": "Start writing. It saves itself.",
@@ -77,7 +78,16 @@
     "placeholder": "Write a line, Enter starts the next",
     "add": "+ Add line",
     "up": "Move line {{number}} up",
-    "remove": "Remove line {{number}}"
+    "remove": "Remove line {{number}}",
+    "pick": "Select line {{number}}",
+    "picked": "{{count}} lines selected",
+    "clear": "Clear the selection",
+    "copy": "Copy",
+    "cut": "Cut",
+    "duplicate": "Duplicate",
+    "pasteStaging": "Paste direction",
+    "removePicked": "Delete",
+    "paste": "Paste {{count}} lines"
   },
   "pose": {
     "neutral": "Calm",
@@ -93,7 +103,8 @@
     "asks": "Ask the player",
     "defaultPrompt": "What do you say?",
     "add": "+ Next scene",
-    "remove": "Remove scene"
+    "remove": "Remove scene",
+    "copy": "Copy scene"
   },
   "ask": {
     "prompt": "Question for the player",
@@ -650,5 +661,22 @@
     "float": "Float",
     "faint": "Faint",
     "sneak": "Sneak"
+  },
+  "shortcut": {
+    "heading": "Keyboard shortcuts",
+    "play": "Play this line",
+    "back": "Line or frame before",
+    "forward": "Next line or frame",
+    "undo": "Undo",
+    "redo": "Redo",
+    "copy": "Copy lines",
+    "cut": "Cut lines",
+    "paste": "Paste lines, also into another scene or story",
+    "duplicate": "Duplicate lines",
+    "remove": "Delete selected lines",
+    "save": "Save now",
+    "try": "Try the whole story",
+    "leave": "Clear the selection, or stop directing",
+    "help": "Open this list"
   }
 }

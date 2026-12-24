@@ -1,6 +1,7 @@
 import type { CreatedStory } from '@ep/contracts'
 import type { Edit } from '@ep/contracts/story-edit'
 import { createContext, useContext } from 'react'
+import type { LineTools } from './useLineTools.ts'
 
 export const STUDIO_TABS = ['chat', 'scenes', 'cast', 'meters', 'endings', 'rules'] as const
 export type StudioTab = (typeof STUDIO_TABS)[number]
@@ -25,14 +26,19 @@ export interface Spot {
   frame: number
   /** Another number plays the line. */
   replay: number
+  /** Lines chosen to be copied, moved or removed together. */
+  picked: readonly number[]
+  /** The stage has the shape of a phone. */
+  asPhone: boolean
 }
 
-interface Studio {
+export interface Studio {
   story: CreatedStory
   /** Changes with the same `field` in a row are undone together. */
   edit: (change: Edit, field?: string) => void
   spot: Spot
   goTo: (spot: Partial<Omit<Spot, 'hand'>>) => void
+  lineTools: LineTools
 }
 
 export const StudioContext = createContext<Studio | null>(null)
@@ -77,11 +83,12 @@ export function chosenLine(studio: Pick<Studio, 'story' | 'spot'>) {
 export const moveTo = (from: Spot, to: Partial<Omit<Spot, 'hand'>>): Spot => {
   const differs = (key: 'tab' | 'scene' | 'ending' | 'line') =>
     to[key] !== undefined && to[key] !== from[key]
-  const isOtherLine = differs('scene') || differs('ending') || differs('line')
+  const isOtherPart = differs('tab') || differs('scene') || differs('ending')
   const spot = {
     ...from,
     ...(differs('tab') && { directing: null }),
-    ...((isOtherLine || differs('tab')) && { frame: 0 }),
+    ...((isOtherPart || differs('line')) && { frame: 0 }),
+    ...(isOtherPart && { picked: [] }),
     ...to,
   }
   return spot.tab === 'chat' ? spot : { ...spot, hand: spot.tab }

@@ -1,4 +1,5 @@
 import {
+  CREATED_STORY_LIMITS,
   type CreatedEnding,
   type CreatedScene,
   type CreatedStory,
@@ -43,27 +44,76 @@ export const patchEnding =
   (id: string, patch: Partial<CreatedEnding>): Edit =>
   (story) => ({ ...story, endings: patchById(story.endings, id, patch) })
 
-/** Without `stage`, the line is directed by its own words again. */
-export function stageLine(
-  part: 'scene' | 'ending',
+export type LinePart = 'scene' | 'ending'
+
+const editLines = (
+  part: LinePart,
+  id: string,
+  change: (lines: readonly StoryLine[], story: CreatedStory) => StoryLine[],
+): Edit => {
+  const inPart = <T extends { id: string; lines: StoryLine[] }>(
+    list: readonly T[],
+    story: CreatedStory,
+  ) => list.map((item) => (item.id === id ? { ...item, lines: change(item.lines, story) } : item))
+  return (story) =>
+    part === 'scene'
+      ? { ...story, scenes: inPart(story.scenes, story) }
+      : { ...story, endings: inPart(story.endings, story) }
+}
+
+/** Without `stage`, the lines are directed by their own words again. */
+export const stageLines = (
+  part: LinePart,
+  id: string,
+  at: readonly number[],
+  stage: Staging | undefined,
+): Edit =>
+  editLines(part, id, (lines) =>
+    lines.map(({ stage: old, ...line }, index) => {
+      const next = at.includes(index) ? stage : old
+      return next && Object.keys(next).length > 0 ? { ...line, stage: next } : line
+    }),
+  )
+export const stageLine = (
+  part: LinePart,
   id: string,
   at: number,
   stage: Staging | undefined,
-): Edit {
-  const restage = <T extends { id: string; lines: StoryLine[] }>(list: readonly T[]) =>
-    list.map((item) => {
-      if (item.id !== id) return item
-      const lines = item.lines.map(({ stage: old, ...line }, index) => {
-        const next = index === at ? stage : old
-        return next && Object.keys(next).length > 0 ? { ...line, stage: next } : line
-      })
-      return { ...item, lines }
-    })
-  return (story) =>
-    part === 'scene'
-      ? { ...story, scenes: restage(story.scenes) }
-      : { ...story, endings: restage(story.endings) }
+): Edit => stageLines(part, id, [at], stage)
+
+/** A scene always says something, so taking its last line leaves an empty one. */
+export const removeLines = (part: LinePart, id: string, at: readonly number[]): Edit =>
+  editLines(part, id, (lines) => {
+    const left = lines.filter((_, index) => !at.includes(index))
+    return left.length === 0 && part === 'scene' ? [{ say: '' }] : left
+  })
+
+/** A line from another story may name somebody who is not in this one. */
+function fitCast({ who, pose, stage, ...line }: StoryLine, { cast }: CreatedStory): StoryLine {
+  const isHere = (id: string) => cast.some((member) => member.id === id)
+  const { moves, ...kept } = stage ?? {}
+  const left = moves?.filter((move) => isHere(move.who)) ?? []
+  const next = { ...kept, ...(left.length > 0 && { moves: left }) }
+  const speaks = who !== undefined && (who === 'you' || isHere(who))
+  return {
+    ...line,
+    ...(speaks && { who, ...(pose && { pose }) }),
+    ...(Object.keys(next).length > 0 && { stage: next }),
+  }
 }
+
+/** Puts lines behind this one, as many as still fit. */
+export const pasteLines = (
+  part: LinePart,
+  id: string,
+  after: number,
+  copied: readonly StoryLine[],
+): Edit =>
+  editLines(part, id, (lines, story) => {
+    const room = CREATED_STORY_LIMITS.lines - lines.length
+    const pasted = copied.slice(0, Math.max(0, room)).map((line) => fitCast(line, story))
+    return [...lines.slice(0, after + 1), ...pasted, ...lines.slice(after + 1)]
+  })
 
 export const patchCast =
   (id: string, patch: Partial<CastMember>): Edit =>
@@ -113,6 +163,35 @@ export const addSceneAfter =
     }
     scenes.splice(index + 1, 0, emptyScene(id, name, before.backdrop, next))
     return { ...story, scenes }
+  }
+
+/** The same scene once more. A story that runs on goes through both; after a question, nothing leads to the copy yet. */
+export const copyScene =
+  (from: string, id: string): Edit =>
+  (story) => {
+    const scene = story.scenes.find((other) => other.id === from)
+    if (!scene) return story
+    const { after } = scene
+    const option = freeId(story, 'option')
+    const copy: CreatedScene = {
+      ...scene,
+      id,
+      ...(after.kind === 'ask' && {
+        after: {
+          ...after,
+          options: after.options.map((old, index) => ({ ...old, id: `${option}-${index + 1}` })),
+        },
+      }),
+    }
+    return {
+      ...story,
+      scenes: story.scenes.flatMap((other) => {
+        if (other.id !== from) return [other]
+        const first: CreatedScene =
+          after.kind === 'go' ? { ...scene, after: { kind: 'go', next: id } } : scene
+        return [first, copy]
+      }),
+    }
   }
 
 const mapConditions = (

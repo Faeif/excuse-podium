@@ -70,7 +70,7 @@ export function StudioStage() {
       <section
         ref={stage}
         aria-label={t('stage.label')}
-        className="relative isolate flex min-h-0 flex-1 flex-col justify-end overflow-hidden bg-ink"
+        className={`relative isolate flex min-h-0 flex-1 flex-col justify-end overflow-hidden bg-ink ${spot.asPhone ? 'lg:aspect-[9/16] lg:self-center lg:rounded-card lg:border-3 lg:border-cream/30' : ''}`}
       >
         {isDrawn(backdrop) && (
           <div data-stage="view" className="absolute inset-0 -z-20">
@@ -100,6 +100,7 @@ export function StudioStage() {
               isPlaced: isPlaced(id),
             }))}
             speakerId={speaker}
+            isNarrow={spot.asPhone}
             className="absolute inset-x-0 top-2 bottom-0"
           />
         </div>

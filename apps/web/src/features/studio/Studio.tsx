@@ -16,10 +16,20 @@ import { MetersPanel } from './MetersPanel.tsx'
 import { PublishDialog } from './PublishDialog.tsx'
 import { RulesPanel } from './RulesPanel.tsx'
 import { ScenePanel } from './ScenePanel.tsx'
+import { ShortcutsDialog } from './ShortcutsDialog.tsx'
 import { StoryMap } from './StoryMap.tsx'
 import { StudioChat, useStudioChat } from './StudioChat.tsx'
 import { StudioStage } from './StudioStage.tsx'
-import { moveTo, type Spot, STUDIO_TABS, StudioContext, type StudioTab } from './studioContext.ts'
+import {
+  chosenLine,
+  moveTo,
+  type Spot,
+  STUDIO_TABS,
+  StudioContext,
+  type StudioTab,
+} from './studioContext.ts'
+import { useLineTools } from './useLineTools.ts'
+import { useShortcuts } from './useShortcuts.ts'
 import { type Opening, useStudio } from './useStudio.ts'
 
 const PANELS = {
@@ -65,6 +75,8 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
     mover: '',
     frame: 0,
     replay: 0,
+    picked: [],
+    asPhone: false,
   })
   const goTo = useCallback((next: Parameters<typeof moveTo>[1]) => {
     setSpot((current) => moveTo(current, next))
@@ -73,16 +85,41 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
   const problems = useMemo(() => findStoryProblems(story), [story])
   const { chat, offer } = useStudioChat({ studio, idea, goTo })
   const { isWorking } = chat
-  const context = useMemo(
+  const base = useMemo(
     // The AI and a hand on the same story at once would undo each other.
     () => ({ story, edit: isWorking ? () => {} : edit, spot, goTo }),
     [story, edit, isWorking, spot, goTo],
   )
+  const lineTools = useLineTools(base)
+  const context = { ...base, lineTools }
+  const [isHelping, setHelping] = useState(false)
   const play = async () => {
     if (problems.length > 0 || !signedIn) return setPublishing(true)
     const saved = await persist()
     if (saved) navigate(`/create/${saved.id}/play`)
   }
+  const step = (by: number) => {
+    if (spot.directing === 'moves') return goTo({ frame: Math.max(0, spot.frame + by) })
+    const { lines, at } = chosenLine(base)
+    goTo({ line: Math.max(0, Math.min(lines.length - 1, at + by)) })
+  }
+  useShortcuts({
+    play: () => goTo({ replay: spot.replay + 1 }),
+    back: () => step(-1),
+    forward: () => step(1),
+    undo: isWorking ? null : studio.undo,
+    redo: isWorking ? null : studio.redo,
+    copy: lineTools.copy,
+    cut: isWorking ? null : lineTools.cut,
+    paste: isWorking ? null : lineTools.paste,
+    duplicate: isWorking ? null : lineTools.duplicate,
+    // Only what was ticked, so that a stray key cannot take a line away.
+    remove: lineTools.picked.length > 0 && !isWorking ? lineTools.remove : null,
+    save: () => void persist(),
+    try: () => void play(),
+    leave: () => goTo(spot.picked.length > 0 ? { picked: [] } : { directing: null }),
+    help: () => setHelping(true),
+  })
   const Panel = spot.directing ? DirectPanel : PANELS[spot.hand]
   // A phone has no room for the map and a talk at once.
   const isChatting = spot.tab === 'chat' && offer !== null
@@ -95,6 +132,9 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
           onPlay={() => void play()}
           onPublish={() => setPublishing(true)}
           onRename={() => goTo({ tab: 'rules' })}
+          asPhone={spot.asPhone}
+          onPhone={() => goTo({ asPhone: !spot.asPhone })}
+          onHelp={() => setHelping(true)}
         />
         <main className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[5.5rem_1fr_25rem]">
           <TabRail
@@ -138,6 +178,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
             )}
           </section>
         </main>
+        {isHelping && <ShortcutsDialog onClose={() => setHelping(false)} />}
         {publishing && (
           <PublishDialog
             problems={problems}
@@ -160,11 +201,23 @@ interface StudioBarProps {
   onPlay: () => void
   onPublish: () => void
   onRename: () => void
+  asPhone: boolean
+  onPhone: () => void
+  onHelp: () => void
 }
 
 const NEEDS_CARE = ['failed', 'full', 'refused', 'not-on-device']
 
-function StudioBar({ studio, problems, onPlay, onPublish, onRename }: StudioBarProps) {
+function StudioBar({
+  studio,
+  problems,
+  onPlay,
+  onPublish,
+  onRename,
+  asPhone,
+  onPhone,
+  onHelp,
+}: StudioBarProps) {
   const { t } = useTranslation('studio')
   const { story, status, undo, redo, persist } = studio
   const isStuck = NEEDS_CARE.includes(status)
@@ -218,6 +271,19 @@ function StudioBar({ studio, problems, onPlay, onPublish, onRename }: StudioBarP
           ↷
         </IconButton>
       </span>
+      <div className="flex items-center gap-1 max-lg:hidden">
+        <button
+          type="button"
+          aria-pressed={asPhone}
+          onClick={onPhone}
+          className="min-h-11 cursor-pointer rounded-md px-3 font-display text-caption font-bold text-cream-dim hover:bg-ink-soft hover:text-cream focus-visible:outline-3 focus-visible:outline-cream aria-pressed:bg-ink-soft aria-pressed:text-marquee"
+        >
+          {t('bar.asPhone')}
+        </button>
+        <IconButton label={t('shortcut.heading')} onClick={onHelp}>
+          ⌨
+        </IconButton>
+      </div>
       <Button size="sm" variant="secondary" onClick={onPlay}>
         {t('bar.play')}
       </Button>
