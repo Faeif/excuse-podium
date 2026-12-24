@@ -16,6 +16,7 @@ import {
   SharedEpisode,
   type SSEEvent,
   STANDARD_SCORING,
+  withRoomPacing,
   withRoomScoring,
 } from '@ep/contracts'
 import { catalogRoomEpisode } from '@ep/scenarios'
@@ -210,6 +211,10 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
       ? null
       : await loadCreatedEpisode(deps, parsed.data.stageId, parsed.data.locale)
 
+    const baseRules = withRoomScoring(rules, parsed.data.scoring ?? STANDARD_SCORING)
+    const pacedRules = parsed.data.pacing
+      ? withRoomPacing(baseRules, parsed.data.pacing)
+      : baseRules
     const nowMs = Date.now()
     for (let attempt = 0; attempt < CREATE_CODE_ATTEMPTS; attempt++) {
       const code = generateRoomCode()
@@ -221,7 +226,7 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
         mode: parsed.data.mode,
         hostUserId: hostSession.userId,
         rules: {
-          ...withRoomScoring(rules, parsed.data.scoring ?? STANDARD_SCORING),
+          ...pacedRules,
           flow: parsed.data.flow ?? rules.flow,
           turnOrder: parsed.data.turnOrder ?? rules.turnOrder,
         },

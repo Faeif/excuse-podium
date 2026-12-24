@@ -3,6 +3,7 @@ import { EpisodeRunState } from './episode.ts'
 import { SharedEpisode } from './episodeV2.ts'
 import { RoomMode, RoomPhase } from './phase.ts'
 import { cleanSingleLineText, Player, RawDisplayNameInput, RoomCode } from './player.ts'
+import { RoomPacing } from './roomPacing.ts'
 import { RoomScoring } from './roomScoring.ts'
 import {
   AssetId,
@@ -141,6 +142,7 @@ export const CreateRoomRequest = z
     flow: RoundFlow.optional(),
     turnOrder: TurnOrder.optional(),
     scoring: RoomScoring.optional(),
+    pacing: RoomPacing.optional(),
   })
   .strict()
 export type CreateRoomRequest = z.infer<typeof CreateRoomRequest>

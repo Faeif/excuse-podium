@@ -1,9 +1,11 @@
 import type { AssetId } from '@ep/assets'
 import {
   type PlayMode,
+  type RoomPacing,
   type RoomScoring,
   type RoundFlow,
   type SharedEpisode,
+  STANDARD_PACING,
   STANDARD_SCORING,
   type TurnOrder,
 } from '@ep/contracts'
@@ -17,6 +19,7 @@ import { Sticker } from '../../ui/Sticker.tsx'
 import { loginPath } from '../entry/returnPath.ts'
 import { FlowEditor } from './FlowEditor.tsx'
 import { defaultFlow, defaultTurnOrder } from './flow.ts'
+import { PacingEditor } from './PacingEditor.tsx'
 import { ScoringEditor } from './ScoringEditor.tsx'
 import { StagePoster, StageThumbnails } from './StagePicker.tsx'
 import { createRoom } from './setup.ts'
@@ -143,6 +146,7 @@ export function RoomSetup({
   const [chosenFlow, setChosenFlow] = useState<RoundFlow>()
   const [turnOrder, setTurnOrder] = useState<TurnOrder>(defaultTurnOrder)
   const [scoring, setScoring] = useState<RoomScoring>()
+  const [pacing, setPacing] = useState<RoomPacing>()
   const [status, setStatus] = useState<SubmitState>('idle')
   const busy = useRef(false)
   const active = useRef(false)
@@ -165,6 +169,7 @@ export function RoomSetup({
         flow: chosenFlow,
         turnOrder,
         scoring,
+        pacing,
       })
       if (!active.current) return
       if (result.status === 'created') navigate(`/room/${result.roomCode}`)
@@ -212,6 +217,7 @@ export function RoomSetup({
               select={setLocale}
             />
             <ScoringEditor scoring={scoring ?? STANDARD_SCORING} onChange={setScoring} />
+            <PacingEditor pacing={pacing ?? STANDARD_PACING} onChange={setPacing} />
             <FlowEditor flow={chosenFlow ?? defaultFlow} onChange={setChosenFlow} />
           </div>
           {import.meta.env.DEV && previewCode && (
