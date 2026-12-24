@@ -76,7 +76,8 @@ export function StoryTeller({
         ending
       ) : (
         <div className="flex flex-col items-center gap-3 p-3 pb-5 md:p-6">
-          {beat <= 1 && verdict}
+          {/* The reading buttons float in the room left below it. */}
+          <div className="mb-12 empty:hidden">{beat <= 1 && verdict}</div>
           <p aria-live="polite" className="sr-only">
             {said?.name} {said?.say}
           </p>
