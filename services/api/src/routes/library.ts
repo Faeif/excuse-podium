@@ -1,6 +1,8 @@
 import {
   CastPose,
+  KeptEffect,
   type LibraryView,
+  NewEffect,
   NewMove,
   NewPicture,
   OwnMove,
@@ -34,6 +36,9 @@ const HOUR_MS = 60 * 60_000
 const KEPT_BY_BROWSERS = 'public, max-age=86400'
 /** Its owner may still change it. */
 const KEPT_SHORTLY = 'private, max-age=60'
+/** What people make here, apart from pictures. */
+const MADE = { move: NewMove, effect: NewEffect } as const
+type Made = keyof typeof MADE
 const FILE = /^([a-z-]+)-(\d+)\.webp$/
 
 interface Deps {
@@ -56,33 +61,42 @@ async function listLibrary(
 ): Promise<LibraryView> {
   const own = await listOwn(db, user)
   const { rows: count } = await db.query(COUNT_PICTURES, [user])
-  const { rows: moves } = await db.query(
-    `SELECT id,name,data FROM library_items WHERE user_id=$1 AND kind='move' ORDER BY created_at DESC`,
+  const { rows } = await db.query(
+    `SELECT id,kind,name,data FROM library_items WHERE user_id=$1 AND kind IN ('move','effect')
+     ORDER BY created_at DESC`,
     [user],
   )
+  const kept = (kind: Made) =>
+    rows.filter((row) => row.kind === kind).map(({ id, name, data }) => ({ id, name, ...data }))
   return {
     pictures: own.map(({ checked: _, files: __, ...picture }) => picture),
-    moves: moves.map(({ id, name, data }) => OwnMove.parse({ id, name, ...data })),
+    moves: kept('move').map((move) => OwnMove.parse(move)),
+    effects: kept('effect').map((effect) => KeptEffect.parse(effect)),
     used: count[0].used,
     limit,
     styles,
   }
 }
 
-/** Saving the same move again after a lost answer keeps one. */
-async function addMove(db: PoolClient, user: string, key: string, move: NewMove, limit: number) {
+/** Saving the same one again after a lost answer keeps one. */
+async function addMade(
+  db: PoolClient,
+  user: string,
+  key: string,
+  { kind, item, limit }: { kind: Made; item: NewMove | NewEffect; limit: number },
+) {
   await db.query('SELECT pg_advisory_xact_lock(hashtextextended($1,3))', [user])
   const { rows: kept } = await db.query(
-    `SELECT id,request_key FROM library_items WHERE user_id=$1 AND kind='move'`,
-    [user],
+    'SELECT id,request_key FROM library_items WHERE user_id=$1 AND kind=$2',
+    [user, kind],
   )
   const prior = kept.find(({ request_key }) => request_key === key)
   if (prior) return prior.id as string
   if (kept.length >= limit) throw new AppError(409, 'QUOTA_EXCEEDED')
-  const { name, ...data } = move
+  const { name, ...data } = item
   const { rows } = await db.query(
-    `INSERT INTO library_items(user_id,request_key,kind,name,data) VALUES($1,$2,'move',$3,$4) RETURNING id`,
-    [user, key, name, data],
+    `INSERT INTO library_items(user_id,request_key,kind,name,data) VALUES($1,$2,$3,$4,$5) RETURNING id`,
+    [user, key, kind, name, data],
   )
   return rows[0].id as string
 }
@@ -181,24 +195,31 @@ export function registerLibraryRoutes<E extends { Variables: { requestId: string
     return c.body(null, 204)
   })
 
-  app.post('/api/library/moves', async (c) => {
-    const { user, run } = await owner(c)
-    const key = uuid(c.req.header('X-Idempotency-Key'))
-    const parsed = NewMove.safeParse(await c.req.json().catch(() => null))
-    if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
-    const { moves } = await limitsOf(user)
-    return c.json({ id: await run((db) => addMove(db, user, key, parsed.data, moves)) }, 201)
-  })
+  for (const [kind, shape] of Object.entries(MADE) as [Made, (typeof MADE)[Made]][]) {
+    app.post(`/api/library/${kind}s`, async (c) => {
+      const { user, run } = await owner(c)
+      const key = uuid(c.req.header('X-Idempotency-Key'))
+      const parsed = shape.safeParse(await c.req.json().catch(() => null))
+      if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+      const { moves: limit } = await limitsOf(user)
+      const id = await run((db) => addMade(db, user, key, { kind, item: parsed.data, limit }))
+      return c.json({ id }, 201)
+    })
 
-  /** Lines it was used on have a copy of their own. */
-  app.delete('/api/library/moves/:id', async (c) => {
-    const { user, run } = await owner(c)
-    const id = uuid(c.req.param('id'))
-    await run((db) =>
-      db.query("DELETE FROM library_items WHERE id=$1 AND user_id=$2 AND kind='move'", [id, user]),
-    )
-    return c.body(null, 204)
-  })
+    /** Stories it was used in have a copy of their own. */
+    app.delete(`/api/library/${kind}s/:id`, async (c) => {
+      const { user, run } = await owner(c)
+      const id = uuid(c.req.param('id'))
+      await run((db) =>
+        db.query('DELETE FROM library_items WHERE id=$1 AND user_id=$2 AND kind=$3', [
+          id,
+          user,
+          kind,
+        ]),
+      )
+      return c.body(null, 204)
+    })
+  }
 
   /** What the owner sees before anything is published. */
   async function readUpload(req: Request, id: string, pose: CastPose, width: number) {

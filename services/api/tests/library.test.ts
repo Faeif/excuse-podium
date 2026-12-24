@@ -287,6 +287,27 @@ describe.skipIf(!local)('pictures people bring themselves', () => {
     expect(files).toHaveLength(20 * 2)
   })
 
+  test('a kept effect comes back as it was, and is neither a picture nor a move', async () => {
+    const effect = {
+      name: 'กระจกแตก',
+      code: 'function draw() {}',
+      knobs: [{ id: 'size', label: 'ขนาด', min: 1, max: 9, value: 4 }],
+    }
+    const { id } = await (await call(artist, 'POST', 'library/effects', effect)).json()
+    expect(await library(artist)).toMatchObject({
+      effects: [{ id, ...effect }],
+      moves: [],
+      pictures: [],
+      used: 0,
+    })
+    const bad = { ...effect, knobs: [{ ...effect.knobs[0], value: 10 }] }
+    expect((await call(artist, 'POST', 'library/effects', bad)).status).toBe(400)
+    await call(artist, 'DELETE', `library/moves/${id}`)
+    expect((await library(artist)).effects).toHaveLength(1)
+    await call(artist, 'DELETE', `library/effects/${id}`)
+    expect((await library(artist)).effects).toEqual([])
+  })
+
   test('a kept move comes back as it was, up to what the plan has room for', async () => {
     const step = { at: 0.5, x: -10, y: 0, size: 150, tilt: 4, pose: 'roast-laugh' }
     const move = { name: 'พุ่ง', steps: [step], jerky: true }

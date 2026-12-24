@@ -86,6 +86,7 @@ export const STAGING_LIMITS = {
   maxMs: 15_000,
   moves: 6,
   keys: 24,
+  own: 2,
 } as const
 
 const StagedEffect = z
@@ -138,6 +139,11 @@ export const Staging = z
     card: cleanSingleLineText(1, STAGING_LIMITS.card).optional(),
     /** Whoever is named here goes where the keys say; everybody else stands where the stage puts them. */
     moves: z.array(StagedMove).max(STAGING_LIMITS.moves).optional(),
+    /** Effects of the story's own; `at` is when one starts, as a part of the line. */
+    own: z
+      .array(z.object({ id: Slug.max(40), at: z.number().min(0).max(1).optional() }).strict())
+      .max(STAGING_LIMITS.own)
+      .optional(),
     /** Stays until the place changes or a later line says otherwise. */
     music: z.enum(STAGE_MUSIC).optional(),
     /** Stays like the music does. */

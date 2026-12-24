@@ -94,7 +94,12 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
     [story, edit, isWorking, spot, goTo],
   )
   const lineTools = useLineTools(base)
-  const context = { ...base, lineTools, library }
+  const [brokenEffects, setBroken] = useState<Readonly<Record<string, string>>>({})
+  const onEffectEnd = useCallback(
+    (id: string, why = '') => setBroken((known) => ({ ...known, [id]: why })),
+    [],
+  )
+  const context = { ...base, lineTools, library, brokenEffects, onEffectEnd }
   const [isHelping, setHelping] = useState(false)
   const play = async () => {
     if (problems.length > 0 || !signedIn) return setPublishing(true)

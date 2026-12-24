@@ -183,7 +183,7 @@ function lastPerItem(changes: readonly StoryChange[]): StoryChange[] {
   return [...byItem.values()]
 }
 
-const PARTS = ['story', 'cast', 'meter', 'scene', 'ending'] as const
+const PARTS = ['story', 'cast', 'meter', 'scene', 'ending', 'effect'] as const
 
 function Changes({
   changes,

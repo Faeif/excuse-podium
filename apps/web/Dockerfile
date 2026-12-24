@@ -124,6 +124,13 @@ server {
     try_files $uri =404;
   }
 
+  # Runs code that players wrote, so it is shut in: only our own pages may show it, and it reaches nothing.
+  location = /effect-box.html {
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header Content-Security-Policy "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; frame-ancestors 'self'" always;
+  }
+
   location / {
     try_files $uri $uri/ /index.html;
   }

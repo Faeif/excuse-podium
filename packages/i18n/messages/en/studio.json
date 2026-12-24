@@ -300,7 +300,8 @@
       "cast": "character",
       "meter": "meter",
       "scene": "scene",
-      "ending": "ending"
+      "ending": "ending",
+      "effect": "effect"
     },
     "why": {
       "budget": "That is the budget you set. Go on, or raise it",
@@ -348,7 +349,8 @@
       "cast": "{{count}} cast",
       "meter": "{{count}} meters",
       "scene": "{{count}} scenes",
-      "ending": "{{count}} endings"
+      "ending": "{{count}} endings",
+      "effect": "{{count}} effects"
     },
     "doing": {
       "set_story": "Naming the story",
@@ -437,6 +439,10 @@
       "critique": {
         "name": "Critique",
         "about": "Honest notes on what works and what does not"
+      },
+      "own-effects": {
+        "name": "New effects",
+        "about": "Writes effects the library does not have"
       }
     },
     "left": "{{count}} coins left for the AI",
@@ -806,5 +812,24 @@
       "own": "Drawn in your own style",
       "game": "Drawn in the style of the game"
     }
+  },
+  "ownEffect": {
+    "title": "Effects of this story",
+    "none": "Want something that is not listed, such as a screen that breaks like glass or petals circling somebody? Ask the AI in the chat, or write the code yourself.",
+    "plays": "Plays on this line",
+    "newName": "New effect",
+    "askAi": "Have the AI write one",
+    "write": "+ Write code",
+    "name": "Name of the effect",
+    "remove": "Delete effect {{name}}",
+    "broken": "This effect stopped early. Ask the AI in the chat to fix it:",
+    "code": "Code",
+    "codeHint": "It needs a function draw(ctx, stage). The code runs in a closed box: no internet, and no way to the rest of the game.",
+    "use": "Use this code",
+    "kept": "From my library",
+    "keep": "Keep in my library",
+    "isKept": "✓ In your library",
+    "keep_full": "Your library is full. Remove one first.",
+    "keep_failed": "That did not work. Try again."
   }
 }

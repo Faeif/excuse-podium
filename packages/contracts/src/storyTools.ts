@@ -10,9 +10,11 @@ import {
   StoryRules,
   StoryWords,
 } from './createdStory.ts'
+import { OwnEffect } from './ownEffect.ts'
 import { Staging } from './staging.ts'
 import {
   removeCast,
+  removeEffect,
   removeEnding,
   removeMeter,
   removeScene,
@@ -20,7 +22,7 @@ import {
   stageLine,
 } from './storyEdit.ts'
 
-export type StoryPart = 'story' | 'cast' | 'meter' | 'scene' | 'ending'
+export type StoryPart = 'story' | 'cast' | 'meter' | 'scene' | 'ending' | 'effect'
 /** One item of a story: what a change touched, or the only thing it may touch. */
 export interface StoryTarget {
   part: StoryPart
@@ -156,12 +158,26 @@ export const STORY_TOOLS = {
     target: ({ id }) => ({ part: 'ending', id }),
     run: (story, { id }) => removeEnding(id)(story),
   }),
+  put_effect: tool({
+    description:
+      'Write an effect the stage does not have, or replace the one with the same id. First read the skill "own-effects": it says what the code is given. Prefer the effects of direct_line when one of them does the job. Afterwards let a line play it with direct_line, under `own`.',
+    input: OwnEffect,
+    target: ({ id }) => ({ part: 'effect', id }),
+    run: (story, effect) => ({ ...story, effects: put(story.effects ?? [], effect) }),
+  }),
+  remove_effect: tool({
+    description: "Remove one of the story's own effects, also from the lines that play it.",
+    input: byId,
+    target: ({ id }) => ({ part: 'effect', id }),
+    run: (story, { id }) => removeEffect(id)(story),
+  }),
   direct_line: tool({
     description: [
       'Decide what the stage does during one line of a scene or an ending. `line` counts from 0. This replaces how the line was staged before; whatever you leave out, the stage chooses from the words. Leave out `stage` to give all of it back.',
       'effects (one per group plays at a time; `at` 0-1 is when it starts within the line): words: pop, wave, tremble, whisper. Speaker: hop, lunge (at the viewer), fear (shivers), knock (sent flying), aura (powers up). Camera: push (slow zoom), snap (sudden zoom), shake, tilt. Light: spot, flicker, flash. Screen: lines (speed lines), bars (cinema bars). Over the head: bang (!), ask (?), sweat, anger, love, stars, laugh. Crowd: comments, storm (hearts), combo (laugh counter). An empty list keeps the stage still.',
       'shots move over the picture of the place: pan, pull, closer, rise, cuts, blur, hand (shaky), manga (panels), shade (a shadow appears). cut hides a change of place. card fills the screen before the line, like "three hours later". music and mood stay until the place changes.',
       'moves send characters around while the line is said: keys from the first to the last moment (at 0-1), x -100 left edge to 100 right edge, y negative is up, size and tilt; the stage fills in between. Someone at x 160 is out of sight. Give 2-6 keys.',
+      'own plays effects that were written for this story with put_effect.',
     ].join(' '),
     input: z
       .object({
@@ -172,9 +188,11 @@ export const STORY_TOOLS = {
       })
       .strict(),
     target: ({ part, id }) => ({ part, id }),
-    refuse: (story, { part, id, line }) => {
+    refuse: (story, { part, id, line, stage }) => {
       const lines = linesOf(part === 'scene' ? story.scenes : story.endings, id)
       if (!lines[line]) return `the ${part} "${id}" has ${lines.length} lines, counted from 0`
+      const lost = stage?.own?.find((own) => !story.effects?.some((effect) => effect.id === own.id))
+      if (lost) return `there is no own effect "${lost.id}"; write it with put_effect first`
     },
     run: (story, { part, id, line, stage }) => stageLine(part, id, line, stage)(story),
   }),
@@ -187,6 +205,7 @@ const itemsOf = (story: CreatedStory, part: StoryPart): { id: string; name: stri
   if (part === 'cast') return story.cast
   if (part === 'meter') return story.meters.map(({ id, label }) => ({ id, name: label }))
   if (part === 'scene') return story.scenes
+  if (part === 'effect') return story.effects ?? []
   if (part === 'ending') return story.endings.map(({ id, title }) => ({ id, name: title }))
   return [{ id: 'story', name: story.title }]
 }
@@ -194,6 +213,8 @@ const itemsOf = (story: CreatedStory, part: StoryPart): { id: string; name: stri
 export interface StoryToolLimits {
   /** Whether a picture exists. Stories may only use pictures that do. */
   hasPicture: (id: string) => boolean
+  /** What keeps the code of an effect from running at all. Only the server can tell. */
+  codeError?: ((code: string) => string | undefined) | undefined
   /** Nothing but this item may change. */
   only?: StoryTarget | undefined
 }
@@ -230,7 +251,8 @@ export function runStoryTool(
   if (only && (only.part !== target.part || only.id !== target.id))
     return no(`only the ${only.part} "${only.id}" may change this time`)
 
-  const refusal = refuse?.(story, parsed.data)
+  const code = name === 'put_effect' ? (parsed.data as OwnEffect).code : undefined
+  const refusal = refuse?.(story, parsed.data) ?? (code && limits.codeError?.(code))
   if (refusal) return no(refusal)
 
   const next = CreatedStory.safeParse(run(story, parsed.data))

@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { BOND_LIMIT } from './branchingStory.ts'
+import { OWN_EFFECT_LIMITS, OwnEffect } from './ownEffect.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
 import { Staging } from './staging.ts'
@@ -139,6 +140,8 @@ export const CreatedStory = z
     meters: z.array(CreatedMeter).max(LIMITS.meters),
     scenes: z.array(CreatedScene).min(1).max(LIMITS.scenes),
     endings: z.array(CreatedEnding).min(1).max(LIMITS.endings),
+    /** Effects made for this story; its lines name them. */
+    effects: z.array(OwnEffect).max(OWN_EFFECT_LIMITS.effects).optional(),
     words: StoryWords.prefault({}),
     rules: StoryRules.prefault({}),
     /** Others may start their own story from this one, and then see all of it, secrets included. */

@@ -115,7 +115,7 @@ export function endThought(steps: readonly Step[], now: number): readonly Step[]
 }
 
 const Change = z.object({
-  part: z.enum(['story', 'cast', 'meter', 'scene', 'ending']),
+  part: z.enum(['story', 'cast', 'meter', 'scene', 'ending', 'effect']),
   id: z.string(),
   did: z.enum(['added', 'changed', 'removed']),
   name: z.string(),

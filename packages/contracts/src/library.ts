@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import type { CreatedStory } from './createdStory.ts'
 import { ApiErrorCode } from './errors.ts'
+import { KeptEffect } from './ownEffect.ts'
 import { cleanSingleLineText } from './player.ts'
 import { STAGING_LIMITS } from './staging.ts'
 import { CAST_POSES, CastPose } from './turn.ts'
@@ -125,6 +126,7 @@ export type OwnMove = z.infer<typeof OwnMove>
 export const LibraryView = z.strictObject({
   pictures: z.array(OwnPicture),
   moves: z.array(OwnMove),
+  effects: z.array(KeptEffect),
   /** How many pictures; every expression is one. */
   used: z.number().int(),
   limit: z.number().int(),

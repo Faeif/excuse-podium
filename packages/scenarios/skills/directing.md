@@ -10,4 +10,6 @@ The stage already picks something fitting for every line. Direct by hand only wh
 - **Cuts mean something.** Fade: time went by. Wipe: meanwhile. Curtain: a new act. No cut: we are still here.
 - **Characters can move**: come in from outside, lean in, back away. Two or three keys are enough; a face that changes on the last key sells it.
 
+If nothing on the list does it, the skill "own-effects" tells you how to write a new one. Do that for one moment of a story, not for every line.
+
 Avoid: strong effects on lines next to each other, shaking anything longer than a line, flashes more than once in a scene.
