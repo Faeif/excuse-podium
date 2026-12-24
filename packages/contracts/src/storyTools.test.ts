@@ -30,6 +30,16 @@ describe('story tools', () => {
     expect(again).toMatchObject({ ok: true, change: { did: 'changed' } })
   })
 
+  test('an ending that would hide the others is refused, with a way out', () => {
+    const { when: _, ...open } = { ...story.endings[1], id: 'ending-9' }
+    expect(runStoryTool(story, 'put_ending', open, limits)).toEqual({
+      ok: false,
+      why: expect.stringContaining('replace "ending-2" instead'),
+    })
+    const picky = { ...open, when: { meters: [{ id: 'meter-1', min: 1 }] } }
+    expect(runStoryTool(story, 'put_ending', picky, limits)).toMatchObject({ ok: true })
+  })
+
   test('the last ending always stays open for everyone', () => {
     const last = { ...story.endings[1], when: { meters: [{ id: 'meter-1', min: 1 }] } }
     const result = runStoryTool(story, 'put_ending', last, limits)

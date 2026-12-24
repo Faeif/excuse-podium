@@ -1,5 +1,5 @@
 import { type ChatModels, type StoryChatEvent, StoryChatRequest } from '@ep/contracts'
-import { loadStoryChatPrompt, loadStoryChatRules } from '@ep/scenarios'
+import { loadSkills, loadStoryChatPrompt, loadStoryChatRules } from '@ep/scenarios'
 import type { Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { stream } from 'hono/streaming'
@@ -41,6 +41,7 @@ export function registerStoryChatRoutes(
 ): void {
   const rules = loadStoryChatRules()
   const prompt = loadStoryChatPrompt()
+  const skills = loadSkills()
   const models = modelList(fetchFn)
   const limiter = new SlidingWindowLimiter(rules.messagesPerHour, HOUR_MS)
   const busy = new Set<string>()
@@ -129,6 +130,7 @@ export function registerStoryChatRoutes(
           model,
           prompt,
           rules,
+          skills,
           budgetUsd,
           fetchFn,
           send,

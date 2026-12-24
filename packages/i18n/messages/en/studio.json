@@ -342,7 +342,12 @@
       "remove_scene": "Removing a scene",
       "put_ending": "Writing an ending",
       "remove_ending": "Removing an ending",
-      "direct_line": "Directing a line"
+      "direct_line": "Directing a line",
+      "plan_work": "Making a plan",
+      "ask_creator": "Thinking of a question",
+      "read_skill": "Opening a skill",
+      "play_test": "Playing it",
+      "suggest_next": "Thinking of what could come next"
     },
     "effort": {
       "heading": "How long to think",
@@ -350,6 +355,69 @@
       "medium": "Normal",
       "high": "Deep",
       "hint": "Deep thinking helps with tangled stories, but is slower and costs more coins"
+    },
+    "planFirst": "Plan first",
+    "usesSkill": "Using the skill {{name}}",
+    "plan": {
+      "heading": "Plan",
+      "go": "Go with this plan",
+      "order": "The plan is good, go ahead",
+      "hint": "Or type what you would change",
+      "todo": "not started",
+      "doing": "in progress",
+      "done": "done"
+    },
+    "question": {
+      "heading": "The AI asks",
+      "several": "(pick any)",
+      "send": "Send answers",
+      "own": "Or type your own answer below"
+    },
+    "played": {
+      "heading": "Played it {{count}} times",
+      "length": "One run reads {{lines}} lines and decides {{choices}} times"
+    },
+    "add": {
+      "heading": "Add to the message",
+      "onlyHint": "Nothing else in the story will change",
+      "skills": "Skills",
+      "skillsHint": "The AI picks these by itself. Choose up to {{count}} to insist",
+      "done": "Done",
+      "remove": "Remove {{name}}"
+    },
+    "skill": {
+      "comedy": {
+        "name": "Comedy",
+        "about": "Set-ups, turns, and laughs that come from the situation"
+      },
+      "thai-talk": {
+        "name": "Spoken Thai",
+        "about": "Lines people would really say"
+      },
+      "branches": {
+        "name": "Choices",
+        "about": "Options that matter and endings players can reach"
+      },
+      "directing": {
+        "name": "Directing",
+        "about": "Camera, effects, music and silence"
+      },
+      "mystery": {
+        "name": "Mystery",
+        "about": "Clues, suspects and the reveal"
+      },
+      "spooky": {
+        "name": "Ghosts",
+        "about": "Scares with timing, funny if you like"
+      },
+      "romance": {
+        "name": "Romance",
+        "about": "Flirting and jealousy, for any couple"
+      },
+      "critique": {
+        "name": "Critique",
+        "about": "Honest notes on what works and what does not"
+      }
     }
   },
   "idea": {

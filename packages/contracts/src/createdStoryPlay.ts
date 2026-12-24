@@ -1,4 +1,12 @@
-import { checkStory, StoryGraph, TooManyStatesError } from './branchingStory.ts'
+import {
+  advanceStory,
+  checkStory,
+  findNode,
+  possibleInputs,
+  StoryGraph,
+  startStory,
+  TooManyStatesError,
+} from './branchingStory.ts'
 import {
   type CreatedEnding,
   type CreatedScene,
@@ -132,6 +140,46 @@ export function storyAround(story: CreatedStory, sceneId: string): CreatedStory 
     tagline: '-',
     scenes: [{ ...scene, after }],
     endings: [{ id: 'end', title: '-', text: '-', tone: 'good', lines: [] }],
+  }
+}
+
+export interface PlayTest {
+  runs: number
+  /** Per ending, how many of a hundred players who answer at random get it. */
+  endings: { id: string; title: string; share: number }[]
+  /** What an average player reads and decides on the way. */
+  lines: number
+  choices: number
+}
+
+/** Plays a finished story many times with random answers. `random` gives numbers from 0 to 1. */
+export function playTest(story: CreatedStory, runs = 400, random = Math.random): PlayTest {
+  const graph = compileCreatedStory(story)
+  const reached = new Map<string, number>()
+  const total = { lines: 0, choices: 0 }
+  for (let run = 0; run < runs; run++) {
+    let state = startStory(graph)
+    let node = findNode(graph, state.nodeId)
+    for (let steps = 0; node.kind !== 'ending' && steps < graph.nodes.length * 2; steps++) {
+      const inputs = possibleInputs(node, state)
+      const input = inputs[Math.floor(random() * inputs.length)]
+      if (!input) break
+      if ('lines' in node) total.lines += node.lines.length
+      if (input.kind !== 'next') total.choices++
+      state = advanceStory(graph, state, input)
+      node = findNode(graph, state.nodeId)
+    }
+    reached.set(node.id, (reached.get(node.id) ?? 0) + 1)
+  }
+  return {
+    runs,
+    endings: story.endings.map(({ id, title }) => ({
+      id,
+      title,
+      share: Math.round(((reached.get(`e-${id}`) ?? 0) / runs) * 100),
+    })),
+    lines: Math.round(total.lines / runs),
+    choices: Math.round(total.choices / runs),
   }
 }
 

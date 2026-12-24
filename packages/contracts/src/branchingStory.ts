@@ -273,7 +273,7 @@ export function advanceStory(story: StoryGraph, state: StoryState, input: StoryI
   return enter(story, applyEffect(state, outcome.effect), outcome.next)
 }
 
-function possibleInputs(node: StoryNode, state: StoryState): StoryInput[] {
+export function possibleInputs(node: StoryNode, state: StoryState): StoryInput[] {
   switch (node.kind) {
     case 'scene':
     case 'chat':

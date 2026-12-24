@@ -65,7 +65,10 @@ const LISTED = {
 }
 
 function setUp(replies: Reply[], { user = 'user-1' as string | null, hasMoney = true } = {}) {
-  const asked: { messages: { role: string; content: unknown }[] }[] = []
+  const asked: {
+    messages: { role: string; content: unknown }[]
+    tools: { function: { name: string } }[]
+  }[] = []
   const settled: number[][] = []
   const purse: ChatPurse = {
     hold: async () => hasMoney,
@@ -177,6 +180,73 @@ describe('the story chat', () => {
     expect(asked.length).toBeGreaterThan(2)
     expect(JSON.stringify(asked[2]?.messages.at(-1))).toContain('scene-1: empty-text')
     expect(JSON.stringify(asked[0]?.messages[0])).toContain('red-handed')
+  })
+
+  test('while planning, the story cannot change, and a plan ends the turn', async () => {
+    const plan = { summary: 'แม่รู้แต่แรก', steps: [{ title: 'ครัวตอนตีสอง' }] }
+    const { say, asked } = setUp([
+      {
+        text: 'ลองดูแผนนี้',
+        calls: [
+          { name: 'set_story', input: { title: 'แอบแก้' } },
+          { name: 'plan_work', input: plan },
+        ],
+      },
+    ])
+    const { events } = await say({ mode: 'plan' })
+    expect(asked[0]?.tools.map((tool) => tool.function.name)).not.toContain('put_scene')
+    expect(events.some(({ kind }) => kind === 'tool')).toBe(false)
+    expect(events.slice(-2)).toMatchObject([
+      { kind: 'plan', plan: { steps: [{ title: 'ครัวตอนตีสอง', state: 'todo' }] } },
+      { kind: 'end', why: 'done' },
+    ])
+    expect(asked).toHaveLength(1)
+  })
+
+  test('a question waits for the creator, and only shows pictures that exist', async () => {
+    const { say, asked } = setUp([
+      {
+        calls: [
+          {
+            name: 'ask_creator',
+            input: {
+              questions: [
+                {
+                  question: 'ใครจับได้',
+                  options: [
+                    { label: 'แม่', picture: 'cast.no.one' },
+                    { label: 'แมว', picture: 'backdrop.dorm-kitchen' },
+                  ],
+                },
+              ],
+            },
+          },
+        ],
+      },
+    ])
+    const { events } = await say()
+    expect(events.find(({ kind }) => kind === 'ask')).toEqual({
+      kind: 'ask',
+      questions: [
+        {
+          question: 'ใครจับได้',
+          several: false,
+          options: [{ label: 'แม่' }, { label: 'แมว', picture: 'backdrop.dorm-kitchen' }],
+        },
+      ],
+    })
+    expect(asked).toHaveLength(1)
+  })
+
+  test('it reads a skill when it needs one, and gets those the creator picked', async () => {
+    const { say, asked } = setUp([
+      { calls: [{ name: 'read_skill', input: { skill: 'spooky' } }] },
+      { text: 'ได้เลย' },
+    ])
+    const { events } = await say({ skills: ['comedy'] })
+    expect(events).toContainEqual({ kind: 'skill', skill: 'spooky' })
+    expect(JSON.stringify(asked[0]?.messages[0])).toContain('Set up, repeat, break')
+    expect(JSON.stringify(asked[1]?.messages.at(-1))).toContain('Rule of the ghost')
   })
 
   test('nothing but the chosen item can change', async () => {

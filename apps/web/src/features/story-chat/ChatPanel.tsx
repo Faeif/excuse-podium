@@ -2,10 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { buttonClass } from '../../ui/Button.tsx'
+import { updatePreferences } from '../settings/preferencesStore.ts'
 import { Answer, type AnswerActions } from './Answer.tsx'
 import { Composer, type ComposerProps } from './Composer.tsx'
 
-interface ChatPanelProps extends ComposerProps, Omit<AnswerActions, 'onRetry'> {
+interface ChatPanelProps extends ComposerProps, Omit<AnswerActions, 'onRetry' | 'onReply'> {
   /** Where to sign in, for someone who still has to. */
   signIn: string | null
 }
@@ -62,7 +63,12 @@ export function ChatPanel({ chat, offer, target, signIn, ...actions }: ChatPanel
               <Answer
                 key={entry.id}
                 entry={entry}
+                isLast={entry === log.at(-1)}
                 {...actions}
+                onReply={(text, mode) => {
+                  if (mode) updatePreferences({ chatMode: mode })
+                  void chat.send({ text, ...(mode && { mode }) })
+                }}
                 onRetry={chat.retry}
                 onGoOn={() => void chat.send({ text: t('chat.goOnOrder') })}
               />
