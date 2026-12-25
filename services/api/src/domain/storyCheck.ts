@@ -34,9 +34,10 @@ async function judge(
 }
 
 /** What everyone sees of a story, also one they are too young to play. */
-const posterOf = ({ title, tagline, cast }: CreatedStory) => ({
+const posterOf = ({ title, tagline, synopsis, cast }: CreatedStory) => ({
   title,
   tagline,
+  synopsis,
   cast: cast.map(({ name, about }) => ({ name, about })),
 })
 

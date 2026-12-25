@@ -32,7 +32,8 @@ export function readOwnAsset(asset: string) {
   }
 }
 
-const assetsIn = ({ cast, scenes, endings }: CreatedStory) => [
+const assetsIn = ({ cast, cover, scenes, endings }: CreatedStory) => [
+  ...(cover?.backdrop ? [cover.backdrop] : []),
   ...cast.map(({ portrait }) => portrait),
   ...[...scenes, ...endings].flatMap(({ backdrop }) => backdrop ?? []),
 ]

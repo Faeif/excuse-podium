@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { BOND_LIMIT } from './branchingStory.ts'
 import { CatalogSeasonId } from './catalog.ts'
+import { StoryMood } from './mood.ts'
 import { OWN_EFFECT_LIMITS, OwnEffect } from './ownEffect.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
@@ -20,6 +21,7 @@ export const CREATED_STORY_LIMITS = {
   words: 8,
   title: 80,
   tagline: 140,
+  synopsis: 600,
   name: 40,
   sceneName: 64,
   about: 200,
@@ -133,12 +135,22 @@ export const StoryRules = z
   .strict()
 export type StoryRules = z.infer<typeof StoryRules>
 
+/** What the card and the page of a story show. Whatever is left out comes from its first scene. */
+export const StoryCover = z
+  .object({ who: Id.optional(), pose: CastPose.optional(), backdrop: AssetId.optional() })
+  .strict()
+export type StoryCover = z.infer<typeof StoryCover>
+
 /** A story the way its creator sees it: scenes that lead on, and endings tried in order. */
 export const CreatedStory = z
   .object({
     locale: Locale,
     title: text(LIMITS.title),
     tagline: text(LIMITS.tagline),
+    /** What it is about, for somebody who is deciding whether to play. */
+    synopsis: text(LIMITS.synopsis).optional(),
+    mood: StoryMood.optional(),
+    cover: StoryCover.optional(),
     cast: z.array(CreatedCastMember).min(1).max(LIMITS.cast),
     meters: z.array(CreatedMeter).max(LIMITS.meters),
     scenes: z.array(CreatedScene).min(1).max(LIMITS.scenes),
@@ -161,6 +173,19 @@ export const CreatedStory = z
   })
   .strict()
 export type CreatedStory = z.infer<typeof CreatedStory>
+
+export const coverOf = ({
+  cover,
+  cast,
+  scenes,
+}: Pick<CreatedStory, 'cover' | 'cast' | 'scenes'>) => {
+  const lead = cast.find(({ id }) => id === cover?.who) ?? cast[0]
+  return {
+    backdrop: cover?.backdrop ?? (scenes[0]?.backdrop as string),
+    portrait: lead?.portrait as string,
+    pose: cover?.pose ?? ('neutral' as const),
+  }
+}
 
 export const optionsOf = ({ after }: Pick<CreatedScene, 'after'>) =>
   after.kind === 'ask' ? after.options : []

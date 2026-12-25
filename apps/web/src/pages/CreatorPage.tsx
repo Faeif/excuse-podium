@@ -6,11 +6,12 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'wouter'
 import { MadeCard } from '../features/community/MadeCard.tsx'
+import { RING } from '../features/creators/CreatorFace.tsx'
 import { CreatorForm } from '../features/creators/CreatorForm.tsx'
 import { fetchCreator, saveCreator } from '../features/creators/creatorsApi.ts'
 import { GiftButton } from '../features/creators/GiftButton.tsx'
 import { PenNameWorks } from '../features/creators/PenNameWorks.tsx'
-import { penNameById, penNameIn } from '../features/creators/penNames.ts'
+import { penNameById } from '../features/creators/penNames.ts'
 import { FollowButton } from '../features/creators/Toggles.tsx'
 import { useLoaded } from '../features/creators/useLoaded.ts'
 import { POSTER_GRID } from '../features/explore/StoryGrid.tsx'
@@ -52,17 +53,19 @@ interface PartProps {
 }
 
 function Hello({ creator, onChange }: PartProps) {
-  const { t, i18n } = useTranslation('create')
+  const { t } = useTranslation('create')
   const [isEditing, setIsEditing] = useState(false)
-  const { id, name, face, greeting, pinned, stories, followers, isMine, isFollowing, gift } =
-    creator
+  const { id, name, face, greeting, about, home, frame, pinned, stories } = creator
+  const { followers, isMine, isFollowing, gift } = creator
   const pen = penNameById(id)
   const front = stories.find(({ slug }) => slug === pinned) ?? stories[0]
-  const place = pen?.home ?? front?.backdrop ?? 'backdrop.game-show-stage'
+  const place = home ?? front?.backdrop ?? 'backdrop.game-show-stage'
   const here = `/c/${id}`
   const totals = { followers, plays: creator.plays, hearts: creator.hearts }
   return (
-    <section className="relative isolate grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-card border-3 border-marquee shadow-offset-onair sm:min-h-96 sm:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+    <section
+      className={`relative isolate grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-card border-3 ${RING[frame]} shadow-offset-onair sm:min-h-96 sm:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]`}
+    >
       {hasAsset(place) && (
         <img
           src={assetUrl(place, 1536)}
@@ -75,14 +78,8 @@ function Hello({ creator, onChange }: PartProps) {
         <h1 className="font-display text-display font-black text-balance text-cream italic sm:text-hero">
           {name}
         </h1>
-        {pen && (
-          <div className="-mt-1 flex max-w-xl flex-col items-start gap-2">
-            <p className="text-lead text-cream">
-              {keepThaiWords(penNameIn(pen, i18n.language).about)}
-            </p>
-            <Pill tone="marquee">{t('creator.team')}</Pill>
-          </div>
-        )}
+        {about && <p className="-mt-1 max-w-xl text-lead text-cream">{keepThaiWords(about)}</p>}
+        {pen && <Pill tone="marquee">{t('creator.team')}</Pill>}
         <dl className="flex gap-6">
           {(['followers', 'plays', 'hearts'] as const).map((what) => (
             <div key={what} className="flex flex-col-reverse">
@@ -148,10 +145,11 @@ function Hello({ creator, onChange }: PartProps) {
 
 function Works({ creator, onChange }: PartProps) {
   const { t } = useTranslation('create')
-  const { stories, pinned, isMine, name, face, greeting } = creator
+  const { stories, pinned, isMine, name, face, greeting, about, home, frame } = creator
   const sorted = stories.toSorted((a, b) => Number(b.slug === pinned) - Number(a.slug === pinned))
   const pin = async (slug: string | null) => {
-    const saved = await saveCreator({ name, face, greeting, pinned: slug }).catch(() => null)
+    const profile = { name, face, greeting, about, home, frame, pinned: slug }
+    const saved = await saveCreator(profile).catch(() => null)
     if (saved) onChange({ ...creator, pinned: saved.pinned })
   }
   return (

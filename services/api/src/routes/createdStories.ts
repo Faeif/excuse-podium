@@ -2,12 +2,15 @@ import { isDeepStrictEqual } from 'node:util'
 import {
   CreatedStory,
   clipsIn,
+  compileCreatedStory,
+  coverOf,
   DRAFT_VERSION,
   findStoryProblems,
   ownPicturesIn,
   type PartyStory,
   type PlanLimits,
   partyStory,
+  playMinutes,
   type SavedStory,
   type StoryCard,
   type StoryPoster,
@@ -84,7 +87,7 @@ export async function addStory(
 export async function listStories(db: PoolClient, user: string): Promise<StoryCard[]> {
   const { rows } = await db.query(
     `SELECT id,slug,finished,version,updated_at,draft->>'title' AS title,
-      draft->'scenes'->0->>'backdrop' AS backdrop,
+      COALESCE(draft->'cover'->>'backdrop',draft->'scenes'->0->>'backdrop') AS backdrop,
       (SELECT count(*)::int FROM story_plays p WHERE p.slug=s.slug::text) AS plays,
       (SELECT count(*)::int FROM story_hearts h WHERE h.slug=s.slug) AS hearts,
       COALESCE((SELECT state FROM story_listings l WHERE l.slug=s.slug),'link') AS listing
@@ -262,13 +265,16 @@ export function createdStorySource(
 export type CreatedStorySource = ReturnType<typeof createdStorySource>
 
 function toPoster(slug: string, story: CreatedStory, artists: string[]): StoryPoster {
-  const { locale, title, tagline, cast, scenes, endings, remix, adult, basedOn } = story
+  const { locale, title, tagline, synopsis, mood, cast, endings, remix, adult, basedOn } = story
   return {
     slug,
     locale,
     title,
     tagline,
-    backdrop: scenes[0]?.backdrop as string,
+    synopsis: synopsis ?? '',
+    mood: mood ?? null,
+    minutes: playMinutes(compileCreatedStory(story)),
+    ...coverOf(story),
     cast: cast.map(({ id, name, portrait, about }) => ({ id, name, portrait, about })),
     endings: endings.length,
     party: partyStory(slug, story) !== null,

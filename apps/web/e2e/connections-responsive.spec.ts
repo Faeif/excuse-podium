@@ -32,17 +32,25 @@ for (const name of [...ASKED.keys()]) ASKED.append('ba_param', name)
 
 async function signedIn(page: Page, apps: Connections['apps'] = []) {
   let left = apps
+  let coins: Connections['coins'] = { perDay: 0, used: 0 }
   const show = (now: Connections['apps']) => {
     left = now
   }
   await page.route('**/api/auth/get-session', (route) => route.fulfill({ json: SESSION }))
   await page.route('**/api/connections', (route) =>
     route.fulfill({
-      json: { url: 'https://play.example/api/mcp', apps: left, edits: { used: 40, limit: 100 } },
+      json: {
+        url: 'https://play.example/api/mcp',
+        apps: left,
+        edits: { used: 40, limit: 100 },
+        coins,
+      },
     }),
   )
   await page.route('**/api/connections/*', (route) => {
-    left = []
+    if (route.request().url().endsWith('/coins'))
+      coins = { perDay: route.request().postDataJSON().perDay, used: 21 }
+    else left = []
     return route.fulfill({ status: 204 })
   })
   return show
@@ -78,6 +86,32 @@ test('an app is found in the settings and disconnected after asking once more', 
   await expect(page.getByText('ai.example')).toBeVisible()
   await page.getByRole('button', { name: 'ตัดเลย' }).click()
   await expect(page.getByText('ยังไม่มีแอปที่เชื่อมต่อ')).toBeVisible()
+})
+
+test('apps spend no coins until their person says how many a day', async ({ page }, {
+  project,
+}) => {
+  await signedIn(page, [
+    { ...HELPER, last: { did: 'making', story: null, at: HELPER.since, isAtWork: false } },
+  ])
+  await page.goto('/settings?tab=agents')
+  await expect(page.getByText('ล่าสุดทำภาพหรือคลิป')).toBeVisible()
+  const coins = page.getByRole('region', { name: 'ให้แอป AI ใช้เหรียญทำภาพและคลิป' })
+  await expect(coins.getByRole('button', { name: 'ไม่ให้ใช้' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await expect(coins.getByRole('progressbar')).toHaveCount(0)
+  await coins.getByRole('button', { name: '150 เหรียญ' }).click()
+  await expect(coins.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '21')
+  await expect(coins.getByRole('button', { name: '150 เหรียญ' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await coins.scrollIntoViewIfNeeded()
+  await fitsTheScreen(page)
+  if (process.env.SHOT_DIR)
+    await page.screenshot({ path: `${process.env.SHOT_DIR}/app-coins-${project.name}.png` })
 })
 
 test('an app that was just allowed in shows up by itself, and then what it does', async ({ page }, {

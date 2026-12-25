@@ -35,30 +35,40 @@ interface OrderKind<Job extends { user: string }> {
   make: (job: Job) => Promise<OrderOutcome>
 }
 
-/** Takes an order for something the AI makes in half a minute, and only charges for what turned out. */
-export function takeOrders<Job extends { user: string }>(
-  { purse, walletStore, getAuthUserId }: OrderDeps,
-  { spentOn, perHour, prepare, coinsFor, make }: OrderKind<Job>,
-) {
-  const { usdPerCoin } = loadStoryChatRules()
-  const limiter = new SlidingWindowLimiter(perHour, HOUR_MS)
-  const busy = new Set<string>()
+interface Sale {
+  user: string
+  spentOn: 'picture' | 'clip'
+  coins: number
+}
 
-  /** Sets the coins aside, or says why it cannot be paid. */
-  async function hold(user: string, holdKey: string, coins: number) {
+/** Sets coins aside before something is made, and only keeps them for what turned out. */
+export function createTill({ purse, walletStore }: Pick<OrderDeps, 'purse' | 'walletStore'>) {
+  const { usdPerCoin } = loadStoryChatRules()
+
+  /** Gives what finishes the sale, or says why it cannot be paid. */
+  return async function hold({ user, spentOn, coins }: Sale) {
+    const holdKey = `${spentOn}:${randomUUID()}`
     const held = await walletStore.holdAiCoins(user, holdKey, coins)
     const isPaid = held === coins
-    if (isPaid && (await purse.hold(coins * usdPerCoin))) return
+    if (isPaid && (await purse.hold(coins * usdPerCoin)))
+      return async ({ usd, result }: OrderOutcome) => {
+        await walletStore.settleAiCoins(user, holdKey, 'id' in result ? coins : 0, spentOn)
+        await purse.settle(coins * usdPerCoin, usd ?? coins * usdPerCoin)
+        return result
+      }
     if (held > 0) await walletStore.settleAiCoins(user, holdKey, 0, spentOn)
     throw new AppError(isPaid ? 503 : 402, 'QUOTA_EXCEEDED')
   }
+}
 
-  async function makePaid(job: Job, holdKey: string, coins: number) {
-    const { usd, result } = await make(job)
-    await walletStore.settleAiCoins(job.user, holdKey, 'id' in result ? coins : 0, spentOn)
-    await purse.settle(coins * usdPerCoin, usd ?? coins * usdPerCoin)
-    return result
-  }
+/** Takes an order for something the AI makes in half a minute, and only charges for what turned out. */
+export function takeOrders<Job extends { user: string }>(
+  { getAuthUserId, ...paying }: OrderDeps,
+  { spentOn, perHour, prepare, coinsFor, make }: OrderKind<Job>,
+) {
+  const hold = createTill(paying)
+  const limiter = new SlidingWindowLimiter(perHour, HOUR_MS)
+  const busy = new Set<string>()
 
   async function answer(c: Context, user: string) {
     const key = z.uuid().safeParse(c.req.header('X-Idempotency-Key'))
@@ -68,18 +78,18 @@ export function takeOrders<Job extends { user: string }>(
       busy.delete(user)
       return c.json(job)
     }
-    const coins = coinsFor(job)
-    const holdKey = `${spentOn}:${randomUUID()}`
-    await hold(user, holdKey, coins)
+    const settle = await hold({ user, spentOn, coins: coinsFor(job) })
     c.header('Content-Type', 'application/json; charset=utf-8')
     c.header('X-Accel-Buffering', 'no')
     return stream(c, async (out) => {
       const heartbeat = setInterval(() => void out.write(' '), HEARTBEAT_MS)
       // Goes on when somebody leaves the page: what was made is then in their library.
-      const result = await makePaid(job, holdKey, coins).finally(() => {
-        clearInterval(heartbeat)
-        busy.delete(user)
-      })
+      const result = await make(job)
+        .then(settle)
+        .finally(() => {
+          clearInterval(heartbeat)
+          busy.delete(user)
+        })
       await out.write(JSON.stringify(result))
     })
   }

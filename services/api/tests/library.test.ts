@@ -7,7 +7,7 @@ import type { FileStore } from '../src/adapters/fileStore.ts'
 import { withUserScope } from '../src/adapters/postgres.ts'
 import { createApp } from '../src/app.ts'
 import { runMigrations } from '../src/db/migrate.ts'
-import { listOwn } from '../src/domain/ownPictures.ts'
+import { listOwnThings } from '../src/domain/ownPictures.ts'
 import { shelfWith } from '../src/domain/pictureLibrary.ts'
 import { parseApiEnv } from '../src/lib/env.ts'
 
@@ -330,7 +330,7 @@ describe.skipIf(!local)('pictures people bring themselves', () => {
   test('the AI is told of own pictures by name, and only of those', async () => {
     const id = await bring()
     await bring(other)
-    const shelf = shelfWith(await withUserScope(pool, artist, (db) => listOwn(db, artist)))
+    const shelf = shelfWith(await withUserScope(pool, artist, (db) => listOwnThings(db, artist)))
     const asset = ownAsset(id, 'character')
     expect(shelf.own).toBe(`As portrait:\n${asset} = ลุงยาม (only drawn neutral)`)
     expect([shelf.has(asset), shelf.has(ownAsset(randomUUID(), 'character'))]).toEqual([

@@ -10,22 +10,17 @@ import { OwnEffects } from '../../stage/effects/OwnEffects.tsx'
 import { useCrowdWords, useEffectStrength } from '../../stage/effects/useEffectSettings.ts'
 import { useMoves } from '../../stage/effects/useMoves.ts'
 import { useStageEffects } from '../../stage/effects/useStageEffects.ts'
+import { posed } from '../../stage/posed.ts'
 import { SceneCast } from '../../stage/SceneCast.tsx'
 import { usePreferences } from '../settings/preferencesStore.ts'
 import { lineLength } from './lineReveal.ts'
 
 type Cast = SoloTurnResponse['cast']
 
-/** Some characters are drawn once, others have a picture for every expression. */
-function artFor(portrait: string, pose: string): string {
-  const posed = portrait.replace(/\.neutral$/, `.${pose}`)
-  return hasAsset(posed) ? posed : portrait
-}
-
 function usePreloadCast(cast: Cast) {
   useEffect(() => {
     for (const { portrait } of cast) {
-      for (const art of new Set(CAST_POSES.map((pose) => artFor(portrait, pose)))) {
+      for (const art of new Set(CAST_POSES.map((pose) => posed(portrait, pose)))) {
         if (hasAsset(art))
           preload(assetUrl(art, 1024), { as: 'image', imageSrcSet: assetSrcSet(art) })
       }
@@ -158,7 +153,7 @@ export function SoloStage({
               actors={turn.cast.map(({ id, name, portrait }) => {
                 const pose = poses[id] ?? poseIn(speaker, id, who)
                 const isPlaced = moves?.some((move) => move.who === id) ?? false
-                return { id, name, pose, isPlaced, asset: artFor(portrait, pose) }
+                return { id, name, pose, isPlaced, asset: posed(portrait, pose) }
               })}
               speakerId={speaker?.who ?? null}
               isSpeaking={isSpeaking && speaker?.who === who}

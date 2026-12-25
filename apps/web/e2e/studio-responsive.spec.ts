@@ -53,7 +53,7 @@ async function writeWholeStory(page: Page) {
   await page.getByRole('button', { name: /ยังไม่มีชื่อ.*ที่เหลือทั้งหมด/ }).click()
   await page.getByLabel('ชื่อฉากจบ').fill('ล้างจาน')
   await page.getByLabel('เกิดอะไรขึ้น').fill('ล้างทั้งเดือน')
-  await tab(page, 'กติกา').click()
+  await tab(page, 'หน้าปก').click()
   await page.getByLabel('ชื่อเรื่อง').fill('เค้กของแม่')
   await page.getByLabel('คำโปรย').fill('ใครกินเค้ก')
 }
@@ -71,6 +71,37 @@ test('a story is written, saved by itself and published', async ({ page }) => {
   await expect(page.getByText('ยังไม่มีทางเล่นให้ถึง')).toHaveCount(0)
   await page.getByRole('button', { name: 'เผยแพร่และรับลิงก์' }).click()
   await expect(page.getByText(`/s/${SLUG}`)).toBeVisible()
+})
+
+test('the cover is put together before anybody else sees the story', async ({ page }) => {
+  const stored = await account(page, { finished: true })
+  const shot = async (name: string) => {
+    const { SHOT_DIR } = process.env
+    if (SHOT_DIR)
+      await page.screenshot({ path: `${SHOT_DIR}/${name}-${test.info().project.name}.png` })
+  }
+  await page.goto('/create/new?lang=th')
+  await writeWholeStory(page)
+  await expect(page.getByRole('heading', { name: 'เค้กของแม่', level: 3 })).toBeVisible()
+  await page.getByLabel('เรื่องย่อ').fill('แม่กลับมาแล้วเค้กเหลือแต่กล่อง')
+  await page.getByRole('button', { name: 'ตกใจโกรธ' }).click()
+  await page.getByRole('button', { name: 'กดดัน' }).click()
+  await page.getByRole('button', { name: 'ฉากบนปก' }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'งานวัด' }).first().click()
+  await shot('cover')
+  await expect
+    .poll(() => stored())
+    .toMatchObject({
+      synopsis: 'แม่กลับมาแล้วเค้กเหลือแต่กล่อง',
+      mood: 'heat',
+      cover: { pose: 'shocked-rage', backdrop: 'backdrop.temple-fair' },
+    })
+  await page.getByRole('button', { name: /^เผยแพร่/ }).click()
+  const dialog = page.getByRole('dialog', { name: 'เผยแพร่เรื่องนี้' })
+  await expect(dialog.getByRole('heading', { name: 'เค้กของแม่' })).toBeVisible()
+  await shot('publish-cover')
+  await dialog.getByRole('button', { name: 'แก้หน้าปก' }).click()
+  await expect(page.getByLabel('เรื่องย่อ')).toBeVisible()
 })
 
 test('a published story asks for the public page and is taken off it again', async ({ page }) => {
@@ -174,7 +205,7 @@ test('new scenes appear on the map and every tab fits the screen', async ({ page
   await page.getByRole('button', { name: '+ ฉากต่อจากนี้' }).click()
   await page.getByLabel('ชื่อฉาก').fill('ห้องครัว')
   await expect(map.getByRole('button', { name: /ห้องครัว/ })).toHaveAttribute('aria-current', 'true')
-  for (const name of ['ฉาก', 'ตัวละคร', 'หลอดใจ', 'ฉากจบ', 'กติกา']) {
+  for (const name of ['ฉาก', 'ตัวละคร', 'หลอดใจ', 'ฉากจบ', 'กติกา', 'หน้าปก']) {
     await tab(page, name).first().click()
     const spill = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

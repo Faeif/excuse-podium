@@ -16,7 +16,8 @@
     "cast": "Cast",
     "meters": "Meters",
     "endings": "Endings",
-    "rules": "Rules"
+    "rules": "Rules",
+    "cover": "Cover"
   },
   "bar": {
     "back": "Back to your stories",
@@ -257,7 +258,7 @@
     "adult": "This story is for 18+",
     "adultHint": "Strong language, heavy flirting, alcohol and dark turns are fine. Characters must be adults, and explicit sex is not allowed. Only players who confirmed their age can play it, and not in rooms with friends yet.",
     "adultWords": "This story is only right for adults. Turn on “This story is for 18+” and publish again.",
-    "adultFront": "Everyone sees the title, the tagline and who the characters are. Make those right for all ages.",
+    "adultFront": "Everyone sees the title, the tagline, what it is about and who the characters are. Make those right for all ages.",
     "age": "Confirm your age first, then publish again.",
     "genre": "Genre",
     "genreNone": "Not chosen"
@@ -393,7 +394,9 @@
       "play_test": "Playing it",
       "suggest_next": "Thinking of what could come next",
       "draw_picture": "Drawing, about half a minute",
-      "draw_face": "Drawing a face, about half a minute"
+      "draw_face": "Drawing a face, about half a minute",
+      "film_clip": "Filming, a minute or two",
+      "show_clip": "Putting the clip in"
     },
     "effort": {
       "heading": "How long to think",
@@ -1015,5 +1018,17 @@
       "hall": "Echoing hall",
       "thought": "In their head"
     }
+  },
+  "cover": {
+    "askAi": "Let AI write it",
+    "order": "Write the cover of this story: its title, tagline, a synopsis that does not give the endings away, its mood and genre, and choose who and which place is on the cover. Leave everything else alone.",
+    "synopsis": "What it is about",
+    "synopsisHint": "Make people want to play, without giving the endings away",
+    "mood": "Mood",
+    "who": "Who is on the cover",
+    "pose": "Their expression",
+    "place": "Place on the cover",
+    "seen": "This card is the first thing others see",
+    "change": "Change the cover"
   }
 }

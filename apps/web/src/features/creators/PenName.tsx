@@ -19,7 +19,7 @@ export function PenName() {
     <section className="flex flex-col gap-3 rounded-md bg-ink p-4">
       {own ? (
         <p className="flex items-center gap-3 text-label">
-          <CreatorFace face={own.face} />
+          <CreatorFace face={own.face} frame={own.frame} />
           <span className="min-w-0 flex-1">
             {t('creator.publishedAs')}{' '}
             <strong className="font-display text-marquee">{own.name}</strong>

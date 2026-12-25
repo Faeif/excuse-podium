@@ -14,6 +14,7 @@ import { useLibrary } from '../library/libraryApi.ts'
 import { PANEL, updatePreferences, usePreferences } from '../settings/preferencesStore.ts'
 import type { Idea } from '../story-chat/chatLog.ts'
 import { CastPanel } from './CastPanel.tsx'
+import { CoverPanel } from './CoverPanel.tsx'
 import { DirectPanel } from './DirectPanel.tsx'
 import { DockEdge } from './DockEdge.tsx'
 import { EndingsPanel } from './EndingsPanel.tsx'
@@ -45,6 +46,7 @@ const PANELS = {
   meters: MetersPanel,
   endings: EndingsPanel,
   rules: RulesPanel,
+  cover: CoverPanel,
 } as const
 const TAB_STICKER = {
   chat: 'sticker.sparkles',
@@ -53,6 +55,7 @@ const TAB_STICKER = {
   meters: 'sticker.heart',
   endings: 'sticker.trophy',
   rules: 'sticker.gear',
+  cover: 'sticker.star',
 } as const
 
 interface StudioProps {
@@ -106,7 +109,14 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
     (id: string, why = '') => setBroken((known) => ({ ...known, [id]: why })),
     [],
   )
-  const context = { ...base, lineTools, library, brokenEffects, onEffectEnd }
+  const askAi =
+    offer && signedIn
+      ? (text: string) => {
+          goTo({ tab: 'chat' })
+          void chat.send({ text, mode: 'auto' })
+        }
+      : null
+  const context = { ...base, lineTools, library, brokenEffects, onEffectEnd, askAi }
   const [isHelping, setHelping] = useState(false)
   const play = async () => {
     if (problems.length > 0 || !signedIn) return setPublishing(true)
@@ -151,7 +161,7 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
           problems={problems.length}
           onPlay={() => void play()}
           onPublish={() => setPublishing(true)}
-          onRename={() => goTo({ tab: 'rules' })}
+          onRename={() => goTo({ tab: 'cover' })}
           asPhone={spot.asPhone}
           onPhone={() => goTo({ asPhone: !spot.asPhone })}
           onHelp={() => setHelping(true)}

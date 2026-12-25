@@ -1,8 +1,11 @@
 import {
   CreatedStory,
+  compileCreatedStory,
+  coverOf,
   type ListedPage,
   type ListedStory,
   partyStory,
+  playMinutes,
   type ReviewDecision,
   type ReviewItem,
   type StoryListing,
@@ -108,7 +111,7 @@ const RANKED = `SELECT l.slug,l.version,l.author_id,p.plays,h.hearts,t.as_of,
 const PAGE = `SELECT r.slug,r.plays,r.hearts,r.score::text AS score,v.story,
     to_char(r.as_of AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS as_of,
     CASE WHEN c.id IS NOT NULL
-      THEN json_build_object('id',c.id,'name',c.name,'face',c.face) END AS creator
+      THEN json_build_object('id',c.id,'name',c.name,'face',c.face,'frame',c.frame) END AS creator
   FROM (${RANKED}) r
   JOIN created_story_versions v ON v.slug=r.slug AND v.version=r.version
   LEFT JOIN creators c ON c.user_id=r.author_id
@@ -145,14 +148,15 @@ type ListedRow = Pick<ListedStory, 'slug' | 'plays' | 'hearts' | 'creator'> & { 
 
 function toCard({ slug, plays, hearts, creator, story: kept }: ListedRow): ListedStory {
   const story = CreatedStory.parse(kept)
-  const { locale, title, tagline, scenes, cast, adult, genre } = story
+  const { locale, title, tagline, mood, adult, genre } = story
   return {
     slug,
     locale,
     title,
     tagline,
-    backdrop: scenes[0]?.backdrop as string,
-    portrait: cast[0]?.portrait as string,
+    mood: mood ?? null,
+    minutes: playMinutes(compileCreatedStory(story)),
+    ...coverOf(story),
     adult: adult ?? false,
     party: partyStory(slug, story) !== null,
     genre: genre ?? null,

@@ -4,6 +4,7 @@ import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import type { ChatPurse } from './adapters/chatPurse.ts'
 import { createFileStore, type FileStore } from './adapters/fileStore.ts'
+import { createOrderBook } from './domain/appOrders.ts'
 import { forgetVoice } from './domain/clonedVoices.ts'
 import { createDrawer } from './domain/drawer.ts'
 import { createFilmer } from './domain/filmer.ts'
@@ -35,6 +36,7 @@ import { registerDrawRoutes } from './routes/draw.ts'
 import { findPublishedEpisode, registerEpisodeRoutes } from './routes/episodes.ts'
 import { registerLibraryRoutes } from './routes/library.ts'
 import { type LiveTalkRouteDeps, registerLiveTalkRoutes } from './routes/liveTalk.ts'
+import { createTill } from './routes/paidOrder.ts'
 import { registerPlanRoutes } from './routes/plan.ts'
 import { registerRecordingRoutes } from './routes/recording.ts'
 import { registerRecordingLevelRoute } from './routes/recordingLevel.ts'
@@ -229,17 +231,11 @@ export function createApp(deps: AppDeps) {
     }
   const drawer = making ? createDrawer({ ...making, rules: drawRules }) : null
   const filmer = making ? createFilmer({ ...making, rules: clipRules }) : null
-  if (drawer && filmer && getUserId && deps.chatPurse && deps.billing?.walletStore) {
-    registerDrawRoutes(app, {
-      drawer,
-      rules: drawRules,
-      filmer,
-      clipRules,
-      purse: deps.chatPurse,
-      walletStore: deps.billing.walletStore,
-      getAuthUserId: getUserId,
-    })
-  }
+  const workshop = drawer && filmer ? { drawer, drawRules, filmer, clipRules } : undefined
+  const till = deps.chatPurse &&
+    deps.billing?.walletStore && { purse: deps.chatPurse, walletStore: deps.billing.walletStore }
+  if (workshop && getUserId && till)
+    registerDrawRoutes(app, { ...workshop, ...till, getAuthUserId: getUserId })
   registerSoloRoutes(app, {
     env: deps.env,
     logger: deps.logger,
@@ -255,8 +251,7 @@ export function createApp(deps: AppDeps) {
     purse: deps.chatPurse,
     walletStore: deps.billing?.walletStore,
     getAuthUserId: getUserId,
-    drawer,
-    drawRules,
+    workshop,
   })
   if (deps.connector && deps.pool && getUserId && deps.billing?.walletStore) {
     registerConnectorRoutes(app, {
@@ -264,6 +259,7 @@ export function createApp(deps: AppDeps) {
       auth: deps.connector.auth,
       pool: deps.pool,
       limitsOf,
+      making: workshop && till && { workshop, orders: createOrderBook(createTill(till)) },
       getAuthUserId: getUserId,
       logger: deps.logger,
     })

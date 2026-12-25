@@ -6,6 +6,7 @@ import { Button } from '../../ui/Button.tsx'
 import { TextArea } from '../../ui/Field.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
 import { canDictate } from './dictation.ts'
+import { dropFirstWords, readFirstWords } from './firstWords.ts'
 import type { PlayedStory } from './soloApi.ts'
 import { type MicState, useDictation } from './useDictation.ts'
 
@@ -25,12 +26,16 @@ interface SayBoxProps {
 /** Speak or type to the character. Speaking sends itself when the player stops talking. */
 export function SayBox({ story, say, sending, handsFree, onListening, onSay }: SayBoxProps) {
   const { t, i18n } = useTranslation('solo')
-  const [text, setText] = useState('')
+  const [text, setText] = useState(() => readFirstWords(story.id).slice(0, say.maxChars))
   const [hasMic] = useState(canDictate)
   const { mic, start, stop } = useDictation(story, normalizeLocale(i18n.language), {
     onText: (heard) => setText(heard.slice(0, say.maxChars)),
-    onDone: (heard) => onSay(heard.slice(0, say.maxChars), true),
+    onDone: (heard) => answer(heard.slice(0, say.maxChars), true),
   })
+  function answer(words: string, spoken: boolean) {
+    dropFirstWords()
+    onSay(words, spoken)
+  }
   const micBusy = mic.status === 'opening' || mic.status === 'on' || mic.status === 'finishing'
   const words = useId()
   const ready = text.trim() !== '' && !sending && !micBusy
@@ -56,7 +61,7 @@ export function SayBox({ story, say, sending, handsFree, onListening, onSay }: S
     <form
       onSubmit={(event) => {
         event.preventDefault()
-        if (ready) onSay(text.trim(), false)
+        if (ready) answer(text.trim(), false)
       }}
       className="flex w-full flex-col gap-2"
     >

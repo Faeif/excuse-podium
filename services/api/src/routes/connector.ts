@@ -1,6 +1,12 @@
 import { randomUUID } from 'node:crypto'
 import { requireMcpAuth } from '@better-auth/mcp'
-import { CONNECTOR_SCOPES, type Connections, CreatedStory, type PlanLimits } from '@ep/contracts'
+import {
+  AppCoinsChoice,
+  CONNECTOR_SCOPES,
+  type Connections,
+  CreatedStory,
+  type PlanLimits,
+} from '@ep/contracts'
 import { loadSkills, loadStoryChatRules } from '@ep/scenarios'
 import { type AuthInfo, createMcpHandler } from '@modelcontextprotocol/server'
 import type { Hono } from 'hono'
@@ -8,6 +14,7 @@ import type { Pool, PoolClient } from 'pg'
 import { z } from 'zod'
 import english from '../../../../packages/i18n/messages/en/studio.json' with { type: 'json' }
 import thai from '../../../../packages/i18n/messages/th/studio.json' with { type: 'json' }
+import { allowAppCoins, readAppCoins, returnAppCoins, takeAppCoins } from '../adapters/appCoins.ts'
 import {
   countEdit,
   type Deed,
@@ -18,13 +25,16 @@ import {
   noteDeed,
 } from '../adapters/connections.ts'
 import { withUserScope } from '../adapters/postgres.ts'
+import type { OrderBook } from '../domain/appOrders.ts'
 import {
+  type AppWorkshop,
   connectorServer,
   NoEditsLeftError,
   NoRoomLeftError,
   type StoryDesk,
 } from '../domain/connectorTools.ts'
-import { listOwn } from '../domain/ownPictures.ts'
+import { makerFor, type Workshop } from '../domain/making.ts'
+import { listOwnThings } from '../domain/ownPictures.ts'
 import { shelfWith } from '../domain/pictureLibrary.ts'
 import { SlidingWindowLimiter } from '../domain/voice.ts'
 import { type AuthInstance, connectorUrl } from '../lib/auth.ts'
@@ -42,6 +52,8 @@ export interface ConnectorRouteDeps {
   auth: AuthInstance
   pool: Pool
   limitsOf: Limits
+  /** Nothing when nothing can be drawn or filmed here. */
+  making?: { workshop: Workshop; orders: OrderBook } | undefined
   getAuthUserId: (req: Request) => Promise<string | null>
   logger?: Pick<Logger, 'error'>
 }
@@ -83,8 +95,33 @@ function storyDesk(pool: Pool, user: string, origin: string, limitsOf: Limits): 
         return result
       })
     },
-    shelf: async () => shelfWith(await asUser((db) => listOwn(db, user))),
+    shelf: async () => shelfWith(await asUser((db) => listOwnThings(db, user))),
     linkTo: (id) => `${origin}/create/${id}`,
+  }
+}
+
+function appWorkshop(
+  { workshop, orders }: { workshop: Workshop; orders: OrderBook },
+  pool: Pool,
+  user: string,
+  origin: string,
+): AppWorkshop {
+  const asUser = <T>(run: (db: PoolClient) => Promise<T>) => withUserScope(pool, user, run)
+  const listOwn = () => asUser((db) => listOwnThings(db, user))
+  const customer = {
+    user,
+    maker: makerFor({ ...workshop, user, listOwn }),
+    coins: {
+      read: () => asUser((db) => readAppCoins(db, user)),
+      take: (coins: number) => asUser((db) => takeAppCoins(db, user, coins)),
+      giveBack: (coins: number) => asUser((db) => returnAppCoins(db, user, coins)),
+    },
+    settings: `${origin}/settings?tab=agents`,
+  }
+  return {
+    ...workshop,
+    place: (name, input, model) => orders.place(customer, name, input, model),
+    check: (order) => orders.check(user, order),
   }
 }
 
@@ -102,6 +139,10 @@ const DEEDS: Record<string, Deed['did']> = {
   read_skill: 'reading',
   play_test: 'testing',
   new_story: 'starting',
+  draw_picture: 'making',
+  draw_face: 'making',
+  film_clip: 'making',
+  check_order: 'making',
 }
 
 /** What an app asks for, in the few words its person is told about it. */
@@ -120,7 +161,7 @@ const refusal = (status: number, error: string, headers: Record<string, string> 
 
 export function registerConnectorRoutes(
   app: Hono<{ Variables: { requestId: string } }>,
-  { env, auth, pool, limitsOf, getAuthUserId, logger }: ConnectorRouteDeps,
+  { env, auth, pool, limitsOf, making, getAuthUserId, logger }: ConnectorRouteDeps,
 ): void {
   const skills = loadSkills()
   const { connector: instructions } = loadStoryChatRules()
@@ -134,6 +175,7 @@ export function registerConnectorRoutes(
       const user = String(authInfo?.extra?.user)
       return connectorServer({
         desk: storyDesk(pool, user, env.APP_ORIGIN, limitsOf),
+        workshop: making && appWorkshop(making, pool, user, env.APP_ORIGIN),
         canEdit: authInfo?.scopes.includes('stories:write') ?? false,
         instructions,
         skills,
@@ -181,12 +223,20 @@ export function registerConnectorRoutes(
   }
   app.get('/api/connections', async (c) => {
     const user = await signedIn(c.req.raw)
-    const [apps, used, { connectorEdits: limit }] = await Promise.all([
+    const [apps, coins, used, { connectorEdits: limit }] = await Promise.all([
       listApps(pool, user),
+      withUserScope(pool, user, (db) => readAppCoins(db, user)),
       withUserScope(pool, user, (db) => editsThisMonth(db, user)),
       limitsOf(user),
     ])
-    return c.json({ url, apps, edits: { used, limit } } satisfies Connections)
+    return c.json({ url, apps, edits: { used, limit }, coins } satisfies Connections)
+  })
+  app.put('/api/connections/coins', async (c) => {
+    const user = await signedIn(c.req.raw)
+    const choice = AppCoinsChoice.safeParse(await c.req.json().catch(() => null))
+    if (!choice.success) throw new AppError(400, 'BAD_REQUEST')
+    await withUserScope(pool, user, (db) => allowAppCoins(db, user, choice.data.perDay))
+    return c.body(null, 204)
   })
   app.delete('/api/connections/:id', async (c) => {
     const user = await signedIn(c.req.raw)

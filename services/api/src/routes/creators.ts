@@ -69,8 +69,8 @@ export function registerCreatorRoutes<E extends { Variables: { requestId: string
     const user = await signedIn(c)
     const given = CreatorProfile.safeParse(await c.req.json().catch(() => null))
     if (!given.success) throw new AppError(400, 'BAD_REQUEST')
-    const { name, greeting } = given.data
-    if (checkSafeText(`${name} ${greeting}`)) throw new AppError(422, 'CONTENT_REFUSED')
+    const { name, greeting, about } = given.data
+    if (checkSafeText(`${name} ${greeting} ${about}`)) throw new AppError(422, 'CONTENT_REFUSED')
     return c.json(await saveCreator(pool, user, given.data))
   })
 

@@ -1,6 +1,8 @@
+import type { StoryMood } from '@ep/contracts'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { keepThaiWords } from '../../lib/thaiWrap.ts'
+import { posed } from '../../stage/posed.ts'
 import { Pill } from '../../ui/Pill.tsx'
 import { StageFrame } from '../../ui/StageFrame.tsx'
 import { CastCard, StoryColumns, StoryCover } from '../story-page/StoryParts.tsx'
@@ -16,7 +18,14 @@ interface PosterMember {
 interface StoryPosterProps {
   title: string
   tagline: string
+  /** What it is about, in the creator's own words. */
+  synopsis?: string
+  mood?: StoryMood | null
+  minutes?: number
   backdrop: string
+  /** Who is on the cover. Whoever leads when nobody was chosen. */
+  portrait?: string
+  pose?: string
   /** The one thing a player has to know before starting. */
   note: string
   cast: readonly PosterMember[]
@@ -33,17 +42,30 @@ interface StoryPosterProps {
 
 /** What a shared link opens: the story, who made it, how to start and who is in it. */
 export function StoryPoster(props: StoryPosterProps) {
-  const { title, tagline, backdrop, note, cast, credit, badge, by, children, after } = props
+  const { title, tagline, synopsis, mood, minutes, backdrop, note, cast } = props
+  const { credit, badge, by, children, after } = props
   const { t } = useTranslation()
   const lead = cast.find(({ isLead }) => isLead) ?? cast[0]
+  const portrait = props.portrait ?? lead?.portrait
   return (
     <StageFrame wide>
       <article className="flex flex-col gap-10">
         <StoryColumns
-          cover={<StoryCover backdrop={backdrop} {...(lead && { portrait: lead.portrait })} />}
+          cover={
+            <StoryCover
+              backdrop={backdrop}
+              {...(portrait && { portrait: posed(portrait, props.pose ?? 'neutral') })}
+            />
+          }
         >
           <header className="flex flex-col items-start gap-4">
-            {badge && <Pill tone="onair">{badge}</Pill>}
+            {(badge || mood || minutes) && (
+              <div className="flex flex-wrap gap-2">
+                {badge && <Pill tone="onair">{badge}</Pill>}
+                {mood && <Pill tone="marquee">{t(`mood.${mood}`)}</Pill>}
+                {minutes && <Pill>{t('pages.explore.minutes', { count: minutes })}</Pill>}
+              </div>
+            )}
             <h1 className="font-display text-display font-black text-balance text-cream italic">
               {keepThaiWords(title)}
             </h1>
@@ -52,6 +74,11 @@ export function StoryPoster(props: StoryPosterProps) {
             <div className="flex w-full flex-wrap gap-3">{children}</div>
             {by}
           </header>
+          {synopsis && (
+            <p className="max-w-prose text-body whitespace-pre-line text-cream">
+              {keepThaiWords(synopsis)}
+            </p>
+          )}
           <section aria-labelledby="story-cast" className="flex flex-col gap-4">
             <h2 id="story-cast" className="font-display text-heading font-bold text-cream">
               {t('pages.catalog.castHeading')}

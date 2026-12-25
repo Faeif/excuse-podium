@@ -1,6 +1,10 @@
 import { z } from 'zod'
 import { CreatedStory } from './createdStory.ts'
+import { StoryMood } from './mood.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
+import { CastPose } from './turn.ts'
+
+const Cover = z.object({ backdrop: AssetId, portrait: AssetId, pose: CastPose })
 
 /** A story in its creator's library. `version` is the published one, if any. */
 export const SavedStory = z
@@ -38,7 +42,11 @@ export const StoryPoster = z
     locale: Locale,
     title: z.string(),
     tagline: z.string(),
-    backdrop: AssetId,
+    synopsis: z.string(),
+    mood: StoryMood.nullable(),
+    /** About how long one way through takes. */
+    minutes: z.number().int().positive(),
+    ...Cover.shape,
     cast: z.array(
       z.object({ id: Slug, name: z.string(), portrait: AssetId, about: z.string() }).strict(),
     ),

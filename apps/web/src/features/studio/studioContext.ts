@@ -5,7 +5,15 @@ import type { EffectEnd } from '../../stage/effects/OwnEffects.tsx'
 import type { useLibrary } from '../library/libraryApi.ts'
 import type { LineTools } from './useLineTools.ts'
 
-export const STUDIO_TABS = ['chat', 'scenes', 'cast', 'meters', 'endings', 'rules'] as const
+export const STUDIO_TABS = [
+  'chat',
+  'scenes',
+  'cast',
+  'meters',
+  'endings',
+  'rules',
+  'cover',
+] as const
 export type StudioTab = (typeof STUDIO_TABS)[number]
 export const DIRECT_PARTS = ['voice', 'effects', 'moves', 'camera', 'air'] as const
 export type DirectPart = (typeof DIRECT_PARTS)[number]
@@ -46,6 +54,8 @@ export interface Studio {
   /** Why effects of the story's own stopped the last time they played. */
   brokenEffects: Readonly<Record<string, string>>
   onEffectEnd: EffectEnd
+  /** Hands the chat something to do. Null where there is no AI to ask. */
+  askAi: ((text: string) => void) | null
   /** The pictures they brought themselves. */
   library: ReturnType<typeof useLibrary>
 }

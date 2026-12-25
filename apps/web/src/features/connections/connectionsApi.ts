@@ -1,4 +1,4 @@
-import { Connections } from '@ep/contracts'
+import { type AppCoinsChoice, Connections } from '@ep/contracts'
 import { useCallback, useEffect, useState } from 'react'
 
 const REQUEST_TIMEOUT_MS = 8_000
@@ -6,10 +6,14 @@ const PATH = '/api/connections'
 /** An app that was just allowed in, or starts to work, shows up by itself. */
 const LOOK_AGAIN_MS = 6_000
 
-async function request(path: string, method = 'GET'): Promise<Response> {
+async function request(path: string, method = 'GET', body?: object): Promise<Response> {
   const response = await fetch(path, {
     method,
     credentials: 'include',
+    ...(body && {
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   })
   if (!response.ok) throw new Error(`connections ${response.status}`)
@@ -18,6 +22,9 @@ async function request(path: string, method = 'GET'): Promise<Response> {
 
 export const disconnectApp = (id: string) =>
   request(`${PATH}/${encodeURIComponent(id)}`, 'DELETE').then(() => undefined)
+
+export const allowCoins = (perDay: AppCoinsChoice['perDay']) =>
+  request(`${PATH}/coins`, 'PUT', { perDay }).then(() => undefined)
 
 /** People connect an app somewhere else, so coming back to this page looks again. */
 export function useConnections(isSignedIn: boolean) {

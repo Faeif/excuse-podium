@@ -1,4 +1,4 @@
-import { type CreatedStory, clipsIn } from '@ep/contracts'
+import { type CreatedStory, clipsIn, OwnClip } from '@ep/contracts'
 import { loadClipCheckPrompt } from '@ep/scenarios'
 import type { Pool, PoolClient } from 'pg'
 import { z } from 'zod'
@@ -29,6 +29,14 @@ export async function findClips(db: PoolClient, user: string, ids: readonly stri
     [user, ids],
   )
   return rows.map(({ id, data }) => ({ id: id as string, ...ClipData.parse(data) }))
+}
+
+export async function listClips(db: PoolClient, user: string): Promise<OwnClip[]> {
+  const { rows } = await db.query(
+    `SELECT id,name FROM library_items WHERE user_id=$1 AND kind='clip' ORDER BY created_at DESC`,
+    [user],
+  )
+  return rows.map((row) => OwnClip.parse(row))
 }
 
 export const removeFilm = (files: FileStore, id: string) =>

@@ -1,4 +1,4 @@
-import type { StoryStanding } from '@ep/contracts'
+import type { CreatorFrame, StoryStanding } from '@ep/contracts'
 import { normalizeLocale } from '@ep/i18n'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
@@ -34,7 +34,13 @@ export function CatalogStandingBar({ story, here }: { story: string; here: strin
 }
 
 interface CreditsProps {
-  by: { id: string; name: string; face: string; followers?: number | undefined } | null
+  by: {
+    id: string
+    name: string
+    face: string
+    frame?: CreatorFrame
+    followers?: number | undefined
+  } | null
   standing: StoryStanding | null
   /** Where to come back to after signing in. */
   here: string
@@ -54,7 +60,7 @@ function Credits({ by, standing, here, onHeart, isOurs = false }: CreditsProps) 
           href={`/c/${by.id}`}
           className="flex min-h-11 min-w-0 flex-1 basis-56 items-center gap-3 rounded-md hover:text-marquee focus-visible:outline-3 focus-visible:outline-cream"
         >
-          <CreatorFace face={by.face} className="size-14" />
+          <CreatorFace {...by} className="size-14" />
           <span className="min-w-0">
             <span className="block text-caption text-cream-dim">
               {t(isOurs ? 'creator.byTeam' : 'creator.byPlayer')}

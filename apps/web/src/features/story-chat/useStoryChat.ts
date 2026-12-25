@@ -1,5 +1,5 @@
 import { hasAsset } from '@ep/assets'
-import type { CreatedStory } from '@ep/contracts'
+import { type CreatedStory, readClipName } from '@ep/contracts'
 import type { Edit } from '@ep/contracts/story-edit'
 import { runStoryTool, type StoryChange } from '@ep/contracts/story-tools'
 import { useEffect, useRef, useState } from 'react'
@@ -17,6 +17,7 @@ import {
   type StopReason,
 } from './chatLog.ts'
 
+const hasPicture = (id: string) => hasAsset(id) || readClipName(id) !== null
 const REASONS: Record<number, StopReason> = { 409: 'busy', 429: 'too-often' }
 const reasonFor = (error: unknown): StopReason =>
   (error instanceof ChatRefused && REASONS[error.status]) || 'failed'
@@ -94,7 +95,7 @@ export function useStoryChat({ storyId, story, edit, onChange, onDrawn }: Studio
           if (event.kind === 'picture') onDrawn()
           continue
         }
-        const result = runStoryTool(now, event.name, event.input, { hasPicture: hasAsset })
+        const result = runStoryTool(now, event.name, event.input, { hasPicture })
         if (!result.ok) continue
         now = result.story
         edit(() => result.story, `chat-${id}`)
@@ -105,6 +106,8 @@ export function useStoryChat({ storyId, story, edit, onChange, onDrawn }: Studio
     } catch (error) {
       end(control.signal.aborted ? 'stopped' : reasonFor(error))
     } finally {
+      // A clip that was filmed on the way is in the library too.
+      onDrawn()
       setWorking(null)
     }
   }

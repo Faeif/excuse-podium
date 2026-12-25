@@ -467,8 +467,11 @@ export function withoutPicturesOfOthers(story: CreatedStory, own: readonly strin
         ? { ...line, stage: withoutClip(line.stage) }
         : line,
     )
+  const { cover, ...rest } = story
+  const { backdrop: _, ...plainCover } = cover ?? {}
   return {
-    ...story,
+    ...rest,
+    ...(cover && { cover: isLent(cover.backdrop) ? plainCover : cover }),
     cast: story.cast.map((member) =>
       withOwnVoice(
         isLent(member.portrait) ? { ...member, portrait: DEFAULT_PORTRAIT } : member,

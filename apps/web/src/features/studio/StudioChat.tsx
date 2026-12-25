@@ -14,7 +14,7 @@ import { Thumb } from './Thumb.tsx'
 import type { useStudio } from './useStudio.ts'
 
 const TAB_OF: Record<StoryChange['part'], HandTab> = {
-  story: 'rules',
+  story: 'cover',
   cast: 'cast',
   meter: 'meters',
   scene: 'scenes',

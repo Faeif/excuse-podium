@@ -12,7 +12,7 @@ import {
 } from './createdStory.ts'
 import { readVoiceName } from './library.ts'
 import { OwnEffect } from './ownEffect.ts'
-import { Staging } from './staging.ts'
+import { ClipName, Staging } from './staging.ts'
 import {
   removeCast,
   removeEffect,
@@ -73,27 +73,35 @@ const keepStaging = (before: readonly StoryLine[], after: readonly StoryLine[]):
 const linesOf = (list: readonly { id: string; lines: StoryLine[] }[], id: string) =>
   list.find((item) => item.id === id)?.lines ?? []
 
+const lineOf = (story: CreatedStory, part: 'scene' | 'ending', id: string, line: number) =>
+  linesOf(part === 'scene' ? story.scenes : story.endings, id)[line]
+
 /** Everything that can be done to a story from outside the studio's own panels. */
 export const STORY_TOOLS = {
   set_story: tool({
-    description:
-      'Set the title, the tagline, the mission words (must: words that help an excuse, banned: words that hurt it) or the rules. Leave out what should stay.',
+    description: [
+      'Set what players see before they start, or the rules. Leave out what should stay.',
+      'tagline is one line under the title; synopsis says in two to four sentences what the player is caught in, without giving an ending away. mood and genre say where it is found. cover is the picture on its card: who (id of a character), pose (their expression) and backdrop; what it leaves out comes from the first scene.',
+      'words: must help an excuse, banned hurt it.',
+    ].join(' '),
     input: z
       .object({
         title: shape.title.optional(),
         tagline: shape.tagline.optional(),
+        synopsis: shape.synopsis,
+        mood: shape.mood,
+        genre: shape.genre,
+        cover: shape.cover,
         words: StoryWords.optional(),
         rules: StoryRules.optional(),
       })
       .strict(),
     target: () => ({ part: 'story', id: 'story' }),
-    run: (story, { title, tagline, words, rules }) => ({
-      ...story,
-      ...(title !== undefined && { title }),
-      ...(tagline !== undefined && { tagline }),
-      ...(words && { words }),
-      ...(rules && { rules }),
-    }),
+    refuse: ({ cast }, { cover }) =>
+      cover?.who && cast.every(({ id }) => id !== cover.who)
+        ? `there is no character "${cover.who}"`
+        : undefined,
+    run: (story, change) => ({ ...story, ...change }),
   }),
   put_character: tool({
     description:
@@ -210,6 +218,26 @@ export const STORY_TOOLS = {
       return stageLine(part, id, line, clip ? { ...stage, clip } : stage)(story)
     },
   }),
+  show_clip: tool({
+    description:
+      'Show a clip from their library during one line, or take it away again by leaving out `clip`. `line` counts from 0.',
+    input: z
+      .object({
+        part: z.enum(['scene', 'ending']),
+        id: ItemId,
+        line: z.number().int().min(0),
+        clip: ClipName.optional(),
+      })
+      .strict(),
+    target: ({ part, id }) => ({ part, id }),
+    refuse: (story, { part, id, line }) =>
+      lineOf(story, part, id, line) ? undefined : `the ${part} "${id}" has no line ${line}`,
+    run: (story, { part, id, line, clip }) => {
+      const { clip: _, ...stage } = lineOf(story, part, id, line)?.stage ?? {}
+      const next = { ...stage, ...(clip && { clip }) }
+      return stageLine(part, id, line, Object.keys(next).length > 0 ? next : undefined)(story)
+    },
+  }),
 } as const
 export type StoryToolName = keyof typeof STORY_TOOLS
 
@@ -225,7 +253,7 @@ const itemsOf = (story: CreatedStory, part: StoryPart): { id: string; name: stri
 }
 
 export interface StoryToolLimits {
-  /** Whether a picture exists. Stories may only use pictures that do. */
+  /** Whether a picture or clip exists. Stories may only use those that do. */
   hasPicture: (id: string) => boolean
   /** What keeps the code of an effect from running at all. Only the server can tell. */
   codeError?: ((code: string) => string | undefined) | undefined
@@ -246,7 +274,7 @@ function pictureOf(story: CreatedStory, { part, id }: StoryTarget): string | und
   if (part === 'cast') return story.cast.find((it) => it.id === id)?.portrait
   if (part === 'scene') return story.scenes.find((it) => it.id === id)?.backdrop
   if (part === 'ending') return story.endings.find((it) => it.id === id)?.backdrop
-  return undefined
+  return part === 'story' ? story.cover?.backdrop : undefined
 }
 
 /** Runs one tool. A refusal says what to do differently, for whoever called it. */
@@ -273,6 +301,8 @@ export function runStoryTool(
   if (!next.success) return no(whatIsWrong(next.error))
   const picture = pictureOf(next.data, target)
   if (picture && !limits.hasPicture(picture)) return no(`there is no picture called ${picture}`)
+  const { clip } = parsed.data as { clip?: string }
+  if (clip && !limits.hasPicture(clip)) return no(`there is no clip called ${clip}`)
   const find = (from: CreatedStory) => itemsOf(from, target.part).find(({ id }) => id === target.id)
   const [before, after] = [find(story), find(next.data)]
   if (name.startsWith('remove_') && (!before || after))
