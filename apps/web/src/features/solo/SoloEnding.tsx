@@ -10,7 +10,7 @@ import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Pill } from '../../ui/Pill.tsx'
 import { stockShelf } from '../catalog/recommend.ts'
 import { useCatalog } from '../catalog/useCatalog.ts'
-import { StandingBar } from '../creators/StandingBar.tsx'
+import { CatalogStandingBar, StandingBar } from '../creators/StandingBar.tsx'
 import { readSoloSave, SOLO_ENDINGS } from './soloSave.ts'
 
 export type Ending = Extract<SoloTurnResponse['next'], { kind: 'ending' }>
@@ -46,7 +46,15 @@ export function SoloEnding({ storyId, home, isDraft, ending, isNew, onRestart }:
       className="relative z-20 flex flex-col items-center gap-4 p-4 pb-6 text-center"
     >
       <EndingCard ending={ending} />
-      {!isDraft && home.startsWith('/s/') && <StandingBar slug={storyId} className="max-w-2xl" />}
+      {!isDraft && (
+        <div className="w-full max-w-2xl text-left empty:hidden">
+          {home.startsWith('/s/') ? (
+            <StandingBar slug={storyId} />
+          ) : (
+            <CatalogStandingBar story={storyId} here={home} />
+          )}
+        </div>
+      )}
       <p className="flex flex-wrap items-center justify-center gap-2">
         {isNew && <Pill tone="marquee">{t('newEnding')}</Pill>}
         {!isDraft && <Pill>{t('found', { found, total: ending.total ?? SOLO_ENDINGS })}</Pill>}

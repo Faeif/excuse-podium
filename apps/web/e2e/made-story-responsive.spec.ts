@@ -146,6 +146,11 @@ test('the stage does what the creator chose for a line', async ({ page }) => {
     { who: 'mum', say: 'เค้กแม่หายไปไหน', stage },
     { who: 'cat', say: 'เมี้ยว' },
   ]
+  // Lines go on by themselves, and on a busy machine faster than the test can look.
+  await page.addInitScript(
+    (saved) => localStorage.setItem('ep.preferences.v1', saved),
+    JSON.stringify({ textSpeed: 'instant', autoPlay: false }),
+  )
   await serve(page, { ...story, scenes: [{ ...kitchen, lines }] })
   await page.goto(`/stories/${SLUG}/play?lang=th`)
   const card = page.getByRole('button', { name: /สามชั่วโมงก่อน/ })

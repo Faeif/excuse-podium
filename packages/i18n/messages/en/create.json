@@ -71,7 +71,8 @@
     "loading": "Loading stories…",
     "failed": "The stories did not load. Try opening this page again",
     "empty": "No stories here yet. Yours can be the first",
-    "plays": "Plays: {{count}}"
+    "plays": "Plays: {{count}}",
+    "createHint": "One sentence is enough to start"
   },
   "report": {
     "open": "Report this story",
@@ -157,7 +158,12 @@
       "saving": "Saving…",
       "failed": "Could not save. Try again",
       "refused": "This name or greeting cannot be used. Try other words"
-    }
+    },
+    "byTeam": "Made by our team ✓",
+    "byPlayer": "Made by a player",
+    "unnamed": "The creator has no pen name yet",
+    "team": "A pen name of our team ✓",
+    "heartFirst": "Be the first to like it"
   },
   "gift": {
     "give": "Buy a bubble tea · {{price}} coins",

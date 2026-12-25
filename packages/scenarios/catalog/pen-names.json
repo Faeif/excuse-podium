@@ -1,0 +1,517 @@
+[
+  {
+    "id": "d263b40f-6b8e-5353-9db0-37ec136e4a1b",
+    "nameTh": "กะเพราไม่ใส่ถั่ว",
+    "nameEn": "No Beans in My Krapow",
+    "face": "character.chef",
+    "home": "backdrop.dorm-kitchen",
+    "greetingTh": "ใครใส่ถั่วฝักยาวในกะเพรา ขอไม่คุยด้วยนะ",
+    "greetingEn": "Green beans in krapow? We are not friends.",
+    "aboutTh": "พ่อครัวหลังบ้าน ทะเลาะกับลูกค้าเรื่องถั่วมาแล้วสามอำเภอ",
+    "aboutEn": "A back-kitchen cook banned from three districts over beans.",
+    "stories": [
+      "s07-island-ration-sabotage",
+      "s02-rainy-cafe-anonymous-notes",
+      "s05-sleeper-train-sticky-rice",
+      "s07-green-light-sneeze"
+    ]
+  },
+  {
+    "id": "5c27ff6a-ed5e-532d-a1c8-be2167d79e3e",
+    "nameTh": "หมูกระทะเยียวยาใจ",
+    "nameEn": "Mookata Heals",
+    "face": "cast.rooftop-mookata.palm.neutral",
+    "home": "backdrop.rooftop-mookata",
+    "greetingTh": "อกหักให้ปิ้ง เงินหมดให้ต้ม น้ำจิ้มมีไว้ซับน้ำตา",
+    "greetingEn": "Heartbroken? Grill. Broke? Boil. The sauce is for tears.",
+    "aboutTh": "นั่งโต๊ะเดิมทุกศุกร์ เตาไม่ร้อนไม่ลุก",
+    "aboutEn": "Same table every Friday. Leaves when the coals do.",
+    "stories": [
+      "s04-sick-day-football-referee",
+      "s08-temple-fair-parent-summit",
+      "s06-dorm-ghost-roll-call",
+      "s03-dorm-kitchen-smart-kettle",
+      "s05-condo-elevator-alibi"
+    ]
+  },
+  {
+    "id": "87681866-7a47-5b64-b96f-56ce967f6c9e",
+    "nameTh": "นอนก่อนค่อยว่ากัน",
+    "nameEn": "Nap First, Talk Later",
+    "face": "avatar.u2-sleepy",
+    "home": "backdrop.dorm-night",
+    "greetingTh": "เขียนเรื่องนี้ตอนครึ่งหลับ อ่านตอนครึ่งตื่นจะพอดี",
+    "greetingEn": "Written half asleep. Best played half awake.",
+    "aboutTh": "หลับได้ทุกที่ ยกเว้นบนเตียง",
+    "aboutEn": "Sleeps anywhere except in bed.",
+    "stories": [
+      "s10-dentist-floss-lie",
+      "s09-flood-wfh-hero",
+      "s04-q4-deck-cat-memes",
+      "s06-hospital-night-escape"
+    ]
+  },
+  {
+    "id": "20f9eb23-3008-5235-8546-d3833c7f8fa6",
+    "nameTh": "แมวส้มสั่งมา",
+    "nameEn": "Orange Cat's Orders",
+    "face": "avatar.x1-cat",
+    "home": "backdrop.condo-elevator-lobby",
+    "greetingTh": "ผมแค่พิมพ์ตาม คนคิดพล็อตนอนทับคีย์บอร์ดอยู่",
+    "greetingEn": "I only type. The plot is asleep on my keyboard.",
+    "aboutTh": "ทาสแมวเต็มเวลา นักเขียนเฉพาะตอนแมวอนุญาต",
+    "aboutEn": "Full-time cat servant. Writes when the cat allows it.",
+    "stories": ["s02-beach-sunset-surf-jealousy"]
+  },
+  {
+    "id": "2555427f-ecd9-5692-85a4-2861a664844c",
+    "nameTh": "ป้าข้างบ้านรู้ทุกเรื่อง",
+    "nameEn": "Auntie Next Door Knows",
+    "face": "character.market-auntie",
+    "home": "backdrop.parents-living-room",
+    "greetingTh": "ป้าไม่ได้แอบฟังนะลูก กำแพงมันบางเอง",
+    "greetingEn": "I don't eavesdrop, dear. The wall is just thin.",
+    "aboutTh": "ประธานกลุ่มไลน์หมู่บ้านสี่สมัยซ้อน",
+    "aboutEn": "Four terms running the village group chat.",
+    "stories": ["s08-karaoke-bill-escape", "s10-condo-secret-cat"]
+  },
+  {
+    "id": "a04ca9c5-f0c3-55e6-8ab2-723c454771d0",
+    "nameTh": "พรุ่งนี้ค่อยส่ง",
+    "nameEn": "I'll Submit Tomorrow",
+    "face": "cast.dorm-night.ton.neutral",
+    "home": "backdrop.exam-hall",
+    "greetingTh": "เรื่องนี้ควรเสร็จตั้งแต่เทอมที่แล้ว ขออภัยในความตรงเวลา",
+    "greetingEn": "This was due last term. Sorry for being so punctual.",
+    "aboutTh": "ส่งงานครบทุกชิ้น แค่ไม่ใช่ปีนี้",
+    "aboutEn": "Hands in everything. Just not this year.",
+    "stories": ["s04-wfh-beach-boss-same-flight", "s02-airport-forgotten-birthday"]
+  },
+  {
+    "id": "9d85a60a-420d-5323-b793-60b13bfd58e3",
+    "nameTh": "ลืมรหัสผ่านรอบที่ 9",
+    "nameEn": "Forgot Password x9",
+    "face": "character.glasses-guy",
+    "home": "backdrop.startup-stage",
+    "greetingTh": "ถ้าหายไปนาน แปลว่าล็อกอินไม่ได้ ไม่ได้หยิ่ง",
+    "greetingEn": "If I vanish, I'm locked out. Not ignoring you.",
+    "aboutTh": "เปลี่ยนรหัสบ่อยจนตัวเองเข้าไม่ได้ ปลอดภัยสุดๆ",
+    "aboutEn": "Security so good it keeps out the owner.",
+    "stories": ["s05-supreme-excuse-tribunal", "s02-loy-krathong-secret-date"]
+  },
+  {
+    "id": "b273a93f-38d7-5620-8449-ad092a5b15fa",
+    "nameTh": "น้ำจิ้มหกใส่คีย์บอร์ด",
+    "nameEn": "Sauce on My Keyboard",
+    "face": "avatar.m1-eng",
+    "home": "backdrop.office-meeting",
+    "greetingTh": "ปุ่ม ส เสือ ติดซอสอยู่ ถ้าสะกดผิดโทษน้ำจิ้ม",
+    "greetingEn": "My S key is sticky. Blame the sauce for typos.",
+    "aboutTh": "วิศวกรที่พิสูจน์แล้วว่าคีย์บอร์ดกันน้ำจิ้มไม่ได้",
+    "aboutEn": "An engineer who proved keyboards aren't sauce-proof.",
+    "stories": ["s04-exit-interview-fake-offer", "s08-fake-dentist-son-in-law"]
+  },
+  {
+    "id": "344aae06-9322-5ffc-94e6-abd4f7d6c68b",
+    "nameTh": "ไม่ได้แถแค่เล่าไม่หมด",
+    "nameEn": "Not Lying, Just Editing",
+    "face": "cast.classroom-r301.captain-joke.neutral",
+    "home": "backdrop.canteen",
+    "greetingTh": "ทุกเรื่องเป็นความจริง ยกเว้นส่วนที่เล่า",
+    "greetingEn": "Everything is true, except the parts I tell.",
+    "aboutTh": "หัวหน้ากลุ่มที่ไม่มีใครเลือก แต่พูดก่อนเพื่อน",
+    "aboutEn": "Nobody elected this group leader. They just spoke first.",
+    "stories": [
+      "s06-2am-store-ghost-customer",
+      "s03-freshy-night-code-senior",
+      "s10-reunion-karaoke-star",
+      "s09-rainy-bus-stop-no-show",
+      "s05-golden-durian-trial"
+    ]
+  },
+  {
+    "id": "bfd8befb-485f-5b36-b0ef-c636d22dffa8",
+    "nameTh": "เจ้าชายกบเขียด",
+    "nameEn": "Prince of Tiny Frogs",
+    "face": "cast.rooftop-mookata.guy.neutral",
+    "home": "backdrop.misty-mountain-cafe",
+    "greetingTh": "จูบแล้วไม่กลายเป็นเจ้าชาย กลายเป็นหนี้",
+    "greetingEn": "Kissed once. Turned into debt, not a prince.",
+    "aboutTh": "โสดแบบมีหลักการ หลักการคือไม่มีใครเอา",
+    "aboutEn": "Single on principle. The principle is nobody asked.",
+    "stories": ["s03-scholarship-volunteer-hours"]
+  },
+  {
+    "id": "3f12942a-3cfb-5ba0-be4a-2020561d1291",
+    "nameTh": "ยุงลายสายเปย์",
+    "nameEn": "Big-Spender Mosquito",
+    "face": "cast.office-meeting.senior-hype.neutral",
+    "home": "backdrop.rooftop-bar",
+    "greetingTh": "มื้อนี้ผมเลี้ยงเอง ขอยืมตังค์ก่อน",
+    "greetingEn": "Dinner is on me. Lend me the money first.",
+    "aboutTh": "รวยน้ำใจ จนเงินสด",
+    "aboutEn": "Rich in kindness, poor in cash.",
+    "stories": ["s07-night-market-spy-mission", "s10-wedding-envelope-hundred"]
+  },
+  {
+    "id": "40069f15-b350-576f-8fe2-e70077f29c25",
+    "nameTh": "ปลาทูหน้างอ",
+    "nameEn": "Grumpy Mackerel",
+    "face": "character.street-vendor",
+    "home": "backdrop.floating-market",
+    "greetingTh": "หน้างอเพราะเข่งมันแคบ ไม่ได้โกรธใคร",
+    "greetingEn": "I'm not angry. The basket is small.",
+    "aboutTh": "ขายของตลาดเช้า หน้าบึ้งแต่แถมทุกถุง",
+    "aboutEn": "Morning-market seller. Scowls, then adds extra.",
+    "stories": [
+      "s01-friendship-power-mookata",
+      "s08-fake-guardian-parent-night",
+      "s07-survival-fire-lighter"
+    ]
+  },
+  {
+    "id": "c146cfdb-407e-5b54-aa71-d000dd600491",
+    "nameTh": "เงินเดือนเข้าแล้วหาย",
+    "nameEn": "Payday Vanished",
+    "face": "avatar.m4-biz",
+    "home": "backdrop.company-meeting-room",
+    "greetingTh": "เข้าตอนเก้าโมง ออกตอนเก้าโมงหนึ่งนาที",
+    "greetingEn": "In at 9:00. Gone by 9:01.",
+    "aboutTh": "ทำบัญชีเก่งมาก รู้ทุกบาทว่าหายไปไหน แต่ห้ามไม่ได้",
+    "aboutEn": "Can track every baht. Can't stop a single one.",
+    "stories": ["s07-cinema-spoiler-tribunal", "classroom-r301"]
+  },
+  {
+    "id": "6b7e2e9a-07c8-55e1-8d56-a02d1dc05429",
+    "nameTh": "ผีกลัวคนชั้นสี่",
+    "nameEn": "Ghosts Fear Floor 4",
+    "face": "character.gen-9b46d0",
+    "home": "backdrop.karaoke",
+    "greetingTh": "ร้องคาราโอเกะตีสามทุกคืน ผีย้ายออกไปแล้วสองห้อง",
+    "greetingEn": "I sing at 3 a.m. Two ghosts have moved out.",
+    "aboutTh": "เสียงดังระดับที่ข้างห้องย้าย ทั้งคนและไม่ใช่คน",
+    "aboutEn": "Loud enough to move the neighbours, living or not.",
+    "stories": [
+      "s04-ceo-massage-chair-nap",
+      "s09-songkran-silom-alibi",
+      "s10-floating-market-boat-bargain",
+      "s01-skipped-training-arc"
+    ]
+  },
+  {
+    "id": "8d3b58c6-1e72-51c1-870c-ece54e05ae15",
+    "nameTh": "วินซอยเก้าสายซิ่ง",
+    "nameEn": "Soi 9 Speedster",
+    "face": "character.moto-rider",
+    "home": "backdrop.moto-taxi-alley",
+    "greetingTh": "ถึงไวแน่นอนครับ แต่ถึงไหนอีกเรื่องนึง",
+    "greetingEn": "You'll arrive fast. Where is another matter.",
+    "aboutTh": "รู้ทางลัดทุกซอย รวมถึงซอยที่ไม่มีอยู่จริง",
+    "aboutEn": "Knows every shortcut, including ones that don't exist.",
+    "stories": ["s08-wedding-imaginary-fiance"]
+  },
+  {
+    "id": "da81bfd9-e511-52e3-b662-e805f26718bd",
+    "nameTh": "ชานมหวานร้อยห้าสิบ",
+    "nameEn": "150% Sugar Boba",
+    "face": "avatar.f2-cafe",
+    "home": "backdrop.rainy-cafe",
+    "greetingTh": "หมอบอกให้ลดหวาน เลยลดหมอ",
+    "greetingEn": "The doctor said cut sugar. I cut the doctor.",
+    "aboutTh": "เลือดกรุ๊ปชานม ไข่มุกเป็นบวก",
+    "aboutEn": "Blood type: milk tea, pearl positive.",
+    "stories": [
+      "s05-forensic-glitter-prank",
+      "s01-alien-transfer-student",
+      "s03-sports-day-mascot-head",
+      "s08-werewolf-cafe-betrayal"
+    ]
+  },
+  {
+    "id": "39689257-ec2c-5a30-857a-56bb580569fd",
+    "nameTh": "ครูเวรไม่กลัวผี",
+    "nameEn": "Night-Duty Teacher",
+    "face": "character.teacher",
+    "home": "backdrop.haunted-school",
+    "greetingTh": "ผีครูไม่กลัว ครูกลัวการบ้านที่ยังไม่ได้ตรวจ",
+    "greetingEn": "Ghosts are fine. Ungraded homework is not.",
+    "aboutTh": "อยู่เวรคืนวันศุกร์มาแล้วยี่สิบปี เด็กกลัวกว่าผี",
+    "aboutEn": "Twenty years of Friday night duty. Scarier than the ghosts.",
+    "stories": [
+      "s07-weather-forecast-prop",
+      "s03-warden-raid-mookata",
+      "s02-wedding-crash-emergency-best-man",
+      "s06-karaoke-ghost-fake-footage",
+      "s05-photobomb-small-claims"
+    ]
+  },
+  {
+    "id": "618957b1-6b94-5269-a563-55ff6d81f34a",
+    "nameTh": "ตื่นสายเพราะฝันสนุก",
+    "nameEn": "Overslept, Great Dream",
+    "face": "avatar.f4-chaotic",
+    "home": "backdrop.rainy-dorm-corridor",
+    "greetingTh": "พล็อตทั้งหมดมาจากความฝัน ตอนจบคือนาฬิกาปลุก",
+    "greetingEn": "Every plot is a dream. The ending is my alarm.",
+    "aboutTh": "มีนาฬิกาปลุกเก้าเรือน ปิดเป็นทุกเรือน",
+    "aboutEn": "Owns nine alarm clocks. Expert at switching them off.",
+    "stories": ["s01-summoned-rider-hero", "s07-live-news-hot-mic", "s06-temple-monk-fake-medium"]
+  },
+  {
+    "id": "fedff28a-9783-5813-ae81-ac21b42e08b2",
+    "nameTh": "ทุเรียนในรถทัวร์",
+    "nameEn": "Durian on the Bus",
+    "face": "character.gen-98bcc0",
+    "home": "backdrop.sleeper-train",
+    "greetingTh": "ไม่มีใครเห็น แต่ทุกคนรู้",
+    "greetingEn": "Nobody saw it. Everybody knew.",
+    "aboutTh": "เปิดเผย จริงใจ กลิ่นมาก่อนตัว",
+    "aboutEn": "Honest and open. You smell the honesty first.",
+    "stories": ["s09-loy-krathong-wish-paper", "s10-gym-bubble-tea-bust"]
+  },
+  {
+    "id": "034a3ba2-c88c-51fd-9294-75a8124ea6e6",
+    "nameTh": "เส้นอืดแต่ใจสู้",
+    "nameEn": "Soggy but Fighting",
+    "face": "avatar.m2-street",
+    "home": "backdrop.convenience-store-2am",
+    "greetingTh": "ต้มไว้ตั้งแต่บ่าย กินตอนตีสอง ก็ยังอร่อยอยู่",
+    "greetingEn": "Cooked at noon, eaten at 2 a.m. Still good.",
+    "aboutTh": "ราเมงซองคือมื้อหลัก ข้าวคือของว่าง",
+    "aboutEn": "Instant noodles are dinner. Rice is a snack.",
+    "stories": [
+      "dorm-night",
+      "s01-magical-idol-zipper",
+      "s02-concert-kiss-cam-wrong-couple",
+      "s01-tournament-fake-power-up",
+      "s01-villainess-engagement-break"
+    ]
+  },
+  {
+    "id": "a9fd6dab-ba5e-5dc6-8ed6-ffab5cfcab98",
+    "nameTh": "กาวสองหน้า",
+    "nameEn": "Double-Sided Glue",
+    "face": "character.gen-1f3449",
+    "home": "backdrop.courtroom-lab",
+    "greetingTh": "หน้านึงติดเพื่อน อีกหน้าติดเรื่อง",
+    "greetingEn": "One side sticks to friends, the other to trouble.",
+    "aboutTh": "สนิทกับทุกฝ่าย เลยโดนทุกฝ่ายโกรธ",
+    "aboutEn": "Friends with every side, so every side is angry.",
+    "stories": ["s07-alliance-mic-betrayal"]
+  },
+  {
+    "id": "a5f929a3-a071-5f15-b422-5897d843e3d8",
+    "nameTh": "เต่าวิ่งผลัด",
+    "nameEn": "Relay-Race Turtle",
+    "face": "avatar.m3-sporty",
+    "home": "backdrop.school-football-field",
+    "greetingTh": "รับไม้มาตั้งแต่ปีที่แล้ว กำลังจะถึงโค้งแรก",
+    "greetingEn": "Got the baton last year. Nearly at the first turn.",
+    "aboutTh": "นักวิ่งที่กรรมการกลับบ้านก่อนเข้าเส้นชัย",
+    "aboutEn": "A runner whose judges go home before the finish.",
+    "stories": ["s09-asok-rush-hour-tote"]
+  },
+  {
+    "id": "16e9a37e-e932-52da-afd7-3a24bb5db20e",
+    "nameTh": "ถุงผ้าสี่สิบแปดใบ",
+    "nameEn": "48 Tote Bags",
+    "face": "avatar.f3-scholar",
+    "home": "backdrop.library",
+    "greetingTh": "รักโลกมาก จนไม่มีที่เก็บถุง",
+    "greetingEn": "I love the planet. I'm out of bag space.",
+    "aboutTh": "รับถุงผ้าแจกฟรีทุกงาน มีถุงใส่ถุงอีกที",
+    "aboutEn": "Takes every free tote. Has a tote for the totes.",
+    "stories": [
+      "s09-khaosan-fake-champion",
+      "s01-mecha-pilot-snack-run",
+      "s09-moto-taxi-wedding-shortcut"
+    ]
+  },
+  {
+    "id": "7abebb6c-77ea-580d-a5e0-320461e5a567",
+    "nameTh": "โดนเทที่ป้ายรถเมล์",
+    "nameEn": "Ghosted at the Bus Stop",
+    "face": "character.gen-4c5c4c",
+    "home": "backdrop.rainy-bus-stop",
+    "greetingTh": "รถเมล์ยังมา แต่เธอไม่มา",
+    "greetingEn": "The bus came. They did not.",
+    "aboutTh": "รอเก่ง รอนาน รอจนจำเลขรถได้ทุกสาย",
+    "aboutEn": "Waits so well, every bus route is memorised.",
+    "stories": [
+      "s06-sleeper-train-berth-13",
+      "s08-khaosan-sister-sighting",
+      "s04-year-end-raffle-rigged"
+    ]
+  },
+  {
+    "id": "179c0133-d93f-5e35-b0b2-5d49b85aa39b",
+    "nameTh": "ไวไฟวัดแรงกว่าบ้าน",
+    "nameEn": "Temple Wi-Fi Fan",
+    "face": "character.charm-uncle",
+    "home": "backdrop.temple-courtyard",
+    "greetingTh": "เข้าวัดทุกวัน ใจสงบ เน็ตก็แรง",
+    "greetingEn": "At the temple daily. Calm mind, fast internet.",
+    "aboutTh": "มาวัดเพื่อความสงบ และสัญญาณเต็มห้าขีด",
+    "aboutEn": "Comes for the peace. Stays for the five bars.",
+    "stories": [
+      "s05-forty-onigiri-interrogation",
+      "rooftop-mookata",
+      "s06-haunted-school-night-dare",
+      "s03-r301-robot-demo-crash",
+      "s06-condo-floor-13-elevator"
+    ]
+  },
+  {
+    "id": "a07f38db-1774-56f8-b278-ca0a90b59f94",
+    "nameTh": "จิ้งจกทักไม่หยุด",
+    "nameEn": "The Gecko Won't Stop",
+    "face": "cast.fantasy-throne.mage.neutral",
+    "home": "backdrop.temple-fair",
+    "greetingTh": "ทักซ้ายห้ามออก ทักขวาห้ามเข้า วันนี้เลยยืนหน้าประตู",
+    "greetingEn": "Bad omens both ways, so I live in the doorway.",
+    "aboutTh": "เชื่อทุกลาง ยกเว้นลางที่บอกให้ไปทำงาน",
+    "aboutEn": "Trusts every omen except the ones about going to work.",
+    "stories": [
+      "office-meeting",
+      "s08-foodcourt-crush-squad",
+      "s10-temple-fair-dart-rig",
+      "s09-road-trip-ghost-booking",
+      "s02-rooftop-mookata-overtime-lie"
+    ]
+  },
+  {
+    "id": "23511f83-a57c-5e3a-97bc-3bb7bd0a14e5",
+    "nameTh": "ยังไม่ได้อาบน้ำ",
+    "nameEn": "Haven't Showered",
+    "face": "cast.dorm-night.jay.neutral",
+    "home": "backdrop.flooded-street",
+    "greetingTh": "ประชุมออนไลน์ไม่ได้กลิ่น นี่คือความก้าวหน้า",
+    "greetingEn": "Online meetings have no smell. That's progress.",
+    "aboutTh": "ใส่เสื้อเชิ้ตครึ่งบน ครึ่งล่างเป็นความลับ",
+    "aboutEn": "Shirt on top. The bottom half is classified.",
+    "stories": [
+      "s10-food-court-tissue-claim",
+      "s04-interview-receptionist-ceo",
+      "s03-canteen-confession-admin"
+    ]
+  },
+  {
+    "id": "759ab772-19a5-5317-81c3-0e502de03ec7",
+    "nameTh": "สิบบาทก็ขาดทุน",
+    "nameEn": "Ten Baht, Still a Loss",
+    "face": "cast.fantasy-throne.pawn-uncle.neutral",
+    "home": "backdrop.fantasy-tavern",
+    "greetingTh": "ให้ได้เท่านี้แหละ ของมันมีรอยความทรงจำ",
+    "greetingEn": "That's my best price. It has memories on it.",
+    "aboutTh": "เจ้าของร้านรับซื้อของเก่าที่ผูกพันกับของทุกชิ้น",
+    "aboutEn": "A second-hand dealer too attached to sell.",
+    "stories": ["s08-sleeper-train-trip-fund"]
+  },
+  {
+    "id": "03d62cae-9af8-56c8-b46d-7a178da7c8d1",
+    "nameTh": "ซาลาเปาไส้ว่าง",
+    "nameEn": "Bun With No Filling",
+    "face": "character.gen-b68b42",
+    "home": "backdrop.mall-food-court",
+    "greetingTh": "ข้างนอกดูนุ่ม ข้างในไม่มีอะไรเลยจริงๆ",
+    "greetingEn": "Soft outside. Truly nothing inside.",
+    "aboutTh": "ยิ้มสวย ฟังเก่ง ไม่ได้ฟังอยู่",
+    "aboutEn": "Lovely smile. Great listener. Not listening.",
+    "stories": [
+      "s01-chopstick-wand-exam",
+      "s07-buzzer-bluff-million",
+      "s07-hidden-camera-food-critic",
+      "s09-last-call-gate-c9",
+      "s02-rooftop-bar-fake-durian-heir",
+      "s06-river-spirit-foam-krathong",
+      "s03-exam-hall-palm-notes",
+      "s02-board-game-cafe-catfish"
+    ]
+  },
+  {
+    "id": "1ef866fb-80b7-5aa6-8c3b-6ca914e0462e",
+    "nameTh": "ขอเวลาอีกห้านาที",
+    "nameEn": "Five More Minutes",
+    "face": "character.bride",
+    "home": "backdrop.wedding",
+    "greetingTh": "กำลังออกจากบ้าน แปลว่ายังไม่ลุกจากเตียง",
+    "greetingEn": "\"On my way\" means I'm still in bed.",
+    "aboutTh": "ไปสายทุกงาน รวมถึงงานตัวเอง",
+    "aboutEn": "Late to every wedding, including their own.",
+    "stories": [
+      "fantasy-throne",
+      "s06-red-envelope-ghost-wedding",
+      "s10-fake-sick-leave-ward",
+      "s05-noir-tape-betrayal"
+    ]
+  },
+  {
+    "id": "cbdeed3b-733c-59d3-8617-9bcb8164a165",
+    "nameTh": "ไข่ดาวไม่สุกสักที",
+    "nameEn": "Forever-Raw Fried Egg",
+    "face": "character.gen-1c00f7",
+    "home": "backdrop.gym",
+    "greetingTh": "ตั้งกระทะไว้แล้วนะ แต่ลืมเปิดเตา",
+    "greetingEn": "I turned on the pan. In my mind.",
+    "aboutTh": "ทำอาหารตามคลิป แต่คลิปไปไกลกว่ามาก",
+    "aboutEn": "Cooks along with videos. The videos are far ahead.",
+    "stories": ["s03-library-whisper-ghost", "s05-principal-toupee-case"]
+  },
+  {
+    "id": "d52fb0c0-eaef-505e-a7ca-cdeeb0612161",
+    "nameTh": "คนที่นั่งข้างปลั๊ก",
+    "nameEn": "Sits by the Outlet",
+    "face": "avatar.x2-bot",
+    "home": "backdrop.airport-gate",
+    "greetingTh": "ขอชาร์จได้ แต่ต้องฟังเรื่องที่ผมแต่งก่อน",
+    "greetingEn": "You may charge here, after one of my stories.",
+    "aboutTh": "แบต 100% ตลอดเวลา ยกเว้นแบตใจ",
+    "aboutEn": "Phone always at 100%. Social battery at 2%.",
+    "stories": [
+      "s04-shark-pitch-ai-intern",
+      "s04-reply-all-haircut-roast",
+      "s09-sleeper-train-bunk-swap",
+      "s04-rooftop-headhunter-whistleblower"
+    ]
+  },
+  {
+    "id": "ebd7cba9-e047-52c4-95fc-cd1314fe76cc",
+    "nameTh": "นักสืบซอยตัน",
+    "nameEn": "Dead-End Detective",
+    "face": "character.detective",
+    "home": "backdrop.noir-detective-office",
+    "greetingTh": "ทุกคดีจบที่เดิม คือหน้าบ้านผมเอง",
+    "greetingEn": "Every case ends in the same place: my own door.",
+    "aboutTh": "ไขมาแล้วร้อยคดี คนร้ายคือตัวเองเก้าสิบเก้า",
+    "aboutEn": "A hundred cases solved. Guilty in ninety-nine.",
+    "stories": ["s01-retired-demon-lord-tavern", "s10-pharmacy-awkward-cart"]
+  },
+  {
+    "id": "dc7de5fc-8065-5c4c-8384-ecf39f2585f2",
+    "nameTh": "ส้มตำไม่เผ็ดแต่ร้องไห้",
+    "nameEn": "Mild Somtam, Real Tears",
+    "face": "character.gen-f9ab95",
+    "home": "backdrop.songkran",
+    "greetingTh": "บอกแม่ค้าว่าไม่เผ็ด แม่ค้าบอกว่าได้จ้า แล้วยิ้ม",
+    "greetingEn": "I said not spicy. The cook just smiled.",
+    "aboutTh": "กินเผ็ดไม่ได้ แต่ศักดิ์ศรีสั่งพริกสิบเม็ด",
+    "aboutEn": "Can't eat spicy. Pride orders ten chillies.",
+    "stories": ["s02-misty-mountain-fake-couple"]
+  },
+  {
+    "id": "5a3b9286-770c-57ad-aef0-78d782de50bf",
+    "nameTh": "หมัดมั่วแต่มั่นใจ",
+    "nameEn": "Wild Punch, No Doubt",
+    "face": "character.gen-7f37d1",
+    "home": "backdrop.muay-thai-ring",
+    "greetingTh": "ต่อยไม่โดนสักหมัด แต่ท่าสวยทุกหมัด",
+    "greetingEn": "I miss every punch, beautifully.",
+    "aboutTh": "แพ้มาแล้วทุกเวที ชนะใจกองเชียร์ทุกเวที",
+    "aboutEn": "Lost in every ring. Adored in every ring.",
+    "stories": [
+      "s08-grandma-dentures-canal",
+      "s03-graduation-gown-mixup",
+      "s05-hotel-lobby-pink-diamond"
+    ]
+  }
+]

@@ -10,6 +10,7 @@ import {
   SupportingCastPanel,
 } from '../components/StageLorePanels.tsx'
 import { type StageView, stagesIn } from '../content.ts'
+import { CatalogStandingBar } from '../features/creators/StandingBar.tsx'
 import { castPortrait, EpisodeBanner } from '../features/episodes/EpisodeCast.tsx'
 import { ModePills } from '../features/episodes/ModePills.tsx'
 import { RoomSetup } from '../features/room-setup/RoomSetup.tsx'
@@ -120,6 +121,7 @@ export function EpisodeDetailPage() {
         </Link>
 
         <EpisodeHero stage={stage} />
+        <CatalogStandingBar story={stage.spec.id} here={`/episodes/${stage.spec.id}`} />
 
         <CastPersonalities stage={stage} />
         <SituationList stage={stage} />

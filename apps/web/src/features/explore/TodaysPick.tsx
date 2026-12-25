@@ -7,6 +7,7 @@ import { pickLocale } from '../../components/StageLorePanels.tsx'
 import { keepThaiWords } from '../../lib/thaiWrap.ts'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Pill } from '../../ui/Pill.tsx'
+import { useByline } from '../creators/penNames.ts'
 
 const SPRING = { type: 'spring', stiffness: 260, damping: 20 } as const
 
@@ -22,6 +23,7 @@ export function TodaysPick({
 }) {
   const { t, i18n } = useTranslation()
   const say = (th: string, en: string) => keepThaiWords(pickLocale(i18n.language, th, en))
+  const by = useByline(item.id)
   const { id, primaryBackdropId: place, leadAssetId: lead } = item
   return (
     <section
@@ -48,6 +50,7 @@ export function TodaysPick({
         >
           {say(item.titleTh, item.titleEn)}
         </h2>
+        <p className="-mt-1 text-label font-bold text-marquee">{by}</p>
         <p className="line-clamp-2 max-w-xl text-body text-cream">
           {say(item.hookTh, item.hookEn)}
         </p>

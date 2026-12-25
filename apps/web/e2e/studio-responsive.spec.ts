@@ -303,6 +303,9 @@ test('a creator sees where players leave a published story', async ({ page }) =>
     finished: true,
     version: 1,
     updatedAt: '2026-12-24T00:00:00.000Z',
+    plays: 12,
+    hearts: 3,
+    listing: 'listed',
   }
   await page.route('**/api/my-stories', (route) => route.fulfill({ json: [card] }))
   await page.route('**/api/my-stories/*/plays', (route) =>

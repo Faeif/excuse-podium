@@ -9,12 +9,14 @@ import { MadeCard } from '../features/community/MadeCard.tsx'
 import { CreatorForm } from '../features/creators/CreatorForm.tsx'
 import { fetchCreator, saveCreator } from '../features/creators/creatorsApi.ts'
 import { GiftButton } from '../features/creators/GiftButton.tsx'
+import { PenNameWorks } from '../features/creators/PenNameWorks.tsx'
+import { penNameById, penNameIn } from '../features/creators/penNames.ts'
 import { FollowButton } from '../features/creators/Toggles.tsx'
 import { useLoaded } from '../features/creators/useLoaded.ts'
 import { POSTER_GRID } from '../features/explore/StoryGrid.tsx'
 import { keepThaiWords } from '../lib/thaiWrap.ts'
 import { HeroBones } from '../ui/Bones.tsx'
-import { Button, buttonClass, StageFrame } from '../ui/index.ts'
+import { Button, buttonClass, Pill, StageFrame } from '../ui/index.ts'
 import { NotFoundPage } from './NotFoundPage.tsx'
 
 const SPRING = { type: 'spring', stiffness: 260, damping: 20 } as const
@@ -28,13 +30,14 @@ export function CreatorPage() {
     () => fetchCreator(id, locale),
     `${id} ${locale}`,
   )
+  const pen = penNameById(id)
   if (creator === 'failed') return <NotFoundPage />
   return (
     <StageFrame wide>
       {creator ? (
         <div className="flex flex-col gap-8">
           <Hello creator={creator} onChange={setCreator} />
-          <Works creator={creator} onChange={setCreator} />
+          {pen ? <PenNameWorks pen={pen} /> : <Works creator={creator} onChange={setCreator} />}
         </div>
       ) : (
         <HeroBones label={t('creator.loading')} />
@@ -49,12 +52,13 @@ interface PartProps {
 }
 
 function Hello({ creator, onChange }: PartProps) {
-  const { t } = useTranslation('create')
+  const { t, i18n } = useTranslation('create')
   const [isEditing, setIsEditing] = useState(false)
   const { id, name, face, greeting, pinned, stories, followers, isMine, isFollowing, gift } =
     creator
+  const pen = penNameById(id)
   const front = stories.find(({ slug }) => slug === pinned) ?? stories[0]
-  const place = front?.backdrop ?? 'backdrop.game-show-stage'
+  const place = pen?.home ?? front?.backdrop ?? 'backdrop.game-show-stage'
   const here = `/c/${id}`
   const totals = { followers, plays: creator.plays, hearts: creator.hearts }
   return (
@@ -71,6 +75,14 @@ function Hello({ creator, onChange }: PartProps) {
         <h1 className="font-display text-display font-black text-balance text-cream italic sm:text-hero">
           {name}
         </h1>
+        {pen && (
+          <div className="-mt-1 flex max-w-xl flex-col items-start gap-2">
+            <p className="text-lead text-cream">
+              {keepThaiWords(penNameIn(pen, i18n.language).about)}
+            </p>
+            <Pill tone="marquee">{t('creator.team')}</Pill>
+          </div>
+        )}
         <dl className="flex gap-6">
           {(['followers', 'plays', 'hearts'] as const).map((what) => (
             <div key={what} className="flex flex-col-reverse">

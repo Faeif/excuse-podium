@@ -291,9 +291,14 @@
   "mine": {
     "heading": "My stories",
     "edit": "Edit",
-    "public": "Published",
     "draft": "Draft",
-    "failed": "Your stories could not be loaded. Open this page again."
+    "failed": "Your stories could not be loaded. Open this page again.",
+    "link": "Anyone with the link",
+    "waiting": "Waiting for review",
+    "listed": "On the public page",
+    "refused": "Not on the public page",
+    "blocked": "Taken down",
+    "edited": "Edited {{when}}"
   },
   "chat": {
     "log": "Chat with the AI",

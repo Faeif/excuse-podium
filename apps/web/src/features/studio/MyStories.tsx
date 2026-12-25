@@ -5,10 +5,12 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { RowBones } from '../../ui/Bones.tsx'
 import { Button, buttonClass } from '../../ui/Button.tsx'
+import { Pill, type PillTone } from '../../ui/Pill.tsx'
+import { ago } from '../connections/AppStatus.tsx'
 import { deleteMyStory, fetchMyStories } from '../create/madeStories.ts'
 import { PlaysDialog } from './PlaysDialog.tsx'
 
-export const STORY_ROWS = 'grid gap-3 md:grid-cols-2'
+export const STORY_ROWS = 'grid gap-3'
 
 /** Everything this account has written, or `empty` when that is nothing. */
 export function MyStories({ empty = null }: { empty?: ReactNode }) {
@@ -46,11 +48,25 @@ export function MyStories({ empty = null }: { empty?: ReactNode }) {
   )
 }
 
+const TONE: Record<StoryCard['listing'], PillTone> = {
+  link: 'ink',
+  waiting: 'chaos',
+  listed: 'saved',
+  refused: 'onair',
+  blocked: 'onair',
+}
+
 function StoryRow({ story, onDeleted }: { story: StoryCard; onDeleted: () => void }) {
-  const { t } = useTranslation(['create', 'studio'])
+  const { t, i18n } = useTranslation(['create', 'studio'])
+  const [link, setLink] = useState<'idle' | 'copied' | 'failed'>('idle')
   const [removal, setRemoval] = useState<'idle' | 'confirm' | 'pending' | 'failed'>('idle')
   const [showsPlays, setShowsPlays] = useState(false)
-  const { id, slug, title, backdrop, version } = story
+  const { id, slug, title, backdrop, version, plays, hearts, listing, updatedAt } = story
+  const share = () =>
+    navigator.clipboard.writeText(`${window.location.origin}/s/${slug}`).then(
+      () => setLink('copied'),
+      () => setLink('failed'),
+    )
   const remove = async () => {
     if (removal !== 'confirm') return setRemoval('confirm')
     setRemoval('pending')
@@ -62,27 +78,33 @@ function StoryRow({ story, onDeleted }: { story: StoryCard; onDeleted: () => voi
     }
   }
   return (
-    <li className="flex gap-3 rounded-card border-2 border-cream/15 bg-ink-soft p-3">
+    <li className="flex gap-4 rounded-card border-2 border-cream/15 bg-ink-soft p-3 md:items-center">
       {hasAsset(backdrop) && (
         <img
           src={assetUrl(backdrop, 256)}
           alt=""
-          className="aspect-square w-24 shrink-0 rounded-md object-cover"
+          className="aspect-square w-20 shrink-0 self-start rounded-md object-cover md:aspect-video md:w-40"
         />
       )}
-      <div className="flex min-w-0 flex-1 flex-col gap-2">
-        <h3 className="truncate font-display text-lead font-bold">
-          {title || t('studio:empty.title')}
-        </h3>
-        <p className="text-caption text-cream-dim">
-          {t(version ? 'studio:mine.public' : 'studio:mine.draft')}
-        </p>
-        {removal === 'failed' && (
+      <div className="flex min-w-0 flex-1 flex-col gap-2 md:flex-row md:items-center md:gap-4">
+        <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
+          <h3 className="line-clamp-2 font-display text-lead font-bold">
+            {title || t('studio:empty.title')}
+          </h3>
+          <Pill tone={version ? TONE[listing] : 'cream'}>
+            {t(version ? `studio:mine.${listing}` : 'studio:mine.draft')}
+          </Pill>
+          <p className="text-caption text-cream-dim">
+            {version !== null && `${t('create:wall.plays', { count: plays })} · ♥ ${hearts} · `}
+            {t('studio:mine.edited', { when: ago(updatedAt, i18n.language) })}
+          </p>
+        </div>
+        {(removal === 'failed' || link === 'failed') && (
           <p role="alert" className="text-caption font-bold text-onair">
-            {t('create:wizard.errorDelete')}
+            {t(removal === 'failed' ? 'create:wizard.errorDelete' : 'create:mine.copyFailed')}
           </p>
         )}
-        <div className="mt-auto flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 md:max-w-md md:justify-end">
           <Link href={`/create/${id}`} className={buttonClass('primary', 'sm')}>
             {t('studio:mine.edit')}
           </Link>
@@ -91,6 +113,9 @@ function StoryRow({ story, onDeleted }: { story: StoryCard; onDeleted: () => voi
               <Link href={`/s/${slug}`} className={buttonClass('secondary', 'sm')}>
                 {t('create:wizard.openEpisode')}
               </Link>
+              <Button size="sm" variant="secondary" onClick={() => void share()}>
+                {t(link === 'copied' ? 'create:wizard.copiedLink' : 'create:mine.share')}
+              </Button>
               <Button size="sm" variant="secondary" onClick={() => setShowsPlays(true)}>
                 {t('studio:plays.open')}
               </Button>

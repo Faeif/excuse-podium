@@ -5,12 +5,14 @@ import {
   listCatalogSummaries,
   toPublicCatalogEpisode,
 } from '../../../packages/scenarios/src/catalog.ts'
+import { loadPenNames } from '../../../packages/scenarios/src/penNames.ts'
 import { getSoloStory, loadSoloRules } from '../../../packages/scenarios/src/soloStory.ts'
 import { playSoloTurn } from '../../../services/api/src/domain/soloPlay.ts'
 import { getPublicStageLore } from '../../../services/api/src/domain/stageLore.ts'
 
 const items = listCatalogSummaries({})
 const STORY = items[0]?.id ?? ''
+const PEN = loadPenNames()[0]
 const SESSION = {
   session: { id: 's', userId: 'u', expiresAt: '2099-01-01T00:00:00.000Z', token: 't' },
   user: { id: 'u', name: 'Mint', email: 'mint@example.com' },
@@ -41,6 +43,24 @@ async function serve(page: Page) {
       ? route.fulfill({ json: toPublicCatalogEpisode(episode) })
       : route.fulfill({ status: 404, json: {} })
   })
+  await page.route('**/api/creators/*', (route) =>
+    route.fulfill({
+      json: {
+        id: PEN?.id,
+        name: PEN?.nameEn,
+        face: PEN?.face,
+        greeting: PEN?.greetingEn,
+        pinned: null,
+        followers: 0,
+        plays: 0,
+        hearts: 0,
+        isFollowing: false,
+        isMine: false,
+        gift: null,
+        stories: [],
+      },
+    }),
+  )
   await page.route('**/api/stages/*/lore', (route) => {
     const lore = getPublicStageLore(new URL(route.request().url()).pathname.split('/')[3] ?? '')
     return route.fulfill({ json: { lore } })
@@ -89,6 +109,7 @@ const PAGES = [
   '/episodes/rooftop-mookata',
   `/stories/${STORY}`,
   `/stories/${STORY}/play`,
+  `/c/${PEN?.id}`,
   '/swipe',
   '/community',
   '/create',

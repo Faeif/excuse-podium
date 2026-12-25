@@ -2,6 +2,7 @@ import {
   CreatorPage,
   type CreatorProfile,
   CreatorRanking,
+  FollowedPenNames,
   GiftResult,
   type Locale,
   OwnCreator,
@@ -12,6 +13,7 @@ import { call } from '../create/madeStories.ts'
 
 const creator = (id: string) => `/api/creators/${encodeURIComponent(id)}`
 const shared = (slug: string) => `/api/shared-stories/${encodeURIComponent(slug)}`
+const catalog = (story: string) => `/api/catalog/${encodeURIComponent(story)}`
 const onOff = (isOn: boolean) => (isOn ? 'PUT' : 'DELETE')
 
 export const fetchOwnCreator = async () => OwnCreator.parse(await call('/api/creator'))
@@ -26,6 +28,12 @@ export const fetchPopular = async () => PopularStories.parse(await call('/api/po
 
 export const fetchStanding = async (slug: string) =>
   StoryStanding.parse(await call(`${shared(slug)}/standing`))
+export const fetchCatalogStanding = async (story: string, locale: Locale) =>
+  StoryStanding.parse(await call(`${catalog(story)}/standing?locale=${locale}`))
+export const setCatalogHeart = (story: string, isOn: boolean) =>
+  call(`${catalog(story)}/heart`, onOff(isOn))
+export const fetchFollowedPenNames = async () =>
+  FollowedPenNames.parse(await call('/api/followed-pen-names'))
 export const setHeart = (slug: string, isOn: boolean) => call(`${shared(slug)}/heart`, onOff(isOn))
 export const setFollowing = (id: string, isOn: boolean) =>
   call(`${creator(id)}/follow`, onOff(isOn))
