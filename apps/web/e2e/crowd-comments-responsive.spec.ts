@@ -70,7 +70,7 @@ test('the crowd talks on the big screen and the host can hide it', async ({ page
     }),
   )
   // The page may connect more than once, and only the last connection counts.
-  await page.route('**/api/rooms/R327/stream', (route) =>
+  await page.route('**/api/rooms/R327/stream**', (route) =>
     route.fulfill({
       status: 200,
       contentType: 'text/event-stream',

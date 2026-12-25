@@ -145,8 +145,10 @@ export function PhoneJoinPage() {
 
   const direction = useDirector(roomCode)
   const isApartRef = useRef(false)
+  const [sentAwayId, setSentAwayId] = useState<string | null>(null)
   const onEvent = useCallback(
     (event: Parameters<typeof direction.onEvent>[0]) => {
+      if (event.type === 'player.left' && event.reason === 'kicked') setSentAwayId(event.playerId)
       // With a big screen in the room, nothing here would ever play these moments.
       if (isApartRef.current) direction.onEvent(event)
     },
@@ -237,8 +239,7 @@ export function PhoneJoinPage() {
     setJoinedPlayer(result.player)
   }, [])
 
-  const handleLeave = useCallback(() => {
-    if (playerToken) void leave(roomCode, playerToken)
+  const forgetSeat = useCallback(() => {
     try {
       window.sessionStorage.removeItem(tokenStorageKey)
     } catch {
@@ -246,7 +247,18 @@ export function PhoneJoinPage() {
     }
     setPlayerToken(null)
     setJoinedPlayer(null)
-  }, [playerToken, roomCode, tokenStorageKey])
+  }, [tokenStorageKey])
+
+  const handleLeave = useCallback(() => {
+    if (playerToken) void leave(roomCode, playerToken)
+    forgetSeat()
+  }, [playerToken, roomCode, forgetSeat])
+
+  useEffect(() => {
+    if (!sentAwayId || sentAwayId !== joinedPlayer?.id) return
+    forgetSeat()
+    setReconnectError('ROOM_KICKED')
+  }, [sentAwayId, joinedPlayer?.id, forgetSeat])
 
   const apart = useApartRoom({
     roomCode,
@@ -268,8 +280,10 @@ export function PhoneJoinPage() {
             stageId,
             fakePhase === 'RECORD' || fakePhase === 'LIVE' ? 'PREP' : fakePhase,
           )
-        : liveStream.snapshot,
-    [fakeMode, roomCode, stageId, fakePhase, liveStream.snapshot],
+        : playerToken
+          ? liveStream.snapshot
+          : null,
+    [fakeMode, roomCode, stageId, fakePhase, liveStream.snapshot, playerToken],
   )
 
   const phonePlayer = fakeMode

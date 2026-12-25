@@ -6,10 +6,11 @@ import { roomStateKey } from './pubsub.ts'
 const OPEN_ROOMS_KEY = 'ep:rooms:open'
 const ROOMS_READ = 100
 const ROOMS_SHOWN = 30
-/** A stream says "still here" every 15 seconds; missing two of them counts as gone. */
+/** Every page says "still here" each 15 seconds; missing two of them counts as gone. */
 const PRESENCE_SECONDS = 40
 
 const presenceKey = (code: string, playerId: string) => `ep:room:${code}:here:${playerId}`
+const streamKey = (streamId: string) => `ep:stream:${streamId}`
 
 /** Which rooms strangers may enter, and who is still connected to a room. */
 export class OpenRoomIndex {
@@ -51,7 +52,17 @@ export class OpenRoomIndex {
     await this.redis.set(presenceKey(code, playerId), '1', 'EX', this.presenceSeconds)
   }
 
-  async isHere(code: string, playerId: string): Promise<boolean> {
-    return (await this.redis.exists(presenceKey(code, playerId))) === 1
+  async whoIsMissing(code: string, playerIds: string[]): Promise<string[]> {
+    if (playerIds.length === 0) return []
+    const here = await this.redis.mget(playerIds.map((id) => presenceKey(code, id)))
+    return playerIds.filter((_, i) => here[i] === null)
+  }
+
+  async keepStream(streamId: string): Promise<void> {
+    await this.redis.set(streamKey(streamId), '1', 'EX', this.presenceSeconds)
+  }
+
+  async isStreamRead(streamId: string): Promise<boolean> {
+    return (await this.redis.exists(streamKey(streamId))) === 1
   }
 }

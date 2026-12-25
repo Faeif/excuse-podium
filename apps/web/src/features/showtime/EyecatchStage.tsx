@@ -54,20 +54,20 @@ export function EyecatchStage({
         initial={reducedMotion ? false : { x: '-110%', rotate: -6 }}
         animate={{ x: 0, rotate: -6 }}
         transition={ENTRANCE}
-        className={`absolute inset-x-[-5%] flex min-h-[38%] flex-col items-center justify-center gap-3 border-y-5 border-ink bg-marquee px-40 py-6 text-center shadow-offset-onair ${isLong ? 'top-[12%]' : 'top-[20%]'}`}
+        className={`absolute inset-x-[-5%] flex min-h-[38%] flex-col items-center justify-center gap-3 border-y-5 border-ink bg-marquee px-40 py-6 text-center max-lg:px-8 shadow-offset-onair ${isLong ? 'top-[12%]' : 'top-[20%]'}`}
       >
         {situation && (
-          <p className="rounded-pill bg-ink px-5 py-1.5 font-display text-lead font-bold text-marquee">
+          <p className="rounded-pill bg-ink px-5 py-1.5 font-display text-lead font-bold text-marquee max-lg:text-label">
             {text.title}
           </p>
         )}
         <h1
           id="episode-title"
-          className={`font-display font-black text-balance break-words italic ${isLong ? 'max-w-5xl text-title 2xl:text-heading' : 'text-hero'}`}
+          className={`font-display font-black text-balance break-words italic ${isLong ? 'max-w-5xl text-title 2xl:text-heading' : 'text-hero max-lg:text-title'}`}
         >
           {keepThaiWords(headline)}
         </h1>
-        <p className="line-clamp-2 max-w-4xl font-display text-title font-bold text-balance">
+        <p className="line-clamp-2 max-w-4xl font-display text-title font-bold text-balance max-lg:text-body">
           {situation ? t('chrome.excuseIn', { seconds: excuseSeconds }) : text.tagline}
         </p>
       </motion.div>
@@ -91,8 +91,8 @@ export function EyecatchStage({
                   className="h-full min-w-0 shrink object-contain object-bottom"
                 />
               )}
-              <p className="z-10 -ml-16 mb-5 rounded-md border-2 border-cream/30 bg-ink/90 px-3 py-1.5 font-display text-title font-black text-cream">
-                <span className="block text-body font-bold text-marquee">
+              <p className="z-10 -ml-16 mb-5 rounded-md border-2 border-cream/30 bg-ink/90 px-3 py-1.5 font-display text-title font-black text-cream max-lg:-ml-12 max-lg:px-2 max-lg:text-label">
+                <span className="block text-body font-bold text-marquee max-lg:text-caption">
                   {t(`chrome.credits.${CREDITS[index] ?? 'and'}`)}
                 </span>
                 {text.cast[id]?.name}
