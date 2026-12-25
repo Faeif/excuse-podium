@@ -80,17 +80,23 @@ def test_scenario_loader_loads_all_five_stages_and_blocks_path_traversal() -> No
     assert payload["previous_defendants"] == [f"<{tag}>ฟ้า อ้างว่าไฟดับทั้งหอแล้วอัดไม่ทัน</{tag}>"]
 
 
-def test_judges_are_told_the_twist_and_challenge_the_player_saw() -> None:
+def test_judges_are_told_the_twist_the_player_saw() -> None:
     loader = ScenarioLoader()
-    deck = loader.load_deck()
-    req = _sample_turn().model_copy(
-        update={"twistId": deck.twists[0].id, "challengeId": deck.challenges[0].id}
-    )
-    situation = json.loads(build_isolated_user_payload(loader.build_cast_prompts(req)[0]))[
-        "situation"
-    ]
-    assert deck.twists[0].text in situation
-    assert deck.challenges[0].rule in situation
+    twist = loader.load_deck().twists[0]
+    req = _sample_turn().model_copy(update={"twistId": twist.id})
+    for prompt in loader.build_cast_prompts(req):
+        assert twist.text in json.loads(build_isolated_user_payload(prompt))["situation"]
+
+
+def test_only_the_lead_judge_hears_of_the_challenge() -> None:
+    loader = ScenarioLoader()
+    challenge = loader.load_deck().challenges[0]
+    req = _sample_turn().model_copy(update={"challengeId": challenge.id})
+    stage = loader.load_stage(req.stageId, req.locale)
+    leads = {member.id for member in stage.cast if member.role == "lead"}
+    for prompt in loader.build_cast_prompts(req):
+        assert challenge.rule not in prompt.situation
+        assert (challenge.rule in prompt.system_prompt) == (prompt.cast_id in leads)
 
 
 @pytest.mark.parametrize(("locale", "language"), [("th", "Thai"), ("en", "English")])
