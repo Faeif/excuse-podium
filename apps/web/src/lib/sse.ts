@@ -2,6 +2,7 @@ import type { AssetId } from '@ep/assets'
 import { type RoomSnapshot, type ScoreEntry, SSEEvent, type TurnResponse } from '@ep/contracts'
 import { useEffect, useReducer, useRef } from 'react'
 import i18n from '../app/i18n.ts'
+import { keepSayingHere } from './stillHere.ts'
 
 export type StreamConnectionStatus = 'idle' | 'connecting' | 'connected' | 'reconnecting' | 'closed'
 
@@ -367,13 +368,18 @@ export function useRoomStream(params: {
     let attempt = 0
 
     const base = (params.apiBaseUrl ?? '').replace(/\/$/, '')
-    const query = params.token ? `?token=${encodeURIComponent(params.token)}` : ''
-    const url = `${base}/api/rooms/${encodeURIComponent(params.roomCode.toUpperCase())}/stream${query}`
+    const roomUrl = `${base}/api/rooms/${encodeURIComponent(params.roomCode.toUpperCase())}`
+    let stopSayingHere = () => {}
 
     const connect = () => {
       if (!active) return
       dispatch({ type: 'status', status: attempt === 0 ? 'connecting' : 'reconnecting' })
-      es = new EventSource(url, { withCredentials: true })
+      const streamId = crypto.randomUUID()
+      const query = new URLSearchParams({
+        ...(params.token && { token: params.token }),
+        stream: streamId,
+      })
+      es = new EventSource(`${roomUrl}/stream?${query}`, { withCredentials: true })
 
       const handleRaw = (ev: MessageEvent) => {
         if (!active || typeof ev.data !== 'string') return
@@ -392,6 +398,8 @@ export function useRoomStream(params: {
       es.onopen = () => {
         if (!active) return
         attempt = 0
+        stopSayingHere()
+        stopSayingHere = keepSayingHere(roomUrl, streamId, params.token)
         dispatch({ type: 'status', status: 'connected', error: null })
       }
 
@@ -421,6 +429,7 @@ export function useRoomStream(params: {
         if (!active) return
         es?.close()
         es = null
+        stopSayingHere()
         const delay = computeJitteredReconnectDelayMs(attempt)
         attempt += 1
         dispatch({
@@ -437,6 +446,7 @@ export function useRoomStream(params: {
     return () => {
       active = false
       if (retryTimer) clearTimeout(retryTimer)
+      stopSayingHere()
       es?.close()
     }
   }, [enabled, params.roomCode, params.token, params.apiBaseUrl])

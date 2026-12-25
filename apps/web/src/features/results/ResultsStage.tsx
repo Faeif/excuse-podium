@@ -122,7 +122,7 @@ function ChampionCard({
             <p className="line-clamp-4">“{quote}”</p>
           </blockquote>
         )}
-        <p className="font-display text-mega font-black tabular-nums">
+        <p className="self-start rounded-card bg-marquee/90 pr-3 font-display text-mega font-black tabular-nums">
           {score?.totalScore}
           <span className="block font-body text-body font-semibold">
             {score && <ScoreSplit score={score} rules={rules} />}

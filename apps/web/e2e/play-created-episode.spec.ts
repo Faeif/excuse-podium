@@ -47,7 +47,7 @@ test('the big screen plays the created cast and situation', async ({ page }) => 
   const scored = events.find((event) => event.type === 'turn.scored')
   if (!scored || !('result' in scored)) throw new Error('missing fixture')
   let phase = 'SHOWTIME'
-  await page.route('**/api/rooms/R327/stream', (route) => {
+  await page.route('**/api/rooms/R327/stream**', (route) => {
     const snapshot = {
       ...first,
       snapshot: { ...created, phase, recordingWindow: null, activeDefendantSeat: 1 },

@@ -206,3 +206,41 @@ test('strangers find a room, the fullest first, or are told how to open one', as
   await expect(page.getByRole('heading', { name: 'ตอนนี้ยังไม่มีห้องว่าง' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'เลือกเรื่องแล้วเปิดห้อง' })).toBeVisible()
 })
+
+for (const phase of ['LOBBY', 'SHOWTIME'] as const) {
+  test(`whoever is sent away in ${phase} is told so, and can look for another room`, async ({
+    page,
+  }) => {
+    const gone = {
+      type: 'player.left',
+      roomCode: CODE,
+      seq: BASE.seq + 1,
+      serverNow: Date.now(),
+      playerId: ME.id,
+      reason: 'kicked',
+    }
+    await enter(page, room(phase), {
+      later: `event: player.left\ndata: ${JSON.stringify(gone)}\n\n`,
+    })
+    await expect(page.getByRole('alert')).toHaveText('คุณถูกเชิญออกจากห้องนี้แล้ว')
+    await expect(page.getByRole('link', { name: 'หาห้องเล่นกับคนอื่น' })).toHaveAttribute(
+      'href',
+      '/rooms',
+    )
+    await shot(page, `sent-away-${phase}`)
+  })
+}
+
+test('why one cannot come in stands above the button, not on top of it', async ({ page }) => {
+  await page.route(`**/api/rooms/${CODE}`, (route) => route.fulfill({ status: 204 }))
+  await page.route(`**/api/rooms/${CODE}/join`, (route) =>
+    route.fulfill({ status: 403, json: { error: 'ROOM_LOCKED' } }),
+  )
+  await page.goto(`/j/${CODE}?lang=th`)
+  await page.getByLabel('ชื่อเล่นบนเวที').fill('มาสาย')
+  const join = page.getByRole('button', { name: 'เข้าห้อง →' })
+  await join.click()
+  await expect(page.getByRole('alert')).toHaveText('เจ้าของห้องล็อกห้องไว้ ไม่รับคนเพิ่ม')
+  await shot(page, 'locked-out')
+  await join.click({ timeout: 3000 })
+})

@@ -688,6 +688,8 @@ export class RoomPubSubHub {
 
     for (const sub of [...listeners]) {
       if (kickedPlayerId && sub.playerId === kickedPlayerId) {
+        // Told first, so their page can say why it ends.
+        sub.write(event, frame)
         sub.close()
         void this.unsubscribe(code, sub)
         continue

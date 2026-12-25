@@ -270,6 +270,7 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
           : room
       if (await deps.store.createRoom(snapshot, created?.directorNotes)) {
         if (door?.isListed) await deps.openRooms?.setListed(code, true)
+        await deps.openRooms?.sayHere(code, hostSession.userId)
         return c.json({ roomCode: code, snapshot }, 201)
       }
     }
@@ -297,8 +298,9 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
         throw new AppError(401, 'INVALID_ROOM_TOKEN')
       }
       if (await deps.store.isPlayerKicked(code, claims.playerId)) {
-        throw new AppError(401, 'INVALID_ROOM_TOKEN')
+        throw new AppError(403, 'ROOM_KICKED')
       }
+      await deps.openRooms?.sayHere(code, claims.playerId)
 
       for (let attempt = 0; attempt < JOIN_CAS_ATTEMPTS; attempt++) {
         const snapshot = await deps.store.getSnapshot(code)
@@ -399,6 +401,7 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
         wantsStage: parsed.data.preferredRole === 'defendant',
       }
       if (deviceId) await deps.store.rememberDevice(code, player.id, deviceId)
+      await deps.openRooms?.sayHere(code, player.id)
       const nextSnapshot: RoomSnapshot = {
         ...snapshot,
         seq: snapshot.seq + 1,

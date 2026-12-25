@@ -45,6 +45,7 @@ import { registerRoomDoorRoutes } from './routes/roomDoor.ts'
 import { registerRoomRoutes } from './routes/rooms.ts'
 import { registerSoloRoutes } from './routes/solo.ts'
 import { type RoomRealtimeDeps, registerRoomSseRoutes } from './routes/sse.ts'
+import { registerStillHereRoute } from './routes/stillHere.ts'
 import { registerStoryChatRoutes } from './routes/storyChat.ts'
 import { registerStoryListingRoutes } from './routes/storyListings.ts'
 import { registerVoiceRoutes } from './routes/voice.ts'
@@ -303,7 +304,10 @@ export function createApp(deps: AppDeps) {
         : (_map: unknown, { beats }: SoloTurnResponse) => beats,
     }
     const { openRooms } = deps.roomRealtime
-    if (openRooms) registerRoomDoorRoutes(app, { ...deps.roomRealtime, openRooms })
+    if (openRooms) {
+      registerRoomDoorRoutes(app, { ...deps.roomRealtime, openRooms })
+      registerStillHereRoute(app, { ...deps.roomRealtime, openRooms })
+    }
     registerRoomRoutes(app, {
       ...deps.roomRealtime,
       ...(pool && {

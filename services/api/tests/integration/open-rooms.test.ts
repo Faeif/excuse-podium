@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { createConnection } from 'node:net'
+import { setTimeout } from 'node:timers/promises'
 import { JoinRoomResponse, OpenRooms, RoomCode, type RoomSnapshot } from '@ep/contracts'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import { OpenRoomIndex } from '../../src/adapters/openRooms.ts'
@@ -94,6 +95,7 @@ describe.runIf(shouldRun)('rooms for people apart', () => {
     return OpenRooms.parse(await res.json()).rooms.find((room) => room.code === code)
   }
   const errorOf = async (res: Response) => ((await res.json()) as { error: string }).error
+  const lease = () => setTimeout(PRESENCE_SECONDS * 1000 + 100)
   const roomNow = async (code: string) => (await store.getSnapshot(code)) as RoomSnapshot
 
   beforeAll(async () => {
@@ -147,11 +149,14 @@ describe.runIf(shouldRun)('rooms for people apart', () => {
     const { code } = await openRoom({ maxPeople: 2 })
     const deviceId = randomUUID()
     const { player, playerToken } = await joined(code, 'Rude', deviceId)
+    const page = await app.request(`/api/rooms/${code}/stream`, { headers: asPlayer(playerToken) })
     const kick = await post(`/api/rooms/${code}/kick`, { playerId: player.id }, asHost)
     expect(kick.status).toBe(200)
+    expect(await page.text()).toContain(`"playerId":"${player.id}","reason":"kicked"`)
     expect((await roomNow(code)).players.map(({ role }) => role)).toEqual(['host'])
     expect(await errorOf(await join(code, 'Nice now', deviceId))).toBe('ROOM_KICKED')
-    expect((await post(`/api/rooms/${code}/join`, {}, asPlayer(playerToken))).status).toBe(401)
+    const back = await post(`/api/rooms/${code}/join`, {}, asPlayer(playerToken))
+    expect(await errorOf(back)).toBe('ROOM_KICKED')
     expect((await joined(code, 'New')).player).toMatchObject({
       role: 'defendant',
       seat: player.seat,
@@ -170,41 +175,55 @@ describe.runIf(shouldRun)('rooms for people apart', () => {
     expect((await roomNow(code)).players.some(({ id }) => id === player.id)).toBe(false)
   })
 
-  test('a closed page counts as gone, and a speaker can then start for the host', async () => {
+  test('whoever stops saying they are here is gone, and a speaker can then start for the host', async () => {
     const { code } = await openRoom()
     const { player, playerToken } = await joined(code, 'Ann')
     const start = () => post(`/api/rooms/${code}/phase`, { kind: 'advance' }, asPlayer(playerToken))
     expect((await start()).status).toBe(403)
 
-    const open = async (headers: Record<string, string>) => {
-      const page = new AbortController()
-      const stream = `/api/rooms/${code}/stream`
-      const res = await app.request(stream, { headers, signal: page.signal })
-      await res.body?.getReader().read()
-      return page
-    }
-    const hostPage = await open(asHost)
-    const playerPage = await open(asPlayer(playerToken))
-    hostPage.abort()
-    await expect
-      .poll(async () => (await roomNow(code)).players.map(({ connected }) => connected), {
-        timeout: 5_000,
-      })
-      .toEqual([false, true])
+    const say = async (headers: Record<string, string>, streamId = randomUUID()) =>
+      expect((await post(`/api/rooms/${code}/here`, { streamId }, headers)).status).toBe(204)
+    const present = async () => (await roomNow(code)).players.map(({ connected }) => connected)
+    await say(asHost)
+    await say(asPlayer(playerToken))
+    expect(await present()).toEqual([true, true])
+
+    await lease()
+    await say(asPlayer(playerToken))
+    expect(await present()).toEqual([false, true])
     expect(await listed(code)).toBeUndefined()
-    expect(
-      (await post(`/api/rooms/${code}/phase`, { kind: 'close' }, asPlayer(playerToken))).status,
-    ).toBe(403)
+    const close = await post(`/api/rooms/${code}/phase`, { kind: 'close' }, asPlayer(playerToken))
+    expect(close.status).toBe(403)
     expect((await start()).status).toBe(200)
 
-    playerPage.abort()
-    const isPresent = async () =>
-      (await roomNow(code)).players.find(({ id }) => id === player.id)?.connected
-    await expect.poll(isPresent, { timeout: 5_000 }).toBe(false)
-    const back = await open(asPlayer(playerToken))
-    await expect.poll(isPresent).toBe(true)
-    back.abort()
+    await say(asHost)
+    expect(await present()).toEqual([true, true])
+    await lease()
+    await say(asHost)
+    expect(await present()).toEqual([true, false])
+    await say(asPlayer(playerToken))
+    expect((await roomNow(code)).players.find(({ id }) => id === player.id)?.connected).toBe(true)
+    expect((await post(`/api/rooms/${code}/here`, { streamId: randomUUID() })).status).toBe(401)
   }, 20_000)
+
+  test('a stream ends when its page stops reading it, whatever the hosting says', async () => {
+    const { code } = await openRoom()
+    const { playerToken } = await joined(code, 'Ann')
+    const streamId = randomUUID()
+    const page = await app.request(`/api/rooms/${code}/stream?stream=${streamId}`, {
+      headers: asPlayer(playerToken),
+    })
+    let isOpen = true
+    const reading = page.text().then(() => {
+      isOpen = false
+    })
+    await post(`/api/rooms/${code}/here`, { streamId }, asPlayer(playerToken))
+    await setTimeout(PRESENCE_SECONDS * 900)
+    await post(`/api/rooms/${code}/here`, { streamId }, asPlayer(playerToken))
+    await setTimeout(PRESENCE_SECONDS * 600)
+    expect(isOpen).toBe(true)
+    await reading
+  }, 10_000)
 
   test('a room code from the list is a real code', async () => {
     const { code } = await openRoom()
