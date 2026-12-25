@@ -1,9 +1,23 @@
 import type { CreatedStory } from '@ep/contracts'
 import type { Edit } from '@ep/contracts/story-edit'
 import { createContext, useContext } from 'react'
+import type { EffectEnd } from '../../stage/effects/OwnEffects.tsx'
+import type { useLibrary } from '../library/libraryApi.ts'
+import type { LineTools } from './useLineTools.ts'
 
-export const STUDIO_TABS = ['chat', 'scenes', 'cast', 'meters', 'endings', 'rules'] as const
+export const STUDIO_TABS = [
+  'chat',
+  'scenes',
+  'cast',
+  'items',
+  'meters',
+  'endings',
+  'rules',
+  'cover',
+] as const
 export type StudioTab = (typeof STUDIO_TABS)[number]
+export const DIRECT_PARTS = ['voice', 'effects', 'moves', 'camera', 'air'] as const
+export type DirectPart = (typeof DIRECT_PARTS)[number]
 export type HandTab = Exclude<StudioTab, 'chat'>
 
 /** What the creator is working on. The stage, the map and the panel all follow it. */
@@ -15,16 +29,40 @@ export interface Spot {
   line: number
   cast: string
   ending: string
-  /** The panel shows how the chosen line is staged, instead of what is said. */
-  directing: boolean
+  /** The thing in the scene that is being placed. Empty for none. */
+  thing: string
+  /** What somebody hands over, which lies in no scene. Empty for none. */
+  item: string
+  /** The part of its staging the panel shows, instead of what is said. */
+  directing: DirectPart | null
+  /** Who is being moved. Empty until somebody is chosen. */
+  mover: string
+  /** The moment of the chosen line that is being worked on. */
+  frame: number
+  /** Another number plays the line. */
+  replay: number
+  /** Lines chosen to be copied, moved or removed together. */
+  picked: readonly number[]
+  /** The stage has the shape of a phone. */
+  asPhone: boolean
+  /** The map, or the stage with its timeline, takes the room of what is around it. */
+  isWide: boolean
 }
 
-interface Studio {
+export interface Studio {
   story: CreatedStory
   /** Changes with the same `field` in a row are undone together. */
   edit: (change: Edit, field?: string) => void
   spot: Spot
   goTo: (spot: Partial<Omit<Spot, 'hand'>>) => void
+  lineTools: LineTools
+  /** Why effects of the story's own stopped the last time they played. */
+  brokenEffects: Readonly<Record<string, string>>
+  onEffectEnd: EffectEnd
+  /** Hands the chat something to do. Null where there is no AI to ask. */
+  askAi: ((text: string) => void) | null
+  /** The pictures they brought themselves. */
+  library: ReturnType<typeof useLibrary>
 }
 
 export const StudioContext = createContext<Studio | null>(null)
@@ -62,12 +100,24 @@ export function chosenLine(studio: Pick<Studio, 'story' | 'spot'>) {
     lines,
     at,
     line: lines[at],
-    place: { name, backdrop },
+    place: { name, backdrop, things: isEnding ? undefined : scene.things },
   }
 }
 
 export const moveTo = (from: Spot, to: Partial<Omit<Spot, 'hand'>>): Spot => {
-  const leaves = to.tab !== undefined && to.tab !== from.tab
-  const spot = { ...from, ...(leaves && { directing: false }), ...to }
+  const differs = (key: 'tab' | 'scene' | 'ending' | 'line') =>
+    to[key] !== undefined && to[key] !== from[key]
+  const isOtherPart = differs('tab') || differs('scene') || differs('ending')
+  const isOtherWork =
+    differs('tab') || (to.directing !== undefined && to.directing !== from.directing)
+  const isMapStill = !from.directing && !to.directing
+  const spot = {
+    ...from,
+    ...(isOtherWork && !isMapStill && { isWide: false }),
+    ...(differs('tab') && { directing: null }),
+    ...((isOtherPart || differs('line')) && { frame: 0 }),
+    ...(isOtherPart && { picked: [], thing: '' }),
+    ...to,
+  }
   return spot.tab === 'chat' ? spot : { ...spot, hand: spot.tab }
 }

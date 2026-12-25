@@ -1,7 +1,7 @@
 import { createHash, createHmac, createSign } from 'node:crypto'
-import { existsSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { RoomCode, Slug, StorageObjectKey } from '@ep/contracts'
+import { Locale, RoomCode, Slug, StageContent, StorageObjectKey } from '@ep/contracts'
 import { z } from 'zod'
 import { AppError } from '../lib/errors.ts'
 
@@ -289,18 +289,19 @@ export function loadStageContextTerms(stageId: string): string[] {
   const cached = stageVocabCache.get(parsed.data)
   if (cached) return cached
 
-  const thPath = resolve(SCENARIOS_STAGES_DIR, parsed.data, 'th.json')
-  if (!thPath.startsWith(SCENARIOS_STAGES_DIR) || !existsSync(thPath)) return []
+  const dir = resolve(SCENARIOS_STAGES_DIR, parsed.data)
   try {
-    const raw = JSON.parse(readFileSync(thPath, 'utf8')) as {
-      cast?: Record<string, { name?: string }>
-      words?: { must?: string[]; banned?: string[] }
-    }
-    const terms = sanitizeContextTerms([
-      ...(raw.words?.must ?? []),
-      ...(raw.words?.banned ?? []),
-      ...Object.values(raw.cast ?? {}).map((c) => c.name ?? ''),
-    ])
+    // People mix both languages in one sentence, so the recogniser knows the words of both.
+    const contents = Locale.options.map((locale) =>
+      StageContent.parse(JSON.parse(readFileSync(resolve(dir, `${locale}.json`), 'utf8'))),
+    )
+    const terms = sanitizeContextTerms(
+      contents.flatMap(({ words, cast }) => [
+        ...words.must,
+        ...words.banned,
+        ...Object.values(cast).map(({ name }) => name),
+      ]),
+    )
     stageVocabCache.set(parsed.data, terms)
     return terms
   } catch {

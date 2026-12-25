@@ -1,4 +1,4 @@
-import type { CreatedStory } from './createdStory.ts'
+import type { CreatedScene, CreatedStory } from './createdStory.ts'
 import { CREATE_TEXT_LIMITS } from './episode.ts'
 import { SharedEpisode } from './episodeV2.ts'
 
@@ -16,14 +16,14 @@ const clip = (text: string, max: number) =>
   text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`
 
 /** What just happened and what is being asked, so a round makes sense to someone who joins there. */
+export function roundOf({ lines, after }: CreatedScene): string | null {
+  if (after.kind !== 'ask') return null
+  const told = lines.findLast(({ who, say }) => !who && say)?.say ?? ''
+  return clip([told, after.prompt].filter(Boolean).join(' '), ROUND_LETTERS)
+}
+
 function roundsOf({ scenes }: CreatedStory): string[] {
-  return scenes
-    .flatMap(({ lines, after }) => {
-      if (after.kind !== 'ask') return []
-      const told = lines.findLast(({ who, say }) => !who && say)?.say ?? ''
-      return [clip([told, after.prompt].filter(Boolean).join(' '), ROUND_LETTERS)]
-    })
-    .slice(0, ROOM_ROUNDS)
+  return scenes.flatMap((scene) => roundOf(scene) ?? []).slice(0, ROOM_ROUNDS)
 }
 
 /** A room has three seats for the cast: whoever talks most sits in the middle. */
@@ -35,6 +35,8 @@ function roomCastOf({ cast, scenes, endings }: CreatedStory) {
 
 /** The same story for a group: each scene that asks something is a round. Nothing if none does. */
 export function partyStory(slug: string, story: CreatedStory): PartyStory | null {
+  // Players join a room without an account, so nobody there can say how old they are.
+  if (story.adult) return null
   const cast = roomCastOf(story)
   const rounds = roundsOf(story)
   const parsed = SharedEpisode.safeParse({

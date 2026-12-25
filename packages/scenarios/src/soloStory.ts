@@ -7,6 +7,7 @@ import {
   type CreatedStory,
   compileCreatedStory,
   type Locale,
+  type OwnEffect,
   type SoloEpisode,
   SoloRules,
   SoloScript,
@@ -17,13 +18,17 @@ import {
   soloEndingId,
 } from '@ep/contracts'
 import { z } from 'zod'
+import { getCase } from './cases.ts'
 import { CATALOG_DIR, getCatalogEpisodeById } from './catalog.ts'
+import { findsIn } from './finds.ts'
 
 export type SoloStory = StoryGraph & {
   words: { must: readonly string[]; banned: readonly string[] }
   acts: number
   /** Set by the creator of a player-made story; the built-in ones share one set. */
   rules?: StoryRules
+  /** Written for this story; its lines name them. */
+  effects?: readonly OwnEffect[]
 }
 
 const STAGES_DIR = fileURLToPath(new URL('../stages', import.meta.url))
@@ -35,6 +40,7 @@ export type Context = {
   episode: SoloEpisode
   script: SoloScript
   rules: SoloRules
+  locale: Locale
   t: (text: Bilingual) => string
   field: <K extends string>(item: Record<`${K}Th` | `${K}En`, string>, key: K) => string
   lead: string
@@ -148,6 +154,14 @@ function actNodes(context: Context, index: number, after: string): StoryNode[] {
   ]
 }
 
+/** How somebody returns a favour. The others may answer in between. */
+export const payoffLines = (context: Context, role: 'ally' | 'gossip') =>
+  context.script[role].payoff.map((line) => ({
+    ...(line.who !== 'narrator' && { who: context[line.who] }),
+    say: context.t(line),
+    pose: 'neutral' as const,
+  }))
+
 function privateTalkNodes(context: Context, role: 'ally' | 'gossip', place: string): StoryNode[] {
   const { episode, script, rules, t, field } = context
   const who = context[role]
@@ -199,7 +213,7 @@ function privateTalkNodes(context: Context, role: 'ally' | 'gossip', place: stri
       kind: 'scene',
       place: 'act-4',
       act: 4,
-      lines: [{ who, say: t(talk.payoff), pose: 'neutral' }],
+      lines: payoffLines(context, role),
       effect: swingEffect(context, rules.swings[`${role}Payoff`]),
       next: 'answer-4',
     },
@@ -283,6 +297,7 @@ export function contextOf(
     episode,
     script,
     rules,
+    locale,
     t: (text) => text[locale],
     field: (item, key) => (item as Record<string, string>)[`${key}${suffix}`] as string,
     lead: lead.id,
@@ -315,6 +330,7 @@ export function compileSoloStory(
   const [lead, , gossip] = episode.cast
   const context = contextOf(episode, script, locale, rules)
   const { field } = context
+  const finds = findsIn(episode.id, locale)
   const { start, goals } = meterGoals(episode, rules)
   const meters = {
     [lead.id]: { label: field(episode.relationship, 'primaryLabel'), goal: goals.lead },
@@ -337,8 +353,11 @@ export function compileSoloStory(
       id: chapter.id,
       name: field(chapter, 'locationHeader'),
       backdrop: chapter.backdropId,
+      things: finds
+        .filter(({ act }) => episode.chapters[act - 1]?.backdropId === chapter.backdropId)
+        .map(({ thing }) => thing),
     })),
-    clues: [],
+    clues: finds.map(({ thing }) => ({ id: thing.id, text: thing.name })),
     start: 'act-1',
     nodes: [
       ...actNodes(context, 0, 'act-2'),
@@ -376,11 +395,15 @@ export function getSoloStory(id: string, locale: Locale): SoloStory | null {
   const known = compiled.get(key)
   if (known !== undefined) return known
   const written = findWrittenStory(id)
-  const story = written && compileSoloStory(written.episode, written.script, locale)
+  const mystery = written ? null : getCase(id, locale)
+  const story = written
+    ? compileSoloStory(written.episode, written.script, locale)
+    : mystery && createdSoloStory(mystery)
   if (story) compiled.set(key, story)
   return story
 }
 
 export function createdSoloStory(story: CreatedStory): SoloStory {
-  return { ...compileCreatedStory(story), words: story.words, acts: 1, rules: story.rules }
+  const { words, rules, effects } = story
+  return { ...compileCreatedStory(story), words, acts: 1, rules, ...(effects && { effects }) }
 }

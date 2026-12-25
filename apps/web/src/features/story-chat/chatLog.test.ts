@@ -28,6 +28,20 @@ describe('an answer that is still coming in', () => {
     expect(textOf(entry)).toBe('เริ่มจากครัวนะ\n\nเสร็จแล้ว')
   })
 
+  test('a plan is ticked off in its place, and the AI remembers it', () => {
+    const planned = (state: 'todo' | 'done') => ({
+      kind: 'plan' as const,
+      plan: { summary: 'แม่รู้แต่แรก', steps: [{ title: 'ครัว', state }] },
+    })
+    const entry = [
+      planned('todo'),
+      { kind: 'change', change } as const,
+      planned('done'),
+    ].reduce<AiEntry>((so, step) => addStep(so, step, 0), empty)
+    expect(entry.steps).toEqual([planned('done'), { kind: 'change', change }])
+    expect(textOf(entry)).toBe('Plan: แม่รู้แต่แรก\n1. [done] ครัว.')
+  })
+
   test('the AI is reminded of what was said, not of what it thought', () => {
     const only = addStep(empty, { kind: 'thought', text: 'อืม' }, 0)
     expect(forAi([{ id: 'q', from: 'creator', text: 'หวัดดี' }, only])).toEqual([

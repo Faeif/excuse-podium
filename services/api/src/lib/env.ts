@@ -51,6 +51,11 @@ const RawEnv = z
     GCS_SIGNER_EMAIL: z.string().trim().optional(),
     GCS_SIGNER_PRIVATE_KEY: z.string().trim().optional(),
     STORY_VOICE_BUCKET: z.string().trim().optional(),
+    /** Account ids, joined by `+`, of the people who review stories for the public page. */
+    STORY_REVIEWERS: z
+      .string()
+      .default('')
+      .transform((ids) => ids.split('+').filter(Boolean)),
     GCP_PROJECT_ID: z.string().trim().optional(),
     PUBSUB_GAME_ENDED_TOPIC: z.string().trim().default('game-ended'),
     LIVEKIT_URL: z.string().trim().optional(),
@@ -61,13 +66,6 @@ const RawEnv = z
     STRIPE_SECRET_KEY: z.string().trim().optional(),
     STRIPE_PUBLISHABLE_KEY: z.string().trim().optional(),
     STRIPE_WEBHOOK_SECRET: z.string().trim().optional(),
-    STRIPE_PRICE_FIRST_29: z.string().trim().optional(),
-    STRIPE_PRICE_MIC_39: z.string().trim().optional(),
-    STRIPE_PRICE_SMOOTH_79: z.string().trim().optional(),
-    STRIPE_PRICE_LEGEND_149: z.string().trim().optional(),
-    STRIPE_PRICE_SHOWRUNNER_299: z.string().trim().optional(),
-    STRIPE_PRICE_MOGUL_599: z.string().trim().optional(),
-    STRIPE_PRICE_PASS_99: z.string().trim().optional(),
     MAX_SSE_PER_IP: z.coerce.number().int().min(1).max(2000).default(120),
     SSE_VOTE_COALESCE_MS: z.coerce.number().int().min(0).max(2000).default(250),
     SSE_SHED_REACT_THRESHOLD: z.coerce.number().int().min(1).max(5000).default(400),
@@ -144,3 +142,9 @@ export function parseApiEnv(raw: Record<string, string | undefined>): ApiEnv {
   const googleAuthEnabled = Boolean(rest.GOOGLE_CLIENT_ID && rest.GOOGLE_CLIENT_SECRET)
   return { ...rest, port: PORT ?? API_PORT, flags, googleAuthEnabled }
 }
+
+/** Pays for what creators ask of the AI, apart from what games need. */
+export const chatKey = ({ LLM_MODE, OPENROUTER_CHAT_API_KEY, OPENROUTER_API_KEY }: ApiEnv) =>
+  LLM_MODE === 'openrouter' || LLM_MODE === 'auto'
+    ? OPENROUTER_CHAT_API_KEY || OPENROUTER_API_KEY
+    : undefined

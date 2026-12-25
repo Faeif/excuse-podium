@@ -1,3 +1,4 @@
+import { oauthProviderClient } from '@better-auth/oauth-provider/client'
 import { createAuthClient } from 'better-auth/react'
 
 /**
@@ -6,6 +7,8 @@ import { createAuthClient } from 'better-auth/react'
  */
 export const authClient = createAuthClient({
   baseURL: typeof window !== 'undefined' ? window.location.origin : 'http://localhost:5173',
+  // Carries an AI app's request along while somebody signs in and answers it.
+  plugins: [oauthProviderClient()],
 })
 
 export const { signIn, signUp, signOut, useSession } = authClient

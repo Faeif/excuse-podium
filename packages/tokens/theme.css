@@ -47,6 +47,8 @@
   --text-hero--line-height: 60px;
   --text-mega: 64px;
   --text-mega--line-height: 64px;
+  --text-clock: 72px;
+  --text-clock--line-height: 72px;
   --tracking-normal: 0em;
   --tracking-tight: -0.02em;
   --tracking-tighter: -0.04em;
@@ -57,8 +59,19 @@
   --radius-card: 18px;
   --radius-lg: 22px;
   --radius-pill: 999px;
+  --radius-device: 54px;
+  --radius-bezel: 51px;
+  --radius-glass: 43px;
+  --radius-dock: 30px;
+  --radius-widget: 26px;
+  --radius-bubble: 19px;
+  --radius-tail: 5px;
+  --radius-icon: 23%;
+  --radius-oval: 50%;
   --shadow-stage: 6px 6px 0 #14110F;
   --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-icon: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 10px rgba(0, 0, 0, 0.35);
+  --shadow-note: 0 2px 8px rgba(0, 0, 0, 0.15);
   --shadow-offset-onair: 3px 3px 0 #FF3B30;
   --shadow-offset-marquee: 3px 3px 0 #FFD23F;
   --shadow-offset-logic: 5px 5px 0 #4C7BF3;

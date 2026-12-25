@@ -1,7 +1,9 @@
 import { z } from 'zod'
+import { ITEM_LIMITS, StoryItem } from './item.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Slug } from './scenario.ts'
 import { Staging } from './staging.ts'
+import { StoryThing, THING_LIMITS } from './thing.ts'
 import { CastPose } from './turn.ts'
 
 export const BOND_LIMIT = 10
@@ -16,18 +18,25 @@ const BondRange = z.object({ who: Slug, min: Bond.optional(), max: Bond.optional
 const Condition = z
   .object({
     bond: BondRange.optional(),
-    allBonds: z.array(BondRange).min(1).max(3).optional(),
+    allBonds: z.array(BondRange).min(1).max(4).optional(),
     clue: Slug.optional(),
     flag: Slug.optional(),
     notFlag: Slug.optional(),
     allFlags: z.array(Slug).min(1).max(4).optional(),
+    noFlags: z.array(Slug).min(1).max(4).optional(),
+    allClues: z.array(Slug).min(1).max(4).optional(),
   })
   .strict()
   .refine((when) => Object.keys(when).length > 0, { message: 'empty condition' })
 type Condition = z.infer<typeof Condition>
 
 const Effect = z
-  .object({ bond: z.record(Slug, Bond).optional(), clue: Slug.optional(), flag: Slug.optional() })
+  .object({
+    bond: z.record(Slug, Bond).optional(),
+    clue: Slug.optional(),
+    flag: Slug.optional(),
+    flags: z.array(Slug).max(3).optional(),
+  })
   .strict()
 type Effect = z.infer<typeof Effect>
 
@@ -47,6 +56,34 @@ const Outcome = z
   .strict()
 
 const Excuse = z.object({ to: Slug, believed: Outcome, doubted: Outcome }).strict()
+
+/** What somebody gives, takes, swaps or sells, and what it takes to get them to. */
+const Deal = Outcome.extend({
+  id: Slug,
+  who: Slug,
+  needs: Condition.optional(),
+  wants: Slug.optional(),
+  gives: Slug.optional(),
+  price: z.object({ meter: Slug, amount: z.number().int().positive() }).strict().optional(),
+  /** They only hand it over to somebody who talks them into it. */
+  byTalk: z.literal(true).optional(),
+}).strict()
+export type GraphDeal = z.infer<typeof Deal>
+
+/** What a player can do at a question without answering it. */
+const Aside = {
+  deals: z.array(Deal).max(ITEM_LIMITS.deals).optional(),
+  /** Other places they may walk to. */
+  ways: z
+    .array(z.object({ place: Slug, needs: Condition.optional(), next: Slug }).strict())
+    .max(ITEM_LIMITS.map)
+    .optional(),
+  /** Hidden things, only for playing a story without a player. */
+  finds: z
+    .array(Outcome.extend({ needs: Condition.optional() }).strict())
+    .max(THING_LIMITS.inScene)
+    .optional(),
+}
 
 const Act = z.number().int().min(1).max(8).optional()
 
@@ -90,8 +127,8 @@ export const StoryNode = z.discriminatedUnion('kind', [
             tone: z.enum(['sweet', 'playful', 'risky', 'bold']).optional(),
           }),
         )
-        .min(2)
         .max(4),
+      ...Aside,
       /** Lets the player answer in their own words instead of picking an option. */
       say: Excuse.optional(),
     })
@@ -103,6 +140,7 @@ export const StoryNode = z.discriminatedUnion('kind', [
     prompt: Line,
     act: Act,
     place: Place,
+    ...Aside,
   }).strict(),
   z
     .object({
@@ -153,6 +191,7 @@ export const StoryGraph = z
             secret: Line.optional(),
             bond: Bond,
             portrait: AssetId.optional(),
+            voice: AssetId.optional(),
             meter: z.object({ label: Label, goal: Bond }).strict().optional(),
           })
           .strict(),
@@ -160,7 +199,16 @@ export const StoryGraph = z
       .min(1)
       .max(6),
     places: z
-      .array(z.object({ id: Slug, name: Label, backdrop: AssetId }).strict())
+      .array(
+        z
+          .object({
+            id: Slug,
+            name: Label,
+            backdrop: AssetId,
+            things: z.array(StoryThing).max(THING_LIMITS.inScene).optional(),
+          })
+          .strict(),
+      )
       .min(1)
       .max(40),
     /** Things that rise and fall without belonging to one character. */
@@ -168,9 +216,11 @@ export const StoryGraph = z
       .array(z.object({ id: Slug, label: Label, start: Bond, goal: Bond }).strict())
       .max(3)
       .optional(),
-    clues: z.array(z.object({ id: Slug, text: Line }).strict()).max(10),
+    clues: z.array(z.object({ id: Slug, text: Line }).strict()).max(100),
+    /** Things that lie nowhere until somebody hands them over or finds them. */
+    items: z.array(StoryItem).max(ITEM_LIMITS.inStory).optional(),
     start: Slug,
-    nodes: z.array(StoryNode).min(2).max(80),
+    nodes: z.array(StoryNode).min(2).max(300),
   })
   .strict()
 export type StoryGraph = z.infer<typeof StoryGraph>
@@ -191,7 +241,10 @@ export interface StoryState {
 }
 
 export type StoryInput =
-  { kind: 'next' } | { kind: 'choice'; option: number } | { kind: 'verdict'; believed: boolean }
+  | { kind: 'next' }
+  | { kind: 'choice'; option: number }
+  | { kind: 'verdict'; believed: boolean }
+  | { kind: 'deal' | 'way' | 'find'; index: number }
 
 export function findNode(story: StoryGraph, id: string): StoryNode {
   const node = story.nodes.find((item) => item.id === id)
@@ -213,6 +266,8 @@ export function meetsCondition(state: StoryState, when: Condition | undefined): 
   if (when.clue && !state.clues.includes(when.clue)) return false
   if (when.flag && !state.flags.includes(when.flag)) return false
   if (when.allFlags?.some((flag) => !state.flags.includes(flag))) return false
+  if (when.noFlags?.some((flag) => state.flags.includes(flag))) return false
+  if (when.allClues?.some((clue) => !state.clues.includes(clue))) return false
   return !(when.notFlag && state.flags.includes(when.notFlag))
 }
 
@@ -230,7 +285,10 @@ function applyEffect(state: StoryState, effect: Effect | undefined): StoryState 
     ...state,
     bonds: { ...state.bonds, ...Object.fromEntries(changed) },
     clues: collect(state.clues, effect.clue),
-    flags: collect(state.flags, effect.flag),
+    flags: (effect.flags ?? []).reduce<readonly string[]>(
+      collect,
+      collect(state.flags, effect.flag),
+    ),
   }
 }
 
@@ -253,7 +311,17 @@ export function startStory(story: StoryGraph): StoryState {
   return enter(story, { nodeId: story.start, bonds, clues: [], flags: [] }, story.start)
 }
 
+const ASIDES = { deal: 'deals', way: 'ways', find: 'finds' } as const
+type AsideKind = keyof typeof ASIDES
+type AsideOutcome = z.infer<typeof Outcome> & { needs?: Condition | undefined }
+const asidesOf = (node: StoryNode, kind: AsideKind): readonly AsideOutcome[] =>
+  node.kind === 'choice' || node.kind === 'speak' ? (node[ASIDES[kind]] ?? []) : []
+
 function outcomeOf(node: StoryNode, state: StoryState, input: StoryInput) {
+  if (input.kind === 'deal' || input.kind === 'way' || input.kind === 'find') {
+    const aside = asidesOf(node, input.kind)[input.index]
+    if (aside && meetsCondition(state, aside.needs)) return aside
+  }
   if ((node.kind === 'scene' || node.kind === 'chat') && input.kind === 'next') return node
   if (node.kind === 'speak' && input.kind === 'verdict') {
     return input.believed ? node.believed : node.doubted
@@ -270,10 +338,18 @@ function outcomeOf(node: StoryNode, state: StoryState, input: StoryInput) {
 
 export function advanceStory(story: StoryGraph, state: StoryState, input: StoryInput): StoryState {
   const outcome = outcomeOf(findNode(story, state.nodeId), state, input)
-  return enter(story, applyEffect(state, outcome.effect), outcome.next)
+  const effect = 'effect' in outcome ? outcome.effect : undefined
+  return enter(story, applyEffect(state, effect), outcome.next)
 }
 
-function possibleInputs(node: StoryNode, state: StoryState): StoryInput[] {
+const possibleAsides = (node: StoryNode, state: StoryState): StoryInput[] =>
+  (Object.keys(ASIDES) as AsideKind[]).flatMap((kind) =>
+    asidesOf(node, kind).flatMap(({ needs }, index) =>
+      meetsCondition(state, needs) ? [{ kind, index }] : [],
+    ),
+  )
+
+export function possibleInputs(node: StoryNode, state: StoryState): StoryInput[] {
   switch (node.kind) {
     case 'scene':
     case 'chat':
@@ -282,6 +358,7 @@ function possibleInputs(node: StoryNode, state: StoryState): StoryInput[] {
       return [
         { kind: 'verdict', believed: true },
         { kind: 'verdict', believed: false },
+        ...possibleAsides(node, state),
       ]
     case 'choice':
       return [
@@ -291,6 +368,7 @@ function possibleInputs(node: StoryNode, state: StoryState): StoryInput[] {
         ...(node.say
           ? [true, false].map((believed) => ({ kind: 'verdict' as const, believed }))
           : []),
+        ...possibleAsides(node, state),
       ]
     case 'gate':
     case 'ending':
@@ -299,14 +377,19 @@ function possibleInputs(node: StoryNode, state: StoryState): StoryInput[] {
 }
 
 function outcomesIn(node: StoryNode) {
+  const asides = (Object.keys(ASIDES) as AsideKind[]).flatMap((kind) => asidesOf(node, kind))
   switch (node.kind) {
     case 'scene':
     case 'chat':
       return [node]
     case 'speak':
-      return [node.believed, node.doubted]
+      return [node.believed, node.doubted, ...asides]
     case 'choice':
-      return node.say ? [...node.options, node.say.believed, node.say.doubted] : node.options
+      return [
+        ...node.options,
+        ...(node.say ? [node.say.believed, node.say.doubted] : []),
+        ...asides,
+      ]
     case 'gate':
       return [...node.routes, { next: node.otherwise }]
     case 'ending':
@@ -328,7 +411,9 @@ function brokenReferences(story: StoryGraph): string[] {
   }
   for (const node of story.nodes) {
     for (const outcome of outcomesIn(node)) {
-      if ('effect' in outcome && outcome.effect?.flag) flags.add(outcome.effect.flag)
+      if (!('effect' in outcome)) continue
+      const { flag, flags: more = [] } = outcome.effect ?? {}
+      for (const set of [flag, ...more]) if (set) flags.add(set)
     }
   }
   if (nodes.size !== story.nodes.length) errors.push('two nodes share an id')
@@ -353,6 +438,7 @@ function brokenReferences(story: StoryGraph): string[] {
       expectKnown(node.id, 'flag', flags, when?.flag)
       expectKnown(node.id, 'flag', flags, when?.notFlag)
       for (const flag of when?.allFlags ?? []) expectKnown(node.id, 'flag', flags, flag)
+      for (const clue of when?.allClues ?? []) expectKnown(node.id, 'clue', clues, clue)
     }
     if ('place' in node) expectKnown(node.id, 'place', places, node.place)
     if (node.kind === 'chat') expectKnown(node.id, 'cast', cast, node.with)

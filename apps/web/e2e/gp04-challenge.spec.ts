@@ -16,7 +16,7 @@ test('host previews the challenge deck and reveals only confirmed selections', a
     displayName: 'บอส',
     connected: true,
   }
-  await page.route('**/api/rooms/R327/stream', (route) => {
+  await page.route('**/api/rooms/R327/stream**', (route) => {
     const seq = picked ? 2 : 1
     const snapshot = {
       ...first,

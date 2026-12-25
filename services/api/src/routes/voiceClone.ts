@@ -2,11 +2,11 @@ import { randomUUID } from 'node:crypto'
 import type { Hono } from 'hono'
 import { type ClonedVoiceStore, InMemoryClonedVoiceStore } from '../adapters/clonedVoices.ts'
 import { COIN_COSTS, InMemoryWalletStore, type WalletStore } from '../domain/billing.ts'
+import { forgetVoice, type VoiceKeeper } from '../domain/clonedVoices.ts'
 import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
 import { resetVoiceListCache, SlidingWindowLimiter } from '../domain/voice.ts'
 import {
   createSonioxClonedVoice,
-  deleteSonioxClonedVoice,
   fetchSonioxClonedVoice,
   MAX_VOICE_CLONE_BYTES,
   MIN_VOICE_CLONE_BYTES,
@@ -24,6 +24,7 @@ export type VoiceCloneRouteDeps = {
   walletStore?: WalletStore
   clonedVoiceStore?: ClonedVoiceStore
   getAuthUserId?: (req: Request) => Promise<string | null>
+  files?: VoiceKeeper['files']
   fetchFn?: typeof fetch
   cloneLimiter?: SlidingWindowLimiter
   previewLimiter?: SlidingWindowLimiter
@@ -213,7 +214,8 @@ export function registerVoiceCloneRoutes<T extends { Variables: { requestId: str
     try {
       const created = await createSonioxClonedVoice({
         sonioxApiKey: deps.env.SONIOX_API_KEY,
-        name: parsedMeta.data.name,
+        // Everybody's voices share one project there, which takes every name only once.
+        name: `voice-${randomUUID()}`,
         audioBytes,
         mimeType: normalizedMime,
         filename,
@@ -223,7 +225,7 @@ export function registerVoiceCloneRoutes<T extends { Variables: { requestId: str
       const record = await clonedVoiceStore.create({
         voiceId: created.voiceId,
         userId,
-        name: created.name,
+        name: parsedMeta.data.name,
         status: created.status,
         errorMessage: created.errorMessage,
         consentConfirmed: true,
@@ -355,14 +357,9 @@ export function registerVoiceCloneRoutes<T extends { Variables: { requestId: str
     const record = await clonedVoiceStore.getByUserAndId(userId, voiceId)
     if (!record) throw new AppError(404, 'NOT_FOUND')
 
-    if (isVoiceCloneConfigured(deps.env) && deps.env.SONIOX_API_KEY) {
-      await deleteSonioxClonedVoice({
-        sonioxApiKey: deps.env.SONIOX_API_KEY,
-        voiceId,
-        fetchFn: deps.fetchFn,
-      }).catch(() => false)
-    }
-
+    // First: when this fails the voice is still listed, and deleting it can be tried again.
+    const sonioxApiKey = isVoiceCloneConfigured(deps.env) ? deps.env.SONIOX_API_KEY : undefined
+    await forgetVoice(voiceId, { sonioxApiKey, files: deps.files, fetchFn: deps.fetchFn })
     await clonedVoiceStore.delete(userId, voiceId)
     resetVoiceListCache()
     return c.json({ deleted: true, voiceId })

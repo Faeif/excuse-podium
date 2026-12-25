@@ -41,10 +41,14 @@ export function useGoogleSignInAvailable() {
   return available
 }
 
-function send(request: SignInRequest, returnTo: string, signal: AbortSignal) {
+function send(request: SignInRequest, returnTo: string | null, signal: AbortSignal) {
   if (request.method === 'google') {
     return authClient.signIn.social(
-      { provider: 'google', callbackURL: returnTo, errorCallbackURL: loginPath(returnTo) },
+      {
+        provider: 'google',
+        callbackURL: returnTo ?? undefined,
+        errorCallbackURL: loginPath(returnTo ?? undefined),
+      },
       { signal },
     )
   }
@@ -63,7 +67,8 @@ function explain(
   return REJECTED[method]
 }
 
-export function useSignIn(returnTo: string, googleRejected: boolean) {
+/** Without `returnTo`, the answer to signing in says where to go. */
+export function useSignIn(returnTo: string | null, googleRejected: boolean) {
   const [, navigate] = useLocation()
   const [state, setState] = useState<SignInState>(
     googleRejected ? { status: 'failed', reason: 'google' } : { status: 'idle' },
@@ -85,7 +90,7 @@ export function useSignIn(returnTo: string, googleRejected: boolean) {
         return
       }
       setState({ status: 'idle' })
-      if (request.method !== 'google') navigate(returnTo, { replace: true })
+      if (request.method !== 'google' && returnTo) navigate(returnTo, { replace: true })
     } catch {
       if (!controller.signal.aborted) setState({ status: 'failed', reason: 'network' })
     } finally {

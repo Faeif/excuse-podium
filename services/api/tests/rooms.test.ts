@@ -454,13 +454,13 @@ describe('POST /api/rooms & POST /api/rooms/:code/join', () => {
     expect(recon.player.role).toBe('defendant')
     expect(recon.player.connected).toBe(true)
 
-    // Kicked player reconnect -> 401
+    // Kicked player reconnect -> 403
     store.kick(created.roomCode, firstClaims.playerId)
     const kickedRes = await app.request(`/api/rooms/${created.roomCode}/join`, {
       method: 'POST',
       headers: { authorization: `Bearer ${tokens[0]}` },
     })
-    expect(kickedRes.status).toBe(401)
+    expect(kickedRes.status).toBe(403)
   })
 
   test('a phone can ask whether a room is open before typing a name', async () => {

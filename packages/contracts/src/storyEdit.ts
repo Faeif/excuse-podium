@@ -1,15 +1,23 @@
 import {
+  CREATED_STORY_LIMITS,
   type CreatedEnding,
   type CreatedScene,
   type CreatedStory,
   FINISH,
   optionsOf,
   type StoryCondition,
+  type StoryDeal,
   type StoryLine,
   type StoryOutcome,
+  thingsIn,
 } from './createdStory.ts'
+import type { StoryItem } from './item.ts'
+import { clipName, readOwnAsset, readVoiceName } from './library.ts'
+import type { OwnEffect } from './ownEffect.ts'
+import { picturesOnPhone } from './phone.ts'
 import type { Locale } from './scenario.ts'
 import type { Staging } from './staging.ts'
+import type { StoryThing } from './thing.ts'
 
 /** One change to a story. Nothing is ever changed in place, so undo can keep the old one. */
 export type Edit = (story: CreatedStory) => CreatedStory
@@ -19,12 +27,30 @@ export type Option = ReturnType<typeof optionsOf>[number]
 export type Ask = Extract<CreatedScene['after'], { kind: 'ask' }>
 
 const DEFAULT_BACKDROP = 'backdrop.classroom-r301'
+const DEFAULT_PORTRAIT = 'cast.classroom-r301.ajarn-pae.neutral'
 const METER_START = -2
 /** One good answer away, so a story with a single question can already end well. */
 const METER_GOAL = 1
 
-const idsOf = ({ cast, meters, scenes, endings }: CreatedStory) =>
-  new Set([cast, meters, scenes, endings, scenes.flatMap(optionsOf)].flat().map(({ id }) => id))
+const dealsOf = ({ scenes }: Pick<CreatedStory, 'scenes'>) =>
+  scenes.flatMap(({ deals = [] }) => deals)
+
+const idsOf = ({ cast, meters, scenes, endings, effects = [], items = [] }: CreatedStory) =>
+  new Set(
+    [
+      cast,
+      meters,
+      scenes,
+      endings,
+      effects,
+      items,
+      scenes.flatMap(optionsOf),
+      thingsIn({ scenes }),
+      dealsOf({ scenes }),
+    ]
+      .flat()
+      .map(({ id }) => id),
+  )
 
 export function freeId(story: CreatedStory, prefix: string): string {
   const taken = idsOf(story)
@@ -43,27 +69,84 @@ export const patchEnding =
   (id: string, patch: Partial<CreatedEnding>): Edit =>
   (story) => ({ ...story, endings: patchById(story.endings, id, patch) })
 
-/** Without `stage`, the line is directed by its own words again. */
-export function stageLine(
-  part: 'scene' | 'ending',
+export type LinePart = 'scene' | 'ending'
+
+const editLines = (
+  part: LinePart,
+  id: string,
+  change: (lines: readonly StoryLine[], story: CreatedStory) => StoryLine[],
+): Edit => {
+  const inPart = <T extends { id: string; lines: StoryLine[] }>(
+    list: readonly T[],
+    story: CreatedStory,
+  ) => list.map((item) => (item.id === id ? { ...item, lines: change(item.lines, story) } : item))
+  return (story) =>
+    part === 'scene'
+      ? { ...story, scenes: inPart(story.scenes, story) }
+      : { ...story, endings: inPart(story.endings, story) }
+}
+
+/** Without `stage`, the lines are directed by their own words again. */
+export const stageLines = (
+  part: LinePart,
+  id: string,
+  at: readonly number[],
+  stage: Staging | undefined,
+): Edit =>
+  editLines(part, id, (lines) =>
+    lines.map(({ stage: old, ...line }, index) => {
+      const next = at.includes(index) ? stage : old
+      return next && Object.keys(next).length > 0 ? { ...line, stage: next } : line
+    }),
+  )
+export const stageLine = (
+  part: LinePart,
   id: string,
   at: number,
   stage: Staging | undefined,
-): Edit {
-  const restage = <T extends { id: string; lines: StoryLine[] }>(list: readonly T[]) =>
-    list.map((item) => {
-      if (item.id !== id) return item
-      const lines = item.lines.map(({ stage: old, ...line }, index) => {
-        const next = index === at ? stage : old
-        return next && Object.keys(next).length > 0 ? { ...line, stage: next } : line
-      })
-      return { ...item, lines }
-    })
-  return (story) =>
-    part === 'scene'
-      ? { ...story, scenes: restage(story.scenes) }
-      : { ...story, endings: restage(story.endings) }
+): Edit => stageLines(part, id, [at], stage)
+
+/** A scene always says something, so taking its last line leaves an empty one. */
+export const removeLines = (part: LinePart, id: string, at: readonly number[]): Edit =>
+  editLines(part, id, (lines) => {
+    const left = lines.filter((_, index) => !at.includes(index))
+    return left.length === 0 && part === 'scene' ? [{ say: '' }] : left
+  })
+
+/** A line from another story may name somebody or an effect that is not in this one. */
+function fitStory(
+  { who, pose, stage, ...line }: StoryLine,
+  { cast, effects = [] }: CreatedStory,
+): StoryLine {
+  const isHere = (id: string) => cast.some((member) => member.id === id)
+  const { moves, own, ...kept } = stage ?? {}
+  const left = moves?.filter((move) => isHere(move.who)) ?? []
+  const known = own?.filter(({ id }) => effects.some((effect) => effect.id === id)) ?? []
+  const next = {
+    ...kept,
+    ...(left.length > 0 && { moves: left }),
+    ...(known.length > 0 && { own: known }),
+  }
+  const speaks = who !== undefined && (who === 'you' || isHere(who))
+  return {
+    ...line,
+    ...(speaks && { who, ...(pose && { pose }) }),
+    ...(Object.keys(next).length > 0 && { stage: next }),
+  }
 }
+
+/** Puts lines behind this one, as many as still fit. */
+export const pasteLines = (
+  part: LinePart,
+  id: string,
+  after: number,
+  copied: readonly StoryLine[],
+): Edit =>
+  editLines(part, id, (lines, story) => {
+    const room = CREATED_STORY_LIMITS.lines - lines.length
+    const pasted = copied.slice(0, Math.max(0, room)).map((line) => fitStory(line, story))
+    return [...lines.slice(0, after + 1), ...pasted, ...lines.slice(after + 1)]
+  })
 
 export const patchCast =
   (id: string, patch: Partial<CastMember>): Edit =>
@@ -86,9 +169,15 @@ function mapOutcomes(
 ): CreatedScene {
   const { after } = scene
   if (after.kind === 'go') return { ...scene, after: change(after) }
+  const deals = scene.deals?.map((deal) => {
+    // A deal that leads nowhere is still something somebody answers.
+    const { next, ...changed } = change({ ...deal, next: deal.next ?? '' })
+    return next ? { ...changed, next } : changed
+  })
   const { options, say } = after
   return {
     ...scene,
+    ...(deals && { deals }),
     after: {
       ...after,
       options: options.map(change),
@@ -115,16 +204,65 @@ export const addSceneAfter =
     return { ...story, scenes }
   }
 
+/** The same scene once more. A story that runs on goes through both; after a question, nothing leads to the copy yet. */
+export const copyScene =
+  (from: string, id: string): Edit =>
+  (story) => {
+    const scene = story.scenes.find((other) => other.id === from)
+    if (!scene) return story
+    const { after } = scene
+    const option = freeId(story, 'option')
+    const thing = freeId(story, 'thing')
+    const deal = freeId(story, 'deal')
+    const copy: CreatedScene = {
+      ...scene,
+      id,
+      ...(scene.things && {
+        things: scene.things.map((old, index) => ({ ...old, id: `${thing}-${index + 1}` })),
+      }),
+      ...(scene.deals && {
+        deals: scene.deals.map((old, index) => ({ ...old, id: `${deal}-${index + 1}` })),
+      }),
+      ...(after.kind === 'ask' && {
+        after: {
+          ...after,
+          options: after.options.map((old, index) => ({ ...old, id: `${option}-${index + 1}` })),
+        },
+      }),
+    }
+    return {
+      ...story,
+      scenes: story.scenes.flatMap((other) => {
+        if (other.id !== from) return [other]
+        const first: CreatedScene =
+          after.kind === 'go' ? { ...scene, after: { kind: 'go', next: id } } : scene
+        return [first, copy]
+      }),
+    }
+  }
+
 const mapConditions = (
   story: CreatedStory,
   change: (when: StoryCondition) => StoryCondition,
 ): CreatedStory => ({
   ...story,
+  ...(story.map && {
+    map: story.map.map(({ needs, ...place }) => ({
+      ...place,
+      ...(needs && { needs: change(needs) }),
+    })),
+  }),
   scenes: story.scenes.map((scene) =>
     scene.after.kind === 'go'
       ? scene
       : {
           ...scene,
+          ...(scene.deals && {
+            deals: scene.deals.map(({ needs, ...deal }) => ({
+              ...deal,
+              ...(needs && { needs: change(needs) }),
+            })),
+          }),
           after: {
             ...scene.after,
             options: scene.after.options.map(({ needs, ...option }) => ({
@@ -146,6 +284,62 @@ const forgetPicks = (gone: readonly string[]) => (story: CreatedStory) =>
     picked: when.picked.filter((id) => !gone.includes(id)),
   }))
 
+/** Whatever asked for these things, gave them or hid them no longer does. */
+const forgetThings = (gone: readonly string[]) => (story: CreatedStory) => {
+  const isGone = (id: string | undefined) => id !== undefined && gone.includes(id)
+  const left = mapConditions(story, ({ found = [], ...when }) => {
+    const kept = found.filter((id) => !gone.includes(id))
+    return { ...when, ...(kept.length > 0 && { found: kept }) }
+  })
+  return {
+    ...left,
+    scenes: left.scenes.map((scene) => ({
+      ...scene,
+      ...(scene.deals && {
+        deals: scene.deals.filter(({ wants, gives }) => !isGone(wants) && !isGone(gives)),
+      }),
+      ...(scene.things && {
+        things: scene.things.map(({ hidden, ...thing }) => {
+          if (!hidden || isGone(hidden.gives)) return thing
+          const { with: tool, ...open } = hidden
+          return { ...thing, hidden: isGone(tool) ? open : hidden }
+        }),
+      }),
+    })),
+  }
+}
+
+export const putItem =
+  (item: StoryItem): Edit =>
+  ({ items = [], ...story }) => ({
+    ...story,
+    items: items.some(({ id }) => id === item.id)
+      ? items.map((old) => (old.id === item.id ? item : old))
+      : [...items, item],
+  })
+
+export const removeItem =
+  (id: string): Edit =>
+  ({ items = [], ...story }) => {
+    const left = items.filter((item) => item.id !== id)
+    return forgetThings([id])({ ...story, ...(left.length > 0 && { items: left }) })
+  }
+
+export const setDeals =
+  (id: string, deals: readonly StoryDeal[]): Edit =>
+  (story) => ({
+    ...story,
+    scenes: story.scenes.map((scene) => {
+      if (scene.id !== id) return scene
+      const { deals: _, ...rest } = scene
+      return { ...rest, ...(deals.length > 0 && { deals: [...deals] }) }
+    }),
+  })
+
+export const setMap =
+  (places: NonNullable<CreatedStory['map']>): Edit =>
+  ({ map: _, ...story }) => ({ ...story, ...(places.length > 0 && { map: places }) })
+
 /** Whatever led here goes on to where this scene led. */
 export const removeScene =
   (id: string): Edit =>
@@ -159,8 +353,49 @@ export const removeScene =
     const scenes = story.scenes
       .filter((other) => other.id !== id)
       .map((other) => mapOutcomes(other, (way) => (way.next === id ? { ...way, next } : way)))
-    return forgetPicks(optionsOf(scene).map((option) => option.id))({ ...story, scenes })
+    const map = (story.map ?? []).filter((place) => place.scene !== id)
+    const left = setMap(map)(
+      forgetPicks(optionsOf(scene).map((option) => option.id))({ ...story, scenes }),
+    )
+    return forgetThings(thingsIn({ scenes: [scene] }).map((thing) => thing.id))(left)
   }
+
+/** Puts something in a scene, or changes it there. One id is only ever in one place. */
+export const putThing =
+  (scene: string, thing: StoryThing): Edit =>
+  (story) => ({
+    ...story,
+    scenes: story.scenes.map((item) => {
+      const { things = [], ...rest } = item
+      const others = things.filter(({ id }) => id !== thing.id)
+      if (item.id !== scene)
+        return others.length === things.length ? item : withThings(rest, others)
+      const isHere = others.length < things.length
+      return withThings(
+        rest,
+        isHere ? things.map((old) => (old.id === thing.id ? thing : old)) : [...things, thing],
+      )
+    }),
+  })
+
+const withThings = (scene: CreatedScene, things: StoryThing[]): CreatedScene => ({
+  ...scene,
+  ...(things.length > 0 && { things }),
+})
+
+/** What depended on finding it no longer does. */
+export const removeThing =
+  (id: string): Edit =>
+  (story) =>
+    forgetThings([id])({
+      ...story,
+      scenes: story.scenes.map(({ things = [], ...scene }) =>
+        withThings(
+          scene,
+          things.filter((thing) => thing.id !== id),
+        ),
+      ),
+    })
 
 const firstNext = ({ after }: CreatedScene) =>
   after.kind === 'go' ? after.next : (after.options[0]?.next ?? after.say?.believed.next ?? FINISH)
@@ -243,17 +478,25 @@ export const removeCast =
     if (!heir) return story
     const unvoice = <T extends { who?: string | undefined }>({ who, ...line }: T) =>
       ({ ...line, ...(who && who !== id && { who }) }) as T
+    const leaves = ({ stage, ...line }: StoryLine): StoryLine => {
+      const { moves, ...kept } = stage ?? {}
+      const left = moves?.filter((move) => move.who !== id) ?? []
+      const next = { ...kept, ...(left.length > 0 && { moves: left }) }
+      return unvoice({ ...line, ...(Object.keys(next).length > 0 && { stage: next }) })
+    }
     const scenes = story.scenes.map((scene) => {
-      const read = mapOutcomes({ ...scene, lines: scene.lines.map(unvoice) }, (way) =>
+      const read = mapOutcomes({ ...scene, lines: scene.lines.map(leaves) }, (way) =>
         way.reply ? { ...way, reply: unvoice(way.reply) } : way,
       )
+      const deals = read.deals?.filter(({ who }) => who !== id)
+      if (deals) read.deals = deals
       const { after } = read
       if (after.kind !== 'ask' || after.say?.to !== id) return read
       return { ...read, after: { ...after, say: { ...after.say, to: heir } } }
     })
     const endings = story.endings.map((ending) => ({
       ...ending,
-      lines: ending.lines.map(unvoice),
+      lines: ending.lines.map(leaves),
     }))
     return { ...story, cast, scenes, endings }
   }
@@ -271,13 +514,17 @@ export const addMeter =
 export const removeMeter =
   (id: string): Edit =>
   (story) => {
-    const scenes = story.scenes.map((scene) =>
-      mapOutcomes(scene, (way) => {
+    const scenes = story.scenes.map((scene) => {
+      const kept = mapOutcomes(scene, (way) => {
         if (way.change?.[id] === undefined) return way
         const { [id]: _, ...change } = way.change
         return { ...way, change }
-      }),
-    )
+      })
+      const deals = kept.deals?.map(({ price, ...deal }) =>
+        price && price.meter !== id ? { ...deal, price } : deal,
+      )
+      return deals ? { ...kept, deals } : kept
+    })
     const meters = story.meters.filter((meter) => meter.id !== id)
     return mapConditions({ ...story, meters, scenes }, (when) => ({
       ...when,
@@ -329,9 +576,7 @@ export const blankStory = (locale: Locale, copy: BlankCopy): CreatedStory => ({
   locale,
   title: '',
   tagline: '',
-  cast: [
-    { id: 'cast-1', name: copy.lead, portrait: 'cast.classroom-r301.ajarn-pae.neutral', about: '' },
-  ],
+  cast: [{ id: 'cast-1', name: copy.lead, portrait: DEFAULT_PORTRAIT, about: '' }],
   meters: [{ id: 'meter-1', label: copy.meter, start: METER_START, goal: METER_GOAL }],
   scenes: [emptyScene('scene-1', copy.scene, DEFAULT_BACKDROP, FINISH)],
   endings: [
@@ -349,3 +594,77 @@ export const blankStory = (locale: Locale, copy: BlankCopy): CreatedStory => ({
   rules: { judge: 'ai', rounds: 3, strictness: 'normal' },
   remix: true,
 })
+
+const withoutClip = ({ clip: _, ...stage }: Staging): Staging => stage
+const withoutShow = ({ show: _, ...stage }: Staging): Staging => stage
+
+function withOwnVoice(member: CreatedStory['cast'][number], own: readonly string[]) {
+  const { voice, ...rest } = member
+  const cloned = readVoiceName(voice)
+  return cloned && !own.includes(cloned) ? rest : member
+}
+
+/** The story for somebody else to change: pictures, voices and clips are only lent to the story they were made for. */
+export function withoutPicturesOfOthers(story: CreatedStory, own: readonly string[]): CreatedStory {
+  const isLent = (asset: string | undefined) => {
+    const picture = asset === undefined ? null : readOwnAsset(asset)
+    return picture !== null && !own.includes(picture.id)
+  }
+  const ownClips = own.map(clipName)
+  const lines = (all: readonly StoryLine[]) =>
+    all.map(({ stage, ...line }) => {
+      if (!stage) return line
+      const filmed = stage.clip && !ownClips.includes(stage.clip) ? withoutClip(stage) : stage
+      return { ...line, stage: isLent(filmed.show) ? withoutShow(filmed) : filmed }
+    })
+  const { cover, ...rest } = story
+  const { backdrop: _, ...plainCover } = cover ?? {}
+  const lentThings = [...thingsIn(story), ...(story.items ?? [])].filter(
+    ({ asset, phone }) => isLent(asset) || (phone ? picturesOnPhone(phone) : []).some(isLent),
+  )
+  const kept: CreatedStory = {
+    ...rest,
+    ...(cover && { cover: isLent(cover.backdrop) ? plainCover : cover }),
+    cast: story.cast.map((member) =>
+      withOwnVoice(
+        isLent(member.portrait) ? { ...member, portrait: DEFAULT_PORTRAIT } : member,
+        own,
+      ),
+    ),
+    scenes: story.scenes.map((scene) => ({
+      ...scene,
+      lines: lines(scene.lines),
+      ...(isLent(scene.backdrop) && { backdrop: DEFAULT_BACKDROP }),
+    })),
+    endings: story.endings.map((ending) => ({
+      ...ending,
+      lines: lines(ending.lines),
+      ...(isLent(ending.backdrop) && { backdrop: DEFAULT_BACKDROP }),
+    })),
+  }
+  return lentThings.reduce((left, { id }) => removeItem(id)(removeThing(id)(left)), kept)
+}
+
+export const patchEffect =
+  (id: string, patch: Partial<OwnEffect>): Edit =>
+  (story) => ({ ...story, effects: patchById(story.effects ?? [], id, patch) })
+
+/** The lines that played it go on without it. */
+export const removeEffect =
+  (id: string): Edit =>
+  (story) => {
+    const without = ({ stage, ...line }: StoryLine): StoryLine => {
+      const { own, ...kept } = stage ?? {}
+      const left = own?.filter((effect) => effect.id !== id) ?? []
+      const next = { ...kept, ...(left.length > 0 && { own: left }) }
+      return { ...line, ...(Object.keys(next).length > 0 && { stage: next }) }
+    }
+    const inLines = <T extends { lines: StoryLine[] }>(list: readonly T[]) =>
+      list.map((item) => ({ ...item, lines: item.lines.map(without) }))
+    return {
+      ...story,
+      effects: story.effects?.filter((effect) => effect.id !== id),
+      scenes: inLines(story.scenes),
+      endings: inLines(story.endings),
+    }
+  }

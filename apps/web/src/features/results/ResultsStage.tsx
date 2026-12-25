@@ -6,6 +6,7 @@ import { Link } from 'wouter'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
+import { GoalReveal } from '../apart/SecretGoals.tsx'
 import {
   DefendantAvatar,
   defendantAvatarUrl,
@@ -27,17 +28,16 @@ export interface ResultsStageProps {
   snapshot: RoomSnapshot
   stageTitle: string
   turnResultsBySeat: Record<number, TurnResponse>
-  onPlayAgain: () => Promise<void>
-  onCloseRoom: () => Promise<void>
+  /** Left out for people who only watch. */
+  host?: ResultsHost | undefined
 }
 
-export function ResultsStage({
-  snapshot,
-  stageTitle,
-  turnResultsBySeat,
-  onPlayAgain,
-  onCloseRoom,
-}: ResultsStageProps) {
+export type ResultsHost = {
+  playAgain: () => Promise<void>
+  closeRoom?: () => Promise<void>
+}
+
+export function ResultsStage({ snapshot, stageTitle, turnResultsBySeat, host }: ResultsStageProps) {
   const { t } = useTranslation('host')
   const [champion, ...others] = rankSpeakers(snapshot).filter(({ score }) => score)
   const awards = roundAwards(snapshot, turnResultsBySeat)
@@ -68,7 +68,8 @@ export function ResultsStage({
             </ol>
           )}
           {awards.length > 0 && <Awards awards={awards} />}
-          <ResultsActions onPlayAgain={onPlayAgain} onCloseRoom={onCloseRoom} />
+          {snapshot.mode === 'online' && <GoalReveal snapshot={snapshot} />}
+          {host && <ResultsActions hasStory={snapshot.story !== undefined} host={host} />}
         </div>
       </div>
     </StageShell>
@@ -121,7 +122,7 @@ function ChampionCard({
             <p className="line-clamp-4">“{quote}”</p>
           </blockquote>
         )}
-        <p className="font-display text-mega font-black tabular-nums">
+        <p className="self-start rounded-card bg-marquee/90 pr-3 font-display text-mega font-black tabular-nums">
           {score?.totalScore}
           <span className="block font-body text-body font-semibold">
             {score && <ScoreSplit score={score} rules={rules} />}
@@ -206,9 +207,12 @@ function Awards({ awards }: { awards: readonly RoundAward[] }) {
 }
 
 function ResultsActions({
-  onPlayAgain,
-  onCloseRoom,
-}: Pick<ResultsStageProps, 'onPlayAgain' | 'onCloseRoom'>) {
+  hasStory,
+  host: { playAgain, closeRoom },
+}: {
+  hasStory: boolean
+  host: ResultsHost
+}) {
   const { t } = useTranslation('host')
   const [busy, setBusy] = useState<'play' | 'close' | null>(null)
 
@@ -223,19 +227,21 @@ function ResultsActions({
 
   return (
     <div className="flex flex-wrap items-center gap-3 pt-2">
-      <Button size="lg" disabled={busy !== null} onClick={() => void run('play', onPlayAgain)}>
-        {t('results.playAgain')}
+      <Button size="lg" disabled={busy !== null} onClick={() => void run('play', playAgain)}>
+        {t(hasStory ? 'story.goOn' : 'results.playAgain')}
       </Button>
       <Link href="/episodes" className={buttonClass('secondary', 'lg')}>
         {t('results.changeStage')}
       </Link>
-      <Button
-        variant="ghost"
-        disabled={busy !== null}
-        onClick={() => void run('close', onCloseRoom)}
-      >
-        {busy === 'close' ? t('results.closing') : t('results.closeRoom')}
-      </Button>
+      {closeRoom && (
+        <Button
+          variant="ghost"
+          disabled={busy !== null}
+          onClick={() => void run('close', closeRoom)}
+        >
+          {busy === 'close' ? t('results.closing') : t('results.closeRoom')}
+        </Button>
+      )}
     </div>
   )
 }

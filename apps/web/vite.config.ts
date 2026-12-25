@@ -11,6 +11,7 @@ export default defineConfig({
     fs: { allow: ['../..'] },
     proxy: {
       '/api': { target: apiOrigin, changeOrigin: false },
+      '/.well-known': { target: apiOrigin, changeOrigin: false },
       '/healthz': { target: apiOrigin, changeOrigin: false },
       '/readyz': { target: apiOrigin, changeOrigin: false },
     },

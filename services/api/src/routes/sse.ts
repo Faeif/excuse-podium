@@ -7,6 +7,7 @@ import {
 } from '@ep/contracts'
 import type { Hono } from 'hono'
 import { z } from 'zod'
+import type { OpenRoomIndex } from '../adapters/openRooms.ts'
 import {
   formatSseFrame,
   type RedisRoomStore,
@@ -14,6 +15,7 @@ import {
   type SseSubscriber,
 } from '../adapters/pubsub.ts'
 import { applyHostPhaseAction, type HostPhaseAction, markDefendantReady } from '../domain/fsm.ts'
+import { followStory, type StoryMaps } from '../domain/roomStory.ts'
 import {
   extractBearerToken,
   type PlayerTokenClaims,
@@ -34,6 +36,8 @@ export type RoomRealtimeDeps = {
   onResultsReached?: (snapshot: RoomSnapshot, hostUserId: string) => Promise<void> | void
   pingIntervalMs?: number
   maxConnectionsPerIp?: number
+  storyMaps?: StoryMaps
+  openRooms?: OpenRoomIndex
 }
 
 const PhaseActionBody = z.discriminatedUnion('kind', [
@@ -64,8 +68,18 @@ function parseRoomCode(raw: string): string {
   return parsed.data
 }
 
-function isRoomHost(snapshot: RoomSnapshot, userId: string): boolean {
+export function isRoomHost(snapshot: RoomSnapshot, userId: string): boolean {
   return snapshot.players.some((p) => p.role === 'host' && p.id === userId)
+}
+
+/** Hosting does not pass on that a visitor left, so a stream ends once its page stops saying so. */
+function watchReader(openRooms: OpenRoomIndex | undefined, streamId: string | undefined) {
+  const openedAt = Date.now()
+  return async (): Promise<boolean> => {
+    if (!openRooms || !streamId) return false
+    if (Date.now() - openedAt < openRooms.presenceSeconds * 1000) return false
+    return !(await openRooms.isStreamRead(streamId).catch(() => true))
+  }
 }
 
 function extractStreamToken(req: Request): string | null {
@@ -80,7 +94,21 @@ function extractClientIp(req: Request): string {
   return forwarded || req.headers.get('x-real-ip')?.trim() || 'local'
 }
 
-async function authenticatePlayer(
+/** With the host gone, any speaker may start the next round, so nobody is left waiting. */
+function mayStandIn(snapshot: RoomSnapshot, playerId: string, action: HostPhaseAction): boolean {
+  const { mode, phase, players } = snapshot
+  const isWaiting = phase === 'LOBBY' || phase === 'RESULTS'
+  return (
+    mode === 'online' &&
+    isWaiting &&
+    action.kind === 'advance' &&
+    action.targetPhase === undefined &&
+    players.some(({ role, connected }) => role === 'host' && !connected) &&
+    players.some(({ id, role, connected }) => id === playerId && role === 'defendant' && connected)
+  )
+}
+
+export async function authenticatePlayer(
   token: string | null,
   code: string,
   deps: RoomRealtimeDeps,
@@ -156,6 +184,7 @@ async function commitWithRetry(
     }
 
     if (snapshot.phase === 'RESULTS' && next.phase === 'LOBBY') {
+      if (deps.storyMaps) next = await followStory(next, snapshot, deps.storyMaps)
       // A phase event cannot say that seats and scores changed, so send the whole room too.
       const { code: roomCode, seq, serverNow } = next
       extraEvents.push({ type: 'room.snapshot', roomCode, seq, serverNow, snapshot: next })
@@ -217,6 +246,7 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
       if (!claims) throw new AppError(401, 'UNAUTHORIZED')
       subscriberPlayerId = claims.playerId
     }
+    const isAbandoned = watchReader(deps.openRooms, c.req.query('stream'))
 
     const ip = extractClientIp(c.req.raw)
     const activeForIp = sseCountByIp.get(ip) ?? 0
@@ -317,6 +347,7 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
 
           pingTimer = setInterval(() => {
             safeEnqueue(':ping\n\n')
+            void isAbandoned().then((abandoned) => abandoned && cleanup())
           }, pingMs)
         },
         cancel() {
@@ -338,7 +369,9 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
   app.post('/api/rooms/:code/phase', async (c) => {
     const code = parseRoomCode(c.req.param('code'))
     const hostSession = await deps.getHostSession(c.req.raw)
-    if (!hostSession) throw new AppError(401, 'UNAUTHORIZED')
+    const token = extractBearerToken(c.req.header('authorization'))
+    const player = token ? await authenticatePlayer(token, code, deps) : null
+    if (!hostSession && !player) throw new AppError(401, 'UNAUTHORIZED')
 
     let rawBody: unknown
     try {
@@ -363,7 +396,8 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
         idempotencyScopeKey: idemKey ? `phase:${idemKey}` : null,
         challengeDeck,
         assertSnapshot: (snap) => {
-          if (!isRoomHost(snap, hostSession.userId)) {
+          const isHost = hostSession !== null && isRoomHost(snap, hostSession.userId)
+          if (!isHost && !(player && mayStandIn(snap, player.playerId, action))) {
             throw new AppError(403, 'FORBIDDEN')
           }
         },
@@ -374,7 +408,8 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
       deps.onResultsReached &&
       !committed.deduplicated
     ) {
-      Promise.resolve(deps.onResultsReached(committed.snapshot, hostSession.userId)).catch(() => {
+      const hostId = committed.snapshot.players.find(({ role }) => role === 'host')?.id ?? ''
+      Promise.resolve(deps.onResultsReached(committed.snapshot, hostId)).catch(() => {
         // Non-blocking persistence: never stall gameplay on PG/PubSub transient failure
       })
     }

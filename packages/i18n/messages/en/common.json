@@ -148,7 +148,7 @@
       "submittedVoiceQuoteFallback": "(Voice clip sent · transcribing)",
       "submittedVoiceLabel": "Voice clip sent · {{seconds}}s",
       "submittedTypedLabel": "Sent · AI will voice it on stage!",
-      "submittedLookUpHint": "Look up at the big screen — the AI cast is judging your excuse!"
+      "submittedLookUpHint": "Watch the stage — the AI cast is judging your excuse!"
     },
     "phone": {
       "backdropBackAria": "Back to main stage",
@@ -233,7 +233,8 @@
         "legend_149": "Stage Legend",
         "showrunner_299": "Showrunner",
         "mogul_599": "Prime-Time Icon",
-        "pass_99": "Front-Row Pass"
+        "pass_99": "Front-Row Pass",
+        "creator_299": "Creator"
       },
       "packCoins": "{{coins}} coins",
       "packMinutes": "~{{minutes}} min",
@@ -309,21 +310,13 @@
   },
   "pages": {
     "episodes": {
-      "badge": "Pick your episode",
       "heading": "Excuse Podium Episodes",
-      "subtitle": "Pick an episode, open the big screen, and invite friends to talk their way out.",
-      "previewHost": "Host Demo",
-      "previewPhone": "Phone Demo",
       "createNew": "Create Episode →",
-      "officialBadge": "Official",
       "castCount": "{{count}} characters",
-      "cardCta": "Details & Play →",
-      "detailsCta": "View details",
       "modesLabel": "Available play modes",
       "modeParty": "Big-screen party",
       "modeSolo": "Solo",
-      "modeOnline": "Online",
-      "moreHeading": "Pick the next stage"
+      "modeOnline": "Online"
     },
     "detail": {
       "backToCatalog": "← Back to episodes",
@@ -349,15 +342,15 @@
     "roomSetup": {
       "heading": "Room setup",
       "playModeLabel": "Play Mode",
-      "modeParty": "Whole-room party",
-      "modeOnline": "Online with friends",
+      "modeParty": "One big screen",
+      "modeOnline": "Everyone on their own screen",
       "pickStageLabel": "Choose an episode",
       "launchPreviewCta": "Try Demo",
       "launchLiveCta": "Open the room and show the QR →",
       "creatingLiveCta": "Creating room...",
       "createError": "Could not create the room. Please try again.",
-      "modePartyHint": "Watch one big screen, play on your own phones",
-      "modeOnlineHint": "Play in one room from anywhere"
+      "modePartyHint": "Same room: watch the big screen, play on phones",
+      "modeOnlineHint": "No big screen needed. One phone or computer each is enough."
     },
     "hostRoom": {
       "roomBadge": "Room {{code}}",
@@ -371,9 +364,9 @@
       "roomBadge": "Room {{code}}",
       "phaseLobbyDesc": "Enter your nickname and wait for the host to start.",
       "phaseSabotageDesc": "Jurors are picking must-say and banned words to throw.",
-      "phaseEyecatchDesc": "Read the prompt on the big screen",
+      "phaseEyecatchDesc": "Read the prompt on stage",
       "phaseChallengeDesc": "Defendants are picking their challenges",
-      "phaseRunoffDesc": "Too close to call. The jury is voting, watch the big screen",
+      "phaseRunoffDesc": "Too close to call. The jury is voting, watch the stage",
       "phaseShowtimeDesc": "Send live reactions and vote on the stage performance.",
       "phaseSyncingDesc": "Syncing with the main stage...",
       "lastSubmit": "Last submitted: “{{text}}”",
@@ -394,7 +387,13 @@
       "musicLabel": "Background Music",
       "duckTitle": "Lower music when someone speaks",
       "duckDesc": "Automatically keeps AI voices and player clips crisp and clear",
-      "slotPrefix": "More options for this section are coming soon — view our privacy policy at"
+      "slotPrefix": "More options for this section are coming soon — view our privacy policy at",
+      "groupAccount": "Account and play",
+      "groupCreate": "Creating",
+      "groupOther": "More",
+      "tabAgents": "Connected AI apps",
+      "groupPlan": "Plan",
+      "tabPlan": "Plan and coins"
     },
     "privacy": {
       "badge": "PDPA & Voice Privacy",
@@ -402,20 +401,16 @@
       "s1Title": "1. Voice clips auto-delete within 24 hours",
       "s1Body": "Excuse voice clips recorded during gameplay are stored temporarily in encrypted cloud storage solely for stage playback and transcription. All voice files are automatically deleted within 1 day and are never used to train AI models.",
       "s2Title": "2. Mobile players need no account",
-      "s2Body": "Players joining via QR code only use a nickname and a temporary room token (auto-expires after 4 hours). Only hosts who create and save episodes use a host account.",
+      "s2Body": "Players joining via QR code only use a nickname and a temporary room token (auto-expires after 4 hours). Only hosts who create and save episodes use a host account. We ask for your birthday only when you open or publish a story for 18+, use it only to check your age, and delete it with your account.",
       "s3Title": "3. Deleting your data",
       "s3Body": "Hosts can delete their account and all created episodes anytime from Settings → Data & Privacy."
     },
     "catalog": {
-      "heading": "What are we playing tonight?",
-      "subtitle": "Short survive-the-excuse stories, grouped by season. Pick a scene and meet the cast before you play.",
       "loading": "Loading stories…",
       "error": "Couldn't load the story library. Try refreshing.",
       "empty": "No stories match that search. Try another word.",
       "searchPlaceholder": "Search stories, e.g. \"last noodle pot\"",
       "showMore": "Show {{count}} more",
-      "seasonFilter": "Filter by season",
-      "allSeasons": "All ({{count}})",
       "back": "← Back to episodes",
       "notFound": "This story isn't in the library.",
       "episodeNumber": "Episode {{count}}",
@@ -423,6 +418,46 @@
       "castHeading": "Cast",
       "situationsHeading": "Situations to talk your way out of",
       "secretEnding": "??? Secret ending"
+    },
+    "explore": {
+      "genres": "Kinds of stories",
+      "forYou": "For you",
+      "forYouHint": "A new mix every day",
+      "friends": "Play with friends",
+      "friendsHint": "Everyone on their own screen, or together around a big one",
+      "playNow": "Play now →",
+      "shuffle": "Another one",
+      "goOn": "Pick up where you left off",
+      "because": "Because you played {{title}}",
+      "easy": "Easy to start",
+      "easyHint": "Kind characters, forgiving judges",
+      "all": "Every story",
+      "count": "{{count}} stories",
+      "found": "Results for “{{wanted}}”",
+      "next": "Scroll right",
+      "back": "Scroll left",
+      "order": {
+        "label": "Sort by",
+        "forYou": "Suggested",
+        "easy": "Easiest first",
+        "hard": "Hardest first"
+      },
+      "popular": "Popular right now",
+      "popularHint": "Counted from real plays in the last 14 days",
+      "more": "You may also like",
+      "swipe": {
+        "open": "Swipe",
+        "heading": "One story at a time",
+        "close": "Back to all episodes",
+        "answer": "Answer →",
+        "details": "Details"
+      },
+      "moods": "What are you in the mood for?",
+      "faces": "Who do you want to argue with?",
+      "facesHint": "Pick someone to see every story they are in",
+      "with": "Stories with {{name}}",
+      "minutes": "≈ {{count}} min",
+      "tryIt": "Try your excuse on {{name}} right here"
     }
   },
   "story": {
@@ -446,8 +481,8 @@
   },
   "voiceClone": {
     "heading": "Instant Voice Cloning",
-    "badge": "50 coins · 60+ Languages",
-    "subtitle": "Record 15–30 seconds of clean speech to clone your digital voice for in-game characters — 100% coin refund if processing fails.",
+    "badge": "{{cost}} coins · 60+ Languages",
+    "subtitle": "Record 15–30 seconds of clean speech to clone your voice for characters in the stories you write (pick it in the studio, under Cast) — 100% coin refund if processing fails.",
     "tipQuiet": "Quiet room, no fan or music",
     "tipPace": "Natural 15–30s pace (max 2 min)",
     "tipSingle": "Single speaker, steady volume",
@@ -498,5 +533,17 @@
     "errorMicDenied": "Microphone access denied. Allow mic permission or upload an audio file instead.",
     "errorRefunded": "Voice cloning failed for this clip (your 50 coins were refunded). Try a quieter recording.",
     "errorGeneric": "Something went wrong. Please try again."
+  },
+  "board": {
+    "in": "Zoom in",
+    "out": "Zoom out",
+    "fit": "Show everything"
+  },
+  "mood": {
+    "laugh": "Funny",
+    "heart": "Flirty",
+    "heat": "Tense",
+    "spooky": "Spooky",
+    "wild": "Total chaos"
   }
 }

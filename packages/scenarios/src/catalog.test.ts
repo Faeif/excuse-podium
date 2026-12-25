@@ -1,12 +1,13 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { CATALOG_SEASONS } from '@ep/contracts'
+import { CATALOG_SEASONS, playMinutes, STORY_MOODS } from '@ep/contracts'
 import { describe, expect, test } from 'vitest'
 import {
   CATALOG_SEASON_METADATA,
   loadAllCatalogEpisodes,
   toPublicCatalogEpisode,
 } from './catalog.ts'
+import { getSoloStory } from './soloStory.ts'
 
 const ASSETS_MANIFEST_PATH = fileURLToPath(new URL('../../assets/manifest.json', import.meta.url))
 const AUDIO_MANIFEST_PATH = fileURLToPath(
@@ -22,9 +23,14 @@ describe('100-Episode Universe Catalog integrity & anti-slop validation', () => 
     string,
     unknown
   >
-  const allBackdropIds = Object.entries(assetManifest)
-    .filter(([, meta]) => meta.kind === 'backdrop')
-    .map(([id]) => id)
+  test('says how long each story really takes, and there is some of every mood', () => {
+    const episodes = loadAllCatalogEpisodes()
+    for (const { id, minutes } of episodes) {
+      const story = getSoloStory(id, 'th')
+      expect(story && playMinutes(story), id).toBe(minutes)
+    }
+    expect(new Set(episodes.map(({ mood }) => mood))).toEqual(new Set(STORY_MOODS))
+  })
 
   test('contains exactly 100 unique episodes across 10 seasons (10 per season)', () => {
     const episodes = loadAllCatalogEpisodes()
@@ -57,7 +63,7 @@ describe('100-Episode Universe Catalog integrity & anti-slop validation', () => 
     expect(hooksTh.size).toBe(100)
   })
 
-  test('validates every assetId, backdrop coverage (all 60), cast roles, DAG reachability, endings, and secret stripping', () => {
+  test('validates every assetId, sixty different places, cast roles, DAG reachability, endings, and secret stripping', () => {
     const episodes = loadAllCatalogEpisodes()
     const usedBackdrops = new Set<string>()
     let flagshipCount = 0
@@ -101,8 +107,7 @@ describe('100-Episode Universe Catalog integrity & anti-slop validation', () => 
     }
 
     expect(flagshipCount).toBeGreaterThanOrEqual(10)
-    // Every single one of the 60 repo backdrops is actively used across the 100 episodes
-    const missingBackdrops = allBackdropIds.filter((id) => !usedBackdrops.has(id))
-    expect(missingBackdrops).toEqual([])
+    // Places drawn later are for cases and creators; the hundred stories still go to sixty.
+    expect(usedBackdrops.size).toBeGreaterThanOrEqual(60)
   })
 })

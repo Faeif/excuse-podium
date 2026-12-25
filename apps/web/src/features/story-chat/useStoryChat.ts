@@ -1,5 +1,5 @@
 import { hasAsset } from '@ep/assets'
-import type { CreatedStory } from '@ep/contracts'
+import { type CreatedStory, readClipName } from '@ep/contracts'
 import type { Edit } from '@ep/contracts/story-edit'
 import { runStoryTool, type StoryChange } from '@ep/contracts/story-tools'
 import { useEffect, useRef, useState } from 'react'
@@ -17,6 +17,7 @@ import {
   type StopReason,
 } from './chatLog.ts'
 
+const hasPicture = (id: string) => hasAsset(id) || readClipName(id) !== null
 const REASONS: Record<number, StopReason> = { 409: 'busy', 429: 'too-often' }
 const reasonFor = (error: unknown): StopReason =>
   (error instanceof ChatRefused && REASONS[error.status]) || 'failed'
@@ -27,10 +28,12 @@ interface Studio {
   edit: (change: Edit, field?: string) => void
   /** Lets the stage follow what is being written. */
   onChange: (change: StoryChange) => void
+  /** The library has a new picture. */
+  onDrawn: () => void
 }
 
 /** The talk with the AI about the open story. Each answer is one step for undo. */
-export function useStoryChat({ storyId, story, edit, onChange }: Studio) {
+export function useStoryChat({ storyId, story, edit, onChange, onDrawn }: Studio) {
   const [log, setLog] = useState<readonly ChatEntry[]>(() => readChat(storyId))
   const [working, setWorking] = useState<AbortController | null>(null)
   const latest = useRef({ story, log, onChange, working })
@@ -46,12 +49,13 @@ export function useStoryChat({ storyId, story, edit, onChange }: Studio) {
       entries.map((entry) => (entry.id === id && entry.from === 'ai' ? change(entry) : entry)),
     )
 
-  async function run(order: Order, before: CreatedStory, talk: readonly ChatEntry[]) {
+  async function run(wanted: Order, before: CreatedStory, talk: readonly ChatEntry[]) {
     if (latest.current.working) return
     const id = crypto.randomUUID()
     const control = new AbortController()
     const since = Date.now()
-    const { chatModel, chatBudget, chatEffort } = getPreferences()
+    const { chatModel, chatBudget, chatEffort, chatMode } = getPreferences()
+    const order = { mode: chatMode, skills: [], ...wanted }
     setWorking(control)
     setLog([
       ...talk,
@@ -85,8 +89,13 @@ export function useStoryChat({ storyId, story, edit, onChange }: Studio) {
             steps: endThought(entry.steps, Date.now()),
             doing: event.tool,
           }))
-        if (event.kind !== 'tool') continue
-        const result = runStoryTool(now, event.name, event.input, { hasPicture: hasAsset })
+        if (event.kind === 'text' || event.kind === 'thought' || event.kind === 'doing') continue
+        if (event.kind !== 'tool') {
+          patch(id, (entry) => addStep(entry, event, Date.now()))
+          if (event.kind === 'picture') onDrawn()
+          continue
+        }
+        const result = runStoryTool(now, event.name, event.input, { hasPicture })
         if (!result.ok) continue
         now = result.story
         edit(() => result.story, `chat-${id}`)
@@ -97,6 +106,8 @@ export function useStoryChat({ storyId, story, edit, onChange }: Studio) {
     } catch (error) {
       end(control.signal.aborted ? 'stopped' : reasonFor(error))
     } finally {
+      // A clip that was filmed on the way is in the library too.
+      onDrawn()
       setWorking(null)
     }
   }

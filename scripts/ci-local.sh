@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Local CI: every gate, in parallel. Same script runs in .github/workflows/ci.yml. Exit 0 only if all pass.
+# Local CI: every gate, in parallel, then the browser tests. Same script runs in .github/workflows/ci.yml. Exit 0 only if all pass.
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
@@ -56,10 +56,14 @@ if [ -f services/ops-fn/pyproject.toml ]; then
 fi
 if [ -f apps/web/package.json ]; then
   run web-build pnpm -s --filter ./apps/web build
-  # e2e boots a browser (~15 s): off on push, on at merge (E2E=1)
-  [ "${E2E:-0}" = 1 ] && run e2e env GP04_LIVE="${GP04_LIVE:-${REQUIRE_REDIS:-0}}" pnpm -s --filter ./apps/web e2e
 fi
 wait
+# Browsers (off on push, on at merge with E2E=1) come after the rest: next to them, a computer
+# short of memory lets tests on both sides run out of time.
+if [ -f apps/web/package.json ] && [ "${E2E:-0}" = 1 ]; then
+  run e2e env GP04_LIVE="${GP04_LIVE:-${REQUIRE_REDIS:-0}}" pnpm -s --filter ./apps/web e2e
+  wait
+fi
 
 if [ -f services/api/package.json ] && [ "$require_redis" = 0 ]; then
   echo "  skip api-integration (local Redis offline; start docker compose up -d or set REQUIRE_REDIS=1)"

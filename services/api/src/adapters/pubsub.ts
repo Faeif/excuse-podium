@@ -27,6 +27,7 @@ export const roomStateKey = (code: string) => `ep:room:${code}:state`
 export const roomEventsChannel = (code: string) => `ep:room:${code}:events`
 export const roomSeqKey = (code: string) => `ep:room:${code}:seq`
 export const roomKickedKey = (code: string) => `ep:room:${code}:kicked`
+const roomDevicesKey = (code: string) => `ep:room:${code}:devices`
 export const roomCommentWaitKey = (code: string, playerId: string) =>
   `ep:room:${code}:commentWait:${playerId}`
 export const roomIdemKey = (code: string, key: string) => `ep:room:${code}:idem:${key}`
@@ -687,6 +688,8 @@ export class RoomPubSubHub {
 
     for (const sub of [...listeners]) {
       if (kickedPlayerId && sub.playerId === kickedPlayerId) {
+        // Told first, so their page can say why it ends.
+        sub.write(event, frame)
         sub.close()
         void this.unsubscribe(code, sub)
         continue
@@ -1467,9 +1470,17 @@ export class RedisRoomStore {
     }
   }
 
+  /** Remembers which device a player joined from, so that sending them away can keep it out. */
+  async rememberDevice(code: string, playerId: string, deviceId: string): Promise<void> {
+    const key = roomDevicesKey(code)
+    await this.redis.hset(key, playerId, deviceId)
+    await this.redis.expire(key, ttlWithJitter())
+  }
+
   async kickPlayer(code: string, playerId: string): Promise<void> {
     const key = roomKickedKey(code)
-    await this.redis.sadd(key, playerId)
+    const deviceId = await this.redis.hget(roomDevicesKey(code), playerId)
+    await this.redis.sadd(key, playerId, ...(deviceId ? [deviceId] : []))
     await this.redis.expire(key, ttlWithJitter())
   }
 

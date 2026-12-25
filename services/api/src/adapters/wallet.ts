@@ -2,6 +2,7 @@ import type { Pool, PoolClient } from 'pg'
 import {
   buildWalletVipView,
   COIN_COSTS,
+  type CoinGift,
   type CreditCoinsInput,
   computeVipLevel,
   DAILY_CHECKIN_COINS,
@@ -11,12 +12,15 @@ import {
   getBangkokDateKey,
   getPreviousBangkokDateKey,
   getVipTier,
+  holdFor,
+  LOST_HOLD_MS,
   PASS_DAILY_BONUS_COINS,
   type PassDailyClaimResult,
   PROMO_COINS_TTL_DAYS,
   type RedeemPromoResult,
   type SpendCoinsInput,
   type SpendCoinsResult,
+  usedOf,
   VIP_ACTIVE_DAYS,
   VIP_RENEW_MIN_POINTS,
   type WalletLedgerEntry,
@@ -31,11 +35,13 @@ interface AccountRow {
   user_id: string
   paid_balance: number
   promo_balance: number
+  ai_trial_balance: number
   promo_expires_at: Date | null
   first_topup_claimed: boolean
   last_checkin_date: string | null
   checkin_streak: number
   pass_active_until: Date | null
+  creator_active_until: Date | null
   last_pass_daily_date: string | null
   lifetime_vip_points: number
   vip_level: number
@@ -47,10 +53,19 @@ interface LedgerRow {
   id: string
   delta_paid: number
   delta_promo: number
+  delta_ai_trial: number
   reason: string
   ref_id: string | null
   created_at: Date
 }
+
+interface HoldRow {
+  id: string
+  delta_paid: number
+  delta_ai_trial: number
+}
+const HOLDS = `SELECT id, delta_paid, delta_ai_trial FROM wallet_ledger
+  WHERE user_id = $1 AND reason = 'story_chat_hold'`
 
 export const WALLET_SCHEMA_SQL = `
 CREATE TABLE IF NOT EXISTS wallet_accounts (
@@ -71,6 +86,8 @@ CREATE TABLE IF NOT EXISTS wallet_accounts (
 );
 
 ALTER TABLE wallet_accounts ADD COLUMN IF NOT EXISTS last_pass_daily_date TEXT;
+ALTER TABLE wallet_accounts ADD COLUMN IF NOT EXISTS creator_active_until TIMESTAMPTZ;
+ALTER TABLE wallet_accounts ADD COLUMN IF NOT EXISTS ai_trial_balance INTEGER NOT NULL DEFAULT 20 CHECK (ai_trial_balance >= 0);
 ALTER TABLE wallet_accounts ADD COLUMN IF NOT EXISTS lifetime_vip_points INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE wallet_accounts ADD COLUMN IF NOT EXISTS vip_level INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE wallet_accounts ADD COLUMN IF NOT EXISTS vip_active_until TIMESTAMPTZ;
@@ -86,6 +103,8 @@ CREATE TABLE IF NOT EXISTS wallet_ledger (
   ref_id TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE wallet_ledger ADD COLUMN IF NOT EXISTS delta_ai_trial INTEGER NOT NULL DEFAULT 0;
 
 CREATE INDEX IF NOT EXISTS wallet_ledger_user_created_idx
   ON wallet_ledger (user_id, created_at DESC);
@@ -212,7 +231,7 @@ export class PostgresWalletStore implements WalletStore {
       `SELECT user_id, paid_balance, promo_balance, promo_expires_at,
               first_topup_claimed, last_checkin_date, checkin_streak, pass_active_until,
               last_pass_daily_date, lifetime_vip_points, vip_level, vip_active_until,
-              free_voice_clones_remaining
+              free_voice_clones_remaining, ai_trial_balance, creator_active_until
        FROM wallet_accounts
        WHERE user_id = $1
        FOR UPDATE`,
@@ -231,7 +250,111 @@ export class PostgresWalletStore implements WalletStore {
       row.promo_balance = 0
       row.promo_expires_at = null
     }
+    const lost = await client.query<HoldRow>(`${HOLDS} AND created_at < $2`, [
+      userId,
+      new Date(now.getTime() - LOST_HOLD_MS),
+    ])
+    for (const hold of lost.rows) await this.settleHold(client, row, hold, 0)
     return row
+  }
+
+  /** Turns a hold into what was really used, and puts the rest back where it came from. */
+  private async settleHold(
+    client: PoolClient,
+    row: AccountRow,
+    hold: HoldRow,
+    used: number,
+    spentOn = 'story_chat',
+  ) {
+    const held = { trial: -hold.delta_ai_trial, paid: -hold.delta_paid }
+    const spent = usedOf(held, used)
+    row.ai_trial_balance += held.trial - spent.trial
+    row.paid_balance += held.paid - spent.paid
+    await client.query(
+      `UPDATE wallet_ledger SET reason = $4, delta_paid = $2, delta_ai_trial = $3 WHERE id = $1`,
+      [hold.id, -spent.paid, -spent.trial, spentOn],
+    )
+    await this.saveAiBalances(client, row)
+  }
+
+  private saveAiBalances(client: PoolClient, row: AccountRow) {
+    return client.query(
+      'UPDATE wallet_accounts SET paid_balance = $2, ai_trial_balance = $3, updated_at = NOW() WHERE user_id = $1',
+      [row.user_id, row.paid_balance, row.ai_trial_balance],
+    )
+  }
+
+  async holdAiCoins(userId: string, key: string, most: number, now = new Date()): Promise<number> {
+    return this.withUserTx(userId, async (client) => {
+      const row = await this.ensureLockedAccount(client, userId, now)
+      const hold = holdFor(
+        { aiTrialBalance: row.ai_trial_balance, paidBalance: row.paid_balance },
+        most,
+      )
+      if (hold.trial + hold.paid === 0) return 0
+      row.ai_trial_balance -= hold.trial
+      row.paid_balance -= hold.paid
+      await client.query(
+        `INSERT INTO wallet_ledger (user_id, delta_paid, delta_ai_trial, reason, idempotency_key, created_at)
+         VALUES ($1, $2, $3, 'story_chat_hold', $4, $5)`,
+        [userId, -hold.paid, -hold.trial, key, now],
+      )
+      await this.saveAiBalances(client, row)
+      return hold.trial + hold.paid
+    })
+  }
+
+  async settleAiCoins(
+    userId: string,
+    key: string,
+    used: number,
+    spentOn: 'story_chat' | 'picture' | 'clip' = 'story_chat',
+    now = new Date(),
+  ): Promise<void> {
+    await this.withUserTx(userId, async (client) => {
+      const row = await this.ensureLockedAccount(client, userId, now)
+      const { rows } = await client.query<HoldRow>(`${HOLDS} AND idempotency_key = $2`, [
+        userId,
+        key,
+      ])
+      if (rows[0]) await this.settleHold(client, row, rows[0], used, spentOn)
+    })
+  }
+
+  async giveCoins(gift: CoinGift, now = new Date()): Promise<{ paidBalance: number } | null> {
+    const { from, to, key, price, arrives, refId } = gift
+    return this.withUserTx(from, async (client) => {
+      const actAs = (user: string) =>
+        client.query("SELECT set_config('app.current_user_id',$1,true)", [user])
+      const lock = async (user: string) => {
+        await actAs(user)
+        return this.ensureLockedAccount(client, user, now)
+      }
+      // Always in the same order, so two people giving to each other cannot block one another.
+      const [first, second] = from < to ? [from, to] : [to, from]
+      const locked = { [first]: await lock(first), [second]: await lock(second) }
+      const [giver, creator] = [locked[from], locked[to]]
+      if (!giver || !creator) throw new Error('a present needs two wallets')
+      const move = async (row: AccountRow, delta: number, reason: string) => {
+        await actAs(row.user_id)
+        await client.query(
+          `INSERT INTO wallet_ledger (user_id, delta_paid, reason, idempotency_key, ref_id, created_at)
+           VALUES ($1, $2, $3, $4, $5, $6)`,
+          [row.user_id, delta, reason, `${reason}:${from}:${key}`, refId, now],
+        )
+        row.paid_balance += delta
+        await this.saveAiBalances(client, row)
+      }
+      await actAs(from)
+      const given = await client.query('SELECT 1 FROM wallet_ledger WHERE idempotency_key = $1', [
+        `gift_sent:${from}:${key}`,
+      ])
+      if (given.rowCount) return { paidBalance: giver.paid_balance }
+      if (giver.paid_balance < price) return null
+      await move(giver, -price, 'gift_sent')
+      await move(creator, arrives, 'gift_received')
+      return { paidBalance: giver.paid_balance }
+    })
   }
 
   private async buildSnapshot(
@@ -240,7 +363,7 @@ export class PostgresWalletStore implements WalletStore {
     now: Date,
   ): Promise<WalletSnapshot> {
     const ledgerRes = await client.query<LedgerRow>(
-      `SELECT id, delta_paid, delta_promo, reason, ref_id, created_at
+      `SELECT id, delta_paid, delta_promo, delta_ai_trial, reason, ref_id, created_at
        FROM wallet_ledger
        WHERE user_id = $1
        ORDER BY created_at DESC
@@ -251,6 +374,7 @@ export class PostgresWalletStore implements WalletStore {
       id: r.id,
       deltaPaid: r.delta_paid,
       deltaPromo: r.delta_promo,
+      deltaAiTrial: r.delta_ai_trial,
       reason: r.reason,
       refId: r.ref_id,
       createdAt: r.created_at.toISOString(),
@@ -262,6 +386,7 @@ export class PostgresWalletStore implements WalletStore {
       paidBalance: row.paid_balance,
       promoBalance: row.promo_balance,
       totalBalance: total,
+      aiTrialBalance: row.ai_trial_balance,
       liveMinutesRemaining: Math.floor(total / COIN_COSTS.liveVoicePerMin),
       promoExpiresAt: row.promo_expires_at ? row.promo_expires_at.toISOString() : null,
       canClaimDaily: row.last_checkin_date !== today,
@@ -270,6 +395,10 @@ export class PostgresWalletStore implements WalletStore {
       passActiveUntil:
         row.pass_active_until && row.pass_active_until > now
           ? row.pass_active_until.toISOString()
+          : null,
+      creatorActiveUntil:
+        row.creator_active_until && row.creator_active_until > now
+          ? row.creator_active_until.toISOString()
           : null,
       vip: buildWalletVipView({
         vipLevel: row.vip_level,
@@ -535,6 +664,10 @@ export class PostgresWalletStore implements WalletStore {
         const baseMs = Math.max(now.getTime(), row.pass_active_until?.getTime() ?? 0)
         row.pass_active_until = new Date(baseMs + input.extendPassDays * 86_400_000)
       }
+      if (input.extendCreatorDays) {
+        const baseMs = Math.max(now.getTime(), row.creator_active_until?.getTime() ?? 0)
+        row.creator_active_until = new Date(baseMs + input.extendCreatorDays * 86_400_000)
+      }
 
       const vipDelta = Math.max(0, Math.floor(input.vipPointsDelta ?? 0))
       if (vipDelta > 0) {
@@ -586,7 +719,8 @@ export class PostgresWalletStore implements WalletStore {
              vip_level = $8,
              vip_active_until = $9,
              free_voice_clones_remaining = $10,
-             updated_at = $11
+             updated_at = $11,
+             creator_active_until = $12
          WHERE user_id = $1`,
         [
           input.userId,
@@ -600,6 +734,7 @@ export class PostgresWalletStore implements WalletStore {
           row.vip_active_until,
           row.free_voice_clones_remaining,
           now,
+          row.creator_active_until,
         ],
       )
 

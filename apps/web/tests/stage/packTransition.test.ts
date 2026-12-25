@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { stages } from '../../src/content.ts'
+import { stagesIn } from '../../src/content.ts'
 import {
   getEffectiveTransitionDurationMs,
   MAX_PACK_TRANSITION_MS,
@@ -10,7 +10,7 @@ import {
 describe('PackTransition resolver & prefers-reduced-motion bounds (#36 AI-06)', () => {
   test('resolves a unique <= 1.2s transition for all 5 official stages and supports UGC overrides', () => {
     const styles = new Set<string>()
-    for (const stage of stages) {
+    for (const stage of stagesIn('th')) {
       const cfg = resolvePackTransition(stage.spec.id)
       styles.add(cfg.style)
       expect(getEffectiveTransitionDurationMs(cfg, false)).toBeLessThanOrEqual(

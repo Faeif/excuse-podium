@@ -113,10 +113,13 @@
           "en": "(shakes her head until the mask flies off) I'm the one who cleans that probe! You want me to report MYSELF?"
         }
       },
-      "payoff": {
-        "th": "น้ำผึ้งไม่ขยิบตาแล้ว เธอยืนหน้าไมค์สอนเด็กๆ พันไหมรอบนิ้วทีละคน เสียงชัดทุกคำ หมอพิมพ์พรรณพยักหน้าช้าๆ อย่างภูมิใจ",
-        "en": "Nampueng isn't winking any more. She stands at the mic showing each child how to wrap the floss, every word clear. Dr. Pimpan nods slowly, proud."
-      }
+      "payoff": [
+        {
+          "who": "narrator",
+          "th": "น้ำผึ้งไม่ขยิบตาแล้ว เธอยืนหน้าไมค์สอนเด็กๆ พันไหมรอบนิ้วทีละคน เสียงชัดทุกคำ หมอพิมพ์พรรณพยักหน้าช้าๆ อย่างภูมิใจ",
+          "en": "Nampueng isn't winking any more. She stands at the mic showing each child how to wrap the floss, every word clear. Dr. Pimpan nods slowly, proud."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -143,10 +146,18 @@
           "en": "(an even louder whisper) They want me to turn it off, everyone! My son has NEVER been camera-shy!"
         }
       },
-      "payoff": {
-        "th": "ป้าจุ๋มหันกล้องมาที่ตัวเอง 'ลูกจ๋า แม่ก็ลืมขัดเหมือนกัน' คอมเมนต์หนึ่งเด้งขึ้นมา 'เย็นนี้ผมกลับไปขัดด้วยครับแม่' แกอ่านซ้ำสามรอบ",
-        "en": "Auntie Jum turns the camera on herself. \"Son, I skip it too.\" A comment pops up: \"I'm coming home tonight, Mum. We'll floss together.\" She reads it three times."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ป้าจุ๋มหันกล้องมาที่ตัวเอง) ลูกจ๋า แม่ก็ลืมขัดเหมือนกัน",
+          "en": "(Auntie Jum turns the camera on herself.) Son, I skip it too."
+        },
+        {
+          "who": "narrator",
+          "th": "คอมเมนต์หนึ่งเด้งขึ้นมา 'เย็นนี้ผมกลับไปขัดด้วยครับแม่' แกอ่านซ้ำสามรอบ",
+          "en": "A comment pops up: \"I'm coming home tonight, Mum. We'll floss together.\" She reads it three times."
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-redirect"],
@@ -271,10 +282,13 @@
           "en": "Sure thing, bro! I'll put \"acute inflammation of the pregnancy\". That OK?"
         }
       },
-      "payoff": {
-        "th": "เสียงล้อเปลเงียบกริบ ต๋องวางแก้วน้ำเต็มแก้วไว้ข้างหมอนคุณ ไม่หกสักหยด คุณแม่ของบอสปรบมือให้เขา 'คนนี้เข็นฉันเมื่อวาน นุ่มมาก'",
-        "en": "The wheels are silent. Tong sets a full glass of water by your pillow, not a drop spilled. The boss's mother applauds him. \"He pushed me yesterday. So gentle.\""
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(เสียงล้อเปลเงียบกริบ ต๋องวางแก้วน้ำเต็มแก้วไว้ข้างหมอนคุณ ไม่หกสักหยด คุณแม่ของบอสปรบมือให้เขา) คนนี้เข็นฉันเมื่อวาน นุ่มมาก",
+          "en": "(The wheels are silent. Tong sets a full glass of water by your pillow, not a drop spilled. The boss's mother applauds him.) He pushed me yesterday. So gentle."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -301,10 +315,13 @@
           "en": "WOWWW!!! LIVE BLACKMAIL!!! ON FIRE!!! ...(taps upload) Oops. I've posted it."
         }
       },
-      "payoff": {
-        "th": "พี่ก้องลบสตอรี่เก่าทิ้ง ของใหม่เป็นรูปมือคุณถือช้อนโจ๊ก ไม่มีคำว่าไฟลุก มีแค่ 'หายไวๆ นะครับคุณแม่' แชตทั้งบริษัทส่งดอกไม้มาแทนไมค์",
-        "en": "Kong deletes the old story. The new one shows your hand holding a spoon of congee. No \"on fire\", only \"Get well soon, Mum\". The whole company chat fills with flowers."
-      }
+      "payoff": [
+        {
+          "who": "narrator",
+          "th": "พี่ก้องลบสตอรี่เก่าทิ้ง ของใหม่เป็นรูปมือคุณถือช้อนโจ๊ก ไม่มีคำว่าไฟลุก มีแค่ 'หายไวๆ นะครับคุณแม่' แชตทั้งบริษัทส่งดอกไม้มาแทนไมค์",
+          "en": "Kong deletes the old story. The new one shows your hand holding a spoon of congee. No \"on fire\", only \"Get well soon, Mum\". The whole company chat fills with flowers."
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-xray"],
@@ -429,10 +446,13 @@
           "en": "It's mine... (nods off) ...mine... (snores) ...it's theirs."
         }
       },
-      "payoff": {
-        "th": "เมฆวางถุงกระดาษลงข้างจานคุณ ข้างในเป็นรองเท้าแตะคู่ใหม่ ไซซ์คุณ 'เงินเก็บผมเอง' เขาตื่นเต็มตา 'ไม่ใช่ของฟรีนะ'",
-        "en": "Mek puts a paper bag beside your plate. Inside is a new pair of flip-flops in your size. \"Paid for them myself.\" He's wide awake. \"Not a freebie.\""
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(เมฆวางถุงกระดาษลงข้างจานคุณ ข้างในเป็นรองเท้าแตะคู่ใหม่ ไซซ์คุณ) เงินเก็บผมเอง (เขาตื่นเต็มตา) ไม่ใช่ของฟรีนะ",
+          "en": "(Mek puts a paper bag beside your plate. Inside is a new pair of flip-flops in your size.) Paid for them myself. (He's wide awake.) Not a freebie."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -459,10 +479,13 @@
           "en": "Can't, girl! It's trending, girl! Hashtag JumboTube! FIRE, girl!"
         }
       },
-      "payoff": {
-        "th": "ฝ้ายถอดหมวกกันน็อก พูดช้าๆ เป็นครั้งแรก 'ร้านนี้ถามชื่อลูกค้าทุกคนค่ะ' ไม่มีคำว่าแม่ ไม่มีคำว่าปัง ยอดคนดูกลับเพิ่มขึ้นเท่าตัว",
-        "en": "Fai takes off her helmet and, for the first time, speaks slowly. \"They ask every customer's name here.\" No \"girl\", no \"fire\". The viewer count doubles anyway."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ฝ้ายถอดหมวกกันน็อก พูดช้าๆ เป็นครั้งแรก) ร้านนี้ถามชื่อลูกค้าทุกคนค่ะ (ไม่มีคำว่าแม่ ไม่มีคำว่าปัง ยอดคนดูกลับเพิ่มขึ้นเท่าตัว)",
+          "en": "(Fai takes off her helmet and, for the first time, speaks slowly.) They ask every customer's name here. (No \"girl\", no \"fire\". The viewer count doubles anyway.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-review"],
@@ -587,10 +610,13 @@
           "en": "Well... I did drink half... and another one... and yours from yesterday... just a little."
         }
       },
-      "payoff": {
-        "th": "ต้นกล้ายืนขึ้นข้างเวที สวมนวมข้างเดียวเพราะอีกข้างถือขนมเบื้อง 'ผมสมัครครับโค้ช' เขาพูดเต็มเสียง ไม่มีคำว่านิดเดียว",
-        "en": "Tonkla stands up at ringside, wearing one glove because the other hand holds a crepe. \"Sign me up, Coach.\" Full volume. Not a \"just a little\" in sight."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ต้นกล้ายืนขึ้นข้างเวที สวมนวมข้างเดียวเพราะอีกข้างถือขนมเบื้อง) ผมสมัครครับโค้ช (เขาพูดเต็มเสียง ไม่มีคำว่านิดเดียว)",
+          "en": "(Tonkla stands up at ringside, wearing one glove because the other hand holds a crepe.) Sign me up, Coach. (Full volume. Not a \"just a little\" in sight.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -617,10 +643,13 @@
           "en": "Expose me? NOT okaaay! Everyone, I'm being bullied, it's so toxic! Send hearts!"
         }
       },
-      "payoff": {
-        "th": "เจนนี่หันกล้องมาที่แก้วเวย์ของตัวเอง 'อันนี้โกโก้เย็นค่ะ สี่ช้อน' คอมเมนต์หยุดไปวินาทีหนึ่ง แล้วหัวใจก็ไหลขึ้นมาไม่หยุด",
-        "en": "Jenny points the camera at her own shaker. \"It's iced cocoa. Four spoons.\" The comments stop for a second. Then the hearts start, and they don't stop."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(เจนนี่หันกล้องมาที่แก้วเวย์ของตัวเอง) อันนี้โกโก้เย็นค่ะ สี่ช้อน (คอมเมนต์หยุดไปวินาทีหนึ่ง แล้วหัวใจก็ไหลขึ้นมาไม่หยุด)",
+          "en": "(Jenny points the camera at her own shaker.) It's iced cocoa. Four spoons. (The comments stop for a second. Then the hearts start, and they don't stop.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-jenny"],
@@ -745,10 +774,13 @@
           "en": "On it, bro! (dances) ...I'm tired, bro! (still dancing) ...Now the officer's joined in, bro!"
         }
       },
-      "payoff": {
-        "th": "ส้มจี๊ดเดินไปหาน้าแจ๋วเอง 'หนูเป็นคนซ่อนลูกดอกจ้ะน้า ย่านเด็กน้อยเจ็บ' น้าแจ๋วลูบหัวเธอ แล้วยื่นถุงมือเด็กที่ซื้อเก็บไว้ทั้งกล่องออกมา",
-        "en": "Somjeed walks up to Auntie Jaew herself. \"I hid them. I didn't want a kid getting hurt.\" Auntie Jaew strokes her hair and brings out a whole box of children's gloves she'd bought."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ส้มจี๊ดเดินไปหาน้าแจ๋วเอง) หนูเป็นคนซ่อนลูกดอกจ้ะน้า ย่านเด็กน้อยเจ็บ (น้าแจ๋วลูบหัวเธอ แล้วยื่นถุงมือเด็กที่ซื้อเก็บไว้ทั้งกล่องออกมา)",
+          "en": "(Somjeed walks up to Auntie Jaew herself.) I hid them. I didn't want a kid getting hurt. (Auntie Jaew strokes her hair and brings out a whole box of children's gloves she'd bought.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -775,10 +807,13 @@
           "en": "(over the fair loudspeakers) Everyyyone! The dart booth is threatening a pretty young vendorrr!"
         }
       },
-      "payoff": {
-        "th": "มายด์เดินขึ้นเวทีพร้อมถาดลูกชิ้น 'แจกค่ะ ปาแตกได้หนึ่งไม้ ปาไม่แตกได้สองไม้' ไม้เสียบในมือเธอไม่ได้ชี้หน้าใครแล้ว",
-        "en": "Mind climbs on stage with her tray. \"On the house! One stick if you pop it, two if you don't!\" Her skewer isn't pointing at anyone now."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(มายด์เดินขึ้นเวทีพร้อมถาดลูกชิ้น) แจกค่ะ ปาแตกได้หนึ่งไม้ ปาไม่แตกได้สองไม้ (ไม้เสียบในมือเธอไม่ได้ชี้หน้าใครแล้ว)",
+          "en": "(Mind climbs on stage with her tray.) On the house! One stick if you pop it, two if you don't! (Her skewer isn't pointing at anyone now.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-pinkbox", "c3-meatball"]
@@ -902,10 +937,13 @@
           "en": "Certainly... \"The entire market respects him.\" ...(a question from the father-in-law) ...He's asking why that lady just threw a cabbage."
         }
       },
-      "payoff": {
-        "th": "พีทแปลให้พ่อตาทีละประโยคโดยไม่แต่งเติม พ่อตาฟังจบ แล้วพูดไทยคำเดียวที่ฝึกมาทั้งเดือน 'ลูก' พีทไม่ต้องแปล",
-        "en": "Pete translates it all, line by line, adding nothing. Your father-in-law listens, then says the one Thai word he's been practising all month: \"Luuk.\" My child. Pete doesn't need to translate."
-      }
+      "payoff": [
+        {
+          "who": "narrator",
+          "th": "พีทแปลให้พ่อตาทีละประโยคโดยไม่แต่งเติม พ่อตาฟังจบ แล้วพูดไทยคำเดียวที่ฝึกมาทั้งเดือน 'ลูก' พีทไม่ต้องแปล",
+          "en": "Pete translates it all, line by line, adding nothing. Your father-in-law listens, then says the one Thai word he's been practising all month: \"Luuk.\" My child. Pete doesn't need to translate."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -932,10 +970,13 @@
           "en": "For real? You want to read it? (hands it over) Seventy-two messages, in order. With headings."
         }
       },
-      "payoff": {
-        "th": "แก้วไม่ได้พิมพ์แล้ว เธอยกมือถือให้พ่อดูหน้าจอ พี่สาวตอบกลับมาคำเดียว 'ร้องไห้แล้ว' พ่อโบกมือใส่กล้องด้วยกระทงเบี้ยวๆ ในมือ",
-        "en": "Kaew has stopped typing. She shows her dad the screen. Her sister has sent back one word: \"Crying.\" He waves at the camera, crooked krathong in hand."
-      }
+      "payoff": [
+        {
+          "who": "narrator",
+          "th": "แก้วไม่ได้พิมพ์แล้ว เธอยกมือถือให้พ่อดูหน้าจอ พี่สาวตอบกลับมาคำเดียว 'ร้องไห้แล้ว' พ่อโบกมือใส่กล้องด้วยกระทงเบี้ยวๆ ในมือ",
+          "en": "Kaew has stopped typing. She shows her dad the screen. Her sister has sent back one word: \"Crying.\" He waves at the camera, crooked krathong in hand."
+        }
+      ]
     },
     "secret": {
       "picks": ["c1-noodle", "c3-piak"]
@@ -1059,10 +1100,13 @@
           "en": "Swapping envelopes is fraud, sir or madam! (shouting) I apologise for shouting, sir or madam! (still shouting)"
         }
       },
-      "payoff": {
-        "th": "ปาล์มเดินเข้ามา ล้วงมือเข้าไปในสูท แต่ก่อนจะพูดอะไร ท้องเขาก็ร้อง พลอยหยิบขนมค็อกเทลยัดใส่มือเขา 'กินก่อน แล้วค่อยเล่า'",
-        "en": "Palm steps forward and reaches into his jacket. Before he can speak, his stomach growls. Ploy presses a canapé into his hand. \"Eat first. Then tell us.\""
-      }
+      "payoff": [
+        {
+          "who": "lead",
+          "th": "(ปาล์มเดินเข้ามา ล้วงมือเข้าไปในสูท แต่ก่อนจะพูดอะไร ท้องเขาก็ร้อง พลอยหยิบขนมค็อกเทลยัดใส่มือเขา) กินก่อน แล้วค่อยเล่า",
+          "en": "(Palm steps forward and reaches into his jacket. Before he can speak, his stomach growls. Ploy presses a canapé into his hand.) Eat first. Then tell us."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1089,10 +1133,13 @@
           "en": "Oh-ho! Viewers, a personal question! Manners: zero points! Evening wear: two!"
         }
       },
-      "payoff": {
-        "th": "นกปิดไลฟ์เอง แล้วเรียกทั้งรุ่นมายืนรอบชุดแต่งงาน 'รูปนี้ไม่ต้องลงนะ เก็บไว้ดูกันเอง' พลอยดึงคุณเข้าไปยืนตรงกลางข้างเธอ",
-        "en": "Nok ends the live herself and gathers the whole class round the wedding dress. \"Not for posting. Just for us.\" Ploy pulls you into the middle, next to her."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(นกปิดไลฟ์เอง แล้วเรียกทั้งรุ่นมายืนรอบชุดแต่งงาน) รูปนี้ไม่ต้องลงนะ เก็บไว้ดูกันเอง (พลอยดึงคุณเข้าไปยืนตรงกลางข้างเธอ)",
+          "en": "(Nok ends the live herself and gathers the whole class round the wedding dress.) Not for posting. Just for us. (Ploy pulls you into the middle, next to her.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-gold"],
@@ -1217,10 +1264,13 @@
           "en": "(stands, very straight) Mother, this individual is a good person. Thank you. (sits) ...(texting) that's / all / I've / got"
         }
       },
-      "payoff": {
-        "th": "เฟิร์นลุกขึ้นยืนข้างแม่ ยกแขนรำท่าดอกบัวคลี่โดยไม่พูดอะไร ป้าราตรีมองข้อมือลูกสาว แล้วยกแขนรำตาม ทั้งห้องเงียบจนได้ยินเสียงผ้า",
-        "en": "Fern stands beside her mother and begins the Blooming Lotus without a word. Auntie Ratree looks at her daughter's wrists, then raises her own arms to follow. The room is so quiet you can hear the cloth."
-      }
+      "payoff": [
+        {
+          "who": "narrator",
+          "th": "เฟิร์นลุกขึ้นยืนข้างแม่ ยกแขนรำท่าดอกบัวคลี่โดยไม่พูดอะไร ป้าราตรีมองข้อมือลูกสาว แล้วยกแขนรำตาม ทั้งห้องเงียบจนได้ยินเสียงผ้า",
+          "en": "Fern stands beside her mother and begins the Blooming Lotus without a word. Auntie Ratree looks at her daughter's wrists, then raises her own arms to follow. The room is so quiet you can hear the cloth."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1247,10 +1297,13 @@
           "en": "TWEEEET! Yellow card! The player wants the commentator to be quiet! The crowd is booing! BOOOO!"
         }
       },
-      "payoff": {
-        "th": "กัปตันพากย์เสียงเบาเหมือนสารคดี 'และแล้ว... ดอกบัวก็คลี่' ป้าราตรีหัวเราะครั้งแรกของคืน แล้วตักลูกชิ้นใส่จานเขาสองลูก",
-        "en": "Captain commentates softly, like a nature film. \"And now... the lotus opens.\" Auntie Ratree laughs for the first time tonight, and puts two meatballs on his plate."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(กัปตันพากย์เสียงเบาเหมือนสารคดี) และแล้ว... ดอกบัวก็คลี่ (ป้าราตรีหัวเราะครั้งแรกของคืน แล้วตักลูกชิ้นใส่จานเขาสองลูก)",
+          "en": "(Captain commentates softly, like a nature film.) And now... the lotus opens. (Auntie Ratree laughs for the first time tonight, and puts two meatballs on his plate.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-lotus", "c3-demo"]
@@ -1374,10 +1427,13 @@
           "en": "...No."
         }
       },
-      "payoff": {
-        "th": "เจยืนกลางเวทีโดยไม่มีใครดัน เขาพูดใส่ไมค์สี่คำ 'เพลงนี้ ผมแต่งเอง' แล้วหันมาหาคุณ ยื่นแท่งไฟที่มีชื่อเขาให้หนึ่งแท่ง",
-        "en": "Jay stands centre stage with nobody pushing him. \"I wrote this one,\" he says into the mic. Then he turns and hands you a light stick. It has his name on it."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(เจยืนกลางเวทีโดยไม่มีใครดัน เขาพูดใส่ไมค์สี่คำ) เพลงนี้ ผมแต่งเอง (แล้วหันมาหาคุณ ยื่นแท่งไฟที่มีชื่อเขาให้หนึ่งแท่ง)",
+          "en": "(Jay stands centre stage with nobody pushing him.) I wrote this one. (he says into the mic. Then he turns and hands you a light stick. It has his name on it.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1404,10 +1460,13 @@
           "en": "EVERYONNNE! The artist wants the live OFF! That means a SURPRISE! Share it NOWWW!"
         }
       },
-      "payoff": {
-        "th": "แพรวพูดไมค์โดยไม่ลากเสียง 'ทุกคน คืนนี้มาครบสามสิบคน ขอบคุณนะ' มีคนตะโกนถามว่าครีมเหลือไหม แล้วมือก็ยกขึ้นทั้งดาดฟ้า",
-        "en": "Praew speaks into the mic without the drawl. \"All thirty of you came tonight. Thank you.\" Someone shouts, \"Any of that cream left?\" and hands go up across the rooftop."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(แพรวพูดไมค์โดยไม่ลากเสียง) ทุกคน คืนนี้มาครบสามสิบคน ขอบคุณนะ (มีคนตะโกนถามว่าครีมเหลือไหม แล้วมือก็ยกขึ้นทั้งดาดฟ้า)",
+          "en": "(Praew speaks into the mic without the drawl.) All thirty of you came tonight. Thank you. (Someone shouts, \"Any of that cream left?\" and hands go up across the rooftop.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c1-jay", "c3-duet"]
@@ -1531,10 +1590,13 @@
           "en": "Meeeeeeeeeeow. (the longest on record; a window opens on the twentieth floor)"
         }
       },
-      "payoff": {
-        "th": "ส้มโอเดินผ่านคนห้าสิบคนช้าๆ ให้ลูบหัวทุกคน เด็กชั้นสามที่ไม่ค่อยพูดกับใคร หัวเราะออกมา ผู้จัดการหยุดจดไปครู่หนึ่ง",
-        "en": "Som-O strolls past all fifty residents, letting each one stroke her head. A child from the third floor who hardly speaks laughs out loud. The manager stops writing for a moment."
-      }
+      "payoff": [
+        {
+          "who": "narrator",
+          "th": "ส้มโอเดินผ่านคนห้าสิบคนช้าๆ ให้ลูบหัวทุกคน เด็กชั้นสามที่ไม่ค่อยพูดกับใคร หัวเราะออกมา ผู้จัดการหยุดจดไปครู่หนึ่ง",
+          "en": "Som-O strolls past all fifty residents, letting each one stroke her head. A child from the third floor who hardly speaks laughs out loud. The manager stops writing for a moment."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1561,10 +1623,13 @@
           "en": "Breaking news! Unit 1207 threatens a source! Details after the weather!"
         }
       },
-      "payoff": {
-        "th": "ป้าเพ็ญปิดแท็บเล็ต 'จากหลักฐานที่ป้ามี... แมวตัวนี้มานอนเฝ้ากระถางของสามีป้าทุกบ่ายค่ะ' แล้วแกก็ไม่พูดอะไรต่อ",
-        "en": "Auntie Pen switches off her tablet. \"According to the evidence I hold... that cat sleeps beside my husband's flower pots every afternoon.\" And she says no more."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ป้าเพ็ญปิดแท็บเล็ต) จากหลักฐานที่ป้ามี... แมวตัวนี้มานอนเฝ้ากระถางของสามีป้าทุกบ่ายค่ะ (แล้วแกก็ไม่พูดอะไรต่อ)",
+          "en": "(Auntie Pen switches off her tablet.) According to the evidence I hold... that cat sleeps beside my husband's flower pots every afternoon. (And she says no more.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-candidate"],

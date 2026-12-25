@@ -10,7 +10,6 @@ import {
   formatBytesCompact,
   pollClonedVoiceStatus,
   submitVoiceClone,
-  VOICE_CLONE_COST_COINS,
   VOICE_CLONE_HARD_MAX_SEC,
 } from '../lib/voiceClone.ts'
 import { play } from '../sfx/sfx.ts'
@@ -30,6 +29,8 @@ interface CapturedClip {
 }
 
 const POLL_INTERVAL_MS = 2_500
+/** Shown until the server says what it takes. */
+const DEFAULT_COST_COINS = 50
 
 export function VoiceCloneStudio() {
   const { t, i18n } = useTranslation()
@@ -44,6 +45,7 @@ export function VoiceCloneStudio() {
   const [voiceName, setVoiceName] = useState('')
   const [consentChecked, setConsentChecked] = useState(false)
 
+  const [cost, setCost] = useState(DEFAULT_COST_COINS)
   const [configured, setConfigured] = useState(true)
   const [unauthorized, setUnauthorized] = useState(false)
   const [voices, setVoices] = useState<ClonedVoiceItem[]>([])
@@ -99,6 +101,7 @@ export function VoiceCloneStudio() {
         setUnauthorized(false)
         setConfigured(res.configured)
         setVoices(res.voices)
+        setCost(res.costCoins)
       })
       .catch(() => undefined)
     return () => {
@@ -271,7 +274,7 @@ export function VoiceCloneStudio() {
           setUnauthorized(true)
           setErrorMsg(t('voiceClone.authRequiredNotice'))
         } else if (res.status === 402) {
-          setErrorMsg(t('voiceClone.errorInsufficientCoins', { cost: VOICE_CLONE_COST_COINS }))
+          setErrorMsg(t('voiceClone.errorInsufficientCoins', { cost }))
         } else if (res.refunded) {
           setErrorMsg(t('voiceClone.errorRefunded'))
         } else {
@@ -308,7 +311,7 @@ export function VoiceCloneStudio() {
         <h2 className="font-display text-title font-extrabold text-cream">
           {t('voiceClone.heading')}
         </h2>
-        <Pill tone="marquee">{t('voiceClone.badge')}</Pill>
+        <Pill tone="marquee">{t('voiceClone.badge', { cost })}</Pill>
       </div>
       <p className="text-small text-cream-dim">{t('voiceClone.subtitle')}</p>
 
@@ -507,9 +510,7 @@ export function VoiceCloneStudio() {
         )}
 
         <Button variant="saved" size="lg" disabled={!canSubmit} onClick={() => void handleSubmit()}>
-          {isSubmitting
-            ? t('voiceClone.submitting')
-            : t('voiceClone.submitCta', { cost: VOICE_CLONE_COST_COINS })}
+          {isSubmitting ? t('voiceClone.submitting') : t('voiceClone.submitCta', { cost })}
         </Button>
       </div>
 

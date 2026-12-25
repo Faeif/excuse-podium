@@ -1,8 +1,11 @@
+import { PICTURE_WIDTHS, readOwnAsset } from '@ep/contracts'
 import audioManifestJson from '../audio-manifest.json' with { type: 'json' }
 import manifest from '../manifest.json' with { type: 'json' }
 import sceneSoundJson from '../scene-sound.json' with { type: 'json' }
+import thingsJson from '../things.json' with { type: 'json' }
 
-export type AssetId = keyof typeof manifest
+/** One of the game's pictures, or one somebody brought themselves. */
+export type AssetId = keyof typeof manifest | `own.${string}`
 export type AssetEntry = {
   kind: string
   width: number
@@ -36,7 +39,7 @@ export type AirLayer = { hz: number; gain: number; cycles: number; depth: number
   | { source: 'noise'; filter: 'lowpass' | 'highpass' | 'bandpass'; q: number }
 )
 type ThemeId = keyof typeof sceneSoundJson.themes
-type AirId = keyof typeof sceneSoundJson.air
+export type AirId = keyof typeof sceneSoundJson.air
 
 export const sceneThemes = sceneSoundJson.themes as Record<ThemeId, SceneTheme>
 export const sceneAir = sceneSoundJson.air as Record<AirId, AirLayer[]>
@@ -52,12 +55,17 @@ export const audioManifest: Record<AudioAssetId, AudioAssetEntry> = audioManifes
 >
 
 export const assetIds = Object.keys(manifest) as AssetId[]
-export const hasAsset = (id: string): id is AssetId => id in entries
+export const hasAsset = (id: string): id is AssetId => id in entries || readOwnAsset(id) !== null
 export const hasAudioAsset = (id: string): id is AudioAssetId => id in audioManifest
 
 export const audioAssetUrl = (id: AudioAssetId): string => `/${audioManifest[id].path}`
 
 function sortedRenditions(id: AssetId): readonly (readonly [width: number, path: string])[] {
+  const own = readOwnAsset(id)
+  if (own) {
+    const file = `api/pictures/${own.id.replaceAll('-', '')}/${own.pose}`
+    return PICTURE_WIDTHS[own.kind].map((width) => [width, `${file}-${width}.webp`] as const)
+  }
   return Object.entries(entries[id]?.src ?? {})
     .map(([w, path]) => [Number(w), path] as const)
     .sort(([a], [b]) => a - b)
@@ -80,3 +88,18 @@ export function assetSrcSet(id: AssetId): string {
   if (renditions.length === 0) throw new Error(`asset ${id} has no renditions`)
   return renditions.map(([w, path]) => `/${path} ${w}w`).join(', ')
 }
+
+/** What a thing is usually like when somebody puts it in a place. */
+interface ThingDefaults {
+  /** Percent of the picture's height. */
+  size: number
+  as?: 'paper' | 'phone'
+  flat?: true
+}
+export type ThingGroup = keyof typeof thingsJson
+export const thingGroups = thingsJson as Record<ThingGroup, Record<string, ThingDefaults>>
+export const THING_GROUPS = Object.keys(thingsJson) as ThingGroup[]
+const allThings = Object.assign({}, ...Object.values(thingGroups)) as Record<string, ThingDefaults>
+/** A picture somebody brought themselves is taken for something one can pick up. */
+export const thingDefaults = (asset: string): ThingDefaults =>
+  allThings[asset.replace(/^prop\./, '')] ?? { size: 14 }

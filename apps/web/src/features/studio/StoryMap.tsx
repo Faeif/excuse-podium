@@ -1,7 +1,7 @@
 import { assetUrl } from '@ep/assets'
 import { type CreatedStory, FINISH, type StoryProblem } from '@ep/contracts'
-import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Board, BoardButton } from '../../ui/Board.tsx'
 import { isDrawn } from './library.ts'
 import { type MapNode, mapStory } from './storyMap.ts'
 import { chosen, useStudioContext } from './studioContext.ts'
@@ -23,6 +23,10 @@ function curve(from: MapNode, to: MapNode) {
   return `M${x1},${y1} C${x1 + bend},${y1} ${x2 - bend},${y2} ${x2},${y2}`
 }
 
+const open = ({ id }: MapNode) => ({ tab: 'scenes' as const, scene: id, line: 0 })
+/** A phone shows either the map or what was opened on it. */
+const isDesktop = () => window.matchMedia('(min-width: 64rem)').matches
+
 /** The whole story from left to right. Tapping a scene opens it. */
 export function StoryMap({ problems }: { problems: readonly StoryProblem[] }) {
   const studio = useStudioContext()
@@ -31,14 +35,29 @@ export function StoryMap({ problems }: { problems: readonly StoryProblem[] }) {
   const { nodes, edges, columns, rows } = mapStory(story)
   const at = (id: string) => nodes.find((node) => node.id === id)
   const current = chosen(studio).scene.id
+  const here = at(spot.tab === 'endings' ? FINISH : current)
   const isBroken = (id: string) => problems.some((problem) => problem.at === id)
   const size = {
     width: 2 * EDGE + columns * (WIDTH + GAP_X) - GAP_X,
     height: 2 * EDGE + rows * (HEIGHT + GAP_Y) - GAP_Y,
   }
   return (
-    <nav aria-label={t('map.label')} className="h-26 shrink-0 overflow-auto bg-ink lg:h-52">
-      <div className="relative" style={size}>
+    <Board
+      size={size}
+      current={here && { x: left(here), y: top(here), width: WIDTH, height: HEIGHT }}
+      isSmall={!spot.isWide}
+      className={spot.isWide ? 'flex-1' : 'h-32 shrink-0 lg:h-(--dock) lg:max-h-[70%]'}
+      tools={
+        <BoardButton
+          label={t(spot.isWide ? 'map.shrink' : 'map.grow')}
+          isOn={spot.isWide}
+          onClick={() => goTo({ isWide: !spot.isWide })}
+        >
+          ⤢
+        </BoardButton>
+      }
+    >
+      <nav aria-label={t('map.label')}>
         <svg {...size} aria-hidden="true" className="absolute inset-0 fill-none">
           {edges.map(({ from, to }) => {
             const [start, end] = [at(from), at(to)]
@@ -72,12 +91,12 @@ export function StoryMap({ problems }: { problems: readonly StoryProblem[] }) {
               story={story}
               isCurrent={spot.tab === 'scenes' && node.id === current}
               isBroken={isBroken(node.id)}
-              onOpen={() => goTo({ tab: 'scenes', scene: node.id, line: 0 })}
+              onOpen={() => goTo({ ...open(node), isWide: spot.isWide && isDesktop() })}
             />
           ),
         )}
-      </div>
-    </nav>
+      </nav>
+    </Board>
   )
 }
 
@@ -91,16 +110,11 @@ interface SceneCardProps {
 
 function SceneCard({ node, story, isCurrent, isBroken, onOpen }: SceneCardProps) {
   const { t } = useTranslation('studio')
-  const card = useRef<HTMLButtonElement>(null)
-  useEffect(() => {
-    if (isCurrent) card.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-  }, [isCurrent])
   const index = story.scenes.findIndex(({ id }) => id === node.id)
   const scene = story.scenes[index]
   if (!scene) return null
   return (
     <button
-      ref={card}
       type="button"
       aria-current={isCurrent}
       onClick={onOpen}

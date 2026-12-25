@@ -109,6 +109,8 @@ describe('runtime contracts golden fixtures', () => {
     for (const code of [
       'ROOM_NOT_FOUND',
       'ROOM_FULL',
+      'ROOM_LOCKED',
+      'ROOM_KICKED',
       'INVALID_ROOM_TOKEN',
       'QUOTA_EXCEEDED',
       'ALREADY_VOTED',

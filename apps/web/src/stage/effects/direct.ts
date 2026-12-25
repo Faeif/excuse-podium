@@ -152,9 +152,12 @@ export function direct(beats: readonly SoloBeat[], verdict?: { believed: boolean
     return { effects: wasStrong && isStrong(wanted) ? (ways.at(-1) ?? []) : wanted }
   }
   return beats.map((beat, index) => {
-    const { effects, shots, cut } = beat.stage ?? {}
-    const direction = {
-      ...fromWords(beat, index),
+    const { effects, shots, cut, moves } = beat.stage ?? {}
+    const { opening, ...chosen } = fromWords(beat, index)
+    const direction: Direction = {
+      ...chosen,
+      // An opening shows an empty place, so somebody who moves would not be seen.
+      ...(opening && !moves && { opening }),
       ...(effects && { effects }),
       ...(shots && { shots }),
       ...(cut && { cut }),

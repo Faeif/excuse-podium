@@ -1,10 +1,10 @@
 import { randomUUID } from 'node:crypto'
 import { RoomCode, RoomSnapshot } from '@ep/contracts'
 import { expect, test } from '@playwright/test'
-import spec from '../../../packages/scenarios/stages/rooftop-mookata/stage.json' with {
+import detail from '../../../packages/scenarios/stages/rooftop-mookata/en.json' with {
   type: 'json',
 }
-import detail from '../../../packages/scenarios/stages/rooftop-mookata/th.json' with {
+import spec from '../../../packages/scenarios/stages/rooftop-mookata/stage.json' with {
   type: 'json',
 }
 

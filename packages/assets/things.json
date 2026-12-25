@@ -1,0 +1,518 @@
+{
+  "papers": {
+    "letter-crumpled": {
+      "size": 8,
+      "as": "paper",
+      "flat": true
+    },
+    "envelope-sealed": {
+      "size": 8,
+      "as": "paper"
+    },
+    "diary": {
+      "size": 8,
+      "as": "paper"
+    },
+    "newspaper": {
+      "size": 10,
+      "as": "paper",
+      "flat": true
+    },
+    "receipt": {
+      "size": 8,
+      "as": "paper",
+      "flat": true
+    },
+    "sticky-notes": {
+      "size": 6,
+      "as": "paper",
+      "flat": true
+    },
+    "photo-torn": {
+      "size": 9,
+      "as": "paper",
+      "flat": true
+    },
+    "photo-strip": {
+      "size": 9,
+      "as": "paper",
+      "flat": true
+    },
+    "id-card": {
+      "size": 9,
+      "as": "paper",
+      "flat": true
+    },
+    "ticket-stub": {
+      "size": 9,
+      "as": "paper",
+      "flat": true
+    },
+    "map-folded": {
+      "size": 12,
+      "as": "paper",
+      "flat": true
+    },
+    "blueprint": {
+      "size": 14,
+      "as": "paper"
+    }
+  },
+  "tools": {
+    "magnifier": {
+      "size": 11
+    },
+    "flashlight": {
+      "size": 11
+    },
+    "uv-lamp": {
+      "size": 11
+    },
+    "fingerprint-kit": {
+      "size": 11
+    },
+    "evidence-bag": {
+      "size": 11
+    },
+    "instant-camera": {
+      "size": 10
+    },
+    "notebook": {
+      "size": 10,
+      "as": "paper"
+    },
+    "walkie-talkie": {
+      "size": 10
+    },
+    "tweezers": {
+      "size": 10
+    },
+    "measuring-tape": {
+      "size": 10
+    },
+    "handcuffs": {
+      "size": 10
+    },
+    "case-file": {
+      "size": 10,
+      "as": "paper"
+    },
+    "ghost-meter": {
+      "size": 11
+    },
+    "ghost-bell": {
+      "size": 11
+    },
+    "salt-circle": {
+      "size": 14,
+      "flat": true
+    },
+    "talisman-cloth": {
+      "size": 11
+    },
+    "lantern": {
+      "size": 16
+    },
+    "thermometer-frost": {
+      "size": 18
+    }
+  },
+  "clues": {
+    "flip-flop": {
+      "size": 8
+    },
+    "noodle-cup": {
+      "size": 8
+    },
+    "glasses-broken": {
+      "size": 8
+    },
+    "mug-lipstick": {
+      "size": 8
+    },
+    "sock-odd": {
+      "size": 8
+    },
+    "comb-hair": {
+      "size": 8
+    },
+    "footprints": {
+      "size": 8,
+      "flat": true
+    },
+    "handprint-wet": {
+      "size": 10,
+      "flat": true
+    },
+    "glass-shards": {
+      "size": 6,
+      "flat": true
+    },
+    "red-drink-spill": {
+      "size": 10
+    },
+    "scratches": {
+      "size": 14,
+      "flat": true
+    },
+    "cloth-torn": {
+      "size": 9,
+      "flat": true
+    },
+    "key-ring": {
+      "size": 7
+    },
+    "old-key": {
+      "size": 6
+    },
+    "keycard": {
+      "size": 4,
+      "flat": true
+    },
+    "padlock-broken": {
+      "size": 10
+    },
+    "safe": {
+      "size": 20
+    },
+    "cash-box": {
+      "size": 10
+    },
+    "clock-stopped": {
+      "size": 12,
+      "flat": true
+    },
+    "pocket-watch": {
+      "size": 12
+    },
+    "alarm-clock": {
+      "size": 12
+    },
+    "hourglass": {
+      "size": 12
+    },
+    "wristwatch-broken": {
+      "size": 12
+    },
+    "calendar-page": {
+      "size": 12,
+      "as": "paper",
+      "flat": true
+    }
+  },
+  "devices": {
+    "phone-cracked": {
+      "size": 7,
+      "as": "phone"
+    },
+    "phone-ringing": {
+      "size": 8,
+      "as": "phone"
+    },
+    "cctv-monitor": {
+      "size": 16
+    },
+    "tape-recorder": {
+      "size": 12
+    },
+    "old-radio": {
+      "size": 14
+    },
+    "laptop-open": {
+      "size": 14
+    }
+  },
+  "spooky": {
+    "incense": {
+      "size": 14
+    },
+    "candle-red": {
+      "size": 12
+    },
+    "garland": {
+      "size": 9
+    },
+    "holy-water": {
+      "size": 10
+    },
+    "sacred-thread": {
+      "size": 6
+    },
+    "amulet": {
+      "size": 7
+    },
+    "doll": {
+      "size": 15
+    },
+    "mirror-cracked": {
+      "size": 14
+    },
+    "music-box": {
+      "size": 15
+    },
+    "tv-static": {
+      "size": 22
+    },
+    "spirit-house": {
+      "size": 42
+    },
+    "red-drink-offering": {
+      "size": 15
+    }
+  },
+  "everyday": {
+    "cake-eaten": {
+      "size": 12
+    },
+    "mookata": {
+      "size": 12
+    },
+    "mortar": {
+      "size": 10
+    },
+    "boba": {
+      "size": 10
+    },
+    "durian": {
+      "size": 10
+    },
+    "fried-chicken": {
+      "size": 10
+    },
+    "exam-paper": {
+      "size": 8,
+      "as": "paper",
+      "flat": true
+    },
+    "backpack": {
+      "size": 18
+    },
+    "flask": {
+      "size": 12
+    },
+    "trophy": {
+      "size": 12
+    },
+    "chalk": {
+      "size": 12
+    },
+    "lunch-tray": {
+      "size": 6
+    },
+    "stamp": {
+      "size": 6
+    },
+    "usb-drive": {
+      "size": 4
+    },
+    "shredded-paper": {
+      "size": 10
+    },
+    "contract": {
+      "size": 10,
+      "as": "paper"
+    },
+    "coffee-spill": {
+      "size": 10
+    },
+    "calculator": {
+      "size": 10
+    },
+    "pill-bottle": {
+      "size": 11
+    },
+    "stethoscope": {
+      "size": 11
+    },
+    "xray": {
+      "size": 14,
+      "flat": true
+    },
+    "clipboard": {
+      "size": 11,
+      "as": "paper"
+    },
+    "wheelchair": {
+      "size": 36
+    },
+    "first-aid": {
+      "size": 12
+    },
+    "love-letter": {
+      "size": 11,
+      "as": "paper"
+    },
+    "bouquet": {
+      "size": 16
+    },
+    "ring-box": {
+      "size": 6
+    },
+    "teddy": {
+      "size": 16
+    },
+    "photo-frame": {
+      "size": 11
+    },
+    "chocolate-box": {
+      "size": 11
+    }
+  },
+  "big": {
+    "wardrobe": {
+      "size": 62
+    },
+    "fridge": {
+      "size": 52
+    },
+    "sofa": {
+      "size": 30
+    },
+    "desk": {
+      "size": 34
+    },
+    "bookshelf": {
+      "size": 60
+    },
+    "bed": {
+      "size": 32
+    },
+    "door-ajar": {
+      "size": 66
+    },
+    "vending-machine": {
+      "size": 58
+    },
+    "pinboard": {
+      "size": 26,
+      "flat": true
+    },
+    "cardboard-boxes": {
+      "size": 28
+    },
+    "motorbike": {
+      "size": 32
+    },
+    "wall-phone": {
+      "size": 24,
+      "flat": true
+    },
+    "umbrella": {
+      "size": 26
+    },
+    "trash-bag": {
+      "size": 20
+    },
+    "shovel": {
+      "size": 32
+    },
+    "old-well": {
+      "size": 34
+    },
+    "bonfire": {
+      "size": 22
+    },
+    "suitcase": {
+      "size": 20
+    }
+  },
+  "adventure": {
+    "money-bag": {
+      "size": 11
+    },
+    "diamond-pink": {
+      "size": 7
+    },
+    "gloves-black": {
+      "size": 11
+    },
+    "thief-mask": {
+      "size": 11
+    },
+    "crowbar": {
+      "size": 11
+    },
+    "helmet": {
+      "size": 11
+    },
+    "sword": {
+      "size": 28
+    },
+    "potion": {
+      "size": 15
+    },
+    "crown": {
+      "size": 15
+    },
+    "scroll": {
+      "size": 15,
+      "as": "paper"
+    },
+    "crystal-ball": {
+      "size": 15
+    },
+    "treasure-chest": {
+      "size": 20
+    },
+    "robot-arm": {
+      "size": 18
+    },
+    "ray-gun": {
+      "size": 14
+    },
+    "space-helmet": {
+      "size": 16
+    },
+    "alien-egg": {
+      "size": 20
+    },
+    "red-button": {
+      "size": 10
+    },
+    "hologram": {
+      "size": 14
+    },
+    "microphone": {
+      "size": 14
+    },
+    "spotlight": {
+      "size": 18
+    },
+    "gavel": {
+      "size": 9
+    },
+    "buzzer": {
+      "size": 14
+    },
+    "ballot-box": {
+      "size": 20
+    },
+    "megaphone": {
+      "size": 14
+    },
+    "role-culprit": {
+      "size": 16,
+      "flat": true
+    },
+    "role-witness": {
+      "size": 16,
+      "flat": true
+    },
+    "role-unlucky": {
+      "size": 16,
+      "flat": true
+    },
+    "role-exposer": {
+      "size": 16,
+      "flat": true
+    },
+    "role-helper": {
+      "size": 16,
+      "flat": true
+    },
+    "role-ghost": {
+      "size": 16,
+      "flat": true
+    }
+  }
+}

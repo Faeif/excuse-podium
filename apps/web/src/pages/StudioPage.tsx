@@ -6,10 +6,18 @@ import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useParams, useSearch } from 'wouter'
 import { copyStory, fetchMyStory } from '../features/create/madeStories.ts'
 import { loginPath } from '../features/entry/returnPath.ts'
-import { forgetIdea, readIdea } from '../features/story-chat/chatLog.ts'
+import {
+  forgetChat,
+  forgetIdea,
+  isAboutAnother,
+  readChat,
+  readIdea,
+} from '../features/story-chat/chatLog.ts'
 import { Studio } from '../features/studio/Studio.tsx'
-import { type Opening, readLocalDraft } from '../features/studio/useStudio.ts'
+import { readLocalDraft, withUnsaved } from '../features/studio/unsavedDraft.ts'
+import type { Opening } from '../features/studio/useStudio.ts'
 import { useSession } from '../lib/auth-client.ts'
+import { Bone, Bones } from '../ui/Bones.tsx'
 import { Button, buttonClass, StageFrame } from '../ui/index.ts'
 
 const NEW = 'new'
@@ -23,11 +31,11 @@ async function open(
   copy: BlankCopy,
 ): Promise<Opening> {
   if (id !== NEW) {
-    const saved = await fetchMyStory(id)
-    return { story: saved.draft, saved }
+    return withUnsaved(await fetchMyStory(id))
   }
+  const left = hasIdea || copyOf ? null : readLocalDraft()
+  if (hasIdea || copyOf || (!left && isAboutAnother(readChat(NEW)))) forgetChat(NEW)
   if (copyOf) return { story: await copyStory(copyOf, locale), saved: null }
-  const left = hasIdea ? null : readLocalDraft()
   return { story: left ?? blankStory(locale, copy), saved: null, isBlank: !left }
 }
 
@@ -86,7 +94,7 @@ export function StudioPage() {
       </Notice>
     )
   }
-  if (opening === 'loading') return <Notice text={t('open.loading')} />
+  if (opening === 'loading') return <StudioBones label={t('open.loading')} />
   return (
     <Studio
       key={opening.saved?.id ?? NEW}
@@ -98,6 +106,20 @@ export function StudioPage() {
         navigate(`/create/${next}`, { replace: true })
       }}
     />
+  )
+}
+
+/** The workplace before the story is in it. */
+function StudioBones({ label }: { label: string }) {
+  return (
+    <Bones label={label} className="flex h-dvh flex-col gap-3 bg-ink p-3">
+      <Bone className="h-12 shrink-0" />
+      <span className="flex min-h-0 flex-1 gap-3">
+        <Bone className="w-16 max-md:hidden" />
+        <Bone className="flex-1" />
+        <Bone className="w-80 max-lg:hidden" />
+      </span>
+    </Bones>
   )
 }
 

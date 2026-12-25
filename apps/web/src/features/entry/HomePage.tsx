@@ -15,6 +15,7 @@ import { ACCENT_TAG } from '../catalog/catalogApi.ts'
 import { PosterCard } from '../catalog/PosterCard.tsx'
 import { stockShelf } from '../catalog/recommend.ts'
 import { useCatalog } from '../catalog/useCatalog.ts'
+import { usePlayModes } from '../room-setup/usePlayModes.ts'
 import { readSoloSave } from '../solo/soloSave.ts'
 import { resolveJoinRoomPath } from './joinRoom.ts'
 import { loginPath } from './returnPath.ts'
@@ -36,10 +37,10 @@ const HERO_CAST = [
 const ENTRANCE = { type: 'spring', stiffness: 200, damping: 20 } as const
 
 export function HomePage() {
-  const { t } = useTranslation(['entry', 'common'])
+  const { t } = useTranslation(['entry', 'common', 'lobby'])
+  const { modes } = usePlayModes()
   const copy = t('home', { returnObjects: true })
-  const state = useCatalog()
-  const catalog = state.status === 'ready' ? state.catalog : null
+  const { catalog } = useCatalog()
   const [seed, setSeed] = useState(() => Math.floor(Date.now() / DAY_MS))
   const { unfinished, fresh } = useMemo(
     () => stockShelf(catalog?.items ?? [], readSoloSave, seed),
@@ -88,6 +89,14 @@ export function HomePage() {
               <hr className="border-t-2 border-ink/20" />
               <h2 className="font-display text-label font-bold">{copy.joinHeading}</h2>
               <JoinRoomForm copy={copy} />
+              {modes.includes('online') && (
+                <Link
+                  href="/rooms"
+                  className="inline-flex min-h-11 items-center self-start font-display text-label font-bold underline"
+                >
+                  {t('open.home', { ns: 'lobby' })}
+                </Link>
+              )}
             </motion.section>
             <motion.section
               initial={{ y: 40, opacity: 0 }}

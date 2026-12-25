@@ -76,7 +76,7 @@ export function TwistStage({
   stageTitle?: string
   backdrop?: string
   clockOffsetMs: number
-  onSkip: () => void
+  onSkip?: (() => void) | undefined
 }) {
   const { t } = useTranslation('cards')
   const countdown = useServerCountdown(snapshot.phaseEndsAt, clockOffsetMs)
@@ -87,9 +87,11 @@ export function TwistStage({
       showBackdrop
       backdrop={backdrop}
       footer={
-        <Button variant="secondary" className="ml-auto" onClick={onSkip}>
-          {t('chrome.skip')}
-        </Button>
+        onSkip && (
+          <Button variant="secondary" className="ml-auto" onClick={onSkip}>
+            {t('chrome.skip')}
+          </Button>
+        )
       }
     >
       <div

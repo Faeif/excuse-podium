@@ -5,6 +5,7 @@ import { Button } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
 import { Pill } from '../../ui/Pill.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
+import { changeDoor } from '../apart/roomActions.ts'
 
 export interface ReadinessStripData {
   ok: boolean
@@ -42,6 +43,7 @@ const QUIET_CONTROL = `${CONTROL_CLASS} border-ink-soft bg-ink/80 text-cream opa
 const LOUD_CONTROL = `${CONTROL_CLASS} border-marquee bg-marquee text-ink`
 
 export function HostControlPanel({
+  roomCode,
   snapshot,
   fakeMode,
   soundOn,
@@ -59,6 +61,7 @@ export function HostControlPanel({
 }: HostControlPanelProps) {
   const { t } = useTranslation('host')
   const { t: tCommon } = useTranslation('common')
+  const { t: tLobby } = useTranslation('lobby')
   const [open, setOpen] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
   const [health, setHealth] = useState<ReadinessStripData | null>(null)
@@ -318,9 +321,22 @@ export function HostControlPanel({
 
             {nonHostPlayers.length > 0 && (
               <section className="flex flex-col gap-2 border-t-2 border-ink-soft pt-3">
-                <p className="font-display text-caption font-bold text-cream-dim">
-                  {t('panel.playersHeading')}
-                </p>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="font-display text-caption font-bold text-cream-dim">
+                    {t('panel.playersHeading')}
+                  </p>
+                  <Button
+                    size="sm"
+                    variant={snapshot?.door?.isLocked ? 'primary' : 'secondary'}
+                    aria-pressed={snapshot?.door?.isLocked ?? false}
+                    onClick={async () => {
+                      const isLocked = !snapshot?.door?.isLocked
+                      if (!(await changeDoor(roomCode, { isLocked }))) flash(t('panel.toastError'))
+                    }}
+                  >
+                    {tLobby(snapshot?.door?.isLocked ? 'door.unlock' : 'door.lock')}
+                  </Button>
+                </div>
                 <ul className="flex flex-col gap-1.5">
                   {nonHostPlayers.map((p) => (
                     <li

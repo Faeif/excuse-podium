@@ -11,7 +11,8 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { BrandLogo } from '../../ui/BrandLogo.tsx'
 import { Input } from '../../ui/Field.tsx'
-import { Button, buttonClass, Card, Sticker, Toast } from '../../ui/index.ts'
+import { Button, buttonClass, Card, Sticker } from '../../ui/index.ts'
+import { deviceId } from '../apart/deviceId.ts'
 import { PhoneWaitingView } from './PhoneWaitingView.tsx'
 
 export interface PhoneJoinViewProps {
@@ -47,6 +48,8 @@ const ROOM_CHECK_TIMEOUT_MS = 5000
 
 const KNOWN_ERROR_CODES = new Set([
   'ROOM_FULL',
+  'ROOM_LOCKED',
+  'ROOM_KICKED',
   'ROOM_NOT_FOUND',
   'RATE_LIMITED',
   'BAD_REQUEST',
@@ -209,6 +212,7 @@ export function PhoneJoinView({
           displayName: nickname.trim(),
           preferredRole,
           avatarId: selectedAvatarId,
+          deviceId: deviceId(),
         }),
       })
       if (!res.ok) {
@@ -259,15 +263,24 @@ export function PhoneJoinView({
     )
   }
 
-  if (closedDoor) {
+  const shut = closedDoor ?? (activeErrorCode === 'ROOM_KICKED' ? activeErrorCode : null)
+  if (shut) {
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-4 text-center">
         <Sticker id="sticker.search" size="lg" />
         <p className="font-display text-hero font-black tracking-widest text-marquee">{roomCode}</p>
         <h1 role="alert" className="font-display text-title font-bold text-balance text-cream">
-          {resolveErrorText(closedDoor)}
+          {resolveErrorText(shut)}
         </h1>
-        <Link href="/" className={buttonClass('primary', 'lg')}>
+        {shut === 'ROOM_KICKED' && (
+          <Link href="/rooms" className={buttonClass('primary', 'lg')}>
+            {t('open.home')}
+          </Link>
+        )}
+        <Link
+          href="/"
+          className={buttonClass(shut === 'ROOM_KICKED' ? 'secondary' : 'primary', 'lg')}
+        >
           {t('phone.changeCode')}
         </Link>
       </div>
@@ -301,12 +314,6 @@ export function PhoneJoinView({
         >
           {t('phone.changeCode')}
         </Link>
-
-        <Toast
-          message={activeErrorCode ? resolveErrorText(activeErrorCode) : null}
-          tone="error"
-          onDismiss={() => setErrorCode(null)}
-        />
 
         <form
           id="phone-join-form"
@@ -403,6 +410,14 @@ export function PhoneJoinView({
             {t(`phone.roleHint.${preferredRole}`)}
           </p>
 
+          {activeErrorCode && (
+            <p
+              role="alert"
+              className="rounded-card border-2 border-onair bg-onair/15 px-4 py-3 text-center font-display text-label font-bold text-cream"
+            >
+              {resolveErrorText(activeErrorCode)}
+            </p>
+          )}
           <Button
             type="submit"
             variant="primary"

@@ -1,0 +1,31 @@
+{
+  "title": "Room R301 & the Lab",
+  "tagline": "Deadlines, group work and disaster",
+  "cast": {
+    "ajarn-pae": {
+      "name": "Ajarn Pae",
+      "criterion": "Belief"
+    },
+    "captain-joke": {
+      "name": "Captain Joke",
+      "criterion": "Laughs"
+    },
+    "gossip-queen": {
+      "name": "The Gossip Queen",
+      "criterion": "Drama"
+    }
+  },
+  "situations": {
+    "s1": "Ten minutes left to hand in the 240-229 project, but you never ran git push and the files on your laptop are gone!",
+    "s2": "You screenshotted your rant about the strictest professor and sent it to the class group chat. The professor is in it, and it is too late to unsend!",
+    "s3": "You turn up an hour and a half late for the exam and walk past the professor holding a bubble tea",
+    "s4": "You share your screen on the projector, and your complaints about a teammate pop up right in the middle",
+    "s5": "You copied the report from the internet and left the real author's name on the last page",
+    "s6": "The summary slide of the group project vanishes on stage. You have 15 seconds to save the ending!",
+    "s7": "Autoscaling ran wild, burned all the credits and took the system down in the middle of the demo, right in front of the professor"
+  },
+  "words": {
+    "must": ["flash drive", "Proxmox", "virus", "misunderstanding", "feature", "backup"],
+    "banned": ["forgot", "sorry", "broken", "wrong button", "late", "copied"]
+  }
+}

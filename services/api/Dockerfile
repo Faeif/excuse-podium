@@ -28,17 +28,13 @@ COPY package.json pnpm-workspace.yaml tsconfig.base.json ./
 COPY packages/contracts/package.json ./packages/contracts/package.json
 COPY packages/contracts/src ./packages/contracts/src
 COPY packages/assets/manifest.json ./packages/assets/manifest.json
-COPY packages/i18n/messages/en/library.json ./packages/i18n/messages/en/library.json
-COPY packages/scenarios/package.json ./packages/scenarios/package.json
-COPY packages/scenarios/src ./packages/scenarios/src
-COPY packages/scenarios/catalog ./packages/scenarios/catalog
-COPY packages/scenarios/rules.json ./packages/scenarios/rules.json
-COPY packages/scenarios/spend.json ./packages/scenarios/spend.json
-COPY packages/scenarios/story-chat.json ./packages/scenarios/story-chat.json
-COPY packages/scenarios/comment-filter.json ./packages/scenarios/comment-filter.json
-COPY packages/scenarios/deck ./packages/scenarios/deck
-COPY packages/scenarios/prompts ./packages/scenarios/prompts
-COPY packages/scenarios/stages ./packages/scenarios/stages
+# What clips and drawings can start from.
+COPY packages/assets/public/files/backdrop ./packages/assets/public/files/backdrop
+COPY packages/assets/public/files/character ./packages/assets/public/files/character
+COPY packages/assets/public/files/avatar ./packages/assets/public/files/avatar
+COPY packages/assets/public/files/cast ./packages/assets/public/files/cast
+COPY packages/i18n/messages ./packages/i18n/messages
+COPY packages/scenarios ./packages/scenarios
 COPY services/api/package.json services/api/tsconfig.json ./services/api/
 COPY services/api/src ./services/api/src
 

@@ -1,0 +1,11 @@
+{
+  "free": { "stories": 3, "pictures": 20, "moves": 10, "connectorEdits": 100, "styles": 0 },
+  "member": { "stories": 20, "pictures": 200, "moves": 100, "connectorEdits": 1000, "styles": 0 },
+  "creator": {
+    "stories": null,
+    "pictures": 2000,
+    "moves": 1000,
+    "connectorEdits": null,
+    "styles": 4
+  }
+}

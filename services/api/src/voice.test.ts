@@ -116,9 +116,9 @@ describe('Voice capture routes (#25 AI-02)', () => {
       sttConfig: { context: { terms: string[] } }
     }
     expect(body.expiresInSeconds).toBe(60)
-    // Auto-seeded from packages/scenarios/stages/classroom-r301/th.json
     expect(body.sttConfig.context.terms).toContain('custom-term')
     expect(body.sttConfig.context.terms).toContain('แฟลชไดรฟ์')
+    expect(body.sttConfig.context.terms).toContain('flash drive')
     expect(body.sttConfig.context.terms).toContain('Proxmox')
   })
 

@@ -3,13 +3,11 @@ import {
   CLONE_PREVIEW_PRESETS,
   evaluateClipQuality,
   formatBytesCompact,
-  VOICE_CLONE_COST_COINS,
   VOICE_CLONE_MAX_BYTES,
 } from '../../src/lib/voiceClone.ts'
 
 describe('voiceClone UX helpers', () => {
   it('flags oversized, too-long, too-short, and too-quiet clips before charging coins', () => {
-    expect(VOICE_CLONE_COST_COINS).toBe(50)
     expect(evaluateClipQuality({ durationSec: 20, sizeBytes: 120_000, peakLevel: 0.4 })).toBe(
       'good',
     )

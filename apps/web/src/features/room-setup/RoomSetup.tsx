@@ -1,6 +1,8 @@
 import type { AssetId } from '@ep/assets'
 import {
+  OWN_SCREEN_SPEAKERS,
   type PlayMode,
+  type RoomDoor,
   type RoomPacing,
   type RoomScoring,
   type RoundFlow,
@@ -13,9 +15,10 @@ import { normalizeLocale, SUPPORTED_LOCALES } from '@ep/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation } from 'wouter'
-import { stages, stageViewFor } from '../../content.ts'
+import { stagesIn, stageViewFor } from '../../content.ts'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
+import { DoorSettings } from '../apart/DoorSettings.tsx'
 import { loginPath } from '../entry/returnPath.ts'
 import { FlowEditor } from './FlowEditor.tsx'
 import { defaultFlow, defaultTurnOrder } from './flow.ts'
@@ -27,6 +30,7 @@ import { usePlayModes } from './usePlayModes.ts'
 
 /** Playing alone needs no room, so it is not offered here. */
 type RoomPlayMode = Exclude<PlayMode, 'solo'>
+const ROOM_MODES: readonly RoomPlayMode[] = ['online', 'party']
 
 const MODE = {
   party: {
@@ -140,11 +144,18 @@ export function RoomSetup({
     createdEpisode?.text.locale ?? normalizeLocale(i18n.language),
   )
   const { modes: allModes, configError } = usePlayModes()
-  const modes = allModes.filter((mode) => mode !== 'solo')
-  const [selectedMode, setMode] = useState<RoomPlayMode>('party')
+  const modes = ROOM_MODES.filter((mode) => allModes.includes(mode))
+  const [selectedMode, setMode] = useState<RoomPlayMode>('online')
   const mode = modes.includes(selectedMode) ? selectedMode : modes[0]
   const [chosenFlow, setChosenFlow] = useState<RoundFlow>()
-  const [turnOrder, setTurnOrder] = useState<TurnOrder>(defaultTurnOrder)
+  const [chosenOrder, setTurnOrder] = useState<TurnOrder>()
+  const isApart = mode === 'online'
+  const turnOrder = chosenOrder ?? (isApart ? 'together' : defaultTurnOrder)
+  const [door, setDoor] = useState<RoomDoor>({
+    maxPeople: OWN_SCREEN_SPEAKERS,
+    isListed: false,
+    isLocked: false,
+  })
   const [scoring, setScoring] = useState<RoomScoring>()
   const [pacing, setPacing] = useState<RoomPacing>()
   const [status, setStatus] = useState<SubmitState>('idle')
@@ -170,9 +181,10 @@ export function RoomSetup({
         turnOrder,
         scoring,
         pacing,
+        ...(isApart && { maxPeople: door.maxPeople, isListed: door.isListed }),
       })
       if (!active.current) return
-      if (result.status === 'created') navigate(`/room/${result.roomCode}`)
+      if (result.status === 'created') navigate(`/${isApart ? 'j' : 'room'}/${result.roomCode}`)
       else setStatus(result.status)
     } catch {
       if (active.current) setStatus('unknown')
@@ -182,7 +194,8 @@ export function RoomSetup({
   }
 
   const createdStage =
-    createdEpisode && stageViewFor({ stageId: initialStage, customEpisode: createdEpisode })
+    createdEpisode && stageViewFor({ stageId: initialStage, customEpisode: createdEpisode, locale })
+  const stages = stagesIn(i18n.language)
   const options = createdStage ? [createdStage, ...stages] : stages
   const stage = options.find(({ spec }) => spec.id === stageId)
 
@@ -201,6 +214,14 @@ export function RoomSetup({
         <div className="flex min-w-0 flex-col gap-5 @min-[52rem]:col-start-1 @min-[52rem]:row-span-2 @min-[52rem]:row-start-1">
           {modes.length > 1 && <ModeCards modes={modes} selected={mode} select={setMode} />}
           <div className="overflow-hidden rounded-card border-2 border-cream/20 bg-ink-soft">
+            {isApart && (
+              <div className="border-b-2 border-cream/10 px-4 py-3">
+                <DoorSettings
+                  door={door}
+                  onChange={(change) => setDoor((before) => ({ ...before, ...change }))}
+                />
+              </div>
+            )}
             <SettingRow
               label={t('turnOrder.label', { ns: 'entry' })}
               choices={[

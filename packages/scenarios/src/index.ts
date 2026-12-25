@@ -1,3 +1,7 @@
+export * from './clip.ts'
+export * from './community.ts'
+export * from './draw.ts'
+
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -13,9 +17,13 @@ import {
 } from '@ep/contracts'
 import { z } from 'zod'
 
+export * from './cases.ts'
 export * from './catalog.ts'
 export * from './catalogRoom.ts'
+export * from './penNames.ts'
+export * from './plans.ts'
 export * from './prompts.ts'
+export * from './skills.ts'
 export * from './soloStory.ts'
 export * from './spend.ts'
 export * from './storyChat.ts'
@@ -95,8 +103,10 @@ export function loadScenarios(dir = SCENARIOS_DIR): Scenarios {
       }
     }
   }
-  const missingSource = stages.filter((s) => !s.content.th).map((s) => s.spec.id)
-  if (missingSource.length) errors.push(`missing source locale th: ${missingSource.join(', ')}`)
+  for (const { spec, content } of stages) {
+    const missing = LOCALES.filter((locale) => !content[locale])
+    if (missing.length) errors.push(`stage ${spec.id}: no text in ${missing.join(', ')}`)
+  }
   if (errors.length) throw new Error(errors.join('\n'))
   return {
     rules: readJson(GameRules, join(dir, 'rules.json')),

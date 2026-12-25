@@ -1,21 +1,31 @@
 import { randomUUID } from 'node:crypto'
-import { SavedStory, SoloTurnResponse, StoryCard, StoryPlays, StoryPoster } from '@ep/contracts'
+import {
+  SavedStory,
+  SoloTurnResponse,
+  StoryCard,
+  StoryPlays,
+  StoryPoster,
+  voiceName,
+} from '@ep/contracts'
 import { Hono } from 'hono'
 import { Pool } from 'pg'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
+import { withUserScope } from '../src/adapters/postgres.ts'
 import { runMigrations } from '../src/db/migrate.ts'
 import { parseApiEnv } from '../src/lib/env.ts'
 import { AppError } from '../src/lib/errors.ts'
 import { deleteAllUserAccountData } from '../src/routes/account.ts'
+import { registerAgeRoutes } from '../src/routes/age.ts'
 import {
   createdStorySource,
   findPartyStory,
-  MAX_STORIES_PER_USER,
+  findPublishedStory,
   registerCreatedStoryRoutes,
 } from '../src/routes/createdStories.ts'
 import { registerSoloRoutes } from '../src/routes/solo.ts'
 
 const url = process.env.TEST_DATABASE_URL
+const ROOM = { busy: 3, others: 50 }
 const local = url && ['localhost', '127.0.0.1'].includes(new URL(url).hostname)
 
 const story = (title = 'เค้กวันเกิดแม่') => ({
@@ -48,7 +58,12 @@ const story = (title = 'เค้กวันเกิดแม่') => ({
 
 describe.skipIf(!local)('stories people make', () => {
   const pool = new Pool({ connectionString: url, max: 5 })
-  const [owner, other, busy] = [randomUUID(), randomUUID(), randomUUID()]
+  const [owner, other, busy, young] = Array.from({ length: 4 }, () => randomUUID()) as [
+    string,
+    string,
+    string,
+    string,
+  ]
   const getUserId = async (req: Request) => req.headers.get('user')
   const app = new Hono<{ Variables: { requestId: string } }>()
   app.onError((error, c) => {
@@ -59,8 +74,18 @@ describe.skipIf(!local)('stories people make', () => {
     pool,
     getAuthUserId: getUserId,
     createEnabled: true,
-    whyNot: async ({ tagline }) => (tagline === 'ห้ามผ่าน' ? 'sexual' : null),
+    limitsOf: async (user) => ({
+      stories: user === busy ? ROOM.busy : ROOM.others,
+      pictures: 1,
+      moves: 1,
+      connectorEdits: 1,
+      styles: 0,
+    }),
+    whyNot: async ({ tagline, adult }) =>
+      tagline === 'ห้ามผ่าน' ? 'sexual' : tagline === 'เมามาก' && !adult ? 'adult' : null,
+    clearPictures: async () => [],
   })
+  registerAgeRoutes(app, { pool, getUserId })
   registerSoloRoutes(app, {
     env: parseApiEnv({
       NODE_ENV: 'test',
@@ -107,7 +132,7 @@ describe.skipIf(!local)('stories people make', () => {
     await runMigrations(pool)
   })
   afterAll(async () => {
-    for (const user of [owner, other, busy]) await deleteAllUserAccountData(pool, user)
+    for (const user of [owner, other, busy, young]) await deleteAllUserAccountData(pool, user)
     await pool.end()
   })
 
@@ -242,12 +267,71 @@ describe.skipIf(!local)('stories people make', () => {
 
   test('bad input and too many stories are refused', async () => {
     expect((await call(owner, 'POST', 'my-stories', { title: 'x' })).status).toBe(400)
-    const keys = Array.from({ length: MAX_STORIES_PER_USER + 2 }, () => randomUUID())
+    const keys = Array.from({ length: ROOM.busy + 2 }, () => randomUUID())
     const statuses: number[] = []
     for (const key of keys)
       statuses.push((await call(busy, 'POST', 'my-stories', story(), key)).status)
-    expect(statuses.filter((status) => status === 201)).toHaveLength(MAX_STORIES_PER_USER)
+    expect(statuses.filter((status) => status === 201)).toHaveLength(ROOM.busy)
     expect(statuses.at(-1)).toBe(409)
+  })
+
+  test('a story for adults opens only for someone who said they are 18', async () => {
+    const born = (user: string, date: string) => call(user, 'PUT', 'age', { born: date })
+    const wild = { ...story(), tagline: 'เมามาก', remix: true }
+    const { id, slug } = await save(wild)
+    await playDraft(slug)
+    const refused = await publish(id)
+    expect([refused.status, await refused.json()]).toEqual([422, { error: 'ADULTS_ONLY' }])
+
+    await call(owner, 'PUT', `my-stories/${id}`, { ...wild, adult: true })
+    expect((await publish(id)).status).toBe(403)
+    expect(await (await born(owner, '1990-05-01')).json()).toEqual({ age: 'adult' })
+    expect((await publish(id)).status).toBe(200)
+
+    const poster = await (await call('', 'GET', `shared-stories/${slug}`)).json()
+    expect(StoryPoster.parse(poster)).toMatchObject({ adult: true, party: false })
+    expect(await findPartyStory(pool, slug)).toBeNull()
+
+    const thisYear = new Date().getFullYear()
+    expect((await born(young, `${thisYear + 1}-01-01`)).status).toBe(400)
+    expect(await (await born(young, `${thisYear - 15}-01-01`)).json()).toEqual({ age: 'minor' })
+    expect(await (await born(young, '1990-01-01')).json()).toEqual({ age: 'minor' })
+    for (const user of ['', young, other]) {
+      const { status, body } = await turn(user, slug, { kind: 'start' })
+      expect([status, body]).toEqual([403, { error: 'ADULTS_ONLY' }])
+    }
+    expect((await call(young, 'GET', `solo/${slug}/copy`)).status).toBe(403)
+    expect((await turn(owner, slug, { kind: 'start' })).status).toBe(200)
+
+    await deleteAllUserAccountData(pool, young)
+    expect(await (await call(young, 'GET', 'age')).json()).toEqual({ age: 'unknown' })
+  })
+
+  test('a story speaks with a voice its creator cloned, for as long as they keep it', async () => {
+    const clone = (user: string) =>
+      withUserScope(pool, user, async (db) => {
+        const id = randomUUID()
+        const insert = `INSERT INTO cloned_voices (voice_id,user_id,name,status) VALUES ($1,$2,'ฉัน','ready')`
+        await db.query(insert, [id, user])
+        return id
+      })
+    const voiced = async (voice: string) => {
+      const [mom] = story().cast
+      const { id, slug } = await save({ ...story(), cast: [{ ...mom, voice: voiceName(voice) }] })
+      await playDraft(slug)
+      expect((await publish(id)).status).toBe(200)
+      return slug
+    }
+    const mine = await clone(owner)
+    const slug = await voiced(mine)
+    expect((await findPublishedStory(pool, slug))?.voices).toEqual([mine])
+    const borrowed = await voiced(await clone(other))
+    expect((await findPublishedStory(pool, borrowed))?.voices).toEqual([])
+
+    await withUserScope(pool, owner, (db) =>
+      db.query('DELETE FROM cloned_voices WHERE voice_id=$1', [mine]),
+    )
+    expect((await findPublishedStory(pool, slug))?.voices).toEqual([])
   })
 
   test('deleting the account takes the stories along', async () => {

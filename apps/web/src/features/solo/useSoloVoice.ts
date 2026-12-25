@@ -1,36 +1,86 @@
 import type { SoloBeat } from '@ep/contracts'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { HostAudioMixer } from '../../sfx/mixer.ts'
 import { isMuted } from '../../sfx/sfx.ts'
-import { soloVoiceUrl } from './soloApi.ts'
+import type { VoiceRoom } from '../../sfx/voiceRoom.ts'
+import { createLineHolder } from './heldLine.ts'
+
+interface HowHeard {
+  room: VoiceRoom | undefined
+  /** Where the speaker stands, from -1 to 1. */
+  pan: number
+  /** How long before its end the next line may start. */
+  overlapMs: number
+  /** What will be heard after this line, to have it ready. */
+  upNext: string | undefined
+}
+
+/** Answers that come at once need no thinking. */
+const THINK_AFTER_MS = 350
 
 /** Reads each line out loud as it comes up, and says when it has been heard to the end. */
-export function useSoloVoice(beat: SoloBeat | undefined) {
+export function useSoloVoice(beat: SoloBeat | undefined, how: HowHeard) {
   const [mixer] = useState(() => new HostAudioMixer())
+  const [holder] = useState(createLineHolder)
   const [soundOn, setSoundOn] = useState(() => !isMuted())
   const [finished, setFinished] = useState<{ beat: SoloBeat; heardAll: boolean }>()
   const isVoiced = soundOn && beat?.voice !== undefined
   const isSpeaking = isVoiced && finished?.beat !== beat
   const isHeard = finished?.beat === beat && finished?.heardAll === true
+  const latest = useRef(how)
+  const thinking = useRef<ReturnType<typeof setTimeout>>(undefined)
+  useEffect(() => {
+    latest.current = how
+  })
 
   useEffect(() => {
     mixer.setMuted(isMuted())
     mixer.setPhase('STORY')
-    return () => mixer.dispose()
-  }, [mixer])
+    return () => {
+      clearTimeout(thinking.current)
+      holder.drop()
+      mixer.dispose()
+    }
+  }, [mixer, holder])
 
   useEffect(() => {
-    if (!beat?.voice || !soundOn) return
+    if (!beat || !soundOn) return
+    clearTimeout(thinking.current)
+    const { room, pan, overlapMs, upNext } = latest.current
+    const getReady = () => {
+      if (upNext) holder.fetchAhead(upNext)
+    }
+    if (!beat.voice) {
+      mixer.stopVoice()
+      return getReady()
+    }
     let current = true
-    void mixer.playVoiceStream(soloVoiceUrl(beat.voice)).then((heardAll) => {
+    const heard = mixer.playVoiceStream(holder.take(beat.voice), {
+      room,
+      pan,
+      overlapMs,
+      onArrived: () => current && getReady(),
+    })
+    void heard.then((heardAll) => {
       if (current) setFinished({ beat, heardAll })
     })
     return () => {
       current = false
       mixer.stopVoice()
     }
-  }, [beat, mixer, soundOn])
+  }, [beat, mixer, holder, soundOn])
 
+  /** The listener mumbles while making up their mind. */
+  const think = useCallback(
+    (voice: string | undefined) => {
+      if (!voice || !soundOn) return
+      thinking.current = setTimeout(() => {
+        const { room, pan } = latest.current
+        void mixer.playVoiceStream(holder.take(voice), { room, pan })
+      }, THINK_AFTER_MS)
+    },
+    [mixer, holder, soundOn],
+  )
   const toggleSound = () => setSoundOn(!mixer.toggleMute())
   const getVoiceRmsLevel = useCallback(() => mixer.getVoiceRmsLevel(), [mixer])
   const hush = useCallback(() => mixer.stopVoice(), [mixer])
@@ -47,6 +97,7 @@ export function useSoloVoice(beat: SoloBeat | undefined) {
     isHeard,
     getVoiceRmsLevel,
     hush,
+    think,
     setListening,
   }
 }

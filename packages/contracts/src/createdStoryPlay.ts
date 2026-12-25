@@ -1,51 +1,168 @@
-import { checkStory, StoryGraph, TooManyStatesError } from './branchingStory.ts'
+import {
+  advanceStory,
+  BOND_LIMIT,
+  checkStory,
+  findNode,
+  possibleInputs,
+  StoryGraph,
+  startStory,
+  TooManyStatesError,
+} from './branchingStory.ts'
 import {
   type CreatedEnding,
   type CreatedScene,
   type CreatedStory,
   FINISH,
+  isOpen,
   optionsOf,
   type StoryCondition,
+  type StoryDeal,
   type StoryOutcome,
+  thingsHere,
+  thingsIn,
 } from './createdStory.ts'
+import { beenFlag, doneFlag, goneFlag } from './item.ts'
+import { canTake, type StoryThing } from './thing.ts'
 
 /** Every way through is tried on the creator's own device, so stop before it gets slow. */
 const MAX_STATES_TRIED = 20_000
+/** Somebody who answers at random may walk around in a story for a long time. */
+const MAX_ROUNDS = 20
 
 const nodeFor = (target: string) => (target === FINISH ? FINISH : `s-${target}`)
 
 function toCondition(when: StoryCondition | undefined) {
-  if (!when || when.meters.length + when.picked.length === 0) return undefined
+  if (!when || isOpen(when)) return undefined
   return {
     ...(when.meters.length > 0 && {
       allBonds: when.meters.map(({ id, min, max }) => ({ who: id, min, max })),
     }),
     ...(when.picked.length > 0 && { allFlags: when.picked.map((id) => `p-${id}`) }),
+    ...(when.found?.length && { allClues: when.found }),
   }
 }
 
-function sceneNodes(scene: CreatedScene, remembered: ReadonlySet<string>) {
+/** A player may look around in a scene or not. Trying every way through has to try both. */
+function searchNodes({ id, things = [] }: CreatedScene, wanted: ReadonlySet<string>, next: string) {
+  const nodes = things.filter((thing) => wanted.has(thing.id))
+  const nodeOf = (index: number) => (nodes[index] ? `f-${id}-${index}` : next)
+  return {
+    first: nodeOf(0),
+    nodes: nodes.map((thing, index) => ({
+      id: nodeOf(index),
+      kind: 'choice',
+      prompt: '?',
+      options: [
+        { label: '+', effect: { clue: thing.id }, next: nodeOf(index + 1) },
+        { label: '-', next: nodeOf(index + 1) },
+      ],
+    })),
+  }
+}
+
+/** What it takes to make a deal: whatever the story asks for, the goods, the money, and only once. */
+function dealCondition({ id, wants, price, needs }: StoryDeal) {
+  const { allBonds = [], allClues = [], ...asked } = toCondition(needs) ?? {}
+  const paid = price ? [{ who: price.meter, min: price.amount - BOND_LIMIT, max: undefined }] : []
+  const bonds = [...allBonds, ...paid]
+  const clues = [...allClues, ...(wants ? [wants] : [])]
+  return {
+    ...asked,
+    ...(bonds.length > 0 && { allBonds: bonds }),
+    ...(clues.length > 0 && { allClues: clues }),
+    noFlags: [doneFlag(id), ...(wants ? [goneFlag(wants)] : [])],
+  }
+}
+
+function dealNode(deal: StoryDeal, here: string, goTo: (scene: string) => string) {
+  const { id, who, wants, price, gives, byTalk, change = {}, reply, next } = deal
+  const paid = price && { [price.meter]: (change[price.meter] ?? 0) - price.amount }
+  return {
+    id,
+    who,
+    wants,
+    price,
+    gives,
+    byTalk,
+    needs: dealCondition(deal),
+    reply,
+    effect: {
+      bond: { ...change, ...paid },
+      clue: gives,
+      flags: [doneFlag(id), ...(wants ? [goneFlag(wants)] : [])],
+    },
+    next: next ? goTo(next) : here,
+  }
+}
+
+/** Somebody who tries every way through also uses every tool on everything. */
+const hiddenFinds = (things: readonly StoryThing[], here: string) =>
+  things.flatMap(({ hidden }) =>
+    hidden
+      ? [
+          {
+            effect: { clue: hidden.gives, flags: [`o-${hidden.gives}`] },
+            needs: {
+              noFlags: [`o-${hidden.gives}`],
+              ...(hidden.with && { allClues: [hidden.with] }),
+            },
+            next: here,
+          },
+        ]
+      : [],
+  )
+
+interface Remembered {
+  /** Where one can walk to from a place on the map. */
+  ways: readonly { place: string; needs?: ReturnType<typeof toCondition>; next: string }[]
+  tries: boolean
+  /** The node a scene is entered through. */
+  goTo: (scene: string) => string
+  things: readonly StoryThing[]
+  picks: ReadonlySet<string>
+  /** Things to look for on the way; none while somebody really plays. */
+  searches: ReadonlySet<string>
+}
+
+function sceneNodes(
+  scene: CreatedScene,
+  { picks: remembered, searches, ways, tries, goTo, things }: Remembered,
+) {
   const { id, lines, after } = scene
   const place = `s-${id}`
-  const opening = { id: place, kind: 'scene', place, lines }
-  if (after.kind === 'go') return [{ ...opening, next: nodeFor(after.next) }]
+  const onward = after.kind === 'go' ? goTo(after.next) : `q-${id}`
+  const search = searchNodes(scene, searches, onward)
+  const isOnMap = ways.some((way) => way.place === place)
+  const been = isOnMap && !tries ? { effect: { flag: beenFlag(id) } } : {}
+  const opening = { id: place, kind: 'scene', place, lines, ...been, next: search.first }
+  if (after.kind === 'go') return [opening, ...search.nodes]
   const outcome = ({ change, reply, next }: StoryOutcome, picked?: string) => ({
     effect: {
       bond: change ?? {},
       ...(picked && remembered.has(picked) && { flag: `p-${picked}` }),
     },
     reply,
-    next: nodeFor(next),
+    next: goTo(next),
   })
   const say = after.say && {
     to: after.say.to,
     believed: outcome(after.say.believed),
     doubted: outcome(after.say.doubted),
   }
-  const question = { id: `q-${id}`, prompt: after.prompt, place }
+  const here = `q-${id}`
+  const finds = tries ? hiddenFinds(things, here) : []
+  const question = {
+    id: here,
+    prompt: after.prompt,
+    place,
+    ...(scene.deals?.length && { deals: scene.deals.map((deal) => dealNode(deal, here, goTo)) }),
+    ...(isOnMap && { ways: ways.filter((way) => way.place !== place) }),
+    ...(finds.length > 0 && { finds }),
+  }
   return [
-    { ...opening, next: question.id },
-    after.options.length === 0
+    opening,
+    ...search.nodes,
+    after.options.length === 0 && say
       ? { ...question, ...say, kind: 'speak' }
       : {
           ...question,
@@ -87,28 +204,68 @@ function finishGate(endings: readonly CreatedEnding[]) {
   return { id: FINISH, kind: 'gate', routes: tried.slice(0, last), otherwise }
 }
 
-/** Turns a story without problems into the graph every story is played from. */
-export function compileCreatedStory(story: CreatedStory): StoryGraph {
-  const { title, scenes, endings, cast, meters } = story
+/** Coming back to a place, one does not hear the same story again. */
+const wayNode = ({ id, after }: CreatedScene) => ({
+  id: `w-${id}`,
+  kind: 'gate',
+  routes: after.kind === 'ask' ? [{ when: { flag: beenFlag(id) }, next: `q-${id}` }] : [],
+  otherwise: `s-${id}`,
+})
+
+/** Turns a story without problems into the graph every story is played from. `tries` is for playing it without a player. */
+export function compileCreatedStory(story: CreatedStory, tries = false): StoryGraph {
+  const { title, scenes, endings, cast, meters, items = [], map = [] } = story
+  const visited = scenes.filter(({ id }) => map.some((place) => place.scene === id))
   const conditions = [
     ...endings.map(({ when }) => when),
     ...scenes.flatMap(optionsOf).map(({ needs }) => needs),
+    ...scenes.flatMap(({ deals = [] }) => deals).map(({ needs }) => needs),
+    ...map.map(({ needs }) => needs),
   ]
-  const remembered = new Set(conditions.flatMap((when) => when?.picked ?? []))
+  const used = [
+    ...conditions.flatMap((when) => when?.found ?? []),
+    ...scenes.flatMap(({ deals = [] }) => deals).flatMap(({ wants }) => wants ?? []),
+    ...thingsIn(story).flatMap(({ hidden }) => hidden?.with ?? []),
+  ]
+  const goTo = (scene: string) =>
+    !tries && visited.some(({ id }) => id === scene) ? `w-${scene}` : nodeFor(scene)
+  const remembered = {
+    tries,
+    goTo,
+    ways: map.map(({ scene, needs }) => ({
+      place: `s-${scene}`,
+      needs: toCondition(needs),
+      next: goTo(scene),
+    })),
+    picks: new Set(conditions.flatMap((when) => when?.picked ?? [])),
+    searches: new Set(tries ? used : []),
+  }
   const finales = endings.map((ending) => endingNodes(ending, scenes.at(-1)?.backdrop ?? ''))
   return StoryGraph.parse({
     id: 'created',
     title,
     cast: cast.map(({ about, ...member }) => ({ ...member, want: about, bond: 0 })),
     places: [
-      ...scenes.map(({ id, name, backdrop }) => ({ id: `s-${id}`, name: name || title, backdrop })),
+      ...scenes.map((scene) => ({
+        id: `s-${scene.id}`,
+        name: scene.name || title,
+        backdrop: scene.backdrop,
+        things: thingsHere(story, scene),
+      })),
       ...finales.map(({ place }) => place),
     ],
     meters,
-    clues: [],
+    clues: [...thingsIn(story).filter(canTake), ...items].map(({ id, name }) => ({
+      id,
+      text: name || id,
+    })),
+    ...(items.length > 0 && { items }),
     start: `s-${scenes[0]?.id}`,
     nodes: [
-      ...scenes.flatMap((scene) => sceneNodes(scene, remembered)),
+      ...scenes.flatMap((scene) =>
+        sceneNodes(scene, { ...remembered, things: thingsHere(story, scene) ?? [] }),
+      ),
+      ...(tries ? [] : visited.map(wayNode)),
       finishGate(endings),
       ...finales.flatMap(({ nodes }) => nodes),
     ],
@@ -135,13 +292,60 @@ export function storyAround(story: CreatedStory, sceneId: string): CreatedStory 
   }
 }
 
+/** Neither reading nor looking around is a decision. */
+const QUIET = new Set<string>(['next', 'find'])
+
+export interface PlayTest {
+  runs: number
+  /** Per ending, how many of a hundred players who answer at random get it. */
+  endings: { id: string; title: string; share: number }[]
+  /** What an average player reads and decides on the way. */
+  lines: number
+  choices: number
+}
+
+/** Plays a finished story many times with random answers. `random` gives numbers from 0 to 1. */
+export function playTest(story: CreatedStory, runs = 400, random = Math.random): PlayTest {
+  const graph = compileCreatedStory(story, true)
+  const reached = new Map<string, number>()
+  const total = { lines: 0, choices: 0 }
+  for (let run = 0; run < runs; run++) {
+    let state = startStory(graph)
+    let node = findNode(graph, state.nodeId)
+    for (
+      let steps = 0;
+      node.kind !== 'ending' && steps < graph.nodes.length * MAX_ROUNDS;
+      steps++
+    ) {
+      const inputs = possibleInputs(node, state)
+      const input = inputs[Math.floor(random() * inputs.length)]
+      if (!input) break
+      if ('lines' in node) total.lines += node.lines.length
+      if (!QUIET.has(input.kind) && !node.id.startsWith('f-')) total.choices++
+      state = advanceStory(graph, state, input)
+      node = findNode(graph, state.nodeId)
+    }
+    reached.set(node.id, (reached.get(node.id) ?? 0) + 1)
+  }
+  return {
+    runs,
+    endings: story.endings.map(({ id, title }) => ({
+      id,
+      title,
+      share: Math.round(((reached.get(`e-${id}`) ?? 0) / runs) * 100),
+    })),
+    lines: Math.round(total.lines / runs),
+    choices: Math.round(total.choices / runs),
+  }
+}
+
 /** Endings no playthrough can get to, or null when the story is too big to try every way. */
 export function unreachedEndings(
   story: CreatedStory,
   maxStates = MAX_STATES_TRIED,
 ): string[] | null {
   try {
-    const { errors, endings } = checkStory(compileCreatedStory(story), maxStates)
+    const { errors, endings } = checkStory(compileCreatedStory(story, true), maxStates)
     if (errors.some((error) => !error.startsWith('never reached')))
       throw new Error(errors.join('; '))
     return story.endings.map(({ id }) => id).filter((id) => !endings.includes(`e-${id}`))

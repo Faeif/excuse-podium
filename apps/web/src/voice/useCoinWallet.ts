@@ -1,4 +1,6 @@
+import { normalizeLocale } from '@ep/i18n'
 import { useCallback, useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import {
   type BillingCurrency,
   type BillingErrorCode,
@@ -19,6 +21,10 @@ import {
 const FETCH_TIMEOUT_MS = 8_000
 // Stripe webhook can land a few seconds after the redirect back; refetch once so new coins show up.
 const TOPUP_REFETCH_DELAY_MS = 3_000
+
+const COINS_SPENT = 'ep:coins-spent'
+/** Has every balance on the page counted again. */
+export const noteCoinsSpent = () => window.dispatchEvent(new Event(COINS_SPENT))
 
 export interface CoinWalletParams {
   enabled: boolean
@@ -55,6 +61,7 @@ export function buildCheckoutReturnPath(pathname: string, search: string): strin
 
 export function useCoinWallet(params: CoinWalletParams) {
   const { enabled, playerToken, apiBase } = params
+  const { i18n } = useTranslation()
   const [wallet, setWallet] = useState<WalletView | null>(null)
   const [walletUnauthorized, setWalletUnauthorized] = useState(false)
   const [catalog, setCatalog] = useState<CatalogResponse | null>(null)
@@ -87,6 +94,13 @@ export function useCoinWallet(params: CoinWalletParams) {
       if (playerToken) setBillingError('load')
     }
   }, [apiBase, playerToken])
+
+  useEffect(() => {
+    if (!enabled) return
+    const recount = () => void refreshWallet()
+    window.addEventListener(COINS_SPENT, recount)
+    return () => window.removeEventListener(COINS_SPENT, recount)
+  }, [enabled, refreshWallet])
 
   useEffect(() => {
     if (!enabled) return
@@ -184,6 +198,7 @@ export function useCoinWallet(params: CoinWalletParams) {
           body: JSON.stringify({
             packId,
             currency: checkoutCurrency,
+            locale: normalizeLocale(i18n.language),
             returnPath: buildCheckoutReturnPath(window.location.pathname, window.location.search),
           }),
           signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
@@ -201,7 +216,7 @@ export function useCoinWallet(params: CoinWalletParams) {
         setCheckoutPackId(null)
       }
     },
-    [apiBase, playerToken],
+    [apiBase, playerToken, i18n],
   )
 
   const redeemPromoCode = useCallback(
@@ -244,6 +259,7 @@ export function useCoinWallet(params: CoinWalletParams) {
 
   return {
     wallet,
+    refreshWallet,
     walletUnauthorized,
     setWallet,
     catalog,
@@ -270,3 +286,4 @@ export function useCoinWallet(params: CoinWalletParams) {
     closeVipModal,
   }
 }
+export type CoinWallet = ReturnType<typeof useCoinWallet>

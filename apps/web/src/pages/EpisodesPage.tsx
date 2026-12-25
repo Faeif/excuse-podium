@@ -1,184 +1,249 @@
-import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
-import { motion } from 'motion/react'
-import { useState } from 'react'
+import { type CatalogListResponse, StoryMood } from '@ep/contracts'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link } from 'wouter'
-import { type StageView, stages } from '../content.ts'
-import { CatalogBrowser } from '../features/catalog/CatalogBrowser.tsx'
-import { CastAvatar, castPortrait, EpisodeBanner } from '../features/episodes/EpisodeCast.tsx'
-import { ModePills } from '../features/episodes/ModePills.tsx'
-import { RoomSetup } from '../features/room-setup/RoomSetup.tsx'
-import { usePlayModes } from '../features/room-setup/usePlayModes.ts'
-import { Button, buttonClass, Modal, Pill, StageFrame } from '../ui/index.ts'
+import { Link, useLocation, useSearchParams } from 'wouter'
+import { pickLocale } from '../components/StageLorePanels.tsx'
+import { CaseShelf } from '../features/cases/CaseShelf.tsx'
+import { useCatalog } from '../features/catalog/useCatalog.ts'
+import { MadeShelf } from '../features/community/MadeShelf.tsx'
+import { FollowedShelf } from '../features/creators/FollowedShelf.tsx'
+import { penNameOfStory } from '../features/creators/penNames.ts'
+import {
+  FacesShelf,
+  GenreTiles,
+  MoodPicker,
+  useCharacterName,
+} from '../features/explore/choices.tsx'
+import { FOR_YOU, GenreRail, genrePath, WITH_FRIENDS } from '../features/explore/GenreRail.tsx'
+import { CreatorsShelf, PopularShelf } from '../features/explore/PeopleShelves.tsx'
+import { LaterShelf, Shelf } from '../features/explore/Shelf.tsx'
+import { StageCards } from '../features/explore/StageCards.tsx'
+import { StoryCard } from '../features/explore/StoryCard.tsx'
+import { POSTER_GRID, StoryGrid } from '../features/explore/StoryGrid.tsx'
+import { type Shelves, shelvesOf } from '../features/explore/shelves.ts'
+import { TodaysPick } from '../features/explore/TodaysPick.tsx'
+import { useKeepPlace } from '../features/explore/useGrowingList.ts'
+import { readSoloSave } from '../features/solo/soloSave.ts'
+import { useSession } from '../lib/auth-client.ts'
+import { Bone, PosterBones } from '../ui/Bones.tsx'
+import { Button, buttonClass, StageFrame } from '../ui/index.ts'
 
-const MotionLink = motion.create(Link)
+const DAY_MS = 24 * 60 * 60_000
 
+/** Where somebody finds something to play. */
 export function EpisodesPage() {
   const { t } = useTranslation()
-  const [featured, ...others] = stages
-
+  const { catalog, status, retry } = useCatalog()
+  const [params] = useSearchParams()
+  const genre = params.get('genre') ?? FOR_YOU
+  const wanted = params.get('q') ?? ''
+  const mood = StoryMood.safeParse(params.get('mood')).data
+  const face = params.get('with')
+  const isFront = genre === FOR_YOU && !wanted && !face
+  useKeepPlace(catalog !== null)
   return (
-    <StageFrame>
-      <div className="flex flex-col gap-8 max-sm:gap-5">
-        <header className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h1 className="font-display text-title font-bold text-balance text-cream sm:text-display">
-              {t('pages.episodes.heading')}
-            </h1>
-            <p className="mt-1 text-body text-cream-dim max-sm:hidden">
-              {t('pages.episodes.subtitle')}
-            </p>
+    <StageFrame wide>
+      <h1 className="sr-only">{t('pages.episodes.heading')}</h1>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-8">
+        <GenreRail catalog={catalog} chosen={wanted ? '' : genre} />
+        <div className="flex min-w-0 flex-col gap-9 max-sm:gap-7">
+          <div className="flex min-w-0 flex-col gap-4">
+            <TopBar wanted={wanted} />
+            {isFront && <MoodPicker chosen={mood} />}
           </div>
-          <div className="flex flex-wrap items-center gap-3 max-sm:hidden">
-            {import.meta.env.DEV && (
-              <Link href="/preview" className="inline-flex min-h-11 items-center underline">
-                {t('pages.episodes.previewHost')}
-              </Link>
-            )}
-            <Link href="/episodes/mine" className={buttonClass('secondary')}>
-              {t('mine.heading', { ns: 'create' })}
-            </Link>
-            <Link href="/create" className={buttonClass('secondary')}>
-              {t('pages.episodes.createNew')}
-            </Link>
-          </div>
-        </header>
-
-        {featured && <Spotlight stage={featured} />}
-
-        <section>
-          <h2 className="mb-4 font-display text-title font-bold text-cream">
-            {t('pages.episodes.moreHeading')}
-          </h2>
-          <div className="grid gap-5 max-sm:-mx-4 max-sm:snap-x max-sm:auto-cols-[44%] max-sm:grid-flow-col max-sm:gap-3 max-sm:overflow-x-auto max-sm:scroll-px-4 max-sm:px-4 max-sm:py-2 sm:grid-cols-2 lg:grid-cols-4">
-            {others.map((stage) => (
-              <EpisodeCard key={stage.spec.id} stage={stage} />
-            ))}
-          </div>
-        </section>
-
-        <CatalogBrowser />
+          {status === 'loading' && <ExploreBones />}
+          {status === 'error' && (
+            <div role="alert" className="flex flex-col items-center gap-4 py-16 text-center">
+              <p className="text-lead text-cream">{t('pages.catalog.error')}</p>
+              <Button onClick={retry}>{t('retry', { ns: 'solo' })}</Button>
+            </div>
+          )}
+          {genre === WITH_FRIENDS && !wanted ? (
+            <FriendsShelf />
+          ) : (
+            catalog && (
+              <Stories catalog={catalog} genre={genre} wanted={wanted} mood={mood} face={face} />
+            )
+          )}
+          {/* These come from elsewhere, so they are there without the catalogue too. */}
+          {!catalog && isFront && (
+            <>
+              <FriendsShelf />
+              <MadeShelf />
+            </>
+          )}
+        </div>
       </div>
     </StageFrame>
   )
 }
 
-function Spotlight({ stage }: { stage: StageView }) {
+function TopBar({ wanted }: { wanted: string }) {
   const { t } = useTranslation()
-  const { modes } = usePlayModes()
-  const [setupOpen, setSetupOpen] = useState(false)
+  const [, navigate] = useLocation()
+  const look = (text: string) =>
+    navigate(text ? `/episodes?q=${encodeURIComponent(text)}` : genrePath(FOR_YOU), {
+      replace: wanted !== '',
+    })
+  return (
+    <div className="flex items-center gap-3">
+      <input
+        type="search"
+        value={wanted}
+        onChange={(event) => look(event.target.value)}
+        placeholder={t('pages.catalog.searchPlaceholder')}
+        aria-label={t('pages.catalog.searchPlaceholder')}
+        maxLength={80}
+        className="min-h-12 w-full min-w-0 rounded-pill border-2 border-cream/15 bg-ink-soft px-5 text-body text-cream placeholder:text-muted focus-visible:border-marquee focus-visible:outline-none"
+      />
+      <Link href="/swipe" className={`${buttonClass('secondary')} shrink-0 md:hidden`}>
+        {t('pages.explore.swipe.open')}
+      </Link>
+      <Link href="/episodes/mine" className={`${buttonClass('secondary')} shrink-0 max-md:hidden`}>
+        {t('mine.heading', { ns: 'create' })}
+      </Link>
+      <Link href="/create" className={`${buttonClass('secondary')} shrink-0 max-md:hidden`}>
+        {t('pages.episodes.createNew')}
+      </Link>
+    </div>
+  )
+}
 
+function ExploreBones() {
+  const { t } = useTranslation()
   return (
     <>
-      <EpisodeBanner stage={stage} className="border-3 border-marquee shadow-offset-onair">
-        <ModePills modes={modes} />
-        <div>
-          <h2 className="font-display text-display font-bold text-balance text-cream">
-            {stage.text.title}
-          </h2>
-          <p className="mt-1 text-lead text-cream-dim">{stage.text.tagline}</p>
-        </div>
-        <div className="max-sm:hidden">
-          <CastSummary stage={stage} />
-        </div>
-        <div className="flex w-full gap-3">
-          <Button size="lg" className="max-sm:flex-1" onClick={() => setSetupOpen(true)}>
-            {t('pages.detail.hostPartyCta')}
-          </Button>
-          <Link href={`/episodes/${stage.spec.id}`} className={buttonClass('secondary', 'lg')}>
-            {t('pages.episodes.detailsCta')}
-          </Link>
-        </div>
-      </EpisodeBanner>
-
-      <Modal
-        open={setupOpen}
-        onClose={() => setSetupOpen(false)}
-        title={t('pages.roomSetup.heading')}
-      >
-        <div className="max-h-[70dvh] overflow-y-auto">
-          <RoomSetup stageFixed initialStage={stage.spec.id} />
-        </div>
-      </Modal>
+      <Bone className="h-72 rounded-card" />
+      <PosterBones label={t('pages.catalog.loading')} count={14} className={POSTER_GRID} />
     </>
   )
 }
 
-function EpisodeCard({ stage }: { stage: StageView }) {
-  const { t } = useTranslation()
-  const backdrop = stage.spec.backdrop as AssetId
-  const lead = stage.spec.cast.find(({ role }) => role === 'lead')
-  const leadArt = lead ? castPortrait(lead.asset, 512) : null
-
+function Stories({
+  catalog,
+  genre,
+  wanted,
+  mood,
+  face,
+}: {
+  catalog: CatalogListResponse
+  genre: string
+  wanted: string
+  mood: StoryMood | undefined
+  face: string | null
+}) {
+  const { t, i18n } = useTranslation()
+  const nameOf = useCharacterName()
+  const [seed, setSeed] = useState(() => Math.floor(Date.now() / DAY_MS))
+  const shelves = useMemo(() => shelvesOf(catalog, readSoloSave, seed), [catalog, seed])
+  const { seasons } = catalog
+  if (wanted) {
+    const needle = wanted.trim().toLowerCase()
+    const found = shelves.all.filter(
+      ({ id, titleTh, titleEn, hookTh, hookEn, leadNameTh, leadNameEn }) => {
+        const { nameTh = '', nameEn = '' } = penNameOfStory(id) ?? {}
+        const texts = [titleTh, titleEn, hookTh, hookEn, leadNameTh, leadNameEn, nameTh, nameEn]
+        return texts.some((text) => text.toLowerCase().includes(needle))
+      },
+    )
+    return (
+      <StoryGrid title={t('pages.explore.found', { wanted })} items={found} seasons={seasons} />
+    )
+  }
+  if (face) {
+    const found = shelves.all.filter(({ castAssetIds }) => castAssetIds.includes(face))
+    const title = t('pages.explore.with', { name: nameOf(face) })
+    return <StoryGrid key={face} title={title} items={found} seasons={seasons} />
+  }
+  if (mood) {
+    const found = shelves.all.filter((item) => item.mood === mood)
+    return <StoryGrid key={mood} title={t(`mood.${mood}`)} items={found} seasons={seasons} />
+  }
+  const chosen = shelves.genres.find(({ season }) => season.id === genre)
+  if (chosen) {
+    const { season, items } = chosen
+    const title = pickLocale(i18n.language, season.titleTh, season.titleEn)
+    return (
+      <div key={season.id} className="contents">
+        <MadeShelf genre={season.id} />
+        <StoryGrid title={title} items={items} seasons={seasons} />
+      </div>
+    )
+  }
   return (
-    <MotionLink
-      href={`/episodes/${stage.spec.id}`}
-      initial="rest"
-      animate="rest"
-      whileHover="lift"
-      whileFocus="lift"
-      whileTap={{ scale: 0.97 }}
-      variants={{ rest: { y: 0 }, lift: { y: -6 } }}
-      transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-      className="group flex snap-start flex-col overflow-hidden rounded-card border-2 border-cream/15 bg-ink-soft transition-colors hover:border-marquee focus-visible:border-marquee focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-cream"
-    >
-      <div className="relative aspect-[4/3] overflow-hidden lg:aspect-square">
-        {hasAsset(backdrop) && (
-          <img
-            src={assetUrl(backdrop, 768)}
-            alt=""
-            loading="lazy"
-            className="absolute inset-0 size-full object-cover"
-          />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-ink-soft via-transparent to-transparent" />
-        {leadArt && (
-          <motion.img
-            src={leadArt}
-            alt=""
-            loading="lazy"
-            variants={{ rest: { scale: 1 }, lift: { scale: 1.07 } }}
-            className="absolute inset-x-0 bottom-0 mx-auto h-[90%] origin-bottom object-contain"
-          />
-        )}
-      </div>
-      <div className="flex flex-1 flex-col gap-3 p-4 max-sm:p-3">
-        <div>
-          <h3 className="font-display text-title font-bold text-balance text-cream max-sm:text-label">
-            {stage.text.title}
-          </h3>
-          <p className="mt-1 text-body text-cream-dim max-sm:hidden">{stage.text.tagline}</p>
-        </div>
-        <div className="max-sm:hidden">
-          <CastSummary stage={stage} />
-        </div>
-        <span className="mt-auto font-display text-label font-bold text-marquee">
-          {t('pages.episodes.cardCta')}
-        </span>
-      </div>
-    </MotionLink>
+    <ForYou catalog={catalog} shelves={shelves} onShuffle={() => setSeed((value) => value + 1)} />
   )
 }
 
-function CastSummary({ stage }: { stage: StageView }) {
+function FriendsShelf() {
   const { t } = useTranslation()
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <Pill className="pl-1">
-        <span className="flex -space-x-2">
-          {stage.spec.cast.map(({ id, asset }) => (
-            <CastAvatar
-              key={id}
-              asset={asset}
-              className="size-7 rounded-pill border-2 border-ink"
-            />
-          ))}
-        </span>
-        {t('pages.episodes.castCount', { count: stage.spec.cast.length })}
-      </Pill>
-      <Pill className="min-h-9">
-        {t('episodes.situations', { ns: 'entry', count: stage.spec.situations.length })}
-      </Pill>
-    </div>
+    <Shelf title={t('pages.explore.friends')} hint={t('pages.explore.friendsHint')} look="wide">
+      <StageCards />
+    </Shelf>
+  )
+}
+
+function ForYou({
+  catalog,
+  shelves,
+  onShuffle,
+}: {
+  catalog: CatalogListResponse
+  shelves: Shelves
+  onShuffle: () => void
+}) {
+  const { t, i18n } = useTranslation()
+  const { data: session } = useSession()
+  const { seasons } = catalog
+  const say = (th: string, en: string) => pickLocale(i18n.language, th, en)
+  const { pick, unfinished, forYou, because, easy, genres, all } = shelves
+  const seasonOf = (id: string) => seasons.find((season) => season.id === id)
+  const cards = (items: Shelves['all']) =>
+    items.map((item) => (
+      <li key={item.id}>
+        <StoryCard item={item} seasons={seasons} />
+      </li>
+    ))
+  const pickSeason = pick && seasonOf(pick.seasonId)
+  return (
+    <>
+      {pick && pickSeason && (
+        <TodaysPick
+          item={pick}
+          genre={say(pickSeason.titleTh, pickSeason.titleEn)}
+          onShuffle={onShuffle}
+        />
+      )}
+      <CaseShelf />
+      {unfinished.length > 0 && <Shelf title={t('pages.explore.goOn')}>{cards(unfinished)}</Shelf>}
+      {session?.user && <FollowedShelf catalog={catalog} />}
+      <Shelf title={t('pages.explore.forYou')} hint={t('pages.explore.forYouHint')}>
+        {cards(forYou)}
+      </Shelf>
+      <FacesShelf items={catalog.items} />
+      <PopularShelf catalog={catalog} />
+      <FriendsShelf />
+      {because && because.items.length > 0 && (
+        <Shelf
+          title={t('pages.explore.because', {
+            title: say(because.like.titleTh, because.like.titleEn),
+          })}
+        >
+          {cards(because.items)}
+        </Shelf>
+      )}
+      <MadeShelf withCreate />
+      <GenreTiles genres={genres} />
+      <CreatorsShelf />
+      <LaterShelf>
+        <Shelf title={t('pages.explore.easy')} hint={t('pages.explore.easyHint')}>
+          {cards(easy)}
+        </Shelf>
+      </LaterShelf>
+      <LaterShelf>
+        <StoryGrid title={t('pages.explore.all')} items={all} seasons={seasons} />
+      </LaterShelf>
+    </>
   )
 }

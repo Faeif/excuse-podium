@@ -35,6 +35,7 @@ export const text = {
   display: ['34px', '40px'],
   hero: ['56px', '60px'],
   mega: ['64px', '64px'],
+  clock: ['72px', '72px'],
 } as const satisfies Record<string, readonly [size: string, lineHeight: string]>
 
 export const tracking = {
@@ -51,6 +52,16 @@ export const radius = {
   card: '18px',
   lg: '22px',
   pill: '999px',
+  // The phone inside the game: its body, bezel and glass, and what is drawn on it.
+  device: '54px',
+  bezel: '51px',
+  glass: '43px',
+  dock: '30px',
+  widget: '26px',
+  bubble: '19px',
+  tail: '5px',
+  icon: '23%',
+  oval: '50%',
 } as const
 
 export const offset = {
@@ -62,6 +73,8 @@ export const offset = {
 export const shadow = {
   stage: `6px 6px 0 ${color.ink}`,
   float: '0 12px 32px rgba(0, 0, 0, 0.45)',
+  icon: 'inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 10px rgba(0, 0, 0, 0.35)',
+  note: '0 2px 8px rgba(0, 0, 0, 0.15)',
   'offset-onair': `${offset.sm} ${color.onair}`,
   'offset-marquee': `${offset.sm} ${color.marquee}`,
   'offset-logic': `${offset.md} ${color.logic}`,

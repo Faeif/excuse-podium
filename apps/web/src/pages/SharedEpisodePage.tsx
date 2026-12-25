@@ -4,6 +4,7 @@ import { Link, useParams } from 'wouter'
 import { StoryPoster } from '../features/create/StoryPoster.tsx'
 import { useSharedEpisode } from '../features/create/useSharedEpisode.ts'
 import { Button, buttonClass } from '../ui/Button.tsx'
+import { Curtain } from '../ui/Curtain.tsx'
 import { StageFrame } from '../ui/StageFrame.tsx'
 import { NotFoundPage } from './NotFoundPage.tsx'
 
@@ -13,16 +14,21 @@ export function SharedEpisodePage() {
   const { loaded, retry } = useSharedEpisode(slug)
 
   if (loaded.status === 'missing') return <NotFoundPage />
-  if (loaded.status === 'ready') return <EpisodePoster episode={loaded.episode} />
+  if (loaded.status === 'failed') {
+    return (
+      <StageFrame>
+        <div role="alert" className="flex flex-col items-center gap-4 py-16 text-center">
+          <p className="font-display text-title font-bold text-cream">{t('shared.failed')}</p>
+          <Button onClick={() => retry()}>{t('shared.retry')}</Button>
+        </div>
+      </StageFrame>
+    )
+  }
   return (
-    <StageFrame>
-      <div role="status" className="flex flex-col items-center gap-4 py-16 text-center">
-        <p className="font-display text-title font-bold text-cream">
-          {t(loaded.status === 'failed' ? 'shared.failed' : 'shared.loading')}
-        </p>
-        {loaded.status === 'failed' && <Button onClick={() => retry()}>{t('shared.retry')}</Button>}
-      </div>
-    </StageFrame>
+    <>
+      <Curtain label={t('shared.loading')} isOpen={loaded.status === 'ready'} />
+      {loaded.status === 'ready' && <EpisodePoster episode={loaded.episode} />}
+    </>
   )
 }
 

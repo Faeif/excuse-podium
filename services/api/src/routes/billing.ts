@@ -1,4 +1,8 @@
+import type { Locale } from '@ep/contracts'
 import type { Hono } from 'hono'
+import english from '../../../../packages/i18n/messages/en/common.json' with { type: 'json' }
+import thai from '../../../../packages/i18n/messages/th/common.json' with { type: 'json' }
+import { createCheckout, endMemberships, openMembershipPage } from '../adapters/stripe.ts'
 import {
   BillingCurrency,
   CheckoutRequestSchema,
@@ -6,7 +10,6 @@ import {
   COIN_PACKS,
   type CoinPackSpec,
   costForSpendAction,
-  createStripeCheckoutSession,
   DAILY_CHECKIN_COINS,
   DAY7_STREAK_BONUS_COINS,
   getCoinPack,
@@ -19,6 +22,7 @@ import {
   verifyStripeWebhookSignature,
   type WalletStore,
 } from '../domain/billing.ts'
+import { isStepUp } from '../domain/plan.ts'
 import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
 import { getPublicStageLore } from '../domain/stageLore.ts'
 import { SlidingWindowLimiter } from '../domain/voice.ts'
@@ -34,9 +38,13 @@ export type BillingRouteDeps = {
   spendLimiter?: SlidingWindowLimiter
 }
 
-function getPriceIdForPack(env: ApiEnv, pack: CoinPackSpec): string | null {
-  const val = env[pack.priceEnvKey]
-  return typeof val === 'string' && val.trim() ? val.trim() : null
+/** A month, and a day in which the next payment can arrive. */
+const PAID_DAYS = 31
+
+/** What a pack is called on the payment page. */
+function nameOf(pack: CoinPackSpec, locale: Locale): string {
+  const { packName, packCoins } = (locale === 'th' ? thai : english).voice.billing
+  return `Excuse Podium · ${packName[pack.id]} · ${packCoins.replace('{{coins}}', String(pack.coins))}`
 }
 
 async function resolveActorUserId(
@@ -102,8 +110,7 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
         bestValue: pack.bestValue,
         paymentMethods: resolveCheckoutPaymentMethods(pack, currency),
         available:
-          (!pack.firstTimeOnly || (wallet ? wallet.firstTopupAvailable : true)) &&
-          Boolean(getPriceIdForPack(deps.env, pack)),
+          stripeConfigured && (!pack.firstTimeOnly || (wallet ? wallet.firstTopupAvailable : true)),
       })),
     })
   })
@@ -198,11 +205,8 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
 
     const pack = getCoinPack(parsed.data.packId)
-    const priceId = getPriceIdForPack(deps.env, pack)
-    if (!priceId) throw new AppError(503, 'INTERNAL_ERROR')
-
     const wallet = await walletStore.getOrInitWallet(userId)
-    if (pack.firstTimeOnly && !wallet.firstTopupAvailable) {
+    if ((pack.firstTimeOnly && !wallet.firstTopupAvailable) || !isStepUp(wallet, pack.id)) {
       throw new AppError(409, 'QUOTA_EXCEEDED')
     }
 
@@ -212,25 +216,40 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
     const successUrl = `${baseOrigin}${returnPath}${sep}topup=success&pack=${pack.id}`
     const cancelUrl = `${baseOrigin}${returnPath}${sep}topup=cancel`
 
-    const session = await createStripeCheckoutSession({
-      stripeSecretKey: deps.env.STRIPE_SECRET_KEY,
-      priceId,
-      pack,
-      currency: parsed.data.currency,
-      userId,
-      successUrl,
-      cancelUrl,
-      idempotencyKey: c.req.header('x-idempotency-key') ?? undefined,
-      fetchFn: deps.fetchFn,
-    })
+    const session = await createCheckout(
+      { secretKey: deps.env.STRIPE_SECRET_KEY, fetchFn: deps.fetchFn },
+      {
+        pack,
+        name: nameOf(pack, parsed.data.locale),
+        currency: parsed.data.currency,
+        userId,
+        successUrl,
+        cancelUrl,
+        once: c.req.header('x-idempotency-key') ?? undefined,
+      },
+    )
 
     return c.json({
-      sessionId: session.sessionId,
-      checkoutUrl: session.checkoutUrl,
+      sessionId: session.id,
+      checkoutUrl: session.url,
       packId: pack.id,
       currency: parsed.data.currency,
       paymentMethods: resolveCheckoutPaymentMethods(pack, parsed.data.currency),
     })
+  })
+
+  app.post('/api/billing/membership', async (c) => {
+    const userId = await resolveActorUserId(c.req.raw, deps.env, deps.getAuthUserId)
+    if (!userId) throw new AppError(401, 'UNAUTHORIZED')
+    if (!checkoutLimiter.allow(userId)) throw new AppError(429, 'RATE_LIMITED')
+    if (!deps.env.STRIPE_SECRET_KEY) throw new AppError(503, 'INTERNAL_ERROR')
+    const url = await openMembershipPage(
+      { secretKey: deps.env.STRIPE_SECRET_KEY, fetchFn: deps.fetchFn },
+      userId,
+      `${deps.env.APP_ORIGIN}/settings?tab=plan`,
+    )
+    if (!url) throw new AppError(404, 'NOT_FOUND')
+    return c.json({ url })
   })
 
   app.post('/api/billing/webhook', async (c) => {
@@ -254,7 +273,9 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
           payment_status?: string
           client_reference_id?: string | null
           metadata?: Record<string, string | undefined>
-          subscription_details?: { metadata?: Record<string, string | undefined> }
+          parent?: {
+            subscription_details?: { metadata?: Record<string, string | undefined> | null } | null
+          } | null
         }
       }
     }
@@ -262,18 +283,20 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
     if (!event.id || !event.type) throw new AppError(400, 'BAD_REQUEST')
     const obj = event.data?.object
     const meta = {
-      ...(obj?.subscription_details?.metadata ?? {}),
+      ...(obj?.parent?.subscription_details?.metadata ?? {}),
       ...(obj?.metadata ?? {}),
     }
 
-    if (
-      (event.type === 'checkout.session.completed' && obj?.payment_status !== 'unpaid') ||
-      event.type === 'invoice.paid'
-    ) {
-      const userId = meta.user_id ?? obj?.client_reference_id ?? null
-      const parsedPack = PackId.safeParse(meta.pack_id)
-      if (userId && parsedPack.success) {
-        const pack = getCoinPack(parsedPack.data)
+    const parsedPack = PackId.safeParse(meta.pack_id)
+    const userId = meta.user_id ?? obj?.client_reference_id ?? null
+    if (userId && parsedPack.success) {
+      const pack = getCoinPack(parsedPack.data)
+      // A membership is credited per paid invoice: the first one arrives next to the finished checkout.
+      const isPaid =
+        pack.mode === 'subscription'
+          ? event.type === 'invoice.paid'
+          : event.type === 'checkout.session.completed' && obj?.payment_status !== 'unpaid'
+      if (isPaid) {
         const result = await walletStore.creditCoins({
           userId,
           paidDelta: pack.coins,
@@ -281,9 +304,17 @@ export function registerBillingRoutes<T extends { Variables: { requestId: string
           idempotencyKey: `stripe:${event.id}`,
           refId: obj?.id ?? event.id,
           markFirstTopupClaimed: pack.firstTimeOnly,
-          extendPassDays: pack.mode === 'subscription' ? 31 : undefined,
+          ...(pack.id === 'pass_99' && { extendPassDays: PAID_DAYS }),
+          ...(pack.id === 'creator_299' && { extendCreatorDays: PAID_DAYS }),
           vipPointsDelta: pack.vipPoints,
         })
+        // Also when it was credited before: a try that broke off here is sent again.
+        if (pack.id === 'creator_299' && deps.env.STRIPE_SECRET_KEY)
+          await endMemberships(
+            { secretKey: deps.env.STRIPE_SECRET_KEY, fetchFn: deps.fetchFn },
+            userId,
+            pack.id,
+          )
         return c.json({
           received: true,
           applied: result.applied,

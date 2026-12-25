@@ -20,12 +20,21 @@ export function createPcmDecoder() {
   }
 }
 
+interface PcmStreamOptions {
+  /** Done this long before the last word ends. The rest is still heard. */
+  overlapMs?: number | undefined
+  onArrived?: (() => void) | undefined
+  /** Nothing of it can be heard any more. */
+  onSilent?: (() => void) | undefined
+}
+
 /** Plays speech while it is still arriving. Resolves true once the last word has been heard. */
 export async function playPcmStream(
   ctx: AudioContext,
   output: AudioNode,
   body: ReadableStream<Uint8Array>,
   signal: AbortSignal,
+  { overlapMs = 0, onArrived, onSilent }: PcmStreamOptions = {},
 ): Promise<boolean> {
   const decode = createPcmDecoder()
   const playing = new Set<AudioBufferSourceNode>()
@@ -58,9 +67,15 @@ export async function playPcmStream(
       })
       source.start(startsAt)
     }
-    await last
+    if (signal.aborted) return false
+    onArrived?.()
+    const untilNext = overlapMs > 0 ? (endsAt - ctx.currentTime) * 1000 - overlapMs : Infinity
+    await (untilNext < Infinity
+      ? Promise.race([last, new Promise((resolve) => setTimeout(resolve, untilNext))])
+      : last)
     return endsAt > 0 && !signal.aborted
   } finally {
     signal.removeEventListener('abort', hush)
+    void last.then(onSilent)
   }
 }

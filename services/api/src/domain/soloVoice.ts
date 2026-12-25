@@ -1,10 +1,12 @@
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { Locale, type SoloTurnResponse } from '@ep/contracts'
-import type { StoryVoices } from '@ep/scenarios'
+import type { SoloStory, StoryVoices } from '@ep/scenarios'
 import { z } from 'zod'
 import { SONIOX_TTS_REST_URL } from './liveTalk.ts'
+import { questionAt } from './soloJudge.ts'
 import { SONIOX_TTS_MODEL } from './voice.ts'
+import { directWords, speakerFor, throughOf } from './voiceDirection.ts'
 
 export const SOLO_VOICE_SAMPLE_RATE = 24_000
 const LINE_TTL_MS = 24 * 60 * 60_000
@@ -49,41 +51,80 @@ export function readSpokenLine(token: string, secret: string, nowMs: number): Sp
   return line.expMs > nowMs ? line : null
 }
 
-/** Stage directions are for reading, not for saying. */
-const spokenPart = (say: string) =>
-  say
-    .replace(/\([^()]*\)|\*[^*]*\*|\[[^\]]*\]/g, ' ')
-    .replace(/["“”<>*_#[\]]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
+/** Who speaks a story, and in which language. */
+export interface Speakers {
+  cast: readonly { id: string; portrait?: string | undefined; voice?: string | undefined }[]
+  voices: StoryVoices
+  /** The voices its creator cloned that can be used. */
+  cloned?: readonly string[] | undefined
+  locale: Locale
+  secret: string
+}
 
 /** Gives every line except the player's own a voice that fits who says it. */
 export function voiceBeats(
-  { beats, cast }: Pick<SoloTurnResponse, 'beats' | 'cast'>,
-  voices: StoryVoices,
-  locale: Locale,
-  secret: string,
+  beats: SoloTurnResponse['beats'],
+  { cast, voices, cloned, locale, secret }: Speakers,
   written: ReadonlySet<string>,
   nowMs = Date.now(),
 ): SoloTurnResponse['beats'] {
+  let lastTag: string | undefined
   return beats.map((beat) => {
-    const portrait = cast.find(({ id }) => id === beat.who)?.portrait
-    const voice = beat.who ? voices.portraits[portrait ?? '']?.voice : voices.narrator
-    const said = spokenPart(beat.say)
-    if (!voice || !/[\p{L}\p{N}]/u.test(said)) return beat
-    const sound = beat.who && beat.pose ? voices.sounds[beat.pose] : undefined
-    const text = sound ? `${sound} ${said}` : said
+    const member = cast.find(({ id }) => id === beat.who)
+    const speaker = beat.who
+      ? member && speakerFor(member, voices, cloned)
+      : { voice: voices.narrator, manner: undefined }
+    const words = speaker && directWords(beat, voices, { manner: speaker.manner, lastTag })
+    if (!speaker || !words) return beat
+    const { voice } = speaker
+    const { text } = words
+    lastTag = words.tag
+    const through = beat.who && !beat.stage?.voice?.through && throughOf(beat.say, voices)
     return {
       ...beat,
+      ...(through && { stage: { ...beat.stage, voice: { ...beat.stage?.voice, through } } }),
       voice: signSpokenLine({ text, voice, locale, written: written.has(beat.say) }, secret, nowMs),
     }
   })
 }
 
+/** What the listener says while making up their mind, so the wait is part of the scene. */
+export function thinkAloud(
+  { cast, voices, cloned, locale, secret }: Speakers,
+  who: string,
+  turn: number,
+  nowMs = Date.now(),
+): string | undefined {
+  const member = cast.find(({ id }) => id === who)
+  const speaker = member && speakerFor(member, voices, cloned)
+  const sounds = voices.thinking[locale]
+  const text = sounds[turn % sounds.length]
+  if (!speaker || !text) return undefined
+  return signSpokenLine({ text, voice: speaker.voice, locale, written: true }, secret, nowMs)
+}
+
+/** The lines the story itself brings, which are worth keeping once spoken. */
+export const writtenLines = (story: SoloStory) =>
+  new Set(
+    story.nodes.flatMap((node) => {
+      if (node.kind === 'scene') return node.lines.map(({ say }) => say)
+      const question = questionAt(node)
+      if (!question) return []
+      const { options, say } = question
+      return [...options, ...(say ? [say.believed, say.doubted] : [])].flatMap(
+        ({ reply }) => reply?.say ?? [],
+      )
+    }),
+  )
+
+/** Where lines of a cloned voice are kept, so that they go when the voice does. */
+export const clonedVoiceShelf = (voice: string) => `cloned/${voice}/`
+
 /** Changes with the words, the voice or the model, so an edited line is spoken again. */
 export function spokenLineFile({ text, voice, locale }: SpokenLine): string {
   const made = [SONIOX_TTS_MODEL, SOLO_VOICE_SAMPLE_RATE, voice, text]
-  return `${locale}/${createHash('sha256').update(JSON.stringify(made)).digest('hex')}.pcm`
+  const shelf = z.uuid().safeParse(voice).success ? clonedVoiceShelf(voice) : ''
+  return `${shelf}${locale}/${createHash('sha256').update(JSON.stringify(made)).digest('hex')}.pcm`
 }
 
 /** The voice provider cannot tell us that it stopped halfway, and a cut line would be kept forever. */

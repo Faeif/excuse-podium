@@ -85,5 +85,14 @@
     "show": "Show comments (C)",
     "hidden": "Comments are off the screen",
     "shown": "Comments are back on screen"
+  },
+  "story": {
+    "goOn": "See where the story goes",
+    "begin": "Start round one →",
+    "nextRound": "On to the next round →",
+    "again": "Play again from the start",
+    "believed": "{{name}} talked their way out · {{points}} points",
+    "doubted": "{{name}} did not get away with it · only {{points}} points",
+    "silent": "Nobody spoke this round"
   }
 }

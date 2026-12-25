@@ -42,7 +42,7 @@ const room = {
 }
 
 async function openStage(page: Page) {
-  await page.route('**/api/rooms/R327/stream', (route) =>
+  await page.route('**/api/rooms/R327/stream**', (route) =>
     route.fulfill({
       status: 200,
       contentType: 'text/event-stream',

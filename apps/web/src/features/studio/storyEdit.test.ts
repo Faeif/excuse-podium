@@ -6,13 +6,16 @@ import {
   addOption,
   addSceneAfter,
   blankStory,
+  copyScene,
   type Edit,
+  pasteLines,
   patchCast,
   patchEnding,
   patchOption,
   patchScene,
   removeCast,
   removeEnding,
+  removeLines,
   removeMeter,
   removeOption,
   removeScene,
@@ -20,6 +23,7 @@ import {
   setEndings,
   setPrompt,
   setSay,
+  stageLines,
 } from '@ep/contracts/story-edit'
 import { describe, expect, test } from 'vitest'
 import { mapStory } from './storyMap.ts'
@@ -81,11 +85,11 @@ describe('writing a story', () => {
   test('removing a character leaves their lines to the narrator', () => {
     const story = edit(
       addCast('avatar.x1-cat', 'ส้ม'),
-      patchScene('scene-1', { lines: [{ who: 'cast-1', say: 'ใครกินเค้ก' }] }),
+      patchScene('scene-1', { lines: [{ who: blank.cast[0]?.id, say: 'ใครกินเค้ก' }] }),
       setAsks('scene-1', true, 'ตอบ'),
       setSay('scene-1', {
         to: 'cast-1',
-        believed: { next: FINISH, reply: { who: 'cast-1', say: 'ก็ได้' } },
+        believed: { next: FINISH, reply: { who: blank.cast[0]?.id, say: 'ก็ได้' } },
         doubted: { next: FINISH },
       }),
       removeCast('cast-1'),
@@ -142,5 +146,69 @@ describe('drawing the story', () => {
     const { nodes } = mapStory({ ...branching, scenes: [...branching.scenes, lost] })
     const spots = nodes.map(({ column, row }) => `${column}:${row}`)
     expect(new Set(spots).size).toBe(spots.length)
+  })
+})
+
+describe('several lines at once', () => {
+  const says = (...all: string[]) =>
+    patchScene('scene-1', { lines: all.map((say) => ({ who: blank.cast[0]?.id, say })) })
+  const said = (story: CreatedStory) => scene(story, 'scene-1')?.lines.map(({ say }) => say)
+  const who = blank.cast[0]?.id as string
+
+  test('copies go behind the chosen line, as many as fit', () => {
+    const copied = Array.from({ length: 8 }, (_, i) => ({ say: `${i}` }))
+    const story = edit(says('ก', 'ข'), pasteLines('scene', 'scene-1', 0, copied))
+    expect(said(story)).toEqual(['ก', '0', '1', '2', '3', '4', '5', 'ข'])
+    expect(
+      edit(says('ก'), pasteLines('ending', 'ending-1', -1, copied)).endings[0]?.lines,
+    ).toHaveLength(8)
+  })
+
+  test('a line from another story leaves its strangers behind', () => {
+    const key = { at: 0, x: 0, y: 0, size: 100, tilt: 0 }
+    const moves = [who, 'stranger'].map((id) => ({ who: id, keys: [key] }))
+    const lines = [
+      { who: 'stranger', say: 'ใคร', pose: 'roast-laugh' as const, stage: { moves } },
+      { who: 'you', say: 'ฉันเอง' },
+    ]
+    const pasted = scene(edit(pasteLines('scene', 'scene-1', 0, lines)), 'scene-1')?.lines.slice(1)
+    expect(pasted).toEqual([
+      { say: 'ใคร', stage: { moves: [{ who, keys: [key] }] } },
+      { who: 'you', say: 'ฉันเอง' },
+    ])
+  })
+
+  test('taking every line leaves an empty one in a scene', () => {
+    expect(said(edit(says('ก', 'ข', 'ค'), removeLines('scene', 'scene-1', [0, 2])))).toEqual(['ข'])
+    expect(said(edit(says('ก', 'ข'), removeLines('scene', 'scene-1', [0, 1])))).toEqual([''])
+  })
+
+  test('one direction can be put on many lines, and taken off again', () => {
+    const stage = { mood: 'night' as const }
+    const night = edit(says('ก', 'ข', 'ค'), stageLines('scene', 'scene-1', [0, 2], stage))
+    expect(scene(night, 'scene-1')?.lines.map((line) => line.stage)).toEqual([
+      stage,
+      undefined,
+      stage,
+    ])
+  })
+})
+
+describe('a scene once more', () => {
+  test('a scene that runs on is followed by its copy', () => {
+    const story = edit(patchScene('scene-1', { name: 'ครัว' }), copyScene('scene-1', 'scene-2'))
+    expect(story.scenes.map(({ name, after }) => [name, after])).toEqual([
+      ['ครัว', { kind: 'go', next: 'scene-2' }],
+      ['ครัว', { kind: 'go', next: FINISH }],
+    ])
+  })
+
+  test('the answers of a copied question are its own', () => {
+    const story = CreatedStory.parse(copyScene('scene-1', 'scene-9')(branching))
+    const ids = story.scenes.flatMap(({ after }) =>
+      after.kind === 'ask' ? after.options.map(({ id }) => id) : [],
+    )
+    expect(new Set(ids).size).toBe(4)
+    expect(scene(story, 'scene-1')).toEqual(scene(branching, 'scene-1'))
   })
 })

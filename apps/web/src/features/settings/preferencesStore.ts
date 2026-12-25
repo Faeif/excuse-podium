@@ -1,4 +1,4 @@
-import { ChatEffort } from '@ep/contracts'
+import { ChatEffort, ChatMode } from '@ep/contracts'
 import { useSyncExternalStore } from 'react'
 import { z } from 'zod'
 
@@ -9,6 +9,10 @@ export type TextSpeed = (typeof TEXT_SPEEDS)[number]
 
 export const EFFECT_LEVELS = ['full', 'light', 'off'] as const
 export type EffectLevel = (typeof EFFECT_LEVELS)[number]
+
+/** What is under the stage, and what is next to it. */
+export const DOCK = { min: 140, usual: 240, max: 640 }
+export const PANEL = { min: 320, usual: 400, max: 720 }
 
 const UserPreferencesSchema = z.object({
   voiceVolume: z.number().min(0).max(1).default(1),
@@ -23,6 +27,12 @@ const UserPreferencesSchema = z.object({
   chatModel: z.string().optional(),
   chatBudget: z.number().int().positive().optional(),
   chatEffort: ChatEffort.default('medium'),
+  chatMode: ChatMode.default('auto'),
+  /** How a creator divided the studio, in pixels. */
+  studioDock: z.number().default(DOCK.usual),
+  studioPanel: z.number().default(PANEL.usual),
+  /** The library as shelves, or as a board that shows what came from what. */
+  libraryLook: z.enum(['shelves', 'board']).default('shelves'),
 })
 
 export type UserPreferences = z.infer<typeof UserPreferencesSchema>
@@ -37,6 +47,10 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   autoPlay: true,
   effects: 'full',
   chatEffort: 'medium',
+  chatMode: 'auto',
+  studioDock: DOCK.usual,
+  studioPanel: PANEL.usual,
+  libraryLook: 'shelves',
 }
 
 let cachedSnapshot: UserPreferences = readFromStorage()

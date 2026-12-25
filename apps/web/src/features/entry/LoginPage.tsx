@@ -38,16 +38,18 @@ export function LoginPage() {
   const copy = t('login', { returnObjects: true })
   const params = new URLSearchParams(useSearch())
   const returnTo = safeReturnPath(params.get('next'), window.location.origin)
+  // An AI app sent them here. Signing in leads on to its question by itself.
+  const isForApp = params.has('client_id') && params.has('sig')
   const [, navigate] = useLocation()
   const { data: session } = useSession()
   const googleAvailable = useGoogleSignInAvailable()
-  const { state, signIn, clearFailure } = useSignIn(returnTo, params.has('error'))
+  const { state, signIn, clearFailure } = useSignIn(isForApp ? null : returnTo, params.has('error'))
   const [mode, setMode] = useState<AccountMode>('email')
   const signedIn = Boolean(session?.user)
 
   useEffect(() => {
-    if (signedIn) navigate(returnTo, { replace: true })
-  }, [signedIn, navigate, returnTo])
+    if (signedIn && !isForApp) navigate(returnTo, { replace: true })
+  }, [signedIn, isForApp, navigate, returnTo])
 
   const mood: Mood =
     state.status === 'failed' ? 'facepalm-done' : mode === 'register' ? 'roast-laugh' : 'neutral'
