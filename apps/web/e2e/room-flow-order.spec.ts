@@ -64,3 +64,36 @@ test('host decides how much votes count, and the room is created that way', asyn
       },
     })
 })
+
+test('host tunes room timers and sabotage card limits, and the room is created that way', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 740 })
+  let sent: { pacing?: object } = {}
+  await page.route('**/api/rooms', (route) => {
+    sent = route.request().postDataJSON()
+    return route.fulfill({ status: 401, json: { error: 'UNAUTHORIZED' } })
+  })
+  await page.goto('/room/R327/setup?lang=th')
+
+  await page.getByText('เวลาและการ์ดป่วน').click()
+  await page.getByRole('button', { name: 'สบายๆ' }).click()
+  const recordSlider = page.getByRole('slider', { name: 'เวลาแถบนเวที' })
+  await expect(recordSlider).toHaveValue('30')
+  await recordSlider.press('ArrowLeft')
+  await expect(recordSlider).toHaveAttribute('aria-valuetext', '25 วิ')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  if (process.env.SHOT_DIR)
+    await page.screenshot({ path: `${process.env.SHOT_DIR}/pacing.png`, fullPage: true })
+
+  await page.getByRole('button', { name: 'เปิดห้อง แล้วโชว์ QR →' }).click()
+  await expect
+    .poll(() => sent.pacing)
+    .toEqual({
+      sabotage: 40,
+      prep: 60,
+      record: 25,
+      sabotagePerJuror: 3,
+      sabotagePerDefendant: 3,
+    })
+})

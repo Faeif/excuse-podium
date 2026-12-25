@@ -140,5 +140,26 @@
       "creative": "สร้างสรรค์",
       "inCharacter": "เข้าบท"
     }
+  },
+  "pacing": {
+    "title": "เวลาและการ์ดป่วน",
+    "summary": "เตรียม {{prep}} วิ · พูด {{record}} วิ · การ์ด {{cards}} ใบ",
+    "presets": "จังหวะเกม",
+    "preset": {
+      "quick": "ไว",
+      "standard": "ปกติ",
+      "relaxed": "สบายๆ"
+    },
+    "unit": {
+      "seconds": "{{count}} วิ",
+      "cards": "{{count}} ใบ"
+    },
+    "field": {
+      "sabotage": "เวลาปาการ์ดป่วน",
+      "prep": "เวลาเตรียมตัว",
+      "record": "เวลาแถบนเวที",
+      "sabotagePerJuror": "การ์ดต่อลูกขุน 1 คน",
+      "sabotagePerDefendant": "การ์ดสูงสุดต่อผู้พูด"
+    }
   }
 }

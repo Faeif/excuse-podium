@@ -345,6 +345,45 @@ describe('POST /api/rooms & POST /api/rooms/:code/join', () => {
     expect(standard.rules.scoring).toMatchObject({ aiWeight: 0.85, crowdWeight: 0.15 })
   })
 
+  test('a room uses the timer and sabotage limits its host chose and rejects out-of-range overrides', async () => {
+    const { app } = makeTestApp()
+    const create = (pacing: unknown) =>
+      app.request('/api/rooms', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ stageId: 'classroom-r301', pacing }),
+      })
+    const choice = {
+      sabotage: 40,
+      prep: 60,
+      record: 25,
+      sabotagePerJuror: 3,
+      sabotagePerDefendant: 4,
+    }
+
+    const response = await create(choice)
+    expect(response.status).toBe(201)
+    const { snapshot } = (await response.json()) as { snapshot: RoomSnapshot }
+    expect(snapshot.rules.seconds).toMatchObject({ sabotage: 40, prep: 60, record: 25 })
+    expect(snapshot.rules.limits).toMatchObject({ sabotagePerJuror: 3, sabotagePerDefendant: 4 })
+
+    for (const bad of [
+      { ...choice, record: 5 },
+      { ...choice, prep: 120 },
+      { ...choice, sabotagePerJuror: 0 },
+      { ...choice, sabotagePerDefendant: 5 },
+      { ...choice, unknownKey: 1 },
+    ]) {
+      expect((await create(bad)).status).toBe(400)
+    }
+
+    const { snapshot: standard } = (await (await create(undefined)).json()) as {
+      snapshot: RoomSnapshot
+    }
+    expect(standard.rules.seconds).toMatchObject({ sabotage: 25, prep: 40, record: 15 })
+    expect(standard.rules.limits).toMatchObject({ sabotagePerJuror: 2, sabotagePerDefendant: 2 })
+  })
+
   test('creates room, joins players with auto-suffix #2, enforces 3 defendants -> jury fallback, and verifies HMAC token', async () => {
     const { app, store } = makeTestApp()
     const createRes = await app.request('/api/rooms', {
