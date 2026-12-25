@@ -113,10 +113,13 @@
           "en": "Sure! Like, he's not planning a surpr... surp... survey! Like, a market survey!"
         }
       },
-      "payoff": {
-        "th": "กายยืนถือลังผักนิ่งไม่พูดสักคำ แพรวมองเขานานมาก 'กาย... ไม่พูด... แปลว่าเรื่องนี้สำคัญจริง'",
-        "en": "Guy holds the crate without a word. Praew studies him. \"Guy... is quiet. So this really matters.\""
-      }
+      "payoff": [
+        {
+          "who": "lead",
+          "th": "(กายยืนถือลังผักนิ่งไม่พูดสักคำ แพรวมองเขานานมาก) กาย... ไม่พูด... แปลว่าเรื่องนี้สำคัญจริง",
+          "en": "(Guy holds the crate without a word. Praew studies him.) Guy... is quiet. So this really matters."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -143,10 +146,13 @@
           "en": "Guys, look! He wants it off! That means it's juicy! Share it, share it!"
         }
       },
-      "payoff": {
-        "th": "ปาล์มหันกล้องออกไปที่วิวเมือง 'เพื่อนๆ ในไลฟ์ มาช่วยนับถอยหลังกันค่ะ' หัวใจสามร้อยดวงลอยขึ้นพร้อมกัน",
-        "en": "Palm turns her camera to the skyline. \"Everyone, count down with us!\" Three hundred hearts float up at once."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ปาล์มหันกล้องออกไปที่วิวเมือง) เพื่อนๆ ในไลฟ์ มาช่วยนับถอยหลังกันค่ะ (หัวใจสามร้อยดวงลอยขึ้นพร้อมกัน)",
+          "en": "(Palm turns her camera to the skyline.) Everyone, count down with us! (Three hundred hearts float up at once.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-boss-ally", "c4-countdown"]
@@ -270,10 +276,13 @@
           "en": "Mmh... sure... I am the one who... who... zzz."
         }
       },
-      "payoff": {
-        "th": "ข้าวตูลืมตาเต็มสองข้างเป็นครั้งแรกในรอบปี ดันหลังคุณเบาๆ หนึ่งที 'อือ... ตอนนี้แหละ'",
-        "en": "Khaotu opens both eyes for the first time this year and gives your back one gentle push. \"Mmh... now.\""
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ข้าวตูลืมตาเต็มสองข้างเป็นครั้งแรกในรอบปี ดันหลังคุณเบาๆ หนึ่งที) อือ... ตอนนี้แหละ",
+          "en": "(Khaotu opens both eyes for the first time this year and gives your back one gentle push.) Mmh... now."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -300,10 +309,13 @@
           "en": "One star. A reviewer who deletes reviews is no reviewer."
         }
       },
-      "payoff": {
-        "th": "พี่เนิร์ดปิดสมุดแล้วกางเสื้อกันฝนบังแสงถนนให้ 'ฉากนี้ต้องแสงนุ่มครับ ห้าดาวรออยู่'",
-        "en": "P'Nerd shuts his notebook and holds up his raincoat to soften the streetlight. \"This scene needs gentle light. Five stars are waiting.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(พี่เนิร์ดปิดสมุดแล้วกางเสื้อกันฝนบังแสงถนนให้) ฉากนี้ต้องแสงนุ่มครับ ห้าดาวรออยู่",
+          "en": "(P'Nerd shuts his notebook and holds up his raincoat to soften the streetlight.) This scene needs gentle light. Five stars are waiting."
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-recite", "c4-umbrella"]
@@ -427,10 +439,13 @@
           "en": "Never... met...? WAAAH! My best friend forgot me! On my wedding day!"
         }
       },
-      "payoff": {
-        "th": "บอสตะโกนลงมาจากบันได 'คนนี้แหละที่ให้ฉันหลบฝนใต้ใบตอง!' แขกทั้งล็อบบี้ปรบมือ เพื่อนเจ้าบ่าวตัวจริงน้ำตาซึม",
-        "en": "Boss yells down the stairs, \"That's the one who shared his banana leaf!\" The whole lobby claps. The real best man tears up."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(บอสตะโกนลงมาจากบันได) คนนี้แหละที่ให้ฉันหลบฝนใต้ใบตอง! (แขกทั้งล็อบบี้ปรบมือ เพื่อนเจ้าบ่าวตัวจริงน้ำตาซึม)",
+          "en": "(Boss yells down the stairs) That's the one who shared his banana leaf! (The whole lobby claps. The real best man tears up.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -457,10 +472,13 @@
           "en": "If you're asking, dear... then you haven't given one."
         }
       },
-      "payoff": {
-        "th": "ป้าจิ๋วหยิบปากกาเขียนชื่อคุณลงในลิสต์แขกช้าๆ 'อ้าว อยู่ตรงนี้เอง ข้างชื่อเฟิร์นเลย'",
-        "en": "Auntie Jiw takes out a pen and slowly writes your name on the list. \"Oh, here you are. Right next to Fern.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ป้าจิ๋วหยิบปากกาเขียนชื่อคุณลงในลิสต์แขกช้าๆ) อ้าว อยู่ตรงนี้เอง ข้างชื่อเฟิร์นเลย",
+          "en": "(Auntie Jiw takes out a pen and slowly writes your name on the list.) Oh, here you are. Right next to Fern."
+        }
+      ]
     },
     "secret": {
       "picks": ["c1-lobster-offer", "c3-honest-lobster"]
@@ -584,10 +602,13 @@
           "en": "Run?! Then who greets your mom? No. I won't leave you. Whoa, that was loud."
         }
       },
-      "payoff": {
-        "th": "ลุงขายกระทงเดินมาตบบ่าภูมิที่ยังเปียกน้ำ 'ไอ้หนุ่มนี่เก็บกระทงให้ลุงทั้งท่าเลย' แม่มองผมเปียกๆ ของเขานานขึ้น",
-        "en": "The float seller claps Phum's soaked shoulder. \"This lad cleared the whole pier for me.\" Mom looks at his wet hair a little longer."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ลุงขายกระทงเดินมาตบบ่าภูมิที่ยังเปียกน้ำ) ไอ้หนุ่มนี่เก็บกระทงให้ลุงทั้งท่าเลย (แม่มองผมเปียกๆ ของเขานานขึ้น)",
+          "en": "(The float seller claps Phum's soaked shoulder.) This lad cleared the whole pier for me. (Mom looks at his wet hair a little longer.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -614,10 +635,13 @@
           "en": "Auntie knows. I sold her that information yesterday."
         }
       },
-      "payoff": {
-        "th": "น้องแป้งกระตุกแขนแม่ 'หนูเห็นพี่เขาแบ่งกระทงให้เด็กที่กระทงจมด้วยค่ะ' แล้วหันมาชูสองนิ้ว สองไม้นะคะ",
-        "en": "Little Paeng tugs Mom's sleeve. \"I saw them give their spare float to a kid whose float sank.\" She turns and holds up two fingers. Two skewers."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(น้องแป้งกระตุกแขนแม่) หนูเห็นพี่เขาแบ่งกระทงให้เด็กที่กระทงจมด้วยค่ะ (แล้วหันมาชูสองนิ้ว สองไม้นะคะ)",
+          "en": "(Little Paeng tugs Mom's sleeve.) I saw them give their spare float to a kid whose float sank. (She turns and holds up two fingers. Two skewers.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c1-auntie-story", "c3-introduce"]
@@ -741,10 +765,13 @@
           "en": "Run! On it! Wave's c... oops... bro, it slid down the left leg."
         }
       },
-      "payoff": {
-        "th": "ครูซันนั่งลงข้างเต้ 'พี่ชาย เขาล้มร้อยยี่สิบรอบ ลุกร้อยยี่สิบเอ็ด ผมไม่เคยมีนักเรียนแบบนี้' เต้หยุดนับอะไรบางอย่างในใจ",
-        "en": "Coach Sun sits by Tae. \"Bro, a hundred twenty falls, a hundred twenty-one times back up. Never had a student like that.\" Tae stops counting."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ครูซันนั่งลงข้างเต้) พี่ชาย เขาล้มร้อยยี่สิบรอบ ลุกร้อยยี่สิบเอ็ด ผมไม่เคยมีนักเรียนแบบนี้ (เต้หยุดนับอะไรบางอย่างในใจ)",
+          "en": "(Coach Sun sits by Tae.) Bro, a hundred twenty falls, a hundred twenty-one times back up. Never had a student like that. (Tae stops counting.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -771,10 +798,13 @@
           "en": "And here he tries to silence the press! The press refuses!"
         }
       },
-      "payoff": {
-        "th": "เจนนี่ปิดเสียงพากย์แล้วหรี่ไฟคาราโอเกะลงเหลือสีส้ม เธอกระซิบเบามาก 'ผู้บรรยายขอเงียบเพื่อความรักค่ะ'",
-        "en": "Jenny dims the karaoke lights to sunset orange and whispers, \"The commentator will now be silent, for love.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(เจนนี่ปิดเสียงพากย์แล้วหรี่ไฟคาราโอเกะลงเหลือสีส้ม เธอกระซิบเบามาก) ผู้บรรยายขอเงียบเพื่อความรักค่ะ",
+          "en": "(Jenny dims the karaoke lights to sunset orange and whispers) The commentator will now be silent, for love."
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-swap-mic", "c4-kneel"]
@@ -898,10 +928,13 @@
           "en": "...Under clause one, I never asked for a single baht. I'm going to get firewood."
         }
       },
-      "payoff": {
-        "th": "ชินตอบแม่ยาวเป็นครั้งแรก 'เขาชอบโกโก้ไม่ใส่มาร์ชเมลโลว์ เพราะมาร์ชเมลโลว์ละลายแล้วเขาเสียดาย' แม่ปิดการ์ดคำถามทั้งสำรับ",
-        "en": "Chin gives Mom his longest answer ever: \"Cocoa, no marshmallow. They get sad when it melts.\" Mom puts the whole deck of cards away."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ชินตอบแม่ยาวเป็นครั้งแรก) เขาชอบโกโก้ไม่ใส่มาร์ชเมลโลว์ เพราะมาร์ชเมลโลว์ละลายแล้วเขาเสียดาย (แม่ปิดการ์ดคำถามทั้งสำรับ)",
+          "en": "(Chin gives Mom his longest answer ever) Cocoa, no marshmallow. They get sad when it melts. (Mom puts the whole deck of cards away.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -928,10 +961,13 @@
           "en": "I'm a dentist. I can only certify that you have tartar."
         }
       },
-      "payoff": {
-        "th": "หมอปัณณ์ยกมือ 'คุณแม่ครับ หมอดูคนมาหลายปาก สองคนนี้ไม่ได้แสดง' เขาหยุด 'อย่างน้อยก็หนึ่งในสองคน'",
-        "en": "Dr. Pan raises a hand. \"Ma'am, I've looked into many mouths. These two aren't acting.\" He pauses. \"At least one of them isn't.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(หมอปัณณ์ยกมือ) คุณแม่ครับ หมอดูคนมาหลายปาก สองคนนี้ไม่ได้แสดง (เขาหยุด) อย่างน้อยก็หนึ่งในสองคน",
+          "en": "(Dr. Pan raises a hand.) Ma'am, I've looked into many mouths. These two aren't acting. (He pauses.) At least one of them isn't."
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-feelings", "c4-read-seven"]
@@ -1055,10 +1091,13 @@
           "en": "No way. I have never once lied to Mom and lived. She can smell it, honestly."
         }
       },
-      "payoff": {
-        "th": "คุณเตะขาไอรินสองที เธอลุกพรวด 'Mom! หนูรู้ทุกอย่างมาตั้งแต่ต้น และหนูเลือกเขาอยู่ดี' ซองสีทองหยุดสั่น",
-        "en": "Two kicks. Irin shoots up. \"Mom! I knew everything from the start, and I chose him anyway.\" The gold envelope stops trembling."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(คุณเตะขาไอรินสองที เธอลุกพรวด) Mom! หนูรู้ทุกอย่างมาตั้งแต่ต้น และหนูเลือกเขาอยู่ดี (ซองสีทองหยุดสั่น)",
+          "en": "(Two kicks. Irin shoots up.) Mom! I knew everything from the start, and I chose him anyway. (The gold envelope stops trembling.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1085,10 +1124,13 @@
           "en": "Sick?! Dude, it's Friday, best tips of the week! ...Apologies, madam. That was loud."
         }
       },
-      "payoff": {
-        "th": "ต้อมโค้งให้คุณนาย 'พายุกำลังจะเข้าครับ แต่ร้านแม่แต๋วกางร่มให้ลูกค้าก่อนตัวเองทุกครั้งครับ' นี่คือข่าวอากาศที่ดีที่สุดที่เขาเคยพูด",
-        "en": "Tom bows. \"Storm coming, madam. Mae Taew always covers her customers before herself.\" It is the finest weather report of his life."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ต้อมโค้งให้คุณนาย) พายุกำลังจะเข้าครับ แต่ร้านแม่แต๋วกางร่มให้ลูกค้าก่อนตัวเองทุกครั้งครับ (นี่คือข่าวอากาศที่ดีที่สุดที่เขาเคยพูด)",
+          "en": "(Tom bows.) Storm coming, madam. Mae Taew always covers her customers before herself. (It is the finest weather report of his life.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-mom-intro", "c4-proud"]
@@ -1212,10 +1254,13 @@
           "en": "(texts) \"out of stock\" \"only baguette left\" \"say it slowly\""
         }
       },
-      "payoff": {
-        "th": "บิวพูดด้วยปากตัวเองเป็นครั้งแรก 'เขาจองคอร์สจริงครับ ผมเห็นสลิป เริ่มวันเสาร์' ฟ้าใสหยิบโบรชัวร์ไปอ่านจนจบหน้า",
-        "en": "Bew speaks out loud for the first time. \"He really booked it. I saw the receipt. Starts Saturday.\" Fahsai reads the brochure to the last line."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(บิวพูดด้วยปากตัวเองเป็นครั้งแรก) เขาจองคอร์สจริงครับ ผมเห็นสลิป เริ่มวันเสาร์ (ฟ้าใสหยิบโบรชัวร์ไปอ่านจนจบหน้า)",
+          "en": "(Bew speaks out loud for the first time.) He really booked it. I saw the receipt. Starts Saturday. (Fahsai reads the brochure to the last line.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1242,10 +1287,13 @@
           "en": "Go back to the beginning. Do not pass start. Do not collect two hundred."
         }
       },
-      "payoff": {
-        "th": "พี่โจ้คลายแขนที่กอดอก 'คนนี้แพ้เป็น ฟ้าใส คนวิ่งเก่งหาง่าย คนแพ้เป็นหายาก'",
-        "en": "P'Joe unfolds his arms. \"This one knows how to lose, Fahsai. Fast runners are easy to find. Good losers aren't.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(พี่โจ้คลายแขนที่กอดอก) คนนี้แพ้เป็น ฟ้าใส คนวิ่งเก่งหาง่าย คนแพ้เป็นหายาก",
+          "en": "(P'Joe unfolds his arms.) This one knows how to lose, Fahsai. Fast runners are easy to find. Good losers aren't."
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-walk-together", "c4-confess-funny"],
@@ -1370,10 +1418,13 @@
           "en": "Two hundred twelve passengers are looking at you. The answer is no. Thank you."
         }
       },
-      "payoff": {
-        "th": "พี่แอร์คลี่กระดาษออก เป็นบัตรขึ้นเครื่อง 'ผู้โดยสาร ภาคิน ปลายทาง ปีที่ดีกว่า' เขาอ่านสองรอบแล้วเอามือปิดปาก",
-        "en": "P'Air unfolds the sheet: \"Passenger: Pakin. Destination: A Better Year.\" He reads it twice and covers his mouth."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(พี่แอร์คลี่กระดาษออก เป็นบัตรขึ้นเครื่อง) ผู้โดยสาร ภาคิน ปลายทาง ปีที่ดีกว่า (เขาอ่านสองรอบแล้วเอามือปิดปาก)",
+          "en": "(P'Air unfolds the sheet) Passenger: Pakin. Destination: A Better Year. (He reads it twice and covers his mouth.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1400,10 +1451,13 @@
           "en": "BUY! My brother's gift! In front of my brother! ...How much!"
         }
       },
-      "payoff": {
-        "th": "พิงค์ยกมือถือแล้วพูดด้วยเสียงคนปกติ 'พี่คิน หนูถ่ายไว้ตั้งแต่เขาวิ่งแล้วนะ ไม่มีใครวิ่งแบบนั้นให้คนที่ไม่สำคัญหรอก'",
-        "en": "Pink lowers her phone and speaks at normal volume. \"I filmed the whole sprint, Kin. Nobody runs like that for someone who doesn't matter.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(พิงค์ยกมือถือแล้วพูดด้วยเสียงคนปกติ) พี่คิน หนูถ่ายไว้ตั้งแต่เขาวิ่งแล้วนะ ไม่มีใครวิ่งแบบนั้นให้คนที่ไม่สำคัญหรอก",
+          "en": "(Pink lowers her phone and speaks at normal volume.) I filmed the whole sprint, Kin. Nobody runs like that for someone who doesn't matter."
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-ask-air", "c3-store-cake"]
@@ -1527,10 +1581,13 @@
           "en": "I'm sorry, I can't lie. Sorry. I also just told the usher we're not related. Sorry."
         }
       },
-      "payoff": {
-        "th": "แตงไทยยื่นมือถือให้โอปอโดยไม่ขอโทษสักคำ ทุกคนตกใจ 'เขาทำเพื่อเรา แล้วเขาพูดถึงเธอทั้งคืน'",
-        "en": "Taengthai hands Opal the phone without one apology. Everyone gasps. \"He did it for me. And he talked about you all night.\""
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(แตงไทยยื่นมือถือให้โอปอโดยไม่ขอโทษสักคำ ทุกคนตกใจ) เขาทำเพื่อเรา แล้วเขาพูดถึงเธอทั้งคืน",
+          "en": "(Taengthai hands Opal the phone without one apology. Everyone gasps.) He did it for me. And he talked about you all night."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1557,10 +1614,18 @@
           "en": "Let's see how much he's offering! Still recording! Speak into the mic!"
         }
       },
-      "payoff": {
-        "th": "ไมค์ลดมือถือลง 'คลิปเต็ม... เขาไม่ได้แตะมือกันด้วยซ้ำ ผมตัดตรงนั้นออกเอง' ยายยื่นแท่งไฟจ่อหน้าเขา 'พูดดังๆ ลูก'",
-        "en": "Mike lowers his phone. \"In the full clip... they never even held hands. I cut that part.\" Grandma aims her light stick. \"Louder, dear.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ไมค์ลดมือถือลง) คลิปเต็ม... เขาไม่ได้แตะมือกันด้วยซ้ำ ผมตัดตรงนั้นออกเอง",
+          "en": "(Mike lowers his phone.) In the full clip... they never even held hands. I cut that part."
+        },
+        {
+          "who": "narrator",
+          "th": "ยายยื่นแท่งไฟจ่อหน้าเขา 'พูดดังๆ ลูก'",
+          "en": "Grandma aims her light stick. \"Louder, dear.\""
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-grandma-first", "c4-kiss-cam-redo"]

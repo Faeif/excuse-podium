@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
 import { Input, TextArea } from '../../ui/Field.tsx'
+import { CastVoice } from './CastVoice.tsx'
 import { Labelled } from './Labelled.tsx'
 import { LibraryPicker } from './LibraryPicker.tsx'
 import { isDrawn } from './library.ts'
@@ -62,6 +63,7 @@ export function CastPanel() {
           onChange={(event) => patch('name', event.target.value)}
         />
       </Labelled>
+      <CastVoice key={member.id} />
       <Labelled label={t('cast.about')}>
         <TextArea
           rows={3}

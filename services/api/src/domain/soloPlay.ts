@@ -15,6 +15,7 @@ import {
   type StoryState,
   saysWholeWord,
   startStory,
+  type VoiceTone,
 } from '@ep/contracts'
 import type { SoloStory } from '@ep/scenarios'
 import { type HeardExcuse, questionAt, type SoloReaction } from './soloJudge.ts'
@@ -62,6 +63,7 @@ type Decision = ReturnType<typeof decisionAt>
 type Heard = {
   usedWords: string[]
   reply?: string
+  tone?: VoiceTone | null | undefined
   leansTo?: number | null
 } & ({ verdict: Verdict; talk?: undefined } | { verdict?: undefined; talk: SoloTalk })
 
@@ -90,7 +92,7 @@ async function hearExcuse(
   const word = ruling.believed ? ruling.word : undefined
   const heard = {
     usedWords: word ? [...usedWords, word] : usedWords,
-    ...(reaction && { reply: reaction.line, leansTo: reaction.leansTo }),
+    ...(reaction && { reply: reaction.line, tone: reaction.tone, leansTo: reaction.leansTo }),
   }
   if (mustDoubt) return { ...heard, verdict: ruling }
   if (!reaction) return { ...heard, verdict: talk.sway > 0 ? { believed: true } : ruling }
@@ -214,8 +216,16 @@ function describeTurn(story: SoloStory, rules: SoloRules, shown: Shown): SoloTur
   }
 }
 
+const saidWith = (tone: Heard['tone']) => (tone ? { stage: { voice: { tone } } } : {})
+
 /** The listener has not decided yet, so nothing in the story moves except the argument. */
-function keepTalking(story: SoloStory, node: Decision, talk: SoloTalk, before: number) {
+function keepTalking(
+  story: SoloStory,
+  node: Decision,
+  talk: SoloTalk,
+  before: number,
+  tone: Heard['tone'],
+) {
   const scene = story.nodes.find((item) => item.kind === 'scene' && item.act === node.act)
   const place = node.place ?? (scene?.kind === 'scene' ? scene.place : undefined)
   const last = talk.said.at(-1)
@@ -225,7 +235,7 @@ function keepTalking(story: SoloStory, node: Decision, talk: SoloTalk, before: n
   const here = placeOf(story, place)
   return [
     { who: 'you', say: last.you, place: here },
-    { who: node.say?.to, say: last.them, pose, place: here },
+    { who: node.say?.to, say: last.them, pose, ...saidWith(tone), place: here },
   ]
 }
 
@@ -246,7 +256,8 @@ function goOn(
   const [answer, ...later] = beats
   if (!answer) return { ...rest, beats }
   const you = { who: 'you', say: said, place: answer.place }
-  return { ...rest, beats: [you, { ...answer, say: reply?.say ?? answer.say }, ...later] }
+  const { say = answer.say, stage = answer.stage } = reply ?? {}
+  return { ...rest, beats: [you, { ...answer, say, ...(stage && { stage }) }, ...later] }
 }
 
 export async function playSoloTurn(
@@ -273,9 +284,14 @@ export async function playSoloTurn(
   }
 
   if (!node.say || move.text.length > rules.maxExcuseChars) throw new InvalidSoloMoveError()
-  const { usedWords, verdict, talk, reply, leansTo } = await hearExcuse(story, move, rules, ask)
+  const { usedWords, verdict, talk, reply, tone, leansTo } = await hearExcuse(
+    story,
+    move,
+    rules,
+    ask,
+  )
   if (talk) {
-    const beats = keepTalking(story, node, talk, before.talk?.sway ?? 0)
+    const beats = keepTalking(story, node, talk, before.talk?.sway ?? 0, tone)
     return describeTurn(story, rules, { before, state: before, node, beats, usedWords, talk })
   }
   const leaning = verdict.believed ? node.options[leansTo ?? -1] : undefined
@@ -285,7 +301,7 @@ export async function playSoloTurn(
   const { to, believed, doubted } = node.say
   const pose = verdict.believed ? 'roast-laugh' : 'shocked-rage'
   const answer = reply
-    ? { who: to, say: reply, pose: pose as CastPose }
+    ? { who: to, say: reply, pose: pose as CastPose, ...saidWith(tone) }
     : (verdict.believed ? believed : doubted).reply
   const shown = goOn(story, after, node, move.text, answer)
   return describeTurn(story, rules, { before, usedWords, verdict, ...shown })

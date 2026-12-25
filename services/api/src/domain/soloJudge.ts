@@ -5,6 +5,7 @@ import {
   type Locale,
   type SoloTalk,
   type StoryNode,
+  VoiceTone,
 } from '@ep/contracts'
 import { type AiPrompt, loadSoloJudgePrompt, type SoloStory } from '@ep/scenarios'
 import { z } from 'zod'
@@ -18,6 +19,8 @@ const MAX_LINE_CHARS = 240
 const SoloReaction = z.object({
   sway: z.number(),
   line: cleanSingleLineText(2, MAX_LINE_CHARS),
+  /** How they say it. A way nobody knows is no reason to lose the line. */
+  tone: VoiceTone.nullish().catch(null),
   /** The written answer these words come closest to. */
   leansTo: z.number().int().min(0).nullish(),
 })

@@ -1,8 +1,16 @@
 import { randomUUID } from 'node:crypto'
-import { SavedStory, SoloTurnResponse, StoryCard, StoryPlays, StoryPoster } from '@ep/contracts'
+import {
+  SavedStory,
+  SoloTurnResponse,
+  StoryCard,
+  StoryPlays,
+  StoryPoster,
+  voiceName,
+} from '@ep/contracts'
 import { Hono } from 'hono'
 import { Pool } from 'pg'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
+import { withUserScope } from '../src/adapters/postgres.ts'
 import { runMigrations } from '../src/db/migrate.ts'
 import { parseApiEnv } from '../src/lib/env.ts'
 import { AppError } from '../src/lib/errors.ts'
@@ -11,6 +19,7 @@ import { registerAgeRoutes } from '../src/routes/age.ts'
 import {
   createdStorySource,
   findPartyStory,
+  findPublishedStory,
   registerCreatedStoryRoutes,
 } from '../src/routes/createdStories.ts'
 import { registerSoloRoutes } from '../src/routes/solo.ts'
@@ -296,6 +305,33 @@ describe.skipIf(!local)('stories people make', () => {
 
     await deleteAllUserAccountData(pool, young)
     expect(await (await call(young, 'GET', 'age')).json()).toEqual({ age: 'unknown' })
+  })
+
+  test('a story speaks with a voice its creator cloned, for as long as they keep it', async () => {
+    const clone = (user: string) =>
+      withUserScope(pool, user, async (db) => {
+        const id = randomUUID()
+        const insert = `INSERT INTO cloned_voices (voice_id,user_id,name,status) VALUES ($1,$2,'ฉัน','ready')`
+        await db.query(insert, [id, user])
+        return id
+      })
+    const voiced = async (voice: string) => {
+      const [mom] = story().cast
+      const { id, slug } = await save({ ...story(), cast: [{ ...mom, voice: voiceName(voice) }] })
+      await playDraft(slug)
+      expect((await publish(id)).status).toBe(200)
+      return slug
+    }
+    const mine = await clone(owner)
+    const slug = await voiced(mine)
+    expect((await findPublishedStory(pool, slug))?.voices).toEqual([mine])
+    const borrowed = await voiced(await clone(other))
+    expect((await findPublishedStory(pool, borrowed))?.voices).toEqual([])
+
+    await withUserScope(pool, owner, (db) =>
+      db.query('DELETE FROM cloned_voices WHERE voice_id=$1', [mine]),
+    )
+    expect((await findPublishedStory(pool, slug))?.voices).toEqual([])
   })
 
   test('deleting the account takes the stories along', async () => {

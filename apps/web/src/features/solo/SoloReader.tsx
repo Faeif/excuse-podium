@@ -8,12 +8,12 @@ import { Button } from '../../ui/Button.tsx'
 import { Modal } from '../../ui/Modal.tsx'
 import { updatePreferences, usePreferences } from '../settings/preferencesStore.ts'
 import { StoryPace } from '../settings/StoryPace.tsx'
+import { restAfterVoice } from './lineRest.ts'
 import { restTime, useLineReveal } from './lineReveal.ts'
 import type { LineLook } from './Script.tsx'
 import { SoloLine } from './SoloLine.tsx'
+import { Spoken } from './Spoken.tsx'
 import type { PastLine } from './useSoloGame.ts'
-
-const BREATH_AFTER_VOICE_MS = 350
 
 /** One line coming up on stage: a tap finishes it, the next tap goes on. */
 export function SoloReader({
@@ -53,11 +53,12 @@ export function SoloReader({
 
   useEffect(() => {
     if (!goesOn) return
-    const rest = voice.isHeard ? BREATH_AFTER_VOICE_MS : restTime(words)
+    const line = turn.beats[beat] as SoloBeat
+    const rest = voice.isHeard ? restAfterVoice(line, turn.beats[beat + 1]) : restTime(words)
     const wait = Math.max(rest, startedAt + holdMs - performance.now())
     const timer = setTimeout(() => onReadTo(beat + 1), wait)
     return () => clearTimeout(timer)
-  }, [goesOn, voice.isHeard, words, beat, onReadTo, startedAt, holdMs])
+  }, [goesOn, voice.isHeard, words, turn, beat, onReadTo, startedAt, holdMs])
 
   const tap = () => {
     if (!isDone) return finish()
@@ -143,7 +144,11 @@ function ReaderTools({
                   {line.isYou ? t('you') : line.name}
                 </strong>
               )}
-              {keepThaiWords(line.say)}
+              {line.name && !line.isYou ? (
+                <Spoken text={keepThaiWords(line.say)} isInline />
+              ) : (
+                keepThaiWords(line.say.replaceAll('*', ''))
+              )}
             </li>
           ))}
         </ol>

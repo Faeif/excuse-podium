@@ -32,6 +32,7 @@ function memoryFiles() {
     },
     save: async (name, file) => void kept.set(name, file),
     remove: async (name) => void kept.delete(name),
+    removeAll: async () => kept.clear(),
   }
   return { kept, store }
 }

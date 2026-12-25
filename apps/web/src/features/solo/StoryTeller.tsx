@@ -5,6 +5,8 @@ import { direct, type Held, heldAt } from '../../stage/effects/direct.ts'
 import { useEffectStrength } from '../../stage/effects/useEffectSettings.ts'
 import { clipUrl } from '../library/useFilming.ts'
 import { BeforeLine } from './BeforeLine.tsx'
+import { heardFrom } from './heardFrom.ts'
+import { overlapOf } from './lineRest.ts'
 import { isLook } from './Script.tsx'
 import { SoloHud } from './SoloHud.tsx'
 import { SoloReader } from './SoloReader.tsx'
@@ -45,7 +47,11 @@ export function StoryTeller({
   const directions = useMemo(() => direct(turn.beats, turn.verdict), [turn])
   const direction = directions[beat]
   const { before, passBefore } = useBefore(turn, line)
-  const voice = useSoloVoice(before ? undefined : line)
+  const voice = useSoloVoice(before ? undefined : line, {
+    ...heardFrom(turn, line),
+    overlapMs: line && beats[beat + 1] ? overlapOf(line) : 0,
+    upNext: beats[beat + 1] ? beats[beat + 1]?.voice : thinkingIn(turn),
+  })
   const { music, mood } = useHeld(turn, beat)
   const place = (line ?? beats.at(-1))?.place.backdrop
   const isLastTry = next.kind === 'answer' && next.say?.talk?.left === 1
@@ -79,7 +85,7 @@ export function StoryTeller({
           {/* The reading buttons float in the room left below it. */}
           <div className="mb-12 empty:hidden">{beat <= 1 && verdict}</div>
           <p aria-live="polite" className="sr-only">
-            {said?.name} {said?.say}
+            {said?.name} {said?.say.replaceAll('*', '')}
           </p>
           <SoloReader
             key={`${state.nodeId}-${state.talk?.said.length ?? 0}-${beat}`}
@@ -98,6 +104,9 @@ export function StoryTeller({
     </SoloStage>
   )
 }
+
+const thinkingIn = ({ next }: SoloTurnResponse) =>
+  next.kind === 'answer' ? next.say?.thinking : undefined
 
 /** What still has to be shown before the line. Clips that come later are fetched already. */
 function useBefore({ beats }: SoloTurnResponse, line: SoloBeat | undefined) {

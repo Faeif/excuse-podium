@@ -26,6 +26,7 @@ import { OwnEffectsEditor } from './OwnEffectsEditor.tsx'
 import { DIRECT_PARTS, useStudioContext } from './studioContext.ts'
 import { ToggleRow } from './ToggleRow.tsx'
 import { useDirectedLine } from './useDirectedLine.ts'
+import { VoiceEditor } from './VoiceEditor.tsx'
 
 /** Stands for "nothing chosen here", which a row of options cannot show otherwise. */
 const BY_ITSELF = ''
@@ -75,6 +76,7 @@ export function DirectPanel() {
         options={DIRECT_PARTS.map((value) => ({ value, label: t(`direct.part.${value}`) }))}
         onPick={(directing) => goTo({ directing })}
       />
+      {part === 'voice' && <VoiceEditor stage={stage} onChange={(voice) => set({ voice })} />}
       {part === 'effects' && (
         <>
           <EffectsEditor

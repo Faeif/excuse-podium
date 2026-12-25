@@ -91,6 +91,25 @@ describe('story tools', () => {
     expect(removed.story.scenes[0]?.lines[0]).not.toHaveProperty('stage')
   })
 
+  test('a voice somebody cloned is only given and taken by hand', () => {
+    const own = `voice.${'a'.repeat(32)}`
+    const [lead] = story.cast
+    if (!lead) throw new Error('nobody is in the story')
+    const voiceAfter = (before: string | undefined, voice: string | undefined) => {
+      const cast = [{ ...lead, ...(before && { voice: before }) }]
+      const input = { ...lead, ...(voice && { voice }) }
+      const done = runStoryTool({ ...story, cast }, 'put_character', input, limits)
+      if (!done.ok) throw new Error(done.why)
+      return done.story.cast[0]?.voice
+    }
+    expect(voiceAfter(undefined, own)).toBeUndefined()
+    expect(voiceAfter(own, undefined)).toBe(own)
+    expect(voiceAfter(own, 'cast.classroom-r301.teacher.neutral')).toBe(own)
+    expect(voiceAfter(undefined, 'character.detective')).toBe('character.detective')
+    const lent = withoutPicturesOfOthers({ ...story, cast: [{ ...lead, voice: own }] }, [])
+    expect(lent.cast[0]?.voice).toBeUndefined()
+  })
+
   test('refusals say why, and leave the story as it was', () => {
     const refused = (name: string, input: unknown, more = {}) => {
       const result = runStoryTool(story, name, input, { ...limits, ...more })

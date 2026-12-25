@@ -47,6 +47,20 @@ export const clipName = (id: string) => `clip.${id.replaceAll('-', '')}`
 export const readClipName = (name: string) =>
   ClipName.safeParse(name).success ? withDashes(name.slice('clip.'.length)) : null
 
+/** The name a story uses for a voice its creator cloned. */
+export const voiceName = (id: string) => `voice.${id.replaceAll('-', '')}`
+const OWN_VOICE = /^voice\.([0-9a-f]{32})$/
+/** Which cloned voice a name means, or nothing when it names a character of the game. */
+export function readVoiceName(name = '') {
+  const [, hex] = OWN_VOICE.exec(name) ?? []
+  return hex ? withDashes(hex) : null
+}
+
+/** Every cloned voice a story speaks with. */
+export const voicesIn = (cast: readonly { voice?: string | undefined }[]): string[] => [
+  ...new Set(cast.flatMap(({ voice }) => readVoiceName(voice) ?? [])),
+]
+
 /** Every clip a story plays. */
 export const clipsIn = ({ scenes, endings }: CreatedStory): string[] => [
   ...new Set(

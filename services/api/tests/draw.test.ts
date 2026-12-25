@@ -56,6 +56,7 @@ describe.skipIf(!local)('pictures drawn by AI', () => {
     },
     save: async (name, file) => void kept.set(name, file),
     remove: async (name) => void kept.delete(name),
+    removeAll: async () => kept.clear(),
   }
   const wallet = new InMemoryWalletStore()
   let drawn: Buffer | 'down'

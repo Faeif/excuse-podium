@@ -78,6 +78,75 @@ export const STAGE_MOODS = [
 ] as const
 export type StageMood = (typeof STAGE_MOODS)[number]
 
+/** How a line is said. */
+export const VOICE_TONES = [
+  'calm',
+  'warm',
+  'happy',
+  'excited',
+  'playful',
+  'sarcastic',
+  'deadpan',
+  'stern',
+  'serious',
+  'dramatic',
+  'flirty',
+  'angry',
+  'annoyed',
+  'sad',
+  'nervous',
+  'scared',
+  'surprised',
+  'curious',
+  'relieved',
+  'whisper',
+  'soft',
+  'loud',
+  'shout',
+  'mutter',
+  'low',
+  'shaky',
+  'slow',
+  'fast',
+  'hesitant',
+] as const
+export const VoiceTone = z.enum(VOICE_TONES)
+export type VoiceTone = z.infer<typeof VoiceTone>
+
+/** A sound the voice makes before the first word. */
+export const VOICE_SOUNDS = [
+  'laugh',
+  'chuckle',
+  'giggle',
+  'sigh',
+  'gasp',
+  'sob',
+  'sniffle',
+  'groan',
+  'throat',
+  'cough',
+  'yawn',
+] as const
+export type VoiceSound = (typeof VOICE_SOUNDS)[number]
+
+/** How soon the next line follows when the story plays by itself. */
+export const VOICE_GAPS = ['none', 'quick', 'long'] as const
+export type VoiceGap = (typeof VOICE_GAPS)[number]
+
+/** Where the voice comes from, when it is not the place itself. */
+export const VOICE_THROUGH = ['radio', 'phone', 'hall', 'thought'] as const
+export type VoiceThrough = (typeof VOICE_THROUGH)[number]
+
+export const VoiceStaging = z
+  .object({
+    tone: VoiceTone.optional(),
+    sound: z.enum(VOICE_SOUNDS).optional(),
+    gap: z.enum(VOICE_GAPS).optional(),
+    through: z.enum(VOICE_THROUGH).optional(),
+  })
+  .strict()
+export type VoiceStaging = z.infer<typeof VoiceStaging>
+
 export const STAGING_LIMITS = {
   effects: 6,
   shots: 3,
@@ -149,6 +218,7 @@ export const Staging = z
       .array(z.object({ id: Slug.max(40), at: z.number().min(0).max(1).optional() }).strict())
       .max(STAGING_LIMITS.own)
       .optional(),
+    voice: VoiceStaging.optional(),
     /** Stays until the place changes or a later line says otherwise. */
     music: z.enum(STAGE_MUSIC).optional(),
     /** Stays like the music does. */

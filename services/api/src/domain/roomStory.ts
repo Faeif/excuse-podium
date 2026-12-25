@@ -13,15 +13,20 @@ import { voiceBeats, writtenLines } from './soloVoice.ts'
 interface StoryMap {
   story: CreatedStory
   version: number
+  /** The voices its creator cloned that can be used. */
+  voices?: readonly string[]
 }
 type Beats = SoloTurnResponse['beats']
 /** Gives the lines of a turn their voices. */
-export type SpeakLines = (story: CreatedStory, turn: SoloTurnResponse) => Beats
+export type SpeakLines = (map: StoryMap, turn: SoloTurnResponse) => Beats
 
 export const withVoices =
   (secret: string): SpeakLines =>
-  (story, turn) =>
-    voiceBeats(turn, loadStoryVoices(), story.locale, secret, writtenLines(createdSoloStory(story)))
+  ({ story, voices: cloned }, { beats }) => {
+    const solo = createdSoloStory(story)
+    const speakers = { cast: solo.cast, voices: loadStoryVoices(), cloned, locale: story.locale }
+    return voiceBeats(beats, { ...speakers, secret }, writtenLines(solo))
+  }
 export type FindStoryMap = (slug: string, version?: number) => Promise<StoryMap | null>
 export interface StoryMaps {
   find: FindStoryMap
@@ -33,8 +38,8 @@ const MADE_UP_MIND = { judge: 'ai', rounds: 1, strictness: 'normal' } as const
 const SURE = 99
 
 /** Everybody in the room gets this over and over, so the creator's own effects stay out. */
-function forRoom({ story }: StoryMap, turn: SoloTurnResponse, speak: SpeakLines): SoloTurnResponse {
-  const beats = speak(story, turn).map(({ stage, ...beat }) => {
+function forRoom(map: StoryMap, turn: SoloTurnResponse, speak: SpeakLines): SoloTurnResponse {
+  const beats = speak(map, turn).map(({ stage, ...beat }) => {
     if (!stage) return beat
     const { own: _, ...rest } = stage
     return { ...beat, stage: rest }

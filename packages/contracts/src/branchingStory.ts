@@ -153,6 +153,7 @@ export const StoryGraph = z
             secret: Line.optional(),
             bond: Bond,
             portrait: AssetId.optional(),
+            voice: AssetId.optional(),
             meter: z.object({ label: Label, goal: Bond }).strict().optional(),
           })
           .strict(),

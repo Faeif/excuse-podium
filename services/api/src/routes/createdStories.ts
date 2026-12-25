@@ -11,6 +11,7 @@ import {
   type SavedStory,
   type StoryCard,
   type StoryPoster,
+  voicesIn,
 } from '@ep/contracts'
 import { withoutPicturesOfOthers } from '@ep/contracts/story-edit'
 import type { Context, Hono } from 'hono'
@@ -20,6 +21,7 @@ import { z } from 'zod'
 import { withUserScope } from '../adapters/postgres.ts'
 import { relist } from '../adapters/storyListings.ts'
 import { countPlays, recordTurn } from '../adapters/storyPlays.ts'
+import { findClonedVoices, voicesFor } from '../domain/clonedVoices.ts'
 import { findClips } from '../domain/ownClips.ts'
 import { findOwn } from '../domain/ownPictures.ts'
 import { SlidingWindowLimiter } from '../domain/voice.ts'
@@ -160,17 +162,19 @@ async function publish(
 /** The newest version, or the exact one a player started with. Not when a reviewer has blocked it. */
 export async function findPublishedStory(pool: Pool, slug: string, version?: number) {
   const { rows } = await pool.query(
-    `SELECT story,version,artists FROM created_story_versions
+    `SELECT story,version,artists,author_id FROM created_story_versions
      WHERE slug=$1 AND ($2::int IS NULL OR version=$2)
        AND NOT EXISTS (SELECT 1 FROM story_listings WHERE slug=$1 AND state='blocked')
      ORDER BY version DESC LIMIT 1`,
     [slug, version ?? null],
   )
   if (!rows[0]) return null
+  const story = CreatedStory.parse(rows[0].story)
   return {
-    story: CreatedStory.parse(rows[0].story),
+    story,
     version: rows[0].version as number,
     artists: rows[0].artists as string[],
+    voices: await voicesFor(pool, rows[0].author_id, story.cast),
   }
 }
 
@@ -214,7 +218,12 @@ export function createdStorySource(
       const user = await getUserId(req)
       const story = user && (await findDraft(pool, user, slug))
       if (!story || findStoryProblems(story).length > 0) return null
-      return { story, version }
+      return { story, version, voices: await voicesFor(pool, user, story.cast) }
+    },
+    /** The cloned voices of whoever asks, among those a character may have. */
+    async voicesOf(req: Request, cast: Parameters<typeof voicesFor>[2]) {
+      const user = await getUserId(req)
+      return user ? voicesFor(pool, user, cast) : []
     },
     /** For someone about to change it into their own. Its creator has to allow that. */
     async copy(user: string, slug: string): Promise<CreatedStory | null> {
@@ -226,6 +235,7 @@ export function createdStorySource(
       const own = await withUserScope(pool, user, async (db) => [
         ...(await findOwn(db, user, ownPicturesIn(story))),
         ...(await findClips(db, user, clipsIn(story))),
+        ...(await findClonedVoices(db, user, voicesIn(story.cast))).map((id) => ({ id })),
       ])
       await withUserScope(pool, user, (db) =>
         db.query('INSERT INTO story_remixers(slug,user_id) VALUES($1,$2) ON CONFLICT DO NOTHING', [

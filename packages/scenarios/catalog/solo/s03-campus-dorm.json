@@ -113,10 +113,13 @@
           "en": "Line one says \"hello YouTube\". I suggest we start from line two."
         }
       },
-      "payoff": {
-        "th": "โจ๊กก้าวออกมา 'ท่านครับ หุ่นตัวนี้เห็นความร้อนแล้วเลือกปกป้องคน' พูดจบ น้องบอทดับธูปบนโต๊ะคณบดีให้ดูพอดี",
-        "en": "Joke steps up. \"Sir, this robot sees heat and chooses to protect people.\" Right on cue, it puts out the dean's incense stick."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(โจ๊กก้าวออกมา) ท่านครับ หุ่นตัวนี้เห็นความร้อนแล้วเลือกปกป้องคน (พูดจบ น้องบอทดับธูปบนโต๊ะคณบดีให้ดูพอดี)",
+          "en": "(Joke steps up.) Sir, this robot sees heat and chooses to protect people. (Right on cue, it puts out the dean's incense stick.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -143,10 +146,13 @@
           "en": "\"Try to unscrew its speaker.\" Recorded. That is file eighteen."
         }
       },
-      "payoff": {
-        "th": "น้องบอทเปิดเสียงตีสี่ 'อย่าทิ้งมันนะ พรุ่งนี้มันต้องเสิร์ฟน้ำให้อาจารย์ได้' อาจารย์เป้หันไปมองนอกหน้าต่างอยู่นาน",
-        "en": "Waiter Bot plays 4 a.m.: \"Don't give up on it. Tomorrow it has to serve the professor his water.\" Professor Pae studies the window for a while."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(น้องบอทเปิดเสียงตีสี่) อย่าทิ้งมันนะ พรุ่งนี้มันต้องเสิร์ฟน้ำให้อาจารย์ได้ (อาจารย์เป้หันไปมองนอกหน้าต่างอยู่นาน)",
+          "en": "(Waiter Bot plays 4 a.m.) Don't give up on it. Tomorrow it has to serve the professor his water. (Professor Pae studies the window for a while.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-anthem", "c4-viral"]
@@ -270,10 +276,13 @@
           "en": "...I remember one word. ...Pork."
         }
       },
-      "payoff": {
-        "th": "เจเงยหน้าจากหนังสือ 'บทที่เจ็ดครับ เขาติวให้ผมทุกคืน ผมเคยได้เอฟวิชานี้' ป้าเจี๊ยบหยุดโบกพัด",
-        "en": "Jay looks up from his book. \"Chapter seven. They tutor me every night. I failed this once.\" Auntie Jeab's fan stops."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(เจเงยหน้าจากหนังสือ) บทที่เจ็ดครับ เขาติวให้ผมทุกคืน ผมเคยได้เอฟวิชานี้ (ป้าเจี๊ยบหยุดโบกพัด)",
+          "en": "(Jay looks up from his book.) Chapter seven. They tutor me every night. I failed this once. (Auntie Jeab's fan stops.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -300,10 +309,13 @@
           "en": "Wow, a pot! At 2 a.m.! AUNTIE! This room has pots too!"
         }
       },
-      "payoff": {
-        "th": "ต้นยกตะหลิวขึ้นสาบาน 'ป้าคร้าบ ตอนผมไข้ขึ้น ห้องนี้ต้มข้าวต้มให้ผมสามวัน ด้วยหม้อผิดระเบียบใบนี้แหละคร้าบ'",
-        "en": "Ton raises his spatula in oath. \"When I had a fever, this room made me porridge for three days. In that very illegal pot.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ต้นยกตะหลิวขึ้นสาบาน) ป้าคร้าบ ตอนผมไข้ขึ้น ห้องนี้ต้มข้าวต้มให้ผมสามวัน ด้วยหม้อผิดระเบียบใบนี้แหละคร้าบ",
+          "en": "(Ton raises his spatula in oath.) When I had a fever, this room made me porridge for three days. In that very illegal pot."
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-farewell", "c3-share"]
@@ -427,10 +439,13 @@
           "en": "*Yawn*... I was asleep... I haven't seen anyone since first year..."
         }
       },
-      "payoff": {
-        "th": "เบียร์ลุกจากโซฟา 'เจ็ดโมงสิบสอง ไข่สองแผง น้ำปลาสิบสองบาท หมูสามโลครึ่ง' แล้วล้มลงหลับต่อ อาจารย์ธนาหยิบใบทุจริตกลับไปครึ่งใบ",
-        "en": "Beer rises from the sofa. \"7:12. Two trays, fish sauce twelve baht, pork three and a half.\" He drops back asleep. Thana slides the report halfway back."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(เบียร์ลุกจากโซฟา) เจ็ดโมงสิบสอง ไข่สองแผง น้ำปลาสิบสองบาท หมูสามโลครึ่ง (แล้วล้มลงหลับต่อ อาจารย์ธนาหยิบใบทุจริตกลับไปครึ่งใบ)",
+          "en": "(Beer rises from the sofa.) 7:12. Two trays, fish sauce twelve baht, pork three and a half. (He drops back asleep. Thana slides the report halfway back.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -457,10 +472,13 @@
           "en": "Seven hundred twenty-nine. I've already answered the one you haven't asked."
         }
       },
-      "payoff": {
-        "th": "มายด์คลายแขนที่กอด 'ดิฉันตรวจแล้วค่ะ เลขบนมือตรงกับราคาตลาดเช้านี้ทุกตัว ดิฉัน... สรุปเร็วไป' ประโยคนี้เธอไม่เคยพูดมาก่อน",
-        "en": "Mind unfolds her arms. \"I checked. Every number matches this morning's market prices. I... concluded too fast.\" She has never said that before."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(มายด์คลายแขนที่กอด) ดิฉันตรวจแล้วค่ะ เลขบนมือตรงกับราคาตลาดเช้านี้ทุกตัว ดิฉัน... สรุปเร็วไป (ประโยคนี้เธอไม่เคยพูดมาก่อน)",
+          "en": "(Mind unfolds her arms.) I checked. Every number matches this morning's market prices. I... concluded too fast. (She has never said that before.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c1-proof", "c3-detective"]
@@ -584,10 +602,13 @@
           "en": "Throw... her... away? (hugs the kettle tighter) In theory, we are no longer speaking."
         }
       },
-      "payoff": {
-        "th": "ภูมิชูมือถือ 'ตามบันทึกครับ คนนี้กดหยุดสามครั้ง กาน้ำไม่ฟังเอง' หัวหน้าดับเพลิงมองกาน้ำด้วยสายตาผิดหวัง",
-        "en": "Phum raises his phone. \"By the log, they pressed stop three times. The kettle didn't listen.\" The fire captain gives the kettle a disappointed look."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ภูมิชูมือถือ) ตามบันทึกครับ คนนี้กดหยุดสามครั้ง กาน้ำไม่ฟังเอง (หัวหน้าดับเพลิงมองกาน้ำด้วยสายตาผิดหวัง)",
+          "en": "(Phum raises his phone.) By the log, they pressed stop three times. The kettle didn't listen. (The fire captain gives the kettle a disappointed look.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -614,10 +635,13 @@
           "en": "Everyone! Fingerprints! In HD! Any forensics students, screenshot!"
         }
       },
-      "payoff": {
-        "th": "ครีมหันกล้องหาตัวเองเป็นครั้งแรก 'ทุกคนคะ คนนี้วิ่งกลับเข้าไปเคาะห้องทุกห้องก่อนรถดับเพลิงมา ครีมมีคลิปค่ะ' ทั้งสนามเงียบแล้วเฮ",
-        "en": "Cream turns the camera on herself. \"Everyone, this one ran back to knock on every door before the trucks came. I have it on video.\" The field falls silent, then cheers."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ครีมหันกล้องหาตัวเองเป็นครั้งแรก) ทุกคนคะ คนนี้วิ่งกลับเข้าไปเคาะห้องทุกห้องก่อนรถดับเพลิงมา ครีมมีคลิปค่ะ (ทั้งสนามเงียบแล้วเฮ)",
+          "en": "(Cream turns the camera on herself.) Everyone, this one ran back to knock on every door before the trucks came. I have it on video. (The field falls silent, then cheers.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-cooking-show", "c3-mystery-case"]
@@ -741,10 +765,13 @@
           "en": "Sure, innit. It starts in 2016, when I bought my first headphones..."
         }
       },
-      "payoff": {
-        "th": "บอสเคาะกระจกแล้วพูดผ่านอินเตอร์คอม 'เขากดรีพอร์ต' แค่นั้น ทั้งมหาลัยรอคำว่าป่ะ แต่เขาไม่พูด",
-        "en": "Boss taps the glass and speaks into the intercom. \"They pressed report.\" The whole campus waits for an \"innit\". It never comes."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(บอสเคาะกระจกแล้วพูดผ่านอินเตอร์คอม) เขากดรีพอร์ต (แค่นั้น ทั้งมหาลัยรอคำว่าป่ะ แต่เขาไม่พูด)",
+          "en": "(Boss taps the glass and speaks into the intercom.) They pressed report. (The whole campus waits for an \"innit\". It never comes.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -771,10 +798,13 @@
           "en": "Leave... the groups...? (chokes on a pearl) Just ask me to stop breathing!"
         }
       },
-      "payoff": {
-        "th": "ชมพู่แปะมือถือกับกระจก หน้าจอเขียนตัวโต 'กรุ๊ปโหวตแล้ว แปดสิบเปอร์เซ็นต์บอกว่าให้เลิกล่า' เธอดูดชานมแล้วชูนิ้วโป้ง",
-        "en": "Chompoo presses her phone to the glass. In huge letters: \"THE GROUP VOTED. 80% SAY STOP HUNTING.\" She sips and gives a thumbs-up."
-      }
+      "payoff": [
+        {
+          "who": "narrator",
+          "th": "ชมพู่แปะมือถือกับกระจก หน้าจอเขียนตัวโต 'กรุ๊ปโหวตแล้ว แปดสิบเปอร์เซ็นต์บอกว่าให้เลิกล่า' เธอดูดชานมแล้วชูนิ้วโป้ง",
+          "en": "Chompoo presses her phone to the glass. In huge letters: \"THE GROUP VOTED. 80% SAY STOP HUNTING.\" She sips and gives a thumbs-up."
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-password", "c4-protect"]
@@ -898,10 +928,13 @@
           "en": "Hsss! (Roughly: Objection! Objection! And this scratch is the filing fee.)"
         }
       },
-      "payoff": {
-        "th": "ท่านสมจีดกระโดดลงมานอนทับสมุดระงับบัตร กรนเสียงดังมาก บรรณารักษ์วิภาชี้ป้ายโปรดเงียบ แต่เขาหลับตาอยู่",
-        "en": "Sir Somjeed hops down and lies across the ledger, snoring loudly. Wipa points to the silence sign. His eyes are closed."
-      }
+      "payoff": [
+        {
+          "who": "narrator",
+          "th": "ท่านสมจีดกระโดดลงมานอนทับสมุดระงับบัตร กรนเสียงดังมาก บรรณารักษ์วิภาชี้ป้ายโปรดเงียบ แต่เขาหลับตาอยู่",
+          "en": "Sir Somjeed hops down and lies across the ledger, snoring loudly. Wipa points to the silence sign. His eyes are closed."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -928,10 +961,13 @@
           "en": "(dead silence) ...That is exactly what a ghost... would say."
         }
       },
-      "payoff": {
-        "th": "แนนส่องไฟขึ้นป้ายเก่าบนผนัง 'พี่วิภาคะ คืนนี้มีคนตามเข้ามาดูสี่พันคน เขาถามว่าห้องสมุดเปิดกี่โมง' บรรณารักษ์นิ่งไปนาน",
-        "en": "Nan lights up an old sign. \"Miss Wipa, four thousand people are watching. They're asking what time the library opens.\" The librarian says nothing for a while."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(แนนส่องไฟขึ้นป้ายเก่าบนผนัง) พี่วิภาคะ คืนนี้มีคนตามเข้ามาดูสี่พันคน เขาถามว่าห้องสมุดเปิดกี่โมง (บรรณารักษ์นิ่งไปนาน)",
+          "en": "(Nan lights up an old sign.) Miss Wipa, four thousand people are watching. They're asking what time the library opens. (The librarian says nothing for a while.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-treat", "c3-follow-cat"]
@@ -1055,10 +1091,13 @@
           "en": "Done. (half-smile) ...The president's name is now Ken."
         }
       },
-      "payoff": {
-        "th": "เคนหอบแต่ยังเท่ 'เธอไม่ได้โกรธ เธอขอบคุณ เธอบอกว่ากลัวเวทีมาทั้งคืน' เพชรลดาพยักหน้าแรงมาก",
-        "en": "Ken pants, still cool. \"She isn't angry. She says thanks. She's been scared of this stage all night.\" Phetlada nods very hard."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(เคนหอบแต่ยังเท่) เธอไม่ได้โกรธ เธอขอบคุณ เธอบอกว่ากลัวเวทีมาทั้งคืน (เพชรลดาพยักหน้าแรงมาก)",
+          "en": "(Ken pants, still cool.) She isn't angry. She says thanks. She's been scared of this stage all night. (Phetlada nods very hard.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1085,10 +1124,13 @@
           "en": "Oh. Real. Ly. (presses post without breaking eye contact)"
         }
       },
-      "payoff": {
-        "th": "ใบเตยยืนขึ้นกลางหอประชุม 'ไลฟ์ของใบเตยมีคนดูหกพันค่ะ ทุกคนพิมพ์ว่าอยากให้ทั้งสองคนพูด' พี่ต่อมองนาฬิกา แล้วมองเธอ แล้วพยักหน้า",
-        "en": "Baitoey stands. \"Six thousand are watching, and they all want both of them to speak.\" Tor looks at his watch, at her, and nods."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ใบเตยยืนขึ้นกลางหอประชุม) ไลฟ์ของใบเตยมีคนดูหกพันค่ะ ทุกคนพิมพ์ว่าอยากให้ทั้งสองคนพูด (พี่ต่อมองนาฬิกา แล้วมองเธอ แล้วพยักหน้า)",
+          "en": "(Baitoey stands.) Six thousand are watching, and they all want both of them to speak. (Tor looks at his watch, at her, and nods.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-wing-it", "c4-duo"]
@@ -1212,10 +1254,13 @@
           "en": "And Bank takes the squid! He dribbles! He dodges! He... hits a post! One tentacle down!"
         }
       },
-      "payoff": {
-        "th": "แบงก์ไม่พากย์แล้ว เขาก้มหัวให้เต้ 'ผมสลับเอง เพื่อนผมไม่รู้เรื่อง แต่เขาไม่เคยโทษผมเลยสักคำ'",
-        "en": "Bank isn't commentating now. He bows to Tae. \"I swapped them. My friend knew nothing, and never once blamed me.\""
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(แบงก์ไม่พากย์แล้ว เขาก้มหัวให้เต้) ผมสลับเอง เพื่อนผมไม่รู้เรื่อง แต่เขาไม่เคยโทษผมเลยสักคำ",
+          "en": "(Bank isn't commentating now. He bows to Tae.) I swapped them. My friend knew nothing, and never once blamed me."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1242,10 +1287,13 @@
           "en": "My! Mega! Phone! Don't! Touch! Yay! ...That was not a happy yay."
         }
       },
-      "payoff": {
-        "th": "ฟ้าชูไม้กายสิทธิ์ ห้องเงียบรอข่าวร้าย 'ข่าวนี้จริงร้อยเปอร์เซ็นต์ สองคณะซ้อมด้วยกันตั้งแต่บ่าย!' แล้วสองฝั่งก็เต้นท่าเดียวกันพร้อมกัน",
-        "en": "Fah raises her wand. \"This one's a hundred percent true: both faculties rehearsed together all afternoon!\" Both sides hit the same pose at once."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ฟ้าชูไม้กายสิทธิ์ ห้องเงียบรอข่าวร้าย) ข่าวนี้จริงร้อยเปอร์เซ็นต์ สองคณะซ้อมด้วยกันตั้งแต่บ่าย! (แล้วสองฝั่งก็เต้นท่าเดียวกันพร้อมกัน)",
+          "en": "(Fah raises her wand.) This one's a hundred percent true: both faculties rehearsed together all afternoon! (Both sides hit the same pose at once.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-unity-cheer", "c3-duet"]
@@ -1369,10 +1417,13 @@
           "en": "I was a monk three years, kid. I don't fib about numbers. Even with the lottery I say I don't know."
         }
       },
-      "payoff": {
-        "th": "ลุงหวังเปิดสมุดค้างไว้หน้าหนึ่ง 'ไม่มีชื่อเอ็งหรอก แต่ลุงเขียนไว้ทุกเย็นว่า เด็กข้าวหมามาแล้ว' หน้านั้นมีคำนี้สามสิบบรรทัด",
-        "en": "Uncle Wang stops at a page. \"Your name's not here. But every evening I wrote: dog-rice kid came.\" The page has thirty such lines."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ลุงหวังเปิดสมุดค้างไว้หน้าหนึ่ง) ไม่มีชื่อเอ็งหรอก แต่ลุงเขียนไว้ทุกเย็นว่า เด็กข้าวหมามาแล้ว (หน้านั้นมีคำนี้สามสิบบรรทัด)",
+          "en": "(Uncle Wang stops at a page.) Your name's not here. But every evening I wrote: dog-rice kid came. (The page has thirty such lines.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1399,10 +1450,13 @@
           "en": "(fan over mouth) Ho ho. Five hundred twelve. With receipts, witnesses and drone footage."
         }
       },
-      "payoff": {
-        "th": "แพรวาปิดพัด 'ขออนุญาตเสริมค่ะ เมื่อกี้หมาตัวที่หลับ ไม่ยอมให้ดิฉันจับ แต่มันนอนทับเท้าเขา ในแฟ้มดิฉันไม่มีหลักฐานแบบนี้'",
-        "en": "Praewa closes her fan. \"If I may add: that dog won't let me touch it, yet it sleeps on their foot. My portfolio has no proof like that.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(แพรวาปิดพัด) ขออนุญาตเสริมค่ะ เมื่อกี้หมาตัวที่หลับ ไม่ยอมให้ดิฉันจับ แต่มันนอนทับเท้าเขา ในแฟ้มดิฉันไม่มีหลักฐานแบบนี้",
+          "en": "(Praewa closes her fan.) If I may add: that dog won't let me touch it, yet it sleeps on their foot. My portfolio has no proof like that."
+        }
+      ]
     },
     "secret": {
       "picks": ["c1-nickname", "c3-polish"]
@@ -1526,10 +1580,13 @@
           "en": "Keep your money! You think it was for money?! Skewers are ten baht. Blankets aren't for sale!"
         }
       },
-      "payoff": {
-        "th": "ต้นยื่นถุงหมูปิ้งขึ้นเวที 'ไอ้พี่คนนี้มันมาช่วยกูล้างเตาเมื่อกี้ ไม่ได้ให้ใครบอก' แล้วหันหลังกลับ ไหล่สั่น",
-        "en": "Ton passes a bag of skewers up to the stage. \"This one helped me scrub the grill just now. Nobody told them to.\" He turns his back, shoulders shaking."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ต้นยื่นถุงหมูปิ้งขึ้นเวที) ไอ้พี่คนนี้มันมาช่วยกูล้างเตาเมื่อกี้ ไม่ได้ให้ใครบอก (แล้วหันหลังกลับ ไหล่สั่น)",
+          "en": "(Ton passes a bag of skewers up to the stage.) This one helped me scrub the grill just now. Nobody told them to. (He turns his back, shoulders shaking.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1556,10 +1613,13 @@
           "en": "Delete... data? I have seven backups. The seventh is buried under a tree."
         }
       },
-      "payoff": {
-        "th": "ข้าวหอมหันแท็บเล็ตขึ้นจอยักษ์ ทุกช่องเปลี่ยนเป็น 'พี่ต้น' ช่องสุดท้ายเขียนว่า 'ปีหน้า: รอชื่อ' ห้าพันคนหันมามองคุณ",
-        "en": "Khaohom casts her tablet to the big screen. Every cell now says \"Ton\". The last one: \"Next year: name pending\". Five thousand people turn to you."
-      }
+      "payoff": [
+        {
+          "who": "narrator",
+          "th": "ข้าวหอมหันแท็บเล็ตขึ้นจอยักษ์ ทุกช่องเปลี่ยนเป็น 'พี่ต้น' ช่องสุดท้ายเขียนว่า 'ปีหน้า: รอชื่อ' ห้าพันคนหันมามองคุณ",
+          "en": "Khaohom casts her tablet to the big screen. Every cell now says \"Ton\". The last one: \"Next year: name pending\". Five thousand people turn to you."
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-invite-ton", "c4-trio"]

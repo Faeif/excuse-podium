@@ -11,6 +11,8 @@ export type AccountRouteDeps = {
   pool?: Pool
   stripe?: StripeAccess
   files?: FileStore
+  /** Deletes a cloned voice wherever it is kept outside the database. */
+  forgetVoice?: (voiceId: string) => Promise<void>
   getAuthUserId?: (req: Request) => Promise<string | null>
 }
 
@@ -179,6 +181,22 @@ export async function deleteAllUserAccountData(
   })
 }
 
+async function forgetAllVoices(
+  pool: Pool,
+  forget: (voiceId: string) => Promise<void>,
+  userId: string,
+): Promise<void> {
+  const voices = await withUserScope(pool, userId, async (client) => {
+    if (!(await tableExists(client, 'public.cloned_voices'))) return []
+    const { rows } = await client.query<{ voice_id: string }>(
+      'SELECT voice_id FROM cloned_voices WHERE user_id = $1',
+      [userId],
+    )
+    return rows
+  })
+  for (const { voice_id } of voices) await forget(voice_id)
+}
+
 /** The files go before the rows that name them, so a failure halfway can be tried again. */
 async function removeAllPictures(pool: Pool, files: FileStore, userId: string): Promise<void> {
   const kept = await withUserScope(pool, userId, async (client) => {
@@ -219,6 +237,7 @@ export function registerAccountRoutes<E extends { Variables: { requestId: string
     // First: when this fails nothing is gone yet, and it can be tried again.
     if (deps.stripe) await endMemberships(deps.stripe, userId)
     if (deps.files) await removeAllPictures(deps.pool, deps.files, userId)
+    if (deps.forgetVoice) await forgetAllVoices(deps.pool, deps.forgetVoice, userId)
     const deletedCounts = await deleteAllUserAccountData(deps.pool, userId)
     return c.json({ deleted: true, deletedCounts })
   })

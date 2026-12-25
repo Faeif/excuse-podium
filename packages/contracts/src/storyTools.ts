@@ -10,6 +10,7 @@ import {
   StoryRules,
   StoryWords,
 } from './createdStory.ts'
+import { readVoiceName } from './library.ts'
 import { OwnEffect } from './ownEffect.ts'
 import { Staging } from './staging.ts'
 import {
@@ -95,10 +96,18 @@ export const STORY_TOOLS = {
     }),
   }),
   put_character: tool({
-    description: 'Add a character, or replace the one with the same id.',
+    description:
+      'Add a character, or replace the one with the same id. `voice` is the id of a character of the game whose voice they speak with; leave it out and it fits the portrait.',
     input: CreatedCastMember,
     target: ({ id }) => ({ part: 'cast', id }),
-    run: (story, member) => ({ ...story, cast: put(story.cast, member) }),
+    run: (story, member) => {
+      // Somebody's own voice is only ever put there, or taken away, by hand.
+      const { voice, ...rest } = member
+      const before = story.cast.find(({ id }) => id === member.id)?.voice
+      const isByHand = readVoiceName(before) ?? readVoiceName(voice)
+      const kept = isByHand ? before : (voice ?? before)
+      return { ...story, cast: put(story.cast, { ...rest, ...(kept && { voice: kept }) }) }
+    },
   }),
   remove_character: tool({
     description: 'Remove a character. The narrator reads their lines from then on.',
@@ -177,6 +186,7 @@ export const STORY_TOOLS = {
       'effects (one per group plays at a time; `at` 0-1 is when it starts within the line): words: pop, wave, tremble, whisper. Speaker: hop, lunge (at the viewer), fear (shivers), knock (sent flying), aura (powers up). Camera: push (slow zoom), snap (sudden zoom), shake, tilt. Light: spot, flicker, flash. Screen: lines (speed lines), bars (cinema bars). Over the head: bang (!), ask (?), sweat, anger, love, stars, laugh. Crowd: comments, storm (hearts), combo (laugh counter). An empty list keeps the stage still.',
       'shots move over the picture of the place: pan, pull, closer, rise, cuts, blur, hand (shaky), manga (panels), shade (a shadow appears). cut hides a change of place. card fills the screen before the line, like "three hours later". music and mood stay until the place changes.',
       'moves send characters around while the line is said: keys from the first to the last moment (at 0-1), x -100 left edge to 100 right edge, y negative is up, size and tilt; the stage fills in between. Someone at x 160 is out of sight. Give 2-6 keys.',
+      'voice is how the line is said: tone (one feeling), sound (one sound before the words, on few lines), gap (how soon the next line follows: none cuts in, quick, long), through (radio, phone, hall for an echo, thought). Left out, the voice follows the words, what the speaker does in (brackets) and their face, which is usually best.',
       'own plays effects that were written for this story with put_effect.',
     ].join(' '),
     input: z

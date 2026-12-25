@@ -113,10 +113,13 @@
           "en": "Can't delete it... but I did hit share by accident... It's on the lift screens now."
         }
       },
-      "payoff": {
-        "th": "ปูนวางกระดาษบนโต๊ะประชุม 'ผลทดสอบครับ... คนที่ได้งีบยี่สิบนาที พิมพ์รหัสผ่านผิดน้อยลงครึ่งหนึ่ง' บอร์ดส่งต่อกันอ่าน",
-        "en": "Poon lays a page on the table. \"Test results... people who nap twenty minutes mistype passwords half as often.\" The board passes it round."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ปูนวางกระดาษบนโต๊ะประชุม) ผลทดสอบครับ... คนที่ได้งีบยี่สิบนาที พิมพ์รหัสผ่านผิดน้อยลงครึ่งหนึ่ง (บอร์ดส่งต่อกันอ่าน)",
+          "en": "(Poon lays a page on the table.) Test results... people who nap twenty minutes mistype passwords half as often. (The board passes it round.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -143,10 +146,13 @@
           "en": "Of course... \"They say they were NOT asleep.\" Sent. Funny, it sounds even sleepier."
         }
       },
-      "payoff": {
-        "th": "พี่นกยกมือกลางบอร์ด 'ไม่ได้อยากเล่านะคะ แต่ว่า... นกเป็นคนให้เข้าไปเองค่ะ เห็นทำงานมาสามคืนติดแล้ว'",
-        "en": "Nok raises her hand before the board. \"I don't like to tell tales, but... I let them in. They'd worked three nights straight.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(พี่นกยกมือกลางบอร์ด) ไม่ได้อยากเล่านะคะ แต่ว่า... นกเป็นคนให้เข้าไปเองค่ะ เห็นทำงานมาสามคืนติดแล้ว",
+          "en": "(Nok raises her hand before the board.) I don't like to tell tales, but... I let them in. They'd worked three nights straight."
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-honest", "c4-sorry"]
@@ -270,10 +276,13 @@
           "en": "Beep boop (chokes on rice) bee... cough cough... An error has occurred."
         }
       },
-      "payoff": {
-        "th": "แก๊ปอ่านข้อความจากลูกค้าออกอากาศ 'ขอบคุณบอทที่คุยเป็นเพื่อนตอนตีสาม' ธัญญ่าเอาปากกาเหน็บหูแล้วฟังจนจบ",
-        "en": "Gap reads a customer's message on air: \"Thank you, bot, for keeping me company at 3 a.m.\" Thanya tucks the pen behind her ear and listens to the end."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(แก๊ปอ่านข้อความจากลูกค้าออกอากาศ) ขอบคุณบอทที่คุยเป็นเพื่อนตอนตีสาม (ธัญญ่าเอาปากกาเหน็บหูแล้วฟังจนจบ)",
+          "en": "(Gap reads a customer's message on air) Thank you, bot, for keeping me company at 3 a.m. (Thanya tucks the pen behind her ear and listens to the end.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -300,10 +309,13 @@
           "en": "Point one: names, please, for \"everyone\". Point two: I have a fresh notebook."
         }
       },
-      "payoff": {
-        "th": "ทนายเพชรยื่นกระดาษหน้ากล้อง 'ข้อหนึ่ง เขาติดป้ายแจ้งแล้วว่ามีคนตอบ ข้อสอง ผมตรวจเอง ข้อสาม... ผมจะใช้แอปนี้ครับ'",
-        "en": "Phet holds a page to the camera. \"Point one: it now says a human answers. Point two: I checked it. Point three... I'm downloading it.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ทนายเพชรยื่นกระดาษหน้ากล้อง) ข้อหนึ่ง เขาติดป้ายแจ้งแล้วว่ามีคนตอบ ข้อสอง ผมตรวจเอง ข้อสาม... ผมจะใช้แอปนี้ครับ",
+          "en": "(Phet holds a page to the camera.) Point one: it now says a human answers. Point two: I checked it. Point three... I'm downloading it."
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-jobs", "c4-equity"]
@@ -427,10 +439,13 @@
           "en": "(the shy laugh fades) ...I was going to share this snack with you. At first."
         }
       },
-      "payoff": {
-        "th": "มิ้นต์ขยับปากช้าๆ จากโถงทางเดิน คุณพูดตาม ซีอีโอหันไปมองมิ้นต์ แล้วเลื่อนเก้าอี้ออกมาอีกตัว",
-        "en": "Mint mouths the words from the hallway and you say them aloud. The CEO glances at Mint, then pulls out a second chair."
-      }
+      "payoff": [
+        {
+          "who": "narrator",
+          "th": "มิ้นต์ขยับปากช้าๆ จากโถงทางเดิน คุณพูดตาม ซีอีโอหันไปมองมิ้นต์ แล้วเลื่อนเก้าอี้ออกมาอีกตัว",
+          "en": "Mint mouths the words from the hallway and you say them aloud. The CEO glances at Mint, then pulls out a second chair."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -457,10 +472,13 @@
           "en": "If I may add, I already have nineteen slides about you."
         }
       },
-      "payoff": {
-        "th": "กฤตเปิดประตูเข้ามา ถอดแว่นออก 'ขออนุญาตแก้นิดนึงครับ เมื่อเช้าคนที่กดปิดลิฟต์... มีผมช่วยกดด้วยครับ'",
-        "en": "Krit steps in and takes off his glasses. \"If I may correct something... this morning, I was pressing the close button too.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(กฤตเปิดประตูเข้ามา ถอดแว่นออก) ขออนุญาตแก้นิดนึงครับ เมื่อเช้าคนที่กดปิดลิฟต์... มีผมช่วยกดด้วยครับ",
+          "en": "(Krit steps in and takes off his glasses.) If I may correct something... this morning, I was pressing the close button too."
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-mint", "c4-carry"]
@@ -584,10 +602,18 @@
           "en": "Reviewed. Not approved. Reason one: I have car payments."
         }
       },
-      "payoff": {
-        "th": "จอสามเมตรเปลี่ยนภาพ สับปะรดใส่ผ้าคลุมยืนกอดอก ใต้ภาพเขียนว่า 'คนที่เลี้ยงข้าวทีมทุกวันสิ้นเดือน' ฟ้าพูดเรียบๆ ว่า 'ข้อมูลจริงค่ะ'",
-        "en": "The big screen changes: a caped pineapple, arms folded. \"Buys the team lunch every month-end, when we're all broke.\" Fah says flatly, \"Verified data.\""
-      }
+      "payoff": [
+        {
+          "who": "narrator",
+          "th": "จอสามเมตรเปลี่ยนภาพ สับปะรดใส่ผ้าคลุมยืนกอดอก ใต้ภาพเขียนว่า 'คนที่เลี้ยงข้าวทีมทุกวันสิ้นเดือน'",
+          "en": "The big screen changes: a caped pineapple, arms folded. \"Buys the team lunch every month-end, when we're all broke.\""
+        },
+        {
+          "who": "ally",
+          "th": "(ฟ้าพูดเรียบๆ) ข้อมูลจริงค่ะ",
+          "en": "(Fah says flatly) Verified data."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -614,10 +640,13 @@
           "en": "Done. It says \"left after mocking the boss\". ...I typed that part. Screenshotted."
         }
       },
-      "payoff": {
-        "th": "กลุ่มแชตเปลี่ยนเป็นตลาดผลไม้ ฝ่ายบัญชีเป็นทุเรียน ซีอีโอเป็นแตงโม พลอยหันจอให้หัวหน้าดู 'ไม่มีใครล้อพี่คนเดียวแล้วค่ะ'",
-        "en": "The chat has become a fruit market. Accounting are durians, the CEO a watermelon. Ploy shows Somchai. \"You're not the only one any more.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(กลุ่มแชตเปลี่ยนเป็นตลาดผลไม้ ฝ่ายบัญชีเป็นทุเรียน ซีอีโอเป็นแตงโม พลอยหันจอให้หัวหน้าดู) ไม่มีใครล้อพี่คนเดียวแล้วค่ะ",
+          "en": "(The chat has become a fruit market. Accounting are durians, the CEO a watermelon. Ploy shows Somchai.) You're not the only one any more."
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-fullset", "c3-solidarity"]
@@ -741,10 +770,13 @@
           "en": "Deleted... the charts went too, they were inside the cats. Shocked. Crying. Broken heart."
         }
       },
-      "payoff": {
-        "th": "โบว์เลื่อนแมวตัวสุดท้ายออก กราฟสิบแปดเปอร์เซ็นต์โผล่ขึ้นมาข้างใต้ 'มันอยู่ตรงนี้ตลอดเลยค่ะ' เธอพูดช้าเป็นครั้งแรก",
-        "en": "Bow slides the last cat aside. The eighteen percent chart was underneath all along. \"It was here the whole time,\" she says, slowly, for once."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(โบว์เลื่อนแมวตัวสุดท้ายออก กราฟสิบแปดเปอร์เซ็นต์โผล่ขึ้นมาข้างใต้) มันอยู่ตรงนี้ตลอดเลยค่ะ (เธอพูดช้าเป็นครั้งแรก)",
+          "en": "(Bow slides the last cat aside. The eighteen percent chart was underneath all along.) It was here the whole time. (she says, slowly, for once.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -771,10 +803,13 @@
           "en": "Sent! To the company group as well! Epic for everyone at once!"
         }
       },
-      "payoff": {
-        "th": "พี่ตี๋ยืนบนโซฟาล็อบบี้ 'ท่านผู้มีเกียรติ! ไตรมาสสี่! สิบแปดเปอร์เซ็นต์! ตัวเลขจริง ไม่มีฟิลเตอร์!' พนักงานโรงแรมปรบมือ คุณรัชนีจดตัวเลข",
-        "en": "Tee climbs a lobby sofa. \"Ladies and gentlemen! Q4! Eighteen percent! Real number, no filter!\" The hotel staff applaud. Ratchanee writes it down."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(พี่ตี๋ยืนบนโซฟาล็อบบี้) ท่านผู้มีเกียรติ! ไตรมาสสี่! สิบแปดเปอร์เซ็นต์! ตัวเลขจริง ไม่มีฟิลเตอร์! (พนักงานโรงแรมปรบมือ คุณรัชนีจดตัวเลข)",
+          "en": "(Tee climbs a lobby sofa.) Ladies and gentlemen! Q4! Eighteen percent! Real number, no filter! (The hotel staff applaud. Ratchanee writes it down.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-shared", "c4-catclub"]
@@ -898,10 +933,13 @@
           "en": "In my day, lying for a friend cost you the friend. I'd rather keep you."
         }
       },
-      "payoff": {
-        "th": "ลุงเล็กวางสมุดตรวจเวรเปื้อนกาแฟลงบนโต๊ะเหล็ก 'วันอังคาร สามทุ่มสิบ ถังแดง ลุงลงชื่อทุกคืน' ผอ.ปกรณ์พลิกหน้าอย่างเบามือที่สุด",
-        "en": "Uncle Lek sets a coffee-stained patrol book on the steel table. \"Tuesday, 9:10, red bin. I sign it every night.\" Pakorn turns the page as if it were gold."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ลุงเล็กวางสมุดตรวจเวรเปื้อนกาแฟลงบนโต๊ะเหล็ก) วันอังคาร สามทุ่มสิบ ถังแดง ลุงลงชื่อทุกคืน (ผอ.ปกรณ์พลิกหน้าอย่างเบามือที่สุด)",
+          "en": "(Uncle Lek sets a coffee-stained patrol book on the steel table.) Tuesday, 9:10, red bin. I sign it every night. (Pakorn turns the page as if it were gold.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -928,10 +966,13 @@
           "en": "Everyone! I've got permission! (thirty thousand viewers) His mother's watching too!"
         }
       },
-      "payoff": {
-        "th": "มุกส่งประกาศถึงทุกคนในบริษัท 'ใครเห็นอะไร พูดได้ ไม่มีใครโดนลงโทษ' ห้านาทีต่อมา มีคนลงมาที่ชั้นใต้ดินอีกสามคน",
-        "en": "Mook sends a notice to the whole company: \"If you saw something, you can speak. No one will be punished.\" Five minutes later, three more people come down."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(มุกส่งประกาศถึงทุกคนในบริษัท) ใครเห็นอะไร พูดได้ ไม่มีใครโดนลงโทษ (ห้านาทีต่อมา มีคนลงมาที่ชั้นใต้ดินอีกสามคน)",
+          "en": "(Mook sends a notice to the whole company) If you saw something, you can speak. No one will be punished. (Five minutes later, three more people come down.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-bin", "c3-stare"]
@@ -1055,10 +1096,13 @@
           "en": "Hel... lo... (voice cracks) I don't think this is a win. For anybody."
         }
       },
-      "payoff": {
-        "th": "ต่อออกมาจากหลังเสา อ่านข้อความลูกค้าใส่ไมค์ 'ถ้าคนนี้ไม่อยู่ ผมไม่ต่อสัญญานะ' พี่จินดาหันไปมองคุณสมพงษ์อย่างผู้ชนะ",
-        "en": "Tor steps out and reads a client's message into the mic: \"If they leave, I'm not renewing.\" Jinda gives her husband a victorious look."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ต่อออกมาจากหลังเสา อ่านข้อความลูกค้าใส่ไมค์) ถ้าคนนี้ไม่อยู่ ผมไม่ต่อสัญญานะ (พี่จินดาหันไปมองคุณสมพงษ์อย่างผู้ชนะ)",
+          "en": "(Tor steps out and reads a client's message into the mic) If they leave, I'm not renewing. (Jinda gives her husband a victorious look.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1085,10 +1129,13 @@
           "en": "Hee hee hee! Nerves at a hundred and one thousand! I don't sign sums that don't add up, sweetie."
         }
       },
-      "payoff": {
-        "th": "พี่อ้อมเปิดสมุดเล่มเล็ก 'สี่ล้านสองแสนบาท นี่คือสิ่งที่น้องเขาทำให้เราในปีเดียว ส่วนเงินเดือนน้อง พี่อายที่จะอ่าน'",
-        "en": "Aom opens her tiny notebook. \"4.2 million baht. That is what this one made us in a year. As for their salary, I'm embarrassed to read it out.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(พี่อ้อมเปิดสมุดเล่มเล็ก) สี่ล้านสองแสนบาท นี่คือสิ่งที่น้องเขาทำให้เราในปีเดียว ส่วนเงินเดือนน้อง พี่อายที่จะอ่าน",
+          "en": "(Aom opens her tiny notebook.) 4.2 million baht. That is what this one made us in a year. As for their salary, I'm embarrassed to read it out."
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-results", "c3-pitch"]
@@ -1212,10 +1259,13 @@
           "en": "ON IT, BRO! (writes on a paper towel) \"REALLY HURT. SIGNED, DOCTOR BANK.\" LET'S GOOO!"
         }
       },
-      "payoff": {
-        "th": "แบงก์ยื่นปลอกแขนกัปตันเก่าๆ ให้หัวหน้า พูดเสียงเบาครั้งแรกในชีวิต 'ปีนั้นมันล้มทั้งยืนเพื่อทีมนี้ครับ วันนี้มันก็มาเพราะทีมนี้'",
-        "en": "Bank hands Anan a worn captain's armband and speaks softly for the first time in his life. \"They dropped for this team back then. They came for it today.\""
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(แบงก์ยื่นปลอกแขนกัปตันเก่าๆ ให้หัวหน้า พูดเสียงเบาครั้งแรกในชีวิต) ปีนั้นมันล้มทั้งยืนเพื่อทีมนี้ครับ วันนี้มันก็มาเพราะทีมนี้",
+          "en": "(Bank hands Anan a worn captain's armband and speaks softly for the first time in his life.) They dropped for this team back then. They came for it today."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1242,10 +1292,13 @@
           "en": "Oh my! A bribe! (turns the camera) Crystal clear, that shot. All on film!"
         }
       },
-      "payoff": {
-        "th": "เจี๊ยบหันจอให้หัวหน้าดู คลิปที่คุณหยุดเล่นไปพยุงเด็กทีมตรงข้าม 'ตายแล้ว... อันนี้ฉันเกือบไม่ได้ลง เด็กคนนี้หลานฉันเอง'",
-        "en": "Jeab shows Anan a clip of you stopping mid-run to help up a kid from the other side. \"Oh my... I nearly left this out. That's my nephew.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(เจี๊ยบหันจอให้หัวหน้าดู คลิปที่คุณหยุดเล่นไปพยุงเด็กทีมตรงข้าม) ตายแล้ว... อันนี้ฉันเกือบไม่ได้ลง เด็กคนนี้หลานฉันเอง",
+          "en": "(Jeab shows Anan a clip of you stopping mid-run to help up a kid from the other side.) Oh my... I nearly left this out. That's my nephew."
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-confess", "c4-team"]
@@ -1369,10 +1422,13 @@
           "en": "Heh-heh, joking, right?... Right?... Why aren't you laughing... who brought matches?"
         }
       },
-      "payoff": {
-        "th": "โอ๊ตยกกล่องใบใหม่ขึ้นโต๊ะ ในนั้นมีสามร้อยชื่อ ลายมือเดียว แล้วก้มหัวให้ทั้งห้อง 'มุกของผม ไม่ใช่ความผิดของเขา'",
-        "en": "Oat lifts a new box onto the table: three hundred names, one handwriting. He bows to the room. \"It was my joke. Not their fault.\""
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(โอ๊ตยกกล่องใบใหม่ขึ้นโต๊ะ ในนั้นมีสามร้อยชื่อ ลายมือเดียว แล้วก้มหัวให้ทั้งห้อง) มุกของผม ไม่ใช่ความผิดของเขา",
+          "en": "(Oat lifts a new box onto the table: three hundred names, one handwriting. He bows to the room.) It was my joke. Not their fault."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1399,10 +1455,13 @@
           "en": "Delete...? The odds of me deleting data are zero point zero. I've added a red row instead."
         }
       },
-      "payoff": {
-        "th": "น้ำขึ้นไปหน้าจอ แล้วเปลี่ยนตาราง 'ถ้าเขาโกงจริง เขาจะไม่ชวนคนที่จับผิดเขามาคุย นี่คือสถิติจากฉันค่ะ' แล้วเธอยิ้ม เป็นครั้งแรกในห้าปี",
-        "en": "Nam changes the slide. \"Someone who cheats doesn't seek out the person who caught them. That's my statistic.\" She smiles, a first in five years."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(น้ำขึ้นไปหน้าจอ แล้วเปลี่ยนตาราง) ถ้าเขาโกงจริง เขาจะไม่ชวนคนที่จับผิดเขามาคุย นี่คือสถิติจากฉันค่ะ (แล้วเธอยิ้ม เป็นครั้งแรกในห้าปี)",
+          "en": "(Nam changes the slide.) Someone who cheats doesn't seek out the person who caught them. That's my statistic. (She smiles, a first in five years.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-song", "c4-contest"]
@@ -1526,10 +1585,13 @@
           "en": "Okay. Step one: no. Step two: also no."
         }
       },
-      "payoff": {
-        "th": "ไอซ์ส่งรายการงานหกชิ้นเข้าแชตทีม 'ขั้นแรก อ่านนี่ก่อน ขั้นที่สอง ค่อยแซว' แชตเงียบ แล้วหัวหน้าวรรณากดหัวใจเป็นคนแรก",
-        "en": "Ice posts a list of six finished tasks. \"Step one: read this. Step two: then tease.\" The chat goes quiet. Boss Wanna is the first to heart it."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ไอซ์ส่งรายการงานหกชิ้นเข้าแชตทีม) ขั้นแรก อ่านนี่ก่อน ขั้นที่สอง ค่อยแซว (แชตเงียบ แล้วหัวหน้าวรรณากดหัวใจเป็นคนแรก)",
+          "en": "(Ice posts a list of six finished tasks.) Step one: read this. Step two: then tease. (The chat goes quiet. Boss Wanna is the first to heart it.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1556,10 +1618,13 @@
           "en": "Wait, wait, wait! (sends the seagull screenshot to your family group)"
         }
       },
-      "payoff": {
-        "th": "กอล์ฟเปิดกล้องกลางแชตทีม ฉากหลังจริงเป็นร้านกาแฟ 'เดี๋ยวนะทุกคน ผมก็ไม่ได้อยู่บ้าน แล้วเดือนนี้ผมขายได้เยอะสุดในชีวิต'",
-        "en": "Golf turns on his real camera: a café. \"Wait, everyone. I'm not at home either. And this is my best sales month ever.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(กอล์ฟเปิดกล้องกลางแชตทีม ฉากหลังจริงเป็นร้านกาแฟ) เดี๋ยวนะทุกคน ผมก็ไม่ได้อยู่บ้าน แล้วเดือนนี้ผมขายได้เยอะสุดในชีวิต",
+          "en": "(Golf turns on his real camera: a café.) Wait, everyone. I'm not at home either. And this is my best sales month ever."
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-pact", "c4-policy"]

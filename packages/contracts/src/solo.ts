@@ -11,7 +11,7 @@ import {
 import { OWN_EFFECT_LIMITS, OwnEffect } from './ownEffect.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
-import { Staging } from './staging.ts'
+import { Staging, VoiceStaging } from './staging.ts'
 import { CastPose } from './turn.ts'
 
 const Said = z.object({ th: cleanSingleLineText(2, 240), en: cleanSingleLineText(2, 240) }).strict()
@@ -22,15 +22,15 @@ const Offer = z
   })
   .strict()
 
-const PrivateTalk = z.object({ open: Said, right: Offer, wrong: Offer, payoff: Said }).strict()
+const SaidBy = Said.extend({ who: z.enum(['lead', 'ally', 'gossip', 'narrator']) }).strict()
+const PrivateTalk = z
+  .object({ open: Said, right: Offer, wrong: Offer, payoff: z.array(SaidBy).min(1).max(3) })
+  .strict()
 
 /** What the cast answers in one catalogue episode when a single player walks through it. */
 export const SoloScript = z
   .object({
-    reactions: z.record(
-      Slug,
-      Said.extend({ who: z.enum(['lead', 'ally', 'gossip', 'narrator']) }).strict(),
-    ),
+    reactions: z.record(Slug, SaidBy),
     believed: z.array(Said).length(4),
     doubted: z.array(Said).length(4),
     ally: PrivateTalk,
@@ -243,6 +243,19 @@ const SoloBeat = z
   .strict()
 export type SoloBeat = z.infer<typeof SoloBeat>
 
+/** One line read out loud for somebody writing a story. */
+export const ListenRequest = z
+  .object({
+    locale: Locale,
+    say: z.string().min(1).max(SOLO_EXCUSE_MAX_CHARS),
+    /** Nobody means the narrator. */
+    who: z.object({ portrait: AssetId, voice: AssetId.optional() }).strict().optional(),
+    pose: CastPose.optional(),
+    voice: VoiceStaging.optional(),
+  })
+  .strict()
+export type ListenRequest = z.infer<typeof ListenRequest>
+
 export const SOLO_DOUBT_REASONS = ['banned-word', 'too-short', 'no-word', 'not-convincing'] as const
 
 export const SoloTurnResponse = z
@@ -294,6 +307,8 @@ export const SoloTurnResponse = z
               must: z.array(z.object({ word: z.string(), used: z.boolean() }).strict()),
               banned: z.array(z.string()),
               maxChars: z.number().int().positive(),
+              /** Fetches what the listener mumbles while making up their mind. */
+              thinking: z.string().max(6000).optional(),
               /** How close the listener is to giving in (+goal) or walking off (-goal). */
               talk: z
                 .object({

@@ -1,6 +1,5 @@
 import { z } from 'zod'
 
-export const VOICE_CLONE_COST_COINS = 50
 export const VOICE_CLONE_MIN_SEC = 5
 export const VOICE_CLONE_RECOMMENDED_MIN_SEC = 10
 export const VOICE_CLONE_RECOMMENDED_MAX_SEC = 30

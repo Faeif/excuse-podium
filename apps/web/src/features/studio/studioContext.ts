@@ -7,7 +7,7 @@ import type { LineTools } from './useLineTools.ts'
 
 export const STUDIO_TABS = ['chat', 'scenes', 'cast', 'meters', 'endings', 'rules'] as const
 export type StudioTab = (typeof STUDIO_TABS)[number]
-export const DIRECT_PARTS = ['effects', 'moves', 'camera', 'air'] as const
+export const DIRECT_PARTS = ['voice', 'effects', 'moves', 'camera', 'air'] as const
 export type DirectPart = (typeof DIRECT_PARTS)[number]
 export type HandTab = Exclude<StudioTab, 'chat'>
 

@@ -9,7 +9,7 @@ import {
   type StoryLine,
   type StoryOutcome,
 } from './createdStory.ts'
-import { clipName, readOwnAsset } from './library.ts'
+import { clipName, readOwnAsset, readVoiceName } from './library.ts'
 import type { OwnEffect } from './ownEffect.ts'
 import type { Locale } from './scenario.ts'
 import type { Staging } from './staging.ts'
@@ -448,7 +448,13 @@ export const blankStory = (locale: Locale, copy: BlankCopy): CreatedStory => ({
 
 const withoutClip = ({ clip: _, ...stage }: Staging): Staging => stage
 
-/** The story for somebody else to change: pictures and clips are only lent to the story they were made for. */
+function withOwnVoice(member: CreatedStory['cast'][number], own: readonly string[]) {
+  const { voice, ...rest } = member
+  const cloned = readVoiceName(voice)
+  return cloned && !own.includes(cloned) ? rest : member
+}
+
+/** The story for somebody else to change: pictures, voices and clips are only lent to the story they were made for. */
 export function withoutPicturesOfOthers(story: CreatedStory, own: readonly string[]): CreatedStory {
   const isLent = (asset: string | undefined) => {
     const picture = asset === undefined ? null : readOwnAsset(asset)
@@ -464,7 +470,10 @@ export function withoutPicturesOfOthers(story: CreatedStory, own: readonly strin
   return {
     ...story,
     cast: story.cast.map((member) =>
-      isLent(member.portrait) ? { ...member, portrait: DEFAULT_PORTRAIT } : member,
+      withOwnVoice(
+        isLent(member.portrait) ? { ...member, portrait: DEFAULT_PORTRAIT } : member,
+        own,
+      ),
     ),
     scenes: story.scenes.map((scene) => ({
       ...scene,

@@ -1,9 +1,10 @@
-import type { CreatedStory, SoloTurnResponse } from '@ep/contracts'
+import type { SoloTurnResponse } from '@ep/contracts'
 import { loadClipRules, loadDrawRules, loadPlans } from '@ep/scenarios'
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import type { ChatPurse } from './adapters/chatPurse.ts'
 import { createFileStore, type FileStore } from './adapters/fileStore.ts'
+import { forgetVoice } from './domain/clonedVoices.ts'
 import { createDrawer } from './domain/drawer.ts'
 import { createFilmer } from './domain/filmer.ts'
 import { buildReadinessReport, type ProbeResult } from './domain/health.ts'
@@ -164,8 +165,11 @@ export function createApp(deps: AppDeps) {
     fetchFn: deps.fetchFn,
     isPlayerRevoked: sharedIsPlayerRevoked,
   })
+  const { STORY_VOICE_BUCKET: bucket } = deps.env
+  const files = deps.files ?? (bucket ? createFileStore(bucket, deps.fetchFn) : undefined)
   registerVoiceCloneRoutes(app, {
     env: deps.env,
+    files,
     walletStore: deps.billing?.walletStore,
     getAuthUserId: deps.billing?.getAuthUserId,
     fetchFn: deps.fetchFn,
@@ -184,8 +188,6 @@ export function createApp(deps: AppDeps) {
     plans[walletStore ? planOf(await walletStore.getOrInitWallet(user)) : 'free']
   if (walletStore && getUserId)
     registerPlanRoutes(app, { pool: deps.pool, walletStore, getAuthUserId: getUserId })
-  const { STORY_VOICE_BUCKET: bucket } = deps.env
-  const files = deps.files ?? (bucket ? createFileStore(bucket, deps.fetchFn) : undefined)
   registerCreatedStoryRoutes(app, {
     pool: deps.pool,
     getAuthUserId: getUserId,
@@ -277,6 +279,12 @@ export function createApp(deps: AppDeps) {
       ? { secretKey: deps.env.STRIPE_SECRET_KEY, fetchFn: deps.fetchFn }
       : undefined,
     files,
+    forgetVoice: (voiceId) =>
+      forgetVoice(voiceId, {
+        sonioxApiKey: deps.env.VOICE_MODE === 'soniox' ? deps.env.SONIOX_API_KEY : undefined,
+        files,
+        fetchFn: deps.fetchFn,
+      }),
     getAuthUserId: deps.billing?.getAuthUserId,
     ...deps.account,
   })
@@ -295,7 +303,7 @@ export function createApp(deps: AppDeps) {
       find: (slug: string, version?: number) => findPublishedStory(pool, slug, version),
       speak: hasVoice
         ? withVoices(ROOM_TOKEN_SECRET)
-        : (_story: CreatedStory, { beats }: SoloTurnResponse) => beats,
+        : (_map: unknown, { beats }: SoloTurnResponse) => beats,
     }
     registerRoomRoutes(app, {
       ...deps.roomRealtime,
