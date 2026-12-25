@@ -1,4 +1,4 @@
-import { assetSrcSet, assetUrl, sceneSoundOf } from '@ep/assets'
+import { sceneSoundOf } from '@ep/assets'
 import type { Staging } from '@ep/contracts'
 import { patchEnding, patchScene } from '@ep/contracts/story-edit'
 import { useCallback, useMemo, useRef, useState } from 'react'
@@ -8,6 +8,8 @@ import { Air, MoodTint } from '../../stage/effects/Air.tsx'
 import { timeOf } from '../../stage/effects/moves.ts'
 import { OwnEffects } from '../../stage/effects/OwnEffects.tsx'
 import { useMoves } from '../../stage/effects/useMoves.ts'
+import { HeldUp } from '../../stage/HeldUp.tsx'
+import { PlacePicture } from '../../stage/PlacePicture.tsx'
 import { SceneCast } from '../../stage/SceneCast.tsx'
 import { Button } from '../../ui/Button.tsx'
 import { Pill } from '../../ui/Pill.tsx'
@@ -21,6 +23,7 @@ import { LibraryPicker } from './LibraryPicker.tsx'
 import { isDrawn } from './library.ts'
 import { MoverHandle } from './MoverHandle.tsx'
 import { chosen, useStudioContext } from './studioContext.ts'
+import { ThingHandles } from './ThingHandles.tsx'
 import { Timeline } from './Timeline.tsx'
 import { useDirectedLine } from './useDirectedLine.ts'
 import { useDragRecorder } from './useDragRecorder.ts'
@@ -36,7 +39,7 @@ export function StudioStage() {
   const [picking, setPicking] = useState(false)
   const { scene, member, ending } = chosen(studio)
   const { lines, at, line, place, direction, mood } = useDirectedLine()
-  const { backdrop } = place
+  const { backdrop, things } = place
   const isEnding = spot.tab === 'endings'
   const stage = useRef<HTMLElement>(null)
   // Turning a knob plays the line again, like every other change to how it is staged.
@@ -88,15 +91,12 @@ export function StudioStage() {
         className={`relative isolate flex min-h-0 flex-1 flex-col justify-end overflow-hidden bg-ink ${spot.asPhone ? 'lg:aspect-[9/16] lg:self-center lg:rounded-card lg:border-3 lg:border-cream/30' : ''}`}
       >
         {isDrawn(backdrop) && (
-          <div data-stage="view" className="absolute inset-0 -z-20">
-            <img
+          <div data-stage="view" className="@container-size absolute inset-0 -z-20">
+            <PlacePicture
               key={backdrop}
-              data-stage="picture"
-              src={assetUrl(backdrop, 1024)}
-              srcSet={assetSrcSet(backdrop)}
-              sizes="(min-width: 1024px) 60vw, 100vw"
-              alt=""
-              className="size-full object-cover"
+              backdrop={backdrop}
+              things={things}
+              sizes="(min-width: 1024px) 60vw, 150vh"
             />
           </div>
         )}
@@ -119,6 +119,7 @@ export function StudioStage() {
             className="absolute inset-x-0 top-2 bottom-0"
           />
         </div>
+        {line?.stage?.show && <HeldUp key={line.stage.show} asset={line.stage.show} />}
         <MoodTint mood={mood} />
         <div
           data-stage="front"
@@ -134,6 +135,9 @@ export function StudioStage() {
             lineMs={take.ms}
             onEnd={onEffectEnd}
           />
+        )}
+        {spot.tab === 'scenes' && !spot.directing && things && (
+          <ThingHandles scene={scene.id} things={things} />
         )}
         {isMoving && (!isPlaying || isDragged) && (
           <MoverHandle

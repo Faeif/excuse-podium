@@ -9,6 +9,7 @@ import { CatalogStandingBar } from '../features/creators/StandingBar.tsx'
 import { genrePath } from '../features/explore/GenreRail.tsx'
 import { Shelf } from '../features/explore/Shelf.tsx'
 import { StoryCard } from '../features/explore/StoryCard.tsx'
+import { PlayerName } from '../features/solo/PlayerName.tsx'
 import { SoloPlayLinks } from '../features/solo/SoloPlayLinks.tsx'
 import { readSoloSave } from '../features/solo/soloSave.ts'
 import { CastCard, StoryColumns, StoryCover } from '../features/story-page/StoryParts.tsx'
@@ -178,6 +179,7 @@ function SoloEntry({ storyId }: { storyId: string }) {
           {t('start.fromThis', { ns: 'studio' })}
         </Link>
       </div>
+      <PlayerName />
     </>
   )
 }

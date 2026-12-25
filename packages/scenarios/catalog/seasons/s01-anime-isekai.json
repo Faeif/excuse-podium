@@ -993,7 +993,7 @@
     "tropeInspirationEn": "Shonen tournament parody: power-up screams and long finishing-move names",
     "difficulty": 4,
     "mood": "wild",
-    "minutes": 3,
+    "minutes": 4,
     "playModes": ["solo", "party", "online"],
     "primaryBackdropId": "backdrop.muay-thai-ring",
     "secondaryBackdropId": "backdrop.temple-courtyard",

@@ -38,7 +38,7 @@ const story = (says: string[]) =>
 test('longer talk takes longer, what is only done takes no time, and going in circles ends', () => {
   const letters = 'ก'.repeat(300)
   const short = playMinutes(compileCreatedStory(story(['ใครกิน'])))
-  const long = playMinutes(compileCreatedStory(story([letters, letters, letters])))
+  const long = playMinutes(compileCreatedStory(story(Array.from({ length: 6 }, () => letters))))
   const acted = playMinutes(compileCreatedStory(story([`(${letters})`])))
   expect(short).toBeGreaterThanOrEqual(1)
   expect(long).toBeGreaterThan(short)
@@ -84,4 +84,23 @@ test('a clip goes into a line and out again, and leaves the rest of the line alo
   expect(gone.ok && gone.story).toEqual(start)
   const missing = runStoryTool(start, 'show_clip', { ...at, clip }, { hasPicture: () => false })
   expect(missing).toMatchObject({ ok: false })
+})
+
+test('things still lie there when somebody comes back, unless the scene has its own', () => {
+  const { scenes, ...rest } = story(['ใครกิน'])
+  const [kitchen] = scenes
+  if (!kitchen) throw new Error('no scene')
+  const fork = { id: 'fork', name: 'ส้อม', asset: 'prop.fork', x: 50, y: 80, size: 5, note: 'ครีม' }
+  const again = { ...kitchen, id: 'again', after: { kind: 'go' as const, next: 'finish' } }
+  const thingsOn = (last: object) =>
+    compileCreatedStory({
+      ...rest,
+      scenes: [
+        { ...kitchen, things: [fork] },
+        { ...again, ...last },
+      ],
+    }).places.find(({ id }) => id === 's-again')?.things
+  expect(thingsOn({})).toEqual([fork])
+  expect(thingsOn({ things: [] })).toEqual([])
+  expect(thingsOn({ backdrop: 'backdrop.temple-fair' })).toBeUndefined()
 })

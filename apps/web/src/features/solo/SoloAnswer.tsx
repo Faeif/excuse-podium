@@ -1,8 +1,11 @@
-import type { SoloTurnResponse } from '@ep/contracts'
+import type { HeldItem, SoloTurnResponse } from '@ep/contracts'
 import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { keepThaiWords } from '../../lib/thaiWrap.ts'
 import { play } from '../../sfx/sfx.ts'
+import { Button } from '../../ui/Button.tsx'
+import { Deals } from './Deals.tsx'
+import { EvidenceRow } from './EvidenceRow.tsx'
 import { SayBox } from './SayBox.tsx'
 import type { PlayedStory } from './soloApi.ts'
 
@@ -23,13 +26,33 @@ interface SoloAnswerProps {
   handsFree: boolean
   onListening: (listening: boolean) => void
   onPick: (option: number) => void
-  onSay: (text: string, spoken: boolean) => void
+  onSay: (text: string, spoken: boolean, show?: string) => void
+  /** What the player has found so far. */
+  evidence: readonly HeldItem[]
+  /** What they hold up while they talk. */
+  shown: string | undefined
+  onShow: (id: string | undefined) => void
+  onSearch: () => void
+  onDeal: (id: string) => void
+  onMap: () => void
 }
 
 /** Talk your way out of it, or tap one of the written answers. */
-export function SoloAnswer({ answer, sending, onPick, ...talking }: SoloAnswerProps) {
+export function SoloAnswer({
+  answer,
+  sending,
+  onPick,
+  onSay,
+  evidence,
+  shown,
+  onShow,
+  onSearch,
+  onDeal,
+  onMap,
+  ...talking
+}: SoloAnswerProps) {
   const { t } = useTranslation('solo')
-  const { say, prompt, options } = answer
+  const { say, prompt, options, deals, map } = answer
   return (
     <section
       aria-label={prompt}
@@ -40,35 +63,74 @@ export function SoloAnswer({ answer, sending, onPick, ...talking }: SoloAnswerPr
           {sending && say ? t('thinking', { name: say.to }) : prompt}
         </p>
         {say?.talk && <Needle talk={say.talk} name={say.to} />}
-      </div>
-      <ul className="grid auto-cols-fr gap-2 md:grid-flow-col">
-        {options.map(({ index, label, tone }) => (
-          <motion.li
-            key={label}
-            initial={{ y: 12, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ type: 'spring', stiffness: 380, damping: 26, delay: index * 0.05 }}
+        {map && (
+          <Button
+            size="sm"
+            variant="secondary"
+            className="whitespace-nowrap"
+            disabled={sending}
+            onClick={onMap}
           >
-            <button
-              type="button"
-              disabled={sending}
-              onClick={() => {
-                play('tap')
-                onPick(index)
-              }}
-              className={`flex size-full min-h-11 cursor-pointer items-baseline gap-2 rounded-md border-2 border-t-4 border-cream/20 bg-ink-soft px-3 py-1.5 text-left text-label text-cream transition-[translate,border-color] duration-fast hover:-translate-y-0.5 hover:border-cream focus-visible:outline-3 focus-visible:outline-cream active:translate-y-0.5 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none md:flex-col md:gap-0.5 ${tone ? TONE[tone].edge : ''}`}
+            {t('map.go')}
+          </Button>
+        )}
+      </div>
+      {deals && <Deals deals={deals} isBusy={sending} onDeal={onDeal} />}
+      <ul data-options className="grid auto-cols-fr gap-2 empty:hidden md:grid-flow-col">
+        {options.map(({ index, label, tone, missing }) => {
+          const isLocked = missing?.some((id) => evidence.every((thing) => thing.id !== id))
+          return (
+            <motion.li
+              key={label}
+              initial={{ y: 12, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ type: 'spring', stiffness: 380, damping: 26, delay: index * 0.05 }}
             >
-              {tone && (
-                <span className={`shrink-0 font-display text-caption font-bold ${TONE[tone].text}`}>
-                  {t(`tone.${tone}`)}
-                </span>
-              )}
-              {keepThaiWords(label)}
-            </button>
-          </motion.li>
-        ))}
+              <button
+                type="button"
+                disabled={sending}
+                onClick={() => {
+                  play('tap')
+                  if (isLocked) onSearch()
+                  else onPick(index)
+                }}
+                className={`flex size-full min-h-11 cursor-pointer items-baseline gap-2 rounded-md border-2 border-t-4 border-cream/20 bg-ink-soft px-3 py-1.5 text-left text-label text-cream transition-[translate,border-color] duration-fast hover:-translate-y-0.5 hover:border-cream focus-visible:outline-3 focus-visible:outline-cream active:translate-y-0.5 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none md:flex-col md:gap-0.5 ${tone ? TONE[tone].edge : ''}`}
+              >
+                {!isLocked && tone && (
+                  <span
+                    className={`shrink-0 font-display text-caption font-bold ${TONE[tone].text}`}
+                  >
+                    {t(`tone.${tone}`)}
+                  </span>
+                )}
+                {isLocked ? (
+                  <span className="text-cream-dim">
+                    <span aria-hidden="true">🔒</span> {t('search.locked')}
+                  </span>
+                ) : (
+                  keepThaiWords(label)
+                )}
+              </button>
+            </motion.li>
+          )
+        })}
       </ul>
-      {say && <SayBox say={say} sending={sending} {...talking} />}
+      {say && evidence.length > 0 && (
+        <EvidenceRow
+          label={t('search.show', { name: say.to })}
+          things={evidence}
+          shown={shown}
+          onShow={onShow}
+        />
+      )}
+      {say && (
+        <SayBox
+          say={say}
+          sending={sending}
+          onSay={(text, spoken) => onSay(text, spoken, shown)}
+          {...talking}
+        />
+      )}
     </section>
   )
 }

@@ -10,4 +10,7 @@ Fear is waiting; comedy is what you do while you wait.
 - **Laugh, then regret it.** Put the joke first and let the scare interrupt it, not the other way round.
 - **End on the human problem**, funny or sad. The last line may take the safety away again.
 
+- **Leave traces before the ghost comes**: with `put_thing`, something in the room that was not there a scene ago, and a note that is a little too exact.
+- **The ghost may not lie.** People do. That makes even a one-word answer from it worth something.
+
 Use fog, dark and flicker sparingly, and silence generously. Nothing gory; what is not shown is worse.

@@ -119,6 +119,24 @@
       "1024": "files/avatar/x2-bot@1024.webp"
     }
   },
+  "backdrop.abandoned-funfair": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/abandoned-funfair@768.webp",
+      "1536": "files/backdrop/abandoned-funfair@1536.webp"
+    }
+  },
+  "backdrop.abandoned-hospital": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/abandoned-hospital@768.webp",
+      "1536": "files/backdrop/abandoned-hospital@1536.webp"
+    }
+  },
   "backdrop.airport-gate": {
     "kind": "backdrop",
     "width": 1536,
@@ -126,6 +144,60 @@
     "src": {
       "768": "files/backdrop/airport-gate@768.webp",
       "1536": "files/backdrop/airport-gate@1536.webp"
+    }
+  },
+  "backdrop.antique-shop": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/antique-shop@768.webp",
+      "1536": "files/backdrop/antique-shop@1536.webp"
+    }
+  },
+  "backdrop.attic": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/attic@768.webp",
+      "1536": "files/backdrop/attic@1536.webp"
+    }
+  },
+  "backdrop.ayutthaya-palace": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/ayutthaya-palace@768.webp",
+      "1536": "files/backdrop/ayutthaya-palace@1536.webp"
+    }
+  },
+  "backdrop.banana-grove": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/banana-grove@768.webp",
+      "1536": "files/backdrop/banana-grove@1536.webp"
+    }
+  },
+  "backdrop.bank-vault": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/bank-vault@768.webp",
+      "1536": "files/backdrop/bank-vault@1536.webp"
+    }
+  },
+  "backdrop.basement-parking": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/basement-parking@768.webp",
+      "1536": "files/backdrop/basement-parking@1536.webp"
     }
   },
   "backdrop.beach-sunset": {
@@ -162,6 +234,15 @@
     "src": {
       "768": "files/backdrop/canteen@768.webp",
       "1536": "files/backdrop/canteen@1536.webp"
+    }
+  },
+  "backdrop.cctv-room": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/cctv-room@768.webp",
+      "1536": "files/backdrop/cctv-room@1536.webp"
     }
   },
   "backdrop.ceo-office": {
@@ -245,6 +326,33 @@
       "1536": "files/backdrop/courtroom-lab@1536.webp"
     }
   },
+  "backdrop.crime-scene-room": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/crime-scene-room@768.webp",
+      "1536": "files/backdrop/crime-scene-room@1536.webp"
+    }
+  },
+  "backdrop.cruise-deck": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/cruise-deck@768.webp",
+      "1536": "files/backdrop/cruise-deck@1536.webp"
+    }
+  },
+  "backdrop.cyber-bangkok": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/cyber-bangkok@768.webp",
+      "1536": "files/backdrop/cyber-bangkok@1536.webp"
+    }
+  },
   "backdrop.dental-clinic": {
     "kind": "backdrop",
     "width": 1536,
@@ -263,6 +371,24 @@
       "1536": "files/backdrop/dorm-kitchen@1536.webp"
     }
   },
+  "backdrop.dorm-laundry": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/dorm-laundry@768.webp",
+      "1536": "files/backdrop/dorm-laundry@1536.webp"
+    }
+  },
+  "backdrop.dorm-lobby": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/dorm-lobby@768.webp",
+      "1536": "files/backdrop/dorm-lobby@1536.webp"
+    }
+  },
   "backdrop.dorm-night": {
     "kind": "backdrop",
     "width": 1536,
@@ -270,6 +396,33 @@
     "src": {
       "768": "files/backdrop/dorm-night@768.webp",
       "1536": "files/backdrop/dorm-night@1536.webp"
+    }
+  },
+  "backdrop.dorm-rooftop-tanks": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/dorm-rooftop-tanks@768.webp",
+      "1536": "files/backdrop/dorm-rooftop-tanks@1536.webp"
+    }
+  },
+  "backdrop.elevator-inside": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/elevator-inside@768.webp",
+      "1536": "files/backdrop/elevator-inside@1536.webp"
+    }
+  },
+  "backdrop.evidence-room": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/evidence-room@768.webp",
+      "1536": "files/backdrop/evidence-room@1536.webp"
     }
   },
   "backdrop.exam-hall": {
@@ -371,6 +524,15 @@
       "1536": "files/backdrop/hotel-lobby@1536.webp"
     }
   },
+  "backdrop.internet-cafe": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/internet-cafe@768.webp",
+      "1536": "files/backdrop/internet-cafe@1536.webp"
+    }
+  },
   "backdrop.interrogation-room": {
     "kind": "backdrop",
     "width": 1536,
@@ -378,6 +540,24 @@
     "src": {
       "768": "files/backdrop/interrogation-room@768.webp",
       "1536": "files/backdrop/interrogation-room@1536.webp"
+    }
+  },
+  "backdrop.island-villa": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/island-villa@768.webp",
+      "1536": "files/backdrop/island-villa@1536.webp"
+    }
+  },
+  "backdrop.jewellery-shop": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/jewellery-shop@768.webp",
+      "1536": "files/backdrop/jewellery-shop@1536.webp"
     }
   },
   "backdrop.job-interview": {
@@ -407,6 +587,15 @@
       "1536": "files/backdrop/khaosan-night@1536.webp"
     }
   },
+  "backdrop.laundromat": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/laundromat@768.webp",
+      "1536": "files/backdrop/laundromat@1536.webp"
+    }
+  },
   "backdrop.library": {
     "kind": "backdrop",
     "width": 1536,
@@ -434,6 +623,15 @@
       "1536": "files/backdrop/mall-food-court@1536.webp"
     }
   },
+  "backdrop.mansion-hall": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/mansion-hall@768.webp",
+      "1536": "files/backdrop/mansion-hall@1536.webp"
+    }
+  },
   "backdrop.misty-mountain-cafe": {
     "kind": "backdrop",
     "width": 1536,
@@ -441,6 +639,15 @@
     "src": {
       "768": "files/backdrop/misty-mountain-cafe@768.webp",
       "1536": "files/backdrop/misty-mountain-cafe@1536.webp"
+    }
+  },
+  "backdrop.misty-pier": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/misty-pier@768.webp",
+      "1536": "files/backdrop/misty-pier@1536.webp"
     }
   },
   "backdrop.moto-taxi-alley": {
@@ -452,6 +659,15 @@
       "1536": "files/backdrop/moto-taxi-alley@1536.webp"
     }
   },
+  "backdrop.mountain-cabin": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/mountain-cabin@768.webp",
+      "1536": "files/backdrop/mountain-cabin@1536.webp"
+    }
+  },
   "backdrop.muay-thai-ring": {
     "kind": "backdrop",
     "width": 1536,
@@ -459,6 +675,15 @@
     "src": {
       "768": "files/backdrop/muay-thai-ring@768.webp",
       "1536": "files/backdrop/muay-thai-ring@1536.webp"
+    }
+  },
+  "backdrop.museum-gallery": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/museum-gallery@768.webp",
+      "1536": "files/backdrop/museum-gallery@1536.webp"
     }
   },
   "backdrop.news-studio": {
@@ -479,6 +704,15 @@
       "1536": "files/backdrop/night-market@1536.webp"
     }
   },
+  "backdrop.night-train": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/night-train@768.webp",
+      "1536": "files/backdrop/night-train@1536.webp"
+    }
+  },
   "backdrop.noir-detective-office": {
     "kind": "backdrop",
     "width": 1536,
@@ -488,6 +722,15 @@
       "1536": "files/backdrop/noir-detective-office@1536.webp"
     }
   },
+  "backdrop.nurse-room": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/nurse-room@768.webp",
+      "1536": "files/backdrop/nurse-room@1536.webp"
+    }
+  },
   "backdrop.office-meeting": {
     "kind": "backdrop",
     "width": 1536,
@@ -495,6 +738,15 @@
     "src": {
       "768": "files/backdrop/office-meeting@768.webp",
       "1536": "files/backdrop/office-meeting@1536.webp"
+    }
+  },
+  "backdrop.old-cinema-hall": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/old-cinema-hall@768.webp",
+      "1536": "files/backdrop/old-cinema-hall@1536.webp"
     }
   },
   "backdrop.parents-living-room": {
@@ -515,6 +767,15 @@
       "1536": "files/backdrop/pharmacy@1536.webp"
     }
   },
+  "backdrop.police-station": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/police-station@768.webp",
+      "1536": "files/backdrop/police-station@1536.webp"
+    }
+  },
   "backdrop.principal-office": {
     "kind": "backdrop",
     "width": 1536,
@@ -522,6 +783,15 @@
     "src": {
       "768": "files/backdrop/principal-office@768.webp",
       "1536": "files/backdrop/principal-office@1536.webp"
+    }
+  },
+  "backdrop.radio-studio": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/radio-studio@768.webp",
+      "1536": "files/backdrop/radio-studio@1536.webp"
     }
   },
   "backdrop.rainy-bus-stop": {
@@ -549,6 +819,15 @@
     "src": {
       "768": "files/backdrop/rainy-dorm-corridor@768.webp",
       "1536": "files/backdrop/rainy-dorm-corridor@1536.webp"
+    }
+  },
+  "backdrop.rice-field-sunset": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/rice-field-sunset@768.webp",
+      "1536": "files/backdrop/rice-field-sunset@1536.webp"
     }
   },
   "backdrop.rooftop-bar": {
@@ -587,6 +866,24 @@
       "1536": "files/backdrop/school-football-field@1536.webp"
     }
   },
+  "backdrop.science-lab": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/science-lab@768.webp",
+      "1536": "files/backdrop/science-lab@1536.webp"
+    }
+  },
+  "backdrop.hidden-study": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/hidden-study@768.webp",
+      "1536": "files/backdrop/hidden-study@1536.webp"
+    }
+  },
   "backdrop.skytrain-platform": {
     "kind": "backdrop",
     "width": 1536,
@@ -614,6 +911,15 @@
       "1536": "files/backdrop/songkran@1536.webp"
     }
   },
+  "backdrop.space-station-garden": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/space-station-garden@768.webp",
+      "1536": "files/backdrop/space-station-garden@1536.webp"
+    }
+  },
   "backdrop.spaceship-bridge": {
     "kind": "backdrop",
     "width": 1536,
@@ -623,6 +929,15 @@
       "1536": "files/backdrop/spaceship-bridge@1536.webp"
     }
   },
+  "backdrop.stairwell-night": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/stairwell-night@768.webp",
+      "1536": "files/backdrop/stairwell-night@1536.webp"
+    }
+  },
   "backdrop.startup-stage": {
     "kind": "backdrop",
     "width": 1536,
@@ -630,6 +945,24 @@
     "src": {
       "768": "files/backdrop/startup-stage@768.webp",
       "1536": "files/backdrop/startup-stage@1536.webp"
+    }
+  },
+  "backdrop.swimming-pool-night": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/swimming-pool-night@768.webp",
+      "1536": "files/backdrop/swimming-pool-night@1536.webp"
+    }
+  },
+  "backdrop.talk-show-set": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/talk-show-set@768.webp",
+      "1536": "files/backdrop/talk-show-set@1536.webp"
     }
   },
   "backdrop.temple-courtyard": {
@@ -650,6 +983,33 @@
       "1536": "files/backdrop/temple-fair@1536.webp"
     }
   },
+  "backdrop.temple-night": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/temple-night@768.webp",
+      "1536": "files/backdrop/temple-night@1536.webp"
+    }
+  },
+  "backdrop.thai-wooden-house": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/thai-wooden-house@768.webp",
+      "1536": "files/backdrop/thai-wooden-house@1536.webp"
+    }
+  },
+  "backdrop.underwater-hall": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/underwater-hall@768.webp",
+      "1536": "files/backdrop/underwater-hall@1536.webp"
+    }
+  },
   "backdrop.wedding": {
     "kind": "backdrop",
     "width": 1536,
@@ -657,6 +1017,366 @@
     "src": {
       "768": "files/backdrop/wedding@768.webp",
       "1536": "files/backdrop/wedding@1536.webp"
+    }
+  },
+  "cast.case.butler.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.butler.neutral@512.webp",
+      "1024": "files/cast/case.butler.neutral@1024.webp"
+    }
+  },
+  "cast.case.butler.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.butler.roast-laugh@512.webp",
+      "1024": "files/cast/case.butler.roast-laugh@1024.webp"
+    }
+  },
+  "cast.case.butler.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.butler.shocked-rage@512.webp",
+      "1024": "files/cast/case.butler.shocked-rage@1024.webp"
+    }
+  },
+  "cast.case.butler.speaking": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.butler.speaking@512.webp",
+      "1024": "files/cast/case.butler.speaking@1024.webp"
+    }
+  },
+  "cast.case.dorm-ghost.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.dorm-ghost.neutral@512.webp",
+      "1024": "files/cast/case.dorm-ghost.neutral@1024.webp"
+    }
+  },
+  "cast.case.dorm-ghost.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.dorm-ghost.roast-laugh@512.webp",
+      "1024": "files/cast/case.dorm-ghost.roast-laugh@1024.webp"
+    }
+  },
+  "cast.case.dorm-ghost.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.dorm-ghost.shocked-rage@512.webp",
+      "1024": "files/cast/case.dorm-ghost.shocked-rage@1024.webp"
+    }
+  },
+  "cast.case.dorm-ghost.speaking": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.dorm-ghost.speaking@512.webp",
+      "1024": "files/cast/case.dorm-ghost.speaking@1024.webp"
+    }
+  },
+  "cast.case.forensic.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.forensic.neutral@512.webp",
+      "1024": "files/cast/case.forensic.neutral@1024.webp"
+    }
+  },
+  "cast.case.forensic.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.forensic.roast-laugh@512.webp",
+      "1024": "files/cast/case.forensic.roast-laugh@1024.webp"
+    }
+  },
+  "cast.case.forensic.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.forensic.shocked-rage@512.webp",
+      "1024": "files/cast/case.forensic.shocked-rage@1024.webp"
+    }
+  },
+  "cast.case.forensic.speaking": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.forensic.speaking@512.webp",
+      "1024": "files/cast/case.forensic.speaking@1024.webp"
+    }
+  },
+  "cast.case.guard-uncle.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.guard-uncle.neutral@512.webp",
+      "1024": "files/cast/case.guard-uncle.neutral@1024.webp"
+    }
+  },
+  "cast.case.guard-uncle.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.guard-uncle.roast-laugh@512.webp",
+      "1024": "files/cast/case.guard-uncle.roast-laugh@1024.webp"
+    }
+  },
+  "cast.case.guard-uncle.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.guard-uncle.shocked-rage@512.webp",
+      "1024": "files/cast/case.guard-uncle.shocked-rage@1024.webp"
+    }
+  },
+  "cast.case.guard-uncle.speaking": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.guard-uncle.speaking@512.webp",
+      "1024": "files/cast/case.guard-uncle.speaking@1024.webp"
+    }
+  },
+  "cast.case.heir.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.heir.neutral@512.webp",
+      "1024": "files/cast/case.heir.neutral@1024.webp"
+    }
+  },
+  "cast.case.heir.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.heir.roast-laugh@512.webp",
+      "1024": "files/cast/case.heir.roast-laugh@1024.webp"
+    }
+  },
+  "cast.case.heir.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.heir.shocked-rage@512.webp",
+      "1024": "files/cast/case.heir.shocked-rage@1024.webp"
+    }
+  },
+  "cast.case.heir.speaking": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.heir.speaking@512.webp",
+      "1024": "files/cast/case.heir.speaking@1024.webp"
+    }
+  },
+  "cast.case.inspector.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.inspector.neutral@512.webp",
+      "1024": "files/cast/case.inspector.neutral@1024.webp"
+    }
+  },
+  "cast.case.inspector.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.inspector.roast-laugh@512.webp",
+      "1024": "files/cast/case.inspector.roast-laugh@1024.webp"
+    }
+  },
+  "cast.case.inspector.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.inspector.shocked-rage@512.webp",
+      "1024": "files/cast/case.inspector.shocked-rage@1024.webp"
+    }
+  },
+  "cast.case.inspector.speaking": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.inspector.speaking@512.webp",
+      "1024": "files/cast/case.inspector.speaking@1024.webp"
+    }
+  },
+  "cast.case.janitor.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.janitor.neutral@512.webp",
+      "1024": "files/cast/case.janitor.neutral@1024.webp"
+    }
+  },
+  "cast.case.janitor.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.janitor.roast-laugh@512.webp",
+      "1024": "files/cast/case.janitor.roast-laugh@1024.webp"
+    }
+  },
+  "cast.case.janitor.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.janitor.shocked-rage@512.webp",
+      "1024": "files/cast/case.janitor.shocked-rage@1024.webp"
+    }
+  },
+  "cast.case.janitor.speaking": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.janitor.speaking@512.webp",
+      "1024": "files/cast/case.janitor.speaking@1024.webp"
+    }
+  },
+  "cast.case.landlady.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.landlady.neutral@512.webp",
+      "1024": "files/cast/case.landlady.neutral@1024.webp"
+    }
+  },
+  "cast.case.landlady.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.landlady.roast-laugh@512.webp",
+      "1024": "files/cast/case.landlady.roast-laugh@1024.webp"
+    }
+  },
+  "cast.case.landlady.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.landlady.shocked-rage@512.webp",
+      "1024": "files/cast/case.landlady.shocked-rage@1024.webp"
+    }
+  },
+  "cast.case.landlady.speaking": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.landlady.speaking@512.webp",
+      "1024": "files/cast/case.landlady.speaking@1024.webp"
+    }
+  },
+  "cast.case.medium.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.medium.neutral@512.webp",
+      "1024": "files/cast/case.medium.neutral@1024.webp"
+    }
+  },
+  "cast.case.medium.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.medium.roast-laugh@512.webp",
+      "1024": "files/cast/case.medium.roast-laugh@1024.webp"
+    }
+  },
+  "cast.case.medium.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.medium.shocked-rage@512.webp",
+      "1024": "files/cast/case.medium.shocked-rage@1024.webp"
+    }
+  },
+  "cast.case.medium.speaking": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.medium.speaking@512.webp",
+      "1024": "files/cast/case.medium.speaking@1024.webp"
+    }
+  },
+  "cast.case.rider.neutral": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.rider.neutral@512.webp",
+      "1024": "files/cast/case.rider.neutral@1024.webp"
+    }
+  },
+  "cast.case.rider.roast-laugh": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.rider.roast-laugh@512.webp",
+      "1024": "files/cast/case.rider.roast-laugh@1024.webp"
+    }
+  },
+  "cast.case.rider.shocked-rage": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.rider.shocked-rage@512.webp",
+      "1024": "files/cast/case.rider.shocked-rage@1024.webp"
+    }
+  },
+  "cast.case.rider.speaking": {
+    "kind": "cast",
+    "width": 1024,
+    "height": 1024,
+    "src": {
+      "512": "files/cast/case.rider.speaking@512.webp",
+      "1024": "files/cast/case.rider.speaking@1024.webp"
     }
   },
   "cast.classroom-r301.ajarn-pae.blink": {
@@ -1674,6 +2394,1356 @@
     "src": {
       "512": "files/poster/startup-shark@512.webp",
       "1024": "files/poster/startup-shark@1024.webp"
+    }
+  },
+  "prop.alarm-clock": {
+    "kind": "prop",
+    "width": 391,
+    "height": 400,
+    "src": {
+      "160": "files/prop/alarm-clock@160.webp",
+      "391": "files/prop/alarm-clock@391.webp"
+    }
+  },
+  "prop.alien-egg": {
+    "kind": "prop",
+    "width": 405,
+    "height": 418,
+    "src": {
+      "160": "files/prop/alien-egg@160.webp",
+      "405": "files/prop/alien-egg@405.webp"
+    }
+  },
+  "prop.amulet": {
+    "kind": "prop",
+    "width": 242,
+    "height": 432,
+    "src": {
+      "160": "files/prop/amulet@160.webp",
+      "242": "files/prop/amulet@242.webp"
+    }
+  },
+  "prop.backpack": {
+    "kind": "prop",
+    "width": 419,
+    "height": 478,
+    "src": {
+      "160": "files/prop/backpack@160.webp",
+      "419": "files/prop/backpack@419.webp"
+    }
+  },
+  "prop.ballot-box": {
+    "kind": "prop",
+    "width": 371,
+    "height": 438,
+    "src": {
+      "160": "files/prop/ballot-box@160.webp",
+      "371": "files/prop/ballot-box@371.webp"
+    }
+  },
+  "prop.bed": {
+    "kind": "prop",
+    "width": 427,
+    "height": 406,
+    "src": {
+      "160": "files/prop/bed@160.webp",
+      "427": "files/prop/bed@427.webp"
+    }
+  },
+  "prop.blueprint": {
+    "kind": "prop",
+    "width": 454,
+    "height": 353,
+    "src": {
+      "160": "files/prop/blueprint@160.webp",
+      "454": "files/prop/blueprint@454.webp"
+    }
+  },
+  "prop.boba": {
+    "kind": "prop",
+    "width": 246,
+    "height": 462,
+    "src": {
+      "160": "files/prop/boba@160.webp",
+      "246": "files/prop/boba@246.webp"
+    }
+  },
+  "prop.bonfire": {
+    "kind": "prop",
+    "width": 415,
+    "height": 366,
+    "src": {
+      "160": "files/prop/bonfire@160.webp",
+      "415": "files/prop/bonfire@415.webp"
+    }
+  },
+  "prop.bookshelf": {
+    "kind": "prop",
+    "width": 305,
+    "height": 472,
+    "src": {
+      "160": "files/prop/bookshelf@160.webp",
+      "305": "files/prop/bookshelf@305.webp"
+    }
+  },
+  "prop.bouquet": {
+    "kind": "prop",
+    "width": 460,
+    "height": 487,
+    "src": {
+      "160": "files/prop/bouquet@160.webp",
+      "460": "files/prop/bouquet@460.webp"
+    }
+  },
+  "prop.buzzer": {
+    "kind": "prop",
+    "width": 395,
+    "height": 313,
+    "src": {
+      "160": "files/prop/buzzer@160.webp",
+      "395": "files/prop/buzzer@395.webp"
+    }
+  },
+  "prop.cake-eaten": {
+    "kind": "prop",
+    "width": 480,
+    "height": 435,
+    "src": {
+      "160": "files/prop/cake-eaten@160.webp",
+      "480": "files/prop/cake-eaten@480.webp"
+    }
+  },
+  "prop.calculator": {
+    "kind": "prop",
+    "width": 381,
+    "height": 381,
+    "src": {
+      "160": "files/prop/calculator@160.webp",
+      "381": "files/prop/calculator@381.webp"
+    }
+  },
+  "prop.calendar-page": {
+    "kind": "prop",
+    "width": 391,
+    "height": 416,
+    "src": {
+      "160": "files/prop/calendar-page@160.webp",
+      "391": "files/prop/calendar-page@391.webp"
+    }
+  },
+  "prop.candle-red": {
+    "kind": "prop",
+    "width": 237,
+    "height": 438,
+    "src": {
+      "160": "files/prop/candle-red@160.webp",
+      "237": "files/prop/candle-red@237.webp"
+    }
+  },
+  "prop.cardboard-boxes": {
+    "kind": "prop",
+    "width": 426,
+    "height": 431,
+    "src": {
+      "160": "files/prop/cardboard-boxes@160.webp",
+      "426": "files/prop/cardboard-boxes@426.webp"
+    }
+  },
+  "prop.case-file": {
+    "kind": "prop",
+    "width": 443,
+    "height": 466,
+    "src": {
+      "160": "files/prop/case-file@160.webp",
+      "443": "files/prop/case-file@443.webp"
+    }
+  },
+  "prop.cash-box": {
+    "kind": "prop",
+    "width": 384,
+    "height": 415,
+    "src": {
+      "160": "files/prop/cash-box@160.webp",
+      "384": "files/prop/cash-box@384.webp"
+    }
+  },
+  "prop.cctv-monitor": {
+    "kind": "prop",
+    "width": 404,
+    "height": 371,
+    "src": {
+      "160": "files/prop/cctv-monitor@160.webp",
+      "404": "files/prop/cctv-monitor@404.webp"
+    }
+  },
+  "prop.chalk": {
+    "kind": "prop",
+    "width": 481,
+    "height": 408,
+    "src": {
+      "160": "files/prop/chalk@160.webp",
+      "480": "files/prop/chalk@480.webp"
+    }
+  },
+  "prop.chocolate-box": {
+    "kind": "prop",
+    "width": 469,
+    "height": 398,
+    "src": {
+      "160": "files/prop/chocolate-box@160.webp",
+      "469": "files/prop/chocolate-box@469.webp"
+    }
+  },
+  "prop.clipboard": {
+    "kind": "prop",
+    "width": 322,
+    "height": 459,
+    "src": {
+      "160": "files/prop/clipboard@160.webp",
+      "322": "files/prop/clipboard@322.webp"
+    }
+  },
+  "prop.clock-stopped": {
+    "kind": "prop",
+    "width": 363,
+    "height": 449,
+    "src": {
+      "160": "files/prop/clock-stopped@160.webp",
+      "363": "files/prop/clock-stopped@363.webp"
+    }
+  },
+  "prop.cloth-torn": {
+    "kind": "prop",
+    "width": 225,
+    "height": 454,
+    "src": {
+      "160": "files/prop/cloth-torn@160.webp",
+      "225": "files/prop/cloth-torn@225.webp"
+    }
+  },
+  "prop.coffee-spill": {
+    "kind": "prop",
+    "width": 417,
+    "height": 346,
+    "src": {
+      "160": "files/prop/coffee-spill@160.webp",
+      "417": "files/prop/coffee-spill@417.webp"
+    }
+  },
+  "prop.comb-hair": {
+    "kind": "prop",
+    "width": 425,
+    "height": 429,
+    "src": {
+      "160": "files/prop/comb-hair@160.webp",
+      "425": "files/prop/comb-hair@425.webp"
+    }
+  },
+  "prop.contract": {
+    "kind": "prop",
+    "width": 449,
+    "height": 412,
+    "src": {
+      "160": "files/prop/contract@160.webp",
+      "449": "files/prop/contract@449.webp"
+    }
+  },
+  "prop.crowbar": {
+    "kind": "prop",
+    "width": 446,
+    "height": 465,
+    "src": {
+      "160": "files/prop/crowbar@160.webp",
+      "446": "files/prop/crowbar@446.webp"
+    }
+  },
+  "prop.crown": {
+    "kind": "prop",
+    "width": 441,
+    "height": 370,
+    "src": {
+      "160": "files/prop/crown@160.webp",
+      "441": "files/prop/crown@441.webp"
+    }
+  },
+  "prop.crystal-ball": {
+    "kind": "prop",
+    "width": 412,
+    "height": 410,
+    "src": {
+      "160": "files/prop/crystal-ball@160.webp",
+      "412": "files/prop/crystal-ball@412.webp"
+    }
+  },
+  "prop.desk": {
+    "kind": "prop",
+    "width": 449,
+    "height": 461,
+    "src": {
+      "160": "files/prop/desk@160.webp",
+      "449": "files/prop/desk@449.webp"
+    }
+  },
+  "prop.diamond-pink": {
+    "kind": "prop",
+    "width": 452,
+    "height": 369,
+    "src": {
+      "160": "files/prop/diamond-pink@160.webp",
+      "452": "files/prop/diamond-pink@452.webp"
+    }
+  },
+  "prop.diary": {
+    "kind": "prop",
+    "width": 364,
+    "height": 433,
+    "src": {
+      "160": "files/prop/diary@160.webp",
+      "364": "files/prop/diary@364.webp"
+    }
+  },
+  "prop.doll": {
+    "kind": "prop",
+    "width": 325,
+    "height": 407,
+    "src": {
+      "160": "files/prop/doll@160.webp",
+      "325": "files/prop/doll@325.webp"
+    }
+  },
+  "prop.door-ajar": {
+    "kind": "prop",
+    "width": 270,
+    "height": 497,
+    "src": {
+      "160": "files/prop/door-ajar@160.webp",
+      "270": "files/prop/door-ajar@270.webp"
+    }
+  },
+  "prop.durian": {
+    "kind": "prop",
+    "width": 468,
+    "height": 454,
+    "src": {
+      "160": "files/prop/durian@160.webp",
+      "468": "files/prop/durian@468.webp"
+    }
+  },
+  "prop.envelope-sealed": {
+    "kind": "prop",
+    "width": 386,
+    "height": 260,
+    "src": {
+      "160": "files/prop/envelope-sealed@160.webp",
+      "386": "files/prop/envelope-sealed@386.webp"
+    }
+  },
+  "prop.evidence-bag": {
+    "kind": "prop",
+    "width": 337,
+    "height": 408,
+    "src": {
+      "160": "files/prop/evidence-bag@160.webp",
+      "337": "files/prop/evidence-bag@337.webp"
+    }
+  },
+  "prop.exam-paper": {
+    "kind": "prop",
+    "width": 422,
+    "height": 433,
+    "src": {
+      "160": "files/prop/exam-paper@160.webp",
+      "422": "files/prop/exam-paper@422.webp"
+    }
+  },
+  "prop.fingerprint-kit": {
+    "kind": "prop",
+    "width": 442,
+    "height": 347,
+    "src": {
+      "160": "files/prop/fingerprint-kit@160.webp",
+      "442": "files/prop/fingerprint-kit@442.webp"
+    }
+  },
+  "prop.first-aid": {
+    "kind": "prop",
+    "width": 418,
+    "height": 329,
+    "src": {
+      "160": "files/prop/first-aid@160.webp",
+      "418": "files/prop/first-aid@418.webp"
+    }
+  },
+  "prop.flashlight": {
+    "kind": "prop",
+    "width": 430,
+    "height": 352,
+    "src": {
+      "160": "files/prop/flashlight@160.webp",
+      "430": "files/prop/flashlight@430.webp"
+    }
+  },
+  "prop.flask": {
+    "kind": "prop",
+    "width": 273,
+    "height": 455,
+    "src": {
+      "160": "files/prop/flask@160.webp",
+      "273": "files/prop/flask@273.webp"
+    }
+  },
+  "prop.flip-flop": {
+    "kind": "prop",
+    "width": 428,
+    "height": 356,
+    "src": {
+      "160": "files/prop/flip-flop@160.webp",
+      "428": "files/prop/flip-flop@428.webp"
+    }
+  },
+  "prop.footprints": {
+    "kind": "prop",
+    "width": 291,
+    "height": 468,
+    "src": {
+      "160": "files/prop/footprints@160.webp",
+      "291": "files/prop/footprints@291.webp"
+    }
+  },
+  "prop.fridge": {
+    "kind": "prop",
+    "width": 393,
+    "height": 500,
+    "src": {
+      "160": "files/prop/fridge@160.webp",
+      "393": "files/prop/fridge@393.webp"
+    }
+  },
+  "prop.fried-chicken": {
+    "kind": "prop",
+    "width": 368,
+    "height": 452,
+    "src": {
+      "160": "files/prop/fried-chicken@160.webp",
+      "368": "files/prop/fried-chicken@368.webp"
+    }
+  },
+  "prop.garland": {
+    "kind": "prop",
+    "width": 272,
+    "height": 459,
+    "src": {
+      "160": "files/prop/garland@160.webp",
+      "272": "files/prop/garland@272.webp"
+    }
+  },
+  "prop.gavel": {
+    "kind": "prop",
+    "width": 474,
+    "height": 372,
+    "src": {
+      "160": "files/prop/gavel@160.webp",
+      "474": "files/prop/gavel@474.webp"
+    }
+  },
+  "prop.ghost-bell": {
+    "kind": "prop",
+    "width": 292,
+    "height": 495,
+    "src": {
+      "160": "files/prop/ghost-bell@160.webp",
+      "292": "files/prop/ghost-bell@292.webp"
+    }
+  },
+  "prop.ghost-meter": {
+    "kind": "prop",
+    "width": 284,
+    "height": 420,
+    "src": {
+      "160": "files/prop/ghost-meter@160.webp",
+      "284": "files/prop/ghost-meter@284.webp"
+    }
+  },
+  "prop.glass-shards": {
+    "kind": "prop",
+    "width": 421,
+    "height": 437,
+    "src": {
+      "160": "files/prop/glass-shards@160.webp",
+      "421": "files/prop/glass-shards@421.webp"
+    }
+  },
+  "prop.glasses-broken": {
+    "kind": "prop",
+    "width": 454,
+    "height": 189,
+    "src": {
+      "160": "files/prop/glasses-broken@160.webp",
+      "454": "files/prop/glasses-broken@454.webp"
+    }
+  },
+  "prop.gloves-black": {
+    "kind": "prop",
+    "width": 410,
+    "height": 470,
+    "src": {
+      "160": "files/prop/gloves-black@160.webp",
+      "410": "files/prop/gloves-black@410.webp"
+    }
+  },
+  "prop.handcuffs": {
+    "kind": "prop",
+    "width": 462,
+    "height": 299,
+    "src": {
+      "160": "files/prop/handcuffs@160.webp",
+      "462": "files/prop/handcuffs@462.webp"
+    }
+  },
+  "prop.handprint-wet": {
+    "kind": "prop",
+    "width": 327,
+    "height": 425,
+    "src": {
+      "160": "files/prop/handprint-wet@160.webp",
+      "327": "files/prop/handprint-wet@327.webp"
+    }
+  },
+  "prop.helmet": {
+    "kind": "prop",
+    "width": 416,
+    "height": 455,
+    "src": {
+      "160": "files/prop/helmet@160.webp",
+      "416": "files/prop/helmet@416.webp"
+    }
+  },
+  "prop.hologram": {
+    "kind": "prop",
+    "width": 341,
+    "height": 430,
+    "src": {
+      "160": "files/prop/hologram@160.webp",
+      "341": "files/prop/hologram@341.webp"
+    }
+  },
+  "prop.holy-water": {
+    "kind": "prop",
+    "width": 413,
+    "height": 424,
+    "src": {
+      "160": "files/prop/holy-water@160.webp",
+      "413": "files/prop/holy-water@413.webp"
+    }
+  },
+  "prop.hourglass": {
+    "kind": "prop",
+    "width": 250,
+    "height": 440,
+    "src": {
+      "160": "files/prop/hourglass@160.webp",
+      "250": "files/prop/hourglass@250.webp"
+    }
+  },
+  "prop.id-card": {
+    "kind": "prop",
+    "width": 430,
+    "height": 459,
+    "src": {
+      "160": "files/prop/id-card@160.webp",
+      "430": "files/prop/id-card@430.webp"
+    }
+  },
+  "prop.incense": {
+    "kind": "prop",
+    "width": 246,
+    "height": 483,
+    "src": {
+      "160": "files/prop/incense@160.webp",
+      "246": "files/prop/incense@246.webp"
+    }
+  },
+  "prop.instant-camera": {
+    "kind": "prop",
+    "width": 407,
+    "height": 446,
+    "src": {
+      "160": "files/prop/instant-camera@160.webp",
+      "407": "files/prop/instant-camera@407.webp"
+    }
+  },
+  "prop.key-ring": {
+    "kind": "prop",
+    "width": 424,
+    "height": 434,
+    "src": {
+      "160": "files/prop/key-ring@160.webp",
+      "424": "files/prop/key-ring@424.webp"
+    }
+  },
+  "prop.keycard": {
+    "kind": "prop",
+    "width": 388,
+    "height": 312,
+    "src": {
+      "160": "files/prop/keycard@160.webp",
+      "388": "files/prop/keycard@388.webp"
+    }
+  },
+  "prop.lantern": {
+    "kind": "prop",
+    "width": 298,
+    "height": 473,
+    "src": {
+      "160": "files/prop/lantern@160.webp",
+      "298": "files/prop/lantern@298.webp"
+    }
+  },
+  "prop.laptop-open": {
+    "kind": "prop",
+    "width": 444,
+    "height": 377,
+    "src": {
+      "160": "files/prop/laptop-open@160.webp",
+      "444": "files/prop/laptop-open@444.webp"
+    }
+  },
+  "prop.letter-crumpled": {
+    "kind": "prop",
+    "width": 408,
+    "height": 416,
+    "src": {
+      "160": "files/prop/letter-crumpled@160.webp",
+      "408": "files/prop/letter-crumpled@408.webp"
+    }
+  },
+  "prop.love-letter": {
+    "kind": "prop",
+    "width": 420,
+    "height": 308,
+    "src": {
+      "160": "files/prop/love-letter@160.webp",
+      "420": "files/prop/love-letter@420.webp"
+    }
+  },
+  "prop.lunch-tray": {
+    "kind": "prop",
+    "width": 505,
+    "height": 363,
+    "src": {
+      "160": "files/prop/lunch-tray@160.webp",
+      "480": "files/prop/lunch-tray@480.webp"
+    }
+  },
+  "prop.magnifier": {
+    "kind": "prop",
+    "width": 416,
+    "height": 403,
+    "src": {
+      "160": "files/prop/magnifier@160.webp",
+      "416": "files/prop/magnifier@416.webp"
+    }
+  },
+  "prop.map-folded": {
+    "kind": "prop",
+    "width": 471,
+    "height": 363,
+    "src": {
+      "160": "files/prop/map-folded@160.webp",
+      "471": "files/prop/map-folded@471.webp"
+    }
+  },
+  "prop.measuring-tape": {
+    "kind": "prop",
+    "width": 461,
+    "height": 308,
+    "src": {
+      "160": "files/prop/measuring-tape@160.webp",
+      "461": "files/prop/measuring-tape@461.webp"
+    }
+  },
+  "prop.megaphone": {
+    "kind": "prop",
+    "width": 424,
+    "height": 458,
+    "src": {
+      "160": "files/prop/megaphone@160.webp",
+      "424": "files/prop/megaphone@424.webp"
+    }
+  },
+  "prop.microphone": {
+    "kind": "prop",
+    "width": 196,
+    "height": 449,
+    "src": {
+      "160": "files/prop/microphone@160.webp",
+      "196": "files/prop/microphone@196.webp"
+    }
+  },
+  "prop.mirror-cracked": {
+    "kind": "prop",
+    "width": 214,
+    "height": 505,
+    "src": {
+      "160": "files/prop/mirror-cracked@160.webp",
+      "214": "files/prop/mirror-cracked@214.webp"
+    }
+  },
+  "prop.money-bag": {
+    "kind": "prop",
+    "width": 419,
+    "height": 466,
+    "src": {
+      "160": "files/prop/money-bag@160.webp",
+      "419": "files/prop/money-bag@419.webp"
+    }
+  },
+  "prop.mookata": {
+    "kind": "prop",
+    "width": 512,
+    "height": 389,
+    "src": {
+      "160": "files/prop/mookata@160.webp",
+      "480": "files/prop/mookata@480.webp"
+    }
+  },
+  "prop.mortar": {
+    "kind": "prop",
+    "width": 460,
+    "height": 482,
+    "src": {
+      "160": "files/prop/mortar@160.webp",
+      "460": "files/prop/mortar@460.webp"
+    }
+  },
+  "prop.motorbike": {
+    "kind": "prop",
+    "width": 479,
+    "height": 442,
+    "src": {
+      "160": "files/prop/motorbike@160.webp",
+      "479": "files/prop/motorbike@479.webp"
+    }
+  },
+  "prop.mug-lipstick": {
+    "kind": "prop",
+    "width": 355,
+    "height": 365,
+    "src": {
+      "160": "files/prop/mug-lipstick@160.webp",
+      "355": "files/prop/mug-lipstick@355.webp"
+    }
+  },
+  "prop.music-box": {
+    "kind": "prop",
+    "width": 355,
+    "height": 435,
+    "src": {
+      "160": "files/prop/music-box@160.webp",
+      "355": "files/prop/music-box@355.webp"
+    }
+  },
+  "prop.newspaper": {
+    "kind": "prop",
+    "width": 456,
+    "height": 375,
+    "src": {
+      "160": "files/prop/newspaper@160.webp",
+      "456": "files/prop/newspaper@456.webp"
+    }
+  },
+  "prop.noodle-cup": {
+    "kind": "prop",
+    "width": 299,
+    "height": 436,
+    "src": {
+      "160": "files/prop/noodle-cup@160.webp",
+      "299": "files/prop/noodle-cup@299.webp"
+    }
+  },
+  "prop.notebook": {
+    "kind": "prop",
+    "width": 439,
+    "height": 405,
+    "src": {
+      "160": "files/prop/notebook@160.webp",
+      "439": "files/prop/notebook@439.webp"
+    }
+  },
+  "prop.old-key": {
+    "kind": "prop",
+    "width": 193,
+    "height": 481,
+    "src": {
+      "160": "files/prop/old-key@160.webp",
+      "193": "files/prop/old-key@193.webp"
+    }
+  },
+  "prop.old-radio": {
+    "kind": "prop",
+    "width": 449,
+    "height": 320,
+    "src": {
+      "160": "files/prop/old-radio@160.webp",
+      "449": "files/prop/old-radio@449.webp"
+    }
+  },
+  "prop.old-well": {
+    "kind": "prop",
+    "width": 460,
+    "height": 423,
+    "src": {
+      "160": "files/prop/old-well@160.webp",
+      "460": "files/prop/old-well@460.webp"
+    }
+  },
+  "prop.padlock-broken": {
+    "kind": "prop",
+    "width": 410,
+    "height": 446,
+    "src": {
+      "160": "files/prop/padlock-broken@160.webp",
+      "410": "files/prop/padlock-broken@410.webp"
+    }
+  },
+  "prop.phone-cracked": {
+    "kind": "prop",
+    "width": 303,
+    "height": 379,
+    "src": {
+      "160": "files/prop/phone-cracked@160.webp",
+      "303": "files/prop/phone-cracked@303.webp"
+    }
+  },
+  "prop.phone-ringing": {
+    "kind": "prop",
+    "width": 343,
+    "height": 402,
+    "src": {
+      "160": "files/prop/phone-ringing@160.webp",
+      "343": "files/prop/phone-ringing@343.webp"
+    }
+  },
+  "prop.photo-frame": {
+    "kind": "prop",
+    "width": 379,
+    "height": 410,
+    "src": {
+      "160": "files/prop/photo-frame@160.webp",
+      "379": "files/prop/photo-frame@379.webp"
+    }
+  },
+  "prop.photo-strip": {
+    "kind": "prop",
+    "width": 219,
+    "height": 477,
+    "src": {
+      "160": "files/prop/photo-strip@160.webp",
+      "219": "files/prop/photo-strip@219.webp"
+    }
+  },
+  "prop.photo-torn": {
+    "kind": "prop",
+    "width": 386,
+    "height": 327,
+    "src": {
+      "160": "files/prop/photo-torn@160.webp",
+      "386": "files/prop/photo-torn@386.webp"
+    }
+  },
+  "prop.pill-bottle": {
+    "kind": "prop",
+    "width": 212,
+    "height": 460,
+    "src": {
+      "160": "files/prop/pill-bottle@160.webp",
+      "212": "files/prop/pill-bottle@212.webp"
+    }
+  },
+  "prop.pinboard": {
+    "kind": "prop",
+    "width": 428,
+    "height": 327,
+    "src": {
+      "160": "files/prop/pinboard@160.webp",
+      "428": "files/prop/pinboard@428.webp"
+    }
+  },
+  "prop.pocket-watch": {
+    "kind": "prop",
+    "width": 414,
+    "height": 402,
+    "src": {
+      "160": "files/prop/pocket-watch@160.webp",
+      "414": "files/prop/pocket-watch@414.webp"
+    }
+  },
+  "prop.potion": {
+    "kind": "prop",
+    "width": 423,
+    "height": 480,
+    "src": {
+      "160": "files/prop/potion@160.webp",
+      "423": "files/prop/potion@423.webp"
+    }
+  },
+  "prop.ray-gun": {
+    "kind": "prop",
+    "width": 424,
+    "height": 388,
+    "src": {
+      "160": "files/prop/ray-gun@160.webp",
+      "424": "files/prop/ray-gun@424.webp"
+    }
+  },
+  "prop.receipt": {
+    "kind": "prop",
+    "width": 310,
+    "height": 461,
+    "src": {
+      "160": "files/prop/receipt@160.webp",
+      "310": "files/prop/receipt@310.webp"
+    }
+  },
+  "prop.red-button": {
+    "kind": "prop",
+    "width": 332,
+    "height": 451,
+    "src": {
+      "160": "files/prop/red-button@160.webp",
+      "332": "files/prop/red-button@332.webp"
+    }
+  },
+  "prop.red-drink-offering": {
+    "kind": "prop",
+    "width": 364,
+    "height": 447,
+    "src": {
+      "160": "files/prop/red-drink-offering@160.webp",
+      "364": "files/prop/red-drink-offering@364.webp"
+    }
+  },
+  "prop.red-drink-spill": {
+    "kind": "prop",
+    "width": 448,
+    "height": 344,
+    "src": {
+      "160": "files/prop/red-drink-spill@160.webp",
+      "448": "files/prop/red-drink-spill@448.webp"
+    }
+  },
+  "prop.ring-box": {
+    "kind": "prop",
+    "width": 294,
+    "height": 419,
+    "src": {
+      "160": "files/prop/ring-box@160.webp",
+      "294": "files/prop/ring-box@294.webp"
+    }
+  },
+  "prop.robot-arm": {
+    "kind": "prop",
+    "width": 406,
+    "height": 397,
+    "src": {
+      "160": "files/prop/robot-arm@160.webp",
+      "406": "files/prop/robot-arm@406.webp"
+    }
+  },
+  "prop.role-culprit": {
+    "kind": "prop",
+    "width": 442,
+    "height": 445,
+    "src": {
+      "160": "files/prop/role-culprit@160.webp",
+      "442": "files/prop/role-culprit@442.webp"
+    }
+  },
+  "prop.role-exposer": {
+    "kind": "prop",
+    "width": 451,
+    "height": 448,
+    "src": {
+      "160": "files/prop/role-exposer@160.webp",
+      "451": "files/prop/role-exposer@451.webp"
+    }
+  },
+  "prop.role-ghost": {
+    "kind": "prop",
+    "width": 434,
+    "height": 451,
+    "src": {
+      "160": "files/prop/role-ghost@160.webp",
+      "434": "files/prop/role-ghost@434.webp"
+    }
+  },
+  "prop.role-helper": {
+    "kind": "prop",
+    "width": 432,
+    "height": 433,
+    "src": {
+      "160": "files/prop/role-helper@160.webp",
+      "432": "files/prop/role-helper@432.webp"
+    }
+  },
+  "prop.role-unlucky": {
+    "kind": "prop",
+    "width": 357,
+    "height": 463,
+    "src": {
+      "160": "files/prop/role-unlucky@160.webp",
+      "357": "files/prop/role-unlucky@357.webp"
+    }
+  },
+  "prop.role-witness": {
+    "kind": "prop",
+    "width": 260,
+    "height": 422,
+    "src": {
+      "160": "files/prop/role-witness@160.webp",
+      "260": "files/prop/role-witness@260.webp"
+    }
+  },
+  "prop.sacred-thread": {
+    "kind": "prop",
+    "width": 393,
+    "height": 393,
+    "src": {
+      "160": "files/prop/sacred-thread@160.webp",
+      "393": "files/prop/sacred-thread@393.webp"
+    }
+  },
+  "prop.safe": {
+    "kind": "prop",
+    "width": 401,
+    "height": 427,
+    "src": {
+      "160": "files/prop/safe@160.webp",
+      "401": "files/prop/safe@401.webp"
+    }
+  },
+  "prop.salt-circle": {
+    "kind": "prop",
+    "width": 451,
+    "height": 446,
+    "src": {
+      "160": "files/prop/salt-circle@160.webp",
+      "451": "files/prop/salt-circle@451.webp"
+    }
+  },
+  "prop.scratches": {
+    "kind": "prop",
+    "width": 356,
+    "height": 435,
+    "src": {
+      "160": "files/prop/scratches@160.webp",
+      "356": "files/prop/scratches@356.webp"
+    }
+  },
+  "prop.scroll": {
+    "kind": "prop",
+    "width": 487,
+    "height": 471,
+    "src": {
+      "160": "files/prop/scroll@160.webp",
+      "480": "files/prop/scroll@480.webp"
+    }
+  },
+  "prop.shovel": {
+    "kind": "prop",
+    "width": 263,
+    "height": 476,
+    "src": {
+      "160": "files/prop/shovel@160.webp",
+      "263": "files/prop/shovel@263.webp"
+    }
+  },
+  "prop.shredded-paper": {
+    "kind": "prop",
+    "width": 393,
+    "height": 423,
+    "src": {
+      "160": "files/prop/shredded-paper@160.webp",
+      "393": "files/prop/shredded-paper@393.webp"
+    }
+  },
+  "prop.sock-odd": {
+    "kind": "prop",
+    "width": 349,
+    "height": 440,
+    "src": {
+      "160": "files/prop/sock-odd@160.webp",
+      "349": "files/prop/sock-odd@349.webp"
+    }
+  },
+  "prop.sofa": {
+    "kind": "prop",
+    "width": 500,
+    "height": 291,
+    "src": {
+      "160": "files/prop/sofa@160.webp",
+      "480": "files/prop/sofa@480.webp"
+    }
+  },
+  "prop.space-helmet": {
+    "kind": "prop",
+    "width": 348,
+    "height": 393,
+    "src": {
+      "160": "files/prop/space-helmet@160.webp",
+      "348": "files/prop/space-helmet@348.webp"
+    }
+  },
+  "prop.spirit-house": {
+    "kind": "prop",
+    "width": 248,
+    "height": 478,
+    "src": {
+      "160": "files/prop/spirit-house@160.webp",
+      "248": "files/prop/spirit-house@248.webp"
+    }
+  },
+  "prop.spotlight": {
+    "kind": "prop",
+    "width": 402,
+    "height": 460,
+    "src": {
+      "160": "files/prop/spotlight@160.webp",
+      "402": "files/prop/spotlight@402.webp"
+    }
+  },
+  "prop.stamp": {
+    "kind": "prop",
+    "width": 400,
+    "height": 370,
+    "src": {
+      "160": "files/prop/stamp@160.webp",
+      "400": "files/prop/stamp@400.webp"
+    }
+  },
+  "prop.stethoscope": {
+    "kind": "prop",
+    "width": 444,
+    "height": 490,
+    "src": {
+      "160": "files/prop/stethoscope@160.webp",
+      "444": "files/prop/stethoscope@444.webp"
+    }
+  },
+  "prop.sticky-notes": {
+    "kind": "prop",
+    "width": 433,
+    "height": 365,
+    "src": {
+      "160": "files/prop/sticky-notes@160.webp",
+      "433": "files/prop/sticky-notes@433.webp"
+    }
+  },
+  "prop.suitcase": {
+    "kind": "prop",
+    "width": 301,
+    "height": 485,
+    "src": {
+      "160": "files/prop/suitcase@160.webp",
+      "301": "files/prop/suitcase@301.webp"
+    }
+  },
+  "prop.sword": {
+    "kind": "prop",
+    "width": 456,
+    "height": 503,
+    "src": {
+      "160": "files/prop/sword@160.webp",
+      "456": "files/prop/sword@456.webp"
+    }
+  },
+  "prop.talisman-cloth": {
+    "kind": "prop",
+    "width": 366,
+    "height": 451,
+    "src": {
+      "160": "files/prop/talisman-cloth@160.webp",
+      "366": "files/prop/talisman-cloth@366.webp"
+    }
+  },
+  "prop.tape-recorder": {
+    "kind": "prop",
+    "width": 384,
+    "height": 383,
+    "src": {
+      "160": "files/prop/tape-recorder@160.webp",
+      "384": "files/prop/tape-recorder@384.webp"
+    }
+  },
+  "prop.teddy": {
+    "kind": "prop",
+    "width": 360,
+    "height": 451,
+    "src": {
+      "160": "files/prop/teddy@160.webp",
+      "360": "files/prop/teddy@360.webp"
+    }
+  },
+  "prop.thermometer-frost": {
+    "kind": "prop",
+    "width": 270,
+    "height": 476,
+    "src": {
+      "160": "files/prop/thermometer-frost@160.webp",
+      "270": "files/prop/thermometer-frost@270.webp"
+    }
+  },
+  "prop.thief-mask": {
+    "kind": "prop",
+    "width": 443,
+    "height": 254,
+    "src": {
+      "160": "files/prop/thief-mask@160.webp",
+      "443": "files/prop/thief-mask@443.webp"
+    }
+  },
+  "prop.ticket-stub": {
+    "kind": "prop",
+    "width": 416,
+    "height": 278,
+    "src": {
+      "160": "files/prop/ticket-stub@160.webp",
+      "416": "files/prop/ticket-stub@416.webp"
+    }
+  },
+  "prop.trash-bag": {
+    "kind": "prop",
+    "width": 446,
+    "height": 416,
+    "src": {
+      "160": "files/prop/trash-bag@160.webp",
+      "446": "files/prop/trash-bag@446.webp"
+    }
+  },
+  "prop.treasure-chest": {
+    "kind": "prop",
+    "width": 470,
+    "height": 473,
+    "src": {
+      "160": "files/prop/treasure-chest@160.webp",
+      "470": "files/prop/treasure-chest@470.webp"
+    }
+  },
+  "prop.trophy": {
+    "kind": "prop",
+    "width": 395,
+    "height": 439,
+    "src": {
+      "160": "files/prop/trophy@160.webp",
+      "395": "files/prop/trophy@395.webp"
+    }
+  },
+  "prop.tv-static": {
+    "kind": "prop",
+    "width": 420,
+    "height": 439,
+    "src": {
+      "160": "files/prop/tv-static@160.webp",
+      "420": "files/prop/tv-static@420.webp"
+    }
+  },
+  "prop.tweezers": {
+    "kind": "prop",
+    "width": 416,
+    "height": 397,
+    "src": {
+      "160": "files/prop/tweezers@160.webp",
+      "416": "files/prop/tweezers@416.webp"
+    }
+  },
+  "prop.umbrella": {
+    "kind": "prop",
+    "width": 490,
+    "height": 426,
+    "src": {
+      "160": "files/prop/umbrella@160.webp",
+      "480": "files/prop/umbrella@480.webp"
+    }
+  },
+  "prop.usb-drive": {
+    "kind": "prop",
+    "width": 295,
+    "height": 234,
+    "src": {
+      "160": "files/prop/usb-drive@160.webp",
+      "295": "files/prop/usb-drive@295.webp"
+    }
+  },
+  "prop.uv-lamp": {
+    "kind": "prop",
+    "width": 423,
+    "height": 348,
+    "src": {
+      "160": "files/prop/uv-lamp@160.webp",
+      "423": "files/prop/uv-lamp@423.webp"
+    }
+  },
+  "prop.vending-machine": {
+    "kind": "prop",
+    "width": 298,
+    "height": 469,
+    "src": {
+      "160": "files/prop/vending-machine@160.webp",
+      "298": "files/prop/vending-machine@298.webp"
+    }
+  },
+  "prop.walkie-talkie": {
+    "kind": "prop",
+    "width": 187,
+    "height": 485,
+    "src": {
+      "160": "files/prop/walkie-talkie@160.webp",
+      "187": "files/prop/walkie-talkie@187.webp"
+    }
+  },
+  "prop.wall-phone": {
+    "kind": "prop",
+    "width": 399,
+    "height": 466,
+    "src": {
+      "160": "files/prop/wall-phone@160.webp",
+      "399": "files/prop/wall-phone@399.webp"
+    }
+  },
+  "prop.wardrobe": {
+    "kind": "prop",
+    "width": 299,
+    "height": 487,
+    "src": {
+      "160": "files/prop/wardrobe@160.webp",
+      "299": "files/prop/wardrobe@299.webp"
+    }
+  },
+  "prop.wheelchair": {
+    "kind": "prop",
+    "width": 438,
+    "height": 470,
+    "src": {
+      "160": "files/prop/wheelchair@160.webp",
+      "438": "files/prop/wheelchair@438.webp"
+    }
+  },
+  "prop.wristwatch-broken": {
+    "kind": "prop",
+    "width": 432,
+    "height": 372,
+    "src": {
+      "160": "files/prop/wristwatch-broken@160.webp",
+      "432": "files/prop/wristwatch-broken@432.webp"
+    }
+  },
+  "prop.xray": {
+    "kind": "prop",
+    "width": 342,
+    "height": 430,
+    "src": {
+      "160": "files/prop/xray@160.webp",
+      "342": "files/prop/xray@342.webp"
     }
   },
   "sticker.bell": {

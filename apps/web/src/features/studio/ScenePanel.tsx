@@ -12,10 +12,13 @@ import { Button } from '../../ui/Button.tsx'
 import { Choice } from '../../ui/Choice.tsx'
 import { Input } from '../../ui/Field.tsx'
 import { AskEditor } from './AskEditor.tsx'
+import { DealsEditor } from './DealsEditor.tsx'
 import { Labelled } from './Labelled.tsx'
 import { LinesEditor } from './LinesEditor.tsx'
 import { NextPicker } from './OutcomeEditor.tsx'
 import { chosen, useStudioContext } from './studioContext.ts'
+import { ThingsEditor } from './ThingsEditor.tsx'
+import { WalkEditor } from './WalkEditor.tsx'
 
 /** One scene: where it is, what is said, and what happens after that. */
 export function ScenePanel() {
@@ -53,6 +56,7 @@ export function ScenePanel() {
         onDirect={(index) => goTo({ line: index, directing: 'effects' })}
         onChange={(lines, field) => edit(patchScene(id, { lines }), field)}
       />
+      <ThingsEditor scene={scene} />
       <Choice
         label={t('scene.after')}
         value={after.kind}
@@ -69,7 +73,11 @@ export function ScenePanel() {
           onPick={(next) => edit(patchScene(id, { after: { kind: 'go', next } }))}
         />
       ) : (
-        <AskEditor scene={id} ask={after} />
+        <>
+          <AskEditor scene={id} ask={after} />
+          <DealsEditor scene={scene} />
+          <WalkEditor scene={scene} />
+        </>
       )}
       <footer className="flex flex-wrap gap-2 border-t-2 border-cream/10 pt-4">
         <Button size="sm" disabled={story.scenes.length >= LIMITS.scenes} onClick={addScene}>

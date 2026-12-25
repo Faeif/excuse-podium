@@ -247,6 +247,34 @@ describe('solo play with an AI character', () => {
     expect(user?.content).toMatch(/<PLAYER_EXCUSE_([0-9a-f]{16})>.+<\/PLAYER_EXCUSE_\1>/)
   })
 
+  test('what the player calls themselves and claimed before is marked as player text too', async () => {
+    const sent: Sent[] = []
+    const app = buildApp(
+      { LLM_MODE: 'openrouter', OPENROUTER_API_KEY: 'test-key' },
+      async (_url, init) => {
+        sent.push(JSON.parse(String(init?.body)))
+        const content = JSON.stringify({ sway: 1, line: LINE, remember: 'x'.repeat(500) })
+        return Response.json({ choices: [{ message: { content } }] })
+      },
+    )
+    const { state, cast } = await play({ kind: 'start' })
+    const [lead, other] = cast
+    const memory = [
+      { to: lead?.id as string, fact: 'หลับตอนตีหนึ่ง' },
+      { to: other?.id as string, fact: 'ไปซื้อข้าว' },
+    ]
+    const move = { kind: 'say', state: { ...state, memory }, text: plain, name: 'มิ้นท์' } as const
+    const response = await post(move, EPISODE, 'th', app)
+    const turn = SoloTurnResponse.parse(await response.json())
+    const asked = JSON.parse(sent[0]?.messages[1]?.content ?? '{}')
+    expect(asked.playerName).toMatch(/^<PLAYER_EXCUSE_\w+>มิ้นท์</)
+    expect(asked.toldYou).toMatch(/^<PLAYER_EXCUSE_\w+>\["หลับตอนตีหนึ่ง"\]</)
+    expect(asked.toldOthers).toContain(`${other?.name}: ไปซื้อข้าว`)
+    // A note that is far too long is dropped, and the reply is still used.
+    expect(turn.noted).toBeUndefined()
+    expect(turn.beats[1]?.say).toBe(LINE)
+  })
+
   test('one visitor cannot run up the bill: later answers use the written lines', async () => {
     let calls = 0
     const app = buildApp({ LLM_MODE: 'openrouter', OPENROUTER_API_KEY: 'test-key' }, async () => {
@@ -262,6 +290,50 @@ describe('solo play with an AI character', () => {
     )
     expect(answers.every(({ status }) => status === 200)).toBe(true)
     expect(calls).toBe(20)
+  })
+})
+
+describe('texting somebody in the story', () => {
+  const chat = (body: object, app: ReturnType<typeof buildApp>) =>
+    app.request(`/api/solo/${EPISODE}/chat`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    })
+  const answering = (reply: unknown, sent: string[] = []) =>
+    buildApp({ LLM_MODE: 'openrouter', OPENROUTER_API_KEY: 'test-key' }, async (_url, init) => {
+      sent.push(JSON.parse(String(init?.body)).messages[1].content)
+      return Response.json({ choices: [{ message: { content: JSON.stringify(reply) } }] })
+    })
+  async function message(text = 'อยู่ไหนคะ') {
+    const { state, cast } = await play({ kind: 'start' })
+    return { locale: 'th', state, to: cast[1]?.id, text, thread: [{ text: 'ว่าไง' }] }
+  }
+
+  test('they text back in up to three bubbles, and keep what was claimed', async () => {
+    const sent: string[] = []
+    const bubbles = ['อยู่หน้าวัง', 'ทำไม', 'หิวเหรอ', 'ลุงมีข้าว']
+    const app = answering({ bubbles, remember: 'อยู่ที่บ้าน' }, sent)
+    const body = await message()
+    const response = await chat(body, app)
+    expect(await response.json()).toEqual({
+      bubbles: bubbles.slice(0, 3),
+      noted: { to: body.to, fact: 'อยู่ที่บ้าน' },
+    })
+    const asked = JSON.parse(sent[0] ?? '{}')
+    expect(asked.message).toMatch(/^<PLAYER_TEXT_(\w+)>อยู่ไหนคะ<\/PLAYER_TEXT_\1>$/)
+    expect(asked.thread).toContain('ว่าไง')
+  })
+
+  test('without an AI, or after something nasty, it is left on read', async () => {
+    expect(await (await chat(await message(), buildApp())).json()).toEqual({ bubbles: [] })
+    const rude = answering({ nonsense: true })
+    expect(await (await chat(await message(), rude)).json()).toEqual({ bubbles: [] })
+  })
+
+  test('nobody can text somebody who is not in the story', async () => {
+    const body = { ...(await message()), to: 'stranger' }
+    expect((await chat(body, answering({ bubbles: ['ใคร'] }))).status).toBe(409)
   })
 })
 

@@ -1,0 +1,556 @@
+{
+  "title": {
+    "th": "วันแรกของนักสืบฝึกหัด",
+    "en": "First Day as a Detective"
+  },
+  "tagline": {
+    "th": "เริ่มที่นี่! คดีเค้กหาย สอนใช้เครื่องมือ กระเป๋า และแผนที่",
+    "en": "Start here! A missing cake teaches you tools, your bag and the map"
+  },
+  "synopsis": {
+    "th": "เค้กของหมอฟิล์มหายไปครึ่งก้อนกลางดึก คดีสั้นๆ ที่จะพาคุณค้นห้อง ส่องหลักฐาน แลกของ เดินไปมา และชี้ตัวคนร้าย ใช้เวลาราวสามนาที",
+    "en": "Half of Dr. Film’s cake vanished in the night. A short case that takes you through searching, looking closely, trading, walking around and naming the culprit. About three minutes."
+  },
+  "mood": "laugh",
+  "genre": "s05-detective-court",
+  "remix": true,
+  "cover": {
+    "who": "film",
+    "backdrop": "backdrop.noir-detective-office",
+    "pose": "shocked-rage"
+  },
+  "cast": [
+    {
+      "id": "film",
+      "name": {
+        "th": "หมอฟิล์ม นิติเวช",
+        "en": "Dr. Film, Forensics"
+      },
+      "portrait": "cast.case.forensic.neutral",
+      "about": {
+        "th": "หัวหน้าที่สอนงานคุณ ใจร้อน รักเค้กมาก สั่งงานเป็นขั้นๆ ชอบคนตอบตรงคำถาม",
+        "en": "Your impatient boss, who loves cake, teaches step by step and likes straight answers"
+      },
+      "secret": {
+        "th": "ละเมอเดินมากินเค้กตัวเองตอนตีสองโดยไม่รู้ตัว",
+        "en": "Sleepwalks and ate the cake at 2 a.m. without knowing it"
+      }
+    },
+    {
+      "id": "pong",
+      "name": {
+        "th": "ลุงผ่อง รปภ.",
+        "en": "Uncle Pong, Security"
+      },
+      "portrait": "cast.case.guard-uncle.neutral",
+      "about": {
+        "th": "ยามใจดี หลับเก่ง มองอะไรไม่เห็นถ้าไม่มีแว่น",
+        "en": "A kind guard who naps well and sees nothing without his glasses"
+      },
+      "secret": {
+        "th": "เห็นเงาคนถือส้อมกลางดึก แต่ไม่กล้าเปิดดูรูปจากกล้อง",
+        "en": "Saw a shadow with a fork at night, and is too scared to look at the camera pictures"
+      }
+    }
+  ],
+  "meters": [],
+  "words": {
+    "th": {
+      "must": [],
+      "banned": []
+    },
+    "en": {
+      "must": [],
+      "banned": []
+    }
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 2,
+    "strictness": "easy"
+  },
+  "map": [
+    {
+      "scene": "office"
+    },
+    {
+      "scene": "cctv",
+      "needs": {
+        "meters": [],
+        "picked": [],
+        "found": ["plate-mark"]
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "plate-mark",
+      "name": {
+        "th": "ตัวหนังสือใต้จานเค้ก",
+        "en": "Words on the cake plate"
+      },
+      "asset": "prop.cake-eaten",
+      "note": {
+        "th": "ส่องแล้วอ่านได้ว่า \"จานของห้องกล้อง ยืมแล้วคืนด้วย\" แปลว่ามีคนเดินมาจากห้องกล้อง",
+        "en": "Magnified, it says \"Property of the camera room. Please return.\" So somebody came from the camera room"
+      }
+    },
+    {
+      "id": "cabinet-key",
+      "name": {
+        "th": "กุญแจตู้เก็บรูป",
+        "en": "Key to the picture safe"
+      },
+      "asset": "prop.old-key",
+      "note": {
+        "th": "กุญแจของลุงผ่อง ลุงบอกว่าไม่กล้าเปิดดูเอง",
+        "en": "Uncle Pong’s key. He says he is too scared to look himself"
+      },
+      "tool": {
+        "kind": "open",
+        "how": {
+          "th": "ไปที่ห้องกล้อง ค้นห้อง แตะตู้เซฟ แล้วเลือกกุญแจ",
+          "en": "In the camera room, search, tap the safe and choose the key"
+        }
+      }
+    },
+    {
+      "id": "night-photo",
+      "name": {
+        "th": "รูปจากกล้อง ตีสองสิบสี่",
+        "en": "Camera pictures, 2:14 a.m."
+      },
+      "asset": "prop.photo-strip",
+      "note": {
+        "th": "รูปต่อเนื่องสี่ช่อง หมอฟิล์มหลับตาเดินถือส้อม นั่งลง กินเค้ก แล้วยิ้ม ทั้งที่ยังหลับอยู่",
+        "en": "Four frames. Dr. Film walks in with eyes shut and a fork in hand, sits down, eats the cake and smiles. Still asleep"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "office",
+      "name": {
+        "th": "ห้องทำงานนักสืบ",
+        "en": "The detective office"
+      },
+      "backdrop": "backdrop.noir-detective-office",
+      "lines": [
+        {
+          "say": {
+            "th": "มาแล้วเหรอเด็กฝึกงาน! เรื่องด่วน เค้กฉันหายไปครึ่งก้อน!",
+            "en": "There you are, intern! Emergency. Half of my cake is gone!"
+          },
+          "who": "film",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "กดค้นห้อง หยิบแว่นขยาย แล้วถือไปส่องจานเค้กซะ",
+            "en": "Search the room, pick up the magnifier and hold it over the cake plate"
+          },
+          "who": "film",
+          "pose": "neutral"
+        }
+      ],
+      "things": [
+        {
+          "id": "lens",
+          "asset": "prop.magnifier",
+          "name": {
+            "th": "แว่นขยาย",
+            "en": "Magnifier"
+          },
+          "x": 30,
+          "y": 84,
+          "size": 8,
+          "note": {
+            "th": "เครื่องมือชิ้นแรกของคุณ เล็กๆ มองไม่เห็น ก็ให้มันช่วย",
+            "en": "Your first tool. Whatever is too small to see, this will show you"
+          },
+          "tool": {
+            "kind": "look",
+            "how": {
+              "th": "แตะแว่นขยายที่แถบล่าง แล้วแตะของที่อยากส่อง",
+              "en": "Tap the magnifier at the bottom, then tap what you want to look at"
+            }
+          }
+        },
+        {
+          "id": "cake",
+          "asset": "prop.cake-eaten",
+          "name": {
+            "th": "จานเค้ก",
+            "en": "The cake plate"
+          },
+          "x": 52,
+          "y": 84,
+          "size": 11,
+          "note": {
+            "th": "เค้กหายไปครึ่งก้อน ขอบจานมีตัวหนังสือเล็กจิ๋ว",
+            "en": "Half of the cake is gone. There are tiny letters on the rim"
+          },
+          "hidden": {
+            "gives": "plate-mark",
+            "with": "lens",
+            "hint": {
+              "th": "ตัวหนังสือเล็กไป ลองใช้แว่นขยาย",
+              "en": "The letters are too small. Try the magnifier"
+            }
+          }
+        },
+        {
+          "id": "specs",
+          "asset": "prop.glasses-broken",
+          "name": {
+            "th": "แว่นตาใครไม่รู้",
+            "en": "Somebody’s glasses"
+          },
+          "x": 74,
+          "y": 92,
+          "size": 9,
+          "note": {
+            "th": "ขาแว่นติดเทปไว้ เขียนว่า \"ของผ่อง\" เจ้าของคงเดินชนกำแพงอยู่ที่ไหนสักแห่ง",
+            "en": "Taped together and marked \"Pong’s\". The owner must be walking into walls somewhere"
+          }
+        },
+        {
+          "id": "spill",
+          "asset": "prop.coffee-spill",
+          "name": {
+            "th": "กาแฟหก",
+            "en": "Spilled coffee"
+          },
+          "x": 14,
+          "y": 92,
+          "size": 10,
+          "note": {
+            "th": "กาแฟหกเมื่อเช้า หมอฟิล์มบอกว่า \"อันนี้ฉันเอง ไม่ต้องสืบ\"",
+            "en": "Spilled this morning. Dr. Film says \"That was me. No need to investigate.\""
+          },
+          "flat": true
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ค้นห้อง แล้วบอกหมอฟิล์มว่าเจออะไร",
+          "en": "Search, then tell Dr. Film what you found"
+        },
+        "options": [
+          {
+            "id": "ask-how",
+            "label": {
+              "th": "ต้องเริ่มตรงไหนนะ",
+              "en": "Where do I start again?"
+            },
+            "next": "office",
+            "reply": {
+              "who": "film",
+              "say": {
+                "th": "ค้นห้อง หยิบแว่นขยาย ส่องจาน ถ้าเจอชื่อห้อง ก็เปิดแผนที่เดินไป ของในกระเป๋าเอาไปแลกกับคนอื่นได้ด้วย",
+                "en": "Search, take the magnifier, check the plate. If it names a room, open the map and walk there. You can trade what is in your bag, too"
+              },
+              "pose": "neutral"
+            }
+          },
+          {
+            "id": "accuse",
+            "label": {
+              "th": "หมอ ปิดคดีได้แล้ว",
+              "en": "I am ready to close the case"
+            },
+            "next": "close",
+            "reply": {
+              "who": "film",
+              "say": {
+                "th": "เร็วนี่! ว่ามา",
+                "en": "That was quick! Go on"
+              },
+              "pose": "roast-laugh"
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["night-photo"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "cctv",
+      "name": {
+        "th": "ห้องกล้องวงจรปิด",
+        "en": "The camera room"
+      },
+      "backdrop": "backdrop.cctv-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ใครน่ะ... หนูเหรอ ลุงเห็นเป็นก้อนๆ แว่นลุงหายตั้งแต่เมื่อคืน",
+            "en": "Who is it... is that you, kid? You are just a blob. My glasses went missing last night"
+          },
+          "who": "pong",
+          "pose": "neutral"
+        }
+      ],
+      "things": [
+        {
+          "id": "photo-safe",
+          "asset": "prop.safe",
+          "name": {
+            "th": "ตู้เก็บรูปจากกล้อง",
+            "en": "The picture safe"
+          },
+          "x": 20,
+          "y": 88,
+          "size": 15,
+          "note": {
+            "th": "รูปจากกล้องทุกคืนอยู่ในนี้ ล็อกอยู่",
+            "en": "Every night’s camera pictures are in here. It is locked"
+          },
+          "hidden": {
+            "gives": "night-photo",
+            "with": "cabinet-key",
+            "hint": {
+              "th": "ต้องใช้กุญแจของลุงผ่อง ลุงกำลังหาแว่นอยู่พอดี",
+              "en": "It takes Uncle Pong’s key. He happens to be missing his glasses"
+            }
+          }
+        },
+        {
+          "id": "shelf-plates",
+          "asset": "prop.noodle-cup",
+          "name": {
+            "th": "ถ้วยบะหมี่ของลุง",
+            "en": "Uncle’s noodle cup"
+          },
+          "x": 72,
+          "y": 90,
+          "size": 8,
+          "note": {
+            "th": "บะหมี่เย็นชืด ลุงหลับไปก่อนจะได้กิน ลุงไม่ใช่คนหิวตอนตีสอง",
+            "en": "Cold noodles. He fell asleep before eating them. He was not the hungry one at 2 a.m."
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เปิดกระเป๋าดูสิ มีอะไรที่ลุงกำลังหาอยู่ไหม",
+          "en": "Check your bag. Is there something he is looking for?"
+        },
+        "options": [
+          {
+            "id": "ask-pong",
+            "label": {
+              "th": "เมื่อคืนลุงเห็นใครไหม",
+              "en": "Did you see anyone last night?"
+            },
+            "next": "cctv",
+            "reply": {
+              "who": "pong",
+              "say": {
+                "th": "เห็นเงาคนถือส้อม เดินกรนไปด้วย ลุงเลยแกล้งหลับ",
+                "en": "A shadow with a fork. It was snoring while it walked. So I pretended to sleep"
+              },
+              "pose": "shocked-rage"
+            }
+          }
+        ]
+      },
+      "deals": [
+        {
+          "id": "specs-key",
+          "who": "pong",
+          "wants": "specs",
+          "gives": "cabinet-key",
+          "reply": {
+            "who": "pong",
+            "say": {
+              "th": "แว่นลุง! โอ้โห หนูหน้าตาแบบนี้เอง เอากุญแจตู้รูปไปเลย ลุงไม่กล้าดู",
+              "en": "My glasses! Oh, so that is what you look like. Take the key to the pictures. I don’t dare to look"
+            },
+            "pose": "roast-laugh"
+          }
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "name": {
+        "th": "ห้องทำงานนักสืบ",
+        "en": "The detective office"
+      },
+      "backdrop": "backdrop.noir-detective-office",
+      "lines": [
+        {
+          "say": {
+            "th": "ใครกินเค้กฉัน ยกหลักฐานขึ้นมาด้วยนะ พูดลอยๆ ฉันไม่เชื่อ",
+            "en": "Who ate my cake? Hold up your evidence. I don’t believe empty words"
+          },
+          "who": "film",
+          "pose": "facepalm-done"
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แตะหลักฐานเพื่อยกขึ้นโชว์ แล้วพูดว่าใครทำ",
+          "en": "Tap your evidence to hold it up, then say who did it"
+        },
+        "options": [
+          {
+            "id": "tell-truth",
+            "label": {
+              "th": "หมอนั่นแหละ ละเมอเดินมากินเอง",
+              "en": "You did. You ate it in your sleep"
+            },
+            "next": "finish",
+            "reply": {
+              "who": "film",
+              "say": {
+                "th": "ฉันเนี่ยนะ... เดี๋ยว นั่นมันชุดนอนฉันนี่",
+                "en": "Me?... Wait. Those are my pyjamas"
+              },
+              "pose": "shocked-rage"
+            }
+          },
+          {
+            "id": "blame-pong",
+            "label": {
+              "th": "ลุงผ่องนั่นแหละที่กิน",
+              "en": "Uncle Pong ate it"
+            },
+            "next": "finish",
+            "reply": {
+              "who": "film",
+              "say": {
+                "th": "ลุงผ่อง! มานี่เดี๋ยวนี้!",
+                "en": "Uncle Pong! Come here right now!"
+              },
+              "pose": "shocked-rage"
+            }
+          },
+          {
+            "id": "blame-me",
+            "label": {
+              "th": "ฉันเอง... เมื่อกี้เพิ่งชิมไปอีกคำ",
+              "en": "It was me... I just had another bite"
+            },
+            "next": "finish",
+            "reply": {
+              "who": "film",
+              "say": {
+                "th": "...",
+                "en": "..."
+              },
+              "pose": "shocked-rage"
+            }
+          }
+        ],
+        "say": {
+          "to": "film",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "who": "film",
+              "say": {
+                "th": "รูปนั่น... ฉันหลับตาอยู่ แต่ยิ้มด้วย ให้ตายสิ",
+                "en": "That picture... my eyes are shut, and I’m smiling. Good grief"
+              },
+              "pose": "shocked-rage"
+            }
+          },
+          "doubted": {
+            "next": "close",
+            "reply": {
+              "who": "film",
+              "say": {
+                "th": "ยังไม่ชัด หลักฐานล่ะ ยกขึ้นมาสิ",
+                "en": "Not clear enough. Where is the evidence? Hold it up"
+              },
+              "pose": "facepalm-done"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "endings": [
+    {
+      "id": "bite",
+      "title": {
+        "th": "คนร้ายคือเด็กฝึกงาน",
+        "en": "The intern did it"
+      },
+      "tone": "secret",
+      "backdrop": "backdrop.noir-detective-office",
+      "when": {
+        "meters": [],
+        "picked": ["blame-me"]
+      },
+      "text": {
+        "th": "คุณสารภาพเรื่องที่ไม่มีใครถาม หมอฟิล์มยกเค้กที่เหลือให้ เพราะเด็กฝึกงานที่ซื่อสัตย์หายากกว่าเค้ก",
+        "en": "You confess to something nobody asked about. Dr. Film gives you the rest of the cake. Honest interns are rarer than cake."
+      },
+      "lines": []
+    },
+    {
+      "id": "framed",
+      "title": {
+        "th": "ลุงผ่องถูกใส่ร้าย",
+        "en": "Uncle Pong was framed"
+      },
+      "tone": "bad",
+      "backdrop": "backdrop.cctv-room",
+      "when": {
+        "meters": [],
+        "picked": ["blame-pong"]
+      },
+      "text": {
+        "th": "ลุงผ่องต้องซื้อเค้กชดใช้ทั้งที่ไม่ได้กิน แล้วคืนนั้นเค้กก้อนใหม่ก็หายไปอีกครึ่งก้อน คราวนี้มีรอยน้ำลายติดหมอนด้วย",
+        "en": "Uncle Pong has to buy a new cake he never ate. That night, half of it disappears again. This time there is drool on the pillow."
+      },
+      "lines": []
+    },
+    {
+      "id": "closed",
+      "title": {
+        "th": "ปิดคดีแรกสำเร็จ",
+        "en": "First case closed"
+      },
+      "tone": "good",
+      "backdrop": "backdrop.noir-detective-office",
+      "text": {
+        "th": "หมอฟิล์มละเมอกินเค้กตัวเอง คุณผ่านวันแรกแล้ว ตอนนี้คุณค้นห้องเป็น ใช้เครื่องมือเป็น แลกของเป็น และรู้ว่าไม่ควรวางส้อมไว้ใกล้หมอฟิล์ม คดีจริงรออยู่",
+        "en": "Dr. Film ate the cake while sleepwalking. You survived your first day. You can search, use tools, trade, and you know never to leave a fork near Dr. Film. Real cases are waiting."
+      },
+      "lines": [
+        {
+          "say": {
+            "th": "ผ่าน! พรุ่งนี้มาทำงานจริง แล้วก็... ล็อกตู้เย็นให้ด้วย",
+            "en": "You pass! Real work starts tomorrow. And... please lock the fridge"
+          },
+          "who": "film",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "stars"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

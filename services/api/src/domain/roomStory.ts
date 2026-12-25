@@ -86,13 +86,16 @@ export async function openStory(
 function wayOf(map: StoryMap, at: SoloTurnResponse, isBelieved: boolean) {
   const after = sceneAt(map, at)?.after
   if (after?.kind !== 'ask' || at.next.kind !== 'answer') throw new InvalidSoloMoveError()
-  if (after.say) return { kind: 'say' as const, state: at.state, text: '…' }
+  // Everybody looks at the same place together, so whatever lies there has been seen.
+  const seen = at.beats.flatMap(({ place }) => place.things?.map(({ id }) => id) ?? [])
+  const state = { ...at.state, clues: [...new Set([...at.state.clues, ...seen])].slice(0, 100) }
   const helps = ({ index }: { index: number }) =>
     Object.values(after.options[index]?.change ?? {}).reduce((sum, value) => sum + value, 0)
+  if (after.say) return { kind: 'say' as const, state, text: '…' }
   const ways = at.next.options.toSorted((a, b) => helps(b) - helps(a))
   const way = ways.at(isBelieved ? 0 : -1)
   if (!way) throw new InvalidSoloMoveError()
-  return { kind: 'choice' as const, state: at.state, option: way.index }
+  return { kind: 'choice' as const, state, option: way.index }
 }
 
 async function carryOn(

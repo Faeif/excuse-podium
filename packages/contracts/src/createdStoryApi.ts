@@ -62,6 +62,22 @@ export const StoryPoster = z
   .strict()
 export type StoryPoster = z.infer<typeof StoryPoster>
 
+/** The same for a case of the game, which has an id of its own and no creator. */
+export const CasePoster = StoryPoster.pick({
+  title: true,
+  tagline: true,
+  synopsis: true,
+  mood: true,
+  minutes: true,
+  backdrop: true,
+  portrait: true,
+  pose: true,
+  cast: true,
+  endings: true,
+}).extend({ id: Slug })
+export type CasePoster = z.infer<typeof CasePoster>
+export const CaseList = z.object({ cases: z.array(CasePoster) }).strict()
+
 /** Trying an excuse on one question of a story that may not even be saved yet. */
 export const TryExcuseRequest = z
   .object({ story: CreatedStory, scene: Slug, text: z.string().trim().min(1).max(240) })

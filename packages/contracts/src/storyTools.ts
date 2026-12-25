@@ -6,24 +6,46 @@ import {
   CreatedScene,
   CreatedStory,
   CREATED_STORY_LIMITS as LIMITS,
+  MapPlace,
+  StoryDeal,
   type StoryLine,
   StoryRules,
   StoryWords,
+  thingsIn,
 } from './createdStory.ts'
+import { ITEM_LIMITS, StoryItem } from './item.ts'
 import { readVoiceName } from './library.ts'
 import { OwnEffect } from './ownEffect.ts'
+import { picturesOnPhone } from './phone.ts'
 import { ClipName, Staging } from './staging.ts'
 import {
+  putItem,
+  putThing,
   removeCast,
   removeEffect,
   removeEnding,
+  removeItem,
   removeMeter,
   removeScene,
+  removeThing,
+  setDeals,
   setEndings,
+  setMap,
   stageLine,
 } from './storyEdit.ts'
+import { StoryThing, THING_LIMITS } from './thing.ts'
 
-export type StoryPart = 'story' | 'cast' | 'meter' | 'scene' | 'ending' | 'effect'
+export const STORY_PARTS = [
+  'story',
+  'cast',
+  'meter',
+  'scene',
+  'thing',
+  'item',
+  'ending',
+  'effect',
+] as const
+export type StoryPart = (typeof STORY_PARTS)[number]
 /** One item of a story: what a change touched, or the only thing it may touch. */
 export interface StoryTarget {
   part: StoryPart
@@ -61,7 +83,9 @@ function put<T extends { id: string }>(list: readonly T[], item: T, after?: stri
 const WordsOnly = z
   .array(z.object(CreatedScene.shape.lines.element.omit({ stage: true }).shape))
   .max(LIMITS.lines)
-const SceneWords = CreatedScene.extend({ lines: WordsOnly.min(1) })
+const SceneWords = CreatedScene.omit({ things: true, deals: true }).extend({
+  lines: WordsOnly.min(1),
+})
 const EndingWords = CreatedEnding.extend({ lines: WordsOnly.default([]) })
 
 /** Lines that are still said the same way stay staged the way they were. */
@@ -142,7 +166,9 @@ export const STORY_TOOLS = {
     target: ({ scene }) => ({ part: 'scene', id: scene.id }),
     run: (story, { scene, after }) => {
       const lines = keepStaging(linesOf(story.scenes, scene.id), scene.lines)
-      return { ...story, scenes: put(story.scenes, { ...scene, lines }, after) }
+      const { things, deals } = story.scenes.find(({ id }) => id === scene.id) ?? {}
+      const next = { ...scene, ...(things && { things }), ...(deals && { deals }), lines }
+      return { ...story, scenes: put(story.scenes, next, after) }
     },
   }),
   remove_scene: tool({
@@ -150,6 +176,82 @@ export const STORY_TOOLS = {
     input: byId,
     target: ({ id }) => ({ part: 'scene', id }),
     run: (story, { id }) => removeScene(id)(story),
+  }),
+  put_thing: tool({
+    description: [
+      'Put a thing into the place of a scene, or change or move the one with the same id: evidence, a letter, furniture. It lies in the picture behind the characters.',
+      'asset is a picture from find_pictures (things). x and y say where its lower edge touches the floor or table, in percent of the picture: x 0 is left, y 100 is the bottom; the floor is usually y 75-95 and a table 60-75. size is its height in percent of the picture: a cup 6, a bag 14, a wardrobe 60. Further back is higher up and smaller.',
+      'note is what a player reads when they search the place and look at it closely; without a note it is only decoration. as is how the note looks: paper for anything written, phone for messages, look for what one notices. An answer or an ending can ask for it with needs/when: { found: [id] }.',
+      'phone makes it a real phone the player opens, with chats, photos, calls and notes: use it on a phone, laptop or tablet when what somebody wrote is the evidence. lock closes it with four digits that must be findable elsewhere, and hint says where to think. Write chats the way people really text: short, several in a row, with times.',
+      'tool makes it something the player takes along and uses on other things: kind decides what that looks like (light, uv, look, dust, open, force, listen, spirit) and how says in one sentence what it does.',
+      'hidden means there is more to it: gives is the id of an item (put_item it first) that comes to light, with is the id of the tool or key it takes, code four digits instead; with neither, a second look is enough. hint is what one sees while it is closed.',
+    ].join(' '),
+    input: z.object({ scene: ItemId, thing: StoryThing }).strict(),
+    target: ({ thing }) => ({ part: 'thing', id: thing.id }),
+    refuse: ({ scenes }, { scene, thing }) => {
+      const { things = [] } = scenes.find(({ id }) => id === scene) ?? {}
+      if (scenes.every(({ id }) => id !== scene)) return `there is no scene "${scene}"`
+      if (things.length >= THING_LIMITS.inScene && things.every(({ id }) => id !== thing.id))
+        return `a scene has room for ${THING_LIMITS.inScene} things`
+    },
+    run: (story, { scene, thing }) => putThing(scene, thing)(story),
+  }),
+  remove_thing: tool({
+    description: 'Take a thing away. Answers and endings that asked for it no longer do.',
+    input: byId,
+    target: ({ id }) => ({ part: 'thing', id }),
+    run: (story, { id }) => removeThing(id)(story),
+  }),
+  put_item: tool({
+    description: [
+      'Add or change something that lies nowhere: a key somebody hands over, money, a secret letter hidden in a drawer, a tool the player can buy. The player keeps it in a bag, can read its note, hold it up while talking, use it when it is a tool, and give it away.',
+      'An item only reaches the player through `gives`: in a deal of set_deals, or in the hidden of a thing. Other fields work as in put_thing.',
+    ].join(' '),
+    input: StoryItem,
+    target: ({ id }) => ({ part: 'item', id }),
+    refuse: ({ items = [] }, { id }) =>
+      items.length >= ITEM_LIMITS.inStory && items.every((item) => item.id !== id)
+        ? `a story has room for ${ITEM_LIMITS.inStory} items`
+        : undefined,
+    run: (story, item) => putItem(item)(story),
+  }),
+  remove_item: tool({
+    description: 'Take an item out of the story, with the deals and hiding places it was in.',
+    input: byId,
+    target: ({ id }) => ({ part: 'item', id }),
+    run: (story, { id }) => removeItem(id)(story),
+  }),
+  set_deals: tool({
+    description: [
+      'Say what characters do with things in a scene that asks the player. The list replaces the old one; an empty list takes all deals away.',
+      'who gives, takes, swaps or sells. wants: id of a thing or item the player hands over. price: points off a meter, for example a meter "Money" that starts at -10 for nothing. gives: id of the item the player gets. reply is what they say then: the place for a hint. Only gives: a gift. wants and reply: they tell you something once they got it. wants and gives: a swap. price and gives: a shop.',
+      'byTalk: they hand it over only to somebody who asks or argues well, in their own words. needs asks for more first. change moves meters. next leads the story somewhere else; without it the player stays and goes on. Each deal happens once.',
+    ].join(' '),
+    input: z.object({ scene: ItemId, deals: z.array(StoryDeal).max(ITEM_LIMITS.deals) }).strict(),
+    target: ({ scene }) => ({ part: 'scene', id: scene }),
+    refuse: ({ scenes, items = [] }, { scene, deals }) => {
+      const here = scenes.find(({ id }) => id === scene)
+      if (!here) return `there is no scene "${scene}"`
+      if (here.after.kind !== 'ask' && deals.length > 0)
+        return `"${scene}" runs on by itself; let it ask the player something first`
+      const given = deals.flatMap(({ gives }) => gives ?? [])
+      const lost = given.find((id) => !items.some((item) => item.id === id))
+      return lost ? `there is no item "${lost}"; make it with put_item first` : undefined
+    },
+    run: (story, { scene, deals }) => setDeals(scene, deals)(story),
+  }),
+  set_map: tool({
+    description:
+      'Choose the scenes the player can walk between as they like. From a place on the map they can go to every other one, and a place they come back to is as they left it. needs keeps a place closed until then. A scene that is not on the map holds the player there until they answer, so keep the opening, showdowns and the finale off it. Places on the map must ask the player something, and may have no options at all when there is only something to search or somebody to deal with. An empty list takes the map away.',
+    input: z.object({ places: z.array(MapPlace).max(ITEM_LIMITS.map) }).strict(),
+    target: () => ({ part: 'story', id: 'story' }),
+    refuse: ({ scenes }, { places }) => {
+      const wrong = places.find(
+        ({ scene }) => scenes.find(({ id }) => id === scene)?.after.kind !== 'ask',
+      )
+      return wrong && `"${wrong.scene}" is not a scene that asks the player something`
+    },
+    run: (story, { places }) => setMap(places)(story),
   }),
   put_ending: tool({
     description:
@@ -196,6 +298,7 @@ export const STORY_TOOLS = {
       'moves send characters around while the line is said: keys from the first to the last moment (at 0-1), x -100 left edge to 100 right edge, y negative is up, size and tilt; the stage fills in between. Someone at x 160 is out of sight. Give 2-6 keys.',
       'voice is how the line is said: tone (one feeling), sound (one sound before the words, on few lines), gap (how soon the next line follows: none cuts in, quick, long), through (radio, phone, hall for an echo, thought). Left out, the voice follows the words, what the speaker does in (brackets) and their face, which is usually best.',
       'own plays effects that were written for this story with put_effect.',
+      'show holds a picture up large while the line is said, such as the letter somebody talks about: an asset from find_pictures (things).',
     ].join(' '),
     input: z
       .object({
@@ -248,6 +351,8 @@ const itemsOf = (story: CreatedStory, part: StoryPart): { id: string; name: stri
   if (part === 'meter') return story.meters.map(({ id, label }) => ({ id, name: label }))
   if (part === 'scene') return story.scenes
   if (part === 'effect') return story.effects ?? []
+  if (part === 'thing') return thingsIn(story)
+  if (part === 'item') return story.items ?? []
   if (part === 'ending') return story.endings.map(({ id, title }) => ({ id, name: title }))
   return [{ id: 'story', name: story.title }]
 }
@@ -274,6 +379,8 @@ function pictureOf(story: CreatedStory, { part, id }: StoryTarget): string | und
   if (part === 'cast') return story.cast.find((it) => it.id === id)?.portrait
   if (part === 'scene') return story.scenes.find((it) => it.id === id)?.backdrop
   if (part === 'ending') return story.endings.find((it) => it.id === id)?.backdrop
+  if (part === 'thing') return thingsIn(story).find((it) => it.id === id)?.asset
+  if (part === 'item') return story.items?.find((it) => it.id === id)?.asset
   return part === 'story' ? story.cover?.backdrop : undefined
 }
 
@@ -300,8 +407,18 @@ export function runStoryTool(
   const next = CreatedStory.safeParse(run(story, parsed.data))
   if (!next.success) return no(whatIsWrong(next.error))
   const picture = pictureOf(next.data, target)
-  if (picture && !limits.hasPicture(picture)) return no(`there is no picture called ${picture}`)
-  const { clip } = parsed.data as { clip?: string }
+  const { clip, stage, thing, phone } = parsed.data as {
+    phone?: StoryItem['phone']
+    clip?: string
+    stage?: Staging
+    thing?: StoryThing
+  }
+  const onPhone = thing?.phone ?? phone
+  const wanted = [picture, ...(onPhone ? picturesOnPhone(onPhone) : [])]
+  const missing = wanted.find((id) => id && !limits.hasPicture(id))
+  if (missing) return no(`there is no picture called ${missing}`)
+  if (stage?.show && !limits.hasPicture(stage.show))
+    return no(`there is no picture called ${stage.show}`)
   if (clip && !limits.hasPicture(clip)) return no(`there is no clip called ${clip}`)
   const find = (from: CreatedStory) => itemsOf(from, target.part).find(({ id }) => id === target.id)
   const [before, after] = [find(story), find(next.data)]

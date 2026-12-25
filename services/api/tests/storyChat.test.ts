@@ -408,6 +408,41 @@ describe('the story chat', () => {
     expect(asked).toHaveLength(1)
   })
 
+  test('a thinking partner asks and pushes back, and cannot touch the story either', async () => {
+    const ask = {
+      questions: [{ question: 'ใครอยากให้ความลับแตก', options: [{ label: 'แม่' }, { label: 'แมว' }] }],
+    }
+    const { say, asked } = setUp([
+      {
+        text: 'ตรงนี้ยังอ่อน',
+        calls: [
+          { name: 'put_scene', input: {} },
+          { name: 'ask_creator', input: ask },
+        ],
+      },
+    ])
+    const { events } = await say({ mode: 'think' })
+    expect(JSON.stringify(asked[0]?.messages[0])).toContain('thinking partner')
+    expect(asked[0]?.tools.map((tool) => tool.function.name)).not.toContain('put_scene')
+    expect(events.some(({ kind }) => kind === 'tool')).toBe(false)
+    expect(events.at(-2)).toMatchObject({ kind: 'ask' })
+  })
+
+  test('what was already said is marked, so it is not paid for in full again', async () => {
+    const { say, asked } = setUp([{ text: 'ได้เลย' }])
+    await say({
+      earlier: [
+        { from: 'creator', text: 'สวัสดี' },
+        { from: 'ai', text: 'ว่าไง' },
+      ],
+    })
+    expect(asked[0]).toMatchObject({ cache_control: { type: 'ephemeral' } })
+    expect(asked[0]?.messages[2]).toEqual({
+      role: 'assistant',
+      content: [{ type: 'text', text: 'ว่าไง', cache_control: { type: 'ephemeral' } }],
+    })
+  })
+
   test('a question waits for the creator, and only shows pictures that exist', async () => {
     const { say, asked } = setUp([
       {

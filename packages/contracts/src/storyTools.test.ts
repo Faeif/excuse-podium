@@ -1,10 +1,11 @@
 import { describe, expect, test } from 'vitest'
 import { z } from 'zod'
-import { blankStory, stageLine, withoutPicturesOfOthers } from './storyEdit.ts'
+import { blankStory, setEndings, stageLine, withoutPicturesOfOthers } from './storyEdit.ts'
 import { runStoryTool, STORY_TOOLS } from './storyTools.ts'
 
 const story = blankStory('th', { scene: 'ครัว', lead: 'แม่', meter: 'ความเชื่อ' })
 const limits = { hasPicture: (id: string) => id.startsWith('backdrop.') || id.startsWith('cast.') }
+const lastOf = <T>(list: readonly T[]) => list.at(-1) as T
 const scene = (id: string, backdrop = 'backdrop.dorm-kitchen') => ({
   id,
   name: 'ห้องครัว',
@@ -149,5 +150,31 @@ describe('story tools', () => {
   test('every tool can be described to an AI', () => {
     for (const { input } of Object.values(STORY_TOOLS))
       expect(z.toJSONSchema(input, { io: 'input' })).toMatchObject({ type: 'object' })
+  })
+
+  test('a thing is put into a scene, survives a rewrite of it, and leaves with what asked for it', () => {
+    const note = { name: 'จดหมาย', note: 'ขอโทษนะ', asset: 'prop.letter' }
+    const thing = { id: 'letter', x: 40, y: 80, size: 8, ...note }
+    const pictures = { hasPicture: (id: string) => id !== 'prop.nothing' }
+    const placed = runStoryTool(story, 'put_thing', { scene: 'scene-1', thing }, pictures)
+    if (!placed.ok) throw new Error(placed.why)
+    expect(placed.change).toEqual({ part: 'thing', id: 'letter', did: 'added', name: 'จดหมาย' })
+    const rewritten = runStoryTool(placed.story, 'put_scene', { scene: scene('scene-1') }, pictures)
+    if (!rewritten.ok) throw new Error(rewritten.why)
+    expect(rewritten.story.scenes[0]?.things).toEqual([thing])
+
+    const wanting = setEndings([
+      { ...lastOf(story.endings), id: 'read', when: { meters: [], picked: [], found: ['letter'] } },
+      lastOf(story.endings),
+    ])(rewritten.story)
+    const gone = runStoryTool(wanting, 'remove_thing', { id: 'letter' }, pictures)
+    if (!gone.ok) throw new Error(gone.why)
+    expect(gone.story.scenes[0]?.things).toBeUndefined()
+    expect(gone.story.endings[0]?.when?.found).toBeUndefined()
+
+    const nowhere = { scene: 'attic', thing }
+    expect(runStoryTool(story, 'put_thing', nowhere, pictures)).toMatchObject({ ok: false })
+    const undrawn = { scene: 'scene-1', thing: { ...thing, asset: 'prop.nothing' } }
+    expect(runStoryTool(story, 'put_thing', undrawn, pictures)).toMatchObject({ ok: false })
   })
 })

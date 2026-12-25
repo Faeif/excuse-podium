@@ -122,7 +122,7 @@ export function QuestionCard({
               <span className="font-normal text-cream-dim"> {t('chat.question.several')}</span>
             )}
           </legend>
-          {options.map(({ label, detail, picture }) => {
+          {options.map(({ label, detail, picture }, nr) => {
             const isOn = picked[at]?.includes(label) ?? false
             return (
               <button
@@ -132,6 +132,12 @@ export function QuestionCard({
                 onClick={() => pick(at, label)}
                 className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-md border-2 border-cream/15 bg-ink px-3 py-2 text-left hover:border-cream/50 focus-visible:outline-3 focus-visible:outline-cream disabled:pointer-events-none disabled:opacity-60 aria-pressed:border-marquee"
               >
+                <span
+                  aria-hidden="true"
+                  className="flex size-7 shrink-0 items-center justify-center rounded-pill bg-ink-soft font-display text-label font-bold text-marquee"
+                >
+                  {nr + 1}
+                </span>
                 {picture && <Thumb id={picture} isPlace={isPlace(picture)} />}
                 <span className="min-w-0 flex-1">
                   <span className="block font-display text-label font-bold">{label}</span>

@@ -23,8 +23,11 @@ export const CHAT_EFFORTS = ['low', 'medium', 'high'] as const
 export const ChatEffort = z.enum(CHAT_EFFORTS)
 export type ChatEffort = z.infer<typeof ChatEffort>
 
-/** `plan` only talks and lays out what it would do; it has nothing to change the story with. */
-export const CHAT_MODES = ['auto', 'plan'] as const
+/**
+ * `plan` lays out what it would do, `think` asks and pushes back until the idea is good.
+ * Neither has anything to change the story with.
+ */
+export const CHAT_MODES = ['auto', 'plan', 'think'] as const
 export const ChatMode = z.enum(CHAT_MODES)
 export type ChatMode = z.infer<typeof ChatMode>
 
@@ -36,6 +39,7 @@ export const SKILL_IDS = [
   'directing',
   'own-effects',
   'mystery',
+  'items',
   'spooky',
   'romance',
   'critique',

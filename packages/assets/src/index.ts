@@ -2,6 +2,7 @@ import { PICTURE_WIDTHS, readOwnAsset } from '@ep/contracts'
 import audioManifestJson from '../audio-manifest.json' with { type: 'json' }
 import manifest from '../manifest.json' with { type: 'json' }
 import sceneSoundJson from '../scene-sound.json' with { type: 'json' }
+import thingsJson from '../things.json' with { type: 'json' }
 
 /** One of the game's pictures, or one somebody brought themselves. */
 export type AssetId = keyof typeof manifest | `own.${string}`
@@ -87,3 +88,18 @@ export function assetSrcSet(id: AssetId): string {
   if (renditions.length === 0) throw new Error(`asset ${id} has no renditions`)
   return renditions.map(([w, path]) => `/${path} ${w}w`).join(', ')
 }
+
+/** What a thing is usually like when somebody puts it in a place. */
+interface ThingDefaults {
+  /** Percent of the picture's height. */
+  size: number
+  as?: 'paper' | 'phone'
+  flat?: true
+}
+export type ThingGroup = keyof typeof thingsJson
+export const thingGroups = thingsJson as Record<ThingGroup, Record<string, ThingDefaults>>
+export const THING_GROUPS = Object.keys(thingsJson) as ThingGroup[]
+const allThings = Object.assign({}, ...Object.values(thingGroups)) as Record<string, ThingDefaults>
+/** A picture somebody brought themselves is taken for something one can pick up. */
+export const thingDefaults = (asset: string): ThingDefaults =>
+  allThings[asset.replace(/^prop\./, '')] ?? { size: 14 }

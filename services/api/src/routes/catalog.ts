@@ -1,6 +1,14 @@
-import { CatalogListResponse, CatalogSeasonId, PublicCatalogEpisode, Slug } from '@ep/contracts'
+import {
+  CaseList,
+  CatalogListResponse,
+  CatalogSeasonId,
+  Locale,
+  PublicCatalogEpisode,
+  Slug,
+} from '@ep/contracts'
 import {
   CATALOG_SEASON_METADATA,
+  casePosters,
   getCatalogEpisodeById,
   listCatalogSummaries,
   toPublicCatalogEpisode,
@@ -49,6 +57,10 @@ export function registerCatalogRoutes<E extends { Variables: { requestId: string
       }),
     )
   })
+
+  app.get('/api/cases', (c) =>
+    c.json(CaseList.parse({ cases: casePosters(Locale.catch('th').parse(c.req.query('locale'))) })),
+  )
 
   app.get('/api/catalog/:id', (c) => {
     const idParsed = Slug.safeParse(c.req.param('id'))

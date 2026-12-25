@@ -1,4 +1,4 @@
-import type { StoryChange } from '@ep/contracts/story-tools'
+import { STORY_PARTS, type StoryChange } from '@ep/contracts/story-tools'
 import { type ReactNode, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
@@ -183,8 +183,6 @@ function lastPerItem(changes: readonly StoryChange[]): StoryChange[] {
   return [...byItem.values()]
 }
 
-const PARTS = ['story', 'cast', 'meter', 'scene', 'ending', 'effect'] as const
-
 function Changes({
   changes,
   isLive,
@@ -197,7 +195,7 @@ function Changes({
   const { t } = useTranslation('studio')
   const [wish, setWish] = useState<boolean | null>(null)
   const rows = lastPerItem(changes)
-  const summary = PARTS.flatMap((part) => {
+  const summary = STORY_PARTS.flatMap((part) => {
     const count = rows.filter((row) => row.part === part).length
     return count > 0 ? [t(`chat.count.${part}`, { count })] : []
   }).join(' · ')

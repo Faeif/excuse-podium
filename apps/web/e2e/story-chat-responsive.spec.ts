@@ -236,7 +236,9 @@ test('plan first: the AI asks, lays out a plan, and starts when told to', async 
   }
   await page.goto('/create')
   await page.getByLabel('อยากเล่นเรื่องอะไร').fill('เค้กแม่')
-  await page.getByRole('button', { name: 'วางแผนก่อน' }).click()
+  await page.getByRole('button', { name: 'โหมด: ลงมือเลย' }).click()
+  await shot('modes')
+  await page.getByRole('button', { name: /^วางแผนก่อน/ }).click()
   await page.getByRole('button', { name: 'สร้างเลย' }).click()
   await expect(page.getByText('ใช้สกิล มุกตลก')).toBeVisible()
   expect(sent[0]).toMatchObject({ mode: 'plan' })
@@ -252,10 +254,7 @@ test('plan first: the AI asks, lays out a plan, and starts when told to', async 
   await expect(page.getByRole('heading', { name: 'เค้กที่หายไป' })).toBeVisible()
   expect(sent[2]).toMatchObject({ mode: 'auto' })
   expect(JSON.stringify(sent[2]?.earlier)).toContain('แม่รู้แต่แรก')
-  await expect(page.getByRole('button', { name: 'วางแผนก่อน' })).toHaveAttribute(
-    'aria-pressed',
-    'false',
-  )
+  await expect(page.getByRole('button', { name: 'โหมด: ลงมือเลย' })).toBeVisible()
   await expect(page.getByText('เสร็จแล้ว')).toHaveCount(2)
   await expect(page.getByRole('button', { name: 'ไปข้อความล่าสุด' })).toHaveCount(0)
   await page.getByRole('button', { name: /ลองเล่น 400 รอบ/ }).click()

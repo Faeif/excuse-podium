@@ -1,7 +1,8 @@
 import { z } from 'zod'
-import type { CreatedStory } from './createdStory.ts'
+import { type CreatedStory, thingsIn } from './createdStory.ts'
 import { ApiErrorCode } from './errors.ts'
 import { KeptEffect } from './ownEffect.ts'
+import { picturesOnPhone } from './phone.ts'
 import { cleanSingleLineText } from './player.ts'
 import { ClipName, STAGING_LIMITS } from './staging.ts'
 import { CAST_POSES, CastPose } from './turn.ts'
@@ -36,6 +37,13 @@ const assetsIn = ({ cast, cover, scenes, endings }: CreatedStory) => [
   ...(cover?.backdrop ? [cover.backdrop] : []),
   ...cast.map(({ portrait }) => portrait),
   ...[...scenes, ...endings].flatMap(({ backdrop }) => backdrop ?? []),
+  ...thingsIn({ scenes }).flatMap(({ asset, phone }) => [
+    asset,
+    ...(phone ? picturesOnPhone(phone) : []),
+  ]),
+  ...[...scenes, ...endings].flatMap(({ lines }) =>
+    lines.flatMap(({ stage }) => stage?.show ?? []),
+  ),
 ]
 
 /** Every own picture a story shows. */

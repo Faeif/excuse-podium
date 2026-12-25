@@ -17,14 +17,19 @@ export function nextOf({ after }: CreatedScene): string[] {
 }
 
 /** Where each scene stands: one column further right than the first scene that leads to it. */
-export function mapStory({ scenes }: CreatedStory) {
+export function mapStory({ scenes, map = [] }: CreatedStory) {
+  // Players walk between all of these, but one line to each is enough to see that.
+  const [hub, ...walkable] = map.map(({ scene }) => scene)
+  const waysOf = (scene: CreatedScene) => [
+    ...new Set([...nextOf(scene), ...(scene.id === hub ? walkable : [])]),
+  ]
   const byId = new Map(scenes.map((scene) => [scene.id, scene]))
   const columns = new Map<string, number>()
   const first = scenes[0]?.id
   if (first) columns.set(first, 0)
   for (const [id, column] of columns) {
     const scene = byId.get(id)
-    for (const next of scene ? nextOf(scene) : []) {
+    for (const next of scene ? waysOf(scene) : []) {
       if (byId.has(next) && !columns.has(next)) columns.set(next, column + 1)
     }
   }
@@ -41,7 +46,7 @@ export function mapStory({ scenes }: CreatedStory) {
     { id: FINISH, column: last + 1, row: 0 },
   ]
   const edges: MapEdge[] = scenes.flatMap((scene) =>
-    nextOf(scene).map((to) => ({ from: scene.id, to })),
+    waysOf(scene).map((to) => ({ from: scene.id, to })),
   )
   return { nodes, edges, columns: last + 2, rows: Math.max(1, ...rows.values()) }
 }

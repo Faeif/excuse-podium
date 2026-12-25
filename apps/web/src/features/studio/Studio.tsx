@@ -18,6 +18,7 @@ import { CoverPanel } from './CoverPanel.tsx'
 import { DirectPanel } from './DirectPanel.tsx'
 import { DockEdge } from './DockEdge.tsx'
 import { EndingsPanel } from './EndingsPanel.tsx'
+import { ItemsPanel } from './ItemsPanel.tsx'
 import { PanelHeading } from './Labelled.tsx'
 import { IconButton } from './LinesEditor.tsx'
 import { MetersPanel } from './MetersPanel.tsx'
@@ -43,6 +44,7 @@ import { type Opening, useStudio } from './useStudio.ts'
 const PANELS = {
   scenes: ScenePanel,
   cast: CastPanel,
+  items: ItemsPanel,
   meters: MetersPanel,
   endings: EndingsPanel,
   rules: RulesPanel,
@@ -52,6 +54,7 @@ const TAB_STICKER = {
   chat: 'sticker.sparkles',
   scenes: 'sticker.clapper',
   cast: 'sticker.masks',
+  items: 'sticker.tools',
   meters: 'sticker.heart',
   endings: 'sticker.trophy',
   rules: 'sticker.gear',
@@ -81,6 +84,8 @@ export function Studio({ opening, signedIn, idea, onAdded }: StudioProps) {
     line: 0,
     cast: '',
     ending: '',
+    thing: '',
+    item: '',
     directing: null,
     mover: '',
     frame: 0,

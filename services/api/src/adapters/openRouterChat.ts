@@ -69,12 +69,13 @@ export interface ToolCall {
   /** As written by the model, so not always valid JSON. */
   input: string
 }
+type TextPart = { type: 'text'; text: string; cache_control?: object }
 export type ChatMessage =
-  | { role: 'system'; content: { type: 'text'; text: string; cache_control?: object }[] }
-  | { role: 'user'; content: string }
+  | { role: 'system'; content: TextPart[] }
+  | { role: 'user'; content: string | TextPart[] }
   | {
       role: 'assistant'
-      content: string
+      content: string | TextPart[]
       tool_calls?: object[]
       reasoning_details?: ThoughtPart[]
     }
@@ -228,6 +229,8 @@ async function readReply(input: AskInput, onSign: () => void): Promise<ModelRepl
     ...(model.canThink && { reasoning: { effort: input.effort } }),
     usage: { include: true },
     stream: true,
+    // Moves on with every step, so each one only pays in full for what is new.
+    ...(model.id.startsWith('anthropic/') && { cache_control: { type: 'ephemeral' } }),
   })
   const response = await input.fetchFn(`${API}/chat/completions`, {
     method: 'POST',

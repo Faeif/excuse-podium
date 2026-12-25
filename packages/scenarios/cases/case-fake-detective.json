@@ -1,0 +1,1266 @@
+{
+  "title": {
+    "th": "นักสืบตัวปลอมกับเพชรชมพู",
+    "en": "The Fake Detective and the Pink Diamond"
+  },
+  "tagline": {
+    "th": "คุณมาส่งชานม แต่ทั้งคฤหาสน์เรียกคุณว่าคุณนักสืบ",
+    "en": "You came to deliver bubble tea. The whole mansion calls you Detective."
+  },
+  "synopsis": {
+    "th": "เพชรชมพูประจำตระกูลหายกลางงานเลี้ยง นักสืบชื่อดังยังมาไม่ถึง แต่คุณถือชานมเดินเข้าประตูมาพอดี จะสารภาพก็สายไปแล้ว ค้นห้องลับ อ่านใบจำนำ เปิดมือถือทายาท แล้วไขคดีให้ได้ก่อนที่ใครจะถามหาบัตรนักสืบของคุณ",
+    "en": "The family’s pink diamond vanishes in the middle of a party. The famous detective is late, and you have just walked in holding bubble tea. Too late to confess now. Search the hidden study, read the pawn slip, open the heir’s phone and solve the case before anyone asks to see your badge."
+  },
+  "mood": "laugh",
+  "genre": "s05-detective-court",
+  "remix": true,
+  "cover": {
+    "who": "peach",
+    "backdrop": "backdrop.mansion-hall",
+    "pose": "shocked-rage"
+  },
+  "cast": [
+    {
+      "id": "peach",
+      "name": {
+        "th": "คุณพีช ทายาท",
+        "en": "Peach, the Heir"
+      },
+      "portrait": "cast.case.heir.neutral",
+      "about": {
+        "th": "ทายาทคนเดียวของตระกูล หยิ่ง พูดสั้น ขี้เบื่อ แต่ใจอ่อนกับคนในบ้าน พอพูดเรื่องเงินจะรีบเปลี่ยนเรื่อง",
+        "en": "The family’s only heir. Haughty, brief and easily bored, but soft-hearted about the people of the house. Changes the subject whenever money comes up."
+      },
+      "secret": {
+        "th": "ตระกูลหมดเงินมาปีกว่า เอาเพชรจริงไปจำนำเพื่อจ่ายเงินเดือนคนทั้งบ้าน คืนนี้จัดฉากว่าเพชรหาย เพราะพรุ่งนี้บริษัทประกันจะมาตรวจ",
+        "en": "The family has been broke for over a year. Peach pawned the real diamond to pay everybody’s wages, and staged tonight’s theft because the insurer comes to inspect it tomorrow."
+      }
+    },
+    {
+      "id": "um",
+      "name": {
+        "th": "คุณอ่ำ พ่อบ้าน",
+        "en": "Mr. Um, the Butler"
+      },
+      "portrait": "cast.case.butler.neutral",
+      "about": {
+        "th": "พ่อบ้านรับใช้มาสี่สิบปี สุภาพทุกคำ รักคุณพีชเหมือนหลาน ถ้าคุณพีชโดนกดดันจะรีบรับผิดแทน",
+        "en": "Forty years of service, polite in every word. Loves Peach like a grandchild and rushes to take the blame whenever Peach is cornered."
+      },
+      "secret": {
+        "th": "รู้เรื่องเพชรปลอมมาตลอด และไม่ได้รับเงินเดือนตัวเองมาแปดเดือนแล้ว เพราะแอบคืนให้คุณพีช",
+        "en": "He has always known the diamond is fake. He has not kept his own wages for eight months either; he slips them back to Peach."
+      }
+    },
+    {
+      "id": "wawa",
+      "name": {
+        "th": "แม่หมอวาวา",
+        "en": "Madame Wawa"
+      },
+      "portrait": "cast.case.medium.neutral",
+      "about": {
+        "th": "แม่หมอที่ถูกจ้างมาดูดวงในงาน พูดจาลึกลับ แต่เผลอใช้ศัพท์กฎหมายและถามเรื่องเอกสารบ่อยผิดปกติ",
+        "en": "A fortune teller hired for the party. Speaks in riddles, but keeps slipping into legal terms and asks about paperwork strangely often."
+      },
+      "secret": {
+        "th": "ตัวจริงคือนักสืบชื่อดังที่ทุกคนรอ ปลอมตัวมาสืบให้บริษัทประกัน และรู้ตั้งแต่แรกว่าคุณมาส่งชานม",
+        "en": "She is the famous detective everyone is waiting for, undercover for the insurer. She knew from the start that you deliver bubble tea."
+      }
+    },
+    {
+      "id": "khem",
+      "name": {
+        "th": "หมวดเข้ม",
+        "en": "Inspector Khem"
+      },
+      "portrait": "cast.case.inspector.neutral",
+      "about": {
+        "th": "ตำรวจจริงจัง ปลื้มคุณมาก คิดว่าคุณคือไอดอลนักสืบของตัวเอง จดทุกคำที่คุณพูด",
+        "en": "A very serious officer and your biggest fan, convinced that you are their detective idol. Writes down every word you say."
+      },
+      "secret": {
+        "th": "เตรียมสมุดมาขอลายเซ็นคุณ และเริ่มสงสัยเพราะคุณถือหลอดชานมมาด้วย",
+        "en": "Has brought a book for you to sign, and is starting to wonder why you are carrying straws."
+      }
+    }
+  ],
+  "meters": [],
+  "scenes": [
+    {
+      "id": "arrive",
+      "name": {
+        "th": "โถงคฤหาสน์ สามทุ่ม",
+        "en": "The mansion hall, 9 PM"
+      },
+      "backdrop": "backdrop.mansion-hall",
+      "things": [
+        {
+          "id": "boba",
+          "asset": "prop.boba",
+          "name": {
+            "th": "ชานมที่คุณมาส่ง",
+            "en": "The bubble tea you brought"
+          },
+          "x": 38,
+          "y": 90,
+          "size": 9,
+          "note": {
+            "th": "หวานน้อย เพิ่มไข่มุก ผู้สั่ง \"วาวา\" โน้ตถึงร้าน \"ฝากคนส่งใส่เสื้อโค้ตมาด้วยนะ\" แปลกมาก",
+            "en": "Less sugar, extra pearls, ordered by “Wawa”. Note to the shop: “Please have the courier wear a trench coat.” Very odd."
+          }
+        },
+        {
+          "id": "gloves",
+          "asset": "prop.gloves-black",
+          "name": {
+            "th": "ถุงมือดำ",
+            "en": "Black gloves"
+          },
+          "x": 71,
+          "y": 86,
+          "size": 7,
+          "note": {
+            "th": "ตกอยู่ข้างตู้โชว์เพชร มีกลิ่นน้ำหอมแพงๆ คุณอ่ำใส่แต่ถุงมือขาว และตู้ไม่มีรอยงัด คนเปิดต้องมีกุญแจ",
+            "en": "Left beside the diamond’s case, smelling of expensive perfume. The butler only wears white ones. The case was not forced, so whoever opened it had the key."
+          },
+          "flat": true
+        },
+        {
+          "id": "portrait",
+          "asset": "prop.photo-frame",
+          "name": {
+            "th": "รูปครอบครัว",
+            "en": "Family photo"
+          },
+          "x": 50,
+          "y": 51,
+          "size": 8,
+          "note": {
+            "th": "รูปซีดจนเหลือแต่เงา คุณพีชตอนเด็กกับคุณแม่ คนถ่ายคือคุณอ่ำ หลังรูปเขียนว่า \"วันที่คุณหนูเรียกผมว่าปู่ครั้งแรก 2 ก.ย.\"",
+            "en": "Faded to shadows: little Peach and the late mother. Mr. Um took it. On the back: “The first time the young one called me Grandpa. 2 September.”"
+          }
+        }
+      ],
+      "lines": [
+        {
+          "say": {
+            "th": "คุณผลักประตูเข้ามาพร้อมชานมหนึ่งแก้ว คนทั้งงานหันมามอง แล้วปรบมือ",
+            "en": "You push the door open with one cup of bubble tea. The whole party turns to look at you, and applauds."
+          },
+          "stage": {
+            "music": "tense",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "คุณนักสืบ! ในที่สุดก็มา! ฉันตามผลงานคุณทุกคดีเลยค่ะ!",
+            "en": "Detective! At last! I have followed every single case of yours!"
+          },
+          "who": "khem",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "excited"
+            },
+            "effects": [
+              {
+                "id": "love"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เสื้อโค้ตดูถูกจัง แต่ช่างเถอะ เพชรชมพูหายไปเมื่อสองทุ่ม หามาให้เจอ",
+            "en": "Cheap coat. Whatever. The pink diamond vanished at eight. Find it."
+          },
+          "who": "peach",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดวงดาวบอกว่า... คนที่ยืนตรงหน้าเรา ไม่ใช่คนที่เราคิด",
+            "en": "The stars say... the one who stands before us is not who we think."
+          },
+          "who": "wawa",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "dramatic",
+              "gap": "long"
+            },
+            "effects": [
+              {
+                "id": "aura"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณจะตอบว่า",
+          "en": "What do you say?"
+        },
+        "options": [
+          {
+            "id": "play-along",
+            "label": {
+              "th": "ใช่ ฉันคือนักสืบ ชานมนี่... คืออุปกรณ์",
+              "en": "Correct. I am the detective. The tea is... equipment"
+            },
+            "next": "hub",
+            "reply": {
+              "say": {
+                "th": "อุปกรณ์! ลึกซึ้งมาก ขอจดไว้ก่อน",
+                "en": "Equipment! Profound. Let me write that down."
+              },
+              "who": "khem",
+              "pose": "roast-laugh"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "try-truth",
+            "label": {
+              "th": "เอ่อ ฉันมาส่งชานม",
+              "en": "Um, I just deliver the tea"
+            },
+            "next": "hub",
+            "reply": {
+              "say": {
+                "th": "ถ่อมตัวสมคำร่ำลือ! ทุกคนคะ คุณนักสืบถ่อมตัวมาก!",
+                "en": "As humble as they say! Everybody, look how humble the detective is!"
+              },
+              "who": "khem",
+              "pose": "roast-laugh"
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hub",
+      "name": {
+        "th": "โถงคฤหาสน์",
+        "en": "The mansion hall"
+      },
+      "backdrop": "backdrop.mansion-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุกคนหลีกทางให้คุณเดินสืบได้ทั้งบ้าน ไม่มีใครขอดูบัตร ยังไม่มี",
+            "en": "Everyone steps aside. You may walk around the whole house. Nobody asks to see your badge. Yet."
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สืบตรงไหนต่อ",
+          "en": "Where next?"
+        },
+        "options": [
+          {
+            "id": "call-all",
+            "label": {
+              "th": "เรียกทุกคนมารวมกัน แบบในหนัง",
+              "en": "Gather everyone, like they do in films"
+            },
+            "next": "gather",
+            "tone": "bold"
+          }
+        ]
+      },
+      "deals": [
+        {
+          "id": "autograph",
+          "who": "khem",
+          "gives": "print-kit",
+          "reply": {
+            "who": "khem",
+            "say": {
+              "th": "ลายเซ็น!! เอาชุดเก็บลายนิ้วมือฉันไปใช้เลยค่ะ ไม่ต้องคืน!",
+              "en": "Your autograph!! Take my fingerprint kit. You can keep it!"
+            },
+            "pose": "roast-laugh"
+          }
+        }
+      ]
+    },
+    {
+      "id": "study",
+      "name": {
+        "th": "ห้องลับหลังตู้หนังสือ",
+        "en": "The hidden study"
+      },
+      "backdrop": "backdrop.hidden-study",
+      "things": [
+        {
+          "id": "safe",
+          "asset": "prop.safe",
+          "name": {
+            "th": "ตู้เซฟเปิดอ้า",
+            "en": "Open safe"
+          },
+          "x": 15,
+          "y": 93,
+          "size": 19,
+          "note": {
+            "th": "เซฟว่างเปล่า หลังบานประตูแปะตารางเงินเดือนคนทั้งบ้าน ทุกคนได้ครบ ยกเว้นช่องของคุณอ่ำ เขียนว่า \"ไม่ยอมรับ\"",
+            "en": "The safe is empty. Taped inside the door is a list of everybody’s wages, all paid. Next to “Um” it says: “refuses to take it”."
+          },
+          "hidden": {
+            "gives": "prints",
+            "with": "print-kit",
+            "hint": {
+              "th": "ประตูเซฟมีรอยนิ้วจางๆ",
+              "en": "There are faint fingerprints on the door"
+            }
+          }
+        },
+        {
+          "id": "fake",
+          "asset": "prop.diamond-pink",
+          "name": {
+            "th": "เพชรชมพูในลิ้นชัก",
+            "en": "Pink diamond in a drawer"
+          },
+          "x": 58,
+          "y": 51,
+          "size": 5,
+          "note": {
+            "th": "เพชรที่ทุกคนตามหาอยู่ในลิ้นชักนี่เอง ข้างในเหมือนมีตัวหนังสือจิ๋วๆ เล็กเกินกว่าจะอ่านด้วยตาเปล่า",
+            "en": "The diamond everyone is looking for is right here in a drawer. There seem to be tiny letters inside, too small to read"
+          },
+          "hidden": {
+            "gives": "toy-mark",
+            "with": "magnifier",
+            "hint": {
+              "th": "ต้องมีอะไรส่องให้ตัวหนังสือใหญ่กว่านี้",
+              "en": "Something has to make the letters bigger"
+            }
+          }
+        },
+        {
+          "id": "pawn",
+          "asset": "prop.contract",
+          "name": {
+            "th": "ใบจำนำ",
+            "en": "Pawn slip"
+          },
+          "x": 42,
+          "y": 51,
+          "size": 7,
+          "note": {
+            "th": "ใบจำนำเพชรชมพูของจริง ลงวันที่ปีที่แล้ว ลายเซ็นเป็นของคุณพีช หมายเหตุ \"เอาไปจ่ายเงินเดือน\"",
+            "en": "A pawn slip for the real pink diamond, dated last year. The signature is Peach’s. Note: “for the wages”."
+          },
+          "as": "paper"
+        },
+        {
+          "id": "peach-phone",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "มือถือคุณพีช",
+            "en": "Peach’s phone"
+          },
+          "x": 80,
+          "y": 90,
+          "size": 7,
+          "phone": {
+            "owner": {
+              "th": "คุณพีช",
+              "en": "Peach"
+            },
+            "lock": {
+              "code": "0209",
+              "hint": {
+                "th": "วันที่คุณหนูมีปู่ วันเดือน 4 หลัก",
+                "en": "The day I got a grandpa, DDMM"
+              }
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "โรงจำนำสมใจ",
+                  "en": "Somjai Pawnshop"
+                },
+                "messages": [
+                  {
+                    "text": {
+                      "th": "ดอกเบี้ยครบกำหนดพรุ่งนี้นะครับ",
+                      "en": "Interest is due tomorrow"
+                    },
+                    "at": "10:02"
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "ขอเลื่อนอีกเดือนได้ไหม ต้องจ่ายค่าเทอมลูกแม่ครัวก่อน",
+                      "en": "Can I have one more month? The cook’s kid has school fees first"
+                    },
+                    "at": "10:05"
+                  }
+                ]
+              },
+              {
+                "with": {
+                  "th": "ปู่อ่ำ",
+                  "en": "Grandpa Um"
+                },
+                "portrait": "cast.case.butler.neutral",
+                "messages": [
+                  {
+                    "text": {
+                      "th": "คุณหนูไม่ต้องห่วงผม ผมกินข้าวแล้ว",
+                      "en": "Do not worry about me, I have eaten"
+                    },
+                    "at": "19:20"
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "คืนนี้พอไฟหรี่ ปู่ช่วยกันแขกไว้นะ ที่เหลือพีชจัดการเอง",
+                      "en": "Tonight, when the lights dim, keep the guests away. I’ll do the rest"
+                    },
+                    "at": "19:31"
+                  }
+                ]
+              }
+            ],
+            "photos": [],
+            "calls": [
+              {
+                "with": {
+                  "th": "บริษัทประกัน",
+                  "en": "Insurance company"
+                },
+                "at": "16:40",
+                "kind": "missed"
+              }
+            ],
+            "notes": [
+              {
+                "title": {
+                  "th": "แผนคืนนี้",
+                  "en": "Tonight’s plan"
+                },
+                "text": {
+                  "th": "1 เพชรหาย 2 โทษโจร 3 ประกันจ่าย 4 ไถ่ของจริงคืน 5 ห้ามร้องไห้",
+                  "en": "1 diamond gone 2 blame a burglar 3 insurance pays 4 get the real one back 5 do not cry"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "lines": [
+        {
+          "say": {
+            "th": "เข้ามาได้ยังไง! ห้องนี้... รกนิดหน่อย",
+            "en": "How did you get in here? This room is... a little messy."
+          },
+          "who": "peach",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            },
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุยกับคุณพีช",
+          "en": "Talk to Peach"
+        },
+        "options": [
+          {
+            "id": "offer-tea",
+            "label": {
+              "th": "สัญญาว่าจะส่งชานมให้ฟรีหนึ่งเดือน ถ้าเล่าความจริง",
+              "en": "Promise a month of free bubble tea for the truth"
+            },
+            "next": "study",
+            "reply": {
+              "say": {
+                "th": "...ไม่ได้กินของหวานมาปีนึงแล้ว ขอหวานปกตินะ อย่าบอกใคร",
+                "en": "...I haven’t had anything sweet for a year. Regular sugar. Tell no one."
+              },
+              "who": "peach",
+              "pose": "roast-laugh"
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "peach",
+          "believed": {
+            "reply": {
+              "say": {
+                "th": "ก็ได้... เพชรจริงไม่ได้หายวันนี้ มันไม่อยู่มาปีนึงแล้ว",
+                "en": "Fine... The real one didn’t vanish today. It’s been gone for a year."
+              },
+              "who": "peach",
+              "pose": "facepalm-done"
+            },
+            "next": "study"
+          },
+          "doubted": {
+            "reply": {
+              "say": {
+                "th": "นักสืบอะไรพูดจาแปลกๆ ไปสืบที่อื่นไป",
+                "en": "What a strange detective. Go and detect somewhere else."
+              },
+              "who": "peach",
+              "pose": "neutral"
+            },
+            "next": "study"
+          }
+        }
+      }
+    },
+    {
+      "id": "attic",
+      "name": {
+        "th": "ห้องใต้หลังคา",
+        "en": "The attic"
+      },
+      "backdrop": "backdrop.attic",
+      "things": [
+        {
+          "id": "suitcase",
+          "asset": "prop.suitcase",
+          "name": {
+            "th": "กระเป๋าเดินทางของพ่อบ้าน",
+            "en": "The butler’s suitcase"
+          },
+          "x": 30,
+          "y": 92,
+          "size": 14,
+          "note": {
+            "th": "เสื้อผ้าพับเรียบร้อย กับจดหมายสารภาพว่าขโมยเพชร เขียนไว้ล่วงหน้าสามฉบับ ทุกฉบับสะกดคำว่า \"ขโมย\" ผิด",
+            "en": "Neatly folded clothes, and three confession letters written in advance. All three misspell “diamond”."
+          }
+        },
+        {
+          "id": "music-box",
+          "asset": "prop.music-box",
+          "name": {
+            "th": "กล่องดนตรี",
+            "en": "Music box"
+          },
+          "x": 64,
+          "y": 90,
+          "size": 9,
+          "note": {
+            "th": "เพลงกล่อมเด็ก ใต้กล่องมีซองเงินเดือนแปดซอง เขียนว่า \"คืนคุณหนู อย่าให้รู้\"",
+            "en": "A lullaby. Under it, eight wage envelopes marked “Back to the young one. Don’t let them know”."
+          }
+        }
+      ],
+      "lines": [
+        {
+          "say": {
+            "th": "กระผมขอเรียนว่ากระผมเป็นคนทำเองขอรับ ไม่ว่าจะเป็นเรื่องอะไรก็ตาม",
+            "en": "May I say that I did it. Whatever it was."
+          },
+          "who": "um",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            },
+            "effects": [
+              {
+                "id": "sweat",
+                "power": "soft"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุยกับคุณอ่ำ",
+          "en": "Talk to Mr. Um"
+        },
+        "options": [
+          {
+            "id": "ask-um",
+            "label": {
+              "th": "ถามว่าแล้วทำยังไงล่ะ",
+              "en": "Ask how he did it, then"
+            },
+            "next": "attic",
+            "reply": {
+              "say": {
+                "th": "กระผม... เหาะเข้าไปทางหน้าต่างขอรับ",
+                "en": "I... flew in through the window."
+              },
+              "who": "um",
+              "pose": "facepalm-done"
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "um",
+          "believed": {
+            "reply": {
+              "say": {
+                "th": "ขอเพียงอย่าให้คุณหนูเดือดร้อน คุณหนูทำเพื่อพวกกระผมทั้งบ้าน",
+                "en": "Only please keep the young one out of trouble. It was all done for us."
+              },
+              "who": "um",
+              "pose": "facepalm-done"
+            },
+            "next": "attic"
+          },
+          "doubted": {
+            "reply": {
+              "say": {
+                "th": "กระผมยืนยันว่ากระผมทำขอรับ จับเลยขอรับ",
+                "en": "I insist that I did it. Do arrest me."
+              },
+              "who": "um",
+              "pose": "neutral"
+            },
+            "next": "attic"
+          }
+        }
+      },
+      "deals": [
+        {
+          "id": "gloves-key",
+          "who": "um",
+          "wants": "gloves",
+          "gives": "study-key",
+          "reply": {
+            "who": "um",
+            "say": {
+              "th": "ถุงมือคุณหนู... ขอบพระคุณที่เอามาให้กระผม ไม่ใช่ตำรวจ กุญแจนี่ขอรับ ห้องหลังตู้หนังสือ",
+              "en": "The young master’s gloves... thank you for bringing them to me and not the police. Here is the key. Behind the bookcase"
+            },
+            "pose": "neutral"
+          }
+        }
+      ]
+    },
+    {
+      "id": "antiques",
+      "name": {
+        "th": "ห้องสะสมของเก่า",
+        "en": "The antiques room"
+      },
+      "backdrop": "backdrop.antique-shop",
+      "things": [
+        {
+          "id": "badge",
+          "asset": "prop.id-card",
+          "name": {
+            "th": "บัตรใต้ลูกแก้ว",
+            "en": "A card under the crystal ball"
+          },
+          "x": 36,
+          "y": 93,
+          "size": 7,
+          "note": {
+            "th": "บัตรนักสืบตัวจริง รูปจางไปแล้ว แต่ชื่อบนบัตรอ่านออกชัดว่า \"วาวา\"",
+            "en": "A real detective’s licence. The photo has faded, but the name is clear: “Wawa”."
+          },
+          "flat": true
+        },
+        {
+          "id": "recorder",
+          "asset": "prop.tape-recorder",
+          "name": {
+            "th": "เครื่องอัดเสียง",
+            "en": "Tape recorder"
+          },
+          "x": 58,
+          "y": 92,
+          "size": 7,
+          "note": {
+            "th": "อัดเสียงทุกคนไว้ รวมถึงตอนคุณพูดหน้าประตูว่า \"ชานมมาส่งแล้ว\"",
+            "en": "It has recorded everyone, including you at the door saying “Bubble tea!”"
+          }
+        },
+        {
+          "id": "ball",
+          "asset": "prop.crystal-ball",
+          "name": {
+            "th": "ลูกแก้ว",
+            "en": "Crystal ball"
+          },
+          "x": 47,
+          "y": 91,
+          "size": 9,
+          "note": {
+            "th": "เห็นแค่เงาหน้าตัวเอง กับป้ายราคา 199 บาท",
+            "en": "All you see is your own face, and a price tag: 199 baht."
+          }
+        }
+      ],
+      "lines": [
+        {
+          "say": {
+            "th": "เรารอเจ้าอยู่... โดยเฉพาะไข่มุก",
+            "en": "I have been expecting you... the pearls, mostly."
+          },
+          "who": "wawa",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            },
+            "effects": [
+              {
+                "id": "stars"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุยกับแม่หมอวาวา",
+          "en": "Talk to Madame Wawa"
+        },
+        "options": [
+          {
+            "id": "read-me",
+            "label": {
+              "th": "ขอดูดวงตัวเอง",
+              "en": "Ask for your own fortune"
+            },
+            "next": "antiques",
+            "reply": {
+              "say": {
+                "th": "เจ้าจะไขคดีได้ ถ้าถามว่าใคร \"จำเป็น\" ไม่ใช่ใคร \"โลภ\"",
+                "en": "You will solve it if you ask who was in need, not who was greedy."
+              },
+              "who": "wawa",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "wawa",
+          "believed": {
+            "reply": {
+              "say": {
+                "th": "ใช้ได้นี่ ลองดูหลังรูปครอบครัวสิ วันนั้นคือรหัส",
+                "en": "Not bad. Look at the back of the family photo. That date is the passcode."
+              },
+              "who": "wawa",
+              "pose": "roast-laugh"
+            },
+            "next": "antiques"
+          },
+          "doubted": {
+            "reply": {
+              "say": {
+                "th": "ดวงดาวหัวเราะเยาะเจ้า เราก็ด้วย",
+                "en": "The stars are laughing at you. So am I."
+              },
+              "who": "wawa",
+              "pose": "roast-laugh"
+            },
+            "next": "antiques"
+          }
+        }
+      },
+      "deals": [
+        {
+          "id": "boba-lens",
+          "who": "wawa",
+          "wants": "boba",
+          "gives": "magnifier",
+          "reply": {
+            "who": "wawa",
+            "say": {
+              "th": "ไข่มุกครบทุกเม็ด! ดวงดาวให้รางวัลเจ้า เอาแว่นนี่ไป เราไม่ได้ใช้แล้ว... คืนนี้",
+              "en": "Every pearl accounted for! The stars reward you. Take this lens, I won’t need it... tonight"
+            },
+            "pose": "roast-laugh"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gather",
+      "name": {
+        "th": "โถงคฤหาสน์ ทุกคนนั่งล้อมวง",
+        "en": "The hall, everyone seated"
+      },
+      "backdrop": "backdrop.mansion-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "เงียบค่ะ! คุณนักสืบกำลังจะชี้ตัว ฉันรอฉากนี้มาทั้งชีวิต",
+            "en": "Quiet! The detective is about to name the culprit. I have waited my whole life for this scene."
+          },
+          "who": "khem",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "excited"
+            },
+            "music": "epic",
+            "shots": ["pull"]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คนที่ทำให้เพชรหายคือ",
+          "en": "The one behind the missing diamond is"
+        },
+        "options": [
+          {
+            "id": "blame-peach",
+            "label": {
+              "th": "คุณพีช",
+              "en": "Peach"
+            },
+            "next": "showdown",
+            "tone": "bold"
+          },
+          {
+            "id": "blame-um",
+            "label": {
+              "th": "คุณอ่ำ พ่อบ้าน",
+              "en": "Mr. Um, the butler"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ขอบพระคุณขอรับ กระผมเตรียมกระเป๋าไว้แล้ว",
+                "en": "Thank you. I have already packed."
+              },
+              "who": "um",
+              "pose": "roast-laugh"
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "blame-wawa",
+            "label": {
+              "th": "แม่หมอวาวา",
+              "en": "Madame Wawa"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "น่าสนใจ งั้นขอดูบัตรนักสืบของเจ้าหน่อยสิ",
+                "en": "Interesting. Then let me see your licence."
+              },
+              "who": "wawa",
+              "pose": "neutral"
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "confess",
+            "label": {
+              "th": "ฉันขอสารภาพ ฉันมาส่งชานม และนักสืบตัวจริงคือแม่หมอ",
+              "en": "I confess. I deliver bubble tea, and the real detective is the fortune teller"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "เก่งมาก ใช้เวลาแค่ชานมแก้วเดียว",
+                "en": "Very good. And in just one cup of tea."
+              },
+              "who": "wawa",
+              "pose": "roast-laugh"
+            },
+            "tone": "sweet",
+            "needs": {
+              "found": ["badge"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "showdown",
+      "name": {
+        "th": "เผชิญหน้าคุณพีช",
+        "en": "Facing Peach"
+      },
+      "backdrop": "backdrop.mansion-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "ฉันเนี่ยนะ ขโมยของตัวเอง? พูดให้จบ แล้วเตรียมทนายไว้",
+            "en": "Me? Steal from myself? Finish that sentence, then call a lawyer."
+          },
+          "who": "peach",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "push"
+              },
+              {
+                "id": "lines"
+              }
+            ],
+            "voice": {
+              "tone": "angry"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณหนู! กระผมทำเองขอรับ!",
+            "en": "Young one! No, it was I!"
+          },
+          "who": "um",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "loud",
+              "gap": "none"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณจะพูดความจริงแค่ไหน",
+          "en": "How much of the truth do you tell?"
+        },
+        "options": [
+          {
+            "id": "tell-all",
+            "label": {
+              "th": "วางใบจำนำกับเพชรของเล่นลงบนโต๊ะ เล่าทุกอย่าง",
+              "en": "Lay the pawn slip and the toy on the table and tell it all"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ใช่ ฉันทำเอง อย่าไปโทษปู่",
+                "en": "...Yes. It was me. Leave Grandpa out of it."
+              },
+              "who": "peach",
+              "pose": "facepalm-done"
+            },
+            "tone": "bold",
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["pawn", "toy-mark"]
+            }
+          },
+          {
+            "id": "keep-quiet",
+            "label": {
+              "th": "บอกทุกคนว่าเพชรแค่ตกอยู่ในชานม แล้วกระซิบคุณพีชว่ารู้หมดแล้ว",
+              "en": "Tell everyone it fell into the bubble tea, and whisper to Peach that you know"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ทำไมถึงช่วยฉัน",
+                "en": "...Why would you help me?"
+              },
+              "who": "peach",
+              "pose": "facepalm-done"
+            },
+            "tone": "sweet",
+            "needs": {
+              "found": ["peach-phone"]
+            }
+          }
+        ],
+        "say": {
+          "to": "peach",
+          "believed": {
+            "reply": {
+              "say": {
+                "th": "พอแล้ว ฉันจัดฉากเอง ฉันแค่อยากจ่ายเงินเดือนทุกคน",
+                "en": "Enough. I staged it. I only wanted to pay everyone."
+              },
+              "who": "peach",
+              "pose": "facepalm-done"
+            },
+            "next": "finish"
+          },
+          "doubted": {
+            "reply": {
+              "say": {
+                "th": "พูดลอยๆ ขอดูบัตรนักสืบหน่อยสิ",
+                "en": "All talk. Show me your licence."
+              },
+              "who": "peach",
+              "pose": "neutral"
+            },
+            "next": "finish"
+          }
+        }
+      }
+    }
+  ],
+  "endings": [
+    {
+      "id": "partner",
+      "title": {
+        "th": "คู่หูชานม",
+        "en": "Partners in Tea"
+      },
+      "tone": "secret",
+      "backdrop": "backdrop.noir-detective-office",
+      "when": {
+        "picked": ["confess"]
+      },
+      "text": {
+        "th": "นักสืบตัวจริงจ้างคุณเป็นคู่หู เงินเดือนไม่สูง แต่เบิกชานมได้ไม่อั้น หมวดเข้มขอลายเซ็นคุณอยู่ดี แล้วบอกว่าปลื้มกว่าเดิม",
+        "en": "The real detective hires you as a partner. The pay is poor, the bubble tea unlimited. Inspector Khem still wants your autograph, now more than ever."
+      },
+      "lines": [
+        {
+          "say": {
+            "th": "คดีหน้าเอาหวานปกตินะ",
+            "en": "Full sugar for the next case."
+          },
+          "who": "wawa",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            },
+            "effects": [
+              {
+                "id": "stars"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kept",
+      "title": {
+        "th": "ความลับในแก้วชานม",
+        "en": "A Secret in the Tea"
+      },
+      "tone": "good",
+      "backdrop": "backdrop.mansion-hall",
+      "when": {
+        "picked": ["keep-quiet"]
+      },
+      "text": {
+        "th": "งานเลี้ยงจบลงด้วยเสียงหัวเราะ เดือนต่อมาคฤหาสน์เปิดเป็นคาเฟ่ คุณอ่ำชงชา คุณพีชยืนแคชเชียร์หน้าบึ้ง และเพชรของจริงถูกไถ่คืนด้วยเงินจากไข่มุก",
+        "en": "The party ends in laughter. A month later the mansion opens as a café. Mr. Um brews, Peach scowls at the till, and the real diamond is bought back with money made from pearls."
+      },
+      "lines": [
+        {
+          "say": {
+            "th": "แก้วนี้ฟรี แค่ครั้งนี้ครั้งเดียว",
+            "en": "This one’s free. Just this once."
+          },
+          "who": "peach",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            },
+            "music": "romantic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "solved",
+      "title": {
+        "th": "ไขคดีด้วยหลอดชานม",
+        "en": "Solved with a Straw"
+      },
+      "tone": "good",
+      "backdrop": "backdrop.mansion-hall",
+      "when": {
+        "picked": ["tell-all"]
+      },
+      "text": {
+        "th": "หลักฐานครบ เหตุผลครบ คุณพีชยอมรับทุกอย่าง บริษัทประกันไม่เอาเรื่อง คนทั้งบ้านขอรับเงินเดือนครึ่งเดียวจนกว่าจะไถ่เพชรคืน และไม่มีใครเคยรู้ว่าคุณมาส่งชานม",
+        "en": "All the proof, all the reasons. Peach admits everything, the insurer lets it go, and the whole house offers to work for half pay until the diamond is back. Nobody ever learns that you deliver tea."
+      },
+      "lines": []
+    },
+    {
+      "id": "half-right",
+      "title": {
+        "th": "ถูกคน แต่ความแตก",
+        "en": "Right Person, Wrong Detective"
+      },
+      "tone": "funny",
+      "backdrop": "backdrop.police-station",
+      "when": {
+        "picked": ["blame-peach"]
+      },
+      "text": {
+        "th": "คุณชี้ถูกคน แต่พูดหลักฐานไม่ครบ หมวดเข้มจึงขอดูบัตร คุณยื่นบัตรสะสมแต้มร้านชานมให้ อีกสองแก้วได้ฟรีหนึ่งแก้ว",
+        "en": "You named the right person without enough proof, so Inspector Khem asked for your licence. You handed over a bubble tea loyalty card. Two more cups and the next one is free."
+      },
+      "lines": []
+    },
+    {
+      "id": "butler-did-it",
+      "title": {
+        "th": "พ่อบ้านทำเสมอ",
+        "en": "The Butler Always Did It"
+      },
+      "tone": "bad",
+      "backdrop": "backdrop.rainy-bus-stop",
+      "when": {
+        "picked": ["blame-um"]
+      },
+      "text": {
+        "th": "คุณอ่ำถือกระเป๋าขึ้นรถตำรวจด้วยรอยยิ้ม คุณพีชวิ่งตามรถออกไปกลางฝนโดยไม่ใส่รองเท้า คุณเพิ่งเข้าใจว่าไขคดีผิดข้อ",
+        "en": "Mr. Um gets into the police car with his suitcase, smiling. Peach runs after it barefoot in the rain. Only now do you see that you answered the wrong question."
+      },
+      "lines": []
+    },
+    {
+      "id": "exposed",
+      "title": {
+        "th": "ใครกันแน่ที่ตัวปลอม",
+        "en": "Who Is the Fake?"
+      },
+      "tone": "funny",
+      "backdrop": "backdrop.mansion-hall",
+      "text": {
+        "th": "แม่หมอหยิบบัตรนักสืบตัวจริงออกมา แล้วเปิดเทปเสียงคุณพูดว่า \"ชานมมาส่งแล้ว\" ให้ทั้งงานฟัง คุณได้ทิปยี่สิบบาทกับรีวิวหนึ่งดาว",
+        "en": "Madame Wawa takes out a real detective’s licence, then plays the whole party a tape of you saying “Bubble tea!”. You get a twenty-baht tip and a one-star review."
+      },
+      "lines": []
+    }
+  ],
+  "words": {
+    "th": {
+      "must": [],
+      "banned": []
+    },
+    "en": {
+      "must": [],
+      "banned": []
+    }
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "map": [
+    {
+      "scene": "hub"
+    },
+    {
+      "scene": "attic"
+    },
+    {
+      "scene": "antiques"
+    },
+    {
+      "scene": "study",
+      "needs": {
+        "meters": [],
+        "picked": [],
+        "found": ["study-key"]
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "study-key",
+      "name": {
+        "th": "พวงกุญแจห้องลับ",
+        "en": "Keys to the secret study"
+      },
+      "asset": "prop.key-ring",
+      "note": {
+        "th": "กุญแจสามดอก ดอกใหญ่สุดเขียนว่า \"ห้องที่ไม่มีอยู่จริง\"",
+        "en": "Three keys. The biggest is labelled \"the room that does not exist\""
+      }
+    },
+    {
+      "id": "magnifier",
+      "name": {
+        "th": "แว่นขยายของมืออาชีพ",
+        "en": "A professional’s magnifier"
+      },
+      "asset": "prop.magnifier",
+      "note": {
+        "th": "ด้ามสลักชื่อย่อ \"ว.ว.\" แม่หมอมีของแบบนี้ไว้ทำไม",
+        "en": "The initials \"W.W.\" are engraved on the handle. Why would a fortune teller own this?"
+      },
+      "tool": {
+        "kind": "look"
+      }
+    },
+    {
+      "id": "print-kit",
+      "name": {
+        "th": "ชุดเก็บลายนิ้วมือ",
+        "en": "Fingerprint kit"
+      },
+      "asset": "prop.fingerprint-kit",
+      "note": {
+        "th": "ของหมวดเข้ม มีสติกเกอร์รูปคุณแปะอยู่ข้างกล่อง",
+        "en": "Inspector Khem’s. There is a sticker of your face on the box"
+      },
+      "tool": {
+        "kind": "dust"
+      }
+    },
+    {
+      "id": "toy-mark",
+      "name": {
+        "th": "ตัวหนังสือจิ๋วในเพชร",
+        "en": "Tiny words inside the diamond"
+      },
+      "asset": "prop.diamond-pink",
+      "note": {
+        "th": "ขยายแล้วอ่านได้ว่า \"ของเล่น สำหรับอายุ 3 ปีขึ้นไป\" เพชรที่ทุกคนตามหาไม่เคยเป็นของจริง",
+        "en": "Magnified, it says \"Toy. Ages 3 and up.\" The diamond everyone is looking for was never real"
+      }
+    },
+    {
+      "id": "prints",
+      "name": {
+        "th": "ลายนิ้วมือบนเซฟ",
+        "en": "Fingerprints from the safe"
+      },
+      "asset": "prop.evidence-bag",
+      "note": {
+        "th": "มีสองคน คนแรกเปิดเซฟทุกสิ้นเดือน คนที่สองเช็ดรอยตามทุกครั้งแต่เช็ดไม่หมด ใส่ถุงมือขาว",
+        "en": "Two people. One opens the safe at the end of every month. The other wipes up after them, never quite well enough, in white gloves"
+      }
+    }
+  ]
+}

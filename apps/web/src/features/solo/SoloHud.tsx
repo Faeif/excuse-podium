@@ -1,12 +1,50 @@
 import type { SoloTurnResponse } from '@ep/contracts'
 import { motion } from 'motion/react'
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Pill } from '../../ui/Pill.tsx'
+import { AppIcon } from './phone/AppIcon.tsx'
+
+/** What the player has with them. */
+export type Carried = 'bag' | 'map' | 'phone'
 
 const FILL = ['bg-drama', 'bg-chaos', 'bg-logic'] as const
 const VALUE = ['text-drama', 'text-chaos', 'text-logic'] as const
+
+function TakeOut({
+  label,
+  count = 0,
+  picture,
+  onClick,
+}: {
+  label: string
+  count?: number | undefined
+  picture: ReactNode
+  onClick: () => void
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={count > 0 ? `${label} ${count}` : label}
+      onClick={onClick}
+      className="relative size-11 shrink-0 cursor-pointer rounded-md transition-transform hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-cream active:scale-95"
+    >
+      {picture}
+      {count > 0 && (
+        <motion.span
+          key={count}
+          initial={{ scale: 2 }}
+          animate={{ scale: 1 }}
+          className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-pill bg-onair px-1 font-display text-caption font-bold text-cream tabular-nums"
+        >
+          {count}
+        </motion.span>
+      )}
+    </button>
+  )
+}
 
 /** Where the player is in the story and how close each meter is to its goal. */
 export function SoloHud({
@@ -14,12 +52,16 @@ export function SoloHud({
   turn,
   soundOn,
   onToggleSound,
+  carries,
+  onTakeOut,
 }: {
   /** Where leaving goes, if this is the place to leave from. */
   home?: string | undefined
   turn: SoloTurnResponse
   soundOn: boolean
   onToggleSound: () => void
+  carries?: { bag: number; hasMap: boolean }
+  onTakeOut?: (what: Carried) => void
 }) {
   const { t } = useTranslation('solo')
   const { now, total } = turn.act
@@ -30,6 +72,28 @@ export function SoloHud({
         <h1 className="min-w-0 flex-1 truncate font-display text-label font-bold text-cream md:max-w-sm">
           {turn.title}
         </h1>
+        {onTakeOut && (
+          <>
+            <TakeOut
+              label={t('bag.title')}
+              count={carries?.bag}
+              picture={<AppIcon id="bag" />}
+              onClick={() => onTakeOut('bag')}
+            />
+            {carries?.hasMap && (
+              <TakeOut
+                label={t('map.title')}
+                picture={<AppIcon id="map" />}
+                onClick={() => onTakeOut('map')}
+              />
+            )}
+            <TakeOut
+              label={t('phone.mine')}
+              picture={<AppIcon id="chats" />}
+              onClick={() => onTakeOut('phone')}
+            />
+          </>
+        )}
         <Button variant="secondary" size="sm" aria-pressed={soundOn} onClick={onToggleSound}>
           {t(soundOn ? 'sound.on' : 'sound.off')}
         </Button>

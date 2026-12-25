@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import manifest from '../../../../packages/assets/manifest.json' with { type: 'json' }
 import { AppError } from '../lib/errors.ts'
 
-const FOR_STORIES = /^(backdrop|character|avatar)\.|^cast\..+\.neutral$/
+const FOR_STORIES = /^(backdrop|character|avatar|prop)\.|^cast\..+\.neutral$/
 
 /** A place or character of the game, the way the web app shows it. */
 export async function gameArt(asset: string, width: number) {

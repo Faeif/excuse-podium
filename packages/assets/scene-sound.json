@@ -258,9 +258,41 @@
     ]
   },
   "places": {
+    "backdrop.abandoned-funfair": {
+      "theme": "spooky",
+      "air": "wind"
+    },
+    "backdrop.abandoned-hospital": {
+      "theme": "spooky",
+      "air": "eerie"
+    },
     "backdrop.airport-gate": {
       "theme": "tense",
       "air": "engine"
+    },
+    "backdrop.antique-shop": {
+      "theme": "chill",
+      "air": "room"
+    },
+    "backdrop.attic": {
+      "theme": "spooky",
+      "air": "eerie"
+    },
+    "backdrop.ayutthaya-palace": {
+      "theme": "epic",
+      "air": "crowd"
+    },
+    "backdrop.banana-grove": {
+      "theme": "spooky",
+      "air": "night"
+    },
+    "backdrop.bank-vault": {
+      "theme": "tense",
+      "air": "room"
+    },
+    "backdrop.basement-parking": {
+      "theme": "spooky",
+      "air": "eerie"
     },
     "backdrop.beach-sunset": {
       "theme": "romantic",
@@ -277,6 +309,10 @@
     "backdrop.canteen": {
       "theme": "playful",
       "air": "crowd"
+    },
+    "backdrop.cctv-room": {
+      "theme": "tense",
+      "air": "room"
     },
     "backdrop.ceo-office": {
       "theme": "tense",
@@ -314,6 +350,18 @@
       "theme": "tense",
       "air": "room"
     },
+    "backdrop.crime-scene-room": {
+      "theme": "tense",
+      "air": "night"
+    },
+    "backdrop.cruise-deck": {
+      "theme": "romantic",
+      "air": "water"
+    },
+    "backdrop.cyber-bangkok": {
+      "theme": "tense",
+      "air": "rain"
+    },
     "backdrop.dental-clinic": {
       "theme": "tense",
       "air": "room"
@@ -322,9 +370,29 @@
       "theme": "playful",
       "air": "sizzle"
     },
+    "backdrop.dorm-laundry": {
+      "theme": "playful",
+      "air": "engine"
+    },
+    "backdrop.dorm-lobby": {
+      "theme": "tense",
+      "air": "night"
+    },
     "backdrop.dorm-night": {
       "theme": "chill",
       "air": "night"
+    },
+    "backdrop.dorm-rooftop-tanks": {
+      "theme": "chill",
+      "air": "wind"
+    },
+    "backdrop.elevator-inside": {
+      "theme": "tense",
+      "air": "engine"
+    },
+    "backdrop.evidence-room": {
+      "theme": "tense",
+      "air": "room"
     },
     "backdrop.exam-hall": {
       "theme": "tense",
@@ -370,7 +438,19 @@
       "theme": "romantic",
       "air": "crowd"
     },
+    "backdrop.internet-cafe": {
+      "theme": "playful",
+      "air": "crowd"
+    },
     "backdrop.interrogation-room": {
+      "theme": "tense",
+      "air": "room"
+    },
+    "backdrop.island-villa": {
+      "theme": "tense",
+      "air": "rain"
+    },
+    "backdrop.jewellery-shop": {
       "theme": "tense",
       "air": "room"
     },
@@ -386,6 +466,10 @@
       "theme": "playful",
       "air": "crowd"
     },
+    "backdrop.laundromat": {
+      "theme": "playful",
+      "air": "engine"
+    },
     "backdrop.library": {
       "theme": "chill",
       "air": "room"
@@ -398,17 +482,33 @@
       "theme": "playful",
       "air": "crowd"
     },
+    "backdrop.mansion-hall": {
+      "theme": "spooky",
+      "air": "eerie"
+    },
     "backdrop.misty-mountain-cafe": {
       "theme": "chill",
       "air": "wind"
+    },
+    "backdrop.misty-pier": {
+      "theme": "spooky",
+      "air": "water"
     },
     "backdrop.moto-taxi-alley": {
       "theme": "playful",
       "air": "crowd"
     },
+    "backdrop.mountain-cabin": {
+      "theme": "chill",
+      "air": "wind"
+    },
     "backdrop.muay-thai-ring": {
       "theme": "epic",
       "air": "arena"
+    },
+    "backdrop.museum-gallery": {
+      "theme": "tense",
+      "air": "room"
     },
     "backdrop.news-studio": {
       "theme": "tense",
@@ -418,13 +518,25 @@
       "theme": "playful",
       "air": "crowd"
     },
+    "backdrop.night-train": {
+      "theme": "tense",
+      "air": "engine"
+    },
     "backdrop.noir-detective-office": {
       "theme": "spooky",
       "air": "rain"
     },
+    "backdrop.nurse-room": {
+      "theme": "chill",
+      "air": "room"
+    },
     "backdrop.office-meeting": {
       "theme": "tense",
       "air": "room"
+    },
+    "backdrop.old-cinema-hall": {
+      "theme": "spooky",
+      "air": "eerie"
     },
     "backdrop.parents-living-room": {
       "theme": "chill",
@@ -434,8 +546,16 @@
       "theme": "chill",
       "air": "room"
     },
+    "backdrop.police-station": {
+      "theme": "tense",
+      "air": "crowd"
+    },
     "backdrop.principal-office": {
       "theme": "tense",
+      "air": "room"
+    },
+    "backdrop.radio-studio": {
+      "theme": "chill",
       "air": "room"
     },
     "backdrop.rainy-bus-stop": {
@@ -449,6 +569,10 @@
     "backdrop.rainy-dorm-corridor": {
       "theme": "spooky",
       "air": "rain"
+    },
+    "backdrop.rice-field-sunset": {
+      "theme": "romantic",
+      "air": "wind"
     },
     "backdrop.rooftop-bar": {
       "theme": "romantic",
@@ -466,6 +590,14 @@
       "theme": "playful",
       "air": "arena"
     },
+    "backdrop.science-lab": {
+      "theme": "playful",
+      "air": "room"
+    },
+    "backdrop.hidden-study": {
+      "theme": "tense",
+      "air": "room"
+    },
     "backdrop.skytrain-platform": {
       "theme": "tense",
       "air": "engine"
@@ -478,12 +610,28 @@
       "theme": "playful",
       "air": "water"
     },
+    "backdrop.space-station-garden": {
+      "theme": "epic",
+      "air": "engine"
+    },
     "backdrop.spaceship-bridge": {
       "theme": "epic",
       "air": "engine"
     },
+    "backdrop.stairwell-night": {
+      "theme": "spooky",
+      "air": "eerie"
+    },
     "backdrop.startup-stage": {
       "theme": "epic",
+      "air": "arena"
+    },
+    "backdrop.swimming-pool-night": {
+      "theme": "chill",
+      "air": "water"
+    },
+    "backdrop.talk-show-set": {
+      "theme": "playful",
       "air": "arena"
     },
     "backdrop.temple-courtyard": {
@@ -493,6 +641,18 @@
     "backdrop.temple-fair": {
       "theme": "playful",
       "air": "crowd"
+    },
+    "backdrop.temple-night": {
+      "theme": "chill",
+      "air": "night"
+    },
+    "backdrop.thai-wooden-house": {
+      "theme": "spooky",
+      "air": "night"
+    },
+    "backdrop.underwater-hall": {
+      "theme": "epic",
+      "air": "water"
     },
     "backdrop.wedding": {
       "theme": "romantic",

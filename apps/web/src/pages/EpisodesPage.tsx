@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useSearchParams } from 'wouter'
 import { pickLocale } from '../components/StageLorePanels.tsx'
+import { CaseShelf } from '../features/cases/CaseShelf.tsx'
 import { useCatalog } from '../features/catalog/useCatalog.ts'
 import { MadeShelf } from '../features/community/MadeShelf.tsx'
 import { FollowedShelf } from '../features/creators/FollowedShelf.tsx'
@@ -214,6 +215,7 @@ function ForYou({
           onShuffle={onShuffle}
         />
       )}
+      <CaseShelf />
       {unfinished.length > 0 && <Shelf title={t('pages.explore.goOn')}>{cards(unfinished)}</Shelf>}
       {session?.user && <FollowedShelf catalog={catalog} />}
       <Shelf title={t('pages.explore.forYou')} hint={t('pages.explore.forYouHint')}>

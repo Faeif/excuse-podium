@@ -169,3 +169,85 @@ describe('trying one question on its own', () => {
     expect(storyAround(story, 'nowhere')).toBeNull()
   })
 })
+
+describe('what lies in a place, and what characters remember', () => {
+  const phone = {
+    owner: 'พี่บอล',
+    lock: { code: '0412', hint: 'วันเกิดแม่' },
+    chats: [{ with: 'ร้านเค้ก', messages: [{ mine: true, text: 'เอาก้อนเดิมอีกก้อนครับ' }] }],
+  }
+  const things = [
+    { id: 'phone', name: 'มือถือพี่บอล', asset: 'prop.phone-cracked', x: 40, y: 80, size: 7, phone },
+    { id: 'fork', name: 'ส้อม', asset: 'prop.mug-lipstick', x: 60, y: 80, size: 7, note: 'มีครีมติด' },
+  ]
+  const [kitchen, yard] = base.scenes
+  const story = createdSoloStory(
+    CreatedStory.parse({ ...base, scenes: [{ ...kitchen, things }, yard] }),
+  )
+  const move = (request: Parameters<typeof playSoloTurn>[1], ask: Ask = nobody) =>
+    playSoloTurn(story, request, loadSoloRules(), ask)
+  const atYard = async () => {
+    const { state } = await move({ kind: 'start' })
+    const found = { ...state, clues: ['phone'] }
+    return (await move({ kind: 'choice', state: found, option: 0 })).state
+  }
+
+  test('a phone travels once per turn, and stays with whoever found it', async () => {
+    const start = await move({ kind: 'start' })
+    expect(start.beats[0]?.place.things?.[0]).toMatchObject({ id: 'phone', isPhone: true })
+    expect(JSON.stringify(start.beats)).not.toContain('ก้อนเดิม')
+    expect(Object.keys(start.phones ?? {})).toEqual(['phone'])
+    const later = await move({ kind: 'say', state: await atYard(), text: EXCUSE })
+    expect(later.found?.map(({ id }) => id)).toEqual(['phone'])
+    expect(later.phones?.phone?.chats[0]?.with).toBe('ร้านเค้ก')
+  })
+
+  test('holding a phone up shows what is on it, but only to whoever found it', async () => {
+    const shown: unknown[] = []
+    const ask: Ask = async (heard) => {
+      shown.push(heard.shown)
+      return { sway: 1, line: 'หา!' }
+    }
+    const state = await atYard()
+    await move({ kind: 'say', state, text: EXCUSE, show: 'phone' }, ask)
+    await move({ kind: 'say', state, text: EXCUSE, show: 'fork' }, ask)
+    expect(shown).toEqual([
+      { name: 'มือถือพี่บอล', note: 'พี่บอล > ร้านเค้ก: เอาก้อนเดิมอีกก้อนครับ' },
+      undefined,
+    ])
+  })
+
+  test('proof convinces once even without an AI, and a second time it is only talk', async () => {
+    const state = await atYard()
+    const proven = await move({ kind: 'say', state, text: EXCUSE, show: 'phone' })
+    expect(JSON.stringify(proven.beats)).toContain('ก็ได้ เชื่อก็ได้')
+    const stale = { ...state, usedWords: proven.state.usedWords }
+    const again = await move({ kind: 'say', state: stale, text: EXCUSE, show: 'phone' })
+    expect(again).toEqual(await move({ kind: 'say', state: stale, text: EXCUSE }))
+  })
+
+  test('a claim is noted once, and carried into every later answer', async () => {
+    const heard: unknown[] = []
+    const ask: Ask = async ({ memory }) => {
+      heard.push(memory)
+      return { sway: 0, line: 'จริงเหรอ', remember: 'นอนอยู่ตอนตีหนึ่ง' }
+    }
+    const first = await move({ kind: 'say', state: await atYard(), text: EXCUSE }, ask)
+    const note = { to: 'mom', fact: 'นอนอยู่ตอนตีหนึ่ง' }
+    expect(first).toMatchObject({ noted: note, state: { memory: [note] } })
+    const second = await move({ kind: 'say', state: first.state, text: EXCUSE }, ask)
+    expect(second.noted).toBeUndefined()
+    expect(second.state.memory).toEqual([note])
+    expect(heard).toEqual([undefined, [note]])
+  })
+
+  test('only the latest claims are kept', async () => {
+    const memory = Array.from({ length: 12 }, (_, i) => ({ to: 'mom', fact: `เรื่องที่ ${i}` }))
+    const state = { ...(await atYard()), memory }
+    const ask: Ask = async () => ({ sway: 0, line: 'อืม', remember: 'เรื่องใหม่' })
+    const next = await move({ kind: 'say', state, text: EXCUSE }, ask)
+    expect(next.state.memory).toHaveLength(12)
+    expect(next.state.memory?.at(-1)?.fact).toBe('เรื่องใหม่')
+    expect(next.state.memory?.[0]?.fact).toBe('เรื่องที่ 1')
+  })
+})

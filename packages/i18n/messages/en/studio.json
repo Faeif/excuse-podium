@@ -14,6 +14,7 @@
     "chat": "Ask AI",
     "scenes": "Scenes",
     "cast": "Cast",
+    "items": "Items",
     "meters": "Meters",
     "endings": "Endings",
     "rules": "Rules",
@@ -82,6 +83,19 @@
     "shelf": {
       "game": "From the game",
       "own": "Mine"
+    },
+    "thing": "Pick a thing",
+    "group": "Kind",
+    "all": "All",
+    "groups": {
+      "papers": "Letters and papers",
+      "tools": "Detective tools",
+      "clues": "Traces",
+      "devices": "Devices",
+      "spooky": "Charms and haunted things",
+      "everyday": "Everyday things",
+      "big": "Large things",
+      "adventure": "Adventure and shows"
     }
   },
   "line": {
@@ -160,7 +174,10 @@
     "remove": "Remove condition",
     "atLeast": "at least",
     "atMost": "at most",
-    "level": "Level"
+    "level": "Level",
+    "found": "What has to be found first",
+    "foundThing": "Found “{{name}}”",
+    "addThing": "+ found a thing"
   },
   "cast": {
     "add": "+ Add",
@@ -274,7 +291,8 @@
     "needs-fallback": "the last one cannot have conditions",
     "needs-words": "needs at least one must-say word",
     "unknown-name": "uses something that was removed",
-    "same-name": "has a duplicate"
+    "same-name": "has a duplicate",
+    "nothing-to-find": "Nobody can get this yet. Write something on it, or let somebody hand it over"
   },
   "start": {
     "heading": "Make your own story",
@@ -324,7 +342,9 @@
       "meter": "meter",
       "scene": "scene",
       "ending": "ending",
-      "effect": "effect"
+      "effect": "effect",
+      "thing": "Thing",
+      "item": "Item"
     },
     "why": {
       "budget": "That is the budget you set. Go on, or raise it",
@@ -375,7 +395,9 @@
       "meter": "{{count}} meters",
       "scene": "{{count}} scenes",
       "ending": "{{count}} endings",
-      "effect": "{{count}} effects"
+      "effect": "{{count}} effects",
+      "thing": "{{count}} things",
+      "item": "{{count}} items"
     },
     "doing": {
       "set_story": "Naming the story",
@@ -396,7 +418,13 @@
       "draw_picture": "Drawing, about half a minute",
       "draw_face": "Drawing a face, about half a minute",
       "film_clip": "Filming, a minute or two",
-      "show_clip": "Putting the clip in"
+      "show_clip": "Putting the clip in",
+      "put_thing": "Placing things",
+      "remove_thing": "Taking a thing away",
+      "put_item": "Making an item",
+      "remove_item": "Taking an item out",
+      "set_deals": "Deciding who trades what",
+      "set_map": "Drawing the map"
     },
     "effort": {
       "heading": "How long to think",
@@ -405,7 +433,6 @@
       "high": "Deep",
       "hint": "Deep thinking helps with tangled stories, but is slower and costs more coins"
     },
-    "planFirst": "Plan first",
     "usesSkill": "Using the skill {{name}}",
     "plan": {
       "heading": "Plan",
@@ -470,11 +497,31 @@
       "own-effects": {
         "name": "New effects",
         "about": "Writes effects the library does not have"
+      },
+      "items": {
+        "name": "Items and tools",
+        "about": "Searching, trading, buying and walking around"
       }
     },
     "left": "{{count}} coins left for the AI",
     "topUp": "Get coins",
-    "drawn": "Newly drawn, and in your library"
+    "drawn": "Newly drawn, and in your library",
+    "mode": {
+      "button": "Mode: {{name}}",
+      "heading": "How should the AI help?",
+      "auto": {
+        "name": "Just do it",
+        "about": "Say it and it happens on stage. You can always undo."
+      },
+      "plan": {
+        "name": "Plan first",
+        "about": "Thinks the whole story through and shows the steps. It starts when you agree."
+      },
+      "think": {
+        "name": "Think with me",
+        "about": "Asks one sharp question at a time and says what it really thinks, with options or your own words, until the idea holds. Then it sums up a plan."
+      }
+    }
   },
   "idea": {
     "heading": "What do you want to play?",
@@ -1030,5 +1077,130 @@
     "place": "Place on the cover",
     "seen": "This card is the first thing others see",
     "change": "Change the cover"
+  },
+  "thing": {
+    "heading": "Things in the scene",
+    "hint": "Drag them on the stage, pull the corner to resize. Write a note and players can find it.",
+    "add": "+ Put a thing",
+    "canRead": "Can be found",
+    "name": "Name",
+    "note": "What a closer look tells (empty = only decoration)",
+    "noteHint": "Such as: a shop receipt, 1:12 in the morning, one slice of cake",
+    "as": "Read from",
+    "kind": {
+      "look": "Noticed",
+      "paper": "Paper",
+      "phone": "Phone message"
+    },
+    "size": "Size",
+    "turn": "Tilt",
+    "flip": "Mirror",
+    "shadow": "Shadow on the floor",
+    "noShadow": "Hangs or lies flat",
+    "remove": "Take away",
+    "move": "Move {{name}}"
+  },
+  "show": {
+    "label": "Hold something up while speaking",
+    "pick": "Pick a thing",
+    "change": "Change",
+    "none": "Show nothing"
+  },
+  "phone": {
+    "fill": "📱 Fill a phone",
+    "has": "📱 Edit the phone",
+    "drop": "Take the phone out",
+    "heading": "What is on this phone?",
+    "somebody": "Somebody",
+    "owner": "Whose phone is it?",
+    "code": "Four-digit code (empty = unlocked)",
+    "hint": "Hint on the lock screen",
+    "chats": "Chats",
+    "talkHint": "One message a line. Start with > when the owner wrote it, and put the time in square brackets at the end if you like.",
+    "with": "With",
+    "talk": "Messages",
+    "talkExample": "Where are you? [22:09]\n> At the library [22:10]\nThen what is that sizzling?",
+    "photos": "Photos",
+    "photoText": "Written under it",
+    "at": "When",
+    "calls": "Calls",
+    "kind": "Kind of call",
+    "call": {
+      "in": "Incoming",
+      "out": "Outgoing",
+      "missed": "Missed"
+    },
+    "notes": "Notes",
+    "title": "Title",
+    "noteText": "It says",
+    "add": "+ Add: {{what}}",
+    "remove": "Remove {{what}}",
+    "tryLock": "Try the lock as a player",
+    "skipLock": "Skip the lock"
+  },
+  "item": {
+    "hint": "What players get from somebody, or find hidden inside something. It does not lie in the scene",
+    "add": "+ Add an item",
+    "tool": "Is it a tool?",
+    "noTool": "Just a thing",
+    "how": "How to use it (empty = our words)",
+    "from": "How players get it",
+    "nowhere": "Nobody can get this yet. In a scene, let somebody give it or hide it in something",
+    "byWho": "From {{name}}",
+    "inThing": "Hidden in {{name}}",
+    "kind": {
+      "light": "🔦 Lights up",
+      "uv": "🟣 Purple light",
+      "look": "🔍 Looks closely",
+      "dust": "🖌 Fingerprints",
+      "open": "🗝 Unlocks",
+      "force": "🔧 Forces open",
+      "listen": "👂 Listens",
+      "spirit": "👻 Finds ghosts"
+    }
+  },
+  "hidden": {
+    "needsItem": "Hide something in here? Add an item first",
+    "gives": "What is hidden in it",
+    "nothing": "Nothing",
+    "lock": "How players find it",
+    "by": {
+      "look": "With a second look",
+      "tool": "With a tool or key",
+      "code": "With a 4-digit code"
+    },
+    "with": "What it takes",
+    "code": "4-digit code",
+    "hint": "Hint while it is closed",
+    "hintExample": "e.g. A tiny keyhole, like on a music box"
+  },
+  "deal": {
+    "heading": "Give, swap or sell",
+    "hint": "Characters can give, swap or sell things, or hand them over once they are talked into it",
+    "add": "+ Add a deal",
+    "who": "With whom",
+    "gives": "What the player gets",
+    "givesNothing": "No item (only a hint or an answer)",
+    "how": "How it happens",
+    "byTap": "With a tap",
+    "byTalk": "By talking them into it",
+    "wants": "What the player hands over",
+    "wantsNothing": "Nothing",
+    "price": "Paid from which meter",
+    "free": "Free",
+    "amount": "How much",
+    "reply": "What they say then",
+    "replyHint": "e.g. Take it, but you did not get it from me",
+    "needs": "Offered when (empty = always)",
+    "remove": "Remove this deal"
+  },
+  "walk": {
+    "heading": "Can players walk around?",
+    "held": "They stay in this scene",
+    "free": "They come and go freely",
+    "hint": "Scenes to walk between appear on the player's map",
+    "alone": "Players need at least 2 of these scenes to have somewhere to go",
+    "full": "The map is full",
+    "needs": "Open when (empty = always)"
   }
 }

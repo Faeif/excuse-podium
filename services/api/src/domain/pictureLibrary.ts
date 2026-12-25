@@ -5,6 +5,7 @@ import type { OwnThings } from './making.ts'
 
 const nameOf = (id: string) => {
   const [kind, ...rest] = id.replace(/\.neutral$/, '').split('.')
+  if (kind === 'prop') return (library.prop as Record<string, string>)[rest.join('-')]
   const names: Record<string, string> = kind === 'backdrop' ? library.backdrop : library.character
   return names[kind === 'backdrop' ? rest.join('-') : [kind, ...rest].join('-')]
 }
@@ -17,12 +18,14 @@ const list = (pattern: RegExp) =>
 
 const CHARACTERS = list(/^(cast\..+\.neutral|character\..+|avatar\..+)$/)
 const PLACES = list(/^backdrop\./)
+const THINGS = list(/^prop\./)
 
 /** Every picture there is for somebody's stories: the game's, and those they brought. */
 export interface PictureShelf {
   has: (id: string) => boolean
   characters: string
   places: string
+  things: string
   clips: string
   /** Only what they brought, or an empty text. */
   own: string
@@ -47,6 +50,7 @@ export function shelfWith({ pictures: own, clips }: OwnThings): PictureShelf {
     has: (id) => Object.hasOwn(manifest, id) || ids.has(id),
     characters: [...characters, CHARACTERS].join('\n'),
     places: [...places, PLACES].join('\n'),
+    things: THINGS,
     clips: films.join('\n'),
     own: [
       ...(characters.length > 0 ? ['As portrait:', ...characters] : []),
