@@ -83,23 +83,27 @@ function MadeStory({ slug, story }: { slug: string; story: Poster }) {
       credit={
         story.artists.length > 0 ? t('made.artists', { names: story.artists.join(', ') }) : null
       }
+      by={
+        <>
+          <StandingBar slug={slug} />
+          {story.basedOn && (
+            <Link
+              href={`/s/${story.basedOn.slug}`}
+              className="flex min-h-11 items-center text-label text-cream-dim underline"
+            >
+              {t('made.basedOn', { title: story.basedOn.title })}
+            </Link>
+          )}
+        </>
+      }
+      after={
+        <>
+          <MadeShelf title={t('wall.more')} without={slug} />
+          <ReportStory slug={slug} />
+        </>
+      }
     >
       {story.adult ? <AgeGate here={`/s/${slug}`}>{links}</AgeGate> : links}
-      {story.basedOn && (
-        <Link
-          href={`/s/${story.basedOn.slug}`}
-          className="flex min-h-11 basis-full items-center text-label text-cream-dim underline"
-        >
-          {t('made.basedOn', { title: story.basedOn.title })}
-        </Link>
-      )}
-      <StandingBar slug={slug} className="max-w-3xl" />
-      <div className="basis-full">
-        <ReportStory slug={slug} />
-      </div>
-      <div className="min-w-0 basis-full pt-6">
-        <MadeShelf title={t('wall.more')} without={slug} />
-      </div>
     </StoryPoster>
   )
 }

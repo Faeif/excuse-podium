@@ -10,6 +10,7 @@ import {
   StoryListing,
   StoryStanding,
 } from '@ep/contracts'
+import { loadPenNames } from '@ep/scenarios'
 import { Hono } from 'hono'
 import { Pool } from 'pg'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
@@ -310,6 +311,46 @@ describe.skipIf(!local)('the public page of stories people made', () => {
     expect(await standing(slug, player)).toMatchObject({ hearts: 1, isHearted: true })
     expect(await standing(slug, creator)).toMatchObject({ isHearted: false, isMine: true })
     expect((await call(player, 'GET', `shared-stories/${randomUUID()}/standing`)).status).toBe(404)
+  })
+
+  test('a pen name of the team is followed and liked like anybody, but takes no presents', async () => {
+    const [pen] = loadPenNames()
+    const story = pen?.stories[0]
+    const at = `creators/${pen?.id}`
+    const open = async (user = '', locale = 'th') =>
+      CreatorPage.parse(await (await call(user, 'GET', `${at}?locale=${locale}`)).json())
+    const before = await open()
+    expect(before).toMatchObject({ name: pen?.nameTh, isMine: false, gift: null, stories: [] })
+    expect((await open('', 'en')).name).toBe(pen?.nameEn)
+
+    expect((await call('', 'PUT', `${at}/follow`)).status).toBe(401)
+    expect((await call('', 'PUT', `catalog/${story}/heart`)).status).toBe(401)
+    for (const _ of [1, 2]) {
+      await call(player, 'PUT', `${at}/follow`)
+      await call(player, 'PUT', `catalog/${story}/heart`)
+    }
+    const after = { followers: before.followers + 1, hearts: before.hearts + 1, isFollowing: true }
+    expect(await open(player)).toMatchObject(after)
+    expect(await (await call(player, 'GET', 'followed-pen-names')).json()).toEqual([pen?.id])
+    const shown = StoryStanding.parse(
+      await (await call(player, 'GET', `catalog/${story}/standing?locale=th`)).json(),
+    )
+    expect(shown).toMatchObject({ isHearted: true, isFollowing: true, isMine: false, gift: null })
+    expect(shown.creator).toMatchObject({ id: pen?.id, followers: after.followers })
+    const ranked = CreatorRanking.parse(await (await call('', 'GET', 'creators?locale=th')).json())
+    expect(ranked.find(({ id }) => id === pen?.id)?.stories).toBe(pen?.stories.length)
+
+    const gift = await app.request(`/api/${at}/gift`, {
+      method: 'POST',
+      headers: { user: player, 'x-idempotency-key': randomUUID() },
+    })
+    expect(gift.status).toBe(404)
+    expect((await call('', 'GET', 'catalog/nothing/standing?locale=th')).status).toBe(404)
+    expect((await call(player, 'PUT', 'catalog/nothing/heart')).status).toBe(404)
+    await call(player, 'DELETE', `catalog/${story}/heart`)
+    expect((await open(player)).hearts).toBe(before.hearts)
+    await deleteAllUserAccountData(pool, player)
+    expect(await open()).toMatchObject({ followers: before.followers, hearts: before.hearts })
   })
 
   test('a present is paid with bought coins, once, and most of it arrives', async () => {

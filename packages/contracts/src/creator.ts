@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { cleanSingleLineText } from './player.ts'
+import { AssetId, Slug } from './scenario.ts'
 import { ListedStory } from './storyListing.ts'
 
 export const CREATOR_LIMITS = { name: 24, greeting: 120 } as const
@@ -16,6 +17,27 @@ export const CreatorProfile = z
   })
   .strict()
 export type CreatorProfile = z.infer<typeof CreatorProfile>
+
+const { name: CreatorName, face: CreatorFace, greeting: CreatorGreeting } = CreatorProfile.shape
+
+/** A name the game's own team writes under. Wherever it stands, it says so. */
+export const PenName = z
+  .object({
+    id: z.uuid(),
+    nameTh: CreatorName,
+    nameEn: CreatorName,
+    face: CreatorFace,
+    /** The place behind them on their page. */
+    home: AssetId,
+    greetingTh: CreatorGreeting,
+    greetingEn: CreatorGreeting,
+    aboutTh: CreatorGreeting,
+    aboutEn: CreatorGreeting,
+    /** Stories of the catalogue and stages for a group. */
+    stories: z.array(Slug).min(1),
+  })
+  .strict()
+export type PenName = z.infer<typeof PenName>
 
 export const OwnCreator = CreatorProfile.extend({ id: z.uuid() }).strict().nullable()
 export type OwnCreator = z.infer<typeof OwnCreator>
@@ -58,6 +80,9 @@ export const StoryStanding = z
   })
   .strict()
 export type StoryStanding = z.infer<typeof StoryStanding>
+
+/** The pen names somebody follows. */
+export const FollowedPenNames = z.array(z.uuid())
 
 export const GiftResult = z.object({ paidBalance: Total }).strict()
 export type GiftResult = z.infer<typeof GiftResult>

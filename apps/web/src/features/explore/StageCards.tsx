@@ -3,6 +3,7 @@ import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { type StageView, stagesIn } from '../../content.ts'
+import { useByline } from '../creators/penNames.ts'
 import { castPortrait } from '../episodes/EpisodeCast.tsx'
 
 const MotionLink = motion.create(Link)
@@ -20,6 +21,7 @@ export function StageCards() {
 
 function StageCard({ stage: { spec, text } }: { stage: StageView }) {
   const { t } = useTranslation()
+  const by = useByline(spec.id)
   const backdrop = spec.backdrop as AssetId
   return (
     <MotionLink
@@ -59,7 +61,8 @@ function StageCard({ stage: { spec, text } }: { stage: StageView }) {
       <h3 className="max-w-3/5 font-display text-title font-black text-balance text-cream">
         {text.title}
       </h3>
-      <p className="text-caption font-bold text-marquee">
+      <p className="line-clamp-1 max-w-3/5 text-caption font-bold text-marquee">{by}</p>
+      <p className="text-caption text-cream-dim">
         {t('episodes.situations', { ns: 'entry', count: spec.situations.length })}
       </p>
     </MotionLink>

@@ -15,8 +15,19 @@ export const SavedStory = z
   .strict()
 export type SavedStory = z.infer<typeof SavedStory>
 
+/** `link`: only people with the link see it. `blocked`: nobody can open it any more. */
+export const LISTING_STATES = ['link', 'waiting', 'listed', 'refused', 'blocked'] as const
+
 export const StoryCard = SavedStory.omit({ draft: true })
-  .extend({ title: z.string(), backdrop: AssetId, updatedAt: z.iso.datetime() })
+  .extend({
+    title: z.string(),
+    backdrop: AssetId,
+    updatedAt: z.iso.datetime(),
+    plays: z.number().int().nonnegative(),
+    hearts: z.number().int().nonnegative(),
+    /** Who can find it, once there is a version of it. */
+    listing: z.enum(LISTING_STATES),
+  })
   .strict()
 export type StoryCard = z.infer<typeof StoryCard>
 

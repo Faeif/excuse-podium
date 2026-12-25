@@ -51,7 +51,10 @@ export function directWords(
   voices: StoryVoices,
   { manner, lastTag }: { manner?: Way['tone'] | undefined; lastTag?: string | undefined } = {},
 ): { text: string; tag?: string | undefined } | null {
-  const parts = partsOf(say)
+  const written = partsOf(say)
+  // All a storyteller does is tell, so a line that is only scenery is theirs to read.
+  const isScenery = !who && written.every(({ kind }) => kind === 'done')
+  const parts = isScenery ? written.map((part) => ({ ...part, kind: 'said' as const })) : written
   const said = parts.filter(({ kind }) => kind === 'said').map(({ text }) => wordsOnly(text))
   if (!/[\p{L}\p{N}]/u.test(said.join(''))) return null
   const chosen = tagsOf(stage?.voice ?? {}, voices)

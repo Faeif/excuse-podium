@@ -5,6 +5,8 @@ import { Link, useLocation, useSearchParams } from 'wouter'
 import { pickLocale } from '../components/StageLorePanels.tsx'
 import { useCatalog } from '../features/catalog/useCatalog.ts'
 import { MadeShelf } from '../features/community/MadeShelf.tsx'
+import { FollowedShelf } from '../features/creators/FollowedShelf.tsx'
+import { penNameOfStory } from '../features/creators/penNames.ts'
 import { FOR_YOU, GenreRail, genrePath, WITH_FRIENDS } from '../features/explore/GenreRail.tsx'
 import { CreatorsShelf, PopularShelf } from '../features/explore/PeopleShelves.tsx'
 import { LaterShelf, Shelf } from '../features/explore/Shelf.tsx'
@@ -118,10 +120,11 @@ function Stories({
   if (wanted) {
     const needle = wanted.trim().toLowerCase()
     const found = shelves.all.filter(
-      ({ titleTh, titleEn, hookTh, hookEn, leadNameTh, leadNameEn }) =>
-        [titleTh, titleEn, hookTh, hookEn, leadNameTh, leadNameEn].some((text) =>
-          text.toLowerCase().includes(needle),
-        ),
+      ({ id, titleTh, titleEn, hookTh, hookEn, leadNameTh, leadNameEn }) => {
+        const { nameTh = '', nameEn = '' } = penNameOfStory(id) ?? {}
+        const texts = [titleTh, titleEn, hookTh, hookEn, leadNameTh, leadNameEn, nameTh, nameEn]
+        return texts.some((text) => text.toLowerCase().includes(needle))
+      },
     )
     return (
       <StoryGrid title={t('pages.explore.found', { wanted })} items={found} seasons={seasons} />
@@ -184,9 +187,7 @@ function ForYou({
         />
       )}
       {unfinished.length > 0 && <Shelf title={t('pages.explore.goOn')}>{cards(unfinished)}</Shelf>}
-      {session?.user && (
-        <MadeShelf title={t('creator.fromFollowed', { ns: 'create' })} following="1" />
-      )}
+      {session?.user && <FollowedShelf catalog={catalog} />}
       <Shelf title={t('pages.explore.forYou')} hint={t('pages.explore.forYouHint')}>
         {cards(forYou)}
       </Shelf>
@@ -201,7 +202,7 @@ function ForYou({
           {cards(because.items)}
         </Shelf>
       )}
-      <MadeShelf />
+      <MadeShelf withCreate />
       <CreatorsShelf />
       <LaterShelf>
         <Shelf title={t('pages.explore.easy')} hint={t('pages.explore.easyHint')}>

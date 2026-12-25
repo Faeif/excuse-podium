@@ -6,6 +6,7 @@ import {
   listCatalogSummaries,
   toPublicCatalogEpisode,
 } from '../../../packages/scenarios/src/catalog.ts'
+import { loadPenNames } from '../../../packages/scenarios/src/penNames.ts'
 
 const CREATOR = '88888888-8888-4888-8888-888888888888'
 const slugAt = (index: number) => `77777777-7777-4777-8777-${String(index).padStart(12, '0')}`
@@ -199,6 +200,100 @@ test('a creator changes their own page', async ({ page }) => {
   await page.getByRole('button', { name: 'บันทึก' }).click()
   await expect(page.getByRole('heading', { name: 'ป้าข้างบ้าน', level: 1 })).toBeVisible()
   expect(saved).toMatchObject({ name: 'ป้าข้างบ้าน', face: page0.face, pinned: page0.pinned })
+})
+
+test('a pen name of the team has a page like anybody, says whose it is, and takes no presents', async ({
+  page,
+}) => {
+  const sent = await serve(page)
+  await serveCatalog(page)
+  const pen = loadPenNames().toSorted((a, b) => b.stories.length - a.stories.length)[0]
+  const story = items.find(({ id }) => pen?.stories.includes(id))
+  if (!pen || !story) throw new Error('no pen name with a story')
+  const by = { id: pen.id, name: pen.nameTh, face: pen.face, greeting: pen.greetingTh }
+  await page.route('**/api/catalog/*/standing**', (route) =>
+    route.fulfill({
+      json: { ...standing, creator: { ...by, followers: 0 }, hearts: 0, gift: null },
+    }),
+  )
+  await page.route('**/api/catalog/*/heart', (route) => {
+    sent.push(`${route.request().method()} heart`)
+    return route.fulfill({ status: 204 })
+  })
+  const totals = { pinned: null, followers: 0, plays: 3, hearts: 1, gift: null, stories: [] }
+  await page.route(`**/api/creators/${pen.id}?**`, (route) =>
+    route.fulfill({ json: { ...by, ...totals, isFollowing: false, isMine: false } }),
+  )
+  await page.route(`**/api/creators/${pen.id}/follow`, (route) => route.fulfill({ status: 204 }))
+
+  await page.goto(`/episodes?lang=th&q=${encodeURIComponent(pen.nameTh)}`)
+  await expect(page.getByText(`โดย ${pen.nameTh} ✓`).first()).toBeVisible()
+  await shot(page, 'by-cards')
+  await page.goto(`/stories/${story.id}?lang=th`)
+  const bar = page.getByRole('region', { name: 'สร้างโดย' })
+  await expect(bar.getByText('สร้างโดย ทีมงาน ✓')).toBeVisible()
+  await expect(bar.getByRole('button', { name: /เลี้ยงชานม/ })).toHaveCount(0)
+  await bar.getByRole('button', { name: 'ถูกใจ 0' }).click()
+  await expect(bar.getByRole('button', { name: 'ถูกใจ 1' })).toBeVisible()
+  expect(sent).toEqual(['PUT heart'])
+  await shot(page, 'pen-story')
+  await fitsTheScreen(page)
+
+  await bar.getByRole('link', { name: new RegExp(pen.nameTh) }).click()
+  await expect(page.getByRole('heading', { name: pen.nameTh, level: 1 })).toBeVisible()
+  await expect(page.getByText('นามปากกาของทีมงาน ✓')).toBeVisible()
+  const works = page.getByRole('region', { name: `${pen.stories.length} เรื่อง` })
+  await expect(works.getByRole('listitem')).toHaveCount(pen.stories.length)
+  await expect(page.getByRole('button', { name: /เลี้ยงชานม/ })).toHaveCount(0)
+  await page.getByRole('button', { name: 'ติดตาม', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'ติดตามแล้ว' })).toBeVisible()
+  await page.waitForLoadState('networkidle')
+  await shot(page, 'pen-name')
+  await fitsTheScreen(page)
+})
+
+test('a story without a pen name says so, and the first like is asked for', async ({ page }) => {
+  await serve(page)
+  await page.route(`**/api/shared-stories/${SLUG}/standing`, (route) =>
+    route.fulfill({ json: { ...standing, creator: null, hearts: 0 } }),
+  )
+  await page.goto(`/s/${SLUG}?lang=th`)
+  const bar = page.getByRole('region', { name: 'สร้างโดย' })
+  await expect(bar.getByText('คนสร้างยังไม่ได้ตั้งนามปากกา')).toBeVisible()
+  await expect(bar.getByText('ถูกใจเป็นคนแรก')).toBeVisible()
+})
+
+test('my episodes say who can find them and how they do', async ({ page }) => {
+  await serve(page)
+  const card = (index: number, listing: string, version: number | null) => ({
+    id: slugAt(index),
+    slug: slugAt(index),
+    title: `เค้กวันเกิดแม่หายไปตอนที่ ${index}`,
+    backdrop: 'backdrop.dorm-kitchen',
+    finished: true,
+    version,
+    updatedAt: '2026-12-24T00:00:00.000Z',
+    plays: 12,
+    hearts: 3,
+    listing,
+  })
+  await page.route('**/api/my-stories', (route) =>
+    route.fulfill({ json: [card(1, 'listed', 1), card(2, 'link', 1), card(3, 'link', null)] }),
+  )
+  await page.route('**/api/episodes', (route) =>
+    route.fulfill({ json: { episodes: [], history: [], endings: [] } }),
+  )
+  await page.goto('/episodes/mine?lang=th')
+  const rows = page.getByRole('region', { name: 'เรื่องของฉัน' }).getByRole('listitem')
+  await expect(rows.nth(0)).toContainText('อยู่บนหน้ารวม')
+  await expect(rows.nth(0)).toContainText('เล่นแล้ว 12 ครั้ง · ♥ 3')
+  await expect(rows.nth(1)).toContainText('คนมีลิงก์เล่นได้')
+  await expect(rows.nth(2)).toContainText('ฉบับร่าง')
+  await expect(rows.nth(2)).not.toContainText('เล่นแล้ว')
+  await expect(rows.nth(0).getByRole('button', { name: 'แชร์ลิงก์' })).toBeVisible()
+  await expect(rows.nth(2).getByRole('button', { name: 'แชร์ลิงก์' })).toHaveCount(0)
+  await shot(page, 'mine')
+  await fitsTheScreen(page)
 })
 
 test('one story at a time over the whole screen, and answering opens it', async ({ page }) => {

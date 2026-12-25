@@ -1,5 +1,5 @@
 import { CreatorProfile, Locale } from '@ep/contracts'
-import { loadCommunityRules } from '@ep/scenarios'
+import { loadCommunityRules, loadPenNames } from '@ep/scenarios'
 import type { Context, Hono } from 'hono'
 import type { Pool } from 'pg'
 import { z } from 'zod'
@@ -14,6 +14,15 @@ import {
   setFollowing,
   setHeart,
 } from '../adapters/creators.ts'
+import {
+  followedPenNames,
+  penNameOf,
+  rankPenNames,
+  readCatalogStanding,
+  readPenName,
+  setCatalogHeart,
+  setPenNameFollowing,
+} from '../adapters/penNames.ts'
 import { listedStories } from '../adapters/storyListings.ts'
 import type { WalletStore } from '../domain/billing.ts'
 import { checkSafeText } from '../domain/textSafety.ts'
@@ -47,6 +56,7 @@ export function registerCreatorRoutes<E extends { Variables: { requestId: string
   { pool, getUserId, walletStore }: Deps,
 ): void {
   const rules = loadCommunityRules()
+  const penNames = loadPenNames()
   const gift = walletStore ? rules.gift.price : null
   const signedIn = async (c: Context) => {
     const user = await getUserId(c.req.raw)
@@ -66,11 +76,21 @@ export function registerCreatorRoutes<E extends { Variables: { requestId: string
 
   app.get('/api/creators', async (c) => {
     c.header('Cache-Control', FOR_A_MINUTE)
-    return c.json(await rankCreators(pool, localeOf(c), rules))
+    const locale = localeOf(c)
+    const [players, ours] = await Promise.all([
+      rankCreators(pool, locale, rules),
+      rankPenNames(pool, penNames, locale),
+    ])
+    return c.json([...players, ...ours].slice(0, rules.creatorsShown))
   })
   app.get('/api/creators/:id', async (c) => {
     const creator = uuidOf(c, 'id')
     const user = await getUserId(c.req.raw)
+    const pen = penNames.find(({ id }) => id === creator)
+    if (pen) {
+      const page = await readPenName(pool, pen, localeOf(c), user)
+      return c.json({ ...page, gift: null, stories: [] })
+    }
     const page = await readCreator(pool, creator, user)
     const withAdult = await isAdult(pool, user)
     const wanted = { locale: localeOf(c), after: null, withAdult, sort: 'new', creator } as const
@@ -78,7 +98,9 @@ export function registerCreatorRoutes<E extends { Variables: { requestId: string
     return c.json({ ...page, gift, stories })
   })
   app.on(['PUT', 'DELETE'], '/api/creators/:id/follow', async (c) => {
-    await setFollowing(pool, uuidOf(c, 'id'), await signedIn(c), c.req.method === 'PUT')
+    const creator = uuidOf(c, 'id')
+    const follow = penNames.some(({ id }) => id === creator) ? setPenNameFollowing : setFollowing
+    await follow(pool, creator, await signedIn(c), c.req.method === 'PUT')
     return c.body(null, 204)
   })
   app.post('/api/creators/:id/gift', async (c) => {
@@ -107,6 +129,21 @@ export function registerCreatorRoutes<E extends { Variables: { requestId: string
   })
   app.on(['PUT', 'DELETE'], '/api/shared-stories/:slug/heart', async (c) => {
     await setHeart(pool, uuidOf(c, 'slug'), await signedIn(c), c.req.method === 'PUT')
+    return c.body(null, 204)
+  })
+  app.get('/api/followed-pen-names', async (c) =>
+    c.json(await followedPenNames(pool, await signedIn(c))),
+  )
+  app.get('/api/catalog/:id/standing', async (c) => {
+    const story = c.req.param('id')
+    const pen = penNameOf(penNames, story)
+    const user = await getUserId(c.req.raw)
+    return c.json(await readCatalogStanding(pool, pen, story, localeOf(c), user))
+  })
+  app.on(['PUT', 'DELETE'], '/api/catalog/:id/heart', async (c) => {
+    const story = c.req.param('id') as string
+    penNameOf(penNames, story)
+    await setCatalogHeart(pool, story, await signedIn(c), c.req.method === 'PUT')
     return c.body(null, 204)
   })
   app.get('/api/popular-stories', async (c) => {

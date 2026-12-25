@@ -1,11 +1,9 @@
 import { z } from 'zod'
 import { CatalogSeasonId } from './catalog.ts'
 import { CreatedStory } from './createdStory.ts'
-import { StoryPoster } from './createdStoryApi.ts'
+import { LISTING_STATES, StoryPoster } from './createdStoryApi.ts'
 import { cleanSingleLineText } from './player.ts'
 
-/** `link`: only people with the link see it. `blocked`: nobody can open it any more. */
-export const LISTING_STATES = ['link', 'waiting', 'listed', 'refused', 'blocked'] as const
 export const REPORT_KINDS = [
   'sexual',
   'violent',
