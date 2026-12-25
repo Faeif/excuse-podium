@@ -38,7 +38,7 @@ export interface RunoffStageProps {
   stageTitle: string
   clockOffsetMs: number
   turnResultsBySeat: Record<number, TurnResponse>
-  onAdvanceToResults: () => void
+  onAdvanceToResults?: (() => void) | undefined
 }
 
 export function RunoffStage({
@@ -60,9 +60,11 @@ export function RunoffStage({
       footer={
         <>
           <p className="text-lead text-cream-dim">{t('runoff.voteHint')}</p>
-          <Button size="lg" onClick={onAdvanceToResults}>
-            {t('runoff.toResultsCta')}
-          </Button>
+          {onAdvanceToResults && (
+            <Button size="lg" onClick={onAdvanceToResults}>
+              {t('runoff.toResultsCta')}
+            </Button>
+          )}
         </>
       }
     >

@@ -96,7 +96,7 @@ test('a viewer sends a line with one tap, then waits before the next', async ({ 
     return route.fulfill({ status: 201, json: { text: 'โคตรแถ!', cooldownSeconds: 2 } })
   })
   await openPhone(page, viewer)
-  const bar = page.getByRole('region', { name: 'แซวขึ้นจอใหญ่' })
+  const bar = page.getByRole('region', { name: 'แซวขึ้นเวที' })
   const shout = bar.getByRole('button', { name: 'โคตรแถ!' })
   await shout.click()
   await expect(bar.getByText('ขึ้นจอแล้ว!')).toBeVisible()
@@ -115,7 +115,7 @@ test('a blocked line stays in the box so the viewer can change it', async ({ pag
     route.fulfill({ status: 422, json: { error: 'BAD_REQUEST' } }),
   )
   await openPhone(page, viewer)
-  const box = page.getByRole('textbox', { name: 'แซวขึ้นจอใหญ่' })
+  const box = page.getByRole('textbox', { name: 'แซวขึ้นเวที' })
   await box.fill('คำไม่ดี')
   await box.press('Enter')
   await expect(page.getByText('คำนี้ขึ้นจอไม่ได้ ลองเปลี่ยนดู')).toBeVisible()
@@ -125,5 +125,5 @@ test('a blocked line stays in the box so the viewer can change it', async ({ pag
 test('the speaker getting ready is not asked to comment', async ({ page }) => {
   await openPhone(page, speaker)
   await expect(page.getByRole('heading', { name: 'เตรียมตัวก่อนอัด' })).toBeVisible()
-  await expect(page.getByRole('region', { name: 'แซวขึ้นจอใหญ่' })).toHaveCount(0)
+  await expect(page.getByRole('region', { name: 'แซวขึ้นเวที' })).toHaveCount(0)
 })

@@ -9,9 +9,12 @@ import {
   JoinRoomRequest,
   JoinRoomResponse,
   type Locale,
+  OWN_SCREEN_SPEAKERS,
   type PartyStory,
   type Player,
+  ROOM_PEOPLE,
   RoomCode,
+  type RoomDoor,
   type RoomSnapshot,
   SharedEpisode,
   type SSEEvent,
@@ -20,8 +23,10 @@ import {
 } from '@ep/contracts'
 import { catalogRoomEpisode } from '@ep/scenarios'
 import type { Hono } from 'hono'
+import type { OpenRoomIndex } from '../adapters/openRooms.ts'
 import type { RedisRoomStore } from '../adapters/pubsub.ts'
 import { prepareDisplayName } from '../domain/displayName.ts'
+import { isFull, withFreedSeats } from '../domain/roomPeople.ts'
 import { openStory, type StoryMaps } from '../domain/roomStory.ts'
 import {
   extractBearerToken,
@@ -39,6 +44,7 @@ export type RoomRouteDeps = {
   getHostSession: (req: Request) => Promise<HostSession | null>
   defaultRules?: GameRules
   maxPlayersPerRoom?: number
+  openRooms?: OpenRoomIndex
   createRateLimitPerMin?: number
   joinRateLimitPerMin?: number
   findEpisode?: (shareSlug: string) => Promise<CustomEpisode | null>
@@ -78,6 +84,24 @@ function loadOfficialStageIds(): Set<string> {
     .map((entry) => entry.name)
   cachedOfficialStageIds = new Set(ids)
   return cachedOfficialStageIds
+}
+
+/** Together but apart, everybody speaks at once, so nobody sits through the others' turns. */
+function paceOf(asked: CreateRoomRequest, rules: GameRules) {
+  const isApart = asked.mode === 'online'
+  return {
+    flow: asked.flow ?? rules.flow,
+    turnOrder: asked.turnOrder ?? (isApart ? 'together' : rules.turnOrder),
+    ...(isApart && {
+      defendantsPerRound: Math.min(asked.maxPeople ?? OWN_SCREEN_SPEAKERS, OWN_SCREEN_SPEAKERS),
+    }),
+  }
+}
+
+function doorOf({ mode, maxPeople, isListed }: CreateRoomRequest): RoomDoor | undefined {
+  if (mode !== 'online' && maxPeople === undefined && !isListed) return undefined
+  const standard = mode === 'online' ? OWN_SCREEN_SPEAKERS : ROOM_PEOPLE.max
+  return { maxPeople: maxPeople ?? standard, isListed: isListed ?? false, isLocked: false }
 }
 
 export function extractClientIp(req: Request): string {
@@ -147,6 +171,7 @@ function buildInitialSnapshot(params: {
   mode: 'party' | 'solo' | 'online'
   hostUserId: string
   rules: GameRules
+  door: RoomDoor | undefined
   nowMs: number
 }): RoomSnapshot {
   return {
@@ -155,6 +180,7 @@ function buildInitialSnapshot(params: {
     locale: params.locale,
     stageId: params.stageId,
     ...(params.customEpisode && { customEpisode: params.customEpisode }),
+    ...(params.door && { door: params.door }),
     phase: 'LOBBY',
     seq: 1,
     serverNow: params.nowMs,
@@ -220,6 +246,7 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
       ? null
       : await loadCreatedEpisode(deps, parsed.data.stageId, parsed.data.locale)
 
+    const door = doorOf(parsed.data)
     const nowMs = Date.now()
     for (let attempt = 0; attempt < CREATE_CODE_ATTEMPTS; attempt++) {
       const code = generateRoomCode()
@@ -232,9 +259,9 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
         hostUserId: hostSession.userId,
         rules: {
           ...withRoomScoring(rules, parsed.data.scoring ?? STANDARD_SCORING),
-          flow: parsed.data.flow ?? rules.flow,
-          turnOrder: parsed.data.turnOrder ?? rules.turnOrder,
+          ...paceOf(parsed.data, rules),
         },
+        door,
         nowMs,
       })
       const snapshot =
@@ -242,6 +269,7 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
           ? await openStory(room, created.map, deps.storyMaps.speak)
           : room
       if (await deps.store.createRoom(snapshot, created?.directorNotes)) {
+        if (door?.isListed) await deps.openRooms?.setListed(code, true)
         return c.json({ roomCode: code, snapshot }, 201)
       }
     }
@@ -336,11 +364,18 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
     }
     const parsed = JoinRoomRequest.safeParse(rawBody)
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
+    const { deviceId } = parsed.data
+    if (deviceId && (await deps.store.isPlayerKicked(code, deviceId))) {
+      throw new AppError(403, 'ROOM_KICKED')
+    }
 
     for (let attempt = 0; attempt < JOIN_CAS_ATTEMPTS; attempt++) {
-      const snapshot = await deps.store.getSnapshot(code)
-      if (!snapshot) throw new AppError(404, 'ROOM_NOT_FOUND')
-      if (snapshot.phase === 'CLOSED') throw new AppError(409, 'INVALID_PHASE')
+      const saved = await deps.store.getSnapshot(code)
+      if (!saved) throw new AppError(404, 'ROOM_NOT_FOUND')
+      if (saved.phase === 'CLOSED') throw new AppError(409, 'INVALID_PHASE')
+      if (saved.door?.isLocked) throw new AppError(403, 'ROOM_LOCKED')
+      if (isFull(saved)) throw new AppError(409, 'ROOM_FULL')
+      const snapshot = withFreedSeats(saved)
 
       const nameRes = prepareDisplayName(
         parsed.data.displayName,
@@ -363,6 +398,7 @@ export function registerRoomRoutes<E extends { Variables: { requestId: string } 
         ...(parsed.data.avatarId ? { avatarId: parsed.data.avatarId } : {}),
         wantsStage: parsed.data.preferredRole === 'defendant',
       }
+      if (deviceId) await deps.store.rememberDevice(code, player.id, deviceId)
       const nextSnapshot: RoomSnapshot = {
         ...snapshot,
         seq: snapshot.seq + 1,

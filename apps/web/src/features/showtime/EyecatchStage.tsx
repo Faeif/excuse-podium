@@ -21,7 +21,7 @@ export function EyecatchStage({
   stageView: StageView
   situation?: string
   excuseSeconds: number
-  onSkip: () => void
+  onSkip?: (() => void) | undefined
 }) {
   const { t } = useTranslation('cards')
   const reducedMotion = useReducedMotion()
@@ -45,9 +45,11 @@ export function EyecatchStage({
             'repeating-conic-gradient(from 0deg at 50% 45%, var(--color-cream) 0deg 4deg, transparent 4deg 12deg)',
         }}
       />
-      <Button variant="secondary" className="absolute top-6 right-8 z-20" onClick={onSkip}>
-        {t('chrome.skip')}
-      </Button>
+      {onSkip && (
+        <Button variant="secondary" className="absolute top-6 right-8 z-20" onClick={onSkip}>
+          {t('chrome.skip')}
+        </Button>
+      )}
       <motion.div
         initial={reducedMotion ? false : { x: '-110%', rotate: -6 }}
         animate={{ x: 0, rotate: -6 }}

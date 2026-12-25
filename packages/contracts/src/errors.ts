@@ -8,6 +8,8 @@ export const ApiErrorCode = z.enum([
   'NOT_FOUND',
   'ROOM_NOT_FOUND',
   'ROOM_FULL',
+  'ROOM_LOCKED',
+  'ROOM_KICKED',
   'INVALID_ROOM_TOKEN',
   'QUOTA_EXCEEDED',
   'CONTENT_REFUSED',

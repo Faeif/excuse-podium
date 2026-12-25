@@ -148,7 +148,7 @@
       "submittedVoiceQuoteFallback": "(Voice clip sent · transcribing)",
       "submittedVoiceLabel": "Voice clip sent · {{seconds}}s",
       "submittedTypedLabel": "Sent · AI will voice it on stage!",
-      "submittedLookUpHint": "Look up at the big screen — the AI cast is judging your excuse!"
+      "submittedLookUpHint": "Watch the stage — the AI cast is judging your excuse!"
     },
     "phone": {
       "backdropBackAria": "Back to main stage",
@@ -342,15 +342,15 @@
     "roomSetup": {
       "heading": "Room setup",
       "playModeLabel": "Play Mode",
-      "modeParty": "Whole-room party",
-      "modeOnline": "Online with friends",
+      "modeParty": "One big screen",
+      "modeOnline": "Everyone on their own screen",
       "pickStageLabel": "Choose an episode",
       "launchPreviewCta": "Try Demo",
       "launchLiveCta": "Open the room and show the QR →",
       "creatingLiveCta": "Creating room...",
       "createError": "Could not create the room. Please try again.",
-      "modePartyHint": "Watch one big screen, play on your own phones",
-      "modeOnlineHint": "Play in one room from anywhere"
+      "modePartyHint": "Same room: watch the big screen, play on phones",
+      "modeOnlineHint": "No big screen needed. One phone or computer each is enough."
     },
     "hostRoom": {
       "roomBadge": "Room {{code}}",
@@ -364,9 +364,9 @@
       "roomBadge": "Room {{code}}",
       "phaseLobbyDesc": "Enter your nickname and wait for the host to start.",
       "phaseSabotageDesc": "Jurors are picking must-say and banned words to throw.",
-      "phaseEyecatchDesc": "Read the prompt on the big screen",
+      "phaseEyecatchDesc": "Read the prompt on stage",
       "phaseChallengeDesc": "Defendants are picking their challenges",
-      "phaseRunoffDesc": "Too close to call. The jury is voting, watch the big screen",
+      "phaseRunoffDesc": "Too close to call. The jury is voting, watch the stage",
       "phaseShowtimeDesc": "Send live reactions and vote on the stage performance.",
       "phaseSyncingDesc": "Syncing with the main stage...",
       "lastSubmit": "Last submitted: “{{text}}”",
@@ -424,7 +424,7 @@
       "forYou": "For you",
       "forYouHint": "A new mix every day",
       "friends": "Play with friends",
-      "friendsHint": "Put it on a big screen and let friends join on their phones",
+      "friendsHint": "Everyone on their own screen, or together around a big one",
       "playNow": "Play now →",
       "shuffle": "Another one",
       "goOn": "Pick up where you left off",

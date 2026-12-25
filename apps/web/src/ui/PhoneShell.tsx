@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
 
 export interface PhoneShellProps {
+  /** On a small screen something else already fills most of the height. */
+  isBelowStage?: boolean
   backgroundUrl?: string | null
   topBanner?: ReactNode
   children: ReactNode
@@ -10,9 +12,16 @@ export interface PhoneShellProps {
  * Full-bleed edge-to-edge mobile shell matching Purist Node-P8do1ls (zero cramped boxes).
  * Uses `min-h-dvh` so mobile Safari / LINE browser chrome never hides bottom controls.
  */
-export function PhoneShell({ backgroundUrl = null, topBanner = null, children }: PhoneShellProps) {
+export function PhoneShell({
+  backgroundUrl = null,
+  topBanner = null,
+  isBelowStage = false,
+  children,
+}: PhoneShellProps) {
   return (
-    <div className="relative flex min-h-dvh w-full flex-col overflow-x-hidden bg-ink text-cream">
+    <div
+      className={`relative flex w-full flex-col overflow-x-hidden bg-ink text-cream ${isBelowStage ? 'lg:min-h-dvh' : 'min-h-dvh'}`}
+    >
       {backgroundUrl && (
         <img
           src={backgroundUrl}
