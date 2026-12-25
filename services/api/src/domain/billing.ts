@@ -1,4 +1,5 @@
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto'
+import { Locale } from '@ep/contracts'
 import { z } from 'zod'
 import { normalizePromoCode } from './storyFormat.ts'
 
@@ -993,6 +994,8 @@ export const CheckoutRequestSchema = z
   .object({
     packId: PackId,
     currency: BillingCurrency.default('thb'),
+    /** What the buyer reads, whichever money they pay in. */
+    locale: Locale.default('th'),
     returnPath: z
       .string()
       .trim()

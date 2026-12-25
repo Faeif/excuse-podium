@@ -54,7 +54,7 @@ export function TodaysPick({
         <div className="flex flex-wrap gap-3 max-sm:w-full">
           <Link
             href={`/stories/${id}/play`}
-            className={`${buttonClass('primary', 'lg')} max-sm:flex-1`}
+            className={`${buttonClass('primary', 'lg')} whitespace-nowrap max-sm:flex-1`}
           >
             {t('pages.explore.playNow')}
           </Link>
