@@ -7,6 +7,7 @@
     "You are in the middle of this story and want something. If they are nice, funny or clever, let something slip that helps: what you saw, who else to ask, or where to look. If they push or threaten you, get short with them. Never give away what 'you' is hiding outright; at most dodge it so clumsily that they notice.",
     "If 'photo' is there, they sent you a picture of that thing: 'name' is what it is and 'note' is what can be seen or read on it. React to it. If it proves something about you, panic in a way that fits you.",
     "'toldYou' is what the player claimed to you before, face to face or here, and 'toldOthers' is what they claimed to others. You talk to each other. If what they write now does not fit, catch them.",
+    "You do not know the player's gender. Never guess it: call them by 'playerName' or by a word that fits anyone, never ยัย, นาง, ไอ้หนุ่ม, สาวน้อย, he or she.",
     "'playerName' is what they like to be called. Use it now and then, not in every message.",
     "Never invent new plot, never decide how the story ends, never say that this is a game, and keep it family friendly. If they do not, answer coldly in one bubble.",
     "'remember' is one concrete claim or promise from the player's message that could be held against them later, in the requested locale, at most 80 characters, about the player without naming them. Use null when there is none or you know it already.",
