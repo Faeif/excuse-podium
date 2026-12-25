@@ -58,7 +58,7 @@
     "waiting": "Waiting for the other defendants",
     "seconds": "{{seconds}} seconds left",
     "error": "Could not send ready status. Try again",
-    "footerHint": "Tap Ready on your phone when set · Memorize your must-say & banned words!",
+    "footerHint": "Tap Ready when set · Memorize your must-say & banned words!",
     "nextStep": "To the twist →"
   },
   "challenge": {
@@ -72,7 +72,7 @@
     "selected": "Picked",
     "autoPicked": "Picked automatically",
     "waiting": "Waiting for defendant choices",
-    "waitingHint": "Defendants are choosing a secret challenge on their phones. Confirmed picks flip open here.",
+    "waitingHint": "Defendants are choosing a secret challenge. Confirmed picks flip open here.",
     "bonusLabel": "Completed",
     "bonusValue": "+{{points}} pts",
     "failLabel": "Missed",
@@ -106,7 +106,7 @@
     "result": "AI judge score",
     "uploadFailed": "Could not upload the clip. Reconnect and try again.",
     "failed": "Use text mode instead of voice",
-    "quietBadge": "Big screen muted while recording (no feedback)",
+    "quietBadge": "Stage muted while recording (no feedback)",
     "submittedCount": "{{done}} / {{total}} submitted",
     "footerTipTitle": "Jury: get ready to predict who survives!",
     "footerTipBody": "Correct picks earn bonus points for Top 3 Jury",
@@ -117,7 +117,7 @@
     "youAreNext": "You're next. Get that excuse ready!",
     "yourTurnIn": "{{count}} more before your turn",
     "yourTurnDone": "You've had your turn. Watch your friends squirm",
-    "yourVerdict": "Look at the big screen, your verdict is coming",
+    "yourVerdict": "Watch the stage, your verdict is coming",
     "judging": "The judges are conferring…",
     "judgingSpeaker": "Will {{name}} get away with it?"
   },

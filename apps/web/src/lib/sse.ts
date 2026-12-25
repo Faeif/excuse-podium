@@ -152,7 +152,9 @@ export function roomStreamReducer(
       }
     }
     case 'player.joined': {
-      const filtered = prevSnap.players.filter((p) => p.id !== ev.player.id)
+      const filtered = prevSnap.players.filter(
+        (p) => p.id !== ev.player.id && (prevSnap.phase !== 'LOBBY' || p.seat !== ev.player.seat),
+      )
       return {
         ...state,
         lastSeq: ev.seq,
@@ -168,9 +170,12 @@ export function roomStreamReducer(
         snapshot: {
           ...prevSnap,
           seq: ev.seq,
-          players: prevSnap.players.map((p) =>
-            p.id === ev.playerId ? { ...p, connected: false } : p,
-          ),
+          players:
+            prevSnap.phase === 'LOBBY' && ev.reason !== 'disconnect'
+              ? prevSnap.players.filter((p) => p.id !== ev.playerId)
+              : prevSnap.players.map((p) =>
+                  p.id === ev.playerId ? { ...p, connected: false } : p,
+                ),
         },
       }
     case 'player.ready':

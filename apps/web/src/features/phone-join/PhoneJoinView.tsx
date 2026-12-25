@@ -12,6 +12,7 @@ import { Link } from 'wouter'
 import { BrandLogo } from '../../ui/BrandLogo.tsx'
 import { Input } from '../../ui/Field.tsx'
 import { Button, buttonClass, Card, Sticker, Toast } from '../../ui/index.ts'
+import { deviceId } from '../apart/deviceId.ts'
 import { PhoneWaitingView } from './PhoneWaitingView.tsx'
 
 export interface PhoneJoinViewProps {
@@ -47,6 +48,8 @@ const ROOM_CHECK_TIMEOUT_MS = 5000
 
 const KNOWN_ERROR_CODES = new Set([
   'ROOM_FULL',
+  'ROOM_LOCKED',
+  'ROOM_KICKED',
   'ROOM_NOT_FOUND',
   'RATE_LIMITED',
   'BAD_REQUEST',
@@ -209,6 +212,7 @@ export function PhoneJoinView({
           displayName: nickname.trim(),
           preferredRole,
           avatarId: selectedAvatarId,
+          deviceId: deviceId(),
         }),
       })
       if (!res.ok) {

@@ -1,10 +1,11 @@
-import { compareScores, RoomCode, type RoomSnapshot, type SSEEvent } from '@ep/contracts'
+import { compareScores, RoomCode, type RoomSnapshot } from '@ep/contracts'
 import type { Hono } from 'hono'
 import type { Pool } from 'pg'
 import { z } from 'zod'
 import { withMatchScope } from '../adapters/postgres.ts'
 import type { RedisRoomStore } from '../adapters/pubsub.ts'
 import { type PublishResult, publishGameEnded, scoreToTenScale } from '../adapters/pubsubPublish.ts'
+import { depart } from '../domain/departure.ts'
 import { extractBearerToken, verifyPlayerToken } from '../domain/roomToken.ts'
 import { AppError } from '../lib/errors.ts'
 import type { Logger } from '../lib/logger.ts'
@@ -267,29 +268,8 @@ export function registerResultsRoutes<E extends { Variables: { requestId: string
     const target = snapshot.players.find((p) => p.id === parsed.data.playerId && p.role !== 'host')
     if (!target) throw new AppError(404, 'NOT_FOUND')
 
-    const nowMs = Date.now()
-    const nextSnapshot: RoomSnapshot = {
-      ...snapshot,
-      seq: snapshot.seq + 1,
-      serverNow: nowMs,
-      players: snapshot.players.map((p) => (p.id === target.id ? { ...p, connected: false } : p)),
-    }
-    const event: SSEEvent = {
-      type: 'player.left',
-      roomCode: snapshot.code,
-      seq: nextSnapshot.seq,
-      serverNow: nowMs,
-      playerId: target.id,
-      reason: 'kicked',
-    }
     await deps.store.kickPlayer(snapshot.code, target.id)
-    const committed = await deps.store.commitTransition(
-      snapshot.seq,
-      nextSnapshot,
-      event,
-      snapshot.phaseEndsAt,
-    )
-    if (committed.status !== 'ok') throw new AppError(409, 'INVALID_PHASE')
+    await depart(deps.store, snapshot.code, target.id, 'kicked')
     return c.json({ ok: true, playerId: target.id })
   })
 }

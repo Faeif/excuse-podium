@@ -7,6 +7,7 @@ import { chatPurse } from './adapters/chatPurse.ts'
 import { PostgresClonedVoiceStore } from './adapters/clonedVoices.ts'
 import { capDailySpend } from './adapters/dailySpend.ts'
 import { PostgresDmHistoryStore } from './adapters/dmHistory.ts'
+import { OpenRoomIndex } from './adapters/openRooms.ts'
 import { checkPostgres, createPgPool } from './adapters/postgres.ts'
 import { RedisRoomStore, RoomPubSubHub } from './adapters/pubsub.ts'
 import { checkRedis, createRedisClient, createRedisSubscriberClient } from './adapters/redis.ts'
@@ -33,6 +34,7 @@ const pool = createPgPool(env.DATABASE_URL, logger)
 const redis = createRedisClient(env.REDIS_URL, logger)
 const redisSub = createRedisSubscriberClient(env.REDIS_URL, logger)
 const roomStore = new RedisRoomStore(redis, logger)
+const openRooms = new OpenRoomIndex(redis)
 const pubsubHub = new RoomPubSubHub(redis, redisSub, logger, 250, env.SSE_VOTE_COALESCE_MS)
 const walletStore = new PostgresWalletStore(pool)
 const dmHistoryStore = new PostgresDmHistoryStore(pool)
@@ -81,6 +83,7 @@ const app = createApp({
   roomRealtime: {
     store: roomStore,
     hub: pubsubHub,
+    openRooms,
     roomTokenSecret: env.ROOM_TOKEN_SECRET,
     getHostSession: async (req) => {
       const userId = await getAuthUserId(req)

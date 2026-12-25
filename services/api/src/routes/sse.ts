@@ -7,12 +7,14 @@ import {
 } from '@ep/contracts'
 import type { Hono } from 'hono'
 import { z } from 'zod'
+import type { OpenRoomIndex } from '../adapters/openRooms.ts'
 import {
   formatSseFrame,
   type RedisRoomStore,
   type RoomPubSubHub,
   type SseSubscriber,
 } from '../adapters/pubsub.ts'
+import { comeBack, depart } from '../domain/departure.ts'
 import { applyHostPhaseAction, type HostPhaseAction, markDefendantReady } from '../domain/fsm.ts'
 import { followStory, type StoryMaps } from '../domain/roomStory.ts'
 import {
@@ -36,6 +38,7 @@ export type RoomRealtimeDeps = {
   pingIntervalMs?: number
   maxConnectionsPerIp?: number
   storyMaps?: StoryMaps
+  openRooms?: OpenRoomIndex
 }
 
 const PhaseActionBody = z.discriminatedUnion('kind', [
@@ -70,6 +73,36 @@ function isRoomHost(snapshot: RoomSnapshot, userId: string): boolean {
   return snapshot.players.some((p) => p.role === 'host' && p.id === userId)
 }
 
+/** Apart, nobody sees who walked away, so the room itself keeps track of who is still there. */
+function followPresence(
+  { store, openRooms }: RoomRealtimeDeps,
+  { code, mode, players }: RoomSnapshot,
+  ids: string[],
+) {
+  if (!openRooms || mode !== 'online') return null
+  const hostId = players.find(({ role }) => role === 'host')?.id
+  const quietly = (work: Promise<unknown>) => void work.catch(() => undefined)
+  const stay = () => {
+    for (const id of ids) quietly(openRooms.sayHere(code, id))
+    if (hostId && ids.includes(hostId)) quietly(openRooms.keepListed(code))
+  }
+  const goIfStillAway = async () => {
+    for (const id of ids) {
+      if (!(await openRooms.isHere(code, id))) await depart(store, code, id, 'disconnect')
+    }
+  }
+  return {
+    arrive: () => {
+      stay()
+      for (const id of ids) quietly(comeBack(store, code, id))
+    },
+    stay,
+    leave: () => {
+      setTimeout(() => quietly(goIfStillAway()), (openRooms.presenceSeconds + 1) * 1000).unref()
+    },
+  }
+}
+
 function extractStreamToken(req: Request): string | null {
   const bearer = extractBearerToken(req.headers.get('authorization') ?? undefined)
   if (bearer) return bearer
@@ -80,6 +113,20 @@ function extractStreamToken(req: Request): string | null {
 function extractClientIp(req: Request): string {
   const forwarded = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
   return forwarded || req.headers.get('x-real-ip')?.trim() || 'local'
+}
+
+/** With the host gone, any speaker may start the next round, so nobody is left waiting. */
+function mayStandIn(snapshot: RoomSnapshot, playerId: string, action: HostPhaseAction): boolean {
+  const { mode, phase, players } = snapshot
+  const isWaiting = phase === 'LOBBY' || phase === 'RESULTS'
+  return (
+    mode === 'online' &&
+    isWaiting &&
+    action.kind === 'advance' &&
+    action.targetPhase === undefined &&
+    players.some(({ role, connected }) => role === 'host' && !connected) &&
+    players.some(({ id, role, connected }) => id === playerId && role === 'defendant' && connected)
+  )
 }
 
 async function authenticatePlayer(
@@ -213,13 +260,20 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
     if (!snapshot) throw new AppError(404, 'ROOM_NOT_FOUND')
 
     let subscriberPlayerId: string | undefined
+    const present: string[] = []
     if (hostSession && isRoomHost(snapshot, hostSession.userId)) {
       subscriberPlayerId = hostSession.userId
+      present.push(hostSession.userId)
+      // Apart, the host plays too, on the same page.
+      const own = streamToken ? verifyPlayerToken(streamToken, deps.roomTokenSecret) : null
+      if (own?.roomCode === code) present.push(own.playerId)
     } else {
       const claims = await authenticatePlayer(streamToken, code, deps)
       if (!claims) throw new AppError(401, 'UNAUTHORIZED')
       subscriberPlayerId = claims.playerId
+      present.push(claims.playerId)
     }
+    const presence = followPresence(deps, snapshot, present)
 
     const ip = extractClientIp(c.req.raw)
     const activeForIp = sseCountByIp.get(ip) ?? 0
@@ -275,6 +329,7 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
             if (cur <= 1) sseCountByIp.delete(ip)
             else sseCountByIp.set(ip, cur - 1)
             void deps.hub.unsubscribe(code, subscriber)
+            presence?.leave()
             try {
               controller.close()
             } catch {
@@ -317,9 +372,10 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
             }
           }
           bufferedDuringHandshake.length = 0
+          presence?.arrive()
 
           pingTimer = setInterval(() => {
-            safeEnqueue(':ping\n\n')
+            if (safeEnqueue(':ping\n\n')) presence?.stay()
           }, pingMs)
         },
         cancel() {
@@ -341,7 +397,9 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
   app.post('/api/rooms/:code/phase', async (c) => {
     const code = parseRoomCode(c.req.param('code'))
     const hostSession = await deps.getHostSession(c.req.raw)
-    if (!hostSession) throw new AppError(401, 'UNAUTHORIZED')
+    const token = extractBearerToken(c.req.header('authorization'))
+    const player = token ? await authenticatePlayer(token, code, deps) : null
+    if (!hostSession && !player) throw new AppError(401, 'UNAUTHORIZED')
 
     let rawBody: unknown
     try {
@@ -366,7 +424,8 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
         idempotencyScopeKey: idemKey ? `phase:${idemKey}` : null,
         challengeDeck,
         assertSnapshot: (snap) => {
-          if (!isRoomHost(snap, hostSession.userId)) {
+          const isHost = hostSession !== null && isRoomHost(snap, hostSession.userId)
+          if (!isHost && !(player && mayStandIn(snap, player.playerId, action))) {
             throw new AppError(403, 'FORBIDDEN')
           }
         },
@@ -377,7 +436,8 @@ export function registerRoomSseRoutes<E extends { Variables: { requestId: string
       deps.onResultsReached &&
       !committed.deduplicated
     ) {
-      Promise.resolve(deps.onResultsReached(committed.snapshot, hostSession.userId)).catch(() => {
+      const hostId = committed.snapshot.players.find(({ role }) => role === 'host')?.id ?? ''
+      Promise.resolve(deps.onResultsReached(committed.snapshot, hostId)).catch(() => {
         // Non-blocking persistence: never stall gameplay on PG/PubSub transient failure
       })
     }

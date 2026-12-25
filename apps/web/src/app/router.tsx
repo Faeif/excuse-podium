@@ -19,6 +19,7 @@ const EpisodeDetailPage = lazyPage(
 )
 const EpisodesPage = lazyPage('EpisodesPage', () => import('../pages/EpisodesPage.tsx'))
 const MyEpisodesPage = lazyPage('MyEpisodesPage', () => import('../pages/MyEpisodesPage.tsx'))
+const OpenRoomsPage = lazyPage('OpenRoomsPage', () => import('../pages/OpenRoomsPage.tsx'))
 const HostRoomPage = lazyPage('HostRoomPage', () => import('../pages/HostRoomPage.tsx'))
 const LibraryPage = lazyPage('LibraryPage', () => import('../pages/LibraryPage.tsx'))
 const LoginPage = lazyPage('LoginPage', () => import('../features/entry/LoginPage.tsx'))
@@ -66,6 +67,7 @@ export function AppRouter() {
         <Route path="/s/:slug" component={MadeStoryPage} />
         <Route path="/community" component={CommunityPage} />
         <Route path="/c/:id" component={CreatorPage} />
+        <Route path="/rooms" component={OpenRoomsPage} />
         <Route path="/swipe" component={SwipePage} />
         <Route path="/review" component={ReviewPage} />
         <Route path="/library" component={LibraryPage} />

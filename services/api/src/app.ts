@@ -41,6 +41,7 @@ import { registerPlanRoutes } from './routes/plan.ts'
 import { registerRecordingRoutes } from './routes/recording.ts'
 import { registerRecordingLevelRoute } from './routes/recordingLevel.ts'
 import { persistMatchResults, registerResultsRoutes } from './routes/results.ts'
+import { registerRoomDoorRoutes } from './routes/roomDoor.ts'
 import { registerRoomRoutes } from './routes/rooms.ts'
 import { registerSoloRoutes } from './routes/solo.ts'
 import { type RoomRealtimeDeps, registerRoomSseRoutes } from './routes/sse.ts'
@@ -301,6 +302,8 @@ export function createApp(deps: AppDeps) {
         ? withVoices(ROOM_TOKEN_SECRET)
         : (_map: unknown, { beats }: SoloTurnResponse) => beats,
     }
+    const { openRooms } = deps.roomRealtime
+    if (openRooms) registerRoomDoorRoutes(app, { ...deps.roomRealtime, openRooms })
     registerRoomRoutes(app, {
       ...deps.roomRealtime,
       ...(pool && {

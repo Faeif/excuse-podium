@@ -127,7 +127,7 @@ test('a speaker sees their own result and jurors are not ranked against them', a
 })
 
 for (const [phase, player, text] of [
-  ['EYECATCH', me, 'อ่านโจทย์บนจอใหญ่'],
+  ['EYECATCH', me, 'อ่านโจทย์บนเวที'],
   ['CHALLENGE', juror, 'จำเลยกำลังเลือกชาเลนจ์'],
   ['RUNOFF', me, 'ลูกขุนกำลังโหวตชี้ขาด'],
   ['CLOSED', me, 'ห้องนี้ปิดแล้ว'],
