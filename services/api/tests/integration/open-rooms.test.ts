@@ -117,25 +117,25 @@ describe.runIf(shouldRun)('rooms for people apart', () => {
   test('strangers find a room until it is full, locked or taken off the list', async () => {
     const { code } = await openRoom({ maxPeople: 2 })
     expect(await listed(code)).toMatchObject({ people: 0, maxPeople: 2, isPlaying: false })
-    await joined(code, 'A')
-    const { playerToken } = await joined(code, 'B')
+    await joined(code, 'Ann')
+    const { playerToken } = await joined(code, 'Bob')
     expect(await listed(code)).toBeUndefined()
-    expect(await errorOf(await join(code, 'C'))).toBe('ROOM_FULL')
+    expect(await errorOf(await join(code, 'Cat'))).toBe('ROOM_FULL')
 
     expect((await post(`/api/rooms/${code}/leave`, {}, asPlayer(playerToken))).status).toBe(204)
     expect(await listed(code)).toMatchObject({ people: 1 })
     expect((await post(`/api/rooms/${code}/door`, { isLocked: true }, asHost)).status).toBe(200)
     expect(await listed(code)).toBeUndefined()
-    expect(await errorOf(await join(code, 'C'))).toBe('ROOM_LOCKED')
+    expect(await errorOf(await join(code, 'Cat'))).toBe('ROOM_LOCKED')
 
     await post(`/api/rooms/${code}/door`, { isLocked: false, isListed: false }, asHost)
     expect(await listed(code)).toBeUndefined()
-    expect((await join(code, 'C')).status).toBe(201)
+    expect((await join(code, 'Cat')).status).toBe(201)
   })
 
   test('only the host may change the door', async () => {
     const { code } = await openRoom()
-    const { playerToken } = await joined(code, 'A')
+    const { playerToken } = await joined(code, 'Ann')
     const door = `/api/rooms/${code}/door`
     expect((await post(door, { isLocked: true })).status).toBe(401)
     expect((await post(door, { isLocked: true }, asPlayer(playerToken))).status).toBe(401)
@@ -163,7 +163,7 @@ describe.runIf(shouldRun)('rooms for people apart', () => {
     const { player } = await joined(code, 'Rude')
     const [kick, ...joins] = await Promise.all([
       post(`/api/rooms/${code}/kick`, { playerId: player.id }, asHost),
-      ...['A', 'B', 'C'].map((name) => join(code, name)),
+      ...['Ann', 'Bob', 'Cat'].map((name) => join(code, name)),
     ])
     expect(kick?.status).toBe(200)
     expect(joins.map(({ status }) => status)).toEqual([201, 201, 201])
@@ -172,7 +172,7 @@ describe.runIf(shouldRun)('rooms for people apart', () => {
 
   test('a closed page counts as gone, and a speaker can then start for the host', async () => {
     const { code } = await openRoom()
-    const { player, playerToken } = await joined(code, 'A')
+    const { player, playerToken } = await joined(code, 'Ann')
     const start = () => post(`/api/rooms/${code}/phase`, { kind: 'advance' }, asPlayer(playerToken))
     expect((await start()).status).toBe(403)
 
