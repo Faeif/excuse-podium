@@ -10,6 +10,7 @@ import { TextArea } from '../../ui/Field.tsx'
 import { loginPath } from '../entry/returnPath.ts'
 import { keepIdea } from './chatLog.ts'
 import { useChosenModel } from './ModelPicker.tsx'
+import { ModePicker } from './ModePicker.tsx'
 
 const STUDIO = '/create/new?idea=1'
 
@@ -89,6 +90,7 @@ export function IdeaStart({ offer, signedIn }: { offer: ChatModels | null; signe
           <Button variant="secondary" size="lg" onClick={surprise}>
             {t('idea.surprise')}
           </Button>
+          {offer && <ModePicker />}
           {offer && <Cost offer={offer} />}
         </div>
       </div>

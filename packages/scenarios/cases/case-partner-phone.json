@@ -1,0 +1,894 @@
+{
+  "title": {
+    "th": "แฟนขอดูมือถือ",
+    "en": "Can I See Your Phone?"
+  },
+  "tagline": {
+    "th": "คุณไม่ได้นอกใจ คุณแค่แอบซื้อแหวน แล้วจะแถยังไงดี",
+    "en": "You are not cheating. You bought a ring. Now talk your way out of it."
+  },
+  "synopsis": {
+    "th": "คืนนี้คุณจะขอฝ้ายแต่งงานบนดาดฟ้า แต่ฝ้ายเห็นข้อความจากคนชื่อ \"จอย\" ว่า \"ที่รัก มาลองไซซ์นะ\" เสียก่อน เรื่องนี้กลับด้าน คนที่ต้องซ่อนหลักฐานคือคุณ หาให้เจอก่อนฝ้ายว่ามีอะไรมัดตัวบ้าง แล้วแถให้รอดจนถึงดาดฟ้า",
+    "en": "Tonight you will propose to Fai on the rooftop. Then Fai sees a message from somebody called “Joy”: “Darling, come and try the size.” In this case everything is the other way round: you are the one hiding the evidence. Find whatever gives you away before Fai does, and bluff your way up to the roof."
+  },
+  "mood": "heart",
+  "genre": "s02-romcom-love",
+  "remix": true,
+  "cover": {
+    "who": "fai",
+    "backdrop": "backdrop.parents-living-room",
+    "pose": "shocked-rage"
+  },
+  "cast": [
+    {
+      "id": "fai",
+      "name": {
+        "th": "ฝ้าย แฟนคุณ",
+        "en": "Fai, Your Partner"
+      },
+      "portrait": "cast.rooftop-mookata.mind.neutral",
+      "about": {
+        "th": "แฟนที่คบกันมาห้าปี ฉลาด จับโกหกเก่ง ขี้งอนแต่หายเร็วถ้าโดนทำให้ขำ จำรายละเอียดทุกอย่างได้",
+        "en": "Your partner of five years. Sharp, a born lie detector, quick to sulk and just as quick to laugh it off. Remembers every detail."
+      },
+      "secret": {
+        "th": "ฝ้ายก็แอบซื้อแหวนไว้เหมือนกัน และจะขอคุณแต่งงานคืนนี้ที่ดาดฟ้าเดียวกัน",
+        "en": "Fai has bought a ring too, and is planning to propose tonight on the very same roof."
+      }
+    },
+    {
+      "id": "guy",
+      "name": {
+        "th": "กาย เพื่อนที่เก็บความลับไม่อยู่",
+        "en": "Guy, Who Cannot Keep a Secret"
+      },
+      "portrait": "cast.rooftop-mookata.guy.neutral",
+      "about": {
+        "th": "เพื่อนสนิทของทั้งคู่ ตื่นเต้นง่าย ปากไว หวังดีแต่ทำพังตลอด",
+        "en": "Best friend of you both. Excitable, loose-lipped, means well and ruins everything."
+      },
+      "secret": {
+        "th": "รู้แผนของทั้งสองคน และกำลังจะระเบิดเพราะบอกใครไม่ได้",
+        "en": "Knows both plans, and is about to burst because nobody may be told."
+      }
+    },
+    {
+      "id": "joy",
+      "name": {
+        "th": "จอย ร้านแหวน",
+        "en": "Joy from the Ring Shop"
+      },
+      "portrait": "character.market-auntie",
+      "about": {
+        "th": "เจ้าของร้านแหวน เรียกลูกค้าทุกคนว่าที่รัก ขายเก่ง ส่งข้อความผิดเวลาเสมอ",
+        "en": "Owner of the ring shop. Calls every customer darling, sells like a dream and always texts at the worst moment."
+      },
+      "secret": {
+        "th": "ขายแหวนให้ทั้งสองคนในวันเดียวกัน และเห็นว่าเป็นไซซ์ของกันและกัน",
+        "en": "Sold rings to both of you on the same day, and noticed that they were each other’s size."
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "heart",
+      "label": {
+        "th": "ใจของฝ้าย",
+        "en": "Fai’s Heart"
+      },
+      "start": 0,
+      "goal": 2
+    }
+  ],
+  "scenes": [
+    {
+      "id": "caught",
+      "name": {
+        "th": "ห้องนั่งเล่น หกโมงเย็น",
+        "en": "Living room, 6 PM"
+      },
+      "backdrop": "backdrop.parents-living-room",
+      "things": [
+        {
+          "id": "my-phone",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "มือถือของคุณ",
+            "en": "Your phone"
+          },
+          "x": 44,
+          "y": 64,
+          "size": 6,
+          "phone": {
+            "owner": {
+              "th": "คุณ",
+              "en": "You"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "จอย",
+                  "en": "Joy"
+                },
+                "portrait": "character.market-auntie",
+                "messages": [
+                  {
+                    "text": {
+                      "th": "ที่รัก มาลองไซซ์ได้แล้วนะ",
+                      "en": "Darling, come and try the size"
+                    },
+                    "at": "17:52"
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "อย่าเรียกที่รักสิ เดี๋ยวแฟนเห็น",
+                      "en": "Please don’t call me darling, my partner might see"
+                    },
+                    "at": "17:53"
+                  },
+                  {
+                    "text": {
+                      "th": "ได้เลยที่รัก",
+                      "en": "Of course, darling"
+                    },
+                    "at": "17:53"
+                  }
+                ]
+              },
+              {
+                "with": {
+                  "th": "กาย",
+                  "en": "Guy"
+                },
+                "portrait": "cast.rooftop-mookata.guy.neutral",
+                "messages": [
+                  {
+                    "text": {
+                      "th": "ดาดฟ้าพร้อม ไฟพร้อม หมูกระทะพร้อม กูร้องไห้พร้อม",
+                      "en": "Roof ready, lights ready, barbecue ready, and I am ready to cry"
+                    },
+                    "at": "17:40"
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "ห้ามบอกฝ้ายเด็ดขาด",
+                      "en": "Do NOT tell Fai"
+                    },
+                    "at": "17:41"
+                  },
+                  {
+                    "text": {
+                      "th": "กูเคยหลุดด้วยเหรอ (อย่าตอบ)",
+                      "en": "Have I ever let anything slip? (don’t answer)"
+                    },
+                    "at": "17:42"
+                  }
+                ]
+              }
+            ],
+            "photos": [
+              {
+                "picture": "prop.ring-box",
+                "text": {
+                  "th": "ภาพหน้าจอแหวนที่เลือกไว้",
+                  "en": "Screenshot of the ring you chose"
+                },
+                "at": "12:10"
+              }
+            ],
+            "calls": [
+              {
+                "with": {
+                  "th": "จอย",
+                  "en": "Joy"
+                },
+                "at": "17:55",
+                "kind": "missed"
+              }
+            ],
+            "notes": [
+              {
+                "title": {
+                  "th": "คำขอแต่งงาน ร่างที่ 9",
+                  "en": "Proposal, draft 9"
+                },
+                "text": {
+                  "th": "ห้าปีที่ผ่านมา... (ห้ามพูดเรื่องหมูกระทะ)",
+                  "en": "These five years... (do NOT mention barbecue)"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "ring",
+          "asset": "prop.ring-box",
+          "name": {
+            "th": "กล่องแหวนใต้หมอนอิง",
+            "en": "Ring box behind a cushion"
+          },
+          "x": 66,
+          "y": 56,
+          "size": 5,
+          "note": {
+            "th": "แหวนของคุณ ซ่อนไว้ใต้หมอนอิงห่างจากฝ้ายไปสองคืบ ถ้าฝ้ายนั่งลงเมื่อไร จบกัน",
+            "en": "Your ring, behind a cushion two hands away from Fai. If Fai sits down, it’s over."
+          }
+        },
+        {
+          "id": "receipt",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "ใบเสร็จบนพื้น",
+            "en": "Receipt on the floor"
+          },
+          "x": 31,
+          "y": 93,
+          "size": 7,
+          "note": {
+            "th": "\"ค่าสลักชื่อ 2 ตัวอักษร\" โชคดีที่หมึกจาง อ่านออกแค่คำว่า \"ค่า\"",
+            "en": "“Engraving, 2 letters.” Luckily the ink has faded, and only “En” is still readable."
+          },
+          "flat": true,
+          "as": "paper"
+        },
+        {
+          "id": "bag",
+          "asset": "prop.backpack",
+          "name": {
+            "th": "กระเป๋าของฝ้าย",
+            "en": "Fai’s bag"
+          },
+          "x": 89,
+          "y": 89,
+          "size": 14,
+          "note": {
+            "th": "ซิปเปิดอยู่นิดเดียว เห็นถุงจากร้านของจอย ร้านเดียวกับคุณ เดี๋ยวนะ...",
+            "en": "The zip is open just a crack. There is a bag from Joy’s shop. The same shop as yours. Wait a moment..."
+          }
+        }
+      ],
+      "lines": [
+        {
+          "say": {
+            "th": "จอยคือใคร แล้วทำไมเขาเรียกเธอว่าที่รัก",
+            "en": "Who is Joy, and why are you being called darling?"
+          },
+          "who": "fai",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            },
+            "effects": [
+              {
+                "id": "push"
+              },
+              {
+                "id": "fear"
+              }
+            ],
+            "music": "tense"
+          }
+        },
+        {
+          "say": {
+            "th": "ให้เวลาคิดหนึ่งวิ หมดแล้ว",
+            "en": "You have one second to think. Time’s up."
+          },
+          "who": "fai",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            },
+            "effects": [
+              {
+                "id": "snap"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อธิบายเรื่องจอยให้ฝ้ายฟัง ห้ามหลุดเรื่องแหวน",
+          "en": "Explain Joy to Fai without giving the ring away"
+        },
+        "options": [
+          {
+            "id": "say-pants",
+            "label": {
+              "th": "จอยเป็นช่างตัดกางเกง เรียกทุกคนว่าที่รัก",
+              "en": "Joy is a tailor and calls everyone darling"
+            },
+            "next": "search",
+            "reply": {
+              "say": {
+                "th": "กางเกง? เธอใส่กางเกงขาสั้นตัวเดิมมาสามปี",
+                "en": "Trousers? You’ve worn the same shorts for three years."
+              },
+              "who": "fai",
+              "pose": "facepalm-done"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "say-later",
+            "label": {
+              "th": "ขอเวลาถึงสองทุ่ม แล้วจะเล่าให้ฟังทุกอย่าง",
+              "en": "Give me until eight and I’ll tell you everything"
+            },
+            "next": "search",
+            "reply": {
+              "say": {
+                "th": "สองทุ่ม... ก็ได้ ทำไมต้องสองทุ่มเหมือนกัน",
+                "en": "Eight... fine. Why does it have to be eight as well?"
+              },
+              "who": "fai",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "fai",
+          "believed": {
+            "change": {
+              "heart": 2
+            },
+            "reply": {
+              "say": {
+                "th": "...ก็ฟังขึ้นอยู่ ฮึ ยังไม่หายงอนนะ",
+                "en": "...That does add up. Hmph. I’m still sulking, though."
+              },
+              "who": "fai",
+              "pose": "roast-laugh"
+            },
+            "next": "search"
+          },
+          "doubted": {
+            "change": {
+              "heart": -1
+            },
+            "reply": {
+              "say": {
+                "th": "ฟังแล้วอยากดูมือถือมากกว่าเดิมอีก",
+                "en": "Now I want to see that phone even more."
+              },
+              "who": "fai",
+              "pose": "shocked-rage"
+            },
+            "next": "search"
+          }
+        }
+      }
+    },
+    {
+      "id": "search",
+      "name": {
+        "th": "ฝ้ายไปเข้าห้องน้ำ",
+        "en": "Fai is in the bathroom"
+      },
+      "backdrop": "backdrop.parents-living-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ฝ้ายเดินเข้าห้องน้ำ คุณมีเวลานิดเดียว ค้นห้องดูว่ามีอะไรมัดตัวคุณบ้าง แล้วเลือกว่าจะซ่อนอะไร",
+            "en": "Fai steps into the bathroom. Search the room for whatever gives you away, then choose what to hide."
+          },
+          "stage": {
+            "music": "playful"
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "รีบทำอะไรสักอย่าง",
+          "en": "Quick, do something"
+        },
+        "options": [
+          {
+            "id": "hide-ring",
+            "label": {
+              "th": "ยัดกล่องแหวนใส่กระเป๋ากางเกง",
+              "en": "Stuff the ring box into your pocket"
+            },
+            "next": "friend",
+            "reply": {
+              "say": {
+                "th": "ทำไมกางเกงเธอมีมุม",
+                "en": "Why does your pocket have corners?"
+              },
+              "who": "fai",
+              "pose": "facepalm-done"
+            },
+            "tone": "bold",
+            "needs": {
+              "found": ["ring"]
+            }
+          },
+          {
+            "id": "hide-receipt",
+            "label": {
+              "th": "กินใบเสร็จ",
+              "en": "Eat the receipt"
+            },
+            "next": "friend",
+            "reply": {
+              "say": {
+                "th": "เคี้ยวอะไรอยู่",
+                "en": "What are you chewing?"
+              },
+              "who": "fai",
+              "pose": "facepalm-done"
+            },
+            "tone": "playful",
+            "needs": {
+              "found": ["receipt"]
+            }
+          },
+          {
+            "id": "sit-still",
+            "label": {
+              "th": "นั่งยิ้มนิ่งๆ ทำตัวปกติ",
+              "en": "Sit still and smile normally"
+            },
+            "next": "friend",
+            "reply": {
+              "say": {
+                "th": "ยิ้มแบบนี้ น่ากลัวกว่าเดิมอีก",
+                "en": "That smile is worse."
+              },
+              "who": "fai",
+              "pose": "shocked-rage"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "friend",
+      "name": {
+        "th": "หน้าประตูห้อง",
+        "en": "At the front door"
+      },
+      "backdrop": "backdrop.condo-elevator-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "ยินดีด้วยยย! เอ้ย ยังไม่ใช่ตอนนี้นี่หว่า!",
+            "en": "Congratulaaations! Oh no, not yet!"
+          },
+          "who": "guy",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "shout"
+            },
+            "effects": [
+              {
+                "id": "bang"
+              },
+              {
+                "id": "shake"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ยินดีด้วยเรื่องอะไร",
+            "en": "Congratulations on what?"
+          },
+          "who": "fai",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เรื่อง... วันพุธไง! สุขสันต์วันพุธ!",
+            "en": "On... Wednesday! Happy Wednesday!"
+          },
+          "who": "guy",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            },
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ช่วยกายด้วย",
+          "en": "Save Guy"
+        },
+        "options": [
+          {
+            "id": "cover-guy",
+            "label": {
+              "th": "กายถูกหวย เลยจะเลี้ยงหมูกระทะบนดาดฟ้า",
+              "en": "Guy won the lottery and is treating us to barbecue on the roof"
+            },
+            "next": "roof",
+            "reply": {
+              "say": {
+                "th": "ใช่! ถูกหวย! 20 บาท!",
+                "en": "Yes! The lottery! Twenty baht!"
+              },
+              "who": "guy",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "blame-guy",
+            "label": {
+              "th": "บอกว่ากายเมา ตั้งแต่เช้า",
+              "en": "Say Guy has been drinking since breakfast"
+            },
+            "next": "roof",
+            "reply": {
+              "say": {
+                "th": "เพื่อนรัก... ขอบใจนะ",
+                "en": "My dear friend... thanks a lot."
+              },
+              "who": "guy",
+              "pose": "facepalm-done"
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "fai",
+          "believed": {
+            "change": {
+              "heart": 2
+            },
+            "reply": {
+              "say": {
+                "th": "ฮ่าๆ โอเค ไปก็ไป แต่ขอไปหยิบกระเป๋าก่อนนะ สำคัญมาก",
+                "en": "Haha, okay, let’s go. But I need my bag. It’s very important."
+              },
+              "who": "fai",
+              "pose": "roast-laugh"
+            },
+            "next": "roof"
+          },
+          "doubted": {
+            "change": {
+              "heart": -1
+            },
+            "reply": {
+              "say": {
+                "th": "สองคนนี้มีพิรุธ ขึ้นไปคุยกันข้างบนเลย",
+                "en": "You two are up to something. We’ll talk about it upstairs."
+              },
+              "who": "fai",
+              "pose": "facepalm-done"
+            },
+            "next": "roof"
+          }
+        }
+      }
+    },
+    {
+      "id": "roof",
+      "name": {
+        "th": "ดาดฟ้า พระอาทิตย์กำลังตก",
+        "en": "The rooftop at sunset"
+      },
+      "backdrop": "backdrop.rooftop-mookata",
+      "things": [
+        {
+          "id": "flowers",
+          "asset": "prop.bouquet",
+          "name": {
+            "th": "ช่อดอกไม้หลังเก้าอี้",
+            "en": "Bouquet behind a stool"
+          },
+          "x": 13,
+          "y": 72,
+          "size": 9,
+          "note": {
+            "th": "ช่อดอกไม้ที่กายเตรียมไว้ มีการ์ดสองใบ ใบแรก \"ถึงฝ้าย\" ใบที่สอง \"ถึงแฟนฝ้าย\" กายเตรียมไว้ทั้งสองฝั่ง",
+            "en": "Flowers that Guy got ready, with two cards. One says “To Fai”. The other: “To Fai’s partner”. Guy has prepared for both sides."
+          }
+        }
+      ],
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟดวงเล็กๆ ติดขึ้นพร้อมกันทั้งดาดฟ้า ฝ้ายหยุดเดิน มือกำกระเป๋าแน่น",
+            "en": "All the little lights come on at once. Fai stops walking and holds the bag tight."
+          },
+          "stage": {
+            "mood": "evening",
+            "music": "romantic",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "เธอ... เตรียมทั้งหมดนี่เลยเหรอ",
+            "en": "You... did all this?"
+          },
+          "who": "fai",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            },
+            "effects": [
+              {
+                "id": "love",
+                "power": "soft"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พูดจากใจ คราวนี้ไม่ต้องแถแล้ว",
+          "en": "Speak from the heart. No bluffing this time"
+        },
+        "options": [
+          {
+            "id": "let-fai-first",
+            "label": {
+              "th": "ในกระเป๋านั่นมีอะไรเหรอ เธอพูดก่อนเลย",
+              "en": "What’s in that bag? You go first"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...รู้ได้ยังไง!",
+                "en": "...How did you know?!"
+              },
+              "who": "fai",
+              "pose": "shocked-rage"
+            },
+            "tone": "sweet",
+            "needs": {
+              "found": ["bag", "flowers"]
+            }
+          },
+          {
+            "id": "kneel",
+            "label": {
+              "th": "คุกเข่าลง หยิบกล่องแหวนออกมา",
+              "en": "Kneel down and take out the ring"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "เดี๋ยว นั่นมัน...",
+                "en": "Wait, is that..."
+              },
+              "who": "fai",
+              "pose": "shocked-rage"
+            },
+            "tone": "bold",
+            "needs": {
+              "picked": ["hide-ring"]
+            }
+          },
+          {
+            "id": "bbq",
+            "label": {
+              "th": "หมูจะไหม้แล้ว กินก่อนไหม",
+              "en": "The pork is burning. Shall we eat first?"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...หมูกระทะก็ได้",
+                "en": "...Barbecue it is, then."
+              },
+              "who": "fai",
+              "pose": "facepalm-done"
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "fai",
+          "believed": {
+            "change": {
+              "heart": 3
+            },
+            "reply": {
+              "say": {
+                "th": "ฮือ... พูดดีขนาดนี้ จะให้งอนต่อยังไง",
+                "en": "Sniff... How am I supposed to keep sulking after that?"
+              },
+              "who": "fai",
+              "pose": "roast-laugh"
+            },
+            "next": "finish"
+          },
+          "doubted": {
+            "change": {
+              "heart": -2
+            },
+            "reply": {
+              "say": {
+                "th": "ฟังเหมือนท่องมาเลย ร่างที่เท่าไรแล้ว",
+                "en": "That sounds rehearsed. Which draft is this?"
+              },
+              "who": "fai",
+              "pose": "facepalm-done"
+            },
+            "next": "finish"
+          }
+        }
+      }
+    }
+  ],
+  "endings": [
+    {
+      "id": "two-rings",
+      "title": {
+        "th": "แหวนสองวง",
+        "en": "Two Rings"
+      },
+      "tone": "secret",
+      "backdrop": "backdrop.rooftop-mookata",
+      "when": {
+        "picked": ["let-fai-first"]
+      },
+      "text": {
+        "th": "ฝ้ายหยิบกล่องแหวนออกมา คุณก็หยิบออกมา จากร้านเดียวกัน วันเดียวกัน จอยส่งข้อความมาถึงทั้งสองคนพร้อมกันว่า \"ยินดีด้วยนะที่รัก\" ส่วนกายร้องไห้จนเตาดับ",
+        "en": "Fai takes out a ring box. So do you. Same shop, same day. Joy texts you both at the same moment: “Congratulations, darling.” Guy cries so hard that the grill goes out."
+      },
+      "lines": [
+        {
+          "say": {
+            "th": "ห้าปี เรายังใจตรงกันอยู่เลย",
+            "en": "Five years, and we still think alike."
+          },
+          "who": "fai",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            },
+            "effects": [
+              {
+                "id": "love"
+              },
+              {
+                "id": "stars"
+              }
+            ],
+            "music": "romantic"
+          }
+        }
+      ]
+    },
+    {
+      "id": "yes",
+      "title": {
+        "th": "ตอบตกลงก่อนพูดจบ",
+        "en": "Yes, Before You Finished"
+      },
+      "tone": "good",
+      "backdrop": "backdrop.rooftop-mookata",
+      "when": {
+        "picked": ["kneel"]
+      },
+      "text": {
+        "th": "ฝ้ายตอบตกลงก่อนที่คุณจะพูดจบประโยค แล้วถามต่อทันทีว่าทำไมใบเสร็จมีรอยฟัน",
+        "en": "Fai says yes before you finish the sentence, and right after that asks why there are tooth marks on the receipt."
+      },
+      "lines": [
+        {
+          "say": {
+            "th": "ตกลง! แต่เปลี่ยนชื่อจอยในมือถือด้วยนะ",
+            "en": "Yes! But you are renaming Joy in that phone."
+          },
+          "who": "fai",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            },
+            "effects": [
+              {
+                "id": "love"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "no-ring",
+      "title": {
+        "th": "ขอแต่งงานด้วยพวงกุญแจ",
+        "en": "Proposed with a Key Ring"
+      },
+      "tone": "funny",
+      "backdrop": "backdrop.rooftop-mookata",
+      "when": {
+        "meters": [
+          {
+            "id": "heart",
+            "min": 2
+          }
+        ]
+      },
+      "text": {
+        "th": "คำพูดซึ้งจนฝ้ายน้ำตาไหล แต่คุณลืมแหวนไว้ใต้หมอนอิง เลยใช้ห่วงพวงกุญแจแทน ฝ้ายใส่มันจนถึงวันแต่งงาน",
+        "en": "Your words bring Fai to tears. The ring, however, is still behind the cushion, so you use a key ring. Fai wears it until the wedding day."
+      },
+      "lines": []
+    },
+    {
+      "id": "just-bbq",
+      "title": {
+        "th": "แค่หมูกระทะ",
+        "en": "Just Barbecue"
+      },
+      "tone": "funny",
+      "backdrop": "backdrop.rooftop-mookata",
+      "when": {
+        "picked": ["bbq"]
+      },
+      "text": {
+        "th": "คืนนั้นอิ่มมาก ไม่มีใครพูดเรื่องแหวน กายกินไปร้องไห้ไป สามวันต่อมาฝ้ายนั่งลงบนหมอนอิง แล้วร้องกรี๊ด",
+        "en": "A very filling night. Nobody mentions a ring, and Guy weeps into the dipping sauce. Three days later Fai sits down on the cushion, and screams."
+      },
+      "lines": []
+    },
+    {
+      "id": "sulking",
+      "title": {
+        "th": "งอนข้ามคืน",
+        "en": "Sulking Overnight"
+      },
+      "tone": "bad",
+      "backdrop": "backdrop.parents-living-room",
+      "text": {
+        "th": "ฝ้ายกลับไปนอนห้องกาย คุณนั่งกอดหมอนอิงกับกล่องแหวน แล้วเพิ่งสังเกตว่าฝ้ายลืมกระเป๋าไว้ และในนั้นมีกล่องแบบเดียวกันอีกกล่อง",
+        "en": "Fai goes to sleep at Guy’s place. You sit hugging the cushion and the ring box, and only then notice that Fai left a bag behind, with another box just like yours inside."
+      },
+      "lines": []
+    }
+  ],
+  "words": {
+    "th": {
+      "must": [],
+      "banned": []
+    },
+    "en": {
+      "must": [],
+      "banned": []
+    }
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  }
+}

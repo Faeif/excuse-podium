@@ -11,6 +11,7 @@ export const PackId = z.enum([
   'showrunner_299',
   'mogul_599',
   'pass_99',
+  'creator_299',
 ])
 export type PackId = z.infer<typeof PackId>
 
@@ -41,6 +42,7 @@ export const WalletView = z.object({
   paidBalance: z.number().int(),
   promoBalance: z.number().int(),
   totalBalance: z.number().int(),
+  aiTrialBalance: z.number().int().default(0),
   liveMinutesRemaining: z.number().int(),
   promoExpiresAt: z.string().nullable(),
   canClaimDaily: z.boolean(),

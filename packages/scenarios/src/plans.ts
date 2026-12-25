@@ -1,0 +1,8 @@
+import { readFileSync } from 'node:fs'
+import { PlanId, PlanLimits } from '@ep/contracts'
+import { z } from 'zod'
+
+const Plans = z.record(PlanId, PlanLimits)
+
+export const loadPlans = (): Record<PlanId, PlanLimits> =>
+  Plans.parse(JSON.parse(readFileSync(new URL('../plans.json', import.meta.url), 'utf8')))

@@ -3,12 +3,12 @@ import { type ReactNode, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Redirect, useSearch } from 'wouter'
 import { pickLocale } from '../components/StageLorePanels.tsx'
-import { stages } from '../content.ts'
+import { stagesIn } from '../content.ts'
 import { useCatalog } from '../features/catalog/useCatalog.ts'
 import { useChatModels } from '../features/story-chat/chatApi.ts'
 import { IdeaStart } from '../features/story-chat/IdeaStart.tsx'
 import { MyStories } from '../features/studio/MyStories.tsx'
-import { readLocalDraft } from '../features/studio/useStudio.ts'
+import { readLocalDraft } from '../features/studio/unsavedDraft.ts'
 import { useSession } from '../lib/auth-client.ts'
 import { keepThaiWords } from '../lib/thaiWrap.ts'
 import { Input } from '../ui/Field.tsx'
@@ -50,7 +50,14 @@ export function CreatePage() {
         >
           <Sticker id="sticker.clapper" size="lg" />
         </Door>
-        {session?.user && <MyStories />}
+        {session?.user && (
+          <>
+            <MyStories />
+            <Door href="/library" title={t('own.heading.page')} hint={t('own.intro')} tone={QUIET}>
+              <Sticker id="sticker.masks" size="lg" />
+            </Door>
+          </>
+        )}
         <CopyShelf />
       </div>
     </StageFrame>
@@ -96,13 +103,13 @@ function CopyShelf() {
   const [search, setSearch] = useState('')
   const [isOpen, setIsOpen] = useState(false)
   const items = [
-    ...stages.map(({ spec, text }) => ({
+    ...stagesIn(i18n.language).map(({ spec, text }) => ({
       id: spec.id,
       title: text.title,
       backdrop: spec.backdrop as string,
       lead: undefined as string | undefined,
     })),
-    ...(catalog.status === 'ready' ? catalog.catalog.items : []).map((item) => ({
+    ...(catalog.catalog ? catalog.catalog.items : []).map((item) => ({
       id: item.id,
       title: pickLocale(i18n.language, item.titleTh, item.titleEn),
       backdrop: item.primaryBackdropId as string,

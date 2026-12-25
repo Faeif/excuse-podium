@@ -1,13 +1,20 @@
-import { assetUrl, hasAsset } from '@ep/assets'
 import { type PublicCatalogEpisode, soloEndingId } from '@ep/contracts'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'wouter'
 import { pickLocale } from '../components/StageLorePanels.tsx'
 import { fetchCatalogEpisode } from '../features/catalog/catalogApi.ts'
+import { useCatalog } from '../features/catalog/useCatalog.ts'
+import { CatalogStandingBar } from '../features/creators/StandingBar.tsx'
+import { genrePath } from '../features/explore/GenreRail.tsx'
+import { Shelf } from '../features/explore/Shelf.tsx'
+import { StoryCard } from '../features/explore/StoryCard.tsx'
+import { PlayerName } from '../features/solo/PlayerName.tsx'
 import { SoloPlayLinks } from '../features/solo/SoloPlayLinks.tsx'
 import { readSoloSave } from '../features/solo/soloSave.ts'
+import { CastCard, StoryColumns, StoryCover } from '../features/story-page/StoryParts.tsx'
 import { keepThaiWords } from '../lib/thaiWrap.ts'
+import { HeroBones } from '../ui/Bones.tsx'
 import { buttonClass, Pill, StageFrame, Sticker } from '../ui/index.ts'
 
 type StoryState =
@@ -40,7 +47,7 @@ export function StoryDetailPage() {
   const state = useStory(id)
 
   return (
-    <StageFrame>
+    <StageFrame wide>
       <div className="flex flex-col gap-8">
         <Link
           href="/episodes"
@@ -48,9 +55,7 @@ export function StoryDetailPage() {
         >
           {t('pages.catalog.back')}
         </Link>
-        {state.status === 'loading' && (
-          <p className="text-body text-cream-dim">{t('pages.catalog.loading')}</p>
-        )}
+        {state.status === 'loading' && <HeroBones label={t('pages.catalog.loading')} />}
         {state.status === 'missing' && (
           <p className="text-body text-cream-dim">{t('pages.catalog.notFound')}</p>
         )}
@@ -73,81 +78,83 @@ function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
 
   return (
     <>
-      <header className="relative isolate overflow-hidden rounded-card border-3 border-marquee shadow-offset-onair">
-        {hasAsset(episode.primaryBackdropId) && (
-          <img
-            src={assetUrl(episode.primaryBackdropId, 1536)}
-            alt=""
-            className="absolute inset-0 -z-10 size-full object-cover brightness-50"
-          />
-        )}
-        <div className="flex flex-col gap-4 p-6 sm:p-10">
+      <StoryColumns
+        cover={
+          <StoryCover backdrop={episode.primaryBackdropId} portrait={episode.cast[0].assetId} />
+        }
+      >
+        <header className="flex flex-col gap-4">
           <div className="flex flex-wrap gap-2">
             <Pill tone="marquee">
               {t('pages.catalog.episodeNumber', { count: episode.episodeNumber })}
             </Pill>
+            <Pill>{t(`mood.${episode.mood}`)}</Pill>
             <Pill>{t('pages.catalog.difficulty', { count: episode.difficulty })}</Pill>
+            <Pill>{t('pages.explore.minutes', { count: episode.minutes })}</Pill>
           </div>
-          <h1 className="max-w-3xl font-display text-display font-bold text-balance text-cream italic">
+          <h1 className="font-display text-display font-bold text-balance text-cream italic">
             {L(episode.titleTh, episode.titleEn)}
           </h1>
-          <p className="max-w-2xl text-lead text-cream">{L(episode.hookTh, episode.hookEn)}</p>
+          <p className="text-lead text-cream">{L(episode.hookTh, episode.hookEn)}</p>
           <SoloEntry storyId={episode.id} />
-        </div>
-      </header>
+          <CatalogStandingBar story={episode.id} here={`/stories/${episode.id}`} />
+        </header>
+        <section aria-labelledby="story-cast" className="flex flex-col gap-4">
+          <h2 id="story-cast" className="font-display text-heading font-bold text-cream">
+            {t('pages.catalog.castHeading')}
+          </h2>
+          <ul className="grid gap-4 xl:grid-cols-2">
+            {episode.cast.map((member) => (
+              <CastCard
+                key={member.id}
+                portrait={member.assetId}
+                name={L(member.nameTh, member.nameEn)}
+                title={L(member.titleTh, member.titleEn)}
+                about={L(member.personalityTh, member.personalityEn)}
+                line={L(member.catchphraseTh, member.catchphraseEn)}
+              />
+            ))}
+          </ul>
+        </section>
 
-      <section aria-labelledby="story-cast" className="flex flex-col gap-4">
-        <h2 id="story-cast" className="font-display text-heading font-bold text-cream">
-          {t('pages.catalog.castHeading')}
-        </h2>
-        <ul className="grid gap-4 md:grid-cols-3">
-          {episode.cast.map((member) => (
-            <li
-              key={member.id}
-              className="flex gap-4 rounded-card border-2 border-cream/15 bg-ink-soft p-4"
-            >
-              {hasAsset(member.assetId) && (
-                <img
-                  src={assetUrl(member.assetId, 256)}
-                  alt=""
-                  loading="lazy"
-                  className="size-24 shrink-0 rounded-md bg-ink object-contain"
-                />
-              )}
-              <div className="flex min-w-0 flex-col gap-1">
-                <h3 className="font-display text-title font-bold text-cream">
-                  {L(member.nameTh, member.nameEn)}
-                </h3>
-                <p className="text-caption text-marquee">{L(member.titleTh, member.titleEn)}</p>
-                <p className="text-small text-cream-dim">
-                  {L(member.personalityTh, member.personalityEn)}
-                </p>
-                <p className="text-small text-cream italic">
-                  “{L(member.catchphraseTh, member.catchphraseEn)}”
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+        <section aria-labelledby="story-situations" className="flex flex-col gap-3">
+          <h2 id="story-situations" className="font-display text-heading font-bold text-cream">
+            {t('pages.catalog.situationsHeading')}
+          </h2>
+          <ol className="flex list-decimal flex-col gap-2 pl-6 text-body text-cream-dim">
+            {situations.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ol>
+        </section>
 
-      <section aria-labelledby="story-situations" className="flex flex-col gap-3">
-        <h2 id="story-situations" className="font-display text-heading font-bold text-cream">
-          {t('pages.catalog.situationsHeading')}
-        </h2>
-        <ol className="flex list-decimal flex-col gap-2 pl-6 text-body text-cream-dim">
-          {situations.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ol>
-      </section>
-
-      <EndingList endings={episode.endings} found={save.endings} />
-
-      <Link href="/episodes" className={`${buttonClass('secondary', 'lg')} self-start`}>
-        {t('pages.catalog.back')}
-      </Link>
+        <EndingList endings={episode.endings} found={save.endings} />
+      </StoryColumns>
+      <MoreLikeThis episode={episode} />
     </>
+  )
+}
+
+const ALIKE = 12
+
+function MoreLikeThis({ episode }: { episode: PublicCatalogEpisode }) {
+  const { t } = useTranslation()
+  const { catalog } = useCatalog()
+  const alike = catalog?.items.filter(
+    ({ id, seasonId }) => seasonId === episode.seasonId && id !== episode.id,
+  )
+  if (!alike?.length) return null
+  return (
+    <Shelf
+      title={t('pages.explore.more')}
+      all={{ href: genrePath(episode.seasonId), label: t('wall.all', { ns: 'create' }) }}
+    >
+      {alike.slice(0, ALIKE).map((item) => (
+        <li key={item.id}>
+          <StoryCard item={item} />
+        </li>
+      ))}
+    </Shelf>
   )
 }
 
@@ -172,6 +179,7 @@ function SoloEntry({ storyId }: { storyId: string }) {
           {t('start.fromThis', { ns: 'studio' })}
         </Link>
       </div>
+      <PlayerName />
     </>
   )
 }

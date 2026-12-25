@@ -108,10 +108,13 @@
           "en": "Uncle won't say it... but you said the word food, and now food is all Uncle can think about."
         }
       },
-      "payoff": {
-        "th": "ลุงพลก้าวออกมา 'กระหม่อมเฝ้าหีบทั้งคืน มีดาบจริงพะยะค่ะ เล่มเท่านี้' แล้วกางแขนสุดตัว เมล็ดข้าวติดหนวดอยู่หนึ่งเม็ด",
-        "en": "Uncle Pon steps forward. \"I guarded that chest all night, sire. There is a sword. This big.\" One grain of rice hangs in his mustache."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ลุงพลก้าวออกมา) กระหม่อมเฝ้าหีบทั้งคืน มีดาบจริงพะยะค่ะ เล่มเท่านี้ (แล้วกางแขนสุดตัว เมล็ดข้าวติดหนวดอยู่หนึ่งเม็ด)",
+          "en": "(Uncle Pon steps forward.) I guarded that chest all night, sire. There is a sword. This big. (One grain of rice hangs in his mustache.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -138,10 +141,13 @@
           "en": "Subject-changing speed: ninety-eight. Question-dodging: maxed out. Noted."
         }
       },
-      "payoff": {
-        "th": "อรนิลปิดสมุดดังปัง 'ฝ่าบาทเพคะ ดิฉันตรวจซ้ำแล้ว ค่าสถานะผู้กล้าถูกซ่อนอยู่ หายากมาก' เธอไม่สบตาใครเลย",
-        "en": "Ornin snaps her ledger shut. \"Majesty, I rechecked. His hero stats are hidden. Extremely rare.\" She looks at nobody."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(อรนิลปิดสมุดดังปัง) ฝ่าบาทเพคะ ดิฉันตรวจซ้ำแล้ว ค่าสถานะผู้กล้าถูกซ่อนอยู่ หายากมาก (เธอไม่สบตาใครเลย)",
+          "en": "(Ornin snaps her ledger shut.) Majesty, I rechecked. His hero stats are hidden. Extremely rare. (She looks at nobody.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-feed", "c4-deliver"]
@@ -260,10 +266,13 @@
           "en": "Yay! Then I'm adding pirates! Three ships!"
         }
       },
-      "payoff": {
-        "th": "โมจิยืดตัวตรงแล้วพูดสองบรรทัดเป๊ะทุกคำ อาจารย์แพเลิกคิ้ว 'พยานที่กระชับ หายากกว่าไม้โอ๊กอีก'",
-        "en": "Moji stands tall and says exactly two lines. Pae raises an eyebrow. \"A concise witness. Rarer than oak.\""
-      }
+      "payoff": [
+        {
+          "who": "lead",
+          "th": "(โมจิยืดตัวตรงแล้วพูดสองบรรทัดเป๊ะทุกคำ อาจารย์แพเลิกคิ้ว) พยานที่กระชับ หายากกว่าไม้โอ๊กอีก",
+          "en": "(Moji stands tall and says exactly two lines. Pae raises an eyebrow.) A concise witness. Rarer than oak."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -290,10 +299,13 @@
           "en": "Mine has been floating since you started talking."
         }
       },
-      "payoff": {
-        "th": "ไข่มุกยกมือ 'ขอโทษนะคะ แต่ว่า... ดิฉันก็เห็นมันเรืองแสงค่ะ' ทั้งห้องหันมองเธอเหมือนเห็นหมาพูดได้",
-        "en": "Kaimuk raises a hand. \"Excuse me, but... I saw it glow too.\" The room stares as if a dog had spoken."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ไข่มุกยกมือ) ขอโทษนะคะ แต่ว่า... ดิฉันก็เห็นมันเรืองแสงค่ะ (ทั้งห้องหันมองเธอเหมือนเห็นหมาพูดได้)",
+          "en": "(Kaimuk raises a hand.) Excuse me, but... I saw it glow too. (The room stares as if a dog had spoken.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-destiny", "c4-stall"]
@@ -412,10 +424,13 @@
           "en": "Acknowledged. Deletion request sent to the approver: Commander Wasana."
         }
       },
-      "payoff": {
-        "th": "ต้นกล้าดังขึ้นเอง 'รับทราบ ขอรายงาน นักบินอยู่ในแผนตลอดสี่สิบนาที รายละเอียดเป็นความลับ' ผู้บัญชาการหยุดนับ",
-        "en": "Tonkla speaks up. \"Reporting: the pilot was on plan for all forty minutes. Details classified.\" The commander stops counting."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ต้นกล้าดังขึ้นเอง) รับทราบ ขอรายงาน นักบินอยู่ในแผนตลอดสี่สิบนาที รายละเอียดเป็นความลับ (ผู้บัญชาการหยุดนับ)",
+          "en": "(Tonkla speaks up.) Reporting: the pilot was on plan for all forty minutes. Details classified. (The commander stops counting.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -442,10 +457,13 @@
           "en": "Now, while a kaiju is snacking? How generous. No."
         }
       },
-      "payoff": {
-        "th": "โยโกะพูดแทรกวิทยุ 'ผู้บัญชาการ ฉันเห็นแผนเขาแล้ว มันโง่ แต่มันได้ผล' แล้วดูดชาดังโครก",
-        "en": "Yoko cuts in on the radio. \"Commander, I've seen the plan. It's dumb and it works.\" A loud slurp follows."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(โยโกะพูดแทรกวิทยุ) ผู้บัญชาการ ฉันเห็นแผนเขาแล้ว มันโง่ แต่มันได้ผล (แล้วดูดชาดังโครก)",
+          "en": "(Yoko cuts in on the radio.) Commander, I've seen the plan. It's dumb and it works. (A loud slurp follows.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-talk", "c4-share"]
@@ -564,10 +582,13 @@
           "en": "Run?! I have a hundred on this! Get back up there and finish the round."
         }
       },
-      "payoff": {
-        "th": "โค้ชลุงทองโบกผ้าเช็ดตัว 'หลวงตาสอนมันจริง ผมเป็นพยาน!' หลวงตาพยักหน้าช้าๆ เพราะกำลังจะหลับ",
-        "en": "Coach Thong waves his towel. \"The abbot did teach him, I'm a witness!\" The abbot nods slowly, because he is falling asleep."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(โค้ชลุงทองโบกผ้าเช็ดตัว) หลวงตาสอนมันจริง ผมเป็นพยาน! (หลวงตาพยักหน้าช้าๆ เพราะกำลังจะหลับ)",
+          "en": "(Coach Thong waves his towel.) The abbot did teach him, I'm a witness! (The abbot nods slowly, because he is falling asleep.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -594,10 +615,13 @@
           "en": "The data says anyone who asks that is hiding something, one hundred percent. Did you all hear?"
         }
       },
-      "payoff": {
-        "th": "น้ำหวานพากย์ลั่น 'ข้อมูลบอกว่าถ้าเขาพูดประโยคต่อไปดี นี่จะเป็นไฟนอลที่ดีที่สุดในประวัติศาสตร์!' สนามเริ่มตบมือเป็นจังหวะ",
-        "en": "Namwan roars, \"The data says one good line makes this the best final in history!\" The arena starts a slow clap."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(น้ำหวานพากย์ลั่น) ข้อมูลบอกว่าถ้าเขาพูดประโยคต่อไปดี นี่จะเป็นไฟนอลที่ดีที่สุดในประวัติศาสตร์! (สนามเริ่มตบมือเป็นจังหวะ)",
+          "en": "(Namwan roars) The data says one good line makes this the best final in history! (The arena starts a slow clap.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-backstory", "c4-spar"]
@@ -716,10 +740,13 @@
           "en": "Put. Me. Down. ...Now I have glitter in my fur and you still have no zipper."
         }
       },
-      "payoff": {
-        "th": "โมโม่เหยียบปุ่มสีฟ้าอย่างบังเอิญที่สุดในโลก แสงวิบวับท่วมห้อง โปรดิวเซอร์ก้องร้องไห้ 'สคริปต์... สมบูรณ์แบบ'",
-        "en": "Momo steps on the blue button by pure accident. Sparkles flood the room. Producer Kong weeps. \"The script... is perfect.\""
-      }
+      "payoff": [
+        {
+          "who": "lead",
+          "th": "(โมโม่เหยียบปุ่มสีฟ้าอย่างบังเอิญที่สุดในโลก แสงวิบวับท่วมห้อง โปรดิวเซอร์ก้องร้องไห้) สคริปต์... สมบูรณ์แบบ",
+          "en": "(Momo steps on the blue button by pure accident. Sparkles flood the room. Producer Kong weeps.) The script... is perfect."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -746,10 +773,13 @@
           "en": "This signature is shaky. It's never shaky. People with nothing to hide don't shake."
         }
       },
-      "payoff": {
-        "th": "พลอยหันกล้องไปทางแฟนๆ 'ทุกคน! ชูแท่งไฟ!' ทั้งฮอลล์สว่างจนไม่มีใครเห็นแผ่นหลังคุณอีกเลย",
-        "en": "Ploy swings her camera to the crowd. \"Lightsticks up, everyone!\" The hall blazes so bright nobody can see your back."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(พลอยหันกล้องไปทางแฟนๆ) ทุกคน! ชูแท่งไฟ! (ทั้งฮอลล์สว่างจนไม่มีใครเห็นแผ่นหลังคุณอีกเลย)",
+          "en": "(Ploy swings her camera to the crowd.) Lightsticks up, everyone! (The hall blazes so bright nobody can see your back.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-cat", "c4-merch"]
@@ -868,10 +898,13 @@
           "en": "Analysis: worst plan possible. I just pushed up my glasses three times in a row."
         }
       },
-      "payoff": {
-        "th": "ปาล์มดันแว่นแล้วกางแผนภาพ 'ค่าบาเรียขณะนั้นคือเก้าจุดสี่เทนซอร์ครับ' กายพยักหน้าอย่างคนไม่เข้าใจแต่ภูมิใจ",
-        "en": "Palm unrolls a diagram. \"Barrier output was nine point four tensors.\" Guy nods, understanding nothing, bursting with pride."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ปาล์มดันแว่นแล้วกางแผนภาพ) ค่าบาเรียขณะนั้นคือเก้าจุดสี่เทนซอร์ครับ (กายพยักหน้าอย่างคนไม่เข้าใจแต่ภูมิใจ)",
+          "en": "(Palm unrolls a diagram.) Barrier output was nine point four tensors. (Guy nods, understanding nothing, bursting with pride.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -898,10 +931,13 @@
           "en": "Heh, heh, heh! Threatening a villain! I have backups on three clouds!"
         }
       },
-      "payoff": {
-        "th": "ตะวันดำหันหน้ามาเป็นครั้งแรก 'ข้าดูศึกนั้นมาร้อยรอบ ไม่มีเจ้า พวกนั้นแพ้แน่' แล้วรีบหันหลังกลับเพราะตาแดง",
-        "en": "Tawan turns around for the first time. \"I watched that battle a hundred times. Without you, they lose.\" He spins back, eyes red."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ตะวันดำหันหน้ามาเป็นครั้งแรก) ข้าดูศึกนั้นมาร้อยรอบ ไม่มีเจ้า พวกนั้นแพ้แน่ (แล้วรีบหันหลังกลับเพราะตาแดง)",
+          "en": "(Tawan turns around for the first time.) I watched that battle a hundred times. Without you, they lose. (He spins back, eyes red.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-nightly"],
@@ -1021,10 +1057,13 @@
           "en": "I was born in a war camp and slew my first dragon at six. Very ordinary."
         }
       },
-      "payoff": {
-        "th": "ลินวางเมนูดังปัง 'วันนี้หมึกสด หมดแล้วหมดเลย เก็บจาน' ผู้กล้ารีบกินจนลืมคำถามไปครึ่งหนึ่ง",
-        "en": "Lin slams down the menu. \"Squid is fresh. When it's gone, it's gone.\" The hero eats so fast he forgets half his question."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ลินวางเมนูดังปัง) วันนี้หมึกสด หมดแล้วหมดเลย เก็บจาน (ผู้กล้ารีบกินจนลืมคำถามไปครึ่งหนึ่ง)",
+          "en": "(Lin slams down the menu.) Squid is fresh. When it's gone, it's gone. (The hero eats so fast he forgets half his question.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1051,10 +1090,13 @@
           "en": "Ban my drink and ban my breath? I'll sing of horns until my death..."
         }
       },
-      "payoff": {
-        "th": "สิงห์ดีดพิณลั่นตลาด 'เชฟผู้นี้ มือเป็นตำนาน ย่างหมึกหวาน จนมารยังร้อง!' คนทั้งซอยร้องตาม",
-        "en": "Sing strums for the whole market: \"This chef's a legend, all agree, his squid would set a demon free!\" The street sings along."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(สิงห์ดีดพิณลั่นตลาด) เชฟผู้นี้ มือเป็นตำนาน ย่างหมึกหวาน จนมารยังร้อง! (คนทั้งซอยร้องตาม)",
+          "en": "(Sing strums for the whole market) This chef's a legend, all agree, his squid would set a demon free! (The street sings along.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-tour", "c4-peace"]
@@ -1173,10 +1215,13 @@
           "en": "Ow... you poked me with your antenna... guys, they poked me with their antenna."
         }
       },
-      "payoff": {
-        "th": "น้ำลืมตาข้างเดียว 'เขาเป็นคนไทย... บ้านอยู่ข้างเรา... ทำต้มยำอร่อย...' แล้วหลับต่อ โจ๊กจดลงสมุดว่าพยานน่าเชื่อถือ",
-        "en": "Nam opens one eye. \"They're Thai... live next door... good tom yum...\" and sleeps again. Joke notes: reliable witness."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(น้ำลืมตาข้างเดียว) เขาเป็นคนไทย... บ้านอยู่ข้างเรา... ทำต้มยำอร่อย... (แล้วหลับต่อ โจ๊กจดลงสมุดว่าพยานน่าเชื่อถือ)",
+          "en": "(Nam opens one eye.) They're Thai... live next door... good tom yum... (and sleeps again. Joke notes: reliable witness.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1203,10 +1248,13 @@
           "en": "I knew you'd say that. Page three, paragraph two: \"suspect will demand proof\"."
         }
       },
-      "payoff": {
-        "th": "ตั้มลุกพรวด 'คนนี้บริสุทธิ์! ผมตรวจแล้ว! คนที่เราต้องจับตาคือป้าแดง!' ทั้งห้องหันไปนึกถึงจานข้าวตัวเอง",
-        "en": "Tum leaps up. \"This one is clean! I checked! Watch Auntie Dang!\" The whole class thinks about their lunch plates."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ตั้มลุกพรวด) คนนี้บริสุทธิ์! ผมตรวจแล้ว! คนที่เราต้องจับตาคือป้าแดง! (ทั้งห้องหันไปนึกถึงจานข้าวตัวเอง)",
+          "en": "(Tum leaps up.) This one is clean! I checked! Watch Auntie Dang! (The whole class thinks about their lunch plates.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-tour", "c4-keep"]
@@ -1325,10 +1373,13 @@
           "en": "Tear... my... logbook? New entry: \"My lady asked me to destroy evidence.\" As my lady wishes."
         }
       },
-      "payoff": {
-        "th": "จำปาอ่านเสียงดังฟังชัด 'บ่ายสามโมง คุณหนูล้มทับครูเต้นรำ อยู่ห่างจากน้ำชาสองร้อยก้าว' ราชินีกลั้นขำ",
-        "en": "Jampa reads out clearly: \"Three o'clock. My lady fell on the dance tutor, two hundred paces from any tea.\" The Queen hides a smile."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(จำปาอ่านเสียงดังฟังชัด) บ่ายสามโมง คุณหนูล้มทับครูเต้นรำ อยู่ห่างจากน้ำชาสองร้อยก้าว (ราชินีกลั้นขำ)",
+          "en": "(Jampa reads out clearly) Three o'clock. My lady fell on the dance tutor, two hundred paces from any tea. (The Queen hides a smile.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1355,10 +1406,13 @@
           "en": "Waaah! Your Highness! She's bullying me again! ...(whisper) Sorry, it was the only button."
         }
       },
-      "payoff": {
-        "th": "ดาวเช็ดน้ำตา 'อันที่จริง... ฉันเดินชนโต๊ะเอง... ตั้งแต่แรก' ผ้าคลุมเจ้าชายหล่นลงพื้น",
-        "en": "Dao wipes her eyes. \"Actually... I walked into the table... myself.\" The prince's cape falls to the floor."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ดาวเช็ดน้ำตา) อันที่จริง... ฉันเดินชนโต๊ะเอง... ตั้งแต่แรก (ผ้าคลุมเจ้าชายหล่นลงพื้น)",
+          "en": "(Dao wipes her eyes.) Actually... I walked into the table... myself. (The prince's cape falls to the floor.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-whisper", "c3-gamer"]
@@ -1477,10 +1531,18 @@
           "en": "Don't know you?! After ten years! (shouts) Master! The child is upset and I don't know why!"
         }
       },
-      "payoff": {
-        "th": "ป้าฟ้าตะโกนจากหลังเวที 'ศิษย์คนนี้ตื่นตีสี่ทุกวันสิบปี ไม่เคยสายเลยค่ะ!' อาจารย์เมฆลืมตากว้าง 'ตีสี่... แม้แต่ข้ายังตื่นหกโมง'",
-        "en": "Auntie Fah yells from backstage: \"Up at 4 a.m. for ten years, never late!\" Master Mek's eyes widen. \"Four... I get up at six.\""
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ป้าฟ้าตะโกนจากหลังเวที) ศิษย์คนนี้ตื่นตีสี่ทุกวันสิบปี ไม่เคยสายเลยค่ะ!",
+          "en": "(Auntie Fah yells from backstage) Up at 4 a.m. for ten years, never late!"
+        },
+        {
+          "who": "lead",
+          "th": "(อาจารย์เมฆลืมตากว้าง) ตีสี่... แม้แต่ข้ายังตื่นหกโมง",
+          "en": "(Master Mek's eyes widen.) Four... I get up at six."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1507,10 +1569,13 @@
           "en": "Trust. No unit. Cannot be logged."
         }
       },
-      "payoff": {
-        "th": "รินฉายกราฟขึ้นจอยักษ์ 'ผู้ที่ศิษย์คนนี้เคยชนะใจ สองแสนคน หนึ่งในนั้นยืนอยู่ตรงนั้น' ลูกศรชี้ไปที่จอมมาร",
-        "en": "Rin projects a graph: \"Hearts this disciple has won: over two hundred thousand. One is standing there.\" The arrow points at the Demon Lord."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(รินฉายกราฟขึ้นจอยักษ์) ผู้ที่ศิษย์คนนี้เคยชนะใจ สองแสนคน หนึ่งในนั้นยืนอยู่ตรงนั้น (ลูกศรชี้ไปที่จอมมาร)",
+          "en": "(Rin projects a graph) Hearts this disciple has won: over two hundred thousand. One is standing there. (The arrow points at the Demon Lord.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-serve-all", "c4-offer"]

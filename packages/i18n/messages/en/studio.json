@@ -14,9 +14,11 @@
     "chat": "Ask AI",
     "scenes": "Scenes",
     "cast": "Cast",
+    "items": "Items",
     "meters": "Meters",
     "endings": "Endings",
-    "rules": "Rules"
+    "rules": "Rules",
+    "cover": "Cover"
   },
   "bar": {
     "back": "Back to your stories",
@@ -25,7 +27,13 @@
     "play": "Play",
     "publish": "Publish",
     "problems": "things to fix",
-    "tabs": "Parts of the story"
+    "tabs": "Parts of the story",
+    "asPhone": "Phone view",
+    "panelWidth": "Width of the editing panel",
+    "dockHeight": "Height of the part under the stage",
+    "app": "{{name}} is connected",
+    "appAtWork": "{{name}} is changing this story",
+    "connect": "Connect an AI app"
   },
   "save": {
     "new": "Start writing. It saves itself.",
@@ -34,16 +42,20 @@
     "waiting": "Edited…",
     "saving": "Saving…",
     "saved": "Saved",
-    "failed": "Not saved",
-    "full": "You already have 50 stories. Delete an old one first.",
+    "failed": "Not saved yet, trying again",
+    "full": "You keep as many stories as your plan allows. This one is not saved yet.",
     "refused": "Some words are not allowed. It saves once they are changed.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "elsewhere": "Updated from elsewhere. You can undo it.",
+    "plans": "See plans",
+    "savedAt": "Saved automatically {{time}}"
   },
   "stage": {
     "label": "Stage",
     "changePlace": "Change place",
     "before": "Previous line",
-    "after": "Next line"
+    "after": "Next line",
+    "watch": "Play this line"
   },
   "who": {
     "narrator": "Narrator",
@@ -59,13 +71,32 @@
     "label": "Story map",
     "endings": "{{count}} endings",
     "scene": "Scene {{number}}",
-    "broken": "Needs fixing"
+    "broken": "Needs fixing",
+    "grow": "Enlarge the story map",
+    "shrink": "Shrink the story map"
   },
   "pick": {
     "backdrop": "Pick a place",
     "character": "Pick a character",
     "search": "Search by name",
-    "nothing": "Nothing by that name. Try another word."
+    "nothing": "Nothing by that name. Try another word.",
+    "shelf": {
+      "game": "From the game",
+      "own": "Mine"
+    },
+    "thing": "Pick a thing",
+    "group": "Kind",
+    "all": "All",
+    "groups": {
+      "papers": "Letters and papers",
+      "tools": "Detective tools",
+      "clues": "Traces",
+      "devices": "Devices",
+      "spooky": "Charms and haunted things",
+      "everyday": "Everyday things",
+      "big": "Large things",
+      "adventure": "Adventure and shows"
+    }
   },
   "line": {
     "who": "Who says line {{number}}",
@@ -74,7 +105,18 @@
     "placeholder": "Write a line, Enter starts the next",
     "add": "+ Add line",
     "up": "Move line {{number}} up",
-    "remove": "Remove line {{number}}"
+    "remove": "Remove line {{number}}",
+    "pick": "Select line {{number}}",
+    "picked": "{{count}} lines selected",
+    "clear": "Clear the selection",
+    "copy": "Copy",
+    "cut": "Cut",
+    "duplicate": "Duplicate",
+    "pasteStaging": "Paste direction",
+    "removePicked": "Delete",
+    "paste": "Paste {{count}} lines",
+    "narrated": "This looks like narration, and the character would read all of it out.",
+    "split": "Put it in brackets"
   },
   "pose": {
     "neutral": "Calm",
@@ -90,7 +132,8 @@
     "asks": "Ask the player",
     "defaultPrompt": "What do you say?",
     "add": "+ Next scene",
-    "remove": "Remove scene"
+    "remove": "Remove scene",
+    "copy": "Copy scene"
   },
   "ask": {
     "prompt": "Question for the player",
@@ -131,7 +174,10 @@
     "remove": "Remove condition",
     "atLeast": "at least",
     "atMost": "at most",
-    "level": "Level"
+    "level": "Level",
+    "found": "What has to be found first",
+    "foundThing": "Found “{{name}}”",
+    "addThing": "+ found a thing"
   },
   "cast": {
     "add": "+ Add",
@@ -224,7 +270,15 @@
     "fixEnding": "Fix “{{title}}”",
     "refused": "This story cannot go out yet: it has explicit sexual content, attacks a real person, encourages self-harm or attacks a group of people. Change it and try again, or keep it to play yourself",
     "remix": "Let others make their own version",
-    "remixHint": "They see every line and secret ending. Their page says it came from yours"
+    "remixHint": "They see every line and secret ending. Their page says it came from yours",
+    "pictureGone": "A picture in this story was deleted or is not yours. Swap it and try again.",
+    "adult": "This story is for 18+",
+    "adultHint": "Strong language, heavy flirting, alcohol and dark turns are fine. Characters must be adults, and explicit sex is not allowed. Only players who confirmed their age can play it, and not in rooms with friends yet.",
+    "adultWords": "This story is only right for adults. Turn on “This story is for 18+” and publish again.",
+    "adultFront": "Everyone sees the title, the tagline, what it is about and who the characters are. Make those right for all ages.",
+    "age": "Confirm your age first, then publish again.",
+    "genre": "Genre",
+    "genreNone": "Not chosen"
   },
   "problem": {
     "empty-text": "has empty fields",
@@ -237,7 +291,8 @@
     "needs-fallback": "the last one cannot have conditions",
     "needs-words": "needs at least one must-say word",
     "unknown-name": "uses something that was removed",
-    "same-name": "has a duplicate"
+    "same-name": "has a duplicate",
+    "nothing-to-find": "Nobody can get this yet. Write something on it, or let somebody hand it over"
   },
   "start": {
     "heading": "Make your own story",
@@ -255,25 +310,27 @@
   "mine": {
     "heading": "My stories",
     "edit": "Edit",
-    "public": "Published",
     "draft": "Draft",
-    "failed": "Your stories could not be loaded. Open this page again."
+    "failed": "Your stories could not be loaded. Open this page again.",
+    "link": "Anyone with the link",
+    "waiting": "Waiting for review",
+    "listed": "On the public page",
+    "refused": "Not on the public page",
+    "blocked": "Taken down",
+    "edited": "Edited {{when}}"
   },
   "chat": {
     "log": "Chat with the AI",
-    "empty": "Say how you want the story to be. The AI changes it right away, and you can take anything back.",
-    "placeholder": "e.g. make Mum scarier",
+    "empty": "Ask for a change, an honest opinion, or just think out loud together. Changes show on the stage right away, and you can take them back.",
+    "placeholder": "Say anything…",
     "ask": "Ask the AI",
     "send": "Send",
     "stop": "Stop",
-    "working": "Thinking up the story…",
-    "workingOn": "Writing…",
     "only": "Only {{name}}",
     "undo": "Undo all",
     "play": "Try it",
     "changes": "What changed",
     "coins": "{{count}} coins",
-    "free": "Trial period, no coins are taken",
     "did": {
       "added": "Added",
       "changed": "Changed",
@@ -284,7 +341,10 @@
       "cast": "character",
       "meter": "meter",
       "scene": "scene",
-      "ending": "ending"
+      "ending": "ending",
+      "effect": "effect",
+      "thing": "Thing",
+      "item": "Item"
     },
     "why": {
       "budget": "That is the budget you set. Go on, or raise it",
@@ -293,9 +353,11 @@
       "day-full": "Today's AI quota is used up. It opens again tomorrow; you can still edit by hand",
       "stopped": "Stopped. What was written is still here",
       "busy": "The AI is still writing in another window. Wait for it to finish",
-      "too-often": "Too many requests. Take a short break and try again"
+      "too-often": "Too many requests. Take a short break and try again",
+      "no-coins": "No coins left for the AI. Your story is safe, and editing by hand stays free (check-in coins are for playing only)"
     },
     "ideas": {
+      "opinion": "What do you honestly think of this story?",
       "funny": "Make it funnier",
       "twist": "Add a twist",
       "harder": "Make it harder to survive",
@@ -305,19 +367,161 @@
     },
     "signIn": "Sign in first, then ask the AI",
     "model": {
-      "button": "{{name}} · about {{coins}} coins each",
+      "button": "{{name}} · ~{{coins}} coins",
       "heading": "Pick an AI model",
       "search": "Search models",
       "best": "Recommended",
-      "all": "All",
       "price": "Change ~{{edit}} · story ~{{story}}",
       "unit": "Numbers are estimated coins. Pricier models tend to write better",
       "budget": "At most per message",
       "budgetText": "{{count}} coins",
-      "none": "No model by that name"
+      "none": "No model by that name",
+      "cheap": "Cheapest",
+      "shelves": "Kinds of AI models",
+      "thinks": "can think longer"
     },
     "goOn": "Go on",
-    "goOnOrder": "Go on from where you stopped and finish it"
+    "goOnOrder": "Go on from where you stopped and finish it",
+    "hello": "What should the story be like?",
+    "thinking": "Thinking",
+    "talking": "Answering",
+    "thought": "Thought for {{count}}s",
+    "seconds": "{{count}}s",
+    "retry": "Try again",
+    "toEnd": "Go to the latest message",
+    "count": {
+      "story": "story details",
+      "cast": "{{count}} cast",
+      "meter": "{{count}} meters",
+      "scene": "{{count}} scenes",
+      "ending": "{{count}} endings",
+      "effect": "{{count}} effects",
+      "thing": "{{count}} things",
+      "item": "{{count}} items"
+    },
+    "doing": {
+      "set_story": "Naming the story",
+      "put_character": "Shaping a character",
+      "remove_character": "Taking a character out",
+      "put_meter": "Setting up a meter",
+      "remove_meter": "Taking a meter out",
+      "put_scene": "Writing a scene",
+      "remove_scene": "Removing a scene",
+      "put_ending": "Writing an ending",
+      "remove_ending": "Removing an ending",
+      "direct_line": "Directing a line",
+      "plan_work": "Making a plan",
+      "ask_creator": "Thinking of a question",
+      "read_skill": "Opening a skill",
+      "play_test": "Playing it",
+      "suggest_next": "Thinking of what could come next",
+      "draw_picture": "Drawing, about half a minute",
+      "draw_face": "Drawing a face, about half a minute",
+      "film_clip": "Filming, a minute or two",
+      "show_clip": "Putting the clip in",
+      "put_thing": "Placing things",
+      "remove_thing": "Taking a thing away",
+      "put_item": "Making an item",
+      "remove_item": "Taking an item out",
+      "set_deals": "Deciding who trades what",
+      "set_map": "Drawing the map"
+    },
+    "effort": {
+      "heading": "How long to think",
+      "low": "Quick",
+      "medium": "Normal",
+      "high": "Deep",
+      "hint": "Deep thinking helps with tangled stories, but is slower and costs more coins"
+    },
+    "usesSkill": "Using the skill {{name}}",
+    "plan": {
+      "heading": "Plan",
+      "go": "Go with this plan",
+      "order": "The plan is good, go ahead",
+      "hint": "Or type what you would change",
+      "todo": "not started",
+      "doing": "in progress",
+      "done": "done"
+    },
+    "question": {
+      "heading": "The AI asks",
+      "several": "(pick any)",
+      "send": "Send answers",
+      "own": "Or type your own answer below"
+    },
+    "played": {
+      "heading": "Played it {{count}} times",
+      "length": "One run reads {{lines}} lines and decides {{choices}} times"
+    },
+    "add": {
+      "heading": "Add to the message",
+      "onlyHint": "Nothing else in the story will change",
+      "skills": "Skills",
+      "skillsHint": "The AI picks these by itself. Choose up to {{count}} to insist",
+      "done": "Done",
+      "remove": "Remove {{name}}"
+    },
+    "skill": {
+      "comedy": {
+        "name": "Comedy",
+        "about": "Set-ups, turns, and laughs that come from the situation"
+      },
+      "thai-talk": {
+        "name": "Spoken Thai",
+        "about": "Lines people would really say"
+      },
+      "branches": {
+        "name": "Choices",
+        "about": "Options that matter and endings players can reach"
+      },
+      "directing": {
+        "name": "Directing",
+        "about": "Camera, effects, music and silence"
+      },
+      "mystery": {
+        "name": "Mystery",
+        "about": "Clues, suspects and the reveal"
+      },
+      "spooky": {
+        "name": "Ghosts",
+        "about": "Scares with timing, funny if you like"
+      },
+      "romance": {
+        "name": "Romance",
+        "about": "Flirting and jealousy, for any couple"
+      },
+      "critique": {
+        "name": "Critique",
+        "about": "Honest notes on what works and what does not"
+      },
+      "own-effects": {
+        "name": "New effects",
+        "about": "Writes effects the library does not have"
+      },
+      "items": {
+        "name": "Items and tools",
+        "about": "Searching, trading, buying and walking around"
+      }
+    },
+    "left": "{{count}} coins left for the AI",
+    "topUp": "Get coins",
+    "drawn": "Newly drawn, and in your library",
+    "mode": {
+      "button": "Mode: {{name}}",
+      "heading": "How should the AI help?",
+      "auto": {
+        "name": "Just do it",
+        "about": "Say it and it happens on stage. You can always undo."
+      },
+      "plan": {
+        "name": "Plan first",
+        "about": "Thinks the whole story through and shows the steps. It starts when you agree."
+      },
+      "think": {
+        "name": "Think with me",
+        "about": "Asks one sharp question at a time and says what it really thinks, with options or your own words, until the idea holds. Then it sums up a plan."
+      }
+    }
   },
   "idea": {
     "heading": "What do you want to play?",
@@ -325,7 +529,7 @@
     "placeholder": "e.g. my report is late and a friend gives me away in class",
     "go": "Make it",
     "surprise": "Surprise me",
-    "cost": "About {{coins}} coins and a minute · nothing is taken during the trial",
+    "cost": "About {{coins}} coins and one or two minutes",
     "recipes": "Pick a kind of story",
     "self": "Or write it yourself",
     "recipe": {
@@ -378,5 +582,625 @@
     "hint": "This story can be played in a room too. Every scene that asks the player something becomes a round.",
     "none": "Not ready for a group yet. It needs a title, a tagline, characters with a personality, and at least one scene that asks the player something.",
     "cast": "Judges: {{names}}"
+  },
+  "direct": {
+    "heading": "Direct a line",
+    "open": "Direct line {{number}}",
+    "byHand": "Directed by you",
+    "byItself": "Direct",
+    "line": "Line {{number}}",
+    "done": "Done",
+    "off": "You turned effects off or asked for less motion, so nothing plays here. Other players still see it.",
+    "what": "What to change",
+    "part": {
+      "voice": "Voice",
+      "effects": "Effects",
+      "camera": "Camera and scene",
+      "air": "Music and mood",
+      "moves": "Moves"
+    },
+    "giveBack": "Let the stage choose",
+    "shots": "Camera over the scene",
+    "shotsHint": "Up to 3, played in the order of their numbers",
+    "cut": "How the scene opens",
+    "card": "Card before this line",
+    "cardHint": "Such as: 3 hours later",
+    "mood": "Mood",
+    "music": "Music",
+    "asBefore": "As before",
+    "stays": "Music and mood stay until the scene changes or a later line changes them.",
+    "hold": "Hold this line for at least",
+    "asLong": "As long as the line",
+    "sets": "A whole feeling in one tap",
+    "playsChosen": "This line plays (your choice)",
+    "playsItself": "This line plays (chosen for you, tap to change)",
+    "still": "Still, no effects",
+    "remove": "Remove {{name}}",
+    "starts": "Starts at",
+    "power": "Power",
+    "atStart": "The first word",
+    "atEnd": "The last word",
+    "atPercent": "{{percent}}% of the line",
+    "seconds": "{{seconds}} s"
+  },
+  "set": {
+    "shock": "Shock",
+    "rage": "Rage",
+    "funny": "Funny",
+    "shy": "Shy",
+    "suspense": "Tense",
+    "sad": "Sad",
+    "cool": "Cool",
+    "creepy": "Creepy"
+  },
+  "power": {
+    "soft": "Soft",
+    "normal": "Medium",
+    "strong": "Strong"
+  },
+  "layer": {
+    "words": "Words",
+    "cast": "Character",
+    "camera": "Camera",
+    "light": "Light",
+    "screen": "Whole screen",
+    "marks": "Over the head",
+    "crowd": "The crowd in the story"
+  },
+  "effect": {
+    "pop": "Slam word by word",
+    "wave": "Wave",
+    "tremble": "Tremble",
+    "whisper": "Whisper",
+    "hop": "Hop",
+    "lunge": "Lunge at the screen",
+    "fear": "Shiver",
+    "knock": "Sent flying",
+    "aura": "Power up",
+    "push": "Slow zoom",
+    "snap": "Snap zoom",
+    "shake": "Shake",
+    "tilt": "Tilt",
+    "spot": "Spotlight",
+    "flicker": "Flicker",
+    "flash": "Flash",
+    "lines": "Speed lines",
+    "bars": "Cinema bars",
+    "bang": "Shock !",
+    "ask": "Puzzled ?",
+    "sweat": "Sweat",
+    "anger": "Anger",
+    "love": "Hearts",
+    "stars": "Stars",
+    "laugh": "LOL",
+    "comments": "Flying comments",
+    "storm": "Heart storm",
+    "combo": "LOL counter"
+  },
+  "shot": {
+    "pan": "Pan across",
+    "pull": "Pull back",
+    "closer": "Move closer",
+    "rise": "Tilt up",
+    "cuts": "Three cuts",
+    "blur": "Blur to sharp",
+    "hand": "Handheld",
+    "manga": "Manga panels",
+    "shade": "A shadow appears"
+  },
+  "cut": {
+    "none": "Straight cut",
+    "black": "From black",
+    "curtain": "Curtain",
+    "wipe": "Wipe"
+  },
+  "mood": {
+    "clear": "Normal",
+    "evening": "Evening",
+    "night": "Night",
+    "dark": "Lights out",
+    "rain": "Rain",
+    "fog": "Fog",
+    "memory": "Memory",
+    "dream": "Dream"
+  },
+  "music": {
+    "playful": "Playful",
+    "tense": "Tense",
+    "romantic": "Romantic",
+    "chill": "Chill",
+    "epic": "Epic",
+    "spooky": "Spooky",
+    "quiet": "Silence"
+  },
+  "moves": {
+    "timeline": "Timeline of the line",
+    "play": "Play",
+    "record": "Record a drag",
+    "stop": "Stop recording",
+    "recordHint": "Drag them across the stage. The clock starts when you touch and stops when you let go.",
+    "keyBefore": "Point before",
+    "keyAfter": "Next point",
+    "key": "{{name}}, frame {{frame}}",
+    "frame": "Frame",
+    "frameOf": "{{frame}} / {{frames}} · {{seconds}} s",
+    "clear": "Stop moving {{name}}",
+    "who": "Who moves",
+    "sets": "Ready-made moves, yours to change",
+    "atFrame": "At frame {{frame}}",
+    "hint": "Drag on the stage or change it here. That sets a point at this frame, and the way between points is filled in.",
+    "full": "All {{count}} points are used. Remove one to add another.",
+    "x": "Left to right",
+    "y": "Up and down",
+    "size": "Size",
+    "tilt": "Tilt",
+    "asSaid": "As in the line",
+    "removeKey": "Remove this point",
+    "jerky": "Jerky, like anime",
+    "jerkyHint": "Jumps from point to point instead of gliding",
+    "own": "My moves",
+    "keep": "Keep this move to use again",
+    "keepName": "Name this move",
+    "keepSave": "Keep",
+    "keep_failed": "The move was not kept. Try again.",
+    "keep_full": "No room for more moves. Delete an old one first.",
+    "grow": "Use all the room",
+    "shrink": "Back to normal size",
+    "closer": "Zoom in on time",
+    "farther": "Zoom out on time"
+  },
+  "moveSet": {
+    "fromLeft": "In from left",
+    "fromRight": "In from right",
+    "toLeft": "Out left",
+    "toRight": "Out right",
+    "hop": "Hop",
+    "lunge": "Lunge",
+    "sway": "Sway",
+    "float": "Float",
+    "faint": "Faint",
+    "sneak": "Sneak"
+  },
+  "shortcut": {
+    "heading": "Keyboard shortcuts",
+    "play": "Play this line",
+    "back": "Line or frame before",
+    "forward": "Next line or frame",
+    "undo": "Undo",
+    "redo": "Redo",
+    "copy": "Copy lines",
+    "cut": "Cut lines",
+    "paste": "Paste lines, also into another scene or story",
+    "duplicate": "Duplicate lines",
+    "remove": "Delete selected lines",
+    "save": "Save now",
+    "try": "Try the whole story",
+    "leave": "Clear the selection, or stop directing",
+    "help": "Open this list"
+  },
+  "own": {
+    "signIn": "Sign in first. Your pictures stay in your account and work in every story.",
+    "loading": "Opening your library…",
+    "loadFailed": "Your library would not open",
+    "bring": {
+      "character": "+ Bring a character",
+      "place": "+ Bring a place"
+    },
+    "addPoses": "More expressions for {{name}}",
+    "used": "{{used}} of {{limit}} pictures used",
+    "none": {
+      "character": "No characters of your own yet",
+      "place": "No places of your own yet"
+    },
+    "morePoses": "+ Expression",
+    "remove": "Delete",
+    "removeNamed": "Delete {{name}}",
+    "sure": "This cannot be undone",
+    "usedIn": "Used in {{titles}}. Deleting it takes the picture out of there too.",
+    "removeFailed": "Could not delete it. Try again.",
+    "keep": "Keep it",
+    "drop": "Drop your pictures here",
+    "choose": "Choose from this device",
+    "hint": {
+      "character": "A waist-up PNG, WebP or JPG. Drop several at once, one per expression. A file called laugh or angry finds its own place.",
+      "place": "A wide PNG, WebP or JPG. 1536 pixels or more across looks sharpest."
+    },
+    "opening": "Opening the picture…",
+    "unreadable": "This file would not open. Use PNG, WebP or JPG.",
+    "failed": "Not saved yet. Press save again to go on.",
+    "full": "Your picture library is full.",
+    "drag": "Drag to move it",
+    "lineUp": "Drag it over the first picture",
+    "size": "Size",
+    "move": {
+      "x": "Left, right",
+      "y": "Up, down"
+    },
+    "cut": "Remove the background colour",
+    "cutHint": "Only the colour around the character goes",
+    "chooseFor": "Choose the picture for: {{pose}}",
+    "takeOut": "Take out: {{pose}}",
+    "name": {
+      "character": "Character name",
+      "place": "Place name"
+    },
+    "artist": "Drawn by (optional)",
+    "artistHint": "Shown on the story page",
+    "mine": "I drew this, or its owner lets me use it, and it is not a photo of a real person",
+    "whoSees": "Only you can see it until you publish a story with it. An AI then looks at it once to check it suits everyone. People who remix the story do not get this picture.",
+    "save": "Save and use it",
+    "saving": "Saving {{done}}/{{total}}…",
+    "heading": {
+      "character": "Bring your own character",
+      "place": "Bring your own place",
+      "page": "My library"
+    },
+    "intro": "Your own characters and places, drawn by AI or brought by you, for every story you make",
+    "shelf": {
+      "character": "Characters",
+      "place": "Places"
+    },
+    "makeStyle": "Use as style",
+    "isStyle": "✓ My style",
+    "styleNamed": "Let the AI draw in the style of {{name}}",
+    "styleFailed": "That did not work. Try again.",
+    "morePosesByAi": "+ Faces by AI",
+    "styleHint": "Choose up to {{limit}} pictures for the AI to draw like ({{used}} chosen). It is shown the ones you choose, and may draw more faces for them. Choose none to use the style of the game."
+  },
+  "draw": {
+    "open": {
+      "character": "Draw a character with AI",
+      "place": "Draw a place with AI"
+    },
+    "heading": {
+      "character": "Draw a new character",
+      "place": "Draw a new place"
+    },
+    "empty": {
+      "character": "Say who you want, and they will stand here",
+      "place": "Say where you want to be, and it will show here"
+    },
+    "wish": "What should it look like?",
+    "example": {
+      "character": "An old night guard with a flashlight, looks strict but is kind",
+      "place": "A school rooftop at dusk with water tanks and plastic chairs"
+    },
+    "with": "Drawn with",
+    "model": "{{name}} · {{coins}} coins",
+    "go": "Draw it · {{coins}} coins",
+    "again": "Draw another one · {{coins}} coins",
+    "fair": "Drawn in the style of the game. If it does not work out, it costs nothing.",
+    "drawing": "Drawing… about half a minute",
+    "drawingPose": "Drawing the face “{{pose}}”…",
+    "leave": "You can close this box. The picture will be in your library when it is done.",
+    "look": "Look at",
+    "faces": "More faces for the same character",
+    "face": "{{pose}} · {{coins}}",
+    "allFaces": "All faces · {{coins}} coins",
+    "use": "Use this picture",
+    "why": {
+      "failed": "The drawing did not work out and cost nothing. Try again or describe it differently.",
+      "lost": "The connection dropped. Press draw again to get the same picture without paying twice.",
+      "busy": "The picture before is still being drawn. Wait a moment and try again.",
+      "refused": "This cannot be drawn, and it cost nothing. Try describing something else.",
+      "full": "Your library is full.",
+      "no-coins": "Not enough coins for this picture.",
+      "closed": "Drawing is not available right now. Try again later."
+    },
+    "style": {
+      "own": "Drawn in your own style",
+      "game": "Drawn in the style of the game"
+    }
+  },
+  "ownEffect": {
+    "title": "Effects of this story",
+    "none": "Want something that is not listed, such as a screen that breaks like glass or petals circling somebody? Ask the AI in the chat, or write the code yourself.",
+    "plays": "Plays on this line",
+    "newName": "New effect",
+    "askAi": "Have the AI write one",
+    "write": "+ Write code",
+    "name": "Name of the effect",
+    "remove": "Delete effect {{name}}",
+    "broken": "This effect stopped early. Ask the AI in the chat to fix it:",
+    "code": "Code",
+    "codeHint": "It needs a function draw(ctx, stage). The code runs in a closed box: no internet, and no way to the rest of the game.",
+    "use": "Use this code",
+    "kept": "From my library",
+    "keep": "Keep in my library",
+    "isKept": "✓ In your library",
+    "keep_full": "Your library is full. Remove one first.",
+    "keep_failed": "That did not work. Try again."
+  },
+  "clip": {
+    "label": "Clip before this line",
+    "none": "No clip",
+    "new": "Film a clip with AI",
+    "heading": "Film a new clip",
+    "first": "The clip begins with this place",
+    "firstAlt": "First picture of the clip",
+    "wish": "What happens in the clip?",
+    "example": "The lights flicker, papers lift off the desks, the camera moves towards a door that slowly opens",
+    "name": "Clip name",
+    "with": "Filmed with",
+    "model": "{{name}} · {{seconds}} s · {{coins}} coins",
+    "modelSound": "{{name}} · {{seconds}} s with sound · {{coins}} coins",
+    "go": "Film it · {{coins}} coins",
+    "again": "Film another one · {{coins}} coins",
+    "fair": "It keeps the drawing style of the place. If it does not work out, it costs nothing.",
+    "filming": "Filming… half a minute to a minute",
+    "leave": "You can close this box. The clip will be in your library when it is done.",
+    "use": "Use this clip",
+    "watch": "Watch {{name}}",
+    "loading": "Opening the clip…",
+    "gone": "This clip would not open",
+    "signIn": "Sign in first. Your clips stay in your account.",
+    "shelf": "Clips",
+    "empty": "No clips of your own yet. Film one while you direct a line, under camera and scene.",
+    "lost": "This clip is no longer in your library",
+    "why": {
+      "failed": "The filming did not work out and cost nothing. Try again or describe it differently.",
+      "lost": "The connection dropped. Press film again to get the same clip without paying twice.",
+      "busy": "The clip before is still being filmed. Wait a moment and try again.",
+      "refused": "This cannot be filmed, and it cost nothing. Try describing something else.",
+      "full": "Your library is full.",
+      "no-coins": "Not enough coins for this clip.",
+      "closed": "Filming is not available right now. Try again later."
+    }
+  },
+  "refs": {
+    "heading": "Pictures to start from {{count}}/{{limit}}",
+    "add": "Add picture",
+    "choose": "Choose pictures to start from",
+    "from": "Choose from",
+    "shelf": {
+      "own": "Mine",
+      "characters": "Characters",
+      "places": "Places"
+    },
+    "bring": "+ From this device",
+    "noneOwn": "No pictures of your own yet. Choose one from the game or add one from this device.",
+    "done": "Use {{count}}/{{limit}} pictures",
+    "numbered": "Picture {{number}}: {{name}}",
+    "remove": "Take {{name}} out",
+    "example": "For example: the person in picture 1 in the clothes of picture 2, holding a cake",
+    "seen": "Pictures you brought yourself are shown to the AI for this drawing.",
+    "goOn": "Go on from this picture",
+    "goOnShort": "Go on",
+    "goOnNamed": "Go on from {{name}}",
+    "price": "The first one is included, each one after it adds {{coins}} coins"
+  },
+  "board": {
+    "look": "Show as",
+    "as": {
+      "shelves": "Shelves",
+      "board": "Board"
+    },
+    "label": "Picture board",
+    "hint": "Tap the pictures to start from, then draw",
+    "picked": "Drawing goes on from the {{count}} you chose",
+    "pick": "Start from {{name}}",
+    "empty": "No pictures yet. Draw the first one and see here what came from what.",
+    "from": {
+      "game": "From the game",
+      "ai": "Drawn by AI",
+      "brought": "Brought along"
+    }
+  },
+  "voice": {
+    "label": "Voice",
+    "byLooks": "Fits the looks",
+    "of": "The voice of {{name}}",
+    "own": "A voice you cloned",
+    "missing": "Your own picture has no voice yet. Pick one, or this character stays silent.",
+    "change": "Change voice",
+    "listen": "Listen",
+    "listenLine": "Hear this line",
+    "speaking": "Speaking…",
+    "failed": "Could not play it. Try again",
+    "reset": "Fit the looks",
+    "sample": "Wait, what did you just say? Tell me again, from the start.",
+    "pick": "Pick a voice",
+    "pickHint": "Tap to listen. Every voice says the same line.",
+    "clone": "Clone your own voice",
+    "use": "Use this voice",
+    "byItself": "From the line",
+    "you": "The player says this line, so there is no voice to change.",
+    "brackets": "Put actions in brackets, such as (whispers) or (sighs). They show on screen and are never read out.",
+    "tone": "Tone",
+    "sound": "Sound before the words",
+    "gap": "When the next line comes",
+    "through": "Heard through",
+    "tones": {
+      "calm": "Calm",
+      "warm": "Warm",
+      "happy": "Happy",
+      "excited": "Excited",
+      "playful": "Playful",
+      "sarcastic": "Sarcastic",
+      "deadpan": "Deadpan",
+      "stern": "Stern",
+      "serious": "Serious",
+      "dramatic": "Dramatic",
+      "flirty": "Flirty",
+      "angry": "Angry",
+      "annoyed": "Annoyed",
+      "sad": "Sad",
+      "nervous": "Nervous",
+      "scared": "Scared",
+      "surprised": "Surprised",
+      "curious": "Curious",
+      "relieved": "Relieved",
+      "whisper": "Whisper",
+      "soft": "Softly",
+      "loud": "Loudly",
+      "shout": "Shout",
+      "mutter": "Muttering",
+      "low": "Low voice",
+      "shaky": "Shaky",
+      "slow": "Slowly",
+      "fast": "Quickly",
+      "hesitant": "Hesitant"
+    },
+    "sounds": {
+      "laugh": "Laughs",
+      "chuckle": "Chuckles",
+      "giggle": "Giggles",
+      "sigh": "Sighs",
+      "gasp": "Gasps",
+      "sob": "Sobs",
+      "sniffle": "Sniffles",
+      "groan": "Groans",
+      "throat": "Clears throat",
+      "cough": "Coughs",
+      "yawn": "Yawns"
+    },
+    "gaps": {
+      "none": "Cuts in",
+      "quick": "Right away",
+      "long": "After a pause"
+    },
+    "throughs": {
+      "radio": "Radio",
+      "phone": "Phone",
+      "hall": "Echoing hall",
+      "thought": "In their head"
+    }
+  },
+  "cover": {
+    "askAi": "Let AI write it",
+    "order": "Write the cover of this story: its title, tagline, a synopsis that does not give the endings away, its mood and genre, and choose who and which place is on the cover. Leave everything else alone.",
+    "synopsis": "What it is about",
+    "synopsisHint": "Make people want to play, without giving the endings away",
+    "mood": "Mood",
+    "who": "Who is on the cover",
+    "pose": "Their expression",
+    "place": "Place on the cover",
+    "seen": "This card is the first thing others see",
+    "change": "Change the cover"
+  },
+  "thing": {
+    "heading": "Things in the scene",
+    "hint": "Drag them on the stage, pull the corner to resize. Write a note and players can find it.",
+    "add": "+ Put a thing",
+    "canRead": "Can be found",
+    "name": "Name",
+    "note": "What a closer look tells (empty = only decoration)",
+    "noteHint": "Such as: a shop receipt, 1:12 in the morning, one slice of cake",
+    "as": "Read from",
+    "kind": {
+      "look": "Noticed",
+      "paper": "Paper",
+      "phone": "Phone message"
+    },
+    "size": "Size",
+    "turn": "Tilt",
+    "flip": "Mirror",
+    "shadow": "Shadow on the floor",
+    "noShadow": "Hangs or lies flat",
+    "remove": "Take away",
+    "move": "Move {{name}}"
+  },
+  "show": {
+    "label": "Hold something up while speaking",
+    "pick": "Pick a thing",
+    "change": "Change",
+    "none": "Show nothing"
+  },
+  "phone": {
+    "fill": "📱 Fill a phone",
+    "has": "📱 Edit the phone",
+    "drop": "Take the phone out",
+    "heading": "What is on this phone?",
+    "somebody": "Somebody",
+    "owner": "Whose phone is it?",
+    "code": "Four-digit code (empty = unlocked)",
+    "hint": "Hint on the lock screen",
+    "chats": "Chats",
+    "talkHint": "One message a line. Start with > when the owner wrote it, and put the time in square brackets at the end if you like.",
+    "with": "With",
+    "talk": "Messages",
+    "talkExample": "Where are you? [22:09]\n> At the library [22:10]\nThen what is that sizzling?",
+    "photos": "Photos",
+    "photoText": "Written under it",
+    "at": "When",
+    "calls": "Calls",
+    "kind": "Kind of call",
+    "call": {
+      "in": "Incoming",
+      "out": "Outgoing",
+      "missed": "Missed"
+    },
+    "notes": "Notes",
+    "title": "Title",
+    "noteText": "It says",
+    "add": "+ Add: {{what}}",
+    "remove": "Remove {{what}}",
+    "tryLock": "Try the lock as a player",
+    "skipLock": "Skip the lock"
+  },
+  "item": {
+    "hint": "What players get from somebody, or find hidden inside something. It does not lie in the scene",
+    "add": "+ Add an item",
+    "tool": "Is it a tool?",
+    "noTool": "Just a thing",
+    "how": "How to use it (empty = our words)",
+    "from": "How players get it",
+    "nowhere": "Nobody can get this yet. In a scene, let somebody give it or hide it in something",
+    "byWho": "From {{name}}",
+    "inThing": "Hidden in {{name}}",
+    "kind": {
+      "light": "🔦 Lights up",
+      "uv": "🟣 Purple light",
+      "look": "🔍 Looks closely",
+      "dust": "🖌 Fingerprints",
+      "open": "🗝 Unlocks",
+      "force": "🔧 Forces open",
+      "listen": "👂 Listens",
+      "spirit": "👻 Finds ghosts"
+    }
+  },
+  "hidden": {
+    "needsItem": "Hide something in here? Add an item first",
+    "gives": "What is hidden in it",
+    "nothing": "Nothing",
+    "lock": "How players find it",
+    "by": {
+      "look": "With a second look",
+      "tool": "With a tool or key",
+      "code": "With a 4-digit code"
+    },
+    "with": "What it takes",
+    "code": "4-digit code",
+    "hint": "Hint while it is closed",
+    "hintExample": "e.g. A tiny keyhole, like on a music box"
+  },
+  "deal": {
+    "heading": "Give, swap or sell",
+    "hint": "Characters can give, swap or sell things, or hand them over once they are talked into it",
+    "add": "+ Add a deal",
+    "who": "With whom",
+    "gives": "What the player gets",
+    "givesNothing": "No item (only a hint or an answer)",
+    "how": "How it happens",
+    "byTap": "With a tap",
+    "byTalk": "By talking them into it",
+    "wants": "What the player hands over",
+    "wantsNothing": "Nothing",
+    "price": "Paid from which meter",
+    "free": "Free",
+    "amount": "How much",
+    "reply": "What they say then",
+    "replyHint": "e.g. Take it, but you did not get it from me",
+    "needs": "Offered when (empty = always)",
+    "remove": "Remove this deal"
+  },
+  "walk": {
+    "heading": "Can players walk around?",
+    "held": "They stay in this scene",
+    "free": "They come and go freely",
+    "hint": "Scenes to walk between appear on the player's map",
+    "alone": "Players need at least 2 of these scenes to have somewhere to go",
+    "full": "The map is full",
+    "needs": "Open when (empty = always)"
   }
 }

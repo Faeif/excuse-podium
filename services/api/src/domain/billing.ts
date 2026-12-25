@@ -1,8 +1,13 @@
 import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto'
+import { Locale } from '@ep/contracts'
 import { z } from 'zod'
 import { normalizePromoCode } from './storyFormat.ts'
 
 export const WELCOME_PROMO_COINS = 100
+/** Coins for the story AI that everyone gets once. Keep in step with migration 007. */
+export const AI_TRIAL_COINS = 20
+/** A hold this old belongs to an answer that never got to its end, so it is given back. */
+export const LOST_HOLD_MS = 15 * 60_000
 export const DAILY_CHECKIN_COINS = 20
 export const DAY7_STREAK_BONUS_COINS = 50
 export const PASS_DAILY_BONUS_COINS = 15
@@ -30,6 +35,7 @@ export const PackId = z.enum([
   'showrunner_299',
   'mogul_599',
   'pass_99',
+  'creator_299',
 ])
 export type PackId = z.infer<typeof PackId>
 
@@ -50,14 +56,6 @@ export interface CoinPackSpec {
   promptpayOnlyThb: boolean
   popular: boolean
   bestValue: boolean
-  priceEnvKey:
-    | 'STRIPE_PRICE_FIRST_29'
-    | 'STRIPE_PRICE_MIC_39'
-    | 'STRIPE_PRICE_SMOOTH_79'
-    | 'STRIPE_PRICE_LEGEND_149'
-    | 'STRIPE_PRICE_SHOWRUNNER_299'
-    | 'STRIPE_PRICE_MOGUL_599'
-    | 'STRIPE_PRICE_PASS_99'
 }
 
 export const COIN_PACKS: readonly CoinPackSpec[] = [
@@ -78,7 +76,6 @@ export const COIN_PACKS: readonly CoinPackSpec[] = [
     promptpayOnlyThb: true,
     popular: false,
     bestValue: false,
-    priceEnvKey: 'STRIPE_PRICE_FIRST_29',
   },
   {
     id: 'mic_39',
@@ -97,7 +94,6 @@ export const COIN_PACKS: readonly CoinPackSpec[] = [
     promptpayOnlyThb: true,
     popular: false,
     bestValue: false,
-    priceEnvKey: 'STRIPE_PRICE_MIC_39',
   },
   {
     id: 'smooth_79',
@@ -116,7 +112,6 @@ export const COIN_PACKS: readonly CoinPackSpec[] = [
     promptpayOnlyThb: true,
     popular: false,
     bestValue: false,
-    priceEnvKey: 'STRIPE_PRICE_SMOOTH_79',
   },
   {
     id: 'legend_149',
@@ -135,7 +130,6 @@ export const COIN_PACKS: readonly CoinPackSpec[] = [
     promptpayOnlyThb: false,
     popular: true,
     bestValue: false,
-    priceEnvKey: 'STRIPE_PRICE_LEGEND_149',
   },
   {
     id: 'showrunner_299',
@@ -154,7 +148,6 @@ export const COIN_PACKS: readonly CoinPackSpec[] = [
     promptpayOnlyThb: false,
     popular: false,
     bestValue: false,
-    priceEnvKey: 'STRIPE_PRICE_SHOWRUNNER_299',
   },
   {
     id: 'mogul_599',
@@ -173,7 +166,6 @@ export const COIN_PACKS: readonly CoinPackSpec[] = [
     promptpayOnlyThb: false,
     popular: false,
     bestValue: true,
-    priceEnvKey: 'STRIPE_PRICE_MOGUL_599',
   },
   {
     id: 'pass_99',
@@ -192,7 +184,24 @@ export const COIN_PACKS: readonly CoinPackSpec[] = [
     promptpayOnlyThb: false,
     popular: false,
     bestValue: false,
-    priceEnvKey: 'STRIPE_PRICE_PASS_99',
+  },
+  {
+    id: 'creator_299',
+    coins: 1000,
+    baseCoins: 1000,
+    bonusPct: 0,
+    liveMinutes: 100,
+    thbAmount: 299,
+    usdAmount: 9.99,
+    vipPoints: 299,
+    unlocksVipLevel: 3,
+    dailyBonusCoins: 0,
+    assetId: 'coin.showrunner-299',
+    mode: 'subscription',
+    firstTimeOnly: false,
+    promptpayOnlyThb: false,
+    popular: false,
+    bestValue: false,
   },
 ] as const
 
@@ -389,6 +398,7 @@ export interface WalletLedgerEntry {
   id: string
   deltaPaid: number
   deltaPromo: number
+  deltaAiTrial?: number
   reason: string
   refId: string | null
   createdAt: string
@@ -410,12 +420,15 @@ export interface WalletSnapshot {
   paidBalance: number
   promoBalance: number
   totalBalance: number
+  /** Left of the coins to try the story AI with. They pay for nothing else. */
+  aiTrialBalance: number
   liveMinutesRemaining: number
   promoExpiresAt: string | null
   canClaimDaily: boolean
   checkinStreak: number
   firstTopupAvailable: boolean
   passActiveUntil: string | null
+  creatorActiveUntil: string | null
   vip: WalletVipView
   recentLedger: WalletLedgerEntry[]
 }
@@ -444,6 +457,7 @@ export interface CreditCoinsInput {
   refId?: string | null
   markFirstTopupClaimed?: boolean
   extendPassDays?: number
+  extendCreatorDays?: number
   vipPointsDelta?: number
 }
 
@@ -480,7 +494,34 @@ export interface RedeemPromoResult {
   wallet: WalletSnapshot | null
 }
 
+/** Coins set aside while the AI works: how many came from where. */
+export interface AiHold {
+  trial: number
+  paid: number
+}
+const takeFrom = (trial: number, paid: number, amount: number): AiHold => {
+  const fromTrial = Math.min(trial, amount)
+  return { trial: fromTrial, paid: Math.min(paid, amount - fromTrial) }
+}
+/** The coins to try with go first, then bought ones. Coins that were given away stay for playing. */
+export const holdFor = (
+  { aiTrialBalance, paidBalance }: Pick<WalletSnapshot, 'aiTrialBalance' | 'paidBalance'>,
+  most: number,
+): AiHold => takeFrom(aiTrialBalance, paidBalance, Math.max(0, Math.floor(most)))
+export const usedOf = (hold: AiHold, used: number): AiHold =>
+  takeFrom(hold.trial, hold.paid, Math.max(0, Math.ceil(used)))
+
 export interface WalletStore {
+  /** Sets aside up to `most` coins for the AI. Says how many there were. */
+  holdAiCoins(userId: string, key: string, most: number, now?: Date): Promise<number>
+  /** Pays for what was used and gives the rest back. Doing it twice changes nothing. */
+  settleAiCoins(
+    userId: string,
+    key: string,
+    used: number,
+    spentOn?: 'story_chat' | 'picture' | 'clip',
+    now?: Date,
+  ): Promise<void>
   getOrInitWallet(userId: string, now?: Date): Promise<WalletSnapshot>
   claimDailyCheckin(userId: string, now?: Date): Promise<DailyCheckinResult>
   claimPassDaily(userId: string, now?: Date): Promise<PassDailyClaimResult>
@@ -495,17 +536,31 @@ export interface WalletStore {
     now?: Date,
   ): Promise<{ applied: boolean; wallet: WalletSnapshot }>
   redeemPromoCode(userId: string, rawCode: string, now?: Date): Promise<RedeemPromoResult>
+  /** Bought coins from one person to another, once per key. Nothing back when there are too few. */
+  giveCoins(gift: CoinGift, now?: Date): Promise<{ paidBalance: number } | null>
+}
+
+export interface CoinGift {
+  from: string
+  to: string
+  key: string
+  price: number
+  /** How much of the price arrives. */
+  arrives: number
+  refId: string
 }
 
 interface MemoryWalletRow {
   userId: string
   paidBalance: number
   promoBalance: number
+  aiTrialBalance: number
   promoExpiresAtMs: number | null
   firstTopupClaimed: boolean
   lastCheckinDate: string | null
   checkinStreak: number
   passActiveUntilMs: number | null
+  creatorActiveUntilMs: number | null
   lastPassDailyDate: string | null
   lifetimeVipPoints: number
   vipLevel: number
@@ -552,6 +607,7 @@ export class InMemoryWalletStore implements WalletStore {
     ]),
   )
   private readonly promoRedemptions = new Set<string>()
+  private readonly holds = new Map<string, AiHold>()
 
   private expirePromo(row: MemoryWalletRow, nowMs: number) {
     if (row.promoBalance > 0 && row.promoExpiresAtMs !== null && row.promoExpiresAtMs <= nowMs) {
@@ -571,11 +627,13 @@ export class InMemoryWalletStore implements WalletStore {
       userId,
       paidBalance: 0,
       promoBalance: WELCOME_PROMO_COINS,
+      aiTrialBalance: AI_TRIAL_COINS,
       promoExpiresAtMs: expiresAtMs,
       firstTopupClaimed: false,
       lastCheckinDate: null,
       checkinStreak: 0,
       passActiveUntilMs: null,
+      creatorActiveUntilMs: null,
       lastPassDailyDate: null,
       lifetimeVipPoints: 0,
       vipLevel: 0,
@@ -606,6 +664,7 @@ export class InMemoryWalletStore implements WalletStore {
       paidBalance: row.paidBalance,
       promoBalance: row.promoBalance,
       totalBalance: total,
+      aiTrialBalance: row.aiTrialBalance,
       liveMinutesRemaining: Math.floor(total / COIN_COSTS.liveVoicePerMin),
       promoExpiresAt: row.promoExpiresAtMs ? new Date(row.promoExpiresAtMs).toISOString() : null,
       canClaimDaily: row.lastCheckinDate !== today,
@@ -614,6 +673,10 @@ export class InMemoryWalletStore implements WalletStore {
       passActiveUntil:
         row.passActiveUntilMs && row.passActiveUntilMs > now.getTime()
           ? new Date(row.passActiveUntilMs).toISOString()
+          : null,
+      creatorActiveUntil:
+        row.creatorActiveUntilMs && row.creatorActiveUntilMs > now.getTime()
+          ? new Date(row.creatorActiveUntilMs).toISOString()
           : null,
       vip: buildWalletVipView({
         vipLevel: row.vipLevel,
@@ -631,6 +694,42 @@ export class InMemoryWalletStore implements WalletStore {
   async getOrInitWallet(userId: string, now = new Date()): Promise<WalletSnapshot> {
     const row = this.ensureAccount(userId, now)
     return this.toSnapshot(row, now)
+  }
+
+  async holdAiCoins(userId: string, key: string, most: number, now = new Date()): Promise<number> {
+    const row = this.ensureAccount(userId, now)
+    const hold = holdFor(row, most)
+    row.aiTrialBalance -= hold.trial
+    row.paidBalance -= hold.paid
+    this.holds.set(key, hold)
+    return hold.trial + hold.paid
+  }
+
+  async settleAiCoins(
+    userId: string,
+    key: string,
+    used: number,
+    _spentOn: 'story_chat' | 'picture' | 'clip' = 'story_chat',
+    now = new Date(),
+  ): Promise<void> {
+    const hold = this.holds.get(key)
+    if (!hold) return
+    this.holds.delete(key)
+    const row = this.ensureAccount(userId, now)
+    const spent = usedOf(hold, used)
+    row.aiTrialBalance += hold.trial - spent.trial
+    row.paidBalance += hold.paid - spent.paid
+  }
+
+  async giveCoins({ from, to, key, price, arrives }: CoinGift, now = new Date()) {
+    const giver = this.ensureAccount(from, now)
+    if (!this.seenKeys.has(`gift:${from}:${key}`)) {
+      if (giver.paidBalance < price) return null
+      this.seenKeys.add(`gift:${from}:${key}`)
+      giver.paidBalance -= price
+      this.ensureAccount(to, now).paidBalance += arrives
+    }
+    return { paidBalance: giver.paidBalance }
   }
 
   async claimDailyCheckin(userId: string, now = new Date()): Promise<DailyCheckinResult> {
@@ -769,6 +868,10 @@ export class InMemoryWalletStore implements WalletStore {
       const baseMs = Math.max(now.getTime(), row.passActiveUntilMs ?? 0)
       row.passActiveUntilMs = baseMs + input.extendPassDays * 86_400_000
     }
+    if (input.extendCreatorDays) {
+      const baseMs = Math.max(now.getTime(), row.creatorActiveUntilMs ?? 0)
+      row.creatorActiveUntilMs = baseMs + input.extendCreatorDays * 86_400_000
+    }
     this.seenKeys.add(input.idempotencyKey)
     row.ledger.unshift({
       id: randomUUID(),
@@ -887,74 +990,12 @@ export function verifyStripeWebhookSignature(params: {
   })
 }
 
-export interface CreateStripeCheckoutParams {
-  stripeSecretKey: string
-  priceId: string
-  pack: CoinPackSpec
-  currency: BillingCurrency
-  userId: string
-  successUrl: string
-  cancelUrl: string
-  idempotencyKey?: string
-  fetchFn?: typeof fetch
-}
-
-export async function createStripeCheckoutSession(
-  params: CreateStripeCheckoutParams,
-): Promise<{ sessionId: string; checkoutUrl: string }> {
-  const doFetch = params.fetchFn ?? fetch
-  const methods = resolveCheckoutPaymentMethods(params.pack, params.currency)
-  const form = new URLSearchParams()
-  form.set('mode', params.pack.mode)
-  form.set('currency', params.currency)
-  form.set('line_items[0][price]', params.priceId)
-  form.set('line_items[0][quantity]', '1')
-  form.set('success_url', params.successUrl)
-  form.set('cancel_url', params.cancelUrl)
-  form.set('client_reference_id', params.userId)
-  form.set('metadata[user_id]', params.userId)
-  form.set('metadata[pack_id]', params.pack.id)
-  form.set('metadata[coins]', String(params.pack.coins))
-  form.set('metadata[vip_points]', String(params.pack.vipPoints))
-  methods.forEach((m, idx) => {
-    form.set(`payment_method_types[${idx}]`, m)
-  })
-  if (params.pack.mode === 'subscription') {
-    form.set('subscription_data[metadata][user_id]', params.userId)
-    form.set('subscription_data[metadata][pack_id]', params.pack.id)
-    form.set('subscription_data[metadata][coins]', String(params.pack.coins))
-    form.set('subscription_data[metadata][vip_points]', String(params.pack.vipPoints))
-  }
-
-  const headers: Record<string, string> = {
-    Authorization: `Bearer ${params.stripeSecretKey}`,
-    'Content-Type': 'application/x-www-form-urlencoded',
-  }
-  if (params.idempotencyKey) {
-    headers['Idempotency-Key'] = params.idempotencyKey
-  }
-
-  const res = await doFetch('https://api.stripe.com/v1/checkout/sessions', {
-    method: 'POST',
-    headers,
-    body: form.toString(),
-    signal: AbortSignal.timeout(10_000),
-  })
-  if (!res.ok) {
-    const errText = await res.text().catch(() => '')
-    throw new Error(`Stripe checkout creation failed (${res.status}): ${errText.slice(0, 200)}`)
-  }
-  const json = (await res.json()) as { id?: string; url?: string }
-  if (!json.id || !json.url) {
-    throw new Error('Stripe checkout response missing id or url')
-  }
-  return { sessionId: json.id, checkoutUrl: json.url }
-}
-
 export const CheckoutRequestSchema = z
   .object({
     packId: PackId,
     currency: BillingCurrency.default('thb'),
+    /** What the buyer reads, whichever money they pay in. */
+    locale: Locale.default('th'),
     returnPath: z
       .string()
       .trim()

@@ -11,6 +11,7 @@ import {
   type WalletView,
 } from '../lib/billing.ts'
 import { play } from '../sfx/sfx.ts'
+import { Bone, Bones } from '../ui/Bones.tsx'
 import { Sticker } from '../ui/Sticker.tsx'
 
 export interface CoinShopModalProps {
@@ -252,7 +253,10 @@ export function CoinShopModal(props: CoinShopModalProps) {
           </div>
         ) : (
           !props.errorCode && (
-            <p className="text-small text-cream-dim">{t('voice.billing.loading')}</p>
+            <Bones label={t('voice.billing.loading')} className="flex flex-col gap-2">
+              <Bone className="h-9 w-1/3" />
+              <Bone className="h-4 w-2/3" />
+            </Bones>
           )
         )}
 

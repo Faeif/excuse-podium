@@ -21,7 +21,7 @@ function buildApp(
     DATABASE_URL: 'postgres://ep:ep@127.0.0.1:5432/ep',
     REDIS_URL: 'redis://127.0.0.1:6379',
     BETTER_AUTH_SECRET: 'test-only-auth-secret-placeholder-value',
-    ROOM_TOKEN_SECRET: 'test-only-room-secret-placeholder-value',
+    ROOM_TOKEN_SECRET: SECRET,
   })
   registerSoloRoutes(app, { env, fetchFn, getUserId })
   app.onError((error, c) =>
@@ -32,6 +32,7 @@ function buildApp(
   return app
 }
 
+const SECRET = 'test-only-room-secret-placeholder-value'
 const writtenOnly = buildApp()
 
 const post = (move: unknown, id = EPISODE, locale = 'th', app = writtenOnly) =>
@@ -246,6 +247,34 @@ describe('solo play with an AI character', () => {
     expect(user?.content).toMatch(/<PLAYER_EXCUSE_([0-9a-f]{16})>.+<\/PLAYER_EXCUSE_\1>/)
   })
 
+  test('what the player calls themselves and claimed before is marked as player text too', async () => {
+    const sent: Sent[] = []
+    const app = buildApp(
+      { LLM_MODE: 'openrouter', OPENROUTER_API_KEY: 'test-key' },
+      async (_url, init) => {
+        sent.push(JSON.parse(String(init?.body)))
+        const content = JSON.stringify({ sway: 1, line: LINE, remember: 'x'.repeat(500) })
+        return Response.json({ choices: [{ message: { content } }] })
+      },
+    )
+    const { state, cast } = await play({ kind: 'start' })
+    const [lead, other] = cast
+    const memory = [
+      { to: lead?.id as string, fact: 'หลับตอนตีหนึ่ง' },
+      { to: other?.id as string, fact: 'ไปซื้อข้าว' },
+    ]
+    const move = { kind: 'say', state: { ...state, memory }, text: plain, name: 'มิ้นท์' } as const
+    const response = await post(move, EPISODE, 'th', app)
+    const turn = SoloTurnResponse.parse(await response.json())
+    const asked = JSON.parse(sent[0]?.messages[1]?.content ?? '{}')
+    expect(asked.playerName).toMatch(/^<PLAYER_EXCUSE_\w+>มิ้นท์</)
+    expect(asked.toldYou).toMatch(/^<PLAYER_EXCUSE_\w+>\["หลับตอนตีหนึ่ง"\]</)
+    expect(asked.toldOthers).toContain(`${other?.name}: ไปซื้อข้าว`)
+    // A note that is far too long is dropped, and the reply is still used.
+    expect(turn.noted).toBeUndefined()
+    expect(turn.beats[1]?.say).toBe(LINE)
+  })
+
   test('one visitor cannot run up the bill: later answers use the written lines', async () => {
     let calls = 0
     const app = buildApp({ LLM_MODE: 'openrouter', OPENROUTER_API_KEY: 'test-key' }, async () => {
@@ -261,6 +290,50 @@ describe('solo play with an AI character', () => {
     )
     expect(answers.every(({ status }) => status === 200)).toBe(true)
     expect(calls).toBe(20)
+  })
+})
+
+describe('texting somebody in the story', () => {
+  const chat = (body: object, app: ReturnType<typeof buildApp>) =>
+    app.request(`/api/solo/${EPISODE}/chat`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    })
+  const answering = (reply: unknown, sent: string[] = []) =>
+    buildApp({ LLM_MODE: 'openrouter', OPENROUTER_API_KEY: 'test-key' }, async (_url, init) => {
+      sent.push(JSON.parse(String(init?.body)).messages[1].content)
+      return Response.json({ choices: [{ message: { content: JSON.stringify(reply) } }] })
+    })
+  async function message(text = 'อยู่ไหนคะ') {
+    const { state, cast } = await play({ kind: 'start' })
+    return { locale: 'th', state, to: cast[1]?.id, text, thread: [{ text: 'ว่าไง' }] }
+  }
+
+  test('they text back in up to three bubbles, and keep what was claimed', async () => {
+    const sent: string[] = []
+    const bubbles = ['อยู่หน้าวัง', 'ทำไม', 'หิวเหรอ', 'ลุงมีข้าว']
+    const app = answering({ bubbles, remember: 'อยู่ที่บ้าน' }, sent)
+    const body = await message()
+    const response = await chat(body, app)
+    expect(await response.json()).toEqual({
+      bubbles: bubbles.slice(0, 3),
+      noted: { to: body.to, fact: 'อยู่ที่บ้าน' },
+    })
+    const asked = JSON.parse(sent[0] ?? '{}')
+    expect(asked.message).toMatch(/^<PLAYER_TEXT_(\w+)>อยู่ไหนคะ<\/PLAYER_TEXT_\1>$/)
+    expect(asked.thread).toContain('ว่าไง')
+  })
+
+  test('without an AI, or after something nasty, it is left on read', async () => {
+    expect(await (await chat(await message(), buildApp())).json()).toEqual({ bubbles: [] })
+    const rude = answering({ nonsense: true })
+    expect(await (await chat(await message(), rude)).json()).toEqual({ bubbles: [] })
+  })
+
+  test('nobody can text somebody who is not in the story', async () => {
+    const body = { ...(await message()), to: 'stranger' }
+    expect((await chat(body, answering({ bubbles: ['ใคร'] }))).status).toBe(409)
   })
 })
 
@@ -482,13 +555,42 @@ describe('written lines are spoken once and kept', () => {
     expect(kept.size).toBe(0)
   })
 
+  test('whoever has to decide has something to mumble meanwhile', async () => {
+    const { app } = buildKeepingApp(speech(30))
+    const response = await post({ kind: 'start' }, EPISODE, 'th', app)
+    const { next } = SoloTurnResponse.parse(await response.json())
+    const thinking = next.kind === 'answer' ? next.say?.thinking : undefined
+    expect(readSpokenLine(thinking ?? '', SECRET, Date.now())).toMatchObject({ written: true })
+  })
+
+  test('a writer hears a line the way they directed it, and nobody else can ask', async () => {
+    const settings = { VOICE_MODE: 'soniox', SONIOX_API_KEY: 'k' }
+    const ask = (app: typeof writtenOnly, body: object) =>
+      app.request('/api/my-stories/listen', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ locale: 'th', ...body }),
+      })
+    const writer = buildApp(settings, undefined, async () => 'someone')
+    const who = { portrait: 'character.detective' }
+    const response = await ask(writer, { who, say: '(ยักไหล่) อืม', voice: { tone: 'whisper' } })
+    const { voice } = (await response.json()) as { voice: string }
+    expect(readSpokenLine(voice, SECRET, Date.now())).toMatchObject({
+      text: '[whispering] อืม',
+      written: false,
+    })
+    expect((await ask(buildApp(settings), { who, say: 'อืม' })).status).toBe(401)
+    expect((await ask(writer, { who: { portrait: 'own.nobody' }, say: 'อืม' })).status).toBe(404)
+  })
+
   test('only lines from the script are marked for keeping', () => {
     const cast = [
       { id: 'a', name: 'A', portrait: Object.keys(loadStoryVoices().portraits)[0] ?? '' },
     ]
     const place = { name: 'x', backdrop: 'x' }
     const beats = ['written', 'made up by the AI'].map((say) => ({ who: 'a', say, place }))
-    const voiced = voiceBeats({ beats, cast }, loadStoryVoices(), 'en', 's', new Set(['written']))
+    const speakers = { cast, voices: loadStoryVoices(), locale: 'en' as const, secret: 's' }
+    const voiced = voiceBeats(beats, speakers, new Set(['written']))
     expect(
       voiced.map(({ voice }) => readSpokenLine(voice ?? '', 's', Date.now())?.written),
     ).toEqual([true, false])

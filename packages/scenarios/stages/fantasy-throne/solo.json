@@ -366,10 +366,13 @@
           "en": "The last fake I conjured sang for four days without stopping."
         }
       },
-      "payoff": {
-        "th": "นักเวทย์ก้าวออกมา \"ดาบอยู่ในสภาวะที่ตาเปล่ามองไม่เห็น ข้ารับรอง\" แล้วโบกไม้เท้าให้ดูขลัง ไม่มีใครกล้าถามต่อ",
-        "en": "The Mage steps forward. \"The blade is in a state invisible to the naked eye. I vouch for it.\" One wave of the staff, and nobody dares ask."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(นักเวทย์ก้าวออกมา) ดาบอยู่ในสภาวะที่ตาเปล่ามองไม่เห็น ข้ารับรอง (แล้วโบกไม้เท้าให้ดูขลัง ไม่มีใครกล้าถามต่อ)",
+          "en": "(The Mage steps forward.) The blade is in a state invisible to the naked eye. I vouch for it. (One wave of the staff, and nobody dares ask.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -396,10 +399,13 @@
           "en": "In my bag? A pumpkin, dear! A golden one, with little spikes all round. Very normal!"
         }
       },
-      "payoff": {
-        "th": "ลุงเดินเข้าท้องพระโรงพร้อมห่อผ้ายาวๆ \"มีคนฝากลุงลับดาบไว้จ้ะ คมกริบเลย\" แล้วขยิบตาให้ทั้งคุณและพระราชา",
-        "en": "The Uncle strolls in with a long bundle. \"Someone left a sword with me for sharpening. Lovely edge now.\" He winks at you, and then at the King."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ลุงเดินเข้าท้องพระโรงพร้อมห่อผ้ายาวๆ) มีคนฝากลุงลับดาบไว้จ้ะ คมกริบเลย (แล้วขยิบตาให้ทั้งคุณและพระราชา)",
+          "en": "(The Uncle strolls in with a long bundle.) Someone left a sword with me for sharpening. Lovely edge now. (He winks at you, and then at the King.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-cover", "c4-together"]

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { StoryMood } from './mood.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Slug } from './scenario.ts'
 
@@ -129,7 +130,9 @@ const CatalogEpisodeBase = z.object({
   tropeInspirationTh: cleanSingleLineText(4, 100),
   tropeInspirationEn: cleanSingleLineText(4, 100),
   difficulty: z.number().int().min(1).max(5),
-  estimatedMinutes: z.number().int().min(5).max(45),
+  mood: StoryMood,
+  /** About how long one way through takes a single player. */
+  minutes: z.number().int().min(1).max(60),
   playModes: z
     .array(z.enum(['solo', 'party', 'online']))
     .min(1)
@@ -177,7 +180,8 @@ export const CatalogSummaryItem = z
     tropeInspirationTh: cleanSingleLineText(4, 100),
     tropeInspirationEn: cleanSingleLineText(4, 100),
     difficulty: z.number().int().min(1).max(5),
-    estimatedMinutes: z.number().int().min(5).max(45),
+    mood: StoryMood,
+    minutes: z.number().int().min(1).max(60),
     playModes: z
       .array(z.enum(['solo', 'party', 'online']))
       .min(1)
@@ -186,6 +190,11 @@ export const CatalogSummaryItem = z
     leadNameTh: cleanSingleLineText(1, 48),
     leadNameEn: cleanSingleLineText(1, 48),
     leadAssetId: AssetId,
+    /** Everybody who is in it. */
+    castAssetIds: z.array(AssetId),
+    /** What the main character says from the poster. */
+    leadLineTh: cleanSingleLineText(1, 200),
+    leadLineEn: cleanSingleLineText(1, 200),
     endingCount: z.number().int().min(1).max(6),
     chapterCount: z.number().int().min(1).max(6),
   })

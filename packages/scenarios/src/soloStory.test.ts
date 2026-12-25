@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { checkStory, matchesLiveWord, type SoloEpisode, type SoloScript } from '@ep/contracts'
 import { describe, expect, test } from 'vitest'
 import { loadAllCatalogEpisodes } from './catalog.ts'
@@ -48,4 +49,32 @@ test.each(mainStages)('main stage $id can be played alone with its own cast', ({
 
 test('an episode that is not written for one player has no solo story', () => {
   expect(getSoloStory('no-such-episode', 'th')).toBeNull()
+})
+
+test('every written story has something to find, in both languages and in a picture that exists', () => {
+  const pictures = JSON.parse(
+    readFileSync(new URL('../../assets/manifest.json', import.meta.url), 'utf8'),
+  ) as object
+  const ids = [
+    ...loadAllCatalogEpisodes().map(({ id }) => id),
+    ...loadScenarios().stages.map(({ spec }) => spec.id),
+  ]
+  for (const id of ids) {
+    const [th, en] = (['th', 'en'] as const).map((locale) => {
+      const { places = [], clues = [] } = getSoloStory(id, locale) ?? {}
+      const things = places.flatMap(({ things = [] }) => things)
+      const seen = new Set(things.map((thing) => thing.id))
+      expect([...seen].sort(), id).toEqual(['find-1', 'find-2'])
+      expect(clues.map((clue) => clue.id).sort(), id).toEqual(['find-1', 'find-2'])
+      expect(
+        things.filter(({ asset, note }) => !note || !(asset in pictures)),
+        id,
+      ).toEqual([])
+      return things
+    })
+    expect(th?.map(({ note: _, name: __, ...where }) => where)).toEqual(
+      en?.map(({ note: _, name: __, ...where }) => where),
+    )
+    expect(JSON.stringify(en), id).not.toMatch(/[\u0E01-\u0E3A\u0E40-\u0E4E]/)
+  }
 })

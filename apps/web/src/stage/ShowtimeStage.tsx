@@ -3,7 +3,7 @@ import type { SharedEpisode, TurnResponse, TurnStamp } from '@ep/contracts'
 import { motion, useReducedMotion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import i18n from '../app/i18n.ts'
-import { stages } from '../content.ts'
+import { stageSpecs, stagesIn } from '../content.ts'
 import { Sticker } from '../ui/Sticker.tsx'
 import { SceneCast } from './SceneCast.tsx'
 
@@ -39,12 +39,11 @@ export interface ShowtimeStageProps {
   onNext?: () => void
 }
 
-const DEFAULT_CAST_NAMES: Record<string, string> = Object.fromEntries(
-  stages.flatMap((s) => Object.entries(s.text.cast).map(([id, meta]) => [id, meta.name])),
-)
+const builtInName = (castId: string) =>
+  stagesIn(i18n.language).find(({ text }) => text.cast[castId])?.text.cast[castId]?.name
 
 export function resolveCastName(castId: string, overrides?: Record<string, string>): string {
-  return overrides?.[castId] ?? DEFAULT_CAST_NAMES[castId] ?? i18n.t('roles.mc')
+  return overrides?.[castId] ?? builtInName(castId) ?? i18n.t('roles.mc')
 }
 
 export function poleToSavedPercent(believabilityPole: number): number {
@@ -101,8 +100,9 @@ export function resolveStageBackground(
   stageId: string | undefined,
   createdBackdrop?: string,
 ): string | null {
-  const backdrop = (createdBackdrop ??
-    stages.find(({ spec }) => spec.id === stageId)?.spec.backdrop) as AssetId | undefined
+  const backdrop = (createdBackdrop ?? stageSpecs.find(({ id }) => id === stageId)?.backdrop) as
+    | AssetId
+    | undefined
   return backdrop && hasAsset(backdrop) ? assetUrl(backdrop, 1536) : null
 }
 

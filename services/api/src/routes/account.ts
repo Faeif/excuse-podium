@@ -1,10 +1,18 @@
 import type { Hono } from 'hono'
 import type { Pool, PoolClient } from 'pg'
+import type { FileStore } from '../adapters/fileStore.ts'
 import { withUserScope } from '../adapters/postgres.ts'
+import { endMemberships, type StripeAccess } from '../adapters/stripe.ts'
+import { removeFilm } from '../domain/ownClips.ts'
+import { readPictureRow, removeFiles } from '../domain/ownPictures.ts'
 import { AppError } from '../lib/errors.ts'
 
 export type AccountRouteDeps = {
   pool?: Pool
+  stripe?: StripeAccess
+  files?: FileStore
+  /** Deletes a cloned voice wherever it is kept outside the database. */
+  forgetVoice?: (voiceId: string) => Promise<void>
   getAuthUserId?: (req: Request) => Promise<string | null>
 }
 
@@ -125,6 +133,28 @@ export async function deleteAllUserAccountData(
     if (await tableExists(client, 'public.story_remixers')) {
       await client.query('DELETE FROM story_remixers WHERE user_id = $1', [userId])
     }
+    if (await tableExists(client, 'public.creators')) {
+      for (const table of ['creators', 'creator_followers', 'story_hearts'])
+        await client.query(`DELETE FROM ${table} WHERE user_id = $1`, [userId])
+    }
+    if (await tableExists(client, 'public.pen_name_followers')) {
+      for (const table of ['pen_name_followers', 'catalog_hearts'])
+        await client.query(`DELETE FROM ${table} WHERE user_id = $1`, [userId])
+    }
+    if (await tableExists(client, 'public.birthdays')) {
+      await client.query('DELETE FROM birthdays WHERE user_id = $1', [userId])
+    }
+    if (await tableExists(client, 'public.library_items')) {
+      await client.query('DELETE FROM library_items WHERE user_id = $1', [userId])
+    }
+    if (await tableExists(client, 'public.connector_usage')) {
+      for (const table of ['connector_usage', 'connector_coins'])
+        await client.query(`DELETE FROM ${table} WHERE user_id = $1`, [userId])
+    }
+    if (await tableExists(client, 'public."oauthConsent"')) {
+      for (const table of ['oauthAccessToken', 'oauthRefreshToken', 'oauthConsent'])
+        await client.query(`DELETE FROM "${table}" WHERE "userId" = $1`, [userId])
+    }
     if (await tableExists(client, 'public.ai_usage')) {
       await client.query('DELETE FROM ai_usage WHERE user_id = $1', [userId])
     }
@@ -156,6 +186,38 @@ export async function deleteAllUserAccountData(
   })
 }
 
+async function forgetAllVoices(
+  pool: Pool,
+  forget: (voiceId: string) => Promise<void>,
+  userId: string,
+): Promise<void> {
+  const voices = await withUserScope(pool, userId, async (client) => {
+    if (!(await tableExists(client, 'public.cloned_voices'))) return []
+    const { rows } = await client.query<{ voice_id: string }>(
+      'SELECT voice_id FROM cloned_voices WHERE user_id = $1',
+      [userId],
+    )
+    return rows
+  })
+  for (const { voice_id } of voices) await forget(voice_id)
+}
+
+/** The files go before the rows that name them, so a failure halfway can be tried again. */
+async function removeAllPictures(pool: Pool, files: FileStore, userId: string): Promise<void> {
+  const kept = await withUserScope(pool, userId, async (client) => {
+    if (!(await tableExists(client, 'public.library_items'))) return []
+    const { rows } = await client.query(
+      "SELECT id,kind,name,data FROM library_items WHERE user_id = $1 AND kind IN ('character','place','clip')",
+      [userId],
+    )
+    return rows
+  })
+  for (const row of kept)
+    await (row.kind === 'clip'
+      ? removeFilm(files, row.id)
+      : removeFiles(files, readPictureRow(row)))
+}
+
 export function registerAccountRoutes<E extends { Variables: { requestId: string } }>(
   app: Hono<E>,
   deps: AccountRouteDeps,
@@ -177,6 +239,10 @@ export function registerAccountRoutes<E extends { Variables: { requestId: string
     if (!userId) throw new AppError(401, 'UNAUTHORIZED')
     if (!deps.pool) throw new AppError(503, 'INTERNAL_ERROR')
 
+    // First: when this fails nothing is gone yet, and it can be tried again.
+    if (deps.stripe) await endMemberships(deps.stripe, userId)
+    if (deps.files) await removeAllPictures(deps.pool, deps.files, userId)
+    if (deps.forgetVoice) await forgetAllVoices(deps.pool, deps.forgetVoice, userId)
     const deletedCounts = await deleteAllUserAccountData(deps.pool, userId)
     return c.json({ deleted: true, deletedCounts })
   })

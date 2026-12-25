@@ -1,20 +1,32 @@
 import {
   advanceStory,
   BOND_LIMIT,
+  beenFlag,
   type CastPose,
   findNode,
+  type GraphDeal,
+  type HeldItem,
+  held,
+  isInBag,
+  isLyingThere,
   matchesLiveWord,
   meetsCondition,
+  phoneInWords,
+  placed,
+  SOLO_MEMORY_LIMITS,
   type SoloBeat,
+  type SoloMemory,
   type SoloRules,
   type SoloState,
   type SoloTalk,
   type SoloTurnRequest,
   type SoloTurnResponse,
+  type StoryItem,
   type StoryNode,
   type StoryState,
   saysWholeWord,
   startStory,
+  type VoiceTone,
 } from '@ep/contracts'
 import type { SoloStory } from '@ep/scenarios'
 import { type HeardExcuse, questionAt, type SoloReaction } from './soloJudge.ts'
@@ -28,6 +40,8 @@ export type Ask = (heard: HeardExcuse) => Promise<SoloReaction | null>
 const NEEDED_SWAY = { easy: 0, normal: 1, strict: 2 } as const
 
 const METER_MIDDLE = 50
+/** Enough of a phone for a character to see what it is about. */
+const SHOWN_PHONE_CHARS = 1500
 const toMeter = (bond: number) => METER_MIDDLE + (bond * METER_MIDDLE) / BOND_LIMIT
 
 /** The saved position does not fit the story, for example after an episode was rewritten. */
@@ -62,10 +76,76 @@ type Decision = ReturnType<typeof decisionAt>
 type Heard = {
   usedWords: string[]
   reply?: string
-  leansTo?: number | null
+  tone?: VoiceTone | null | undefined
+  leansTo?: number | null | undefined
+  noted?: SoloMemory | undefined
+  /** What they were talked into handing over. */
+  deal?: number | undefined
 } & ({ verdict: Verdict; talk?: undefined } | { verdict?: undefined; talk: SoloTalk })
 
+/** Everything there is in a story, wherever it lies. */
+function itemOf({ places, items = [] }: SoloStory, id: string | undefined): StoryItem | undefined {
+  const all = [...items, ...places.flatMap(({ things = [] }) => things)]
+  const found = id ? all.find((item) => item.id === id) : undefined
+  if (!found) return undefined
+  const { name, asset, note, as, phone, tool } = found
+  return { id: found.id, name, asset, note, as, phone, tool }
+}
+const heldOf = (story: SoloStory, id: string | undefined): HeldItem | undefined => {
+  const item = itemOf(story, id)
+  return item && held(item)
+}
+
+/** Players can only hold up what they have found and still have. */
+export function shownThing(
+  story: SoloStory,
+  { show, state }: { show?: string | undefined; state: Pick<SoloState, 'clues' | 'flags'> },
+) {
+  if (!show || !isInBag(state, show)) return undefined
+  const thing = itemOf(story, show)
+  if (!thing) return undefined
+  const { name, note = '', phone } = thing
+  const read = phone ? phoneInWords(phone).slice(0, SHOWN_PHONE_CHARS) : ''
+  return { name, note: [note, read].filter(Boolean).join('\n') }
+}
+
+/** What the listener makes a note of, unless somebody knows it already. */
+function newNote(
+  story: SoloStory,
+  { nodeId, memory = [] }: SoloState,
+  fact: string | null | undefined,
+): SoloMemory | undefined {
+  const to = questionAt(story.nodes.find(({ id }) => id === nodeId))?.say?.to
+  if (!fact || !to || memory.some((entry) => entry.fact === fact)) return undefined
+  return { to, fact }
+}
+
+/** The oldest claims are forgotten first. */
+const withNote = (memory: readonly SoloMemory[] = [], noted?: SoloMemory) =>
+  (noted ? [...memory, noted] : [...memory]).slice(-SOLO_MEMORY_LIMITS.entries)
+
+const MAX_USED = 20
+const proofMark = (thing = '') => `+${thing}`.slice(0, 32)
+
 const clamp = (value: number, limit: number) => Math.max(-limit, Math.min(limit, value))
+
+/** What the character in front of the player could hand over right now. */
+function dealsWithListener(story: SoloStory, state: SoloState) {
+  const node = questionAt(story.nodes.find(({ id }) => id === state.nodeId))
+  return (node?.deals ?? []).flatMap((deal, index) =>
+    deal.who === node?.say?.to && meetsCondition(state, deal.needs) ? [{ deal, index }] : [],
+  )
+}
+
+/** A deal the way its character thinks of it. */
+function offerInWords(story: SoloStory, { wants, gives, price, reply }: GraphDeal) {
+  const meter = story.meters?.find(({ id }) => id === price?.meter)
+  return {
+    youGive: itemOf(story, gives)?.name,
+    youGet: itemOf(story, wants)?.name ?? (price && meter && `${price.amount} ${meter.label}`),
+    youThenSay: reply?.say,
+  }
+}
 
 /** One round of the argument: the rules and the character's reply together move the listener. */
 async function hearExcuse(
@@ -79,6 +159,11 @@ async function hearExcuse(
   const ruling = judgeExcuse(move.text, story.words, usedWords, rules)
   const mustDoubt = ruling.reason === 'banned-word'
   const { judge = 'ai', strictness = 'normal' } = story.rules ?? {}
+  const shown = shownThing(story, move)
+  const open = dealsWithListener(story, move.state)
+  // Proof convinces once; holding up the same thing again is only talk.
+  const proof =
+    shown && !usedWords.includes(proofMark(move.show)) ? proofMark(move.show) : undefined
   const heardBy = judge === 'ai' ? ask : () => null
   const reaction = await heardBy({
     nodeId: move.state.nodeId,
@@ -86,16 +171,35 @@ async function hearExcuse(
     before: talk.said,
     lastChance: talk.said.length + 1 >= rounds,
     mustDoubt,
+    shown,
+    memory: move.state.memory,
+    name: move.name,
+    couldGive: open.map(({ deal }) => offerInWords(story, deal)),
   })
   const word = ruling.believed ? ruling.word : undefined
   const heard = {
-    usedWords: word ? [...usedWords, word] : usedWords,
-    ...(reaction && { reply: reaction.line, leansTo: reaction.leansTo }),
+    usedWords: [...usedWords, ...(word ? [word] : []), ...(proof ? [proof] : [])].slice(-MAX_USED),
+    ...(reaction && {
+      reply: reaction.line,
+      tone: reaction.tone,
+      leansTo: reaction.leansTo,
+      noted: newNote(story, move.state, reaction.remember),
+    }),
   }
   if (mustDoubt) return { ...heard, verdict: ruling }
-  if (!reaction) return { ...heard, verdict: talk.sway > 0 ? { believed: true } : ruling }
+  // Without an AI to judge, a proper try is enough to be handed what they were waiting to give.
+  const unheard =
+    !reaction && ruling.reason !== 'too-short' ? open.find(({ deal }) => deal.byTalk) : undefined
+  const agreed = reaction?.deal != null ? open[reaction.deal] : unheard
+  if (agreed) {
+    const { reply = '...' } = { reply: reaction?.line ?? agreed.deal.reply?.say }
+    const said = [...talk.said, { you: move.text, them: reply }].slice(-rounds)
+    return { ...heard, deal: agreed.index, talk: { said, sway: talk.sway } }
+  }
+  if (!reaction) return { ...heard, verdict: talk.sway > 0 || proof ? { believed: true } : ruling }
 
-  const moved = clamp(Math.round(reaction.sway), maxSway) + (word ? wordBonus : 0)
+  const moved =
+    clamp(Math.round(reaction.sway), maxSway) + (word ? wordBonus : 0) + (proof ? wordBonus : 0)
   const sway = clamp(talk.sway + moved, winAt)
   const said = [...talk.said, { you: move.text, them: reaction.line }]
   if (Math.abs(sway) < winAt && said.length < rounds) return { ...heard, talk: { said, sway } }
@@ -111,7 +215,8 @@ async function hearExcuse(
 function placeOf(story: SoloStory, placeId: string): SoloBeat['place'] {
   const place = story.places.find(({ id }) => id === placeId)
   if (!place) throw new RangeError(`unknown place ${placeId}`)
-  return { name: place.name, backdrop: place.backdrop }
+  const { name, backdrop, things } = place
+  return { name, backdrop, ...(things && { things: things.map(placed) }) }
 }
 
 /** Plays every scene up to the next thing the player has to decide. */
@@ -128,6 +233,84 @@ function playScenes(story: SoloStory, from: StoryState) {
   return { beats, state, node }
 }
 
+type Needs = GraphDeal['needs']
+
+/** What would be enough, if it is all to be found around here. Searching does not ask the server. */
+function missingHere(state: StoryState, needs: Needs, here: readonly string[]) {
+  const missing = needs?.allClues?.filter((id) => !state.clues.includes(id)) ?? []
+  const isHere = missing.length > 0 && missing.every((id) => here.includes(id))
+  return isHere && meetsCondition({ ...state, clues: [...state.clues, ...missing] }, needs)
+    ? { missing }
+    : undefined
+}
+
+/** Deals that can be seen: one for which the story asks more first stays a secret. */
+function dealsHere(
+  story: SoloStory,
+  deals: readonly GraphDeal[] = [],
+  state: StoryState,
+  here: readonly string[],
+) {
+  return deals.flatMap((deal) => {
+    const { id, who, wants, gives, price, byTalk, needs } = deal
+    const { allClues = [], allBonds = [], ...asked } = needs ?? {}
+    // What it costs is shown before the player can pay it; what the story wants first is not.
+    const first = {
+      ...asked,
+      ...(allClues.some((clue) => clue !== wants) && {
+        allClues: allClues.filter((clue) => clue !== wants),
+      }),
+      ...(allBonds.length > (price ? 1 : 0) && {
+        allBonds: price ? allBonds.slice(0, -1) : allBonds,
+      }),
+    }
+    if (!meetsCondition(state, first)) return []
+    const meter = story.meters?.find((one) => one.id === price?.meter)
+    const wanted = heldOf(story, wants)
+    const given = heldOf(story, gives)
+    return [
+      {
+        id,
+        who: story.cast.find((member) => member.id === who)?.name ?? who,
+        ...(wanted && { wants: wanted }),
+        ...(given && { gives: given }),
+        ...(price && meter && { price: { label: meter.label, amount: price.amount } }),
+        ...(byTalk && { byTalk }),
+        canPay: meetsCondition(state, needs),
+        ...missingHere(state, needs, here),
+      },
+    ]
+  })
+}
+
+function mapFrom(
+  story: SoloStory,
+  { ways, place: here }: Decision,
+  state: StoryState,
+  around: readonly string[],
+) {
+  if (!ways || !here) return undefined
+  const placeAt = (id: string) => story.places.find((place) => place.id === id)
+  const all = [{ place: here, needs: undefined }, ...ways]
+  return story.places.flatMap(({ id }) => {
+    const way = all.find(({ place }) => place === id)
+    const place = placeAt(id)
+    if (!way || !place) return []
+    const isHere = id === here
+    return [
+      {
+        to: id,
+        name: place.name,
+        backdrop: place.backdrop,
+        isHere,
+        isOpen: isHere || meetsCondition(state, way.needs),
+        ...missingHere(state, way.needs, around),
+        isNew: !isHere && !state.flags.includes(beenFlag(id.replace(/^s-/, ''))),
+      },
+    ]
+  })
+}
+
 function describeNext(
   story: SoloStory,
   node: Shown['node'],
@@ -142,12 +325,22 @@ function describeNext(
   const question = questionAt(node)
   if (!question) throw new RangeError(`${node.id}: solo play cannot stop here`)
   const listener = story.cast.find(({ id }) => id === question.say?.to)
+  const place = story.places.find(({ id }) => id === question.place)
+  const here =
+    place?.things?.flatMap(({ id, hidden }) => [id, ...(hidden ? [hidden.gives] : [])]) ?? []
+  const deals = dealsHere(story, question.deals, state, here)
+  const map = mapFrom(story, question, state, here)
   return {
     kind: 'answer',
     prompt: question.prompt,
-    options: question.options.flatMap(({ label, tone, needs }, index) =>
-      meetsCondition(state, needs) ? [{ index, label, ...(tone && { tone }) }] : [],
-    ),
+    options: question.options.flatMap(({ label, tone, needs }, index) => {
+      const option = { index, label, ...(tone && { tone }) }
+      if (meetsCondition(state, needs)) return [option]
+      const missing = missingHere(state, needs, here)
+      return missing ? [{ ...option, ...missing }] : []
+    }),
+    ...(deals.length > 0 && { deals }),
+    ...(map && { map }),
     ...(listener && {
       say: {
         to: listener.name,
@@ -175,6 +368,9 @@ type Shown = {
   usedWords: string[]
   talk?: SoloTalk | undefined
   verdict?: Verdict | undefined
+  memory?: SoloState['memory']
+  noted?: SoloMemory | undefined
+  passed?: SoloTurnResponse['passed']
 }
 
 const metersOf = ({ cast, meters = [] }: SoloStory) => [
@@ -182,9 +378,41 @@ const metersOf = ({ cast, meters = [] }: SoloStory) => [
   ...meters,
 ]
 
+/** Whoever is back in a place sees it, even when nobody there has anything new to say. */
+function standingIn(story: SoloStory, node: StoryNode, beats: SoloBeat[]): SoloBeat[] {
+  const question = questionAt(node)
+  if (!question?.place) return beats
+  const place = placeOf(story, question.place)
+  const last = beats.at(-1)?.place
+  if (last?.name === place.name && last.backdrop === place.backdrop) return beats
+  return [...beats, { say: question.prompt ?? '...', place }]
+}
+
+/** Nothing lies where it was once it has been given away. */
+const withoutGone =
+  (state: StoryState) =>
+  (beat: SoloBeat): SoloBeat => {
+    const { things, ...place } = beat.place
+    const left = things?.filter((thing) => isLyingThere(state, thing))
+    return { ...beat, place: { ...place, ...(left?.length && { things: left }) } }
+  }
+
 function describeTurn(story: SoloStory, rules: SoloRules, shown: Shown): SoloTurnResponse {
-  const { before, state, node, beats, usedWords, talk, verdict } = shown
+  const { before, state, node, beats, usedWords, talk, verdict, noted, passed } = shown
+  const memory = withNote(shown.memory, noted)
   const { nodeId, bonds, clues, flags } = state
+  const played = new Set(beats.flatMap(({ stage }) => stage?.own?.map(({ id }) => id) ?? []))
+  const found = story.places
+    .flatMap(({ things = [] }) => things)
+    .filter(({ id }) => clues.includes(id))
+  const around = [...found, ...beats.flatMap(({ place }) => place.things ?? [])]
+  const near = new Set(around.map(({ id }) => id))
+  const inReach = new Set([...clues, ...around.flatMap(({ hidden }) => hidden?.gives ?? [])])
+  const items = (story.items ?? []).filter(({ id }) => inReach.has(id))
+  const phones = [...story.places.flatMap(({ things = [] }) => things), ...items].flatMap(
+    ({ id, phone }) => (phone && (near.has(id) || inReach.has(id)) ? [[id, phone] as const] : []),
+  )
+  const effects = story.effects?.filter(({ id }) => played.has(id)) ?? []
   return {
     title: story.title,
     state: {
@@ -194,6 +422,7 @@ function describeTurn(story: SoloStory, rules: SoloRules, shown: Shown): SoloTur
       flags: [...flags],
       usedWords,
       ...(talk && { talk }),
+      ...(memory.length > 0 && { memory }),
     },
     act: {
       now: node.kind === 'ending' ? story.acts : (questionAt(node)?.act ?? 1),
@@ -206,13 +435,27 @@ function describeTurn(story: SoloStory, rules: SoloRules, shown: Shown): SoloTur
       return { label, value, goal: toMeter(goal), change }
     }),
     ...(verdict && { verdict }),
-    beats,
+    beats: standingIn(story, node, beats).map(withoutGone(state)),
+    ...(found.length > 0 && { found: found.map(placed) }),
+    ...(items.length > 0 && { items: items.map(held) }),
+    ...(passed && { passed }),
+    ...(phones.length > 0 && { phones: Object.fromEntries(phones) }),
+    ...(noted && { noted }),
+    ...(effects.length > 0 && { effects }),
     next: describeNext(story, node, { state, usedWords, talk }, rules),
   }
 }
 
+const saidWith = (tone: Heard['tone']) => (tone ? { stage: { voice: { tone } } } : {})
+
 /** The listener has not decided yet, so nothing in the story moves except the argument. */
-function keepTalking(story: SoloStory, node: Decision, talk: SoloTalk, before: number) {
+function keepTalking(
+  story: SoloStory,
+  node: Decision,
+  talk: SoloTalk,
+  before: number,
+  tone: Heard['tone'],
+) {
   const scene = story.nodes.find((item) => item.kind === 'scene' && item.act === node.act)
   const place = node.place ?? (scene?.kind === 'scene' ? scene.place : undefined)
   const last = talk.said.at(-1)
@@ -222,7 +465,7 @@ function keepTalking(story: SoloStory, node: Decision, talk: SoloTalk, before: n
   const here = placeOf(story, place)
   return [
     { who: 'you', say: last.you, place: here },
-    { who: node.say?.to, say: last.them, pose, place: here },
+    { who: node.say?.to, say: last.them, pose, ...saidWith(tone), place: here },
   ]
 }
 
@@ -243,9 +486,31 @@ function goOn(
   const [answer, ...later] = beats
   if (!answer) return { ...rest, beats }
   const you = { who: 'you', say: said, place: answer.place }
-  return { ...rest, beats: [you, { ...answer, say: reply?.say ?? answer.say }, ...later] }
+  const { say = answer.say, stage = answer.stage } = reply ?? {}
+  return { ...rest, beats: [you, { ...answer, say, ...(stage && { stage }) }, ...later] }
 }
 
+/** Goods change hands, and whoever made the deal says something to it. */
+function makeDeal(story: SoloStory, before: SoloState, node: Decision, index: number) {
+  const deal = node.deals?.[index]
+  if (!deal || !node.place) throw new InvalidSoloMoveError()
+  const after = advanceStory(story, before, { kind: 'deal', index })
+  const onward = playScenes(story, after)
+  const [got, gave] = [heldOf(story, deal.gives), heldOf(story, deal.wants)]
+  const place = placeOf(story, node.place)
+  const answer = { who: deal.who, say: '...', ...deal.reply, place }
+  return {
+    ...onward,
+    before,
+    usedWords: before.usedWords,
+    memory: before.memory,
+    ...(before.talk && onward.node.id === node.id && { talk: before.talk }),
+    passed: { ...(got && { got }), ...(gave && { gave }) },
+    beats: [answer, ...onward.beats],
+  }
+}
+
+/** Back in a place that has nothing new to tell. */
 export async function playSoloTurn(
   story: SoloStory,
   move: Move,
@@ -266,14 +531,45 @@ export async function playSoloTurn(
     if (!option || !meetsCondition(before, option.needs)) throw new InvalidSoloMoveError()
     const after = advanceStory(story, before, { kind: 'choice', option: move.option })
     const shown = goOn(story, after, node, option.label, option.reply)
-    return describeTurn(story, rules, { before, usedWords: before.usedWords, ...shown })
+    const { usedWords, memory } = before
+    return describeTurn(story, rules, { before, usedWords, memory, ...shown })
+  }
+
+  if (move.kind === 'walk') {
+    const index = node.ways?.findIndex(({ place }) => place === move.to) ?? -1
+    if (!meetsCondition(before, node.ways?.[index]?.needs) || index < 0)
+      throw new InvalidSoloMoveError()
+    const after = advanceStory(story, before, { kind: 'way', index })
+    const { usedWords, memory } = before
+    return describeTurn(story, rules, { before, usedWords, memory, ...playScenes(story, after) })
+  }
+  if (move.kind === 'deal') {
+    const index = node.deals?.findIndex(({ id, byTalk }) => id === move.deal && !byTalk) ?? -1
+    const deal = node.deals?.[index]
+    if (!deal || !meetsCondition(before, deal.needs)) throw new InvalidSoloMoveError()
+    return describeTurn(story, rules, makeDeal(story, before, node, index))
   }
 
   if (!node.say || move.text.length > rules.maxExcuseChars) throw new InvalidSoloMoveError()
-  const { usedWords, verdict, talk, reply, leansTo } = await hearExcuse(story, move, rules, ask)
+  const heard = await hearExcuse(story, move, rules, ask)
+  const { usedWords, verdict, talk, reply, tone, leansTo, noted, deal } = heard
+  const known = { before, usedWords, memory: before.memory, noted }
+  if (talk && deal !== undefined) {
+    const { beats: _, ...dealt } = makeDeal(story, before, node, deal)
+    const said = keepTalking(story, node, talk, talk.sway - 1, tone)
+    const stays = dealt.node.id === node.id
+    const beats = stays ? said : [...said, ...playScenes(story, dealt.state).beats]
+    return describeTurn(story, rules, {
+      ...known,
+      ...dealt,
+      usedWords,
+      beats,
+      ...(stays && { talk }),
+    })
+  }
   if (talk) {
-    const beats = keepTalking(story, node, talk, before.talk?.sway ?? 0)
-    return describeTurn(story, rules, { before, state: before, node, beats, usedWords, talk })
+    const beats = keepTalking(story, node, talk, before.talk?.sway ?? 0, tone)
+    return describeTurn(story, rules, { ...known, state: before, node, beats, talk })
   }
   const leaning = verdict.believed ? node.options[leansTo ?? -1] : undefined
   const flag = leaning && meetsCondition(before, leaning.needs) ? leaning.effect?.flag : undefined
@@ -282,8 +578,8 @@ export async function playSoloTurn(
   const { to, believed, doubted } = node.say
   const pose = verdict.believed ? 'roast-laugh' : 'shocked-rage'
   const answer = reply
-    ? { who: to, say: reply, pose: pose as CastPose }
+    ? { who: to, say: reply, pose: pose as CastPose, ...saidWith(tone) }
     : (verdict.believed ? believed : doubted).reply
   const shown = goOn(story, after, node, move.text, answer)
-  return describeTurn(story, rules, { before, usedWords, verdict, ...shown })
+  return describeTurn(story, rules, { ...known, verdict, ...shown })
 }

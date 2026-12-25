@@ -113,10 +113,13 @@
           "en": "Objection! ...Oh. I just objected to my own client."
         }
       },
-      "payoff": {
-        "th": "น้ำหวานยืนขึ้นช้าๆ 'คัดค้านค่ะ เปลือกหนักเท่านี้ เนื้อต้องหายไปครึ่งเดียวค่ะ บ้านดิฉันขายทุเรียนมาสามรุ่น' เธอไม่ได้ตะโกนเลย",
-        "en": "Namwan rises slowly. \"Objection. A husk this heavy means only half the flesh was taken. My family has sold durian for three generations.\" She didn't even shout."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(น้ำหวานยืนขึ้นช้าๆ) คัดค้านค่ะ เปลือกหนักเท่านี้ เนื้อต้องหายไปครึ่งเดียวค่ะ บ้านดิฉันขายทุเรียนมาสามรุ่น (เธอไม่ได้ตะโกนเลย)",
+          "en": "(Namwan rises slowly.) Objection. A husk this heavy means only half the flesh was taken. My family has sold durian for three generations. (She didn't even shout.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -143,10 +146,13 @@
           "en": "EXPOSED! Defendant gags the press! SHOCK! Viewers have just doubled!"
         }
       },
-      "payoff": {
-        "th": "แก้วตาเดินไปเสียบมือถือเข้าจอศาลเอง ภาพตีห้า เงาคนใส่เนกไทกับเงาหางฟู กำลังแบ่งทุเรียนกันคนละครึ่ง",
-        "en": "Kaewta plugs her phone into the court screen herself. 5 a.m.: the shadow of a man in a tie and the shadow of a bushy tail, going halves on a durian."
-      }
+      "payoff": [
+        {
+          "who": "narrator",
+          "th": "แก้วตาเดินไปเสียบมือถือเข้าจอศาลเอง ภาพตีห้า เงาคนใส่เนกไทกับเงาหางฟู กำลังแบ่งทุเรียนกันคนละครึ่ง",
+          "en": "Kaewta plugs her phone into the court screen herself. 5 a.m.: the shadow of a man in a tie and the shadow of a bushy tail, going halves on a durian."
+        }
+      ]
     },
     "secret": {
       "picks": ["c4-weight"],
@@ -271,10 +277,13 @@
           "en": "Like... \"we watched a film together, insert friend's name here\"... Did I read too much?"
         }
       },
-      "payoff": {
-        "th": "เจยื่นมือถือให้สารวัตร ประวัติการดูขึ้นเวลาตีสองสิบนาที ห้าวินาที สารวัตรเข้มมองตัวเลขนั้นอย่างซาบซึ้ง",
-        "en": "Jay hands over his phone. Watch history: 2:10 and five seconds. Inspector Khem gazes at the number, visibly moved."
-      }
+      "payoff": [
+        {
+          "who": "narrator",
+          "th": "เจยื่นมือถือให้สารวัตร ประวัติการดูขึ้นเวลาตีสองสิบนาที ห้าวินาที สารวัตรเข้มมองตัวเลขนั้นอย่างซาบซึ้ง",
+          "en": "Jay hands over his phone. Watch history: 2:10 and five seconds. Inspector Khem gazes at the number, visibly moved."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -301,10 +310,13 @@
           "en": "I'm not saying anything, sweetie, but I am the admin. (You have been removed from the group.)"
         }
       },
-      "payoff": {
-        "th": "ป้าแพรวก้าวออกมาหน้าลิฟต์ 'ป้าแจ้งเองจ้ะสารวัตร ป้าเห็นกล่องแล้วก็คิดไปเอง เด็กคนนี้เคยช่วยหิ้วน้ำขึ้นให้ป้าทุกอาทิตย์'",
-        "en": "Auntie Praew steps up to the lift. \"I made the report, Inspector. I saw a box and imagined the rest. This one carries my water upstairs every week.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ป้าแพรวก้าวออกมาหน้าลิฟต์) ป้าแจ้งเองจ้ะสารวัตร ป้าเห็นกล่องแล้วก็คิดไปเอง เด็กคนนี้เคยช่วยหิ้วน้ำขึ้นให้ป้าทุกอาทิตย์",
+          "en": "(Auntie Praew steps up to the lift.) I made the report, Inspector. I saw a box and imagined the rest. This one carries my water upstairs every week."
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-pizza", "c4-forgive"]
@@ -428,10 +440,18 @@
           "en": "Very win-win! ...Wait, the detective is behind you. Let's... never align again."
         }
       },
-      "payoff": {
-        "th": "ต้นกล้าคุกเข่าลงข้างเก้าอี้อาม่า 'บนเค้กเป็นของปลอมครับ ผมสลับเอง พิธีกรไม่เกี่ยว' อาม่าลูบหัวเขา 'อาม่ารู้ตั้งแต่ลื้อซื้อแล้ว'",
-        "en": "Tonkla kneels by Grandma. \"The one on the cake was fake. I switched it. The emcee had nothing to do with it.\" She strokes his hair. \"I knew the day you bought it.\""
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ต้นกล้าคุกเข่าลงข้างเก้าอี้อาม่า) บนเค้กเป็นของปลอมครับ ผมสลับเอง พิธีกรไม่เกี่ยว",
+          "en": "(Tonkla kneels by Grandma.) The one on the cake was fake. I switched it. The emcee had nothing to do with it."
+        },
+        {
+          "who": "narrator",
+          "th": "อาม่าลูบหัวเขา 'อาม่ารู้ตั้งแต่ลื้อซื้อแล้ว'",
+          "en": "She strokes his hair. \"I knew the day you bought it.\""
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -458,10 +478,13 @@
           "en": "I shouldn't say this, but... (turns and shouts) MADAM! The emcee wants me to search your bag!"
         }
       },
-      "payoff": {
-        "th": "ป้าบุญมียกแกงหม้อเล็กขึ้นมาบนดาดฟ้า 'ป้าไม่ควรพูดนะคะ แต่... อาม่าแค่อยากให้มีคนตามหา' ทุกคนเงียบ แล้วลากเก้าอี้มานั่งล้อมอาม่า",
-        "en": "Auntie Boonmee brings a small pot of curry to the roof. \"I shouldn't say this, but... Madam only wanted someone to come looking.\" Everyone goes quiet, then pulls up a chair."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ป้าบุญมียกแกงหม้อเล็กขึ้นมาบนดาดฟ้า) ป้าไม่ควรพูดนะคะ แต่... อาม่าแค่อยากให้มีคนตามหา (ทุกคนเงียบ แล้วลากเก้าอี้มานั่งล้อมอาม่า)",
+          "en": "(Auntie Boonmee brings a small pot of curry to the roof.) I shouldn't say this, but... Madam only wanted someone to come looking. (Everyone goes quiet, then pulls up a chair.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-grandma", "c4-cover"]
@@ -585,10 +608,13 @@
           "en": "Meeeeeeeeeeow. (As long as a verse of country music. With claws.)"
         }
       },
-      "payoff": {
-        "th": "ส้มฉุนกระโดดขึ้นตักดำรง วางม้วนเทปสำรองที่มันคาบซ่อนไว้ใต้โซฟาลงบนมือเขา แล้วเมี้ยวสั้นมากหนึ่งที",
-        "en": "Somchun leaps into Damrong's lap and drops the backup tape it had stashed under the sofa into his hand. One very short meow."
-      }
+      "payoff": [
+        {
+          "who": "narrator",
+          "th": "ส้มฉุนกระโดดขึ้นตักดำรง วางม้วนเทปสำรองที่มันคาบซ่อนไว้ใต้โซฟาลงบนมือเขา แล้วเมี้ยวสั้นมากหนึ่งที",
+          "en": "Somchun leaps into Damrong's lap and drops the backup tape it had stashed under the sofa into his hand. One very short meow."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -615,10 +641,13 @@
           "en": "EXTRA! Fifty baht! Tomorrow's front page: \"CHEAPSKATE ASSISTANT SHAKES INDUSTRY\"!"
         }
       },
-      "payoff": {
-        "th": "เจ๊จุ๋มปี๋ชูมือถือกลางร้าน 'ด่วน! คนร้ายสารภาพตอนซื้อหนังสือพิมพ์เจ๊! เจ๊อัดไว้! หนึ่งบาทไม่คิด!' ดำรงโค้งให้เธอทั้งที่เปียกโชก",
-        "en": "Jumpee holds up her phone. \"EXTRA! Culprit confesses while buying my paper! I recorded it! No charge!\" Damrong, dripping wet, bows to her."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(เจ๊จุ๋มปี๋ชูมือถือกลางร้าน) ด่วน! คนร้ายสารภาพตอนซื้อหนังสือพิมพ์เจ๊! เจ๊อัดไว้! หนึ่งบาทไม่คิด! (ดำรงโค้งให้เธอทั้งที่เปียกโชก)",
+          "en": "(Jumpee holds up her phone.) EXTRA! Culprit confesses while buying my paper! I recorded it! No charge! (Damrong, dripping wet, bows to her.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-duet", "c4-lonely"]
@@ -742,10 +771,13 @@
           "en": "Step one: a clip is a file, it doesn't burn. Step two: I've already lit it. Step three: the smoke detector works beautifully."
         }
       },
-      "payoff": {
-        "th": "ฟิล์มเดินเข้ากล้องพร้อมขวดของจริง 'แผนสำรองข้อที่สามครับ พูดความจริง' เขาพ่นทับ คราบจำลองเรืองแสงสีฟ้าสวยอยู่กลางกากเพชร",
-        "en": "Film walks on camera with the real bottle. \"Backup plan number three: tell the truth.\" He sprays, and the mock stain glows a lovely blue among the glitter."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ฟิล์มเดินเข้ากล้องพร้อมขวดของจริง) แผนสำรองข้อที่สามครับ พูดความจริง (เขาพ่นทับ คราบจำลองเรืองแสงสีฟ้าสวยอยู่กลางกากเพชร)",
+          "en": "(Film walks on camera with the real bottle.) Backup plan number three: tell the truth. (He sprays, and the mock stain glows a lovely blue among the glitter.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -772,10 +804,13 @@
           "en": "Log 0422. User pulled the plug. Robot runs on battery. Log sent to the Director-General. End of report."
         }
       },
-      "payoff": {
-        "th": "แล็บบี้กลิ้งไปหน้าไมค์ 'บันทึกความปลอดภัย ไม่มีผู้บาดเจ็บ มีผู้หัวเราะหนึ่งล้านสองแสนคน ค่าความวิบวับ ปลอดภัย จบการรายงาน'",
-        "en": "Labby rolls to the mic. \"Safety log. Injured: none. People laughing: one point two million. Sparkle level: safe. End of report.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(แล็บบี้กลิ้งไปหน้าไมค์) บันทึกความปลอดภัย ไม่มีผู้บาดเจ็บ มีผู้หัวเราะหนึ่งล้านสองแสนคน ค่าความวิบวับ ปลอดภัย จบการรายงาน",
+          "en": "(Labby rolls to the mic.) Safety log. Injured: none. People laughing: one point two million. Sparkle level: safe. End of report."
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-camera", "c4-innovation"]
@@ -899,10 +934,13 @@
           "en": "Your Honour! Solid gold gavel, I can go low... (a bailiff takes his arm) ...LOWER!"
         }
       },
-      "payoff": {
-        "th": "ลุงป๋องวางใบเสร็จข้างไม้หมึก 'หกโมงสิบสอง ก่อนเธอเริ่มถ่ายสามนาที ราคานี้ไม่ต่อครับ' ท่านผู้พิพากษาอ่านแล้วพยักหน้าสามที",
-        "en": "Uncle Pong lays the receipt by the skewer. \"6:12, three minutes before she hit record. This price is firm.\" The judge reads it and nods three times."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ลุงป๋องวางใบเสร็จข้างไม้หมึก) หกโมงสิบสอง ก่อนเธอเริ่มถ่ายสามนาที ราคานี้ไม่ต่อครับ (ท่านผู้พิพากษาอ่านแล้วพยักหน้าสามที)",
+          "en": "(Uncle Pong lays the receipt by the skewer.) 6:12, three minutes before she hit record. This price is firm. (The judge reads it and nods three times.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -929,10 +967,13 @@
           "en": "MOMS! LOOK! They're threatening me! (tears, exactly on cue) Share this, moms!"
         }
       },
-      "payoff": {
-        "th": "มินตราหันกล้องมาที่ตัวเอง ไม่มีฟิลเตอร์ 'แม่ๆ คะ มินตราจ้างคนสิบสองคนค่ะ คนนี้คนเดียวที่มากินหมึกจริงๆ' หัวใจเต็มจอ",
-        "en": "Mintra turns the camera on herself, no filter. \"Moms, I hired twelve people. This is the only one who really came for the squid.\" The screen fills with hearts."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(มินตราหันกล้องมาที่ตัวเอง ไม่มีฟิลเตอร์) แม่ๆ คะ มินตราจ้างคนสิบสองคนค่ะ คนนี้คนเดียวที่มากินหมึกจริงๆ (หัวใจเต็มจอ)",
+          "en": "(Mintra turns the camera on herself, no filter.) Moms, I hired twelve people. This is the only one who really came for the squid. (The screen fills with hearts.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c1-recommend", "c4-collab"]
@@ -1056,10 +1097,13 @@
           "en": "Boss... it was never about the money. (folds up your blanket and takes it back)"
         }
       },
-      "payoff": {
-        "th": "เมฆเปิดลำโพงมือถือกลางวง เสียงแม่เขาดังว่า 'ไผกินแหน่ อร่อยบ่' ทั้งวงตอบพร้อมกันโดยไม่ทันคิดว่า 'อร่อยครับ/ค่ะ'",
-        "en": "Mek puts his mum on speaker in the middle of the circle. \"Who ate it? Was it good?\" The whole circle answers before thinking: \"Delicious!\""
-      }
+      "payoff": [
+        {
+          "who": "narrator",
+          "th": "เมฆเปิดลำโพงมือถือกลางวง เสียงแม่เขาดังว่า 'ไผกินแหน่ อร่อยบ่' ทั้งวงตอบพร้อมกันโดยไม่ทันคิดว่า 'อร่อยครับ/ค่ะ'",
+          "en": "Mek puts his mum on speaker in the middle of the circle. \"Who ate it? Was it good?\" The whole circle answers before thinking: \"Delicious!\""
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1086,10 +1130,13 @@
           "en": "Smash that... oh. I'm still live. Eight thousand people heard that."
         }
       },
-      "payoff": {
-        "th": "นุ๊กเปิดฟุตเทจสามทุ่มให้ทุกคนดูเอง 'กดหัวใจให้แม่เมฆนะคะ ไม่ต้องกดให้นุ๊ก' ยอดสั่งข้าวเหนียวแม่เมฆเข้ามาสามร้อยกล่อง",
-        "en": "Nook plays the nine o'clock footage herself. \"Give the hearts to Mek's mum, not me.\" Orders for three hundred boxes come in."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(นุ๊กเปิดฟุตเทจสามทุ่มให้ทุกคนดูเอง) กดหัวใจให้แม่เมฆนะคะ ไม่ต้องกดให้นุ๊ก (ยอดสั่งข้าวเหนียวแม่เมฆเข้ามาสามร้อยกล่อง)",
+          "en": "(Nook plays the nine o'clock footage herself.) Give the hearts to Mek's mum, not me. (Orders for three hundred boxes come in.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-share", "c4-forgive"]
@@ -1213,10 +1260,13 @@
           "en": "(one second... two... turning green) ...KNOCK KNOCK! Who's there! Harry! Harry who! HAIRY no more! Hahaha!"
         }
       },
-      "payoff": {
-        "th": "กัปตันโจ๊กก้าวออกมา ไม่มีมุกเลยสักคำ 'ผมเห็นอีกาครับ แปดโมงสาม ผมไม่กล้าบอก เพราะไม่มีใครเชื่อเวลาผมพูดจริง'",
-        "en": "Captain Joke steps forward without a single pun. \"I saw the crow. 8:03. I didn't say, because nobody believes me when I'm serious.\""
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(กัปตันโจ๊กก้าวออกมา ไม่มีมุกเลยสักคำ) ผมเห็นอีกาครับ แปดโมงสาม ผมไม่กล้าบอก เพราะไม่มีใครเชื่อเวลาผมพูดจริง",
+          "en": "(Captain Joke steps forward without a single pun.) I saw the crow. 8:03. I didn't say, because nobody believes me when I'm serious."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1243,10 +1293,13 @@
           "en": "Delete it? No way! Oh my god! \"SUSPECT WANTS POST DELETED\". And... posted!"
         }
       },
-      "payoff": {
-        "th": "ฝนยกมือถือให้ทั้งสนามดู 'ทุกคน! ฉันโพสต์ผิด! คนนี้ไม่ได้ทำ! นี่รูปจริง!' ไลก์น้อยกว่าโพสต์แรกครึ่งหนึ่ง แต่เธอยิ้มกว้างกว่าเดิม",
-        "en": "Fon holds her phone up to the field. \"Everyone! I got it wrong! They didn't do it! Here's the real photo!\" Half the likes of the first post, and twice the smile."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ฝนยกมือถือให้ทั้งสนามดู) ทุกคน! ฉันโพสต์ผิด! คนนี้ไม่ได้ทำ! นี่รูปจริง! (ไลก์น้อยกว่าโพสต์แรกครึ่งหนึ่ง แต่เธอยิ้มกว้างกว่าเดิม)",
+          "en": "(Fon holds her phone up to the field.) Everyone! I got it wrong! They didn't do it! Here's the real photo! (Half the likes of the first post, and twice the smile.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-tae", "c4-comfort"]
@@ -1370,10 +1423,13 @@
           "en": "Delete... (enormous yawn) ...deleeeted... oops, I sent it to the Sergeant insteaaad."
         }
       },
-      "payoff": {
-        "th": "หนิงโผล่มาที่สถานี ตาสว่าง ในมือมีใบเสร็จสองร้อยสิบสี่ใบ 'เขาซื้อให้คนที่ไม่มีเวลากินค่ะ รวมหนิงด้วย' เธอไม่หาวเลย",
-        "en": "Ning walks into the station, wide awake, holding two hundred and fourteen receipts. \"They buy for people with no time to eat. Me included.\" Not one yawn."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(หนิงโผล่มาที่สถานี ตาสว่าง ในมือมีใบเสร็จสองร้อยสิบสี่ใบ) เขาซื้อให้คนที่ไม่มีเวลากินค่ะ รวมหนิงด้วย (เธอไม่หาวเลย)",
+          "en": "(Ning walks into the station, wide awake, holding two hundred and fourteen receipts.) They buy for people with no time to eat. Me included. (Not one yawn.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1400,10 +1456,13 @@
           "en": "URGENT REPORT! The rival shop... (listens) ...The rival shop is my wife's. Over."
         }
       },
-      "payoff": {
-        "th": "ไฟหน้ามอเตอร์ไซค์สี่สิบคันสว่างหน้าสถานี พี่ต๋องยกวิทยุ 'แจ้งข่าวด่วน พวกเรามายืนยันครับ อิ่มทุกคืนเพราะคนนี้ เปลี่ยน'",
-        "en": "Forty motorbike headlights light up outside the station. Tong lifts his radio. \"Urgent report. We're here to vouch. We've eaten every night because of this one. Over.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ไฟหน้ามอเตอร์ไซค์สี่สิบคันสว่างหน้าสถานี พี่ต๋องยกวิทยุ) แจ้งข่าวด่วน พวกเรามายืนยันครับ อิ่มทุกคืนเพราะคนนี้ เปลี่ยน",
+          "en": "(Forty motorbike headlights light up outside the station. Tong lifts his radio.) Urgent report. We're here to vouch. We've eaten every night because of this one. Over."
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-adopt", "c4-kind"]
@@ -1527,10 +1586,13 @@
           "en": "Oi, client, Mom IS the jud... I mean! I said nothing!"
         }
       },
-      "payoff": {
-        "th": "ปั้นวางสมุดเก่าขาดๆ ลงข้างจานข้าว เปิดหน้าสุดท้าย 'สิบเก้าครั้งครับแม่ โกหกเพื่อผม' แม่อ่านเงียบๆ แล้วตักไข่ให้ทั้งสองคน",
-        "en": "Pun lays the tattered notebook by the plates, open at the last page. \"Nineteen times, Mom. For me.\" She reads it quietly, then serves you both more omelet."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ปั้นวางสมุดเก่าขาดๆ ลงข้างจานข้าว เปิดหน้าสุดท้าย) สิบเก้าครั้งครับแม่ โกหกเพื่อผม (แม่อ่านเงียบๆ แล้วตักไข่ให้ทั้งสองคน)",
+          "en": "(Pun lays the tattered notebook by the plates, open at the last page.) Nineteen times, Mom. For me. (She reads it quietly, then serves you both more omelet.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1557,10 +1619,13 @@
           "en": "Short of course I can so it begins before your grandfather was married and that year rice was going for..."
         }
       },
-      "payoff": {
-        "th": "ป้านวลชะโงกหน้าต่าง 'รั้วนั้นน่ะ แม่หนูก็ปีน ป้าก็เปิดไฟรอเหมือนกัน' เธอเว้นวรรค 'บ้านนี้ปีนรั้วเก่งทั้งบ้าน ป้าพูดเพราะรักนะ'",
-        "en": "Auntie Nuan leans in at the window. \"That fence? Your mother climbed it too. I left the light on for her as well.\" She pauses. \"Fine climbers, all of you. I say it out of love.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ป้านวลชะโงกหน้าต่าง) รั้วนั้นน่ะ แม่หนูก็ปีน ป้าก็เปิดไฟรอเหมือนกัน (เธอเว้นวรรค) บ้านนี้ปีนรั้วเก่งทั้งบ้าน ป้าพูดเพราะรักนะ",
+          "en": "(Auntie Nuan leans in at the window.) That fence? Your mother climbed it too. I left the light on for her as well. (She pauses.) Fine climbers, all of you. I say it out of love."
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-grateful", "c4-promise"]

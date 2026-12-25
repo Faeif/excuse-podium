@@ -106,5 +106,138 @@
       "sus"
     ]
   },
-  "remix": "Make this story mine"
+  "remix": "Make this story mine",
+  "clipLoading": "Opening the clip…",
+  "clipSkip": "Skip the clip",
+  "adults": "This story is for ages 18 and up",
+  "adultsAsk": "Confirm your age",
+  "search": {
+    "title": "Search {{place}}",
+    "something": "Something is here",
+    "count": "Found {{found}}/{{total}}",
+    "all": "Found everything {{total}}/{{total}}",
+    "back": "Back to the story",
+    "how": "Tap whatever looks odd. Swipe to look around.",
+    "howDark": "It is dark. Drag the torch around to find what looks odd.",
+    "hint": "Give me a hint",
+    "keep": "Put it in the bag",
+    "open": "Search the place ({{count}})",
+    "again": "Look around again",
+    "locked": "Something in this place has to be found first",
+    "show": "Show {{name}}:"
+  },
+  "memory": {
+    "noted": "{{name}} will remember:",
+    "told": "Told {{name}}",
+    "knows": "Remembers {{count}} of your claims",
+    "knowsNothing": "Knows nothing about you yet"
+  },
+  "name": {
+    "label": "What should characters call you?",
+    "placeholder": "Such as Mint",
+    "hint": "A nickname is enough. You can also play without one."
+  },
+  "phone": {
+    "mine": "My phone",
+    "of": "{{name}}'s phone",
+    "back": "Back",
+    "putAway": "Put the phone away",
+    "battery": "3% battery left",
+    "enterCode": "Enter the 4 digit code",
+    "wrongCode": "Wrong code, try again",
+    "typed": "{{count}} digits entered",
+    "erase": "Erase",
+    "sent": "Owner of the phone",
+    "noClaims": "Nobody remembers anything you said yet. Talk to somebody.",
+    "app": {
+      "chats": "FibChat",
+      "photos": "Oops Pics",
+      "calls": "Telepathy",
+      "notes": "Do Not Forget"
+    },
+    "call": {
+      "in": "Answered",
+      "out": "Outgoing",
+      "missed": "Missed"
+    },
+    "my": {
+      "chats": "FibChat",
+      "map": "Lost Again",
+      "claims": "Lie Log",
+      "me": "Me"
+    },
+    "photo": "Picture: {{name}}",
+    "write": "Text {{name}}",
+    "sendText": "Send",
+    "typing": "{{name}} is typing",
+    "read": "Read, no reply",
+    "chatFailed": "Not sent, bad signal. Try again.",
+    "left": "Battery for {{count}} more messages in this scene",
+    "empty": "Not enough battery. Go on with the story, then text again.",
+    "attach": "Attach an exhibit",
+    "sayHi": "Never texted",
+    "allPhotos": "Back to all photos",
+    "onePhoto": "A photo on the phone",
+    "youSaid": "You told {{name}}",
+    "goal": "Right now",
+    "emptyBag": "Nothing yet"
+  },
+  "cases": {
+    "heading": "Case Files",
+    "hint": "Search rooms, read phones, text the suspects, then name the culprit",
+    "badge": "Detective case",
+    "back": "Back to episodes",
+    "loading": "Opening the case file",
+    "failed": "Could not open the case file. Try again.",
+    "endings": "{{total}} endings, {{found}} found",
+    "fromThis": "Make it my own case",
+    "others": "Other cases"
+  },
+  "bag": {
+    "title": "Bag",
+    "hint": "Tap to look closely, use something, or show it to somebody",
+    "empty": "Still empty. Search the room, or ask people for things",
+    "tool": "Tool",
+    "got": "You got something!",
+    "howTo": "How to use it",
+    "use": "Use it around here",
+    "show": "Show {{name}}",
+    "back": "Put it in the bag"
+  },
+  "tool": {
+    "belt": "Your tools",
+    "nothing": "Nothing happens. Try something else",
+    "more": "There seems to be more to it than the eye can see",
+    "none": "You have no tool for this yet. Find, swap or borrow one",
+    "try": "Use {{name}}",
+    "lookCloser": "Take a closer look",
+    "light": "Move the light through the dark and tap what turns up",
+    "uv": "Move the purple light over things. Hidden marks will glow",
+    "look": "Move it over small things and tap to see them up close",
+    "dust": "Tap something people have touched to look for fingerprints",
+    "open": "Tap something locked to try it",
+    "force": "Tap something stuck and force it open",
+    "listen": "Tap something that may hold a sound",
+    "spirit": "Look for a spot that is colder than it should be, and tap"
+  },
+  "map": {
+    "title": "Map",
+    "go": "Go somewhere else",
+    "here": "You are here",
+    "closed": "Not open yet",
+    "new": "New"
+  },
+  "deal": {
+    "title": "What people would trade",
+    "take": "Take {{gives}} from {{name}}",
+    "give": "Give {{name}} {{wants}}",
+    "swap": "Swap with {{name}}",
+    "buy": "Buy {{gives}}",
+    "talk": "{{name}} has {{gives}}",
+    "askFor": "Try asking for it",
+    "missing": "You need: {{what}}",
+    "costs": "Costs {{amount}} {{label}}",
+    "gave": "Gave away {{name}}",
+    "got": "Got {{name}}"
+  }
 }

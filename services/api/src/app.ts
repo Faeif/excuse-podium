@@ -1,31 +1,53 @@
+import type { SoloTurnResponse } from '@ep/contracts'
+import { loadClipRules, loadDrawRules, loadPlans } from '@ep/scenarios'
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import type { ChatPurse } from './adapters/chatPurse.ts'
+import { createFileStore, type FileStore } from './adapters/fileStore.ts'
+import { createOrderBook } from './domain/appOrders.ts'
+import { forgetVoice } from './domain/clonedVoices.ts'
+import { createDrawer } from './domain/drawer.ts'
+import { createFilmer } from './domain/filmer.ts'
 import { buildReadinessReport, type ProbeResult } from './domain/health.ts'
+import { clearClips } from './domain/ownClips.ts'
+import { clearPictures } from './domain/ownPictures.ts'
+import { planOf } from './domain/plan.ts'
+import { withVoices } from './domain/roomStory.ts'
 import { isAllowedMutationOrigin, sanitizeRequestId } from './domain/security.ts'
-import { whyNotForEveryone } from './domain/storyCheck.ts'
+import { whyNotForPlayers } from './domain/storyCheck.ts'
 import type { ApiEnv } from './lib/env.ts'
 import { AppError } from './lib/errors.ts'
 import type { Logger } from './lib/logger.ts'
 import { type AccountRouteDeps, registerAccountRoutes } from './routes/account.ts'
+import { registerAgeRoutes } from './routes/age.ts'
 import { type BillingRouteDeps, registerBillingRoutes } from './routes/billing.ts'
 import { registerCardRoutes } from './routes/cards.ts'
 import { registerCatalogRoutes } from './routes/catalog.ts'
 import { registerCommentRoutes } from './routes/comments.ts'
+import { type ConnectorRouteDeps, registerConnectorRoutes } from './routes/connector.ts'
 import {
   createdStorySource,
   findPartyStory,
+  findPublishedStory,
   registerCreatedStoryRoutes,
 } from './routes/createdStories.ts'
+import { registerCreatorRoutes } from './routes/creators.ts'
+import { registerDrawRoutes } from './routes/draw.ts'
 import { findPublishedEpisode, registerEpisodeRoutes } from './routes/episodes.ts'
+import { registerLibraryRoutes } from './routes/library.ts'
 import { type LiveTalkRouteDeps, registerLiveTalkRoutes } from './routes/liveTalk.ts'
+import { createTill } from './routes/paidOrder.ts'
+import { registerPlanRoutes } from './routes/plan.ts'
 import { registerRecordingRoutes } from './routes/recording.ts'
 import { registerRecordingLevelRoute } from './routes/recordingLevel.ts'
 import { persistMatchResults, registerResultsRoutes } from './routes/results.ts'
+import { registerRoomDoorRoutes } from './routes/roomDoor.ts'
 import { registerRoomRoutes } from './routes/rooms.ts'
 import { registerSoloRoutes } from './routes/solo.ts'
 import { type RoomRealtimeDeps, registerRoomSseRoutes } from './routes/sse.ts'
+import { registerStillHereRoute } from './routes/stillHere.ts'
 import { registerStoryChatRoutes } from './routes/storyChat.ts'
+import { registerStoryListingRoutes } from './routes/storyListings.ts'
 import { registerVoiceRoutes } from './routes/voice.ts'
 import { registerVoiceCloneRoutes, type VoiceCloneRouteDeps } from './routes/voiceClone.ts'
 import { registerVoteRoutes } from './routes/votes.ts'
@@ -39,10 +61,13 @@ export type AppDeps = {
   authHandler: (req: Request) => Promise<Response> | Response
   fetchFn?: typeof fetch
   chatPurse?: ChatPurse
+  /** Where people's own pictures are kept. The bucket, unless a test brings its own. */
+  files?: FileStore
   liveTalk?: Omit<LiveTalkRouteDeps, 'env'>
   billing?: Omit<BillingRouteDeps, 'env'>
   voiceClone?: Omit<VoiceCloneRouteDeps, 'env'>
   account?: AccountRouteDeps
+  connector?: Pick<ConnectorRouteDeps, 'auth'>
   roomRealtime?: RoomRealtimeDeps
 }
 
@@ -144,8 +169,11 @@ export function createApp(deps: AppDeps) {
     fetchFn: deps.fetchFn,
     isPlayerRevoked: sharedIsPlayerRevoked,
   })
+  const { STORY_VOICE_BUCKET: bucket } = deps.env
+  const files = deps.files ?? (bucket ? createFileStore(bucket, deps.fetchFn) : undefined)
   registerVoiceCloneRoutes(app, {
     env: deps.env,
+    files,
     walletStore: deps.billing?.walletStore,
     getAuthUserId: deps.billing?.getAuthUserId,
     fetchFn: deps.fetchFn,
@@ -158,17 +186,58 @@ export function createApp(deps: AppDeps) {
   })
   registerCatalogRoutes(app)
   const getUserId = deps.billing?.getAuthUserId
+  const walletStore = deps.billing?.walletStore
+  const plans = loadPlans()
+  const limitsOf = async (user: string) =>
+    plans[walletStore ? planOf(await walletStore.getOrInitWallet(user)) : 'free']
+  if (walletStore && getUserId)
+    registerPlanRoutes(app, { pool: deps.pool, walletStore, getAuthUserId: getUserId })
   registerCreatedStoryRoutes(app, {
     pool: deps.pool,
     getAuthUserId: getUserId,
+    limitsOf,
     createEnabled: deps.env.flags.createMode === 'on',
     whyNot: (story, requestId) =>
-      whyNotForEveryone(story, {
+      whyNotForPlayers(story, {
         env: deps.env,
         fetchFn: deps.fetchFn,
         onFailure: (reason) => deps.logger.warn({ requestId, reason }, 'story_check_failed'),
       }),
+    clearPictures: async (user, story, requestId) => {
+      if (!deps.pool) return []
+      const onFailure = (reason: string) =>
+        deps.logger.warn({ requestId, reason }, 'picture_check_failed')
+      const check = { pool: deps.pool, files, env: deps.env, fetchFn: deps.fetchFn, onFailure }
+      await clearClips(check, user, story)
+      return clearPictures(check, user, story)
+    },
   })
+  if (deps.pool && getUserId) {
+    const { pool, env } = deps
+    registerAgeRoutes(app, { pool, getUserId })
+    const { STORY_REVIEWERS: reviewers, ROOM_TOKEN_SECRET: secret } = env
+    registerStoryListingRoutes(app, { pool, getUserId, reviewers, secret })
+    registerCreatorRoutes(app, { pool, getUserId, walletStore: deps.billing?.walletStore })
+  }
+  registerLibraryRoutes(app, { pool: deps.pool, files, getAuthUserId: getUserId, limitsOf })
+  const drawRules = loadDrawRules()
+  const clipRules = loadClipRules()
+  const making = deps.pool &&
+    files && {
+      env: deps.env,
+      logger: deps.logger,
+      fetchFn: deps.fetchFn ?? fetch,
+      pool: deps.pool,
+      files,
+      limitsOf,
+    }
+  const drawer = making ? createDrawer({ ...making, rules: drawRules }) : null
+  const filmer = making ? createFilmer({ ...making, rules: clipRules }) : null
+  const workshop = drawer && filmer ? { drawer, drawRules, filmer, clipRules } : undefined
+  const till = deps.chatPurse &&
+    deps.billing?.walletStore && { purse: deps.chatPurse, walletStore: deps.billing.walletStore }
+  if (workshop && getUserId && till)
+    registerDrawRoutes(app, { ...workshop, ...till, getAuthUserId: getUserId })
   registerSoloRoutes(app, {
     env: deps.env,
     logger: deps.logger,
@@ -182,8 +251,21 @@ export function createApp(deps: AppDeps) {
     fetchFn: deps.fetchFn,
     pool: deps.pool,
     purse: deps.chatPurse,
+    walletStore: deps.billing?.walletStore,
     getAuthUserId: getUserId,
+    workshop,
   })
+  if (deps.connector && deps.pool && getUserId && deps.billing?.walletStore) {
+    registerConnectorRoutes(app, {
+      env: deps.env,
+      auth: deps.connector.auth,
+      pool: deps.pool,
+      limitsOf,
+      making: workshop && till && { workshop, orders: createOrderBook(createTill(till)) },
+      getAuthUserId: getUserId,
+      logger: deps.logger,
+    })
+  }
   registerEpisodeRoutes(app, {
     pool: deps.pool,
     getAuthUserId: deps.billing?.getAuthUserId,
@@ -191,6 +273,16 @@ export function createApp(deps: AppDeps) {
   })
   registerAccountRoutes(app, {
     pool: deps.pool,
+    stripe: deps.env.STRIPE_SECRET_KEY
+      ? { secretKey: deps.env.STRIPE_SECRET_KEY, fetchFn: deps.fetchFn }
+      : undefined,
+    files,
+    forgetVoice: (voiceId) =>
+      forgetVoice(voiceId, {
+        sonioxApiKey: deps.env.VOICE_MODE === 'soniox' ? deps.env.SONIOX_API_KEY : undefined,
+        files,
+        fetchFn: deps.fetchFn,
+      }),
     getAuthUserId: deps.billing?.getAuthUserId,
     ...deps.account,
   })
@@ -203,11 +295,25 @@ export function createApp(deps: AppDeps) {
   })
   if (deps.roomRealtime) {
     const { pool } = deps
+    const { VOICE_MODE, SONIOX_API_KEY, ROOM_TOKEN_SECRET } = deps.env
+    const hasVoice = VOICE_MODE === 'soniox' && SONIOX_API_KEY !== undefined
+    const storyMaps = pool && {
+      find: (slug: string, version?: number) => findPublishedStory(pool, slug, version),
+      speak: hasVoice
+        ? withVoices(ROOM_TOKEN_SECRET)
+        : (_map: unknown, { beats }: SoloTurnResponse) => beats,
+    }
+    const { openRooms } = deps.roomRealtime
+    if (openRooms) {
+      registerRoomDoorRoutes(app, { ...deps.roomRealtime, openRooms })
+      registerStillHereRoute(app, { ...deps.roomRealtime, openRooms })
+    }
     registerRoomRoutes(app, {
       ...deps.roomRealtime,
       ...(pool && {
         findEpisode: (slug: string) => findPublishedEpisode(pool, slug),
         findStory: (slug: string) => findPartyStory(pool, slug),
+        storyMaps,
       }),
     })
     registerCardRoutes(app, deps.roomRealtime)
@@ -245,6 +351,7 @@ export function createApp(deps: AppDeps) {
     })
     registerRoomSseRoutes(app, {
       ...deps.roomRealtime,
+      ...(storyMaps && { storyMaps }),
       maxConnectionsPerIp: deps.roomRealtime.maxConnectionsPerIp ?? env.MAX_SSE_PER_IP,
       onResultsReached:
         deps.roomRealtime.onResultsReached ??

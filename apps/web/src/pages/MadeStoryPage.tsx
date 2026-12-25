@@ -2,9 +2,14 @@ import type { StoryPoster as Poster } from '@ep/contracts'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'wouter'
+import { AgeGate } from '../features/age/AgeGate.tsx'
+import { MadeShelf } from '../features/community/MadeShelf.tsx'
+import { ReportStory } from '../features/community/ReportStory.tsx'
 import { fetchPoster } from '../features/create/madeStories.ts'
 import { StoryPoster } from '../features/create/StoryPoster.tsx'
+import { StandingBar } from '../features/creators/StandingBar.tsx'
 import { SoloPlayLinks } from '../features/solo/SoloPlayLinks.tsx'
+import { Curtain } from '../ui/Curtain.tsx'
 import { Button, buttonClass, StageFrame } from '../ui/index.ts'
 import { NotFoundPage } from './NotFoundPage.tsx'
 
@@ -31,23 +36,28 @@ export function MadeStoryPage() {
   }, [slug, attempt])
 
   if (loaded.status === 'missing') return <NotFoundPage />
-  if (loaded.status !== 'ready') {
+  if (loaded.status === 'failed') {
     return (
       <StageFrame>
-        <div role="status" className="flex flex-col items-center gap-4 py-16 text-center">
-          <p className="font-display text-title font-bold text-cream">
-            {t(loaded.status === 'failed' ? 'shared.failed' : 'shared.loading')}
-          </p>
-          {loaded.status === 'failed' && (
-            <Button onClick={() => setAttempt((count) => count + 1)}>{t('shared.retry')}</Button>
-          )}
+        <div role="alert" className="flex flex-col items-center gap-4 py-16 text-center">
+          <p className="font-display text-title font-bold text-cream">{t('shared.failed')}</p>
+          <Button onClick={() => setAttempt((count) => count + 1)}>{t('shared.retry')}</Button>
         </div>
       </StageFrame>
     )
   }
-  const { story } = loaded
   return (
-    <StoryPoster {...story} note={t('made.note', { count: story.endings })}>
+    <>
+      <Curtain label={t('shared.loading')} isOpen={loaded.status === 'ready'} />
+      {loaded.status === 'ready' && <MadeStory slug={slug} story={loaded.story} />}
+    </>
+  )
+}
+
+function MadeStory({ slug, story }: { slug: string; story: Poster }) {
+  const { t } = useTranslation('create')
+  const links = (
+    <>
       <SoloPlayLinks storyId={slug} />
       {story.party && (
         <Link
@@ -63,14 +73,37 @@ export function MadeStoryPage() {
       >
         {t(story.remix ? 'made.remix' : 'shared.makeYourOwn')}
       </Link>
-      {story.basedOn && (
-        <Link
-          href={`/s/${story.basedOn.slug}`}
-          className="flex min-h-11 basis-full items-center text-label text-cream-dim underline"
-        >
-          {t('made.basedOn', { title: story.basedOn.title })}
-        </Link>
-      )}
+    </>
+  )
+  return (
+    <StoryPoster
+      {...story}
+      note={t('made.note', { count: story.endings })}
+      badge={story.adult ? t('age.badge') : undefined}
+      credit={
+        story.artists.length > 0 ? t('made.artists', { names: story.artists.join(', ') }) : null
+      }
+      by={
+        <>
+          <StandingBar slug={slug} />
+          {story.basedOn && (
+            <Link
+              href={`/s/${story.basedOn.slug}`}
+              className="flex min-h-11 items-center text-label text-cream-dim underline"
+            >
+              {t('made.basedOn', { title: story.basedOn.title })}
+            </Link>
+          )}
+        </>
+      }
+      after={
+        <>
+          <MadeShelf title={t('wall.more')} without={slug} />
+          <ReportStory slug={slug} />
+        </>
+      }
+    >
+      {story.adult ? <AgeGate here={`/s/${slug}`}>{links}</AgeGate> : links}
     </StoryPoster>
   )
 }

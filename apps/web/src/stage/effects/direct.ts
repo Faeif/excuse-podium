@@ -1,20 +1,32 @@
-import type { SoloBeat } from '@ep/contracts'
-import { type CutId, type EffectId, isStrong, type ShotId } from './catalogue.ts'
+import { sceneSoundOf } from '@ep/assets'
+import type {
+  SoloBeat,
+  StageCut,
+  StagedEffect,
+  StageEffectId,
+  StageMood,
+  StageMusic,
+  StageShot,
+} from '@ep/contracts'
+import { isStrong } from './catalogue.ts'
 
-type Theme = 'playful' | 'tense' | 'romantic' | 'chill' | 'epic' | 'spooky'
+type Theme = Exclude<StageMusic, 'quiet'>
+const themeOf = (backdrop: string): Theme => sceneSoundOf(backdrop)?.theme ?? 'playful'
 
 /** What the stage does while one line is said. */
 export interface Direction {
-  effects: readonly EffectId[]
-  /** Only for the line that opens a place. */
-  opening?: { shots: readonly ShotId[]; cut: CutId; title: 'stamp' | 'band' }
+  effects: readonly StagedEffect[]
+  shots?: readonly StageShot[]
+  cut?: StageCut
+  /** The line opens a place: nobody stands in it yet, and its name is written over it. */
+  opening?: 'stamp' | 'band'
 }
 
 type Feeling =
   'won' | 'caught' | 'rage' | 'laugh' | 'awkward' | 'flirt' | 'tense' | 'loud' | 'ask' | 'calm'
 
 /** The last way of each feeling is mild enough to follow a strong one. */
-const WAYS: Record<Feeling, readonly (readonly EffectId[])[]> = {
+const WAYS: Record<Feeling, readonly (readonly StageEffectId[])[]> = {
   won: [
     ['pop', 'aura', 'stars'],
     ['pop', 'hop', 'stars', 'flash'],
@@ -57,7 +69,7 @@ const WAYS: Record<Feeling, readonly (readonly EffectId[])[]> = {
   calm: [[], ['push'], []],
 }
 
-const PLANS: Record<Theme, readonly (readonly ShotId[])[]> = {
+const PLANS: Record<Theme, readonly (readonly StageShot[])[]> = {
   playful: [['manga'], ['pan', 'closer'], ['cuts', 'pull'], ['pull', 'pan']],
   tense: [
     ['closer', 'pull', 'shade'],
@@ -86,7 +98,7 @@ const PLANS: Record<Theme, readonly (readonly ShotId[])[]> = {
   ],
 }
 
-const CUTS: Record<Theme, readonly CutId[]> = {
+const CUTS: Record<Theme, readonly StageCut[]> = {
   playful: ['wipe', 'curtain'],
   tense: ['black', 'wipe'],
   romantic: ['black'],
@@ -117,35 +129,64 @@ function open(line: string, theme: Theme): Direction {
   const shots = pick(PLANS[theme], line)
   const isQuiet = theme === 'spooky' || theme === 'tense' || theme === 'romantic'
   return {
-    effects: theme === 'spooky' ? ['flicker'] : [],
-    opening: {
-      shots: shots.slice(0, Math.max(1, Math.ceil(line.length / LETTERS_PER_SHOT))),
-      cut: pick(CUTS[theme], line),
-      title: isQuiet ? 'stamp' : 'band',
-    },
+    effects: theme === 'spooky' ? [{ id: 'flicker' }] : [],
+    shots: shots.slice(0, Math.max(1, Math.ceil(line.length / LETTERS_PER_SHOT))),
+    cut: pick(CUTS[theme], line),
+    opening: isQuiet ? 'stamp' : 'band',
   }
 }
 
-/** Directs a turn from what its lines already say, so a story needs no stage directions of its own. */
-export function direct(
-  beats: readonly SoloBeat[],
-  themeOf: (backdrop: string) => Theme,
-  verdict?: { believed: boolean },
-): Direction[] {
+/** Directs a turn from what its lines already say. What the creator chose for a line comes first. */
+export function direct(beats: readonly SoloBeat[], verdict?: { believed: boolean }): Direction[] {
   let wasStrong = false
   const firstReply = verdict ? beats.findIndex(({ who }) => who !== undefined && who !== 'you') : -1
-  return beats.map((beat, index) => {
-    const theme = themeOf(beat.place.backdrop)
-    if (beat.who === undefined && beats[index - 1]?.place.name !== beat.place.name) {
-      wasStrong = false
-      return open(beat.say, theme)
-    }
-    if (beat.who === undefined || beat.who === 'you') return { effects: [] }
+  const fromWords = (beat: SoloBeat, index: number): Direction => {
+    const { who, say, place } = beat
+    const theme = themeOf(place.backdrop)
+    const opens = who === undefined && beats[index - 1]?.place.name !== place.name
+    if (opens) return open(say, theme)
+    if (who === undefined || who === 'you') return { effects: [] }
     const told = index === firstReply ? (verdict?.believed ? 'won' : 'caught') : null
-    const ways = WAYS[told ?? feelingOf(beat, theme)]
-    const wanted = pick(ways, beat.say)
-    const effects = wasStrong && isStrong(wanted) ? (ways.at(-1) ?? []) : wanted
-    wasStrong = isStrong(effects)
-    return { effects }
+    const ways = WAYS[told ?? feelingOf(beat, theme)].map((ids) => ids.map((id) => ({ id })))
+    const wanted = pick(ways, say)
+    return { effects: wasStrong && isStrong(wanted) ? (ways.at(-1) ?? []) : wanted }
+  }
+  return beats.map((beat, index) => {
+    const { effects, shots, cut, moves } = beat.stage ?? {}
+    const { opening, ...chosen } = fromWords(beat, index)
+    const direction: Direction = {
+      ...chosen,
+      // An opening shows an empty place, so somebody who moves would not be seen.
+      ...(opening && !moves && { opening }),
+      ...(effects && { effects }),
+      ...(shots && { shots }),
+      ...(cut && { cut }),
+    }
+    // Lines that are not spoken by the cast leave the last feeling standing.
+    if (direction.opening || direction.effects.length > 0 || (beat.who && beat.who !== 'you'))
+      wasStrong = isStrong(direction.effects)
+    return direction
   })
+}
+
+/** Music and mood stay from the line that sets them until the place changes. */
+export function heldAt<Key extends 'music' | 'mood'>(
+  beats: readonly SoloBeat[],
+  at: number,
+  key: Key,
+  before?: Held,
+): NonNullable<SoloBeat['stage']>[Key] {
+  const last = Math.min(at, beats.length - 1)
+  const here = beats[last]?.place.name
+  for (let i = last; i >= 0; i--) {
+    const beat = beats[i]
+    if (beat?.place.name !== here) return undefined
+    if (beat?.stage?.[key]) return beat.stage[key]
+  }
+  return before?.place === here ? before?.[key] : undefined
+}
+export interface Held {
+  place: string | undefined
+  music?: StageMusic | undefined
+  mood?: StageMood | undefined
 }

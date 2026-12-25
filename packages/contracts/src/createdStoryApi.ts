@@ -1,6 +1,10 @@
 import { z } from 'zod'
 import { CreatedStory } from './createdStory.ts'
+import { StoryMood } from './mood.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
+import { CastPose } from './turn.ts'
+
+const Cover = z.object({ backdrop: AssetId, portrait: AssetId, pose: CastPose })
 
 /** A story in its creator's library. `version` is the published one, if any. */
 export const SavedStory = z
@@ -15,8 +19,19 @@ export const SavedStory = z
   .strict()
 export type SavedStory = z.infer<typeof SavedStory>
 
+/** `link`: only people with the link see it. `blocked`: nobody can open it any more. */
+export const LISTING_STATES = ['link', 'waiting', 'listed', 'refused', 'blocked'] as const
+
 export const StoryCard = SavedStory.omit({ draft: true })
-  .extend({ title: z.string(), backdrop: AssetId, updatedAt: z.iso.datetime() })
+  .extend({
+    title: z.string(),
+    backdrop: AssetId,
+    updatedAt: z.iso.datetime(),
+    plays: z.number().int().nonnegative(),
+    hearts: z.number().int().nonnegative(),
+    /** Who can find it, once there is a version of it. */
+    listing: z.enum(LISTING_STATES),
+  })
   .strict()
 export type StoryCard = z.infer<typeof StoryCard>
 
@@ -27,7 +42,11 @@ export const StoryPoster = z
     locale: Locale,
     title: z.string(),
     tagline: z.string(),
-    backdrop: AssetId,
+    synopsis: z.string(),
+    mood: StoryMood.nullable(),
+    /** About how long one way through takes. */
+    minutes: z.number().int().positive(),
+    ...Cover.shape,
     cast: z.array(
       z.object({ id: Slug, name: z.string(), portrait: AssetId, about: z.string() }).strict(),
     ),
@@ -35,10 +54,29 @@ export const StoryPoster = z
     /** Whether a group can play it in a room too. */
     party: z.boolean(),
     remix: z.boolean(),
+    adult: z.boolean(),
     basedOn: CreatedStory.shape.basedOn,
+    /** Who drew the pictures its creator brought. */
+    artists: z.array(z.string()),
   })
   .strict()
 export type StoryPoster = z.infer<typeof StoryPoster>
+
+/** The same for a case of the game, which has an id of its own and no creator. */
+export const CasePoster = StoryPoster.pick({
+  title: true,
+  tagline: true,
+  synopsis: true,
+  mood: true,
+  minutes: true,
+  backdrop: true,
+  portrait: true,
+  pose: true,
+  cast: true,
+  endings: true,
+}).extend({ id: Slug })
+export type CasePoster = z.infer<typeof CasePoster>
+export const CaseList = z.object({ cases: z.array(CasePoster) }).strict()
 
 /** Trying an excuse on one question of a story that may not even be saved yet. */
 export const TryExcuseRequest = z

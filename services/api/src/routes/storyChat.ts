@@ -1,5 +1,6 @@
+import { randomUUID } from 'node:crypto'
 import { type ChatModels, type StoryChatEvent, StoryChatRequest } from '@ep/contracts'
-import { loadStoryChatPrompt, loadStoryChatRules } from '@ep/scenarios'
+import { loadSkills, loadStoryChatPrompt, loadStoryChatRules } from '@ep/scenarios'
 import type { Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { stream } from 'hono/streaming'
@@ -7,9 +8,13 @@ import type { Pool } from 'pg'
 import type { ChatPurse } from '../adapters/chatPurse.ts'
 import { modelList, type PricedModel } from '../adapters/openRouterChat.ts'
 import { withUserScope } from '../adapters/postgres.ts'
+import type { WalletStore } from '../domain/billing.ts'
+import type { Workshop } from '../domain/making.ts'
+import { listOwnThings } from '../domain/ownPictures.ts'
+import { shelfWith } from '../domain/pictureLibrary.ts'
 import { chatAboutStory, type StoryChatResult } from '../domain/storyChat.ts'
 import { SlidingWindowLimiter } from '../domain/voice.ts'
-import type { ApiEnv } from '../lib/env.ts'
+import { type ApiEnv, chatKey } from '../lib/env.ts'
 import { AppError } from '../lib/errors.ts'
 import type { Logger } from '../lib/logger.ts'
 
@@ -24,23 +29,23 @@ export interface StoryChatRouteDeps {
   fetchFn?: typeof fetch
   pool?: Pool | undefined
   purse?: ChatPurse | undefined
+  walletStore?: Pick<WalletStore, 'holdAiCoins' | 'settleAiCoins'> | undefined
   getAuthUserId?: ((req: Request) => Promise<string | null>) | undefined
+  /** Nothing when nothing can be drawn or filmed here. */
+  workshop?: Workshop | undefined
 }
-
-const chatKey = ({ LLM_MODE, OPENROUTER_CHAT_API_KEY, OPENROUTER_API_KEY }: ApiEnv) =>
-  LLM_MODE === 'openrouter' || LLM_MODE === 'auto'
-    ? OPENROUTER_CHAT_API_KEY || OPENROUTER_API_KEY
-    : undefined
 
 const priceOf = (model: PricedModel, tokens: { input: number; output: number }) =>
   tokens.input * model.input + tokens.output * model.output
 
 export function registerStoryChatRoutes(
   app: Hono<{ Variables: { requestId: string } }>,
-  { env, logger, fetchFn = fetch, pool, purse, getAuthUserId }: StoryChatRouteDeps,
+  deps: StoryChatRouteDeps,
 ): void {
+  const { env, logger, fetchFn = fetch, pool, purse, walletStore, getAuthUserId } = deps
   const rules = loadStoryChatRules()
   const prompt = loadStoryChatPrompt()
+  const skills = loadSkills()
   const models = modelList(fetchFn)
   const limiter = new SlidingWindowLimiter(rules.messagesPerHour, HOUR_MS)
   const busy = new Set<string>()
@@ -77,6 +82,7 @@ export function registerStoryChatRoutes(
       models: listed.map((model) => ({
         id: model.id,
         name: model.name,
+        canThink: model.canThink,
         isRecommended: rules.recommended.includes(model.id),
         editCoins: inCoins(priceOf(model, rules.typicalTokens.edit)),
         storyCoins: inCoins(priceOf(model, rules.typicalTokens.story)),
@@ -95,7 +101,7 @@ export function registerStoryChatRoutes(
     const user = await getAuthUserId?.(c.req.raw)
     if (!user) throw new AppError(401, 'UNAUTHORIZED')
     const apiKey = chatKey(env)
-    if (!isOpen || !apiKey || !purse) throw new AppError(503, 'INTERNAL_ERROR')
+    if (!isOpen || !apiKey || !purse || !walletStore) throw new AppError(503, 'INTERNAL_ERROR')
     const parsed = StoryChatRequest.safeParse(await c.req.json().catch(() => null))
     if (!parsed.success) throw new AppError(400, 'BAD_REQUEST')
     const request = parsed.data
@@ -106,7 +112,7 @@ export function registerStoryChatRoutes(
     if (!limiter.allow(user)) throw new AppError(429, 'RATE_LIMITED')
 
     const { min, max, default: usual } = rules.budgetCoins
-    const budgetUsd = Math.min(max, Math.max(min, request.budget ?? usual)) * rules.usdPerCoin
+    const wish = Math.min(max, Math.max(min, request.budget ?? usual))
     busy.add(user)
     c.header('Content-Type', 'application/x-ndjson; charset=utf-8')
     c.header('Cache-Control', 'no-store')
@@ -115,19 +121,34 @@ export function registerStoryChatRoutes(
       const left = new AbortController()
       out.onAbort(() => left.abort())
       const send = (event: StoryChatEvent) => void out.write(`${JSON.stringify(event)}\n`)
-      const end = (why: StoryChatResult['why'], usd: number) =>
+      const end = (why: Extract<StoryChatEvent, { kind: 'end' }>['why'], coins = 0) =>
         out.write(
-          `${JSON.stringify({ kind: 'end', why, coins: usd > 0 ? inCoins(usd) : 0, model: model.name } satisfies StoryChatEvent)}\n`,
+          `${JSON.stringify({ kind: 'end', why, coins, model: model.name } satisfies StoryChatEvent)}\n`,
         )
       const heartbeat = setInterval(() => void out.write('\n'), HEARTBEAT_MS)
       const start = performance.now()
+      const holdKey = `story-chat:${randomUUID()}`
+      let held = 0
+      let used = 0
       try {
-        if (!(await purse.hold(budgetUsd))) return void (await end('day-full', 0))
+        held = await walletStore.holdAiCoins(user, holdKey, wish)
+        if (held === 0) return void (await end('no-coins'))
+        const budgetUsd = held * rules.usdPerCoin
+        if (!(await purse.hold(budgetUsd))) return void (await end('day-full'))
+        const listOwn = async () =>
+          pool
+            ? withUserScope(pool, user, (db) => listOwnThings(db, user))
+            : { pictures: [], clips: [] }
+        const { workshop } = deps
+        const { usdPerCoin } = rules
         const result = await chatAboutStory(request, {
+          shelf: shelfWith(await listOwn()),
+          making: workshop && { ...workshop, usdPerCoin, user, listOwn },
           apiKey,
           model,
           prompt,
           rules,
+          skills,
           budgetUsd,
           fetchFn,
           send,
@@ -138,10 +159,15 @@ export function registerStoryChatRoutes(
               'story_chat_failed',
             ),
         })
-        await purse.settle(budgetUsd, result.usd)
+        const { usd, pictures } = result
+        await purse.settle(budgetUsd, usd + pictures.costUsd)
         await record(user, model.id, request.recipe, Math.round(performance.now() - start), result)
-        await end(result.why, result.usd)
+        // An answer that broke is on us.
+        used = result.why === 'failed' ? 0 : Math.min(held, inCoins(usd + pictures.priceUsd))
+        const isBroke = result.why === 'budget' && held < wish
+        await end(isBroke ? 'no-coins' : result.why, used)
       } finally {
+        if (held > 0) await walletStore.settleAiCoins(user, holdKey, used)
         clearInterval(heartbeat)
         busy.delete(user)
       }

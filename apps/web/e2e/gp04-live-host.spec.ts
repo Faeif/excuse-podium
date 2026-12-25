@@ -10,7 +10,7 @@ test('live host waits for a real result instead of showing preview verdict', asy
     ...first,
     snapshot: { ...first.snapshot, phase: 'SHOWTIME', recordingWindow: null },
   }
-  await page.route('**/api/rooms/R327/stream', (route) =>
+  await page.route('**/api/rooms/R327/stream**', (route) =>
     route.fulfill({
       status: 200,
       contentType: 'text/event-stream',
@@ -39,7 +39,7 @@ test('live host renders ShowtimeStage when a real turn.scored SSE event arrives'
       activeDefendantSeat: 1,
     },
   }
-  await page.route('**/api/rooms/R327/stream', (route) =>
+  await page.route('**/api/rooms/R327/stream**', (route) =>
     route.fulfill({
       status: 200,
       contentType: 'text/event-stream',
@@ -75,7 +75,7 @@ test('the first click anywhere turns the show sound on, and a muted room stays m
     ...first,
     snapshot: { ...first.snapshot, phase: 'LOBBY', phaseEndsAt: null, recordingWindow: null },
   }
-  await page.route('**/api/rooms/R327/stream', (route) =>
+  await page.route('**/api/rooms/R327/stream**', (route) =>
     route.fulfill({
       status: 200,
       contentType: 'text/event-stream',
@@ -119,7 +119,7 @@ test('the big screen asks for the character voice as the signed-in host', async 
     },
   }
   await page.context().addCookies([{ name: 'host-login', value: 'yes', url: baseURL }])
-  await page.route('**/api/rooms/R327/stream', (route) =>
+  await page.route('**/api/rooms/R327/stream**', (route) =>
     route.fulfill({
       status: 200,
       contentType: 'text/event-stream',

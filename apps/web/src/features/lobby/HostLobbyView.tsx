@@ -11,6 +11,8 @@ export interface HostLobbyViewProps {
   snapshot: RoomSnapshot | null
   fakeMode: boolean
   onStartFake?: () => void
+  /** Something to show the room before the first round begins. */
+  onOpening?: (() => void) | undefined
   apiBaseUrl?: string
 }
 
@@ -55,6 +57,7 @@ export function HostLobbyView({
   snapshot,
   fakeMode,
   onStartFake,
+  onOpening,
   apiBaseUrl = '',
 }: HostLobbyViewProps) {
   const { t } = useTranslation('lobby')
@@ -113,6 +116,7 @@ export function HostLobbyView({
       onStartFake?.()
       return
     }
+    if (onOpening) return onOpening()
     setStarting(true)
     setStartError(null)
     try {
@@ -343,7 +347,10 @@ export function HostLobbyView({
       {/* Bottom Yellow Marquee Ticker Bar matching Purist 5-02-lobby */}
       <footer className="relative z-10 flex flex-wrap items-center justify-between gap-4 bg-marquee px-8 py-3.5 text-ink">
         <p className="font-display text-lead font-black">
-          {t('host.tickerText', { stage: stageTitle, limit: sabotageLimit })}
+          {t(snapshot?.story ? 'host.tickerStory' : 'host.tickerText', {
+            stage: stageTitle,
+            limit: sabotageLimit,
+          })}
         </p>
         <button
           type="button"

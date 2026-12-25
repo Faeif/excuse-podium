@@ -366,10 +366,13 @@
           "en": "Thirteen. My mum just made a second account."
         }
       },
-      "payoff": {
-        "th": "เจกางแผนผังครัว \"ซอสหยดไปทางเตียงต้นครับ แปลว่าเขากำลังเดินไปปลุก ไม่ได้หนี\" ต้นอ่านแผนผังสองรอบ",
-        "en": "Jay unrolls a map of the kitchen. \"The sauce drips toward Ton's bed. They were going to wake him, not run.\" Ton reads it twice."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(เจกางแผนผังครัว) ซอสหยดไปทางเตียงต้นครับ แปลว่าเขากำลังเดินไปปลุก ไม่ได้หนี (ต้นอ่านแผนผังสองรอบ)",
+          "en": "(Jay unrolls a map of the kitchen.) The sauce drips toward Ton's bed. They were going to wake him, not run. (Ton reads it twice.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -396,10 +399,13 @@
           "en": "Please do. We will see which of us gets sent for a check-up."
         }
       },
-      "payoff": {
-        "th": "ส้มจี๊ดเดินผ่านกลางวง \"เจ้าทาสคนนี้ลังเลหน้าตู้เย็นอยู่สิบนาทีก่อนเปิด\" แล้วไปล้างหน้าต่อ ต้นอ้าปากค้าง",
-        "en": "Somjeed strolls through the circle. \"This servant stood at the fridge feeling guilty for ten minutes.\" Then she washes her face. Ton's mouth hangs open."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ส้มจี๊ดเดินผ่านกลางวง) เจ้าทาสคนนี้ลังเลหน้าตู้เย็นอยู่สิบนาทีก่อนเปิด (แล้วไปล้างหน้าต่อ ต้นอ้าปากค้าง)",
+          "en": "(Somjeed strolls through the circle.) This servant stood at the fridge feeling guilty for ten minutes. (Then she washes her face. Ton's mouth hangs open.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c4-fridge"],

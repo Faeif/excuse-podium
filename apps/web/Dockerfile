@@ -129,7 +129,7 @@ server {
   add_header Referrer-Policy "strict-origin-when-cross-origin" always;
   add_header X-Frame-Options "DENY" always;
   add_header Permissions-Policy "microphone=(self)" always;
-  add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://storage.googleapis.com https://lh3.googleusercontent.com; media-src 'self' blob: https://storage.googleapis.com; connect-src 'self' https://storage.googleapis.com wss://*.soniox.com https://*.soniox.com wss://*.livekit.cloud https://*.livekit.cloud; frame-ancestors 'none'" always;
+  add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://storage.googleapis.com https://lh3.googleusercontent.com; media-src 'self' data: blob: https://storage.googleapis.com; connect-src 'self' https://storage.googleapis.com wss://*.soniox.com https://*.soniox.com wss://*.livekit.cloud https://*.livekit.cloud; frame-ancestors 'none'" always;
 
   location /api/ {
     # Allow up to 16 MB so Soniox Voice Cloning audio uploads (max 15 MB) succeed cleanly
@@ -149,6 +149,15 @@ server {
     proxy_cache off;
     proxy_read_timeout 3600s;
     proxy_send_timeout 3600s;
+  }
+
+  # Tells AI apps where to sign in.
+  location /.well-known/ {
+    proxy_pass ${API_UPSTREAM};
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_ssl_server_name on;
+    proxy_set_header Host $proxy_host;
   }
 
   location = /healthz {
@@ -185,6 +194,13 @@ server {
     add_header Cache-Control "public" always;
     add_header X-Content-Type-Options "nosniff" always;
     try_files $uri =404;
+  }
+
+  # Runs code that players wrote, so it is shut in: only our own pages may show it, and it reaches nothing.
+  location = /effect-box.html {
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header Content-Security-Policy "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline'; frame-ancestors 'self'" always;
   }
 
   location / {

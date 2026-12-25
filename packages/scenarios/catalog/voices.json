@@ -1,64 +1,473 @@
 {
   "narrator": "Sloane",
+  "tones": {
+    "calm": "[calm]",
+    "warm": "[warm]",
+    "happy": "[happy]",
+    "excited": "[excited]",
+    "playful": "[playful]",
+    "sarcastic": "[sarcastic]",
+    "deadpan": "[deadpan]",
+    "stern": "[stern]",
+    "serious": "[serious]",
+    "dramatic": "[dramatically]",
+    "flirty": "[flirty]",
+    "angry": "[angry]",
+    "annoyed": "[annoyed]",
+    "sad": "[sad]",
+    "nervous": "[nervous]",
+    "scared": "[fearful]",
+    "surprised": "[surprised]",
+    "curious": "[curious]",
+    "relieved": "[relieved]",
+    "whisper": "[whispering]",
+    "soft": "[softly]",
+    "loud": "[loudly]",
+    "shout": "[shouting]",
+    "mutter": "[muttering]",
+    "low": "[low voice]",
+    "shaky": "[trembling voice]",
+    "slow": "[slowly]",
+    "fast": "[quickly]",
+    "hesitant": "[hesitantly]"
+  },
   "sounds": {
-    "roast-laugh": "[chuckles]",
-    "shocked-rage": "[gasp]",
-    "facepalm-done": "[sighs]"
+    "laugh": "[laughs]",
+    "chuckle": "[chuckles]",
+    "giggle": "[giggles]",
+    "sigh": "[sighs]",
+    "gasp": "[gasps]",
+    "sob": "[sobs]",
+    "sniffle": "[sniffles]",
+    "groan": "[groans]",
+    "throat": "[clears throat]",
+    "cough": "[coughs]",
+    "yawn": "[yawns]"
+  },
+  "poses": {
+    "roast-laugh": [
+      {
+        "sound": "chuckle"
+      },
+      {
+        "tone": "playful"
+      },
+      {},
+      {
+        "tone": "warm"
+      },
+      {
+        "sound": "laugh"
+      },
+      {
+        "tone": "happy"
+      }
+    ],
+    "shocked-rage": [
+      {
+        "tone": "annoyed"
+      },
+      {
+        "sound": "gasp"
+      },
+      {
+        "tone": "stern"
+      },
+      {},
+      {
+        "tone": "angry"
+      },
+      {
+        "tone": "surprised"
+      }
+    ],
+    "facepalm-done": [
+      {
+        "sound": "sigh"
+      },
+      {
+        "tone": "deadpan"
+      },
+      {},
+      {
+        "tone": "annoyed"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "words": ["กระซิบ", "whisper"],
+      "tone": "whisper"
+    },
+    {
+      "words": ["ตะโกน", "ลั่น", "shout", "yell", "bellow"],
+      "tone": "shout"
+    },
+    {
+      "words": ["หัวเราะเขิน", "คิกคิก", "giggle"],
+      "sound": "giggle"
+    },
+    {
+      "words": ["หลุดขำ", "กลั้นขำ", "chuckle", "snicker"],
+      "sound": "chuckle"
+    },
+    {
+      "words": ["หัวเราะ", "laugh"],
+      "sound": "laugh"
+    },
+    {
+      "words": ["ถอนหายใจ", "sigh"],
+      "sound": "sigh"
+    },
+    {
+      "words": ["หาว", "yawn"],
+      "sound": "yawn"
+    },
+    {
+      "words": ["กระแอม", "clears throat", "clears his throat", "clears her throat"],
+      "sound": "throat"
+    },
+    {
+      "words": ["ไอค่อก", "cough"],
+      "sound": "cough"
+    },
+    {
+      "words": ["สะดุ้ง", "อ้าปากค้าง", "gasp"],
+      "sound": "gasp"
+    },
+    {
+      "words": ["สะอื้น", "ร้องไห้", "weeps", "weeping", "sobs", "sobbing"],
+      "sound": "sob"
+    },
+    {
+      "words": ["น้ำตาคลอ", "สูดจมูก", "sniff"],
+      "sound": "sniffle"
+    },
+    {
+      "words": ["เสียงสั่น", "เสียงแตก", "voice shak", "voice crack", "trembl"],
+      "tone": "shaky"
+    },
+    {
+      "words": ["เสียงเบา", "เสียงอ่อน", "เบาๆ", "softly", "quietly", "gently"],
+      "tone": "soft"
+    },
+    {
+      "words": ["พึมพำ", "บ่น", "mutter", "mumble"],
+      "tone": "mutter"
+    },
+    {
+      "words": ["เสียงทุ้ม", "เสียงต่ำ", "low voice"],
+      "tone": "low"
+    },
+    {
+      "words": ["ยิ้ม", "smil", "grins", "grinning"],
+      "tone": "warm"
+    },
+    {
+      "words": ["กัดฟัน", "จ้อง", "glare"],
+      "tone": "stern"
+    },
+    {
+      "words": ["ช้าๆ", "slowly"],
+      "tone": "slow"
+    },
+    {
+      "words": ["เงียบ", "หยุด", "เว้นวรรค", "นิ่ง", "silen", "pause", "quiet"],
+      "pause": true
+    }
+  ],
+  "places": [
+    {
+      "words": [
+        "วิทยุ",
+        "ผ่านวอ",
+        "อินเอียร์",
+        "อินเตอร์คอม",
+        "radio",
+        "in-ear",
+        "earpiece",
+        "intercom",
+        "walkie"
+      ],
+      "through": "radio"
+    },
+    {
+      "words": ["ปลายสาย", "ทางโทรศัพท์", "on the line", "over the phone"],
+      "through": "phone"
+    }
+  ],
+  "thinking": {
+    "th": ["หืม...", "อืม... เดี๋ยวนะ...", "ฮะ... เดี๋ยวๆ..."],
+    "en": ["Hmm...", "Um... hold on...", "Wait... what?"]
   },
   "portraits": {
-    "avatar.f1-creator": { "voice": "Piper", "gender": "female" },
-    "avatar.f2-cafe": { "voice": "Linh", "gender": "female" },
-    "avatar.f3-scholar": { "voice": "Yuki", "gender": "female" },
-    "avatar.f4-chaotic": { "voice": "Renata", "gender": "female" },
-    "avatar.m1-eng": { "voice": "Haruto", "gender": "male" },
-    "avatar.m2-street": { "voice": "Trevor", "gender": "male" },
-    "avatar.m3-sporty": { "voice": "Kabir", "gender": "male" },
-    "avatar.m4-biz": { "voice": "Giulio", "gender": "male" },
-    "avatar.u1-highschool": { "voice": "Karthik", "gender": "male" },
-    "avatar.u2-sleepy": { "voice": "Sota", "gender": "male" },
-    "avatar.x1-cat": { "voice": "Vani", "gender": "female" },
-    "avatar.x2-bot": { "voice": "Nanami", "gender": "female" },
-    "cast.classroom-r301.ajarn-pae.neutral": { "voice": "Daniel", "gender": "male" },
-    "cast.classroom-r301.captain-joke.neutral": { "voice": "Rohan", "gender": "male" },
-    "cast.classroom-r301.gossip-queen.neutral": { "voice": "Reyna", "gender": "female" },
-    "cast.dorm-night.jay.neutral": { "voice": "Gilang", "gender": "male" },
-    "cast.dorm-night.somjeed.neutral": { "voice": "Rina", "gender": "female" },
-    "cast.dorm-night.ton.neutral": { "voice": "Bryce", "gender": "male" },
-    "cast.fantasy-throne.king.neutral": { "voice": "Arthur", "gender": "male" },
-    "cast.fantasy-throne.mage.neutral": { "voice": "Freya", "gender": "female" },
-    "cast.fantasy-throne.pawn-uncle.neutral": { "voice": "Russell", "gender": "male" },
-    "cast.office-meeting.hr-head.neutral": { "voice": "Margo", "gender": "female" },
-    "cast.office-meeting.senior-hype.neutral": { "voice": "Owen", "gender": "male" },
-    "cast.office-meeting.vip-client.neutral": { "voice": "Victoria", "gender": "female" },
-    "cast.rooftop-mookata.guy.neutral": { "voice": "Hyunwoo", "gender": "male" },
-    "cast.rooftop-mookata.mind.neutral": { "voice": "Aoi", "gender": "female" },
-    "cast.rooftop-mookata.palm.neutral": { "voice": "Nina", "gender": "female" },
-    "character.bride": { "voice": "Valeria", "gender": "female" },
-    "character.chairman": { "voice": "Lorenzo", "gender": "male" },
-    "character.charm-uncle": { "voice": "Karim", "gender": "male" },
-    "character.chef": { "voice": "Matthias", "gender": "male" },
-    "character.detective": { "voice": "Miles", "gender": "male" },
-    "character.gen-1c00f7": { "voice": "Isla", "gender": "female" },
-    "character.gen-1f3449": { "voice": "Curtis", "gender": "male" },
-    "character.gen-2031ce": { "voice": "Bianca", "gender": "female" },
-    "character.gen-2f2e50": { "voice": "Noemie", "gender": "female" },
-    "character.gen-4c5c4c": { "voice": "Davide", "gender": "male" },
-    "character.gen-7f37d1": { "voice": "Riku", "gender": "male" },
-    "character.gen-98bcc0": { "voice": "Logan", "gender": "male" },
-    "character.gen-9b46d0": { "voice": "Camille", "gender": "female" },
-    "character.gen-b68b42": { "voice": "Jiwoo", "gender": "female" },
-    "character.gen-f9ab95": { "voice": "Colleen", "gender": "female" },
-    "character.glasses-guy": { "voice": "Preston", "gender": "male" },
-    "character.head-nurse": { "voice": "Shalini", "gender": "female" },
-    "character.market-auntie": { "voice": "Maricel", "gender": "female" },
-    "character.monk": { "voice": "Alvaro", "gender": "male" },
-    "character.moto-rider": { "voice": "Cooper", "gender": "male" },
-    "character.sergeant": { "voice": "Walter", "gender": "male" },
-    "character.shark-founder": { "voice": "Alessandro", "gender": "male" },
-    "character.shark-vc": { "voice": "Dominic", "gender": "male" },
-    "character.street-vendor": { "voice": "Ruby", "gender": "female" },
-    "character.teacher": { "voice": "Cordelia", "gender": "female" },
-    "character.gen-e94f8c": { "voice": "Reinhard", "gender": "male" },
-    "character.shark-legal": { "voice": "Celine", "gender": "female" }
+    "avatar.f1-creator": {
+      "voice": "Piper",
+      "gender": "female"
+    },
+    "avatar.f2-cafe": {
+      "voice": "Linh",
+      "gender": "female"
+    },
+    "avatar.f3-scholar": {
+      "voice": "Yuki",
+      "gender": "female"
+    },
+    "avatar.f4-chaotic": {
+      "voice": "Renata",
+      "gender": "female"
+    },
+    "avatar.m1-eng": {
+      "voice": "Haruto",
+      "gender": "male"
+    },
+    "avatar.m2-street": {
+      "voice": "Trevor",
+      "gender": "male"
+    },
+    "avatar.m3-sporty": {
+      "voice": "Kabir",
+      "gender": "male"
+    },
+    "avatar.m4-biz": {
+      "voice": "Giulio",
+      "gender": "male"
+    },
+    "avatar.u1-highschool": {
+      "voice": "Karthik",
+      "gender": "male"
+    },
+    "avatar.u2-sleepy": {
+      "voice": "Sota",
+      "gender": "male",
+      "manner": "slow"
+    },
+    "avatar.x1-cat": {
+      "voice": "Vani",
+      "gender": "female"
+    },
+    "avatar.x2-bot": {
+      "voice": "Nanami",
+      "gender": "female",
+      "manner": "deadpan"
+    },
+    "cast.classroom-r301.ajarn-pae.neutral": {
+      "voice": "Adrian",
+      "gender": "male"
+    },
+    "cast.classroom-r301.captain-joke.neutral": {
+      "voice": "Rohan",
+      "gender": "male"
+    },
+    "cast.classroom-r301.gossip-queen.neutral": {
+      "voice": "Reyna",
+      "gender": "female"
+    },
+    "cast.dorm-night.jay.neutral": {
+      "voice": "Gilang",
+      "gender": "male"
+    },
+    "cast.dorm-night.somjeed.neutral": {
+      "voice": "Rina",
+      "gender": "female"
+    },
+    "cast.dorm-night.ton.neutral": {
+      "voice": "Bryce",
+      "gender": "male"
+    },
+    "cast.fantasy-throne.king.neutral": {
+      "voice": "Arthur",
+      "gender": "male"
+    },
+    "cast.fantasy-throne.mage.neutral": {
+      "voice": "Freya",
+      "gender": "female"
+    },
+    "cast.fantasy-throne.pawn-uncle.neutral": {
+      "voice": "Russell",
+      "gender": "male"
+    },
+    "cast.office-meeting.hr-head.neutral": {
+      "voice": "Margo",
+      "gender": "female",
+      "manner": "deadpan"
+    },
+    "cast.office-meeting.senior-hype.neutral": {
+      "voice": "Marco",
+      "gender": "male",
+      "manner": "excited"
+    },
+    "cast.office-meeting.vip-client.neutral": {
+      "voice": "Victoria",
+      "gender": "female"
+    },
+    "cast.rooftop-mookata.guy.neutral": {
+      "voice": "Hyunwoo",
+      "gender": "male"
+    },
+    "cast.rooftop-mookata.mind.neutral": {
+      "voice": "Aoi",
+      "gender": "female"
+    },
+    "cast.rooftop-mookata.palm.neutral": {
+      "voice": "Nina",
+      "gender": "female"
+    },
+    "character.bride": {
+      "voice": "Valeria",
+      "gender": "female"
+    },
+    "character.chairman": {
+      "voice": "Lorenzo",
+      "gender": "male"
+    },
+    "character.charm-uncle": {
+      "voice": "Budi",
+      "gender": "male"
+    },
+    "character.chef": {
+      "voice": "Matthias",
+      "gender": "male"
+    },
+    "character.detective": {
+      "voice": "Miles",
+      "gender": "male",
+      "manner": "low"
+    },
+    "character.gen-1c00f7": {
+      "voice": "Isla",
+      "gender": "female"
+    },
+    "character.gen-1f3449": {
+      "voice": "Curtis",
+      "gender": "male"
+    },
+    "character.gen-2031ce": {
+      "voice": "Bianca",
+      "gender": "female"
+    },
+    "character.gen-2f2e50": {
+      "voice": "Noemie",
+      "gender": "female"
+    },
+    "character.gen-4c5c4c": {
+      "voice": "Davide",
+      "gender": "male"
+    },
+    "character.gen-7f37d1": {
+      "voice": "Riku",
+      "gender": "male"
+    },
+    "character.gen-98bcc0": {
+      "voice": "Logan",
+      "gender": "male"
+    },
+    "character.gen-9b46d0": {
+      "voice": "Camille",
+      "gender": "female"
+    },
+    "character.gen-b68b42": {
+      "voice": "Jiwoo",
+      "gender": "female"
+    },
+    "character.gen-f9ab95": {
+      "voice": "Colleen",
+      "gender": "female"
+    },
+    "character.glasses-guy": {
+      "voice": "Seojun",
+      "gender": "male"
+    },
+    "character.head-nurse": {
+      "voice": "Shalini",
+      "gender": "female"
+    },
+    "character.market-auntie": {
+      "voice": "Maricel",
+      "gender": "female"
+    },
+    "character.monk": {
+      "voice": "Wahyu",
+      "gender": "male"
+    },
+    "character.moto-rider": {
+      "voice": "Cooper",
+      "gender": "male"
+    },
+    "character.sergeant": {
+      "voice": "Walter",
+      "gender": "male"
+    },
+    "character.shark-founder": {
+      "voice": "Alessandro",
+      "gender": "male"
+    },
+    "character.shark-vc": {
+      "voice": "Dominic",
+      "gender": "male"
+    },
+    "character.street-vendor": {
+      "voice": "Sari",
+      "gender": "female"
+    },
+    "character.teacher": {
+      "voice": "Cordelia",
+      "gender": "female",
+      "manner": "stern"
+    },
+    "character.gen-e94f8c": {
+      "voice": "Reinhard",
+      "gender": "male"
+    },
+    "character.shark-legal": {
+      "voice": "Celine",
+      "gender": "female"
+    },
+    "cast.case.dorm-ghost.neutral": {
+      "voice": "Walter",
+      "gender": "male",
+      "manner": "deadpan"
+    },
+    "cast.case.guard-uncle.neutral": {
+      "voice": "Curtis",
+      "gender": "male",
+      "manner": "slow"
+    },
+    "cast.case.inspector.neutral": {
+      "voice": "Victoria",
+      "gender": "female",
+      "manner": "stern"
+    },
+    "cast.case.forensic.neutral": {
+      "voice": "Karthik",
+      "gender": "male",
+      "manner": "excited"
+    },
+    "cast.case.medium.neutral": {
+      "voice": "Valeria",
+      "gender": "female",
+      "manner": "dramatic"
+    },
+    "cast.case.landlady.neutral": {
+      "voice": "Colleen",
+      "gender": "female"
+    },
+    "cast.case.rider.neutral": {
+      "voice": "Seojun",
+      "gender": "male"
+    },
+    "cast.case.janitor.neutral": {
+      "voice": "Sari",
+      "gender": "female"
+    },
+    "cast.case.heir.neutral": {
+      "voice": "Lorenzo",
+      "gender": "male"
+    },
+    "cast.case.butler.neutral": {
+      "voice": "Matthias",
+      "gender": "male",
+      "manner": "calm"
+    }
   }
 }

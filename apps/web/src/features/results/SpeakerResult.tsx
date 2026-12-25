@@ -59,9 +59,12 @@ export function SpeakerResult({
   snapshot,
   player,
   turn,
+  isWaiting = true,
 }: {
   snapshot: RoomSnapshot
   player: Player
+  /** False for whoever can start the next round themselves. */
+  isWaiting?: boolean
   turn?: TurnResponse
 }) {
   const { t } = useTranslation('host')
@@ -106,7 +109,9 @@ export function SpeakerResult({
         )}
       </PhonePoster>
       {turn && <TurnHighlights turn={turn} taste={snapshot.rules.scoring.judges?.taste} />}
-      <p className="text-center text-body text-cream-dim">{t('results.waitForHost')}</p>
+      {isWaiting && (
+        <p className="text-center text-body text-cream-dim">{t('results.waitForHost')}</p>
+      )}
     </div>
   )
 }

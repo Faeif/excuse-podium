@@ -366,10 +366,13 @@
           "en": "Sure! I nominate the intern! ...Wait. I did that last year. Why do I feel awful?"
         }
       },
-      "payoff": {
-        "th": "พี่บอลตะโกน \"ผู้ที่แจกรหัสผ่านคือ... มุมแดง! ผมเองครับ!\" ทั้งห้องอึ้ง พี่นกขีดชื่อคุณออกหนึ่งบรรทัด",
-        "en": "Ball bellows, \"The man who gave out the password is... in the red corner! ME!\" The room is stunned. Nok crosses out one line with your name on it."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(พี่บอลตะโกน) ผู้ที่แจกรหัสผ่านคือ... มุมแดง! ผมเองครับ! (ทั้งห้องอึ้ง พี่นกขีดชื่อคุณออกหนึ่งบรรทัด)",
+          "en": "(Ball bellows) The man who gave out the password is... in the red corner! ME! (The room is stunned. Nok crosses out one line with your name on it.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -396,10 +399,13 @@
           "en": "(seven seconds of silence) I will tell that one to my accountant. He will cry."
         }
       },
-      "payoff": {
-        "th": "คุณวิคตอเรียยกมือ \"ดิฉันดูงานมาสี่บริษัท ที่นี่ที่เดียวที่กล้าพังต่อหน้าดิฉัน ดิฉันอยู่ต่อค่ะ\" พี่นกเผลอทำปากกาหล่น",
-        "en": "Victoria raises a hand. \"I have visited four companies. Only this one dared to crash in front of me. I am staying.\" Nok drops her pen."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(คุณวิคตอเรียยกมือ) ดิฉันดูงานมาสี่บริษัท ที่นี่ที่เดียวที่กล้าพังต่อหน้าดิฉัน ดิฉันอยู่ต่อค่ะ (พี่นกเผลอทำปากกาหล่น)",
+          "en": "(Victoria raises a hand.) I have visited four companies. Only this one dared to crash in front of me. I am staying. (Nok drops her pen.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c1-name", "c3-luck"]

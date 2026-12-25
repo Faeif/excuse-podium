@@ -1,5 +1,7 @@
+import { SoloTurnRequest } from '@ep/contracts'
 import { expect, type Page, test } from '@playwright/test'
-import { getSoloStory } from '../../../packages/scenarios/src/soloStory.ts'
+import { getSoloStory, loadSoloRules } from '../../../packages/scenarios/src/soloStory.ts'
+import { playSoloTurn } from '../../../services/api/src/domain/soloPlay.ts'
 import { answers, next, readUntilAnswer, SOLO_ID, serveSolo } from './solo-fixture.ts'
 
 const front = (page: Page) => page.locator('[data-stage="front"]')
@@ -70,3 +72,33 @@ test('nothing an effect throws off the edge can drag the stage along', async ({ 
   })
   expect(moved).toEqual([0, 0])
 })
+
+for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+  test(`a line carries its character to the last key, motion: ${reducedMotion}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion })
+    await serveSolo(page)
+    let who = ''
+    await page.route('**/api/solo/*', async (route) => {
+      const { move } = SoloTurnRequest.parse(route.request().postDataJSON())
+      const story = getSoloStory(SOLO_ID, 'th')
+      if (!story) throw new Error('missing story')
+      const turn = await playSoloTurn(story, move, loadSoloRules(), async () => null)
+      who = turn.cast[0]?.id ?? ''
+      const place = { size: 100, tilt: 0, y: 0 }
+      const keys = [
+        { ...place, at: 0, x: -140 },
+        { ...place, at: 0.2, x: 20 },
+      ]
+      const [first, ...rest] = turn.beats
+      const beats = [{ ...first, stage: { moves: [{ who, keys }] } }, ...rest]
+      return route.fulfill({ json: { ...turn, beats } })
+    })
+    await open(page)
+    const actor = () => page.locator(`[data-actor="${who}"]`)
+    await expect(page.locator('[data-line]')).toBeVisible()
+    await expect(actor()).toHaveAttribute('style', /translate\(20%/)
+    await expect(actor().locator('img')).toBeInViewport()
+  })
+}

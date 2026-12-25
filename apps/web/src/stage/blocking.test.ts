@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { stages } from '../content.ts'
+import { stageSpecs } from '../content.ts'
 import { blockScene } from './blocking.ts'
 import { resolveStageBackground } from './ShowtimeStage.tsx'
 
@@ -37,5 +37,5 @@ describe('blocking a scene', () => {
 })
 
 test('every stage shows its own scenery behind the verdict', () => {
-  for (const { spec } of stages) expect(resolveStageBackground(spec.id)).toBeTruthy()
+  for (const spec of stageSpecs) expect(resolveStageBackground(spec.id)).toBeTruthy()
 })

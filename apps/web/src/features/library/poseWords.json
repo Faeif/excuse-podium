@@ -1,0 +1,17 @@
+{
+  "neutral": ["neutral", "normal", "default", "base", "idle", "ปกติ", "เฉย"],
+  "roast-laugh": ["laugh", "smile", "happy", "grin", "joy", "หัวเราะ", "ยิ้ม", "ขำ"],
+  "shocked-rage": ["shock", "rage", "angry", "anger", "surpris", "scare", "ตกใจ", "โกรธ"],
+  "facepalm-done": [
+    "facepalm",
+    "done",
+    "tired",
+    "bored",
+    "sigh",
+    "annoy",
+    "sad",
+    "เอือม",
+    "เบื่อ",
+    "เศร้า"
+  ]
+}

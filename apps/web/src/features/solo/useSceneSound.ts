@@ -8,7 +8,7 @@ export function useSceneSound(
   mixer: HostAudioMixer,
   soundOn: boolean,
   backdrop: string | undefined,
-  mood?: ThemeId,
+  mood?: ThemeId | 'quiet',
 ) {
   const decks = useRef<{
     theme: ReturnType<typeof createThemeDeck>
@@ -29,7 +29,7 @@ export function useSceneSound(
     const output = mixer.getMusicBus()
     if (!ctx || !output) return
     decks.current ??= { theme: createThemeDeck(ctx, output), air: createAirDeck(ctx, output) }
-    void decks.current.theme(mood ?? place.theme)
+    void decks.current.theme(mood === 'quiet' ? null : (mood ?? place.theme))
     void decks.current.air(place.air)
   }, [mixer, soundOn, backdrop, mood])
 }

@@ -113,10 +113,18 @@
           "en": "Like, the grandma had four grandkids! Like, and a parrot! Like, the parrot was driving the golf cart!"
         }
       },
-      "payoff": {
-        "th": "หัวหน้าเจี๊ยบหันไปหาแบงก์ 'น้องแบงก์คะ เรื่องนี้จริงไหม' ทุกคนกลั้นหายใจ แบงก์สูดลมลึก 'จริง' แล้วก็หยุด เขายิ้มกว้างกว่าใคร",
-        "en": "Chief Jeab turns to Bank. \"Is this true?\" Everyone holds their breath. Bank inhales. \"True.\" And he stops there. Nobody has a wider grin."
-      }
+      "payoff": [
+        {
+          "who": "lead",
+          "th": "(หัวหน้าเจี๊ยบหันไปหาแบงก์) น้องแบงก์คะ เรื่องนี้จริงไหม",
+          "en": "(Chief Jeab turns to Bank.) Is this true?"
+        },
+        {
+          "who": "ally",
+          "th": "(ทุกคนกลั้นหายใจ แบงก์สูดลมลึก) จริง (แล้วก็หยุด เขายิ้มกว้างกว่าใคร)",
+          "en": "(Everyone holds their breath. Bank inhales.) True. (And he stops there. Nobody has a wider grin.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -143,10 +151,13 @@
           "en": "Viewers, they want me to stop! The comments say NO! No! No! That's ten thousand nos!"
         }
       },
-      "payoff": {
-        "th": "พิมเปิดคลิปบนจอล็อบบี้ คนสามสิบคนเดินออกจากประตูขึ้นเครื่องทีละคนเพื่อกลับมารอคุณ เธอไม่อ่านคอมเมนต์สักอัน",
-        "en": "Pim plays her clip on the lobby screen: thirty people walking back from the gate, one by one, to wait for you. She doesn't read out a single comment."
-      }
+      "payoff": [
+        {
+          "who": "narrator",
+          "th": "พิมเปิดคลิปบนจอล็อบบี้ คนสามสิบคนเดินออกจากประตูขึ้นเครื่องทีละคนเพื่อกลับมารอคุณ เธอไม่อ่านคอมเมนต์สักอัน",
+          "en": "Pim plays her clip on the lobby screen: thirty people walking back from the gate, one by one, to wait for you. She doesn't read out a single comment."
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-gift", "c4-wakeup"]
@@ -270,10 +281,13 @@
           "en": "HUH! Yes! They snored! One hour twelve minutes! I counted it instead of sheep!"
         }
       },
-      "payoff": {
-        "th": "หนุ่ยตื่นเต็มตา 'เขาบอกให้ผมนอนครับ เขาเป็นคนเดียวที่ถาม' ป้าแต๋วหันไปมองเขา แล้วห่มผ้าผืนของป้าให้เขาแทน",
-        "en": "Nui is wide awake. \"They told me to get some sleep. They're the only one who asked.\" Auntie Taew looks at him, then puts her own blanket round his shoulders."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(หนุ่ยตื่นเต็มตา) เขาบอกให้ผมนอนครับ เขาเป็นคนเดียวที่ถาม (ป้าแต๋วหันไปมองเขา แล้วห่มผ้าผืนของป้าให้เขาแทน)",
+          "en": "(Nui is wide awake.) They told me to get some sleep. They're the only one who asked. (Auntie Taew looks at him, then puts her own blanket round his shoulders.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -300,10 +314,18 @@
           "en": "Half a star for that offer. The clip's already number one in \"nature sounds for sleep\"."
         }
       },
-      "payoff": {
-        "th": "ไหมกดลบคลิปกรนต่อหน้าทุกคน 'คืนนี้ไม่ให้ดาวค่ะ มันเกินห้า' ป้าแต๋วตบที่ว่างข้างตัว 'มานั่งนี่หลาน กิ๋นข้าวแล้วกา'",
-        "en": "Mai deletes the snoring clip in front of everyone. \"No stars tonight. Five isn't enough.\" Auntie Taew pats the seat beside her. \"Come sit, kiddo. Have you eaten?\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ไหมกดลบคลิปกรนต่อหน้าทุกคน) คืนนี้ไม่ให้ดาวค่ะ มันเกินห้า",
+          "en": "(Mai deletes the snoring clip in front of everyone.) No stars tonight. Five isn't enough."
+        },
+        {
+          "who": "lead",
+          "th": "(ป้าแต๋วตบที่ว่างข้างตัว) มานั่งนี่หลาน กิ๋นข้าวแล้วกา",
+          "en": "(Auntie Taew pats the seat beside her.) Come sit, kiddo. Have you eaten?"
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-praise", "c3-buy"]
@@ -427,10 +449,13 @@
           "en": "Repeat after me! \"My passion is innovation!\" ...No! \"My innovation is passion!\" ...Wait, I'm lagging. \"I am shun.\""
         }
       },
-      "payoff": {
-        "th": "หูฟังเงียบสนิท ไม่มีพาวเวอร์โพส ไม่มีสตอรีเทลลิง มีแค่ข้อความเดียวบนจอนาฬิกา 'ไม่ต้องตอบ เราแค่อยู่ตรงนี้' คุณหายใจได้เต็มปอด",
-        "en": "Your earbud is silent. No power pose, no storytelling. Just one message on your watch: \"Don't reply. I'm just here.\" You breathe all the way in."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(หูฟังเงียบสนิท ไม่มีพาวเวอร์โพส ไม่มีสตอรีเทลลิง มีแค่ข้อความเดียวบนจอนาฬิกา) ไม่ต้องตอบ เราแค่อยู่ตรงนี้ (คุณหายใจได้เต็มปอด)",
+          "en": "(Your earbud is silent. No power pose, no storytelling. Just one message on your watch) Don't reply. I'm just here. (You breathe all the way in.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -457,10 +482,13 @@
           "en": "Onto me? How clever. (writes) \"Candidate intimidates fellow candidate, by lift, 9:56.\" Thank you so much."
         }
       },
-      "payoff": {
-        "th": "เสียงเคาะประตูอีกครั้ง 'ขอโทษค่ะ ข้อมูลเพิ่มเติมคือ... เขาคืนถุงทันทีค่ะ ฝนเห็น' คุณวรรณนับหนึ่งนิ้ว แล้วเปิดประตูกว้างขึ้น",
-        "en": "Another knock. \"Sorry. The additional information is... they gave the bag straight back. I saw it.\" Ms. Wan raises one finger, and opens the door wider."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(เสียงเคาะประตูอีกครั้ง) ขอโทษค่ะ ข้อมูลเพิ่มเติมคือ... เขาคืนถุงทันทีค่ะ ฝนเห็น (คุณวรรณนับหนึ่งนิ้ว แล้วเปิดประตูกว้างขึ้น)",
+          "en": "(Another knock.) Sorry. The additional information is... they gave the bag straight back. I saw it. (Ms. Wan raises one finger, and opens the door wider.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-return", "c4-invite"]
@@ -584,10 +612,13 @@
           "en": "Pregnant? All I saw was mackerel, kid. ...They weren't pregnant."
         }
       },
-      "payoff": {
-        "th": "พี่วินถอดเสื้อส้ม พับเรียบร้อย ข้างในเป็นเสื้อเชิ้ตขาวรีดอย่างดี 'ใส่เผื่อไว้ทุกวัน น้อง' แพรวเดินไปจัดเก้าอี้ให้เขาเอง",
-        "en": "Driver 17 takes off his orange vest and folds it. Underneath is a neatly ironed white shirt. \"I wear it every day, kid. Just in case.\" Praew pulls out a chair for him herself."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(พี่วินถอดเสื้อส้ม พับเรียบร้อย ข้างในเป็นเสื้อเชิ้ตขาวรีดอย่างดี) ใส่เผื่อไว้ทุกวัน น้อง (แพรวเดินไปจัดเก้าอี้ให้เขาเอง)",
+          "en": "(Driver 17 takes off his orange vest and folds it. Underneath is a neatly ironed white shirt.) I wear it every day, kid. Just in case. (Praew pulls out a chair for him herself.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -614,10 +645,13 @@
           "en": "HONOURED GUESTS!!! (fights back) THERE IS AN ATTEMPT!!! (falls into the bottom tier) ...THE CAKE IS DELICIOUS!!!"
         }
       },
-      "payoff": {
-        "th": "ปาล์มส่งไมค์คืนให้คุณด้วยสองมือก่อนที่คุณจะขอ 'พี่เปิดงานเถอะครับ ผมรอช่วงผมได้' แล้วเขาก็หลังตรงขึ้นมาหนึ่งนิ้ว",
-        "en": "Palm hands you back the mic with both hands before you can ask. \"You open. I can wait for my part.\" He is standing an inch taller."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ปาล์มส่งไมค์คืนให้คุณด้วยสองมือก่อนที่คุณจะขอ) พี่เปิดงานเถอะครับ ผมรอช่วงผมได้ (แล้วเขาก็หลังตรงขึ้นมาหนึ่งนิ้ว)",
+          "en": "(Palm hands you back the mic with both hands before you can ask.) You open. I can wait for my part. (He is standing an inch taller.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c4-toast"],
@@ -742,10 +776,13 @@
           "en": "Meow. (off cue) Meow. (off cue) ... (the real cue) ... (licks its bottom)"
         }
       },
-      "payoff": {
-        "th": "เจ้าส้มเมินชามก๋วยเตี๋ยวที่ทีมงานยกผ่าน มันเดินข้ามโต๊ะพิธีกรมานอนบนตักคุณ ทั้งสตูดิโอเงียบ มีแต่เสียงครืดๆ เข้าไมค์",
-        "en": "Som ignores the bowl of noodles a crew member carries past, crosses the host's desk and settles in your lap. The studio falls silent. The mic picks up only purring."
-      }
+      "payoff": [
+        {
+          "who": "narrator",
+          "th": "เจ้าส้มเมินชามก๋วยเตี๋ยวที่ทีมงานยกผ่าน มันเดินข้ามโต๊ะพิธีกรมานอนบนตักคุณ ทั้งสตูดิโอเงียบ มีแต่เสียงครืดๆ เข้าไมค์",
+          "en": "Som ignores the bowl of noodles a crew member carries past, crosses the host's desk and settles in your lap. The studio falls silent. The mic picks up only purring."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -772,10 +809,13 @@
           "en": "Dear viewers! Take nine! The hero wants slow motion and nicer light! ...Dear viewers, the cat is yawning!"
         }
       },
-      "payoff": {
-        "th": "เก่งไม่ถามคำถามสุดท้าย เขาฉายภาพยายท้ายซอยห่มผ้าอุ่นๆ บนเรือ 'คนนี้ถามผมว่าเป็นห่วงบ้านไหนครับ เราก็เลยไป' หัวหน้าเงียบไปทั้งสาย",
-        "en": "Keng doesn't ask his last question. He plays footage of the old lady in a warm blanket on the boat. \"They asked which house worried me. So we went.\" The boss goes silent on the line."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(เก่งไม่ถามคำถามสุดท้าย เขาฉายภาพยายท้ายซอยห่มผ้าอุ่นๆ บนเรือ) คนนี้ถามผมว่าเป็นห่วงบ้านไหนครับ เราก็เลยไป (หัวหน้าเงียบไปทั้งสาย)",
+          "en": "(Keng doesn't ask his last question. He plays footage of the old lady in a warm blanket on the boat.) They asked which house worried me. So we went. (The boss goes silent on the line.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c1-rescue", "c3-donate"]
@@ -899,10 +939,13 @@
           "en": "MA'AM!!! THE OFFICE HAD A SUPER BIG LEAK!!! WE TOOK THE GUN TO FIX THE PIPE!!! THE POWDER IS SEALANT!!!"
         }
       },
-      "payoff": {
-        "th": "โอห์มยืนอยู่ตรงประตู พูดเบาที่สุดในชีวิต 'บ่ายโมงถึงห้าโมงครับ แค่นั้นครับ' ยายกวักมือเรียก แล้ววางมือบนหัวเขาอวยพรให้อีกคน",
-        "en": "Ohm stands at the door and speaks more softly than he ever has. \"One till five. That's all.\" Grandma beckons him over and rests her hand on his head, to bless him too."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(โอห์มยืนอยู่ตรงประตู พูดเบาที่สุดในชีวิต) บ่ายโมงถึงห้าโมงครับ แค่นั้นครับ (ยายกวักมือเรียก แล้ววางมือบนหัวเขาอวยพรให้อีกคน)",
+          "en": "(Ohm stands at the door and speaks more softly than he ever has.) One till five. That's all. (Grandma beckons him over and rests her hand on his head, to bless him too.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -929,10 +972,13 @@
           "en": "Everyyybody! They took my camera! But I've got threeee! This one's in the vase!"
         }
       },
-      "payoff": {
-        "th": "เฟิร์นวางกล้องลงบนตักแล้วคลานไปหายาย 'ยายขา หนูขอถ่ายได้ไหมคะ' ยายหวีผมให้ตัวเองหนึ่งที แล้วพยักหน้า แม่ศรีหันไปเช็ดตา",
-        "en": "Fern puts the camera in her lap and shuffles over to Grandma. \"Grandma, may I film you?\" Grandma smooths her hair once and nods. Mom Sri turns away to dry her eyes."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(เฟิร์นวางกล้องลงบนตักแล้วคลานไปหายาย) ยายขา หนูขอถ่ายได้ไหมคะ (ยายหวีผมให้ตัวเองหนึ่งที แล้วพยักหน้า แม่ศรีหันไปเช็ดตา)",
+          "en": "(Fern puts the camera in her lap and shuffles over to Grandma.) Grandma, may I film you? (Grandma smooths her hair once and nods. Mom Sri turns away to dry her eyes.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c1-grandma", "c3-gun"]
@@ -1056,10 +1102,13 @@
           "en": "I can't lie, dear... All I can say is you've just arrived... two hours ago."
         }
       },
-      "payoff": {
-        "th": "รถเมล์สายแปดจอดที่ป้าย ลุงร่มมองหน้าต่างอยู่นาน แล้วหันมาโบกมือให้คุณ ปากขยับว่า 'ขึ้นเลยหลาน' มายด์เห็นเหมือนกัน",
-        "en": "A number eight pulls up at the stop. Uncle Umbrella looks at its windows a long while, then turns and waves at you, mouthing \"Get on, dear.\" Mind sees it too."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(รถเมล์สายแปดจอดที่ป้าย ลุงร่มมองหน้าต่างอยู่นาน แล้วหันมาโบกมือให้คุณ ปากขยับ) ขึ้นเลยหลาน (มายด์เห็นเหมือนกัน)",
+          "en": "(A number eight pulls up at the stop. Uncle Umbrella looks at its windows a long while, then turns and waves at you, mouthing) Get on, dear. (Mind sees it too.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1086,10 +1135,13 @@
           "en": "Of course, Plain Milk. (presses a button) ...Oops. It's on the big screen. My hand slipped."
         }
       },
-      "payoff": {
-        "th": "โบว์วางแก้วลงตรงหน้าคุณ ลาเต้ลายหัวใจเบี้ยวๆ 'ไม่ใช่เอสเปรสโซ่แล้วค่ะ' เธอพูดกับคุณ แล้วกระซิบกับมายด์ว่า 'คนนี้ ลองดู'",
-        "en": "Bow sets down a latte with a wobbly heart. \"You're not an espresso any more,\" she tells you. Then she whispers to Mind, \"This one. Give it a try.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(โบว์วางแก้วลงตรงหน้าคุณ ลาเต้ลายหัวใจเบี้ยวๆ) ไม่ใช่เอสเปรสโซ่แล้วค่ะ (เธอพูดกับคุณ แล้วกระซิบกับมายด์) คนนี้ ลองดู",
+          "en": "(Bow sets down a latte with a wobbly heart.) You're not an espresso any more. (she tells you. Then she whispers to Mind) This one. Give it a try."
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-umbrella", "c3-bow"]
@@ -1213,10 +1265,13 @@
           "en": "...(looks at himself, a hand taller than you) ...(a sigh so long that Auntie Muay turns round) ...No."
         }
       },
-      "payoff": {
-        "th": "ต้นบิดฟองน้ำ แล้วพูดประโยคที่ยาวที่สุดของคืน 'แพ้ชนะช่างมัน ยกเข่า หายใจ แล้วกลับมาหาผม' ไม่มีคำว่าครั้งสุดท้าย",
-        "en": "Ton wrings out the sponge and says his longest sentence tonight. \"Never mind win or lose. Knee up, breathe, come back to this corner.\" He doesn't say \"last time\"."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ต้นบิดฟองน้ำ แล้วพูดประโยคที่ยาวที่สุดของคืน) แพ้ชนะช่างมัน ยกเข่า หายใจ แล้วกลับมาหาผม (ไม่มีคำว่าครั้งสุดท้าย)",
+          "en": "(Ton wrings out the sponge and says his longest sentence tonight.) Never mind win or lose. Knee up, breathe, come back to this corner. (He doesn't say \"last time\".)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1243,10 +1298,13 @@
           "en": "CHICKEN! Her name was Somying! THIS small! (tiny hand gesture) Chased this kid down the WHOLE soi! You can take photo!"
         }
       },
-      "payoff": {
-        "th": "เจ๊หมวยตะโกนข้ามคนทั้งซอย ไม่มีเรื่องไก่ 'คนนี้อุ้มหมาฉันข้ามน้ำตอนหกขวบ! Real champion!' ลูคัสแปลไม่ออก เขากำลังเช็ดตา",
-        "en": "Auntie Muay shouts over the whole soi, and it isn't about chickens. \"This one carried my dog through a FLOOD at six years old! REAL champion!\" Lukas can't translate. He's wiping his eyes."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(เจ๊หมวยตะโกนข้ามคนทั้งซอย ไม่มีเรื่องไก่) คนนี้อุ้มหมาฉันข้ามน้ำตอนหกขวบ! Real champion! (ลูคัสแปลไม่ออก เขากำลังเช็ดตา)",
+          "en": "(Auntie Muay shouts over the whole soi, and it isn't about chickens.) This one carried my dog through a FLOOD at six years old! REAL champion! (Lukas can't translate. He's wiping his eyes.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-ton", "c3-challenge"]
@@ -1370,10 +1428,18 @@
           "en": "(one very loud cough) ...THAT was the code! It means stop! Stop that thought right now!"
         }
       },
-      "payoff": {
-        "th": "น้ำหวานไม่กระแอม เธอจับมือแม่ 'แม่คะ หนูเล่าเรื่องย้ายบ้านให้เขาฟังแล้ว' คุณแม่ลำดวนมองแม่น้ำอยู่นาน 'บ้านหลังที่สองสวยที่สุด'",
-        "en": "Namwan doesn't cough. She takes her mother's hand. \"Mum, I told them about the moves.\" Mother Lamduan watches the river for a long while. \"The second house was the loveliest.\""
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(น้ำหวานไม่กระแอม เธอจับมือแม่) แม่คะ หนูเล่าเรื่องย้ายบ้านให้เขาฟังแล้ว",
+          "en": "(Namwan doesn't cough. She takes her mother's hand.) Mum, I told them about the moves."
+        },
+        {
+          "who": "lead",
+          "th": "(คุณแม่ลำดวนมองแม่น้ำอยู่นาน) บ้านหลังที่สองสวยที่สุด",
+          "en": "(Mother Lamduan watches the river for a long while.) The second house was the loveliest."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1400,10 +1466,13 @@
           "en": "Resspeeected ladies and gentlemen! A generous donation of one hundred baht! To keep my mouth shut! Blessed be!"
         }
       },
-      "payoff": {
-        "th": "เสียงลำโพงไม่ลากยาว 'แม่ครับ ร้านลูกชิ้นท้ายวัด ขอบคุณครับ' แล้วคนทั้งงานก็เริ่มต่อแถวหน้าเวที เพื่อขอฝากคำขอบคุณแม่บ้าง",
-        "en": "The loudspeaker doesn't drawl. \"Mum, at the meatball stall behind the temple. Thank you.\" Then the whole fair starts queuing at the stage to thank theirs."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(เสียงลำโพงไม่ลากยาว) แม่ครับ ร้านลูกชิ้นท้ายวัด ขอบคุณครับ (แล้วคนทั้งงานก็เริ่มต่อแถวหน้าเวที เพื่อขอฝากคำขอบคุณแม่บ้าง)",
+          "en": "(The loudspeaker doesn't drawl.) Mum, at the meatball stall behind the temple. Thank you. (Then the whole fair starts queuing at the stage to thank theirs.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c1-proverb", "c4-poem"]
@@ -1527,10 +1596,13 @@
           "en": "Car's fine. (sips) ...You're broken."
         }
       },
-      "payoff": {
-        "th": "เจลุกขึ้นจากทราย ยื่นกาแฟกระป๋องสุดท้ายให้ส้มจี๊ด 'เขาขับแทนเราเมื่อเช้า' ห้าคำ ยาวที่สุดที่ทุกคนเคยได้ยินจากเขา",
-        "en": "Jay gets up from the sand and hands Somjeed his last can of coffee. \"They drove, so I slept.\" Five words. It's the most anyone has ever heard him say."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(เจลุกขึ้นจากทราย ยื่นกาแฟกระป๋องสุดท้ายให้ส้มจี๊ด) เขาขับแทนเราเมื่อเช้า (ห้าคำ ยาวที่สุดที่ทุกคนเคยได้ยินจากเขา)",
+          "en": "(Jay gets up from the sand and hands Somjeed his last can of coffee.) They drove, so I slept. (Five words. It's the most anyone has ever heard him say.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1557,10 +1629,18 @@
           "en": "Excuse me, buuut... that's exactly... what a guiltyyy... person would say."
         }
       },
-      "payoff": {
-        "th": "ขิมเงยหน้าจากมือถือ 'เจอแล้ว เจ้าของเป็นคุณตา ปิดรีสอร์ตตอนคุณยายป่วย ไม่มีใครเคยโทรหาแกเลย' แก๊งเงียบ แล้วส้มจี๊ดพูดว่า 'โทรสิ'",
-        "en": "Khim looks up from her phone. \"Found him. The owner's an old man. He closed it when his wife fell ill. Nobody's ever called.\" The squad goes quiet. \"Call him,\" says Somjeed."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ขิมเงยหน้าจากมือถือ) เจอแล้ว เจ้าของเป็นคุณตา ปิดรีสอร์ตตอนคุณยายป่วย ไม่มีใครเคยโทรหาแกเลย",
+          "en": "(Khim looks up from her phone.) Found him. The owner's an old man. He closed it when his wife fell ill. Nobody's ever called."
+        },
+        {
+          "who": "lead",
+          "th": "(แก๊งเงียบ แล้วส้มจี๊ดพูด) โทรสิ",
+          "en": "(The squad goes quiet.) Call him."
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-fix", "c3-khim"]

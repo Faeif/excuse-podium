@@ -1,7 +1,7 @@
-import type { CutId, EffectId, ShotId } from './catalogue.ts'
+import type { StageCut, StageEffectId, StageShot } from '@ep/contracts'
 
 export interface StageParts {
-  /** The picture of the place, moved by shots. */
+  /** The picture of the place and the things in it, moved by shots. */
   picture: HTMLElement
   /** Whatever the camera looks at: the place and the characters, in separate layers. */
   views: readonly HTMLElement[]
@@ -213,7 +213,7 @@ const combo: Perform = (stage) => {
 const NOTHING: Perform = () => {}
 
 /** What each effect does. Words are drawn by the line itself. */
-export const PERFORM: Record<EffectId, Perform> = {
+export const PERFORM: Record<StageEffectId, Perform> = {
   pop: NOTHING,
   wave: NOTHING,
   tremble: NOTHING,
@@ -390,7 +390,7 @@ const CLOSE_LOOKS: readonly Look[] = [
 ]
 
 /** Each shot fills its time and stays on its last picture. */
-export const SHOOT: Record<ShotId, (stage: Performance, ms: number) => void> = {
+export const SHOOT: Record<StageShot, (stage: Performance, ms: number) => void> = {
   pan: move([14, 46, 1.3], [86, 46, 1.3]),
   pull: move([50, 36, 1.7], [50, 45, 1.02], 'cubic-bezier(.2,.7,.2,1)'),
   closer: move([58, 45, 1.05], [62, 38, 1.4]),
@@ -439,7 +439,7 @@ export const SHOOT: Record<ShotId, (stage: Performance, ms: number) => void> = {
   },
   manga: (stage, ms) => {
     move([50, 45, 1.02], [50, 45, 1.1])(stage, ms)
-    const src = stage.parts.picture.getAttribute('src')
+    const src = stage.parts.picture.querySelector('img')?.getAttribute('src')
     const box = put(stage, 'inset-0 flex -skew-x-6 scale-x-110 gap-1.5 bg-cream')
     ;['12% 30%', '50% 60%', '88% 35%'].forEach((spot, i) => {
       const pane = document.createElement('span')
@@ -454,9 +454,15 @@ export const SHOOT: Record<ShotId, (stage: Performance, ms: number) => void> = {
         { delay: i * 260, fill: 'both', easing: 'cubic-bezier(.2,.9,.3,1)' },
       )
     })
-    stage.animate(box, [{ opacity: 1 }, { opacity: 1, offset: 0.88 }, { opacity: 0 }], ms, {
-      fill: 'forwards',
-    })
+    // The panels cover the dark ground the words stand on.
+    const ground = put(
+      stage,
+      'inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-ink via-ink/70 to-transparent',
+    )
+    for (const layer of [box, ground])
+      stage.animate(layer, [{ opacity: 1 }, { opacity: 1, offset: 0.88 }, { opacity: 0 }], ms, {
+        fill: 'forwards',
+      })
   },
   shade: (stage, ms) => {
     move([50, 40, 1.1], [50, 40, 1.22])(stage, ms)
@@ -467,7 +473,10 @@ export const SHOOT: Record<ShotId, (stage: Performance, ms: number) => void> = {
   },
 }
 
-const OPENED: Record<CutId, { className: string; frames: Keyframe[]; ms: number }> = {
+const OPENED: Record<
+  Exclude<StageCut, 'none'>,
+  { className: string; frames: Keyframe[]; ms: number }
+> = {
   black: { className: 'bg-ink', frames: [{ opacity: 1 }, { opacity: 0 }], ms: 900 },
   curtain: {
     className:
@@ -487,7 +496,8 @@ const OPENED: Record<CutId, { className: string; frames: Keyframe[]; ms: number 
 }
 
 /** The new place is already there; this uncovers it. */
-export function uncover(stage: Performance, cut: CutId) {
+export function uncover(stage: Performance, cut: StageCut) {
+  if (cut === 'none') return
   const { className, frames, ms } = OPENED[cut]
   veil(stage, className, frames, ms)
 }

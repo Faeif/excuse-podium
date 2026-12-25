@@ -1,0 +1,6 @@
+{
+  "gift": { "price": 20, "toCreator": 16 },
+  "ranking": { "play": 0.2, "finish": 1, "heart": 3, "gravity": 1.4 },
+  "popular": { "days": 14, "atLeast": 5, "stories": 10 },
+  "creatorsShown": 40
+}

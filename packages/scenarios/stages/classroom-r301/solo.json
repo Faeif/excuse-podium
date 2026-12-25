@@ -366,10 +366,13 @@
           "en": "On it! I have three hundred! The first one is bad and so are the rest!"
         }
       },
-      "payoff": {
-        "th": "กัปตันยกมือ \"ผมกดลบเองครับอาจารย์ เพื่อนมันรู้แต่ไม่พูด\" ทั้งห้องรอมุก แต่คราวนี้ไม่มี",
-        "en": "Captain Joke raises his hand. \"I deleted it, sir. My friend knew and did not tell you.\" Everyone waits for the joke. There is none."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(กัปตันยกมือ) ผมกดลบเองครับอาจารย์ เพื่อนมันรู้แต่ไม่พูด (ทั้งห้องรอมุก แต่คราวนี้ไม่มี)",
+          "en": "(Captain Joke raises his hand.) I deleted it, sir. My friend knew and did not tell you. (Everyone waits for the joke. There is none.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -396,10 +399,13 @@
           "en": "Delete it? \"Suspect tries to silence the press.\" Thank you, that is two stories."
         }
       },
-      "payoff": {
-        "th": "เจ้าแม่เปิดคลิป คุณยืนพูดกับเก้าอี้ว่างสิบสองตัวตอนตีสอง ไม่มีใครหัวเราะ มีคนปรบมือเบาๆ หนึ่งที",
-        "en": "The Queen plays her clip: you, at 2 a.m., presenting to twelve empty chairs. Nobody laughs. Someone claps once, softly."
-      }
+      "payoff": [
+        {
+          "who": "narrator",
+          "th": "เจ้าแม่เปิดคลิป คุณยืนพูดกับเก้าอี้ว่างสิบสองตัวตอนตีสอง ไม่มีใครหัวเราะ มีคนปรบมือเบาๆ หนึ่งที",
+          "en": "The Queen plays her clip: you, at 2 a.m., presenting to twelve empty chairs. Nobody laughs. Someone claps once, softly."
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-protect", "c4-dog"]

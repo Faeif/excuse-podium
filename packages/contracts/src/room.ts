@@ -3,7 +3,9 @@ import { EpisodeRunState } from './episode.ts'
 import { SharedEpisode } from './episodeV2.ts'
 import { RoomMode, RoomPhase } from './phase.ts'
 import { cleanSingleLineText, Player, RawDisplayNameInput, RoomCode } from './player.ts'
+import { ROOM_PEOPLE, RoomDoor } from './roomDoor.ts'
 import { RoomScoring } from './roomScoring.ts'
+import { RoomStory } from './roomStory.ts'
 import {
   AssetId,
   ChallengePrompt,
@@ -92,6 +94,9 @@ export const RoomSnapshot = z
     stageId: Slug,
     /** Set when the room plays a player-made episode; public fields only, everyone in the room gets it. */
     customEpisode: SharedEpisode.optional(),
+    /** Set when that episode has a map to follow from round to round. */
+    story: RoomStory.optional(),
+    door: RoomDoor.optional(),
     situationId: Slug.optional(),
     twistId: Slug.optional(),
     phase: RoomPhase,
@@ -141,6 +146,8 @@ export const CreateRoomRequest = z
     flow: RoundFlow.optional(),
     turnOrder: TurnOrder.optional(),
     scoring: RoomScoring.optional(),
+    maxPeople: z.number().int().min(ROOM_PEOPLE.min).max(ROOM_PEOPLE.max).optional(),
+    isListed: z.boolean().optional(),
   })
   .strict()
 export type CreateRoomRequest = z.infer<typeof CreateRoomRequest>
@@ -150,6 +157,8 @@ export const JoinRoomRequest = z
     displayName: RawDisplayNameInput,
     preferredRole: z.enum(['defendant', 'jury']).default('jury'),
     avatarId: AssetId.optional(),
+    /** Made up by the device, so that somebody sent away cannot simply come back in. */
+    deviceId: z.uuid().optional(),
   })
   .strict()
 export type JoinRoomRequest = z.infer<typeof JoinRoomRequest>

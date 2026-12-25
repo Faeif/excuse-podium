@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 
 const MODELS_TIMEOUT_MS = 12_000
 /** The server gives up first, and says so. */
-const ANSWER_TIMEOUT_MS = 240_000
+const ANSWER_TIMEOUT_MS = 660_000
 
 export class ChatRefused extends Error {
   constructor(readonly status: number) {

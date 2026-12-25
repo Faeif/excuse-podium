@@ -1,23 +1,18 @@
-import { sceneSoundOf } from '@ep/assets'
 import type { SoloTurnResponse } from '@ep/contracts'
 import { motion } from 'motion/react'
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'wouter'
-import { isLook } from '../features/solo/Script.tsx'
+import { Bag } from '../features/solo/Bag.tsx'
+import { MapDialog } from '../features/solo/PlaceMap.tsx'
+import { MyPhone } from '../features/solo/phone/MyPhone.tsx'
 import { SoloAnswer } from '../features/solo/SoloAnswer.tsx'
 import { SoloEnding } from '../features/solo/SoloEnding.tsx'
-import { SoloHud } from '../features/solo/SoloHud.tsx'
-import { SoloReader } from '../features/solo/SoloReader.tsx'
-import { SoloStage } from '../features/solo/SoloStage.tsx'
+import { StoryTeller } from '../features/solo/StoryTeller.tsx'
 import { storyPath } from '../features/solo/storyPath.ts'
-import { useSceneSound } from '../features/solo/useSceneSound.ts'
-import { linesSoFar, type SoloGame, useSoloGame } from '../features/solo/useSoloGame.ts'
-import { useSoloVoice } from '../features/solo/useSoloVoice.ts'
-import { direct } from '../stage/effects/direct.ts'
+import { bagOf, type SoloGame, useSoloGame } from '../features/solo/useSoloGame.ts'
+import { Curtain } from '../ui/Curtain.tsx'
 import { Button, buttonClass, StageFrame } from '../ui/index.ts'
-
-const themeOf = (backdrop: string) => sceneSoundOf(backdrop)?.theme ?? 'playful'
 
 export function SoloPlayPage() {
   const { id } = useParams<{ id: string }>()
@@ -37,14 +32,26 @@ export function SoloPlayer({ id, home, isDraft = false }: SoloPlayerProps) {
   const solo = useSoloGame(id, isDraft)
   const { game, restart } = solo
 
-  if (game.status === 'playing') {
-    return <Playing id={id} home={home} isDraft={isDraft} game={game} solo={solo} />
+  if (game.status === 'playing' || game.status === 'loading') {
+    return (
+      <>
+        <Curtain label={t('loading')} isOpen={game.status === 'playing'} />
+        {game.status === 'playing' && (
+          <Playing id={id} home={home} isDraft={isDraft} game={game} solo={solo} />
+        )}
+      </>
+    )
   }
   return (
     <StageFrame>
       <div role="status" className="flex flex-col items-center gap-4 py-16 text-center">
         <p className="font-display text-title font-bold text-cream">{t(game.status)}</p>
         {game.status === 'failed' && <Button onClick={restart}>{t('retry')}</Button>}
+        {game.status === 'adults' && (
+          <Link href={home} className={buttonClass()}>
+            {t('adultsAsk')}
+          </Link>
+        )}
         {game.status === 'missing' && (
           <Link href={isDraft ? home : '/episodes'} className={buttonClass()}>
             {t(isDraft ? 'draft.back' : 'browse')}
@@ -66,100 +73,103 @@ function Playing({
   solo: ReturnType<typeof useSoloGame>
 }) {
   const { t } = useTranslation('solo')
-  const { restart, decide, readTo } = solo
+  const { restart, decide, readTo, find, note } = solo
   const { turn, beat, past, sending, newEnding } = game
-  const { next, beats, state } = turn
-  const line = beats[beat]
-  const lines = linesSoFar(turn, beat, past)
-  const said = lines.at(-1)
-  const directions = useMemo(() => direct(turn.beats, themeOf, turn.verdict), [turn])
-  const direction = directions[beat]
+  const { next, state } = turn
   const [talksOutLoud, setTalksOutLoud] = useState(false)
-  const voice = useSoloVoice(line)
-  const place = (line ?? beats.at(-1))?.place.backdrop
-  const isLastTry = next.kind === 'answer' && next.say?.talk?.left === 1
-  useSceneSound(voice.mixer, voice.soundOn, place, isLastTry ? 'tense' : undefined)
+  const [isMapOpen, setMapOpen] = useState(false)
+  /** Held up for this answer only. */
+  const [held, setHeld] = useState<{ id: string | undefined; turn: SoloTurnResponse }>()
+  const show = (id: string | undefined) => setHeld({ id, turn })
+  const walk = (to: string) => decide({ kind: 'walk', to })
+  const map = next.kind === 'answer' ? next.map : undefined
+  const listener = next.kind === 'answer' ? next.say?.to : undefined
   return (
-    <SoloStage
+    <StoryTeller
       turn={turn}
       beat={beat}
-      directions={directions}
-      isSpeaking={voice.isSpeaking}
-      isVoiced={voice.isVoiced}
-      onCue={(cue) => voice.mixer.playSfx(cue)}
-      getVoiceRmsLevel={voice.getVoiceRmsLevel}
-      header={
-        <SoloHud
-          home={home}
-          turn={turn}
-          soundOn={voice.soundOn}
-          onToggleSound={voice.toggleSound}
-        />
+      past={past}
+      onReadTo={readTo}
+      onFind={find}
+      carried={(what, onClose, search) => {
+        if (what === 'phone')
+          return <MyPhone storyId={id} turn={turn} onNoted={note} onWalk={walk} onClose={onClose} />
+        if (what === 'map') return map && <MapDialog places={map} onWalk={walk} onClose={onClose} />
+        return (
+          <Bag
+            turn={turn}
+            onUse={search}
+            onShow={listener ? { to: listener, show } : undefined}
+            onClose={onClose}
+          />
+        )
+      }}
+      home={home}
+      verdict={<Verdict turn={turn} />}
+      ending={
+        next.kind === 'ending' && (
+          <SoloEnding
+            storyId={id}
+            home={home}
+            isDraft={isDraft}
+            ending={next}
+            isNew={newEnding}
+            onRestart={restart}
+          />
+        )
       }
     >
-      {!line && next.kind === 'ending' ? (
-        <SoloEnding
-          storyId={id}
-          home={home}
-          isDraft={isDraft}
-          ending={next}
-          isNew={newEnding}
-          onRestart={restart}
-        />
-      ) : (
-        <div className="flex flex-col items-center gap-3 p-3 pb-5 md:p-6">
-          <Verdict turn={turn} beat={beat} />
-          <p aria-live="polite" className="sr-only">
-            {said?.name} {said?.say}
-          </p>
-          <SoloReader
-            key={`${state.nodeId}-${state.talk?.said.length ?? 0}-${beat}`}
-            turn={turn}
-            beat={beat}
-            lines={lines}
-            voice={voice}
-            look={direction?.effects.find(isLook)}
-            isOpening={direction?.opening !== undefined}
-            onReadTo={readTo}
-          >
-            {next.kind === 'answer' && (
-              <>
-                {sending === 'failed' && (
-                  <p role="alert" className="text-body text-onair">
-                    {t('sendFailed')}
-                  </p>
-                )}
-                <SoloAnswer
-                  key={`${state.nodeId}-${state.talk?.said.length ?? 0}`}
-                  story={{ id, version: state.version }}
-                  answer={next}
-                  sending={sending === 'yes'}
-                  handsFree={talksOutLoud && state.talk !== undefined && !voice.isSpeaking}
-                  onListening={voice.setListening}
-                  onPick={(option) => {
-                    voice.hush()
-                    decide({ kind: 'choice', option })
-                  }}
-                  onSay={(text, spoken) => {
-                    voice.hush()
-                    setTalksOutLoud(spoken)
-                    decide({ kind: 'say', text })
-                  }}
-                />
-              </>
+      {(voice, search) =>
+        next.kind === 'answer' && (
+          <>
+            {sending === 'failed' && (
+              <p role="alert" className="text-body text-onair">
+                {t('sendFailed')}
+              </p>
             )}
-          </SoloReader>
-        </div>
-      )}
-    </SoloStage>
+            <SoloAnswer
+              key={`${state.nodeId}-${state.talk?.said.length ?? 0}`}
+              story={{ id, version: state.version }}
+              answer={next}
+              sending={sending === 'yes'}
+              evidence={bagOf(turn)}
+              shown={held?.turn.state.nodeId === state.nodeId ? held.id : undefined}
+              onShow={show}
+              onSearch={() => search()}
+              onMap={() => setMapOpen(true)}
+              onDeal={(deal) => {
+                voice.hush()
+                decide({ kind: 'deal', deal })
+              }}
+              handsFree={talksOutLoud && state.talk !== undefined && !voice.isSpeaking}
+              onListening={voice.setListening}
+              onPick={(option) => {
+                voice.hush()
+                decide({ kind: 'choice', option })
+              }}
+              onSay={(text, spoken, shown) => {
+                voice.hush()
+                setTalksOutLoud(spoken)
+                voice.think(next.say?.thinking)
+                decide({ kind: 'say', text, ...(shown && { show: shown }) })
+                setHeld(undefined)
+              }}
+            />
+            {isMapOpen && map && (
+              <MapDialog places={map} onWalk={walk} onClose={() => setMapOpen(false)} />
+            )}
+          </>
+        )
+      }
+    </StoryTeller>
   )
 }
 
 /** Tells the player whether their own words worked and which rule decided it. */
-function Verdict({ turn, beat }: { turn: SoloTurnResponse; beat: number }) {
+function Verdict({ turn }: { turn: SoloTurnResponse }) {
   const { t } = useTranslation('solo')
   const { verdict } = turn
-  if (!verdict || beat > 1) return null
+  if (!verdict) return null
   return (
     <motion.p
       role="status"

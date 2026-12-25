@@ -1,6 +1,6 @@
 import type { HostedMatch } from '@ep/contracts'
 import { useTranslation } from 'react-i18next'
-import { stages } from '../../content.ts'
+import { stagesIn } from '../../content.ts'
 import type { SavedEpisode } from '../create/savedEpisodes.ts'
 
 export function MatchHistory({
@@ -13,7 +13,7 @@ export function MatchHistory({
   const { t, i18n } = useTranslation('create')
   const date = new Intl.DateTimeFormat(i18n.resolvedLanguage, { dateStyle: 'medium' })
   const titleOf = (stageId: string) =>
-    stages.find((stage) => stage.spec.id === stageId)?.text.title ??
+    stagesIn(i18n.language).find((stage) => stage.spec.id === stageId)?.text.title ??
     episodes.find((episode) => episode.sharePath === `/shared/${stageId}`)?.title ??
     t('mine.historyCreated')
 
