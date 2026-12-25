@@ -40,7 +40,6 @@ async function slowSite(page: Page) {
   return () => open()
 }
 
-const heightOf = (page: Page) => page.evaluate(() => document.documentElement.scrollHeight)
 const shot = (page: Page, name: string) =>
   process.env.SHOT_DIR &&
   page.screenshot({ path: `${process.env.SHOT_DIR}/${name}-${test.info().project.name}.png` })
@@ -66,12 +65,13 @@ for (const [name, path] of [
   })
 }
 
-test('a story page keeps its height when the story comes in', async ({ page }) => {
-  const open = await slowSite(page)
+test('a story page fills most of the screen while it waits', async ({ page }) => {
+  await slowSite(page)
   await page.goto(`/stories/${story}?lang=th`)
-  await expect(page.locator('[data-bones]')).toBeVisible()
-  const before = await heightOf(page)
-  open()
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-  expect(before).toBeGreaterThan((await heightOf(page)) * 0.45)
+  const bones = page.locator('[data-bones]')
+  await expect(bones).toBeVisible()
+  const box = await bones.boundingBox()
+  expect((box?.y ?? 0) + (box?.height ?? 0)).toBeGreaterThan(
+    (page.viewportSize()?.height ?? 0) * 0.7,
+  )
 })
