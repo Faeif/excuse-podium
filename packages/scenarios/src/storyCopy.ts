@@ -7,6 +7,8 @@ import {
   type SoloEpisode,
   type StoryOutcome,
 } from '@ep/contracts'
+import { getCase } from './cases.ts'
+import { findsIn } from './finds.ts'
 import {
   answerSwings,
   type Bilingual,
@@ -47,10 +49,12 @@ function outcome(
 function actScene(context: Context, index: number, next: string): CreatedScene {
   const { episode, script, rules, t, field, lead } = context
   const chapter = episode.chapters[index] as SoloEpisode['chapters'][number]
+  const things = findsIn(episode.id, context.locale).filter(({ act }) => act === index + 1)
   const scene = {
     id: chapter.id,
     name: field(chapter, 'locationHeader'),
     backdrop: chapter.backdropId,
+    ...(things.length > 0 && { things: things.map(({ thing }) => thing) }),
     lines: [{ say: field(chapter, 'narration') }, { who: lead, say: field(chapter, 'leadLine') }],
   }
   if (chapter.choices.length === 0) return { ...scene, after: { kind: 'go', next } }
@@ -174,7 +178,7 @@ function copiedEndings({ episode, script, field }: Context, goals: Swing): Creat
 /** A built-in story in the creators' format, so anyone can start from one and change it. */
 export function copyWrittenStory(id: string, locale: Locale): CreatedStory | null {
   const written = findWrittenStory(id)
-  if (!written) return null
+  if (!written) return getCase(id, locale)
   const context = contextOf(written.episode, written.script, locale)
   const { episode, script, rules, field } = context
   const { start, goals } = meterGoals(episode, rules)

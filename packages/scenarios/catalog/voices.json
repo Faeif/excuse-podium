@@ -422,6 +422,52 @@
     "character.shark-legal": {
       "voice": "Celine",
       "gender": "female"
+    },
+    "cast.case.dorm-ghost.neutral": {
+      "voice": "Walter",
+      "gender": "male",
+      "manner": "deadpan"
+    },
+    "cast.case.guard-uncle.neutral": {
+      "voice": "Curtis",
+      "gender": "male",
+      "manner": "slow"
+    },
+    "cast.case.inspector.neutral": {
+      "voice": "Victoria",
+      "gender": "female",
+      "manner": "stern"
+    },
+    "cast.case.forensic.neutral": {
+      "voice": "Karthik",
+      "gender": "male",
+      "manner": "excited"
+    },
+    "cast.case.medium.neutral": {
+      "voice": "Valeria",
+      "gender": "female",
+      "manner": "dramatic"
+    },
+    "cast.case.landlady.neutral": {
+      "voice": "Colleen",
+      "gender": "female"
+    },
+    "cast.case.rider.neutral": {
+      "voice": "Seojun",
+      "gender": "male"
+    },
+    "cast.case.janitor.neutral": {
+      "voice": "Sari",
+      "gender": "female"
+    },
+    "cast.case.heir.neutral": {
+      "voice": "Lorenzo",
+      "gender": "male"
+    },
+    "cast.case.butler.neutral": {
+      "voice": "Matthias",
+      "gender": "male",
+      "manner": "calm"
     }
   }
 }

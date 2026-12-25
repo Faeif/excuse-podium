@@ -5,15 +5,21 @@ import { direct, type Held, heldAt } from '../../stage/effects/direct.ts'
 import { useEffectStrength } from '../../stage/effects/useEffectSettings.ts'
 import { clipUrl } from '../library/useFilming.ts'
 import { BeforeLine } from './BeforeLine.tsx'
+import { PassedToast } from './Deals.tsx'
 import { heardFrom } from './heardFrom.ts'
 import { overlapOf } from './lineRest.ts'
+import { NotedToast } from './NotedToast.tsx'
 import { isLook } from './Script.tsx'
-import { SoloHud } from './SoloHud.tsx'
+import { isDone, lookableIn, SearchPlace } from './SearchPlace.tsx'
+import { type Carried, SoloHud } from './SoloHud.tsx'
 import { SoloReader } from './SoloReader.tsx'
 import { SoloStage } from './SoloStage.tsx'
 import { useSceneSound } from './useSceneSound.ts'
-import { linesSoFar, type PastLine } from './useSoloGame.ts'
+import { bagOf, linesSoFar, type PastLine } from './useSoloGame.ts'
 import { useSoloVoice } from './useSoloVoice.ts'
+
+/** Starts looking around, with one of the player's tools in hand or without. */
+export type Search = (tool?: string) => void
 
 interface StoryTellerProps {
   turn: SoloTurnResponse
@@ -26,7 +32,11 @@ interface StoryTellerProps {
   verdict: ReactNode
   ending: ReactNode
   /** What comes after the last line. */
-  children: (voice: ReturnType<typeof useSoloVoice>) => ReactNode
+  children: (voice: ReturnType<typeof useSoloVoice>, search: Search) => ReactNode
+  /** Lets the player look around. Without it the things in a place are only there to be seen. */
+  onFind?: (id: string) => void
+  /** The player's phone, bag and map, while one of them is out. */
+  carried?: (what: Carried, onClose: () => void, search: Search | undefined) => ReactNode
 }
 
 /** Plays the lines of one turn on stage, with everything that goes with them. */
@@ -39,6 +49,8 @@ export function StoryTeller({
   verdict,
   ending,
   children,
+  onFind,
+  carried,
 }: StoryTellerProps) {
   const { next, beats, state } = turn
   const line = beats[beat]
@@ -53,7 +65,14 @@ export function StoryTeller({
     upNext: beats[beat + 1] ? beats[beat + 1]?.voice : thinkingIn(turn),
   })
   const { music, mood } = useHeld(turn, beat)
-  const place = (line ?? beats.at(-1))?.place.backdrop
+  const here = (line ?? beats.at(-1))?.place
+  const place = here?.backdrop
+  const [searching, setSearching] = useState<{ tool?: string | undefined } | null>(null)
+  const search = useCallback<Search>((tool) => setSearching({ tool }), [])
+  const [out, setOut] = useState<Carried | null>(null)
+  const bag = useMemo(() => bagOf(turn), [turn])
+  const canSearch = onFind && lookableIn(here).length > 0
+  const unseen = lookableIn(here).filter((thing) => !isDone(thing, state.clues)).length
   const isLastTry = next.kind === 'answer' && next.say?.talk?.left === 1
   useSceneSound(voice.mixer, voice.soundOn, place, music ?? (isLastTry ? 'tense' : undefined))
   return (
@@ -73,6 +92,10 @@ export function StoryTeller({
           turn={turn}
           soundOn={voice.soundOn}
           onToggleSound={voice.toggleSound}
+          {...(carried && {
+            carries: { bag: bag.length, hasMap: next.kind === 'answer' && next.map !== undefined },
+            onTakeOut: setOut,
+          })}
         />
       }
     >
@@ -83,7 +106,11 @@ export function StoryTeller({
       ) : (
         <div className="flex flex-col items-center gap-3 p-3 pb-5 md:p-6">
           {/* The reading buttons float in the room left below it. */}
-          <div className="mb-12 empty:hidden">{beat <= 1 && verdict}</div>
+          <div className="mb-12 flex flex-col items-center gap-2 empty:hidden">
+            {beat <= 1 && verdict}
+            {beat <= 1 && turn.passed && <PassedToast passed={turn.passed} />}
+            {beat <= 1 && turn.noted && <NotedToast turn={turn} noted={turn.noted} />}
+          </div>
           <p aria-live="polite" className="sr-only">
             {said?.name} {said?.say.replaceAll('*', '')}
           </p>
@@ -96,10 +123,26 @@ export function StoryTeller({
             look={direction?.effects.map(({ id }) => id).find(isLook)}
             isOpening={direction?.opening !== undefined}
             onReadTo={onReadTo}
+            isPaused={searching !== null || out !== null}
+            search={canSearch ? { open: () => search(), unseen } : undefined}
           >
-            {children(voice)}
+            {children(voice, search)}
           </SoloReader>
         </div>
+      )}
+      {out && carried?.(out, () => setOut(null), canSearch ? search : undefined)}
+      {searching && here && onFind && (
+        <SearchPlace
+          place={here}
+          mood={mood}
+          found={state.clues}
+          phones={turn.phones}
+          items={turn.items}
+          tools={bag.filter(({ tool }) => tool)}
+          startWith={searching.tool}
+          onFind={onFind}
+          onClose={() => setSearching(null)}
+        />
       )}
     </SoloStage>
   )

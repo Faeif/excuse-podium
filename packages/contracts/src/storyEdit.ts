@@ -6,13 +6,18 @@ import {
   FINISH,
   optionsOf,
   type StoryCondition,
+  type StoryDeal,
   type StoryLine,
   type StoryOutcome,
+  thingsIn,
 } from './createdStory.ts'
+import type { StoryItem } from './item.ts'
 import { clipName, readOwnAsset, readVoiceName } from './library.ts'
 import type { OwnEffect } from './ownEffect.ts'
+import { picturesOnPhone } from './phone.ts'
 import type { Locale } from './scenario.ts'
 import type { Staging } from './staging.ts'
+import type { StoryThing } from './thing.ts'
 
 /** One change to a story. Nothing is ever changed in place, so undo can keep the old one. */
 export type Edit = (story: CreatedStory) => CreatedStory
@@ -27,9 +32,24 @@ const METER_START = -2
 /** One good answer away, so a story with a single question can already end well. */
 const METER_GOAL = 1
 
-const idsOf = ({ cast, meters, scenes, endings, effects = [] }: CreatedStory) =>
+const dealsOf = ({ scenes }: Pick<CreatedStory, 'scenes'>) =>
+  scenes.flatMap(({ deals = [] }) => deals)
+
+const idsOf = ({ cast, meters, scenes, endings, effects = [], items = [] }: CreatedStory) =>
   new Set(
-    [cast, meters, scenes, endings, effects, scenes.flatMap(optionsOf)].flat().map(({ id }) => id),
+    [
+      cast,
+      meters,
+      scenes,
+      endings,
+      effects,
+      items,
+      scenes.flatMap(optionsOf),
+      thingsIn({ scenes }),
+      dealsOf({ scenes }),
+    ]
+      .flat()
+      .map(({ id }) => id),
   )
 
 export function freeId(story: CreatedStory, prefix: string): string {
@@ -149,9 +169,15 @@ function mapOutcomes(
 ): CreatedScene {
   const { after } = scene
   if (after.kind === 'go') return { ...scene, after: change(after) }
+  const deals = scene.deals?.map((deal) => {
+    // A deal that leads nowhere is still something somebody answers.
+    const { next, ...changed } = change({ ...deal, next: deal.next ?? '' })
+    return next ? { ...changed, next } : changed
+  })
   const { options, say } = after
   return {
     ...scene,
+    ...(deals && { deals }),
     after: {
       ...after,
       options: options.map(change),
@@ -186,9 +212,17 @@ export const copyScene =
     if (!scene) return story
     const { after } = scene
     const option = freeId(story, 'option')
+    const thing = freeId(story, 'thing')
+    const deal = freeId(story, 'deal')
     const copy: CreatedScene = {
       ...scene,
       id,
+      ...(scene.things && {
+        things: scene.things.map((old, index) => ({ ...old, id: `${thing}-${index + 1}` })),
+      }),
+      ...(scene.deals && {
+        deals: scene.deals.map((old, index) => ({ ...old, id: `${deal}-${index + 1}` })),
+      }),
       ...(after.kind === 'ask' && {
         after: {
           ...after,
@@ -212,11 +246,23 @@ const mapConditions = (
   change: (when: StoryCondition) => StoryCondition,
 ): CreatedStory => ({
   ...story,
+  ...(story.map && {
+    map: story.map.map(({ needs, ...place }) => ({
+      ...place,
+      ...(needs && { needs: change(needs) }),
+    })),
+  }),
   scenes: story.scenes.map((scene) =>
     scene.after.kind === 'go'
       ? scene
       : {
           ...scene,
+          ...(scene.deals && {
+            deals: scene.deals.map(({ needs, ...deal }) => ({
+              ...deal,
+              ...(needs && { needs: change(needs) }),
+            })),
+          }),
           after: {
             ...scene.after,
             options: scene.after.options.map(({ needs, ...option }) => ({
@@ -238,6 +284,62 @@ const forgetPicks = (gone: readonly string[]) => (story: CreatedStory) =>
     picked: when.picked.filter((id) => !gone.includes(id)),
   }))
 
+/** Whatever asked for these things, gave them or hid them no longer does. */
+const forgetThings = (gone: readonly string[]) => (story: CreatedStory) => {
+  const isGone = (id: string | undefined) => id !== undefined && gone.includes(id)
+  const left = mapConditions(story, ({ found = [], ...when }) => {
+    const kept = found.filter((id) => !gone.includes(id))
+    return { ...when, ...(kept.length > 0 && { found: kept }) }
+  })
+  return {
+    ...left,
+    scenes: left.scenes.map((scene) => ({
+      ...scene,
+      ...(scene.deals && {
+        deals: scene.deals.filter(({ wants, gives }) => !isGone(wants) && !isGone(gives)),
+      }),
+      ...(scene.things && {
+        things: scene.things.map(({ hidden, ...thing }) => {
+          if (!hidden || isGone(hidden.gives)) return thing
+          const { with: tool, ...open } = hidden
+          return { ...thing, hidden: isGone(tool) ? open : hidden }
+        }),
+      }),
+    })),
+  }
+}
+
+export const putItem =
+  (item: StoryItem): Edit =>
+  ({ items = [], ...story }) => ({
+    ...story,
+    items: items.some(({ id }) => id === item.id)
+      ? items.map((old) => (old.id === item.id ? item : old))
+      : [...items, item],
+  })
+
+export const removeItem =
+  (id: string): Edit =>
+  ({ items = [], ...story }) => {
+    const left = items.filter((item) => item.id !== id)
+    return forgetThings([id])({ ...story, ...(left.length > 0 && { items: left }) })
+  }
+
+export const setDeals =
+  (id: string, deals: readonly StoryDeal[]): Edit =>
+  (story) => ({
+    ...story,
+    scenes: story.scenes.map((scene) => {
+      if (scene.id !== id) return scene
+      const { deals: _, ...rest } = scene
+      return { ...rest, ...(deals.length > 0 && { deals: [...deals] }) }
+    }),
+  })
+
+export const setMap =
+  (places: NonNullable<CreatedStory['map']>): Edit =>
+  ({ map: _, ...story }) => ({ ...story, ...(places.length > 0 && { map: places }) })
+
 /** Whatever led here goes on to where this scene led. */
 export const removeScene =
   (id: string): Edit =>
@@ -251,8 +353,49 @@ export const removeScene =
     const scenes = story.scenes
       .filter((other) => other.id !== id)
       .map((other) => mapOutcomes(other, (way) => (way.next === id ? { ...way, next } : way)))
-    return forgetPicks(optionsOf(scene).map((option) => option.id))({ ...story, scenes })
+    const map = (story.map ?? []).filter((place) => place.scene !== id)
+    const left = setMap(map)(
+      forgetPicks(optionsOf(scene).map((option) => option.id))({ ...story, scenes }),
+    )
+    return forgetThings(thingsIn({ scenes: [scene] }).map((thing) => thing.id))(left)
   }
+
+/** Puts something in a scene, or changes it there. One id is only ever in one place. */
+export const putThing =
+  (scene: string, thing: StoryThing): Edit =>
+  (story) => ({
+    ...story,
+    scenes: story.scenes.map((item) => {
+      const { things = [], ...rest } = item
+      const others = things.filter(({ id }) => id !== thing.id)
+      if (item.id !== scene)
+        return others.length === things.length ? item : withThings(rest, others)
+      const isHere = others.length < things.length
+      return withThings(
+        rest,
+        isHere ? things.map((old) => (old.id === thing.id ? thing : old)) : [...things, thing],
+      )
+    }),
+  })
+
+const withThings = (scene: CreatedScene, things: StoryThing[]): CreatedScene => ({
+  ...scene,
+  ...(things.length > 0 && { things }),
+})
+
+/** What depended on finding it no longer does. */
+export const removeThing =
+  (id: string): Edit =>
+  (story) =>
+    forgetThings([id])({
+      ...story,
+      scenes: story.scenes.map(({ things = [], ...scene }) =>
+        withThings(
+          scene,
+          things.filter((thing) => thing.id !== id),
+        ),
+      ),
+    })
 
 const firstNext = ({ after }: CreatedScene) =>
   after.kind === 'go' ? after.next : (after.options[0]?.next ?? after.say?.believed.next ?? FINISH)
@@ -345,6 +488,8 @@ export const removeCast =
       const read = mapOutcomes({ ...scene, lines: scene.lines.map(leaves) }, (way) =>
         way.reply ? { ...way, reply: unvoice(way.reply) } : way,
       )
+      const deals = read.deals?.filter(({ who }) => who !== id)
+      if (deals) read.deals = deals
       const { after } = read
       if (after.kind !== 'ask' || after.say?.to !== id) return read
       return { ...read, after: { ...after, say: { ...after.say, to: heir } } }
@@ -369,13 +514,17 @@ export const addMeter =
 export const removeMeter =
   (id: string): Edit =>
   (story) => {
-    const scenes = story.scenes.map((scene) =>
-      mapOutcomes(scene, (way) => {
+    const scenes = story.scenes.map((scene) => {
+      const kept = mapOutcomes(scene, (way) => {
         if (way.change?.[id] === undefined) return way
         const { [id]: _, ...change } = way.change
         return { ...way, change }
-      }),
-    )
+      })
+      const deals = kept.deals?.map(({ price, ...deal }) =>
+        price && price.meter !== id ? { ...deal, price } : deal,
+      )
+      return deals ? { ...kept, deals } : kept
+    })
     const meters = story.meters.filter((meter) => meter.id !== id)
     return mapConditions({ ...story, meters, scenes }, (when) => ({
       ...when,
@@ -447,6 +596,7 @@ export const blankStory = (locale: Locale, copy: BlankCopy): CreatedStory => ({
 })
 
 const withoutClip = ({ clip: _, ...stage }: Staging): Staging => stage
+const withoutShow = ({ show: _, ...stage }: Staging): Staging => stage
 
 function withOwnVoice(member: CreatedStory['cast'][number], own: readonly string[]) {
   const { voice, ...rest } = member
@@ -462,14 +612,17 @@ export function withoutPicturesOfOthers(story: CreatedStory, own: readonly strin
   }
   const ownClips = own.map(clipName)
   const lines = (all: readonly StoryLine[]) =>
-    all.map((line) =>
-      line.stage?.clip && !ownClips.includes(line.stage.clip)
-        ? { ...line, stage: withoutClip(line.stage) }
-        : line,
-    )
+    all.map(({ stage, ...line }) => {
+      if (!stage) return line
+      const filmed = stage.clip && !ownClips.includes(stage.clip) ? withoutClip(stage) : stage
+      return { ...line, stage: isLent(filmed.show) ? withoutShow(filmed) : filmed }
+    })
   const { cover, ...rest } = story
   const { backdrop: _, ...plainCover } = cover ?? {}
-  return {
+  const lentThings = [...thingsIn(story), ...(story.items ?? [])].filter(
+    ({ asset, phone }) => isLent(asset) || (phone ? picturesOnPhone(phone) : []).some(isLent),
+  )
+  const kept: CreatedStory = {
     ...rest,
     ...(cover && { cover: isLent(cover.backdrop) ? plainCover : cover }),
     cast: story.cast.map((member) =>
@@ -489,6 +642,7 @@ export function withoutPicturesOfOthers(story: CreatedStory, own: readonly strin
       ...(isLent(ending.backdrop) && { backdrop: DEFAULT_BACKDROP }),
     })),
   }
+  return lentThings.reduce((left, { id }) => removeItem(id)(removeThing(id)(left)), kept)
 }
 
 export const patchEffect =

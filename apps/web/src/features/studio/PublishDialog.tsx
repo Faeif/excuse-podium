@@ -212,6 +212,13 @@ function locate(
   if (ending) return { spot: { tab: 'endings', ending: at }, name: ending.title }
   const member = story.cast.find(({ id }) => id === at)
   if (member) return { spot: { tab: 'cast', cast: at }, name: member.name }
+  const item = story.items?.find(({ id }) => id === at)
+  if (item) return { spot: { tab: 'items', item: at }, name: item.name }
+  const home = story.scenes.find(({ things }) => things?.some(({ id }) => id === at))
+  if (home) {
+    const name = home.things?.find(({ id }) => id === at)?.name
+    return { spot: { tab: 'scenes', scene: home.id, line: 0, thing: at }, name }
+  }
   const meter = story.meters.find(({ id }) => id === at)
   if (meter) return { spot: { tab: 'meters' }, name: meter.label }
   return { spot: { tab: code === 'needs-words' ? 'rules' : 'cover' }, name: undefined }

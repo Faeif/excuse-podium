@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { AddMenu, type Extras } from './AddMenu.tsx'
 import type { Step } from './chatLog.ts'
 import { ModelPicker } from './ModelPicker.tsx'
-import { PlanFirst } from './PlanFirst.tsx'
+import { ModePicker } from './ModePicker.tsx'
 import type { StoryChat } from './useStoryChat.ts'
 
 const IDEAS = ['opinion', 'funny', 'twist', 'harder', 'secret', 'shorter', 'dialogue'] as const
@@ -123,7 +123,7 @@ export function Composer({ chat, offer, target, coins, onTopUp }: ComposerProps)
           >
             <span aria-hidden="true">+</span>
           </button>
-          <PlanFirst />
+          <ModePicker />
           <span className="flex min-w-0 flex-1 justify-end">
             <ModelPicker offer={offer} />
           </span>

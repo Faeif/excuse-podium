@@ -5,6 +5,8 @@ import {
   ListenRequest,
   Locale,
   Slug,
+  SoloChatReply,
+  SoloChatRequest,
   SoloMicRequest,
   SoloTurnRequest,
   SoloTurnResponse,
@@ -24,6 +26,7 @@ import type { Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { z } from 'zod'
 import { createFileStore } from '../adapters/fileStore.ts'
+import { answerText } from '../domain/soloChat.ts'
 import { askListener, questionAt } from '../domain/soloJudge.ts'
 import { type Ask, InvalidSoloMoveError, playSoloTurn } from '../domain/soloPlay.ts'
 import {
@@ -45,7 +48,7 @@ import type { Logger } from '../lib/logger.ts'
 import type { CreatedStorySource } from './createdStories.ts'
 import { extractClientIp } from './rooms.ts'
 
-const MAX_BODY_BYTES = 16 * 1024
+const MAX_BODY_BYTES = 48 * 1024
 const MAX_TRY_BYTES = 1_000_000
 const MINUTE_MS = 60_000
 /** Nobody signs in to play solo, so these cap what one visitor, and everyone together, can spend. */
@@ -227,6 +230,26 @@ export function registerSoloRoutes(
       }
       const next = withExtras(played.next, { canRemix, thinking })
       return c.json(SoloTurnResponse.parse({ ...played, state, beats, next }))
+    } catch (error) {
+      if (error instanceof InvalidSoloMoveError) throw new AppError(409, 'INVALID_PHASE')
+      throw error
+    }
+  })
+
+  app.post('/api/solo/:id/chat', limitBody, async (c) => {
+    const texted = SoloChatRequest.safeParse(await c.req.json().catch(() => null))
+    if (!texted.success) throw new AppError(400, 'BAD_REQUEST')
+    const { state } = texted.data
+    const found = await findStory(c.req.raw, c.req.param('id'), texted.data.locale, state.version)
+    const { story, locale } = found
+    if (!visitorLimiter.allow(extractClientIp(c.req.raw)) || !totalLimiter.allow('all')) {
+      throw new AppError(429, 'RATE_LIMITED')
+    }
+    const onFailure = (reason: string) =>
+      logger?.warn({ requestId: c.get('requestId'), reason }, 'solo_chat_failed')
+    try {
+      const reply = await answerText({ ...texted.data, story, locale }, { env, fetchFn, onFailure })
+      return c.json(SoloChatReply.parse(reply))
     } catch (error) {
       if (error instanceof InvalidSoloMoveError) throw new AppError(409, 'INVALID_PHASE')
       throw error

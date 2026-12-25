@@ -18,11 +18,15 @@ const TAB_OF: Record<StoryChange['part'], HandTab> = {
   cast: 'cast',
   meter: 'meters',
   scene: 'scenes',
+  thing: 'scenes',
+  item: 'items',
   ending: 'endings',
   effect: 'scenes',
 }
 const placeOf = ({ part, id }: StoryTarget) => ({
   ...(part === 'scene' && { scene: id, line: 0 }),
+  ...(part === 'thing' && { thing: id }),
+  ...(part === 'item' && { item: id }),
   ...(part === 'cast' && { cast: id }),
   ...(part === 'ending' && { ending: id }),
   ...(part === 'effect' && { directing: 'effects' as const }),

@@ -16,7 +16,7 @@ import {
   SkillId,
   STORY_CHAT_LIMITS,
 } from '@ep/contracts'
-import type { StoryChange } from '@ep/contracts/story-tools'
+import { STORY_PARTS, type StoryChange } from '@ep/contracts/story-tools'
 import { z } from 'zod'
 
 export interface Order {
@@ -115,7 +115,7 @@ export function endThought(steps: readonly Step[], now: number): readonly Step[]
 }
 
 const Change = z.object({
-  part: z.enum(['story', 'cast', 'meter', 'scene', 'ending', 'effect']),
+  part: z.enum(STORY_PARTS),
   id: z.string(),
   did: z.enum(['added', 'changed', 'removed']),
   name: z.string(),
@@ -184,14 +184,20 @@ export const isAboutAnother = (log: readonly ChatEntry[]): boolean =>
   log.some((entry) => entry.from === 'ai' && entry.steps.some(({ kind }) => kind === 'change'))
 export const forgetChat = (storyId: string) => localStorage.removeItem(keyFor(storyId))
 
+/** Drops the oldest in groups: a talk that keeps its beginning is cheaper to go on with. */
+const newest = <T>(talk: readonly T[], most: number, group = 20) =>
+  talk.slice(Math.ceil(Math.max(0, talk.length - most) / group) * group)
+
 export const forAi = (log: readonly ChatEntry[]): StoryChatMessage[] =>
-  log
-    .map((entry) => ({
-      from: entry.from,
-      text: (entry.from === 'ai' ? textOf(entry) : entry.text).slice(0, STORY_CHAT_LIMITS.reply),
-    }))
-    .filter(({ text }) => text.trim())
-    .slice(-STORY_CHAT_LIMITS.messages)
+  newest(
+    log
+      .map((entry) => ({
+        from: entry.from,
+        text: (entry.from === 'ai' ? textOf(entry) : entry.text).slice(0, STORY_CHAT_LIMITS.reply),
+      }))
+      .filter(({ text }) => text.trim()),
+    STORY_CHAT_LIMITS.messages,
+  )
 
 /** What was typed on the start page, kept while the creator signs in. */
 const Idea = z.object({

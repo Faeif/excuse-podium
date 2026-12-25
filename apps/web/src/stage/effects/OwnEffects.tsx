@@ -113,7 +113,7 @@ async function lookAt(stage: HTMLElement) {
   const { width, height, left, top } = stage.getBoundingClientRect()
   const ratio = Math.min(devicePixelRatio, 2, MOST_PIXELS / Math.max(width, height))
   const actor = stage.querySelector<HTMLImageElement>(`${STAGE_PART.speaker} img`)
-  const picture = stage.querySelector<HTMLImageElement>(STAGE_PART.picture)
+  const picture = stage.querySelector<HTMLImageElement>(`${STAGE_PART.picture} img`)
   const [speaker, place] = await Promise.all([copyOf(actor), copyOf(picture)])
   const box = actor && speaker && drawnBox(actor)
   return {

@@ -5,6 +5,7 @@ const isOnce = /^(character|avatar)\./
 const isPosed = /^cast\..+\.neutral$/
 
 export const BACKDROPS = assetIds.filter((id) => id.startsWith('backdrop.'))
+export const THINGS = assetIds.filter((id) => id.startsWith('prop.'))
 export const CHARACTERS = assetIds.filter((id) => isPosed.test(id) || isOnce.test(id))
 
 /** The texts are keyed without dots, which the translations use for nesting. */

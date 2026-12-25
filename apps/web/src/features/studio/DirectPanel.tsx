@@ -23,6 +23,7 @@ import { EffectsEditor } from './EffectsEditor.tsx'
 import { Labelled } from './Labelled.tsx'
 import { MovesEditor } from './MovesEditor.tsx'
 import { OwnEffectsEditor } from './OwnEffectsEditor.tsx'
+import { ShowPicker } from './ShowPicker.tsx'
 import { DIRECT_PARTS, useStudioContext } from './studioContext.ts'
 import { ToggleRow } from './ToggleRow.tsx'
 import { useDirectedLine } from './useDirectedLine.ts'
@@ -140,6 +141,7 @@ function CameraEditor({
         options={STAGE_CUTS.map((value) => ({ value, label: t(`cut.${value}`) }))}
         onPick={(next) => set({ cut: next })}
       />
+      <ShowPicker value={stage.show} onPick={(show) => set({ show })} />
       <ClipPicker value={stage.clip} onPick={(clip) => set({ clip })} />
       <Labelled label={t('direct.card')}>
         <Input

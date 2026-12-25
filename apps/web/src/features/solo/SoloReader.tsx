@@ -6,6 +6,7 @@ import { keepThaiWords } from '../../lib/thaiWrap.ts'
 import { play } from '../../sfx/sfx.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Modal } from '../../ui/Modal.tsx'
+import { Sticker } from '../../ui/Sticker.tsx'
 import { updatePreferences, usePreferences } from '../settings/preferencesStore.ts'
 import { StoryPace } from '../settings/StoryPace.tsx'
 import { restAfterVoice } from './lineRest.ts'
@@ -24,6 +25,8 @@ export function SoloReader({
   look,
   isOpening,
   onReadTo,
+  isPaused = false,
+  search,
   children,
 }: {
   turn: SoloTurnResponse
@@ -34,6 +37,9 @@ export function SoloReader({
   look: LineLook | undefined
   isOpening: boolean
   onReadTo: (beat: number) => void
+  /** Something else has the player's attention, so the story does not run on. */
+  isPaused?: boolean
+  search?: Search | undefined
   /** The player's answer, once the last line is up. */
   children: ReactNode
 }) {
@@ -49,7 +55,7 @@ export function SoloReader({
   const [startedAt] = useState(() => performance.now())
   const holdMs = turn.beats[beat]?.stage?.ms ?? 0
   const isLast = beat >= turn.beats.length - 1
-  const goesOn = autoPlay && !isLast && isDone && !voice.isSpeaking && !isLookingBack
+  const goesOn = autoPlay && !isLast && isDone && !voice.isSpeaking && !isLookingBack && !isPaused
 
   useEffect(() => {
     if (!goesOn) return
@@ -71,6 +77,7 @@ export function SoloReader({
         lines={lines}
         isOpen={isLookingBack}
         onOpen={setIsLookingBack}
+        search={search}
         onSkip={isLast ? undefined : () => onReadTo(turn.beats.length - 1)}
       />
       {/* The page reads the whole line out to screen readers once, not letter by letter. */}
@@ -93,16 +100,24 @@ export function SoloReader({
   )
 }
 
+/** How to look around in the place, and how much there is still to see. */
+interface Search {
+  open: () => void
+  unseen: number
+}
+
 function ReaderTools({
   lines,
   isOpen,
   onOpen,
   onSkip,
+  search,
 }: {
   lines: PastLine[]
   isOpen: boolean
   onOpen: (isOpen: boolean) => void
   onSkip: (() => void) | undefined
+  search: Search | undefined
 }) {
   const { t } = useTranslation('solo')
   const { autoPlay } = usePreferences()
@@ -110,6 +125,17 @@ function ReaderTools({
     <>
       {/* No height of its own, so the tools float over the stage instead of pushing it up. */}
       <div className="relative z-20 h-0 w-full max-w-3xl">
+        {search && (
+          <Button
+            size="sm"
+            onClick={search.open}
+            variant={search.unseen > 0 ? 'primary' : 'secondary'}
+            className="absolute bottom-0 left-0"
+          >
+            <Sticker id="sticker.search" size="xs" />
+            {t(search.unseen > 0 ? 'search.open' : 'search.again', { count: search.unseen })}
+          </Button>
+        )}
         <div className="absolute right-0 bottom-0 flex gap-2">
           <Button variant="secondary" size="sm" onClick={() => onOpen(true)}>
             {t('pace.back')}

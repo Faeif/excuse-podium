@@ -8,10 +8,13 @@ import {
   CatalogEpisode,
   CatalogRelationshipSpec,
 } from './catalog.ts'
+import { HeldItem, ITEM_LIMITS } from './item.ts'
 import { OWN_EFFECT_LIMITS, OwnEffect } from './ownEffect.ts'
+import { StoryPhone } from './phone.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
 import { Staging, VoiceStaging } from './staging.ts'
+import { PlacedThing, THING_LIMITS } from './thing.ts'
 import { CastPose } from './turn.ts'
 
 const Said = z.object({ th: cleanSingleLineText(2, 240), en: cleanSingleLineText(2, 240) }).strict()
@@ -189,15 +192,26 @@ const SoloTalk = z
   .strict()
 export type SoloTalk = z.infer<typeof SoloTalk>
 
+export const SOLO_MEMORY_LIMITS = { entries: 12, fact: 120, name: 20 } as const
+
+/** One thing the player claimed, and who heard it. */
+export const SoloMemory = z
+  .object({ to: Slug, fact: cleanSingleLineText(1, SOLO_MEMORY_LIMITS.fact) })
+  .strict()
+export type SoloMemory = z.infer<typeof SoloMemory>
+
 export const SoloState = z
   .object({
     nodeId: Slug,
     bonds: z.record(Slug, z.number().int().min(-BOND_LIMIT).max(BOND_LIMIT)),
-    clues: z.array(Slug).max(10),
+    /** What they have looked at closely, which their own device keeps count of. */
+    clues: z.array(Slug).max(100),
     flags: z.array(Slug).max(120),
     usedWords: z.array(z.string().min(1).max(32)).max(20),
     /** The argument going on right now, if the listener has not made up their mind. */
     talk: SoloTalk.optional(),
+    /** What characters remember, oldest first. It comes from the player's device, like all of this. */
+    memory: z.array(SoloMemory).max(SOLO_MEMORY_LIMITS.entries).optional(),
     version: StoryVersion.optional(),
     /** This one time of playing it, so that a creator can see where people stop. */
     play: z.uuid().optional(),
@@ -217,17 +231,61 @@ export const SoloTurnRequest = z
           option: z.number().int().min(0).max(3),
         })
         .strict(),
+      /** Gives, takes, swaps or buys something. */
+      z.object({ kind: z.literal('deal'), state: SoloState, deal: Slug }).strict(),
+      /** Walks to another place on the map. */
+      z.object({ kind: z.literal('walk'), state: SoloState, to: Slug }).strict(),
       z
         .object({
           kind: z.literal('say'),
           state: SoloState,
           text: z.string().trim().min(1).max(SOLO_EXCUSE_MAX_CHARS),
+          /** Something they found, held up while they talk. */
+          show: Slug.optional(),
+          /** What the characters may call them. */
+          name: cleanSingleLineText(1, SOLO_MEMORY_LIMITS.name).optional(),
         })
         .strict(),
     ]),
   })
   .strict()
 export type SoloTurnRequest = z.infer<typeof SoloTurnRequest>
+
+export const SOLO_CHAT_LIMITS = { text: 200, thread: 12, bubbles: 3, perStop: 5 } as const
+
+/** One bubble between the player and a character, on the player's phone. */
+export const SoloChatMessage = z
+  .object({
+    mine: z.literal(true).optional(),
+    text: cleanSingleLineText(1, SOLO_CHAT_LIMITS.text),
+    /** The name of something they sent a picture of. */
+    photo: cleanSingleLineText(1, 40).optional(),
+  })
+  .strict()
+export type SoloChatMessage = z.infer<typeof SoloChatMessage>
+
+/** Texting somebody in the story. The device keeps the thread, like everything else about a play. */
+export const SoloChatRequest = z
+  .object({
+    locale: Locale,
+    state: SoloState,
+    to: Slug,
+    text: cleanSingleLineText(1, SOLO_CHAT_LIMITS.text),
+    show: Slug.optional(),
+    name: cleanSingleLineText(1, SOLO_MEMORY_LIMITS.name).optional(),
+    thread: z.array(SoloChatMessage).max(SOLO_CHAT_LIMITS.thread),
+  })
+  .strict()
+export type SoloChatRequest = z.infer<typeof SoloChatRequest>
+
+/** No bubbles means that it was read and left at that. */
+export const SoloChatReply = z
+  .object({
+    bubbles: z.array(cleanSingleLineText(1, SOLO_CHAT_LIMITS.text)).max(SOLO_CHAT_LIMITS.bubbles),
+    noted: SoloMemory.optional(),
+  })
+  .strict()
+export type SoloChatReply = z.infer<typeof SoloChatReply>
 
 const SoloBeat = z
   .object({
@@ -238,7 +296,13 @@ const SoloBeat = z
     stage: Staging.optional(),
     /** Fetches this line spoken out loud; missing when it is not spoken. */
     voice: z.string().max(6000).optional(),
-    place: z.object({ name: z.string(), backdrop: AssetId }).strict(),
+    place: z
+      .object({
+        name: z.string(),
+        backdrop: AssetId,
+        things: z.array(PlacedThing).max(THING_LIMITS.inScene).optional(),
+      })
+      .strict(),
   })
   .strict()
 export type SoloBeat = z.infer<typeof SoloBeat>
@@ -283,6 +347,16 @@ export const SoloTurnResponse = z
       .strict()
       .optional(),
     beats: z.array(SoloBeat).min(1).max(400),
+    /** What the player found in places they have left. */
+    found: z.array(PlacedThing).max(100).optional(),
+    /** What lies nowhere: what they were given, and what may be hidden around here. */
+    items: z.array(HeldItem).max(ITEM_LIMITS.inStory).optional(),
+    /** What the player just got or gave away. */
+    passed: z.object({ got: HeldItem.optional(), gave: HeldItem.optional() }).strict().optional(),
+    /** What is on the phones among these things, by the id of the thing. */
+    phones: z.record(Slug, StoryPhone).optional(),
+    /** What somebody just made a note of, to hold against the player later. */
+    noted: SoloMemory.optional(),
     /** The story's own effects that these beats play. */
     effects: z.array(OwnEffect).max(OWN_EFFECT_LIMITS.effects).optional(),
     next: z.discriminatedUnion('kind', [
@@ -297,10 +371,52 @@ export const SoloTurnResponse = z
                   index: z.number().int(),
                   label: z.string(),
                   tone: z.enum(['sweet', 'playful', 'risky', 'bold']).optional(),
+                  /** What has to be found in this place first. */
+                  missing: z.array(Slug).optional(),
                 })
                 .strict(),
             )
             .max(4),
+          deals: z
+            .array(
+              z
+                .object({
+                  id: Slug,
+                  who: z.string(),
+                  wants: HeldItem.optional(),
+                  gives: HeldItem.optional(),
+                  price: z
+                    .object({ label: z.string(), amount: z.number().int() })
+                    .strict()
+                    .optional(),
+                  byTalk: z.literal(true).optional(),
+                  /** They have what it takes. */
+                  canPay: z.boolean(),
+                  /** They will, once they find this around here. */
+                  missing: z.array(Slug).optional(),
+                })
+                .strict(),
+            )
+            .max(ITEM_LIMITS.deals)
+            .optional(),
+          /** Where they can walk to, the place they are in included. */
+          map: z
+            .array(
+              z
+                .object({
+                  to: Slug,
+                  name: z.string(),
+                  backdrop: AssetId,
+                  isHere: z.boolean(),
+                  isOpen: z.boolean(),
+                  isNew: z.boolean(),
+                  /** It opens once they find this around here. */
+                  missing: z.array(Slug).optional(),
+                })
+                .strict(),
+            )
+            .max(ITEM_LIMITS.map)
+            .optional(),
           say: z
             .object({
               to: z.string(),

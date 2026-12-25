@@ -18,7 +18,9 @@ import {
   soloEndingId,
 } from '@ep/contracts'
 import { z } from 'zod'
+import { getCase } from './cases.ts'
 import { CATALOG_DIR, getCatalogEpisodeById } from './catalog.ts'
+import { findsIn } from './finds.ts'
 
 export type SoloStory = StoryGraph & {
   words: { must: readonly string[]; banned: readonly string[] }
@@ -38,6 +40,7 @@ export type Context = {
   episode: SoloEpisode
   script: SoloScript
   rules: SoloRules
+  locale: Locale
   t: (text: Bilingual) => string
   field: <K extends string>(item: Record<`${K}Th` | `${K}En`, string>, key: K) => string
   lead: string
@@ -294,6 +297,7 @@ export function contextOf(
     episode,
     script,
     rules,
+    locale,
     t: (text) => text[locale],
     field: (item, key) => (item as Record<string, string>)[`${key}${suffix}`] as string,
     lead: lead.id,
@@ -326,6 +330,7 @@ export function compileSoloStory(
   const [lead, , gossip] = episode.cast
   const context = contextOf(episode, script, locale, rules)
   const { field } = context
+  const finds = findsIn(episode.id, locale)
   const { start, goals } = meterGoals(episode, rules)
   const meters = {
     [lead.id]: { label: field(episode.relationship, 'primaryLabel'), goal: goals.lead },
@@ -348,8 +353,11 @@ export function compileSoloStory(
       id: chapter.id,
       name: field(chapter, 'locationHeader'),
       backdrop: chapter.backdropId,
+      things: finds
+        .filter(({ act }) => episode.chapters[act - 1]?.backdropId === chapter.backdropId)
+        .map(({ thing }) => thing),
     })),
-    clues: [],
+    clues: finds.map(({ thing }) => ({ id: thing.id, text: thing.name })),
     start: 'act-1',
     nodes: [
       ...actNodes(context, 0, 'act-2'),
@@ -387,7 +395,10 @@ export function getSoloStory(id: string, locale: Locale): SoloStory | null {
   const known = compiled.get(key)
   if (known !== undefined) return known
   const written = findWrittenStory(id)
-  const story = written && compileSoloStory(written.episode, written.script, locale)
+  const mystery = written ? null : getCase(id, locale)
+  const story = written
+    ? compileSoloStory(written.episode, written.script, locale)
+    : mystery && createdSoloStory(mystery)
   if (story) compiled.set(key, story)
   return story
 }

@@ -1,7 +1,7 @@
 import type { StageCut, StageEffectId, StageShot } from '@ep/contracts'
 
 export interface StageParts {
-  /** The picture of the place, moved by shots. */
+  /** The picture of the place and the things in it, moved by shots. */
   picture: HTMLElement
   /** Whatever the camera looks at: the place and the characters, in separate layers. */
   views: readonly HTMLElement[]
@@ -439,7 +439,7 @@ export const SHOOT: Record<StageShot, (stage: Performance, ms: number) => void> 
   },
   manga: (stage, ms) => {
     move([50, 45, 1.02], [50, 45, 1.1])(stage, ms)
-    const src = stage.parts.picture.getAttribute('src')
+    const src = stage.parts.picture.querySelector('img')?.getAttribute('src')
     const box = put(stage, 'inset-0 flex -skew-x-6 scale-x-110 gap-1.5 bg-cream')
     ;['12% 30%', '50% 60%', '88% 35%'].forEach((spot, i) => {
       const pane = document.createElement('span')

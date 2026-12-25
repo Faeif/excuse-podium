@@ -10,6 +10,8 @@ import { OwnEffects } from '../../stage/effects/OwnEffects.tsx'
 import { useCrowdWords, useEffectStrength } from '../../stage/effects/useEffectSettings.ts'
 import { useMoves } from '../../stage/effects/useMoves.ts'
 import { useStageEffects } from '../../stage/effects/useStageEffects.ts'
+import { HeldUp } from '../../stage/HeldUp.tsx'
+import { PlacePicture } from '../../stage/PlacePicture.tsx'
 import { posed } from '../../stage/posed.ts'
 import { SceneCast } from '../../stage/SceneCast.tsx'
 import { usePreferences } from '../settings/preferencesStore.ts'
@@ -101,14 +103,10 @@ export function SoloStage({
           className="@container-size absolute inset-0 -z-20"
           data-stage="view"
         >
-          {/* As large as the whole picture needs to be to fill the screen, so shots can pan over it. */}
-          <img
-            data-stage="picture"
-            src={assetUrl(place.backdrop as AssetId, 1536)}
-            srcSet={assetSrcSet(place.backdrop as AssetId)}
-            sizes="(orientation: portrait) 150vh, 100vw"
-            alt=""
-            className={`absolute top-1/2 left-1/2 h-[max(100cqh,66.67cqw)] w-[max(100cqw,150cqh)] max-w-none -translate-1/2 animate-drift object-cover transition-[filter] duration-normal motion-reduce:animate-none ${isOpening ? 'brightness-75' : ''}`}
+          <PlacePicture
+            backdrop={place.backdrop as AssetId}
+            things={place.things}
+            className={`animate-drift transition-[filter] duration-normal motion-reduce:animate-none ${isOpening ? 'brightness-75' : ''}`}
           />
         </motion.div>
       )}
@@ -147,6 +145,7 @@ export function SoloStage({
       {header}
       {/* The cast fills the room left above the panel, so faces are never covered. */}
       <div className="relative min-h-44 flex-1">
+        {line?.stage?.show && !isHeld && <HeldUp key={beat} asset={line.stage.show} />}
         {!isOpening && (
           <div data-stage="view" className="absolute inset-0 -z-10">
             <SceneCast

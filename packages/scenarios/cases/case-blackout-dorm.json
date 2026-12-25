@@ -1,0 +1,1577 @@
+{
+  "title": {
+    "th": "คืนไฟดับ หอ 4",
+    "en": "Blackout at Dorm 4"
+  },
+  "tagline": {
+    "th": "เงินมัดจำหาย ทุกคนโทษผี แต่ผีโทรมาหาคุณ",
+    "en": "The deposits are gone. Everyone blames the ghost. The ghost just called you."
+  },
+  "synopsis": {
+    "th": "ห้าทุ่ม ไฟดับทั้งหอ พอไฟมา กล่องเงินมัดจำสี่หมื่นก็หายไป เจ๊เจ้าของหอบอกว่าผีเอาไป แต่ผีผู้คุมหอไม่ยอมรับผิดแทนใคร ค้นให้ทั่ว แอบดูมือถือ คุยกับทุกคน แล้วชี้ตัวให้ถูก จำไว้อย่างเดียว คนโกหกได้ ผีโกหกไม่ได้",
+    "en": "Eleven at night, and the whole dorm goes dark. When the lights come back, a cash box with forty thousand baht in deposits is gone. The landlady says a ghost took it. The ghost disagrees. Search everything, read other people’s phones, talk to everyone, then name the culprit. Remember one rule: people can lie, ghosts cannot."
+  },
+  "mood": "spooky",
+  "genre": "s06-thai-horror-comedy",
+  "remix": true,
+  "cover": {
+    "who": "chan",
+    "backdrop": "backdrop.rainy-dorm-corridor"
+  },
+  "cast": [
+    {
+      "id": "chan",
+      "name": {
+        "th": "ครูจันทร์ ผีผู้คุมหอ",
+        "en": "Mr. Chan, the Ghost Warden"
+      },
+      "portrait": "cast.case.dorm-ghost.neutral",
+      "about": {
+        "th": "ผีผู้คุมหอที่ยังเช็กชื่อทุกคืน เนี้ยบ ถือแฟ้มตลอด โกหกไม่ได้ และตอบได้แค่ครั้งละไม่กี่คำ น้อยใจที่ถูกโทษทุกเรื่อง",
+        "en": "The old warden, who still takes the roll every night. Neat, never without his clipboard. He cannot lie and only manages a few words at a time. Hurt that he is blamed for everything."
+      },
+      "secret": {
+        "th": "เห็นเจ๊หงส์เดินไปสับสะพานไฟจนรองเท้าแตะหลุดข้างหนึ่ง และรู้ว่าคนที่มาสืบอยู่ห้อง 404 ซึ่งไม่มีใครอยู่มาหลายปีแล้ว",
+        "en": "He saw Madam Hong walk up to the breaker and lose a slipper there. He also knows that whoever is investigating lives in room 404, where nobody has lived for years."
+      }
+    },
+    {
+      "id": "hong",
+      "name": {
+        "th": "เจ๊หงส์ เจ้าของหอ",
+        "en": "Madam Hong"
+      },
+      "portrait": "cast.case.landlady.neutral",
+      "about": {
+        "th": "เจ้าของหอปากไว ใจร้อน ชอบพูดเรื่องเงิน ยืนยันว่าผีเอากล่องไป ถ้าถูกถามเรื่องรองเท้าจะเปลี่ยนเรื่อง",
+        "en": "The dorm’s owner. Quick mouth, quick temper, loves money. Swears the ghost took the box, and changes the subject when anyone mentions slippers."
+      },
+      "secret": {
+        "th": "สับสะพานไฟเองตอนสี่ทุ่มเก้านาที แล้วเอากล่องเงินไปซ่อน เพราะเอาเงินมัดจำไปลงทุนตู้ชานมจนหมด พรุ่งนี้ต้องคืนเงินทุกห้อง",
+        "en": "She threw the breaker herself at 22:09 and hid the box. She had sunk the deposits into a bubble tea machine, and tomorrow she has to pay every room back."
+      }
+    },
+    {
+      "id": "pong",
+      "name": {
+        "th": "ลุงผ่อง รปภ.",
+        "en": "Uncle Pong, Security"
+      },
+      "portrait": "cast.case.guard-uncle.neutral",
+      "about": {
+        "th": "ยามใจดี หลับเก่ง กลัวผีมาก กลัวตกงานมากกว่า พูดช้าๆ สุภาพ",
+        "en": "A kind guard who naps for a living. Terrified of ghosts, more terrified of losing his job. Slow and polite."
+      },
+      "secret": {
+        "th": "หลับตั้งแต่สามทุ่ม และเจ๊หงส์เป็นคนชงนมอุ่นมาให้ ทั้งที่ไม่เคยชงให้มาก่อน",
+        "en": "He was asleep from nine. Madam Hong had brought him warm milk, which she had never done before."
+      }
+    },
+    {
+      "id": "nat",
+      "name": {
+        "th": "แนต ไรเดอร์",
+        "en": "Nat, the Rider"
+      },
+      "portrait": "cast.case.rider.neutral",
+      "about": {
+        "th": "ไรเดอร์กะดึก พูดเร็ว ขี้เล่น รีบไปส่งออเดอร์ต่อ ถูกสงสัยเพราะยืนอยู่หน้าหอตอนไฟดับ",
+        "en": "A night-shift rider. Fast talker, joker, late for the next order. A suspect for standing outside when the lights went out."
+      },
+      "secret": {
+        "th": "ถ่ายรูปส่งของไว้ตอนสี่ทุ่มสิบเอ็ด ในรูปติดคนถือกล่อง แต่กลัวเจ๊หงส์ไม่ให้เข้าหออีก เลยไม่กล้าพูด",
+        "en": "Took a delivery photo at 22:11 with somebody carrying a box in it. Too scared of being banned by Madam Hong to say so."
+      }
+    },
+    {
+      "id": "sri",
+      "name": {
+        "th": "พี่ศรี แม่บ้าน",
+        "en": "Sri, the Cleaner"
+      },
+      "portrait": "cast.case.janitor.neutral",
+      "about": {
+        "th": "แม่บ้านรู้ทุกเรื่องในหอ ขี้บ่น ช่างนินทา รักความสะอาด หวงถุงขยะมากผิดปกติ",
+        "en": "Knows everything that happens in the dorm. Grumbles, gossips, loves a clean floor and guards one particular bin bag."
+      },
+      "secret": {
+        "th": "เก็บใบเสร็จที่เจ๊หงส์ฉีกทิ้งไว้ในถุงขยะ ตั้งใจเอาไว้ต่อรองขอขึ้นเงินเดือน",
+        "en": "She kept a receipt Madam Hong tore up, in that bin bag. She plans to use it to ask for a raise."
+      }
+    }
+  ],
+  "meters": [],
+  "scenes": [
+    {
+      "id": "call",
+      "name": {
+        "th": "ห้อง 404 ห้าทุ่มห้านาที",
+        "en": "Room 404, 11:05 PM"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "things": [
+        {
+          "id": "frost",
+          "asset": "prop.thermometer-frost",
+          "name": {
+            "th": "เทอร์โมมิเตอร์",
+            "en": "Thermometer"
+          },
+          "x": 93,
+          "y": 79,
+          "size": 17,
+          "note": {
+            "th": "ในห้องคุณ 4 องศา ทั้งที่ข้างนอกร้อนจนเหงื่อแตก แปลกตรงที่คุณไม่รู้สึกหนาวเลย",
+            "en": "Four degrees in your room, on a night when everyone outside is sweating. Odd that you do not feel cold at all."
+          }
+        },
+        {
+          "id": "my-bag",
+          "asset": "prop.backpack",
+          "name": {
+            "th": "กระเป๋าของคุณ",
+            "en": "Your backpack"
+          },
+          "x": 30,
+          "y": 93,
+          "size": 16,
+          "note": {
+            "th": "กระเป๋าใบเดิม แต่สมุดเรียนข้างในเป็นปี 2019 ทั้งหมด และขวดน้ำหมดอายุไปหลายปีแล้ว",
+            "en": "The same old bag. But every notebook in it is from 2019, and the water went out of date years ago."
+          }
+        }
+      ],
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟทั้งหอดับไปเมื่อกี้ พอไฟกลับมา มือถือคุณก็ดัง ขึ้นชื่อว่า \"ผู้คุมหอ\" ซึ่งหอนี้ไม่มีผู้คุมมาหลายปีแล้ว",
+            "en": "The whole dorm just went dark. When the lights come back, your phone rings. The screen says “Warden”. This dorm has not had a warden in years."
+          },
+          "stage": {
+            "mood": "night",
+            "effects": [
+              {
+                "id": "flicker"
+              }
+            ],
+            "music": "spooky"
+          }
+        },
+        {
+          "say": {
+            "th": "404... ตื่น",
+            "en": "404... wake up."
+          },
+          "who": "chan",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "through": "phone",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เงินหาย เขาโทษฉัน ฉันไม่ได้ทำ",
+            "en": "Money gone. They blame me. Not me."
+          },
+          "who": "chan",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "sad",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ช่วยหา คนโกหกได้ ผีโกหกไม่ได้",
+            "en": "Help me look. People lie. Ghosts cannot."
+          },
+          "who": "chan",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious",
+              "through": "phone"
+            },
+            "effects": [
+              {
+                "id": "fear"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "lobby"
+      }
+    },
+    {
+      "id": "lobby",
+      "name": {
+        "th": "ล็อบบี้หอ 4",
+        "en": "Dorm 4 lobby"
+      },
+      "backdrop": "backdrop.dorm-lobby",
+      "things": [
+        {
+          "id": "clock",
+          "asset": "prop.clock-stopped",
+          "name": {
+            "th": "นาฬิกาที่หยุดเดิน",
+            "en": "Stopped clock"
+          },
+          "x": 34.5,
+          "y": 36,
+          "size": 11,
+          "note": {
+            "th": "นาฬิกาไฟฟ้าหยุดตอนไฟดับพอดี เข็มค้างที่สี่ทุ่มเก้านาที แต่เจ๊หงส์บอกทุกคนว่าไฟดับห้าทุ่ม",
+            "en": "An electric clock, stopped by the blackout. The hands say nine minutes past ten. Madam Hong told everyone the lights went out at eleven."
+          },
+          "flat": true
+        },
+        {
+          "id": "slipper",
+          "asset": "prop.flip-flop",
+          "name": {
+            "th": "รองเท้าแตะข้างเดียว",
+            "en": "A single slipper"
+          },
+          "x": 57,
+          "y": 92,
+          "size": 8,
+          "note": {
+            "th": "รองเท้าแตะเก่าๆ สีน้ำเงิน เบอร์ 38 ตกอยู่ใต้สะพานไฟ มีข้างเดียว ใครบางคนในหอนี้กำลังหาอีกข้างอยู่",
+            "en": "A worn blue slipper, size 38, lying right under the breaker. Just the one. Somebody in this dorm is missing it."
+          },
+          "flat": true
+        },
+        {
+          "id": "roll",
+          "asset": "prop.case-file",
+          "name": {
+            "th": "สมุดเช็กชื่อของครูจันทร์",
+            "en": "Mr. Chan’s roll book"
+          },
+          "x": 12,
+          "y": 51,
+          "size": 9,
+          "note": {
+            "th": "รายชื่อทุกห้องถูกติ๊กครบ ยกเว้นห้อง 404 มีเขียนว่า \"ย้ายออก 2019\" แล้วขีดฆ่า เขียนทับว่า \"ยังไม่ยอมไป\"",
+            "en": "Every room is ticked except 404. It says “moved out 2019”, crossed out, and above it: “still won’t leave”."
+          },
+          "as": "paper",
+          "hidden": {
+            "gives": "class-photo",
+            "with": "uv",
+            "hint": {
+              "th": "หน้าสุดท้ายหนากว่าหน้าอื่น เหมือนมีอะไรถูกทาทับไว้",
+              "en": "The last page is thicker than the rest, as if something were painted over"
+            }
+          }
+        },
+        {
+          "id": "mug",
+          "asset": "prop.mug-lipstick",
+          "name": {
+            "th": "แก้วนมของลุงยาม",
+            "en": "The guard’s milk mug"
+          },
+          "x": 24,
+          "y": 51,
+          "size": 6,
+          "note": {
+            "th": "แก้วนมที่ลุงดื่มก่อนหลับ ก้นแก้วมีผงขาวๆ เหลืออยู่ ขอบแก้วมีรอยลิปสติก แปลว่าคนชงชิมก่อน และลุงไม่ได้ทาลิปสติก",
+            "en": "The milk he drank before he fell asleep. White powder at the bottom, lipstick on the rim. Whoever made it had a sip first, and the guard does not wear lipstick."
+          }
+        },
+        {
+          "id": "hong-case",
+          "asset": "prop.suitcase",
+          "name": {
+            "th": "กระเป๋าเดินทางของเจ๊หงส์",
+            "en": "Madam Hong’s suitcase"
+          },
+          "x": 84,
+          "y": 90,
+          "size": 13,
+          "note": {
+            "th": "แพ็กเสร็จแล้ว ทั้งที่เจ๊บอกว่าพรุ่งนี้จะอยู่คืนเงินทุกห้อง",
+            "en": "Packed and ready, though she says she will be here tomorrow to pay everybody back"
+          },
+          "hidden": {
+            "gives": "franchise",
+            "with": "box-key",
+            "hint": {
+              "th": "ล็อกอยู่ รูกุญแจเล็กนิดเดียว",
+              "en": "It is locked. The keyhole is tiny"
+            }
+          }
+        }
+      ],
+      "lines": [
+        {
+          "say": {
+            "th": "ผีเอาไป! ห้าทุ่มไฟดับปุ๊บ กล่องเงินมัดจำหายปั๊บ เจ๊เห็นกับตา!",
+            "en": "The ghost took it! Eleven o’clock, lights out, and the deposit box was gone! I saw it myself!"
+          },
+          "who": "hong",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "shake"
+              },
+              {
+                "id": "bang"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมก็... ไม่ได้หลับนะครับ แค่พักสายตาตั้งแต่สามทุ่ม",
+            "en": "I was... not asleep. Just resting my eyes. Since nine."
+          },
+          "who": "pong",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วเธอน่ะ ห้องไหนนะ ทำไมเจ๊จำหน้าไม่ได้",
+            "en": "And you, which room are you? Why don’t I know your face?"
+          },
+          "who": "hong",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            },
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "hub"
+      }
+    },
+    {
+      "id": "hub",
+      "name": {
+        "th": "ล็อบบี้หอ 4",
+        "en": "Dorm 4 lobby"
+      },
+      "backdrop": "backdrop.dorm-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุกคนยังยืนรออยู่ในล็อบบี้ เปิดแผนที่แล้วเดินไปดูที่ไหนก็ได้",
+            "en": "Everyone is still waiting in the lobby. Open the map and walk wherever you like."
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สืบตรงไหนต่อดี",
+          "en": "Where do you look next?"
+        },
+        "options": [
+          {
+            "id": "go-room",
+            "label": {
+              "th": "กลับไปดูห้องตัวเองอีกที",
+              "en": "Take another look at your own room"
+            },
+            "next": "own-room"
+          }
+        ]
+      },
+      "deals": [
+        {
+          "id": "show-mug",
+          "who": "pong",
+          "wants": "mug",
+          "gives": "guard-log",
+          "reply": {
+            "who": "pong",
+            "say": {
+              "th": "ผงขาวๆ นี่... ลุงไม่ได้หลับยามเหรอ ลุงโดนวางยา! เอาสมุดเวรลุงไปเลย",
+              "en": "White powder... so I didn’t fall asleep on duty? I was drugged! Here, take my logbook"
+            },
+            "pose": "shocked-rage"
+          }
+        }
+      ]
+    },
+    {
+      "id": "laundry",
+      "name": {
+        "th": "ห้องซักผ้า",
+        "en": "Laundry room"
+      },
+      "backdrop": "backdrop.dorm-laundry",
+      "things": [
+        {
+          "id": "bag",
+          "asset": "prop.trash-bag",
+          "name": {
+            "th": "ถุงขยะของพี่ศรี",
+            "en": "Sri’s bin bag"
+          },
+          "x": 62,
+          "y": 86,
+          "size": 20,
+          "note": {
+            "th": "ใต้เปลือกกล้วยมีใบเสร็จที่ถูกฉีก ต่อแล้วอ่านได้ว่า \"ตู้ชานมอัตโนมัติ มัดจำ 40,000 บาท ผู้ซื้อ หงส์\"",
+            "en": "Under the banana skins, a torn receipt. Put together it reads: “Bubble tea vending machine, deposit 40,000 baht. Buyer: Hong”."
+          }
+        },
+        {
+          "id": "prints",
+          "asset": "prop.footprints",
+          "name": {
+            "th": "รอยโคลน",
+            "en": "Muddy footprints"
+          },
+          "x": 46,
+          "y": 90,
+          "size": 9,
+          "note": {
+            "th": "รอยบูตเปื้อนโคลนเดินจากสะพานไฟมาหยุดหน้าเครื่องซักผ้า เป็นบูตของพี่ศรี แต่พี่ศรีบอกว่าคืนนี้มีคนยืมไป และผีไม่มีรอยเท้า",
+            "en": "Muddy boot prints lead from the breaker to the washing machines. They are Sri’s boots, but she says somebody borrowed them tonight. And ghosts do not leave footprints."
+          },
+          "flat": true
+        },
+        {
+          "id": "box",
+          "asset": "prop.cash-box",
+          "name": {
+            "th": "กล่องเงินในเครื่องซักผ้า",
+            "en": "The box in the washer"
+          },
+          "x": 17,
+          "y": 72,
+          "size": 8,
+          "note": {
+            "th": "กล่องเงินมัดจำอยู่ในเครื่องซักผ้าเครื่องแรก เปิดออกมาไม่มีเงินสักบาท แต่ก้นกล่องมีอะไรติดอยู่",
+            "en": "The deposit box is in the first washing machine. Not a single baht inside, but something is stuck to the bottom"
+          },
+          "hidden": {
+            "gives": "coupon"
+          }
+        }
+      ],
+      "lines": [
+        {
+          "say": {
+            "th": "อย่าเหยียบ! เพิ่งถู! แล้วถุงนี้ก็อย่ายุ่ง ขยะส่วนตัว",
+            "en": "Mind the floor, I just mopped! And hands off this bag. It’s private rubbish."
+          },
+          "who": "sri",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "annoyed"
+            },
+            "effects": [
+              {
+                "id": "anger"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุยกับพี่ศรี หรือค้นห้องนี้ก่อน",
+          "en": "Talk to Sri, or search the room first"
+        },
+        "options": [
+          {
+            "id": "praise-sri",
+            "label": {
+              "th": "ชมว่าพื้นสะอาดจนผียังไม่กล้าเดิน",
+              "en": "Tell her the floor is too clean for ghosts to walk on"
+            },
+            "next": "laundry",
+            "reply": {
+              "say": {
+                "th": "ปากหวานนะเรา งั้นพี่บอกให้ คืนนี้เจ๊หงส์มาซักผ้าเอง สิบปีพี่ไม่เคยเห็น",
+                "en": "Flatterer. Fine, I’ll tell you something. Madam Hong came to do her own laundry tonight. First time in ten years."
+              },
+              "who": "sri",
+              "pose": "roast-laugh"
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "sri",
+          "believed": {
+            "reply": {
+              "say": {
+                "th": "เออ ก็ได้ ในถุงมีใบเสร็จเจ๊หงส์ พี่เก็บไว้ขอขึ้นเงินเดือน อย่าบอกใครล่ะ",
+                "en": "All right, all right. There’s a receipt of Madam Hong’s in the bag. I was saving it for my raise. Not a word to anyone."
+              },
+              "who": "sri",
+              "pose": "roast-laugh"
+            },
+            "next": "laundry"
+          },
+          "doubted": {
+            "reply": {
+              "say": {
+                "th": "พูดจาไม่น่าไว้ใจ ไป๊ พี่จะถูพื้นต่อ",
+                "en": "I don’t trust a word of that. Shoo. I’ve got a floor to finish."
+              },
+              "who": "sri",
+              "pose": "facepalm-done"
+            },
+            "next": "laundry"
+          }
+        }
+      },
+      "deals": [
+        {
+          "id": "coupon-key",
+          "who": "sri",
+          "wants": "coupon",
+          "gives": "box-key",
+          "reply": {
+            "who": "sri",
+            "say": {
+              "th": "คูปองพี่! ...เอ้า กุญแจนี้พี่ถูพื้นเจอ ไม่รู้ของใคร รู้แต่มีชื่อเจ๊ติดอยู่",
+              "en": "My coupon! ...Here, I found this key while mopping. No idea whose it is. It only has Madam Hong’s name on it"
+            },
+            "pose": "roast-laugh"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gate",
+      "name": {
+        "th": "หน้าหอ ฝนเพิ่งหยุด",
+        "en": "Outside, after the rain"
+      },
+      "backdrop": "backdrop.rainy-bus-stop",
+      "things": [
+        {
+          "id": "rider-phone",
+          "asset": "prop.phone-cracked",
+          "name": {
+            "th": "มือถือของแนต",
+            "en": "Nat’s phone"
+          },
+          "x": 77,
+          "y": 83,
+          "size": 8,
+          "phone": {
+            "owner": {
+              "th": "แนต",
+              "en": "Nat"
+            },
+            "lock": {
+              "code": "2209",
+              "hint": {
+                "th": "เวลาที่ไฟดับจริงๆ แบบ 24 ชั่วโมง",
+                "en": "When the lights really went out, on a 24-hour clock"
+              }
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "ลูกค้าห้อง 212",
+                  "en": "Customer, room 212"
+                },
+                "messages": [
+                  {
+                    "text": {
+                      "th": "ถึงยังคะ หิวแล้ว",
+                      "en": "Are you here yet? I’m starving"
+                    },
+                    "at": "22:03"
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "ถึงแล้วครับ แต่ไฟดับพอดี ลิฟต์ไม่มา",
+                      "en": "Here, but the lights just went out. No lift"
+                    },
+                    "at": "22:10"
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "วางไว้หน้าห้องซักผ้านะครับ ถ่ายรูปให้แล้ว",
+                      "en": "Left it by the laundry room. Photo sent"
+                    },
+                    "at": "22:12"
+                  }
+                ]
+              },
+              {
+                "with": {
+                  "th": "แม่",
+                  "en": "Mum"
+                },
+                "messages": [
+                  {
+                    "text": {
+                      "th": "ลูก เห็นอะไรไม่ดีก็พูดออกมานะ",
+                      "en": "If you see something wrong, say so, dear"
+                    },
+                    "at": "22:40"
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "ถ้าพูด เจ๊เขาไม่ให้เข้าหออีกแน่เลยแม่",
+                      "en": "She’ll ban me from the dorm if I do, Mum"
+                    },
+                    "at": "22:44"
+                  }
+                ]
+              }
+            ],
+            "photos": [
+              {
+                "picture": "backdrop.dorm-laundry",
+                "text": {
+                  "th": "รูปส่งของ 22:11 ตรงประตูมีเจ๊หงส์ถือไฟฉายกับกล่องเหล็ก ใส่บูตของพี่ศรี หนีบรองเท้าแตะข้างเดียวไว้",
+                  "en": "Delivery photo, 22:11. By the door: Madam Hong with a torch and a metal box, in Sri’s boots, a single slipper tucked under her arm"
+                },
+                "at": "22:11"
+              }
+            ],
+            "calls": [
+              {
+                "with": {
+                  "th": "เจ๊หงส์ หอ 4",
+                  "en": "Madam Hong, Dorm 4"
+                },
+                "at": "22:20",
+                "kind": "in"
+              }
+            ],
+            "notes": [
+              {
+                "title": {
+                  "th": "อย่าลืม",
+                  "en": "Don’t forget"
+                },
+                "text": {
+                  "th": "เจ๊หงส์โทรมาบอกว่า ถ้าลบรูป เดือนนี้ไม่คิดค่าจอดรถ",
+                  "en": "Madam Hong rang. If I delete the photo, parking is free this month"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "helmet",
+          "asset": "prop.helmet",
+          "name": {
+            "th": "หมวกกันน็อก",
+            "en": "Helmet"
+          },
+          "x": 88,
+          "y": 90,
+          "size": 11,
+          "note": {
+            "th": "แห้งสนิทด้านใน แปลว่าแนตมาถึงก่อนฝนตก ตรงกับเวลาในแอปส่งของ",
+            "en": "Bone dry inside, so Nat got here before the rain. It fits the delivery times."
+          }
+        }
+      ],
+      "lines": [
+        {
+          "say": {
+            "th": "ผมไม่ได้เอาไปนะ! ผมแค่มาส่งข้าวมันไก่!",
+            "en": "I didn’t take it! I’m just the chicken rice guy!"
+          },
+          "who": "nat",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "fast"
+            },
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "แต่ผมเห็นอะไรบางอย่าง... ไม่พูดดีกว่า",
+            "en": "I did see something, though... never mind."
+          },
+          "who": "nat",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทำให้แนตกล้าพูด",
+          "en": "Get Nat to talk"
+        },
+        "options": [
+          {
+            "id": "tip-nat",
+            "label": {
+              "th": "บอกว่าจะกดห้าดาวพร้อมคอมเมนต์ยาวสามบรรทัด",
+              "en": "Promise five stars and a three-line review"
+            },
+            "next": "gate",
+            "reply": {
+              "say": {
+                "th": "สามบรรทัดเลยเหรอ... งั้นบอกใบ้ รหัสมือถือผมคือเวลาที่ไฟดับ เวลาจริงนะ ไม่ใช่ที่เจ๊บอก",
+                "en": "Three lines? Okay, a hint. My passcode is when the lights went out. The real time, not hers."
+              },
+              "who": "nat",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "nat",
+          "believed": {
+            "reply": {
+              "say": {
+                "th": "โอเค ผมเชื่อ ดูมือถือผมได้เลย รหัสคือเวลาที่นาฬิกาในล็อบบี้หยุด",
+                "en": "Okay, I trust you. Look at my phone. The code is when the lobby clock stopped."
+              },
+              "who": "nat",
+              "pose": "roast-laugh"
+            },
+            "next": "gate"
+          },
+          "doubted": {
+            "reply": {
+              "say": {
+                "th": "ฟังดูเหมือนเจ๊หงส์ส่งมาเลย ผมไม่พูดดีกว่า",
+                "en": "You sound like she sent you. I’m saying nothing."
+              },
+              "who": "nat",
+              "pose": "facepalm-done"
+            },
+            "next": "gate"
+          }
+        }
+      },
+      "deals": [
+        {
+          "id": "lend-uv",
+          "who": "nat",
+          "gives": "uv",
+          "byTalk": true,
+          "reply": {
+            "who": "nat",
+            "say": {
+              "th": "ยืมได้ แต่คืนด้วยนะ ผมไว้ส่องแบงก์พัน",
+              "en": "You can borrow it, but I want it back. It’s for the thousand-baht notes"
+            },
+            "pose": "roast-laugh"
+          }
+        }
+      ]
+    },
+    {
+      "id": "own-room",
+      "name": {
+        "th": "ห้อง 404",
+        "en": "Room 404"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้องของคุณ เงียบกว่าที่จำได้ เตียงถูกคลุมผ้าไว้ ใครมาคลุมให้นะ",
+            "en": "Your room. Quieter than you remember. Somebody has put a sheet over the bed. Who would do that?"
+          },
+          "stage": {
+            "mood": "fog",
+            "music": "spooky"
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "hub"
+      }
+    },
+    {
+      "id": "corridor",
+      "name": {
+        "th": "ทางเดินชั้น 4",
+        "en": "Fourth-floor corridor"
+      },
+      "backdrop": "backdrop.rainy-dorm-corridor",
+      "things": [
+        {
+          "id": "bell",
+          "asset": "prop.ghost-bell",
+          "name": {
+            "th": "กระดิ่งของครูจันทร์",
+            "en": "Mr. Chan’s bell"
+          },
+          "x": 15,
+          "y": 74,
+          "size": 7,
+          "note": {
+            "th": "กระดิ่งเรียกรวม สั่นสามครั้งทุกคนต้องลงมาที่ล็อบบี้ กฎหอข้อแรก และยังไม่มีใครกล้ายกเลิก",
+            "en": "The assembly bell. Three rings and everyone must come to the lobby. Rule one of the dorm, and nobody has dared to abolish it."
+          }
+        },
+        {
+          "id": "notice",
+          "asset": "prop.sticky-notes",
+          "name": {
+            "th": "ประกาศหน้าห้อง",
+            "en": "Notice on a door"
+          },
+          "x": 84,
+          "y": 48,
+          "size": 7,
+          "note": {
+            "th": "\"คืนเงินมัดจำทุกห้อง พรุ่งนี้ 9 โมง ลงชื่อ เจ๊หงส์\" มีคนเขียนต่อว่า \"ขอให้จริง\"",
+            "en": "“All deposits returned tomorrow at 9. Signed, Madam Hong.” Somebody added: “We’ll see.”"
+          },
+          "as": "paper",
+          "flat": true
+        }
+      ],
+      "lines": [
+        {
+          "say": {
+            "th": "มาแล้ว... ถามได้ ตอบสั้น",
+            "en": "You came. Ask. Short answers."
+          },
+          "who": "chan",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "voice": {
+              "tone": "whisper"
+            },
+            "effects": [
+              {
+                "id": "aura",
+                "power": "soft"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ถามผีที่โกหกไม่ได้",
+          "en": "Ask the ghost who cannot lie"
+        },
+        "options": [
+          {
+            "id": "ask-who",
+            "label": {
+              "th": "ใครเป็นคนทำ",
+              "en": "Who did it?"
+            },
+            "next": "corridor",
+            "reply": {
+              "say": {
+                "th": "รองเท้า... หายข้างหนึ่ง",
+                "en": "A slipper... one is missing."
+              },
+              "who": "chan",
+              "pose": "facepalm-done"
+            }
+          },
+          {
+            "id": "who-am-i",
+            "label": {
+              "th": "ทำไมพี่เรียกฉันว่า 404",
+              "en": "Why do you call me 404?"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ตามสมุด... เธออยู่ที่นี่ นานเท่าฉัน",
+                "en": "The book... You have been here as long as I have."
+              },
+              "who": "chan",
+              "pose": "neutral"
+            },
+            "tone": "bold",
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["class-photo"]
+            }
+          },
+          {
+            "id": "ring-bell",
+            "label": {
+              "th": "สั่นกระดิ่ง เรียกทุกคนมา ถึงเวลาชี้ตัว",
+              "en": "Ring the bell. Time to name the culprit"
+            },
+            "next": "gather",
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "chan",
+          "believed": {
+            "reply": {
+              "say": {
+                "th": "ใช่... ซักผ้า... กล่อง",
+                "en": "Yes... laundry... box."
+              },
+              "who": "chan",
+              "pose": "roast-laugh"
+            },
+            "next": "corridor"
+          },
+          "doubted": {
+            "reply": {
+              "say": {
+                "th": "ไม่... ดูนาฬิกา",
+                "en": "No... look at the clock."
+              },
+              "who": "chan",
+              "pose": "facepalm-done"
+            },
+            "next": "corridor"
+          }
+        }
+      }
+    },
+    {
+      "id": "gather",
+      "name": {
+        "th": "ล็อบบี้ ทุกคนมาครบ",
+        "en": "The lobby, everyone assembled"
+      },
+      "backdrop": "backdrop.dorm-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "กระดิ่งดังสามครั้ง ไฟกะพริบ ทุกคนวิ่งลงมายืนเรียงแถวโดยไม่มีใครสั่ง",
+            "en": "Three rings. The lights flicker. Everyone runs down and lines up without being told."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "flicker"
+              }
+            ],
+            "music": "tense",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "จะชี้ใครก็รีบชี้ เจ๊จะไปนอน",
+            "en": "Accuse somebody and be quick. I want to go to bed."
+          },
+          "who": "hong",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "annoyed"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ใครเอาเงินไป",
+          "en": "Who took the money?"
+        },
+        "options": [
+          {
+            "id": "blame-hong",
+            "label": {
+              "th": "เจ๊หงส์",
+              "en": "Madam Hong"
+            },
+            "next": "showdown",
+            "tone": "bold"
+          },
+          {
+            "id": "blame-nat",
+            "label": {
+              "th": "แนต ไรเดอร์",
+              "en": "Nat, the rider"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "เฮ้ย! ข้าวมันไก่ก็ส่ง ยังโดนอีก!",
+                "en": "What? I even delivered the rice!"
+              },
+              "who": "nat",
+              "pose": "shocked-rage"
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "blame-sri",
+            "label": {
+              "th": "พี่ศรี",
+              "en": "Sri"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ถูหอมาสิบปี ได้แบบนี้เหรอ!",
+                "en": "Ten years of mopping, and this is my thanks?"
+              },
+              "who": "sri",
+              "pose": "shocked-rage"
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "blame-chan",
+            "label": {
+              "th": "ก็ผีนั่นแหละ จะได้จบๆ",
+              "en": "The ghost. Let’s just get this over with"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...จำไว้",
+                "en": "...I will remember."
+              },
+              "who": "chan",
+              "pose": "shocked-rage"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "showdown",
+      "name": {
+        "th": "เผชิญหน้าเจ๊หงส์",
+        "en": "Facing Madam Hong"
+      },
+      "backdrop": "backdrop.dorm-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "เจ๊เนี่ยนะ! มีหลักฐานอะไร พูดมาให้หมด!",
+            "en": "Me? What proof do you have? Come on, let’s hear it!"
+          },
+          "who": "hong",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "lines"
+              },
+              {
+                "id": "push"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "music": "epic"
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พูดให้เจ๊หงส์จนมุม ยื่นหลักฐานไปด้วย",
+          "en": "Corner Madam Hong. Hold up your evidence"
+        },
+        "options": [
+          {
+            "id": "show-slipper",
+            "label": {
+              "th": "วางรองเท้าข้างที่หายไปตรงหน้าเจ๊ แล้วเปิดรูปของแนต",
+              "en": "Put the missing slipper in front of her and open Nat’s photo"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...เบอร์ 38 ใครๆ ก็ใส่ โอ๊ย ก็ได้! ตู้ชานมมันน่ากินนี่!",
+                "en": "...Lots of people take a 38. Oh, fine! It was a really good bubble tea machine!"
+              },
+              "who": "hong",
+              "pose": "facepalm-done"
+            },
+            "tone": "bold",
+            "needs": {
+              "found": ["slipper", "rider-phone"]
+            }
+          },
+          {
+            "id": "show-contract",
+            "label": {
+              "th": "กางสัญญาตู้ชานมให้ทุกคนอ่านพร้อมกัน",
+              "en": "Hold up the bubble tea contract for everyone to read"
+            },
+            "next": "finish",
+            "reply": {
+              "who": "hong",
+              "say": {
+                "th": "ใครเปิดกระเป๋าเจ๊! ...ศรี!!",
+                "en": "Who opened my suitcase! ...SRI!!"
+              },
+              "pose": "shocked-rage"
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["franchise"]
+            }
+          },
+          {
+            "id": "hear-deal",
+            "label": {
+              "th": "ถามว่าเจ๊มีอะไรจะเสนอไหม",
+              "en": "Ask whether she has an offer to make"
+            },
+            "next": "deal",
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "hong",
+          "believed": {
+            "reply": {
+              "say": {
+                "th": "พอแล้ว! เจ๊ยอม เจ๊สับสะพานไฟเอง เงินไปอยู่ในตู้ชานมหมดแล้ว",
+                "en": "Enough! I give up. I pulled the breaker. The money is all in a bubble tea machine."
+              },
+              "who": "hong",
+              "pose": "facepalm-done"
+            },
+            "next": "finish"
+          },
+          "doubted": {
+            "reply": {
+              "say": {
+                "th": "พูดลอยๆ! แต่... มาคุยกันตรงนี้ดีกว่า",
+                "en": "Just talk! But... let’s have a word over here."
+              },
+              "who": "hong",
+              "pose": "facepalm-done"
+            },
+            "next": "deal"
+          }
+        }
+      }
+    },
+    {
+      "id": "deal",
+      "name": {
+        "th": "มุมมืดข้างบันได",
+        "en": "The dark corner by the stairs"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "อยู่หอฟรีหนึ่งปี ชานมไม่อั้น แล้วเธอบอกทุกคนว่าผีทำ ตกลงไหม",
+            "en": "A year rent-free, all the bubble tea you want, and you tell them it was the ghost. Deal?"
+          },
+          "who": "hong",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            },
+            "shots": ["closer"]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ตกลงไหม",
+          "en": "Do you take it?"
+        },
+        "options": [
+          {
+            "id": "take-deal",
+            "label": {
+              "th": "ชานมหวานน้อยได้ไหม",
+              "en": "Can I get that less sweet?"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "เด็กดี!",
+                "en": "Good kid!"
+              },
+              "who": "hong",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "refuse-deal",
+            "label": {
+              "th": "ไม่ ผีไม่เคยโกหกฉัน แต่เจ๊โกหก",
+              "en": "No. The ghost never lied to me. You did"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "เฮ้อ... เจ๊แก่เกินจะวิ่งหนีแล้ว",
+                "en": "Sigh... I am too old to run."
+              },
+              "who": "hong",
+              "pose": "facepalm-done"
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    }
+  ],
+  "endings": [
+    {
+      "id": "you-are-the-ghost",
+      "title": {
+        "th": "ห้อง 404 ไม่มีคนอยู่",
+        "en": "Nobody lives in 404"
+      },
+      "tone": "secret",
+      "backdrop": "backdrop.dorm-night",
+      "when": {
+        "picked": ["who-am-i"]
+      },
+      "text": {
+        "th": "คุณเปิดสมุดเช็กชื่อ ย้ายออกปี 2019 แต่ไม่เคยไปไหน ทุกคนคุยกับคุณ เพราะหอนี้เกรงใจ ไม่มีใครกล้าบอก คืนนี้ครูจันทร์ติ๊กชื่อคุณเป็นครั้งแรก และแต่งตั้งเป็นผู้ช่วยผู้คุมหอ",
+        "en": "You open the roll book. Moved out in 2019, and never left. Everyone kept talking to you because nobody had the heart to tell you. Tonight, for the first time, Mr. Chan ticks your name, and makes you deputy warden."
+      },
+      "lines": [
+        {
+          "say": {
+            "th": "404... มา",
+            "en": "404... present."
+          },
+          "who": "chan",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "memory",
+            "voice": {
+              "tone": "warm"
+            },
+            "effects": [
+              {
+                "id": "aura"
+              }
+            ],
+            "music": "quiet"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cover-up",
+      "title": {
+        "th": "ชานมปิดปาก",
+        "en": "Hush tea"
+      },
+      "tone": "funny",
+      "backdrop": "backdrop.dorm-lobby",
+      "when": {
+        "picked": ["take-deal"]
+      },
+      "text": {
+        "th": "ทุกคนเชื่อว่าผีทำ คุณได้อยู่ฟรีหนึ่งปี แต่ทุกคืนห้าทุ่ม ไข่มุกในแก้วจะเรียงเป็นคำว่า \"โกหก\"",
+        "en": "Everyone believes it was the ghost, and you live rent-free for a year. But every night at eleven, the pearls in your cup line up to spell “LIAR”."
+      },
+      "lines": []
+    },
+    {
+      "id": "sealed",
+      "title": {
+        "th": "มัดแน่นกว่าฝาชานม",
+        "en": "Sealed tighter than bubble tea"
+      },
+      "tone": "good",
+      "backdrop": "backdrop.dorm-lobby",
+      "when": {
+        "meters": [],
+        "picked": ["show-contract"],
+        "found": ["franchise"]
+      },
+      "text": {
+        "th": "สัญญาใบเดียวจบทุกข้อเถียง เจ๊หงส์คืนเงินทุกห้อง ศรีได้ขึ้นเงินเดือน ลุงผ่องได้คำขอโทษกับนมแก้วใหม่ที่ไม่มีผงขาว",
+        "en": "One contract ends every argument. Madam Hong pays everyone back, Sri gets her raise, and Uncle Pong gets an apology and a fresh glass of milk. No powder."
+      },
+      "lines": [
+        {
+          "say": {
+            "th": "พี่ก็แค่ถูพื้นนะ... ถูไปเจอกุญแจเอง",
+            "en": "I was only mopping... and the key was just there"
+          },
+          "who": "sri",
+          "pose": "roast-laugh"
+        }
+      ]
+    },
+    {
+      "id": "solved",
+      "title": {
+        "th": "ปิดคดีสวย",
+        "en": "Case closed"
+      },
+      "tone": "good",
+      "backdrop": "backdrop.dorm-lobby",
+      "when": {
+        "picked": ["blame-hong"],
+        "found": ["slipper", "rider-phone"]
+      },
+      "text": {
+        "th": "รองเท้าข้างเดียว นาฬิกาที่หยุดเดิน และรูปส่งข้าวมันไก่ มัดเจ๊หงส์แน่นจนดิ้นไม่หลุด เจ๊ผ่อนคืนเงินทุกห้องด้วยรายได้จากตู้ชานม และครูจันทร์ไม่ต้องรับผิดแทนใครอีก",
+        "en": "One slipper, a stopped clock and a photo of chicken rice. Madam Hong pays every room back out of the bubble tea machine, and Mr. Chan never takes the blame again."
+      },
+      "lines": [
+        {
+          "say": {
+            "th": "ขอบใจ... เก่ง",
+            "en": "Thank you... clever."
+          },
+          "who": "chan",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "stars"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "half-right",
+      "title": {
+        "th": "ถูกคน แต่ไม่มีหลักฐาน",
+        "en": "Right person, no proof"
+      },
+      "tone": "funny",
+      "backdrop": "backdrop.police-station",
+      "when": {
+        "picked": ["blame-hong"]
+      },
+      "text": {
+        "th": "คุณชี้ถูกคน แต่พอตำรวจถามหาหลักฐาน คุณตอบว่า \"ผีบอก\" เจ๊หงส์ได้ประกันตัว ส่วนคุณได้ใบนัดหมอ",
+        "en": "You named the right person. Then the police asked for proof, and you said “a ghost told me”. Madam Hong got bail. You got a doctor’s appointment."
+      },
+      "lines": []
+    },
+    {
+      "id": "ghost-follows",
+      "title": {
+        "th": "ผีตามกลับห้อง",
+        "en": "He followed you home"
+      },
+      "tone": "funny",
+      "backdrop": "backdrop.dorm-night",
+      "when": {
+        "picked": ["blame-chan"]
+      },
+      "text": {
+        "th": "คดีจบเร็วมาก แต่คืนนี้มีคนมายืนเช็กชื่อข้างเตียงคุณทุกสิบนาที และขานชื่อคุณผิดทุกครั้งโดยตั้งใจ",
+        "en": "The case is closed in record time. But all night long somebody takes the roll beside your bed, every ten minutes, and gets your name wrong on purpose."
+      },
+      "lines": [
+        {
+          "say": {
+            "th": "ตื่น... เช็กชื่อ",
+            "en": "Wake up... roll call."
+          },
+          "who": "chan",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "dark",
+            "voice": {
+              "tone": "whisper"
+            },
+            "effects": [
+              {
+                "id": "fear"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "wrong-one",
+      "title": {
+        "th": "จับผิดตัว",
+        "en": "The wrong one"
+      },
+      "tone": "bad",
+      "backdrop": "backdrop.rainy-bus-stop",
+      "text": {
+        "th": "คนที่คุณชี้ไม่ได้ทำ เช้านี้เจ๊หงส์เปิดตู้ชานมใหม่หน้าหอ คุณซื้อแก้วแรก แล้วเพิ่งเห็นว่าเจ๊ใส่รองเท้าแตะอยู่ข้างเดียว",
+        "en": "The person you named was innocent. In the morning Madam Hong unveils a new bubble tea machine outside. You buy the first cup, and only then notice that she is wearing just one slipper."
+      },
+      "lines": []
+    }
+  ],
+  "words": {
+    "th": {
+      "must": [],
+      "banned": []
+    },
+    "en": {
+      "must": [],
+      "banned": []
+    }
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "map": [
+    {
+      "scene": "hub"
+    },
+    {
+      "scene": "laundry"
+    },
+    {
+      "scene": "gate"
+    },
+    {
+      "scene": "corridor"
+    }
+  ],
+  "items": [
+    {
+      "id": "coupon",
+      "name": {
+        "th": "คูปองชานม 1 แถม 1",
+        "en": "Bubble tea coupon"
+      },
+      "asset": "prop.ticket-stub",
+      "note": {
+        "th": "คูปองจากก้นกล่องเงิน หลังคูปองมีลายมือพี่ศรีจดไว้ว่า \"ใครเจอ ขอนะ\"",
+        "en": "A coupon from the bottom of the cash box. On the back, in Sri’s handwriting: \"If found, please give to me.\""
+      }
+    },
+    {
+      "id": "box-key",
+      "name": {
+        "th": "กุญแจกระเป๋าเดินทาง",
+        "en": "Suitcase key"
+      },
+      "asset": "prop.old-key",
+      "note": {
+        "th": "กุญแจดอกเล็ก มีป้ายเขียนว่า \"ของหงส์ ห้ามยุ่ง\"",
+        "en": "A small key with a tag: \"Hong’s. Hands off.\""
+      },
+      "tool": {
+        "kind": "open",
+        "how": {
+          "th": "แตะสิ่งที่ล็อกอยู่ แล้วเลือกกุญแจดอกนี้",
+          "en": "Tap something locked, then choose this key"
+        }
+      }
+    },
+    {
+      "id": "uv",
+      "name": {
+        "th": "ไฟส่องแบงก์ปลอม",
+        "en": "Banknote lamp"
+      },
+      "asset": "prop.uv-lamp",
+      "note": {
+        "th": "ไฟฉายแสงม่วงของแนต ปกติไว้ส่องแบงก์พันจากลูกค้า",
+        "en": "Nat’s purple lamp, normally for checking customers’ banknotes"
+      },
+      "tool": {
+        "kind": "uv"
+      }
+    },
+    {
+      "id": "guard-log",
+      "name": {
+        "th": "สมุดจดเวรของลุงผ่อง",
+        "en": "Uncle Pong’s logbook"
+      },
+      "asset": "prop.notebook",
+      "note": {
+        "th": "\"21:00 เจ๊หงส์ชงนมมาให้ ครั้งแรกในสิบสองปี ซึ้งใจมาก\" บรรทัดต่อไปว่างยาวจนถึงห้าทุ่มครึ่ง",
+        "en": "\"21:00 Madam Hong made me warm milk. First time in twelve years. Very touched.\" The next line is empty until half past eleven."
+      }
+    },
+    {
+      "id": "class-photo",
+      "name": {
+        "th": "รูปหมู่ใต้หมึกล่องหน",
+        "en": "The photo under the ink"
+      },
+      "asset": "prop.photo-torn",
+      "note": {
+        "th": "แสงม่วงเผยรูปที่ถูกทาทับไว้ รูปหมู่หอ 4 ปี 2019 คนที่ยืนข้างครูจันทร์คือคุณ",
+        "en": "Purple light brings out a photo that was painted over. Dorm 4, 2019. The person standing next to Mr. Chan is you."
+      }
+    },
+    {
+      "id": "franchise",
+      "name": {
+        "th": "สัญญาตู้ชานม",
+        "en": "Bubble tea contract"
+      },
+      "asset": "prop.contract",
+      "note": {
+        "th": "สัญญาซื้อตู้ชานมอัตโนมัติ จ่ายสด 40,000 ลายเซ็น \"หงส์\" ลงเวลารับเงินวันนี้ สี่ทุ่มยี่สิบ",
+        "en": "A contract for a bubble tea machine. 40,000 in cash, signed \"Hong\", money received today at 10:20 p.m."
+      }
+    }
+  ]
+}

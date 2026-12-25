@@ -1,0 +1,3725 @@
+{
+  "s01-summoned-rider-hero": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.scroll",
+      "x": 83,
+      "y": 93,
+      "size": 15,
+      "as": "paper",
+      "name": {
+        "th": "ม้วนคัมภีร์",
+        "en": "Scroll"
+      },
+      "note": {
+        "th": "บันทึกขุนนาง: \"ถ้าผู้กล้าคนนี้ใช้ไม่ได้ ฝ่าบาทคงเสียหน้าอีก\" ขีดเส้นใต้คำว่าอีก",
+        "en": "A noble’s note: “If this hero is useless, His Majesty will lose face again.” The word “again” is underlined."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.receipt",
+      "x": 21,
+      "y": 93,
+      "size": 8,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "ใบเสร็จ",
+        "en": "Receipt"
+      },
+      "note": {
+        "th": "ใบเสร็จกะเพราไข่ดาว หมายเหตุลูกค้า \"รีบมากค่ะ\" สั่งก่อนโดนอัญเชิญสามนาที",
+        "en": "Receipt for basil pork with a fried egg. Customer note: “Please hurry.” Ordered three minutes before you were summoned."
+      }
+    }
+  ],
+  "s01-chopstick-wand-exam": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.exam-paper",
+      "x": 78,
+      "y": 93,
+      "size": 8,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "กระดาษข้อสอบ",
+        "en": "Exam paper"
+      },
+      "note": {
+        "th": "วิทยานิพนธ์อาจารย์แพ เรื่องไม้เวทจากวัสดุธรรมชาติ โดนกากบาทแดงตัวใหญ่ ไม่มีใครเชื่อ",
+        "en": "Professor Pae’s thesis on wands made of natural materials, with a big red cross. Nobody believed it."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.scroll",
+      "x": 21,
+      "y": 93,
+      "size": 15,
+      "as": "paper",
+      "name": {
+        "th": "ม้วนคัมภีร์",
+        "en": "Scroll"
+      },
+      "note": {
+        "th": "สูตรก๋วยเตี๋ยวเรือฉบับจอมเวท ข้อแรก \"ใช้ตะเกียบไม้ไผ่เท่านั้น\"",
+        "en": "The archmage’s recipe for boat noodles. Step one: “Bamboo chopsticks only.”"
+      }
+    }
+  ],
+  "s01-mecha-pilot-snack-run": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.clipboard",
+      "x": 23,
+      "y": 93,
+      "size": 11,
+      "as": "paper",
+      "name": {
+        "th": "แฟ้มคนไข้",
+        "en": "Patient chart"
+      },
+      "note": {
+        "th": "ตารางเวรผู้บัญชาการ ช่องมื้ออาหารว่างมาสิบแปดชั่วโมงแล้ว",
+        "en": "The commander’s duty sheet. The meal column has been empty for eighteen hours."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.receipt",
+      "x": 80,
+      "y": 93,
+      "size": 8,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "ใบเสร็จ",
+        "en": "Receipt"
+      },
+      "note": {
+        "th": "ใบเสร็จของสัตว์ประหลาด ซื้อขนมสาหร่ายยี่ห้อเดียวกับคุณ จ่ายตรง ไม่ขาดสักบาท",
+        "en": "The kaiju’s receipt. Same seaweed snack as yours, paid in full, to the baht."
+      }
+    }
+  ],
+  "s01-tournament-fake-power-up": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.cloth-torn",
+      "x": 20,
+      "y": 93,
+      "size": 9,
+      "flat": true,
+      "name": {
+        "th": "เศษผ้าติดตะปู",
+        "en": "Torn cloth on a nail"
+      },
+      "note": {
+        "th": "ผ้าซับน้ำตาของสายฟ้า ปักว่า \"ดูหนังเศร้ารอบที่ 9\"",
+        "en": "Saifah’s tear towel, embroidered “sad film, ninth viewing”."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.incense",
+      "x": 83,
+      "y": 93,
+      "size": 14,
+      "name": {
+        "th": "ธูปสามดอก",
+        "en": "Incense sticks"
+      },
+      "note": {
+        "th": "ธูปที่โค้ชเพิ่งจุด พร้อมกระดาษ \"ขอให้มีอาจารย์จริงๆ โผล่มาสักคน\"",
+        "en": "Coach Thong’s fresh incense, with a wish: “Please let a real master turn up.”"
+      }
+    }
+  ],
+  "s01-magical-idol-zipper": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.contract",
+      "x": 77,
+      "y": 93,
+      "size": 10,
+      "as": "paper",
+      "name": {
+        "th": "สัญญา",
+        "en": "Contract"
+      },
+      "note": {
+        "th": "สัญญาสปอนเซอร์ ข้อ 4 \"ถ้าโชว์พลาดให้ถอนเงิน เว้นแต่ตั้งใจพลาด\"",
+        "en": "The sponsor’s contract, clause 4: “We withdraw if the show goes wrong, unless on purpose.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.microphone",
+      "x": 23,
+      "y": 93,
+      "size": 14,
+      "name": {
+        "th": "ไมโครโฟน",
+        "en": "Microphone"
+      },
+      "note": {
+        "th": "ไมค์ห้องคาราโอเกะ มีสติกเกอร์ \"เสียงจริงเท่านั้น\" ถึงเวลาวัดใจ",
+        "en": "The karaoke microphone. A sticker says “real voices only”. Moment of truth."
+      }
+    }
+  ],
+  "s01-friendship-power-mookata": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.receipt",
+      "x": 20,
+      "y": 93,
+      "size": 8,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "ใบเสร็จ",
+        "en": "Receipt"
+      },
+      "note": {
+        "th": "ใบเสร็จบุฟเฟต์สำหรับ 2 คน ทั้งที่ทีมมีห้าคน ลงวันที่เมื่อวาน",
+        "en": "A buffet receipt for two. The team has five members. Dated yesterday."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.tape-recorder",
+      "x": 79,
+      "y": 93,
+      "size": 12,
+      "name": {
+        "th": "เครื่องอัดเทป",
+        "en": "Tape recorder"
+      },
+      "note": {
+        "th": "เทปฉากสุดท้ายที่ตะวันอัดไว้คนเดียว พูดเองทั้งบทพระเอกและบทเพื่อน",
+        "en": "Tawan’s recording of the final battle. He plays the hero and every one of the friends."
+      }
+    }
+  ],
+  "s01-retired-demon-lord-tavern": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.sword",
+      "x": 18,
+      "y": 90,
+      "size": 28,
+      "name": {
+        "th": "ดาบอัศวิน",
+        "en": "Knight's sword"
+      },
+      "note": {
+        "th": "ดาบของอาทิตย์ขึ้นสนิมบางๆ มีป้าย \"ไม่ได้ใช้มา 8 เดือน เหงา\"",
+        "en": "Arthit’s sword, a little rusty. The tag says “Unused for eight months. Bored.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.newspaper",
+      "x": 80,
+      "y": 93,
+      "size": 10,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "หนังสือพิมพ์เก่า",
+        "en": "Old newspaper"
+      },
+      "note": {
+        "th": "ข่าวหน้าหนึ่ง \"ลุงขายลูกชิ้นหายตัว ลูกค้ารอทวงเงินทอน\" รูปเหมือนคุณมาก",
+        "en": "Front page: “Meatball vendor vanishes, customers want their change”. The photo looks a lot like you."
+      }
+    }
+  ],
+  "s01-alien-transfer-student": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.clipboard",
+      "x": 79,
+      "y": 93,
+      "size": 11,
+      "as": "paper",
+      "name": {
+        "th": "แฟ้มคนไข้",
+        "en": "Patient chart"
+      },
+      "note": {
+        "th": "รายงานหัวหน้าห้อง \"เด็กใหม่ยังไม่มีใครดูแล ผมจะโดนครูดุไหม\"",
+        "en": "The class rep’s report: “Nobody has looked after the new kid. Will I be in trouble?”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.hologram",
+      "x": 22,
+      "y": 93,
+      "size": 14,
+      "name": {
+        "th": "เครื่องฉายโฮโลแกรม",
+        "en": "Hologram projector"
+      },
+      "note": {
+        "th": "แผนที่ดวงดาว ปักหมุดโรงเรียนนี้ไว้ เขียนว่า \"ข้าวเที่ยงอร่อย ห้ามยึดครอง\"",
+        "en": "A star map with this school pinned on it: “Good lunches. Do not invade.”"
+      }
+    }
+  ],
+  "s01-villainess-engagement-break": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.love-letter",
+      "x": 19,
+      "y": 93,
+      "size": 11,
+      "as": "paper",
+      "name": {
+        "th": "จดหมายรัก",
+        "en": "Love letter"
+      },
+      "note": {
+        "th": "จดหมายร่างของเจ้าชาย ขีดฆ่าสิบรอบ \"ข้าอยากเป็นคนยุติธรรม แต่ข่าวลือมันเยอะ\"",
+        "en": "The prince’s draft letter, crossed out ten times: “I want to be fair, but there are so many rumours.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.crown",
+      "x": 80,
+      "y": 93,
+      "size": 15,
+      "name": {
+        "th": "มงกุฎ",
+        "en": "Crown"
+      },
+      "note": {
+        "th": "มงกุฎสำรองของราชินี ข้างในมีคราบชาแบบเดียวกับบนผ้าเช็ดหน้า",
+        "en": "The queen’s spare crown. Inside it, a tea stain just like the one on the handkerchief."
+      }
+    }
+  ],
+  "s01-skipped-training-arc": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.mug-lipstick",
+      "x": 20,
+      "y": 93,
+      "size": 8,
+      "name": {
+        "th": "แก้วเปื้อนลิปสติก",
+        "en": "Mug with a lipstick mark"
+      },
+      "note": {
+        "th": "แก้วกาแฟซ่อนหลังเบาะสมาธิ ยังอุ่นอยู่ อาจารย์บอกว่าดื่มแต่น้ำค้าง",
+        "en": "A coffee mug behind the meditation cushion, still warm. The master claims to live on dew."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.spotlight",
+      "x": 79,
+      "y": 93,
+      "size": 18,
+      "name": {
+        "th": "ไฟสปอตไลต์",
+        "en": "Spotlight"
+      },
+      "note": {
+        "th": "ป้ายบนไฟ \"ท่าไม้ตายต้องจบใน 30 วินาที เพราะติดโฆษณา\"",
+        "en": "A note on the light: “Finishing moves must take 30 seconds. Then we go to commercials.”"
+      }
+    }
+  ],
+  "s02-rooftop-mookata-overtime-lie": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.notebook",
+      "x": 23,
+      "y": 93,
+      "size": 10,
+      "as": "paper",
+      "name": {
+        "th": "สมุดจดนักสืบ",
+        "en": "Detective's notebook"
+      },
+      "note": {
+        "th": "บันทึกของแพรว \"คะแนนข้ออ้าง: ซึ้ง 5 ตลก 10 ยอมขายหน้า 100\"",
+        "en": "Praew’s notebook: “Excuse scores: touching 5, funny 10, embarrassing yourself 100.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.receipt",
+      "x": 82,
+      "y": 93,
+      "size": 8,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "ใบเสร็จ",
+        "en": "Receipt"
+      },
+      "note": {
+        "th": "บิลม็อกเทลของหัวหน้าคุณ เวลา 17:20 น. วันนี้ไม่มีใครทำโอทีเลย",
+        "en": "Your boss’s mocktail bill, 5:20 PM today. Nobody was working overtime."
+      }
+    }
+  ],
+  "s02-rainy-cafe-anonymous-notes": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.sticky-notes",
+      "x": 80,
+      "y": 93,
+      "size": 6,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "กระดาษโน้ต",
+        "en": "Sticky notes"
+      },
+      "note": {
+        "th": "โพสต์อิทแผ่นที่ 48 ยังไม่ได้ส่ง ลายมือคุณชัดๆ",
+        "en": "Post-it number 48, never delivered. Unmistakably your handwriting."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.diary",
+      "x": 22,
+      "y": 93,
+      "size": 8,
+      "as": "paper",
+      "name": {
+        "th": "ไดอารี่มีกุญแจ",
+        "en": "Locked diary"
+      },
+      "note": {
+        "th": "ไดอารี่ของมินท์ \"วันนี้มีคนจำได้ว่าเราไม่กินถั่ว ดีใจจัง\"",
+        "en": "Mint’s diary: “Somebody remembered that I don’t eat peanuts. It made my day.”"
+      }
+    }
+  ],
+  "s02-wedding-crash-emergency-best-man": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.lunch-tray",
+      "x": 81,
+      "y": 93,
+      "size": 6,
+      "name": {
+        "th": "ถาดข้าวโรงอาหาร",
+        "en": "Canteen tray"
+      },
+      "note": {
+        "th": "ถาดข้าวของเจ้าสาว ยังไม่ได้แตะเลย มีโน้ต \"กินก่อนนะเฟิร์น\"",
+        "en": "The bride’s lunch, untouched. A note says “Eat something, Fern.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.umbrella",
+      "x": 18,
+      "y": 90,
+      "size": 26,
+      "name": {
+        "th": "ร่มเปียกฝน",
+        "en": "Wet umbrella"
+      },
+      "note": {
+        "th": "ร่มของเพื่อนเจ้าบ่าวตัวจริง เปียกโชก มีบัตรเชิญที่ 1 เสียบอยู่",
+        "en": "The real best man’s umbrella, dripping, with invitation number 1 tucked inside."
+      }
+    }
+  ],
+  "s02-loy-krathong-secret-date": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.photo-frame",
+      "x": 79,
+      "y": 93,
+      "size": 11,
+      "name": {
+        "th": "กรอบรูปคู่",
+        "en": "Framed photo of two"
+      },
+      "note": {
+        "th": "รูปป้ามาลีสมัยสาว ยืนข้างกระทงคู่กับใครบางคนที่ไม่ใช่ลุง",
+        "en": "Young Auntie Malee beside a float, with somebody who is not Uncle."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.receipt",
+      "x": 22,
+      "y": 93,
+      "size": 8,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "ใบเสร็จ",
+        "en": "Receipt"
+      },
+      "note": {
+        "th": "บิลลูกชิ้นจากแผงของแม่คุณ แปลว่าแม่อยู่ในงานนี้มาตั้งแต่ห้าโมง",
+        "en": "A receipt from your mum’s meatball stall. She has been at this fair since five."
+      }
+    }
+  ],
+  "s02-beach-sunset-surf-jealousy": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.ring-box",
+      "x": 81,
+      "y": 93,
+      "size": 6,
+      "name": {
+        "th": "กล่องแหวน",
+        "en": "Ring box"
+      },
+      "note": {
+        "th": "กล่องแหวนเปียกน้ำทะเล ข้างในมีทรายกับชื่อของเต้",
+        "en": "A ring box soaked in seawater. Inside: sand, and Tae’s name."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.calculator",
+      "x": 20,
+      "y": 93,
+      "size": 10,
+      "name": {
+        "th": "เครื่องคิดเลข",
+        "en": "Calculator"
+      },
+      "note": {
+        "th": "เครื่องคิดเลขของเต้ หน้าจอค้างที่ \"โอกาสโดนเท 73.4%\"",
+        "en": "Tae’s calculator. The screen still says “chance of being dumped: 73.4%”."
+      }
+    }
+  ],
+  "s02-misty-mountain-fake-couple": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.contract",
+      "x": 82,
+      "y": 93,
+      "size": 10,
+      "as": "paper",
+      "name": {
+        "th": "สัญญา",
+        "en": "Contract"
+      },
+      "note": {
+        "th": "สัญญาแฟนปลอมสามวัน ข้อ 7 ถูกพับซ่อน \"ห้ามรู้สึกจริง\"",
+        "en": "The three-day fake partner contract. Clause 7 is folded away: “No real feelings.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.photo-strip",
+      "x": 19,
+      "y": 93,
+      "size": 9,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "รูปตู้สติกเกอร์",
+        "en": "Photo strip"
+      },
+      "note": {
+        "th": "รูปสติกเกอร์สี่ใบ ใบสุดท้ายไม่มีใครมองกล้อง มองแต่กันเอง",
+        "en": "A strip of four photos. In the last one nobody looks at the camera, only at each other."
+      }
+    }
+  ],
+  "s02-rooftop-bar-fake-durian-heir": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.receipt",
+      "x": 77,
+      "y": 93,
+      "size": 8,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "ใบเสร็จ",
+        "en": "Receipt"
+      },
+      "note": {
+        "th": "ใบเสร็จร้านขายส่งทุเรียน ลายเซ็นคุณ เวลาตีสี่ งานจริงไม่ใช่งานทายาท",
+        "en": "A wholesale durian receipt with your signature, 4 AM. Real work, not an heir’s."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.durian",
+      "x": 21,
+      "y": 93,
+      "size": 10,
+      "name": {
+        "th": "ทุเรียน",
+        "en": "Durian"
+      },
+      "note": {
+        "th": "ทุเรียนลูกงามที่แม่คุณแกะเอง มีป้าย \"ลูกสะใภ้ลูกเขยลด 20%\"",
+        "en": "A splendid durian opened by your mum. The tag says “20% off for future in-laws”."
+      }
+    }
+  ],
+  "s02-board-game-cafe-catfish": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.id-card",
+      "x": 22,
+      "y": 93,
+      "size": 9,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "บัตรประจำตัว",
+        "en": "Identity card"
+      },
+      "note": {
+        "th": "ป้ายนักวิ่งของคุณ ประเภท \"เดินชมวิว 1 กิโล\"",
+        "en": "Your runner’s tag. Category: “1 km scenic walk”."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.wristwatch-broken",
+      "x": 83,
+      "y": 93,
+      "size": 12,
+      "name": {
+        "th": "นาฬิกาข้อมือสายขาด",
+        "en": "Broken wristwatch"
+      },
+      "note": {
+        "th": "นาฬิกานับก้าว สายขาด ยอดวันนี้ 212 ก้าว ส่วนใหญ่ไปตู้เย็น",
+        "en": "A step counter with a torn strap. Today: 212 steps, mostly to the fridge."
+      }
+    }
+  ],
+  "s02-airport-forgotten-birthday": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.calendar-page",
+      "x": 80,
+      "y": 93,
+      "size": 12,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "ปฏิทินวงวันแดง",
+        "en": "Calendar with a red circle"
+      },
+      "note": {
+        "th": "ปฏิทินของภาคิน วงวันนี้ไว้ตั้งแต่ปีที่แล้ว เขียนว่า \"จะจำได้ไหมนะ\"",
+        "en": "Pakin’s calendar. Today was circled a year ago: “Will they remember?”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.cake-eaten",
+      "x": 19,
+      "y": 93,
+      "size": 12,
+      "name": {
+        "th": "เค้กโดนแอบกิน",
+        "en": "Cake with a bite missing"
+      },
+      "note": {
+        "th": "เค้กชิ้นสุดท้ายของร้าน แหว่งไปนิด แต่เทียนยังปักได้",
+        "en": "The shop’s last cake. A bit is missing, but a candle would still fit."
+      }
+    }
+  ],
+  "s02-concert-kiss-cam-wrong-couple": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.ticket-stub",
+      "x": 20,
+      "y": 93,
+      "size": 9,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "หางตั๋ว",
+        "en": "Ticket stub"
+      },
+      "note": {
+        "th": "ตั๋วที่นั่งติดกัน ออกในชื่อเพื่อน ไม่ใช่ชื่อคุณ",
+        "en": "A ticket for the next seat, booked in your friend’s name, not yours."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.pill-bottle",
+      "x": 83,
+      "y": 93,
+      "size": 11,
+      "name": {
+        "th": "ขวดยา",
+        "en": "Pill bottle"
+      },
+      "note": {
+        "th": "ขวดวิตามินของยาย ฉลากเขียน \"กินก่อนไปคอนเสิร์ต\"",
+        "en": "Grandma’s vitamins. The label says “Take before concerts”."
+      }
+    }
+  ],
+  "s03-r301-robot-demo-crash": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.usb-drive",
+      "x": 22,
+      "y": 93,
+      "size": 4,
+      "name": {
+        "th": "แฟลชไดรฟ์",
+        "en": "Memory stick"
+      },
+      "note": {
+        "th": "แฟลชไดรฟ์ \"โค้ดล่าสุดจริงๆ_แก้แล้ว_ห้ามลบ\" ข้างในว่างเปล่า",
+        "en": "A drive labelled “code_FINAL_really_do_not_delete”. It is empty."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.notebook",
+      "x": 82,
+      "y": 93,
+      "size": 10,
+      "as": "paper",
+      "name": {
+        "th": "สมุดจดนักสืบ",
+        "en": "Detective's notebook"
+      },
+      "note": {
+        "th": "สมุดของอาจารย์แพ \"ให้ A คนที่กล้าบอกว่าพังเพราะตัวเอง\"",
+        "en": "Professor Pae’s notebook: “An A for whoever dares to say it was their fault.”"
+      }
+    }
+  ],
+  "s03-warden-raid-mookata": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.mookata",
+      "x": 18,
+      "y": 93,
+      "size": 12,
+      "name": {
+        "th": "กระทะหมูกระทะ",
+        "en": "Barbecue pan"
+      },
+      "note": {
+        "th": "กระทะใต้เตียง ถ่านยังแดง หมูสามชั้นเหลือสามชิ้น พอดีสำหรับคนที่เพิ่มมาหนึ่งคน",
+        "en": "The grill under the bed, coals still red. Three slices left, just enough for one more guest."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.photo-frame",
+      "x": 77,
+      "y": 93,
+      "size": 11,
+      "name": {
+        "th": "กรอบรูปคู่",
+        "en": "Framed photo of two"
+      },
+      "note": {
+        "th": "รูปหลานป้าเจี๊ยบที่เรียนอยู่เมืองนอก หลังรูปเขียนว่า \"คิดถึงหมูกระทะยาย\"",
+        "en": "Auntie Jeab’s grandkid, studying abroad. On the back: “I miss your barbecue, Grandma.”"
+      }
+    }
+  ],
+  "s03-exam-hall-palm-notes": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.receipt",
+      "x": 83,
+      "y": 93,
+      "size": 8,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "ใบเสร็จ",
+        "en": "Receipt"
+      },
+      "note": {
+        "th": "ใบเสร็จตลาดของแม่ \"ไข่ 2 แผง\" ตรงกับเลขบนฝ่ามือคุณเป๊ะ",
+        "en": "Your mum’s market receipt: “2 trays of eggs”. Exactly what is on your palm."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.exam-paper",
+      "x": 17,
+      "y": 93,
+      "size": 8,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "กระดาษข้อสอบ",
+        "en": "Exam paper"
+      },
+      "note": {
+        "th": "เฉลยข้อสอบที่หลุด ซ่อนในหนังสือที่คุณยืมเมื่อวาน แต่ลายมือไม่ใช่ของคุณ",
+        "en": "The leaked answers, hidden in the book you borrowed yesterday. Not your handwriting, though."
+      }
+    }
+  ],
+  "s03-dorm-kitchen-smart-kettle": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.sticky-notes",
+      "x": 21,
+      "y": 93,
+      "size": 6,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "กระดาษโน้ต",
+        "en": "Sticky notes"
+      },
+      "note": {
+        "th": "กระดาษหน้าตู้เย็นของพลอย \"คดีนมหายครั้งที่ 5 ใกล้ได้ตัวแล้ว\"",
+        "en": "Ploy’s notes on the fridge: “Missing milk, case 5. I am getting close.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.megaphone",
+      "x": 81,
+      "y": 93,
+      "size": 14,
+      "name": {
+        "th": "โทรโข่ง",
+        "en": "Megaphone"
+      },
+      "note": {
+        "th": "โทรโข่งหน่วยดับเพลิง มีกาวติดชื่อหอคุณไว้ถาวร",
+        "en": "The fire crew’s megaphone, with your dorm’s name glued on for good."
+      }
+    }
+  ],
+  "s03-canteen-confession-admin": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.boba",
+      "x": 20,
+      "y": 93,
+      "size": 10,
+      "name": {
+        "th": "ชานมไข่มุก",
+        "en": "Milk tea with pearls"
+      },
+      "note": {
+        "th": "แก้วชานมเหลือแต่น้ำแข็ง วางตรงที่แอดมินเพจโพสต์รูปเมื่อเช้า",
+        "en": "A boba cup with only ice left, right where the page’s photo was taken this morning."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.sticky-notes",
+      "x": 80,
+      "y": 93,
+      "size": 6,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "กระดาษโน้ต",
+        "en": "Sticky notes"
+      },
+      "note": {
+        "th": "กระดาษของดีเจมินท์ \"รหัสเพจ อย่าให้ใครรู้\" อ้าว มินท์ก็มีรหัส",
+        "en": "DJ Mint’s notes: “Page password, tell no one.” So Mint has it too."
+      }
+    }
+  ],
+  "s03-library-whisper-ghost": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.calendar-page",
+      "x": 20,
+      "y": 93,
+      "size": 12,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "ปฏิทินวงวันแดง",
+        "en": "Calendar with a red circle"
+      },
+      "note": {
+        "th": "ยอดคนยืมหนังสือเดือนนี้ วงแดงไว้ \"3 คน รวมบรรณารักษ์\"",
+        "en": "This month’s borrowers, circled in red: “3, including the librarian”."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.scratches",
+      "x": 80,
+      "y": 93,
+      "size": 14,
+      "flat": true,
+      "name": {
+        "th": "รอยข่วน",
+        "en": "Scratches"
+      },
+      "note": {
+        "th": "รอยข่วนบนประตู เล็กมาก สูงจากพื้นแค่คืบเดียว ผีตัวเท่าแมว",
+        "en": "Scratches on the door. Tiny, a hand above the floor. A ghost the size of a cat."
+      }
+    }
+  ],
+  "s03-graduation-gown-mixup": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.alarm-clock",
+      "x": 81,
+      "y": 93,
+      "size": 12,
+      "name": {
+        "th": "นาฬิกาปลุก",
+        "en": "Alarm clock"
+      },
+      "note": {
+        "th": "นาฬิกาของพี่ต่อ ตั้งปลุกทุก 4 นาที ป้าย \"ช้าไม่ได้ ผิดคนค่อยว่ากัน\"",
+        "en": "Tor’s alarm, set for every four minutes: “Never late. Wrong person? Later.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.trophy",
+      "x": 20,
+      "y": 93,
+      "size": 12,
+      "name": {
+        "th": "ถ้วยรางวัล",
+        "en": "Trophy"
+      },
+      "note": {
+        "th": "ถ้วยเหรียญทองตัวจริง ชื่อที่สลักสะกดคล้ายคุณมาก ต่างกันตัวเดียว",
+        "en": "The real gold medal trophy. The name on it is one letter away from yours."
+      }
+    }
+  ],
+  "s03-sports-day-mascot-head": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.fried-chicken",
+      "x": 19,
+      "y": 93,
+      "size": 10,
+      "name": {
+        "th": "ไก่ทอดถังใหญ่",
+        "en": "Bucket of fried chicken"
+      },
+      "note": {
+        "th": "ถังไก่ทอดซ่อนในล็อกเกอร์กัปตันเต้ มีป้าย \"ห้ามบอกโค้ช\"",
+        "en": "A bucket of fried chicken in Captain Tae’s locker: “Do not tell Coach.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.microphone",
+      "x": 79,
+      "y": 93,
+      "size": 14,
+      "name": {
+        "th": "ไมโครโฟน",
+        "en": "Microphone"
+      },
+      "note": {
+        "th": "ไมค์ศึกตัดสิน มีคนจองคิวเพลงคู่ไว้ให้คุณกับเต้แล้ว",
+        "en": "The deciding microphone. Somebody has already queued a duet for you and Tae."
+      }
+    }
+  ],
+  "s03-scholarship-volunteer-hours": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.clipboard",
+      "x": 79,
+      "y": 93,
+      "size": 11,
+      "as": "paper",
+      "name": {
+        "th": "แฟ้มคนไข้",
+        "en": "Patient chart"
+      },
+      "note": {
+        "th": "แฟ้มของ ดร.กวิน \"ผู้สมัครที่แก้ตัวเลขเอง ให้ทุนทันที\" ยังไม่มีชื่อใคร",
+        "en": "Dr. Kawin’s file: “Whoever corrects their own number gets it.” No name yet."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.sword",
+      "x": 22,
+      "y": 90,
+      "size": 28,
+      "name": {
+        "th": "ดาบอัศวิน",
+        "en": "Knight's sword"
+      },
+      "note": {
+        "th": "ดาบไม้ลิเกที่ลุงหวังกำลังซ่อม มีลายเซ็นคุณตรงด้าม แปลว่าเคยมาช่วยจริงครั้งหนึ่ง",
+        "en": "The prop sword Uncle Wang is mending. Your signature is on the hilt, so you did help. Once."
+      }
+    }
+  ],
+  "s03-freshy-night-code-senior": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.envelope-sealed",
+      "x": 81,
+      "y": 93,
+      "size": 8,
+      "as": "paper",
+      "name": {
+        "th": "ซองปิดผนึก",
+        "en": "Sealed envelope"
+      },
+      "note": {
+        "th": "จดหมายของภูผา \"พี่รหัส ผมไม่ได้อยากได้ของ ผมอยากรู้ว่าพี่เป็นใคร\"",
+        "en": "Phupha’s letter: “I never wanted presents. I just want to know who you are.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.cardboard-boxes",
+      "x": 19,
+      "y": 90,
+      "size": 28,
+      "name": {
+        "th": "กล่องลังกองโต",
+        "en": "Stack of boxes"
+      },
+      "note": {
+        "th": "กล่องของขวัญ 52 กล่องบนเวที ลายมือคนให้ไม่ใช่ของคุณสักกล่อง",
+        "en": "Fifty-two gift boxes on stage. Not one of them in your handwriting."
+      }
+    }
+  ],
+  "s04-ceo-massage-chair-nap": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.receipt",
+      "x": 81,
+      "y": 93,
+      "size": 8,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "ใบเสร็จ",
+        "en": "Receipt"
+      },
+      "note": {
+        "th": "ใบเสร็จเก้าอี้นวด 189,000 บาท มีเขียนข้างๆ ว่า \"คุ้มไหมนะ\"",
+        "en": "The massage chair’s receipt: 189,000 baht. In the margin: “Was it worth it?”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.laptop-open",
+      "x": 19,
+      "y": 93,
+      "size": 14,
+      "name": {
+        "th": "โน้ตบุ๊กเปิดค้าง",
+        "en": "Open laptop"
+      },
+      "note": {
+        "th": "จอเปิดกราฟเสียงกรนของคุณ 40 นาที ชื่อไฟล์ \"วาระที่ 1\"",
+        "en": "A chart of your snoring, 40 minutes long. File name: “Agenda item 1”."
+      }
+    }
+  ],
+  "s04-shark-pitch-ai-intern": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.coffee-spill",
+      "x": 67,
+      "y": 73,
+      "size": 10,
+      "name": {
+        "th": "กาแฟหก",
+        "en": "Spilt coffee"
+      },
+      "note": {
+        "th": "กาแฟแก้วที่เก้าของคนหลังม่าน ตัว AI ของคุณง่วงมาก",
+        "en": "The ninth coffee of whoever sits behind the curtain. Your AI is very sleepy."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.newspaper",
+      "x": 22,
+      "y": 93,
+      "size": 10,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "หนังสือพิมพ์เก่า",
+        "en": "Old newspaper"
+      },
+      "note": {
+        "th": "ข่าวเก่าของธัญญา \"สตาร์ทอัพแรกใช้คนพิมพ์แทนระบบทั้งปี แล้วรวย\"",
+        "en": "An old story about Thanya: “First startup ran on human typists for a year, then made a fortune.”"
+      }
+    }
+  ],
+  "s04-interview-receptionist-ceo": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.sticky-notes",
+      "x": 79,
+      "y": 93,
+      "size": 6,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "กระดาษโน้ต",
+        "en": "Sticky notes"
+      },
+      "note": {
+        "th": "โน้ตที่โต๊ะประชาสัมพันธ์ \"คนที่ยอมรับจุดอ่อน ให้ผ่าน\" ลายมือแพงผิดปกติ",
+        "en": "Notes at reception: “Whoever admits a weakness gets through.” Suspiciously expensive handwriting."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.id-card",
+      "x": 21,
+      "y": 93,
+      "size": 9,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "บัตรประจำตัว",
+        "en": "Identity card"
+      },
+      "note": {
+        "th": "บัตรของคุณกนกวรรณ ตำแหน่ง \"ซีอีโอ\" ไม่ใช่ประชาสัมพันธ์",
+        "en": "Khun Kanokwan’s card. Title: CEO. Not receptionist."
+      }
+    }
+  ],
+  "s04-reply-all-haircut-roast": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.mirror-cracked",
+      "x": 17,
+      "y": 93,
+      "size": 14,
+      "name": {
+        "th": "กระจกร้าว",
+        "en": "Cracked mirror"
+      },
+      "note": {
+        "th": "กระจกที่บอสส่องเมื่อเช้า ร้าวแล้ว มีสติกเกอร์สับปะรดติดอยู่",
+        "en": "The mirror the boss used this morning. Cracked. Somebody stuck a pineapple on it."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.calendar-page",
+      "x": 79,
+      "y": 93,
+      "size": 12,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "ปฏิทินวงวันแดง",
+        "en": "Calendar with a red circle"
+      },
+      "note": {
+        "th": "ปฏิทินบอส วงวันนี้ \"พิตช์ลูกค้าใหญ่ ห้ามดูตลก\"",
+        "en": "The boss’s calendar, today circled: “Big pitch. Must not look funny.”"
+      }
+    }
+  ],
+  "s04-q4-deck-cat-memes": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.usb-drive",
+      "x": 77,
+      "y": 93,
+      "size": 4,
+      "name": {
+        "th": "แฟลชไดรฟ์",
+        "en": "Memory stick"
+      },
+      "note": {
+        "th": "แฟลชไดรฟ์รูปอุ้งเท้าแมว มีสองโฟลเดอร์ \"งาน\" กับ \"งานจริง\" อันหลังมีแต่แมว",
+        "en": "A drive with two folders: “work” and “real work”. The second one is all cats."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.comb-hair",
+      "x": 23,
+      "y": 93,
+      "size": 8,
+      "name": {
+        "th": "หวีติดเส้นผมยาว",
+        "en": "Comb with long hair"
+      },
+      "note": {
+        "th": "หวีของคุณรัชนี ติดขนแมวสีส้มเต็มเลย",
+        "en": "Khun Ratchanee’s comb, full of ginger cat hair."
+      }
+    }
+  ],
+  "s04-rooftop-headhunter-whistleblower": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.phone-cracked",
+      "x": 78,
+      "y": 93,
+      "size": 7,
+      "as": "phone",
+      "name": {
+        "th": "มือถือจอแตก",
+        "en": "Cracked phone"
+      },
+      "note": {
+        "th": "มือถือคุณ แชตกับคนหางานเปิดค้าง เวลา 14:05 ตรงกับตอนที่เกิดเรื่องพอดี",
+        "en": "Your phone, still on the headhunter chat, 14:05. Exactly when it happened."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.case-file",
+      "x": 17,
+      "y": 93,
+      "size": 10,
+      "as": "paper",
+      "name": {
+        "th": "แฟ้มคดี",
+        "en": "Case file"
+      },
+      "note": {
+        "th": "แฟ้มของ ผอ.ปกรณ์ ขาดหน้าเดียว \"พยานที่ตรวจสอบได้\"",
+        "en": "Director Pakorn’s file. One page is missing: “a witness we can verify”."
+      }
+    }
+  ],
+  "s04-exit-interview-fake-offer": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.shredded-paper",
+      "x": 80,
+      "y": 93,
+      "size": 10,
+      "name": {
+        "th": "ถังกระดาษที่ถูกย่อย",
+        "en": "Shredded paper"
+      },
+      "note": {
+        "th": "เศษกระดาษในถัง ต่อได้ว่า \"ขอขึ้นเงินเดือนให้น้อง ครั้งที่ 3 จินดา\"",
+        "en": "Shreds in the bin. Put together: “Asking for their raise, third time. Jinda.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.contract",
+      "x": 20,
+      "y": 93,
+      "size": 10,
+      "as": "paper",
+      "name": {
+        "th": "สัญญา",
+        "en": "Contract"
+      },
+      "note": {
+        "th": "ใบข้อเสนองานที่คุณพิมพ์เองเมื่อคืน หมึกยังไม่แห้งดี",
+        "en": "The job offer you printed yourself last night. The ink is barely dry."
+      }
+    }
+  ],
+  "s04-sick-day-football-referee": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.contract",
+      "x": 81,
+      "y": 93,
+      "size": 10,
+      "as": "paper",
+      "name": {
+        "th": "สัญญา",
+        "en": "Contract"
+      },
+      "note": {
+        "th": "ใบลาป่วยไส้ติ่งอักเสบ มีรอยหญ้าสนามฟุตบอลติดอยู่",
+        "en": "Your sick note for appendicitis. With grass from the football pitch on it."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.xray",
+      "x": 20,
+      "y": 93,
+      "size": 14,
+      "flat": true,
+      "name": {
+        "th": "ฟิล์มเอกซเรย์",
+        "en": "X-ray"
+      },
+      "note": {
+        "th": "ฟิล์มเอกซเรย์ มือปกติดีทุกนิ้ว หมอเขียนว่า \"ไส้ติ่งไม่ได้อยู่ตรงนี้\"",
+        "en": "An X-ray of a perfectly healthy hand. The doctor wrote: “This is not where the appendix is.”"
+      }
+    }
+  ],
+  "s04-year-end-raffle-rigged": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.ballot-box",
+      "x": 18,
+      "y": 93,
+      "size": 20,
+      "name": {
+        "th": "หีบโหวต",
+        "en": "Voting box"
+      },
+      "note": {
+        "th": "กล่องจับรางวัล มีช่องลับด้านข้าง และไม่ใช่ฝีมือคุณ",
+        "en": "The raffle box has a secret flap on the side. You did not make it."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.sticky-notes",
+      "x": 78,
+      "y": 93,
+      "size": 6,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "กระดาษโน้ต",
+        "en": "Sticky notes"
+      },
+      "note": {
+        "th": "สลากชื่อคุณสามใบ คนละลายมือกัน แปลว่ามีคนแอบเขียนให้",
+        "en": "Three slips with your name, in three handwritings. Somebody else wrote them."
+      }
+    }
+  ],
+  "s04-wfh-beach-boss-same-flight": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.laptop-open",
+      "x": 22,
+      "y": 93,
+      "size": 14,
+      "name": {
+        "th": "โน้ตบุ๊กเปิดค้าง",
+        "en": "Open laptop"
+      },
+      "note": {
+        "th": "โน้ตบุ๊กคุณ สถานะ \"กำลังประชุม\" ทรายเข้าไปในปุ่มแล้ว",
+        "en": "Your laptop. Status: “In a meeting”. There is sand under the keys."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.suitcase",
+      "x": 77,
+      "y": 93,
+      "size": 20,
+      "name": {
+        "th": "กระเป๋าเดินทาง",
+        "en": "Suitcase"
+      },
+      "note": {
+        "th": "กระเป๋าของหัวหน้าวรรณา ป้ายสายการบินบอกว่ามาถึงก่อนคุณสองวัน",
+        "en": "Boss Wanna’s suitcase. The tag says she arrived two days before you."
+      }
+    }
+  ],
+  "s05-golden-durian-trial": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.durian",
+      "x": 80,
+      "y": 93,
+      "size": 10,
+      "name": {
+        "th": "ทุเรียน",
+        "en": "Durian"
+      },
+      "note": {
+        "th": "ของกลาง เปลือกหนัก 3 กิโล เนื้อเหลือ 2 พู ตัวเลขในฟ้องไม่ตรงกันเลย",
+        "en": "The exhibit. Three kilos of husk, two segments left. The numbers in the charge do not add up."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.magnifier",
+      "x": 23,
+      "y": 93,
+      "size": 11,
+      "name": {
+        "th": "แว่นขยาย",
+        "en": "Magnifying glass"
+      },
+      "note": {
+        "th": "ส่องแล้วเห็นรอยฟันเล็กๆ บนหนาม คนไม่มีฟันแบบนี้",
+        "en": "Look closely: tiny tooth marks on the spikes. No human has teeth like that."
+      }
+    }
+  ],
+  "s05-condo-elevator-alibi": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.cctv-monitor",
+      "x": 18,
+      "y": 93,
+      "size": 16,
+      "name": {
+        "th": "จอกล้องวงจรปิด",
+        "en": "Security monitor"
+      },
+      "note": {
+        "th": "ภาพลิฟต์ 02:17 น. คนในภาพถือกล่องแบน ไม่ใช่พัสดุ",
+        "en": "Lift footage, 2:17 AM. Whoever that is carries a flat box, not a parcel."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.receipt",
+      "x": 78,
+      "y": 93,
+      "size": 8,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "ใบเสร็จ",
+        "en": "Receipt"
+      },
+      "note": {
+        "th": "ใบเสร็จพิซซ่าของป้าแพรว สั่งตอน 01:50 น. ถาดใหญ่",
+        "en": "Auntie Praew’s pizza receipt. Ordered at 1:50 AM. Large."
+      }
+    }
+  ],
+  "s05-hotel-lobby-pink-diamond": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.cake-eaten",
+      "x": 78,
+      "y": 93,
+      "size": 12,
+      "name": {
+        "th": "เค้กโดนแอบกิน",
+        "en": "Cake with a bite missing"
+      },
+      "note": {
+        "th": "เค้กวันเกิดคุณยาย แหว่งตรงที่เคยวางเพชรประดับพอดี",
+        "en": "Grandma’s birthday cake. The missing piece is exactly where the diamond used to sit."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.ring-box",
+      "x": 19,
+      "y": 93,
+      "size": 6,
+      "name": {
+        "th": "กล่องแหวน",
+        "en": "Ring box"
+      },
+      "note": {
+        "th": "กล่องเครื่องประดับของคุณยาย เปิดอยู่ มีครีมเค้กติดที่ฝา คุณยายเก็บเพชรไว้เองนี่นา",
+        "en": "Grandma’s jewellery box, open, with cake cream on the lid. She put the diamond away herself."
+      }
+    }
+  ],
+  "s05-noir-tape-betrayal": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.tape-recorder",
+      "x": 21,
+      "y": 93,
+      "size": 12,
+      "name": {
+        "th": "เครื่องอัดเทป",
+        "en": "Tape recorder"
+      },
+      "note": {
+        "th": "เทปหลักฐาน ข้างกล่องเขียนใหม่ว่า \"รวมเพลงลูกทุ่ง ชุด 2\" ลายมือคุณ",
+        "en": "The evidence tape, relabelled “Country Hits, vol. 2” in your handwriting."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.microphone",
+      "x": 83,
+      "y": 93,
+      "size": 14,
+      "name": {
+        "th": "ไมโครโฟน",
+        "en": "Microphone"
+      },
+      "note": {
+        "th": "ไมค์ตัวนี้อัดเสียงห้องข้างๆ ไว้ด้วย รวมถึงคนร้ายที่ร้องเพี้ยน",
+        "en": "This microphone picks up the next booth too, including a culprit who sings off-key."
+      }
+    }
+  ],
+  "s05-forensic-glitter-prank": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.flask",
+      "x": 19,
+      "y": 93,
+      "size": 12,
+      "name": {
+        "th": "ขวดทดลองเดือดปุดๆ",
+        "en": "Bubbling flask"
+      },
+      "note": {
+        "th": "ขวดน้ำยาสีเขียว ฉลากซ้อนสองชั้น ชั้นล่างเขียนว่า \"กลิตเตอร์\"",
+        "en": "A flask with two labels, one over the other. The lower one says “glitter”."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.mirror-cracked",
+      "x": 82,
+      "y": 93,
+      "size": 14,
+      "name": {
+        "th": "กระจกร้าว",
+        "en": "Cracked mirror"
+      },
+      "note": {
+        "th": "กระจกหลังเวทีของหมอปฐวี มีโน้ต \"วันนี้ต้องออกทีวีให้หล่อ\"",
+        "en": "Dr. Pathawee’s dressing mirror. The note says “Look great on TV today”."
+      }
+    }
+  ],
+  "s05-photobomb-small-claims": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.instant-camera",
+      "x": 77,
+      "y": 93,
+      "size": 10,
+      "name": {
+        "th": "กล้องโพลารอยด์",
+        "en": "Instant camera"
+      },
+      "note": {
+        "th": "รูปที่เป็นคดี ข้างหลังมินตรามีคนถือปลาหมึกย่าง 13 คน ไม่ใช่แค่คุณ",
+        "en": "The photo in question. Thirteen people with grilled squid behind Mintra, not just you."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.map-folded",
+      "x": 18,
+      "y": 93,
+      "size": 12,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "แผนที่ปักหมุด",
+        "en": "Map with a pin"
+      },
+      "note": {
+        "th": "แผนที่ปลาหมึกย่างทั้งตลาดของผู้พิพากษา ปักหมุดไว้ร้านเดียว",
+        "en": "The judge’s own map of the market’s squid stalls. Only one is pinned."
+      }
+    }
+  ],
+  "s05-sleeper-train-sticky-rice": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.lunch-tray",
+      "x": 17,
+      "y": 93,
+      "size": 6,
+      "name": {
+        "th": "ถาดข้าวโรงอาหาร",
+        "en": "Canteen tray"
+      },
+      "note": {
+        "th": "ถาดอาหารบนรถไฟ ช่องของหวานว่างเปล่า มีรอยช้อนสองคัน",
+        "en": "The train’s food tray. The dessert corner is empty, with marks of two spoons."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.suitcase",
+      "x": 81,
+      "y": 93,
+      "size": 20,
+      "name": {
+        "th": "กระเป๋าเดินทาง",
+        "en": "Suitcase"
+      },
+      "note": {
+        "th": "กระเป๋าไม่มีป้ายชื่อ กลิ่นกะทิแรงมาก ไม่มีใครยอมรับว่าเป็นเจ้าของ",
+        "en": "A suitcase without a name tag. It reeks of coconut milk, and nobody will claim it."
+      }
+    }
+  ],
+  "s05-principal-toupee-case": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.comb-hair",
+      "x": 77,
+      "y": 93,
+      "size": 8,
+      "name": {
+        "th": "หวีติดเส้นผมยาว",
+        "en": "Comb with long hair"
+      },
+      "note": {
+        "th": "หวีของ ผอ. มีเส้นผมสีดำยาวเท่ากันทุกเส้น ผมจริงไม่เป็นแบบนี้",
+        "en": "The principal’s comb. Every hair on it is the same length. Real hair is not like that."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.footprints",
+      "x": 17,
+      "y": 93,
+      "size": 8,
+      "flat": true,
+      "name": {
+        "th": "รอยเท้าเปื้อนโคลน",
+        "en": "Muddy footprints"
+      },
+      "note": {
+        "th": "รอยเท้าเดินเลี่ยงเสาประตูไป ไม่มีใครปีน แปลว่าของขึ้นไปทางอากาศ",
+        "en": "The footprints go round the goalpost. Nobody climbed it, so the thing got up there by air."
+      }
+    }
+  ],
+  "s05-forty-onigiri-interrogation": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.cctv-monitor",
+      "x": 22,
+      "y": 93,
+      "size": 16,
+      "name": {
+        "th": "จอกล้องวงจรปิด",
+        "en": "Security monitor"
+      },
+      "note": {
+        "th": "กล้องร้านตอนตีสอง เห็นหางหลายหางเดินผ่านชั้นข้าวปั้น",
+        "en": "The shop’s camera at 2 AM. Several tails go past the rice ball shelf."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.sticky-notes",
+      "x": 80,
+      "y": 93,
+      "size": 6,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "กระดาษโน้ต",
+        "en": "Sticky notes"
+      },
+      "note": {
+        "th": "โน้ตของจ่าสมปอง \"ใส่หมวก = ดุ ถอดหมวก = ใจดี อย่าสับสนอีก\"",
+        "en": "Sergeant Sompong’s notes: “Cap on = mean. Cap off = nice. Do NOT mix up again.”"
+      }
+    }
+  ],
+  "s05-supreme-excuse-tribunal": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.exam-paper",
+      "x": 23,
+      "y": 93,
+      "size": 8,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "กระดาษข้อสอบ",
+        "en": "Exam paper"
+      },
+      "note": {
+        "th": "ผลสอบ ป.4 ที่คุณซ่อนไว้ใต้เตียง มีคนรีดจนเรียบแล้วเก็บไว้ยี่สิบปี",
+        "en": "The school report you hid under the bed. Somebody ironed it flat and kept it for twenty years."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.photo-frame",
+      "x": 77,
+      "y": 93,
+      "size": 11,
+      "name": {
+        "th": "กรอบรูปคู่",
+        "en": "Framed photo of two"
+      },
+      "note": {
+        "th": "รูปคุณกับแม่ หลังรูปเขียน \"โกหกไม่เก่งเลยลูกฉัน น่ารักดี\"",
+        "en": "You and your mum. On the back: “Terrible liar, my child. So sweet.”"
+      }
+    }
+  ],
+  "s06-condo-floor-13-elevator": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.newspaper",
+      "x": 80,
+      "y": 93,
+      "size": 10,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "หนังสือพิมพ์เก่า",
+        "en": "Old newspaper"
+      },
+      "note": {
+        "th": "ข่าวคอนโดข้างๆ \"ข่าวผีทำราคาตก 30%\" ป้าแต๋วขีดเส้นใต้สามรอบ",
+        "en": "News from the condo next door: “Ghost rumours cut prices by 30%”. Auntie Taew underlined it three times."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.spirit-house",
+      "x": 18,
+      "y": 90,
+      "size": 42,
+      "name": {
+        "th": "ศาลเจ้าที่",
+        "en": "Spirit house"
+      },
+      "note": {
+        "th": "ศาลจิ๋วบนดาดฟ้า มีขนแมวสามสี กับชามข้าวเขียนชื่อคุณ",
+        "en": "A tiny shrine on the roof, with cat hair in three colours and a food bowl with your name on it."
+      }
+    }
+  ],
+  "s06-haunted-school-night-dare": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.diary",
+      "x": 78,
+      "y": 93,
+      "size": 8,
+      "as": "paper",
+      "name": {
+        "th": "ไดอารี่มีกุญแจ",
+        "en": "Locked diary"
+      },
+      "note": {
+        "th": "ไดอารี่ครูสมศรีสมัยเรียน \"คืนนี้ท้าเพื่อนเข้าตึกเก่า ถ้าโดนจับจะแถว่าลืมสมุด\"",
+        "en": "Teacher Somsri’s school diary: “Daring everyone into the old building tonight. If caught: forgot my notebook.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.padlock-broken",
+      "x": 18,
+      "y": 93,
+      "size": 10,
+      "name": {
+        "th": "แม่กุญแจพัง",
+        "en": "Broken padlock"
+      },
+      "note": {
+        "th": "กุญแจห้อง ผอ. ถูกไขจากข้างใน มีคนแอบมาซ้อมดนตรีทุกคืน",
+        "en": "The principal’s lock was opened from the inside. Somebody comes to practise music every night."
+      }
+    }
+  ],
+  "s06-dorm-ghost-roll-call": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.case-file",
+      "x": 20,
+      "y": 93,
+      "size": 10,
+      "as": "paper",
+      "name": {
+        "th": "แฟ้มคดี",
+        "en": "Case file"
+      },
+      "note": {
+        "th": "สมุดเช็กชื่อปี 2530 เปียกฝน ช่องสุดท้ายว่าง ชื่อ \"สมจีด\" ไม่เคยถูกขาน",
+        "en": "The rain-soaked roll book of 1987. The last box is empty: “Somjeed” was never called."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.candle-red",
+      "x": 78,
+      "y": 93,
+      "size": 12,
+      "name": {
+        "th": "เทียนแดง",
+        "en": "Red candle"
+      },
+      "note": {
+        "th": "เทียนที่จุดเองทุกตีหนึ่ง ใต้เทียนมีกฎหอปี 2530 ข้อ 1 \"อย่าลืมกัน\"",
+        "en": "A candle that lights itself every night. Under it, the dorm rules of 1987. Rule 1: “Do not forget each other.”"
+      }
+    }
+  ],
+  "s06-temple-monk-fake-medium": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.holy-water",
+      "x": 81,
+      "y": 93,
+      "size": 10,
+      "name": {
+        "th": "ขันน้ำมนต์",
+        "en": "Bowl of holy water"
+      },
+      "note": {
+        "th": "ขันน้ำมนต์ของหลวงพี่ตุ้ม มีป้าย \"เติมบุญได้ ไม่บอกเลขหวย\"",
+        "en": "Brother Tum’s holy water. The sign says “Merit yes, lottery numbers no”."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.flashlight",
+      "x": 18,
+      "y": 93,
+      "size": 11,
+      "name": {
+        "th": "ไฟฉาย",
+        "en": "Torch"
+      },
+      "note": {
+        "th": "ไฟฉายข้างตู้ไฟงานวัด ฟิวส์ขาดเพราะตู้ลำโพง ไม่ใช่เพราะผีโกรธ",
+        "en": "A torch by the fair’s fuse box. The speakers blew the fuse, not an angry spirit."
+      }
+    }
+  ],
+  "s06-2am-store-ghost-customer": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.cctv-monitor",
+      "x": 80,
+      "y": 93,
+      "size": 16,
+      "name": {
+        "th": "จอกล้องวงจรปิด",
+        "en": "Security monitor"
+      },
+      "note": {
+        "th": "กล้อง 02:00:13 ประตูเปิดเอง ลิ้นชักเก็บเงินเปิดเอง แต่คุณยืนพนมมืออยู่คนเดียว",
+        "en": "Camera, 02:00:13. The door opens by itself, the till opens by itself, and you stand there praying alone."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.red-drink-offering",
+      "x": 19,
+      "y": 93,
+      "size": 15,
+      "name": {
+        "th": "น้ำแดงปักหลอด",
+        "en": "Red syrup offering"
+      },
+      "note": {
+        "th": "น้ำแดงที่ขายไปเมื่อคืน วางอยู่หน้าศาลปากซอย หลอดยังมีฟอง",
+        "en": "The red soda you sold last night, standing at the shrine in the alley. The straw still has bubbles."
+      }
+    }
+  ],
+  "s06-hospital-night-escape": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.noodle-cup",
+      "x": 22,
+      "y": 93,
+      "size": 8,
+      "name": {
+        "th": "ถ้วยบะหมี่",
+        "en": "Noodle cup"
+      },
+      "note": {
+        "th": "บะหมี่ถ้วยของหัวหน้าพยาบาล เส้นอืดแล้ว ยังไม่ได้กินสักคำ",
+        "en": "The head nurse’s noodles, gone soggy. Not a single bite taken."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.wheelchair",
+      "x": 78,
+      "y": 90,
+      "size": 36,
+      "name": {
+        "th": "รถเข็นว่าง",
+        "en": "Empty wheelchair"
+      },
+      "note": {
+        "th": "รถเข็นของโรงพยาบาล จอดหน้าแผงลูกชิ้น ผ้าเบรกเย็นเฉียบ",
+        "en": "A hospital wheelchair parked at the meatball stall. The brakes are ice cold."
+      }
+    }
+  ],
+  "s06-sleeper-train-berth-13": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.notebook",
+      "x": 18,
+      "y": 93,
+      "size": 10,
+      "as": "paper",
+      "name": {
+        "th": "สมุดจดนักสืบ",
+        "en": "Detective's notebook"
+      },
+      "note": {
+        "th": "สมุดเรื่องเล่าผีของลุงประเสริฐ หน้าสุดท้ายว่าง \"คืนนี้ขอเรื่องดีๆ ให้หลานสักเรื่อง\"",
+        "en": "Uncle Prasert’s book of ghost stories. The last page is blank: “One good one for the grandkids tonight, please.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.ticket-stub",
+      "x": 78,
+      "y": 93,
+      "size": 9,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "หางตั๋ว",
+        "en": "Ticket stub"
+      },
+      "note": {
+        "th": "ตั๋วเตียง 13 ในชื่อคุณพิมพ์ใจ ถูกจองวันนี้ของทุกปี มา 40 ปีแล้ว",
+        "en": "A ticket for berth 13 in Khun Pimjai’s name, booked on this day every year for forty years."
+      }
+    }
+  ],
+  "s06-red-envelope-ghost-wedding": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.letter-crumpled",
+      "x": 23,
+      "y": 93,
+      "size": 8,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "จดหมายยับ",
+        "en": "Crumpled letter"
+      },
+      "note": {
+        "th": "จดหมายเปียกน้ำ \"อากง หนูไม่ได้อยากได้สามี หนูอยากให้อากงยิ้ม\"",
+        "en": "A soaked letter: “Grandpa, I don’t want a husband. I want to see you smile.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.photo-torn",
+      "x": 82,
+      "y": 93,
+      "size": 9,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "รูปถ่ายฉีกครึ่ง",
+        "en": "Torn photo"
+      },
+      "note": {
+        "th": "รูปอากงกับหลานสาวขาดครึ่ง มีคนพยายามต่อด้วยเทปหลายรอบ",
+        "en": "Grandpa and his granddaughter, torn in two. Somebody has tried to tape it together many times."
+      }
+    }
+  ],
+  "s06-river-spirit-foam-krathong": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.trash-bag",
+      "x": 78,
+      "y": 93,
+      "size": 20,
+      "name": {
+        "th": "ถุงขยะมีของโผล่",
+        "en": "Bulging rubbish bag"
+      },
+      "note": {
+        "th": "ถุงขยะที่คุณเก็บริมน้ำเมื่อเช้า ยังผูกปากอยู่ พรายน้ำคงไม่เห็น",
+        "en": "The rubbish you picked up by the river this morning. The spirit cannot have seen that."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.cloth-torn",
+      "x": 18,
+      "y": 93,
+      "size": 9,
+      "flat": true,
+      "name": {
+        "th": "เศษผ้าติดตะปู",
+        "en": "Torn cloth on a nail"
+      },
+      "note": {
+        "th": "ผ้าของแม่ค้าที่พันใบพัดเรือ เศษโฟมติดเต็ม สีเดียวกับกระทงคุณ",
+        "en": "A vendor’s cloth from the jammed propeller, full of foam. Same colour as your float."
+      }
+    }
+  ],
+  "s06-karaoke-ghost-fake-footage": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.instant-camera",
+      "x": 83,
+      "y": 93,
+      "size": 10,
+      "name": {
+        "th": "กล้องโพลารอยด์",
+        "en": "Instant camera"
+      },
+      "note": {
+        "th": "รูปที่ถ่ายไว้ก่อนตัดต่อ ข้างหลังคุณมีคนเพิ่มมาหนึ่งคนจริงๆ",
+        "en": "A photo from before you edited anything. There really is one extra person behind you."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.tv-static",
+      "x": 19,
+      "y": 93,
+      "size": 22,
+      "name": {
+        "th": "ทีวีจอซ่า",
+        "en": "Television with static"
+      },
+      "note": {
+        "th": "จอในสตูฯ ขึ้นชื่อเพลงของห้องเจ็ด \"คิวที่ 1 อรดา รอมา 20 ปี\"",
+        "en": "A studio screen shows room seven’s queue: “No. 1: Orada. Waiting 20 years.”"
+      }
+    }
+  ],
+  "s07-island-ration-sabotage": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.noodle-cup",
+      "x": 77,
+      "y": 93,
+      "size": 8,
+      "name": {
+        "th": "ถ้วยบะหมี่",
+        "en": "Noodle cup"
+      },
+      "note": {
+        "th": "ถ้วยบะหมี่เปล่า ซ่อนใต้ใบมะพร้าว ส้อมมีรอยฟันสองคน",
+        "en": "An empty noodle cup under a palm leaf. The fork has two people’s teeth marks."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.clipboard",
+      "x": 27,
+      "y": 77,
+      "size": 11,
+      "as": "paper",
+      "name": {
+        "th": "แฟ้มคนไข้",
+        "en": "Patient chart"
+      },
+      "note": {
+        "th": "บทของพิธีกรกฤต \"ถ้าเรตติ้งตก ให้มีคนเสียสละเพื่อเผ่า\"",
+        "en": "Host Krit’s script: “If ratings drop, somebody sacrifices themselves for the tribe.”"
+      }
+    }
+  ],
+  "s07-live-news-hot-mic": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.red-button",
+      "x": 20,
+      "y": 93,
+      "size": 10,
+      "name": {
+        "th": "ปุ่มแดงห้ามกด",
+        "en": "Red button"
+      },
+      "note": {
+        "th": "ปุ่มเปิดไมค์ ไฟแดงติดค้าง ช่างเขียนไว้ \"เสียตั้งแต่เมื่อวาน\"",
+        "en": "The microphone switch, stuck on red. The technician’s note: “Broken since yesterday.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.potion",
+      "x": 73,
+      "y": 77,
+      "size": 15,
+      "name": {
+        "th": "ขวดยาวิเศษ",
+        "en": "Potion"
+      },
+      "note": {
+        "th": "ยาดองสปอนเซอร์สูตรใหม่ รองประธานเองยังไม่กล้าเปิดฝา",
+        "en": "The sponsor’s new tonic. Even the vice president has not dared to open it."
+      }
+    }
+  ],
+  "s07-buzzer-bluff-million": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.buzzer",
+      "x": 27,
+      "y": 77,
+      "size": 14,
+      "name": {
+        "th": "ปุ่มกดตอบ",
+        "en": "Quiz buzzer"
+      },
+      "note": {
+        "th": "ปุ่มกด สปริงค้าง แค่หายใจใส่ก็ดังแล้ว ไม่ใช่ความผิดคุณ",
+        "en": "The buzzer’s spring is stuck. Breathing on it sets it off. Not your fault."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.bookshelf",
+      "x": 83,
+      "y": 90,
+      "size": 60,
+      "name": {
+        "th": "ชั้นหนังสือ",
+        "en": "Bookshelf"
+      },
+      "note": {
+        "th": "ชั้นหนังสืออ้างอิงของสตูฯ ทั้งหมดเป็นกล่องเปล่า ไม่มีใครเช็กได้หรอก",
+        "en": "The studio’s reference shelf. The books are empty boxes. Nobody can check a thing."
+      }
+    }
+  ],
+  "s07-night-market-spy-mission": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.walkie-talkie",
+      "x": 81,
+      "y": 93,
+      "size": 10,
+      "name": {
+        "th": "วิทยุสื่อสาร",
+        "en": "Walkie-talkie"
+      },
+      "note": {
+        "th": "วิทยุของกัปตันเป๊ก เปิดค้าง \"ใครขโมยขนมผม สารภาพมา ผมให้อภัย\"",
+        "en": "Captain Pek’s radio, left on: “Whoever took my snack, confess and I forgive you.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.bonfire",
+      "x": 22,
+      "y": 93,
+      "size": 22,
+      "name": {
+        "th": "กองไฟ",
+        "en": "Campfire"
+      },
+      "note": {
+        "th": "กองไฟกลางค่าย มีหยดน้ำจิ้มเป็นทางมาถึงกระเป๋าคุณ",
+        "en": "The camp fire. A trail of sweet chili sauce leads from it to your bag."
+      }
+    }
+  ],
+  "s07-cinema-spoiler-tribunal": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.ticket-stub",
+      "x": 43,
+      "y": 92,
+      "size": 9,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "หางตั๋ว",
+        "en": "Ticket stub"
+      },
+      "note": {
+        "th": "ตั๋วรอบสื่อ ที่นั่งคุณอยู่ข้างเครื่องเสียงพอดี ใครพูดเบาๆ ก็ออกลำโพงหมด",
+        "en": "Your press ticket. You sat right by the sound desk, where a whisper goes to every speaker."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.scroll",
+      "x": 83,
+      "y": 93,
+      "size": 15,
+      "as": "paper",
+      "name": {
+        "th": "ม้วนคัมภีร์",
+        "en": "Scroll"
+      },
+      "note": {
+        "th": "บทหนังฉบับจริง ตอนจบไม่เหมือนที่คุณพูดเลยสักนิด",
+        "en": "The real script. The ending is nothing like what you said."
+      }
+    }
+  ],
+  "s07-green-light-sneeze": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.clipboard",
+      "x": 27,
+      "y": 77,
+      "size": 11,
+      "as": "paper",
+      "name": {
+        "th": "แฟ้มคนไข้",
+        "en": "Patient chart"
+      },
+      "note": {
+        "th": "กติกาหน้า 19 \"ห้ามก้าวไปข้างหน้า\" ไม่มีคำว่าจามสักคำ",
+        "en": "Rule book, page 19: “No stepping forward.” Not a word about sneezing."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.cloth-torn",
+      "x": 81,
+      "y": 93,
+      "size": 9,
+      "flat": true,
+      "name": {
+        "th": "เศษผ้าติดตะปู",
+        "en": "Torn cloth on a nail"
+      },
+      "note": {
+        "th": "ผ้าเช็ดหน้าฝุ่นเต็มที่ทีมงานแจกให้คุณเอง ก่อนไฟเขียวหนึ่งนาที",
+        "en": "The dusty handkerchief. The crew handed it to you a minute before the green light."
+      }
+    }
+  ],
+  "s07-weather-forecast-prop": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.mortar",
+      "x": 18,
+      "y": 93,
+      "size": 10,
+      "name": {
+        "th": "ครกส้มตำ",
+        "en": "Papaya salad mortar"
+      },
+      "note": {
+        "th": "ครกส้มตำใต้โต๊ะ บก.วิจิตร พริกยังสดอยู่",
+        "en": "A mortar under Chief Editor Wijit’s desk. The chillies are still fresh."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.receipt",
+      "x": 82,
+      "y": 93,
+      "size": 8,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "ใบเสร็จ",
+        "en": "Receipt"
+      },
+      "note": {
+        "th": "บิลส้มตำ 400 บาท จัดส่ง \"โต๊ะพยากรณ์อากาศ\" ผู้สั่งย่อว่า ว.",
+        "en": "A 400-baht somtam bill, delivered to “the weather desk”. Ordered by “W.”"
+      }
+    }
+  ],
+  "s07-survival-fire-lighter": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.trash-bag",
+      "x": 83,
+      "y": 93,
+      "size": 20,
+      "name": {
+        "th": "ถุงขยะมีของโผล่",
+        "en": "Bulging rubbish bag"
+      },
+      "note": {
+        "th": "ถุงขยะที่คุณเก็บในป่า หนักสองกิโล ไฟแช็กอันเดียวในนั้นดูเล็กไปเลย",
+        "en": "Two kilos of litter you collected in the forest. One lighter hardly matters."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.receipt",
+      "x": 23,
+      "y": 93,
+      "size": 8,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "ใบเสร็จ",
+        "en": "Receipt"
+      },
+      "note": {
+        "th": "ใบเสร็จไฟแช็กแมวสีชมพู ออกเมื่อยี่สิบนาทีก่อน มีคนซื้อสองอัน",
+        "en": "A receipt for a pink cat lighter, twenty minutes old. Somebody bought two."
+      }
+    }
+  ],
+  "s07-hidden-camera-food-critic": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.lunch-tray",
+      "x": 81,
+      "y": 93,
+      "size": 6,
+      "name": {
+        "th": "ถาดข้าวโรงอาหาร",
+        "en": "Canteen tray"
+      },
+      "note": {
+        "th": "ถาดข้าวผัดลดราคา 39 บาท เชฟก้องแอบกินไปแล้วครึ่งถาด",
+        "en": "The 39-baht fried rice. Chef Kong has secretly eaten half of it."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.notebook",
+      "x": 27,
+      "y": 77,
+      "size": 10,
+      "as": "paper",
+      "name": {
+        "th": "สมุดจดนักสืบ",
+        "en": "Detective's notebook"
+      },
+      "note": {
+        "th": "สมุดเชฟก้อง \"อาหารดีคืออาหารที่ทำเหมือนเดิมได้ทุกวัน\"",
+        "en": "Chef Kong’s notebook: “Good food is food you can make the same every day.”"
+      }
+    }
+  ],
+  "s07-alliance-mic-betrayal": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.phone-cracked",
+      "x": 73,
+      "y": 77,
+      "size": 7,
+      "as": "phone",
+      "name": {
+        "th": "มือถือจอแตก",
+        "en": "Cracked phone"
+      },
+      "note": {
+        "th": "มือถือคุณ ส่งแผนลงห้องรวม 23 คน แล้วกดไลก์ตัวเอง",
+        "en": "Your phone. You sent the plan to the main chat, 23 people, and then liked it yourself."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.envelope-sealed",
+      "x": 43,
+      "y": 92,
+      "size": 8,
+      "as": "paper",
+      "name": {
+        "th": "ซองปิดผนึก",
+        "en": "Sealed envelope"
+      },
+      "note": {
+        "th": "ซองของกัปตันพัฒน์ \"ถ้าใครปล่อยเหยื่อล่อคนทรยศ คนนั้นคือพันธมิตรจริง\"",
+        "en": "Captain Phat’s envelope: “Whoever baits the traitors is my real ally.”"
+      }
+    }
+  ],
+  "s08-fake-dentist-son-in-law": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.tweezers",
+      "x": 18,
+      "y": 93,
+      "size": 10,
+      "name": {
+        "th": "แหนบคีบเส้นผม",
+        "en": "Tweezers with a hair"
+      },
+      "note": {
+        "th": "แหนบถอนฟันน้ำนมของคุณพ่อ เก็บไว้ในกล่องกำมะหยี่ เขียนว่า \"ฝันร้าย\"",
+        "en": "The tweezers that took Dad’s milk teeth, kept in a velvet box marked “nightmare”."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.stethoscope",
+      "x": 81,
+      "y": 93,
+      "size": 11,
+      "name": {
+        "th": "หูฟังหมอ",
+        "en": "Stethoscope"
+      },
+      "note": {
+        "th": "หูฟังหมอ มีคนหยิบมาให้คุณ หมอฟันไม่ใช้อันนี้ ถ้ารับไปจะโป๊ะทันที",
+        "en": "A stethoscope, held out for you. Dentists do not use these. Take it and you are done."
+      }
+    }
+  ],
+  "s08-karaoke-bill-escape": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.trophy",
+      "x": 18,
+      "y": 93,
+      "size": 12,
+      "name": {
+        "th": "ถ้วยรางวัล",
+        "en": "Trophy"
+      },
+      "note": {
+        "th": "ถ้วยประกวดร้องเพลงของเจ๊ตุ๊กตา เพลง \"รักจางที่บางปะกง\" ปี 2538",
+        "en": "Auntie Tukta’s singing trophy, 1995, with the title of her winning song."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.money-bag",
+      "x": 81,
+      "y": 93,
+      "size": 11,
+      "name": {
+        "th": "ถุงเงิน",
+        "en": "Bag of money"
+      },
+      "note": {
+        "th": "ถุงเงินหน้าร้าน ข้างในมีบิล 8,900 ที่เจ๊ขีดฆ่าทิ้งไปแล้วครึ่งหนึ่ง",
+        "en": "The takings. Among them is your 8,900 bill, already half crossed out."
+      }
+    }
+  ],
+  "s08-werewolf-cafe-betrayal": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.role-culprit",
+      "x": 17,
+      "y": 93,
+      "size": 16,
+      "flat": true,
+      "name": {
+        "th": "ตราคนร้าย",
+        "en": "Culprit emblem"
+      },
+      "note": {
+        "th": "การ์ดหมาป่าของคุณ มุมพับ แปลว่ามีคนจำการ์ดนี้ได้ทุกตา",
+        "en": "Your werewolf card. The corner is bent, so somebody could tell it every round."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.photo-torn",
+      "x": 83,
+      "y": 93,
+      "size": 9,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "รูปถ่ายฉีกครึ่ง",
+        "en": "Torn photo"
+      },
+      "note": {
+        "th": "รูปแชมป์กับแก๊งอื่น ถูกฉีกแล้วต่อใหม่ ข้างหลังเขียน \"ไปฝึกมาสอนพวกเรา\"",
+        "en": "The winning photo with the other squad, torn and mended. On the back: “Training, so I can teach you lot.”"
+      }
+    }
+  ],
+  "s08-khaosan-sister-sighting": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.boba",
+      "x": 19,
+      "y": 93,
+      "size": 10,
+      "name": {
+        "th": "ชานมไข่มุก",
+        "en": "Milk tea with pearls"
+      },
+      "note": {
+        "th": "ชานมสองแก้วที่ผู้ชายคนนั้นถือรอ แก้วหนึ่งเขียนชื่อ \"ขิง\"",
+        "en": "One of the two teas that guy is holding. The cup says “Khing”."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.helmet",
+      "x": 78,
+      "y": 93,
+      "size": 11,
+      "name": {
+        "th": "หมวกกันน็อกถลอก",
+        "en": "Scratched helmet"
+      },
+      "note": {
+        "th": "หมวกวินใบเดียวที่เหลือ ข้างในเขียน \"ชมรมลีลาศผู้สูงวัย\"",
+        "en": "The last spare helmet. Inside: “Seniors’ Ballroom Dance Club”."
+      }
+    }
+  ],
+  "s08-foodcourt-crush-squad": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.thief-mask",
+      "x": 77,
+      "y": 93,
+      "size": 11,
+      "name": {
+        "th": "หน้ากากโจร",
+        "en": "Thief's mask"
+      },
+      "note": {
+        "th": "หน้ากากของแก๊งคุณ ตกอยู่หลังเสา คู่กับหน้ากากของแก๊งพีช",
+        "en": "Your squad’s disguise, dropped behind a pillar. Right next to one from Peach’s squad."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.ticket-stub",
+      "x": 43,
+      "y": 92,
+      "size": 9,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "หางตั๋ว",
+        "en": "Ticket stub"
+      },
+      "note": {
+        "th": "ตั๋วหนังแถวเดียวกันทั้งแถว 14 ใบ จองคนละแก๊ง เวลาเดียวกัน",
+        "en": "Fourteen tickets, one whole row, booked by two squads for the same show."
+      }
+    }
+  ],
+  "s08-grandma-dentures-canal": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.photo-frame",
+      "x": 23,
+      "y": 93,
+      "size": 11,
+      "name": {
+        "th": "กรอบรูปคู่",
+        "en": "Framed photo of two"
+      },
+      "note": {
+        "th": "รูปคุณตายิ้มปิดปาก หลังรูปเขียนว่า \"ฟันอยู่ในบ่อ ฝีมือยาย พ.ศ. 2517\"",
+        "en": "Grandpa smiling with his mouth shut. On the back: “Teeth in the well. Grandma’s doing, 1974.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.garland",
+      "x": 83,
+      "y": 93,
+      "size": 9,
+      "name": {
+        "th": "พวงมาลัย",
+        "en": "Flower garland"
+      },
+      "note": {
+        "th": "พวงมาลัยของคุณยาย มีฟันปลอมสำรองห่ออยู่ในใบตอง เผื่อหลานทำหาย",
+        "en": "Grandma’s garland. Tucked in it, spare dentures in a banana leaf, in case you lost the first."
+      }
+    }
+  ],
+  "s08-wedding-imaginary-fiance": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.photo-frame",
+      "x": 17,
+      "y": 93,
+      "size": 11,
+      "name": {
+        "th": "กรอบรูปคู่",
+        "en": "Framed photo of two"
+      },
+      "note": {
+        "th": "รูปคู่หมั้นในจินตนาการของป้าวรรณีเมื่อสี่สิบปีก่อน ตัดมาจากนิตยสาร",
+        "en": "Auntie Wannee’s own imaginary fiancé, forty years ago. Cut out of a magazine."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.ring-box",
+      "x": 77,
+      "y": 93,
+      "size": 6,
+      "name": {
+        "th": "กล่องแหวน",
+        "en": "Ring box"
+      },
+      "note": {
+        "th": "กล่องแหวนที่คุณยืมมา ป้ายราคายังอยู่ \"ตู้กาชาปอง 20 บาท\"",
+        "en": "The ring box you borrowed. The price tag is still on it: “Capsule toy, 20 baht”."
+      }
+    }
+  ],
+  "s08-sleeper-train-trip-fund": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.calculator",
+      "x": 21,
+      "y": 93,
+      "size": 10,
+      "name": {
+        "th": "เครื่องคิดเลข",
+        "en": "Calculator"
+      },
+      "note": {
+        "th": "เครื่องคิดเลขของนิว ตัวเลขเดิมกดซ้ำ 14 รอบ มีรอยน้ำตาบนปุ่มลบ",
+        "en": "New’s calculator. The same sum fourteen times, and a tear on the minus key."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.cardboard-boxes",
+      "x": 79,
+      "y": 90,
+      "size": 28,
+      "name": {
+        "th": "กล่องลังกองโต",
+        "en": "Stack of boxes"
+      },
+      "note": {
+        "th": "พัสดุที่ส่งผิดบ้าน ของพรีออเดอร์ที่คุณเอาเงินกองกลางไปซื้อ มาถึงแล้ว",
+        "en": "Parcels sent to the wrong house. The pre-order you paid for with the trip fund has arrived."
+      }
+    }
+  ],
+  "s08-fake-guardian-parent-night": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.notebook",
+      "x": 21,
+      "y": 93,
+      "size": 10,
+      "as": "paper",
+      "name": {
+        "th": "สมุดจดนักสืบ",
+        "en": "Detective's notebook"
+      },
+      "note": {
+        "th": "สมุดของครูมุก \"ผู้ปกครองข้าวตู ผูกเนกไทผิด แต่มาทุกครั้ง น่านับถือ\"",
+        "en": "Teacher Muk’s notebook: “Khaotu’s guardian can’t tie a tie, but always comes. Respect.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.first-aid",
+      "x": 80,
+      "y": 93,
+      "size": 12,
+      "name": {
+        "th": "กล่องปฐมพยาบาล",
+        "en": "First aid box"
+      },
+      "note": {
+        "th": "กล่องพยาบาลข้างสนาม เตรียมไว้ให้ \"วิ่งสามขา คู่ที่ 7\" คู่ของคุณ",
+        "en": "The first-aid box by the pitch, set aside for “three-legged race, pair 7”. Your pair."
+      }
+    }
+  ],
+  "s08-temple-fair-parent-summit": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.photo-strip",
+      "x": 83,
+      "y": 93,
+      "size": 9,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "รูปตู้สติกเกอร์",
+        "en": "Photo strip"
+      },
+      "note": {
+        "th": "รูปแม่อรสมัยวัยรุ่น ถ่ายที่งานวัด ลงวันที่คืนที่บอกยายว่า \"ไปติว\"",
+        "en": "Teenage Mum Orn at a temple fair, dated the night she told Grandma she was “studying”."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.microphone",
+      "x": 18,
+      "y": 93,
+      "size": 14,
+      "name": {
+        "th": "ไมโครโฟน",
+        "en": "Microphone"
+      },
+      "note": {
+        "th": "ไมค์ของลุงประกาศ มีคำถามข้อแรกแปะไว้ \"คืนวันศุกร์อยู่ที่ไหน\"",
+        "en": "Uncle Prakat’s microphone, with question one taped to it: “Where were you on Friday night?”"
+      }
+    }
+  ],
+  "s09-last-call-gate-c9": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.clipboard",
+      "x": 78,
+      "y": 93,
+      "size": 11,
+      "as": "paper",
+      "name": {
+        "th": "แฟ้มคนไข้",
+        "en": "Patient chart"
+      },
+      "note": {
+        "th": "แผนของหัวหน้าเจี๊ยบ \"แผน A ขึ้นเครื่อง แผน B... ยังไม่มีใครเสนอ\"",
+        "en": "Chief Jeab’s plan: “Plan A: board. Plan B: ...nobody has suggested one.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.sticky-notes",
+      "x": 18,
+      "y": 93,
+      "size": 6,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "กระดาษโน้ต",
+        "en": "Sticky notes"
+      },
+      "note": {
+        "th": "รายชื่อเพื่อนร่วมงาน 30 คน ที่ต้องนอนล็อบบี้ มีหัวใจข้างชื่อคุณอันเดียว จากหัวหน้า",
+        "en": "Thirty colleagues who have to sleep in the lobby. One heart, next to your name. From the boss."
+      }
+    }
+  ],
+  "s09-sleeper-train-bunk-swap": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.ticket-stub",
+      "x": 78,
+      "y": 93,
+      "size": 9,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "หางตั๋ว",
+        "en": "Ticket stub"
+      },
+      "note": {
+        "th": "ตั๋วคุณ เตียงบน 24 ไม่ใช่เตียงล่าง 23 พลาดไปหนึ่งเลขกับหนึ่งชั้น",
+        "en": "Your ticket: upper 24, not lower 23. One digit and one bunk off."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.lunch-tray",
+      "x": 18,
+      "y": 93,
+      "size": 6,
+      "name": {
+        "th": "ถาดข้าวโรงอาหาร",
+        "en": "Canteen tray"
+      },
+      "note": {
+        "th": "ข้าวเหนียวกับน้ำพริกหนุ่มของป้าแต้ว ตักเผื่อไว้อีกที่ แต่ไม่ยอมบอกว่าให้ใคร",
+        "en": "Auntie Taew’s sticky rice and chili dip. She made an extra portion and won’t say for whom."
+      }
+    }
+  ],
+  "s09-asok-rush-hour-tote": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.love-letter",
+      "x": 81,
+      "y": 93,
+      "size": 11,
+      "as": "paper",
+      "name": {
+        "th": "จดหมายรัก",
+        "en": "Love letter"
+      },
+      "note": {
+        "th": "การ์ดในกระเป๋าลายแมว \"ถึงคุณวรรณ ขอบคุณที่ให้โอกาสคนตอบสั้น\"",
+        "en": "A card from the cat tote: “Dear Ms. Wan, thank you for giving short answers a chance.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.case-file",
+      "x": 21,
+      "y": 93,
+      "size": 10,
+      "as": "paper",
+      "name": {
+        "th": "แฟ้มคดี",
+        "en": "Case file"
+      },
+      "note": {
+        "th": "แฟ้มผู้สมัครวันนี้ แผ่นบนสุดคือของคุณ ติดขนแมวหนึ่งเส้น",
+        "en": "Today’s applicants. Yours is on top, with one cat hair on it."
+      }
+    }
+  ],
+  "s09-moto-taxi-wedding-shortcut": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.motorbike",
+      "x": 18,
+      "y": 90,
+      "size": 32,
+      "name": {
+        "th": "มอเตอร์ไซค์",
+        "en": "Motorbike"
+      },
+      "note": {
+        "th": "มอไซค์พี่ 17 มีดอกไม้งานแต่งติดล้อ แปลว่าเคยใช้ทางลัดนี้มาแล้ว",
+        "en": "Driver 17’s motorbike has wedding flowers in the wheel. He has used this shortcut before."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.photo-strip",
+      "x": 80,
+      "y": 93,
+      "size": 9,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "รูปตู้สติกเกอร์",
+        "en": "Photo strip"
+      },
+      "note": {
+        "th": "รูปคุณกับแพรวสมัย ม.4 ข้างหลังเขียน \"สายทุกงาน แต่มาทุกงาน\"",
+        "en": "You and Praew in tenth grade. On the back: “Late to everything, never missed anything.”"
+      }
+    }
+  ],
+  "s09-flood-wfh-hero": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.thermometer-frost",
+      "x": 18,
+      "y": 93,
+      "size": 18,
+      "name": {
+        "th": "เทอร์โมมิเตอร์น้ำแข็งเกาะ",
+        "en": "Frosted thermometer"
+      },
+      "note": {
+        "th": "ปรอทที่คุณใช้ลาป่วย แช่ตู้เย็นผิดฝั่ง เลยได้ไข้ติดลบ",
+        "en": "The thermometer from your sick call. You put it in the freezer by mistake, so your fever is below zero."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.megaphone",
+      "x": 78,
+      "y": 93,
+      "size": 14,
+      "name": {
+        "th": "โทรโข่ง",
+        "en": "Megaphone"
+      },
+      "note": {
+        "th": "โทรโข่งที่คุณใช้เรียกคนขึ้นเรือ มีคนเขียนขอบคุณไว้เต็มเลย",
+        "en": "The megaphone you used to call people to the boat. It is covered in thank-yous."
+      }
+    }
+  ],
+  "s09-songkran-silom-alibi": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.phone-cracked",
+      "x": 19,
+      "y": 93,
+      "size": 7,
+      "as": "phone",
+      "name": {
+        "th": "มือถือจอแตก",
+        "en": "Cracked phone"
+      },
+      "note": {
+        "th": "มือถือในซองกันน้ำ แม่ส่งมาว่า \"ยายคิดถึงนะ\" เมื่อห้านาทีก่อน",
+        "en": "Your phone in its waterproof pouch. Mum, five minutes ago: “Grandma misses you.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.holy-water",
+      "x": 78,
+      "y": 93,
+      "size": 10,
+      "name": {
+        "th": "ขันน้ำมนต์",
+        "en": "Bowl of holy water"
+      },
+      "note": {
+        "th": "ขันเงินของยาย น้ำอบกลิ่นมะลิ เตรียมไว้ให้คุณรดคนแรก",
+        "en": "Grandma’s silver bowl with jasmine water. She kept the first turn for you."
+      }
+    }
+  ],
+  "s09-rainy-bus-stop-no-show": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.umbrella",
+      "x": 77,
+      "y": 90,
+      "size": 26,
+      "name": {
+        "th": "ร่มเปียกฝน",
+        "en": "Wet umbrella"
+      },
+      "note": {
+        "th": "ร่มที่คุณยืมมา กางค้างไว้สองชั่วโมง ฝั่งตรงข้ามถนน",
+        "en": "The umbrella you borrowed. It stood open for two hours, on the other side of the road."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.cctv-monitor",
+      "x": 21,
+      "y": 93,
+      "size": 16,
+      "name": {
+        "th": "จอกล้องวงจรปิด",
+        "en": "Security monitor"
+      },
+      "note": {
+        "th": "กล้องหน้าร้าน เห็นคุณเดินมาถึงประตูแล้วหันกลับ เจ็ดรอบ",
+        "en": "The café’s camera. You walk up to the door and turn back. Seven times."
+      }
+    }
+  ],
+  "s09-khaosan-fake-champion": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.notebook",
+      "x": 21,
+      "y": 93,
+      "size": 10,
+      "as": "paper",
+      "name": {
+        "th": "สมุดจดนักสืบ",
+        "en": "Detective's notebook"
+      },
+      "note": {
+        "th": "สมุดของลูคัส \"คนกล้าไม่ใช่คนชนะ คือคนที่ยังขึ้นเวทีทั้งที่กลัว\"",
+        "en": "Lukas’s notebook: “Brave is not winning. Brave is climbing in while scared.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.calendar-page",
+      "x": 79,
+      "y": 93,
+      "size": 12,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "ปฏิทินวงวันแดง",
+        "en": "Calendar with a red circle"
+      },
+      "note": {
+        "th": "ตารางชกคืนนี้ คู่ต่อสู้ของคุณอายุ 11 ขวบ แชมป์สามปีซ้อน",
+        "en": "Tonight’s card. Your opponent is 11 years old, champion three years running."
+      }
+    }
+  ],
+  "s09-loy-krathong-wish-paper": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.scroll",
+      "x": 17,
+      "y": 93,
+      "size": 15,
+      "as": "paper",
+      "name": {
+        "th": "ม้วนคัมภีร์",
+        "en": "Scroll"
+      },
+      "note": {
+        "th": "กลอนเปล่าของแม่ลำดวน เขียนไว้ครึ่งบท รอใครสักคนต่อให้จบ",
+        "en": "Half a poem by Mother Lamduan, waiting for somebody to finish it."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.letter-crumpled",
+      "x": 77,
+      "y": 93,
+      "size": 8,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "จดหมายยับ",
+        "en": "Crumpled letter"
+      },
+      "note": {
+        "th": "คำอธิษฐานของคุณ ยับแล้วแต่อ่านออก \"ขอให้แม่เขาชอบเรา\"",
+        "en": "Your wish, crumpled but readable: “Please let her mother like me.”"
+      }
+    }
+  ],
+  "s09-road-trip-ghost-booking": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.receipt",
+      "x": 17,
+      "y": 93,
+      "size": 8,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "ใบเสร็จ",
+        "en": "Receipt"
+      },
+      "note": {
+        "th": "ใบจองรีสอร์ต เลขที่จองคือเบอร์โทรร้านส้มตำ",
+        "en": "The resort booking. The booking number is a somtam shop’s phone number."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.map-folded",
+      "x": 77,
+      "y": 93,
+      "size": 12,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "แผนที่ปักหมุด",
+        "en": "Map with a pin"
+      },
+      "note": {
+        "th": "แผนที่ปักหมุดที่นอนฟรีริมหาด ห่างไปแค่สองร้อยเมตร",
+        "en": "A map with a pin for free camping, two hundred metres down the beach."
+      }
+    }
+  ],
+  "s10-dentist-floss-lie": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.calendar-page",
+      "x": 80,
+      "y": 93,
+      "size": 12,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "ปฏิทินวงวันแดง",
+        "en": "Calendar with a red circle"
+      },
+      "note": {
+        "th": "ปฏิทินนัด หมอพิมพ์พรรณเขียนว่า \"คนไข้บอกใช้ทุกวัน รอบที่ 6\"",
+        "en": "The appointment calendar. Dr. Pimpan wrote: “Says they floss daily. Sixth time.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.spotlight",
+      "x": 22,
+      "y": 93,
+      "size": 18,
+      "name": {
+        "th": "ไฟสปอตไลต์",
+        "en": "Spotlight"
+      },
+      "note": {
+        "th": "ไฟเวทีสาธิต ส่องตรงเก้าอี้ที่มีป้ายชื่อคุณ",
+        "en": "The spotlight for the demo. It points at a chair with your name on it."
+      }
+    }
+  ],
+  "s10-fake-sick-leave-ward": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.ticket-stub",
+      "x": 19,
+      "y": 93,
+      "size": 9,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "หางตั๋ว",
+        "en": "Ticket stub"
+      },
+      "note": {
+        "th": "ตั๋วคอนเสิร์ตเมื่อคืน ซ่อนอยู่ใต้หมอนโรงพยาบาล",
+        "en": "Last night’s concert ticket, under the hospital pillow."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.bouquet",
+      "x": 82,
+      "y": 93,
+      "size": 16,
+      "name": {
+        "th": "ช่อกุหลาบ",
+        "en": "Bouquet of roses"
+      },
+      "note": {
+        "th": "ดอกไม้จากทั้งออฟฟิศ การ์ดเขียน \"ขอบคุณที่ดูแลแม่หัวหน้า\"",
+        "en": "Flowers from the whole office. The card says “Thank you for looking after the boss’s mum”."
+      }
+    }
+  ],
+  "s10-pharmacy-awkward-cart": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.first-aid",
+      "x": 80,
+      "y": 93,
+      "size": 12,
+      "name": {
+        "th": "กล่องปฐมพยาบาล",
+        "en": "First aid box"
+      },
+      "note": {
+        "th": "ชุดดูแลเท้าที่เภสัชแพรวาจัดเอง ป้าย \"คนดูแลตัวเองเท่จะตาย\"",
+        "en": "A foot-care kit packed by Praewa herself: “Taking care of yourself is cool.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.cardboard-boxes",
+      "x": 23,
+      "y": 90,
+      "size": 28,
+      "name": {
+        "th": "กล่องลังกองโต",
+        "en": "Stack of boxes"
+      },
+      "note": {
+        "th": "กล่องส่งของหน้าโรงอาหาร ชื่อสินค้าพิมพ์ตัวโตกว่าชื่อคุณสามเท่า",
+        "en": "Delivery boxes at the canteen. The product’s name is three times bigger than yours."
+      }
+    }
+  ],
+  "s10-gym-bubble-tea-bust": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.boba",
+      "x": 77,
+      "y": 93,
+      "size": 10,
+      "name": {
+        "th": "ชานมไข่มุก",
+        "en": "Milk tea with pearls"
+      },
+      "note": {
+        "th": "หลักฐานในล็อกเกอร์ หวาน 100% ไข่มุกยังอุ่น",
+        "en": "Evidence from your locker. 100% sugar, and the pearls are still warm."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.clipboard",
+      "x": 17,
+      "y": 93,
+      "size": 11,
+      "as": "paper",
+      "name": {
+        "th": "แฟ้มคนไข้",
+        "en": "Patient chart"
+      },
+      "note": {
+        "th": "ตารางโค้ชยอด \"ชานม 1 แก้ว = เบอร์พี 60 ที ผมก็เคยจ่าย\"",
+        "en": "Coach Yod’s chart: “1 bubble tea = 60 burpees. I have paid that myself.”"
+      }
+    }
+  ],
+  "s10-temple-fair-dart-rig": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.teddy",
+      "x": 83,
+      "y": 93,
+      "size": 16,
+      "name": {
+        "th": "ตุ๊กตาหมี",
+        "en": "Teddy bear"
+      },
+      "note": {
+        "th": "ตุ๊กตารางวัลที่หนึ่ง ฝุ่นจับมาสามปี ไม่เคยมีใครได้",
+        "en": "The first-prize teddy. Three years of dust. Nobody has ever won it."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.photo-frame",
+      "x": 22,
+      "y": 93,
+      "size": 11,
+      "name": {
+        "th": "กรอบรูปคู่",
+        "en": "Framed photo of two"
+      },
+      "note": {
+        "th": "รูปลูกสาวของผู้หมวดสมชาย กอดอากาศ เขียนว่า \"รอพ่อเอาตุ๊กตามาให้\"",
+        "en": "Officer Somchai’s daughter hugging nothing: “Waiting for Dad to bring a teddy.”"
+      }
+    }
+  ],
+  "s10-floating-market-boat-bargain": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.photo-frame",
+      "x": 21,
+      "y": 93,
+      "size": 11,
+      "name": {
+        "th": "กรอบรูปคู่",
+        "en": "Framed photo of two"
+      },
+      "note": {
+        "th": "รูปเรือก๋วยเตี๋ยวลุงเปี๊ยกวันสุดท้ายที่ขาย ป้าน้อยยืนยิ้มอยู่หัวเรือ",
+        "en": "Uncle Piak’s noodle boat on its last day. Auntie Noi smiles from the bow."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.receipt",
+      "x": 83,
+      "y": 93,
+      "size": 8,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "ใบเสร็จ",
+        "en": "Receipt"
+      },
+      "note": {
+        "th": "ใบราคาเรือ 3,000 บาท ด้านหลังเขียน \"คนกันเอง 300\"",
+        "en": "The boat’s price: 3,000 baht. On the back: “for friends, 300”."
+      }
+    }
+  ],
+  "s10-wedding-envelope-hundred": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.photo-strip",
+      "x": 18,
+      "y": 93,
+      "size": 9,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "รูปตู้สติกเกอร์",
+        "en": "Photo strip"
+      },
+      "note": {
+        "th": "รูปคุณกับพลอยสมัยเรียน หารค่าข้าวกันคนละห้าสิบบาท",
+        "en": "You and Ploy at school, splitting a hundred-baht lunch."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.cctv-monitor",
+      "x": 82,
+      "y": 93,
+      "size": 16,
+      "name": {
+        "th": "จอกล้องวงจรปิด",
+        "en": "Security monitor"
+      },
+      "note": {
+        "th": "กล้องล็อบบี้ คุณถือซองชมพูเดินผ่าน แต่กล่องหายไปก่อนหน้านั้นสิบนาที",
+        "en": "The lobby camera. You walk past with a pink envelope, but the box was gone ten minutes earlier."
+      }
+    }
+  ],
+  "s10-food-court-tissue-claim": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.sticky-notes",
+      "x": 23,
+      "y": 93,
+      "size": 6,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "กระดาษโน้ต",
+        "en": "Sticky notes"
+      },
+      "note": {
+        "th": "โน้ตของป้ารัตรี \"เด็กที่ลุกให้คนแก่ จดชื่อไว้ แนะนำให้ลูกสาว\"",
+        "en": "Auntie Ratree’s notes: “Kids who give up their seat: write down name, introduce to daughter.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.photo-frame",
+      "x": 81,
+      "y": 93,
+      "size": 11,
+      "name": {
+        "th": "กรอบรูปคู่",
+        "en": "Framed photo of two"
+      },
+      "note": {
+        "th": "รูปเฟิร์นกับแก๊งไทเก็กแปดคน ทุกคนมองคุณจากในรูป",
+        "en": "Fern with all eight tai chi aunties. Every one of them is looking at you."
+      }
+    }
+  ],
+  "s10-reunion-karaoke-star": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.newspaper",
+      "x": 77,
+      "y": 93,
+      "size": 10,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "หนังสือพิมพ์เก่า",
+        "en": "Old newspaper"
+      },
+      "note": {
+        "th": "หนังสือพิมพ์ญี่ปุ่น ข่าวที่คุณบอกว่าเป็นคุณ จริงๆ คือโฆษณาบะหมี่",
+        "en": "A Japanese newspaper. The article you said was about you is a noodle advert."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.id-card",
+      "x": 17,
+      "y": 93,
+      "size": 9,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "บัตรประจำตัว",
+        "en": "Identity card"
+      },
+      "note": {
+        "th": "บัตรแมวมองค่ายเพลง ตัวจริง มาจริง นั่งแถวหน้าจริง",
+        "en": "A record label scout’s card. Real scout, really here, really in the front row."
+      }
+    }
+  ],
+  "s10-condo-secret-cat": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.contract",
+      "x": 23,
+      "y": 93,
+      "size": 10,
+      "as": "paper",
+      "name": {
+        "th": "สัญญา",
+        "en": "Contract"
+      },
+      "note": {
+        "th": "กฎคอนโดข้อ 12 \"ห้ามสัตว์เลี้ยง ยกเว้นสัตว์บำบัดที่มีใบรับรอง\"",
+        "en": "Condo rule 12: “No pets, except certified support animals.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.scratches",
+      "x": 80,
+      "y": 93,
+      "size": 14,
+      "flat": true,
+      "name": {
+        "th": "รอยข่วน",
+        "en": "Scratches"
+      },
+      "note": {
+        "th": "รอยข่วนบนเก้าอี้ประธาน สี่เส้น เป็นลายเซ็นของส้มโอ",
+        "en": "Scratches on the chair’s seat. Four lines. Som-O’s signature."
+      }
+    }
+  ],
+  "classroom-r301": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.exam-paper",
+      "x": 18,
+      "y": 93,
+      "size": 8,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "กระดาษข้อสอบ",
+        "en": "Exam paper"
+      },
+      "note": {
+        "th": "การบ้านของอาจารย์แปะสมัยเรียน ได้ศูนย์ เหตุผลที่เขียนไว้ \"หมากินครับ\" ปีนั้นบ้านแกไม่มีหมา",
+        "en": "Ajarn Pae’s own homework from school. Zero marks. Reason given: “The dog ate it.” He never had a dog."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 1,
+      "asset": "prop.usb-drive",
+      "x": 81,
+      "y": 93,
+      "size": 4,
+      "name": {
+        "th": "แฟลชไดรฟ์",
+        "en": "Memory stick"
+      },
+      "note": {
+        "th": "แฟลชไดรฟ์ชื่อ \"โปรเจกต์\" เสียบแล้วมีไฟล์เดียว ชื่อ \"พรุ่งนี้ค่อยทำ\"",
+        "en": "A drive labelled “Project”. One file on it, called “I’ll do it tomorrow”."
+      }
+    }
+  ],
+  "dorm-night": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.mug-lipstick",
+      "x": 19,
+      "y": 93,
+      "size": 8,
+      "name": {
+        "th": "แก้วเปื้อนลิปสติก",
+        "en": "Mug with a lipstick mark"
+      },
+      "note": {
+        "th": "แก้วนมข้างเตียงต้น ไม่ใช่นมของต้น ชื่อที่ก้นแก้วเป็นของทุกคนในห้อง",
+        "en": "The milk mug by Ton’s bed. Not Ton’s milk. Everybody else’s names are on the bottom."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.fried-chicken",
+      "x": 80,
+      "y": 93,
+      "size": 10,
+      "name": {
+        "th": "ไก่ทอดถังใหญ่",
+        "en": "Bucket of fried chicken"
+      },
+      "note": {
+        "th": "ถังไก่ทอด นับกระดูกแล้วได้ห้าชิ้น ซื้อมาหกชิ้น ชิ้นที่หกเดินได้เหรอ",
+        "en": "The chicken bucket. Five bones for six pieces. So where did the sixth one walk off to?"
+      }
+    }
+  ],
+  "fantasy-throne": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.crown",
+      "x": 80,
+      "y": 93,
+      "size": 15,
+      "name": {
+        "th": "มงกุฎ",
+        "en": "Crown"
+      },
+      "note": {
+        "th": "มงกุฎของราชา ด้านในมีสติกเกอร์ \"งานปาร์ตี้ 3 ชิ้นร้อย\"",
+        "en": "The king’s crown. A sticker inside says “Party goods, 3 for 100”."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 1,
+      "asset": "prop.contract",
+      "x": 19,
+      "y": 93,
+      "size": 10,
+      "as": "paper",
+      "name": {
+        "th": "สัญญา",
+        "en": "Contract"
+      },
+      "note": {
+        "th": "ใบจำนำมงกุฎตัวจริง กับดาบในตำนาน ลงชื่อโดยคนเดียวกัน ลายมือหลวงมาก",
+        "en": "A pawn slip for the real crown and the legendary sword. Both signed by the same very royal hand."
+      }
+    }
+  ],
+  "office-meeting": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.calendar-page",
+      "x": 22,
+      "y": 93,
+      "size": 12,
+      "as": "paper",
+      "flat": true,
+      "name": {
+        "th": "ปฏิทินวงวันแดง",
+        "en": "Calendar with a red circle"
+      },
+      "note": {
+        "th": "ปฏิทินของคุณนก วงบ่ายสามวันนี้ \"สัมภาษณ์รอบสุดท้าย (ห้ามบอกใคร)\"",
+        "en": "Nok’s calendar. 3 PM today is circled: “Final interview (tell no one)”."
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 4,
+      "asset": "prop.shredded-paper",
+      "x": 81,
+      "y": 93,
+      "size": 10,
+      "name": {
+        "th": "ถังกระดาษที่ถูกย่อย",
+        "en": "Shredded paper"
+      },
+      "note": {
+        "th": "กระดาษในเครื่องทำลาย ต่อได้ว่า \"สำรองข้อมูลทุกเที่ยง\" แปลว่าข้อมูลไม่ได้หาย แค่ย้ายที่",
+        "en": "Shreds that read “back up every day at noon”. So the data is not gone. It moved."
+      }
+    }
+  ],
+  "rooftop-mookata": [
+    {
+      "id": "find-1",
+      "act": 1,
+      "asset": "prop.phone-cracked",
+      "x": 80,
+      "y": 93,
+      "size": 7,
+      "as": "phone",
+      "name": {
+        "th": "มือถือจอแตก",
+        "en": "Cracked phone"
+      },
+      "note": {
+        "th": "แชตของมายด์ \"กาย มาด้วยนะ อยากรู้ว่าใครจะหึง\" ส่งเมื่อบ่าย",
+        "en": "Mind’s chat from this afternoon: “Guy, come along. I want to see who gets jealous.”"
+      }
+    },
+    {
+      "id": "find-2",
+      "act": 1,
+      "asset": "prop.love-letter",
+      "x": 21,
+      "y": 93,
+      "size": 11,
+      "as": "paper",
+      "name": {
+        "th": "จดหมายรัก",
+        "en": "Love letter"
+      },
+      "note": {
+        "th": "จดหมายใต้จานหมูสามชั้น เปื้อนน้ำจิ้ม ลายมือคุณ เขียนไว้ตั้งแต่ปีที่แล้ว",
+        "en": "A letter under the pork belly, stained with sauce. Your handwriting, from last year."
+      }
+    }
+  ]
+}

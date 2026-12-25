@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { advanceStory, startStory } from './branchingStory.ts'
 import { CreatedStory, CREATED_STORY_LIMITS as LIMITS } from './createdStory.ts'
 import { findStoryProblems } from './createdStoryCheck.ts'
-import { compileCreatedStory, unreachedEndings } from './createdStoryPlay.ts'
+import { compileCreatedStory, playTest, unreachedEndings } from './createdStoryPlay.ts'
 
 const base = {
   locale: 'th',
@@ -278,5 +278,58 @@ describe('the biggest story a creator can save', () => {
     expect(findStoryProblems(biggest)).toEqual([])
     expect(compileCreatedStory(biggest).nodes).toHaveLength(scenes * 2 + 1 + endings * 2)
     expect(Buffer.byteLength(JSON.stringify(biggest))).toBeLessThan(1_000_000)
+  })
+})
+
+describe('things in a scene', () => {
+  const shoe = {
+    id: 'shoe',
+    name: 'รองเท้าแตะ',
+    asset: 'prop.flip-flop',
+    x: 30,
+    y: 90,
+    size: 8,
+    note: 'เปื้อนครีมเค้ก',
+  }
+  const options = [
+    { id: 'cat', label: 'แมวกิน', next: 'finish' },
+    { id: 'show', label: 'ชูรองเท้า', needs: { found: ['shoe'] }, next: 'finish' },
+  ]
+  const scenes = (thing: object, found = ['shoe']) => [
+    {
+      ...kitchen,
+      things: [thing],
+      after: {
+        ...kitchen.after,
+        options: options.map((option) => (option.needs ? { ...option, needs: { found } } : option)),
+      },
+    },
+  ]
+  const endings = [
+    { id: 'caught', title: 'จับได้', text: 'ครีมอยู่ที่รองเท้า', tone: 'good', when: { found: ['shoe'] } },
+    { id: 'lost', title: 'ไม่รู้ใครกิน', text: 'เค้กก็ยังหาย', tone: 'bad' },
+  ]
+
+  it('opens an answer and an ending once it is found', () => {
+    expect(problems({ scenes: scenes(shoe), endings })).toEqual([])
+    const graph = compileCreatedStory(story({ scenes: scenes(shoe), endings }))
+    const before = advanceStory(graph, startStory(graph), { kind: 'next' })
+    expect(() => advanceStory(graph, before, { kind: 'choice', option: 1 })).toThrow()
+    const found = { ...before, clues: ['shoe'] }
+    expect(advanceStory(graph, found, { kind: 'choice', option: 1 }).nodeId).toBe('e-caught')
+    expect(advanceStory(graph, before, { kind: 'choice', option: 0 }).nodeId).toBe('e-lost')
+  })
+
+  it('counts as reachable for whoever tries every way through', () => {
+    expect(unreachedEndings(story({ scenes: scenes(shoe), endings }))).toEqual([])
+    const { endings: shares } = playTest(story({ scenes: scenes(shoe), endings }), 200)
+    expect(shares.every(({ share }) => share > 0)).toBe(true)
+  })
+
+  it('has to exist, and to tell something, before anything can depend on it', () => {
+    expect(problems({ scenes: scenes({ ...shoe, note: '' }), endings })).toContain(
+      'nothing-to-find kitchen',
+    )
+    expect(problems({ scenes: scenes(shoe, ['ghost']), endings })).toContain('unknown-name kitchen')
   })
 })

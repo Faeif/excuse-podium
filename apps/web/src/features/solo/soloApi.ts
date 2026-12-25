@@ -1,4 +1,10 @@
-import { type Locale, type SoloTurnRequest, SoloTurnResponse } from '@ep/contracts'
+import {
+  type Locale,
+  SoloChatReply,
+  type SoloChatRequest,
+  type SoloTurnRequest,
+  SoloTurnResponse,
+} from '@ep/contracts'
 import { z } from 'zod'
 import { readSttToken, type SonioxSttSessionConfig } from '../../voice/sonioxClient.ts'
 
@@ -21,6 +27,18 @@ export async function sendSoloMove(
   if (response.status === 403) return 'adults'
   if (!response.ok) throw new Error(`solo turn ${response.status}`)
   return SoloTurnResponse.parse(await response.json())
+}
+
+/** Texts somebody in the story and waits for what they text back. */
+export async function sendSoloChat(id: string, request: SoloChatRequest): Promise<SoloChatReply> {
+  const response = await fetch(`/api/solo/${encodeURIComponent(id)}/chat`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(request),
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  })
+  if (!response.ok) throw new Error(`solo chat ${response.status}`)
+  return SoloChatReply.parse(await response.json())
 }
 
 /** Lets the server stop a skipped line when this page asks for the next one. Needs https. */

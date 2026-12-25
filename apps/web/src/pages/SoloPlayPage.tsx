@@ -3,11 +3,14 @@ import { motion } from 'motion/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'wouter'
+import { Bag } from '../features/solo/Bag.tsx'
+import { MapDialog } from '../features/solo/PlaceMap.tsx'
+import { MyPhone } from '../features/solo/phone/MyPhone.tsx'
 import { SoloAnswer } from '../features/solo/SoloAnswer.tsx'
 import { SoloEnding } from '../features/solo/SoloEnding.tsx'
 import { StoryTeller } from '../features/solo/StoryTeller.tsx'
 import { storyPath } from '../features/solo/storyPath.ts'
-import { type SoloGame, useSoloGame } from '../features/solo/useSoloGame.ts'
+import { bagOf, type SoloGame, useSoloGame } from '../features/solo/useSoloGame.ts'
 import { Curtain } from '../ui/Curtain.tsx'
 import { Button, buttonClass, StageFrame } from '../ui/index.ts'
 
@@ -70,16 +73,37 @@ function Playing({
   solo: ReturnType<typeof useSoloGame>
 }) {
   const { t } = useTranslation('solo')
-  const { restart, decide, readTo } = solo
+  const { restart, decide, readTo, find, note } = solo
   const { turn, beat, past, sending, newEnding } = game
   const { next, state } = turn
   const [talksOutLoud, setTalksOutLoud] = useState(false)
+  const [isMapOpen, setMapOpen] = useState(false)
+  /** Held up for this answer only. */
+  const [held, setHeld] = useState<{ id: string | undefined; turn: SoloTurnResponse }>()
+  const show = (id: string | undefined) => setHeld({ id, turn })
+  const walk = (to: string) => decide({ kind: 'walk', to })
+  const map = next.kind === 'answer' ? next.map : undefined
+  const listener = next.kind === 'answer' ? next.say?.to : undefined
   return (
     <StoryTeller
       turn={turn}
       beat={beat}
       past={past}
       onReadTo={readTo}
+      onFind={find}
+      carried={(what, onClose, search) => {
+        if (what === 'phone')
+          return <MyPhone storyId={id} turn={turn} onNoted={note} onWalk={walk} onClose={onClose} />
+        if (what === 'map') return map && <MapDialog places={map} onWalk={walk} onClose={onClose} />
+        return (
+          <Bag
+            turn={turn}
+            onUse={search}
+            onShow={listener ? { to: listener, show } : undefined}
+            onClose={onClose}
+          />
+        )
+      }}
       home={home}
       verdict={<Verdict turn={turn} />}
       ending={
@@ -95,7 +119,7 @@ function Playing({
         )
       }
     >
-      {(voice) =>
+      {(voice, search) =>
         next.kind === 'answer' && (
           <>
             {sending === 'failed' && (
@@ -108,19 +132,32 @@ function Playing({
               story={{ id, version: state.version }}
               answer={next}
               sending={sending === 'yes'}
+              evidence={bagOf(turn)}
+              shown={held?.turn.state.nodeId === state.nodeId ? held.id : undefined}
+              onShow={show}
+              onSearch={() => search()}
+              onMap={() => setMapOpen(true)}
+              onDeal={(deal) => {
+                voice.hush()
+                decide({ kind: 'deal', deal })
+              }}
               handsFree={talksOutLoud && state.talk !== undefined && !voice.isSpeaking}
               onListening={voice.setListening}
               onPick={(option) => {
                 voice.hush()
                 decide({ kind: 'choice', option })
               }}
-              onSay={(text, spoken) => {
+              onSay={(text, spoken, shown) => {
                 voice.hush()
                 setTalksOutLoud(spoken)
                 voice.think(next.say?.thinking)
-                decide({ kind: 'say', text })
+                decide({ kind: 'say', text, ...(shown && { show: shown }) })
+                setHeld(undefined)
               }}
             />
+            {isMapOpen && map && (
+              <MapDialog places={map} onWalk={walk} onClose={() => setMapOpen(false)} />
+            )}
           </>
         )
       }

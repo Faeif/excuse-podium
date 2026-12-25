@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { cleanSingleLineText } from './player.ts'
-import { Slug } from './scenario.ts'
+import { AssetId, Slug } from './scenario.ts'
 import { CastPose } from './turn.ts'
 
 // Published stories use these names, so one may be added but never taken away or renamed.
@@ -209,6 +209,8 @@ export const Staging = z
     cut: z.enum(STAGE_CUTS).optional(),
     /** Plays over the whole screen before the line, and before its card. */
     clip: ClipName.optional(),
+    /** Held up for everybody to see while the line is said. */
+    show: AssetId.optional(),
     /** Fills the screen before the line, such as "three hours later". */
     card: cleanSingleLineText(1, STAGING_LIMITS.card).optional(),
     /** Whoever is named here goes where the keys say; everybody else stands where the stage puts them. */

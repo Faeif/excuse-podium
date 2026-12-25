@@ -48,7 +48,7 @@ export async function serveSolo(
 }
 
 export const next = (page: Page) => page.getByRole('button', { name: 'ต่อไป', exact: true })
-export const answers = (page: Page) => page.locator('main section ul button')
+export const answers = (page: Page) => page.locator('[data-options] button')
 export const ending = (page: Page) => page.getByRole('button', { name: 'เล่นอีกครั้ง' })
 
 export async function readUntilAnswer(page: Page) {

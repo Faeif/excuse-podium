@@ -9,6 +9,7 @@ export const STUDIO_TABS = [
   'chat',
   'scenes',
   'cast',
+  'items',
   'meters',
   'endings',
   'rules',
@@ -28,6 +29,10 @@ export interface Spot {
   line: number
   cast: string
   ending: string
+  /** The thing in the scene that is being placed. Empty for none. */
+  thing: string
+  /** What somebody hands over, which lies in no scene. Empty for none. */
+  item: string
   /** The part of its staging the panel shows, instead of what is said. */
   directing: DirectPart | null
   /** Who is being moved. Empty until somebody is chosen. */
@@ -95,7 +100,7 @@ export function chosenLine(studio: Pick<Studio, 'story' | 'spot'>) {
     lines,
     at,
     line: lines[at],
-    place: { name, backdrop },
+    place: { name, backdrop, things: isEnding ? undefined : scene.things },
   }
 }
 
@@ -111,7 +116,7 @@ export const moveTo = (from: Spot, to: Partial<Omit<Spot, 'hand'>>): Spot => {
     ...(isOtherWork && !isMapStill && { isWide: false }),
     ...(differs('tab') && { directing: null }),
     ...((isOtherPart || differs('line')) && { frame: 0 }),
-    ...(isOtherPart && { picked: [] }),
+    ...(isOtherPart && { picked: [], thing: '' }),
     ...to,
   }
   return spot.tab === 'chat' ? spot : { ...spot, hand: spot.tab }

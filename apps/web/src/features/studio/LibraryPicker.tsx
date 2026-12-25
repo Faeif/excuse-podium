@@ -1,20 +1,34 @@
-import { assetUrl } from '@ep/assets'
+import { assetUrl, THING_GROUPS, type ThingGroup, thingGroups } from '@ep/assets'
 import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { useTranslation } from 'react-i18next'
+import { Choice } from '../../ui/Choice.tsx'
 import { Input } from '../../ui/Field.tsx'
 import { OwnPictures } from '../library/OwnPictures.tsx'
-import { BACKDROPS, CHARACTERS, isDrawn, libraryKey } from './library.ts'
+import { BACKDROPS, CHARACTERS, isDrawn, libraryKey, THINGS } from './library.ts'
 import { useStudioContext } from './studioContext.ts'
 
 interface LibraryPickerProps {
-  kind: 'backdrop' | 'character'
+  kind: 'backdrop' | 'character' | 'thing'
   value?: string
   onPick: (id: string, name: string) => void
   onClose: () => void
 }
 
-/** Every place or character there is, over the whole screen. */
+const LISTS = { backdrop: BACKDROPS, character: CHARACTERS, thing: THINGS } as const
+const LOOKS = {
+  backdrop: { grid: 'grid-cols-2 md:grid-cols-4', picture: 'aspect-video object-cover' },
+  character: {
+    grid: 'grid-cols-3 md:grid-cols-6',
+    picture: 'aspect-square bg-cream object-cover object-top',
+  },
+  thing: {
+    grid: 'grid-cols-3 md:grid-cols-7',
+    picture: 'aspect-square bg-ink-soft object-contain p-2',
+  },
+} as const
+
+/** Every place, character or thing there is, over the whole screen. */
 export function LibraryPicker({ kind, value, onPick, onClose }: LibraryPickerProps) {
   const { t } = useTranslation('studio')
   const { t: name } = useTranslation('library')
@@ -23,7 +37,11 @@ export function LibraryPicker({ kind, value, onPick, onClose }: LibraryPickerPro
   const [shelf, setShelf] = useState<'game' | 'own'>(value?.startsWith('own.') ? 'own' : 'game')
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => dialog.current?.showModal(), [])
-  const items = (kind === 'backdrop' ? BACKDROPS : CHARACTERS)
+  const [group, setGroup] = useState<ThingGroup | 'all'>('all')
+  const isInGroup = (id: string) =>
+    kind !== 'thing' || group === 'all' || id.replace('prop.', '') in thingGroups[group]
+  const items = LISTS[kind]
+    .filter(isInGroup)
     .map((id) => ({ id, name: name(libraryKey(id) as never) as string }))
     .filter((item) => item.name.toLowerCase().includes(search.trim().toLowerCase()))
   // The browser says a dialog has closed a moment later, which would close one opened by then.
@@ -84,12 +102,23 @@ export function LibraryPicker({ kind, value, onPick, onClose }: LibraryPickerPro
           onPick={pick}
         />
       )}
+      {shelf === 'game' && kind === 'thing' && (
+        <Choice
+          label={t('pick.group')}
+          value={group}
+          options={[
+            { value: 'all' as const, label: t('pick.all') },
+            ...THING_GROUPS.map((value) => ({ value, label: t(`pick.groups.${value}`) })),
+          ]}
+          onPick={setGroup}
+        />
+      )}
       {shelf === 'game' && items.length === 0 && (
         <p className="py-10 text-center text-body">{t('pick.nothing')}</p>
       )}
       {shelf === 'game' && (
         <ul
-          className={`grid min-h-0 flex-1 content-start gap-3 overflow-y-auto p-1 ${kind === 'backdrop' ? 'grid-cols-2 md:grid-cols-4' : 'grid-cols-3 md:grid-cols-6'}`}
+          className={`grid min-h-0 flex-1 content-start gap-3 overflow-y-auto p-1 ${LOOKS[kind].grid}`}
         >
           {items.map((item) => (
             <li key={item.id}>
@@ -104,11 +133,7 @@ export function LibraryPicker({ kind, value, onPick, onClose }: LibraryPickerPro
                     src={assetUrl(item.id, 512)}
                     alt=""
                     loading="lazy"
-                    className={
-                      kind === 'backdrop'
-                        ? 'aspect-video w-full object-cover'
-                        : 'aspect-square w-full bg-cream object-cover object-top'
-                    }
+                    className={`w-full ${LOOKS[kind].picture}`}
                   />
                 )}
                 <span className="px-2 py-1.5 font-display text-caption font-bold">{item.name}</span>

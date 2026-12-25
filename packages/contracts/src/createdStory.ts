@@ -1,11 +1,13 @@
 import { z } from 'zod'
 import { BOND_LIMIT } from './branchingStory.ts'
 import { CatalogSeasonId } from './catalog.ts'
+import { ITEM_LIMITS, StoryItem } from './item.ts'
 import { StoryMood } from './mood.ts'
 import { OWN_EFFECT_LIMITS, OwnEffect } from './ownEffect.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
 import { Staging } from './staging.ts'
+import { StoryThing, THING_LIMITS } from './thing.ts'
 import { CastPose } from './turn.ts'
 
 /** Leads to whichever ending fits, instead of to another scene. */
@@ -52,13 +54,53 @@ const StoryCondition = z
       .max(3)
       .default([]),
     picked: z.array(Id).max(3).default([]),
+    /** Things the player has looked at closely or was given. */
+    found: z.array(Id).max(3).optional(),
   })
   .strict()
 export type StoryCondition = z.infer<typeof StoryCondition>
+export const isOpen = (when: StoryCondition | undefined) =>
+  !when || when.meters.length + when.picked.length + (when.found?.length ?? 0) === 0
 
 /** `reply` is what somebody answers right away, before the story goes on. */
 const Outcome = z.object({ change: Change.optional(), reply: Spoken.optional(), next: Id }).strict()
 export type StoryOutcome = z.infer<typeof Outcome>
+
+/** Somebody gives, takes, swaps or sells something while the player stands in front of them. */
+export const StoryDeal = z
+  .object({
+    id: Id,
+    who: Id,
+    /** What the player has to hand over. */
+    wants: Id.optional(),
+    /** Taken off a meter, like money or patience. */
+    price: z
+      .object({
+        meter: Id,
+        amount: z
+          .number()
+          .int()
+          .min(1)
+          .max(2 * BOND_LIMIT),
+      })
+      .strict()
+      .optional(),
+    /** What the player gets for it. */
+    gives: Id.optional(),
+    /** Nobody can tap it: the character has to be talked into it. */
+    byTalk: z.literal(true).optional(),
+    needs: StoryCondition.optional(),
+    change: Change.optional(),
+    reply: Spoken.optional(),
+    /** Where the story goes then. Without it, they just go on talking. */
+    next: Id.optional(),
+  })
+  .strict()
+export type StoryDeal = z.infer<typeof StoryDeal>
+
+/** A place on the map: from there, the player can walk to every other one. */
+export const MapPlace = z.object({ scene: Id, needs: StoryCondition.optional() }).strict()
+export type MapPlace = z.infer<typeof MapPlace>
 
 const After = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('go'), next: Id }).strict(),
@@ -87,6 +129,8 @@ export const CreatedScene = z
     id: Id,
     name: text(LIMITS.sceneName),
     backdrop: AssetId,
+    things: z.array(StoryThing).max(THING_LIMITS.inScene).optional(),
+    deals: z.array(StoryDeal).max(ITEM_LIMITS.deals).optional(),
     lines: Lines.min(1),
     after: After,
   })
@@ -154,6 +198,10 @@ export const CreatedStory = z
     cast: z.array(CreatedCastMember).min(1).max(LIMITS.cast),
     meters: z.array(CreatedMeter).max(LIMITS.meters),
     scenes: z.array(CreatedScene).min(1).max(LIMITS.scenes),
+    /** What characters hand over and what is hidden in things. */
+    items: z.array(StoryItem).max(ITEM_LIMITS.inStory).optional(),
+    /** Scenes to walk between freely. A scene that is not on it holds the player until they answer. */
+    map: z.array(MapPlace).max(ITEM_LIMITS.map).optional(),
     endings: z.array(CreatedEnding).min(1).max(LIMITS.endings),
     /** Effects made for this story; its lines name them. */
     effects: z.array(OwnEffect).max(OWN_EFFECT_LIMITS.effects).optional(),
@@ -186,6 +234,15 @@ export const coverOf = ({
     pose: cover?.pose ?? ('neutral' as const),
   }
 }
+
+export const thingsIn = ({ scenes }: Pick<CreatedStory, 'scenes'>) =>
+  scenes.flatMap(({ things = [] }) => things)
+
+/** Things stay where they are: coming back to the same picture finds them again, unless the scene has its own list. */
+export const thingsHere = (
+  { scenes }: Pick<CreatedStory, 'scenes'>,
+  { backdrop, things }: Pick<CreatedScene, 'backdrop' | 'things'>,
+) => things ?? scenes.find((other) => other.backdrop === backdrop && other.things)?.things
 
 export const optionsOf = ({ after }: Pick<CreatedScene, 'after'>) =>
   after.kind === 'ask' ? after.options : []

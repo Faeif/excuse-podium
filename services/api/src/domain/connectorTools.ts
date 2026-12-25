@@ -78,8 +78,8 @@ function addReadingTools(server: McpServer, { desk, skills }: ConnectorOptions) 
     'find_pictures',
     {
       description:
-        'The characters (for `portrait`) or places (for `backdrop`) there are pictures of, or the clips this person has (for show_clip).',
-      inputSchema: z.object({ of: z.enum(['characters', 'places', 'clips']) }),
+        'The characters (for `portrait`), places (for `backdrop`) or things (for put_thing and `show`) there are pictures of, or the clips this person has (for show_clip).',
+      inputSchema: z.object({ of: z.enum(['characters', 'places', 'things', 'clips']) }),
       annotations: READS,
     },
     async ({ of }) => say((await desk.shelf())[of]),
