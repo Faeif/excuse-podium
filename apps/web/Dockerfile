@@ -153,11 +153,13 @@ server {
 
   # Tells AI apps where to sign in.
   location /.well-known/ {
-    proxy_pass ${API_UPSTREAM};
+    proxy_pass ${API_UPSTREAM_SCHEME}://ep_api;
     proxy_http_version 1.1;
     proxy_set_header Connection "";
     proxy_ssl_server_name on;
-    proxy_set_header Host $proxy_host;
+    proxy_ssl_name ${API_UPSTREAM_SNI};
+    proxy_ssl_session_reuse on;
+    proxy_set_header Host ${API_UPSTREAM_SNI};
   }
 
   location = /healthz {
