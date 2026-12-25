@@ -20,6 +20,11 @@ describe('how a line is said', () => {
     expect(words('(กระซิบ) มานี่', {}, excited)).toBe('[whispering] มานี่')
   })
 
+  test('the storyteller reads a line that is all scenery', () => {
+    expect(words('*ฝนตกหนักนอกร้าน*', { who: undefined })).toBe('ฝนตกหนักนอกร้าน')
+    expect(words('*ฝนตกหนักนอกร้าน*')).toBeUndefined()
+  })
+
   test('narration after the last word stays silent', () => {
     expect(words('มันได้ผล (แล้วทั้งห้องก็หัวเราะลั่นจนโต๊ะสั่นไปหมด)')).toBe('มันได้ผล')
     expect(words('ได้ผล (หาว)')).toBe('ได้ผล [yawns]')
