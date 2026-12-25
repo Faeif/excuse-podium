@@ -1,3 +1,4 @@
+import { unquote } from '@ep/contracts'
 import { describe, expect, test } from 'vitest'
 import { loadAllCatalogEpisodes } from './catalog.ts'
 import { loadScenarios } from './index.ts'
@@ -38,4 +39,18 @@ describe.each(ids)('voices in %s', (id) => {
     })
     expect(wrong.map(({ name }) => name)).toEqual([])
   })
+})
+
+test('characters say their own words, and narration about them stands in brackets', () => {
+  const narrated = ids.flatMap((id) =>
+    (['th', 'en'] as const).flatMap((locale) => {
+      const story = getSoloStory(id, locale)
+      const lines = (story?.nodes ?? []).flatMap((node) =>
+        node.kind === 'scene' ? node.lines : [],
+      )
+      const nameOf = (who?: string) => story?.cast.find(({ id }) => id === who)?.name ?? ''
+      return lines.filter(({ who, say }) => unquote(say, nameOf(who)) !== null)
+    }),
+  )
+  expect(narrated).toEqual([])
 })

@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Pill, type PillTone } from '../../ui/Pill.tsx'
 import { type LineLook, Script } from './Script.tsx'
+import { Spoken } from './Spoken.tsx'
 
 const NAME_TONES: readonly PillTone[] = ['drama', 'logic', 'chaos', 'saved']
 
@@ -50,10 +51,7 @@ export function SoloLine({
     <Bubble>
       {asked && <Asked text={asked} className="text-ink/70" />}
       <Pill tone={NAME_TONES[index % NAME_TONES.length]}>{turn.cast[index]?.name}</Pill>
-      <p className="font-display text-lead font-bold md:text-title">
-        “<Script text={words} shown={shown.length} look={look} />
-        <span className={shown.length < words.length ? 'opacity-0' : ''}>”</span>
-      </p>
+      <Spoken text={words} shown={shown.length} look={look} />
     </Bubble>
   )
 }

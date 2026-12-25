@@ -216,8 +216,6 @@ export async function synthesizeClonedVoicePreview(params: {
       language: detectTtsLanguage(clean),
       voice: params.voiceId,
       audio_format: 'mp3',
-      speed: 1.0,
-      silence_reduction: true,
       text: `${prefix}${clean}`,
     }),
     signal: AbortSignal.timeout(10_000),

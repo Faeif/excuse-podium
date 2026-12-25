@@ -14,6 +14,7 @@ import {
   contextOf,
   findWrittenStory,
   meterGoals,
+  payoffLines,
   poseFor,
   type Swing,
 } from './soloStory.ts'
@@ -118,7 +119,7 @@ function privateScenes(context: Context, role: 'ally' | 'gossip'): CreatedScene[
       id: paysBack,
       name: field(later, 'locationHeader'),
       backdrop: later.backdropId,
-      lines: [{ who, say: t(talk.payoff) }],
+      lines: payoffLines(context, role),
       after: { kind: 'go', next: later.id },
     },
   ]

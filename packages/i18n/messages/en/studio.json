@@ -99,7 +99,9 @@
     "duplicate": "Duplicate",
     "pasteStaging": "Paste direction",
     "removePicked": "Delete",
-    "paste": "Paste {{count}} lines"
+    "paste": "Paste {{count}} lines",
+    "narrated": "This looks like narration, and the character would read all of it out.",
+    "split": "Put it in brackets"
   },
   "pose": {
     "neutral": "Calm",
@@ -536,9 +538,10 @@
     "off": "You turned effects off or asked for less motion, so nothing plays here. Other players still see it.",
     "what": "What to change",
     "part": {
+      "voice": "Voice",
       "effects": "Effects",
       "camera": "Camera and scene",
-      "air": "Sound and mood",
+      "air": "Music and mood",
       "moves": "Moves"
     },
     "giveBack": "Let the stage choose",
@@ -926,6 +929,86 @@
       "game": "From the game",
       "ai": "Drawn by AI",
       "brought": "Brought along"
+    }
+  },
+  "voice": {
+    "label": "Voice",
+    "byLooks": "Fits the looks",
+    "of": "The voice of {{name}}",
+    "own": "A voice you cloned",
+    "missing": "Your own picture has no voice yet. Pick one, or this character stays silent.",
+    "change": "Change voice",
+    "listen": "Listen",
+    "listenLine": "Hear this line",
+    "speaking": "Speaking…",
+    "failed": "Could not play it. Try again",
+    "reset": "Fit the looks",
+    "sample": "Wait, what did you just say? Tell me again, from the start.",
+    "pick": "Pick a voice",
+    "pickHint": "Tap to listen. Every voice says the same line.",
+    "clone": "Clone your own voice",
+    "use": "Use this voice",
+    "byItself": "From the line",
+    "you": "The player says this line, so there is no voice to change.",
+    "brackets": "Put actions in brackets, such as (whispers) or (sighs). They show on screen and are never read out.",
+    "tone": "Tone",
+    "sound": "Sound before the words",
+    "gap": "When the next line comes",
+    "through": "Heard through",
+    "tones": {
+      "calm": "Calm",
+      "warm": "Warm",
+      "happy": "Happy",
+      "excited": "Excited",
+      "playful": "Playful",
+      "sarcastic": "Sarcastic",
+      "deadpan": "Deadpan",
+      "stern": "Stern",
+      "serious": "Serious",
+      "dramatic": "Dramatic",
+      "flirty": "Flirty",
+      "angry": "Angry",
+      "annoyed": "Annoyed",
+      "sad": "Sad",
+      "nervous": "Nervous",
+      "scared": "Scared",
+      "surprised": "Surprised",
+      "curious": "Curious",
+      "relieved": "Relieved",
+      "whisper": "Whisper",
+      "soft": "Softly",
+      "loud": "Loudly",
+      "shout": "Shout",
+      "mutter": "Muttering",
+      "low": "Low voice",
+      "shaky": "Shaky",
+      "slow": "Slowly",
+      "fast": "Quickly",
+      "hesitant": "Hesitant"
+    },
+    "sounds": {
+      "laugh": "Laughs",
+      "chuckle": "Chuckles",
+      "giggle": "Giggles",
+      "sigh": "Sighs",
+      "gasp": "Gasps",
+      "sob": "Sobs",
+      "sniffle": "Sniffles",
+      "groan": "Groans",
+      "throat": "Clears throat",
+      "cough": "Coughs",
+      "yawn": "Yawns"
+    },
+    "gaps": {
+      "none": "Cuts in",
+      "quick": "Right away",
+      "long": "After a pause"
+    },
+    "throughs": {
+      "radio": "Radio",
+      "phone": "Phone",
+      "hall": "Echoing hall",
+      "thought": "In their head"
     }
   }
 }

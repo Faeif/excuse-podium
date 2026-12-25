@@ -117,6 +117,7 @@ function Playing({
               onSay={(text, spoken) => {
                 voice.hush()
                 setTalksOutLoud(spoken)
+                voice.think(next.say?.thinking)
                 decide({ kind: 'say', text })
               }}
             />

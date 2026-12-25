@@ -113,10 +113,13 @@
           "en": "Right! The monkeys had a map! A boat! One was called Somsak! (three drones swoop in to film him)"
         }
       },
-      "payoff": {
-        "th": "ข้าวปั้นเดินเข้ากลางเวที ชูปลาตัวเท่าฝ่ามือ 'เราก็กินครับ! ห้าคำ! ตัวนี้เราจับคืนเผ่า!' ไม่มีใครโห่ แม้แต่ผู้ชมทางบ้าน",
-        "en": "Kaopun marches onstage holding up a palm-sized fish. \"I ate some too! Five bites! I caught this to pay the tribe back!\" Nobody boos, not even at home."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ข้าวปั้นเดินเข้ากลางเวที ชูปลาตัวเท่าฝ่ามือ) เราก็กินครับ! ห้าคำ! ตัวนี้เราจับคืนเผ่า! (ไม่มีใครโห่ แม้แต่ผู้ชมทางบ้าน)",
+          "en": "(Kaopun marches onstage holding up a palm-sized fish.) I ate some too! Five bites! I caught this to pay the tribe back! (Nobody boos, not even at home.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -143,10 +146,13 @@
           "en": "Oh my, I'm being scolded. (turns to four cameras, tears welling right on cue) You all saw that, didn't you?"
         }
       },
-      "payoff": {
-        "th": "ลินดาหยิบตะเกียบสีชมพูวางบนโต๊ะพิจารณาคดี 'สองคำค่ะ ของฉัน' เป็นครั้งแรกในซีซันที่เธอไม่หันหากล้อง",
-        "en": "Linda lays her pink chopsticks on the tribunal table. \"Two bites were mine.\" For the first time all season, she isn't facing a camera."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ลินดาหยิบตะเกียบสีชมพูวางบนโต๊ะพิจารณาคดี) สองคำค่ะ ของฉัน (เป็นครั้งแรกในซีซันที่เธอไม่หันหากล้อง)",
+          "en": "(Linda lays her pink chopsticks on the tribunal table.) Two bites were mine. (For the first time all season, she isn't facing a camera.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-sponsor", "c4-promise"]
@@ -270,10 +276,13 @@
           "en": "Cut! Yes! (wrong button; the nation sees the control room, and Boom eating noodles) ...Hello, Thailand."
         }
       },
-      "payoff": {
-        "th": "บูมเดินออกจากห้องคอนโทรลมายืนข้างกล้อง ชูป้ายที่เขียนมือว่า 'พูดเหมือนที่พูดกับเพื่อน' แล้วไม่ถอนหายใจเลย",
-        "en": "Boom walks out of the control room and stands by the camera with a handwritten card: \"Say it the way you'd say it to a friend.\" He doesn't sigh once."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(บูมเดินออกจากห้องคอนโทรลมายืนข้างกล้อง ชูป้ายที่เขียนมือ) พูดเหมือนที่พูดกับเพื่อน (แล้วไม่ถอนหายใจเลย)",
+          "en": "(Boom walks out of the control room and stands by the camera with a handwritten card) Say it the way you'd say it to a friend. (He doesn't sigh once.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -300,10 +309,13 @@
           "en": "Noted. I shall be overlooking... your channel's advertising budget, as of next quarter."
         }
       },
-      "payoff": {
-        "th": "บนจอ คุณกันยาวางเอกสารสัญญาลง 'สูตรนี้เป็นของคุณแม่ดิฉันค่ะ วันนี้มีคนพูดถึงมันตรงๆ เป็นครั้งแรก' แขกพันคนยกขวดขึ้น",
-        "en": "On screen Kanya puts her contract down. \"This was my mother's recipe. Tonight someone was finally honest about it.\" A thousand guests raise their bottles."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(บนจอ คุณกันยาวางเอกสารสัญญาลง) สูตรนี้เป็นของคุณแม่ดิฉันค่ะ วันนี้มีคนพูดถึงมันตรงๆ เป็นครั้งแรก (แขกพันคนยกขวดขึ้น)",
+          "en": "(On screen Kanya puts her contract down.) This was my mother's recipe. Tonight someone was finally honest about it. (A thousand guests raise their bottles.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-gulp", "c3-campaign"]
@@ -427,10 +439,13 @@
           "en": "On it! (spins, cartwheels, points at the sky, rolls) ...(two guards walk over) ...That was \"oxygen\", officer!"
         }
       },
-      "payoff": {
-        "th": "มุกยืนอยู่แถวหน้า ไม่ทำท่าอะไรเลย แค่ยิ้มนิ่งๆ แล้วชูกระดาษแผ่นเล็ก 'เก่งแล้ว ไม่ต้องรู้ทุกเรื่องก็ได้'",
-        "en": "Mook stands in the front row. No charades. Just a steady smile and a small sign: \"You're doing great. You don't have to know everything.\""
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(มุกยืนอยู่แถวหน้า ไม่ทำท่าอะไรเลย แค่ยิ้มนิ่งๆ แล้วชูกระดาษแผ่นเล็ก) เก่งแล้ว ไม่ต้องรู้ทุกเรื่องก็ได้",
+          "en": "(Mook stands in the front row. No charades. Just a steady smile and a small sign) You're doing great. You don't have to know everything."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -457,10 +472,13 @@
           "en": "Once. ...In 1998. ...Page eighty-two. ...One surplus comma. ...I do not wish to discuss it."
         }
       },
-      "payoff": {
-        "th": "ดร.สมชายยื่นปากกาแดงด้ามโปรดให้คุณ 'โจทย์ข้อนี้ผิด ไม่ใช่คุณ ช่วยผมขีดหน่อย' เขาหัวเราะ เสียงเหมือนประตูที่ไม่ได้เปิดมานาน",
-        "en": "Dr. Somchai hands you his favourite red pen. \"The question was wrong, not you. Help me mark it.\" He laughs, like a door that hasn't been opened in years."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ดร.สมชายยื่นปากกาแดงด้ามโปรดให้คุณ) โจทย์ข้อนี้ผิด ไม่ใช่คุณ ช่วยผมขีดหน่อย (เขาหัวเราะ เสียงเหมือนประตูที่ไม่ได้เปิดมานาน)",
+          "en": "(Dr. Somchai hands you his favourite red pen.) The question was wrong, not you. Help me mark it. (He laughs, like a door that hasn't been opened in years.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-challenge", "c4-respect"]
@@ -479,7 +497,7 @@
       },
       "c1-decoy": {
         "who": "lead",
-        "th": "ร้านโรตี เสื้อดำ (วอ) ทีมบี ท้ายซอย ด่วน ...(วอตอบ) ...ทีมบีซื้อโรตีแล้วครับหัวหน้า",
+        "th": "ร้านโรตี เสื้อดำ (ผ่านวอ) ทีมบี ท้ายซอย ด่วน ...(วอตอบ) ...ทีมบีซื้อโรตีแล้วครับหัวหน้า",
         "en": "Roti stall. Black shirt. (radio) Team B, end of the alley. Go. ...(radio crackles) ...Team B has bought roti, sir."
       },
       "c1-auntie": {
@@ -555,7 +573,7 @@
         "en": "Six drops of sauce. ...From the van. ...To your shoe."
       },
       {
-        "th": "(วอ) ทุกทีม ...เจอตัวแล้ว",
+        "th": "(ผ่านวอ) ทุกทีม ...เจอตัวแล้ว",
         "en": "(radio) All teams. ...Got them."
       }
     ],
@@ -584,10 +602,13 @@
           "en": "Just buying... but you're eating a whole cucumber, dear. Unpeeled."
         }
       },
-      "payoff": {
-        "th": "ป้าจอยปั่นรถพ่วงเข้ามาในแคมป์ ลูกชิ้นควันฉุย 'ใครหิวมาเอานะลูกนะ ป้าไม่ได้มาฟ้องใคร ป้ามาส่งข้าวเย็น' เป๊กวางวอลง",
-        "en": "Auntie Joy pedals her cart into camp, meatballs steaming. \"Hungry? Come here, dears. I'm not telling on anybody. I brought dinner.\" Pek puts his radio down."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ป้าจอยปั่นรถพ่วงเข้ามาในแคมป์ ลูกชิ้นควันฉุย) ใครหิวมาเอานะลูกนะ ป้าไม่ได้มาฟ้องใคร ป้ามาส่งข้าวเย็น (เป๊กวางวอลง)",
+          "en": "(Auntie Joy pedals her cart into camp, meatballs steaming.) Hungry? Come here, dears. I'm not telling on anybody. I brought dinner. (Pek puts his radio down.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -614,10 +635,13 @@
           "en": "Hehehe. ...(turns the screen round) ...It's live."
         }
       },
-      "payoff": {
-        "th": "น็อตหมุนกล้องกลับด้านครั้งแรกในชีวิต ถ่ายตัวเองกับคุณและไม้ลูกชิ้น 'แม่ ผมอยู่ตรงนี้' แล้วเขาก็หัวเราะแบบเต็มเสียง",
-        "en": "Not turns his camera round for the first time, on himself, you and a skewer. \"Mum, I'm right here.\" Then he laughs out loud, properly."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(น็อตหมุนกล้องกลับด้านครั้งแรกในชีวิต ถ่ายตัวเองกับคุณและไม้ลูกชิ้น) แม่ ผมอยู่ตรงนี้ (แล้วเขาก็หัวเราะแบบเต็มเสียง)",
+          "en": "(Not turns his camera round for the first time, on himself, you and a skewer.) Mum, I'm right here. (Then he laughs out loud, properly.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c1-auntie", "c2-bribe-not"]
@@ -741,10 +765,13 @@
           "en": "Sure! Starting with the butler's ancestors in 1842! (forty minutes later she has reached 1843)"
         }
       },
-      "payoff": {
-        "th": "บีมยื่นแฟ้มแปดสิบหน้าให้ผู้กำกับ มือสั่น เขาเปิดหน้าหนึ่ง แล้วหน้าสอง แล้วนั่งลงบนพื้นอ่านต่อ 'ใครเขียน... คุณเข้าใจหนังผมมากกว่าผม'",
-        "en": "Beam holds out her eighty pages, hands shaking. Keng reads one, then two, then sits on the floor. \"Who wrote this... You understand my film better than I do.\""
-      }
+      "payoff": [
+        {
+          "who": "lead",
+          "th": "(บีมยื่นแฟ้มแปดสิบหน้าให้ผู้กำกับ มือสั่น เขาเปิดหน้าหนึ่ง แล้วหน้าสอง แล้วนั่งลงบนพื้นอ่านต่อ) ใครเขียน... คุณเข้าใจหนังผมมากกว่าผม",
+          "en": "(Beam holds out her eighty pages, hands shaking. Keng reads one, then two, then sits on the floor.) Who wrote this... You understand my film better than I do."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -771,10 +798,13 @@
           "en": "\"NO COMMENT\"! INDUSTRY SHOCK! That means it's true! That means there are others! That means I get the front page!"
         }
       },
-      "payoff": {
-        "th": "ฝ้ายพูดหน้ากล้องโดยไม่ตะโกน 'คืนนี้คนทั้งประเทศซื้อตั๋วหนังไทยค่ะ ฉันไม่มีคำว่าช็อกจะพูด ฉันแค่ดีใจ' ผู้กำกับหันไปเช็ดแว่น",
-        "en": "Fai speaks to the camera without shouting. \"Tonight the whole country is buying tickets to a Thai film. I'm not shocked. I'm just happy.\" Keng turns away to wipe his glasses."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ฝ้ายพูดหน้ากล้องโดยไม่ตะโกน) คืนนี้คนทั้งประเทศซื้อตั๋วหนังไทยค่ะ ฉันไม่มีคำว่าช็อกจะพูด ฉันแค่ดีใจ (ผู้กำกับหันไปเช็ดแว่น)",
+          "en": "(Fai speaks to the camera without shouting.) Tonight the whole country is buying tickets to a Thai film. I'm not shocked. I'm just happy. (Keng turns away to wipe his glasses.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-double-bluff", "c3-marketing"]
@@ -898,10 +928,13 @@
           "en": "First, you can't. Second, you're facing the wrong way. The referee's over there."
         }
       },
-      "payoff": {
-        "th": "เตยก้าวออกมาหน้ากองไฟ เสียงไม่สั่นเลย 'ประการเดียวค่ะ กติกามีไว้ให้คนได้เล่นด้วยกัน' ทั้งแคมป์ลุกขึ้นยืน",
-        "en": "Toey steps into the firelight, and her voice doesn't shake. \"One point only. Rules exist so people can play together.\" The whole camp stands up."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(เตยก้าวออกมาหน้ากองไฟ เสียงไม่สั่นเลย) ประการเดียวค่ะ กติกามีไว้ให้คนได้เล่นด้วยกัน (ทั้งแคมป์ลุกขึ้นยืน)",
+          "en": "(Toey steps into the firelight, and her voice doesn't shake.) One point only. Rules exist so people can play together. (The whole camp stands up.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -928,10 +961,13 @@
           "en": "OWWW! Now I'm being hurt with WORDS! (falls again, this time in three stages)"
         }
       },
-      "payoff": {
-        "th": "บิ๊กลุกขึ้นยืนกลางวง 'ผมล้มเองครับ คนนี้ไม่ผิด' แล้วเขาก็ล้มโชว์อีกรอบให้ดู คราวนี้ทั้งแคมป์ปรบมือให้",
-        "en": "Big stands up in the circle. \"I threw myself down. It wasn't them.\" Then he performs the fall once more, and this time the whole camp applauds."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(บิ๊กลุกขึ้นยืนกลางวง) ผมล้มเองครับ คนนี้ไม่ผิด (แล้วเขาก็ล้มโชว์อีกรอบให้ดู คราวนี้ทั้งแคมป์ปรบมือให้)",
+          "en": "(Big stands up in the circle.) I threw myself down. It wasn't them. (Then he performs the fall once more, and this time the whole camp applauds.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-truce", "c4-mercy"]
@@ -1055,10 +1091,13 @@
           "en": "Screens off... sure... (the whole building goes dark) ...Oh. That's the building switch."
         }
       },
-      "payoff": {
-        "th": "จอยักษ์เปลี่ยนเป็นแผนที่ประเทศไทย พริกแต่ละจังหวัดตรงกับอุณหภูมิจริงทุกองศา มุมจอมีชื่อ 'กราฟิก: โอ๊ต' เขาตื่นอยู่ และยืนดูมันยิ้มๆ",
-        "en": "The giant wall becomes a map of Thailand, every chilli true to the real temperature. In the corner: \"Graphics: Oat.\" He's awake, watching it with a small smile."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(จอยักษ์เปลี่ยนเป็นแผนที่ประเทศไทย พริกแต่ละจังหวัดตรงกับอุณหภูมิจริงทุกองศา มุมจอมีชื่อ) กราฟิก: โอ๊ต (เขาตื่นอยู่ และยืนดูมันยิ้มๆ)",
+          "en": "(The giant wall becomes a map of Thailand, every chilli true to the real temperature. In the corner) Graphics: Oat. (He's awake, watching it with a small smile.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1085,10 +1124,13 @@
           "en": "\"Please stop posting\"... posted! #PleaseStopPosting is already number three!"
         }
       },
-      "payoff": {
-        "th": "พลอยเดินฝ่าฝนมาถึงหน้าร้าน ไม่มีมือถือในมือ มีแต่ร่มสองคัน 'กินด้วยกันนะ ห่อที่สี่ของพลอยใช่ไหม' แม่ค้าตำเพิ่มให้อีกครก",
-        "en": "Ploy arrives through the rain, no phone in hand, just two umbrellas. \"Let's eat together. The fourth one's mine, right?\" The vendor pounds one more round."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(พลอยเดินฝ่าฝนมาถึงหน้าร้าน ไม่มีมือถือในมือ มีแต่ร่มสองคัน) กินด้วยกันนะ ห่อที่สี่ของพลอยใช่ไหม (แม่ค้าตำเพิ่มให้อีกครก)",
+          "en": "(Ploy arrives through the rain, no phone in hand, just two umbrellas.) Let's eat together. The fourth one's mine, right? (The vendor pounds one more round.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c1-acronym", "c3-boss-plate"]
@@ -1212,10 +1254,13 @@
           "en": "Sure... (pulls out seven mall receipts of his own) ...Er, not these ones."
         }
       },
-      "payoff": {
-        "th": "ป๋องวางขนมปัง เดินไปหน้ากล้อง ชูเชือกที่ปลายไม่ลุ่ยสักเส้น 'รายการนี้มีเซฟตี้จริงครับ คนนี้เป็นคนแรกที่ถาม' พี่อาร์ตลืมพากย์",
-        "en": "Pong puts down his bread and holds up a rope to the camera, not one frayed end. \"The safety on this show is real. This one was the first to ask.\" Art forgets to narrate."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ป๋องวางขนมปัง เดินไปหน้ากล้อง ชูเชือกที่ปลายไม่ลุ่ยสักเส้น) รายการนี้มีเซฟตี้จริงครับ คนนี้เป็นคนแรกที่ถาม (พี่อาร์ตลืมพากย์)",
+          "en": "(Pong puts down his bread and holds up a rope to the camera, not one frayed end.) The safety on this show is real. This one was the first to ask. (Art forgets to narrate.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1242,10 +1287,13 @@
           "en": "OK. (sets two bamboo sticks before you) Go ahead. ...I can wait. ...I brought a tent."
         }
       },
-      "payoff": {
-        "th": "เนตรนั่งลงกลางลานจอดรถ ปั่นไม้ไผ่ ใช้เวลาเก้านาที ไม่มีใครเร่ง พอควันลอยขึ้น เขาพูดเบาๆ ว่า 'ปู่ครับ เก้านาที'",
-        "en": "Nate sits down in the car park and works the bamboo. It takes nine minutes. Nobody rushes him. When smoke rises he says softly, \"Grandad. Nine minutes.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(เนตรนั่งลงกลางลานจอดรถ ปั่นไม้ไผ่ ใช้เวลาเก้านาที ไม่มีใครเร่ง พอควันลอยขึ้น เขาพูดเบาๆ) ปู่ครับ เก้านาที",
+          "en": "(Nate sits down in the car park and works the bamboo. It takes nine minutes. Nobody rushes him. When smoke rises he says softly) Grandad. Nine minutes."
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-respect-nate", "c3-treat-crew"]
@@ -1369,10 +1417,18 @@
           "en": "Um... OK... (swaps them; Chef Kong takes a bite) ...Chef just gave himself two out of ten."
         }
       },
-      "payoff": {
-        "th": "แพรเดินออกมาพร้อมขวดน้ำมันงาใบเล็ก หยดสองหยดลงในช้อนให้เชฟก้อง เขาชิม แล้วเงียบ 'แพร... ใส่มานานแค่ไหนแล้ว' 'สี่ปีค่ะเชฟ'",
-        "en": "Prae steps out with a tiny bottle and puts two drops on a spoon. Chef Kong tastes it and goes quiet. \"Prae... how long have you been adding this?\" \"Four years, Chef.\""
-      }
+      "payoff": [
+        {
+          "who": "lead",
+          "th": "(แพรเดินออกมาพร้อมขวดน้ำมันงาใบเล็ก หยดสองหยดลงในช้อนให้เชฟก้อง เขาชิม แล้วเงียบ) แพร... ใส่มานานแค่ไหนแล้ว",
+          "en": "(Prae steps out with a tiny bottle and puts two drops on a spoon. Chef Kong tastes it and goes quiet.) Prae... how long have you been adding this?"
+        },
+        {
+          "who": "ally",
+          "th": "สี่ปีค่ะเชฟ",
+          "en": "Four years, Chef."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1399,10 +1455,13 @@
           "en": "PARDON? ...(inhales) ...I studied in France, I'll have you know. ...For two weeks. ...Very intensive ones!"
         }
       },
-      "payoff": {
-        "th": "ฝาครอบเปิดออก ในจานของต้นคือมาม่าใส่ไข่ เขามองมัน แล้วหยิบตะเกียบโดยไม่พูดฝรั่งเศสสักคำ 'ขอสามถ้วยได้ไหมครับ แบ่งกัน'",
-        "en": "The cloche lifts. In Ton's dish are instant noodles with an egg. He picks up his chopsticks without one word of French. \"May I have three bowls? To share.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ฝาครอบเปิดออก ในจานของต้นคือมาม่าใส่ไข่ เขามองมัน แล้วหยิบตะเกียบโดยไม่พูดฝรั่งเศสสักคำ) ขอสามถ้วยได้ไหมครับ แบ่งกัน",
+          "en": "(The cloche lifts. In Ton's dish are instant noodles with an egg. He picks up his chopsticks without one word of French.) May I have three bowls? To share."
+        }
+      ]
     },
     "secret": {
       "picks": ["c1-prae", "c4-five-star"]
@@ -1526,10 +1585,13 @@
           "en": "Sure! Boo hoo... (giggles) boo hoo... (giggles harder) ...I can't. I keep thinking about that bear."
         }
       },
-      "payoff": {
-        "th": "มิ้นท์ลุกขึ้นยืนข้างคุณ ไม่ทำตาโต ไม่ขำ 'คนที่กดหัวใจคนแรกไม่ใช่เรา อยู่ในภาพนี้ค่ะ' ทั้งโรงหันไปมองที่นั่งเดียวกัน",
-        "en": "Mint stands up beside you. No wide eyes, no giggles. \"The first heart wasn't from either of us. It's in this screenshot.\" The whole theatre turns to look at one seat."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(มิ้นท์ลุกขึ้นยืนข้างคุณ ไม่ทำตาโต ไม่ขำ) คนที่กดหัวใจคนแรกไม่ใช่เรา อยู่ในภาพนี้ค่ะ (ทั้งโรงหันไปมองที่นั่งเดียวกัน)",
+          "en": "(Mint stands up beside you. No wide eyes, no giggles.) The first heart wasn't from either of us. It's in this screenshot. (The whole theatre turns to look at one seat.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1556,10 +1618,13 @@
           "en": "The cat... typed \"too naive\" with no spelling mistakes. I'd like to vote for the cat."
         }
       },
-      "payoff": {
-        "th": "แบงก์ลุกจากเก้าอี้ลูกขุน 'ปีที่แล้วผมโทษแมว ปีนี้มีคนกล้ารับหมากของตัวเอง' เขายื่นป๊อปคอร์นถังสุดท้ายให้คุณ",
-        "en": "Bank rises from the jury bench. \"Last year I blamed a cat. This year someone owned their move.\" He hands you the last of his popcorn."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(แบงก์ลุกจากเก้าอี้ลูกขุน) ปีที่แล้วผมโทษแมว ปีนี้มีคนกล้ารับหมากของตัวเอง (เขายื่นป๊อปคอร์นถังสุดท้ายให้คุณ)",
+          "en": "(Bank rises from the jury bench.) Last year I blamed a cat. This year someone owned their move. (He hands you the last of his popcorn.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-loop-mint", "c3-loyalty-pact"]

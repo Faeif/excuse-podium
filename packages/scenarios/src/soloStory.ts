@@ -151,6 +151,14 @@ function actNodes(context: Context, index: number, after: string): StoryNode[] {
   ]
 }
 
+/** How somebody returns a favour. The others may answer in between. */
+export const payoffLines = (context: Context, role: 'ally' | 'gossip') =>
+  context.script[role].payoff.map((line) => ({
+    ...(line.who !== 'narrator' && { who: context[line.who] }),
+    say: context.t(line),
+    pose: 'neutral' as const,
+  }))
+
 function privateTalkNodes(context: Context, role: 'ally' | 'gossip', place: string): StoryNode[] {
   const { episode, script, rules, t, field } = context
   const who = context[role]
@@ -202,7 +210,7 @@ function privateTalkNodes(context: Context, role: 'ally' | 'gossip', place: stri
       kind: 'scene',
       place: 'act-4',
       act: 4,
-      lines: [{ who, say: t(talk.payoff), pose: 'neutral' }],
+      lines: payoffLines(context, role),
       effect: swingEffect(context, rules.swings[`${role}Payoff`]),
       next: 'answer-4',
     },

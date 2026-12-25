@@ -475,8 +475,8 @@
   },
   "voiceClone": {
     "heading": "Instant Voice Cloning",
-    "badge": "50 coins · 60+ Languages",
-    "subtitle": "Record 15–30 seconds of clean speech to clone your digital voice for in-game characters — 100% coin refund if processing fails.",
+    "badge": "{{cost}} coins · 60+ Languages",
+    "subtitle": "Record 15–30 seconds of clean speech to clone your voice for characters in the stories you write (pick it in the studio, under Cast) — 100% coin refund if processing fails.",
     "tipQuiet": "Quiet room, no fan or music",
     "tipPace": "Natural 15–30s pace (max 2 min)",
     "tipSingle": "Single speaker, steady volume",

@@ -156,7 +156,7 @@ export function SoloStage({
           <div data-stage="view" className="absolute inset-0 -z-10">
             <SceneCast
               actors={turn.cast.map(({ id, name, portrait }) => {
-                const pose = poses[id] ?? ((id === speaker?.who && speaker?.pose) || 'neutral')
+                const pose = poses[id] ?? poseIn(speaker, id, who)
                 const isPlaced = moves?.some((move) => move.who === id) ?? false
                 return { id, name, pose, isPlaced, asset: artFor(portrait, pose) }
               })}
@@ -171,6 +171,17 @@ export function SoloStage({
       {children}
     </main>
   )
+}
+
+/** Laughing is catching, and nobody likes to stand next to an outburst. */
+const LISTENS = { 'roast-laugh': 'roast-laugh', 'shocked-rage': 'facepalm-done' } as const
+
+/** The face somebody makes at a line: their own, or what they think of the one who says it. */
+function poseIn(speaker: SoloBeat | null, id: string, who: string | undefined) {
+  const { pose = 'neutral' } = speaker ?? {}
+  if (id === speaker?.who) return pose
+  const isHearing = who !== undefined && who === speaker?.who
+  return (isHearing && LISTENS[pose as keyof typeof LISTENS]) || 'neutral'
 }
 
 /** Whoever is about to speak first in the place being shown. */

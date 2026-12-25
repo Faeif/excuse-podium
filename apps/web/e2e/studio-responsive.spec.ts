@@ -413,7 +413,7 @@ test('a line is directed by hand, shown at once, and given back', async ({ page 
   await direct.getByRole('slider', { name: 'เริ่มตอน' }).first().fill('50')
   await direct.getByRole('button', { name: 'ซูมกระชาก', exact: true }).click()
 
-  await direct.getByRole('button', { name: 'เสียงและบรรยากาศ' }).click()
+  await direct.getByRole('button', { name: 'เพลงและบรรยากาศ' }).click()
   await direct.getByRole('button', { name: 'กลางคืน' }).click()
   await expect(stage.locator('[data-mood="night"]')).toBeVisible()
   await direct.getByRole('button', { name: 'กล้องและฉาก' }).click()

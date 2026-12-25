@@ -113,10 +113,13 @@
           "en": "I can. But the water pump stops while Auntie Taew is mid-shower. By my estimate, we would not survive."
         }
       },
-      "payoff": {
-        "th": "ช่างฟ้ากางกราฟบนดาดฟ้า ลมพัดไม่ปลิวเพราะแมวนั่งทับ 'ค่าซ่อมลิฟต์ลดลงแปดหมื่นครับ ตั้งแต่พวกเขาเข้าเวร'",
-        "en": "Fah unrolls a chart on the roof. It doesn't blow away because a cat sits on it. \"Lift repairs are down eighty thousand baht since they came on duty.\""
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ช่างฟ้ากางกราฟบนดาดฟ้า ลมพัดไม่ปลิวเพราะแมวนั่งทับ) ค่าซ่อมลิฟต์ลดลงแปดหมื่นครับ ตั้งแต่พวกเขาเข้าเวร",
+          "en": "(Fah unrolls a chart on the roof. It doesn't blow away because a cat sits on it.) Lift repairs are down eighty thousand baht since they came on duty."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -143,10 +146,13 @@
           "en": "My darling believers... we have a sceptic... (the lights cut out right then) ...That wasn't me."
         }
       },
-      "payoff": {
-        "th": "เจ๊มิ้นท์หันจอให้ป้าแต๋วดู 'หมื่นสองพันคนค่ะ ถามคำเดียวกันหมด มีห้องว่างไหม' ป้าแต๋วลืมไม้กวาดไว้ข้างศาล",
-        "en": "Mint shows Taew the screen. \"Twelve thousand people, all asking the same thing: any units free?\" Taew leaves her broom by the shrine and forgets it."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(เจ๊มิ้นท์หันจอให้ป้าแต๋วดู) หมื่นสองพันคนค่ะ ถามคำเดียวกันหมด มีห้องว่างไหม (ป้าแต๋วลืมไม้กวาดไว้ข้างศาล)",
+          "en": "(Mint shows Taew the screen.) Twelve thousand people, all asking the same thing: any units free? (Taew leaves her broom by the shrine and forgets it.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c1-button", "c4-curse"]
@@ -270,10 +276,13 @@
           "en": "MISS!!! WE CLIMBED THE FENCE!!! WHERE THE WIRE'S BROKEN!!! PIM SHOWED US!!! I LIKE FISH SNACKS!!! ...CALM DOWN!!!"
         }
       },
-      "payoff": {
-        "th": "โจ๊กอุ้มแซกโซโฟนออกมาส่งให้ ผอ. แล้วพยักหน้าอย่างจริงใจที่สุดในโลก ผอ.เช็ดปากเป่า 'เธอ... อยากลองไหม'",
-        "en": "Joke carries the saxophone out to the principal and gives the sincerest nod in the world. The principal wipes the mouthpiece. \"Would you... like to try?\""
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(โจ๊กอุ้มแซกโซโฟนออกมาส่งให้ ผอ. แล้วพยักหน้าอย่างจริงใจที่สุดในโลก ผอ.เช็ดปากเป่า) เธอ... อยากลองไหม",
+          "en": "(Joke carries the saxophone out to the principal and gives the sincerest nod in the world. The principal wipes the mouthpiece.) Would you... like to try?"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -300,10 +309,13 @@
           "en": "Looking for thiiis? (takes a second recorder out of her sock) Or thiiis one?"
         }
       },
-      "payoff": {
-        "th": "พิมกดเล่นไฟล์ เสียงแซกโซโฟนเพี้ยนๆ กับเสียงคนฮัมตาม 'เสียงฮัมนี่... ครูสมศรีค่ะ' ครูไม่ปฏิเสธ",
-        "en": "Pim presses play: a wobbly saxophone, and someone humming along. \"That humming... is Teacher Somsri.\" The teacher doesn't deny it."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(พิมกดเล่นไฟล์ เสียงแซกโซโฟนเพี้ยนๆ กับเสียงคนฮัมตาม) เสียงฮัมนี่... ครูสมศรีค่ะ (ครูไม่ปฏิเสธ)",
+          "en": "(Pim presses play: a wobbly saxophone, and someone humming along.) That humming... is Teacher Somsri. (The teacher doesn't deny it.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-legacy", "c4-band"]
@@ -427,10 +439,13 @@
           "en": "Okaaay... (walks halfway, sees her float) ...NOOOOOOOO!"
         }
       },
-      "payoff": {
-        "th": "ต้นถือสมุดกฎหอเล่มเหลือง ตัวสั่นแต่อ่านชัด 'ข้อเจ็ด คืนฝนตกหนัก ให้ถือว่ามาทัน ลงชื่อ สมจีด' เธอเป็นคนเขียนเอง",
-        "en": "Ton, shaking, reads clearly from the yellowed rule book: \"Rule seven: on nights of heavy rain, late is on time. Signed, Somjeed.\" She wrote it herself."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ต้นถือสมุดกฎหอเล่มเหลือง ตัวสั่นแต่อ่านชัด) ข้อเจ็ด คืนฝนตกหนัก ให้ถือว่ามาทัน ลงชื่อ สมจีด (เธอเป็นคนเขียนเอง)",
+          "en": "(Ton, shaking, reads clearly from the yellowed rule book) Rule seven: on nights of heavy rain, late is on time. Signed, Somjeed. (She wrote it herself.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -457,10 +472,13 @@
           "en": "Whoa, shocking! (turns the screen to Somjeed) Ma'am, there's a video version too!"
         }
       },
-      "payoff": {
-        "th": "เจยื่นมือถือให้พี่สมจีด รูปหมู่คืนนั้นมีเก้าอี้ว่างหนึ่งตัว 'พวกเราเว้นไว้ให้พี่ครับ รอบหน้ามาด้วยกันนะ' เขาไม่ได้แซวเลย",
-        "en": "Jay shows Somjeed the group photo. One chair is empty. \"We'll keep it for you. Come next time.\" For once, he isn't teasing."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(เจยื่นมือถือให้พี่สมจีด รูปหมู่คืนนั้นมีเก้าอี้ว่างหนึ่งตัว) พวกเราเว้นไว้ให้พี่ครับ รอบหน้ามาด้วยกันนะ (เขาไม่ได้แซวเลย)",
+          "en": "(Jay shows Somjeed the group photo. One chair is empty.) We'll keep it for you. Come next time. (For once, he isn't teasing.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-mookata", "c4-honor"]
@@ -584,10 +602,13 @@
           "en": "THIRTY PERCENT! I'LL GIVE YOU THIRTY! (the whole courtyard turns) ...Of merit, dears. Thirty percent merit."
         }
       },
-      "payoff": {
-        "th": "ป้าน้อยแบกถังสังฆทานออกมากลางวง 'ของถวายจ้า ค้างไว้สามอาทิตย์ ป้าขอโทษ' หลวงพี่รับไว้ แล้วยื่นไฟฉายให้เธอช่วยส่องทางคนแก่",
-        "en": "Auntie Noi lugs the offering buckets into the circle. \"Three weeks late. I'm sorry.\" Brother Tum accepts them and hands her a flashlight to guide the elderly."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ป้าน้อยแบกถังสังฆทานออกมากลางวง) ของถวายจ้า ค้างไว้สามอาทิตย์ ป้าขอโทษ (หลวงพี่รับไว้ แล้วยื่นไฟฉายให้เธอช่วยส่องทางคนแก่)",
+          "en": "(Auntie Noi lugs the offering buckets into the circle.) Three weeks late. I'm sorry. (Brother Tum accepts them and hands her a flashlight to guide the elderly.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -614,10 +635,13 @@
           "en": "A secret number! Only for me! (shouts into his stream) EVERYONE! HE GAVE IT ONLY TO ME! IT'S...!"
         }
       },
-      "payoff": {
-        "th": "ลุงคมหันกล้องไปที่หลังคาศาลาที่รั่ว 'พี่น้องครับ คืนนี้ไม่มีเลขครับ มีแต่รูบนหลังคา ใครอยากช่วยอุดบ้าง' ยอดบริจาควิ่งเร็วกว่ายอดหวย",
-        "en": "Uncle Kom points his camera at the leaking roof. \"Friends, no numbers tonight. Just holes. Who'll help patch them?\" Donations climb faster than any jackpot."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ลุงคมหันกล้องไปที่หลังคาศาลาที่รั่ว) พี่น้องครับ คืนนี้ไม่มีเลขครับ มีแต่รูบนหลังคา ใครอยากช่วยอุดบ้าง (ยอดบริจาควิ่งเร็วกว่ายอดหวย)",
+          "en": "(Uncle Kom points his camera at the leaking roof.) Friends, no numbers tonight. Just holes. Who'll help patch them? (Donations climb faster than any jackpot.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-merit", "c3-calm"]
@@ -741,10 +765,13 @@
           "en": "(whispers) Kid, this one needs no making up. ...She's sitting right there, listening."
         }
       },
-      "payoff": {
-        "th": "ลุงแดงยื่นสมุดจดเที่ยววิ่ง 'ตีสองสิบเก้า หนึ่งคน' ในช่องค่าโดยสารมีใบตองหนีบอยู่ คุณกฤตถ่ายรูปไว้เป็นหลักฐาน มือสั่น",
-        "en": "Daeng hands over his fare log. \"2:19, one passenger.\" A banana leaf is clipped where the fare should be. Krit photographs it, hands shaking."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ลุงแดงยื่นสมุดจดเที่ยววิ่ง) ตีสองสิบเก้า หนึ่งคน (ในช่องค่าโดยสารมีใบตองหนีบอยู่ คุณกฤตถ่ายรูปไว้เป็นหลักฐาน มือสั่น)",
+          "en": "(Daeng hands over his fare log.) 2:19, one passenger. (A banana leaf is clipped where the fare should be. Krit photographs it, hands shaking.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -771,10 +798,13 @@
           "en": "EEEEEEEEK! (hits the panic button; the doors lock, the siren spins, and everyone is trapped)"
         }
       },
-      "payoff": {
-        "th": "เฟิร์นเดินออกมาจากหลังมอเตอร์ไซค์ วางนมเย็นอีกแก้วบนศาล 'ของหนูค่ะ พี่เขาไม่ได้ขโมย พี่เขาแค่ใจดีกับทุกคน'",
-        "en": "Fern steps out from behind the motorbike and sets another pink milk on the shrine. \"From me. They didn't steal anything. They're just kind to everyone.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(เฟิร์นเดินออกมาจากหลังมอเตอร์ไซค์ วางนมเย็นอีกแก้วบนศาล) ของหนูค่ะ พี่เขาไม่ได้ขโมย พี่เขาแค่ใจดีกับทุกคน",
+          "en": "(Fern steps out from behind the motorbike and sets another pink milk on the shrine.) From me. They didn't steal anything. They're just kind to everyone."
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-witness", "c3-gift"]
@@ -898,10 +928,13 @@
           "en": "Ohhh... (the monitor flatlines; a lead came off) ...Twelve nurses are running here, dear. I don't think it was worth it."
         }
       },
-      "payoff": {
-        "th": "ลุงชวนแกะห่อใบตองช้าๆ 'สมัยหนูเพ็ญฝึกงาน รุ่นพี่เขาพูดทุกคืนว่า กินก่อน แล้วค่อยเก่ง' หัวหน้าพยาบาลพูดประโยคท้ายพร้อมลุงพอดี",
-        "en": "Uncle Chuan unwraps his rice. \"When little Pen was training, her senior said every night: eat first, then be brilliant.\" The head nurse says the last words along with him."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(ลุงชวนแกะห่อใบตองช้าๆ) สมัยหนูเพ็ญฝึกงาน รุ่นพี่เขาพูดทุกคืนว่า กินก่อน แล้วค่อยเก่ง (หัวหน้าพยาบาลพูดประโยคท้ายพร้อมลุงพอดี)",
+          "en": "(Uncle Chuan unwraps his rice.) When little Pen was training, her senior said every night: eat first, then be brilliant. (The head nurse says the last words along with him.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -928,10 +961,13 @@
           "en": "R-really?! Delete... (wrong button) ...I've p-pinned it! For the whole hospital!"
         }
       },
-      "payoff": {
-        "th": "โบว์เลิกพิมพ์ ยื่นมือถือให้หัวหน้า เก้าวอร์ดตอบเหมือนกันหมด 'พี่หมวกแหลมเหรอ เขาเคยห่มผ้าให้เราด้วย' ไม่มีใครกลัวเลย",
-        "en": "Bow stops typing and hands her phone over. Nine wards sent the same reply: \"The pointed cap? She tucked me in once too.\" Nobody is afraid."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(โบว์เลิกพิมพ์ ยื่นมือถือให้หัวหน้า เก้าวอร์ดตอบเหมือนกันหมด) พี่หมวกแหลมเหรอ เขาเคยห่มผ้าให้เราด้วย (ไม่มีใครกลัวเลย)",
+          "en": "(Bow stops typing and hands her phone over. Nine wards sent the same reply) The pointed cap? She tucked me in once too. (Nobody is afraid.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-senior"],
@@ -1056,10 +1092,13 @@
           "en": "Chill, done! ...Er, I stuck your face on some auntie's chicken in car nine. It'll blend in."
         }
       },
-      "payoff": {
-        "th": "กอล์ฟวางกล้องลงบนโต๊ะ ภาพหยุดที่หญิงสาวแตะป้ายชื่อลุงเบาๆ ขณะเขาหลับยาม เวลาตีสองสี่สิบ 'เธอมาหาลุงทุกปีเลยครับ'",
-        "en": "Golf puts the camera on the table. On screen, a young woman gently touches the sleeping conductor's badge at 2:40. \"She comes to see you every year.\""
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(กอล์ฟวางกล้องลงบนโต๊ะ ภาพหยุดที่หญิงสาวแตะป้ายชื่อลุงเบาๆ ขณะเขาหลับยาม เวลาตีสองสี่สิบ) เธอมาหาลุงทุกปีเลยครับ",
+          "en": "(Golf puts the camera on the table. On screen, a young woman gently touches the sleeping conductor's badge at 2:40.) She comes to see you every year."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1086,10 +1125,13 @@
           "en": "Tear it? (closes the notebook slowly) I shall add a chapter on passenger manners."
         }
       },
-      "payoff": {
-        "th": "มาดามลดาฉีกหน้ารีวิวเดิมทิ้งเอง แล้วอ่านหน้าใหม่ 'ขบวนนี้มีคนรอกันมาสามสิบปี และมีคนแปลกหน้าหนึ่งคนที่ใส่ใจจะถาม'",
-        "en": "Madame Lada tears up her old review and reads the new one. \"On this train, two people waited thirty years, and one stranger cared enough to ask.\""
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(มาดามลดาฉีกหน้ารีวิวเดิมทิ้งเอง แล้วอ่านหน้าใหม่) ขบวนนี้มีคนรอกันมาสามสิบปี และมีคนแปลกหน้าหนึ่งคนที่ใส่ใจจะถาม",
+          "en": "(Madame Lada tears up her old review and reads the new one.) On this train, two people waited thirty years, and one stranger cared enough to ask."
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-cafe", "c4-return"]
@@ -1213,10 +1255,13 @@
           "en": "I propose ten million! ...They accept. ...They accepted instantly. ...We're doomed."
         }
       },
-      "payoff": {
-        "th": "ณัฐกางสัญญาฉบับใหม่ต่อหน้าอากง มีบรรทัดเดียว 'เจ้าสาวเป็นคนเลือก' ปากกาขยับเอง ลงชื่อด้วยลายมือผู้หญิงที่สวยมาก",
-        "en": "Nat unrolls a new contract before Grandpa. One line: \"The bride decides.\" The pen moves by itself and signs, in a young woman's lovely hand."
-      }
+      "payoff": [
+        {
+          "who": "narrator",
+          "th": "ณัฐกางสัญญาฉบับใหม่ต่อหน้าอากง มีบรรทัดเดียว 'เจ้าสาวเป็นคนเลือก' ปากกาขยับเอง ลงชื่อด้วยลายมือผู้หญิงที่สวยมาก",
+          "en": "Nat unrolls a new contract before Grandpa. One line: \"The bride decides.\" The pen moves by itself and signs, in a young woman's lovely hand."
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1243,10 +1288,13 @@
           "en": "The stars don't match! (into the mic) They paid me five hundred to say so! So honest! A PERFECT match!"
         }
       },
-      "payoff": {
-        "th": "เจ๊เปาเดินไปโต๊ะสุดท้าย ยื่นไมค์ให้หนุ่มที่นั่งตัวสั่น 'พูดสิลูก สามสิบปีแล้วนะ' เธอไม่ได้ปรบมือเลย แต่ยิ้ม",
-        "en": "Auntie Pao walks to the last table and holds the mic out to a trembling young man. \"Go on, dear. It's been thirty years.\" No clapping. She only smiles."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(เจ๊เปาเดินไปโต๊ะสุดท้าย ยื่นไมค์ให้หนุ่มที่นั่งตัวสั่น) พูดสิลูก สามสิบปีแล้วนะ (เธอไม่ได้ปรบมือเลย แต่ยิ้ม)",
+          "en": "(Auntie Pao walks to the last table and holds the mic out to a trembling young man.) Go on, dear. It's been thirty years. (No clapping. She only smiles.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-meet", "c3-blessing"]
@@ -1370,10 +1418,13 @@
           "en": "Like... okay. (the water rises to his knees; Nuan slowly shakes her head at you)"
         }
       },
-      "payoff": {
-        "th": "เต้ยื่นกระทงที่คุณพับกลีบแรกเบี้ยวๆ ให้พรายนวล 'แบบ... กลีบนี้พี่ทำครับ เพิ่งหัด' เธอลูบกลีบที่เบี้ยว นานกว่ากลีบอื่น",
-        "en": "Tae offers Nuan the krathong with your crooked first petal. \"Like... they made this one. First try.\" Her finger rests on the crooked petal the longest."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(เต้ยื่นกระทงที่คุณพับกลีบแรกเบี้ยวๆ ให้พรายนวล) แบบ... กลีบนี้พี่ทำครับ เพิ่งหัด (เธอลูบกลีบที่เบี้ยว นานกว่ากลีบอื่น)",
+          "en": "(Tae offers Nuan the krathong with your crooked first petal.) Like... they made this one. First try. (Her finger rests on the crooked petal the longest.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1400,10 +1451,13 @@
           "en": "ATTENTION, ATTENTION! NO BORROWING! (it echoes back from the far bank three times)"
         }
       },
-      "payoff": {
-        "th": "ป้าจิตพูดโดยไม่ใช้โทรโข่งเป็นครั้งแรก 'คนนี้ลงน้ำไปแกะเองค่ะ ป้าเห็น' เสียงเบามาก แต่ได้ยินทั้งแม่น้ำ",
-        "en": "Auntie Jit speaks without the megaphone for the first time. \"This one asked about our river. Nobody ever asks.\" It's very quiet, and the whole river hears."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ป้าจิตพูดโดยไม่ใช้โทรโข่งเป็นครั้งแรก) คนนี้ลงน้ำไปแกะเองค่ะ ป้าเห็น (เสียงเบามาก แต่ได้ยินทั้งแม่น้ำ)",
+          "en": "(Auntie Jit speaks without the megaphone for the first time.) This one asked about our river. Nobody ever asks. (It's very quiet, and the whole river hears.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c2-craft", "c3-dive"]
@@ -1527,10 +1581,13 @@
           "en": "Sure... add fog... add a shadow... (Orada's furious face fills the screen) ...I didn't render that."
         }
       },
-      "payoff": {
-        "th": "โดมชูแล็ปท็อปต่อสายเข้าเสียงสตูดิโอเอง 'ไม่ตัดต่อครับ แทร็กนี้ทั้งแทร็ก' เสียงพี่อรดาดังทั่วประเทศ ชัดทุกลมหายใจ",
-        "en": "Dome plugs his laptop into the studio sound himself. \"Unedited. The whole track.\" Orada's voice goes out to the entire country, every breath of it."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(โดมชูแล็ปท็อปต่อสายเข้าเสียงสตูดิโอเอง) ไม่ตัดต่อครับ แทร็กนี้ทั้งแทร็ก (เสียงพี่อรดาดังทั่วประเทศ ชัดทุกลมหายใจ)",
+          "en": "(Dome plugs his laptop into the studio sound himself.) Unedited. The whole track. (Orada's voice goes out to the entire country, every breath of it.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -1557,10 +1614,13 @@
           "en": "Dear viewers! Our guest has asked to see the questions! (she recorded it)"
         }
       },
-      "payoff": {
-        "th": "ส้มโอวางสคริปต์ลง 'ท่านผู้ชมคะ คืนนี้ไม่ใช่ข่าวคลิปหลอกค่ะ คืนนี้เป็นข่าวของคนที่ร้องเพลงมาสี่สิบปีโดยไม่มีใครฟัง' เสียงเธอสั่น",
-        "en": "Som-O puts down her script. \"Dear viewers, tonight's story isn't a hoax. It's about someone who sang for forty years with nobody listening.\" Her voice shakes."
-      }
+      "payoff": [
+        {
+          "who": "gossip",
+          "th": "(ส้มโอวางสคริปต์ลง) ท่านผู้ชมคะ คืนนี้ไม่ใช่ข่าวคลิปหลอกค่ะ คืนนี้เป็นข่าวของคนที่ร้องเพลงมาสี่สิบปีโดยไม่มีใครฟัง (เสียงเธอสั่น)",
+          "en": "(Som-O puts down her script.) Dear viewers, tonight's story isn't a hoax. It's about someone who sang for forty years with nobody listening. (Her voice shakes.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-confess"],

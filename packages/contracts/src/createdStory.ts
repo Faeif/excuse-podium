@@ -112,6 +112,8 @@ export const CreatedCastMember = z
     id: Id,
     name: text(LIMITS.name),
     portrait: AssetId,
+    /** Whose voice they speak with: a character of the game, or one the creator cloned. */
+    voice: AssetId.optional(),
     about: text(LIMITS.about),
     secret: text(LIMITS.about).optional(),
   })

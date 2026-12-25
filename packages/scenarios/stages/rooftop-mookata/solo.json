@@ -366,10 +366,13 @@
           "en": "Mind is not a prize. Also, I can eat four trays. Think about it."
         }
       },
-      "payoff": {
-        "th": "กายวางตะเกียบ \"มายด์ คนนี้เดินวนหน้าร้านสามรอบก่อนกล้าขึ้นมา ฉันเห็นจากข้างบน\" แล้วคีบหมูชิ้นสวยที่สุดใส่จานคุณ",
-        "en": "Guy puts down his chopsticks. \"Mind, this one circled the block three times before daring to come up. I watched.\" Then he puts the best piece of pork on your plate."
-      }
+      "payoff": [
+        {
+          "who": "ally",
+          "th": "(กายวางตะเกียบ) มายด์ คนนี้เดินวนหน้าร้านสามรอบก่อนกล้าขึ้นมา ฉันเห็นจากข้างบน (แล้วคีบหมูชิ้นสวยที่สุดใส่จานคุณ)",
+          "en": "(Guy puts down his chopsticks.) Mind, this one circled the block three times before daring to come up. I watched. (Then he puts the best piece of pork on your plate.)"
+        }
+      ]
     },
     "gossip": {
       "open": {
@@ -396,10 +399,13 @@
           "en": "Too late, it is the cover of the show. Four hundred people have hearted the pillow."
         }
       },
-      "payoff": {
-        "th": "ปาล์มเปิดคลิปที่ถ่ายไว้เมื่อเย็น มายด์ยืนหน้ากระจกถามว่า \"ชุดนี้เขาจะชอบไหม\" มายด์ร้องลั่นแล้วเอาผักกาดปิดหน้า",
-        "en": "Palm plays a clip from earlier: Mind at a mirror, asking \"Will they like this outfit?\" Mind shrieks and hides her face behind a lettuce leaf."
-      }
+      "payoff": [
+        {
+          "who": "lead",
+          "th": "(ปาล์มเปิดคลิปที่ถ่ายไว้เมื่อเย็น มายด์ยืนหน้ากระจกถาม) ชุดนี้เขาจะชอบไหม (มายด์ร้องลั่นแล้วเอาผักกาดปิดหน้า)",
+          "en": "(Palm plays a clip from earlier: Mind at a mirror, asking) Will they like this outfit? (Mind shrieks and hides her face behind a lettuce leaf.)"
+        }
+      ]
     },
     "secret": {
       "picks": ["c3-askguy", "c4-thank"]

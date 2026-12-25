@@ -38,7 +38,7 @@ export type AirLayer = { hz: number; gain: number; cycles: number; depth: number
   | { source: 'noise'; filter: 'lowpass' | 'highpass' | 'bandpass'; q: number }
 )
 type ThemeId = keyof typeof sceneSoundJson.themes
-type AirId = keyof typeof sceneSoundJson.air
+export type AirId = keyof typeof sceneSoundJson.air
 
 export const sceneThemes = sceneSoundJson.themes as Record<ThemeId, SceneTheme>
 export const sceneAir = sceneSoundJson.air as Record<AirId, AirLayer[]>

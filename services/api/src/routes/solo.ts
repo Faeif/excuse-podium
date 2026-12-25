@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import {
   DRAFT_VERSION,
   findStoryProblems,
+  ListenRequest,
   Locale,
   Slug,
   SoloMicRequest,
@@ -23,17 +24,20 @@ import type { Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { z } from 'zod'
 import { createFileStore } from '../adapters/fileStore.ts'
-import { askListener } from '../domain/soloJudge.ts'
+import { askListener, questionAt } from '../domain/soloJudge.ts'
 import { type Ask, InvalidSoloMoveError, playSoloTurn } from '../domain/soloPlay.ts'
 import {
   keepWholeLine,
   readSpokenLine,
   SPEAK_TIMEOUT_MS,
+  type Speakers,
   speakLine,
   spokenLineFile,
+  thinkAloud,
   voiceBeats,
   writtenLines,
 } from '../domain/soloVoice.ts'
+import { checkSafeText } from '../domain/textSafety.ts'
 import { mintSonioxTempKey, SlidingWindowLimiter } from '../domain/voice.ts'
 import type { ApiEnv } from '../lib/env.ts'
 import { AppError } from '../lib/errors.ts'
@@ -56,6 +60,23 @@ const SPOKEN_LINES_PER_DAY = 6000
 const COUNTED_PLAYS_PER_VISITOR = 20
 /** Time to connect and to hear the last words, on top of the speaking time. */
 const MIC_SPARE_SECONDS = 5
+
+type Next = SoloTurnResponse['next']
+
+/** What the listener mumbles over the answer that is wanted now. */
+function thinkingOf({ state }: SoloTurnResponse, story: SoloStory, speakers: Speakers) {
+  const listener = questionAt(story.nodes.find(({ id }) => id === state.nodeId))?.say?.to
+  return listener && thinkAloud(speakers, listener, state.talk?.said.length ?? 0)
+}
+
+function withExtras(
+  next: Next,
+  extras: { canRemix: boolean; thinking?: string | undefined },
+): Next {
+  const { canRemix, thinking } = extras
+  if (next.kind === 'ending') return canRemix ? { ...next, canRemix } : next
+  return next.say && thinking ? { ...next, say: { ...next.say, thinking } } : next
+}
 
 interface SoloRouteDeps {
   env: ApiEnv
@@ -105,14 +126,26 @@ export function registerSoloRoutes(
   async function findStory(req: Request, rawId: unknown, asked: Locale, version?: number) {
     const id = Slug.safeParse(rawId)
     const written = id.success ? getSoloStory(id.data, asked) : null
-    if (written) return { story: written, locale: asked, canRemix: true }
+    if (written) return { story: written, locale: asked, canRemix: true, voices: [] }
     const made = id.success ? await created?.find(req, id.data, version) : null
     if (!made) throw new AppError(404, 'NOT_FOUND')
     const { locale } = made.story
-    const { version: current, story } = made
+    const { version: current, story, voices } = made
     const canRemix = story.remix && current !== DRAFT_VERSION
-    return { story: createdSoloStory(story), locale, version: current, canRemix }
+    return { story: createdSoloStory(story), locale, version: current, canRemix, voices }
   }
+
+  const speakersOf = (
+    cast: Speakers['cast'],
+    locale: Locale,
+    cloned: readonly string[],
+  ): Speakers => ({
+    cast,
+    voices: loadStoryVoices(),
+    cloned,
+    locale,
+    secret: env.ROOM_TOKEN_SECRET,
+  })
 
   const listenerFor =
     (req: Request, requestId: string, story: SoloStory, locale: Locale): Ask =>
@@ -158,7 +191,7 @@ export function registerSoloRoutes(
     const wanted =
       move.kind !== 'start' ? move.state.version : move.draft ? DRAFT_VERSION : undefined
     const { req } = c
-    const { story, locale, version, canRemix } = await findStory(
+    const { story, locale, version, canRemix, voices } = await findStory(
       req.raw,
       req.param('id'),
       asked,
@@ -173,9 +206,9 @@ export function registerSoloRoutes(
       }
       // A draft still changes, so its lines are not worth keeping.
       const kept = isDraft ? new Set<string>() : writtenLines(story)
-      const beats = voiceKey
-        ? voiceBeats(played, loadStoryVoices(), locale, env.ROOM_TOKEN_SECRET, kept)
-        : played.beats
+      const speakers = speakersOf(story.cast, locale, voices)
+      const beats = voiceKey ? voiceBeats(played.beats, speakers, kept) : played.beats
+      const thinking = voiceKey && thinkingOf(played, story, speakers)
       const isStart = move.kind === 'start'
       const isCounted =
         !isDraft && created && (!isStart || playLimiter.allow(extractClientIp(req.raw)))
@@ -192,8 +225,7 @@ export function registerSoloRoutes(
         ...(version !== undefined && { version }),
         ...(isCounted && play && { play }),
       }
-      const next =
-        canRemix && played.next.kind === 'ending' ? { ...played.next, canRemix } : played.next
+      const next = withExtras(played.next, { canRemix, thinking })
       return c.json(SoloTurnResponse.parse({ ...played, state, beats, next }))
     } catch (error) {
       if (error instanceof InvalidSoloMoveError) throw new AppError(409, 'INVALID_PHASE')
@@ -227,6 +259,22 @@ export function registerSoloRoutes(
       fetchFn,
     })
     return c.json({ tempApiKey, sttConfig, speakSeconds, pauseMs })
+  })
+
+  /** Lets somebody hear a voice, or a line the way they directed it, before players do. */
+  app.post('/api/my-stories/listen', limitBody, async (c) => {
+    if (!(await getUserId?.(c.req.raw))) throw new AppError(401, 'UNAUTHORIZED')
+    const request = ListenRequest.safeParse(await c.req.json().catch(() => null))
+    if (!request.success) throw new AppError(400, 'BAD_REQUEST')
+    const { locale, say, who, pose, voice } = request.data
+    if (checkSafeText(say)) throw new AppError(422, 'CONTENT_REFUSED')
+    const cast = who ? [{ id: 'speaker', ...who }] : []
+    const speakers = speakersOf(cast, locale, (await created?.voicesOf(c.req.raw, cast)) ?? [])
+    const place = { name: '', backdrop: '' }
+    const beat = { ...(who && { who: 'speaker' }), say, pose, stage: { voice }, place }
+    const [spoken] = voiceKey ? voiceBeats([beat], speakers, new Set()) : []
+    if (!spoken?.voice) throw new AppError(404, 'NOT_FOUND')
+    return c.json({ voice: spoken.voice })
   })
 
   app.get('/api/solo/voice', async (c) => {

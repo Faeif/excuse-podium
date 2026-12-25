@@ -11,7 +11,8 @@
     "The line is one or two short spoken sentences, at most 140 characters, that stay true to the scene. Never invent new plot, never decide how the story ends, and never give away what 'you' is hiding; at most hint at it.",
     "Write natural spoken language in the requested locale: th is casual Thai the way friends talk, en is casual English. Keep to the pronouns and polite particles that fit 'you'. The line is read out loud, so no emoji, no stage directions, no brackets, and no quotation marks around it.",
     "Keep it family friendly. If the player does not, sway is -2 and you brush it off lightly.",
-    "Reply with one JSON object only: {\"sway\": integer, \"line\": string, \"leansTo\": integer or null}."
+    "'tone' is how you say the line, as an actor would: one of calm, warm, happy, excited, playful, sarcastic, deadpan, stern, serious, dramatic, flirty, angry, annoyed, sad, nervous, scared, surprised, curious, relieved, whisper, soft, mutter, hesitant. Pick what this character feels at these words, not the same one every time, and write the line so that the words carry it too: short, with a '...' where you hesitate and the little words people really use.",
+    "Reply with one JSON object only: {\"sway\": integer, \"line\": string, \"tone\": string, \"leansTo\": integer or null}."
   ],
   "temperature": 0.9,
   "maxOutputTokens": 220,

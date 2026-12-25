@@ -21,7 +21,7 @@ function buildApp(
     DATABASE_URL: 'postgres://ep:ep@127.0.0.1:5432/ep',
     REDIS_URL: 'redis://127.0.0.1:6379',
     BETTER_AUTH_SECRET: 'test-only-auth-secret-placeholder-value',
-    ROOM_TOKEN_SECRET: 'test-only-room-secret-placeholder-value',
+    ROOM_TOKEN_SECRET: SECRET,
   })
   registerSoloRoutes(app, { env, fetchFn, getUserId })
   app.onError((error, c) =>
@@ -32,6 +32,7 @@ function buildApp(
   return app
 }
 
+const SECRET = 'test-only-room-secret-placeholder-value'
 const writtenOnly = buildApp()
 
 const post = (move: unknown, id = EPISODE, locale = 'th', app = writtenOnly) =>
@@ -482,13 +483,42 @@ describe('written lines are spoken once and kept', () => {
     expect(kept.size).toBe(0)
   })
 
+  test('whoever has to decide has something to mumble meanwhile', async () => {
+    const { app } = buildKeepingApp(speech(30))
+    const response = await post({ kind: 'start' }, EPISODE, 'th', app)
+    const { next } = SoloTurnResponse.parse(await response.json())
+    const thinking = next.kind === 'answer' ? next.say?.thinking : undefined
+    expect(readSpokenLine(thinking ?? '', SECRET, Date.now())).toMatchObject({ written: true })
+  })
+
+  test('a writer hears a line the way they directed it, and nobody else can ask', async () => {
+    const settings = { VOICE_MODE: 'soniox', SONIOX_API_KEY: 'k' }
+    const ask = (app: typeof writtenOnly, body: object) =>
+      app.request('/api/my-stories/listen', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ locale: 'th', ...body }),
+      })
+    const writer = buildApp(settings, undefined, async () => 'someone')
+    const who = { portrait: 'character.detective' }
+    const response = await ask(writer, { who, say: '(ยักไหล่) อืม', voice: { tone: 'whisper' } })
+    const { voice } = (await response.json()) as { voice: string }
+    expect(readSpokenLine(voice, SECRET, Date.now())).toMatchObject({
+      text: '[whispering] อืม',
+      written: false,
+    })
+    expect((await ask(buildApp(settings), { who, say: 'อืม' })).status).toBe(401)
+    expect((await ask(writer, { who: { portrait: 'own.nobody' }, say: 'อืม' })).status).toBe(404)
+  })
+
   test('only lines from the script are marked for keeping', () => {
     const cast = [
       { id: 'a', name: 'A', portrait: Object.keys(loadStoryVoices().portraits)[0] ?? '' },
     ]
     const place = { name: 'x', backdrop: 'x' }
     const beats = ['written', 'made up by the AI'].map((say) => ({ who: 'a', say, place }))
-    const voiced = voiceBeats({ beats, cast }, loadStoryVoices(), 'en', 's', new Set(['written']))
+    const speakers = { cast, voices: loadStoryVoices(), locale: 'en' as const, secret: 's' }
+    const voiced = voiceBeats(beats, speakers, new Set(['written']))
     expect(
       voiced.map(({ voice }) => readSpokenLine(voice ?? '', 's', Date.now())?.written),
     ).toEqual([true, false])

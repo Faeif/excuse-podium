@@ -1,5 +1,5 @@
 import type { CreatedScene } from '@ep/contracts'
-import { CREATED_STORY_LIMITS as LIMITS } from '@ep/contracts'
+import { CREATED_STORY_LIMITS as LIMITS, unquote } from '@ep/contracts'
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
@@ -105,6 +105,7 @@ export function LinesEditor({
               }}
               className="field-sizing-content resize-none"
             />
+            <NotSpoken line={line} onChange={(say) => replace(index, { ...line, say })} />
             <div className="flex items-center justify-between gap-2">
               <button
                 type="button"
@@ -148,6 +149,23 @@ export function LinesEditor({
       </div>
       {lineTools.picked.length > 0 && <PickedBar />}
     </div>
+  )
+}
+
+/** A character would read narration about themselves out loud, so it goes in brackets. */
+function NotSpoken({ line, onChange }: { line: Line; onChange: (say: string) => void }) {
+  const { t } = useTranslation('studio')
+  const { story } = useStudioContext()
+  const speaker = story.cast.find(({ id }) => id === line.who)
+  const say = speaker ? unquote(line.say, speaker.name) : null
+  if (!say) return null
+  return (
+    <p className="flex flex-wrap items-center gap-2 rounded-md bg-ink p-2 text-small text-cream-dim">
+      {t('line.narrated')}
+      <Button size="sm" variant="secondary" onClick={() => onChange(say)}>
+        {t('line.split')}
+      </Button>
+    </p>
   )
 }
 

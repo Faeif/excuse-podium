@@ -340,7 +340,7 @@ def parse_actor_from_room_metadata(metadata_raw: str | None) -> CharacterActorSp
                         style_hint=str(vp.get("styleHint") or "expressive game actor"),
                         cadence_sample=str(vp.get("cadenceSample") or ""),
                         dialect_hint=vp.get("dialectHint", "free"),
-                        allowed_tags=tags or ("[chuckles]", "[gasp]", "[sighs]"),
+                        allowed_tags=tags or ("[chuckles]", "[gasps]", "[sighs]"),
                         source="cloned" if vp.get("source") == "cloned" else "builtin",
                         speed=float(vp.get("speed", 1.0)),
                     )

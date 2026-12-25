@@ -105,8 +105,8 @@ def test_soniox_tts_client_uses_official_url_validates_audio_content_type_and_ha
         body = request.read().decode("utf-8")
         assert "tts-rt-v2" in body
         assert "[sighs]" in body
-        assert '"speed":0.96' in body or '"speed": 0.96' in body
-        assert '"silence_reduction":true' in body or '"silence_reduction": true' in body
+        assert '"speed":1.0' in body or '"speed": 1.0' in body
+        assert "silence_reduction" not in body
         return httpx.Response(
             200, content=b"FAKE_MP3_BYTES", headers={"content-type": "audio/mpeg"}
         )

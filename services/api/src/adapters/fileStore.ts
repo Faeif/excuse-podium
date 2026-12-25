@@ -41,6 +41,20 @@ export function createFileStore(bucket: string, fetchFn: typeof fetch = fetch) {
       if (!response.ok && response.status !== 404)
         throw new Error(`file remove answered ${response.status}`)
     },
+    /** Every file whose name starts like this. */
+    async removeAll(prefix: string): Promise<void> {
+      for (;;) {
+        const query = new URLSearchParams({ prefix, fields: 'items(name)', maxResults: '100' })
+        const response = await fetchFn(`${STORAGE_URL}/${objects}?${query}`, {
+          headers: await authorize(),
+          signal: AbortSignal.timeout(READ_TIMEOUT_MS),
+        })
+        if (!response.ok) throw new Error(`file list answered ${response.status}`)
+        const { items = [] } = (await response.json()) as { items?: { name: string }[] }
+        if (items.length === 0) return
+        await Promise.all(items.map(({ name }) => this.remove(name)))
+      }
+    },
   }
 }
 export type FileStore = ReturnType<typeof createFileStore>

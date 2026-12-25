@@ -36,7 +36,7 @@ KNOWN_AUDIO_TAGS: frozenset[str] = frozenset(
         "[laughing]",
         "[chuckles]",
         "[giggles]",
-        "[gasp]",
+        "[gasps]",
         "[sigh]",
         "[sighs]",
         "[sighing]",
@@ -69,6 +69,17 @@ KNOWN_AUDIO_TAGS: frozenset[str] = frozenset(
         "[sobs]",
         "[sniffles]",
         "[tired]",
+        "[exhales]",
+        "[groans]",
+        "[clears throat]",
+        "[coughs]",
+        "[yawns]",
+        "[loudly]",
+        "[shouting]",
+        "[muttering]",
+        "[hesitantly]",
+        "[trembling voice]",
+        "[pause]",
     }
 )
 
@@ -97,7 +108,6 @@ class VoiceProfile:
     allowed_tags: tuple[str, ...]
     source: Literal["builtin", "cloned"] = "builtin"
     speed: float = 1.0
-    silence_reduction: bool = True
 
 
 def clamp_tts_speed(speed: float) -> float:
@@ -110,7 +120,7 @@ def clamp_tts_speed(speed: float) -> float:
 DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
     "ajarn-pae": VoiceProfile(
         cast_id="ajarn-pae",
-        voice_id="Daniel",
+        voice_id="Adrian",
         style_hint=(
             "Strict, eagle-eyed professor who pokes holes in excuses yet cracks "
             "a dry chuckle when a lie gets absurd"
@@ -120,7 +130,6 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
         ),
         dialect_hint="free",
         allowed_tags=("[sighs]", "[chuckles]", "[stern]", "[sarcastic]", "[surprised]"),
-        speed=0.96,
     ),
     "captain-joke": VoiceProfile(
         cast_id="captain-joke",
@@ -132,8 +141,7 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
             "Whoa! Legendary improvisation right there! That was a forbidden ultimate move!"
         ),
         dialect_hint="anime",
-        allowed_tags=("[laughs]", "[playful]", "[excited]", "[dramatically]", "[gasp]"),
-        speed=1.12,
+        allowed_tags=("[laughs]", "[playful]", "[excited]", "[dramatically]", "[gasps]"),
     ),
     "gossip-queen": VoiceProfile(
         cast_id="gossip-queen",
@@ -146,8 +154,7 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
             "Oh honey, please! Even a prime-time soap opera would blush at an excuse that messy!"
         ),
         dialect_hint="free",
-        allowed_tags=("[gasp]", "[mockingly]", "[whispering]", "[dramatically]", "[surprised]"),
-        speed=1.1,
+        allowed_tags=("[gasps]", "[mockingly]", "[whispering]", "[dramatically]", "[surprised]"),
     ),
     "ton": VoiceProfile(
         cast_id="ton",
@@ -159,8 +166,7 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
             "Hey, stop dodging! Did my headphones just sprout legs and walk into your room?!"
         ),
         dialect_hint="free",
-        allowed_tags=("[angry]", "[annoyed]", "[sighs]", "[gasp]", "[chuckles]"),
-        speed=1.08,
+        allowed_tags=("[angry]", "[annoyed]", "[sighs]", "[gasps]", "[chuckles]"),
     ),
     "jay": VoiceProfile(
         cast_id="jay",
@@ -173,7 +179,6 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
         ),
         dialect_hint="free",
         allowed_tags=("[chuckles]", "[sarcastic]", "[whispering]", "[curious]"),
-        speed=1.02,
     ),
     "somjeed": VoiceProfile(
         cast_id="somjeed",
@@ -186,7 +191,6 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
         ),
         dialect_hint="anime",
         allowed_tags=("[giggles]", "[deadpan]", "[whispering]", "[mockingly]", "[sighs]"),
-        speed=1.12,
     ),
     "mind": VoiceProfile(
         cast_id="mind",
@@ -199,7 +203,6 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
         ),
         dialect_hint="free",
         allowed_tags=("[giggles]", "[flirty]", "[playful]", "[whispering]", "[surprised]"),
-        speed=1.02,
     ),
     "guy": VoiceProfile(
         cast_id="guy",
@@ -208,7 +211,6 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
         cadence_sample="Relax, I can hold the drink if you are running out of excuses already.",
         dialect_hint="free",
         allowed_tags=("[chuckles]", "[flirty]", "[sarcastic]", "[whispering]"),
-        speed=0.98,
     ),
     "palm": VoiceProfile(
         cast_id="palm",
@@ -219,7 +221,6 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
         cadence_sample="No way! Caught in 4K already, friend—you look super suspicious right now!",
         dialect_hint="thai-isan",
         allowed_tags=("[laughing]", "[playful]", "[excited]", "[whispering]"),
-        speed=1.1,
     ),
     "hr-head": VoiceProfile(
         cast_id="hr-head",
@@ -228,16 +229,14 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
         cadence_sample="Noted... adding that straight to your quarterly KPI review. Anything else?",
         dialect_hint="free",
         allowed_tags=("[deadpan]", "[sarcastic]", "[sighs]", "[calm]"),
-        speed=0.94,
     ),
     "senior-hype": VoiceProfile(
         cast_id="senior-hype",
-        voice_id="Owen",
+        voice_id="Marco",
         style_hint="Playful office senior who hypes bold teammates and cracks jokes in stand-ups",
         cadence_sample="Bold move! Pitching that straight to the boss takes guts—respect!",
         dialect_hint="free",
         allowed_tags=("[laughs]", "[playful]", "[chuckles]", "[excited]"),
-        speed=1.04,
     ),
     "vip-client": VoiceProfile(
         cast_id="vip-client",
@@ -248,7 +247,6 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
         ),
         dialect_hint="free",
         allowed_tags=("[stern]", "[sighs]", "[surprised]", "[chuckles]"),
-        speed=0.94,
     ),
     "king": VoiceProfile(
         cast_id="king",
@@ -258,8 +256,7 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
             "Insolence! You claim a dragon ate the sacred blade before my royal throne?!"
         ),
         dialect_hint="anime",
-        allowed_tags=("[dramatically]", "[laughs]", "[angry]", "[gasp]"),
-        speed=0.9,
+        allowed_tags=("[dramatically]", "[laughs]", "[angry]", "[gasps]"),
     ),
     "mage": VoiceProfile(
         cast_id="mage",
@@ -267,8 +264,7 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
         style_hint="Sharp-tongued party archmage delivering logical takedowns with biting sarcasm",
         cadence_sample="The mana in this room is cleaner than that alibi. Cast a better lie.",
         dialect_hint="anime",
-        allowed_tags=("[sarcastic]", "[sighs]", "[chuckles]", "[gasp]"),
-        speed=1.0,
+        allowed_tags=("[sarcastic]", "[sighs]", "[chuckles]", "[gasps]"),
     ),
     "pawn-uncle": VoiceProfile(
         cast_id="pawn-uncle",
@@ -276,8 +272,7 @@ DEFAULT_VOICE_PROFILES: dict[str, VoiceProfile] = {
         style_hint="Street-smart pawnshop uncle with brisk haggling rhythm and warm southern humor",
         cadence_sample="Whoa there! What tall tale are you bringing today? Talk straight!",
         dialect_hint="thai-south",
-        allowed_tags=("[laughs]", "[warm]", "[chuckles]", "[gasp]"),
-        speed=1.04,
+        allowed_tags=("[laughs]", "[warm]", "[chuckles]", "[gasps]"),
     ),
 }
 
@@ -287,7 +282,7 @@ FALLBACK_VOICE_PROFILE = VoiceProfile(
     style_hint="Playful improvisational actor who mirrors the player's language and comedic energy",
     cadence_sample="Be honest now—did you really expect anyone to buy that excuse?!",
     dialect_hint="free",
-    allowed_tags=("[chuckles]", "[gasp]", "[sighs]", "[laughs]"),
+    allowed_tags=("[chuckles]", "[gasps]", "[sighs]", "[laughs]"),
 )
 
 
@@ -334,7 +329,6 @@ def get_voice_profile(
             allowed_tags=base.allowed_tags,
             source="cloned",
             speed=clamp_tts_speed(base.speed),
-            silence_reduction=base.silence_reduction,
         )
     return base
 
@@ -563,7 +557,6 @@ class SonioxTTSClient:
             "audio_format": "mp3",
             "text": spoken,
             "speed": clamp_tts_speed(profile.speed),
-            "silence_reduction": profile.silence_reduction,
         }
         if language:
             payload["language"] = language

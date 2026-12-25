@@ -9,6 +9,7 @@ import {
 import { resolveBgmUrl, StageAudioBank } from './music.ts'
 import { playPcmStream } from './pcmStream.ts'
 import { type Cue, playSfxOnBus, setMuted as setSfxMuted } from './sfx.ts'
+import { openRoom, type VoiceRoom } from './voiceRoom.ts'
 
 export interface MixerState {
   phase: MixPhase
@@ -19,6 +20,15 @@ export interface MixerState {
   voiceActive: boolean
   autoDuckOnVoice: boolean
   voicePresenceBoost: boolean
+}
+
+export interface VoiceStreamOptions {
+  room?: VoiceRoom | undefined
+  /** Where the speaker stands, from -1 to 1. */
+  pan?: number | undefined
+  overlapMs?: number | undefined
+  /** The whole line is here, though it is still being heard. */
+  onArrived?: (() => void) | undefined
 }
 
 export class HostAudioMixer {
@@ -120,10 +130,11 @@ export class HostAudioMixer {
       }
       if (typeof ctx.createDynamicsCompressor === 'function') {
         const comp = ctx.createDynamicsCompressor()
-        comp.threshold.value = -18
+        // Gentle, so that a whisper stays quieter than a shout.
+        comp.threshold.value = -14
         comp.knee.value = 12
-        comp.ratio.value = 3
-        comp.attack.value = 0.005
+        comp.ratio.value = 2
+        comp.attack.value = 0.01
         comp.release.value = 0.15
         voiceTail.connect(comp)
         voiceTail = comp
@@ -264,8 +275,14 @@ export class HostAudioMixer {
     return this.state.phase === 'RECORD' || this.state.phase === 'CLOSED'
   }
 
-  /** Speaks a line as it streams in. False when it was cut off, blocked or never arrived. */
-  async playVoiceStream(url: string): Promise<boolean> {
+  /**
+   * Speaks a line as it streams in. False when it was cut off, blocked or never arrived.
+   * With an overlap it is done that much earlier, and its last words go on under the next line.
+   */
+  async playVoiceStream(
+    line: string | Promise<Response>,
+    { room, pan, overlapMs = 0, onArrived }: VoiceStreamOptions = {},
+  ): Promise<boolean> {
     const ctx = this.ensureUnlocked()
     if (!ctx || !this.voiceGain || this.isSilentPhase()) return false
     this.stopVoice()
@@ -274,10 +291,15 @@ export class HostAudioMixer {
     this.activeVoiceAbort = abort
     try {
       await waitUntilAudible(ctx)
-      const res = await fetch(url, { signal: abort.signal })
+      const res = await (typeof line === 'string' ? fetch(line, { signal: abort.signal }) : line)
       if (!res.ok || !res.body || playbackId !== this.voicePlaybackId) return false
       this.setVoiceActive(true)
-      return await playPcmStream(ctx, this.voiceGain, res.body, abort.signal)
+      const output = room || pan ? openRoom(ctx, this.voiceGain, { room, pan }) : null
+      return await playPcmStream(ctx, output?.input ?? this.voiceGain, res.body, abort.signal, {
+        overlapMs,
+        onArrived,
+        onSilent: output?.close,
+      })
     } catch {
       return false
     } finally {

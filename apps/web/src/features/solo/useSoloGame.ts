@@ -32,7 +32,7 @@ const firstBeat = ({ beats }: SoloTurnResponse) => (beats[0]?.who === 'you' ? 1 
 const toPast = ({ who, say }: SoloBeat, { cast }: SoloTurnResponse): PastLine => ({
   isYou: who === 'you',
   name: cast.find(({ id }) => id === who)?.name,
-  say: say.replaceAll('*', ''),
+  say,
 })
 
 /** Everything said so far, the line on stage included. */

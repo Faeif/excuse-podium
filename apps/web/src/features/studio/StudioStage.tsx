@@ -15,6 +15,7 @@ import { usePreferences } from '../settings/preferencesStore.ts'
 import { BeforeLine } from '../solo/BeforeLine.tsx'
 import { letterTimes, splitLetters } from '../solo/lineReveal.ts'
 import { isLook, Script } from '../solo/Script.tsx'
+import { Spoken } from '../solo/Spoken.tsx'
 import { DockEdge } from './DockEdge.tsx'
 import { LibraryPicker } from './LibraryPicker.tsx'
 import { isDrawn } from './library.ts'
@@ -172,7 +173,14 @@ export function StudioStage() {
                   {name ?? t(line?.who === 'you' ? 'who.you' : 'who.narrator')}
                 </Pill>
                 <p className="line-clamp-3 font-display text-body font-bold lg:text-lead">
-                  {take ? (
+                  {name && line?.say && !isMoving ? (
+                    <Spoken
+                      key={take?.ms}
+                      text={keepThaiWords(line.say)}
+                      look={take?.direction.effects.map(({ id }) => id).find(isLook)}
+                      isInline
+                    />
+                  ) : take ? (
                     <Script
                       key={take.ms}
                       text={keepThaiWords(line?.say ?? '')}

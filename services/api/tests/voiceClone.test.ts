@@ -169,9 +169,9 @@ describe('Soniox Voice Cloning domain & routes', () => {
         return new Response(null, { status: 204 })
       }
       return new Response('unexpected', { status: 500 })
-    }) as unknown as typeof fetch
+    })
 
-    const { app, setUserId } = makeTestApp({ fetchFn: fetchMock })
+    const { app, setUserId } = makeTestApp({ fetchFn: fetchMock as unknown as typeof fetch })
 
     const createRes = await app.request('/api/voices/clone', {
       method: 'POST',
@@ -180,12 +180,16 @@ describe('Soniox Voice Cloning domain & routes', () => {
     })
     expect(createRes.status).toBe(201)
     const created = (await createRes.json()) as {
-      voice: { voiceId: string; status: string }
+      voice: { voiceId: string; name: string; status: string }
       spent: number
       wallet: { totalBalance: number }
     }
     expect(created.voice.voiceId).toBe('soniox-voice-uuid-1')
     expect(created.voice.status).toBe('processing')
+    expect(created.voice.name).toBe('เสียงต้นฉบับของฉัน')
+    // Two people may both call theirs "my voice", so the name does not leave our table.
+    const sent = fetchMock.mock.calls[0]?.[1]?.body as FormData
+    expect(sent.get('name')).toMatch(/^voice-/)
     expect(created.spent).toBe(50)
     expect(created.wallet.totalBalance).toBe(50)
 
