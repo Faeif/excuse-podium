@@ -82,7 +82,7 @@
   },
   "agents": {
     "heading": "Connected AI apps",
-    "intro": "Let Claude, ChatGPT or another AI app you already use help you write and change your stories. It costs no coins.",
+    "intro": "Let Claude, ChatGPT or another AI app you already use help you write and change your stories. Writing and changing cost no coins.",
     "loading": "Loading…",
     "failed": "This could not be loaded right now.",
     "retry": "Try again",
@@ -150,7 +150,17 @@
       "writing": "changed a story"
     },
     "lastDid": "Last {{did}} {{title}} · {{ago}}",
-    "openStory": "Open this story"
+    "openStory": "Open this story",
+    "lastMade": "Last made a picture or clip · {{ago}}",
+    "coins": {
+      "heading": "Let AI apps spend coins on pictures and clips",
+      "hint": "Drawing characters and places and filming clips uses your coins. Nothing is charged for what does not work out",
+      "label": "Allowed each day",
+      "none": "Nothing",
+      "perDay": "{{count}} coins",
+      "used": "Coins AI apps used today",
+      "failed": "Could not save. Try again"
+    }
   },
   "connect": {
     "title": "Let {{app}} help write your stories?",

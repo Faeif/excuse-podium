@@ -20,15 +20,9 @@ import {
   type PricedModel,
   type ToolCall,
 } from '../adapters/openRouterChat.ts'
-import {
-  type ChatDrawer,
-  DRAW_TOOLS,
-  type DrawToolName,
-  drawForChat,
-  isDrawTool,
-} from './chatDrawing.ts'
 import { isTalkTool, runTalkTool, talkTools } from './chatTools.ts'
 import { codeError } from './effectCode.ts'
+import { isMakingTool, MAKING_TOOLS, type MakingToolName, makerFor, whyNotMade } from './making.ts'
 import { GAME_SHELF, type PictureShelf, shelfWith } from './pictureLibrary.ts'
 
 /** A shorter reply is not worth starting. */
@@ -51,7 +45,7 @@ const TOOLS: Record<ChatMode, object[]> = {
   plan: talking,
   auto: [...talking, ...Object.entries(STORY_TOOLS).map(([name, tool]) => describe(name, tool))],
 }
-const DRAWING = Object.entries(DRAW_TOOLS).map(([name, tool]) => describe(name, tool))
+const MAKING = Object.entries(MAKING_TOOLS).map(([name, tool]) => describe(name, tool))
 
 function systemText(prompt: AiPrompt, skills: StoryChatDeps['skills']): string {
   return [
@@ -146,8 +140,8 @@ export interface StoryChatDeps {
   rules: StoryChatRules
   skills: Record<SkillId, Skill>
   shelf: PictureShelf
-  /** Nothing when pictures cannot be drawn here. */
-  drawing?: ChatDrawer | undefined
+  /** Nothing when nothing can be drawn or filmed here. */
+  making?: (Parameters<typeof makerFor>[0] & { usdPerCoin: number }) | undefined
   budgetUsd: number
   signal: AbortSignal
   fetchFn: typeof fetch
@@ -170,7 +164,8 @@ export async function chatAboutStory(
 ): Promise<StoryChatResult> {
   const { model, prompt, rules, send, skills } = deps
   let { shelf } = deps
-  const artist = deps.drawing && drawForChat(deps.drawing)
+  const { making } = deps
+  const maker = making && makerFor(making)
   const isPlanning = request.mode === 'plan'
   const isFresh = request.story.title === PLACEHOLDER_TITLE
   const known = new Set(findStoryProblems(request.story).map(({ code, at }) => `${at}: ${code}`))
@@ -188,29 +183,48 @@ export async function chatAboutStory(
   let isTheirTurn = false
   let breaks = 0
 
-  let drawings: Promise<void>[] = []
-  const drawCall = async (name: DrawToolName, input: unknown) => {
-    if (!artist || isPlanning) return 'not drawn: not now'
-    const price = artist.priceOf(name, input)
+  let orders: Promise<void>[] = []
+  let isFilming = false
+  let ordered = 0
+  /** Makes something with the money of this message, and never more than it allows. */
+  const order = async (name: MakingToolName, input: unknown) => {
+    if (!maker || !making || isPlanning) return 'not made: not now'
+    if (ordered >= making.drawRules.perMessage)
+      return 'not made: that is enough for one message; go on in the next'
+    const coins = maker.priceOf(name, input)
+    const price = coins * making.usdPerCoin
     const left = leftUsd()
+    if (price > left) {
+      const affordable = Math.max(0, Math.floor(left / making.usdPerCoin))
+      return `not made: it costs ${coins} coins and only ${affordable} are left of what the creator allows for this message. Tell them they can allow more, or make it in their library`
+    }
+    ordered += 1
     promisedUsd += price
-    const { answer, usd, picture } = await artist.draw(name, input, left)
-    promisedUsd -= price
-    pictures.costUsd += usd
-    if (picture) pictures.priceUsd += price
-    const own = artist.ownNow()
-    if (own) shelf = shelfWith(own)
-    if (picture) send({ kind: 'picture', picture })
-    return answer
+    try {
+      const { make, tell } = await maker.offer(name, input)
+      const { usd, result } = await make()
+      pictures.costUsd += usd ?? price
+      if ('error' in result) return `not made: ${result.error}`
+      pictures.priceUsd += price
+      const { answer, picture } = await tell(result.id)
+      shelf = shelfWith(await making.listOwn())
+      if (picture) send({ kind: 'picture', picture })
+      return answer
+    } catch (error) {
+      return `not made: ${whyNotMade(error)}`
+    } finally {
+      promisedUsd -= price
+    }
   }
 
   const runCall = (call: ToolCall, answers: Map<string, string>) => {
     const input = parseInput(call.input)
     if (input === undefined)
       return void answers.set(call.id, 'the input was cut off or is not JSON; send less at once')
-    if (isDrawTool(call.name)) {
-      const drawn = drawCall(call.name, input).then((answer) => void answers.set(call.id, answer))
-      return void drawings.push(drawn)
+    if (isMakingTool(call.name)) {
+      const made = order(call.name, input).then((answer) => void answers.set(call.id, answer))
+      isFilming ||= call.name === 'film_clip'
+      return void orders.push(made)
     }
     if (isTalkTool(call.name)) {
       const context = { story, skills, hasPicture: shelf.has, isPlanning }
@@ -245,7 +259,7 @@ export async function chatAboutStory(
       ...deps,
       effort: request.effort,
       messages,
-      tools: [...TOOLS[request.mode], ...(artist && !isPlanning ? DRAWING : [])],
+      tools: [...TOOLS[request.mode], ...(maker && !isPlanning ? MAKING : [])],
       maxTokens: Math.min(prompt.maxOutputTokens, affordable),
       temperature: prompt.temperature,
       onCall: (call) => runCall(call, answers),
@@ -257,9 +271,10 @@ export async function chatAboutStory(
       deps.onFailure(error instanceof Error ? error.message : 'unknown')
       return null
     })
-    if (drawings.length > 0) send({ kind: 'doing', tool: 'draw_picture' })
-    await Promise.all(drawings)
-    drawings = []
+    if (orders.length > 0) send({ kind: 'doing', tool: isFilming ? 'film_clip' : 'draw_picture' })
+    await Promise.all(orders)
+    orders = []
+    isFilming = false
     if (!reply) {
       if (isTheirTurn) return { why: 'done', ...spent }
       if (deps.signal.aborted) return { why: 'too-long', ...spent }

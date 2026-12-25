@@ -2,10 +2,13 @@ import type { CreatorPage, CreatorRanking, Locale, PenName, StoryStanding } from
 import type { Pool } from 'pg'
 import { AppError } from '../lib/errors.ts'
 
-const inLocale = ({ id, face, nameTh, nameEn, greetingTh, greetingEn }: PenName, locale: Locale) =>
-  locale === 'th'
-    ? { id, face, name: nameTh, greeting: greetingTh }
-    : { id, face, name: nameEn, greeting: greetingEn }
+const FRAME = 'marquee' as const
+const inLocale = (pen: PenName, locale: Locale) => {
+  const { id, face } = pen
+  return locale === 'th'
+    ? { id, face, frame: FRAME, name: pen.nameTh, greeting: pen.greetingTh }
+    : { id, face, frame: FRAME, name: pen.nameEn, greeting: pen.greetingEn }
+}
 
 /** The totals are what players really did, like those of anybody else. */
 export async function readPenName(
@@ -22,7 +25,14 @@ export async function readPenName(
        (SELECT count(*)::int FROM catalog_hearts WHERE story=ANY($3::text[])) AS hearts`,
     [pen.id, user, pen.stories],
   )
-  return { ...inLocale(pen, locale), pinned: null, isMine: false, ...rows[0] }
+  return {
+    ...inLocale(pen, locale),
+    about: locale === 'th' ? pen.aboutTh : pen.aboutEn,
+    home: pen.home,
+    pinned: null,
+    isMine: false,
+    ...rows[0],
+  }
 }
 
 export async function readCatalogStanding(
@@ -84,8 +94,8 @@ export async function rankPenNames(
   const followers = new Map<string, number>(rows.map((row) => [row.id, row.followers]))
   return penNames
     .map((pen) => {
-      const { id, name, face } = inLocale(pen, locale)
-      return { id, name, face, stories: pen.stories.length, followers: followers.get(id) ?? 0 }
+      const { greeting: _, ...known } = inLocale(pen, locale)
+      return { ...known, stories: pen.stories.length, followers: followers.get(pen.id) ?? 0 }
     })
     .toSorted((a, b) => b.followers - a.followers || b.stories - a.stories)
 }

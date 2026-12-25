@@ -1,36 +1,8 @@
-import { expect, type Page, test } from '@playwright/test'
-import {
-  CATALOG_SEASON_METADATA,
-  getCatalogEpisodeById,
-  listCatalogSummaries,
-  toPublicCatalogEpisode,
-} from '../../../packages/scenarios/src/catalog.ts'
+import { expect, test } from '@playwright/test'
+import { CATALOG_SEASON_METADATA } from '../../../packages/scenarios/src/catalog.ts'
+import { items, serveCatalog } from './catalog-fixture.ts'
 
-const items = listCatalogSummaries({})
 const first = items[0]
-
-async function serveCatalog(page: Page) {
-  await page.route('**/api/config', (route) =>
-    route.fulfill({
-      json: {
-        auth: { emailPassword: true, google: false },
-        flags: { playModes: ['party', 'solo'], liveMode: 'off', createMode: 'off' },
-      },
-    }),
-  )
-  await page.route('**/api/catalog', (route) =>
-    route.fulfill({
-      json: { total: items.length, seasons: [...CATALOG_SEASON_METADATA], items },
-    }),
-  )
-  await page.route('**/api/catalog/*', (route) => {
-    const id = new URL(route.request().url()).pathname.split('/').pop() ?? ''
-    const episode = getCatalogEpisodeById(id)
-    return episode
-      ? route.fulfill({ json: toPublicCatalogEpisode(episode) })
-      : route.fulfill({ status: 404, json: { error: 'NOT_FOUND' } })
-  })
-}
 
 test('catalog lists stories, filters by season and search, and opens a story', async ({ page }) => {
   test.skip(!first, 'catalog has no episodes')

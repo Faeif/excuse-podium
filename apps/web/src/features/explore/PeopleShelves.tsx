@@ -36,13 +36,13 @@ export function CreatorsShelf() {
   if (!creators || creators === 'failed' || creators.length === 0) return null
   return (
     <Shelf title={t('creator.shelf')} look="wide">
-      {creators.map(({ id, name, face, stories, followers }) => (
+      {creators.map(({ id, name, face, frame, stories, followers }) => (
         <li key={id}>
           <Link
             href={`/c/${id}`}
             className="flex items-center gap-4 rounded-card border-2 border-cream/15 bg-ink-soft p-3 transition-colors hover:border-marquee focus-visible:outline-3 focus-visible:outline-cream"
           >
-            <CreatorFace face={face} className="size-20" />
+            <CreatorFace face={face} frame={frame} className="size-20" />
             <span className="min-w-0">
               <strong className="line-clamp-1 font-display text-title text-cream">{name}</strong>
               <span className="text-caption text-cream-dim">

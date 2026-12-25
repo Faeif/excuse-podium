@@ -142,6 +142,15 @@ describe.skipIf(!local)('the public page of stories people made', () => {
     await pool.end()
   })
 
+  test('what a creator says about themselves is kept, and has to be fit for everybody', async () => {
+    const more = { about: 'เขียนตอนตีสาม', home: 'backdrop.temple-fair', frame: 'drama' }
+    const save = (change: object) => call(creator, 'PUT', 'creator', { ...profile, ...change })
+    expect(await (await save(more)).json()).toMatchObject({ ...profile, ...more })
+    expect((await save({ about: 'ลามก' })).status).toBe(422)
+    expect((await save({ home: 'avatar.x1-cat' })).status).toBe(400)
+    expect(await (await call(creator, 'GET', 'creator')).json()).toMatchObject(more)
+  })
+
   test('a story is on the page once a reviewer let it, and off it when its creator wants', async () => {
     const { id, slug } = await published('ขอขึ้น')
     expect(await listing('GET', id)).toEqual({ state: 'link', reason: null })

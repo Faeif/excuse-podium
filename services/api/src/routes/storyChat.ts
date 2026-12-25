@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { type ChatModels, type StoryChatEvent, StoryChatRequest } from '@ep/contracts'
-import { type DrawRules, loadSkills, loadStoryChatPrompt, loadStoryChatRules } from '@ep/scenarios'
+import { loadSkills, loadStoryChatPrompt, loadStoryChatRules } from '@ep/scenarios'
 import type { Hono } from 'hono'
 import { bodyLimit } from 'hono/body-limit'
 import { stream } from 'hono/streaming'
@@ -9,8 +9,8 @@ import type { ChatPurse } from '../adapters/chatPurse.ts'
 import { modelList, type PricedModel } from '../adapters/openRouterChat.ts'
 import { withUserScope } from '../adapters/postgres.ts'
 import type { WalletStore } from '../domain/billing.ts'
-import type { Drawer } from '../domain/drawer.ts'
-import { listOwn } from '../domain/ownPictures.ts'
+import type { Workshop } from '../domain/making.ts'
+import { listOwnThings } from '../domain/ownPictures.ts'
 import { shelfWith } from '../domain/pictureLibrary.ts'
 import { chatAboutStory, type StoryChatResult } from '../domain/storyChat.ts'
 import { SlidingWindowLimiter } from '../domain/voice.ts'
@@ -31,8 +31,8 @@ export interface StoryChatRouteDeps {
   purse?: ChatPurse | undefined
   walletStore?: Pick<WalletStore, 'holdAiCoins' | 'settleAiCoins'> | undefined
   getAuthUserId?: ((req: Request) => Promise<string | null>) | undefined
-  drawer?: Drawer | null
-  drawRules?: DrawRules
+  /** Nothing when nothing can be drawn or filmed here. */
+  workshop?: Workshop | undefined
 }
 
 const priceOf = (model: PricedModel, tokens: { input: number; output: number }) =>
@@ -135,16 +135,15 @@ export function registerStoryChatRoutes(
         if (held === 0) return void (await end('no-coins'))
         const budgetUsd = held * rules.usdPerCoin
         if (!(await purse.hold(budgetUsd))) return void (await end('day-full'))
-        const ownPictures = async () =>
-          pool ? withUserScope(pool, user, (db) => listOwn(db, user)) : []
-        const { drawer, drawRules } = deps
+        const listOwn = async () =>
+          pool
+            ? withUserScope(pool, user, (db) => listOwnThings(db, user))
+            : { pictures: [], clips: [] }
+        const { workshop } = deps
         const { usdPerCoin } = rules
         const result = await chatAboutStory(request, {
-          shelf: shelfWith(await ownPictures()),
-          drawing:
-            drawer && drawRules
-              ? { drawer, rules: drawRules, usdPerCoin, user, listOwn: ownPictures }
-              : undefined,
+          shelf: shelfWith(await listOwn()),
+          making: workshop && { ...workshop, usdPerCoin, user, listOwn },
           apiKey,
           model,
           prompt,

@@ -16,6 +16,8 @@ interface PosterLinkProps {
   line?: string | undefined
   /** Who made it. */
   by?: string | null
+  /** Their face, next to the name. */
+  face?: ReactNode
   /** What lies over the picture. */
   children?: ReactNode
 }
@@ -29,6 +31,7 @@ export function PosterLink({
   portrait,
   line,
   by,
+  face,
   children,
 }: PosterLinkProps) {
   return (
@@ -75,7 +78,12 @@ export function PosterLink({
       <h3 className="font-display text-label font-bold text-balance text-cream">
         {keepThaiWords(title)}
       </h3>
-      {by && <p className="-mt-1 line-clamp-1 text-caption font-bold text-marquee">{by}</p>}
+      {by && (
+        <p className="-mt-1 flex items-center gap-1.5 text-caption font-bold text-marquee">
+          {face}
+          <span className="line-clamp-1">{by}</span>
+        </p>
+      )}
       <p className="line-clamp-2 text-caption text-cream-dim max-sm:hidden">
         {keepThaiWords(hook)}
       </p>

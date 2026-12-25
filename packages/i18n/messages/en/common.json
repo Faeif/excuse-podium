@@ -451,7 +451,13 @@
         "close": "Back to all episodes",
         "answer": "Answer →",
         "details": "Details"
-      }
+      },
+      "moods": "What are you in the mood for?",
+      "faces": "Who do you want to argue with?",
+      "facesHint": "Pick someone to see every story they are in",
+      "with": "Stories with {{name}}",
+      "minutes": "≈ {{count}} min",
+      "tryIt": "Try your excuse on {{name}} right here"
     }
   },
   "story": {
@@ -532,5 +538,12 @@
     "in": "Zoom in",
     "out": "Zoom out",
     "fit": "Show everything"
+  },
+  "mood": {
+    "laugh": "Funny",
+    "heart": "Flirty",
+    "heat": "Tense",
+    "spooky": "Spooky",
+    "wild": "Total chaos"
   }
 }

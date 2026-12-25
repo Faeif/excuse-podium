@@ -10,15 +10,13 @@ import type { CommunityRules } from '@ep/scenarios'
 import type { Pool } from 'pg'
 import { AppError } from '../lib/errors.ts'
 
+const PROFILE = 'id,name,face,greeting,about,home,frame,pinned'
 const FOLLOWERS = '(SELECT count(*)::int FROM creator_followers f WHERE f.creator_id=c.id)'
 const FOLLOWED =
   'EXISTS (SELECT 1 FROM creator_followers f WHERE f.creator_id=c.id AND f.user_id=$2)'
 
 export async function readOwnCreator(pool: Pool, user: string): Promise<OwnCreator> {
-  const { rows } = await pool.query(
-    'SELECT id,name,face,greeting,pinned FROM creators WHERE user_id=$1',
-    [user],
-  )
+  const { rows } = await pool.query(`SELECT ${PROFILE} FROM creators WHERE user_id=$1`, [user])
   return rows[0] ?? null
 }
 
@@ -26,15 +24,16 @@ export async function readOwnCreator(pool: Pool, user: string): Promise<OwnCreat
 export async function saveCreator(
   pool: Pool,
   user: string,
-  { name, face, greeting, pinned }: CreatorProfile,
+  { name, face, greeting, about, home, frame, pinned }: CreatorProfile,
 ): Promise<OwnCreator> {
   const { rows } = await pool.query(
-    `INSERT INTO creators(user_id,name,face,greeting,pinned)
-     VALUES($1,$2,$3,$4,(SELECT slug FROM story_listings WHERE slug=$5 AND author_id=$1))
+    `INSERT INTO creators(user_id,name,face,greeting,about,home,frame,pinned)
+     VALUES($1,$2,$3,$4,$6,$7,$8,(SELECT slug FROM story_listings WHERE slug=$5 AND author_id=$1))
      ON CONFLICT (user_id) DO UPDATE SET name=EXCLUDED.name,face=EXCLUDED.face,
-       greeting=EXCLUDED.greeting,pinned=EXCLUDED.pinned
-     RETURNING id,name,face,greeting,pinned`,
-    [user, name, face, greeting, pinned],
+       greeting=EXCLUDED.greeting,about=EXCLUDED.about,home=EXCLUDED.home,frame=EXCLUDED.frame,
+       pinned=EXCLUDED.pinned
+     RETURNING ${PROFILE}`,
+    [user, name, face, greeting, pinned, about, home, frame],
   )
   return rows[0]
 }
@@ -46,7 +45,7 @@ export async function readCreator(
   user: string | null,
 ): Promise<Omit<CreatorPage, 'stories' | 'gift'>> {
   const { rows } = await pool.query(
-    `SELECT c.id,c.name,c.face,c.greeting,c.pinned,${FOLLOWERS} AS followers,
+    `SELECT c.id,c.name,c.face,c.greeting,c.about,c.home,c.frame,c.pinned,${FOLLOWERS} AS followers,
        ${FOLLOWED} AS "isFollowing", c.user_id IS NOT DISTINCT FROM $2 AS "isMine",
        (SELECT count(*)::int FROM story_plays p JOIN story_listings l ON p.slug=l.slug::text
          WHERE l.author_id=c.user_id AND l.state='listed') AS plays,
@@ -106,7 +105,7 @@ export async function readStanding(
 ): Promise<Omit<StoryStanding, 'gift'>> {
   const { rows } = await pool.query(
     `SELECT v.author_id IS NOT DISTINCT FROM $2 AS "isMine",
-       CASE WHEN c.id IS NOT NULL THEN json_build_object('id',c.id,'name',c.name,'face',c.face,
+       CASE WHEN c.id IS NOT NULL THEN json_build_object('id',c.id,'name',c.name,'face',c.face,'frame',c.frame,
          'greeting',c.greeting,'followers',${FOLLOWERS}) END AS creator,
        ${FOLLOWED} AS "isFollowing",
        (SELECT count(*)::int FROM story_hearts h WHERE h.slug=v.slug) AS hearts,
@@ -127,7 +126,7 @@ export async function rankCreators(
   { creatorsShown }: CommunityRules,
 ): Promise<CreatorRanking> {
   const { rows } = await pool.query(
-    `SELECT c.id,c.name,c.face,s.stories,${FOLLOWERS} AS followers FROM creators c
+    `SELECT c.id,c.name,c.face,c.frame,s.stories,${FOLLOWERS} AS followers FROM creators c
      JOIN (SELECT l.author_id,count(*)::int AS stories,
          sum((SELECT count(*) FROM story_hearts h WHERE h.slug=l.slug)) AS hearts
        FROM story_listings l JOIN created_story_versions v ON v.slug=l.slug AND v.version=l.version

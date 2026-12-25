@@ -1,9 +1,9 @@
 import { z } from 'zod'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Slug } from './scenario.ts'
-import { ListedStory } from './storyListing.ts'
+import { CreatorFrame, ListedStory } from './storyListing.ts'
 
-export const CREATOR_LIMITS = { name: 24, greeting: 120 } as const
+export const CREATOR_LIMITS = { name: 24, greeting: 120, about: 160 } as const
 
 /** What somebody chooses to be known by. Never filled in from their account. */
 export const CreatorProfile = z
@@ -12,6 +12,12 @@ export const CreatorProfile = z
     /** A character of the game: nobody's own photo ends up here. */
     face: z.string().regex(/^(?:avatar|cast|character)(?:\.[a-z0-9-]+)+$/),
     greeting: cleanSingleLineText(2, CREATOR_LIMITS.greeting),
+    about: cleanSingleLineText(0, CREATOR_LIMITS.about).default(''),
+    /** The place behind them on their page. Without one it is that of their first story. */
+    home: AssetId.regex(/^backdrop\./)
+      .nullable()
+      .default(null),
+    frame: CreatorFrame.default('marquee'),
     /** The story shown first. */
     pinned: z.uuid().nullable().default(null),
   })
@@ -59,7 +65,7 @@ export const CreatorPage = CreatorProfile.extend({
 export type CreatorPage = z.infer<typeof CreatorPage>
 
 export const CreatorRanking = z.array(
-  CreatorProfile.pick({ name: true, face: true })
+  CreatorProfile.pick({ name: true, face: true, frame: true })
     .extend({ id: z.uuid(), stories: Total, followers: Total })
     .strict(),
 )
@@ -68,7 +74,7 @@ export type CreatorRanking = z.infer<typeof CreatorRanking>
 /** What people think of one story, and where the one who asks stands. */
 export const StoryStanding = z
   .object({
-    creator: CreatorProfile.pick({ name: true, face: true, greeting: true })
+    creator: CreatorProfile.pick({ name: true, face: true, frame: true, greeting: true })
       .extend({ id: z.uuid(), followers: Total })
       .strict()
       .nullable(),

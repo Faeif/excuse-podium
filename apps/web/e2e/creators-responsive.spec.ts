@@ -22,12 +22,15 @@ const listed = (index: number): ListedStory => ({
   title: `เค้กวันเกิดแม่หายไปตอนที่ ${index + 1}`,
   tagline: 'แมวเป็นพยานคนเดียว',
   backdrop: 'backdrop.dorm-kitchen',
+  mood: 'laugh',
+  minutes: 3,
+  pose: 'neutral',
   portrait: 'character.market-auntie',
   adult: false,
   party: true,
   plays: 9,
   genre: 's08-family-squad',
-  creator: { id: CREATOR, name: 'แมวส้มเล่าเรื่อง', face: 'avatar.x1-cat' },
+  creator: { id: CREATOR, name: 'แมวส้มเล่าเรื่อง', face: 'avatar.x1-cat', frame: 'drama' },
   hearts: 4,
 })
 
@@ -53,6 +56,9 @@ const page0: CreatorPage = {
   name: 'แมวส้มเล่าเรื่อง',
   face: 'avatar.x1-cat',
   greeting: 'มาแถกับแมวส้มไหม',
+  about: 'เขียนเรื่องตอนตีสาม',
+  home: 'backdrop.temple-fair',
+  frame: 'drama',
   pinned: slugAt(1),
   followers: 7,
   plays: 120,
@@ -69,6 +75,7 @@ const standing: StoryStanding = {
     name: page0.name,
     face: page0.face,
     greeting: page0.greeting,
+    frame: page0.frame,
     followers: 7,
   },
   hearts: 4,
@@ -88,7 +95,16 @@ async function serve(page: Page, { signedIn = true, isMine = false } = {}) {
   )
   await page.route('**/api/creators?**', (route) =>
     route.fulfill({
-      json: [{ id: CREATOR, name: page0.name, face: page0.face, stories: 3, followers: 7 }],
+      json: [
+        {
+          id: CREATOR,
+          name: page0.name,
+          face: page0.face,
+          frame: page0.frame,
+          stories: 3,
+          followers: 7,
+        },
+      ],
     }),
   )
   await page.route(`**/api/creators/${CREATOR}**`, (route) =>
@@ -109,6 +125,11 @@ async function serve(page: Page, { signedIn = true, isMine = false } = {}) {
         locale: 'th',
         title: 'เค้กวันเกิดแม่หายไป',
         tagline: 'แมวเป็นพยานคนเดียว',
+        synopsis: 'แม่กลับมาแล้วเค้กเหลือแต่กล่อง\nคุณมีเวลาไม่นาน',
+        mood: 'heat',
+        minutes: 3,
+        portrait: 'character.market-auntie',
+        pose: 'neutral',
         backdrop: 'backdrop.dorm-kitchen',
         cast: [{ id: 'mum', name: 'แม่', portrait: 'character.market-auntie', about: 'ดุ' }],
         endings: 2,
@@ -195,11 +216,20 @@ test('a creator changes their own page', async ({ page }) => {
   await name.fill('ป้าข้างบ้าน')
   const box = await name.boundingBox()
   expect((box?.x ?? 0) + (box?.width ?? 9999)).toBeLessThan(page.viewportSize()?.width ?? 0)
+  await page.getByLabel('แนะนำตัวสั้นๆ').fill('แมวเป็นบรรณาธิการ')
+  await page.getByRole('button', { name: 'เขียว' }).click()
+  await page.getByRole('radio', { name: 'งานวัด', exact: true }).check()
   await shot(page, 'creator-form')
   await fitsTheScreen(page)
   await page.getByRole('button', { name: 'บันทึก' }).click()
   await expect(page.getByRole('heading', { name: 'ป้าข้างบ้าน', level: 1 })).toBeVisible()
   expect(saved).toMatchObject({ name: 'ป้าข้างบ้าน', face: page0.face, pinned: page0.pinned })
+  expect(saved).toMatchObject({
+    about: 'แมวเป็นบรรณาธิการ',
+    frame: 'saved',
+    home: 'backdrop.temple-fair',
+  })
+  await expect(page.getByText('แมวเป็นบรรณาธิการ')).toBeVisible()
 })
 
 test('a pen name of the team has a page like anybody, says whose it is, and takes no presents', async ({

@@ -6,7 +6,13 @@ import {
   StoryChatRequest,
 } from '@ep/contracts'
 import { blankStory } from '@ep/contracts/story-edit'
-import { loadDrawRules, loadSkills, loadStoryChatPrompt, loadStoryChatRules } from '@ep/scenarios'
+import {
+  loadClipRules,
+  loadDrawRules,
+  loadSkills,
+  loadStoryChatPrompt,
+  loadStoryChatRules,
+} from '@ep/scenarios'
 import { Hono } from 'hono'
 import { describe, expect, test, vi } from 'vitest'
 import type { ChatPurse } from '../src/adapters/chatPurse.ts'
@@ -24,6 +30,17 @@ const story = blankStory('th', { scene: 'ครัว', lead: 'แม่', meter
 const titled = { ...story, title: 'เค้กหาย', tagline: 'ใครกิน' }
 
 type Call = { name: string; input: unknown }
+
+const workshopWith = (drawer: Drawer) => ({
+  drawer,
+  drawRules: loadDrawRules(),
+  filmer: {
+    prepare: async () => ({}) as never,
+    film: async () => ({ usd: 0.05, result: { id: CLIP } }),
+  },
+  clipRules: loadClipRules(),
+})
+const CLIP = '7c9e6679-7425-40de-944b-e07fc1f90ae7'
 interface Reply {
   text?: string
   thought?: string[]
@@ -122,8 +139,7 @@ function setUp(
     purse,
     walletStore,
     getAuthUserId: async () => user,
-    drawer,
-    drawRules: loadDrawRules(),
+    workshop: drawer ? workshopWith(drawer) : undefined,
     fetchFn: async (url, init) => {
       if (String(url).endsWith('/models')) return Response.json(LISTED)
       asked.push(JSON.parse(String(init?.body)))
@@ -223,12 +239,11 @@ describe('the story chat', () => {
         rules,
         skills: loadSkills(),
         shelf: GAME_SHELF,
-        drawing: {
-          drawer,
-          rules: loadDrawRules(),
+        making: {
+          ...workshopWith(drawer),
           usdPerCoin: rules.usdPerCoin,
           user: 'user-1',
-          listOwn: async () => [own as OwnPicture],
+          listOwn: async () => ({ pictures: [own as OwnPicture], clips: [] }),
         },
         budgetUsd: 60 * rules.usdPerCoin,
         signal: AbortSignal.timeout(5000),
@@ -271,7 +286,7 @@ describe('the story chat', () => {
     expect(await names({ drawer }, { mode: 'plan' })).not.toContain('draw_picture')
     expect(await names({ drawer: null }, {})).not.toContain('draw_picture')
     expect(await names({ drawer }, {})).toEqual(
-      expect.arrayContaining(['draw_picture', 'draw_face']),
+      expect.arrayContaining(['draw_picture', 'draw_face', 'film_clip']),
     )
     expect(orders).toEqual([])
   })

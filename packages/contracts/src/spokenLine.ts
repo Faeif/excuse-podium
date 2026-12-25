@@ -24,6 +24,13 @@ export function partsOf(line: string): LinePart[] {
   return parts
 }
 
+/** Only what is said out loud. */
+export const wordsOf = (line: string): string =>
+  partsOf(line)
+    .filter(({ kind }) => kind === 'said')
+    .map(({ text }) => text.trim())
+    .join(' ')
+
 const QUOTED = /[“"]([^”"]{4,})[”"]/
 const SHORTEST_NAME = 3
 

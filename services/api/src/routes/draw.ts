@@ -8,7 +8,7 @@ import { type OrderDeps, takeOrders } from './paidOrder.ts'
 
 interface Deps extends OrderDeps {
   drawer: Drawer
-  rules: DrawRules
+  drawRules: DrawRules
   filmer: Filmer
   clipRules: ClipRules
 }
@@ -16,7 +16,7 @@ interface Deps extends OrderDeps {
 /** What the AI makes for somebody's library: pictures and short clips. */
 export function registerDrawRoutes<E extends { Variables: { requestId: string } }>(
   app: Hono<E>,
-  { drawer, rules, filmer, clipRules, ...deps }: Deps,
+  { drawer, drawRules: rules, filmer, clipRules, ...deps }: Deps,
 ): void {
   app.get('/api/library/draw', (c) => {
     const models: DrawModels = rules.models.map(({ id, name, coins, coinsPerReference }) => ({

@@ -1,6 +1,7 @@
-import { type OwnPicture, ownAsset, type PictureKind } from '@ep/contracts'
+import { clipName, type OwnPicture, ownAsset, type PictureKind } from '@ep/contracts'
 import manifest from '../../../../packages/assets/manifest.json' with { type: 'json' }
 import library from '../../../../packages/i18n/messages/en/library.json' with { type: 'json' }
+import type { OwnThings } from './making.ts'
 
 const nameOf = (id: string) => {
   const [kind, ...rest] = id.replace(/\.neutral$/, '').split('.')
@@ -22,12 +23,17 @@ export interface PictureShelf {
   has: (id: string) => boolean
   characters: string
   places: string
+  clips: string
   /** Only what they brought, or an empty text. */
   own: string
 }
 
-export function shelfWith(own: readonly OwnPicture[]): PictureShelf {
-  const ids = new Set<string>(own.map(({ id, kind }) => ownAsset(id, kind)))
+export function shelfWith({ pictures: own, clips }: OwnThings): PictureShelf {
+  const ids = new Set<string>([
+    ...own.map(({ id, kind }: OwnPicture) => ownAsset(id, kind)),
+    ...clips.map(({ id }) => clipName(id)),
+  ])
+  const films = clips.map(({ id, name }) => `${clipName(id)} = ${name}`)
   const listed = (wanted: PictureKind) =>
     own
       .filter(({ kind }) => kind === wanted)
@@ -41,10 +47,12 @@ export function shelfWith(own: readonly OwnPicture[]): PictureShelf {
     has: (id) => Object.hasOwn(manifest, id) || ids.has(id),
     characters: [...characters, CHARACTERS].join('\n'),
     places: [...places, PLACES].join('\n'),
+    clips: films.join('\n'),
     own: [
       ...(characters.length > 0 ? ['As portrait:', ...characters] : []),
       ...(places.length > 0 ? ['As backdrop:', ...places] : []),
+      ...(films.length > 0 ? ['As clip, with show_clip:', ...films] : []),
     ].join('\n'),
   }
 }
-export const GAME_SHELF = shelfWith([])
+export const GAME_SHELF = shelfWith({ pictures: [], clips: [] })

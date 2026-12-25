@@ -87,7 +87,9 @@ function StoryBody({ episode }: { episode: PublicCatalogEpisode }) {
             <Pill tone="marquee">
               {t('pages.catalog.episodeNumber', { count: episode.episodeNumber })}
             </Pill>
+            <Pill>{t(`mood.${episode.mood}`)}</Pill>
             <Pill>{t('pages.catalog.difficulty', { count: episode.difficulty })}</Pill>
+            <Pill>{t('pages.explore.minutes', { count: episode.minutes })}</Pill>
           </div>
           <h1 className="font-display text-display font-bold text-balance text-cream italic">
             {L(episode.titleTh, episode.titleEn)}

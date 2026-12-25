@@ -21,19 +21,30 @@ export const StoryListing = z
   .strict()
 export type StoryListing = z.infer<typeof StoryListing>
 
+/** The colour of the ring around a creator's face. */
+export const CREATOR_FRAMES = ['marquee', 'onair', 'saved', 'logic', 'chaos', 'drama'] as const
+export const CreatorFrame = z.enum(CREATOR_FRAMES)
+export type CreatorFrame = z.infer<typeof CreatorFrame>
+
 export const ListedStory = StoryPoster.pick({
   slug: true,
   locale: true,
   title: true,
   tagline: true,
+  mood: true,
+  minutes: true,
   backdrop: true,
+  portrait: true,
+  pose: true,
   adult: true,
   party: true,
 })
   .extend({
-    portrait: z.string(),
     genre: CatalogSeasonId.nullable(),
-    creator: z.object({ id: z.uuid(), name: z.string(), face: z.string() }).strict().nullable(),
+    creator: z
+      .object({ id: z.uuid(), name: z.string(), face: z.string(), frame: CreatorFrame })
+      .strict()
+      .nullable(),
     plays: z.number().int().nonnegative(),
     hearts: z.number().int().nonnegative(),
   })

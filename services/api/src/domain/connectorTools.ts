@@ -5,6 +5,7 @@ import type { Skill } from '@ep/scenarios'
 import { type CallToolResult, McpServer } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 import { codeError } from './effectCode.ts'
+import { MAKING_TOOLS, type MakingToolName, type Workshop } from './making.ts'
 import type { PictureShelf } from './pictureLibrary.ts'
 
 type Changed = ReturnType<typeof runStoryTool>
@@ -18,11 +19,22 @@ export interface StoryDesk {
   shelf: () => Promise<PictureShelf>
   linkTo: (id: string) => string
 }
+/** Where an app has pictures and clips made, paid with coins this person allows it to spend. */
+export interface AppWorkshop extends Pick<Workshop, 'drawRules' | 'clipRules'> {
+  place: (
+    name: MakingToolName,
+    input: unknown,
+    model?: string,
+  ) => Promise<{ text: string; isError: boolean }>
+  check: (order: string) => Promise<{ text: string; isError: boolean }>
+}
 export class NoEditsLeftError extends Error {}
 export class NoRoomLeftError extends Error {}
 
 interface ConnectorOptions {
   desk: StoryDesk
+  /** Nothing when nothing can be drawn or filmed here. */
+  workshop?: AppWorkshop | undefined
   canEdit: boolean
   instructions: string
   skills: Record<SkillId, Skill>
@@ -66,8 +78,8 @@ function addReadingTools(server: McpServer, { desk, skills }: ConnectorOptions) 
     'find_pictures',
     {
       description:
-        'The characters (for `portrait`) or places (for `backdrop`) there are pictures of.',
-      inputSchema: z.object({ of: z.enum(['characters', 'places']) }),
+        'The characters (for `portrait`) or places (for `backdrop`) there are pictures of, or the clips this person has (for show_clip).',
+      inputSchema: z.object({ of: z.enum(['characters', 'places', 'clips']) }),
       annotations: READS,
     },
     async ({ of }) => say((await desk.shelf())[of]),
@@ -158,6 +170,48 @@ function addWritingTools(server: McpServer, { desk, blank }: ConnectorOptions) {
   }
 }
 
+const answered = ({ text, isError }: { text: string; isError: boolean }) =>
+  isError ? refuse(text) : say(text)
+
+function addMakingTools(server: McpServer, workshop: AppWorkshop) {
+  const { drawRules, clipRules } = workshop
+  const pictures = drawRules.models
+    .map(
+      ({ id, name, coins, coinsPerReference }) =>
+        `${id} (${name}): character ${coins.character}, place ${coins.place}, and ${coinsPerReference} for each picture in like after the first`,
+    )
+    .join('; ')
+  const clips = clipRules.models
+    .map(
+      ({ id, name, coins, hasSound }) =>
+        `${id} (${name}${hasSound ? ', with sound' : ''}): ${coins}`,
+    )
+    .join('; ')
+  const costs = { draw_picture: pictures, draw_face: pictures, film_clip: clips }
+  for (const name of Object.keys(MAKING_TOOLS) as MakingToolName[]) {
+    const { description, input } = MAKING_TOOLS[name]
+    server.registerTool(
+      name,
+      {
+        description: `${description} Coins by model, the first one unless you name another: ${costs[name]}.`,
+        inputSchema: z.object({ ...input.shape, model: z.string().optional() }).strict(),
+        annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+      },
+      async ({ model, ...wanted }: { model?: string | undefined }) =>
+        answered(await workshop.place(name, wanted, model)),
+    )
+  }
+  server.registerTool(
+    'check_order',
+    {
+      description: 'Ask again for something that was still being made. Waits until it is there.',
+      inputSchema: z.object({ order: z.uuid() }),
+      annotations: READS,
+    },
+    async ({ order }) => answered(await workshop.check(order)),
+  )
+}
+
 /** What an AI app sees. It gets the same story tools as our own chat, one story at a time. */
 export function connectorServer(options: ConnectorOptions): McpServer {
   const server = new McpServer(
@@ -166,5 +220,6 @@ export function connectorServer(options: ConnectorOptions): McpServer {
   )
   addReadingTools(server, options)
   if (options.canEdit) addWritingTools(server, options)
+  if (options.canEdit && options.workshop) addMakingTools(server, options.workshop)
   return server
 }

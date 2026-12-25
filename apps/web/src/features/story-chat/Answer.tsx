@@ -262,6 +262,8 @@ const TOOLS = [
   'suggest_next',
   'draw_picture',
   'draw_face',
+  'film_clip',
+  'show_clip',
 ] as const
 
 /** What it is busy with right now, and for how long it has been at it. */

@@ -14,33 +14,13 @@ const patchRules =
   (patch: Partial<CreatedStory['rules']>): Edit =>
   (story) => ({ ...story, rules: { ...story.rules, ...patch } })
 
-/** The name of the story and how hard it is to talk anyone round. */
+/** How hard it is to talk anyone round. */
 export function RulesPanel() {
   const { story, edit } = useStudioContext()
   const { t } = useTranslation('studio')
-  const { rules, title, tagline } = story
+  const { rules } = story
   return (
     <>
-      <Labelled label={t('rules.title')}>
-        <Input
-          value={title}
-          maxLength={LIMITS.title}
-          onChange={(event) => {
-            const next = event.target.value
-            edit((current) => ({ ...current, title: next }), 'title')
-          }}
-        />
-      </Labelled>
-      <Labelled label={t('rules.tagline')}>
-        <Input
-          value={tagline}
-          maxLength={LIMITS.tagline}
-          onChange={(event) => {
-            const next = event.target.value
-            edit((current) => ({ ...current, tagline: next }), 'tagline')
-          }}
-        />
-      </Labelled>
       <Choice
         label={t('rules.judge')}
         value={rules.judge}

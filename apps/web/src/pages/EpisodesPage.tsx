@@ -1,4 +1,4 @@
-import type { CatalogListResponse } from '@ep/contracts'
+import { type CatalogListResponse, StoryMood } from '@ep/contracts'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useSearchParams } from 'wouter'
@@ -7,6 +7,12 @@ import { useCatalog } from '../features/catalog/useCatalog.ts'
 import { MadeShelf } from '../features/community/MadeShelf.tsx'
 import { FollowedShelf } from '../features/creators/FollowedShelf.tsx'
 import { penNameOfStory } from '../features/creators/penNames.ts'
+import {
+  FacesShelf,
+  GenreTiles,
+  MoodPicker,
+  useCharacterName,
+} from '../features/explore/choices.tsx'
 import { FOR_YOU, GenreRail, genrePath, WITH_FRIENDS } from '../features/explore/GenreRail.tsx'
 import { CreatorsShelf, PopularShelf } from '../features/explore/PeopleShelves.tsx'
 import { LaterShelf, Shelf } from '../features/explore/Shelf.tsx'
@@ -30,6 +36,9 @@ export function EpisodesPage() {
   const [params] = useSearchParams()
   const genre = params.get('genre') ?? FOR_YOU
   const wanted = params.get('q') ?? ''
+  const mood = StoryMood.safeParse(params.get('mood')).data
+  const face = params.get('with')
+  const isFront = genre === FOR_YOU && !wanted && !face
   useKeepPlace(catalog !== null)
   return (
     <StageFrame wide>
@@ -37,7 +46,10 @@ export function EpisodesPage() {
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-8">
         <GenreRail catalog={catalog} chosen={wanted ? '' : genre} />
         <div className="flex min-w-0 flex-col gap-9 max-sm:gap-7">
-          <TopBar wanted={wanted} />
+          <div className="flex min-w-0 flex-col gap-4">
+            <TopBar wanted={wanted} />
+            {isFront && <MoodPicker chosen={mood} />}
+          </div>
           {status === 'loading' && <ExploreBones />}
           {status === 'error' && (
             <div role="alert" className="flex flex-col items-center gap-4 py-16 text-center">
@@ -48,10 +60,12 @@ export function EpisodesPage() {
           {genre === WITH_FRIENDS && !wanted ? (
             <FriendsShelf />
           ) : (
-            catalog && <Stories catalog={catalog} genre={genre} wanted={wanted} />
+            catalog && (
+              <Stories catalog={catalog} genre={genre} wanted={wanted} mood={mood} face={face} />
+            )
           )}
           {/* These come from elsewhere, so they are there without the catalogue too. */}
-          {!catalog && genre === FOR_YOU && !wanted && (
+          {!catalog && isFront && (
             <>
               <FriendsShelf />
               <MadeShelf />
@@ -108,12 +122,17 @@ function Stories({
   catalog,
   genre,
   wanted,
+  mood,
+  face,
 }: {
   catalog: CatalogListResponse
   genre: string
   wanted: string
+  mood: StoryMood | undefined
+  face: string | null
 }) {
   const { t, i18n } = useTranslation()
+  const nameOf = useCharacterName()
   const [seed, setSeed] = useState(() => Math.floor(Date.now() / DAY_MS))
   const shelves = useMemo(() => shelvesOf(catalog, readSoloSave, seed), [catalog, seed])
   const { seasons } = catalog
@@ -129,6 +148,15 @@ function Stories({
     return (
       <StoryGrid title={t('pages.explore.found', { wanted })} items={found} seasons={seasons} />
     )
+  }
+  if (face) {
+    const found = shelves.all.filter(({ castAssetIds }) => castAssetIds.includes(face))
+    const title = t('pages.explore.with', { name: nameOf(face) })
+    return <StoryGrid key={face} title={title} items={found} seasons={seasons} />
+  }
+  if (mood) {
+    const found = shelves.all.filter((item) => item.mood === mood)
+    return <StoryGrid key={mood} title={t(`mood.${mood}`)} items={found} seasons={seasons} />
   }
   const chosen = shelves.genres.find(({ season }) => season.id === genre)
   if (chosen) {
@@ -191,6 +219,7 @@ function ForYou({
       <Shelf title={t('pages.explore.forYou')} hint={t('pages.explore.forYouHint')}>
         {cards(forYou)}
       </Shelf>
+      <FacesShelf items={catalog.items} />
       <PopularShelf catalog={catalog} />
       <FriendsShelf />
       {because && because.items.length > 0 && (
@@ -203,26 +232,13 @@ function ForYou({
         </Shelf>
       )}
       <MadeShelf withCreate />
+      <GenreTiles genres={genres} />
       <CreatorsShelf />
       <LaterShelf>
         <Shelf title={t('pages.explore.easy')} hint={t('pages.explore.easyHint')}>
           {cards(easy)}
         </Shelf>
       </LaterShelf>
-      {genres.map(({ season, items }) => (
-        <LaterShelf key={season.id}>
-          <Shelf
-            title={say(season.titleTh, season.titleEn)}
-            all={{ href: genrePath(season.id), label: t('wall.all', { ns: 'create' }) }}
-          >
-            {items.map((item) => (
-              <li key={item.id}>
-                <StoryCard item={item} />
-              </li>
-            ))}
-          </Shelf>
-        </LaterShelf>
-      ))}
       <LaterShelf>
         <StoryGrid title={t('pages.explore.all')} items={all} seasons={seasons} />
       </LaterShelf>

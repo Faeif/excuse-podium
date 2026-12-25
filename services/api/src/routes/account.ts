@@ -148,7 +148,8 @@ export async function deleteAllUserAccountData(
       await client.query('DELETE FROM library_items WHERE user_id = $1', [userId])
     }
     if (await tableExists(client, 'public.connector_usage')) {
-      await client.query('DELETE FROM connector_usage WHERE user_id = $1', [userId])
+      for (const table of ['connector_usage', 'connector_coins'])
+        await client.query(`DELETE FROM ${table} WHERE user_id = $1`, [userId])
     }
     if (await tableExists(client, 'public."oauthConsent"')) {
       for (const table of ['oauthAccessToken', 'oauthRefreshToken', 'oauthConsent'])

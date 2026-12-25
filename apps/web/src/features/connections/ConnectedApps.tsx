@@ -1,4 +1,10 @@
-import type { ConnectedApp, Connections } from '@ep/contracts'
+import {
+  APP_COINS_PER_DAY,
+  type AppCoins,
+  type AppCoinsChoice,
+  type ConnectedApp,
+  type Connections,
+} from '@ep/contracts'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
@@ -12,7 +18,7 @@ import { logoOfSite } from '../../ui/makers.ts'
 import { loginPath } from '../entry/returnPath.ts'
 import { Allowance } from '../plan/Allowance.tsx'
 import { AppStatus, ago } from './AppStatus.tsx'
-import { disconnectApp, useConnections } from './connectionsApi.ts'
+import { allowCoins, disconnectApp, useConnections } from './connectionsApi.ts'
 
 const GUIDES = ['claude', 'claudeCode', 'chatgpt', 'other'] as const
 type Guide = (typeof GUIDES)[number]
@@ -65,6 +71,7 @@ export function ConnectedApps() {
         <Heading />
         <AppList apps={state.apps} onChanged={refresh} />
         <Usage edits={state.edits} />
+        <CoinsForApps coins={state.coins} onChanged={refresh} />
       </Card>
       <HowTo url={state.url} />
     </>
@@ -183,12 +190,14 @@ function LastDeed({ last }: Pick<ConnectedApp, 'last'>) {
   const { did, story, at } = last
   return (
     <p className="text-body wrap-anywhere text-cream">
-      {did &&
-        t('agents.lastDid', {
-          did: t(`agents.did.${did}`),
-          title: story?.title ?? '',
-          ago: ago(at, i18n.language),
-        })}{' '}
+      {did === 'making'
+        ? t('agents.lastMade', { ago: ago(at, i18n.language) })
+        : did &&
+          t('agents.lastDid', {
+            did: t(`agents.did.${did}`),
+            title: story?.title ?? '',
+            ago: ago(at, i18n.language),
+          })}{' '}
       {story && (
         <Link href={`/create/${story.id}`} className="font-bold text-marquee underline">
           {t('agents.openStory')}
@@ -205,6 +214,50 @@ function Usage({ edits }: Pick<Connections, 'edits'>) {
       <Allowance label={t('agents.usage')} {...edits} />
       <p className="mt-2 text-small text-cream-dim">{t('agents.usageNote')}</p>
     </div>
+  )
+}
+
+/** Pictures and clips cost coins, so an app makes none until its person says how many a day. */
+function CoinsForApps({ coins, onChanged }: { coins: AppCoins; onChanged: () => Promise<void> }) {
+  const { t } = useTranslation('settings')
+  const [wanted, setWanted] = useState<AppCoinsChoice['perDay'] | null>(null)
+  const [isFailed, setFailed] = useState(false)
+  const choose = async (perDay: AppCoinsChoice['perDay']) => {
+    setWanted(perDay)
+    setFailed(false)
+    try {
+      await allowCoins(perDay)
+      await onChanged()
+    } catch {
+      setFailed(true)
+    }
+    setWanted(null)
+  }
+  const { perDay, used } = coins
+  return (
+    <section aria-labelledby="app-coins" className="flex flex-col gap-3 border-t-2 border-ink pt-4">
+      <div>
+        <h3 id="app-coins" className="font-display text-lead font-bold text-cream">
+          {t('agents.coins.heading')}
+        </h3>
+        <p className="max-w-prose text-small text-cream-dim">{t('agents.coins.hint')}</p>
+      </div>
+      <Choice
+        label={t('agents.coins.label')}
+        value={wanted ?? APP_COINS_PER_DAY.find((one) => one === perDay)}
+        options={APP_COINS_PER_DAY.map((value) => ({
+          value,
+          label: value === 0 ? t('agents.coins.none') : t('agents.coins.perDay', { count: value }),
+        }))}
+        onPick={(next) => void choose(next)}
+      />
+      {perDay > 0 && <Allowance label={t('agents.coins.used')} used={used} limit={perDay} />}
+      {isFailed && (
+        <p role="alert" className="text-small font-bold text-onair">
+          {t('agents.coins.failed')}
+        </p>
+      )}
+    </section>
   )
 }
 

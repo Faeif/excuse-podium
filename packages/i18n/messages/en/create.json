@@ -72,7 +72,8 @@
     "failed": "The stories did not load. Try opening this page again",
     "empty": "No stories here yet. Yours can be the first",
     "plays": "Plays: {{count}}",
-    "createHint": "One sentence is enough to start"
+    "createHint": "One sentence is enough to start",
+    "minutes": "≈ {{count}} min"
   },
   "report": {
     "open": "Report this story",
@@ -157,7 +158,20 @@
       "save": "Save",
       "saving": "Saving…",
       "failed": "Could not save. Try again",
-      "refused": "This name or greeting cannot be used. Try other words"
+      "refused": "This name or text cannot be used. Try other words",
+      "about": "A line about you",
+      "aboutPlaceholder": "e.g. Writes at 3 a.m. The cat edits",
+      "frame": "Ring colour",
+      "frames": {
+        "marquee": "Yellow",
+        "onair": "Red",
+        "saved": "Green",
+        "logic": "Blue",
+        "chaos": "Orange",
+        "drama": "Pink"
+      },
+      "home": "The place behind you on your page",
+      "homeOfStory": "Same as your first story"
     },
     "byTeam": "Made by our team ✓",
     "byPlayer": "Made by a player",

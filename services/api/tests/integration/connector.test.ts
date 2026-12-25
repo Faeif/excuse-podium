@@ -207,6 +207,25 @@ describe.skipIf(!isLocal)('an AI app somebody connects', { timeout: 20_000 }, ()
     expect(await last()).toMatchObject({ did: 'reading', story })
   })
 
+  test('its person says what apps may spend, and nobody says it for them', async () => {
+    const { cookie } = await connect()
+    const choose = (perDay: number, headers: Record<string, string>) =>
+      call('/api/connections/coins', {
+        method: 'PUT',
+        headers: { 'content-type': 'application/json', origin: SITE, ...headers },
+        body: JSON.stringify({ perDay }),
+      })
+    const coins = async () =>
+      Connections.parse(await (await call('/api/connections', { headers: { cookie } })).json())
+        .coins
+    expect(await coins()).toEqual({ perDay: 0, used: 0 })
+    expect((await choose(150, { cookie })).status).toBe(204)
+    expect(await coins()).toEqual({ perDay: 150, used: 0 })
+    expect((await choose(9999, { cookie })).status).toBe(400)
+    expect((await choose(500, {})).status).toBe(401)
+    expect(await coins()).toEqual({ perDay: 150, used: 0 })
+  })
+
   test("another person's story is never named, whatever an app asks for", async () => {
     const [mine, theirs] = [await connect(), await connect()]
     const { story_id } = JSON.parse(

@@ -1,12 +1,13 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { CATALOG_SEASONS } from '@ep/contracts'
+import { CATALOG_SEASONS, playMinutes, STORY_MOODS } from '@ep/contracts'
 import { describe, expect, test } from 'vitest'
 import {
   CATALOG_SEASON_METADATA,
   loadAllCatalogEpisodes,
   toPublicCatalogEpisode,
 } from './catalog.ts'
+import { getSoloStory } from './soloStory.ts'
 
 const ASSETS_MANIFEST_PATH = fileURLToPath(new URL('../../assets/manifest.json', import.meta.url))
 const AUDIO_MANIFEST_PATH = fileURLToPath(
@@ -25,6 +26,15 @@ describe('100-Episode Universe Catalog integrity & anti-slop validation', () => 
   const allBackdropIds = Object.entries(assetManifest)
     .filter(([, meta]) => meta.kind === 'backdrop')
     .map(([id]) => id)
+
+  test('says how long each story really takes, and there is some of every mood', () => {
+    const episodes = loadAllCatalogEpisodes()
+    for (const { id, minutes } of episodes) {
+      const story = getSoloStory(id, 'th')
+      expect(story && playMinutes(story), id).toBe(minutes)
+    }
+    expect(new Set(episodes.map(({ mood }) => mood))).toEqual(new Set(STORY_MOODS))
+  })
 
   test('contains exactly 100 unique episodes across 10 seasons (10 per season)', () => {
     const episodes = loadAllCatalogEpisodes()

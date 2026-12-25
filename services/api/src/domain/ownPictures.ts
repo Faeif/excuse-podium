@@ -16,6 +16,8 @@ import { withUserScope } from '../adapters/postgres.ts'
 import type { ApiEnv } from '../lib/env.ts'
 import { AppError } from '../lib/errors.ts'
 import { askAi } from './aiWriter.ts'
+import type { OwnThings } from './making.ts'
+import { listClips } from './ownClips.ts'
 
 export const PictureData = z.strictObject({
   artist: z.string(),
@@ -56,6 +58,12 @@ export async function listOwn(db: PoolClient, user: string) {
   )
   return rows.map(readPictureRow).filter(({ poses }) => poses.includes('neutral'))
 }
+
+/** What a story of theirs can show, besides the pictures of the game. */
+export const listOwnThings = async (db: PoolClient, user: string): Promise<OwnThings> => ({
+  pictures: (await listOwn(db, user)).map(({ files: _, checked: __, ...picture }) => picture),
+  clips: await listClips(db, user),
+})
 
 /** Those of these pictures that are theirs and can be shown. */
 export async function findOwn(db: PoolClient, user: string, ids: readonly string[]) {

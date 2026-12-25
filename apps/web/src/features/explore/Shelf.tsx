@@ -7,6 +7,7 @@ import { isBack, useNear } from './useGrowingList.ts'
 
 const COLUMNS = {
   poster: 'auto-cols-[42%] sm:auto-cols-[23%] lg:auto-cols-[18%] 2xl:auto-cols-[13.2%]',
+  face: 'auto-cols-[27%] sm:auto-cols-[15%] lg:auto-cols-[11%] 2xl:auto-cols-[8.2%]',
   wide: 'auto-cols-[78%] sm:auto-cols-[44%] lg:auto-cols-[31%] 2xl:auto-cols-[23.5%]',
 }
 const ROW = 'grid grid-flow-col gap-4 max-sm:gap-3'

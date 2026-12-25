@@ -16,7 +16,7 @@ import { PublishedCard } from '../create/PublishedCard.tsx'
 import { SaveRejected } from '../create/savedEpisodes.ts'
 import { PenName } from '../creators/PenName.tsx'
 import { loginPath } from '../entry/returnPath.ts'
-import { GenrePicker } from './GenrePicker.tsx'
+import { CoverPreview } from './CoverPanel.tsx'
 import { type Spot, useStudioContext } from './studioContext.ts'
 
 interface PublishDialogProps {
@@ -82,6 +82,7 @@ export function PublishDialog(props: PublishDialogProps) {
         </>
       ) : (
         <>
+          <Cover onGo={() => dialog.current?.close()} />
           <Check isDone={isWritten} text={t('publish.written')}>
             {!isWritten && <ProblemList problems={problems} onGo={() => dialog.current?.close()} />}
           </Check>
@@ -99,7 +100,6 @@ export function PublishDialog(props: PublishDialogProps) {
               </Link>
             </Check>
           )}
-          <GenrePicker />
           <Switch isOn={story.remix} onChange={(remix) => edit((now) => ({ ...now, remix }))}>
             <strong className="block font-display text-label">{t('publish.remix')}</strong>
             <span className="text-caption text-cream-dim">{t('publish.remixHint')}</span>
@@ -145,6 +145,30 @@ export function PublishDialog(props: PublishDialogProps) {
   )
 }
 
+/** The last look at what everybody else sees first. */
+function Cover({ onGo }: { onGo: () => void }) {
+  const { goTo } = useStudioContext()
+  const { t } = useTranslation('studio')
+  return (
+    <section className="flex items-center gap-4 rounded-md bg-ink p-4">
+      <CoverPreview className="w-32" />
+      <div className="flex min-w-0 flex-1 flex-col items-start gap-3">
+        <p className="text-small text-balance text-cream-dim">{t('cover.seen')}</p>
+        <Button
+          size="sm"
+          variant="secondary"
+          onClick={() => {
+            goTo({ tab: 'cover' })
+            onGo()
+          }}
+        >
+          {t('cover.change')}
+        </Button>
+      </div>
+    </section>
+  )
+}
+
 function Check({
   isDone,
   text,
@@ -175,7 +199,7 @@ function Check({
 /** Where a problem is, in the creator's own words, and how to get there. */
 function locate(
   story: CreatedStory,
-  at: string,
+  { at, code }: StoryProblem,
 ): { spot: Partial<Spot>; name: string | undefined } {
   const scene = story.scenes.findIndex(({ id }) => id === at)
   if (scene >= 0) {
@@ -190,7 +214,7 @@ function locate(
   if (member) return { spot: { tab: 'cast', cast: at }, name: member.name }
   const meter = story.meters.find(({ id }) => id === at)
   if (meter) return { spot: { tab: 'meters' }, name: meter.label }
-  return { spot: { tab: 'rules' }, name: undefined }
+  return { spot: { tab: code === 'needs-words' ? 'rules' : 'cover' }, name: undefined }
 }
 
 function ProblemList({ problems, onGo }: { problems: readonly StoryProblem[]; onGo: () => void }) {
@@ -198,8 +222,9 @@ function ProblemList({ problems, onGo }: { problems: readonly StoryProblem[]; on
   const { t } = useTranslation('studio')
   return (
     <ul className="flex max-h-60 w-full flex-col gap-1 overflow-y-auto">
-      {problems.map(({ code, at }) => {
-        const { spot, name } = locate(story, at)
+      {problems.map((problem) => {
+        const { code, at } = problem
+        const { spot, name } = locate(story, problem)
         return (
           <li key={`${code}-${at}`}>
             <button
