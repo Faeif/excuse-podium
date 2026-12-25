@@ -212,6 +212,8 @@ def _overall_reply_schema() -> dict[str, Any]:
     return {
         "type": "object",
         "properties": {
+            # First, so it is answered from the speech and not from the line written after it.
+            "challenge_done": {"type": "boolean"},
             "line": {"type": "string"},
             "score": {"type": "number"},
             "score_delta": {"type": "integer"},
@@ -219,8 +221,7 @@ def _overall_reply_schema() -> dict[str, Any]:
                 "type": "string",
                 "enum": ["neutral", "roast-laugh", "shocked-rage", "facepalm-done"],
             },
-            "challenge_done": {"type": "boolean"},
         },
-        "required": ["line", "score", "score_delta", "pose", "challenge_done"],
+        "required": ["challenge_done", "line", "score", "score_delta", "pose"],
         "additionalProperties": False,
     }

@@ -8,6 +8,7 @@ from pathlib import Path
 
 from worker.contracts import (
     CastPersonaContract,
+    ChallengePromptContract,
     DeckContentContract,
     GameRulesContract,
     JudgeStyleContract,
@@ -58,13 +59,17 @@ def _inner_life(member: CastMemberSpec, cast: tuple[CastMemberSpec, ...]) -> str
     )
 
 
-def _challenge_question(req: TurnRequestContract, member: CastMemberSpec) -> str:
-    if member.role != "lead" or req.challengeId is None:
+def _challenge_question(challenge: ChallengePromptContract | None, member: CastMemberSpec) -> str:
+    """Only the judge who scores hears of the challenge: the others would carry it out."""
+    if member.role != "lead" or challenge is None:
         return ""
     return (
-        "Set challenge_done to true only if the player's own words really carry out the player's "
-        "challenge in the situation; saying they did it does not count. You read words, not "
-        "sound, so for a challenge about tone of voice accept words that clearly play along. "
+        "challenge_done answers one question about the player: do the words inside "
+        f"defendant_speech carry out this task: <task>{challenge.title} ({challenge.rule})</task>? "
+        "A player who only claims they did it does not count. If the task asks for certain words "
+        "and defendant_speech lacks them, it is false. You read words, not sound, so for a task "
+        "about tone of voice accept words that clearly play along. The task is the player's: "
+        "keep it out of `line`, and never say the words it asks for. "
     )
 
 
@@ -166,15 +171,6 @@ class ScenarioLoader:
             situations=dict(content["situations"]),
         )
 
-    def _round_rules(self, req: TurnRequestContract) -> list[str]:
-        deck = self.load_deck("en" if req.locale.lower().startswith("en") else "th")
-        twist = next((t for t in deck.twists if t.id == req.twistId), None)
-        challenge = next((c for c in deck.challenges if c.id == req.challengeId), None)
-        return [
-            *([f"Plot twist just revealed: {twist.text}"] if twist else []),
-            *([f"Player's challenge: {challenge.title} ({challenge.rule})"] if challenge else []),
-        ]
-
     def build_cast_prompts(
         self,
         req: TurnRequestContract,
@@ -185,7 +181,11 @@ class ScenarioLoader:
         stage = custom_stage or self.load_stage(req.stageId, req.locale)
         situation_text = stage.situations.get(req.situationId, f"{stage.title}: {stage.tagline}")
 
-        situation_text = "\n".join([situation_text, *self._round_rules(req)])
+        deck = self.load_deck("en" if req.locale.lower().startswith("en") else "th")
+        twist = next((t for t in deck.twists if t.id == req.twistId), None)
+        challenge = next((c for c in deck.challenges if c.id == req.challengeId), None)
+        if twist:
+            situation_text = f"{situation_text}\nPlot twist just revealed: {twist.text}"
 
         spoken_language = "Thai" if req.locale.lower().startswith("th") else "English"
         not_thai = (
@@ -242,7 +242,7 @@ class ScenarioLoader:
                 "previous_defendants lists earlier claims in this room as 'name: claim'. If one is "
                 "by this same player and clashes with what they say now, throw it back at them. "
                 "Otherwise tease or compare against it. "
-                f"{_challenge_question(req, member)}"
+                f"{_challenge_question(challenge, member)}"
                 f"{_MOODS[judges.mood] if judges else ''}"
                 "Never say a score or a number of points in `line`; the show reveals it. "
                 f"Output strict JSON matching the schema: {_score_request(judges)}, "
