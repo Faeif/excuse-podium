@@ -15,7 +15,10 @@ const reachable = await redis.ping().then(
 if (!reachable && process.env.REQUIRE_REDIS === '1') throw new Error('Redis is required')
 
 const day = `test-${randomUUID()}`
-const limits = { dailyUsd: 0.005, usdPerCall: { 'paid.example': 0.002 } }
+const limits = {
+  dailyUsd: 0.005,
+  usdPerCall: { 'paid.example': 0.002, 'mixed.example/key': 0.002 },
+}
 
 afterAll(async () => {
   if (reachable) await redis.del(`ep:spend:${day}`)
@@ -33,7 +36,9 @@ describe.skipIf(!reachable)('the daily limit on paid calls', () => {
     expect(provider).toHaveBeenCalledTimes(2)
 
     await call('https://free.example/file')
-    expect(provider).toHaveBeenCalledTimes(3)
+    await call('https://mixed.example/list')
+    expect(provider).toHaveBeenCalledTimes(4)
+    await expect(call('https://mixed.example/key')).rejects.toThrow(DailySpendReachedError)
     expect(await redis.ttl(`ep:spend:${day}`)).toBeGreaterThan(24 * 60 * 60)
   })
 })

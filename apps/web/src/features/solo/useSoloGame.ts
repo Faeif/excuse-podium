@@ -242,10 +242,11 @@ export function useSoloGame(id: string, isDraft = false) {
       state.clues.includes(thing) ? state : { ...state, clues: [...state.clues, thing] },
     )
   const note = (claim: SoloMemory) =>
-    change(({ memory = [], ...state }) => ({
-      ...state,
-      memory: [...memory, claim].slice(-SOLO_MEMORY_LIMITS.entries),
-    }))
+    change((state) => {
+      const { memory = [] } = state
+      if (memory.some(({ to, fact }) => to === claim.to && fact === claim.fact)) return state
+      return { ...state, memory: [...memory, claim].slice(-SOLO_MEMORY_LIMITS.entries) }
+    })
 
   const arrange = (pact: SoloPact) => change((state) => ({ ...state, pact }))
   /** While they bet the group talks, so now everybody knows what was said out loud. */

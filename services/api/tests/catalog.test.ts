@@ -34,6 +34,16 @@ describe('catalog routes', () => {
     expect(filtered.items.every((item) => item.seasonId === season)).toBe(true)
   })
 
+  test('a browser that has the list only asks whether it changed', async () => {
+    const first = await app.request('/api/catalog')
+    const tag = first.headers.get('etag') ?? ''
+    expect(first.headers.get('cache-control')).toContain('max-age')
+    // The web server in front compresses, which marks the tag as weak.
+    const again = await app.request('/api/catalog', { headers: { 'if-none-match': `W/${tag}` } })
+    expect(again.status).toBe(304)
+    expect(await again.text()).toBe('')
+  })
+
   test('rejects an unknown season', async () => {
     const response = await app.request('/api/catalog?season=s99-nope')
     expect(response.status).toBe(400)

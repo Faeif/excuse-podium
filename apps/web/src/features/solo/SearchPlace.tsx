@@ -381,7 +381,7 @@ export function SearchPlace({
         <NoteCard
           thing={held(plain(looking))}
           onClose={() => setLooking(null)}
-          {...(isClosed(looking) && { back: t('search.goOn') })}
+          {...(isClosed(looking) && !canTake(looking) && { back: t('search.goOn') })}
         >
           {isClosed(looking) && (
             <Closed

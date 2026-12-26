@@ -10,6 +10,7 @@ from worker.config import WorkerSettings
 from worker.llm.adapters import FallbackLLMClient, GeminiDirectClient, OpenRouterClient
 from worker.pipeline import TurnPipeline
 from worker.spend import DailySpendReached, SpendLimits, cap_daily_spend, load_spend_limits
+from worker.stt import SONIOX_API_URL
 from worker.tts import SONIOX_TTS_URL, SonioxTTSClient
 
 
@@ -26,7 +27,9 @@ def test_calls_are_refused_once_the_day_is_spent() -> None:
             raise
         pytest.skip("local Redis not running")
     day = f"test-{uuid.uuid4().hex}"
-    limits = SpendLimits(dailyUsd=0.005, usdPerCall={"paid.example": 0.002})
+    limits = SpendLimits(
+        dailyUsd=0.005, usdPerCall={"paid.example": 0.002, "mixed.example/make": 0.002}
+    )
     count = cap_daily_spend(client, limits, lambda: day)
     try:
         for _ in range(2):
@@ -34,6 +37,9 @@ def test_calls_are_refused_once_the_day_is_spent() -> None:
         with pytest.raises(DailySpendReached):
             count(httpx.Request("POST", "https://paid.example/speak"))
         count(httpx.Request("GET", "https://free.example/file"))
+        count(httpx.Request("GET", "https://mixed.example/make/7"))
+        with pytest.raises(DailySpendReached):
+            count(httpx.Request("POST", "https://mixed.example/make"))
         assert client.ttl(f"ep:spend:{day}") > 24 * 60 * 60
     finally:
         client.delete(f"ep:spend:{day}")
@@ -48,6 +54,8 @@ def test_every_provider_the_worker_pays_has_a_price() -> None:
         "https://generativelanguage.googleapis.com",
     ):
         assert httpx.URL(url).host in priced
+    clips = httpx.URL(f"{SONIOX_API_URL}/transcriptions")
+    assert clips.host + clips.path in priced
 
 
 def test_a_game_is_still_judged_when_the_money_for_today_is_gone() -> None:

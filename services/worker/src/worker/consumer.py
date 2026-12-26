@@ -1,9 +1,10 @@
-"""Redis turn queue consumer with owner-safe Lua lock, room-scoped idempotency, and heartbeat."""
+"""Redis turn queue consumer with owner-safe Lua lock and room-scoped idempotency."""
 
 import json
 import logging
 import secrets
 import signal
+import socket
 import threading
 import time
 import uuid
@@ -21,19 +22,18 @@ from worker.contracts import (
     TurnScoredEvent,
 )
 from worker.created_episode import load_created_stage
-from worker.fsm_ticker import FsmDeadlineTicker, run_ticker_loop
+from worker.fsm_ticker import LONGEST_SLEEP_S, FsmDeadlineTicker, run_ticker_loop
 from worker.llm.adapters import create_llm_client
 from worker.pipeline import TurnPipeline
 from worker.room_memory import RoomMemory
-from worker.spend import cap_daily_spend, load_spend_limits
-from worker.stt import SonioxClipTranscriber
+from worker.spend import BeforeRequest, cap_daily_spend, load_spend_limits, paid_client
+from worker.stt import STT_REQUEST_TIMEOUT_S, SonioxClipTranscriber
 from worker.tts import create_tts_client
 
 logger = logging.getLogger("worker.consumer")
 
 DEFAULT_QUEUE_KEY = "ep:turns:queue"
 DEFAULT_DLQ_KEY = "ep:turns:dlq"
-DEFAULT_HEARTBEAT_KEY = "ep:worker:heartbeat"
 RESULT_TTL_SECONDS = 3600
 LOCK_TTL_SECONDS = 30
 
@@ -112,6 +112,13 @@ return encodeScores(score)
 
 MEDIA_TTL_SECONDS = 3 * 60 * 60
 TURNS_AT_ONCE = 4
+STOP_NOTE_TTL_S = 60
+# Notices within a minute that a silent connection is dead; macOS names these differently.
+KEEPALIVE_OPTIONS = {
+    getattr(socket, name): value
+    for name, value in (("TCP_KEEPIDLE", 30), ("TCP_KEEPINTVL", 10), ("TCP_KEEPCNT", 3))
+    if hasattr(socket, name)
+}
 
 
 class RedisAudioUploader:
@@ -135,7 +142,7 @@ class RedisAudioUploader:
 
 
 def _create_transcriber(
-    settings: WorkerSettings, redis_binary: redis.Redis
+    settings: WorkerSettings, redis_binary: redis.Redis, count_cost: BeforeRequest
 ) -> SonioxClipTranscriber | None:
     if settings.voice_mode == "mock" or settings.soniox_api_key is None:
         return None
@@ -144,7 +151,11 @@ def _create_transcriber(
         clip = redis_binary.get(f"ep:room:{room_code}:recording-upload:object:{clip_key}")
         return clip if isinstance(clip, bytes) else None
 
-    return SonioxClipTranscriber(settings.soniox_api_key.get_secret_value(), load_clip)
+    return SonioxClipTranscriber(
+        settings.soniox_api_key.get_secret_value(),
+        load_clip,
+        http_client=paid_client(STT_REQUEST_TIMEOUT_S, count_cost),
+    )
 
 
 class RedisTurnConsumer:
@@ -155,24 +166,24 @@ class RedisTurnConsumer:
         *,
         queue_key: str = DEFAULT_QUEUE_KEY,
         dlq_key: str = DEFAULT_DLQ_KEY,
-        heartbeat_key: str = DEFAULT_HEARTBEAT_KEY,
+        waiting_client: redis.Redis | None = None,
     ) -> None:
         self._redis = redis_client
+        self._waiting = waiting_client or redis_client
         self._pipeline = pipeline
         self._queue_key = queue_key
         self._dlq_key = dlq_key
-        self._heartbeat_key = heartbeat_key
+        self._watch = threading.Lock()
+        self.stop_key = f"ep:worker:stop:{uuid.uuid4().hex}"
         self._running = True
         self._memory = RoomMemory(redis_client)
         self._credit_snipes = redis_client.register_script(_CREDIT_SNIPES)
 
     def stop(self) -> None:
         self._running = False
-
-    def write_heartbeat(self) -> int:
-        now_ms = int(time.time() * 1000)
-        self._redis.set(self._heartbeat_key, str(now_ms), ex=15)
-        return now_ms
+        # Whoever sleeps would only notice minutes later: one note for the queue, one for the clock.
+        self._redis.rpush(self.stop_key, "1", "1")
+        self._redis.expire(self.stop_key, STOP_NOTE_TTL_S)
 
     def _result_key(self, room_code: str, turn_id: str) -> str:
         return f"ep:turn:result:{room_code}:{turn_id}"
@@ -333,9 +344,14 @@ class RedisTurnConsumer:
         return result
 
     def process_next_once(self, block_timeout_s: int = 5) -> TurnResponseContract | None:
-        self.write_heartbeat()
-        popped: Any = self._redis.blpop([self._queue_key], timeout=block_timeout_s)
-        if not popped:
+        # One thread waits for the next turn; the others take over the watch when it gets one.
+        with self._watch:
+            if not self._running:
+                return None
+            popped: Any = self._waiting.blpop(
+                [self.stop_key, self._queue_key], timeout=block_timeout_s
+            )
+        if not popped or popped[0] == self.stop_key:
             return None
         _, raw_payload = popped
         return self.process_raw_payload(raw_payload)
@@ -363,6 +379,8 @@ class RedisTurnConsumer:
                     self.process_next_once(block_timeout_s=block_timeout_s)
                     backoff = 0.5
                 except redis.RedisError:
+                    if not self._running:
+                        break
                     logger.warning(
                         "redis transient error; backing off", extra={"backoff_s": backoff}
                     )
@@ -376,26 +394,27 @@ class RedisTurnConsumer:
         logger.info("worker consumer stopped cleanly")
 
 
+def _connect(url: str, *, decode_responses: bool, timeout_s: float = 10) -> redis.Redis:
+    return redis.Redis.from_url(
+        url,
+        decode_responses=decode_responses,
+        socket_connect_timeout=5,
+        socket_timeout=timeout_s,
+        socket_keepalive=True,
+        socket_keepalive_options=KEEPALIVE_OPTIONS,
+        health_check_interval=60,
+        retry_on_timeout=True,
+    )
+
+
 def run_worker() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     settings = WorkerSettings()
-    block_timeout_s = 5
-    redis_client = redis.Redis.from_url(
-        settings.redis_url.get_secret_value(),
-        decode_responses=True,
-        socket_connect_timeout=5,
-        socket_timeout=block_timeout_s + 5,
-        health_check_interval=15,
-        retry_on_timeout=True,
-    )
-    redis_binary = redis.Redis.from_url(
-        settings.redis_url.get_secret_value(),
-        decode_responses=False,
-        socket_connect_timeout=5,
-        socket_timeout=block_timeout_s + 5,
-        health_check_interval=15,
-        retry_on_timeout=True,
-    )
+    redis_url = settings.redis_url.get_secret_value()
+    redis_client = _connect(redis_url, decode_responses=True)
+    redis_binary = _connect(redis_url, decode_responses=False)
+    # Apart, so that a command in the middle of a game never waits as long as an idle worker does.
+    waiting_client = _connect(redis_url, decode_responses=True, timeout_s=LONGEST_SLEEP_S + 5)
     uploader = RedisAudioUploader(redis_binary)
     count_cost = cap_daily_spend(redis_client, load_spend_limits())
     with TurnPipeline(
@@ -403,30 +422,40 @@ def run_worker() -> None:
         llm_client=create_llm_client(settings, count_cost),
         tts_client=create_tts_client(settings, count_cost),
         audio_uploader=uploader,
-        transcriber=_create_transcriber(settings, redis_binary),
+        transcriber=_create_transcriber(settings, redis_binary, count_cost),
         use_process_pool=True,
     ) as pipeline:
-        consumer = RedisTurnConsumer(redis_client=redis_client, pipeline=pipeline)
+        consumer = RedisTurnConsumer(
+            redis_client=redis_client, pipeline=pipeline, waiting_client=waiting_client
+        )
+
+        clock_stop = threading.Event()
 
         def _handle_signal(_signum: int, _frame: Any) -> None:
-            consumer.stop()
+            clock_stop.set()
+            # The main thread may be in the middle of a command on the same client.
+            threading.Thread(target=consumer.stop).start()
 
         signal.signal(signal.SIGTERM, _handle_signal)
         signal.signal(signal.SIGINT, _handle_signal)
-        clock_stop = threading.Event()
+        ticker = FsmDeadlineTicker(
+            redis_client, waiting_client=waiting_client, stop_key=consumer.stop_key
+        )
         clock = threading.Thread(
             target=run_ticker_loop,
-            args=(FsmDeadlineTicker(redis_client), clock_stop),
+            args=(ticker, clock_stop),
             name="game-clock",
         )
         clock.start()
         try:
-            consumer.run_forever(block_timeout_s=block_timeout_s)
+            consumer.run_forever(block_timeout_s=LONGEST_SLEEP_S)
         finally:
             clock_stop.set()
+            consumer.stop()
             clock.join()
             redis_client.close()
             redis_binary.close()
+            waiting_client.close()
 
 
 def enqueue_turn_request(

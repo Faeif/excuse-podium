@@ -11,6 +11,7 @@ from worker.contracts import TurnRequestContract
 from worker.llm.adapters import MockLLMClient
 from worker.llm.schema import CastPromptInput, CastReply
 from worker.pipeline import TurnPipeline
+from worker.spend import DailySpendReached
 from worker.stt import SonioxClipTranscriber
 
 FILE_ID = "file-1"
@@ -171,3 +172,17 @@ def test_unheard_recording_is_reported_not_judged_as_silence(stt: StubTranscribe
 def test_a_player_who_never_recorded_is_still_judged() -> None:
     _, heard = _judge(_voice_turn(audioClipKey=None), StubTranscriber("x"))
     assert heard and set(heard) == {""}
+
+
+def test_a_clip_is_left_unheard_when_the_money_for_today_is_gone() -> None:
+    def refuse(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith("/transcriptions"):
+            raise DailySpendReached
+        return httpx.Response(201, json={"id": FILE_ID})
+
+    transcriber = SonioxClipTranscriber(
+        api_key="sk-test",
+        load_clip=lambda _room, _key: b"webm",
+        http_client=httpx.Client(transport=httpx.MockTransport(refuse)),
+    )
+    assert transcriber.transcribe(_voice_turn()) is None

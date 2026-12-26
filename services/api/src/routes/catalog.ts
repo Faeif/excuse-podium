@@ -14,6 +14,7 @@ import {
   toPublicCatalogEpisode,
 } from '@ep/scenarios'
 import type { Hono } from 'hono'
+import { etag } from 'hono/etag'
 import { z } from 'zod'
 import { AppError } from '../lib/errors.ts'
 
@@ -31,7 +32,9 @@ const CatalogQuerySchema = z.object({
 export function registerCatalogRoutes<E extends { Variables: { requestId: string } }>(
   app: Hono<E>,
 ): void {
-  app.get('/api/catalog', (c) => {
+  // Kept for a minute, then only asked whether it changed: the whole list is 180 kB.
+  app.get('/api/catalog', etag(), (c) => {
+    c.header('Cache-Control', 'public, max-age=60')
     const parsed = CatalogQuerySchema.safeParse({
       season: c.req.query('season') || undefined,
       q: c.req.query('q') || undefined,

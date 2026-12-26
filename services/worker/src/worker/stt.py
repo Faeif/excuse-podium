@@ -9,6 +9,7 @@ import httpx
 from pydantic import BaseModel, SecretStr
 
 from worker.contracts import TurnRequestContract
+from worker.spend import DailySpendReached
 
 logger = logging.getLogger("worker.stt")
 
@@ -81,7 +82,7 @@ class SonioxClipTranscriber:
                 },
             )
             return self._wait_for_text(job_id)
-        except (httpx.HTTPError, ValueError) as err:
+        except (httpx.HTTPError, ValueError, DailySpendReached) as err:
             logger.warning(
                 "clip transcription failed",
                 extra={"turn_id": req.turnId, "error_type": type(err).__name__},
