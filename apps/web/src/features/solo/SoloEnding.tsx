@@ -36,10 +36,13 @@ export function SoloEnding({ storyId, home, isDraft, ending, isNew, onRestart }:
   const { t, i18n } = useTranslation('solo')
   const found = readSoloSave(storyId).endings.length
   const catalog = useCatalog()
-  const upNext =
+  const guess =
     !isDraft &&
     catalog.catalog &&
     stockShelf(catalog.catalog.items, readSoloSave, found).fresh.find(({ id }) => id !== storyId)
+  const upNext =
+    ending.leadsTo ??
+    (guess && { id: guess.id, title: pickLocale(i18n.language, guess.titleTh, guess.titleEn) })
   return (
     <section
       aria-labelledby="solo-ending"
@@ -60,14 +63,15 @@ export function SoloEnding({ storyId, home, isDraft, ending, isNew, onRestart }:
         {!isDraft && <Pill>{t('found', { found, total: ending.total ?? SOLO_ENDINGS })}</Pill>}
         {isDraft && <Pill tone="marquee">{t('draft.finished')}</Pill>}
       </p>
+      {ending.leadsTo && (
+        <p className="max-w-2xl text-lead text-cream">{keepThaiWords(ending.leadsTo.line)}</p>
+      )}
       {upNext && (
         <Link
           href={`/stories/${upNext.id}/play`}
           className={`${buttonClass('danger', 'lg')} max-w-full`}
         >
-          <span className="truncate">
-            {t('upNext', { title: pickLocale(i18n.language, upNext.titleTh, upNext.titleEn) })}
-          </span>
+          <span className="truncate">{t('upNext', { title: upNext.title })}</span>
         </Link>
       )}
       <div className="flex w-full max-w-2xl flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">

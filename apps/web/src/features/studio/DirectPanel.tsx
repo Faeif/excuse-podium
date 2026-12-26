@@ -24,6 +24,8 @@ import { Labelled } from './Labelled.tsx'
 import { MovesEditor } from './MovesEditor.tsx'
 import { OwnEffectsEditor } from './OwnEffectsEditor.tsx'
 import { ShowPicker } from './ShowPicker.tsx'
+import { SoundsEditor } from './SoundsEditor.tsx'
+import { StandEditor } from './StandEditor.tsx'
 import { DIRECT_PARTS, useStudioContext } from './studioContext.ts'
 import { ToggleRow } from './ToggleRow.tsx'
 import { useDirectedLine } from './useDirectedLine.ts'
@@ -90,6 +92,9 @@ export function DirectPanel() {
             onChange={(own, field) => set({ own }, field)}
           />
         </>
+      )}
+      {part === 'stand' && (
+        <StandEditor stand={stage.stand ?? []} onChange={(stand) => set({ stand })} />
       )}
       {part === 'moves' && <MovesEditor />}
       {part === 'camera' && (
@@ -181,6 +186,10 @@ function AirEditor({ stage, set }: PartProps) {
         onPick={(next) => set({ music: next || undefined })}
       />
       <p className="text-small text-cream-dim">{t('direct.stays')}</p>
+      <SoundsEditor
+        sounds={stage.sounds ?? []}
+        onChange={(sounds, field) => set({ sounds }, field)}
+      />
       <Slider
         label={t('direct.hold')}
         value={seconds}

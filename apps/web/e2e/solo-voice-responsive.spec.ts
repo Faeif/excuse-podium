@@ -1,13 +1,12 @@
 import { expect, type Page, test } from '@playwright/test'
-import { getSoloStory } from '../../../packages/scenarios/src/soloStory.ts'
-import { answers, next, readUntilAnswer, SOLO_ID, serveSolo } from './solo-fixture.ts'
+import { answers, next, readUntilAnswer, SOLO_ID, SOLO_STORY, serveSolo } from './solo-fixture.ts'
 
 test.use({
   permissions: ['microphone'],
   launchOptions: { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] },
 })
 
-const word = getSoloStory(SOLO_ID, 'th')?.words.must[0] ?? ''
+const word = SOLO_STORY.words.must[0] ?? ''
 const SPOKEN = `ข้าน้อยขอสาบานว่าเป็นเรื่องของ${word}ล้วนๆ`
 const EAR = 'wss://ear.example.test/listen'
 

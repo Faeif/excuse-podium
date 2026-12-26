@@ -1,8 +1,11 @@
+import type { StagedSound } from '@ep/contracts'
+import { playFoley } from './foley.ts'
 // Synthesised SFX via Web Audio: no audio files, no licensing. AudioContext starts on the first user gesture.
+import { pageAudio, wake } from './speakers.ts'
+
 export type Cue = 'tap' | 'whoosh' | 'boing' | 'sting' | 'boom' | 'riser' | 'sparkle' | 'heartbeat'
 
 const MUTE_KEY = 'ep.sfx.muted'
-let ctx: AudioContext | undefined
 
 function readMuted(): boolean {
   try {
@@ -24,14 +27,10 @@ export function setMuted(value: boolean) {
   }
 }
 
-function audio(): AudioContext | undefined {
-  try {
-    ctx ??= new AudioContext()
-    if (ctx.state === 'suspended') void ctx.resume().catch(() => {})
-    return ctx
-  } catch {
-    return undefined
-  }
+function audio(): AudioContext | null {
+  const ctx = pageAudio()
+  void wake(ctx)
+  return ctx
 }
 
 export function envelope(
@@ -128,4 +127,10 @@ export function playSfxOnBus(cue: Cue, a: AudioContext, output: AudioNode) {
   } catch {
     // Never let audio synthesis errors interrupt gameplay.
   }
+}
+
+/** A sound of a story outside a story, such as in the studio. */
+export function playSound({ id, power }: StagedSound) {
+  const a = muted ? null : audio()
+  if (a) playFoley(id, a, a.destination, power)
 }

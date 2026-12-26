@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { BOND_LIMIT } from './branchingStory.ts'
+import { BOND_LIMIT, MeterFace } from './branchingStory.ts'
 import { CatalogSeasonId } from './catalog.ts'
 import { ITEM_LIMITS, StoryItem } from './item.ts'
 import { StoryMood } from './mood.ts'
@@ -166,7 +166,7 @@ export const CreatedCastMember = z
   .strict()
 
 export const CreatedMeter = z
-  .object({ id: Id, label: text(LIMITS.name), start: Level, goal: Level })
+  .object({ id: Id, label: text(LIMITS.name), start: Level, goal: Level, ...MeterFace })
   .strict()
 
 export const StoryRules = z

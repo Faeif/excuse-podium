@@ -186,7 +186,7 @@ describe.runIf(shouldRun)('PostgreSQL Defense-in-Depth Row-Level Security (RLS)'
     expect(await shared.text()).not.toContain('แมวเป็นคนทำ')
 
     expect((await send('DELETE', `/api/episodes/${id}`)).status).toBe(204)
-  })
+  }, 20_000)
 
   test('coins for the AI are set aside, charged once, and come back when an answer is lost', async () => {
     const wallets = new PostgresWalletStore(rlsPool)

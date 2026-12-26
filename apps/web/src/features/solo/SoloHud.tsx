@@ -1,17 +1,16 @@
 import type { SoloTurnResponse } from '@ep/contracts'
 import { motion } from 'motion/react'
-import type { ReactNode } from 'react'
+import { type ReactNode, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Pill } from '../../ui/Pill.tsx'
+import { MeterBar } from './MeterBar.tsx'
+import { PlaySettings } from './PlaySettings.tsx'
 import { AppIcon } from './phone/AppIcon.tsx'
 
 /** What the player has with them. */
 export type Carried = 'bag' | 'map' | 'phone'
-
-const FILL = ['bg-drama', 'bg-chaos', 'bg-logic'] as const
-const VALUE = ['text-drama', 'text-chaos', 'text-logic'] as const
 
 function TakeOut({
   label,
@@ -65,6 +64,7 @@ export function SoloHud({
 }) {
   const { t } = useTranslation('solo')
   const { now, total } = turn.act
+  const [isTuning, setTuning] = useState(false)
   return (
     <header className="relative z-20 flex flex-col gap-2 p-3 md:flex-row md:items-start md:justify-between md:p-5">
       <div className="flex items-center justify-between gap-2 md:order-2">
@@ -94,9 +94,15 @@ export function SoloHud({
             />
           </>
         )}
-        <Button variant="secondary" size="sm" aria-pressed={soundOn} onClick={onToggleSound}>
-          {t(soundOn ? 'sound.on' : 'sound.off')}
+        <Button variant="secondary" size="sm" onClick={() => setTuning(true)}>
+          {t(soundOn ? 'tune.open' : 'tune.muted')}
         </Button>
+        <PlaySettings
+          isOpen={isTuning}
+          onClose={() => setTuning(false)}
+          soundOn={soundOn}
+          onToggleSound={onToggleSound}
+        />
         {home && (
           <Link href={home} className={buttonClass('secondary', 'sm')}>
             {t('leave')}
@@ -104,42 +110,9 @@ export function SoloHud({
         )}
       </div>
       <ul className="flex gap-2 md:w-96">
-        {turn.meters.map(({ label, value, goal, change }, index) => (
-          <li key={label} className="min-w-0 flex-1 rounded-md bg-ink/80 px-3 py-2">
-            <p className="line-clamp-2 font-display text-caption font-bold text-cream">{label}</p>
-            <div className="mt-1 flex items-center gap-2">
-              <div
-                role="progressbar"
-                aria-label={label}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={value}
-                className="relative h-2.5 min-w-0 flex-1 overflow-hidden rounded-pill bg-cream/20"
-              >
-                <motion.div
-                  initial={false}
-                  animate={{ scaleX: value / 100 }}
-                  transition={{ type: 'spring', stiffness: 160, damping: 22 }}
-                  className={`size-full origin-left rounded-pill ${FILL[index] ?? FILL[0]}`}
-                />
-                <span className="absolute inset-y-0 w-0.5 bg-cream" style={{ left: `${goal}%` }} />
-              </div>
-              <span
-                className={`shrink-0 font-display text-caption font-bold tabular-nums ${VALUE[index] ?? VALUE[0]}`}
-              >
-                {value}
-                {change !== 0 && (
-                  <motion.span
-                    key={`${turn.state.nodeId}-${value}`}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className={change > 0 ? 'text-saved' : 'text-onair'}
-                  >
-                    {` ${change > 0 ? '+' : ''}${change}`}
-                  </motion.span>
-                )}
-              </span>
-            </div>
+        {turn.meters.map((meter, index) => (
+          <li key={meter.label} className="min-w-0 flex-1 rounded-md bg-ink/80 px-3 py-2">
+            <MeterBar meter={meter} index={index} />
           </li>
         ))}
       </ul>

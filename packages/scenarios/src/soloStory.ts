@@ -21,6 +21,7 @@ import { z } from 'zod'
 import { getCase } from './cases.ts'
 import { CATALOG_DIR, getCatalogEpisodeById } from './catalog.ts'
 import { findsIn } from './finds.ts'
+import { getPlay, type WrittenPlay } from './plays.ts'
 
 export type SoloStory = StoryGraph & {
   words: { must: readonly string[]; banned: readonly string[] }
@@ -29,6 +30,8 @@ export type SoloStory = StoryGraph & {
   rules?: StoryRules
   /** Written for this story; its lines name them. */
   effects?: readonly OwnEffect[]
+  /** The story to go on to when this one is over. */
+  leadsTo?: { id: string; title: string; line: string }
 }
 
 const STAGES_DIR = fileURLToPath(new URL('../stages', import.meta.url))
@@ -394,13 +397,22 @@ export function getSoloStory(id: string, locale: Locale): SoloStory | null {
   const key = `${locale}:${id}`
   const known = compiled.get(key)
   if (known !== undefined) return known
-  const written = findWrittenStory(id)
+  const play = getPlay(id, locale)
+  const written = play ? null : findWrittenStory(id)
   const mystery = written ? null : getCase(id, locale)
   const story = written
     ? compileSoloStory(written.episode, written.script, locale)
-    : mystery && createdSoloStory(mystery)
+    : play
+      ? { ...createdSoloStory(play.story), leadsTo: nextAfter(play, locale) }
+      : mystery && createdSoloStory(mystery)
   if (story) compiled.set(key, story)
   return story
+}
+
+function nextAfter({ leadsTo: { id, line } }: WrittenPlay, locale: Locale) {
+  const next = getCatalogEpisodeById(id)
+  if (!next) throw new Error(`nothing to go on to: ${id}`)
+  return { id, line, title: locale === 'th' ? next.titleTh : next.titleEn }
 }
 
 export function createdSoloStory(story: CreatedStory): SoloStory {

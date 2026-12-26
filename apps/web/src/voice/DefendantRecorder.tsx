@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { keepThaiWords } from '../lib/thaiWrap.ts'
 import { play } from '../sfx/sfx.ts'
+import { closeMicrophone, openMicrophone } from '../sfx/speakers.ts'
 import { createCaptureMeter } from './captureMeter.ts'
 import {
   getAudioFileExtension,
@@ -163,7 +164,7 @@ export function DefendantRecorder({
     sonioxRef.current?.close()
     sonioxRef.current = null
     if (streamRef.current) {
-      for (const track of streamRef.current.getTracks()) track.stop()
+      closeMicrophone(streamRef.current)
       streamRef.current = null
     }
     startingRef.current = false
@@ -201,19 +202,17 @@ export function DefendantRecorder({
 
     try {
       const [stream, sttConfig] = await Promise.all([
-        navigator.mediaDevices.getUserMedia({
-          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-        }),
+        openMicrophone(),
         requestSttConfig ? requestSttConfig().catch(() => null) : Promise.resolve(null),
       ])
 
       if (!mountedRef.current || sessionIdRef.current !== sessionId) {
-        for (const track of stream.getTracks()) track.stop()
+        closeMicrophone(stream)
         return
       }
 
       if (captureDeadlineMs !== undefined && Date.now() >= captureDeadlineMs) {
-        for (const track of stream.getTracks()) track.stop()
+        closeMicrophone(stream)
         startingRef.current = false
         setMode('mic-blocked')
         return

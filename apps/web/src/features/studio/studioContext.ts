@@ -16,7 +16,7 @@ export const STUDIO_TABS = [
   'cover',
 ] as const
 export type StudioTab = (typeof STUDIO_TABS)[number]
-export const DIRECT_PARTS = ['voice', 'effects', 'moves', 'camera', 'air'] as const
+export const DIRECT_PARTS = ['voice', 'stand', 'effects', 'air', 'camera', 'moves'] as const
 export type DirectPart = (typeof DIRECT_PARTS)[number]
 export type HandTab = Exclude<StudioTab, 'chat'>
 

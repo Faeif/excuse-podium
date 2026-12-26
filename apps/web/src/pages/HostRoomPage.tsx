@@ -7,6 +7,7 @@ import { CommentFeed } from '../features/crowd/CommentFeed.tsx'
 import { HostControlPanel } from '../features/host-panel/HostControlPanel.tsx'
 import { HostLobbyView } from '../features/lobby/HostLobbyView.tsx'
 import { useRoomStory } from '../features/room-story/useRoomStory.ts'
+import { PhaseSwitcher } from '../features/showtime/PhaseSwitcher.tsx'
 import { RoomStage } from '../features/showtime/RoomStage.tsx'
 import { useDirector, useRoomShow } from '../features/showtime/useRoomShow.ts'
 import {
@@ -18,7 +19,6 @@ import {
 } from '../lib/fakeRoom.ts'
 import { useRoomStream } from '../lib/sse.ts'
 import { usePreloadExpressions } from '../stage/usePreloadExpressions.ts'
-import { Button } from '../ui/Button.tsx'
 import { StageFrame } from '../ui/StageFrame.tsx'
 
 export function HostRoomPage() {
@@ -220,21 +220,11 @@ export function HostRoomPage() {
 
         {/* Dev-only ?fake=1 Phase Switcher Bar for instant UI preview & E2E */}
         {fakeMode && (
-          <nav
-            aria-label={t('pages.hostRoom.phaseSwitcherAria')}
-            className="sticky bottom-0 z-40 flex flex-wrap items-center justify-center gap-1.5 border-t-2 border-marquee bg-ink/95 px-3 py-2"
-          >
-            {FAKE_PHASE_ORDER.map((ph) => (
-              <Button
-                key={ph}
-                size="sm"
-                variant={fakePhase === ph ? 'primary' : 'secondary'}
-                onClick={() => setFakePhase(ph)}
-              >
-                {ph}
-              </Button>
-            ))}
-          </nav>
+          <PhaseSwitcher
+            label={t('pages.hostRoom.phaseSwitcherAria')}
+            phase={fakePhase}
+            onPick={setFakePhase}
+          />
         )}
       </div>
     </StageFrame>

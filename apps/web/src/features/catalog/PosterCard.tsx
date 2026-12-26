@@ -6,7 +6,7 @@ import { PosterLink } from '../../ui/PosterLink.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
 import { CreatorFace } from '../creators/CreatorFace.tsx'
 import { penNameOfStory, useByline } from '../creators/penNames.ts'
-import { readSoloSave, SOLO_ENDINGS } from '../solo/soloSave.ts'
+import { readSoloSave } from '../solo/soloSave.ts'
 
 interface PosterCardProps {
   item: CatalogSummaryItem
@@ -48,7 +48,7 @@ export function PosterCard({ item, seasonLabel, accent, rank }: PosterCardProps)
       {found > 0 && (
         <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-pill bg-cream px-2 py-0.5 font-display text-caption font-bold text-ink">
           <Sticker id="sticker.star" size="xs" alt={t('endingFound', { ns: 'solo' })} />
-          {found}/{SOLO_ENDINGS}
+          {Math.min(found, item.endingCount)}/{item.endingCount}
         </span>
       )}
     </PosterLink>

@@ -9,6 +9,19 @@ export const THING_LIMITS = {
   maxSize: 90,
 } as const
 
+/** What the player does to find out about it. The place offers what its things ask for. */
+export const THING_ACTS = [
+  'look',
+  'read',
+  'listen',
+  'smell',
+  'touch',
+  'open',
+  'watch',
+  'dig',
+] as const
+export type ThingAct = (typeof THING_ACTS)[number]
+
 /** Something that lies in a place: a clue, a letter, or just furniture. */
 export const StoryThing = z
   .object({
@@ -21,6 +34,7 @@ export const StoryThing = z
     /** Degrees, clockwise. */
     turn: z.number().min(-180).max(180).optional(),
     flip: z.literal(true).optional(),
+    act: z.enum(THING_ACTS).optional(),
     /** Hangs or lies flat, so it throws no shadow at its foot. */
     flat: z.literal(true).optional(),
     /** There is more to it than one sees at first. */

@@ -10,6 +10,7 @@ import { PostgresDmHistoryStore } from './adapters/dmHistory.ts'
 import { OpenRoomIndex } from './adapters/openRooms.ts'
 import { checkPostgres, createPgPool } from './adapters/postgres.ts'
 import { RedisRoomStore, RoomPubSubHub } from './adapters/pubsub.ts'
+import { redisRateLimits } from './adapters/rateLimits.ts'
 import { checkRedis, createRedisClient, createRedisSubscriberClient } from './adapters/redis.ts'
 import { PostgresWalletStore } from './adapters/wallet.ts'
 import { createApp } from './app.ts'
@@ -39,7 +40,7 @@ const pubsubHub = new RoomPubSubHub(redis, redisSub, logger, 250, env.SSE_VOTE_C
 const walletStore = new PostgresWalletStore(pool)
 const dmHistoryStore = new PostgresDmHistoryStore(pool)
 const clonedVoiceStore = new PostgresClonedVoiceStore(pool)
-const auth = createAuth(pool, env)
+const auth = createAuth(pool, env, { limits: redisRateLimits(redis) })
 
 walletStore.ensureSchema().catch((err) => {
   logger.warn({ err }, 'wallet schema init deferred until first request')

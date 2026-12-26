@@ -29,7 +29,9 @@ describe.skipIf(!isLocal)('an AI app somebody connects', { timeout: 20_000 }, ()
     ROOM_TOKEN_SECRET: 'b'.repeat(40),
     CREATE_MODE: 'on',
   })
-  const auth = createAuth(pool, env)
+  const auth = createAuth(pool, env, {
+    lookups: { takesMail: async () => true, isLeaked: async () => false },
+  })
   const app = createApp({
     env,
     logger: quiet as never,

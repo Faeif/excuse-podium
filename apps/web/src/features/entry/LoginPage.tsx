@@ -1,28 +1,22 @@
 import { type AssetId, assetUrl } from '@ep/assets'
-import type { resources } from '@ep/i18n'
+import { GUEST_STORIES } from '@ep/contracts'
 import { motion } from 'motion/react'
-import { type FormEvent, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useSearch } from 'wouter'
 import { useSession } from '../../lib/auth-client.ts'
 import { BrandLogo } from '../../ui/BrandLogo.tsx'
-import { Button } from '../../ui/Button.tsx'
 import { LanguageSwitcher } from '../../ui/LanguageSwitcher.tsx'
 import { StageFrame } from '../../ui/StageFrame.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
+import { AccountForm, type AccountMode, type LoginCopy } from './AccountForm.tsx'
+import { CheckYourMail } from './CheckYourMail.tsx'
+import { ForgotPassword } from './ForgotPassword.tsx'
 import { safeReturnPath } from './returnPath.ts'
-import {
-  type SignInRequest,
-  type SignInState,
-  useGoogleSignInAvailable,
-  useSignIn,
-} from './useSignIn.ts'
+import { useSignIn, useSignInWays } from './useSignIn.ts'
 
-type LoginCopy = typeof resources.th.entry.login
-type AccountMode = 'email' | 'register'
 type Mood = 'neutral' | 'roast-laugh' | 'facepalm-done'
 
-const MIN_PASSWORD_LENGTH = 8
 const ENTRANCE = { type: 'spring', stiffness: 200, damping: 20 } as const
 const CROWD = [
   { who: 'fantasy-throne.king', className: 'max-md:hidden' },
@@ -42,10 +36,20 @@ export function LoginPage() {
   const isForApp = params.has('client_id') && params.has('sig')
   const [, navigate] = useLocation()
   const { data: session } = useSession()
-  const googleAvailable = useGoogleSignInAvailable()
+  const { google: googleAvailable, mail: canMail } = useSignInWays()
   const { state, signIn, clearFailure } = useSignIn(isForApp ? null : returnTo, params.has('error'))
   const [mode, setMode] = useState<AccountMode>('email')
+  /** The address whose password is forgotten, as far as it was typed. */
+  const [forgotten, setForgotten] = useState<string>()
   const signedIn = Boolean(session?.user)
+  /** They were about to play, and come back to it. */
+  const isPlayer = /^\/(stories|create)\/[^/]+\/play/.test(returnTo)
+  const heading =
+    forgotten !== undefined
+      ? copy.forgot.heading
+      : mode === 'register'
+        ? copy.registerHeading
+        : copy.heading
 
   useEffect(() => {
     if (signedIn && !isForApp) navigate(returnTo, { replace: true })
@@ -77,33 +81,58 @@ export function LoginPage() {
             transition={ENTRANCE}
             className="w-full max-w-md rounded-lg border-3 border-ink bg-cream p-5 text-ink shadow-offset-marquee sm:p-7"
           >
-            <p className="font-display text-label font-bold text-muted-on-cream">{copy.eyebrow}</p>
-            <h1 className="font-display text-display font-black italic">
-              {mode === 'register' ? copy.registerHeading : copy.heading}
-            </h1>
-            <Perks copy={copy} />
-            {googleAvailable && (
-              <GoogleButton
-                label={copy.google}
-                disabled={state.status === 'submitting'}
-                onClick={() => void signIn({ method: 'google' })}
+            <p className="font-display text-label font-bold text-muted-on-cream">
+              {isPlayer ? copy.playEyebrow : copy.eyebrow}
+            </p>
+            <h1 className="font-display text-display font-black italic">{heading}</h1>
+            {state.status === 'mailed' ? (
+              <CheckYourMail
+                copy={copy}
+                email={state.account.email}
+                onConfirmed={() => void signIn({ method: 'email', ...state.account })}
+                onBack={clearFailure}
               />
+            ) : forgotten !== undefined ? (
+              <ForgotPassword
+                copy={copy}
+                startWith={forgotten}
+                onDone={(account) => {
+                  setForgotten(undefined)
+                  void signIn({ method: 'email', ...account })
+                }}
+                onBack={() => setForgotten(undefined)}
+              />
+            ) : (
+              <>
+                <Perks copy={copy} />
+                {googleAvailable && (
+                  <GoogleButton
+                    label={copy.google}
+                    disabled={state.status === 'submitting'}
+                    onClick={() => void signIn({ method: 'google' })}
+                  />
+                )}
+                {googleAvailable && <Divider label={copy.or} />}
+                <AccountForm
+                  copy={copy}
+                  mode={mode}
+                  state={state}
+                  onSubmit={(request) => void signIn(request)}
+                  onForgot={canMail ? setForgotten : undefined}
+                  onSwitch={() => {
+                    clearFailure()
+                    setMode(mode === 'email' ? 'register' : 'email')
+                  }}
+                />
+              </>
             )}
-            {googleAvailable && <Divider label={copy.or} />}
-            <AccountForm
-              copy={copy}
-              mode={mode}
-              state={state}
-              onSubmit={(request) => void signIn(request)}
-              onSwitch={() => {
-                clearFailure()
-                setMode(mode === 'email' ? 'register' : 'email')
-              }}
-            />
             <p className="mt-4 border-t-2 border-ink/10 pt-4 text-label">
-              {copy.playerHint}{' '}
-              <Link href="/" className="inline-block py-2 font-bold underline">
-                {copy.playerLink}
+              {isPlayer ? copy.tryHint : copy.playerHint}{' '}
+              <Link
+                href={isPlayer ? `/stories/${GUEST_STORIES[0]}/play` : '/'}
+                className="inline-block py-2 font-bold underline"
+              >
+                {isPlayer ? copy.tryLink : copy.playerLink}
               </Link>
             </p>
             <p className="text-caption text-muted-on-cream">
@@ -191,81 +220,5 @@ function Divider({ label }: { label: string }) {
     <div className="my-4 flex items-center gap-3 text-caption text-muted-on-cream before:h-0.5 before:flex-1 before:bg-ink/10 after:h-0.5 after:flex-1 after:bg-ink/10">
       {label}
     </div>
-  )
-}
-
-interface AccountFormProps {
-  copy: LoginCopy
-  mode: AccountMode
-  state: SignInState
-  onSubmit: (request: SignInRequest) => void
-  onSwitch: () => void
-}
-
-function AccountForm({ copy, mode, state, onSubmit, onSwitch }: AccountFormProps) {
-  const registering = mode === 'register'
-  const pending = state.status === 'submitting'
-
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const values = new FormData(event.currentTarget)
-    const read = (name: string) => String(values.get(name) ?? '')
-    const account = { email: read('email').trim(), password: read('password') }
-    onSubmit(
-      registering
-        ? { method: 'register', name: read('name').trim(), ...account }
-        : { method: 'email', ...account },
-    )
-  }
-
-  return (
-    <form className="flex flex-col gap-3" aria-busy={pending} onSubmit={submit}>
-      {state.status === 'failed' && (
-        <p role="alert" className="rounded-md bg-ink px-3 py-2 text-label text-cream">
-          {copy.failed[state.reason]}
-        </p>
-      )}
-      {registering && (
-        <PaperField
-          label={copy.name}
-          name="name"
-          autoComplete="nickname"
-          maxLength={40}
-          pattern=".*\S.*"
-        />
-      )}
-      <PaperField label={copy.email} name="email" type="email" autoComplete="email" />
-      <PaperField
-        label={registering ? copy.newPassword : copy.password}
-        name="password"
-        type="password"
-        autoComplete={registering ? 'new-password' : 'current-password'}
-        minLength={registering ? MIN_PASSWORD_LENGTH : undefined}
-      />
-      <Button type="submit" size="lg" disabled={pending}>
-        {pending ? copy.pending : registering ? copy.registerCta : copy.signInCta}
-      </Button>
-      <button
-        type="button"
-        disabled={pending}
-        onClick={onSwitch}
-        className="min-h-11 cursor-pointer font-display text-label font-bold underline focus-visible:outline-3 focus-visible:outline-ink"
-      >
-        {registering ? copy.haveAccount : copy.needAccount}
-      </button>
-    </form>
-  )
-}
-
-function PaperField({ label, ...input }: { label: string } & React.ComponentProps<'input'>) {
-  return (
-    <label className="flex flex-col gap-1">
-      <span className="font-display text-label font-bold">{label}</span>
-      <input
-        required
-        className="min-h-12 w-full rounded-md border-2 border-ink bg-paper px-3 text-body text-ink focus-visible:outline-3 focus-visible:outline-marquee"
-        {...input}
-      />
-    </label>
   )
 }

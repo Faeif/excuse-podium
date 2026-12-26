@@ -1,3 +1,4 @@
+import { closeMicrophone, openMicrophone } from '../sfx/speakers.ts'
 export interface AudioMimeSupportChecker {
   isTypeSupported(mimeType: string): boolean
 }
@@ -39,8 +40,7 @@ export function getAudioFileExtension(mimeType: string): string {
 /** Settle the permission prompt early so it never eats into the 15 seconds on stage. */
 export async function askForMicrophone(): Promise<void> {
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-    for (const track of stream.getTracks()) track.stop()
+    closeMicrophone(await openMicrophone())
   } catch {
     // The recorder asks again and offers typing when the microphone stays blocked.
   }

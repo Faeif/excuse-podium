@@ -10,6 +10,7 @@ import {
 } from '@ep/contracts'
 import { describe, expect, test } from 'vitest'
 import { loadAllCatalogEpisodes, SCENARIOS_DIR } from './index.ts'
+import { playIds } from './plays.ts'
 import { loadStageSoloStory } from './soloStory.ts'
 import { copyWrittenStory } from './storyCopy.ts'
 
@@ -32,7 +33,8 @@ describe('starting from a story that already exists', () => {
   })
 
   test('the hidden ending still opens with the right answers', () => {
-    const copy = CreatedStory.parse(copyWrittenStory(ids[5] as string, 'th'))
+    const id = ids.find((one) => !playIds().includes(one)) as string
+    const copy = CreatedStory.parse(copyWrittenStory(id, 'th'))
     const story = compileCreatedStory(copy)
     const wanted = copy.endings[0]?.when?.picked ?? []
     const helper = wanted.find((id) => id.endsWith('-agrees'))?.replace('-agrees', '')

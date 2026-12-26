@@ -87,8 +87,8 @@ describe('writing keys', () => {
     const far = Array.from({ length: 50 }, (_, i) => ({ at: i / 49, x: i * 9.123, y: -i * 7 }))
     const keys = keysAlong(far, { x: 0, y: 0, size: 100, tilt: 0 })
     expect(Staging.safeParse({ moves: [{ who: 'mom', keys }] }).success).toBe(true)
-    const stands = standingAt('mom', ['mom', 'cat'], 'cat')
-    expect(stands).toEqual({ x: -22, y: 0, size: 86, tilt: 0 })
+    const stands = standingAt('mom', [{ id: 'mom' }, { id: 'cat' }], 'cat')
+    expect(stands).toEqual({ x: -26, y: 0, size: 86, tilt: 0 })
     for (const id of MOVE_SET_IDS) {
       const moves = [moveFrom(id, { who: 'mom', stands, frames: 36 })]
       expect(Staging.safeParse({ moves }).success, id).toBe(true)

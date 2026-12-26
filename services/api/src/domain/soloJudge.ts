@@ -45,6 +45,8 @@ export interface HeardExcuse {
   memory?: readonly SoloMemory[] | undefined
   /** What the player likes to be called. */
   name?: string | undefined
+  /** Excuses they made in other stories, for a character who has heard them all. */
+  past?: readonly string[] | undefined
   /** What this character could hand over, and what for. */
   couldGive?: readonly object[] | undefined
 }
@@ -94,7 +96,7 @@ export function whatIsKnown(
 
 function buildMessages(prompt: AiPrompt, heard: InStory): AiMessages {
   const { story, nodeId, excuse, before, lastChance, mustDoubt, shown, locale } = heard
-  const { memory = [], name, couldGive = [] } = heard
+  const { memory = [], name, couldGive = [], past = [] } = heard
   const question = questionAt(findNode(story, nodeId))
   if (!question?.say) throw new RangeError(`${nodeId}: nobody listens here`)
   const { options, say } = question
@@ -125,6 +127,7 @@ function buildMessages(prompt: AiPrompt, heard: InStory): AiMessages {
       // The device sends the earlier lines back, so all of them count as player text.
       before: before.length > 0 ? mark(JSON.stringify(before)) : undefined,
       ...whatIsKnown({ story, to, memory, name }, mark),
+      saidElsewhere: past.length > 0 ? mark(JSON.stringify(past)) : undefined,
       lastChance,
       mustDoubt,
       shown,

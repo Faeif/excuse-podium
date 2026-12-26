@@ -30,7 +30,7 @@ export interface CrowdWords {
   laughs: readonly string[]
 }
 
-type Perform = (stage: Performance) => void
+type Perform = (stage: Performance) => unknown
 
 function put({ parts }: Performance, className: string, text = ''): HTMLElement {
   const el = document.createElement('span')
@@ -40,12 +40,14 @@ function put({ parts }: Performance, className: string, text = ''): HTMLElement 
   return el
 }
 
-/** Where the speaker's head is, in percent of the stage: whoever speaks stands in the middle. */
+/** Where the speaker's head is, in percent of the stage. */
 function headOf({ parts: { actor, front } }: Performance) {
   const stage = front.getBoundingClientRect()
   const box = (actor ?? front).getBoundingClientRect()
+  // Where they are going, not where they are: whoever starts to speak is still on their way.
+  const stands = Number(actor?.closest<HTMLElement>('[data-x]')?.dataset.x ?? 0)
   const y = ((box.top + box.height * 0.18 - stage.top) / stage.height) * 100
-  return { x: 50, y: Math.min(60, Math.max(14, y)) }
+  return { x: Math.min(85, Math.max(15, 50 + stands)), y: Math.min(60, Math.max(14, y)) }
 }
 
 const MARK =
@@ -119,8 +121,17 @@ const actor = (
   if (stage.parts.actor) stage.animate(stage.parts.actor, frames, ms, more)
 }
 
-const veil = (stage: Performance, className: string, frames: Keyframe[], ms: number) =>
-  stage.animate(put(stage, `inset-0 ${className}`), frames, ms, { fill: 'both' })
+const veil = (
+  stage: Performance,
+  className: string,
+  frames: Keyframe[],
+  ms: number,
+  easing?: string,
+) =>
+  stage.animate(put(stage, `inset-0 ${className}`), frames, ms, {
+    fill: 'both',
+    ...(easing && { easing }),
+  })
 
 const comeAndGo = (peak: number): Keyframe[] => [
   { opacity: 0 },
@@ -208,6 +219,28 @@ const combo: Perform = (stage) => {
       { delay: i * 100 },
     )
   }
+}
+
+const CONFETTI = ['bg-marquee', 'bg-drama', 'bg-logic', 'bg-saved', 'bg-chaos'] as const
+
+/** Comes down over the whole stage, turning as it goes. */
+function fall(
+  { parts, animate }: Performance,
+  el: HTMLElement,
+  { ms, delay, drift, spins }: { ms: number; delay: number; drift: number; spins: number },
+) {
+  const low = parts.front.clientHeight * 1.1
+  const side = el.offsetLeft % 2 ? drift : -drift
+  animate(
+    el,
+    [
+      { transform: 'none', opacity: 1 },
+      { transform: `translate(${side}px, ${low * 0.5}px) rotate(${spins * 160}deg)`, offset: 0.5 },
+      { transform: `translate(0, ${low}px) rotate(${spins * 340}deg)`, opacity: 0.9 },
+    ],
+    ms,
+    { delay, fill: 'both', easing: 'linear' },
+  )
 }
 
 const NOTHING: Perform = () => {}
@@ -355,6 +388,107 @@ export const PERFORM: Record<StageEffectId, Perform> = {
     }
   },
   combo,
+  confetti: (stage) => {
+    const total = Math.round(34 * stage.strength)
+    for (let i = 0; i < total; i++) {
+      const bit = put(stage, `h-3 w-2 rounded-xs ${CONFETTI[i % CONFETTI.length]}`)
+      bit.style.left = `${(i * 37) % 100}%`
+      bit.style.top = '-4%'
+      fall(stage, bit, { ms: 1900 + (i % 5) * 260, delay: (i % 12) * 60, drift: 60, spins: 3 })
+    }
+  },
+  petals: (stage) => {
+    const total = Math.round(16 * stage.strength)
+    for (let i = 0; i < total; i++) {
+      const petal = put(stage, 'h-3 w-4 rounded-tl-full rounded-br-full bg-drama/80')
+      petal.style.left = `${(i * 41) % 100}%`
+      petal.style.top = '-4%'
+      fall(stage, petal, { ms: 4200 + (i % 4) * 600, delay: i * 130, drift: 140, spins: 1 })
+    }
+  },
+  sparks: (stage) => {
+    const { x, y } = headOf(stage)
+    const total = Math.round(18 * stage.strength)
+    for (let i = 0; i < total; i++) {
+      const spark = put(stage, 'size-1.5 rounded-pill bg-marquee shadow-float')
+      spark.style.left = `${x}%`
+      spark.style.top = `${y + 14}%`
+      const angle = (i / total) * Math.PI * 2
+      const far = 90 + ((i * 53) % 110)
+      const to = `translate(${Math.cos(angle) * far}px, ${Math.sin(angle) * far + 40}px)`
+      stage.animate(
+        spark,
+        [
+          { transform: 'none', opacity: 1 },
+          { transform: to, opacity: 0 },
+        ],
+        700 + (i % 4) * 120,
+        { fill: 'both' },
+      )
+    }
+  },
+  smoke: (stage) => {
+    for (let i = 0; i < 6; i++) {
+      const cloud = put(
+        stage,
+        'aspect-square h-1/2 rounded-pill bg-radial from-cream/40 to-transparent to-70%',
+      )
+      cloud.style.left = `${i * 17 - 12}%`
+      cloud.style.top = '62%'
+      stage.animate(
+        cloud,
+        [
+          { opacity: 0, transform: 'translateY(20%) scale(.6)' },
+          { opacity: Math.min(1, stage.strength), offset: 0.3 },
+          { opacity: 0, transform: `translate(${i % 2 ? 18 : -18}%, -45%) scale(1.3)` },
+        ],
+        2600,
+        { delay: i * 110, fill: 'both' },
+      )
+    }
+  },
+  crack: (stage) => {
+    for (let i = 0; i < 9; i++) {
+      const line = put(stage, 'h-0.5 w-3/5 origin-left bg-cream/90 shadow-float')
+      line.style.left = '56%'
+      line.style.top = '34%'
+      const turn = `rotate(${i * 40 + ((i * 23) % 17)}deg)`
+      stage.animate(
+        line,
+        [
+          { transform: `${turn} scaleX(0)`, opacity: 1 },
+          { transform: `${turn} scaleX(${0.6 + (i % 3) * 0.3})`, opacity: 1, offset: 0.08 },
+          { transform: `${turn} scaleX(${0.6 + (i % 3) * 0.3})`, opacity: 0.9, offset: 0.8 },
+          { transform: `${turn} scaleX(1)`, opacity: 0 },
+        ],
+        1900,
+        { fill: 'both' },
+      )
+    }
+  },
+  glitch: (stage) => {
+    const by = 14 * stage.strength
+    camera(
+      stage,
+      [0, 1, -0.6, 0, 0.8, -1, 0].map((side) => ({ transform: `translateX(${side * by}px)` })),
+      520,
+    )
+    ;[
+      'bg-onair/40 top-[18%] h-[9%]',
+      'bg-logic/40 top-[47%] h-[14%]',
+      'bg-saved/30 top-[71%] h-[6%]',
+    ].forEach((look, i) => {
+      stage.animate(
+        put(stage, `inset-x-0 mix-blend-screen ${look}`),
+        [0, 1, -1, 1, 0].map((side) => ({
+          opacity: side === 0 ? 0 : 1,
+          transform: `translateX(${side * (4 + i * 3)}%)`,
+        })),
+        480,
+        { delay: i * 60, fill: 'both', easing: 'steps(1)' },
+      )
+    })
+  },
 }
 
 /** Looks at one point of the picture (percent) from a distance (1 is the whole picture). */
@@ -464,6 +598,24 @@ export const SHOOT: Record<StageShot, (stage: Performance, ms: number) => void> 
         fill: 'forwards',
       })
   },
+  whip: (stage, ms) => {
+    move([8, 45, 1.35], [80, 42, 1.35], 'cubic-bezier(.8,0,.1,1)')(stage, ms * 0.5)
+    stage.animate(
+      stage.parts.picture,
+      [{ filter: 'blur(0px)' }, { filter: 'blur(14px)' }, { filter: 'blur(0px)' }],
+      ms * 0.5,
+    )
+  },
+  drop: move([50, 8, 1.4], [50, 78, 1.3], 'cubic-bezier(.3,.1,.2,1)'),
+  sway: (stage, ms) => {
+    const { transform } = look(stage, [50, 45, 1.16])
+    stage.animate(
+      stage.parts.picture,
+      [-1.6, 1.6, -1].map((tilt) => ({ transform: `${transform} rotate(${tilt}deg)` })),
+      ms,
+      { fill: 'forwards', easing: 'ease-in-out' },
+    )
+  },
   shade: (stage, ms) => {
     move([50, 40, 1.1], [50, 40, 1.22])(stage, ms)
     if (!stage.parts.actor) return
@@ -473,34 +625,91 @@ export const SHOOT: Record<StageShot, (stage: Performance, ms: number) => void> 
   },
 }
 
-const OPENED: Record<
-  Exclude<StageCut, 'none'>,
-  { className: string; frames: Keyframe[]; ms: number }
-> = {
-  black: { className: 'bg-ink', frames: [{ opacity: 1 }, { opacity: 0 }], ms: 900 },
-  curtain: {
-    className:
-      'bg-onair bg-[repeating-linear-gradient(90deg,transparent_0_3rem,var(--color-ink-soft)_3rem_3.5rem)]',
-    frames: [
-      { transform: 'none' },
-      { transform: 'none', offset: 0.15 },
-      { transform: 'translateY(-101%)' },
-    ],
-    ms: 900,
-  },
-  wipe: {
-    className: 'bg-marquee -inset-x-1/4',
-    frames: [{ transform: 'skewX(-14deg)' }, { transform: 'translateX(130%) skewX(-14deg)' }],
-    ms: 620,
-  },
+/** A round hole in the dark, as wide as asked for. Both rims have as many corners, so one turns into the other. */
+const hole = (radius: number) => {
+  const rim = Array.from({ length: 33 }, (_, i) => {
+    const angle = (i / 32) * Math.PI * 2
+    return `calc(50% + ${Math.cos(angle) * radius}vmax) calc(45% + ${Math.sin(angle) * radius}vmax)`
+  })
+  return `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${rim.join(', ')})`
 }
 
+const slide = (x: number, y = 0) => ({ transform: `translate(${x}%, ${y}%)` })
+
 /** The new place is already there; this uncovers it. */
-export function uncover(stage: Performance, cut: StageCut) {
-  if (cut === 'none') return
-  const { className, frames, ms } = OPENED[cut]
-  veil(stage, className, frames, ms)
+const UNCOVER: Record<StageCut, Perform> = {
+  none: () => {},
+  black: (stage) => veil(stage, 'bg-ink', [{ opacity: 1 }, { opacity: 0 }], 900),
+  curtain: (stage) =>
+    veil(
+      stage,
+      'bg-onair bg-[repeating-linear-gradient(90deg,transparent_0_3rem,var(--color-ink-soft)_3rem_3.5rem)]',
+      [slide(0), { ...slide(0), offset: 0.15 }, slide(0, -101)],
+      900,
+    ),
+  wipe: (stage) =>
+    veil(
+      stage,
+      'bg-marquee -inset-x-1/4',
+      [{ transform: 'skewX(-14deg)' }, { transform: 'translateX(130%) skewX(-14deg)' }],
+      620,
+    ),
+  iris: (stage) =>
+    veil(
+      stage,
+      'bg-ink',
+      [{ clipPath: hole(0) }, { clipPath: hole(9), offset: 0.45 }, { clipPath: hole(75) }],
+      1200,
+      'ease-in-out',
+    ),
+  blinds: (stage) => {
+    for (let i = 0; i < 8; i++) {
+      const slat = put(stage, 'inset-x-0 h-[13%] origin-top bg-ink')
+      slat.style.top = `${i * 12.5}%`
+      stage.animate(slat, [{ transform: 'none' }, { transform: 'scaleY(0)' }], 520, {
+        delay: 80 + i * 45,
+        fill: 'both',
+      })
+    }
+  },
+  doors: (stage) => {
+    for (const side of [-1, 1]) {
+      const door = put(
+        stage,
+        `inset-y-0 w-1/2 border-marquee bg-ink-soft ${side < 0 ? 'left-0 border-r-4' : 'right-0 border-l-4'}`,
+      )
+      stage.animate(door, [slide(0), { ...slide(0), offset: 0.2 }, slide(side * 101)], 1100, {
+        fill: 'both',
+        easing: 'cubic-bezier(.6,0,.2,1)',
+      })
+    }
+  },
+  page: (stage) =>
+    veil(
+      stage,
+      'origin-bottom-left bg-cream shadow-float',
+      [{ transform: 'none' }, { transform: 'translateX(-112%) rotate(-9deg)' }],
+      950,
+      'cubic-bezier(.6,0,.3,1)',
+    ),
+  white: (stage) =>
+    veil(stage, 'bg-cream', [{ opacity: 1 }, { opacity: 1, offset: 0.2 }, { opacity: 0 }], 1100),
+  // It rolls and thins out. It must never flicker: that much light going on and off is dangerous.
+  static: (stage) =>
+    veil(
+      stage,
+      'bg-ink bg-[repeating-linear-gradient(0deg,var(--color-cream-dim)_0_1px,transparent_1px_5px)]',
+      [
+        { opacity: 1, backgroundPosition: '0 0' },
+        { opacity: 0.85, backgroundPosition: '0 60px', offset: 0.5 },
+        { opacity: 0, backgroundPosition: '0 140px' },
+      ],
+      800,
+      'linear',
+    ),
 }
+
+export const uncover = (stage: Performance, cut: StageCut) => UNCOVER[cut](stage)
 
 export function showTitle(stage: Performance, name: string, style: 'stamp' | 'band') {
   if (style === 'stamp') {

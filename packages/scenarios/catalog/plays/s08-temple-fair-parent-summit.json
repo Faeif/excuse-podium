@@ -1,0 +1,2923 @@
+{
+  "title": {
+    "th": "ศึกข้ออ้างหน้าชิงช้าสวรรค์",
+    "en": "The Great Excuse Contest"
+  },
+  "tagline": {
+    "th": "สามปี หนึ่งข้ออ้าง และผู้ปกครองทุกบ้าน ยืนอยู่หน้าชิงช้าสวรรค์",
+    "en": "Three years, one excuse, and everybody’s parents, under the ferris wheel"
+  },
+  "synopsis": {
+    "th": "ทุกคืนวันศุกร์ แก๊งคุณบอกที่บ้านว่า \"ติวบ้านเพื่อน\" แล้วมางานวัด คืนนี้ผู้ปกครองทุกบ้านยืนรออยู่หน้าชิงช้าสวรรค์ และลุงประกาศมีลำโพงสี่ตัว",
+    "en": "Every Friday your gang says “studying at a friend’s”, and goes to the temple fair. Tonight all the parents are waiting under the ferris wheel. And Uncle Prakat has four loudspeakers."
+  },
+  "mood": "wild",
+  "cast": [
+    {
+      "id": "mom-orn",
+      "name": {
+        "th": "แม่อร",
+        "en": "Mum"
+      },
+      "portrait": "cast.case.landlady.neutral",
+      "about": {
+        "th": "แม่ของคุณ ออกจากบ้านทั้งที่ยังม้วนผม ยิ่งโกรธยิ่งพูดช้า ประโยคที่น่ากลัวที่สุดคือ \"แม่เคยว่าอะไรไหมลูก\"",
+        "en": "Your mother, out in her curlers. The angrier she is, the slower she speaks. Her most terrifying line: “Has Mum ever said anything?”"
+      },
+      "secret": {
+        "th": "รู้มาตั้งแต่ศุกร์ที่สาม และไม่เคยว่าอะไรจริงๆ",
+        "en": "Has known since the third Friday, and really never has said anything"
+      }
+    },
+    {
+      "id": "ally-tae",
+      "name": {
+        "th": "เต้",
+        "en": "Tae"
+      },
+      "portrait": "avatar.m2-street",
+      "about": {
+        "th": "เพื่อนซี้ ผู้คิดแผน มีตารางข้ออ้างสามปีอยู่ในมือถือ แยกสีตามบ้าน",
+        "en": "Your best friend, the planner. Has three years of excuses on his phone, in a table, with a colour for each family"
+      },
+      "secret": {
+        "th": "เก็บตารางไว้ เพราะกลัวว่าวันหนึ่งแก๊งจะเลิกมาด้วยกัน",
+        "en": "Keeps the table because he is afraid that one day the gang will stop coming"
+      }
+    },
+    {
+      "id": "gossip-uncle-prakat",
+      "name": {
+        "th": "ลุงประกาศ",
+        "en": "Uncle Prakat"
+      },
+      "portrait": "character.gen-1f3449",
+      "about": {
+        "th": "โฆษกงานวัด ลำโพงฮอร์นสี่ตัว ประกาศหาเด็กหลงมาสามสิบปี ไม่เคยพูดเบา",
+        "en": "The voice of the fair. Four horn speakers, thirty years of calling lost children. Has never been known to whisper"
+      },
+      "secret": {
+        "th": "คืนนี้เป็นงานสุดท้าย และเขายังไม่ได้บอกใคร",
+        "en": "Tonight is his last fair, and he has told nobody"
+      }
+    },
+    {
+      "id": "pa-chai",
+      "name": {
+        "th": "ป๊าชัย ร้านชำ",
+        "en": "Pa Chai the Grocer"
+      },
+      "portrait": "cast.fantasy-throne.pawn-uncle.neutral",
+      "about": {
+        "th": "พ่อของเต้ เจ้าของร้านชำ ดีดลูกคิดเวลาโกรธ บอกว่ามา \"จิตอาสา\" ทั้งที่กระเป๋าเต็มไปด้วยลูกดอก",
+        "en": "Tae’s father, a grocer. Flicks his abacus when he is angry. Says he is here to volunteer, with a pocket full of darts"
+      },
+      "secret": {
+        "th": "ปาเป้ามาสามปี หมดไปหมื่นกว่าบาท ยังไม่เคยได้ตุ๊กตาสักตัว",
+        "en": "Three years of darts, more than ten thousand baht, and has never won a teddy bear"
+      }
+    },
+    {
+      "id": "little-bam",
+      "name": {
+        "th": "แบม น้องของเต้",
+        "en": "Bam, Tae’s Little Sister"
+      },
+      "portrait": "cast.rooftop-mookata.palm.neutral",
+      "about": {
+        "th": "ถ่ายรูปทุกอย่าง รู้ความลับทั้งสองฝั่ง เก็บค่าปิดปากเป็นสายไหม",
+        "en": "Photographs everything. Knows the secrets of both sides, and takes her hush money in candyfloss"
+      },
+      "secret": {
+        "th": "รับสายไหมจากทั้งลูกและพ่อแม่มาสามปี",
+        "en": "Has been taking candyfloss from the children and from the parents for three years"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "mum",
+      "label": {
+        "th": "แม่กับคุณ",
+        "en": "Mum and you"
+      },
+      "start": 0,
+      "goal": 8,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อยืนข้างแม่",
+        "en": "Rises when you stand by Mum"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "under-wheel",
+      "name": {
+        "th": "ใต้ชิงช้าสวรรค์",
+        "en": "Under the wheel"
+      },
+      "backdrop": "backdrop.temple-fair",
+      "lines": [
+        {
+          "say": {
+            "th": "ติว! บ้าน! เพื่อน! ...บ้านเพื่อนมันมีชิงช้าสวรรค์ด้วยเหรอ!",
+            "en": "Studying! At a friend’s! ...Does your friend’s house have a FERRIS WHEEL?"
+          },
+          "who": "pa-chai",
+          "pose": "shocked-rage",
+          "stage": {
+            "mood": "night",
+            "music": "festival",
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "pa-chai",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "anger"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            },
+            "card": {
+              "th": "คืนวันศุกร์ · 19:20 น.",
+              "en": "Friday night · 19:20"
+            },
+            "moves": [
+              {
+                "who": "pa-chai",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 40,
+                    "y": 0,
+                    "size": 96
+                  },
+                  {
+                    "at": 0.35,
+                    "x": 0,
+                    "y": 0,
+                    "size": 104
+                  },
+                  {
+                    "at": 0.7,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้ปกครองสี่บ้าน ยืนเรียงหน้ากระดานใต้ไฟหลากสี แม่คุณยังไม่ได้แกะโรลม้วนผม",
+            "en": "The parents of four families stand in a row under the coloured lights. Your mother hasn’t taken out her curlers."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่... เคยว่า... อะไร... ไหมลูก",
+            "en": "Has Mum... ever said... anything... dear?"
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mom-orn",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "aura"
+              }
+            ],
+            "shots": ["closer"],
+            "music": "tense",
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ปากไม่ขยับ) ช้าขนาดนี้ เราเหลือเวลาอีกประมาณสี่วินาที",
+            "en": "(without moving his lips) At that speed we’ve got about four seconds left."
+          },
+          "who": "ally-tae",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-tae",
+                "spot": "left"
+              }
+            ],
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แม่คุณรอคำตอบ คืนนี้คุณควรจะกำลังติวหนังสืออยู่",
+          "en": "Your mother is waiting. You are supposed to be studying at this very moment."
+        },
+        "options": [
+          {
+            "id": "physics",
+            "label": {
+              "th": "นี่ก็ติวอยู่ วิชาฟิสิกส์ การเคลื่อนที่แบบวงกลม",
+              "en": "This IS studying. Physics. Circular motion"
+            },
+            "next": "plan-b",
+            "reply": {
+              "say": {
+                "th": "...แล้วสายไหมในมือ... วิชาอะไร",
+                "en": "...And the candyfloss... in your hand... which subject is that?"
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "and-you",
+            "label": {
+              "th": "แล้วแม่ล่ะ ไหนว่าคืนวันศุกร์มาจิตอาสา",
+              "en": "What about you? I thought you volunteered on Fridays"
+            },
+            "next": "plan-b",
+            "reply": {
+              "say": {
+                "th": "(นิ่งไปครึ่งวินาที) ...แม่ก็... อาสาอยู่",
+                "en": "(stops for half a second) ...I am... volunteering."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "mum": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "curlers",
+            "label": {
+              "th": "แม่ ...ลืมแกะโรลผม",
+              "en": "Mum... you’ve still got your curlers in"
+            },
+            "next": "plan-b",
+            "reply": {
+              "say": {
+                "th": "(จับหัว) ...ออกมาเร็วไปหน่อย",
+                "en": "(touches her hair) ...I came out in a hurry."
+              },
+              "who": "mom-orn",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "mum": 2
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "mom-orn",
+          "believed": {
+            "next": "plan-b",
+            "reply": {
+              "say": {
+                "th": "...อืม ...แม่ก็ไม่ได้ว่าอะไรนี่",
+                "en": "...Hm. ...Well, I haven’t said anything."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "mum": 1
+            }
+          },
+          "doubted": {
+            "next": "plan-b",
+            "reply": {
+              "say": {
+                "th": "พูด... อีกที... ช้าๆ เหมือนแม่",
+                "en": "Say that... again... slowly... like me."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "floss-bill",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "ใบเสร็จสายไหม",
+            "en": "A candyfloss receipt"
+          },
+          "x": 22,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "คืนนี้ 2 อัน ชื่อผู้ซื้อ: เต้ 1 · ป๊าชัย 1 ผู้รับ: แบม · แบม",
+            "en": "Tonight: two. Bought by: Tae, one. Pa Chai, one. Given to: Bam. Bam"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "plan-b",
+      "name": {
+        "th": "โอเค แผนบี",
+        "en": "Okay, plan B"
+      },
+      "backdrop": "backdrop.temple-fair",
+      "lines": [
+        {
+          "say": {
+            "th": "โอเค แผนบี ฉันมีตารางข้ออ้าง ร้อยห้าสิบหกศุกร์ ไม่ซ้ำกันเลยสักบ้าน",
+            "en": "Okay, plan B. I’ve got the table. A hundred and fifty-six Fridays. Never the same excuse twice in one house."
+          },
+          "who": "ally-tae",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "ally-tae",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แชะ) ถ่ายไว้แล้วนะ ตารางเนี่ย สวยมาก",
+            "en": "(click) I’ve just photographed that. It’s a beautiful table."
+          },
+          "who": "little-bam",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "shutter"
+              }
+            ],
+            "stand": [
+              {
+                "who": "little-bam",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "flash"
+              }
+            ],
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แบม! ฉันจ่ายสายไหมแกมาสามปีแล้วนะ!",
+            "en": "Bam! I’ve been paying you in candyfloss for three years!"
+          },
+          "who": "ally-tae",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "angry"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใช่ ...พี่จ่ายฝั่งพี่",
+            "en": "Yes. ...You’ve been paying for your side."
+          },
+          "who": "little-bam",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "sarcastic",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แบมกัดสายไหมก้อนที่สอง ยิ้มเหมือนรู้อะไรมากกว่าที่พูด",
+          "en": "Bam bites into a second candyfloss, with the smile of somebody who knows more than she’s saying."
+        },
+        "options": [
+          {
+            "id": "which-side",
+            "label": {
+              "th": "\"ฝั่งพี่\" แปลว่ามีอีกฝั่งด้วยเหรอ",
+              "en": "“Your side”? Is there another?"
+            },
+            "next": "horn",
+            "reply": {
+              "say": {
+                "th": "สายไหมอันนี้สีชมพู อันนั้นสีฟ้า ...หมดเวลาถามแล้ว",
+                "en": "This one’s pink. That one was blue. ...No more questions."
+              },
+              "who": "little-bam",
+              "pose": "neutral"
+            },
+            "change": {
+              "mum": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "delete-table",
+            "label": {
+              "th": "เต้ ลบตารางเดี๋ยวนี้",
+              "en": "Tae, delete that table. Now"
+            },
+            "next": "horn",
+            "reply": {
+              "say": {
+                "th": "ไม่ได้! ...มันมีทุกศุกร์ของเราอยู่ในนั้น",
+                "en": "No! ...It’s got all our Fridays in it."
+              },
+              "who": "ally-tae",
+              "pose": "neutral"
+            },
+            "change": {
+              "mum": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "hide-stall",
+            "label": {
+              "th": "หนีไปหลังร้านยิงปืน นับถึงสาม สอง...",
+              "en": "Behind the shooting gallery, on three. Two..."
+            },
+            "next": "horn",
+            "reply": {
+              "say": {
+                "th": "(ยืนอยู่ตรงนั้นแล้ว) หนึ่ง",
+                "en": "(already standing there) One."
+              },
+              "who": "pa-chai",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "horn",
+      "name": {
+        "th": "ลำโพงสี่ตัว",
+        "en": "Four loudspeakers"
+      },
+      "backdrop": "backdrop.temple-fair",
+      "lines": [
+        {
+          "say": {
+            "th": "ท่านผู้มีอุปการคุณทุกท่าน! ขณะนี้หน้าชิงช้าสวรรค์ มีครอบครัวกำลังทะเลาะกัน อย่างสนุกสนาน!",
+            "en": "Ladies and gentlemen, patrons of the fair! There is a family row in progress under the ferris wheel, and it is a GOOD one!"
+          },
+          "who": "gossip-uncle-prakat",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "music": "festival",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "gossip-uncle-prakat",
+                "spot": "back"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "static"
+              },
+              {
+                "id": "horn",
+                "at": 0.3
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่ประกาศ... วางไมค์... เดี๋ยวนี้",
+            "en": "Prakat... put down... that microphone."
+          },
+          "who": "mom-orn",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "mom-orn",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ท่านผู้ชมเรียกร้อง! เชิญขึ้นเวทีมวยครับ! ศึกข้ออ้าง ชิงแชมป์สามปี! ลูก ปะทะ พ่อแม่!",
+            "en": "By popular demand! Into the boxing ring, please! The Great Excuse Contest! Three-year title! Children... against... PARENTS!"
+          },
+          "who": "gossip-uncle-prakat",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "gong"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนทั้งงานวัดเดินมา ถือไส้กรอกมาด้วย เหมือนรอวันนี้มานาน",
+            "en": "The whole fair comes strolling over with its sausages, as if it had been waiting for this for years."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่คุณถอดต่างหูทีละข้าง คุณเคยเห็นท่านี้แค่ครั้งเดียวในชีวิต ตอนห้างลดราคาเจ็ดสิบเปอร์เซ็นต์",
+            "en": "Mum takes off her earrings, one by one. You have only seen her do that once before. It was at a seventy per cent sale."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "effects": [
+              {
+                "id": "spot"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.9
+              }
+            ],
+            "ms": 5200
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เชือกเวทีถูกดึงขึ้นรอ ป๊าชัยพับแขนเสื้อแล้ว",
+          "en": "Somebody is holding up the ropes. Pa Chai is already rolling up his sleeves."
+        },
+        "options": [
+          {
+            "id": "accept",
+            "label": {
+              "th": "ได้ แพ้แล้วล้างจานหนึ่งเดือน",
+              "en": "Fine. Losers wash up for a month"
+            },
+            "next": "round-one",
+            "reply": {
+              "say": {
+                "th": "(ดีดลูกคิด) หนึ่งเดือน สี่บ้าน... ตกลง!",
+                "en": "(flicks his abacus) One month, four households... done!"
+              },
+              "who": "pa-chai",
+              "pose": "roast-laugh"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "mum-ok",
+            "label": {
+              "th": "แม่ไหวไหม ไม่ต้องขึ้นก็ได้นะ",
+              "en": "Are you all right with this, Mum? You don’t have to"
+            },
+            "next": "round-one",
+            "reply": {
+              "say": {
+                "th": "...แม่เคยแพ้ใครเหรอ",
+                "en": "...When has Mum ever lost?"
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "mum": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "sausage",
+            "label": {
+              "th": "ขอไส้กรอกหนึ่งไม้ก่อนได้ไหม",
+              "en": "Can I have a sausage first?"
+            },
+            "next": "round-one",
+            "reply": {
+              "say": {
+                "th": "ผู้เข้าแข่งขันขอไส้กรอก! ขอเสียงปรบมือ!",
+                "en": "The contestant requests a sausage! Give them a hand!"
+              },
+              "who": "gossip-uncle-prakat",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "round-one",
+      "name": {
+        "th": "ยกที่หนึ่ง",
+        "en": "Round one"
+      },
+      "backdrop": "backdrop.muay-thai-ring",
+      "lines": [
+        {
+          "say": {
+            "th": "ยกที่หนึ่ง! ข้ออ้างที่ใช้บ่อยที่สุด! มุมแดง!",
+            "en": "Round one! Most-used excuse! Red corner!"
+          },
+          "who": "gossip-uncle-prakat",
+          "pose": "neutral",
+          "stage": {
+            "cut": "curtain",
+            "music": "action",
+            "shots": ["cuts"],
+            "stand": [
+              {
+                "who": "gossip-uncle-prakat",
+                "spot": "back"
+              },
+              {
+                "who": "ally-tae",
+                "spot": "left"
+              },
+              {
+                "who": "pa-chai",
+                "spot": "right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "bell",
+                "at": 0.6
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"ติวบ้านเพื่อน\" ร้อยสิบเอ็ดครั้ง \"รถติดหน้าบ้านเพื่อน\" ยี่สิบสี่ \"บ้านเพื่อนไฟดับ เลยติวในความมืด\" สาม",
+            "en": "“Studying at a friend’s”: a hundred and eleven. “Traffic outside my friend’s”: twenty-four. “Power cut, so we studied in the dark”: three."
+          },
+          "who": "ally-tae",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "fast",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในความมืด! ป๊าซื้อไฟฉายให้เลยนะ! ป๊าภูมิใจ!",
+            "en": "In the dark! I bought you a torch! I was PROUD!"
+          },
+          "who": "pa-chai",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กรรมการให้ลูกๆ สิบคะแนน! พ่อแม่ ศูนย์! ...พ่อแม่มีอะไรจะแก้ตัวไหมครับ",
+            "en": "Ten points to the children! Parents, nil! ...Would the parents care to make an excuse?"
+          },
+          "who": "gossip-uncle-prakat",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "buzzer"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...พ่อแม่... ไม่มีข้ออ้าง",
+            "en": "...Parents... don’t make excuses."
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "mom-orn",
+                "spot": "right"
+              },
+              {
+                "who": "pa-chai",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป๊าชัยไอหนึ่งที ไม่มีผู้ปกครองคนไหนสบตากันเลย",
+          "en": "Pa Chai coughs. Not one of the parents will look at another."
+        },
+        "options": [
+          {
+            "id": "friday-shoes",
+            "label": {
+              "th": "วัดไหนเหรอแม่ ที่ไปอาสาทุกศุกร์",
+              "en": "Which temple is it, Mum, where you volunteer every Friday?"
+            },
+            "next": "round-two",
+            "reply": {
+              "say": {
+                "th": "...วัด... นี้... แหละ",
+                "en": "...This... one."
+              },
+              "who": "mom-orn",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "mum": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "thank-torch",
+            "label": {
+              "th": "ป๊า ไฟฉายนั่นใช้จริงนะ ใช้หารองเท้าเต้ใต้ม้าหมุน",
+              "en": "We did use that torch, Pa. To look for Tae’s shoe under the merry-go-round"
+            },
+            "next": "round-two",
+            "reply": {
+              "say": {
+                "th": "...เจอไหม",
+                "en": "...Did you find it?"
+              },
+              "who": "pa-chai",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "worried",
+            "label": {
+              "th": "ศุกร์ที่กลับดึกที่สุด ...แม่รอไหม",
+              "en": "The Friday I got back latest... did you wait up?"
+            },
+            "next": "round-two",
+            "reply": {
+              "say": {
+                "th": "แม่กลับถึงบ้าน... ก่อนลูกสิบนาที",
+                "en": "I got in... ten minutes before you did."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "mum": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "score",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "ใบคะแนนของกรรมการ",
+            "en": "The judge’s score sheet"
+          },
+          "x": 17,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ลุงประกาศจดไว้สองช่อง \"เด็กฝั่งเหนือ ชิงช้า\" กับ \"ผู้ใหญ่ฝั่งใต้ ชิงช้า\" วันที่เรียงกันทุกศุกร์ สามปี",
+            "en": "Uncle Prakat keeps two columns: “Youngsters, north side of wheel”, and “Grown-ups, south side”. The dates run Friday by Friday, for three years"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "round-two",
+      "name": {
+        "th": "ยกที่สอง",
+        "en": "Round two"
+      },
+      "backdrop": "backdrop.muay-thai-ring",
+      "lines": [
+        {
+          "say": {
+            "th": "ยกที่สอง! ถามตอบความเร็ว! สอยดาวซุ้มคุณนายแดง ใบละเท่าไหร่!",
+            "en": "Round two! Quick questions! Madam Daeng’s lucky dip! How much is a ticket?"
+          },
+          "who": "gossip-uncle-prakat",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "action",
+            "stand": [
+              {
+                "who": "gossip-uncle-prakat",
+                "spot": "back"
+              },
+              {
+                "who": "pa-chai",
+                "spot": "right"
+              },
+              {
+                "who": "ally-tae",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "bell",
+                "at": 0.6
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กดกริ่งก่อนใคร) ยี่สิบ! ซื้อห้าแถมหนึ่ง!",
+            "en": "(first on the buzzer) Twenty! Buy five, get one free!"
+          },
+          "who": "pa-chai",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "buzzer"
+              }
+            ],
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เวทีเงียบ ป๊าชัยค่อยๆ เอามือออกจากกริ่ง ลูกดอกสามดอกร่วงจากกระเป๋า",
+            "en": "Silence in the ring. Very slowly Pa Chai takes his hand off the buzzer. Three darts drop out of his pocket."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป๊า ...จิตอาสาเขาใช้ลูกดอกด้วยเหรอ",
+            "en": "Pa... do volunteers need darts?"
+          },
+          "who": "ally-tae",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป๊าชัยถอยไปหลังเสา อีกฝั่งหนึ่งประตูซุ้มประกาศของลุงเปิดแง้มอยู่ มีสมุดเล่มหนาวางข้างไมค์",
+          "en": "Pa Chai backs away behind the post. On the other side the door of the announcer’s booth is ajar. A thick book lies by the microphone."
+        },
+        "options": [
+          {
+            "id": "follow-pa",
+            "label": {
+              "th": "(เดินตามรอยลูกดอกไป)",
+              "en": "(Follow the trail of darts)"
+            },
+            "next": "darts",
+            "reply": {
+              "say": {
+                "th": "อย่าตามมา! ป๊าไปเข้าห้องน้ำ! ...กับลูกดอก!",
+                "en": "Don’t follow me! I’m going to the toilet! ...With my darts!"
+              },
+              "who": "pa-chai",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "mum": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "to-booth",
+            "label": {
+              "th": "(แอบเข้าไปดูสมุดในซุ้มประกาศ)",
+              "en": "(Slip into the booth and look at the book)"
+            },
+            "next": "booth",
+            "reply": {
+              "say": {
+                "th": "ฉันดูต้นทางให้ ...รหัสลับคือไอ",
+                "en": "I’ll keep a lookout. ...The signal’s a cough."
+              },
+              "who": "ally-tae",
+              "pose": "neutral"
+            },
+            "change": {
+              "mum": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ask-mum-price",
+            "label": {
+              "th": "แม่ ...แล้วขนมครกซุ้มหลังชิงช้า กระทงละเท่าไหร่",
+              "en": "Mum... and the coconut pancakes behind the wheel. How much are those?"
+            },
+            "next": "booth",
+            "reply": {
+              "say": {
+                "th": "(ตอบทันที) สามสิบห้า ...ได้ยินเขาว่ามา",
+                "en": "(at once) Thirty-five. ...So I’ve heard."
+              },
+              "who": "mom-orn",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "mum": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "darts",
+      "name": {
+        "th": "ซุ้มปาเป้า",
+        "en": "The dart stall"
+      },
+      "backdrop": "backdrop.temple-fair",
+      "lines": [
+        {
+          "say": {
+            "th": "(ปา พลาด) หมื่นสองพันสี่ร้อยบาท (ปา พลาด) สามปี (ปา พลาด) ตุ๊กตาหมีตัวเดียว!",
+            "en": "(throws, misses) Twelve thousand four hundred baht. (throws, misses) Three years. (throws, misses) For ONE teddy bear!"
+          },
+          "who": "pa-chai",
+          "pose": "facepalm-done",
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["sway"],
+            "stand": [
+              {
+                "who": "pa-chai",
+                "spot": "centre"
+              }
+            ],
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "voice": {
+              "tone": "angry"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อยากได้ไปทำไม",
+            "en": "What do you want it for?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตอนเจ้าเต้หกขวบ มันร้องอยากได้ ป๊าบอกว่าแพง ...มันไม่เคยขออะไรอีกเลย",
+            "en": "When Tae was six he cried for one. I told him it was too dear. ...He’s never asked me for anything since."
+          },
+          "who": "pa-chai",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อย่าไปบอกมันนะ ป๊าจะปาให้ได้เอง",
+            "en": "Don’t you tell him. I’m going to win it myself."
+          },
+          "who": "pa-chai",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "stern",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามปี... ปาแม่นขึ้นบ้างไหม",
+            "en": "Three years... Has your aim got any better?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่นขึ้นเยอะ! ปีแรกโดนเจ้าของซุ้ม!",
+            "en": "Much better! The first year I hit the owner!"
+          },
+          "who": "pa-chai",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.9
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เหลือลูกดอกดอกสุดท้าย ป๊าชัยมือสั่นนิดๆ",
+          "en": "There is one dart left. Pa Chai’s hand is shaking a little."
+        },
+        "options": [
+          {
+            "id": "hold-breath",
+            "label": {
+              "th": "ป๊า หลับตาข้างที่เคยแพง",
+              "en": "Pa. Shut the eye that says it’s too dear"
+            },
+            "next": "pan",
+            "reply": {
+              "say": {
+                "th": "ปัง ลูกโป่งแตก ป๊าชัยยืนนิ่งไปนาน กอดหมีไว้เหมือนอุ้มเด็กหกขวบ",
+                "en": "Bang. The balloon bursts. Pa Chai stands there for a long time, holding the bear as you’d hold a child of six."
+              }
+            },
+            "change": {
+              "mum": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "shake-board",
+            "label": {
+              "th": "(แอบเตะขาตั้งกระดาน)",
+              "en": "(Secretly kick the leg of the board)"
+            },
+            "next": "pan",
+            "reply": {
+              "say": {
+                "th": "ได้แล้ว!! ...เมื่อกี้แผ่นดินไหวเหรอ",
+                "en": "GOT IT! ...Was that an earthquake?"
+              },
+              "who": "pa-chai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "mum": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "just-buy",
+            "label": {
+              "th": "เจ้าของซุ้มขายตัวละร้อยห้าสิบ",
+              "en": "The stall sells them. A hundred and fifty each"
+            },
+            "next": "pan",
+            "reply": {
+              "say": {
+                "th": "...ตั้งแต่เมื่อไหร่",
+                "en": "...Since WHEN?"
+              },
+              "who": "pa-chai",
+              "pose": "shocked-rage"
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "bear",
+          "asset": "prop.teddy",
+          "name": {
+            "th": "ตุ๊กตาหมีบนชั้น",
+            "en": "The bear on the shelf"
+          },
+          "x": 83,
+          "y": 93,
+          "size": 14,
+          "note": {
+            "th": "มีป้ายฝุ่นจับว่า \"จองแล้ว โดยชัย\" ลงวันที่ศุกร์แรก เมื่อสามปีก่อน",
+            "en": "It has a dusty label: “Reserved for Chai”, and a date: the first Friday, three years ago"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "booth",
+      "name": {
+        "th": "ซุ้มประกาศ",
+        "en": "The announcer’s booth"
+      },
+      "backdrop": "backdrop.radio-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "(เฝ้าประตู) เร็วๆ ...แค่ก ...อันนี้ไอจริง",
+            "en": "(at the door) Hurry up. ...Cough. ...That was a real one."
+          },
+          "who": "ally-tae",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "music": "mystery",
+            "stand": [
+              {
+                "who": "ally-tae",
+                "spot": "left"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สมุดเด็กหลง สามสิบปี ทุกชื่อมีเครื่องหมายถูก แปลว่ามีคนมารับแล้ว",
+            "en": "The Book of Lost Children. Thirty years. Beside every name is a tick: collected."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ศุกร์ที่สาม เมื่อสามปีก่อน มีชื่อคุณ ช่องผู้มารับเขียนว่า \"แม่ได้ยินแล้ว แม่บอกว่าปล่อยให้เล่นเถอะ\"",
+            "en": "The third Friday, three years ago: your name. Under “Collected by” it says: “Mum heard. She says let them play.”"
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 6000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แปลว่าแม่แกอยู่ที่นี่ ...ตั้งแต่ศุกร์ที่สาม",
+            "en": "...So your mum was here. ...On the third Friday."
+          },
+          "who": "ally-tae",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-tae",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่ได้ยินชื่อเราออกลำโพง ...แล้วแม่ก็ไม่เดินมา",
+            "en": "She heard them call my name. ...And she didn’t come over."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้างนอกเสียงลุงประกาศกำลังถ่วงเวลาด้วยการร้องลิเก",
+          "en": "Outside Uncle Prakat is playing for time by singing folk opera."
+        },
+        "options": [
+          {
+            "id": "she-knew",
+            "label": {
+              "th": "แม่ไม่เคยว่าอะไรจริงๆ ด้วย",
+              "en": "She really never did say anything"
+            },
+            "next": "pan",
+            "reply": {
+              "say": {
+                "th": "...เราแพ้ตั้งแต่ศุกร์ที่สามแล้วว่ะ",
+                "en": "...We lost on the third Friday, mate."
+              },
+              "who": "ally-tae",
+              "pose": "neutral"
+            },
+            "change": {
+              "mum": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "photo-page",
+            "label": {
+              "th": "(ถ่ายรูปหน้านั้นไว้)",
+              "en": "(Take a picture of the page)"
+            },
+            "next": "pan",
+            "reply": {
+              "say": {
+                "th": "(โผล่จากใต้โต๊ะ) ถ่ายไว้แล้ว ขายใบละสองไม้",
+                "en": "(comes up from under the desk) Already did. Two sticks of floss a copy."
+              },
+              "who": "little-bam",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "mum": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "why-here",
+            "label": {
+              "th": "แล้วแม่มาทำอะไรที่นี่ ทุกศุกร์",
+              "en": "Then what was she doing here? Every Friday?"
+            },
+            "next": "pan",
+            "reply": {
+              "say": {
+                "th": "ถามฉันทำไม ...ตารางฉันมีแค่ฝั่งเรา",
+                "en": "Don’t ask me. ...My table’s only got our side in it."
+              },
+              "who": "ally-tae",
+              "pose": "neutral"
+            },
+            "change": {
+              "mum": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "lost-book",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "หน้าแรกของสมุดเด็กหลง",
+            "en": "The first page of the book"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ชื่อแรก เมื่อหลายสิบปีก่อน: \"เด็กชายประกาศ อายุเก้าขวบ\" ช่องผู้มารับว่างอยู่ เป็นช่องเดียวในเล่มที่ไม่มีเครื่องหมายถูก",
+            "en": "The very first name, many years ago: “Prakat, a boy, aged nine.” Under “Collected by” there is nothing. It is the only one in the book without a tick"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "pan",
+      "name": {
+        "th": "หลังชิงช้าสวรรค์",
+        "en": "Behind the wheel"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังชิงช้าสวรรค์มีแผงเล็กๆ เตาขนมครกหนึ่งเตา แม่ยืนอยู่หลังเตา ผูกผ้ากันเปื้อนที่คุณไม่เคยเห็น",
+            "en": "Behind the wheel is a little stall with one pan of coconut pancakes. Mum is standing at it, in an apron you have never seen."
+          },
+          "stage": {
+            "cut": "iris",
+            "music": "quiet",
+            "shots": ["sway"],
+            "stand": [
+              {
+                "who": "mom-orn",
+                "spot": "centre"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "ms": 5800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พูดเร็วปกติ เป็นครั้งแรกของคืน) ระวังร้อนนะ ...กินสิ",
+            "en": "(at an ordinary speed, for the first time tonight) Mind, it’s hot. ...Go on, eat."
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บริษัทปิดไปสามปีแล้วลูก วันศุกร์นั้นแม่เก็บของใส่กล่อง ไม่รู้จะกลับบ้านไปพูดยังไง ก็เดินมาเรื่อยๆ จนเจองานวัด",
+            "en": "The firm closed three years ago, dear. That Friday I put my things in a box. I didn’t know how to go home and say it. So I walked, until I came to the fair."
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 6400,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พอลูกบอกว่าไปติวบ้านเพื่อน ...แม่โล่งใจ แม่จะได้ไม่ต้องคิดข้ออ้าง",
+            "en": "And when you said you were studying at a friend’s... I was so relieved. It meant I needn’t think of an excuse of my own."
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "ms": 5600,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แม่แคะขนมครกให้คุณสองอัน อันที่ไม่ไหม้",
+          "en": "Mum scoops out two pancakes for you. The ones that aren’t burnt."
+        },
+        "options": [
+          {
+            "id": "ate-before",
+            "label": {
+              "th": "ฉันเคยซื้อขนมครกร้านนี้ เต้วิ่งมาซื้อ ฉันบอกว่าอร่อยกว่าของแม่",
+              "en": "I’ve had these before. Tae went to get them. I said they were better than yours"
+            },
+            "next": "last-night",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะจนโรลผมหลุดหนึ่งอัน) ...แม่ได้ยิน",
+                "en": "(laughs until a curler falls out) ...I heard you."
+              },
+              "who": "mom-orn",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "mum": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "flip-pan",
+            "label": {
+              "th": "(หยิบที่แคะขึ้นมา ยืนข้างแม่)",
+              "en": "(Pick up the other scoop, and stand beside her)"
+            },
+            "next": "last-night",
+            "reply": {
+              "say": {
+                "th": "...ข้างซ้ายไฟแรงกว่านะ",
+                "en": "...The left side’s hotter."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "mum": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "three-years",
+            "label": {
+              "th": "สามปี ...ทำไมไม่บอก",
+              "en": "Three years... Why didn’t you say?"
+            },
+            "next": "last-night",
+            "reply": {
+              "say": {
+                "th": "แล้วลูกล่ะ ...เราสองคนนี่เหมือนกันจริงๆ",
+                "en": "Why didn’t you? ...We’re as bad as each other."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "mum": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "mom-orn",
+          "believed": {
+            "next": "last-night",
+            "reply": {
+              "say": {
+                "th": "...กินอีกอันไหม แม่แคะให้",
+                "en": "...Have another. I’ll scoop it out for you."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "mum": 3
+            }
+          },
+          "doubted": {
+            "next": "last-night",
+            "reply": {
+              "say": {
+                "th": "...กินก่อน ค่อยพูด มันจะเย็น",
+                "en": "...Eat first. Talk after. They’re getting cold."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "mum": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "sizzle",
+          "asset": "prop.cash-box",
+          "name": {
+            "th": "กล่องเงินของแม่",
+            "en": "Mum’s cash box"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "เสียงเหรียญกลิ้ง ข้างในแยกเป็นซองเล็กๆ \"ค่าเทอม\" \"ค่าไฟ\" และซองหนึ่งเขียนว่า \"ค่าติวบ้านเพื่อน\" วันศุกร์ละร้อย",
+            "en": "Coins roll about inside. There are small envelopes: “School fees”. “Electricity”. And one that says, “Studying at a friend’s”: a hundred baht every Friday"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "last-night",
+      "name": {
+        "th": "เขากระซิบ",
+        "en": "He whispers"
+      },
+      "backdrop": "backdrop.temple-fair",
+      "lines": [
+        {
+          "say": {
+            "th": "(ปิดลำโพง เสียงจริงเบาจนต้องเข้าไปใกล้) ...คะแนนเสมอนะ",
+            "en": "(switches off the horns; his real voice is so small that you have to lean in) ...It’s a draw, you know."
+          },
+          "who": "gossip-uncle-prakat",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "sad",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "gossip-uncle-prakat",
+                "spot": "centre"
+              }
+            ],
+            "effects": [],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ที่ดินตรงนี้เขาขายแล้ว พรุ่งนี้เช้าถอดชิงช้า ...ลุงจัดศึกข้ออ้างขึ้นมา เพราะอยากเห็นสองฝั่งมายืนฝั่งเดียวกันสักครั้ง",
+            "en": "They’ve sold the field. The wheel comes down in the morning. ...I got up the contest because I wanted to see both sides on the same side. Just once."
+          },
+          "who": "gossip-uncle-prakat",
+          "pose": "neutral",
+          "stage": {
+            "ms": 6400,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีงานวัด ...แล้ววันศุกร์เราจะไปไหนกัน",
+            "en": "No fair. ...Then where do we go on Fridays?"
+          },
+          "who": "ally-tae",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-tae",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เปิดกระเป๋าตังค์ หยิบตั๋วเก่าใบหนึ่งออกมา) ...ใบนี้ยังใช้ได้ไหม พี่ประกาศ",
+            "en": "(opens her purse, and takes out an old ticket) ...Prakat. Is this still good?"
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mom-orn",
+                "spot": "right"
+              }
+            ],
+            "shots": ["hand"],
+            "show": "prop.ticket-stub",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ตั๋วชิงช้าสวรรค์ หนึ่งกระเช้า แปดที่นั่ง สี่บ้าน บ้านละสอง ซื้อไว้ตั้งแต่ศุกร์แรก",
+          "en": "A ferris wheel ticket. One gondola, eight seats: four homes, two each. Bought on the first Friday."
+        },
+        "options": [
+          {
+            "id": "count-eight",
+            "label": {
+              "th": "แปดที่ ...แม่ซื้อเผื่อพวกเราตั้งแต่แรก",
+              "en": "Eight. ...You bought it for all of us, right at the start"
+            },
+            "next": "wash-up",
+            "reply": {
+              "say": {
+                "th": "แม่รอให้ใครสักคนพูดก่อน ...แล้วก็ไม่มีใครพูด",
+                "en": "I was waiting for somebody to say something. ...Nobody did."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "mum": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "tae-hand",
+            "label": {
+              "th": "(จับไหล่เต้) วันศุกร์ไม่ได้อยู่ที่ชิงช้านะ",
+              "en": "(Put a hand on Tae’s shoulder) The wheel isn’t what makes it Friday"
+            },
+            "next": "carry",
+            "reply": {
+              "say": {
+                "th": "...ตารางฉันมีช่องว่างเหลืออีกเยอะเลย",
+                "en": "...There’s a lot of room left in my table."
+              },
+              "who": "ally-tae",
+              "pose": "neutral"
+            },
+            "change": {
+              "mum": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "still-good",
+            "label": {
+              "th": "หมดอายุแล้วมั้ง เหมือนข้ออ้างเรา",
+              "en": "It’s probably expired. Like our excuses"
+            },
+            "next": "carry",
+            "reply": {
+              "say": {
+                "th": "งานนี้ไม่มีหมดอายุ ...จนถึงพรุ่งนี้เช้า",
+                "en": "Nothing expires here. ...Not till tomorrow morning."
+              },
+              "who": "gossip-uncle-prakat",
+              "pose": "neutral"
+            },
+            "change": {
+              "mum": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wash-up",
+      "name": {
+        "th": "รอยไหม้สามปี",
+        "en": "Three years of burnt"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ก่อนขึ้นชิงช้า แม่ขอล้างเตาก่อน แม่ไม่เคยทิ้งเตาสกปรกไว้ข้ามคืน แม้จะเป็นคืนสุดท้าย",
+            "en": "Before the wheel, Mum wants to wash the pan. She has never left it dirty overnight, not even on the last one."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "bubbles"
+              }
+            ],
+            "ms": 4800,
+            "card": {
+              "th": "แผงปิดแล้ว",
+              "en": "The stall is closed"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ขัด) ตรงนี้... ขัดมาสามปี ไม่ออกสักที",
+            "en": "(scrubbing) This bit here... Three years, and it won’t come off."
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mom-orn",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าอร ค่ารูปอาทิตย์นี้ยังไม่จ่ายนะ",
+            "en": "Auntie Orn, you still owe me for this week’s photo."
+          },
+          "who": "little-bam",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "little-bam",
+                "spot": "right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "coin"
+              }
+            ],
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แบม!",
+            "en": "Bam!"
+          },
+          "who": "mom-orn",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รูปพี่ไง ศุกร์ละรูป รูปละสองกระทง ร้อยห้าสิบหกศุกร์ ป้าไม่เคยต่อราคาเลย",
+            "en": "Photos of you. One every Friday, two pancakes each. A hundred and fifty-six Fridays, and she never once haggled."
+          },
+          "who": "little-bam",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แม่ก็แค่... อยากรู้ว่ากินข้าวหรือยัง",
+            "en": "...I only... wanted to know if you’d eaten."
+          },
+          "who": "mom-orn",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แม่ก้มหน้าขัดรอยเดิม ทั้งที่มันสะอาดแล้ว",
+          "en": "Mum bends over the same spot. It’s clean already."
+        },
+        "options": [
+          {
+            "id": "scrub",
+            "label": {
+              "th": "(แย่งฝอยขัดหม้อมา) ไปนั่งก่อน",
+              "en": "(Take the scourer from her) Go and sit down"
+            },
+            "next": "top",
+            "reply": {
+              "say": {
+                "th": "...สามปี ไม่มีใครบอกให้แม่นั่งเลยนะ",
+                "en": "...Three years, and nobody’s told me to sit down."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "mum": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "first-photo",
+            "label": {
+              "th": "แบม ขอดูรูปแรกหน่อย",
+              "en": "Bam, show me the first one"
+            },
+            "next": "top",
+            "reply": {
+              "say": {
+                "th": "อันนี้! พี่ทำไอติมหล่น ทำหน้าจะร้องไห้ ...ป้าอรซื้อสองใบ",
+                "en": "This one! You’ve dropped your ice cream and you’re about to cry. ...She bought two."
+              },
+              "who": "little-bam",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "mum": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "eaten",
+            "label": {
+              "th": "กินแล้ว ...กินของแม่นั่นแหละ ทุกศุกร์",
+              "en": "I had eaten. ...Yours. Every Friday"
+            },
+            "next": "top",
+            "reply": {
+              "say": {
+                "th": "(วางฝอยขัดหม้อ) ...เออ ก็จริง",
+                "en": "(puts the scourer down) ...So you had."
+              },
+              "who": "mom-orn",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "mum": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "photo-tin",
+          "asset": "prop.photo-strip",
+          "name": {
+            "th": "กระป๋องใต้แผง",
+            "en": "The tin under the stall"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "รูปคุณทั้งหมด เรียงตามวันศุกร์ หลังรูปแม่เขียนไว้สั้นๆ \"ผอมลง\" \"หัวเราะดัง\" \"ใส่เสื้อตัวที่แม่ซื้อ\"",
+            "en": "All of them you, in order of Fridays. On the backs, in Mum’s hand: “Thinner.” “Laughed out loud.” “Wore the shirt I bought.”"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "carry",
+      "name": {
+        "th": "ลำโพงตัวที่สี่",
+        "en": "The fourth loudspeaker"
+      },
+      "backdrop": "backdrop.temple-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ก่อนขึ้นชิงช้า ลุงประกาศขอแรงขนลำโพง หนักกว่าที่คิด คุณกับเต้ช่วยกันหามหนึ่งตัว ลุงแบกคนเดียวสอง",
+            "en": "Before the wheel, Uncle Prakat needs a hand with the loudspeakers. They weigh more than they look. You and Tae share one. He carries two by himself."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "crickets"
+              }
+            ],
+            "ms": 5600,
+            "card": {
+              "th": "หลังเวที",
+              "en": "Behind the stage"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุง สามตัวหันเข้างาน ...แล้วทำไมตัวนี้หันออกถนน",
+            "en": "Uncle, three of them face the fair. ...Why does this one face the road?"
+          },
+          "who": "ally-tae",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-tae",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เบามาก) ...เผื่อคนที่ยังเดินมาไม่ถึง",
+            "en": "(very quietly) ...For anyone still on their way."
+          },
+          "who": "gossip-uncle-prakat",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "stand": [
+              {
+                "who": "gossip-uncle-prakat",
+                "spot": "right"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เด็กหลงน่ะ เขาไม่ได้กลัวหลง เขากลัวว่าไม่มีใครรู้ว่าเขาหาย ลุงเลยเรียกดังๆ ให้เขารู้ว่ามีคนรู้แล้ว",
+            "en": "A lost child isn’t afraid of being lost. They’re afraid nobody’s noticed. So I call the name good and loud. Then they know somebody has."
+          },
+          "who": "gossip-uncle-prakat",
+          "pose": "neutral",
+          "stage": {
+            "music": "lullaby",
+            "ms": 6000,
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางลำโพงลง เบากว่าตอนยก) ...ลุงดังตั้งแต่เด็กเลยเหรอ",
+            "en": "(sets the speaker down, more gently than they picked it up) ...Were you always this loud?"
+          },
+          "who": "ally-tae",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ตอนเด็กลุงเงียบมาก นั่นแหละปัญหา",
+            "en": "...As a boy I was very quiet. That was the trouble."
+          },
+          "who": "gossip-uncle-prakat",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลำโพงตัวสุดท้ายยังหันหน้าออกถนน ไม่มีใครเดินมา",
+          "en": "The last loudspeaker still faces the road. There’s nobody on it."
+        },
+        "options": [
+          {
+            "id": "ever-empty",
+            "label": {
+              "th": "มีใครที่เรียกแล้ว ไม่มีคนมารับไหม",
+              "en": "Was there ever one nobody came for?"
+            },
+            "next": "top",
+            "reply": {
+              "say": {
+                "th": "(ปัดฝุ่นลำโพงตัวเดิมซ้ำสามรอบ) ...คนเดียว นานแล้ว",
+                "en": "(dusts the same speaker three times) ...One. Long ago."
+              },
+              "who": "gossip-uncle-prakat",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "my-name",
+            "label": {
+              "th": "ลุงเคยเรียกชื่อฉันด้วยใช่ไหม",
+              "en": "You called my name once, didn’t you?"
+            },
+            "next": "top",
+            "reply": {
+              "say": {
+                "th": "สองรอบ ...รอบที่สองไม่ต้องเรียกแล้ว แต่ลุงเห็นแม่เธอยืนยิ้มอยู่ เลยแถมให้",
+                "en": "Twice. ...I didn’t need to, the second time. But I saw your mum standing there smiling. So she got an extra one."
+              },
+              "who": "gossip-uncle-prakat",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "mum": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "leave-it",
+            "label": {
+              "th": "ตัวนี้ทิ้งไว้ก่อนได้ไหม เผื่อมีคนมา",
+              "en": "Can’t we leave this one up a bit? In case somebody comes"
+            },
+            "next": "top",
+            "reply": {
+              "say": {
+                "th": "...ขอบใจนะ",
+                "en": "...Thank you."
+              },
+              "who": "gossip-uncle-prakat",
+              "pose": "neutral"
+            },
+            "change": {
+              "mum": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "road-horn",
+          "asset": "prop.megaphone",
+          "name": {
+            "th": "ลำโพงที่หันออกถนน",
+            "en": "The horn that faces the road"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "แนบหูฟัง มีเสียงซ่าเบาๆ สวิตช์ตัวนี้ไม่เคยปิดเลย ที่ก้นลำโพงมีสติกเกอร์ปีแรกของงาน เมื่อห้าสิบปีก่อน",
+            "en": "Put your ear to it: a faint hiss. This one has never been switched off. On its base is a sticker from the first fair, fifty years ago"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "top",
+      "name": {
+        "th": "บนสุด",
+        "en": "The top"
+      },
+      "backdrop": "backdrop.temple-night",
+      "lines": [
+        {
+          "say": {
+            "th": "กระเช้าค้างอยู่บนสุด ข้างล่างเห็นทั้งสองฝั่งพร้อมกัน ฝั่งที่แก๊งคุณนั่ง กับแผงขนมครก ห่างกันสามสิบก้าว",
+            "en": "The gondola stops at the very top. From here you can see both sides at once: the gang’s bench, and the pancake stall. They are thirty steps apart."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["rise"],
+            "effects": [],
+            "ms": 6400,
+            "stand": [
+              {
+                "who": "mom-orn",
+                "spot": "right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เลื่อนรูปในมือถือ) อันนี้ศุกร์ที่สิบสอง พี่อยู่ซ้าย ป๊าอยู่ขวา ...หนูถ่ายติดทั้งสองฝั่งทุกรูปเลย",
+            "en": "(scrolling through her phone) That’s the twelfth Friday. You on the left, Pa on the right. ...I got both sides in, every single time."
+          },
+          "who": "little-bam",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "little-bam",
+                "spot": "left"
+              }
+            ],
+            "shots": ["hand"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกศุกร์ แม่ได้ยินเสียงลูกหัวเราะ ข้ามชิงช้ามา ...ศุกร์ไหนไม่ได้ยิน แม่ขายไม่ค่อยดี",
+            "en": "Every Friday I could hear you laughing, over the wheel. ...If I didn’t hear it, I never sold much."
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "mom-orn",
+                "spot": "near"
+              }
+            ],
+            "ms": 5600,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลมพัดโรลผมแม่แกว่งเบาๆ ยังไม่มีใครอยากให้ชิงช้าหมุนต่อ",
+          "en": "The wind rocks Mum’s curlers. Nobody wants the wheel to turn just yet."
+        },
+        "options": [
+          {
+            "id": "laugh-now",
+            "label": {
+              "th": "(หัวเราะดังๆ ให้ได้ยินถึงข้างล่าง)",
+              "en": "(Laugh out loud, so that they hear it at the bottom)"
+            },
+            "next": "rung-down",
+            "reply": {
+              "say": {
+                "th": "...เสียงนี้แหละ",
+                "en": "...That’s the one."
+              },
+              "who": "mom-orn",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "mum": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "thirty-steps",
+            "label": {
+              "th": "สามสิบก้าวเอง",
+              "en": "It’s only thirty steps"
+            },
+            "next": "rung-down",
+            "reply": {
+              "say": {
+                "th": "...แม่นับทุกศุกร์",
+                "en": "...I counted them. Every Friday."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "mum": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "never-said",
+            "label": {
+              "th": "แม่ไม่เคยว่าอะไรเลย ...ว่าหน่อยก็ได้นะ",
+              "en": "You never said a word. ...You could have, you know"
+            },
+            "next": "rung-down",
+            "reply": {
+              "say": {
+                "th": "ได้ (หายใจลึก) ...กลับบ้านให้มันเร็วๆ หน่อย! ...โล่งจัง",
+                "en": "All right. (a deep breath) ...WHAT TIME DO YOU CALL THIS? ...Oh, that’s better."
+              },
+              "who": "mom-orn",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "mum": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "mom-orn",
+          "believed": {
+            "next": "rung-down",
+            "reply": {
+              "say": {
+                "th": "(แกะโรลผมอันหนึ่ง ติดบนหัวคุณ) ...เหมือนแม่ตอนสาวๆ เลย",
+                "en": "(takes out a curler, and puts it in your hair) ...The image of me at your age."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "mum": 2
+            }
+          },
+          "doubted": {
+            "next": "rung-down",
+            "reply": {
+              "say": {
+                "th": "...ลมแรง แม่ไม่ค่อยได้ยิน แต่พูดต่อเถอะ",
+                "en": "...It’s windy, I can’t quite hear. But go on."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "mum": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "two-sides",
+          "asset": "prop.photo-strip",
+          "name": {
+            "th": "รูปของแบม",
+            "en": "Bam’s pictures"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ร้อยห้าสิบหกรูป มุมเดิม ในทุกรูป คนสองกลุ่มหัวเราะพร้อมกัน โดยหันหลังให้กัน",
+            "en": "A hundred and fifty-six pictures from the same spot. In every one there are two groups of people laughing at the same moment, back to back"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "rung-down",
+      "name": {
+        "th": "ศุกร์หน้า",
+        "en": "Next Friday"
+      },
+      "backdrop": "backdrop.temple-fair",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟชิงช้าดับทีละดวง คนกลับหมดแล้ว เหลือลุงประกาศเก็บสายไมค์ ม้วนช้ากว่าทุกปี",
+            "en": "One by one the lights on the wheel go out. Everybody has gone home. Only Uncle Prakat is left, winding up his cable, more slowly than in other years."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "gossip-uncle-prakat",
+                "spot": "back-right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "ms": 6000,
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "23:40 น.",
+              "en": "23:40"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยัดตุ๊กตาหมีใส่มือเต้ หันหน้าหนี) ...ของแถม ร้านชำ",
+            "en": "(pushes a teddy bear into Tae’s arms, and looks the other way) ...Free gift. From the shop."
+          },
+          "who": "pa-chai",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "pa-chai",
+                "spot": "right"
+              },
+              {
+                "who": "ally-tae",
+                "spot": "left"
+              }
+            ],
+            "show": "prop.teddy",
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กอดหมี ไม่พูดอยู่นาน) ...ป๊า ศุกร์หน้าผมอยากได้อีกตัว",
+            "en": "(hugs the bear, and says nothing for a long time) ...Pa. Next Friday I’d like another one."
+          },
+          "who": "ally-tae",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(แชะ) รูปสุดท้าย ...อันนี้ไม่คิดเงิน",
+            "en": "(click) Last one. ...No charge."
+          },
+          "who": "little-bam",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "shutter"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นั่นสิ ...ศุกร์หน้า",
+            "en": "Yes. ...Next Friday."
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mom-orn",
+                "spot": "centre"
+              },
+              {
+                "who": "pa-chai",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทุกคนมองคุณ ไม่มีใครมีข้ออ้างเหลือแล้ว",
+          "en": "They all look at you. Nobody has an excuse left."
+        },
+        "options": [
+          {
+            "id": "wash-pan",
+            "label": {
+              "th": "ศุกร์หน้าแม่หยอด ฉันล้างเตา เปิดแผงหน้าบ้านเรา",
+              "en": "Next Friday you pour, I’ll scrub the pan. We’ll set up outside our house"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...เตามันหนักนะลูก",
+                "en": "...It’s a heavy pan, dear."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "mum": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "title-defence",
+            "label": {
+              "th": "ศุกร์หน้าป้องกันแชมป์ ใครข้ออ้างดีกว่าได้กินฟรี",
+              "en": "Next Friday we defend the title. Best excuse eats free"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ดีดลูกคิดรัว) ป๊าเตรียมไว้แล้วสิบสองข้อ",
+                "en": "(his abacus rattles) I’ve got twelve ready."
+              },
+              "who": "pa-chai",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "call-him",
+            "label": {
+              "th": "(เดินไปหยิบไมค์ของลุงประกาศ)",
+              "en": "(Go over and pick up Uncle Prakat’s microphone)"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(กระซิบ) ...เฮ้ย ไมค์ลุง",
+                "en": "(whispers) ...Here, that’s mine."
+              },
+              "who": "gossip-uncle-prakat",
+              "pose": "neutral"
+            },
+            "change": {
+              "mum": 1
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["lost-book"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "free-now",
+            "label": {
+              "th": "ศุกร์หน้าไม่ต้องมีข้ออ้างแล้ว ใครอยากไปไหนก็ไป",
+              "en": "Next Friday nobody needs an excuse. Everyone can go where they like"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...อือ ...ก็ดีเนอะ",
+                "en": "...Mm. ...That’s good, I suppose."
+              },
+              "who": "ally-tae",
+              "pose": "neutral"
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s08-family-squad",
+  "cover": {
+    "who": "mom-orn",
+    "backdrop": "backdrop.temple-fair"
+  },
+  "endings": [
+    {
+      "id": "collected",
+      "title": {
+        "th": "มีคนมารับแล้ว",
+        "en": "Collected"
+      },
+      "text": {
+        "th": "ลำโพงสี่ตัวดังขึ้นเป็นครั้งสุดท้าย \"เด็กชายประกาศ อายุเก้าขวบ มีคนมารอรับอยู่ที่หน้าชิงช้าสวรรค์\" เขายืนฟังจนจบ แล้วเดินมาช้าๆ มาหาคนสี่บ้านที่ยืนเรียงหน้ากระดาน แม่หยิบปากกา กาเครื่องหมายถูกที่หน้าแรก",
+        "en": "The four horns sound for the last time: “Prakat, a boy, aged nine. There are people waiting for you under the ferris wheel.” He listens to the end. Then slowly he comes over, to four families standing in a row. Mum takes a pen, and puts a tick on page one."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(ไม่มีไมค์) ...มาแล้วครับ",
+            "en": "(without a microphone) ...Here I am."
+          },
+          "who": "gossip-uncle-prakat",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["call-him"]
+      },
+      "backdrop": "backdrop.temple-fair"
+    },
+    {
+      "id": "friday-pan",
+      "title": {
+        "th": "แผงวันศุกร์",
+        "en": "The Friday Stall"
+      },
+      "text": {
+        "th": "แผงขนมครกหน้าบ้านเปิดทุกศุกร์ เต้ทำตารางเวร ป๊าชัยคิดเงินด้วยลูกคิด แบมเก็บค่าถ่ายรูปเป็นขนมครก ซองที่เขียนว่า \"ค่าติวบ้านเพื่อน\" ยังอยู่ในกล่องเงิน แม่หยอดให้ทุกอาทิตย์ แต่คุณยังไม่รู้ว่าเอาไว้ทำอะไร",
+        "en": "The stall opens outside your house every Friday. Tae draws up the rota, Pa Chai does the sums on his abacus, and Bam charges for photographs, in pancakes. The envelope marked “Studying at a friend’s” is still in the cash box. Mum puts something in it every week. She won’t say what for."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "...ไหม้ข้างซ้ายอีกแล้วลูก ...แม่ไม่ได้ว่าอะไรนะ",
+            "en": "...Burnt on the left again, dear. ...Not that I’m saying anything."
+          },
+          "who": "mom-orn",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["wash-pan"]
+      },
+      "backdrop": "backdrop.night-market"
+    },
+    {
+      "id": "title-fight",
+      "title": {
+        "th": "แชมป์สามสมัย",
+        "en": "Three-Time Champions"
+      },
+      "text": {
+        "th": "ศึกข้ออ้างย้ายมาจัดที่ร้านชำทุกวันศุกร์ แม่ครองแชมป์สามสมัยด้วยประโยค \"แม่ไม่ได้มา แม่แค่ยืนอยู่ตรงนี้\" ป๊าชัยยื่นประท้วงกรรมการทุกนัด ส่วนเต้ต้องเพิ่มสีในตาราง เพราะตอนนี้มีสิบเก้าบ้าน",
+        "en": "The contest moves to the grocer’s, every Friday. Mum has won three titles running with “I’m not here, I’m just standing here”. Pa Chai lodges a protest after each match. Tae has run out of colours for his table, because there are nineteen families now."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "\"ป๊าไม่ได้แพ้! ป๊าแค่ให้คนอื่นชนะก่อน!\" ...กี่คะแนน",
+            "en": "“I didn’t lose! I let the others win first!” ...How many points is that?"
+          },
+          "who": "pa-chai",
+          "pose": "shocked-rage",
+          "stage": {
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "buzzer"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["title-defence"]
+      },
+      "backdrop": "backdrop.muay-thai-ring"
+    },
+    {
+      "id": "thirty-steps",
+      "title": {
+        "th": "สามสิบก้าว",
+        "en": "Thirty Steps"
+      },
+      "text": {
+        "th": "ศุกร์ต่อมาไม่มีใครนัดใคร คุณเดินไปที่ทุ่งโล่งคนเดียว ตรงที่เคยมีชิงช้า อีกฝั่งหนึ่งมีคนม้วนผมยืนอยู่พร้อมกล่องข้าว ไม่มีใครถามว่ามาทำอะไร คุณนับก้าว ได้สิบห้า เพราะแม่เดินมาอีกครึ่งทาง",
+        "en": "The next Friday nobody has arranged anything. You walk out alone to the empty field where the wheel used to be. On the far side is somebody in curlers, with a lunch box. Neither asks what the other is doing there. You count your steps. There are fifteen. Mum has walked the other half."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "...แม่มา... จิตอาสา",
+            "en": "...I’m just... volunteering."
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "wind",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "mum",
+            "min": 9
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.rice-field-sunset"
+    },
+    {
+      "id": "everyone-free",
+      "title": {
+        "th": "ว่างทุกคน",
+        "en": "Everyone Is Free"
+      },
+      "text": {
+        "th": "ไม่มีใครต้องอ้างอะไรอีก ศุกร์ต่อมาทุกคนว่าง และทุกคนอยู่ห้องตัวเอง ในตารางของเต้ ช่องที่ร้อยห้าสิบเจ็ดเขียนว่า \"ไม่มีอะไร\" ช่องที่ร้อยห้าสิบแปดก็เหมือนกัน เงียบจนคุณได้ยินเสียงแม่ล้างเตาที่ไม่ได้ใช้",
+        "en": "Nobody needs an excuse any more. Next Friday everyone is free, and everyone is in their own room. In Tae’s table, square 157 says “Nothing”. So does 158. It is so quiet that you can hear Mum in the kitchen, washing a pan she hasn’t used."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(เคาะประตู) ...ลูก ...ไม่ไปติวบ้านเพื่อนเหรอ",
+            "en": "(knocks at your door) ...Dear? ...Aren’t you going to study at your friend’s?"
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.parents-living-room"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ติวบ้านเพื่อน",
+        "en": "studying"
+      },
+      {
+        "th": "ชิงช้าสวรรค์",
+        "en": "ferris wheel"
+      },
+      {
+        "th": "ลำโพง",
+        "en": "loudspeaker"
+      },
+      {
+        "th": "วันศุกร์",
+        "en": "Friday"
+      },
+      {
+        "th": "ขนมครก",
+        "en": "pancakes"
+      }
+    ],
+    "banned": [
+      {
+        "th": "โกหก",
+        "en": "lied"
+      },
+      {
+        "th": "แอบออก",
+        "en": "sneaked out"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      },
+      {
+        "th": "แก้ตัว",
+        "en": "made it up"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "collected": {
+      "th": "ในสมุดเด็กหลง มีชื่อเดียวที่ยังไม่มีเครื่องหมายถูก",
+      "en": "In the Book of Lost Children one name still has no tick"
+    },
+    "friday-pan": {
+      "th": "ยืนฝั่งเดียวกับแม่",
+      "en": "Stand on the same side as Mum"
+    },
+    "title-fight": {
+      "th": "ข้ออ้างที่ดี ควรมีคนฟังพร้อมกัน",
+      "en": "A good excuse deserves an audience"
+    },
+    "thirty-steps": {
+      "th": "ถ้าไว้ใจกันพอ ก็ไม่ต้องนัด",
+      "en": "If you trust each other enough you needn’t arrange it"
+    },
+    "everyone-free": {
+      "th": "บางข้ออ้าง ทำให้คนได้เจอกัน",
+      "en": "Some excuses are how people meet"
+    }
+  },
+  "leadsTo": {
+    "id": "s02-loy-krathong-secret-date",
+    "line": {
+      "th": "ที่ท่าน้ำหลังงานวัด มีกระทงลอยมาติดฝั่ง มีคนเขียนไว้ครบ ชื่อ นามสกุล เบอร์โทร",
+      "en": "At the pier behind the fair a krathong has drifted in. Somebody has written it all down: name, surname, phone number"
+    }
+  }
+}

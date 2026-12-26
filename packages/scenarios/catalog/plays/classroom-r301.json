@@ -1,0 +1,3012 @@
+{
+  "title": {
+    "th": "สิบนาทีสุดท้ายกับโปรเจกต์ที่หายไป",
+    "en": "Ten Minutes Left and No Project"
+  },
+  "tagline": {
+    "th": "ลบได้ทุกไฟล์ ยกเว้นไฟล์เดียว",
+    "en": "You can delete every file but one"
+  },
+  "synopsis": {
+    "th": "งานทั้งเทอมขึ้นจอใหญ่ต่อหน้าทั้งห้อง ข้างในว่างเปล่า เหลือไฟล์เดียวชื่อ \"เดี๋ยวค่อยทำ\" อาจารย์ให้สิบนาที กับกฎข้อเดียว คำตอบห้ามมีหมา",
+    "en": "Your whole term’s work is on the big screen, and it is empty but for one file: “Do It Later”. You get ten minutes and one rule. No dogs in the answer."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "ajarn-pae",
+      "name": {
+        "th": "อ.เป๊ะ",
+        "en": "Ajarn Pae"
+      },
+      "portrait": "cast.classroom-r301.ajarn-pae.neutral",
+      "about": {
+        "th": "ใส่แว่นดำในห้องเรียน สุภาพ ถามสั้นแต่เจ็บ พนันกาแฟกับอาจารย์ห้องข้างๆ ทุกวันส่งงาน",
+        "en": "Wears dark glasses indoors. Polite, asks short questions that hurt. Bets a coffee with the lecturer next door on every hand-in day"
+      },
+      "secret": {
+        "th": "เคยอ้างว่าหมากินการบ้าน ทั้งที่ไม่เคยเลี้ยงหมา ทุกปีเขาแทงข้างโกหก แล้วแอบหวังว่าจะแพ้",
+        "en": "Once said a dog ate his homework. He never had a dog. Every year he bets on a lie, and hopes to lose"
+      }
+    },
+    {
+      "id": "captain-joke",
+      "name": {
+        "th": "กัปตัน",
+        "en": "Captain"
+      },
+      "portrait": "cast.classroom-r301.captain-joke.neutral",
+      "about": {
+        "th": "ปล่อยมุกก่อนทุกครั้งที่จะมีคนพูดเรื่องจริงจัง ยิ่งแป้กยิ่งยิ้ม",
+        "en": "Has a joke ready whenever things turn serious. The worse it goes, the wider he smiles"
+      },
+      "secret": {
+        "th": "เขาลบเอง เพราะซ้อมพูดจริงจังสิบสี่รอบแล้วเกลียดเสียงตัวเอง ยอมโดนเกลียดดีกว่าโดนขำ",
+        "en": "He deleted it. He rehearsed a serious speech fourteen times and hated the sound of himself. He would rather be hated than laughed at"
+      }
+    },
+    {
+      "id": "gossip-queen",
+      "name": {
+        "th": "พิม หลังข่าว",
+        "en": "Pim the Grapevine"
+      },
+      "portrait": "cast.classroom-r301.gossip-queen.neutral",
+      "about": {
+        "th": "พูดเป็นพาดหัวข่าว วางเครื่องอัดเสียงไว้ทุกที่ที่คนคุยกัน",
+        "en": "Talks in headlines and leaves a recorder wherever people talk"
+      },
+      "secret": {
+        "th": "เครื่องอัดของเธอได้ยินทุกอย่างเมื่อคืน เธอปิดมันกลางทาง เป็นครั้งแรกในชีวิต",
+        "en": "Her recorder heard it all last night. She switched it off halfway, for the first time in her life"
+      }
+    },
+    {
+      "id": "ajarn-samorn",
+      "name": {
+        "th": "อ.สมร ห้องข้างๆ",
+        "en": "Ajarn Samorn Next Door"
+      },
+      "portrait": "character.teacher",
+      "about": {
+        "th": "ใกล้เกษียณ หน้าดุตลอดเวลา รวมถึงตอนใจดี ถือไม้บรรทัดไปทุกที่",
+        "en": "Close to retiring. Looks stern at all times, also when she is being kind. Goes nowhere without her ruler"
+      },
+      "secret": {
+        "th": "ยี่สิบปีก่อนเธอถามเด็กชายเป๊ะว่าหมาชื่ออะไร แล้วให้เวลาเขาสิบนาที",
+        "en": "Twenty years ago she asked a boy called Pae what the dog’s name was, and gave him ten minutes"
+      }
+    },
+    {
+      "id": "uncle-chai",
+      "name": {
+        "th": "ลุงชัย ยามตึก",
+        "en": "Uncle Chai the Guard"
+      },
+      "portrait": "cast.case.guard-uncle.neutral",
+      "about": {
+        "th": "เฝ้าตึกกลางคืน หลับง่าย แต่หูดี",
+        "en": "Night guard. Dozes easily, hears everything"
+      },
+      "secret": {
+        "th": "เมื่อคืนนั่งฟังคนซ้อมพูดอยู่หน้าห้อง 301 จนจบ",
+        "en": "Sat outside Room 301 last night and listened to somebody rehearse, right to the end"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "smile",
+      "label": {
+        "th": "อาจารย์เริ่มยิ้ม",
+        "en": "Ajarn Pae’s smile"
+      },
+      "start": -2,
+      "goal": 6,
+      "look": "laugh",
+      "about": {
+        "th": "ขึ้นเมื่อตอบกวนแต่ยังเข้าเรื่อง",
+        "en": "Rises when you are cheeky but to the point"
+      }
+    },
+    {
+      "id": "nerve",
+      "label": {
+        "th": "กัปตันกล้า",
+        "en": "Captain’s nerve"
+      },
+      "start": -5,
+      "goal": 5,
+      "look": "courage",
+      "about": {
+        "th": "ขึ้นเมื่ออยู่ข้างกัปตัน ลงเมื่อโยนความผิดให้",
+        "en": "Rises when you stand by Captain, falls when you blame them"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "zero",
+      "name": {
+        "th": "ห้อง 301",
+        "en": "Room 301"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "งานทั้งเทอมของคุณขึ้นจอใหญ่แล้ว ขนาดไฟล์รวมทั้งหมด... ศูนย์",
+            "en": "Your whole term’s work is up on the big screen. Total size... zero."
+          },
+          "stage": {
+            "mood": "clear",
+            "music": "tense",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "buzzer",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "stand": [
+              {
+                "who": "ajarn-pae",
+                "spot": "right"
+              },
+              {
+                "who": "captain-joke",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-queen",
+                "spot": "far-left"
+              }
+            ],
+            "card": {
+              "th": "เหลือ 10:00 นาที",
+              "en": "10:00 left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เลื่อนแว่นดำลง) ว่างเปล่า... อันนี้เป็นแนวคิด หรือเป็นอุบัติเหตุครับ",
+            "en": "(slides his dark glasses down) Empty... Is this a concept, or an accident?"
+          },
+          "who": "ajarn-pae",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กลุ่มเราทำเรื่องความว่างเปล่าครับ เลยเอาของจริงมาส่ง!",
+            "en": "Our topic was emptiness, sir. We brought the real thing!"
+          },
+          "who": "captain-joke",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครขำ กัปตันยิ้มค้างไว้ นานกว่าปกติสองวินาที",
+            "en": "Nobody laughs. Captain keeps the smile on, two seconds longer than usual."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "trombone",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ด่วนค่ะ! เหลือไฟล์เดียวในโฟลเดอร์ ชื่อ \"เดี๋ยวค่อยทำ\" แหล่งข่าวไม่กล้าเปิด",
+            "en": "Breaking! One file left in the folder. Its name is “Do It Later”. Sources are too scared to open it."
+          },
+          "who": "gossip-queen",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "flash",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมให้สิบนาทีครับ กฎข้อเดียว... คำตอบห้ามมีหมา",
+            "en": "You have ten minutes. One rule... No dogs in the answer."
+          },
+          "who": "ajarn-pae",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทั้งห้องหันมาหาคุณ เก้าอี้สี่สิบตัวดังเอี๊ยดพร้อมกัน",
+          "en": "The whole class turns to you. Forty chairs squeak at once."
+        },
+        "options": [
+          {
+            "id": "concept",
+            "label": {
+              "th": "อาจารย์ลองมองนานๆ สิ เดี๋ยวงานมันโผล่มาเอง",
+              "en": "Keep looking, sir. The work sort of comes to you"
+            },
+            "next": "three",
+            "reply": {
+              "say": {
+                "th": "ผมมองแล้วครับ มันมองกลับ",
+                "en": "I have looked. It looked back."
+              },
+              "who": "ajarn-pae",
+              "pose": "neutral"
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "swear",
+            "label": {
+              "th": "เมื่อคืนยังอยู่ครบ สาบานด้วยเกรดที่ยังไม่ได้",
+              "en": "It was all there last night. I swear on the grade I haven’t got yet"
+            },
+            "next": "three",
+            "reply": {
+              "say": {
+                "th": "เกรดที่ยังไม่มี... หลักประกันอ่อนไปนิดนะครับ",
+                "en": "A grade that does not exist... As security goes, a little thin."
+              },
+              "who": "ajarn-pae",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "smile": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "culprit",
+            "label": {
+              "th": "มีคนลบ และคนนั้นนั่งอยู่ในห้องนี้",
+              "en": "Somebody deleted it. And that somebody is sitting in this room"
+            },
+            "next": "three",
+            "reply": {
+              "say": {
+                "th": "ขอบคุณค่ะ! ได้พาดหัวแล้ว",
+                "en": "Thank you! There’s my headline."
+              },
+              "who": "gossip-queen",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "nerve": -1
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "ajarn-pae",
+          "believed": {
+            "next": "three",
+            "reply": {
+              "say": {
+                "th": "สิบนาทีเท่าเดิมครับ แต่ผมเริ่มอยากฟังต่อ",
+                "en": "Still ten minutes. But now I want to hear the rest."
+              },
+              "who": "ajarn-pae",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "smile": 2
+            }
+          },
+          "doubted": {
+            "next": "three",
+            "reply": {
+              "say": {
+                "th": "เก้านาทีห้าสิบวินาทีครับ",
+                "en": "Nine minutes and fifty seconds."
+              },
+              "who": "ajarn-pae",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "smile": -1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "old-homework",
+          "asset": "prop.letter-crumpled",
+          "name": {
+            "th": "กระดาษยับบนโต๊ะอาจารย์",
+            "en": "A crumpled page on the desk"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "การบ้านเก่าเหลืองกรอบ ไม่มีคำตอบสักข้อ มีแต่ปากกาแดงเขียนว่า \"หมาชื่ออะไร\" แล้วลงชื่อ ครูสมร",
+            "en": "Homework, yellow with age. Not one answer on it. Only red ink: “What was the dog’s name?” Signed, Samorn"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        },
+        {
+          "id": "coffee-bills",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "บิลกาแฟห้าใบ",
+            "en": "Five coffee receipts"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "กาแฟสองแก้ว วันส่งงาน ห้าปีติดกัน อ.สมรเป็นคนจ่ายทุกปี แปลว่า อ.เป๊ะชนะพนันทุกปี ด้านหลังเขาเขียนว่า \"จืด\"",
+            "en": "Two coffees, every hand-in day, five years running. Ajarn Samorn paid each time, so Ajarn Pae wins this bet every year. On the back he has written: “Tasteless.”"
+          },
+          "as": "paper",
+          "flat": true
+        }
+      ]
+    },
+    {
+      "id": "three",
+      "name": {
+        "th": "ห้อง 301",
+        "en": "Room 301"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "มือถือคุณยังต่อจอใหญ่อยู่ ข้อความเด้งขึ้นมา ตัวหนังสือสูงเท่าประตู",
+            "en": "Your phone is still plugged into the big screen. A message pops up in letters as tall as a door."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "shots": ["rise"],
+            "cut": "none",
+            "sounds": [
+              {
+                "id": "message"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-queen",
+                "spot": "far-left"
+              },
+              {
+                "who": "captain-joke",
+                "spot": "left"
+              },
+              {
+                "who": "ajarn-pae",
+                "spot": "right"
+              }
+            ],
+            "card": {
+              "th": "เหลือ 09:00 นาที",
+              "en": "09:00 left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อ่านข้อความตัวเอง) \"เมื่อคืนเธอดูซีรีส์รวดเดียวสองซีซันจริงไหม\"... อุ๊ย ส่งไปแล้ว",
+            "en": "(reading her own text) “Is it true you watched two whole seasons last night?”... Oops. Sent."
+          },
+          "who": "gossip-queen",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...มันค้างตอนสำคัญ",
+            "en": "...It stopped at a really good bit."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "mutter",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนที่แก้โฟลเดอร์ได้มีสามคนครับ สวยหนึ่ง หล่อหนึ่ง แล้วก็... คนที่ตั้งรหัสว่า 1234",
+            "en": "Only three people can touch that folder. One beauty, one heart-throb, and... whoever made the password 1234."
+          },
+          "who": "captain-joke",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat",
+                "at": 0.7
+              }
+            ],
+            "voice": {
+              "tone": "sarcastic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เก้านาทีครับ ประตูไม่ได้ล็อก ความจริงมักจะอยู่ข้างนอก",
+            "en": "Nine minutes. The door is not locked. The truth is usually outside."
+          },
+          "who": "ajarn-pae",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สามคน หนึ่งคนกดลบ จะเริ่มจากตรงไหน",
+          "en": "Three people. One of them pressed delete. Where do you start?"
+        },
+        "options": [
+          {
+            "id": "go-bin",
+            "label": {
+              "th": "รื้อถังขยะออนไลน์ ขยะไม่เคยโกหกใคร",
+              "en": "Go through the online bin. Rubbish never lies"
+            },
+            "next": "library",
+            "reply": {
+              "say": {
+                "th": "ไปด้วย! เราเก่งคอมนะ เคยซ่อมเมาส์ด้วยการเป่า",
+                "en": "I’m coming! I’m good with computers. I once fixed a mouse by blowing on it."
+              },
+              "who": "captain-joke",
+              "pose": "roast-laugh"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "go-guard",
+            "label": {
+              "th": "ไปปลุกลุงยาม เมื่อคืนใครอยู่ตึกนี้บ้าง",
+              "en": "Wake the guard. Who was in this building last night?"
+            },
+            "next": "guard",
+            "reply": {
+              "say": {
+                "th": "ไปค่ะ! ลุงเป็นแหล่งข่าวที่ดีที่สุด... ตอนตื่น",
+                "en": "Yes! He’s the best source I have... when he’s awake."
+              },
+              "who": "gossip-queen",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "library",
+      "name": {
+        "th": "ห้องสมุด",
+        "en": "The library"
+      },
+      "backdrop": "backdrop.library",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้องสมุดเงียบจนได้ยินแอร์คิด คอมที่ว่างมีเครื่องเดียว ปุ่มเอนเทอร์หายไป",
+            "en": "The library is so quiet you can hear the air-con think. There is one free computer. It has no Enter key."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "captain-joke",
+                "spot": "right"
+              }
+            ],
+            "card": {
+              "th": "เหลือ 08:00 นาที",
+              "en": "08:00 left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบดังกว่าคนตะโกน) เรากดให้! เราถนัดกดปุ่มลบ... ปุ่มทั่วไป! หมายถึงปุ่มทั่วไป!",
+            "en": "(a whisper louder than most shouts) Let me! I’m good at pressing dele... buttons! Buttons in general!"
+          },
+          "who": "captain-joke",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "sound": "gasp"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "งานทั้งเทอมนอนอยู่ในถังขยะ ลบเมื่อ 02:47 จากเครื่องในห้อง 301 ปุ่มกู้คืนขึ้นว่า \"รอคนลบอนุญาต\"",
+            "en": "The whole term is lying in the bin. Deleted 02:47, on the computer in Room 301. Under Restore it says: “Waiting for the person who deleted this.”"
+          },
+          "stage": {
+            "music": "tense",
+            "shots": ["closer"],
+            "show": "prop.laptop-open"
+          }
+        },
+        {
+          "say": {
+            "th": "อ้าว ต้องรอเจ้าตัวเหรอ... เขาคงยุ่งอยู่แหละ",
+            "en": "Oh. We need whoever it was... They’re probably busy."
+          },
+          "who": "captain-joke",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วกัปตันก็ทำชานมหกใส่คีย์บอร์ด ด้วยความระมัดระวังที่สุดเท่าที่คนเราจะเผลอได้",
+            "en": "Then Captain spills his milk tea over the keyboard, as carefully as anyone ever had an accident."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "splash",
+                "at": 0.6
+              }
+            ],
+            "shots": ["hand"],
+            "moves": [
+              {
+                "who": "captain-joke",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.6,
+                    "x": 10,
+                    "y": 0,
+                    "size": 104,
+                    "tilt": 8,
+                    "pose": "shocked-rage"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กัปตันเอาแขนเสื้อเช็ดจอ ไม่ยอมมองหน้าคุณ",
+          "en": "Captain wipes the screen with his sleeve. He will not look at you."
+        },
+        "options": [
+          {
+            "id": "gifted-tea",
+            "label": {
+              "th": "ชานมแก้วนี้แม่นนะ หกลงปุ่มกู้คืนพอดี",
+              "en": "That tea has aim. Straight on to the Restore button"
+            },
+            "next": "papers",
+            "reply": {
+              "say": {
+                "th": "มันมีพรสวรรค์... ใครๆ ก็มี ยกเว้น— ช่างเหอะ",
+                "en": "It’s got a gift... Everyone has. Except— never mind."
+              },
+              "who": "captain-joke",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "nerve": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "blame-me",
+            "label": {
+              "th": "เดี๋ยวบอกบรรณารักษ์ว่าฉันทำหก แกไปล้างมือ",
+              "en": "I’ll tell the librarian I spilt it. Go and wash your hands"
+            },
+            "next": "papers",
+            "reply": {
+              "say": {
+                "th": "...ใจดีทำไมวะ อย่าใจดีดิ วันนี้อะ",
+                "en": "...Why are you being nice? Don’t be nice. Not today."
+              },
+              "who": "captain-joke",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "nerve": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "bin-log",
+          "asset": "prop.sticky-notes",
+          "name": {
+            "th": "โพยประวัติการลบ",
+            "en": "Notes on the delete history"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 7,
+          "note": {
+            "th": "ลบทีละไฟล์ 41 ครั้ง ห่างกันครั้งละเกือบนาที คนรีบเขาลบทีเดียวทั้งโฟลเดอร์ แล้วมีไฟล์หนึ่งที่ข้ามไป",
+            "en": "One file at a time, 41 clicks, nearly a minute between them. Somebody in a hurry bins the whole folder at once. And one file was skipped"
+          },
+          "as": "paper",
+          "flat": true
+        }
+      ]
+    },
+    {
+      "id": "guard",
+      "name": {
+        "th": "ห้องยามใต้ตึก",
+        "en": "The guard’s room"
+      },
+      "backdrop": "backdrop.cctv-room",
+      "lines": [
+        {
+          "say": {
+            "th": "(สะดุ้ง) ไม่ได้หลับ! พักจออยู่... จอตาน่ะ",
+            "en": "(jumps) Not asleep! Resting the screens... The ones in my head."
+          },
+          "who": "uncle-chai",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "static",
+            "music": "playful",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft",
+                "at": 0.1
+              }
+            ],
+            "stand": [
+              {
+                "who": "uncle-chai",
+                "spot": "right"
+              },
+              {
+                "who": "gossip-queen",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "surprised",
+              "sound": "gasp"
+            },
+            "card": {
+              "th": "เหลือ 08:00 นาที",
+              "en": "08:00 left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอผู้ต้องสงสัยหนึ่งที่ค่ะลุง ห้อง 301 เมื่อคืน",
+            "en": "One suspect to go, please, Uncle. Room 301, last night."
+          },
+          "who": "gossip-queen",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ๋อ... คนที่มาซ้อมพูดเรอะ ใส่ฮู้ด อยู่คนเดียว ประโยคเดิม สิบสี่รอบ",
+            "en": "Ah... the one practising a speech? In a hood, all alone. Same sentence, fourteen times."
+          },
+          "who": "uncle-chai",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงนั่งฟังหน้าห้อง รอบที่เก้าดีนะ เกือบปรบมือแล้ว แต่กลัวเขาตกใจ",
+            "en": "I sat outside and listened. The ninth was good. I nearly clapped. Didn’t want to give anyone a fright."
+          },
+          "who": "uncle-chai",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลุงดันสมุดเข้าออกมาให้ ทั้งที่ตาข้างหนึ่งหลับไปแล้ว",
+          "en": "He pushes the visitors’ book across. One of his eyes is already asleep."
+        },
+        "options": [
+          {
+            "id": "fourteenth",
+            "label": {
+              "th": "แล้วรอบที่สิบสี่ล่ะลุง",
+              "en": "And the fourteenth time, Uncle?"
+            },
+            "next": "papers",
+            "reply": {
+              "say": {
+                "th": "รอบนั้นไม่ได้พูด... เงียบไปนาน แล้วก็มีเสียงคลิก คลิก คลิก",
+                "en": "No words, that time... A long quiet. Then click. Click. Click."
+              },
+              "who": "uncle-chai",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "clap-next",
+            "label": {
+              "th": "คราวหน้าปรบเลยลุง คนเดียวก็ดังได้",
+              "en": "Next time, clap. One person can be loud enough"
+            },
+            "next": "papers",
+            "reply": {
+              "say": {
+                "th": "เออ... จริงของเอ็ง จะปรบให้มือแดงเลย",
+                "en": "Hm... You’re right. I’ll clap till my hands are red."
+              },
+              "who": "uncle-chai",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "nerve": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "cctv",
+          "asset": "prop.cctv-monitor",
+          "name": {
+            "th": "จอกล้องวงจรปิด",
+            "en": "The camera screen"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "02:49 หน้าห้อง 301 ลุงชัยยกมือขึ้นจะปรบ ค้างไว้ แล้วค่อยๆ เอาลง ประตูเปิด คนใส่ฮู้ดเดินออกมา ลุงแกล้งหลับ",
+            "en": "02:49, outside Room 301. Uncle Chai lifts his hands to clap, stops, lowers them. The door opens, a hood comes out. Uncle pretends to be asleep"
+          },
+          "act": "watch"
+        },
+        {
+          "id": "sign-book",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดเข้าออกตึก",
+            "en": "The visitors’ book"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "เข้า 23:10 ออก 02:51 ชื่อ \"เดี๋ยว\" นามสกุล \"ค่อยทำ\" ช่องธุระเขียนว่า \"แป๊บเดียว\"",
+            "en": "In 23:10, out 02:51. First name “Do It”, surname “Later”. Reason for visit: “Won’t be long”"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "papers",
+      "name": {
+        "th": "โรงอาหาร โต๊ะริมสุด",
+        "en": "The canteen, last table"
+      },
+      "backdrop": "backdrop.canteen",
+      "lines": [
+        {
+          "say": {
+            "th": "ใต้โต๊ะมีลังใบหนึ่ง แบบสอบถาม 212 แผ่น หัวข้อของกลุ่มคุณ \"ทำไมไม่มีใครยกมือ\"",
+            "en": "Under the table is a box with 212 survey sheets. Your group’s topic: “Why does nobody raise a hand?”"
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "chill",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "captain-joke",
+                "spot": "centre"
+              },
+              {
+                "who": "gossip-queen",
+                "spot": "far-right"
+              }
+            ],
+            "card": {
+              "th": "เหลือ 06:00 นาที",
+              "en": "06:00 left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนที่สิบเก้าไม่ยกเพราะเสื้อขาดตรงรักแร้ คนที่แปดสิบสี่ก็เสื้อขาด เราเลยแนะนำให้รู้จักกัน... คบกันอยู่",
+            "en": "Number nineteen: hole in the armpit. Number eighty-four: same hole. So I introduced them... They’re going out."
+          },
+          "who": "captain-joke",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พลิกทีละแผ่น) เดี๋ยวนะ... ลายมือคนถามเหมือนกันทุกแผ่นเลยอะ",
+            "en": "(turning sheet after sheet) Hang on... The same handwriting asked every one of these."
+          },
+          "who": "gossip-queen",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็เราว่าง... พวกเธอบอกว่าเดี๋ยวค่อยทำ",
+            "en": "I was free... You two said you’d do it later."
+          },
+          "who": "captain-joke",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามคนเขียนสไลด์ใหม่ด้วยมือ กัปตันจำได้ทุกคำตอบ คนที่ 47 กลัวเสียงสั่น คนที่ 103 ไม่เคยมีใครเรียกชื่อถูก",
+            "en": "So the three of you write the slides again, by hand. Captain knows every answer by heart. Number 47 is afraid her voice will shake. Nobody ever gets number 103’s name right."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 4800
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กัปตันยื่นปากกาด้ามดีให้คุณ แล้วใช้ด้ามที่หมึกใกล้หมดเอง",
+          "en": "Captain hands you the good pen and keeps the one that is running dry."
+        },
+        "options": [
+          {
+            "id": "all-you",
+            "label": {
+              "th": "สองร้อยสิบสองคน แกคุยเองหมดเลยเหรอ",
+              "en": "Two hundred and twelve people. You talked to every one?"
+            },
+            "next": "staff",
+            "reply": {
+              "say": {
+                "th": "ง่ายจะตาย เขาไม่ได้ขำเรา เขาขำมุก",
+                "en": "Easy. They’re not laughing at me. They’re laughing at the joke."
+              },
+              "who": "captain-joke",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "count-later",
+            "label": {
+              "th": "ฉันพูดว่า \"เดี๋ยวค่อยทำ\" ไปกี่ครั้งวะ",
+              "en": "How often did I say “do it later”?"
+            },
+            "next": "staff",
+            "reply": {
+              "say": {
+                "th": "ใครจะไปนับ... สามสิบเอ็ด",
+                "en": "Who counts that kind of thing... Thirty-one."
+              },
+              "who": "captain-joke",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "nerve": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "who-212",
+            "label": {
+              "th": "แกจำได้ทุกคน แล้วคนที่ 212 ล่ะ ใคร",
+              "en": "You know them all. So who’s number 212?"
+            },
+            "next": "staff",
+            "reply": {
+              "say": {
+                "th": "(ดึงแผ่นนั้นกลับไป) ...จำไม่ได้",
+                "en": "(takes the sheet out of your hand) ...Can’t remember."
+              },
+              "who": "captain-joke",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "nerve": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["sheet-212"]
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "captain-joke",
+          "believed": {
+            "next": "staff",
+            "reply": {
+              "say": {
+                "th": "แกพูดงี้... เดี๋ยวเราก็เลิกตลกกันพอดี",
+                "en": "Talk like that... and I’ll run out of jokes."
+              },
+              "who": "captain-joke",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "nerve": 2
+            }
+          },
+          "doubted": {
+            "next": "staff",
+            "reply": {
+              "say": {
+                "th": "ฮ่าๆ เออ... เขียนต่อเหอะ",
+                "en": "Ha ha. Yeah... Keep writing."
+              },
+              "who": "captain-joke",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "nerve": -1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "sheet-212",
+          "asset": "prop.exam-paper",
+          "name": {
+            "th": "แบบสอบถามแผ่นที่ 212",
+            "en": "Survey sheet number 212"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "\"ม.2 เคยยก ตอบผิด ขำกันทั้งห้อง ตั้งแต่นั้นเลยเล่นมุกก่อน จะได้เลือกเองว่าให้ขำตรงไหน\" ไม่ลงชื่อ หมึกใกล้หมด",
+            "en": "“I did once, in eighth grade. Wrong answer. Everybody laughed. Since then I joke first. That way I choose what they laugh at.” No name. The ink is running dry"
+          },
+          "as": "paper",
+          "flat": true
+        }
+      ]
+    },
+    {
+      "id": "staff",
+      "name": {
+        "th": "หน้าห้องพักครู",
+        "en": "Outside the teachers’ room"
+      },
+      "backdrop": "backdrop.principal-office",
+      "lines": [
+        {
+          "say": {
+            "th": "ทางไปห้องข่าวต้องผ่านห้องพักครู ประตูแง้มอยู่คืบหนึ่ง สามหัวซ้อนกันได้พอดี",
+            "en": "The way to the newsroom goes past the teachers’ room. The door is open a crack. Three heads fit in it, one above the other."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "mystery",
+            "shots": ["sway"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ajarn-pae",
+                "spot": "back-left"
+              },
+              {
+                "who": "ajarn-samorn",
+                "spot": "back-right"
+              }
+            ],
+            "card": {
+              "th": "เหลือ 05:00 นาที",
+              "en": "05:00 left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ให้เด็กสิบนาทีอีกแล้วเหรอคะ",
+            "en": "Ten minutes again, is it?"
+          },
+          "who": "ajarn-samorn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สำหรับคนที่อยากบอกความจริง สิบนาทีเหลือเฟือครับ",
+            "en": "For anyone who wants to tell the truth, it is plenty."
+          },
+          "who": "ajarn-pae",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มีอยู่คนหนึ่ง ครูให้ไปสิบนาทีเหมือนกัน... ยี่สิบปีแล้ว ยังไม่ตอบครูเลย",
+            "en": "I gave somebody ten minutes once... Twenty years ago. I am still waiting for my answer."
+          },
+          "who": "ajarn-samorn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ใครอะ ใคร ใครๆๆ",
+            "en": "(whispers) Who? Who, who, who?"
+          },
+          "who": "gossip-queen",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-queen",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พิม อย่าดัน... อย่าดั—",
+            "en": "Pim, don’t push... Don’t pu—"
+          },
+          "who": "captain-joke",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "captain-joke",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลังหล่น แบบสอบถาม 212 แผ่นไหลเข้าห้องพักครูเหมือนน้ำท่วม",
+            "en": "Down goes the box. 212 survey sheets pour into the teachers’ room like a flood."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "crash"
+              }
+            ],
+            "shots": ["whip"],
+            "music": "playful"
+          }
+        },
+        {
+          "say": {
+            "th": "(ก้มเก็บแผ่นหนึ่ง อ่านนานกว่าที่ควร แล้วยื่นให้กัปตัน) ...แผ่นนี้ เก็บดีๆ นะครับ",
+            "en": "(picks one up, reads it longer than he needs to, holds it out to Captain) ...Take good care of this one."
+          },
+          "who": "ajarn-pae",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ajarn-pae",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อ.เป๊ะยืนอยู่กลางกองกระดาษ รอคำอธิบายจากคนที่ไม่ได้วิ่งหนี",
+          "en": "Ajarn Pae stands among the paper and waits for a word from the only one who did not run: you."
+        },
+        "options": [
+          {
+            "id": "survey-him",
+            "label": {
+              "th": "(ยื่นใบเปล่า) อาจารย์ล่ะ เคยยกมือไหม",
+              "en": "(hold out a blank form) What about you, sir? Ever put your hand up?"
+            },
+            "next": "scoop",
+            "reply": {
+              "say": {
+                "th": "(รับปากกา แล้ววางลง) ...ครั้งเดียวครับ",
+                "en": "(takes the pen, then puts it down) ...Once."
+              },
+              "who": "ajarn-pae",
+              "pose": "facepalm-done"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "delivery",
+            "label": {
+              "th": "ส่งงานแล้วนะ 212 หน้า อยู่บนพื้น",
+              "en": "That’s our work handed in. 212 pages. It’s on the floor"
+            },
+            "next": "scoop",
+            "reply": {
+              "say": {
+                "th": "เรียงเลขหน้าด้วยค่ะ",
+                "en": "In order, please."
+              },
+              "who": "ajarn-samorn",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "who-owes",
+            "label": {
+              "th": "ใครค้างคำตอบอยู่ยี่สิบปีเหรอ",
+              "en": "Who’s been owing an answer for twenty years?"
+            },
+            "next": "scoop",
+            "reply": {
+              "say": {
+                "th": "(ใส่แว่นดำกลับ) เหลือสี่นาทีครึ่งครับ",
+                "en": "(dark glasses back on) You have four and a half minutes."
+              },
+              "who": "ajarn-pae",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "staff-mugs",
+          "asset": "prop.mug-lipstick",
+          "name": {
+            "th": "แก้วบนโต๊ะครู",
+            "en": "The mugs on the desk"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "กลิ่นกาแฟจืดๆ แก้วของ อ.สมรมีรอยลิปสติก แก้วของ อ.เป๊ะเต็มอยู่ ไม่ได้แตะเลย ข้างแก้วเขียนว่า \"รางวัลผู้ชนะ\"",
+            "en": "Weak coffee. Ajarn Samorn’s mug has lipstick on it. Ajarn Pae’s is full, untouched. On the side it says “Winner”"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "scoop",
+      "name": {
+        "th": "ห้องข่าวนักศึกษา",
+        "en": "The student newsroom"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "(ลดเสียง) ฉันวางเครื่องอัดไว้ในห้อง 301 ทุกคืน... เผื่อมีข่าว",
+            "en": "(lowers her voice) I leave a recorder in Room 301 every night... In case there’s news."
+          },
+          "who": "gossip-queen",
+          "pose": "neutral",
+          "stage": {
+            "cut": "static",
+            "music": "tense",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "gossip-queen",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            },
+            "card": {
+              "th": "เหลือ 04:30 นาที",
+              "en": "04:30 left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มันถูกกฎหมายไหมเนี่ย",
+            "en": "Is that legal?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มันเป็นงานอดิเรก",
+            "en": "It’s a hobby."
+          },
+          "who": "gossip-queen",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมื่อคืนมันติดตั้งแต่ห้าทุ่มถึงเกือบตีสาม ฉันฟังไปสามนาที... แล้วกดปิด",
+            "en": "Last night it ran from eleven till nearly three. I listened for three minutes... Then I switched it off."
+          },
+          "who": "gossip-queen",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันไม่เคยปิดอะไรกลางทางมาก่อนนะ เธอก็รู้",
+            "en": "I’ve never switched anything off halfway. You know that."
+          },
+          "who": "gossip-queen",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "นิ้วของพิมจ่ออยู่บนปุ่ม รอให้คุณเป็นคนบอก",
+          "en": "Pim’s finger is on the button. She wants you to say it."
+        },
+        "options": [
+          {
+            "id": "listen",
+            "label": {
+              "th": "เปิดเลย เหลือสี่นาที ไม่มีเวลาเกรงใจ",
+              "en": "Play it. Four minutes. We can’t afford manners"
+            },
+            "next": "tape",
+            "reply": {
+              "say": {
+                "th": "ได้... แต่ถ้าฟังแล้วขำ ฉันเลิกคบนะ",
+                "en": "All right... But if you laugh, we’re done."
+              },
+              "who": "gossip-queen",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "dont",
+            "label": {
+              "th": "ไม่ฟัง ให้เจ้าตัวเล่าเองดีกว่า",
+              "en": "No. Whoever it is can tell us themselves"
+            },
+            "next": "steps",
+            "reply": {
+              "say": {
+                "th": "เธอทำฉันเสียข่าวที่ดีที่สุดในชีวิตเลยนะ... ขอบใจ",
+                "en": "You’ve just cost me the best story of my life... Thanks."
+              },
+              "who": "gossip-queen",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tape",
+      "name": {
+        "th": "ห้อง 301 เมื่อคืน",
+        "en": "Room 301, last night"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "เสียงห้องว่าง แล้วก็เสียงคนที่คุณรู้จัก แต่ไม่เคยได้ยินเขาพูดโดยไม่มีมุก",
+            "en": "The sound of an empty room. Then a voice you know, and have never once heard without a joke in it."
+          },
+          "stage": {
+            "cut": "static",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["shade"],
+            "ms": 4200,
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "23:10 น.",
+              "en": "23:10"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สวัสดีครับ วันนี้ผมจะ... ผมจะมาบอกว่าทำไมเราไม่... เอาใหม่",
+            "en": "Good morning. Today I’m going to... I’m going to tell you why we don’t... Again."
+          },
+          "who": "captain-joke",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "through": "radio",
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สวัสดีครับ... ทำไมพอพูดจริงๆ แล้วเสียงเป็นงี้วะ... เอาใหม่",
+            "en": "Good morning... Why do I sound like that when I mean it?... Again."
+          },
+          "who": "captain-joke",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "through": "radio",
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สิบสี่รอบ รอบสุดท้ายไม่มีคำพูด มีแค่เสียงคลิก... คลิก... แล้วเขาก็ลองหัวเราะให้ตัวเองฟัง",
+            "en": "Fourteen times. In the last there are no words, just click... click... And then he laughs, to hear how it will sound."
+          },
+          "stage": {
+            "effects": [],
+            "ms": 5000,
+            "shots": ["blur"],
+            "sounds": [
+              {
+                "id": "shutter",
+                "power": "soft",
+                "at": 0.35
+              },
+              {
+                "id": "shutter",
+                "power": "soft",
+                "at": 0.55
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "no-news"
+      }
+    },
+    {
+      "id": "no-news",
+      "name": {
+        "th": "ห้องข่าวนักศึกษา",
+        "en": "The student newsroom"
+      },
+      "backdrop": "backdrop.news-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "(ไม่เหลือเสียงผู้ประกาศแล้ว) ...ข่าวนี้ฉันไม่ลง",
+            "en": "(nothing left of the newsreader) ...I’m not running this one."
+          },
+          "who": "gossip-queen",
+          "pose": "facepalm-done",
+          "stage": {
+            "cut": "black",
+            "mood": "clear",
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาอยู่ไหน",
+            "en": "Where is he?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หอประชุมใหญ่ คนเดียว... ฉันรู้ เพราะมีเครื่องอัดอยู่ในนั้นด้วย",
+            "en": "The big auditorium. Alone... I know because I’ve got a recorder in there too."
+          },
+          "who": "gossip-queen",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "steps"
+      },
+      "things": [
+        {
+          "id": "recorder",
+          "asset": "prop.tape-recorder",
+          "name": {
+            "th": "เครื่องอัดของพิม",
+            "en": "Pim’s recorder"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ป้ายเทปเดิมเขียนว่า \"ข่าวใหญ่!!!\" พิมขีดฆ่า แล้วเขียนใหม่ว่า \"ของกัปตัน ห้ามเปิด\"",
+            "en": "The label said “HUGE STORY!!!” Pim has crossed that out and written: “Captain’s. Do not play”"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "steps",
+      "name": {
+        "th": "หอประชุมที่ไม่มีคนดู",
+        "en": "An auditorium without an audience"
+      },
+      "backdrop": "backdrop.startup-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "(พูดกับเก้าอี้ว่าง) ขอบคุณครับ ขอบคุณ วันนี้คนดูน่ารักมาก เงียบเรียบร้อย",
+            "en": "(to the empty seats) Thank you, thank you. Lovely crowd today. Very well behaved."
+          },
+          "who": "captain-joke",
+          "pose": "neutral",
+          "stage": {
+            "cut": "iris",
+            "mood": "clear",
+            "music": "sad",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "captain-joke",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            },
+            "card": {
+              "th": "เหลือ 03:00 นาที",
+              "en": "03:00 left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คิดไว้ละ พออาจารย์ถามว่าใครลบ เราก็บอกว่าเรา ทุกคนเกลียดเรา จบ ง่ายดี",
+            "en": "I’ve got it all worked out. He asks who deleted it, I say me, everybody hates me. Done. Easy."
+          },
+          "who": "captain-joke",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โดนเกลียดเนี่ยนะ ง่าย",
+            "en": "Being hated is easy?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เกลียดอะ มันจบ... ขำอะ มันไม่จบ",
+            "en": "Hating stops... Laughing doesn’t."
+          },
+          "who": "captain-joke",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "captain-joke",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ในมือเขามีการ์ดจดมุกปึกหนึ่ง ใบล่างสุดไม่มีมุก",
+          "en": "He is holding a stack of cards with jokes on them. The bottom one has no joke."
+        },
+        "options": [
+          {
+            "id": "ninth",
+            "label": {
+              "th": "ลุงยามบอกว่ารอบที่เก้าดีมาก เกือบปรบมือ",
+              "en": "The guard says your ninth go was great. He nearly clapped"
+            },
+            "next": "back",
+            "reply": {
+              "say": {
+                "th": "(การ์ดหล่น) ...มีคนฟังอยู่เหรอ",
+                "en": "(drops the cards) ...Somebody was listening?"
+              },
+              "who": "captain-joke",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "nerve": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["go-guard"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "not-funny",
+            "label": {
+              "th": "ฉันได้ยินแกซ้อมแล้ว ไม่ขำเลยสักนิด",
+              "en": "I heard you rehearse. It wasn’t funny at all"
+            },
+            "next": "back",
+            "reply": {
+              "say": {
+                "th": "...เป็นคำชมที่แปลกที่สุดในชีวิตเราเลยว่ะ",
+                "en": "...Weirdest compliment I’ve ever had."
+              },
+              "who": "captain-joke",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "nerve": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["listen"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "halves",
+            "label": {
+              "th": "เกลียดคนเดียวหนักไป แบ่งมาครึ่งหนึ่ง",
+              "en": "That’s a lot of hate for one. Give me half"
+            },
+            "next": "back",
+            "reply": {
+              "say": {
+                "th": "งานกลุ่มแกยังไม่เคยแบ่งเลย จะมาแบ่งอันนี้!",
+                "en": "You never took half the project. Now you want half of this?"
+              },
+              "who": "captain-joke",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "nerve": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "joke-one",
+            "label": {
+              "th": "ขอมุกใบบนสุด ฉันพร้อมแป้กไปด้วย",
+              "en": "Read me the top card. I’ll go down with you"
+            },
+            "next": "back",
+            "reply": {
+              "say": {
+                "th": "ทำไมงานกลุ่มต้องมีสามคน... เพราะถ้าสี่คน จะไม่มีใครทำเลย",
+                "en": "Why are there three in a group project?... With four, nobody does it."
+              },
+              "who": "captain-joke",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "nerve": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "captain-joke",
+          "believed": {
+            "next": "back",
+            "reply": {
+              "say": {
+                "th": "...ถ้าเราแป้ก แกอย่าทำหน้าสงสารนะ ขอแค่นั้น",
+                "en": "...If I flop, don’t look sorry for me. That’s all I ask."
+              },
+              "who": "captain-joke",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "nerve": 2
+            }
+          },
+          "doubted": {
+            "next": "back",
+            "reply": {
+              "say": {
+                "th": "ไปเหอะ เดี๋ยวสาย เราจะไปสายวันโดนเกลียดไม่ได้",
+                "en": "Come on. I can’t be late for being hated."
+              },
+              "who": "captain-joke",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": -1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "back",
+      "name": {
+        "th": "ห้อง 301",
+        "en": "Room 301"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "อาจารย์เป๊ะ มาทวงกาแฟค่ะ ปีนี้ลงข้างเดิม จะมีคนพูดความจริง",
+            "en": "Ajarn Pae, I’ve come about the coffee. Same bet as always: somebody will tell the truth."
+          },
+          "who": "ajarn-samorn",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "clear",
+            "music": "tense",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ajarn-samorn",
+                "spot": "far-right"
+              },
+              {
+                "who": "ajarn-pae",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            },
+            "card": {
+              "th": "เหลือ 02:00 นาที",
+              "en": "02:00 left"
+            },
+            "moves": [
+              {
+                "who": "ajarn-samorn",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 110,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 30,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ผมลงข้างโกหกครับ ชนะมาห้าปีแล้ว... กาแฟไม่อร่อยเลยสักปี",
+            "en": "Mine is on a lie. I have won five years running... The coffee was never any good."
+          },
+          "who": "ajarn-pae",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "จอสว่าง กู้มาได้หน้าเดียว หน้าสรุปผลการวิจัย เป็นรูปแมวใส่เนกไท",
+            "en": "The screen lights up. One slide could be saved. “Conclusion of the study”: a cat in a tie."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "pop",
+                "at": 0.7
+              }
+            ],
+            "music": "playful",
+            "shots": ["rise"]
+          }
+        },
+        {
+          "say": {
+            "th": "...ใส่ไว้กันที่ครับ",
+            "en": "...That was a placeholder, sir."
+          },
+          "who": "captain-joke",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "captain-joke",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "mutter"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แมวผมไม่ได้ห้าม... คำถามเดียวครับ ใครเป็นคนลบ",
+            "en": "I did not forbid cats... One question. Who deleted it?"
+          },
+          "who": "ajarn-pae",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "กัปตันกำลังจะลุกขึ้น รอยยิ้มมารออยู่บนหน้าแล้ว",
+          "en": "Captain is about to stand up. The smile is on his face already."
+        },
+        "options": [
+          {
+            "id": "two-weeks",
+            "label": {
+              "th": "เราไม่เปิดโฟลเดอร์นี้มาสองอาทิตย์ มันหายตั้งแต่ตอนนั้นแล้ว",
+              "en": "We hadn’t opened that folder in two weeks. That’s when it got lost"
+            },
+            "next": "file",
+            "reply": {
+              "say": {
+                "th": "(วางแฟ้มลง) ...ประโยคนี้ ไม่มีหมาเลยนะครับ",
+                "en": "(lowers the folder) ...There was no dog anywhere in that sentence."
+              },
+              "who": "ajarn-pae",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "smile": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "cat-did",
+            "label": {
+              "th": "แมวตัวนี้ลบ คนบริสุทธิ์ที่ไหนใส่เนกไท",
+              "en": "The cat did it. Who wears a tie if they’re innocent?"
+            },
+            "next": "cat-talk",
+            "reply": {
+              "say": {
+                "th": "(ไหล่สั่น) ...ขอเวลาผมครู่หนึ่งครับ",
+                "en": "(his shoulders shake) ...Give me a moment, please."
+              },
+              "who": "ajarn-pae",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "smile": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "dog-name",
+            "label": {
+              "th": "ก่อนตอบ ขอถามอาจารย์ข้อเดียว... หมาชื่ออะไร",
+              "en": "One question for you first, sir... What was the dog’s name?"
+            },
+            "next": "file",
+            "reply": {
+              "say": {
+                "th": "(ไม้บรรทัดเกือบหลุดมือ) ยี่สิบปีแล้วนะเป๊ะ... ตอบสิคะ",
+                "en": "(almost drops her ruler) Twenty years, Pae... Well? Answer."
+              },
+              "who": "ajarn-samorn",
+              "pose": "neutral"
+            },
+            "change": {
+              "smile": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["old-homework"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "point",
+            "label": {
+              "th": "กัปตันลบ มีหลักฐานด้วย",
+              "en": "Captain deleted it. I can prove it"
+            },
+            "next": "bell",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มกว้างกว่าทุกที) ครับ ผมเอง... เก่งป้ะ",
+                "en": "(the widest smile yet) Yes, sir. All me... Clever, eh?"
+              },
+              "who": "captain-joke",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "nerve": -5,
+              "smile": -5
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "ajarn-pae",
+          "believed": {
+            "next": "file",
+            "reply": {
+              "say": {
+                "th": "ผมเชื่อครับ... แล้วไฟล์ที่เหลืออยู่ล่ะ ไม่มีใครเปิดดูเลยหรือ",
+                "en": "I believe you... And the one file that is left? Has nobody opened it?"
+              },
+              "who": "ajarn-pae",
+              "pose": "neutral"
+            },
+            "change": {
+              "smile": 3
+            }
+          },
+          "doubted": {
+            "next": "cat-talk",
+            "reply": {
+              "say": {
+                "th": "หนึ่งนาทีครับ คุณมีแมวหนึ่งตัว เชิญ",
+                "en": "One minute. You have one cat. Please begin."
+              },
+              "who": "ajarn-pae",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "smile": -1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "file",
+      "name": {
+        "th": "ไฟล์ \"เดี๋ยวค่อยทำ\"",
+        "en": "The file “Do It Later”"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณเดินไปที่คอม คลิกไฟล์เดียวที่เหลือ \"เดี๋ยวค่อยทำ\" ไฟล์ที่ทั้งห้องเพิ่งขำ",
+            "en": "You go up to the computer and click on the one file left. “Do It Later”. The one everybody laughed at."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "shutter",
+                "power": "soft",
+                "at": 0.4
+              }
+            ],
+            "stand": [
+              {
+                "who": "ajarn-pae",
+                "spot": "back-right"
+              }
+            ],
+            "card": {
+              "th": "เหลือ 01:30 นาที",
+              "en": "01:30 left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อย่า— อันนั้นไม่มีอะไร อย่าเปิด",
+            "en": "Don’t— There’s nothing in it. Don’t open that."
+          },
+          "who": "captain-joke",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "fear"
+              }
+            ],
+            "voice": {
+              "tone": "scared",
+              "sound": "gasp",
+              "gap": "none"
+            },
+            "moves": [
+              {
+                "who": "captain-joke",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 30,
+                    "y": 0,
+                    "size": 95
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 6,
+                    "y": 0,
+                    "size": 108
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างในเป็นบทพูดหน้าสรุป แก้มาสิบสี่ครั้ง ครั้งสุดท้าย มุกทุกมุกโดนลบออกหมด",
+            "en": "Inside is the speech for the last slide, rewritten fourteen times. In the final version, every joke has been taken out."
+          },
+          "stage": {
+            "effects": [],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชูเครื่องอัดให้ทุกคนเห็น แล้วกดปิด) ไม่ได้อัดนะ... พูดได้เลย",
+            "en": "(holds her recorder up for all to see, and turns it off) Not recording... Go on."
+          },
+          "who": "gossip-queen",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไมค์อยู่ในมือคุณ กัปตันมองมันเหมือนมองเตาร้อนๆ",
+          "en": "The microphone is in your hand. Captain looks at it as if it were a hot stove."
+        },
+        "options": [
+          {
+            "id": "hand-mic",
+            "label": {
+              "th": "รอบนี้ไม่ต้องตลกก็ได้ ใครขำ เดี๋ยวฉันไปขำใส่มันเอง",
+              "en": "You don’t have to be funny. If anyone laughs, I’ll go over and laugh at them"
+            },
+            "next": "speech",
+            "reply": {
+              "say": {
+                "th": "(รับไมค์) ...มือแกก็สั่นนี่หว่า",
+                "en": "(takes it) ...Your hand’s shaking too."
+              },
+              "who": "captain-joke",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 10
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "beside",
+            "label": {
+              "th": "ฉันยืนข้างๆ ถ้าแป้ก ก็แป้กสองคน",
+              "en": "I’ll stand next to you. If it flops, two of us flop"
+            },
+            "next": "speech",
+            "reply": {
+              "say": {
+                "th": "...เขยิบมาอีกนิดดิ",
+                "en": "...Bit closer, then."
+              },
+              "who": "captain-joke",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "nerve": 10
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "i-read",
+            "label": {
+              "th": "แกนั่งเถอะ เดี๋ยวฉันอ่านแทน",
+              "en": "Sit down. I’ll read it for you"
+            },
+            "next": "bell",
+            "reply": {
+              "say": {
+                "th": "(นั่งลง) ...เออ ดีละ แกเสียงดีกว่า",
+                "en": "(sits down) ...Yeah. Better. You’ve got the voice for it."
+              },
+              "who": "captain-joke",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "nerve": -3,
+              "smile": -3
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "captain-joke",
+          "believed": {
+            "next": "speech",
+            "reply": {
+              "say": {
+                "th": "งั้น... รอบที่สิบห้า",
+                "en": "All right... Take fifteen."
+              },
+              "who": "captain-joke",
+              "pose": "neutral"
+            },
+            "change": {
+              "nerve": 10
+            }
+          },
+          "doubted": {
+            "next": "cat-talk",
+            "reply": {
+              "say": {
+                "th": "(คว้าไมค์ เปลี่ยนสไลด์กลับ) เรามีแมวครับอาจารย์! มาดูแมวกัน!",
+                "en": "(grabs it, flips the slide back) We have a cat, sir! Everybody look at the cat!"
+              },
+              "who": "captain-joke",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "nerve": -1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "speech",
+      "name": {
+        "th": "หน้าห้อง 301",
+        "en": "In front of the class"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "สวัสดีครับ... (หยุดรอเสียงขำ)",
+            "en": "Good morning... (waits for the laugh)"
+          },
+          "who": "captain-joke",
+          "pose": "facepalm-done",
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "captain-joke",
+                "spot": "centre"
+              },
+              {
+                "who": "ajarn-pae",
+                "spot": "far-right"
+              },
+              {
+                "who": "ajarn-samorn",
+                "spot": "back-right"
+              },
+              {
+                "who": "gossip-queen",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "gap": "long",
+              "tone": "nervous"
+            },
+            "card": {
+              "th": "เหลือ 00:50 วินาที",
+              "en": "00:50 left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไมค์หอนหนึ่งที ไม่มีใครขำ เขารออีกนิด... ก็ยังไม่มีใครขำ",
+            "en": "The microphone squeals. Nobody laughs. He waits a little longer... Still nobody laughs."
+          },
+          "stage": {
+            "effects": [],
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft",
+                "at": 0.05
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เราถามมา 212 คน ว่าทำไมไม่ยกมือ 187 คนตอบเหมือนกันครับ กลัวเพื่อนขำ",
+            "en": "We asked 212 people why they don’t raise a hand. 187 of them said the same thing. They’re afraid we’ll laugh."
+          },
+          "who": "captain-joke",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนที่ 212... ผมเองครับ",
+            "en": "Number 212... is me."
+          },
+          "who": "captain-joke",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เงียบ แล้วที่แถวหลังสุด มีมือหนึ่งยกขึ้น",
+            "en": "Silence. Then, in the very last row, a hand goes up."
+          },
+          "stage": {
+            "effects": [],
+            "ms": 4200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อีกมือ อีกสามมือ อีกทั้งแถว จนไม่เหลือใครที่ไม่ได้ยก",
+            "en": "Another. Three more. A whole row. Until there is nobody left who hasn’t."
+          },
+          "stage": {
+            "music": "romantic",
+            "shots": ["rise"],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "(ยกไม้บรรทัดขึ้น หน้าดุเหมือนเดิม) ...ครูด้วยค่ะ",
+            "en": "(raises her ruler, as stern as ever) ...Me too."
+          },
+          "who": "ajarn-samorn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "bell"
+      }
+    },
+    {
+      "id": "cat-talk",
+      "name": {
+        "th": "หน้าห้อง 301 กับแมว",
+        "en": "In front of the class, with cat"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "หนึ่งนาที หนึ่งสไลด์ แมวหนึ่งตัว เนกไทหนึ่งเส้น กับคนสามคนที่ไม่มีแผน",
+            "en": "One minute. One slide. One cat, one tie, and three people without a plan."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "drumroll",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-queen",
+                "spot": "left"
+              },
+              {
+                "who": "captain-joke",
+                "spot": "centre"
+              },
+              {
+                "who": "ajarn-pae",
+                "spot": "right"
+              }
+            ],
+            "card": {
+              "th": "เหลือ 01:00 นาที",
+              "en": "01:00 left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ด่วน! ผลวิจัยชี้ แมวตัวนี้ไม่เคยยกมือเลยตลอดสี่ปี!",
+            "en": "Breaking! Study finds this cat has not raised a paw in four years!"
+          },
+          "who": "gossip-queen",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นี่คือพวกเราทุกคนครับ ข้างในเป็นแมวตกใจ ข้างนอกผูกเนกไทไว้ก่อน",
+            "en": "This is all of us, sir. Scared cat on the inside. So you put a tie on it."
+          },
+          "who": "captain-joke",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "laugh"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ประโยคเมื่อกี้ พูดอีกทีได้ไหมครับ",
+            "en": "...Would you say that last part again?"
+          },
+          "who": "ajarn-pae",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อันไหนครับ ผมก็พูดไปเรื่อย",
+            "en": "Which part? I was only talking, sir."
+          },
+          "who": "captain-joke",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทั้งห้องหัวเราะ กัปตันยืนยิ้ม แต่ไม่ได้มองใครเลย",
+          "en": "The whole room is laughing. Captain stands there smiling, and looks at nobody."
+        },
+        "options": [
+          {
+            "id": "conclusion",
+            "label": {
+              "th": "อันนั้นไม่ใช่มุก อันนั้นแหละข้อสรุปของเรา",
+              "en": "That wasn’t a joke. That was our conclusion"
+            },
+            "next": "bell",
+            "reply": {
+              "say": {
+                "th": "ผมก็ว่าอย่างนั้นครับ",
+                "en": "I rather thought so."
+              },
+              "who": "ajarn-pae",
+              "pose": "neutral"
+            },
+            "change": {
+              "smile": 4,
+              "nerve": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "no-tie",
+            "label": {
+              "th": "สไลด์ต่อไป แมวตัวเดิม ถอดเนกไท",
+              "en": "Next slide. Same cat, no tie"
+            },
+            "next": "bell",
+            "reply": {
+              "say": {
+                "th": "(หันหลังให้ทั้งห้อง) ผมไม่ได้ขำครับ ผมไอ",
+                "en": "(turns his back on the class) I am not laughing. I have a cough."
+              },
+              "who": "ajarn-pae",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "smile": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "any-questions",
+            "label": {
+              "th": "มีใครสงสัยไหม ยกมือได้เลย... เห็นไหม ไม่มี งานเราถูก",
+              "en": "Any questions? Hands up... See? None. We were right"
+            },
+            "next": "bell",
+            "reply": {
+              "say": {
+                "th": "(มองห้องที่นั่งนิ่ง) ...ผลวิจัยแข็งแรงมากครับ",
+                "en": "(looks over the motionless class) ...The evidence is overwhelming."
+              },
+              "who": "ajarn-pae",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "smile": 3
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "ajarn-pae",
+          "believed": {
+            "next": "bell",
+            "reply": {
+              "say": {
+                "th": "ผมสอนมาสิบปี ไม่เคยเข้าใจแมวเท่าวันนี้",
+                "en": "Ten years of teaching, and I have never understood a cat so well."
+              },
+              "who": "ajarn-pae",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "smile": 3
+            }
+          },
+          "doubted": {
+            "next": "bell",
+            "reply": {
+              "say": {
+                "th": "แมวพูดได้ดีกว่าครับ",
+                "en": "The cat put it better."
+              },
+              "who": "ajarn-pae",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "smile": -2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "bell",
+      "name": {
+        "th": "ห้อง 301 หมดเวลา",
+        "en": "Room 301, time is up"
+      },
+      "backdrop": "backdrop.classroom-r301",
+      "lines": [
+        {
+          "say": {
+            "th": "ออดดัง ไม่มีใครลุก",
+            "en": "The bell rings. Nobody gets up."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ajarn-pae",
+                "spot": "centre"
+              },
+              {
+                "who": "ajarn-samorn",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "00:00",
+              "en": "00:00"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางแก้วเปล่าสองใบลงบนโต๊ะ) ว่าไงคะอาจารย์ ปีนี้ใครเลี้ยง",
+            "en": "(sets two empty cups on the desk) Well, Ajarn? Who is paying this year?"
+          },
+          "who": "ajarn-samorn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เปิดแฟ้มคะแนน ช้ามาก) ...ผมขอเวลาสิบวินาทีครับ",
+            "en": "(opens the folder of grades, very slowly) ...Give me ten seconds."
+          },
+          "who": "ajarn-pae",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "finish"
+      }
+    }
+  ],
+  "cover": {
+    "who": "ajarn-pae",
+    "backdrop": "backdrop.classroom-r301"
+  },
+  "endings": [
+    {
+      "id": "dog",
+      "title": {
+        "th": "หมาชื่ออะไร",
+        "en": "What Was the Dog’s Name?"
+      },
+      "text": {
+        "th": "อ.เป๊ะแพ้พนันเป็นครั้งแรก เขาเดินกลับมาพร้อมกาแฟสามแก้ว แก้วของคุณมีลายมือปากกาแดง \"ชื่อเดี๋ยวครับ ผมเพิ่งตั้งเมื่อกี้\"",
+        "en": "Ajarn Pae loses the bet for the first time. He comes back with three coffees. On yours, in red ink: “He was called Later. I named him just now.”"
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "ครูเคยให้เธอสิบนาทีเหมือนกัน จำได้ไหม",
+            "en": "I once gave you ten minutes too. Do you remember?"
+          },
+          "who": "ajarn-samorn",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "mood": "memory",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "จำได้ครับ... แจกต่อทุกปี เพิ่งมีคนใช้เป็น",
+            "en": "I do... I hand them on every year. This is the first time somebody knew what they were for."
+          },
+          "who": "ajarn-pae",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["dog-name"]
+      },
+      "backdrop": "backdrop.classroom-r301"
+    },
+    {
+      "id": "hand-up",
+      "title": {
+        "th": "คนที่ 212",
+        "en": "Number 212"
+      },
+      "text": {
+        "th": "เทอมถัดมา คำถามแรกของคาบแรก มือแรกที่ยกคือกัปตัน ตอบผิด ทั้งห้องขำ เขาขำด้วย แล้วก็ยกใหม่",
+        "en": "Next term, first class, first question. The first hand up is Captain’s. Wrong answer. Everybody laughs. So does he. Then he puts his hand up again."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "อาจารย์สมรครับ ปีนี้ผมเลี้ยง",
+            "en": "Ajarn Samorn... This one is on me."
+          },
+          "who": "ajarn-pae",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "chill",
+            "shots": ["pull"],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แก... เมื่อกี้ไม่มีใครขำเลยว่ะ",
+            "en": "Hey... Nobody laughed."
+          },
+          "who": "captain-joke",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "nerve",
+            "min": 3
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.classroom-r301"
+    },
+    {
+      "id": "cat-tie",
+      "title": {
+        "th": "ผ่านเพราะแมวใส่เนกไท",
+        "en": "Passed by a Cat in a Tie"
+      },
+      "text": {
+        "th": "ไม่มีใครจำชื่องานคุณได้ แต่ทั้งคณะจำแมวได้ ช่องเหตุผลในใบเกรดเขียนว่า \"ผมไอตลอดการนำเสนอ\" อาทิตย์ถัดมา อ.เป๊ะผูกเนกไทลายแมว",
+        "en": "Nobody can recall what your project was about, but the whole faculty remembers the cat. Reason for the pass: “I was coughing throughout.” A week later Ajarn Pae turns up in a tie with cats on it."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ด่วน! แมวได้เอ คนได้ซี!",
+            "en": "Breaking! Cat gets an A! Humans get a C!"
+          },
+          "who": "gossip-queen",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "stars"
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "smile",
+            "min": 1
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.classroom-r301"
+    },
+    {
+      "id": "nobody-laughed",
+      "title": {
+        "th": "ไม่มีใครขำ",
+        "en": "Nobody Laughed"
+      },
+      "text": {
+        "th": "กัปตันรับผิดคนเดียว ทั้งกลุ่มเจอกันใหม่เทอมหน้า เขาได้อย่างที่อยากได้ วันนั้นทั้งวัน ไม่มีใครขำเขาเลย และไม่มีใครนั่งข้างเขาด้วย",
+        "en": "Captain takes all the blame, and all of you take the class again. He got what he wanted. All that day nobody laughed at him. Nobody sat next to him either."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "เห็นไหม... ง่ายดี",
+            "en": "See?... Easy."
+          },
+          "who": "captain-joke",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "effects": [],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.canteen"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "แฟลชไดรฟ์",
+        "en": "flash drive"
+      },
+      {
+        "th": "สำรองไว้",
+        "en": "backup"
+      },
+      {
+        "th": "เข้าใจผิด",
+        "en": "misunderstanding"
+      },
+      {
+        "th": "แบบสอบถาม",
+        "en": "survey"
+      },
+      {
+        "th": "สิบนาที",
+        "en": "ten minutes"
+      },
+      {
+        "th": "ทั้งกลุ่ม",
+        "en": "all of us"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ลืม",
+        "en": "forgot"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      },
+      {
+        "th": "หมากิน",
+        "en": "the dog"
+      },
+      {
+        "th": "ไวรัส",
+        "en": "virus"
+      },
+      {
+        "th": "ก๊อป",
+        "en": "copied"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "dog": {
+      "th": "มีกระดาษแผ่นหนึ่งบนโต๊ะอาจารย์ ที่ถามคำถามค้างไว้ยี่สิบปี",
+      "en": "A page on the teacher’s desk has been waiting twenty years for an answer"
+    },
+    "hand-up": {
+      "th": "ไฟล์ที่ทุกคนขำ ต้องมีเจ้าของมายืนอยู่หน้าห้อง",
+      "en": "The file they laughed at has an owner. Get him to stand up"
+    },
+    "cat-tie": {
+      "th": "ทำให้คนที่ไม่เคยขำ ต้องหันหลังไปไอ",
+      "en": "Make a man who never laughs turn round and cough"
+    },
+    "nobody-laughed": {
+      "th": "ชี้ตัวคนผิดให้เร็วที่สุด แล้วไม่ต้องถามว่าทำไม",
+      "en": "Point at the culprit fast, and never ask why"
+    }
+  },
+  "leadsTo": {
+    "id": "s05-forensic-glitter-prank",
+    "line": {
+      "th": "พิมส่องแป้นพิมพ์ห้อง 301 แล้วเงียบไป มีกากเพชรติดอยู่ทุกปุ่ม... เมื่อคืนมีคนเข้ามาอีกคน",
+      "en": "Pim looks closely at the keyboard in Room 301 and goes quiet. There is glitter on every key... Somebody else was in here last night"
+    }
+  }
+}

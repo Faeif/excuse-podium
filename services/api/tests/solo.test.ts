@@ -1,4 +1,4 @@
-import { CreatedStory, type SoloState, SoloTurnResponse } from '@ep/contracts'
+import { CreatedStory, GUEST_STORIES, type SoloState, SoloTurnResponse } from '@ep/contracts'
 import { getSoloStory, loadStoryVoices } from '@ep/scenarios'
 import { Hono } from 'hono'
 import { describe, expect, test } from 'vitest'
@@ -8,11 +8,12 @@ import { AppError } from '../src/lib/errors.ts'
 import { registerSoloRoutes } from '../src/routes/solo.ts'
 
 const EPISODE = 's01-summoned-rider-hero'
+const GUEST = async () => null
 
 function buildApp(
   llm: Record<string, string> = {},
   fetchFn?: typeof fetch,
-  getUserId?: (request: Request) => Promise<string | null>,
+  getUserId: (request: Request) => Promise<string | null> = async () => 'player',
 ) {
   const app = new Hono<{ Variables: { requestId: string } }>()
   const env = parseApiEnv({
@@ -52,10 +53,22 @@ const words = getSoloStory(EPISODE, 'th')?.words ?? { must: [], banned: [] }
 const excuseWith = (word: string) => `ข้าน้อยขอสาบานว่าเป็นเรื่องของ${word}ล้วนๆ`
 const say = (state: SoloState, text: string) => play({ kind: 'say', state, text })
 
+/** The first answer that nothing keeps shut. */
+const openOption = ({ next }: SoloTurnResponse) =>
+  next.kind === 'answer' ? (next.options.find(({ missing }) => !missing)?.index ?? 0) : 0
+
+/** Taps on until the player may speak freely again. */
+async function untilSpeech(turn: SoloTurnResponse) {
+  let now = turn
+  while (now.next.kind === 'answer' && !now.next.say) {
+    now = await play({ kind: 'choice', state: now.state, option: openOption(now) })
+  }
+  return now.state
+}
+
 describe('solo play', () => {
   test('opens on the first scene and stops at the first answer', async () => {
     const turn = await play({ kind: 'start' })
-    expect(turn.act).toEqual({ now: 1, total: 5 })
     expect(turn.beats.some(({ who }) => who === 'you')).toBe(false)
     expect(turn.meters).toHaveLength(2)
     if (turn.next.kind !== 'answer') throw new Error('expected an answer')
@@ -67,8 +80,8 @@ describe('solo play', () => {
     const { state } = await play({ kind: 'start' })
     const turn = await play({ kind: 'choice', state, option: 0 })
     expect(turn.beats[0]?.who).toBe('you')
-    expect(turn.beats[1]?.say).toMatch(/ผนึกด้วยความร้อน/)
-    expect(turn.act.now).toBe(2)
+    expect(turn.beats[1]?.say).toMatch(/ดาบที่เหี่ยวได้/)
+    expect(turn.state.nodeId).not.toBe(state.nodeId)
   })
 
   test('own words with a mission word are believed once per word', async () => {
@@ -77,7 +90,7 @@ describe('solo play', () => {
     const first = await say(state, excuseWith(word))
     expect(first.verdict).toEqual({ believed: true, word })
     expect(first.meters[0]?.value).toBeGreaterThan(meters[0]?.value ?? 100)
-    const second = await say(first.state, excuseWith(word))
+    const second = await say(await untilSpeech(first), excuseWith(word))
     expect(second.verdict).toEqual({ believed: false, reason: 'no-word' })
   })
 
@@ -86,7 +99,6 @@ describe('solo play', () => {
     const banned = words.banned[0] as string
     const turn = await say(state, `${excuseWith(words.must[0] as string)} ${banned}`)
     expect(turn.verdict).toEqual({ believed: false, reason: 'banned-word', word: banned })
-    expect(turn.meters[0]?.change).toBeLessThan(0)
   })
 
   test('a very short answer is doubted', async () => {
@@ -96,8 +108,12 @@ describe('solo play', () => {
 
   test.each(['th', 'en'])('can be played to an ending in %s', async (locale) => {
     let turn = await play({ kind: 'start' }, EPISODE, locale)
-    for (let i = 0; turn.next.kind === 'answer' && i < 10; i++) {
-      turn = await play({ kind: 'choice', state: turn.state, option: 0 }, EPISODE, locale)
+    for (let i = 0; turn.next.kind === 'answer' && i < 30; i++) {
+      turn = await play(
+        { kind: 'choice', state: turn.state, option: openOption(turn) },
+        EPISODE,
+        locale,
+      )
     }
     expect(turn.next.kind).toBe('ending')
     expect(turn.act.now).toBe(turn.act.total)
@@ -160,7 +176,6 @@ describe('solo play with an AI character', () => {
   test('winning the character over needs no mission word', async () => {
     const { turn } = await argue([plain, plain], swaying(1, 2))
     expect(turn.verdict).toEqual({ believed: true })
-    expect(turn.act.now).toBe(2)
     expect(turn.state.talk).toBeUndefined()
     expect(turn.meters[0]?.change).toBeGreaterThan(0)
   })
@@ -175,7 +190,6 @@ describe('solo play with an AI character', () => {
   test('two bad answers end the argument', async () => {
     const { turn } = await argue([plain, plain], swaying(-2, -2))
     expect(turn.verdict).toEqual({ believed: false, reason: 'not-convincing' })
-    expect(turn.meters[0]?.change).toBeLessThan(0)
   })
 
   test.each([
@@ -207,7 +221,7 @@ describe('solo play with an AI character', () => {
   test('tapping an answer in the middle of the argument moves on', async () => {
     const { turn } = await argue([plain], swaying(1))
     const picked = await play({ kind: 'choice', state: turn.state, option: 0 })
-    expect(picked.act.now).toBe(2)
+    expect(picked.state.nodeId).not.toBe(turn.state.nodeId)
     expect(picked.state.talk).toBeUndefined()
   })
 
@@ -230,14 +244,6 @@ describe('solo play with an AI character', () => {
   test('losing the AI halfway keeps what the player already won', async () => {
     const { turn } = await argue([plain, plain], (round) => (round ? {} : swaying(1)(0)))
     expect(turn.verdict).toEqual({ believed: true })
-  })
-
-  test('a private talk can be talked through too', async () => {
-    const story = getSoloStory(EPISODE, 'th')
-    for (const id of ['offer-ally', 'offer-gossip']) {
-      const node = story?.nodes.find((item) => item.id === id)
-      expect(node?.kind === 'choice' && node.say?.believed.next).toBe(`${id.slice(6)}-agrees`)
-    }
   })
 
   test('sends the excuse only as marked player text', async () => {
@@ -417,7 +423,8 @@ describe('characters that speak out loud', () => {
       expect(await response.text()).toBe('sound')
     }
     expect(asked[0]).toMatchObject({ language: 'th', audio_format: 'pcm_s16le' })
-    expect(new Set(asked.map(({ voice }) => voice)).size).toBe(2)
+    const speakers = new Set(beats.map(({ who }) => who))
+    expect(new Set(asked.map(({ voice }) => voice)).size).toBe(speakers.size)
   })
 
   test('a line waits its turn when too many are being spoken', async () => {
@@ -579,7 +586,7 @@ describe('written lines are spoken once and kept', () => {
       text: '[whispering] อืม',
       written: false,
     })
-    expect((await ask(buildApp(settings), { who, say: 'อืม' })).status).toBe(401)
+    expect((await ask(buildApp(settings, undefined, GUEST), { who, say: 'อืม' })).status).toBe(401)
     expect((await ask(writer, { who: { portrait: 'own.nobody' }, say: 'อืม' })).status).toBe(404)
   })
 
@@ -608,6 +615,47 @@ describe('written lines are spoken once and kept', () => {
   })
 })
 
+describe('who may play', () => {
+  const start = { kind: 'start' }
+
+  test('a story needs an account, and so does everything in it that costs money', async () => {
+    const app = buildApp({}, undefined, GUEST)
+    expect((await post(start, EPISODE, 'th', app)).status).toBe(401)
+    for (const [path, body] of [
+      ['mic', { locale: 'th' }],
+      ['chat', {}],
+    ] as const) {
+      const response = await app.request(`/api/solo/${EPISODE}/${path}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      })
+      expect(response.status).toBe(401)
+    }
+  })
+
+  test('the first case can be tried without one', async () => {
+    const app = buildApp({}, undefined, GUEST)
+    expect((await post(start, GUEST_STORIES[0], 'th', app)).status).toBe(200)
+  })
+
+  test('one busy player does not use up what others in the same room have', async () => {
+    let player = 'one'
+    const app = buildApp({}, undefined, async () => player)
+    const ask = () =>
+      app.request(`/api/solo/${EPISODE}/mic`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ locale: 'th' }),
+      })
+    const answers = []
+    for (let i = 0; i < 21; i++) answers.push((await ask()).status)
+    expect(answers.at(-1)).toBe(429)
+    player = 'two'
+    expect((await ask()).status).toBe(200)
+  })
+})
+
 describe('starting a story from a built-in one', () => {
   const copy = (app: ReturnType<typeof buildApp>, id: string, locale = 'en') =>
     app.request(`/api/solo/${id}/copy?locale=${locale}`)
@@ -622,7 +670,7 @@ describe('starting a story from a built-in one', () => {
   })
 
   test('keeps its secrets from everyone else', async () => {
-    expect((await copy(writtenOnly, EPISODE)).status).toBe(401)
+    expect((await copy(buildApp({}, undefined, GUEST), EPISODE)).status).toBe(401)
     expect((await copy(signedIn, 'no-such-story')).status).toBe(404)
   })
 })

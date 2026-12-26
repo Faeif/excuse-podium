@@ -1,26 +1,52 @@
+import type { OnStage } from './standing.ts'
+
+type Spot = NonNullable<OnStage['spot']>
+
 export interface StageMark {
   id: string
   /** Offset from centre stage, in percent of the stage width. */
   x: number
   scale: number
+  /** Whoever everybody looks at. */
   front: boolean
+  row: 'near' | 'front' | 'back'
 }
 
-const BEHIND_X = [-34, 34, -44, 44, -22] as const
+const SPOTS: Record<Spot, Pick<StageMark, 'x' | 'scale' | 'row'>> = {
+  near: { x: 0, scale: 1.3, row: 'near' },
+  'far-left': { x: -42, scale: 1, row: 'front' },
+  left: { x: -26, scale: 1, row: 'front' },
+  centre: { x: 0, scale: 1, row: 'front' },
+  right: { x: 26, scale: 1, row: 'front' },
+  'far-right': { x: 42, scale: 1, row: 'front' },
+  'back-left': { x: -20, scale: 0.68, row: 'back' },
+  back: { x: 4, scale: 0.68, row: 'back' },
+  'back-right': { x: 20, scale: 0.68, row: 'back' },
+}
+/** Where people go by themselves, in the order they come on. */
+const HOMES = ['left', 'right', 'back', 'far-left', 'far-right', 'back-left', 'back-right'] as const
+const STEPS_FORWARD = 0.45
+const LISTENS = 0.86
 
-/** Decides where everyone stands, so the audience always knows who is talking. */
-export function blockScene(ids: readonly string[], speakerId: string | null): StageMark[] {
-  if (ids.length <= 2) {
-    return ids.map((id, index) => {
-      const front = speakerId === null || id === speakerId
-      const x = ids.length === 1 ? 0 : index === 0 ? -22 : 22
-      return { id, x, scale: front ? 1 : 0.86, front }
-    })
-  }
-  const lead = speakerId ?? ids[0]
-  const behind = ids.filter((id) => id !== lead)
+/**
+ * Decides where everyone stands. Everybody keeps their side of the stage for as long as they are there,
+ * and whoever speaks steps forward from it, so that a conversation has directions.
+ */
+export function blockScene(
+  ids: readonly string[],
+  speakerId: string | null,
+  spots: Readonly<Record<string, OnStage['spot']>> = {},
+): StageMark[] {
+  const taken = new Set(ids.flatMap((id) => spots[id] ?? []))
+  const free: Spot[] = ids.length === 1 ? ['centre'] : HOMES.filter((home) => !taken.has(home))
   return ids.map((id) => {
-    if (id === lead) return { id, x: 0, scale: 1, front: true }
-    return { id, x: BEHIND_X[behind.indexOf(id) % BEHIND_X.length] ?? 0, scale: 0.68, front: false }
+    const own = spots[id]
+    const { x, scale, row } = SPOTS[own ?? free.shift() ?? 'back']
+    const isSpeaker = id === speakerId
+    const front = isSpeaker || speakerId === null
+    if (own) return { id, x, row, front, scale: front || row === 'near' ? scale : scale * 0.94 }
+    if (isSpeaker)
+      return { id, x: x * (ids.length > 2 ? STEPS_FORWARD : 0.85), row: 'front', front, scale: 1 }
+    return { id, x, row, front, scale: front || row === 'back' ? scale : scale * LISTENS }
   })
 }

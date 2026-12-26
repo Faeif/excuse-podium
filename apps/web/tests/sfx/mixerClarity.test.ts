@@ -41,7 +41,7 @@ describe('Broadcast Voice Clarity EQ, SFX -8 dB ducking, and 3-channel mixer', (
       state: 'running',
       currentTime: 0,
       destination: {},
-      createGain: () => ({ gain: makeFakeAudioParam(1), connect: () => {} }),
+      createGain: () => ({ gain: makeFakeAudioParam(1), connect: () => {}, disconnect: () => {} }),
       createAnalyser: () => ({ fftSize: 256, frequencyBinCount: 128, connect: () => {} }),
       createBiquadFilter: () => {
         const node = {

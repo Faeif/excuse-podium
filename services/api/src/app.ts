@@ -147,6 +147,7 @@ export function createApp(deps: AppDeps) {
       auth: {
         emailPassword: true,
         google: deps.env.googleAuthEnabled,
+        mail: Boolean(deps.env.EMAIL_FROM),
       },
       modes: {
         llm: deps.env.LLM_MODE,

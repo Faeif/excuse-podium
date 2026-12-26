@@ -56,8 +56,7 @@ export function SettingsNav({ current }: { current: SettingsTab }) {
           </h2>
           <ul className={LIST}>
             {tabs.map((tab) => (
-              // The profile card above already covers the account on phones.
-              <li key={tab.id} className={tab.id === 'account' ? 'max-md:hidden' : undefined}>
+              <li key={tab.id}>
                 <TabLink tab={tab} isCurrent={tab.id === current} />
               </li>
             ))}

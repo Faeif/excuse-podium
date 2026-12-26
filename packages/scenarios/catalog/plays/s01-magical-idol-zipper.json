@@ -1,0 +1,3045 @@
+{
+  "title": {
+    "th": "สาวน้อยเวทมนตร์ไอดอล แต่ซิปชุดแปลงร่างติด",
+    "en": "Magical Idol Transformation, Zipper Stuck"
+  },
+  "tagline": {
+    "th": "เจ็ดนาทีก่อนอังกอร์ หลังคุณเปิดโล่ง และมีคนหายไปหนึ่งคน",
+    "en": "Seven minutes to the encore. Your back is wide open, and somebody is missing"
+  },
+  "synopsis": {
+    "th": "คุณคือตัวเด่นของวงสตาร์ไลท์ คนดูแปดพันรออังกอร์ แต่ซิปชุดแปลงร่างไม่ยอมขึ้น โปรดิวเซอร์ส่งยามขึ้นไปถ่วงเวลา ส่วนคนที่ซ่อมชุดให้คุณมาห้าปี กำลังเก็บกระเป๋า",
+    "en": "Eight thousand fans want an encore, and your magic costume won’t zip up. The producer has sent the guard on to stall. And the one who has mended your costume for five years is packing her bag."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "producer-kong",
+      "name": {
+        "th": "โปรดิวเซอร์ก้อง",
+        "en": "Producer Kong"
+      },
+      "portrait": "character.shark-founder",
+      "about": {
+        "th": "พูดในหูฟังไม่หยุดหายใจ ทุกหายนะเขาบอกว่า \"อยู่ในสคริปต์\" แล้วรีบเขียนสคริปต์",
+        "en": "Talks in your earpiece without breathing. Says of every disaster, “It’s in the script”, and then quickly writes the script"
+      },
+      "secret": {
+        "th": "รู้มาตลอดว่านับสมาชิกได้ไม่ครบ แต่ไม่กล้าเปิดสัญญาดู",
+        "en": "Has always felt that the numbers don’t add up, and never dared to look at the contract"
+      }
+    },
+    {
+      "id": "mascot-momo",
+      "name": {
+        "th": "โมโม่ แมวประจำวง",
+        "en": "Momo the Mascot Cat"
+      },
+      "portrait": "avatar.x1-cat",
+      "about": {
+        "th": "แมวเวทมนตร์ ขี้เกียจ ปากคม ให้คำแนะนำฟรีแค่ครึ่งประโยค อีกครึ่งคิดเป็นปลาทูน่า",
+        "en": "A magical cat. Lazy, sharp-tongued. The first half of any advice is free. The other half costs tuna"
+      },
+      "secret": {
+        "th": "รู้ว่าไม้คทาไม่มีเวทมนตร์ และรู้ว่ามันอยู่ที่ใคร",
+        "en": "Knows there is no magic in the wand, and knows who has it"
+      }
+    },
+    {
+      "id": "fan-president-ploy",
+      "name": {
+        "th": "พลอย ประธานแฟนคลับ",
+        "en": "Ploy, Fan Club President"
+      },
+      "portrait": "avatar.f4-chaotic",
+      "about": {
+        "th": "แถวหน้าสุดทุกโชว์ กรี๊ดเก้าสิบวินาที แล้วสลับเป็นนักสืบเสียงเรียบโดยไม่มีสัญญาณเตือน",
+        "en": "Front row at every show. Screams for ninety seconds, then without warning turns into a detective"
+      },
+      "secret": {
+        "th": "มีรูปชายกระโปรง 1,284 รูป กับทฤษฎีหนึ่งข้อ",
+        "en": "Has 1,284 photographs of hems, and one theory"
+      }
+    },
+    {
+      "id": "quiet-ploen",
+      "name": {
+        "th": "เพลิน ห้องเสื้อ",
+        "en": "Ploen of the Wardrobe"
+      },
+      "portrait": "cast.fantasy-throne.mage.neutral",
+      "about": {
+        "th": "คนซ่อมชุดของวง พูดน้อย เสียงเบา ขอโทษแม้แต่กับเข็ม ใส่คาร์ดิแกนสีเทาตัวเดิมทุกคืน",
+        "en": "Mends the group’s costumes. Few words, low voice, apologises even to needles. The same grey cardigan every night"
+      },
+      "secret": {
+        "th": "คืนนี้เขียนจดหมายไว้หนึ่งฉบับ ยังไม่กล้าปิดซอง",
+        "en": "Has written a letter tonight, and has not dared to seal it"
+      }
+    },
+    {
+      "id": "guard-boonmee",
+      "name": {
+        "th": "ลุงบุญมี ยามประตูหลัง",
+        "en": "Uncle Boonmee, Stage Door"
+      },
+      "portrait": "cast.case.guard-uncle.neutral",
+      "about": {
+        "th": "ยามที่ไม่ให้ใครผ่านถ้าไม่มีชื่อในบัญชี แม้แต่ตัวเอง วันที่ลืมบัตรเขายืนอยู่ข้างนอกทั้งคืน",
+        "en": "Lets nobody in who is not on the list, himself included: the night he forgot his pass he stood outside till morning"
+      },
+      "secret": {
+        "th": "ร้องเพลงกล่อมหลานทุกคืนผ่านวิทยุสื่อสาร",
+        "en": "Sings his grandchild to sleep every night, over the walkie-talkie"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "show",
+      "label": {
+        "th": "คนดูยังรอ",
+        "en": "The crowd stays"
+      },
+      "start": 0,
+      "goal": 6,
+      "look": "crowd",
+      "about": {
+        "th": "ขึ้นเมื่อหาอะไรให้คนดูดูระหว่างรอ",
+        "en": "Rises when the crowd has something to watch"
+      }
+    },
+    {
+      "id": "thread",
+      "label": {
+        "th": "เพลินไว้ใจ",
+        "en": "Ploen trusts you"
+      },
+      "start": 0,
+      "goal": 6,
+      "look": "trust",
+      "about": {
+        "th": "ขึ้นเมื่อห่วงเพลินมากกว่าห่วงโชว์",
+        "en": "Rises when you care for Ploen more than the show"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "stage",
+      "name": {
+        "th": "เพลงสุดท้าย",
+        "en": "The last song"
+      },
+      "backdrop": "backdrop.concert-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "พลังแห่งดวงดาว... แปลงร่าง!",
+            "en": "Power of the stars... TRANSFORM!"
+          },
+          "who": "you",
+          "stage": {
+            "cut": "curtain",
+            "mood": "neon",
+            "music": "triumph",
+            "shots": ["rise", "cuts"],
+            "sounds": [
+              {
+                "id": "fanfare"
+              },
+              {
+                "id": "magic",
+                "at": 0.6
+              }
+            ],
+            "effects": [
+              {
+                "id": "aura",
+                "power": "strong"
+              }
+            ],
+            "ms": 4600,
+            "voice": {
+              "tone": "shout"
+            },
+            "card": {
+              "th": "อังกอร์ในอีก 7 นาที",
+              "en": "7 minutes to the encore"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ควันพุ่ง แสงวาบ ชุดใหม่มาครบทุกชิ้น ซิปหลังวิ่งขึ้นมาอย่างสง่างาม แล้วหยุดกลางหลัง",
+            "en": "Smoke. Light. The new costume arrives, every piece of it. The zip runs up your back in all its glory, and stops halfway."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "smoke"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "scratch",
+                "at": 0.8
+              }
+            ],
+            "music": "quiet"
+          }
+        },
+        {
+          "say": {
+            "th": "ลมจากพัดลมเวทีพัดเข้ามาตรงที่ไม่ควรมีลม",
+            "en": "The breeze from the stage fan reaches a place where there should be no breeze."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดีมาก! สวยมาก! ทำไมยืนหันหน้าตรงเป๊ะแบบนั้น หมุนสิ ในสคริปต์มีหมุน!",
+            "en": "Lovely! Gorgeous! Why are you standing dead straight? Spin! There’s a spin in the script!"
+          },
+          "who": "producer-kong",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "playful",
+            "stand": [
+              {
+                "who": "producer-kong",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มค้าง ไม่ขยับปาก) หมุนไม่ได้",
+            "en": "(through a frozen smile) Can’t spin."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กรี๊ดดดดด!!! สวยมากกกก!!! ...ทำไมเดินถอยหลังเข้าหลังเวทีคะ ปกติออกทางซ้าย",
+            "en": "AAAAAH!!! GORGEOUS!!! ...Why are you walking off backwards? You always exit left."
+          },
+          "who": "fan-president-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ],
+            "stand": [
+              {
+                "who": "fan-president-ploy",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แถวหน้าสุด พลอยลดแท่งไฟลงช้าๆ แล้วยกสมุดจดขึ้นมาแทน",
+          "en": "In the front row Ploy slowly lowers her light stick, and raises a notebook."
+        },
+        "options": [
+          {
+            "id": "face-you",
+            "label": {
+              "th": "เพราะไม่อยากหันหลังให้พวกเธอเลย แม้แต่วินาทีเดียว",
+              "en": "Because I never want to turn my back on you. Not for a second"
+            },
+            "next": "green",
+            "reply": {
+              "say": {
+                "th": "(จดไม่ทัน ร้องไห้ทับสมุด) ปรัชญาการถอยหลัง!!! ทำเสื้อ!!!",
+                "en": "(crying all over her notes) THE PHILOSOPHY OF BACKWARDS!!! We’re making SHIRTS!!!"
+              },
+              "who": "fan-president-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "show": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "new-dance",
+            "label": {
+              "th": "ท่าใหม่ ชื่อ \"ปูถอยกลับบ้าน\"",
+              "en": "New move. It’s called “Crab Goes Home”"
+            },
+            "next": "green",
+            "reply": {
+              "say": {
+                "th": "แปดพันคนเริ่มเดินถอยหลังพร้อมกัน แถวสิบสองล้มเป็นโดมิโน",
+                "en": "Eight thousand people begin to walk backwards. Row twelve goes down like dominoes."
+              }
+            },
+            "change": {
+              "show": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "breeze",
+            "label": {
+              "th": "ข้างหลังลมเย็นดี",
+              "en": "It’s nice and breezy back there"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "(เสียงเรียบทันที) ลม. จากทิศไหน.",
+                "en": "(instantly flat) Breezy. From which direction."
+              },
+              "who": "fan-president-ploy",
+              "pose": "neutral"
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "fan-president-ploy",
+          "believed": {
+            "next": "green",
+            "reply": {
+              "say": {
+                "th": "เชื่อค่ะ!!! เชื่อทุกอย่าง!!! อังกอร์!!!",
+                "en": "I BELIEVE IT!!! ALL OF IT!!! ENCORE!!!"
+              },
+              "who": "fan-president-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "show": 2
+            }
+          },
+          "doubted": {
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "บันทึก. เวลา 20:53. ผู้ต้องสงสัยเหงื่อออก.",
+                "en": "Note. 20:53. Subject is sweating."
+              },
+              "who": "fan-president-ploy",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "floor-cross",
+          "asset": "prop.scratches",
+          "name": {
+            "th": "เทปกากบาทบนพื้นเวที",
+            "en": "Taped crosses on the stage floor"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "กากบาทบอกจุดยืน สามอันถลอกเพราะโดนเหยียบมาห้าปี อันที่สี่ใหม่เอี่ยม ไม่มีรอยรองเท้าเลย",
+            "en": "Each cross marks where somebody stands. Three are scuffed after five years of shoes. The fourth is like new. Nobody has ever stood on it"
+          }
+        }
+      ]
+    },
+    {
+      "id": "green",
+      "name": {
+        "th": "ห้องพักศิลปิน",
+        "en": "The artists’ lounge"
+      },
+      "backdrop": "backdrop.karaoke",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณเข้าห้องพักแบบเดินข้าง หลังแนบกำแพง ชนรูปวงร่วงไปสองรูป บนโซฟามีแมวหนึ่งตัวที่ไม่คิดจะช่วย",
+            "en": "You enter the lounge sideways, back to the wall, and take two framed posters down with you. On the sofa lies a cat with no intention of helping."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "neon",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door"
+              },
+              {
+                "id": "crash",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "card": {
+              "th": "6 นาที",
+              "en": "6 minutes"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมี้ยว ...หลังเธอเปิดอยู่นะ อันนี้บอกฟรี",
+            "en": "Meow. ...Your back’s open. That one’s free."
+          },
+          "who": "mascot-momo",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mascot-momo",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โมโม่! ใช้เวทมนตร์รูดให้ที!",
+            "en": "Momo! Use magic! Zip me up!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วิธีแก้มีอยู่ง่ายๆ แค่ต้อง...",
+            "en": "It’s quite simple. All you have to do is..."
+          },
+          "who": "mascot-momo",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ทูน่า",
+            "en": "...tuna."
+          },
+          "who": "mascot-momo",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot"
+              }
+            ],
+            "voice": {
+              "tone": "flirty"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในหูนะ! ฉันส่งลุงยามขึ้นไปเล่นกลแล้ว! อยู่ในสคริปต์! เขาเล่นกลไม่เป็น แต่อยู่ในสคริปต์!",
+            "en": "In your ear! I’ve sent the guard on to do magic tricks! It’s in the script! He can’t do any! But it’s in the script!"
+          },
+          "who": "producer-kong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "producer-kong",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "fast"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บนโต๊ะมีทูน่ากระป๋องหนึ่งกระป๋อง ไม่มีที่เปิด",
+          "en": "On the table is one tin of tuna, and no tin opener."
+        },
+        "options": [
+          {
+            "id": "tooth-tuna",
+            "label": {
+              "th": "ใช้คทาแปลงร่างงัดฝากระป๋องเลย",
+              "en": "Prise the tin open with the magic wand"
+            },
+            "next": "wardrobe",
+            "reply": {
+              "say": {
+                "th": "(กินไปพูดไป) งานแรกในห้าปีที่คทานั่นมีประโยชน์ ...ไปห้องเสื้อ คนที่นั่นรู้",
+                "en": "(eating) First useful thing that wand has done in five years. ...Go to the wardrobe. She’ll know."
+              },
+              "who": "mascot-momo",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "half-price",
+            "label": {
+              "th": "ฉันก็มีครึ่งประโยคเหมือนกัน ถ้าไม่ช่วย พรุ่งนี้อาหารเม็ด...",
+              "en": "I’ve got half a sentence, too. If you don’t help me, tomorrow it’s dry..."
+            },
+            "next": "wardrobe",
+            "reply": {
+              "say": {
+                "th": "...เดี๋ยวก่อน ใจเย็น ห้องเสื้อ สุดทางเดิน เคาะเบาๆ เธอตกใจง่าย",
+                "en": "...Now, now. Steady. Wardrobe, end of the corridor. Knock softly. She startles."
+              },
+              "who": "mascot-momo",
+              "pose": "shocked-rage"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "who-feeds",
+            "label": {
+              "th": "ใครให้ทูน่าแกทุกวัน ฉันไม่เคยให้เลย",
+              "en": "Who gives you tuna every day? I never have"
+            },
+            "next": "wardrobe",
+            "reply": {
+              "say": {
+                "th": "(หยุดเลียขน) ...ห้าปี เธอเพิ่งถาม ห้องเสื้อ ไปดูเอง",
+                "en": "(stops licking) ...Five years, and now you ask. The wardrobe. Go and see."
+              },
+              "who": "mascot-momo",
+              "pose": "neutral"
+            },
+            "change": {
+              "thread": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "wand",
+          "asset": "prop.microphone",
+          "name": {
+            "th": "คทาแปลงร่าง",
+            "en": "The magic wand"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "คลำดูที่ก้น มีฝาเล็กๆ ช่องถ่านข้างในว่างเปล่า มีแต่ฝุ่น ไม่เคยใส่ถ่านเลยสักครั้ง แล้วห้าปีที่ผ่านมาอะไรแปลงร่างให้คุณ",
+            "en": "Your thumb finds a little lid at the bottom. The battery case is empty, except for dust. There has never been a battery in it. So what has been transforming you for five years?"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "lift",
+      "name": {
+        "th": "ลิฟต์ขนของ",
+        "en": "The goods lift"
+      },
+      "backdrop": "backdrop.elevator-inside",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณถอยหลังเข้าลิฟต์ ประตูปิด แล้วคุณก็พบว่าหันหลังให้คนที่อยู่ในนั้นแล้วสองชั้น",
+            "en": "You back into the lift. The doors close. Two floors later you find that there has been somebody behind you all the time."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "playful",
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "bell"
+              },
+              {
+                "id": "door",
+                "at": 0.6
+              }
+            ],
+            "card": {
+              "th": "6 นาที",
+              "en": "6 minutes"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หลับตาแน่น) ลุงไม่เห็นอะไรครับ ลุงเป็นยาม ลุงมองแต่บัญชี",
+            "en": "(eyes shut tight) I saw nothing. I’m a guard. I only ever look at the list."
+          },
+          "who": "guard-boonmee",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "guard-boonmee",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงบุญมี จะไปไหน",
+            "en": "Uncle Boonmee, where are you going?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขึ้นเวทีครับ คุณก้องบอกให้ลุงไปเล่นกล ลุงเล่นไม่เป็น ลุงมีแต่ไฟฉาย",
+            "en": "On stage. Mr Kong wants me to do magic tricks. I don’t know any. I’ve got a torch."
+          },
+          "who": "guard-boonmee",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เปิด... ปิด... แบบนี้พอไหมครับ",
+            "en": "On... Off... Would that do?"
+          },
+          "who": "guard-boonmee",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "flicker",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลิฟต์มีป้าย \"ห้ามเกินสองคน\" กับมือลุงที่สั่นอยู่",
+          "en": "There is a sign, “No more than two persons”, and an old man with shaking hands."
+        },
+        "options": [
+          {
+            "id": "sing-lullaby",
+            "label": {
+              "th": "ลุงร้องเพลงที่กล่อมหลานทางวิทยุสิ พวกเราได้ยินทุกคืน",
+              "en": "Sing what you sing your grandchild over the radio. We all hear it, every night"
+            },
+            "next": "wardrobe",
+            "reply": {
+              "say": {
+                "th": "(ลืมตาข้างหนึ่ง) ...ได้ยินทุกคืนเลยเหรอครับ ...ทั้งสามท่อนเลยเหรอ",
+                "en": "(opens one eye) ...Every night? ...All three verses?"
+              },
+              "who": "guard-boonmee",
+              "pose": "neutral"
+            },
+            "change": {
+              "show": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "torch-trick",
+            "label": {
+              "th": "บอกคนดูว่าลุงจะทำให้เวทีหายไป แล้วปิดไฟ",
+              "en": "Tell them you’ll make the stage vanish. Then switch it off"
+            },
+            "next": "wardrobe",
+            "reply": {
+              "say": {
+                "th": "โอ้โห... นั่นกลจริงๆ นี่ครับ!",
+                "en": "Oh, my... But that IS a trick!"
+              },
+              "who": "guard-boonmee",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "show": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "guard-back",
+            "label": {
+              "th": "ลุงยืนบังหลังให้หน่อย แค่ถึงห้องเสื้อ",
+              "en": "Walk behind me, would you? Just as far as the wardrobe"
+            },
+            "next": "wardrobe",
+            "reply": {
+              "say": {
+                "th": "หน้าที่ลุงเลยครับ (ยืดตัวตรง หลับตา เดินชนประตู)",
+                "en": "That is exactly my job. (stands up straight, shuts his eyes, walks into the door)"
+              },
+              "who": "guard-boonmee",
+              "pose": "neutral"
+            },
+            "change": {
+              "thread": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "visitor-log",
+          "asset": "prop.case-file",
+          "name": {
+            "th": "บัญชีเข้าออกของลุงบุญมี",
+            "en": "Uncle Boonmee’s list"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "หน้าสมาชิกวง: สามชื่อ หน้าผู้มาเยือน: \"เพลิน\" เข้า 14:00 ออกหลังสุด สองร้อยสิบสี่โชว์ ลุงเขียนไว้ข้างๆ ว่า \"ถามแล้ว เธอบอกว่าไม่เป็นไรค่ะ\"",
+            "en": "Members: three names. Visitors: “Ploen”, in at 14:00, out last of all, two hundred and fourteen shows. In the margin: “Asked her about it. She says never mind”"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "wardrobe",
+      "name": {
+        "th": "ห้องเสื้อ",
+        "en": "The wardrobe"
+      },
+      "backdrop": "backdrop.dorm-laundry",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้องเล็กสุดทางเดิน ไฟดวงเดียว เสียงเครื่องซักผ้า ที่นี่เสียงแปดพันคนเบาเหมือนฝน",
+            "en": "The small room at the end. One lamp, a washing machine turning. In here eight thousand people sound like rain."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["pull"],
+            "ms": 4600,
+            "card": {
+              "th": "5 นาที",
+              "en": "5 minutes"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(สนเข็มโดยไม่มอง) หันหลังค่ะ",
+            "en": "(threading a needle without looking) Turn round."
+          },
+          "who": "quiet-ploen",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "quiet-ploen",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รู้ได้ไงว่าเป็นหลัง",
+            "en": "How did you know it’s the back?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณเดินเข้ามาแบบปูค่ะ",
+            "en": "You came in like a crab."
+          },
+          "who": "quiet-ploen",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดึงเบาๆ แล้วหยุด) ...ขอโทษนะ (พูดกับซิป) ...มันไม่ยอมค่ะ ไม่เคยเป็นแบบนี้เลย สองร้อยสิบสี่โชว์",
+            "en": "(a gentle tug, and she stops) ...I’m sorry. (she says this to the zip) ...It won’t. It never did this before. Two hundred and fourteen shows."
+          },
+          "who": "quiet-ploen",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอปลดเข็มกลัดจากคอคาร์ดิแกนของตัวเอง ใต้สีเทามีอะไรบางอย่างวิบวับ แล้วเธอก็รีบดึงปิด",
+            "en": "She takes the safety pin from the neck of her own cardigan. Something glitters under the grey. She quickly pulls it shut."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft",
+                "at": 0.5
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "กลัดไว้ก่อนค่ะ อยู่ได้ถึงจบเพลง ...ฉันสัญญา",
+            "en": "This will hold. Till the end of the song. ...I promise."
+          },
+          "who": "quiet-ploen",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เข็มกลัดยังอุ่นอยู่เลย เธอหันไปพับผ้าที่พับแล้ว",
+          "en": "The pin is still warm. She turns away to fold what is folded already."
+        },
+        "options": [
+          {
+            "id": "how-are-you",
+            "label": {
+              "th": "คืนนี้เธอเป็นอะไรหรือเปล่า",
+              "en": "Is something wrong tonight?"
+            },
+            "next": "booth",
+            "reply": {
+              "say": {
+                "th": "(มือหยุด) ...ไม่มีใครเคยถามตอนยังมีเวลาค่ะ",
+                "en": "(her hands stop) ...Nobody ever asks while there’s still time."
+              },
+              "who": "quiet-ploen",
+              "pose": "neutral"
+            },
+            "change": {
+              "thread": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "cold-you",
+            "label": {
+              "th": "แล้วคอเสื้อเธอล่ะ เดี๋ยวก็หนาว",
+              "en": "What about your own collar? You’ll be cold"
+            },
+            "next": "corridor",
+            "reply": {
+              "say": {
+                "th": "ฉันชินค่ะ ...ชินกับหลังเวที มันเย็นตลอด",
+                "en": "I’m used to it. ...It’s always cold behind a stage."
+              },
+              "who": "quiet-ploen",
+              "pose": "neutral"
+            },
+            "change": {
+              "thread": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "tape-me",
+            "label": {
+              "th": "เอากาวร้อนเลยได้ไหม ฉันยอมนอนทั้งชุดนี้",
+              "en": "Could we just use superglue? I’m willing to sleep in it"
+            },
+            "next": "corridor",
+            "reply": {
+              "say": {
+                "th": "(หลุดหัวเราะ เอามือปิดปาก) ...ปีที่สองคุณก็พูดแบบนี้ค่ะ",
+                "en": "(laughs, and covers her mouth) ...You said the same in our second year."
+              },
+              "who": "quiet-ploen",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "show": 2,
+              "thread": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "hem-star",
+          "asset": "prop.cloth-torn",
+          "name": {
+            "th": "ชายกระโปรงของคุณ",
+            "en": "The hem of your costume"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "นิ้วสะดุดปมเล็กๆ ดาวดวงจิ๋วปักด้วยด้ายสีเงิน ทุกชุดในราวมีคนละดวง ดวงของคืนนี้ยังไม่ได้ผูกปม ปลายด้ายห้อยอยู่",
+            "en": "Your fingers find something small: a tiny star sewn in silver thread. Every costume on the rail has one. Tonight’s has no knot yet. The end of the thread hangs loose"
+          },
+          "act": "touch"
+        },
+        {
+          "id": "open-letter",
+          "asset": "prop.envelope-sealed",
+          "name": {
+            "th": "ซองจดหมายใต้กล่องเข็ม",
+            "en": "An envelope under the needle box"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "\"ถึงทุกคน ชุดปีหน้าอยู่ในตู้ เรียงตามเพลงแล้ว ปลาทูน่าอยู่ชั้นล่าง ไม่ต้องตามหานะคะ ฉันว่าคงไม่มีใคร...\" ประโยคจบแค่นั้น",
+            "en": "“To everybody. Next year’s costumes are in the cupboard, in order of the songs. The tuna is on the bottom shelf. You needn’t look for me. I don’t suppose anyone...” The sentence stops there"
+          },
+          "as": "paper",
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "corridor",
+      "name": {
+        "th": "ทางเดินหลังเวที เจ็ดประตู",
+        "en": "The corridor of seven doors"
+      },
+      "backdrop": "backdrop.rainy-dorm-corridor",
+      "lines": [
+        {
+          "say": {
+            "th": "ทางเดินหลังเวทีมีเจ็ดประตู ทุกบานเปิดพร้อมกัน",
+            "en": "There are seven doors backstage. They all open at once."
+          },
+          "stage": {
+            "cut": "blinds",
+            "mood": "night",
+            "music": "action",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "door"
+              },
+              {
+                "id": "door",
+                "at": 0.3
+              },
+              {
+                "id": "slam",
+                "at": 0.6
+              }
+            ],
+            "card": {
+              "th": "4 นาที",
+              "en": "4 minutes"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อยู่นี่เอง! ทำไมไม่อยู่ในสคริปต์! หมุนให้ดูหน่อย ฉันจะตั้งไฟ!",
+            "en": "THERE you are! Why aren’t you in the script? Give me a spin, I need to set the lights!"
+          },
+          "who": "producer-kong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "producer-kong",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "moves": [
+              {
+                "who": "producer-kong",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 110,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 10,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(แนบหลังกับกำแพง) กำแพงนี้สวยดี",
+            "en": "(flat against the wall) I like this wall."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมี้ยว เขายืนแบบนั้นมาสามนาทีแล้ว เพราะ... (เลียอุ้งเท้า) ...ทูน่า",
+            "en": "Meow. That’s three minutes with that wall now. Because... (licks a paw) ...tuna."
+          },
+          "who": "mascot-momo",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mascot-momo",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "sarcastic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงยามทำคนดูเงียบไปทั้งฮอลล์แล้วนะ! เงียบแบบดีหรือเงียบแบบตาย ฉันแยกไม่ออก!",
+            "en": "The guard’s got the whole hall silent! Good silent or dead silent, I can’t tell!"
+          },
+          "who": "producer-kong",
+          "pose": "shocked-rage",
+          "stage": {
+            "music": "tense",
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ก้องยื่นมือจะจับไหล่คุณหมุน ข้างหลังมีเข็มกลัดหนึ่งตัวรับน้ำหนักทั้งโชว์",
+          "en": "Kong reaches out to spin you round by the shoulders. Behind you, one safety pin is holding up the whole show."
+        },
+        "options": [
+          {
+            "id": "back-secret",
+            "label": {
+              "th": "อย่ามองหลัง นั่นคือเซอร์ไพรส์ของอังกอร์",
+              "en": "Don’t look at my back. It’s the surprise for the encore"
+            },
+            "next": "stall",
+            "reply": {
+              "say": {
+                "th": "เซอร์ไพรส์! อยู่ในสคริปต์! (ก้มเขียนลงฝ่ามือ) ตั้งแต่ตอนนี้!",
+                "en": "A surprise! It’s in the script! (writes it on his palm) As of now!"
+              },
+              "who": "producer-kong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "show": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "count-us",
+            "label": {
+              "th": "ก้อง วงเรามีกี่คน นับให้ฟังหน่อย",
+              "en": "Kong. How many of us are there? Count for me"
+            },
+            "next": "stall",
+            "reply": {
+              "say": {
+                "th": "สาม! ...(ยิ้มค้าง) ...ทำไมฉันสั่งข้าวกล่องสี่กล่องทุกคืน",
+                "en": "Three! ...(the grin stays on) ...Then why do I order four dinners every night?"
+              },
+              "who": "producer-kong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "thread": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "zip-truth",
+            "label": {
+              "th": "ซิปมันไม่ขึ้น ขอเวลาอีกห้านาที",
+              "en": "The zip won’t close. I need five more minutes"
+            },
+            "next": "stall",
+            "reply": {
+              "say": {
+                "th": "ซิป. (หายใจเข้า) ซิป! (หายใจออก) ไม่เป็นไร ฉันร้องไห้ในสคริปต์ได้",
+                "en": "Zip. (breathes in) ZIP! (breathes out) It’s fine. I can cry in the script."
+              },
+              "who": "producer-kong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "show": 2
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "producer-kong",
+          "believed": {
+            "next": "stall",
+            "reply": {
+              "say": {
+                "th": "ฉันเชื่อ! ไม่เข้าใจ แต่เชื่อ! ไปดูลุงกัน!",
+                "en": "I believe you! I don’t understand it, but I do! Come and look at the old man!"
+              },
+              "who": "producer-kong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "show": 2
+            }
+          },
+          "doubted": {
+            "next": "stall",
+            "reply": {
+              "say": {
+                "th": "ฟังแล้วฉันปวดท้อง มาข้างเวทีกับฉัน เดี๋ยวนี้",
+                "en": "That gave me a stomach ache. To the wings. With me. Now."
+              },
+              "who": "producer-kong",
+              "pose": "roast-laugh"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "booth",
+      "name": {
+        "th": "ห้องคุมไฟ",
+        "en": "The lighting booth"
+      },
+      "backdrop": "backdrop.cctv-room",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณหลบเข้าห้องแรกที่เปิดได้ ข้างในมีคนนั่งอยู่แล้ว กับรูปถ่ายเต็มผนัง",
+            "en": "You slip through the first door that opens. Somebody is already in there, and the wall is covered with photographs."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "mystery",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "4 นาที",
+              "en": "4 minutes"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปิดประตูด้วยค่ะ.",
+            "en": "Shut the door."
+          },
+          "who": "fan-president-ploy",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "fan-president-ploy",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แฟนคลับเข้ามาในนี้ได้ยังไง",
+            "en": "How did a fan get in here?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ประธานค่ะ. ถือคลิปบอร์ด. ไม่มีใครเคยหยุดคนถือคลิปบอร์ด.",
+            "en": "A president. With a clipboard. Nobody ever stops a clipboard."
+          },
+          "who": "fan-president-ploy",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "fan-president-ploy",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รูปชายกระโปรง 1,284 รูป. ทุกชุดมีดาวหนึ่งดวง. ฝีเข็มเดียวกัน ห้าปี. คำถาม. ใครเย็บคะ",
+            "en": "1,284 photographs of hems. One star on each costume. Five years, and the same hand. Question. Who sews them?"
+          },
+          "who": "fan-president-ploy",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "music": "tense",
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วทำไมในกระเป๋าทุกคน คืนนี้ถึงมีแท่งไฟสีเทา... อุ๊ย. ลบประโยคนั้นค่ะ.",
+            "en": "And why has everybody in the hall got a grey light stick in their bag tonight... Oops. Strike that last sentence."
+          },
+          "who": "fan-president-ploy",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "fast",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สมุดของพลอยเปิดหน้าที่เขียนว่า \"ทฤษฎีคนที่สี่\"",
+          "en": "Ploy’s notebook lies open at a page headed “THE FOURTH PERSON THEORY”."
+        },
+        "options": [
+          {
+            "id": "name-ploen",
+            "label": {
+              "th": "เธอชื่อเพลิน อยู่ห้องเสื้อ สุดทางเดิน",
+              "en": "Her name is Ploen. The wardrobe, end of the corridor"
+            },
+            "next": "stall",
+            "reply": {
+              "say": {
+                "th": "(ปากกาหล่น) ...มีชื่อด้วย ห้าปี เราเรียกเธอว่า \"คุณดาว\"",
+                "en": "(drops her pen) ...She’s got a name. For five years we’ve just called her “Star”."
+              },
+              "who": "fan-president-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "thread": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "why-grey",
+            "label": {
+              "th": "สีเทาเหรอ วงเราไม่มีสีเทา",
+              "en": "Grey? Nobody in the group is grey"
+            },
+            "next": "stall",
+            "reply": {
+              "say": {
+                "th": "ใช่ค่ะ. นั่นแหละประเด็น.",
+                "en": "Correct. That is the point."
+              },
+              "who": "fan-president-ploy",
+              "pose": "neutral"
+            },
+            "change": {
+              "show": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "join-club",
+            "label": {
+              "th": "ขอสมัครเข้าแฟนคลับหน่อย แฟนคลับของคนเย็บ",
+              "en": "I’d like to join your club. The one for whoever sews"
+            },
+            "next": "stall",
+            "reply": {
+              "say": {
+                "th": "กรี๊ดดด!!! สมาชิกหมายเลขแปดพันหนึ่ง!!! ค่าสมัครหกสิบบาทค่ะ.",
+                "en": "AAAAH!!! MEMBER EIGHT THOUSAND AND ONE!!! That will be sixty baht."
+              },
+              "who": "fan-president-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "show": 2,
+              "thread": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "hem-wall",
+          "asset": "prop.pinboard",
+          "name": {
+            "th": "ผนังรูปถ่าย",
+            "en": "The wall of photographs"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 15,
+          "note": {
+            "th": "ด้ายแดงโยงทุกรูปไปที่มุมเดียว รูปเบลอจากโชว์แรก หลังม่านมีเข่าข้างหนึ่งคุกอยู่ บนเข่านั้นเป็นชุดเดียวกับของคุณ",
+            "en": "Red string leads from every picture to one corner: a blurred shot from the first show. Behind the curtain somebody is kneeling. You can see one knee. It is wearing the same costume as you"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "stall",
+      "name": {
+        "th": "ข้างเวที",
+        "en": "In the wings"
+      },
+      "backdrop": "backdrop.concert-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "บนเวทีกว้างสี่สิบเมตร มีลุงยามหนึ่งคน ไฟฉายหนึ่งกระบอก กับเพลงกล่อมเด็กท่อนที่สาม",
+            "en": "On a stage forty metres wide stand one old guard, one torch, and the third verse of a lullaby."
+          },
+          "stage": {
+            "cut": "curtain",
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["pull"],
+            "ms": 4800,
+            "card": {
+              "th": "3 นาที",
+              "en": "3 minutes"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...หลับเถิดหลาน ยามอยู่ตรงนี้ ประตูทุกบาน ปู่ล็อกแล้ว",
+            "en": "...Sleep, little one, the guard is here. Grandpa has locked up every door."
+          },
+          "who": "guard-boonmee",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "guard-boonmee",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แปดพันคนไม่มีใครขยับ บางคนหลับไปแล้ว บางคนโทรหาปู่",
+            "en": "Eight thousand people sit quite still. Some have fallen asleep. Some are ringing their grandfathers."
+          },
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เช็ดตาด้วยสคริปต์) ฉันไม่ได้เขียนอันนี้... ฉันไม่ได้เขียนอะไรที่ดีเท่านี้เลย",
+            "en": "(wiping his eyes on the script) I didn’t write this... I never wrote anything this good."
+          },
+          "who": "producer-kong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "producer-kong",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "sad"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วคนดูก็เริ่มเรียกอังกอร์ เรียกชื่อสามชื่อ ตบมือสี่ครั้ง ทุกครั้งครั้งที่สี่ค้างอยู่ในอากาศ",
+            "en": "Then they begin to call for the encore. Three names. Four claps. Each time the fourth is left hanging in the air."
+          },
+          "stage": {
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "applause"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ทำไมสี่ครั้ง",
+            "en": "Why four?"
+          },
+          "who": "you",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ก้องอ้าปาก แล้วหุบ บนพื้นเวทีมีกากบาทสี่อัน",
+          "en": "Kong opens his mouth and shuts it again. On the floor of the stage there are four crosses."
+        },
+        "options": [
+          {
+            "id": "look-back",
+            "label": {
+              "th": "หันกลับไปมองทางห้องเสื้อ",
+              "en": "Look back towards the wardrobe"
+            },
+            "next": "empty",
+            "reply": {
+              "say": {
+                "th": "ปลายทางเดิน ไฟดวงเดียวดวงนั้นดับลง",
+                "en": "At the end of the corridor the one lamp goes out."
+              }
+            },
+            "change": {
+              "thread": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "boonmee-more",
+            "label": {
+              "th": "ให้ลุงร้องต่ออีกเพลง คนดูรักลุงแล้ว",
+              "en": "Let him do another. They love him"
+            },
+            "next": "empty",
+            "reply": {
+              "say": {
+                "th": "แกเพิ่งขอค่าตัวเป็นปาท่องโก๋! เซ็นแล้ว! เซ็นไปแล้ว!",
+                "en": "He’s asking to be paid in doughnuts! I’ve signed! I’ve already signed!"
+              },
+              "who": "producer-kong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "show": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "kong-contract",
+            "label": {
+              "th": "ก้อง เปิดสัญญาวันแรกของวงซิ มีกี่ลายเซ็น",
+              "en": "Kong, look at the first contract. How many signatures?"
+            },
+            "next": "empty",
+            "reply": {
+              "say": {
+                "th": "(เปิดมือถือ เลื่อน เลื่อน แล้วไม่ยิ้มเป็นครั้งแรก) ...สี่",
+                "en": "(scrolls and scrolls on his phone) ...Four."
+              },
+              "who": "producer-kong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "thread": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "empty",
+      "name": {
+        "th": "ห้องเสื้อ ไฟดับ",
+        "en": "The wardrobe, lights off"
+      },
+      "backdrop": "backdrop.dorm-laundry",
+      "lines": [
+        {
+          "say": {
+            "th": "เครื่องซักผ้าหยุดแล้ว คาร์ดิแกนสีเทาพับวางไว้บนเก้าอี้ พับเรียบมาก",
+            "en": "The washing machine has stopped. The grey cardigan lies on the chair, very neatly folded."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "dark",
+            "music": "sad",
+            "shots": ["pan"],
+            "ms": 4400,
+            "card": {
+              "th": "2 นาที 30 วินาที",
+              "en": "2 minutes 30"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนราว ชุดทุกชุดค่อยๆ หมดแสง ปีกร่วงทีละข้าง ซิปทุกตัวรูดลงเอง เบาๆ เหมือนถอนหายใจ",
+            "en": "On the rail the costumes lose their glow, one after another. A wing drops off. All the zips slide down by themselves, softly, like sighs."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "petals",
+                "power": "soft"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "magic",
+                "power": "soft"
+              }
+            ],
+            "shots": ["sway"]
+          }
+        },
+        {
+          "say": {
+            "th": "(นั่งบนคาร์ดิแกน) เมี้ยว ...เวทมนตร์ไม่เคยอยู่ในคทา ครึ่งนี้ฟรี",
+            "en": "(sitting on the cardigan) Meow. ...The magic was never in the wand. That half’s free."
+          },
+          "who": "mascot-momo",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mascot-momo",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อีกครึ่งล่ะ",
+            "en": "And the other half?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ครึ่งนี้ก็ฟรี ทุกคืนเธอแต่งตัวเสร็จ ยืนรอ แล้วก็มีอะไรขาด แล้วเธอก็คุกเข่าลงเย็บ",
+            "en": "...That’s free, too. Every night she’s dressed and ready. And then something tears, and down she kneels, and sews."
+          },
+          "who": "mascot-momo",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห้าปี ฉันนึกว่าสักคืนจะมีคนถามว่า ใต้คาร์ดิแกนนั่นใส่ชุดอะไร",
+            "en": "Five years. I thought that one night somebody would ask what she’s wearing under that cardigan."
+          },
+          "who": "mascot-momo",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mascot-momo",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บนพื้นมีด้ายสีเงินเส้นหนึ่ง ลากออกไปทางประตู ปลายอีกด้านยังอยู่ที่ชายกระโปรงคุณ",
+          "en": "A silver thread runs across the floor and out of the door. The other end is still in the hem of your costume."
+        },
+        "options": [
+          {
+            "id": "follow-thread",
+            "label": {
+              "th": "วิ่งตามด้าย เปิดหลังก็ช่างมัน",
+              "en": "Run after the thread. Never mind my back"
+            },
+            "next": "parking",
+            "reply": {
+              "say": {
+                "th": "ประตูหลัง ลานจอดรถ วิ่งสิ เมี้ยว!",
+                "en": "The back door! The car park! Run! MEOW!"
+              },
+              "who": "mascot-momo",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "thread": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "grab-mic",
+            "label": {
+              "th": "ฉันวิ่งไม่ทันหรอก แต่ฉันมีลำโพงทั้งฮอลล์",
+              "en": "I’d never catch her. But I’ve got a whole arena full of speakers"
+            },
+            "next": "announce",
+            "reply": {
+              "say": {
+                "th": "ห้องกระจายเสียง ประตูที่หก ...ฉันเปิดให้ก็ได้ ไม่คิดเงิน",
+                "en": "The announcer’s room. Sixth door. ...I’ll even open it for you. No charge."
+              },
+              "who": "mascot-momo",
+              "pose": "neutral"
+            },
+            "change": {
+              "show": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "wear-cardigan",
+            "label": {
+              "th": "หยิบคาร์ดิแกนมาใส่ทับ แล้วเดินตามด้ายไป",
+              "en": "Put the cardigan on over my costume, and follow the thread"
+            },
+            "next": "parking",
+            "reply": {
+              "say": {
+                "th": "(ลงจากเก้าอี้เอง เป็นครั้งแรก) ...ใส่แล้วเหมือนเธอเลย ไม่มีใครมองเห็นสักคน",
+                "en": "(gets off the chair without being asked, for the first time ever) ...Just like her. Now nobody can see you, either."
+              },
+              "who": "mascot-momo",
+              "pose": "neutral"
+            },
+            "change": {
+              "thread": 4
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "parking",
+      "name": {
+        "th": "ลานจอดรถ ประตูหลัง",
+        "en": "The car park, back door"
+      },
+      "backdrop": "backdrop.basement-parking",
+      "lines": [
+        {
+          "say": {
+            "th": "ด้ายสิ้นสุดที่กระเป๋าเดินทางใบเล็ก เธอยืนอยู่ใต้ไฟกะพริบ ไม่มีคาร์ดิแกน ชุดของเธอคือชุดเดียวกับของคุณ สีเดียวกัน ใหม่เอี่ยม",
+            "en": "The thread ends at a small suitcase. She stands under a flickering lamp, without her cardigan. Her costume is the same as yours, the same colour, as good as new."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "dark",
+            "music": "sad",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ],
+            "effects": [
+              {
+                "id": "flicker",
+                "power": "soft"
+              }
+            ],
+            "ms": 5200,
+            "card": {
+              "th": "2 นาที",
+              "en": "2 minutes"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ฉันผูกปมสุดท้ายไม่ได้ค่ะ ผูกแล้วมันจบ เลยปล่อยไว้ ขอโทษนะคะเรื่องซิป",
+            "en": "...I couldn’t tie the last knot. If I tied it, it would be over. So I left it. I’m sorry about your zip."
+          },
+          "who": "quiet-ploen",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "quiet-ploen",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ถือดอกไม้ที่คนดูโยนให้) คุณเพลินครับ ลุงเปิดประตูให้ไม่ได้ บัญชีบอกว่าผู้มาเยือนต้องมีคนมาส่ง",
+            "en": "(his arms full of flowers from the crowd) Miss Ploen, I can’t open the gate. The rules say that a visitor must be seen off by somebody."
+          },
+          "who": "guard-boonmee",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "guard-boonmee",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วสองร้อยสิบสี่คืน ก็ไม่เคยมีใครมาส่งเลยครับ ลุงเลยแกล้งเป็นคนนั้นมาตลอด",
+            "en": "And in two hundred and fourteen nights nobody ever came. So I always pretended to be the one."
+          },
+          "who": "guard-boonmee",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยิ้มนิดเดียว) ...ลุงโบกมือให้ทุกคืนเลยค่ะ",
+            "en": "(the smallest smile) ...He waves. Every night."
+          },
+          "who": "quiet-ploen",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "sound": "sniffle",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไกลๆ เสียงแปดพันคนตบมือ สี่ครั้ง",
+          "en": "Far away eight thousand people clap. Four times."
+        },
+        "options": [
+          {
+            "id": "came-not-to-see-off",
+            "label": {
+              "th": "ฉันไม่ได้มาส่ง ฉันมาถามว่าทำไมใส่ชุดอยู่ข้างใต้",
+              "en": "I haven’t come to see you off. I came to ask why you wear it underneath"
+            },
+            "next": "knot",
+            "reply": {
+              "say": {
+                "th": "...เผื่อค่ะ (น้ำตาหยดลงบนเลื่อม) ทุกคืนเลย แค่เผื่อ",
+                "en": "...In case. (a tear falls on the sequins) Every night. Just in case."
+              },
+              "who": "quiet-ploen",
+              "pose": "neutral"
+            },
+            "change": {
+              "thread": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "five-years-sorry",
+            "label": {
+              "th": "ฉันไม่เคยถามเลย ห้าปี ขอโทษนะ",
+              "en": "I never asked. Five years. I’m sorry"
+            },
+            "next": "knot",
+            "reply": {
+              "say": {
+                "th": "คุณเคยถามค่ะ ปีแรก \"ใครเห็นรองเท้าฉันบ้าง\" ...ฉันดีใจมาก",
+                "en": "You did once. In our first year. “Has anybody seen my shoes?” ...I was so pleased."
+              },
+              "who": "quiet-ploen",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "thread": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "show-back",
+            "label": {
+              "th": "หันหลังให้ดู \"ดูสิ ไม่มีเธอ ฉันโป๊อยู่ครึ่งหลัง\"",
+              "en": "Turn round. “Look. Without you I’m half a back short of a costume”"
+            },
+            "next": "knot",
+            "reply": {
+              "say": {
+                "th": "(มือขยับไปจับเข็มเองแล้ว) ...ขยับมาในแสงหน่อยค่ะ",
+                "en": "(her hand has already gone for the needle) ...Come into the light a bit."
+              },
+              "who": "quiet-ploen",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "thread": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "announce",
+      "name": {
+        "th": "ห้องกระจายเสียง",
+        "en": "The announcer’s room"
+      },
+      "backdrop": "backdrop.radio-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้องเล็กเท่าตู้ มีไมค์หนึ่งตัว ปุ่มสองปุ่ม ปุ่มหนึ่งเขียนว่า \"หลังเวที\" อีกปุ่มตัวหนังสือลอกหมดแล้ว",
+            "en": "A room the size of a cupboard. One microphone, two buttons. One says “Backstage”. The writing on the other has worn off."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "dark",
+            "music": "tense",
+            "shots": ["hand"],
+            "card": {
+              "th": "2 นาที",
+              "en": "2 minutes"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปุ่มซ้าย... หรือขวานะ เมี้ยว",
+            "en": "The left one... or was it the right. Meow."
+          },
+          "who": "mascot-momo",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mascot-momo",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "mutter"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เพลิน ได้ยินไหม",
+            "en": "Ploen? Can you hear me?"
+          },
+          "who": "you",
+          "stage": {
+            "sounds": [
+              {
+                "id": "static"
+              }
+            ],
+            "voice": {
+              "through": "hall",
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงคุณดังก้องไปทั้งฮอลล์ แปดพันคนเงียบกริบ",
+            "en": "Your voice booms through the entire arena. Eight thousand people fall silent."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "trombone"
+              }
+            ],
+            "effects": [],
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "นั่นปุ่มคนดู! ปุ่มคนดู! ...อยู่ในสคริปต์! พูดต่อเลย!",
+            "en": "That’s the AUDIENCE button! The AUDIENCE! ...It’s in the script! Keep going!"
+          },
+          "who": "producer-kong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "producer-kong",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ...ประตูหลังก็มีลำโพงนะ เธอก็ได้ยิน",
+            "en": "(whispers) ...There’s a speaker at the back door, too. She can hear you."
+          },
+          "who": "mascot-momo",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "mascot-momo",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไฟแดงบนไมค์ยังติดอยู่",
+          "en": "The red light on the microphone is still on."
+        },
+        "options": [
+          {
+            "id": "all-tears",
+            "label": {
+              "th": "ทุกชุดที่พวกเธอเคยเห็น ขาดมาแล้วทั้งนั้น มีคนคนหนึ่งคุกเข่าเย็บมันทุกคืน",
+              "en": "Every costume you ever saw had torn. One person knelt down and sewed it, every night"
+            },
+            "next": "knot",
+            "reply": {
+              "say": {
+                "th": "ในฮอลล์ไม่มีเสียงเลย แล้วใครสักคนแถวหน้าก็พูดเบาๆ ว่า \"รู้แล้วค่ะ.\"",
+                "en": "The arena is silent. Then somebody in the front row says, quite softly: “We know.”"
+              }
+            },
+            "change": {
+              "thread": 4,
+              "show": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "lost-property",
+            "label": {
+              "th": "ประกาศของหาย สมาชิกหนึ่งคน สูงเท่าฉัน ใส่คาร์ดิแกนสีเทา",
+              "en": "Lost property. One member of the group. My height, grey cardigan"
+            },
+            "next": "knot",
+            "reply": {
+              "say": {
+                "th": "(วิทยุซ่า) เจอแล้วครับ! อยู่ที่ประตูหลัง! ถือกระเป๋าด้วยครับ!",
+                "en": "(crackling over the radio) Found her! At the back gate! With a suitcase!"
+              },
+              "who": "guard-boonmee",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "thread": 2,
+              "show": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "my-back",
+            "label": {
+              "th": "หลังฉันเปิดอยู่ เปิดมาตั้งแต่เพลงสุดท้าย แล้วคนที่ปิดให้ได้กำลังจะไป",
+              "en": "My back’s open. It has been since the last song. And the one who can close it is leaving"
+            },
+            "next": "knot",
+            "reply": {
+              "say": {
+                "th": "(เสียงเบาลง) ...อันนี้ฉันเขียนไม่ได้ พูดต่อเถอะ",
+                "en": "(quietly) ...I couldn’t have written that. Go on."
+              },
+              "who": "producer-kong",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "thread": 2,
+              "show": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "producer-kong",
+          "believed": {
+            "next": "knot",
+            "reply": {
+              "say": {
+                "th": "ที่ประตูหลัง กระเป๋าเดินทางใบเล็กถูกวางลงบนพื้น",
+                "en": "At the back gate, a small suitcase is put down on the ground."
+              }
+            },
+            "change": {
+              "thread": 4
+            }
+          },
+          "doubted": {
+            "next": "knot",
+            "reply": {
+              "say": {
+                "th": "คนดูปรบมือให้งงๆ แต่ที่ประตูหลังมีเสียงฝีเท้า กำลังเดินกลับมา",
+                "en": "The crowd claps, rather puzzled. But at the back gate there are footsteps, coming back."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "knot",
+      "name": {
+        "th": "หลังม่าน",
+        "en": "Behind the curtain"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังม่าน ห่างจากแสงสามก้าว เธอคุกเข่าลงที่ชายกระโปรงคุณ เหมือนสองร้อยสิบสี่คืนที่ผ่านมา",
+            "en": "Behind the curtain, three steps from the light, she kneels down at your hem, as on two hundred and fourteen nights before."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "dark",
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 4800,
+            "card": {
+              "th": "1 นาที",
+              "en": "1 minute"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกดวงฉันอธิษฐานเหมือนกันค่ะ \"อยู่ให้ถึงจบเพลงนะ\"",
+            "en": "I make the same wish on every star. “Hold on till the end of the song.”"
+          },
+          "who": "quiet-ploen",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "quiet-ploen",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วของเธอเองล่ะ มีดาวไหม",
+            "en": "And yours? Has yours got a star?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ก้มดูชายกระโปรงตัวเอง) ...ชุดฉันไม่เคยขาดเลยค่ะ ไม่เคยได้ใช้",
+            "en": "(looks down at her own hem) ...Mine never tore. It never got the chance."
+          },
+          "who": "quiet-ploen",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้าฉันออกไปยืนตรงนั้น... แล้วถ้ามีอะไรขาดล่ะคะ ใครจะซ่อม",
+            "en": "If I go and stand out there... and something tears... who’s going to mend it?"
+          },
+          "who": "quiet-ploen",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอถือปลายด้ายสองข้างไว้ ยังไม่ผูก",
+          "en": "She is holding both ends of the thread. She has not tied it."
+        },
+        "options": [
+          {
+            "id": "let-it-tear",
+            "label": {
+              "th": "ก็ให้มันขาดกลางเวทีไปเลย เราคุกเข่าซ่อมด้วยกันตรงนั้น",
+              "en": "Then let it tear in the middle of the stage. We’ll kneel down and mend it there, together"
+            },
+            "next": "curtain",
+            "reply": {
+              "say": {
+                "th": "(ผูกปม ซิปวิ่งขึ้นจนสุดเอง) ...คนดูจะเห็นนะคะ ...อ๋อ ให้เห็น",
+                "en": "(ties the knot. Your zip runs up to the top all by itself) ...But they’d see. ...Oh. Let them see."
+              },
+              "who": "quiet-ploen",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "thread": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "what-want",
+            "label": {
+              "th": "เธออยากออกไปไหม ไม่อยากก็ได้นะ ฉันแค่อยากรู้",
+              "en": "Do you want to? You don’t have to. I’d just like to know"
+            },
+            "next": "curtain",
+            "reply": {
+              "say": {
+                "th": "(คิดนานมาก ผูกปมช้าๆ) ...ไม่เคยมีใครให้เลือกค่ะ ขอคิดสิบวินาที",
+                "en": "(thinks for a long time, tying the knot slowly) ...Nobody ever gave me the choice. May I have ten seconds?"
+              },
+              "who": "quiet-ploen",
+              "pose": "neutral"
+            },
+            "change": {
+              "thread": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "teach-star",
+            "label": {
+              "th": "สอนฉันเย็บดาว ฉันจะเย็บให้เธอเอง",
+              "en": "Teach me the star. I’ll sew yours"
+            },
+            "next": "curtain",
+            "reply": {
+              "say": {
+                "th": "(จับมือคุณปัก แล้วผูกปมให้ ซิปขึ้นจนสุด) ...ขอโทษนะคะ ดาวของคุณเหมือนกุ้ง",
+                "en": "(guides your hand, then ties your knot. The zip runs all the way up) ...I’m sorry. Your star looks like a prawn."
+              },
+              "who": "quiet-ploen",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "thread": 2,
+              "show": 2
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "quiet-ploen",
+          "believed": {
+            "next": "curtain",
+            "reply": {
+              "say": {
+                "th": "(ผูกปม) ...ค่ะ (ซิปหลังคุณวิ่งขึ้นจนสุด เสียงเหมือนใครหัวเราะเบาๆ)",
+                "en": "(ties the knot) ...Yes. (your zip runs up to the top. It sounds a little like laughing)"
+              },
+              "who": "quiet-ploen",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "thread": 4
+            }
+          },
+          "doubted": {
+            "next": "curtain",
+            "reply": {
+              "say": {
+                "th": "(ผูกปมให้คุณ เงียบๆ) ...ขึ้นแล้วค่ะ ไปเถอะ เขารอคุณอยู่",
+                "en": "(ties your knot without a word) ...There. It’s up. Go on. They’re waiting for you."
+              },
+              "who": "quiet-ploen",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "curtain",
+      "name": {
+        "th": "อังกอร์",
+        "en": "The encore"
+      },
+      "backdrop": "backdrop.concert-stage",
+      "lines": [
+        {
+          "say": {
+            "th": "ม่านขยับ แต่เวทียังมืด ทั้งฮอลล์มืด ไม่มีใครเรียกชื่อใครเลย",
+            "en": "The curtain stirs. But the stage is dark, and so is the hall. Nobody is calling any name."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "dark",
+            "music": "tense",
+            "shots": ["rise"],
+            "card": {
+              "th": "0 นาที",
+              "en": "0 minutes"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟไปไหน! ไฟไม่อยู่ในสคริปต์! ไม่มีไฟไม่อยู่ในสคริปต์!",
+            "en": "Where are the lights? This isn’t in the script! NO LIGHTS isn’t in the script!"
+          },
+          "who": "producer-kong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "producer-kong",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงเดียวในความมืด) พร้อมนะคะทุกคน. ...สีที่ไม่มีใครใช้.",
+            "en": "(one voice in the dark) Ready, everybody. ...The colour nobody uses."
+          },
+          "who": "fan-president-ploy",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "fan-president-ploy",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แท่งไฟดวงหนึ่งสว่างขึ้น สีเทาอ่อนๆ แล้วอีกดวง แล้วแปดพันดวง ทั้งฮอลล์เป็นสีเดียวกับคาร์ดิแกนตัวนั้น",
+            "en": "One light comes on, pale grey. Then another. Then eight thousand. The whole arena turns the colour of that cardigan."
+          },
+          "stage": {
+            "mood": "dream",
+            "music": "romantic",
+            "effects": [
+              {
+                "id": "stars"
+              }
+            ],
+            "shots": ["pull"],
+            "ms": 6000
+          }
+        },
+        {
+          "say": {
+            "th": "(จับชายแขนเสื้อคุณแน่น) ...นั่น... ของใครคะ",
+            "en": "(holding tight to your sleeve) ...Those... Who are they for?"
+          },
+          "who": "quiet-ploen",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "quiet-ploen",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แปดพันคนตบมือ สาม... แล้วครั้งที่สี่ค้างไว้ รอ",
+          "en": "Eight thousand people clap: three times. They hold the fourth, and wait."
+        },
+        "options": [
+          {
+            "id": "pin-her",
+            "label": {
+              "th": "เอาเข็มกลัดกลัดดาวไว้ที่อกเธอ แล้วพาไปยืนบนกากบาทที่สี่",
+              "en": "Pin a star to her chest with her own safety pin, and lead her to the fourth cross"
+            },
+            "next": "after",
+            "reply": {
+              "say": {
+                "th": "(มองพื้น) ...พอดีเท้าเลยค่ะ",
+                "en": "(looks down) ...It’s exactly my size."
+              },
+              "who": "quiet-ploen",
+              "pose": "neutral"
+            },
+            "change": {
+              "thread": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["floor-cross"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "walk-hand",
+            "label": {
+              "th": "จูงมือเธอเดินออกไป ถอยหลังก็ได้ ท่านี้ฉันถนัด",
+              "en": "Take her hand and walk out. Backwards, if she likes. I’m good at it"
+            },
+            "next": "after",
+            "reply": {
+              "say": {
+                "th": "(เดินถอยหลังตามคุณ หัวเราะทั้งน้ำตา) ...เหมือนปูเลยค่ะ",
+                "en": "(walking out backwards with you, laughing and crying) ...Like a pair of crabs."
+              },
+              "who": "quiet-ploen",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "thread": 2,
+              "show": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "light-to-her",
+            "label": {
+              "th": "ตะโกนไปที่ห้องคุมไฟ \"ไม่ต้องให้เธอออกมา ส่องไฟเข้าไป!\"",
+              "en": "Shout to the lighting booth: “She needn’t come out. Turn the light INTO the wings!”"
+            },
+            "next": "after",
+            "reply": {
+              "say": {
+                "th": "กรี๊ดดดด!!! สปอตไลต์หมายเลขหนึ่ง!!! หันเข้าหลังเวที!!!",
+                "en": "AAAAAH!!! SPOTLIGHT NUMBER ONE!!! TURN ROUND!!!"
+              },
+              "who": "fan-president-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "show": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "go-alone",
+            "label": {
+              "th": "ออกไปร้องให้จบก่อน เดี๋ยวค่อยกลับมาหาเธอ",
+              "en": "Go out and finish the song first. Then come back for her"
+            },
+            "next": "after",
+            "reply": {
+              "say": {
+                "th": "ค่ะ... ไปเถอะค่ะ ชุดอยู่ได้ถึงจบเพลง",
+                "en": "Yes... You go. It’ll hold till the end of the song."
+              },
+              "who": "quiet-ploen",
+              "pose": "neutral"
+            },
+            "change": {
+              "thread": -6
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "after",
+      "name": {
+        "th": "หลังโชว์ ห้องเสื้อ",
+        "en": "After the show, in the wardrobe"
+      },
+      "backdrop": "backdrop.dorm-laundry",
+      "lines": [
+        {
+          "say": {
+            "th": "เที่ยงคืน เครื่องซักผ้าหมุนอยู่ คาร์ดิแกนสีเทาแขวนอยู่บนตะขอ ห้องเล็กเท่าเดิม แต่คืนนี้คนเต็ม",
+            "en": "Midnight. The washing machine is going round. The grey cardigan hangs on a hook. The room is as small as ever, and tonight it is full."
+          },
+          "stage": {
+            "cut": "iris",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "bubbles",
+                "power": "soft"
+              }
+            ],
+            "ms": 4600,
+            "card": {
+              "th": "00:10 น.",
+              "en": "00:10"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันเขียนสคริปต์ใหม่แล้ว หน้าแรกหน้าเดียว (ยื่นให้ มีแต่ช่องว่าง) ...ปีหน้าพวกเธอเขียนเอง",
+            "en": "I’ve written a new script. It’s one page. (holds it out. It is blank) ...You write next year’s."
+          },
+          "who": "producer-kong",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "producer-kong",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงแก้บัญชีแล้วครับ ย้ายหนึ่งชื่อ จากหน้าผู้มาเยือน ไปหน้าแรก",
+            "en": "I have corrected my list. One name goes from Visitors to page one."
+          },
+          "who": "guard-boonmee",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "guard-boonmee",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมี้ยว ...ฉันไม่ได้ซึ้งนะ ฝุ่นผ้า",
+            "en": "Meow. ...I’m not touched. It’s the lint."
+          },
+          "who": "mascot-momo",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mascot-momo",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "sound": "sniffle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณคะ... (ชี้ที่หลังคุณ) ...ซิปลงมาอีกแล้วค่ะ",
+            "en": "Excuse me... (points at your back) ...It’s come down again."
+          },
+          "who": "quiet-ploen",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "playful",
+            "stand": [
+              {
+                "who": "quiet-ploen",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บนโต๊ะมีเข็มสองเล่ม เธอสนด้ายไว้ให้แล้วทั้งคู่",
+          "en": "There are two needles on the table. She has threaded both."
+        },
+        "options": [
+          {
+            "id": "take-needle",
+            "label": {
+              "th": "หยิบเล่มที่สอง \"คืนนี้ฉันคุกเข่าเอง\"",
+              "en": "Take the second needle. “Tonight I’ll do the kneeling”"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(นั่งลงบนเก้าอี้ เหมือนไม่เคยนั่งมาก่อน) ...นั่งแบบนี้ เห็นห้องอีกมุมเลยค่ะ",
+                "en": "(sits down on the chair as if she had never sat on one) ...The room looks quite different from up here."
+              },
+              "who": "quiet-ploen",
+              "pose": "neutral"
+            },
+            "change": {
+              "thread": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "open-back",
+            "label": {
+              "th": "ปล่อยไว้แบบนี้แหละ พรุ่งนี้ขายเป็นแฟชั่นเปิดหลัง",
+              "en": "Leave it. We’ll sell it tomorrow as open-back fashion"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(โผล่จากตะกร้าผ้า) จองแปดพันตัวค่ะ!!!",
+                "en": "(out of the laundry basket) EIGHT THOUSAND, PLEASE!!!"
+              },
+              "who": "fan-president-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "show": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "boonmee-solo",
+            "label": {
+              "th": "ปีหน้าให้ลุงบุญมีร้องเปิด ฉันจะยืนเฝ้าประตูแทน",
+              "en": "Next year Uncle Boonmee opens the show. I’ll mind the door"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ชื่อคุณไม่มีในบัญชียามครับ ...เดี๋ยวลุงเขียนให้",
+                "en": "You aren’t on the guards’ list. ...I’ll put you down."
+              },
+              "who": "guard-boonmee",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "show": 4
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s01-anime-isekai",
+  "cover": {
+    "who": "fan-president-ploy",
+    "backdrop": "backdrop.concert-stage"
+  },
+  "endings": [
+    {
+      "id": "fourth-cross",
+      "title": {
+        "th": "กากบาทที่สี่",
+        "en": "The Fourth Cross"
+      },
+      "text": {
+        "th": "เพลงนั้นมีท่อนที่ไม่เคยมีใครร้อง ทุกคนนึกว่าเป็นดนตรีคั่น มันเว้นไว้ให้เธอตั้งแต่ปีแรก เสียงเธอเบามาก แปดพันคนเลยต้องเงียบเพื่อจะฟัง เช้าวันต่อมา กากบาทอันที่สี่มีรอยรองเท้า",
+        "en": "There was always a passage in that song where nobody sang. People took it for an interlude. It had been left open for her since the first year. Her voice is very low, so eight thousand people have to be quiet to hear it. Next morning the fourth cross has a shoe mark on it."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(เสียงเบามาก) ...หนึ่ง สอง สาม...",
+            "en": "(very softly) ...One, two, three..."
+          },
+          "who": "quiet-ploen",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dream",
+            "music": "romantic",
+            "stand": [
+              {
+                "who": "quiet-ploen",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แปดพันคนตบมือครั้งที่สี่",
+            "en": "Eight thousand people clap the fourth."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "strong"
+              }
+            ],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "strong"
+              }
+            ],
+            "shots": ["rise"],
+            "ms": 4400
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["pin-her"]
+      },
+      "backdrop": "backdrop.concert-stage"
+    },
+    {
+      "id": "light-turns",
+      "title": {
+        "th": "ไฟหันกลับ",
+        "en": "The Light Turns Round"
+      },
+      "text": {
+        "th": "เธอคิดอยู่สิบวินาที แล้วตอบว่าไม่ เธอชอบห้องเล็กห้องนั้นจริงๆ แค่ไม่ชอบที่ไม่มีใครรู้ ตั้งแต่นั้นอังกอร์ทุกครั้งสปอตไลต์จะหันเข้าหลังเวทีหนึ่งนาที ให้คนเย็บ คนยกของ คนต้มกาแฟ โบกมือ",
+        "en": "She thinks for ten seconds and says no. She really does like that small room. She only minded that nobody knew. Ever since, at each encore, the spotlight turns round for one minute, into the wings, and those who sew, carry and make the coffee wave back."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(โบกมือ ในมือยังถือเข็ม) ...แสบตาจังค่ะ",
+            "en": "(waving, needle still in hand) ...It’s so BRIGHT."
+          },
+          "who": "quiet-ploen",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "chill",
+            "effects": [
+              {
+                "id": "spot"
+              }
+            ],
+            "stand": [
+              {
+                "who": "quiet-ploen",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "sound": "giggle"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["light-to-her"]
+      },
+      "backdrop": "backdrop.concert-stage"
+    },
+    {
+      "id": "boonmee-tour",
+      "title": {
+        "th": "ทัวร์ปู่ล็อกแล้ว",
+        "en": "The “Grandpa Has Locked Up” Tour"
+      },
+      "text": {
+        "th": "เพลงกล่อมของลุงบุญมีขึ้นอันดับหนึ่ง คนทั้งประเทศหลับสนิทเป็นครั้งแรกในรอบหลายปี คอนเสิร์ตเดี่ยวของเขาขายบัตรหมดในสองนาที เขาขึ้นเวทีสายหนึ่งชั่วโมง เพราะไม่มีชื่อตัวเองในบัญชี",
+        "en": "Uncle Boonmee’s lullaby goes to number one. The country sleeps properly for the first time in years. His solo concert sells out in two minutes. He is an hour late for it, because his own name is not on the list."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "(ยืนอยู่หน้าประตูตัวเอง) ขอโทษครับ... ลุงเป็นศิลปินครับ",
+            "en": "(at his own stage door) Excuse me... I’m the artist."
+          },
+          "who": "guard-boonmee",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "night",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "guard-boonmee",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "show",
+            "min": 10
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.stairwell-night"
+    },
+    {
+      "id": "needle-two",
+      "title": {
+        "th": "เข็มเล่มที่สอง",
+        "en": "The Second Needle"
+      },
+      "text": {
+        "th": "หลังทุกโชว์ คุณนั่งพื้นห้องเสื้อ เย็บดาว ดวงแรกเหมือนกุ้ง ดวงที่ยี่สิบเหมือนกุ้งที่มีความมั่นใจ เพลินใส่มันขึ้นเวทีคืนเปิดทัวร์ ชุดเธอขาดกลางเพลงที่สอง ทั้งวงคุกเข่าลงพร้อมกัน คนดูร้องต่อให้จนจบ",
+        "en": "After each show you sit on the wardrobe floor and sew stars. The first looks like a prawn. The twentieth looks like a confident prawn. Ploen wears it on the opening night of the tour. In the second song her dress tears. The whole group kneels down at once, and the audience sings on until it is mended."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(มองดาวที่ชายกระโปรง) ...กุ้งตัวนี้อยู่ถึงจบเพลงเลยค่ะ",
+            "en": "(looking at the star on her hem) ...This prawn held right to the end."
+          },
+          "who": "quiet-ploen",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "chill",
+            "stand": [
+              {
+                "who": "quiet-ploen",
+                "spot": "centre"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "thread",
+            "min": 10
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.dorm-laundry"
+    },
+    {
+      "id": "prawn-star",
+      "title": {
+        "th": "ดาวดวงแรกของคุณ",
+        "en": "Your First Star"
+      },
+      "text": {
+        "th": "เธอไปตอนตีหนึ่ง ทั้งที่ชื่ออยู่หน้าแรกแล้ว ลุงบุญมีโบกมือ คราวนี้คุณยืนโบกอยู่ข้างๆ เขา ชุดปีหน้าเรียงอยู่ในตู้ตามเพลงครบทุกชุด คุณนั่งเย็บดวงที่หายไปเอง เจ็ดชั่วโมง มันเบี้ยวมาก แต่ซิปขึ้น",
+        "en": "She leaves at one in the morning, though her name is on page one now. Uncle Boonmee waves, and this time you stand next to him and wave as well. Next year’s costumes hang in the cupboard, in order of the songs. You sit down and sew the missing star yourself. It takes seven hours. It is crooked. But the zip closes."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(กระซิบกับชายกระโปรง) อยู่ให้ถึงจบเพลงนะ",
+            "en": "(whispering to the hem) Hold on till the end of the song."
+          },
+          "who": "you",
+          "stage": {
+            "mood": "dawn",
+            "music": "quiet",
+            "shots": ["pull"],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.dorm-laundry"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "แปลงร่าง",
+        "en": "transform"
+      },
+      {
+        "th": "เวทมนตร์",
+        "en": "magic"
+      },
+      {
+        "th": "แฟนคลับ",
+        "en": "fan club"
+      },
+      {
+        "th": "เซอร์ไพรส์",
+        "en": "surprise"
+      },
+      {
+        "th": "อังกอร์",
+        "en": "encore"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ซิป",
+        "en": "zip"
+      },
+      {
+        "th": "ติด",
+        "en": "stuck"
+      },
+      {
+        "th": "พัง",
+        "en": "broken"
+      },
+      {
+        "th": "ลิปซิงก์",
+        "en": "lip-sync"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "fourth-cross": {
+      "th": "นับอะไรบางอย่างบนพื้นเวที ตั้งแต่ก่อนม่านปิด",
+      "en": "Count something on the floor before the curtain falls"
+    },
+    "light-turns": {
+      "th": "ไม่ใช่ทุกคนที่อยากออกไปหาแสง",
+      "en": "Not everybody wants to walk out into the light"
+    },
+    "boonmee-tour": {
+      "th": "ปล่อยให้คนที่ไม่มีใครมองขึ้นไปถือไฟฉาย",
+      "en": "Give a torch to a man nobody looks at"
+    },
+    "needle-two": {
+      "th": "ถามเธอ แล้วก็อยู่ฟังคำตอบ",
+      "en": "Ask her, and stay for the answer"
+    },
+    "prawn-star": {
+      "th": "บางเรื่องถามช้าไปหนึ่งเพลง",
+      "en": "Some questions come one song too late"
+    }
+  },
+  "leadsTo": {
+    "id": "s10-reunion-karaoke-star",
+    "line": {
+      "th": "ในกล่องจดหมายแฟนคลับมีบัตรเชิญงานเลี้ยงรุ่นของคุณเอง ลายมือที่คุณจำได้ เขียนว่า \"ขอเพลงแรกที่เธอเคยร้องให้ฉันฟัง\"",
+      "en": "In the fan mail is an invitation to your own class reunion, in a hand you know. “Please sing the first song you ever sang to me”"
+    }
+  }
+}

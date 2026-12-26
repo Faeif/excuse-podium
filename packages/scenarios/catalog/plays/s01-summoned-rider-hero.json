@@ -1,0 +1,3002 @@
+{
+  "title": {
+    "th": "ต่างโลกเรียกผู้กล้า แต่ดันได้ไรเดอร์ส่งข้าว",
+    "en": "Summoned as the Hero, Still Holding Someone’s Dinner"
+  },
+  "tagline": {
+    "th": "ในกระเป๋ามีข้าวสองกล่อง กับคนหิวหนึ่งคนที่ไม่ยอมบอกว่าหิว",
+    "en": "Two boxes in the bag, and one hungry person who will not say so"
+  },
+  "synopsis": {
+    "th": "คุณกำลังไปส่งกะเพราสองกล่อง แล้ววงเวทก็ดูดคุณเข้าวัง ทั้งท้องพระโรงเชื่อว่ากระเป๋าส่งอาหารคือหีบศักดิ์สิทธิ์ แต่ลูกค้ายังทักมาเรื่อยๆ และจุดส่งอยู่ในวังนี้เอง",
+    "en": "You were delivering two boxes of basil rice when a magic circle swallowed you. The court thinks your bag is a holy chest. But your customer keeps texting, and the address is somewhere in this castle."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "king-rachan",
+      "name": {
+        "th": "ราชาราชันย์ที่สิบสาม",
+        "en": "King Rachan XIII"
+      },
+      "portrait": "cast.fantasy-throne.king.neutral",
+      "about": {
+        "th": "ราชาแห่งโคมทอง ใจดี ขี้เกรงใจ พูดคำโบราณปนสแลงเก่าที่จำมาจากผู้กล้าแต่ละรุ่น ลงท้ายว่า \"ประการฉะนี้แล\"",
+        "en": "King of the Golden Lantern. Kind, shy of bothering anyone, mixes grand old words with slang that every past hero left behind"
+      },
+      "secret": {
+        "th": "ซ่อนอะไรบางอย่างไว้ในแขนเสื้อ และไม่ได้กินข้าวกับใครมาสิบสามปี",
+        "en": "Hides something in his sleeve, and has not shared a meal with anyone for thirteen years"
+      }
+    },
+    {
+      "id": "squire-pon",
+      "name": {
+        "th": "ลุงพล คลังเสบียง",
+        "en": "Uncle Pon of the Stores"
+      },
+      "portrait": "cast.fantasy-throne.pawn-uncle.neutral",
+      "about": {
+        "th": "คนเฝ้าคลังเสบียงวัง ถือลูกคิดกับบัญชีติดมือ จมูกดีกว่าหมาวัง หิวตลอดเวลาแต่ไม่เคยขอตรงๆ",
+        "en": "Keeper of the castle stores. Never without his abacus and ledger. A better nose than the royal hounds. Always hungry, never asks outright"
+      },
+      "secret": {
+        "th": "จดไว้ทุกคืนว่าอาหารของราชากลับมากี่จาน",
+        "en": "Writes down every night how many of the king’s dishes come back"
+      }
+    },
+    {
+      "id": "mage-ornin",
+      "name": {
+        "th": "อรนิล จอมเวทหลวง",
+        "en": "Ornin the Court Mage"
+      },
+      "portrait": "cast.fantasy-throne.mage.neutral",
+      "about": {
+        "th": "จอมเวทที่เปิดวงเวทเก่ง แต่กลัวรายงานงบประมาณมากกว่ามังกร พูดเร็ว ตกใจง่าย",
+        "en": "Opens portals with ease and fears budget reports more than dragons. Talks fast, startles faster"
+      },
+      "secret": {
+        "th": "รู้ว่าสงครามจบไปนานแล้ว แต่ไม่กล้าถามว่าแล้วเราจะเรียกผู้กล้ามาทำไม",
+        "en": "Knows the war is long over, and has never dared to ask what the heroes are for"
+      }
+    },
+    {
+      "id": "cook-singkhon",
+      "name": {
+        "th": "พ่อครัวใหญ่สิงขร",
+        "en": "Master Cook Singkhon"
+      },
+      "portrait": "character.chef",
+      "about": {
+        "th": "หัวหน้าห้องเครื่อง หน้าดุ กอดอก พูดน้อย ทำสิบสามจานทุกคืนไม่เคยขาด",
+        "en": "Head of the royal kitchen. Stern, arms folded, few words, thirteen dishes every night without fail"
+      },
+      "secret": {
+        "th": "เชื่อว่าราชาเกลียดฝีมือเขา",
+        "en": "Believes the king cannot stand his cooking"
+      }
+    },
+    {
+      "id": "lady-protocol",
+      "name": {
+        "th": "ท่านหญิงมารยาตรี",
+        "en": "Lady Mannerly"
+      },
+      "portrait": "character.teacher",
+      "about": {
+        "th": "ผู้คุมระเบียบโต๊ะเสวย วัดทุกอย่างด้วยไม้บรรทัด แม้แต่ระยะห่างของความหวังดี",
+        "en": "Guardian of table manners. Measures everything with her ruler, kindness included"
+      },
+      "secret": {
+        "th": "กฎที่เธอรัก เธอเขียนเองคืนที่ราชาป่วยเพราะอาหารบูด",
+        "en": "She wrote her beloved rules herself, the night the king fell ill from bad food"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "faith",
+      "label": {
+        "th": "ศรัทธาในผู้กล้า",
+        "en": "Faith in the hero"
+      },
+      "start": 0,
+      "goal": 6,
+      "look": "trust",
+      "about": {
+        "th": "ขึ้นเมื่อพูดเรื่องส่งข้าวให้ฟังเป็นตำนาน",
+        "en": "Rises when you make delivery work sound like legend"
+      }
+    },
+    {
+      "id": "heat",
+      "label": {
+        "th": "ข้าวยังอุ่น",
+        "en": "Still warm"
+      },
+      "start": 4,
+      "goal": 6,
+      "look": "time",
+      "about": {
+        "th": "ขึ้นเมื่อรีบไปหาคนที่รอกินอยู่",
+        "en": "Rises when you hurry to whoever is waiting to eat"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "circle",
+      "name": {
+        "th": "ท้องพระโรงโคมทอง",
+        "en": "The Hall of the Golden Lantern"
+      },
+      "backdrop": "backdrop.fantasy-throne",
+      "lines": [
+        {
+          "say": {
+            "th": "เมื่อกี้คุณยังกดลิฟต์คอนโดอยู่เลย ตอนนี้มีคนสองร้อยคนคุกเข่าให้คุณ กับกระเป๋าส่งข้าว",
+            "en": "A moment ago you were pressing the button of a lift. Now two hundred people are kneeling to you. And to your delivery bag."
+          },
+          "stage": {
+            "cut": "black",
+            "music": "epic",
+            "shots": ["pull", "rise"],
+            "ms": 4400,
+            "sounds": [
+              {
+                "id": "magic"
+              },
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "card": {
+              "th": "ส่งภายใน 30 นาที",
+              "en": "Deliver within 30 minutes"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้กล้าคนที่แปด! มาพร้อมหีบศักดิ์สิทธิ์ตามคำทำนาย! จ๊าบมาก! ประการฉะนี้แล!",
+            "en": "The eighth hero! And the holy chest, as foretold! Most radical! Thus it is proclaimed!"
+          },
+          "who": "king-rachan",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "aura"
+              }
+            ],
+            "stand": [
+              {
+                "who": "king-rachan",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฝ่าบาทเพคะ... หีบมันมีซิป",
+            "en": "Your Majesty... the chest has a zip."
+          },
+          "who": "mage-ornin",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "tone": "nervous"
+            },
+            "moves": [
+              {
+                "who": "mage-ornin",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 40,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ติ๊ง! มือถือคุณสั่น \"ลูกค้า: ถึงไหนแล้ว ไม่รีบนะ แค่ถาม\" ราชาเงยหน้าขึ้นจากแขนเสื้อตัวเอง",
+            "en": "Ping! Your phone. “Customer: Where are you? No hurry. Just asking.” The king looks up from his own sleeve."
+          },
+          "stage": {
+            "show": "prop.phone-ringing",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "message"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ก่อนอื่น เจ้า... กินอะไรมาหรือยัง",
+            "en": "First of all... have you eaten?"
+          },
+          "who": "king-rachan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "king-rachan",
+                "spot": "centre"
+              },
+              {
+                "who": "mage-ornin",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทรงถามแบบนี้ทุกคนค่ะ ไม่ต้องตอบก็ได้ เจ็ดคนก่อนไม่มีใครตอบ",
+            "en": "He asks all of them. You needn’t answer. The last seven didn’t."
+          },
+          "who": "mage-ornin",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อะแฮ่ม! งั้นบอกมาซิ ในหีบนั่นมีอะไร มัน... หอม",
+            "en": "Ahem! Then tell us. What is in that chest? It smells... good."
+          },
+          "who": "king-rachan",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "push",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "curious",
+              "sound": "throat"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สองร้อยคนรอฟัง ในกระเป๋ามีกะเพราไข่ดาวสองกล่อง หมูปิ้งสามไม้ และชาเย็นหนึ่งแก้ว",
+          "en": "Two hundred people are waiting. In the bag: two boxes of basil rice, three pork skewers and one iced tea."
+        },
+        "options": [
+          {
+            "id": "sword-65",
+            "label": {
+              "th": "ดาบ แต่ต้องเก็บที่หกสิบห้าองศา ไม่งั้นเหี่ยว",
+              "en": "A sword. Keep it at 65 degrees or it wilts"
+            },
+            "next": "tower",
+            "reply": {
+              "say": {
+                "th": "ดาบที่เหี่ยวได้! ข้าเพิ่งเคยได้ยิน! ตัวตึง!",
+                "en": "A sword that wilts! I have never heard of such a thing! What a legend!"
+              },
+              "who": "king-rachan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "faith": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "just-food",
+            "label": {
+              "th": "ข้าวสองกล่อง มีคนรอกินอยู่ ขอทางหน่อย",
+              "en": "Two dinners. Somebody’s waiting for them. Excuse me"
+            },
+            "next": "stores",
+            "reply": {
+              "say": {
+                "th": "(เสียงเบาลง) ...เขาบอกไหม ว่ารอมานานหรือยัง",
+                "en": "(quieter) ...Did they say how long they have been waiting?"
+              },
+              "who": "king-rachan",
+              "pose": "neutral"
+            },
+            "change": {
+              "heat": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "opener-pays",
+            "label": {
+              "th": "เปิดดูได้ แต่ใครเปิด คนนั้นจ่ายปลายทาง",
+              "en": "Open it, by all means. Whoever opens it pays on delivery"
+            },
+            "next": "tower",
+            "reply": {
+              "say": {
+                "th": "(ถอยสามก้าว) ไม่มีใครแตะหีบค่ะ! งบหมดแล้ว!",
+                "en": "(three steps back) Nobody touch the chest! The budget is gone!"
+              },
+              "who": "mage-ornin",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "faith": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "king-rachan",
+          "believed": {
+            "next": "stores",
+            "reply": {
+              "say": {
+                "th": "งั้นรีบไปเถิด ของแบบนี้... ช้าแล้วไม่อร่อย เอ๊ย ไม่ขลัง",
+                "en": "Then go, quickly. Such things lose their taste. Their POWER. I said power."
+              },
+              "who": "king-rachan",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "faith": 2
+            }
+          },
+          "doubted": {
+            "next": "tower",
+            "reply": {
+              "say": {
+                "th": "ขอวัดค่าสถานะก่อนนะคะ! ตามระเบียบ! แป๊บเดียว! สี่สิบห้าแบบฟอร์ม!",
+                "en": "I must measure your stats first! Regulations! One moment! Forty-five forms!"
+              },
+              "who": "mage-ornin",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "heat": -2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "tower",
+      "name": {
+        "th": "หอคอยจอมเวท",
+        "en": "The mage’s tower"
+      },
+      "backdrop": "backdrop.hidden-study",
+      "lines": [
+        {
+          "say": {
+            "th": "หอคอยสูงเก้าชั้น ไม่มีลิฟต์ คุณวางกระเป๋าลงข้างลูกแก้ว ตัวหนังสือสว่างขึ้นช้าๆ",
+            "en": "Nine floors up, no lift. You put the bag down beside a crystal ball. Letters light up, slowly."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["pan"],
+            "mood": "dark"
+          }
+        },
+        {
+          "say": {
+            "th": "\"เลเวลหนึ่ง... พลังต่อสู้ ศูนย์... สกิลพิเศษ: เก็บเงินปลายทาง\"",
+            "en": "“Level one... Combat, zero... Special skill: cash on delivery.”"
+          },
+          "who": "mage-ornin",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "spot"
+              }
+            ],
+            "stand": [
+              {
+                "who": "mage-ornin",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รอบก่อนได้คนขายประกันค่ะ อย่างน้อยเขาก็มีดาบ... พวงกุญแจ",
+            "en": "Last time we got an insurance salesman. At least he had a sword... on his key ring."
+          },
+          "who": "mage-ornin",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "sad"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วต้องไปปราบจอมมารที่ไหน",
+            "en": "So where’s this demon lord I’m supposed to fight?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ปิดประตู ล็อกสองชั้น) ...ลาออกไปแล้วค่ะ สิบสามปี เปิดโรงเตี๊ยมอยู่ สงครามจบแล้ว",
+            "en": "(shuts the door and locks it twice) ...He resigned. Thirteen years ago. Runs a tavern. The war is over."
+          },
+          "who": "mage-ornin",
+          "pose": "shocked-rage",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "door"
+              }
+            ],
+            "stand": [
+              {
+                "who": "mage-ornin",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แต่ฝ่าบาทก็ยังให้เรียกผู้กล้ามาเรื่อยๆ ฉันต้องเขียนรายงานว่าเรียกมาทำไม เจ็ดฉบับแล้วค่ะ เดาทุกฉบับ",
+            "en": "But His Majesty keeps sending for heroes. And I have to write down why. Seven reports. I guessed every one."
+          },
+          "who": "mage-ornin",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "mage-ornin",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "fast",
+              "sound": "sigh"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แบบฟอร์มฉบับที่แปดกางอยู่ เธอมองชาเย็นในมือคุณเหมือนมองทะเลทรายเจอฝน",
+          "en": "Form number eight lies open. She is looking at your iced tea the way a desert looks at rain."
+        },
+        "options": [
+          {
+            "id": "tea-for-mage",
+            "label": {
+              "th": "แก้วนี้ลูกค้ายกเลิก ช่วยรับไปที เดี๋ยวน้ำแข็งละลาย",
+              "en": "Nobody came for this one. Take it, the ice is melting"
+            },
+            "next": "kitchen",
+            "reply": {
+              "say": {
+                "th": "(ดูดรวดเดียว) ...สีส้ม... หวาน... ฉันจะร้องไห้ค่ะ เชิญลงทางลัดเลย!",
+                "en": "(one long gulp) ...Orange... sweet... I might cry. Take the short cut down!"
+              },
+              "who": "mage-ornin",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heat": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "no-expenses",
+            "label": {
+              "th": "เขียนไปว่า ผู้กล้าคนนี้ไม่เบิกค่าที่พัก กลับก่อนมืด",
+              "en": "Put: this hero claims no hotel and will be gone by dark"
+            },
+            "next": "kitchen",
+            "reply": {
+              "say": {
+                "th": "ไม่เบิกค่าที่พัก... คุณคือผู้กล้าในคำทำนายจริงๆ ด้วย",
+                "en": "No hotel... You really are the one the prophecy spoke of."
+              },
+              "who": "mage-ornin",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "faith": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-him",
+            "label": {
+              "th": "เจ็ดปีที่ผ่านมา มีใครถามเขาตรงๆ บ้างไหม",
+              "en": "Seven reports, and did anyone ever just ask him?"
+            },
+            "next": "kitchen",
+            "reply": {
+              "say": {
+                "th": "...ถามได้ด้วยเหรอคะ",
+                "en": "...One can ask?"
+              },
+              "who": "mage-ornin",
+              "pose": "shocked-rage"
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "seven-reports",
+          "asset": "prop.scroll",
+          "name": {
+            "th": "รายงานผู้กล้าเจ็ดฉบับ",
+            "en": "Seven hero reports"
+          },
+          "x": 17,
+          "y": 93,
+          "size": 14,
+          "note": {
+            "th": "คำถามแรกของฝ่าบาทเหมือนกันทุกครั้ง: \"กินอะไรมาหรือยัง\" คำตอบก็เหมือนกันทุกครั้ง: \"ไม่หิว จอมมารอยู่ไหน\" แล้วผู้กล้าก็วิ่งออกไป",
+            "en": "His Majesty’s first words, every time: “Have you eaten?” The hero’s first words, every time: “Not hungry. Where is the demon?” And then they ran out"
+          },
+          "as": "paper",
+          "act": "read"
+        },
+        {
+          "id": "stat-ball",
+          "asset": "prop.crystal-ball",
+          "name": {
+            "th": "ลูกแก้วค่าสถานะ",
+            "en": "The crystal of stats"
+          },
+          "x": 83,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "ข้างล่างมีตัวเล็กๆ: \"จุดแข็ง: ไปถึงทุกที่ที่มีคนรอ\" อรนิลไม่ทันอ่าน",
+            "en": "In small letters underneath: “Strength: gets to wherever somebody is waiting.” Ornin missed that line"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stores",
+      "name": {
+        "th": "คลังเสบียงวัง",
+        "en": "The castle stores"
+      },
+      "backdrop": "backdrop.antique-shop",
+      "lines": [
+        {
+          "say": {
+            "th": "ชายหัวล้านดึงคุณเข้าหลังเสา ผ่านประตูเตี้ยๆ เข้ามาในคลังที่เต็มไปด้วยไหและชั้นไม้",
+            "en": "A bald man pulls you behind a pillar, through a low door, into a room of jars and wooden shelves."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "playful",
+            "shots": ["hand"],
+            "mood": "dark"
+          }
+        },
+        {
+          "say": {
+            "th": "หลานเอ๊ย ลุงไม่ได้ถามนะว่าในนั้นมีหมูปิ้ง... ลุงแค่ดมเฉยๆ",
+            "en": "Child, I am not asking whether there is grilled pork in there... I am only breathing."
+          },
+          "who": "squire-pon",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "whisper"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            },
+            "moves": [
+              {
+                "who": "squire-pon",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 96
+                  },
+                  {
+                    "at": 0.6,
+                    "x": -8,
+                    "y": 0,
+                    "size": 104
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "สามไม้ ซอสหวาน ไม้ที่สองเกรียมนิดหนึ่ง",
+            "en": "Three skewers. Sweet glaze. The second one a little burnt."
+          },
+          "who": "squire-pon",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "squire-pon",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุงรู้ได้ยังไง",
+            "en": "How can you possibly know that?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดีดลูกคิดแป๊ก) งานลุงคือนับของกินครับ ของเข้า ของออก... กับของที่กลับมา",
+            "en": "(clicks his abacus) Counting food is my job. What comes in, what goes out... and what comes back."
+          },
+          "who": "squire-pon",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ลุงพลเหลือบมองกระเป๋า แล้วเหลือบมองบัญชีเล่มหนา",
+          "en": "He glances at the bag. Then at a very thick ledger."
+        },
+        "options": [
+          {
+            "id": "give-pork",
+            "label": {
+              "th": "ลุงถือหมูปิ้งให้หน่อย มันหนัก ถือไว้ในปากก็ได้",
+              "en": "Hold these skewers for me, they’re heavy. In your mouth is fine"
+            },
+            "next": "kitchen",
+            "reply": {
+              "say": {
+                "th": "(เคี้ยว น้ำตาคลอ) หลานขอทางไหนในวังนี้ ลุงเปิดให้หมด",
+                "en": "(chewing, eyes wet) Name any door in this castle, child. I will open it."
+              },
+              "who": "squire-pon",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "faith": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "what-returns",
+            "label": {
+              "th": "ของที่กลับมา คือของใคร",
+              "en": "What comes back? From whom?"
+            },
+            "next": "kitchen",
+            "reply": {
+              "say": {
+                "th": "(พลิกบัญชีให้ดูเงียบๆ) ...สี่พันเจ็ดร้อยสี่สิบสี่มื้อครับ คืนนี้มื้อที่สี่สิบห้า",
+                "en": "(turns the ledger round without a word) ...Four thousand seven hundred and forty-four dinners. Tonight makes forty-five."
+              },
+              "who": "squire-pon",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "fire-drill",
+            "label": {
+              "th": "ลุงช่วยตะโกนว่าไฟไหม้ที ฉันจะวิ่งผ่านโถงใหญ่",
+              "en": "Shout “fire” for me, would you? I’ll sprint through the hall"
+            },
+            "next": "kitchen",
+            "reply": {
+              "say": {
+                "th": "วังนี้ตะโกนไฟไหม้ เขาต้องกรอกแบบฟอร์มก่อนวิ่งครับหลาน",
+                "en": "In this castle, child, one fills in a form before running."
+              },
+              "who": "squire-pon",
+              "pose": "facepalm-done"
+            },
+            "tone": "risky"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "ledger",
+          "asset": "prop.case-file",
+          "name": {
+            "th": "บัญชี \"ของกลับ\"",
+            "en": "The ledger of returns"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "อาหารค่ำราชา คืนละสิบสามจาน สิบสามปี กลับมาครบทุกจาน ช่องหมายเหตุลุงเขียนเหมือนกันทุกหน้า: \"เย็นชืด ไม่มีรอยช้อน\"",
+            "en": "The king’s dinner, thirteen dishes a night, thirteen years. All came back. Under Remarks, on every page: “Stone cold. No mark of a spoon”"
+          },
+          "as": "paper",
+          "act": "read"
+        },
+        {
+          "id": "cold-tray",
+          "asset": "prop.lunch-tray",
+          "name": {
+            "th": "ถาดเมื่อคืน",
+            "en": "Last night’s tray"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "ซุปแข็งเป็นแผ่น เอานิ้วกดแล้วเด้ง มีรอยนิ้วกดอยู่แล้วหนึ่งรอย รอยใหญ่ สวมแหวน",
+            "en": "The soup has set like jelly. Press it and it bounces. Somebody already did: a large finger, with a ring on it"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "name": {
+        "th": "ห้องเครื่องหลวง",
+        "en": "The royal kitchen"
+      },
+      "backdrop": "backdrop.fantasy-tavern",
+      "lines": [
+        {
+          "say": {
+            "th": "เตาใหญ่ลุกโชน สิบสามจานวางเรียงเป็นแถวตรงเหมือนทหาร ไม่มีใครในครัวพูดอะไรเลย",
+            "en": "A great fire. Thirteen dishes stand in line like soldiers. Nobody in the kitchen says a word."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["pan"],
+            "ms": 4000,
+            "sounds": [
+              {
+                "id": "sizzle"
+              }
+            ],
+            "card": {
+              "th": "เหลือ 17 นาที",
+              "en": "17 minutes left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ของนอกวัง ห้ามเข้าครัวผม",
+            "en": "No outside food in my kitchen."
+          },
+          "who": "cook-singkhon",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "knock"
+              }
+            ],
+            "stand": [
+              {
+                "who": "cook-singkhon",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ก้มมองกระเป๋า) ...ใบกะเพราไหม้ขอบ ไฟแรง กระทะเก่า คนผัดรีบ เพราะมีคนรอ",
+            "en": "(bends over the bag) ...Basil, singed at the edge. Fierce flame, old pan. The cook was in a hurry. Somebody was waiting."
+          },
+          "who": "cook-singkhon",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "cook-singkhon",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมไม่ได้ผัดแบบรีบมาสิบสามปีแล้ว ไม่มีใครรอ",
+            "en": "I haven’t cooked in a hurry for thirteen years. Nobody waits for mine."
+          },
+          "who": "cook-singkhon",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาหั่นหอมต่อ เสียงมีดสม่ำเสมอ ตาแดงนิดๆ",
+            "en": "He goes back to his onions. The knife never misses a beat. His eyes are a little red."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "cook-singkhon",
+                "spot": "back-right"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "หัวหอมครับ",
+            "en": "It’s the onions."
+          },
+          "who": "cook-singkhon",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาหยิบหินร้อนจากเตาสองก้อน ห่อผ้า ชั่งในมือเหมือนกำลังตัดสินใจ",
+            "en": "He takes two hot stones from the fire, wraps them in cloth, and weighs them in his hand, as if making up his mind."
+          },
+          "stage": {
+            "ms": 3600
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หินสองก้อนนั้นทำให้ข้าวอุ่นไปได้อีกนาน",
+          "en": "Those stones would keep your bag warm for a good while."
+        },
+        "options": [
+          {
+            "id": "promise-cook",
+            "label": {
+              "th": "เดี๋ยวไปถามให้เลยว่าทำไมเขาไม่กิน แล้วจะกลับมาบอก",
+              "en": "I’ll ask him why he never eats it. And I’ll come back and tell you"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "(วางหินลงในกระเป๋า ช้ามาก) ...ถ้าเขาบอกว่าไม่อร่อย ไม่ต้องกลับมานะครับ",
+                "en": "(lays the stones in your bag, very slowly) ...If he says it is bad, don’t come back."
+              },
+              "who": "cook-singkhon",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 2,
+              "heat": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "one-spoon",
+            "label": {
+              "th": "แลกกัน ชิมกะเพราหนึ่งช้อน ค่าหินสองก้อน",
+              "en": "Trade you: one spoon of basil rice for two stones"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "(เคี้ยว เงียบไปนาน) ...เผ็ดไป เค็มไป... ขออีกช้อน",
+                "en": "(chews. A long silence.) ...Too hot. Too salty... Another spoon."
+              },
+              "who": "cook-singkhon",
+              "pose": "neutral"
+            },
+            "change": {
+              "heat": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "it-arrives-cold",
+            "label": {
+              "th": "เขาไม่ได้เกลียดฝีมือคุณ มันไปถึงตอนเย็นชืดแล้ว",
+              "en": "He doesn’t hate your food. It’s stone cold when it gets there"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "(มีดหยุด) ...เย็น? ผมส่งออกไปตอนควันขึ้นทุกจาน",
+                "en": "(the knife stops) ...Cold? Every dish leaves here steaming."
+              },
+              "who": "cook-singkhon",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 4,
+              "heat": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["ledger"]
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "cook-singkhon",
+          "believed": {
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "พูดเหมือนคนเคยหิว เอาหินไป",
+                "en": "You talk like someone who has been hungry. Take the stones."
+              },
+              "who": "cook-singkhon",
+              "pose": "neutral"
+            },
+            "change": {
+              "heat": 2
+            }
+          },
+          "doubted": {
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "ประตูอยู่ทางนั้น ระวังพื้นลื่น",
+                "en": "The door is there. Mind the wet floor."
+              },
+              "who": "cook-singkhon",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "menu-board",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "รายการคืนนี้",
+            "en": "Tonight’s menu"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "สิบสามจาน จานที่สิบสามเปลี่ยนชื่อทุกคืน คืนนี้ชื่อว่า \"ลองดูอีกสักครั้งนะ\"",
+            "en": "Thirteen dishes. The thirteenth gets a new name every night. Tonight’s is “Just try me once more”"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "stairs",
+      "name": {
+        "th": "บันไดใหญ่ เชิงบันได",
+        "en": "The foot of the great stairs"
+      },
+      "backdrop": "backdrop.mansion-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "หมุดบนมือถือกระพริบอยู่เหนือหัวคุณ ลูกค้าอยู่ในวังนี้ ชั้นบน ห่างไปสี่สิบเมตร",
+            "en": "The pin on your phone blinks right above your head. The customer is in this castle. Upstairs. Forty metres away."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "tense",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "steps",
+                "at": 0.5
+              }
+            ],
+            "card": {
+              "th": "เหลือ 11 นาที",
+              "en": "11 minutes left"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ติ๊ง \"ลูกค้า: ยังไม่ต้องรีบนะ\" ติ๊ง \"ลูกค้า: แต่ได้กลิ่นแล้ว\"",
+            "en": "Ping. “Customer: Still no hurry.” Ping. “Customer: But I can smell it.”"
+          },
+          "stage": {
+            "show": "prop.phone-ringing",
+            "music": "playful",
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "message"
+              },
+              {
+                "id": "message",
+                "at": 0.6
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ย่องตามมา หอบบัญชีเล่มหนา) หลาน... ลุงเฝ้าคลังวังนี้ แผ่นวิเศษแบบนั้นลุงเคยเห็นอีกอันเดียว ผู้กล้าคนก่อนลืมไว้",
+            "en": "(tiptoeing up with a thick ledger) Child... I keep the stores here. I only ever saw one other of those magic slates. The last hero left it behind."
+          },
+          "who": "squire-pon",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            },
+            "moves": [
+              {
+                "who": "squire-pon",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": -90,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.5,
+                    "x": -6,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วมันก็หายไปจากคลัง ลุงลงบัญชีว่า \"หนูคาบ\"",
+            "en": "Then it vanished from my stores. I wrote down “mice”."
+          },
+          "who": "squire-pon",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ชั้นบนมีเสียงใครเดินไปเดินมาอยู่คนเดียว",
+          "en": "Upstairs, somebody is pacing up and down, alone."
+        },
+        "options": [
+          {
+            "id": "call-customer",
+            "label": {
+              "th": "กดโทรหาลูกค้า",
+              "en": "Ring the customer"
+            },
+            "next": "tasters",
+            "reply": {
+              "say": {
+                "th": "เสียงเพลงดังลั่นจากท้องพระโรง ตามด้วยเสียงคนรีบเอาอะไรสักอย่างนั่งทับ",
+                "en": "A cheerful tune blares from the throne hall. Then comes the sound of somebody hastily sitting on something."
+              }
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "text-back",
+            "label": {
+              "th": "พิมพ์ตอบ \"ใกล้แล้ว อุ่นๆ อยู่เลย\"",
+              "en": "Type: “Nearly there. Still warm”"
+            },
+            "next": "tasters",
+            "reply": {
+              "say": {
+                "th": "ขึ้นว่าอ่านแล้วทันที สามจุดกระพริบอยู่นานมาก แล้วก็มาแค่คำเดียว \"จ๊าบ\"",
+                "en": "Read at once. Three dots, for a very long time. Then one word: “Radical”."
+              }
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "run-up",
+            "label": {
+              "th": "ลุง วิ่งไหวไหม สี่สิบเมตร",
+              "en": "Can you run, Uncle? Forty metres"
+            },
+            "next": "tasters",
+            "reply": {
+              "say": {
+                "th": "ลุงวิ่งครั้งสุดท้ายตอนข้าวเหนียวตกน้ำครับ... เอ้า ไป!",
+                "en": "Last time I ran, some sticky rice had fallen in the river... Oh, come on, then!"
+              },
+              "who": "squire-pon",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "heat": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "order-slip",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "ใบสั่งบนกระเป๋า",
+            "en": "The slip on your bag"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "กะเพราไข่ดาว 2 กล่อง ช้อน 2 คัน ลูกค้า: ร. ๑๓ จุดส่ง: \"ห้องใหญ่ โต๊ะยาวสี่สิบที่นั่ง นั่งอยู่คนเดียว หาง่าย\" หมายเหตุ: \"ถ้าเย็นแล้วก็ไม่เป็นไร ชินแล้ว\"",
+            "en": "Basil rice with egg x2, spoons x2. Customer: R. XIII. Drop-off: “The big room. A table for forty. I’m the only one there, easy to find.” Note: “If it’s gone cold, never mind. I’m used to it.”"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        },
+        {
+          "id": "my-phone",
+          "asset": "prop.phone-ringing",
+          "name": {
+            "th": "มือถือของคุณ",
+            "en": "Your phone"
+          },
+          "x": 17,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "แชทกับลูกค้า",
+            "en": "The chat with your customer"
+          },
+          "as": "phone",
+          "phone": {
+            "owner": {
+              "th": "คุณ",
+              "en": "You"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "ลูกค้า ร. ๑๓",
+                  "en": "Customer R. XIII"
+                },
+                "messages": [
+                  {
+                    "text": {
+                      "th": "สวัสดี นี่คือการพิมพ์ครั้งแรก",
+                      "en": "Hello. This is my first typing"
+                    },
+                    "at": "17:31"
+                  },
+                  {
+                    "text": {
+                      "th": "สั่งสองที่ได้ไหม",
+                      "en": "May one order two?"
+                    },
+                    "at": "17:31"
+                  },
+                  {
+                    "text": {
+                      "th": "ได้เลย รอประมาณ 30 นาที",
+                      "en": "Sure thing. About 30 minutes"
+                    },
+                    "mine": true,
+                    "at": "17:32"
+                  },
+                  {
+                    "text": {
+                      "th": "รอได้ รอเก่ง",
+                      "en": "I can wait. I am good at it"
+                    },
+                    "at": "17:32"
+                  },
+                  {
+                    "text": {
+                      "th": "ขับช้าๆ นะ ไม่ต้องตอบก็ได้ อันตราย",
+                      "en": "Drive slowly. Do not answer this, it is dangerous"
+                    },
+                    "at": "17:36"
+                  },
+                  {
+                    "text": {
+                      "th": "แล้วคุณกินอะไรมาหรือยัง",
+                      "en": "And have you eaten?"
+                    },
+                    "at": "17:41"
+                  }
+                ]
+              }
+            ]
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "tasters",
+      "name": {
+        "th": "หน้าห้องเสวย",
+        "en": "Outside the royal dining hall"
+      },
+      "backdrop": "backdrop.mansion-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "หยุด ห่างจากประตูเสวยสิบสองไม้บรรทัด คุณยืนอยู่ที่สิบเอ็ดครึ่ง",
+            "en": "Halt. Twelve rulers from His Majesty’s door. You are standing at eleven and a half."
+          },
+          "who": "lady-protocol",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "effects": [
+              {
+                "id": "snap"
+              }
+            ],
+            "stand": [
+              {
+                "who": "lady-protocol",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            },
+            "moves": [
+              {
+                "who": "lady-protocol",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 92
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 0,
+                    "y": 0,
+                    "size": 104
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "อาหารทุกจานต้องผ่านคนชิมเจ็ดคน คนละสิบห้านาที ถ้าไม่มีใครล้ม จึงเสิร์ฟ",
+            "en": "Every dish passes seven tasters. A quarter of an hour each. If nobody falls over, it is served."
+          },
+          "who": "lady-protocol",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ็ดคนคูณสิบห้า... ข้าวก็เย็นสิ",
+            "en": "Seven times fifteen... It’d be stone cold."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ดีดลูกคิด) หนึ่งชั่วโมงสี่สิบห้านาทีครับ ลุงบวกมาสิบสามปี เพิ่งได้ยินคนพูดออกเสียง",
+            "en": "(clicks his abacus) An hour and three quarters. Thirteen years I have added that up. First time I hear anyone say it aloud."
+          },
+          "who": "squire-pon",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "squire-pon",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "และผู้ร่วมโต๊ะต้องมียศเท่ากับฝ่าบาท ทั้งแผ่นดินมีกี่คน เชิญนับเอง",
+            "en": "And whoever sits at his table must be of equal rank. Do count how many that is, in the whole realm."
+          },
+          "who": "lady-protocol",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นับลูกคิดหนึ่งเม็ด) ...หนึ่งครับ",
+            "en": "(moves a single bead) ...One."
+          },
+          "who": "squire-pon",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไม้บรรทัดชี้มาที่กระเป๋า ควันบางๆ ยังลอยออกจากซิป",
+          "en": "Her ruler points at your bag. A thin curl of steam still rises from the zip."
+        },
+        "options": [
+          {
+            "id": "eighth-taster",
+            "label": {
+              "th": "ฉันเป็นคนชิมคนที่แปด ชิมข้างๆ เขา พร้อมกันเลย",
+              "en": "I’m taster number eight. I taste right beside him, same time"
+            },
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "คนที่แปด... กฎไม่ได้เขียนว่ามีแค่เจ็ด (เปิดหน้าถัดไป) ...กฎไม่ได้เขียนจริงๆ",
+                "en": "Eight... The rules do not say only seven. (turns a page) ...They really do not."
+              },
+              "who": "lady-protocol",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "which-rule",
+            "label": {
+              "th": "มีกฎข้อไหนห้ามเขากินข้าวร้อนๆ บ้าง",
+              "en": "Which rule says he can’t have it hot?"
+            },
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "(พลิกหาทั้งเล่ม แล้วพลิกซ้ำ) ...ไม่มีค่ะ ไม่มีใครเคยถาม",
+                "en": "(searches the whole book, then again) ...None. Nobody ever asked."
+              },
+              "who": "lady-protocol",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "goose-lift",
+            "label": {
+              "th": "ลุงพล ในคลังมีทางส่งจานขึ้นไปใช่ไหม",
+              "en": "Uncle, isn’t there a hatch in the stores for sending dishes up?"
+            },
+            "next": "goose",
+            "reply": {
+              "say": {
+                "th": "(กระซิบ) มีครับ กว้างเท่าห่านอบหนึ่งตัว หลานแขม่วพุงได้ไหม",
+                "en": "(whispers) There is. As wide as one roast goose. Can you hold your tummy in?"
+              },
+              "who": "squire-pon",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "lady-protocol",
+          "believed": {
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "ฟังขึ้น... ดิฉันจะหันหลังให้สิบวินาที เพื่อวัดผนัง",
+                "en": "That is almost reasoning... I shall turn round for ten seconds. To measure the wall."
+              },
+              "who": "lady-protocol",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 4
+            }
+          },
+          "doubted": {
+            "next": "goose",
+            "reply": {
+              "say": {
+                "th": "เชิญเข้าแถวค่ะ คนชิมคนแรกเพิ่งไปพักร้อน",
+                "en": "Join the queue. The first taster is on holiday."
+              },
+              "who": "lady-protocol",
+              "pose": "neutral"
+            },
+            "change": {
+              "heat": -2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "rulebook",
+          "asset": "prop.contract",
+          "name": {
+            "th": "กฎโต๊ะเสวย ข้อหนึ่ง",
+            "en": "Rule One of the table"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ลายมือท่านหญิงเอง: \"คืนที่ฝ่าบาทประชวรเพราะแกงบูด ดิฉันนั่งเฝ้าทั้งคืน จะไม่ให้เกิดขึ้นอีก\" ลงวันที่สิบสามปีก่อน",
+            "en": "In her own hand: “His Majesty was ill from a spoilt curry. I sat up with him all night. It shall never happen again.” Dated thirteen years ago"
+          },
+          "as": "paper",
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "goose",
+      "name": {
+        "th": "ในช่องส่งจาน",
+        "en": "Inside the dish hatch"
+      },
+      "backdrop": "backdrop.antique-shop",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณ ลุงพล และกะเพราสองกล่อง อัดกันอยู่ในช่องไม้ที่ออกแบบไว้สำหรับห่าน",
+            "en": "You, Uncle Pon and two boxes of basil rice, squeezed into a wooden shaft built for a goose."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "dark",
+            "music": "playful",
+            "shots": ["hand", "closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "หลาน... ศอกหลานอยู่ในหนวดลุง",
+            "en": "Child... your elbow is in my moustache."
+          },
+          "who": "squire-pon",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "stand": [
+              {
+                "who": "squire-pon",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เงียบไปพักหนึ่ง) ...ทุกคืนลุงยืนรอเก็บจานอยู่ใต้ช่องนี้ ได้ยินเสียงข้างบนชัดเลยครับ",
+            "en": "(after a while) ...I stand under this shaft every night, waiting for the plates. You hear everything from up there."
+          },
+          "who": "squire-pon",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ได้ยินอะไร",
+            "en": "What do you hear?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ส้อมคันเดียวครับ แตะจานแล้วก็วาง... ลุงฟังมาสิบสามปี",
+            "en": "One fork. It touches the plate. It’s put down again... Thirteen years I have listened to that."
+          },
+          "who": "squire-pon",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "door"
+      }
+    },
+    {
+      "id": "door",
+      "name": {
+        "th": "หลังประตูห้องเสวย",
+        "en": "Behind the dining hall door"
+      },
+      "backdrop": "backdrop.mansion-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "ประตูแง้มอยู่นิดเดียว ข้างในมีคนกำลังพูด คุณยกมือจะเคาะ แล้วก็ชะงัก",
+            "en": "The door stands open a crack. Somebody is talking inside. You raise your hand to knock, and stop."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "\"อ้าว มาแล้วเหรอ นั่งสิ นั่ง\" ...ไม่เอา ดูรอเกินไป",
+            "en": "“Oh, you’re here? Do sit down.” ...No. Sounds as if I had been waiting."
+          },
+          "who": "king-rachan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "king-rachan",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "hall",
+              "tone": "mutter"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"วันนี้เป็นยังไงบ้าง\" ...อันนี้ดี อันนี้คนปกติเขาพูดกัน",
+            "en": "“How was your day?” ...That’s good. That is what people say."
+          },
+          "who": "king-rachan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "king-rachan",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "hall",
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"กินเยอะๆ นะ\" ...(เงียบไปนาน) ...อันนี้แม่ข้าเคยพูด",
+            "en": "“Eat up, there’s plenty.” ...(a long pause) ...My mother used to say that."
+          },
+          "who": "king-rachan",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "king-rachan",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "hall",
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผ่านรอยแง้ม คุณเห็นเก้าอี้ข้างเขาถูกดึงออกมารอแล้ว มีผ้าเช็ดปากพับเป็นรูปหงส์ พับเบี้ยวมาก",
+            "en": "Through the crack you see the chair next to his, already pulled out. On it, a napkin folded into a swan. Very badly folded."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4600
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เหลือสองนาที ข้างหลังคุณลุงพลกลั้นหายใจ",
+          "en": "Two minutes left. Behind you, Uncle Pon is holding his breath."
+        },
+        "options": [
+          {
+            "id": "knock-loud",
+            "label": {
+              "th": "เคาะประตู \"ส่งข้าวจ้า\" แบบที่ตะโกนหน้าหอทุกวัน",
+              "en": "Knock. “Dinner’s here!”, the way you yell it at every dorm"
+            },
+            "next": "hall",
+            "reply": {
+              "say": {
+                "th": "(ของตกโครม) ข้าไม่ได้พูดกับเก้าอี้! ข้าประชุมอยู่!",
+                "en": "(something crashes) I was not talking to a chair! I was in council!"
+              },
+              "who": "king-rachan",
+              "pose": "shocked-rage"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "wait-breath",
+            "label": {
+              "th": "รอให้เขาซ้อมจบก่อน แล้วค่อยเคาะ",
+              "en": "Let him finish practising. Then knock"
+            },
+            "next": "hall",
+            "reply": {
+              "say": {
+                "th": "เขาซ้อมอีกสองรอบ รอบสุดท้ายฟังดูเป็นธรรมชาติมาก คุณเคาะ",
+                "en": "He goes through it twice more. The last time it sounds quite natural. You knock."
+              }
+            },
+            "change": {
+              "faith": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "door-drop",
+            "label": {
+              "th": "วางไว้หน้าประตู ถ่ายรูป กดว่าส่งแล้ว",
+              "en": "Leave it at the door, take a photo, tap “delivered”"
+            },
+            "next": "walk-away",
+            "reply": {
+              "say": {
+                "th": "...หลานจะไปแล้วเหรอ (มองเก้าอี้ผ่านรอยแง้ม) ...อ๋อ ครับ",
+                "en": "...Off already, child? (looks at the chair through the crack) ...I see. Of course."
+              },
+              "who": "squire-pon",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "faith": -2
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "walk-away",
+      "name": {
+        "th": "บันไดใหญ่ ขาลง",
+        "en": "The great stairs, going down"
+      },
+      "backdrop": "backdrop.mansion-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณลงบันไดได้สิบสองขั้น กระเป๋าเบาโหวง แล้วมือถือก็สั่น",
+            "en": "You are twelve steps down, the bag light on your back, when your phone buzzes."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              },
+              {
+                "id": "message",
+                "at": 0.8
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "\"ลูกค้า: ได้รับแล้ว อุ่นมาก\" สามจุดกระพริบ หยุด แล้วกระพริบอีก \"คุณยังไม่ได้ตอบเลย ว่ากินอะไรมาหรือยัง\"",
+            "en": "“Customer: Received. Very warm.” Three dots. They stop. They start again. “You never said if you had eaten.”"
+          },
+          "stage": {
+            "show": "prop.phone-ringing",
+            "shots": ["closer"],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นั่งลงบนขั้นบันได) ลุงไม่ได้ว่าอะไรนะครับ ทุกคนก็กลับกันทั้งนั้น",
+            "en": "(sits down on the stairs) I’m not saying anything, child. They all go home."
+          },
+          "who": "squire-pon",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "squire-pon",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้างบน มีเสียงส้อมแตะจานหนึ่งครั้ง แล้วก็เงียบ",
+          "en": "Upstairs a fork touches a plate, once. Then nothing."
+        },
+        "options": [
+          {
+            "id": "turn-back",
+            "label": {
+              "th": "พิมพ์ว่า \"ยัง\" แล้ววิ่งกลับขึ้นไป",
+              "en": "Type “Not yet”, and run back up"
+            },
+            "next": "hall",
+            "reply": {
+              "say": {
+                "th": "(ลุกพรวด) ลุงเปิดประตูให้! ลุงเปิดเอง!",
+                "en": "(jumps up) I’ll get the door! Let me get the door!"
+              },
+              "who": "squire-pon",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "faith": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "keep-walking",
+            "label": {
+              "th": "พิมพ์ว่า \"กินแล้ว ขอบคุณที่ใช้บริการ\"",
+              "en": "Type “Yes, thanks. Thank you for your order”"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ครับ ลุงไปรอเก็บจานนะ",
+                "en": "...Right. I’ll go and wait for the plates."
+              },
+              "who": "squire-pon",
+              "pose": "facepalm-done"
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hall",
+      "name": {
+        "th": "โต๊ะสี่สิบที่นั่ง",
+        "en": "A table for forty"
+      },
+      "backdrop": "backdrop.fantasy-throne",
+      "lines": [
+        {
+          "say": {
+            "th": "ท้องพระโรงห้องเดิม แต่ไม่มีใครคุกเข่าแล้ว มีโต๊ะยาวหนึ่งตัว เก้าอี้สี่สิบตัว กับคนหนึ่งคน",
+            "en": "The same great hall, with nobody kneeling in it. One long table. Forty chairs. One man."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["pull"],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้กล้า! เอ้อ... จอมมารอยู่ทางโน้น ไม่ต้องรีบ... จะพักก่อนก็ได้... ถ้าว่าง",
+            "en": "Hero! Er... the demon is that way. No rush... You might rest a while... if you are free."
+          },
+          "who": "king-rachan",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "stand": [
+              {
+                "who": "king-rachan",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แขนเสื้อเขาสั่นครืดๆ เป็นเสียงแจ้งเตือนว่า \"คนส่งของมาถึงแล้ว\"",
+            "en": "His sleeve buzzes. The alert says: “Your rider has arrived”."
+          },
+          "stage": {
+            "music": "playful",
+            "effects": [
+              {
+                "id": "tremble"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "message"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "อันนั้น... ผึ้ง",
+            "en": "That was... a bee."
+          },
+          "who": "king-rachan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "king-rachan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ราชามองกระเป๋า มองคุณ แล้วมองเก้าอี้ว่างข้างตัว เร็วมากจนเกือบไม่ทันเห็น",
+          "en": "He looks at the bag, at you, and at the empty chair beside him, so quickly you almost miss it."
+        },
+        "options": [
+          {
+            "id": "r-thirteen",
+            "label": {
+              "th": "กะเพราไข่ดาวสองกล่อง คุณ ร. สิบสาม ใช่ไหม",
+              "en": "Two basil rice with egg, for Mr R. Thirteen?"
+            },
+            "next": "table",
+            "reply": {
+              "say": {
+                "th": "(ค่อยๆ ดึงมือถือออกจากแขนเสื้อ) ...ข้าพิมพ์นิ้วเดียว ใช้เวลาทั้งบ่าย",
+                "en": "(draws the phone slowly from his sleeve) ...I typed it with one finger. It took all afternoon."
+              },
+              "who": "king-rachan",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["order-slip"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "sign-here",
+            "label": {
+              "th": "ภารกิจสำเร็จ ขอลายเซ็นผู้รับ หรือลายผึ้งก็ได้",
+              "en": "Mission complete. Sign here. The bee may sign, too"
+            },
+            "next": "table",
+            "reply": {
+              "say": {
+                "th": "...ผึ้งตัวนี้เซ็นชื่อเก่งนะ (เซ็นยาวสองบรรทัด)",
+                "en": "...This bee has a very fine signature. (signs, over two lines)"
+              },
+              "who": "king-rachan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "faith": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "wilting-sword",
+            "label": {
+              "th": "ดาบเล่มนี้เริ่มเหี่ยวแล้ว ต้องรีบกิน",
+              "en": "The sword is starting to wilt. Better eat it quickly"
+            },
+            "next": "table",
+            "reply": {
+              "say": {
+                "th": "ดาบที่กินได้! (น้ำตาคลอ) คำทำนายไม่เคยบอกว่ามีไข่ดาว!",
+                "en": "An edible sword! (his eyes fill) The prophecy never mentioned a fried egg!"
+              },
+              "who": "king-rachan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "faith": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["sword-65"]
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "have-eaten",
+            "label": {
+              "th": "เมื่อกี้ถามว่ากินอะไรมาหรือยัง ...ยังเลย",
+              "en": "You asked if I’d eaten. ...I haven’t"
+            },
+            "next": "table",
+            "reply": {
+              "say": {
+                "th": "(เงียบไปนานมาก) ...เจ้าเป็นคนแรกที่ตอบ",
+                "en": "(a very long silence) ...You are the first one to answer."
+              },
+              "who": "king-rachan",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "faith": 4
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "king-rachan",
+          "believed": {
+            "next": "table",
+            "reply": {
+              "say": {
+                "th": "งั้น... งั้นนั่งก่อนเถิด หงส์ตัวนี้ข้าพับเอง",
+                "en": "Then... then do sit. I folded this swan myself."
+              },
+              "who": "king-rachan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "faith": 4
+            }
+          },
+          "doubted": {
+            "next": "table",
+            "reply": {
+              "say": {
+                "th": "ข้าเข้าใจ เจ้ามีงานต่อ ทุกคนมีงานต่อ",
+                "en": "I understand. You have other work. Everyone has."
+              },
+              "who": "king-rachan",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "faith": -4
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "table",
+      "name": {
+        "th": "กล่องแรก",
+        "en": "The first box"
+      },
+      "backdrop": "backdrop.fantasy-throne",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณแกะหนังยาง เปิดฝา ควันพุ่งขึ้นมาระหว่างคุณสองคน ราชาถอยหลังเหมือนเห็นมังกร",
+            "en": "You snap off the rubber band and lift the lid. Steam rushes up between you. The king starts back as if at a dragon."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "มัน... มีควัน",
+            "en": "It... it is smoking."
+          },
+          "who": "king-rachan",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "king-rachan",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จิ้มไข่ดาวเบาๆ) ...ไข่แดงมันไหลได้ด้วยเหรอ",
+            "en": "(prods the fried egg) ...The yolk can RUN?"
+          },
+          "who": "king-rachan",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [],
+            "stand": [
+              {
+                "who": "king-rachan",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "surprised",
+              "sound": "gasp",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขากินคำแรก แล้วก็ไม่พูดอะไรเลย กินคำที่สอง วางมงกุฎลงบนโต๊ะ เพราะมันเกะกะ",
+            "en": "He takes one bite, and says nothing at all. He takes a second. He puts the crown on the table, because it is in the way."
+          },
+          "stage": {
+            "music": "quiet",
+            "ms": 5000
+          }
+        },
+        {
+          "say": {
+            "th": "ข้าเรียกผู้กล้ามาเจ็ดคน อยากถามแค่ว่ากินข้าวหรือยัง ทุกคนถามกลับว่าจอมมารอยู่ไหน",
+            "en": "I sent for seven heroes. I only wanted to ask if they’d had dinner. Every one of them asked me where the demon was."
+          },
+          "who": "king-rachan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "king-rachan",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้าก็... ชี้มั่วๆ ไปทางทิศเหนือ",
+            "en": "So I... pointed north. More or less."
+          },
+          "who": "king-rachan",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat",
+                "at": 0.6
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ในกระเป๋ายังเหลืออีกกล่อง ราชามองมันแล้วทำเป็นมองเพดาน",
+          "en": "There is one more box in the bag. The king looks at it, and then very hard at the ceiling."
+        },
+        "options": [
+          {
+            "id": "whose-second",
+            "label": {
+              "th": "กล่องที่สอง ช้อนคันที่สอง ...สั่งไว้ให้ใคร",
+              "en": "The second box. The second spoon. ...Who are they for?"
+            },
+            "next": "below",
+            "reply": {
+              "say": {
+                "th": "(ดึงเก้าอี้ออกมาอีกนิด ทั้งที่มันออกมาสุดแล้ว) ...ใครก็ได้ ที่ไม่รีบ",
+                "en": "(pulls the chair out a little further, though it is out already) ...Anyone who is not in a hurry."
+              },
+              "who": "king-rachan",
+              "pose": "neutral"
+            },
+            "change": {
+              "faith": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["order-slip"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "fetch-cook",
+            "label": {
+              "th": "รอเดี๋ยว ฉันสัญญากับพ่อครัวไว้ว่าจะกลับไปบอก",
+              "en": "Hang on. I promised your cook I’d come back and tell him"
+            },
+            "next": "below",
+            "reply": {
+              "say": {
+                "th": "สิงขร? ข้านึกว่าเขาเกลียดข้า ถึงส่งของแข็งๆ มาทุกคืน",
+                "en": "Singkhon? I thought he hated me. Every night he sends me something hard and cold."
+              },
+              "who": "king-rachan",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "faith": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["promise-cook"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "forty-five",
+            "label": {
+              "th": "รวมค่าส่งข้ามโลก สี่สิบห้าบาท โปรใหม่ลดครึ่ง",
+              "en": "With delivery between worlds, that’s 45 baht. Half off for new customers"
+            },
+            "next": "below",
+            "reply": {
+              "say": {
+                "th": "ครึ่งเดียว! งั้นสั่งให้ทหารด้วย! สองพันกล่อง! ของแทร่!",
+                "en": "Half! Then the army shall have some! Two thousand boxes! The real deal!"
+              },
+              "who": "king-rachan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "faith": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "eat-up",
+            "label": {
+              "th": "กินเยอะๆ นะ",
+              "en": "Eat up, there’s plenty"
+            },
+            "next": "below",
+            "reply": {
+              "say": {
+                "th": "(ช้อนค้างกลางอากาศ) ...พูดอีกทีได้ไหม",
+                "en": "(the spoon stops in mid-air) ...Would you say that again?"
+              },
+              "who": "king-rachan",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "faith": 4
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "below",
+      "name": {
+        "th": "ใต้ช่องส่งจาน",
+        "en": "Under the dish hatch"
+      },
+      "backdrop": "backdrop.fantasy-tavern",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้างล่าง ในห้องเครื่อง สองคนยืนเงยหน้าอยู่ใต้ช่องส่งจาน ไฟในเตาเหลือครึ่งเดียว",
+            "en": "Downstairs, in the royal kitchen, two men stand under the dish hatch with their faces turned up. The fire has burnt half down."
+          },
+          "stage": {
+            "cut": "iris",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pan"],
+            "ms": 4400
+          }
+        },
+        {
+          "say": {
+            "th": "(ยกนิ้ว) ชู่ว์... ฟังครับ",
+            "en": "(lifts a finger) Shh... Listen."
+          },
+          "who": "squire-pon",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "squire-pon",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาวางส้อมหรือยัง",
+            "en": "Has he put the fork down yet?"
+          },
+          "who": "cook-singkhon",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "cook-singkhon",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มือค้างบนลูกคิด) ...ยังครับ... ยัง... เขาขูดกล่องครับพ่อครัว เขาขูดกล่อง",
+            "en": "(his hand hangs over the abacus) ...Not yet... Not yet... He’s scraping the box, Cook. He is scraping the box."
+          },
+          "who": "squire-pon",
+          "pose": "roast-laugh",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ไม่ใช่ฝีมือผม",
+            "en": "...It isn’t my cooking."
+          },
+          "who": "cook-singkhon",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แต่เสียงนี้ ลุงรอมาสิบสามปีเท่ากับพ่อครัวเลยนะครับ",
+            "en": "No. But I’ve waited thirteen years for that sound. The same as you."
+          },
+          "who": "squire-pon",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พ่อครัวไม่ตอบ เขาหยิบกระทะเก่าใบหนึ่งลงมาจากตะขอ เป่าฝุ่น แล้วตอกไข่",
+            "en": "The cook does not answer. He takes an old pan down from its hook, blows off the dust, and breaks an egg into it."
+          },
+          "stage": {
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "sizzle",
+                "at": 0.6
+              }
+            ],
+            "stand": [
+              {
+                "who": "cook-singkhon",
+                "spot": "back"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "form"
+      }
+    },
+    {
+      "id": "form",
+      "name": {
+        "th": "แบบฟอร์มฉบับที่แปด",
+        "en": "Form number eight"
+      },
+      "backdrop": "backdrop.fantasy-throne",
+      "lines": [
+        {
+          "say": {
+            "th": "วงเวทกลางพื้นเริ่มหมุนช้าๆ เป็นสีม่วง ทางกลับบ้านเปิดแค่สามนาที",
+            "en": "In the middle of the floor the circle begins to turn, violet and slow. The way home is open for three minutes."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "tense",
+            "shots": ["rise"],
+            "effects": [
+              {
+                "id": "aura"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "magic"
+              }
+            ],
+            "stand": [
+              {
+                "who": "king-rachan",
+                "spot": "back"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(วิ่งเข้ามาพร้อมกองกระดาษ) ขอโทษค่ะ ขอช่องเดียว! ช่องเดียวจริงๆ!",
+            "en": "(runs in with a pile of paper) So sorry, one box! I only need one box filled in!"
+          },
+          "who": "mage-ornin",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "hop"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            },
+            "moves": [
+              {
+                "who": "mage-ornin",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 110,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 10,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "\"เหตุผลในการอัญเชิญ\" เจ็ดฉบับก่อนฉันเขียนว่า \"ปราบจอมมาร\" ...ฉบับนี้ฉันไม่อยากเดาแล้วค่ะ",
+            "en": "“Reason for summoning.” Seven times I put “to slay the demon”... I don’t want to guess any more."
+          },
+          "who": "mage-ornin",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "mage-ornin",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปากกาขนนกอยู่ตรงหน้าคุณ ใครบางคนข้างหลังหยุดเคี้ยว",
+          "en": "The quill is in front of you. Behind you, somebody has stopped chewing."
+        },
+        "options": [
+          {
+            "id": "put-hungry",
+            "label": {
+              "th": "เขียนว่า \"มีคนหิว\" สั้นๆ พอ",
+              "en": "Put: “Somebody was hungry.” That’ll do"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(เขียน แล้วขีดเส้นใต้) ...งบอนุมัติแน่ค่ะ",
+                "en": "(writes it down and underlines it) ...They’ll approve that."
+              },
+              "who": "mage-ornin",
+              "pose": "roast-laugh"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "put-delivery",
+            "label": {
+              "th": "เขียนว่า \"ทดสอบระบบส่งอาหารแห่งชาติ\"",
+              "en": "Put: “Trial run of the National Dinner Service”"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "แห่งชาติ! คำนี้เบิกงบได้สิบปีเลยค่ะ!",
+                "en": "National! That word is worth ten years of funding!"
+              },
+              "who": "mage-ornin",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "faith": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "put-nothing",
+            "label": {
+              "th": "เว้นว่างไว้ แล้วไปถามเขาเอง เดี๋ยวนี้เลย",
+              "en": "Leave it blank. Go and ask him yourself. Now"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(หันไป มือสั่น) ฝ่าบาทเพคะ... ทรง... เหงาหรือเปล่าเพคะ",
+                "en": "(turns round, hands shaking) Your Majesty... are you... lonely?"
+              },
+              "who": "mage-ornin",
+              "pose": "shocked-rage"
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "mage-ornin",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ฉันจะเขียนตามนั้นทุกคำค่ะ แม้แต่ตัวสะกด",
+                "en": "I’ll put exactly that. Even the spelling."
+              },
+              "who": "mage-ornin",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "faith": 2
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "งั้น... เขียนว่า \"อื่นๆ\" ไปก่อนนะคะ",
+                "en": "Then... I’ll just tick “Other”."
+              },
+              "who": "mage-ornin",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "faith": -2
+            }
+          }
+        }
+      }
+    }
+  ],
+  "genre": "s01-anime-isekai",
+  "cover": {
+    "who": "king-rachan",
+    "backdrop": "backdrop.fantasy-throne",
+    "pose": "shocked-rage"
+  },
+  "endings": [
+    {
+      "id": "left-at-door",
+      "title": {
+        "th": "วางไว้หน้าประตู",
+        "en": "Left at the Door"
+      },
+      "text": {
+        "th": "คุณกลับถึงหน้าลิฟต์ทันเวลาพอดี มือถือเด้งห้าดาวกับรีวิวเดียว: \"อาหารอุ่นมาก ไม่ได้กินของอุ่นมานานแล้ว กล่องที่สองยังอยู่ ไว้คราวหน้านะ\"",
+        "en": "You are back at the lift, right on time. Five stars, one review: “It was very warm. I had not had anything warm for a long time. I still have the second box. Another time, perhaps.”"
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "คืนนั้นคุณกินข้าวข้างทาง คนเดียว ข้าวก็เย็นเหมือนกัน",
+            "en": "That night you eat on the pavement, alone. Yours has gone cold as well."
+          },
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pull"],
+            "ms": 4400
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["keep-walking"]
+      },
+      "backdrop": "backdrop.moto-taxi-alley"
+    },
+    {
+      "id": "second-spoon",
+      "title": {
+        "th": "ช้อนคันที่สอง",
+        "en": "The Second Spoon"
+      },
+      "text": {
+        "th": "คุณปล่อยให้วงเวทปิด แล้วนั่งลง ราชาถามว่าวันนี้เป็นยังไงบ้าง ถามเป็นธรรมชาติมาก คุณเล่าอยู่สองชั่วโมง ข้าวเย็นหมดทั้งสองกล่อง ไม่มีใครสังเกต",
+        "en": "You let the circle close and sit down. The king asks how your day was, and it comes out quite naturally. You talk for two hours. Both boxes go cold. Neither of you notices."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "กินเยอะๆ นะ",
+            "en": "Eat up, there’s plenty."
+          },
+          "who": "king-rachan",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "romantic",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คืนนั้นลุงพลเปิดบัญชี ของกลับ: ศูนย์",
+            "en": "That night Uncle Pon opens his ledger. Returned: none."
+          },
+          "stage": {
+            "shots": ["rise"],
+            "ms": 4200
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["whose-second"]
+      },
+      "backdrop": "backdrop.fantasy-throne"
+    },
+    {
+      "id": "forty-chairs",
+      "title": {
+        "th": "เก้าอี้สี่สิบตัว",
+        "en": "Forty Chairs"
+      },
+      "text": {
+        "th": "พ่อครัวสิงขรเดินเข้ามาพร้อมกระทะที่ยังดังฉ่า ลุงพลนั่งตัวที่สาม ท่านหญิงวัดระยะห่างระหว่างเก้าอี้ แล้วเลื่อนให้มันชิดกัน คุณกลับถึงบ้านสาย และอิ่มมาก",
+        "en": "Singkhon walks in with the pan still hissing. Uncle Pon takes the third chair. Lady Mannerly measures the space between the seats, and pushes them closer together. You get home late and very full."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(มองจานเปล่า) ...หัวหอมครับ",
+            "en": "(looking at an empty plate) ...It’s the onions."
+          },
+          "who": "cook-singkhon",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["fetch-cook"]
+      },
+      "backdrop": "backdrop.fantasy-throne"
+    },
+    {
+      "id": "national-service",
+      "title": {
+        "th": "กรมส่งข้าวแห่งชาติ",
+        "en": "The National Dinner Service"
+      },
+      "text": {
+        "th": "คุณได้ตำแหน่ง ม้าบินหนึ่งตัว และออเดอร์แรกจากเจ้าของโรงเตี๊ยมชายแดน อดีตจอมมาร เขาสั่งเผ็ดน้อย สันติภาพถาวรลงนามกันบนฝากล่องโฟม",
+        "en": "You get a title, a flying horse, and a first order from a tavern on the border: the former demon lord, not too spicy please. Lasting peace is signed on the lid of a takeaway box."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ทำไมงบส่งข้าวมีค่าหญ้าม้าบินคะ!?",
+            "en": "Why is there hay for a flying horse in the dinner budget?!"
+          },
+          "who": "mage-ornin",
+          "pose": "shocked-rage",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "faith",
+            "min": 10
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.fantasy-throne"
+    },
+    {
+      "id": "hot-decree",
+      "title": {
+        "th": "กฎข้อใหม่ ข้าวต้องร้อน",
+        "en": "New Rule: Serve It Hot"
+      },
+      "text": {
+        "th": "ท่านหญิงเขียนกฎใหม่ข้อเดียว: ชิมพร้อมกันได้ ถ้านั่งโต๊ะเดียวกัน คนชิมทั้งเจ็ดจึงได้เก้าอี้ คืนนั้นท้องพระโรงเสียงดังมาก ส่วนใหญ่เถียงกันเรื่องไข่ดาวสุกหรือไม่สุก",
+        "en": "Lady Mannerly writes one new rule: all may taste at once, if they share a table. So the seven tasters get chairs. It is a loud night in the great hall. Mostly they argue about runny eggs."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ไข่ไม่สุก... ผิดระเบียบ (จิ้มขนมปังอีกแผ่น) ผิดมากค่ะ",
+            "en": "Runny yolk... quite against the rules. (dips another slice) Quite."
+          },
+          "who": "lady-protocol",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "chill",
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "heat",
+            "min": 8
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.fantasy-throne"
+    },
+    {
+      "id": "four-stars",
+      "title": {
+        "th": "สี่ดาว",
+        "en": "Four Stars"
+      },
+      "text": {
+        "th": "คุณก้าวเข้าวงเวททันเวลา ราชาโบกมือจนลับตา รีวิวขึ้นคืนนั้น: \"อร่อยมาก คนส่งใจดี หักหนึ่งดาวเพราะกลับเร็ว\" เดือนถัดมาเขาสั่งอีก สองกล่องเหมือนเดิม",
+        "en": "You step into the circle in time. The king waves until you are out of sight. That night’s review: “Delicious. Kind rider. One star off for leaving so soon.” Next month he orders again. Two boxes, as before."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "ผู้กล้าคนที่เก้า... เจ้ากินอะไรมาหรือยัง",
+            "en": "Hero the ninth... have you eaten?"
+          },
+          "who": "king-rachan",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["pull"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.fantasy-throne"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ผู้กล้า",
+        "en": "hero"
+      },
+      {
+        "th": "หีบ",
+        "en": "chest"
+      },
+      {
+        "th": "อุ่น",
+        "en": "warm"
+      },
+      {
+        "th": "ฝ่าบาท",
+        "en": "majesty"
+      },
+      {
+        "th": "จอมมาร",
+        "en": "demon"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ไรเดอร์",
+        "en": "rider"
+      },
+      {
+        "th": "แอป",
+        "en": "app"
+      },
+      {
+        "th": "ยกเลิก",
+        "en": "cancel"
+      },
+      {
+        "th": "โกหก",
+        "en": "liar"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "left-at-door": {
+      "th": "ทำงานให้เสร็จตามที่แอปสั่งทุกอย่าง",
+      "en": "Do the job exactly as the app tells you"
+    },
+    "second-spoon": {
+      "th": "อ่านใบสั่งให้ดี แล้วนับช้อน",
+      "en": "Read the slip closely, and count the spoons"
+    },
+    "forty-chairs": {
+      "th": "ใครบางคนในครัวกำลังรอคำตอบจากคุณ",
+      "en": "Somebody in the kitchen is waiting for an answer from you"
+    },
+    "national-service": {
+      "th": "ทำให้ทั้งวังศรัทธาในหีบใบนี้",
+      "en": "Make the whole castle believe in that chest"
+    },
+    "hot-decree": {
+      "th": "รักษาความอุ่นในกระเป๋าไว้ให้ถึงที่สุด",
+      "en": "Keep what is in the bag warm to the very end"
+    },
+    "four-stars": {
+      "th": "ส่งถึงมือ แต่ยังไม่ได้ถามอะไรสักอย่าง",
+      "en": "Deliver it into his hands, and leave a question unasked"
+    }
+  },
+  "leadsTo": {
+    "id": "s08-foodcourt-crush-squad",
+    "line": {
+      "th": "ออเดอร์ถัดไปเด้งขึ้นมา: ฟู้ดคอร์ต โต๊ะสำหรับสองคน หมายเหตุ \"ช่วยบอกทีว่าควรพูดอะไรกับเขา\"",
+      "en": "The next order pops up: food court, table for two. Note: “Please tell me what to say to her”"
+    }
+  }
+}

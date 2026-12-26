@@ -1,4 +1,4 @@
-import type { SoloBeat, SoloTurnResponse } from '@ep/contracts'
+import type { PlacedThing, SoloBeat, SoloTurnResponse, ThingAct } from '@ep/contracts'
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { preload } from 'react-dom'
 import { direct, type Held, heldAt } from '../../stage/effects/direct.ts'
@@ -8,6 +8,8 @@ import { BeforeLine } from './BeforeLine.tsx'
 import { PassedToast } from './Deals.tsx'
 import { heardFrom } from './heardFrom.ts'
 import { overlapOf } from './lineRest.ts'
+import { MeterGoals } from './MeterGoals.tsx'
+import { MeterMoment } from './MeterMoment.tsx'
 import { NotedToast } from './NotedToast.tsx'
 import { isLook } from './Script.tsx'
 import { isDone, lookableIn, SearchPlace } from './SearchPlace.tsx'
@@ -15,8 +17,10 @@ import { type Carried, SoloHud } from './SoloHud.tsx'
 import { SoloReader } from './SoloReader.tsx'
 import { SoloStage } from './SoloStage.tsx'
 import { useSceneSound } from './useSceneSound.ts'
-import { bagOf, linesSoFar, type PastLine } from './useSoloGame.ts'
+import { bagOf, linesSoFar, onStage, type PastLine } from './useSoloGame.ts'
 import { useSoloVoice } from './useSoloVoice.ts'
+
+const LEAD_IN = 3
 
 /** Starts looking around, with one of the player's tools in hand or without. */
 export type Search = (tool?: string) => void
@@ -56,11 +60,12 @@ export function StoryTeller({
   const line = beats[beat]
   const lines = linesSoFar(turn, beat, past)
   const said = lines.at(-1)
+  const present = onStage(lines)
   const directions = useMemo(() => direct(turn.beats, turn.verdict), [turn])
   const direction = directions[beat]
   const { before, passBefore } = useBefore(turn, line)
   const voice = useSoloVoice(before ? undefined : line, {
-    ...heardFrom(turn, line),
+    ...heardFrom(present, line),
     overlapMs: line && beats[beat + 1] ? overlapOf(line) : 0,
     upNext: beats[beat + 1] ? beats[beat + 1]?.voice : thinkingIn(turn),
   })
@@ -72,19 +77,21 @@ export function StoryTeller({
   const [out, setOut] = useState<Carried | null>(null)
   const bag = useMemo(() => bagOf(turn), [turn])
   const canSearch = onFind && lookableIn(here).length > 0
-  const unseen = lookableIn(here).filter((thing) => !isDone(thing, state.clues)).length
+  const unseen = lookableIn(here).filter((thing) => !isDone(thing, state.clues))
   const isLastTry = next.kind === 'answer' && next.say?.talk?.left === 1
   useSceneSound(voice.mixer, voice.soundOn, place, music ?? (isLastTry ? 'tense' : undefined))
   return (
     <SoloStage
       turn={turn}
       beat={beat}
+      present={present}
       directions={directions}
       mood={mood}
       isHeld={before !== null}
       isSpeaking={voice.isSpeaking}
       isVoiced={voice.isVoiced}
       onCue={(cue) => voice.mixer.playSfx(cue)}
+      onSound={(sound) => voice.mixer.playSound(sound)}
       getVoiceRmsLevel={voice.getVoiceRmsLevel}
       header={
         <SoloHud
@@ -107,7 +114,11 @@ export function StoryTeller({
         <div className="flex flex-col items-center gap-3 p-3 pb-5 md:p-6">
           {/* The reading buttons float in the room left below it. */}
           <div className="mb-12 flex flex-col items-center gap-2 empty:hidden">
+            {past.length === 0 && isLeadIn(turn, beat) && <MeterGoals meters={turn.meters} />}
             {beat <= 1 && verdict}
+            {beat <= 1 && (
+              <MeterMoment meters={turn.meters} onCue={(cue) => voice.mixer.playSfx(cue)} />
+            )}
             {beat <= 1 && turn.passed && <PassedToast passed={turn.passed} />}
             {beat <= 1 && turn.noted && <NotedToast turn={turn} noted={turn.noted} />}
           </div>
@@ -124,7 +135,11 @@ export function StoryTeller({
             isOpening={direction?.opening !== undefined}
             onReadTo={onReadTo}
             isPaused={searching !== null || out !== null}
-            search={canSearch ? { open: () => search(), unseen } : undefined}
+            search={
+              canSearch
+                ? { open: () => search(), unseen: unseen.length, act: sharedAct(unseen) }
+                : undefined
+            }
           >
             {children(voice, search)}
           </SoloReader>
@@ -147,6 +162,16 @@ export function StoryTeller({
     </SoloStage>
   )
 }
+
+/** What all of these things ask for, so that a place can say more than "search". */
+function sharedAct(things: readonly PlacedThing[]): ThingAct | undefined {
+  const [first, ...others] = things.map(({ act }) => act)
+  return others.every((act) => act === first) ? first : undefined
+}
+
+/** The lines right before an answer, while there is still room on a phone. */
+const isLeadIn = ({ beats, next }: SoloTurnResponse, beat: number) =>
+  next.kind === 'answer' && beat >= beats.length - 1 - LEAD_IN && beat < beats.length - 1
 
 const thinkingIn = ({ next }: SoloTurnResponse) =>
   next.kind === 'answer' ? next.say?.thinking : undefined

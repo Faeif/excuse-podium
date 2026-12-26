@@ -196,7 +196,29 @@
     "start": "Starts at",
     "goal": "Goal",
     "add": "+ Add meter",
-    "remove": "Remove meter"
+    "remove": "Remove meter",
+    "look": "Picture",
+    "about": "Tell the player what makes it rise",
+    "aboutHint": "e.g. Rises when you admit things",
+    "preview": "What the player sees",
+    "move": "See it move",
+    "looks": {
+      "heart": "Heart",
+      "trust": "Trust",
+      "laugh": "Laughs",
+      "calm": "Calm",
+      "anger": "Anger",
+      "fear": "Fear",
+      "secret": "Secret",
+      "rumour": "Rumour",
+      "crowd": "Crowd",
+      "money": "Money",
+      "time": "Time",
+      "clue": "Clues",
+      "courage": "Courage",
+      "team": "Team",
+      "skill": "Skill"
+    }
   },
   "ending": {
     "hint": "Checked from the top. The first one that fits is the ending. Drag ⠿ to reorder.",
@@ -596,8 +618,9 @@
       "voice": "Voice",
       "effects": "Effects",
       "camera": "Camera and scene",
-      "air": "Music and mood",
-      "moves": "Moves"
+      "air": "Sound and mood",
+      "moves": "Moves",
+      "stand": "Where they stand"
     },
     "giveBack": "Let the stage choose",
     "shots": "Camera over the scene",
@@ -621,7 +644,15 @@
     "atStart": "The first word",
     "atEnd": "The last word",
     "atPercent": "{{percent}}% of the line",
-    "seconds": "{{seconds}} s"
+    "seconds": "{{seconds}} s",
+    "standHint": "Tap a person, then a place. They stay there until you move them or the place changes.",
+    "standFree": "Let the stage decide",
+    "plan": "Stage plan",
+    "audience": "Audience",
+    "sounds": "Sounds",
+    "soundsHint": "Tap to hear and add one, up to 4 for a line.",
+    "hearSound": "Hear {{name}}",
+    "standWho": "Who"
   },
   "set": {
     "shock": "Shock",
@@ -645,7 +676,8 @@
     "light": "Light",
     "screen": "Whole screen",
     "marks": "Over the head",
-    "crowd": "The crowd in the story"
+    "crowd": "The crowd in the story",
+    "air": "In the air"
   },
   "effect": {
     "pop": "Slam word by word",
@@ -675,7 +707,13 @@
     "laugh": "LOL",
     "comments": "Flying comments",
     "storm": "Heart storm",
-    "combo": "LOL counter"
+    "combo": "LOL counter",
+    "confetti": "Confetti",
+    "petals": "Petals",
+    "sparks": "Sparks",
+    "smoke": "Smoke",
+    "crack": "Cracked screen",
+    "glitch": "Glitch"
   },
   "shot": {
     "pan": "Pan across",
@@ -686,13 +724,22 @@
     "blur": "Blur to sharp",
     "hand": "Handheld",
     "manga": "Manga panels",
-    "shade": "A shadow appears"
+    "shade": "A shadow appears",
+    "whip": "Whip round",
+    "drop": "Fall down",
+    "sway": "Sway"
   },
   "cut": {
     "none": "Straight cut",
     "black": "From black",
     "curtain": "Curtain",
-    "wipe": "Wipe"
+    "wipe": "Wipe",
+    "iris": "Iris",
+    "blinds": "Blinds",
+    "doors": "Sliding doors",
+    "page": "Turn the page",
+    "white": "White flash",
+    "static": "Static"
   },
   "mood": {
     "clear": "Normal",
@@ -702,7 +749,12 @@
     "rain": "Rain",
     "fog": "Fog",
     "memory": "Memory",
-    "dream": "Dream"
+    "dream": "Dream",
+    "dawn": "Dawn",
+    "snow": "Snow",
+    "storm": "Thunderstorm",
+    "neon": "Neon",
+    "alarm": "Red alert"
   },
   "music": {
     "playful": "Playful",
@@ -711,7 +763,13 @@
     "chill": "Chill",
     "epic": "Epic",
     "spooky": "Spooky",
-    "quiet": "Silence"
+    "quiet": "Silence",
+    "sad": "Sad",
+    "mystery": "Mystery",
+    "action": "Chase",
+    "triumph": "Triumph",
+    "festival": "Festival",
+    "lullaby": "Lullaby"
   },
   "moves": {
     "timeline": "Timeline of the line",
@@ -1098,7 +1156,9 @@
     "shadow": "Shadow on the floor",
     "noShadow": "Hangs or lies flat",
     "remove": "Take away",
-    "move": "Move {{name}}"
+    "move": "Move {{name}}",
+    "act": "What a player does with it",
+    "anyAct": "Search"
   },
   "show": {
     "label": "Hold something up while speaking",
@@ -1202,5 +1262,75 @@
     "alone": "Players need at least 2 of these scenes to have somewhere to go",
     "full": "The map is full",
     "needs": "Open when (empty = always)"
+  },
+  "sound": {
+    "ring": "Phone rings",
+    "message": "Message",
+    "shutter": "Camera",
+    "typing": "Typing",
+    "static": "Static",
+    "knock": "Knock",
+    "door": "Creaky door",
+    "slam": "Door slams",
+    "steps": "Footsteps",
+    "clock": "Clock ticks",
+    "bell": "Bell",
+    "gong": "Gong",
+    "glass": "Glass breaks",
+    "crash": "Crash",
+    "punch": "Punch",
+    "sword": "Sword",
+    "magic": "Magic",
+    "boom": "Explosion",
+    "thunder": "Thunder",
+    "wind": "Wind",
+    "splash": "Splash",
+    "bubbles": "Bubbles",
+    "sizzle": "Sizzle",
+    "crickets": "Crickets",
+    "train": "Train",
+    "horn": "Car horn",
+    "siren": "Siren",
+    "whistle": "Whistle",
+    "coin": "Coin",
+    "cash": "Cash register",
+    "correct": "Correct",
+    "buzzer": "Buzzer",
+    "drumroll": "Drum roll",
+    "rimshot": "Ba dum tss",
+    "scratch": "Record scratch",
+    "trombone": "Sad trombone",
+    "fanfare": "Fanfare",
+    "applause": "Applause"
+  },
+  "soundGroup": {
+    "phone": "Phone and desk",
+    "home": "Doors and home",
+    "hit": "Hits and fights",
+    "nature": "Nature and kitchen",
+    "city": "In the city",
+    "show": "Game show and jokes"
+  },
+  "spot": {
+    "far-left": "Far left",
+    "left": "Left",
+    "centre": "Centre",
+    "right": "Right",
+    "far-right": "Far right",
+    "back-left": "Back left",
+    "back": "Back",
+    "back-right": "Back right",
+    "near": "Close up",
+    "away": "Off stage"
+  },
+  "act": {
+    "look": "Look",
+    "read": "Read",
+    "listen": "Listen",
+    "smell": "Smell",
+    "touch": "Touch",
+    "open": "Open",
+    "watch": "Watch",
+    "dig": "Dig"
   }
 }

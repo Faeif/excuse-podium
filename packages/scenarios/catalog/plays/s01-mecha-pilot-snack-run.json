@@ -1,0 +1,3233 @@
+{
+  "title": {
+    "th": "หุ่นยักษ์พร้อมรบ แต่นักบินแวะร้านสะดวกซื้อ",
+    "en": "Giant Robot Ready, Pilot on a Snack Run"
+  },
+  "tagline": {
+    "th": "ทั้งเมืองรอคุณอยู่ เหลืออีกหนึ่งคิว",
+    "en": "The whole city is waiting for you. There is one person ahead in the queue"
+  },
+  "synopsis": {
+    "th": "ตีสองสี่สิบเจ็ด สัตว์ประหลาดขึ้นฝั่ง หุ่นรบรอคุณมาสี่สิบนาที แต่คุณยังรอไส้กรอกอุ่นอยู่ แล้วผู้บัญชาการก็โทรมา",
+    "en": "02:47. A monster has come ashore, and your giant robot has been waiting for forty minutes. You are waiting for two sausages to warm up. And now your commander is on the phone."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "commander-wasana",
+      "name": {
+        "th": "ผู้บัญชาการวาสนา",
+        "en": "Commander Wasana"
+      },
+      "portrait": "character.gen-2031ce",
+      "about": {
+        "th": "ผู้บัญชาการกองป้องกันฟ้า พูดสั้น นับทุกอย่างเป็นตัวเลข ไม่เคยพูดว่าเหนื่อย",
+        "en": "Head of Sky Defence. Short sentences, everything in numbers, has never once said she is tired"
+      },
+      "secret": {
+        "th": "ไม่ได้กินอะไรมาสิบแปดชั่วโมง ชอบสาหร่ายรสเผ็ด กินเฉพาะตอนไม่มีใครดู",
+        "en": "Has not eaten for eighteen hours. Loves spicy seaweed, but only when nobody is looking"
+      }
+    },
+    {
+      "id": "ai-tonkla",
+      "name": {
+        "th": "ต้นกล้า เอไอประจำหุ่น",
+        "en": "Tonkla the Robot’s AI"
+      },
+      "portrait": "avatar.x2-bot",
+      "about": {
+        "th": "ระบบนำทางของการูด้าซีโร่ ซื่อตรงจนอันตราย ขึ้นต้นว่า \"รับทราบ\" แล้วรายงานสิ่งที่ไม่มีใครขอ",
+        "en": "Navigator of Garuda Zero. Dangerously honest. Says “Understood”, then reports what nobody asked for"
+      },
+      "secret": {
+        "th": "แปลภาษาสัตว์ประหลาดได้ แต่ไม่เคยมีใครสั่งให้แปล",
+        "en": "Can translate monster. Nobody ever told it to"
+      }
+    },
+    {
+      "id": "rival-pilot-yoko",
+      "name": {
+        "th": "โยโกะ นักบินสำรอง",
+        "en": "Yoko the Backup Pilot"
+      },
+      "portrait": "character.gen-2f2e50",
+      "about": {
+        "th": "นักบินสำรองขี้งอน แซะคุณผ่านคนอื่นเสมอ ซ้อมทุกคืนถึงตีสาม",
+        "en": "The sulky reserve. Insults you only by way of other people. Trains every night till three"
+      },
+      "secret": {
+        "th": "กลัวว่าวันหนึ่งจะได้ขึ้นบินจริง และสงสัยมานานว่าใครวางไส้กรอกไว้ให้",
+        "en": "Is afraid that one day she will really have to fly, and has long wondered who leaves her a sausage"
+      }
+    },
+    {
+      "id": "clerk-bew",
+      "name": {
+        "th": "บิว กะดึก",
+        "en": "Bew of the Night Shift"
+      },
+      "portrait": "avatar.u2-sleepy",
+      "about": {
+        "th": "พนักงานร้านซอยสิบสี่ ง่วงตลอดเวลา ไม่ตกใจกับอะไรทั้งนั้น จำได้ว่าลูกค้าทุกคนชอบอะไร",
+        "en": "Clerk at the Soi 14 shop. Always half asleep, startled by nothing, knows what every customer likes"
+      },
+      "secret": {
+        "th": "ตั้งใจลืมปิดไฟป้ายหน้าร้านทุกคืน เผื่อมีคนต้องการ",
+        "en": "Leaves the big sign on every night on purpose, in case somebody needs it"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "trust",
+      "label": {
+        "th": "ผบ.ไว้ใจ",
+        "en": "Her trust"
+      },
+      "start": 0,
+      "goal": 6,
+      "look": "trust",
+      "about": {
+        "th": "ขึ้นเมื่อบอกให้หมด รวมเรื่องที่น่าอาย",
+        "en": "Rises when you tell all of it, the embarrassing part too"
+      }
+    },
+    {
+      "id": "sync",
+      "label": {
+        "th": "มันไม่กลัวเรา",
+        "en": "It isn’t scared of us"
+      },
+      "start": 0,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อใจดีกับสิ่งที่ทุกคนกลัว",
+        "en": "Rises when you are kind to what everyone fears"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "queue",
+      "name": {
+        "th": "ร้านสะดวกซื้อ ซอยสิบสี่",
+        "en": "The shop in Soi 14"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "ไซเรนดังทั้งเมือง ในร้านเหลือคุณ พนักงานหนึ่งคน กับไส้กรอกสองไม้ที่ยังหมุนไม่ครบรอบ",
+            "en": "Sirens, all over the city. In the shop there is you, one clerk, and two sausages that have not finished going round."
+          },
+          "stage": {
+            "music": "playful",
+            "shots": ["pan"],
+            "ms": 4200,
+            "cut": "white",
+            "mood": "alarm",
+            "sounds": [
+              {
+                "id": "siren",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "02:47 น.",
+              "en": "02:47"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แบบเดิมนะครับ",
+            "en": "The usual?"
+          },
+          "who": "clerk-bew",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "clerk-bew",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "mutter"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มือถือสั่นจนตกจากเคาน์เตอร์ \"ผบ. วาสนา สายที่สิบสี่\"",
+            "en": "Your phone buzzes itself off the counter. “CDR WASANA, call 14.”"
+          },
+          "stage": {
+            "show": "prop.phone-ringing",
+            "effects": [
+              {
+                "id": "tremble"
+              }
+            ],
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "ring"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "นักบิน สัตว์ประหลาดขึ้นฝั่งแล้ว หุ่นรอสี่สิบนาที คุณอยู่ที่ไหน",
+            "en": "Pilot. Monster ashore. Robot waiting, forty minutes. Your position."
+          },
+          "who": "commander-wasana",
+          "pose": "neutral",
+          "stage": {
+            "music": "tense",
+            "stand": [
+              {
+                "who": "commander-wasana",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไส้กรอกสองไม้ ใส่ซอสไหมครับ",
+            "en": "Two sausages. Sauce on that?"
+          },
+          "who": "clerk-bew",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เสียงอะไร",
+            "en": "...What was that?"
+          },
+          "who": "commander-wasana",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "through": "phone",
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ประตูอัตโนมัติเลือกจังหวะนี้พอดี ติ๊ง-ต่อง",
+          "en": "The automatic door picks this very moment. Ding-dong."
+        },
+        "options": [
+          {
+            "id": "ground-patrol",
+            "label": {
+              "th": "ลาดตระเวนภาคพื้นดิน จุดนี้สว่างที่สุดในเมือง",
+              "en": "Ground patrol. This is the best-lit point in the city"
+            },
+            "next": "cockpit",
+            "reply": {
+              "say": {
+                "th": "จุดยุทธศาสตร์นั้น... มีคนถามคุณเรื่องซอส",
+                "en": "Your strategic point... just asked you about sauce."
+              },
+              "who": "commander-wasana",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "buying-bait",
+            "label": {
+              "th": "เลือกเหยื่อล่ออยู่ ไม่รู้มันชอบรสไหน เลยเอามาทุกรส",
+              "en": "Choosing bait. Nobody knows what it likes, so I’m taking every flavour"
+            },
+            "next": "cockpit",
+            "reply": {
+              "say": {
+                "th": "...ในรายงานสามร้อยหน้า ไม่มีใครเขียนไว้ว่ามันชอบอะไร จริงด้วย",
+                "en": "...Three hundred pages of reports, and nobody wrote down what it likes. Correct."
+              },
+              "who": "commander-wasana",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "one-ahead",
+            "label": {
+              "th": "ต่อคิวอยู่ เหลืออีกคนเดียว",
+              "en": "In a queue. One more person ahead of me"
+            },
+            "next": "hq",
+            "reply": {
+              "say": {
+                "th": "ขอบคุณที่พูดตรง (เสียงกดปุ่ม) ทุกคนในฐาน ฟังนักบินของเรา",
+                "en": "Thank you for being frank. (a button clicks) All stations. Listen to our pilot."
+              },
+              "who": "commander-wasana",
+              "pose": "neutral"
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "commander-wasana",
+          "believed": {
+            "next": "cockpit",
+            "reply": {
+              "say": {
+                "th": "รับได้ เก้าสิบวินาที ถึงหุ่น",
+                "en": "Acceptable. Ninety seconds. Be in the robot."
+              },
+              "who": "commander-wasana",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            }
+          },
+          "doubted": {
+            "next": "hq",
+            "reply": {
+              "say": {
+                "th": "เปิดลำโพงห้องบัญชาการ ฉันอยากให้คนอื่นได้ยินด้วย",
+                "en": "Put it on the big speaker. I am not hearing this alone."
+              },
+              "who": "commander-wasana",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": -2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "sausage-pair",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "ใบเสร็จคืนนี้",
+            "en": "Tonight’s receipt"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "ไส้กรอก x2 เหมือนทุกคืน บิวเขียนด้วยปากกาว่า \"อีกไม้ฝากความคิดถึงให้เขาด้วยครับ\" คุณไม่เคยบอกเขาเลยว่าซื้อให้ใคร",
+            "en": "Sausage x2, as every night. In pen, from Bew: “Say hello to the other one for me.” You never told him who the other one is for"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "cockpit",
+      "name": {
+        "th": "ห้องนักบินการูด้าซีโร่",
+        "en": "The cockpit of Garuda Zero"
+      },
+      "backdrop": "backdrop.spaceship-bridge",
+      "lines": [
+        {
+          "say": {
+            "th": "หุ่นรบสูงสิบสองชั้นคุกเข่าอยู่หลังร้าน ทับที่จอดรถไปสามช่อง คุณปีนขึ้นมาพร้อมถุงขนมในปาก",
+            "en": "A robot twelve storeys tall kneels behind the shop, across three parking spaces. You climb in with the bag between your teeth."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "epic",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ],
+            "card": {
+              "th": "02:51 น.",
+              "en": "02:51"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รับทราบ ยินดีต้อนรับค่ะ นักบินเลือกรสมันฝรั่งนานสิบเอ็ดนาที ดิฉันจับเวลาไว้ให้แล้ว",
+            "en": "Understood. Welcome back. The pilot took eleven minutes to choose crisps. I timed it for you."
+          },
+          "who": "ai-tonkla",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "music": "playful",
+            "stand": [
+              {
+                "who": "ai-tonkla",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รายงานนี้ออกอากาศไปทั้งฐานแล้วค่ะ",
+            "en": "This report has gone out to the entire base."
+          },
+          "who": "ai-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปิดก่อน!",
+            "en": "Shut it! Shut it!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปิดอะไรคะ ปิดไฟ ปิดประตู หรือปิดบัง",
+            "en": "Shut what? The hatch, the lights, or my mouth?"
+          },
+          "who": "ai-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลูกเรือทุกคนคะ ฝากบอกวีรบุรุษของเราด้วย สิบเอ็ดนาทีฉันบินได้สามรอบค่ะ",
+            "en": "Everyone, do tell our hero that in eleven minutes I could have flown three rounds."
+          },
+          "who": "rival-pilot-yoko",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-pilot-yoko",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "sarcastic"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ต้นกล้ากำลังเลื่อนไปหน้าถัดไปของบันทึก มีอีกเจ็ดหน้า",
+          "en": "Tonkla is moving on to the next page of the log. There are seven more."
+        },
+        "options": [
+          {
+            "id": "eco-mode",
+            "label": {
+              "th": "เข้าโหมดประหยัดพลังงาน เริ่มจากประหยัดคำพูด",
+              "en": "Go to power saving. Start by saving words"
+            },
+            "next": "screen",
+            "reply": {
+              "say": {
+                "th": "รับ.",
+                "en": "Und."
+              },
+              "who": "ai-tonkla",
+              "pose": "neutral"
+            },
+            "change": {
+              "sync": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "read-names",
+            "label": {
+              "th": "อ่านให้หมดเลย รวมที่เขียนว่าซื้อให้ใครบ้าง",
+              "en": "Go on, read all of it. Including who it’s for"
+            },
+            "next": "screen",
+            "reply": {
+              "say": {
+                "th": "รับทราบ สาหร่ายรสเผ็ดหนึ่งซอง ของผู้บัญชาการ หมายเหตุ \"แกกินตอนไม่มีใครดู\"",
+                "en": "Understood. Spicy seaweed, one, for the commander. Note: “She eats it when nobody’s looking.”"
+              },
+              "who": "ai-tonkla",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "sync-crisps",
+            "label": {
+              "th": "สิบเอ็ดนาทีนั้นคือการปรับค่าซิงก์ ระหว่างใจกับกระเพาะ",
+              "en": "Those eleven minutes were calibration. Heart to stomach"
+            },
+            "next": "screen",
+            "reply": {
+              "say": {
+                "th": "ตรวจสอบแล้ว ค่าซิงก์ขึ้นจริงค่ะ สองเปอร์เซ็นต์ ตอนได้กลิ่นไส้กรอก",
+                "en": "Checked. Sync did rise. Two per cent, at the smell of the sausages."
+              },
+              "who": "ai-tonkla",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "sync": 4
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "snack-bag",
+          "asset": "prop.backpack",
+          "name": {
+            "th": "ถุงของฝาก",
+            "en": "The bag"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 13,
+          "note": {
+            "th": "แปะกระดาษไว้ทุกชิ้น \"ผบ. ถ้าไม่กินให้บอกว่าหมดอายุพรุ่งนี้\" \"ช่างเก่ง แพ้ถั่ว อ่านซองแล้ว\" \"ห้องซ้อม 3 ไส้กรอก วางแล้วรีบออก\"",
+            "en": "Every piece has a note on it. “Cdr: if she won’t eat, say it expires tomorrow.” “Keng, mechanic: nuts! I read the label.” “Simulator 3: sausage. Put it down and get out quick”"
+          },
+          "as": "paper",
+          "act": "open"
+        },
+        {
+          "id": "radar-log",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "บันทึกเรดาร์สิบเอ็ดคืน",
+            "en": "Eleven nights of radar"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "จุดเดิมในอ่าว เวลาเดิม 02:40 น. สิบเอ็ดคืนติด ไม่มีใครรายงานเพราะ \"ไม่ขยับ\" หันหน้าไปทางเดียว: ซอยสิบสี่",
+            "en": "The same dot in the bay at 02:40, eleven nights running. Nobody reported it, because “it doesn’t move”. Always facing one way: Soi 14"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "hq",
+      "name": {
+        "th": "ห้องบัญชาการ ปลายสาย",
+        "en": "Headquarters, at the other end of the line"
+      },
+      "backdrop": "backdrop.cctv-room",
+      "lines": [
+        {
+          "say": {
+            "th": "อีกฟากของสาย คนสี่สิบคนนั่งฟังเสียงคุณเคี้ยวผ่านลำโพงตัวใหญ่ที่สุดในประเทศ",
+            "en": "At the other end forty people listen to you chewing, over the largest loudspeaker in the country."
+          },
+          "stage": {
+            "mood": "dark",
+            "music": "tense",
+            "shots": ["pull"],
+            "cut": "static",
+            "sounds": [
+              {
+                "id": "static"
+              }
+            ],
+            "card": {
+              "th": "02:51 น.",
+              "en": "02:51"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกหนึ่งนาทีที่คุณมาช้า ตึกหายไปหนึ่งหลัง ตอนนี้หายไปแล้ว... (หยุด) ...ศูนย์หลัง ตรวจใหม่",
+            "en": "Every minute you are late costs us one building. So far we have lost... (stops) ...zero. Check that again."
+          },
+          "who": "commander-wasana",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "commander-wasana",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลูกเรือคะ ฝากบอกคนในร้านด้วยว่า ฉันพร้อมบินมาสองปีแล้วค่ะ",
+            "en": "Crew, please tell the person in the shop that I have been ready to fly for two years."
+          },
+          "who": "rival-pilot-yoko",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "sarcastic"
+            },
+            "moves": [
+              {
+                "who": "rival-pilot-yoko",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 40,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 12,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ซู้ดดดด... มีเสียงดูดไข่มุกดังมาจากใต้โต๊ะใครสักคน",
+            "en": "Sluuurp... From under somebody’s desk comes the sound of a straw finding pearls."
+          },
+          "stage": {
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "bubbles"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เสียงอะไร",
+            "en": "...What was that?"
+          },
+          "who": "commander-wasana",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "โยโกะหยุดหายใจ ทั้งห้องหันไปที่ลำโพง คือที่คุณ",
+          "en": "Yoko stops breathing. The whole room looks at the speaker: at you."
+        },
+        "options": [
+          {
+            "id": "blame-me",
+            "label": {
+              "th": "เสียงฉันเอง ที่นี่ก็มีไข่มุก",
+              "en": "That was me. They’ve got pearls here too"
+            },
+            "next": "screen",
+            "reply": {
+              "say": {
+                "th": "(กระซิบใส่ไมค์) ...ทำไมถึง... ไม่ต้องมาทำเป็นใจดีเลยนะ",
+                "en": "(whispering into the mic) ...Why would you... Don’t you go being NICE."
+              },
+              "who": "rival-pilot-yoko",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "sync": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "yoko-fly",
+            "label": {
+              "th": "งั้นให้โยโกะขึ้นบินแทนเลยไหม ตอนนี้",
+              "en": "Then why not send Yoko up? Right now"
+            },
+            "next": "screen",
+            "reply": {
+              "say": {
+                "th": "ตอนนี้? ...ตอนนี้เลยเหรอ? ฉัน... ฉันต้องเช็ก... รองเท้า",
+                "en": "Now? ...As in NOW? I... I need to check... my shoes."
+              },
+              "who": "rival-pilot-yoko",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "straw-weapon",
+            "label": {
+              "th": "อาวุธลับ คลื่นเสียงต่ำ ห้ามถามต่อ",
+              "en": "Secret weapon. Low frequency. Don’t ask"
+            },
+            "next": "screen",
+            "reply": {
+              "say": {
+                "th": "ฉันถามต่อ ใครอนุมัติงบ",
+                "en": "I am asking. Who approved the budget?"
+              },
+              "who": "commander-wasana",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": -2,
+              "sync": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "damage-sheet",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "รายงานความเสียหาย",
+            "en": "Damage report"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "อาคาร: 0 รถ: 0 ร่มหน้าร้านข้าวต้ม: 1 (มันเก็บขึ้นมากางคืนแล้ว กางผิดด้าน) เส้นทาง: เดินมาตามคลอง ไม่เหยียบบ้านใคร",
+            "en": "Buildings: 0. Cars: 0. Parasols: 1 (it picked it up and opened it again, inside out). Route: walked along the canal. Stepped on nobody’s house"
+          },
+          "as": "paper",
+          "act": "read"
+        },
+        {
+          "id": "radar-wall",
+          "asset": "prop.cctv-monitor",
+          "name": {
+            "th": "จอเรดาร์เก่า",
+            "en": "The old radar screen"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 14,
+          "note": {
+            "th": "จุดเดียวในอ่าว 02:40 น. ทุกคืน สิบเอ็ดคืน ไม่ขยับ หันหน้าไปทางซอยสิบสี่ มีคนแปะโน้ตว่า \"น่าจะเป็นทุ่น\"",
+            "en": "One dot in the bay, 02:40, eleven nights. It never moves. It faces Soi 14. Somebody stuck a note on it: “Probably a buoy”"
+          },
+          "act": "watch"
+        }
+      ]
+    },
+    {
+      "id": "screen",
+      "name": {
+        "th": "ภาพสดจากหน้าร้าน",
+        "en": "Live from outside the shop"
+      },
+      "backdrop": "backdrop.spaceship-bridge",
+      "lines": [
+        {
+          "say": {
+            "th": "จอใหญ่ตัดภาพสด ตัวมันสูงเท่าตึกสี่ชั้น นั่งยองๆ หน้าร้านซอยสิบสี่ สอดมือเข้าไปทางประตูอัตโนมัติแค่ข้างเดียว",
+            "en": "The big screen cuts to live pictures. It is as tall as a four-storey house. It is squatting outside the shop in Soi 14, with one arm through the automatic door."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "spooky",
+            "shots": ["cuts"],
+            "effects": [
+              {
+                "id": "push"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "02:55 น.",
+              "en": "02:55"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มันกำลังโจมตีร้าน",
+            "en": "It is attacking the shop."
+          },
+          "who": "commander-wasana",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "commander-wasana",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รับทราบ เป้าหมายกำลัง... ต่อคิวค่ะ",
+            "en": "Understood. The target is... queuing."
+          },
+          "who": "ai-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "stand": [
+              {
+                "who": "ai-tonkla",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พูดใหม่",
+            "en": "Say again."
+          },
+          "who": "commander-wasana",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "commander-wasana",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "low",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยืนหลังเส้นเหลืองค่ะ ปล่อยให้คุณป้าคนหนึ่งแซงไปก่อนด้วย",
+            "en": "Behind the yellow line. It has just let an old lady go first."
+          },
+          "who": "ai-tonkla",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...มันถืออะไรอยู่",
+            "en": "...What’s that in its hand?"
+          },
+          "who": "rival-pilot-yoko",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-pilot-yoko",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไส้กรอกค่ะ สองไม้",
+            "en": "Sausages. Two of them."
+          },
+          "who": "ai-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ai-tonkla",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ผู้บัญชาการให้เวลาสิบนาที ก่อนยิงไฟไล่",
+          "en": "The commander gives you ten minutes. Then she fires the flares."
+        },
+        "options": [
+          {
+            "id": "walk-in",
+            "label": {
+              "th": "จะเข้าทางประตูหน้า แบบลูกค้า",
+              "en": "I’ll use the front door. Like a customer"
+            },
+            "next": "aisle",
+            "reply": {
+              "say": {
+                "th": "ไม่มีเกราะ ไม่มีอาวุธ มีแต่ถุงพลาสติก ...อนุมัติ เก้านาทีห้าสิบ",
+                "en": "No armour. No weapon. One plastic bag. ...Approved. Nine minutes fifty."
+              },
+              "who": "commander-wasana",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "squat-robot",
+            "label": {
+              "th": "เอาการูด้าไปนั่งยองๆ ข้างมัน",
+              "en": "I’ll take Garuda and squat down next to it"
+            },
+            "next": "lot",
+            "reply": {
+              "say": {
+                "th": "รับทราบ ค้นหาคำสั่ง \"นั่งยอง\" ...ไม่มีในคู่มือค่ะ ขอด้นสดนะคะ",
+                "en": "Understood. Searching for “squat”... Not in the manual. I shall improvise."
+              },
+              "who": "ai-tonkla",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "sync": 2
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "commander-wasana",
+          "believed": {
+            "next": "aisle",
+            "reply": {
+              "say": {
+                "th": "คนที่ต่อคิวเป็น อาจจะยังไม่ใช่ศัตรู ไปดูให้แน่",
+                "en": "Something that can queue may not be an enemy yet. Go and make sure."
+              },
+              "who": "commander-wasana",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            }
+          },
+          "doubted": {
+            "next": "lot",
+            "reply": {
+              "say": {
+                "th": "ฉันไม่ส่งคนไปมือเปล่า เอาหุ่นไป",
+                "en": "I send nobody in with empty hands. Take the robot."
+              },
+              "who": "commander-wasana",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "aisle",
+      "name": {
+        "th": "หน้าเคาน์เตอร์",
+        "en": "At the counter"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "ติ๊ง-ต่อง ประตูพยายามปิดใส่แขนขนาดเสาไฟฟ้า แล้วก็เปิดใหม่ แล้วก็พยายามอีก แขนนั้นขอโทษประตูทุกครั้ง",
+            "en": "Ding-dong. The door tries to close on an arm the size of a lamp post. It opens. It tries again. Each time, the arm bows to the door."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "playful",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "bell"
+              },
+              {
+                "id": "bell",
+                "at": 0.6
+              }
+            ],
+            "card": {
+              "th": "02:57 น.",
+              "en": "02:57"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลูกค้าท่านต่อไปครับ",
+            "en": "Next customer, please."
+          },
+          "who": "clerk-bew",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "clerk-bew",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "mutter"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฮืออออ... กระจกทั้งร้านสั่น",
+            "en": "Hrrrmmm... Every window in the shop hums."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "tremble"
+              }
+            ],
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "horn",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "แปลให้นะคะ \"ตรงนี้... ใช่ไหม\"",
+            "en": "Allow me to translate. “Is this... the right place?”"
+          },
+          "who": "ai-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ai-tonkla",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใช่ครับ มีบัตรสมาชิกไหมครับ",
+            "en": "It is. Do you have a member’s card?"
+          },
+          "who": "clerk-bew",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"...ต้องมีเหรอ\" เขาทำหน้าเสียใจค่ะ",
+            "en": "“...Do I need one?” It looks rather crushed."
+          },
+          "who": "ai-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บนเคาน์เตอร์มีเปลือกหอยเรียงเป็นแถว เรียงตามขนาด",
+          "en": "A row of sea shells lies on the counter, neatly sorted by size."
+        },
+        "options": [
+          {
+            "id": "use-mine",
+            "label": {
+              "th": "ใช้บัตรฉันก็ได้ แต้มให้เขาไปเลย",
+              "en": "Use my card. Give it the points"
+            },
+            "next": "kerb",
+            "reply": {
+              "say": {
+                "th": "ได้แต้มหนึ่งครับ ครบสิบแลกแก้วน้ำ (ฮืออออ) ...ลูกค้าดีใจใหญ่เลยครับ",
+                "en": "That’s one point. Ten gets you a mug. (Hrrrmmm!) ...The customer seems very pleased."
+              },
+              "who": "clerk-bew",
+              "pose": "neutral"
+            },
+            "change": {
+              "sync": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "teach-scan",
+            "label": {
+              "th": "วางตรงนี้ เขาจะยิงแสงแดงใส่ ไม่เจ็บ",
+              "en": "Put it there. He’ll shoot a red light at it. It doesn’t hurt"
+            },
+            "next": "kerb",
+            "reply": {
+              "say": {
+                "th": "ผู้บัญชาการคะ เมื่อกี้คำว่า \"ยิง\" หมายถึงบาร์โค้ดค่ะ เอานิ้วออกจากปุ่มได้",
+                "en": "Commander, “shoot” meant the bar code. You may take your finger off the button."
+              },
+              "who": "ai-tonkla",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "sync": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "alone-tonight",
+            "label": {
+              "th": "มาคนเดียวเหรอ",
+              "en": "Did you come by yourself?"
+            },
+            "next": "kerb",
+            "reply": {
+              "say": {
+                "th": "\"...ใช่\" ค่ะ มีจุดสามจุดก่อนคำด้วยนะคะ ดิฉันแปลตามจริง",
+                "en": "“...Yes.” There were three dots before the word. I translate faithfully."
+              },
+              "who": "ai-tonkla",
+              "pose": "neutral"
+            },
+            "change": {
+              "sync": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "wet-receipt",
+          "asset": "prop.letter-crumpled",
+          "name": {
+            "th": "กระดาษยับในมือมัน",
+            "en": "The paper in its hand"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ใบเสร็จของคุณเมื่อสามคืนก่อน เปียกน้ำทะเลจนแห้งแล้วแห้งอีก มีรอยเล็บกดไว้บรรทัดเดียว \"ไส้กรอก x2\" มันใช้แทนเมนู",
+            "en": "Your own receipt, from three nights ago. It has been soaked in sea water and dried, many times. A claw has marked one line: “Sausage x2”. It is using this as the menu"
+          },
+          "as": "paper",
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "lot",
+      "name": {
+        "th": "ซอยสิบสี่",
+        "en": "Soi 14"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "หุ่นรบสิบสองชั้นค่อยๆ นั่งยองลงข้างสัตว์ประหลาดสี่ชั้น หมาซอยตัวหนึ่งเดินผ่านกลาง ไม่มองใครเลย",
+            "en": "A twelve-storey robot lowers itself into a squat beside a four-storey monster. A street dog walks through between them and looks at neither."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "playful",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "slam",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "02:57 น.",
+              "en": "02:57"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รับทราบ ความสูงใกล้เคียงกันแล้วค่ะ เข่าดิฉันลั่น",
+            "en": "Understood. We are now almost the same height. My knees cracked."
+          },
+          "who": "ai-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "crack",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ai-tonkla",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฮืออออ... กันสาดทั้งซอยกระพือ",
+            "en": "Hrrrmmm... Every awning in the street flaps."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "tremble"
+              }
+            ],
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "horn",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เขาถามว่า \"คุณก็มาซื้อของเหรอ\" ค่ะ",
+            "en": "It is asking, “Are you shopping, too?”"
+          },
+          "who": "ai-tonkla",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โผล่จากประตูร้าน) หุ่นรับอะไรไหมครับ ถ้าไม่รับ รบกวนอย่าบังป้าย",
+            "en": "(leaning out of the door) Does the robot want anything? If not, please don’t block the sign."
+          },
+          "who": "clerk-bew",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "mutter"
+            },
+            "moves": [
+              {
+                "who": "clerk-bew",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 100,
+                    "y": 0,
+                    "size": 96
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 14,
+                    "y": 0,
+                    "size": 96
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "มันเอียงคอมองการูด้า แล้วขยับให้ที่ว่างนิดหนึ่ง",
+          "en": "It tilts its head at Garuda, and shuffles over a little to make room."
+        },
+        "options": [
+          {
+            "id": "copy-it",
+            "label": {
+              "th": "ทำทุกท่าเหมือนมัน เอียงคอด้วย",
+              "en": "Copy everything it does. Head tilt included"
+            },
+            "next": "kerb",
+            "reply": {
+              "say": {
+                "th": "ค่าซิงก์เก้าสิบเปอร์เซ็นต์ค่ะ... ไม่ใช่กับนักบินนะคะ กับเขา",
+                "en": "Sync at ninety per cent... Not with you, pilot. With it."
+              },
+              "who": "ai-tonkla",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "sync": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "play-chime",
+            "label": {
+              "th": "เปิดลำโพงหุ่น เล่นเสียงประตูร้าน ติ๊ง-ต่อง",
+              "en": "Play the shop chime over the robot’s speakers. Ding-dong"
+            },
+            "next": "kerb",
+            "reply": {
+              "say": {
+                "th": "มันสะดุ้ง แล้วฮัมตาม ถูกคีย์ทุกโน้ต เหมือนได้ยินเพลงนี้มาหลายคืนแล้ว",
+                "en": "It starts. Then it hums along, every note in tune, like something that has listened to this song for many nights."
+              }
+            },
+            "change": {
+              "sync": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ask-permit",
+            "label": {
+              "th": "แจ้งมันว่าจอดตรงนี้ได้แค่สิบห้านาที",
+              "en": "Inform it that parking here is limited to fifteen minutes"
+            },
+            "next": "kerb",
+            "reply": {
+              "say": {
+                "th": "เขาถามว่าต่อเวลาได้ไหมค่ะ ยื่นเปลือกหอยมาสองอัน",
+                "en": "It asks whether one can extend. It is offering two shells."
+              },
+              "who": "ai-tonkla",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 2,
+              "sync": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "sea-receipt",
+          "asset": "prop.letter-crumpled",
+          "name": {
+            "th": "กระดาษใต้เล็บมัน",
+            "en": "The paper under its claw"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ใบเสร็จของคุณเมื่อสามคืนก่อน เปียกน้ำทะเลจนแห้งแล้วแห้งอีก มีรอยเล็บกดไว้บรรทัดเดียว \"ไส้กรอก x2\"",
+            "en": "Your own receipt, from three nights ago, soaked in sea water and dried, many times. A claw has marked one line: “Sausage x2”"
+          },
+          "as": "paper",
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "kerb",
+      "name": {
+        "th": "ขอบฟุตบาทหน้าร้าน",
+        "en": "The kerb outside the shop"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณนั่งลงที่ขอบฟุตบาท มันนั่งด้วย พื้นยุบไปสามเซน บิวยกลังน้ำออกมาให้มันพิงหลัง",
+            "en": "You sit down on the kerb. So does it. The road sinks an inch. Bew brings out a crate of water for it to lean on."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["pan"],
+            "ms": 4600,
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "03:01 น.",
+              "en": "03:01"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลูกค้าประจำเขานั่งตรงนี้กันครับ ลมดี",
+            "en": "This is where the regulars sit. There’s a breeze."
+          },
+          "who": "clerk-bew",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "clerk-bew",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มันถือไส้กรอกสองไม้ ไม่ยอมกิน มองไม้หนึ่ง มองอีกไม้ แล้วมองคุณ",
+            "en": "It is holding two sausages and will not eat. It looks at one, then at the other, then at you."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet"
+          }
+        },
+        {
+          "say": {
+            "th": "เขาถามว่า... \"อีกไม้หนึ่ง ของใคร\"",
+            "en": "It is asking... “The other one. Who is it for?”"
+          },
+          "who": "ai-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ai-tonkla",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาเห็นคุณซื้อสองไม้ทุกคืนค่ะ เขาเลยนึกว่าต้องซื้อสองไม้ ถึงจะถูก",
+            "en": "It has seen you buy two, every night. So it thought that two is how it’s done."
+          },
+          "who": "ai-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "phone",
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สายวิทยุเปิดค้างอยู่ คนทั้งฐานเงียบหมด รวมทั้งห้องซ้อมสาม",
+          "en": "The radio is still on. The whole base has gone quiet, simulator three included."
+        },
+        "options": [
+          {
+            "id": "for-yoko",
+            "label": {
+              "th": "ของคนที่ซ้อมบินอยู่คนเดียวถึงตีสาม เขานึกว่าฝ่ายเสบียงส่งมา",
+              "en": "It’s for somebody who trains alone till three. She thinks Supplies sends it"
+            },
+            "next": "sim",
+            "reply": {
+              "say": {
+                "th": "ก็ฝ่ายเสบียงส่งมาจริงๆ! เขามีงบ! ...มีใช่ไหม ต้นกล้า",
+                "en": "Supplies DOES send it! There’s a budget! ...There is a budget, Tonkla? Isn’t there?"
+              },
+              "who": "rival-pilot-yoko",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "sync": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "both-mine",
+            "label": {
+              "th": "ของฉันเองทั้งสองไม้ ซื้อไม้เดียวมันดูเหงา",
+              "en": "Both are mine. Buying one just looks lonely"
+            },
+            "next": "sim",
+            "reply": {
+              "say": {
+                "th": "เขาตอบว่า \"...อ๋อ\" ค่ะ แล้วก็ขยับมานั่งใกล้ขึ้นอีกหน่อย พื้นยุบอีกสองเซน",
+                "en": "It says, “...Oh.” It has moved a little closer. The road has sunk another inch."
+              },
+              "who": "ai-tonkla",
+              "pose": "neutral"
+            },
+            "change": {
+              "sync": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "for-you-now",
+            "label": {
+              "th": "คืนนี้ของเธอทั้งคู่ กินเถอะ เดี๋ยวเย็น",
+              "en": "Tonight they’re both yours. Eat, before they get cold"
+            },
+            "next": "sim",
+            "reply": {
+              "say": {
+                "th": "มันกินไม้แรก ช้าๆ แล้วยื่นไม้ที่สองมาให้คุณ ห่อใบเสร็จไว้กันร้อนมือ",
+                "en": "It eats the first, slowly. Then it holds the second out to you, with the receipt wrapped round so you won’t burn your hand."
+              }
+            },
+            "change": {
+              "sync": 2,
+              "trust": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sim",
+      "name": {
+        "th": "ห้องซ้อมสาม ในเวลาเดียวกัน",
+        "en": "Simulator three, at the same moment"
+      },
+      "backdrop": "backdrop.internet-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "ตีสามสามนาที ในห้องซ้อมสาม โยโกะถอดหมวกบิน แล้วหันไปมองโต๊ะข้างประตู เป็นคืนแรกที่ไม่มีอะไรวางอยู่",
+            "en": "Three minutes past three. In simulator three Yoko takes off her helmet and looks at the table by the door. It is the first night that there is nothing on it."
+          },
+          "stage": {
+            "cut": "iris",
+            "mood": "dark",
+            "music": "quiet",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ฝากบอกฝ่ายเสบียงด้วยค่ะ คืนนี้ลืม ...ไม่ได้รออยู่หรอกนะ",
+            "en": "Somebody tell Supplies they forgot tonight. ...Not that I was waiting."
+          },
+          "who": "rival-pilot-yoko",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-pilot-yoko",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "sarcastic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รับทราบ ฝ่ายเสบียงไม่เคยมีงบไส้กรอกค่ะ",
+            "en": "Understood. Supplies has never had a budget for sausages."
+          },
+          "who": "ai-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ai-tonkla",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอเปิดลิ้นชัก ข้างในมีไม้เสียบเจ็ดร้อยกว่าอัน ล้างสะอาด มัดเป็นกำ เรียงตามเดือน",
+            "en": "She pulls out a drawer. In it lie seven hundred wooden sticks, washed, tied in bundles, sorted by month."
+          },
+          "stage": {
+            "shots": ["drop"],
+            "effects": [],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "ms": 4600
+          }
+        },
+        {
+          "say": {
+            "th": "...เจ็ดร้อยกว่าคืน ฉันขอบคุณผิดแผนกมาตลอดเลยเหรอ",
+            "en": "...Seven hundred nights. I’ve been thanking the wrong department?"
+          },
+          "who": "rival-pilot-yoko",
+          "pose": "shocked-rage",
+          "stage": {
+            "music": "sad",
+            "stand": [
+              {
+                "who": "rival-pilot-yoko",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดิฉันพูดอะไรผิดไหมคะ",
+            "en": "Did I say something wrong?"
+          },
+          "who": "ai-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ai-tonkla",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "curious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "flares"
+      },
+      "things": [
+        {
+          "id": "sim-tape",
+          "asset": "prop.tape-recorder",
+          "name": {
+            "th": "เทปบันทึกการซ้อม",
+            "en": "Her training tapes"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "\"ลงจอดสำเร็จ\" ทุกม้วนจบด้วยประโยคเดียวกัน แต่เทปไม่ได้หยุดตรงนั้น หลังจากนั้นมีเสียงหายใจสั่นๆ อีกสิบสองนาที",
+            "en": "“Landing complete.” Every tape ends with the same words. But the tape runs on. After them come twelve minutes of shaky breathing"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "flares",
+      "name": {
+        "th": "สายจากฐาน",
+        "en": "The call from base"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "หมดเวลา สิบนาทีคือสิบนาที เตรียมยิงไฟไล่ หกสิบวินาที",
+            "en": "Time is up. Ten minutes means ten minutes. Flares in sixty seconds."
+          },
+          "who": "commander-wasana",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "effects": [
+              {
+                "id": "bars"
+              }
+            ],
+            "mood": "alarm",
+            "sounds": [
+              {
+                "id": "clock"
+              }
+            ],
+            "stand": [
+              {
+                "who": "commander-wasana",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสียงไฟไล่ดังร้อยสี่สิบเดซิเบลค่ะ ...เขาเพิ่งเอามือปิดหู ทั้งที่ยังไม่ได้ยิงเลย",
+            "en": "Flares are a hundred and forty decibels. ...It has put its hands over its ears, and we haven’t even fired."
+          },
+          "who": "ai-tonkla",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [
+              {
+                "id": "tremble"
+              }
+            ],
+            "voice": {
+              "tone": "sad"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หายใจแรง) ผู้บัญชาการคะ... ฉันอยู่ในหุ่นสำรองแล้วค่ะ รอคำสั่ง",
+            "en": "(breathing hard) Commander... I’m in the backup robot. Waiting for orders."
+          },
+          "who": "rival-pilot-yoko",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-pilot-yoko",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห้าสิบ",
+            "en": "Fifty."
+          },
+          "who": "commander-wasana",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "radio",
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เสียงผู้บัญชาการแห้งผาก เหมือนคนที่ไม่ได้ดื่มน้ำมาทั้งวัน",
+          "en": "The commander’s voice is dry, like that of somebody who has not had a glass of water all day."
+        },
+        "options": [
+          {
+            "id": "zero-buildings",
+            "label": {
+              "th": "มันยืนรอในอ่าวสิบเอ็ดคืน มองไฟร้านนี้ ไม่เคยเหยียบบ้านใคร",
+              "en": "Eleven nights it stood out there, looking at this shop’s light. It never broke one house"
+            },
+            "next": "shelf",
+            "reply": {
+              "say": {
+                "th": "(เสียงพลิกกระดาษ) ...จุดนั้น... ฉันเซ็นว่าเป็นทุ่น ยกเลิกไฟไล่",
+                "en": "(paper rustles) ...That dot... I signed it off as a buoy. Cancel the flares."
+              },
+              "who": "commander-wasana",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 6
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["radar-log"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "seaweed-damp",
+            "label": {
+              "th": "ในถุงมีสาหร่ายรสเผ็ดของผู้บัญชาการ ถ้ายิง มันจะชื้น",
+              "en": "I’ve got your spicy seaweed here. If you fire, it’ll go soft"
+            },
+            "next": "shelf",
+            "reply": {
+              "say": {
+                "th": "...นั่นคือการข่มขู่ผู้บังคับบัญชา ...ซองใหญ่หรือซองเล็ก",
+                "en": "...You are threatening a superior officer. ...Large pack or small?"
+              },
+              "who": "commander-wasana",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "last-meal",
+            "label": {
+              "th": "ผู้บัญชาการกินอะไรครั้งสุดท้ายเมื่อไหร่",
+              "en": "Commander, when did you last eat?"
+            },
+            "next": "backup",
+            "reply": {
+              "say": {
+                "th": "สิบแปดชั่วโมง ไม่เกี่ยวกัน (เงียบ) ...สี่สิบ ...ช่างมัน หยุดนับ",
+                "en": "Eighteen hours. Irrelevant. (silence) ...Forty. ...Never mind. Stop the clock."
+              },
+              "who": "commander-wasana",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "commander-wasana",
+          "believed": {
+            "next": "shelf",
+            "reply": {
+              "say": {
+                "th": "ระงับการยิง ถ้าคุณผิด ฉันหักจากเงินเดือนคุณ ทีละตึก",
+                "en": "Hold fire. If you are wrong it comes out of your pay. Building by building."
+              },
+              "who": "commander-wasana",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 4
+            }
+          },
+          "doubted": {
+            "next": "backup",
+            "reply": {
+              "say": {
+                "th": "เสียงคุณไม่นิ่งพอ โยโกะ ออกตัว",
+                "en": "You don’t sound sure enough. Yoko. Launch."
+              },
+              "who": "commander-wasana",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": -4
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "backup",
+      "name": {
+        "th": "หุ่นสำรองลงจอด",
+        "en": "The backup robot lands"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "หุ่นอีกตัวร่อนลงกลางซอย เท้าข้างหนึ่งลงในกระถางต้นไม้อย่างระมัดระวังที่สุดในโลก",
+            "en": "A second robot comes down in the middle of the street. One foot lands in a flower pot, with the greatest care in the world."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "epic",
+            "shots": ["rise"],
+            "effects": [
+              {
+                "id": "bang",
+                "power": "soft"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "boom"
+              },
+              {
+                "id": "crash",
+                "power": "soft",
+                "at": 0.7
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ถอยไป! ฉัน... ฉันจัดการเอง! ทำไมหุ่นมันสั่น!",
+            "en": "Stand back! I’ll... I’ll handle this! Why is this robot SHAKING?"
+          },
+          "who": "rival-pilot-yoko",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-pilot-yoko",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตรวจสอบแล้ว หุ่นไม่ได้สั่นค่ะ",
+            "en": "Checked. The robot is not shaking."
+          },
+          "who": "ai-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "ai-tonkla",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...สองปี ฉันบอกทุกคนว่าพร้อม ไม่มีใครถามเลยว่าพร้อมจริงไหม",
+            "en": "...Two years I told everybody I was ready. Nobody ever asked if I was."
+          },
+          "who": "rival-pilot-yoko",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "through": "radio",
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สัตว์ประหลาดมองหุ่นที่สั่น แล้วขยับลังน้ำให้พิง",
+          "en": "The monster looks at the trembling robot, and pushes the crate of water over for it to lean on."
+        },
+        "options": [
+          {
+            "id": "sit-with-us",
+            "label": {
+              "th": "ลงมานั่งก่อน ตรงนี้ลมดี",
+              "en": "Come down and sit with us. There’s a breeze"
+            },
+            "next": "shelf",
+            "reply": {
+              "say": {
+                "th": "(เสียงเปิดประตูหุ่น) ...ฝากบอกตัวนั้นด้วยว่า ขอบคุณเรื่องลังน้ำ",
+                "en": "(a hatch opens) ...Somebody tell that thing... thanks. For the crate."
+              },
+              "who": "rival-pilot-yoko",
+              "pose": "neutral"
+            },
+            "change": {
+              "sync": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "me-too-scared",
+            "label": {
+              "th": "ฉันก็สั่นทุกครั้ง ถึงต้องแวะซื้อของก่อนไง",
+              "en": "I shake every time. Why do you think I stop at the shop first?"
+            },
+            "next": "shelf",
+            "reply": {
+              "say": {
+                "th": "...นั่นคือเหตุผลที่โง่ที่สุด (สูดน้ำมูก) ที่ฉันเคยเชื่อ",
+                "en": "...That is the stupidest reason (sniffs) I have ever believed."
+              },
+              "who": "rival-pilot-yoko",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shelf",
+      "name": {
+        "th": "หน้าชั้นขนม",
+        "en": "In front of the shelves"
+      },
+      "backdrop": "backdrop.convenience-store-2am",
+      "lines": [
+        {
+          "say": {
+            "th": "เหลือเปลือกหอยอันสุดท้าย มือยักษ์ลอยอยู่หน้าชั้นขนม ไม่กล้าหยิบอะไรเลย",
+            "en": "It has one shell left. The huge hand hovers before the shelves and does not dare to take anything."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "chill",
+            "shots": ["pan"],
+            "card": {
+              "th": "03:12 น.",
+              "en": "03:12"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยืนนานหน่อยไม่เป็นไรครับ บางคนสิบเอ็ดนาที",
+            "en": "Take your time. Some people need eleven minutes."
+          },
+          "who": "clerk-bew",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "clerk-bew",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาถามว่า \"คนอื่นรู้ได้ยังไง ว่าตัวเองชอบอะไร\"",
+            "en": "It asks: “How do the others know what they like?”"
+          },
+          "who": "ai-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "ai-tonkla",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(คิดนานมาก) ...ปกติมีคนจำให้ครับ",
+            "en": "(thinks for a very long time) ...Mostly somebody remembers it for them."
+          },
+          "who": "clerk-bew",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ต้นกล้ารอแปล มือยักษ์รอฟัง",
+          "en": "Tonkla is waiting to translate. The great hand is waiting to hear."
+        },
+        "options": [
+          {
+            "id": "the-usual",
+            "label": {
+              "th": "รีดใบเสร็จให้เรียบ คืนให้มัน \"เอาแบบเดิมของฉันไปก่อน\"",
+              "en": "Smooth out the receipt. “Have my usual, till you find yours”"
+            },
+            "next": "blackout",
+            "reply": {
+              "say": {
+                "th": "ดิฉันแปลคำว่า \"แบบเดิม\" ไม่ได้ค่ะ ภาษาเขาไม่มีคำนี้... ขอเวลาแป๊บหนึ่ง",
+                "en": "I can’t translate “the usual”. They have no word for it... Give me a moment."
+              },
+              "who": "ai-tonkla",
+              "pose": "neutral"
+            },
+            "change": {
+              "sync": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["wet-receipt"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "my-usual",
+            "label": {
+              "th": "ยื่นใบเสร็จของคุณให้มันถือไว้ \"ใช้แบบเดิมของฉันไปก่อนก็ได้\"",
+              "en": "Hand it your own receipt to keep. “You can borrow my usual”"
+            },
+            "next": "blackout",
+            "reply": {
+              "say": {
+                "th": "ดิฉันแปลคำว่า \"แบบเดิม\" ไม่ได้ค่ะ ภาษาเขาไม่มีคำนี้... ขอเวลาแป๊บหนึ่ง",
+                "en": "I can’t translate “the usual”. They have no word for it... Give me a moment."
+              },
+              "who": "ai-tonkla",
+              "pose": "neutral"
+            },
+            "change": {
+              "sync": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["sea-receipt"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "try-each",
+            "label": {
+              "th": "ลองทีละอย่าง อันไหนไม่ชอบส่งมาทางนี้ ฉันรับผิดชอบเอง",
+              "en": "Try one of each. Pass me what you don’t like. I’ll take responsibility"
+            },
+            "next": "blackout",
+            "reply": {
+              "say": {
+                "th": "ลูกเกดเขาไม่ชอบครับ จดไว้แล้ว",
+                "en": "Doesn’t like raisins. Noted."
+              },
+              "who": "clerk-bew",
+              "pose": "neutral"
+            },
+            "change": {
+              "sync": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "eleven-min",
+            "label": {
+              "th": "ปิดวิทยุ แล้วยืนเลือกเป็นเพื่อนมัน นานเท่าไหร่ก็ได้",
+              "en": "Turn off the radio and stand there with it, for as long as it takes"
+            },
+            "next": "blackout",
+            "reply": {
+              "say": {
+                "th": "เก้านาที สุดท้ายมันหยิบนมกล่องเล็กที่สุดในร้าน ถือด้วยสองเล็บ เหมือนถือไข่",
+                "en": "Nine minutes. In the end it takes the smallest carton of milk in the shop, and holds it between two claws like an egg."
+              }
+            },
+            "change": {
+              "sync": 2,
+              "trust": -2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "ai-tonkla",
+          "believed": {
+            "next": "blackout",
+            "reply": {
+              "say": {
+                "th": "แปลแล้วค่ะ เขาพยักหน้า ฝ้าเพดานหลุดหนึ่งแผ่น",
+                "en": "Translated. It nodded. We have lost a ceiling tile."
+              },
+              "who": "ai-tonkla",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "sync": 4
+            }
+          },
+          "doubted": {
+            "next": "blackout",
+            "reply": {
+              "say": {
+                "th": "แปลแล้วค่ะ เขาบอกว่า \"ไม่เป็นไร\" ...น้ำเสียงแบบที่ผู้บัญชาการใช้",
+                "en": "Translated. It says, “Never mind.” ...In the tone the commander uses."
+              },
+              "who": "ai-tonkla",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "sync": -2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "blackout",
+      "name": {
+        "th": "แผนฉุกเฉินข้อสี่",
+        "en": "Emergency plan, step four"
+      },
+      "backdrop": "backdrop.moto-taxi-alley",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟดับทั้งเมือง ป้ายร้านดับเป็นดวงสุดท้าย",
+            "en": "Every light in the city goes out. The sign of the shop is the last."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "dark",
+            "music": "tense",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "slam"
+              }
+            ],
+            "ms": 3600,
+            "card": {
+              "th": "03:26 น.",
+              "en": "03:26"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แผนฉุกเฉินข้อสี่ ฉันสั่งไว้ตั้งแต่ตีสอง แล้วฉัน... (เงียบ) ...ลืมยกเลิก",
+            "en": "Emergency plan, step four. I ordered it at two. And then I... (silence) ...forgot to cancel it."
+          },
+          "who": "commander-wasana",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "commander-wasana",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "radio",
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กลางซอยมืด สัตว์ประหลาดสูงสี่ชั้นพยายามซ่อนอยู่หลังเสาไฟต้นเดียว ถุงพลาสติกในมือมันสั่นกรอบแกรบ",
+            "en": "In the dark street a monster four storeys tall is trying to hide behind one lamp post. The little plastic bag rustles in its hand."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "effects": [
+              {
+                "id": "tremble",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เขาถามว่า \"ร้านปิดแล้วเหรอ\" ค่ะ เขาเดินมาตามไฟดวงนั้น เขากลับไม่ถูก",
+            "en": "It is asking, “Are they closed?” It came here by that light. It can’t find its way back."
+          },
+          "who": "ai-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "ai-tonkla",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินออกมา ถือไฟฉายอันเล็กที่สุดในร้าน) ร้านนี้ไม่ปิดครับ",
+            "en": "(comes out with the smallest torch in the shop) We don’t close."
+          },
+          "who": "clerk-bew",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "clerk-bew",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "จากซอยสิบสี่ถึงทะเล คลองยาวหนึ่งกิโล มืดสนิท",
+          "en": "From Soi 14 to the sea it is a kilometre along the canal, and pitch dark."
+        },
+        "options": [
+          {
+            "id": "robot-lights",
+            "label": {
+              "th": "การูด้า เปิดไฟหน้า ไฟเลี้ยวก็เปิด",
+              "en": "Garuda, headlights on. Indicators as well"
+            },
+            "next": "canal",
+            "reply": {
+              "say": {
+                "th": "รับทราบ ไฟเลี้ยวซ้าย ...เขากะพริบตาซ้ายตอบค่ะ มารยาทดีมาก",
+                "en": "Understood. Left indicator. ...It is winking its left eye back. Lovely manners."
+              },
+              "who": "ai-tonkla",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "sync": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "knock-doors",
+            "label": {
+              "th": "เคาะทีละบ้าน \"ขอยืมไฟหน้าบ้านหน่อย มีคนจะกลับบ้าน\"",
+              "en": "Knock on every door: “Could we borrow your porch light? Somebody’s going home”"
+            },
+            "next": "canal",
+            "reply": {
+              "say": {
+                "th": "เทียนเล่มแรกมาจากคุณป้าที่มันให้แซงคิว แล้วบ้านข้างๆ แล้วอีกฝั่งคลอง จนมีแสงเล็กๆ เรียงกันไปถึงทะเล",
+                "en": "The first candle is held up by the old lady it let go first. Then next door. Then across the water, until small lights stand in a line all the way to the sea."
+              }
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "hum-chime",
+            "label": {
+              "th": "เดินนำหน้า แล้วร้องเพลงประตูร้าน ติ๊ง-ต่อง",
+              "en": "Walk ahead and sing the shop door’s song. Ding-dong"
+            },
+            "next": "canal",
+            "reply": {
+              "say": {
+                "th": "(เดินตาม ส่องไฟฉาย) ...เพี้ยนครับ แต่เขาตามมา",
+                "en": "(following with the torch) ...You’re flat. But it’s coming."
+              },
+              "who": "clerk-bew",
+              "pose": "neutral"
+            },
+            "change": {
+              "sync": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "canal",
+      "name": {
+        "th": "ริมคลอง ตีสี่",
+        "en": "Along the canal, four o’clock"
+      },
+      "backdrop": "backdrop.loy-krathong-river",
+      "lines": [
+        {
+          "say": {
+            "th": "ขบวนที่แปลกที่สุดในเมืองเดินเรียงหนึ่งเลียบคลอง ไฟฉาย นักบินสองคน สัตว์ประหลาดหนึ่งตัว และหมาซอยที่ไม่มีใครชวน",
+            "en": "The oddest procession in the city walks in single file along the water: one torch, two pilots, one monster, and a street dog that nobody invited."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "crickets"
+              },
+              {
+                "id": "splash",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "ms": 4800,
+            "card": {
+              "th": "04:05 น.",
+              "en": "04:05"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมา ฝากบอกคนข้างหน้าด้วยว่า ฉันแค่ผ่านมาทางนี้พอดี",
+            "en": "Dog. Do tell the person in front that I just happened to be passing."
+          },
+          "who": "rival-pilot-yoko",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "rival-pilot-yoko",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "sarcastic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมาพยักหน้าครับ",
+            "en": "The dog nodded."
+          },
+          "who": "clerk-bew",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "clerk-bew",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาเล่าว่า เมื่อก่อนในทะเล ทุกคืนก่อนนอน ทั้งฝูงจะเรียกชื่อกันให้ครบ แล้วถึงหลับค่ะ",
+            "en": "It says that in the sea, before they slept, they used to call one another’s names. All of them, every night."
+          },
+          "who": "ai-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ai-tonkla",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หลังๆ เหลือเขาเรียกอยู่คนเดียว แล้วสิบเอ็ดคืนก่อน เขาได้ยินเสียงหนึ่งจากฝั่ง \"แบบเดิมนะครับ\"",
+            "en": "In the end it was the only one calling. And then, eleven nights ago, it heard a voice from the shore: “The usual?”"
+          },
+          "who": "ai-tonkla",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "ai-tonkla",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไฟฉายหยุดนิ่ง) ...งั้นพรุ่งนี้ ผมจะพูดให้ดังขึ้นหน่อย",
+            "en": "(the torch stops) ...I’ll say it a bit louder tomorrow, then."
+          },
+          "who": "clerk-bew",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "มันก้มลงมาฟัง น้ำในคลองกระเพื่อมเบาๆ",
+          "en": "It bends down to listen. The water stirs."
+        },
+        "options": [
+          {
+            "id": "roll-call",
+            "label": {
+              "th": "งั้นคืนนี้เรียกชื่อกันให้ครบ เริ่มจากโยโกะ",
+              "en": "Then let’s do the names tonight. Yoko, you start"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "...โยโกะ อยู่ค่ะ (หมาเห่าหนึ่งที) ...หมาก็อยู่",
+                "en": "...Yoko. Here. (the dog barks once) ...Dog’s here, too."
+              },
+              "who": "rival-pilot-yoko",
+              "pose": "neutral"
+            },
+            "change": {
+              "sync": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "its-name",
+            "label": {
+              "th": "แล้วเขาชื่ออะไร",
+              "en": "And what’s its name?"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "ชื่อเต็มยาวสี่นาทีค่ะ แปลสั้นๆ ว่า \"คนที่ยังอยู่\"",
+                "en": "The full name takes four minutes. In short: “The one who is still here.”"
+              },
+              "who": "ai-tonkla",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "dog-leader",
+            "label": {
+              "th": "ให้หมาเดินนำ ตัวเดียวในขบวนนี้ที่รู้ว่าจะไปไหน",
+              "en": "Let the dog lead. It’s the only one here who knows where it’s going"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "หมาคะ ฝากบอกเขาด้วยว่า ฉันเห็นด้วย",
+                "en": "Dog, tell them I agree."
+              },
+              "who": "rival-pilot-yoko",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dawn",
+      "name": {
+        "th": "ชายหาด เช้า",
+        "en": "The beach, at daybreak"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "มันเดินกลับลงทะเลตามคลองสายเดิม ถุงพลาสติกใบจิ๋วแกว่งอยู่ที่นิ้วก้อย",
+            "en": "It walks back to the sea the way it came, along the canal. A tiny plastic bag swings from its little finger."
+          },
+          "stage": {
+            "cut": "black",
+            "music": "romantic",
+            "shots": ["rise"],
+            "ms": 4800,
+            "mood": "dawn",
+            "sounds": [
+              {
+                "id": "splash"
+              }
+            ],
+            "card": {
+              "th": "05:58 น.",
+              "en": "05:58"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เดินมายืนข้างคุณ ไม่มีวิทยุ ไม่มีใครตามมา) ฉันมาตรวจความเสียหาย",
+            "en": "(comes to stand beside you, no radio, nobody with her) I am here to inspect the damage."
+          },
+          "who": "commander-wasana",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            },
+            "moves": [
+              {
+                "who": "commander-wasana",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": -100,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.7,
+                    "x": -6,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(มองทะเลอยู่นาน) ...สาหร่ายซองนั้น ใครบอกคุณ",
+            "en": "(looks at the sea for a while) ...That seaweed. Who told you?"
+          },
+          "who": "commander-wasana",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครบอก เห็นซองเปล่าในถังขยะห้องประชุม",
+            "en": "Nobody. I saw the empty packs in the meeting room bin."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รายงานมา นักบิน คืนพรุ่งนี้เราจะทำยังไงกับ... ลูกค้าคนนั้น",
+            "en": "Report, pilot. Tomorrow night. What do we do about... that customer?"
+          },
+          "who": "commander-wasana",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ในอ่าว จุดเล็กๆ หันกลับมามองครั้งหนึ่ง",
+          "en": "Out in the bay a small dot turns round once, to look."
+        },
+        "options": [
+          {
+            "id": "two-seats",
+            "label": {
+              "th": "ฉันจะไปกับโยโกะ การูด้ามีสองที่นั่งมาตั้งแต่แรก",
+              "en": "I’ll take Yoko. Garuda has always had two seats"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(โผล่มาจากหลังร่ม) ฉันไม่ได้แอบฟัง! ...ขอนั่งฝั่งหน้าต่าง",
+                "en": "(from behind a parasol) I was NOT listening! ...I want the window side."
+              },
+              "who": "rival-pilot-yoko",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "trust": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["for-yoko"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "night-job",
+            "label": {
+              "th": "ร้านรับคนกะดึกอยู่พอดี ยกลังน้ำได้ทีละสี่ร้อยลัง",
+              "en": "The shop needs a second night clerk. It can lift four hundred crates at a time"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ต้องมีบัตรประชาชน ...ฉันออกให้ได้",
+                "en": "It would need an identity card. ...I can issue one."
+              },
+              "who": "commander-wasana",
+              "pose": "neutral"
+            },
+            "change": {
+              "sync": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "leave-light",
+            "label": {
+              "th": "ไม่ต้องทำอะไรเลย แค่อย่าปิดไฟป้ายร้าน",
+              "en": "Nothing. Just don’t let anyone turn that sign off"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "รับทราบ (เป็นครั้งแรกที่เธอพูดคำนี้กับคุณ)",
+                "en": "Understood. (It is the first time she has said that word to you.)"
+              },
+              "who": "commander-wasana",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "commander-wasana",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "เขียนมาหนึ่งหน้า ไม่ใช่สามร้อย ฉันจะอ่านเอง",
+                "en": "One page. Not three hundred. I will read it myself."
+              },
+              "who": "commander-wasana",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 4
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ฉันต้องปิดหาด จนกว่าจะแน่ใจ",
+                "en": "I have to close the beach. Until we are sure."
+              },
+              "who": "commander-wasana",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": -4
+            }
+          }
+        }
+      }
+    }
+  ],
+  "genre": "s01-anime-isekai",
+  "cover": {
+    "who": "commander-wasana",
+    "backdrop": "backdrop.convenience-store-2am"
+  },
+  "endings": [
+    {
+      "id": "usual",
+      "title": {
+        "th": "แบบเดิม",
+        "en": "The Usual"
+      },
+      "text": {
+        "th": "คืนถัดมา 02:47 น. มีคิวหน้าร้าน คุณ โยโกะ ผู้บัญชาการในชุดนอน และมือหนึ่งข้างที่สอดเข้ามาทางประตู ต้นกล้าคิดคำแปลได้แล้ว: \"มีคนจำได้\"",
+        "en": "The next night at 02:47 there is a queue. You, Yoko, the commander in her pyjamas, and one large hand through the door. Tonkla has found the translation for “the usual”. It is: “Somebody remembers”."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(ไม่เงยหน้า) แบบเดิมนะครับ",
+            "en": "(without looking up) The usual?"
+          },
+          "who": "clerk-bew",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฮืออออ กระจกทั้งร้านสั่นเบาๆ ไม่ต้องแปล",
+            "en": "Hrrrmmm. All the windows hum, very softly. It needs no translating."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "tremble",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pull"],
+            "ms": 4400
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["the-usual"]
+      },
+      "backdrop": "backdrop.convenience-store-2am"
+    },
+    {
+      "id": "usual-robot",
+      "title": {
+        "th": "ยืมแบบเดิมไปก่อน",
+        "en": "A Borrowed Usual"
+      },
+      "text": {
+        "th": "มันมาทุกคืน สั่งเหมือนคุณเป๊ะ จนคืนที่เก้า มันวางไส้กรอกลงหนึ่งไม้ แล้วหยิบเยลลี่ส้มขึ้นมาแทน บิวจดลงสมุดปกแข็งเล่มใหญ่ หน้าแรก ชื่อลูกค้า: \"คุณอ่าว\"",
+        "en": "It comes every night and orders exactly what you order. On the ninth night it puts one sausage back and picks up an orange jelly instead. Bew writes it down in a large book, on a page of its own. Customer’s name: “Bay”."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ไส้กรอกหนึ่ง เยลลี่ส้มหนึ่ง... แบบเดิมนะครับ",
+            "en": "One sausage, one orange jelly... The usual, then."
+          },
+          "who": "clerk-bew",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["my-usual"]
+      },
+      "backdrop": "backdrop.convenience-store-2am"
+    },
+    {
+      "id": "window-side",
+      "title": {
+        "th": "ที่นั่งฝั่งหน้าต่าง",
+        "en": "The Window Side"
+      },
+      "text": {
+        "th": "การูด้าซีโร่บินคืนละสองคน คนหนึ่งสั่นก่อนขึ้น อีกคนสั่นตอนลง เลยไม่เคยสั่นพร้อมกัน ตีสามเธอวางไส้กรอกไว้บนแผงควบคุมของคุณ ไม่เซ็นชื่อ",
+        "en": "Garuda Zero flies with two now. One of you shakes before take-off, the other on landing, so there is always a steady hand. At three in the morning a sausage appears on your side of the console. It is not signed."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ฝากบอกคนข้างๆ ด้วยค่ะ ว่าซอสหกใส่เบาะ",
+            "en": "Would somebody tell the person next to me there’s sauce on the seat."
+          },
+          "who": "rival-pilot-yoko",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "chill",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["two-seats"]
+      },
+      "backdrop": "backdrop.spaceship-bridge"
+    },
+    {
+      "id": "stopped-counting",
+      "title": {
+        "th": "หยุดนับ",
+        "en": "She Stopped Counting"
+      },
+      "text": {
+        "th": "ผู้บัญชาการแกะซองสาหร่ายบนชายหาด กินต่อหน้าคุณ แผ่นแรก แผ่นที่สอง แผ่นที่สาม แล้วก็เลิกนับ รายงานหนึ่งหน้าของคืนนั้นมีบรรทัดเดียว: \"ไม่มีศัตรู มีลูกค้า\"",
+        "en": "On the beach the commander opens the seaweed and eats it in front of you. One sheet, two sheets, three. Then she loses count. That night’s report is one line long: “No enemy. One customer.”"
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "...เหลืออีกแผ่น เอาไหม",
+            "en": "...There’s one left. Do you want it?"
+          },
+          "who": "commander-wasana",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "chill",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "trust",
+            "min": 8
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.beach-sunset"
+    },
+    {
+      "id": "night-clerk",
+      "title": {
+        "th": "พนักงานใหม่กะดึก",
+        "en": "New on the Night Shift"
+      },
+      "text": {
+        "th": "มันได้ป้ายชื่อขนาดเท่าประตู กับผ้ากันเปื้อนที่ทำจากเต็นท์งานวัด ขโมยหายไปทั้งเขต ยอดขายน้ำขึ้นสามเท่า ข้อเสียข้อเดียวคือลูกค้าชอบเรียกให้หยิบของชั้นบน ของตึกข้างๆ",
+        "en": "It gets a name tag the size of a door, and an apron made from a fairground tent. There has not been a thief in the district since. The one problem: people keep asking it to reach things for them. On the roof next door."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "เขาบอกว่า \"ลูกค้าท่านต่อไป\" ค่ะ เขาซ้อมทั้งวันเลย",
+            "en": "It says, “Next customer, please.” It has been practising all day."
+          },
+          "who": "ai-tonkla",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "playful",
+            "effects": [
+              {
+                "id": "tremble",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "sync",
+            "min": 6
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.moto-taxi-alley"
+    },
+    {
+      "id": "paid-in-full",
+      "title": {
+        "th": "จ่ายครบ",
+        "en": "Paid in Full"
+      },
+      "text": {
+        "th": "หาดถูกปิด ไฟป้ายร้านถูกสั่งดับ คืนที่สองมีเปลือกหอยเรียงอยู่หน้ารั้ว เรียงตามขนาด พอดีราคาไส้กรอกสองไม้ คืนที่สามไม่มีอะไรเลย คุณยังซื้อสองไม้อยู่",
+        "en": "The beach is closed, and the shop has to turn off its sign. On the second night a row of shells lies by the fence, sorted by size: the exact price of two sausages. On the third night there is nothing. You still buy two."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "...แบบเดิมนะครับ",
+            "en": "...The usual?"
+          },
+          "who": "clerk-bew",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dark",
+            "music": "quiet",
+            "shots": ["pull"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.convenience-store-2am"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ยุทธศาสตร์",
+        "en": "strategic"
+      },
+      {
+        "th": "ลาดตระเวน",
+        "en": "patrol"
+      },
+      {
+        "th": "ค่าซิงก์",
+        "en": "sync"
+      },
+      {
+        "th": "ภารกิจ",
+        "en": "mission"
+      },
+      {
+        "th": "เหยื่อล่อ",
+        "en": "bait"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ขนม",
+        "en": "snack"
+      },
+      {
+        "th": "หิว",
+        "en": "hungry"
+      },
+      {
+        "th": "มาสาย",
+        "en": "late"
+      },
+      {
+        "th": "ไส้กรอก",
+        "en": "sausage"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "usual": {
+      "th": "มันสั่งของจากกระดาษแผ่นเดียว ลองดูว่าเป็นของใคร",
+      "en": "It orders from one scrap of paper. Look whose it is"
+    },
+    "usual-robot": {
+      "th": "นั่งลงข้างมัน แล้วดูว่ามันถือกระดาษของใคร",
+      "en": "Squat down beside it, and see whose paper it is holding"
+    },
+    "window-side": {
+      "th": "บอกออกอากาศไปเลย ว่าไม้ที่สองของใคร",
+      "en": "Say it on air: who the second one is for"
+    },
+    "stopped-counting": {
+      "th": "ในถุงของคุณมีของที่ผู้บัญชาการไม่ยอมบอกใคร",
+      "en": "There is something in your bag that the commander tells nobody about"
+    },
+    "night-clerk": {
+      "th": "ทำให้มันเลิกเอามือปิดหู",
+      "en": "Get it to take its hands off its ears"
+    },
+    "paid-in-full": {
+      "th": "ปล่อยให้คนที่กลัวเป็นคนตัดสินใจ",
+      "en": "Leave it to those who are afraid"
+    }
+  },
+  "leadsTo": {
+    "id": "s09-asok-rush-hour-tote",
+    "line": {
+      "th": "บิวเจอถุงผ้าลายแมวลืมไว้ที่เคาน์เตอร์ ในนั้นมีมือถือที่ดังไม่หยุด ปลายสายพูดว่า \"นั่นกระเป๋าฉัน แล้วนี่ของใคร\"",
+      "en": "Bew finds a cat tote left at the counter, with a phone in it that won’t stop ringing. “That’s my bag. So whose is this?”"
+    }
+  }
+}

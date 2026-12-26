@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { BOND_LIMIT } from './branchingStory.ts'
+import { BOND_LIMIT, MeterFace } from './branchingStory.ts'
 import {
   CatalogCastMember,
   CatalogChapter,
@@ -10,6 +10,7 @@ import {
 } from './catalog.ts'
 import { HeldItem, ITEM_LIMITS } from './item.ts'
 import { OWN_EFFECT_LIMITS, OwnEffect } from './ownEffect.ts'
+import { PAST_LIMITS } from './pastExcuse.ts'
 import { StoryPhone } from './phone.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
@@ -31,6 +32,9 @@ const PrivateTalk = z
   .strict()
 
 /** What the cast answers in one catalogue episode when a single player walks through it. */
+/** What anybody may play without an account, to see what this is about. */
+export const GUEST_STORIES: readonly string[] = ['case-01-first-day']
+
 export const SoloScript = z
   .object({
     reactions: z.record(Slug, SaidBy),
@@ -200,6 +204,12 @@ export const SoloMemory = z
   .strict()
 export type SoloMemory = z.infer<typeof SoloMemory>
 
+/** Excuses the player made in other stories, the latest first. */
+const PastExcuses = z
+  .array(cleanSingleLineText(1, PAST_LIMITS.chars))
+  .max(PAST_LIMITS.excuses)
+  .optional()
+
 export const SoloState = z
   .object({
     nodeId: Slug,
@@ -212,6 +222,7 @@ export const SoloState = z
     talk: SoloTalk.optional(),
     /** What characters remember, oldest first. It comes from the player's device, like all of this. */
     memory: z.array(SoloMemory).max(SOLO_MEMORY_LIMITS.entries).optional(),
+    past: PastExcuses,
     version: StoryVersion.optional(),
     /** This one time of playing it, so that a creator can see where people stop. */
     play: z.uuid().optional(),
@@ -223,7 +234,13 @@ export const SoloTurnRequest = z
   .object({
     locale: Locale,
     move: z.discriminatedUnion('kind', [
-      z.object({ kind: z.literal('start'), draft: z.literal(true).optional() }).strict(),
+      z
+        .object({
+          kind: z.literal('start'),
+          draft: z.literal(true).optional(),
+          past: PastExcuses,
+        })
+        .strict(),
       z
         .object({
           kind: z.literal('choice'),
@@ -335,6 +352,7 @@ export const SoloTurnResponse = z
           value: z.number().int().min(0).max(100),
           goal: z.number().int().min(0).max(100),
           change: z.number().int(),
+          ...MeterFace,
         })
         .strict(),
     ),
@@ -373,6 +391,8 @@ export const SoloTurnResponse = z
                   tone: z.enum(['sweet', 'playful', 'risky', 'bold']).optional(),
                   /** What has to be found in this place first. */
                   missing: z.array(Slug).optional(),
+                  /** Which meters this answer moves, by their place in `meters`. Not which way. */
+                  stirs: z.array(z.number().int()).optional(),
                 })
                 .strict(),
             )
@@ -450,6 +470,8 @@ export const SoloTurnResponse = z
           total: z.number().int().positive().optional(),
           /** The player may take the story and change it into their own. */
           canRemix: z.literal(true).optional(),
+          /** What leads on to another story. */
+          leadsTo: z.object({ id: Slug, title: z.string(), line: z.string() }).strict().optional(),
         })
         .strict(),
     ]),

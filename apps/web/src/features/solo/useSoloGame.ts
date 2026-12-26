@@ -12,7 +12,9 @@ import { normalizeLocale } from '@ep/i18n'
 import { useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { readSavedPlayerName } from '../../lib/storyFormat.ts'
+import { entersWith, type OnStage, standing } from '../../stage/standing.ts'
 import { forgetChats } from './phone/chatStore.ts'
+import { rememberSaid, saidElsewhere } from './saidBefore.ts'
 import { type SoloMove, sendSoloMove } from './soloApi.ts'
 import { dropSoloTurn, readSoloSave, saveSoloTurn } from './soloSave.ts'
 
@@ -23,16 +25,22 @@ export interface PastLine {
   isYou: boolean
   name: string | undefined
   say: string
+  place: string
+  /** Who says it, and what it does to who is on stage. */
+  who?: SoloBeat['who']
+  stage?: SoloBeat['stage']
 }
 
 export type SoloGame =
-  | { status: 'loading' | 'missing' | 'failed' | 'adults' }
+  | { status: 'loading' | 'missing' | 'failed' | 'adults' | 'signedOut' }
   | {
       status: 'playing'
       turn: SoloTurnResponse
       beat: number
       /** What was said in the turns before this one. */
       past: PastLine[]
+      /** Everybody met before those lines, when the story is picked up again later. */
+      met: readonly string[]
       sending: 'no' | 'yes' | 'failed'
       newEnding: boolean
     }
@@ -46,16 +54,30 @@ type Decision =
 /** The player knows what they just said, so the story picks up at the reaction to it. */
 const firstBeat = ({ beats }: SoloTurnResponse) => (beats[0]?.who === 'you' ? 1 : 0)
 
-const toPast = ({ who, say }: SoloBeat, { cast }: SoloTurnResponse): PastLine => ({
+const toPast = ({ who, say, place, stage }: SoloBeat, { cast }: SoloTurnResponse): PastLine => ({
   isYou: who === 'you',
   name: cast.find(({ id }) => id === who)?.name,
   say,
+  place: `${place.backdrop} ${place.name}`,
+  ...(who && { who }),
+  ...(stage && { stage }),
 })
+
+/** Who has come on since the story reached the place it is in. Nobody stands around before their entrance. */
+export function onStage(lines: readonly PastLine[]): OnStage[] {
+  const here = lines.at(-1)?.place
+  const cameFrom = lines.findLastIndex(({ place }) => place !== here)
+  return standing(lines.slice(cameFrom + 1))
+}
+
+/** Everybody the player has met so far: the only people they could text. */
+export const metSoFar = ({ turn, beat, past, met }: Extract<SoloGame, { status: 'playing' }>) =>
+  new Set([...met, ...linesSoFar(turn, beat, past).flatMap(entersWith)])
 
 /** Everything the player found or was given and still has, in the order they got it. */
 export function bagOf({ found = [], items = [], beats, state }: SoloTurnResponse): HeldItem[] {
   const here = beats.flatMap(({ place }) => place.things ?? [])
-  const lying = [...found, ...here].map(({ x, y, size, turn, flip, flat, hidden, ...item }) =>
+  const lying = [...found, ...here].map(({ x, y, size, turn, flip, flat, act, hidden, ...item }) =>
     held(item),
   )
   const byId = new Map([...lying, ...items].map((item) => [item.id, item]))
@@ -89,10 +111,10 @@ export const linesSoFar = (turn: SoloTurnResponse, beat: number, past: PastLine[
 ]
 
 function resumed(id: string): SoloGame {
-  const { turn } = readSoloSave(id)
+  const { turn, met = [] } = readSoloSave(id)
   if (!turn) return { status: 'loading' }
   const beat = turn.beats.length - 1
-  return { status: 'playing', turn, beat, past: [], sending: 'no', newEnding: false }
+  return { status: 'playing', turn, beat, past: [], met, sending: 'no', newEnding: false }
 }
 
 /** A draft keeps changing, so it always starts over and leaves nothing on the device. */
@@ -103,10 +125,16 @@ export function useSoloGame(id: string, isDraft = false) {
 
   const play = useCallback(
     async (move: SoloMove) => {
-      const turn = await sendSoloMove(id, { locale, move })
+      const sent = await sendSoloMove(id, { locale, move })
+      // The story was rewritten since they stopped, so where they stood is gone.
+      // What they reached stays on the device, and goes on once they are back.
+      if (sent === 'signedOut') return setGame({ status: 'signedOut' })
+      const turn =
+        sent === 'changed' ? await sendSoloMove(id, { locale, move: { kind: 'start' } }) : sent
       if (!turn && !isDraft) dropSoloTurn(id)
-      if (!turn) return setGame({ status: 'missing' })
+      if (!turn || turn === 'changed' || turn === 'signedOut') return setGame({ status: 'missing' })
       if (turn === 'adults') return setGame({ status: 'adults' })
+      if (move.kind === 'start' && !isDraft) dropSoloTurn(id)
       const newEnding = !isDraft && saveSoloTurn(id, turn)
       setGame((before) => ({
         status: 'playing',
@@ -116,6 +144,7 @@ export function useSoloGame(id: string, isDraft = false) {
           move.kind !== 'start' && before.status === 'playing'
             ? linesSoFar(before.turn, before.turn.beats.length, before.past)
             : [],
+        met: move.kind !== 'start' && before.status === 'playing' ? before.met : [],
         sending: 'no',
         newEnding,
       }))
@@ -126,8 +155,8 @@ export function useSoloGame(id: string, isDraft = false) {
   const restart = useCallback(() => {
     setGame({ status: 'loading' })
     forgetChats(id)
-    play({ kind: 'start', ...(isDraft && { draft: true }) }).catch(() =>
-      setGame({ status: 'failed' }),
+    play({ kind: 'start', ...(isDraft ? { draft: true } : { past: saidElsewhere(id) }) }).catch(
+      () => setGame({ status: 'failed' }),
     )
   }, [id, play, isDraft])
 
@@ -139,6 +168,7 @@ export function useSoloGame(id: string, isDraft = false) {
     if (game.status !== 'playing' || game.sending === 'yes') return
     setGame({ ...game, sending: 'yes' })
     const name = readSavedPlayerName()
+    if (decision.kind === 'say' && !isDraft) rememberSaid(id, decision.text)
     const move =
       decision.kind === 'say' && name ? { ...decision, name: name.slice(0, NAME_CHARS) } : decision
     play({ ...move, state: game.turn.state }).catch(() => setGame({ ...game, sending: 'failed' }))

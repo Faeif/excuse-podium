@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { HostAudioMixer } from '../../sfx/mixer.ts'
 import { isMuted } from '../../sfx/sfx.ts'
 import type { VoiceRoom } from '../../sfx/voiceRoom.ts'
+import { usePreferences } from '../settings/preferencesStore.ts'
 import { createLineHolder } from './heldLine.ts'
 
 interface HowHeard {
@@ -32,6 +33,17 @@ export function useSoloVoice(beat: SoloBeat | undefined, how: HowHeard) {
   useEffect(() => {
     latest.current = how
   })
+
+  const {
+    voiceVolume: loud,
+    sfxVolume: sfx,
+    musicVolume: music,
+    autoDuckOnVoice,
+  } = usePreferences()
+  useEffect(() => {
+    mixer.setVolumes({ voice: loud, sfx, music })
+    mixer.setClarityOptions({ autoDuckOnVoice })
+  }, [mixer, loud, sfx, music, autoDuckOnVoice])
 
   useEffect(() => {
     mixer.setMuted(isMuted())

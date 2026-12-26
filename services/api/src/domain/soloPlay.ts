@@ -320,7 +320,15 @@ function describeNext(
   if (node.kind === 'ending') {
     const { id, tone, title, text } = node
     const total = story.nodes.filter(({ kind }) => kind === 'ending').length
-    return { kind: 'ending', id, tone, title, text, total }
+    return {
+      kind: 'ending',
+      id,
+      tone,
+      title,
+      text,
+      total,
+      ...(story.leadsTo && { leadsTo: story.leadsTo }),
+    }
   }
   const question = questionAt(node)
   if (!question) throw new RangeError(`${node.id}: solo play cannot stop here`)
@@ -333,8 +341,14 @@ function describeNext(
   return {
     kind: 'answer',
     prompt: question.prompt,
-    options: question.options.flatMap(({ label, tone, needs }, index) => {
-      const option = { index, label, ...(tone && { tone }) }
+    options: question.options.flatMap(({ label, tone, needs, effect }, index) => {
+      const stirs = stirredBy(story, effect?.bond)
+      const option = {
+        index,
+        label,
+        ...(tone && { tone }),
+        ...(stirs.length > 0 && { stirs }),
+      }
       if (meetsCondition(state, needs)) return [option]
       const missing = missingHere(state, needs, here)
       return missing ? [{ ...option, ...missing }] : []
@@ -373,10 +387,16 @@ type Shown = {
   passed?: SoloTurnResponse['passed']
 }
 
-const metersOf = ({ cast, meters = [] }: SoloStory) => [
+type ShownMeter = NonNullable<SoloStory['meters']>[number]
+
+const metersOf = ({ cast, meters = [] }: SoloStory): Omit<ShownMeter, 'start'>[] => [
   ...cast.flatMap(({ id, meter }) => (meter ? [{ id, ...meter }] : [])),
   ...meters,
 ]
+
+/** The meters an answer would move, by their place on screen. */
+const stirredBy = (story: SoloStory, bond: Readonly<Record<string, number>> = {}) =>
+  metersOf(story).flatMap(({ id }, index) => (bond[id] ? [index] : []))
 
 /** Whoever is back in a place sees it, even when nobody there has anything new to say. */
 function standingIn(story: SoloStory, node: StoryNode, beats: SoloBeat[]): SoloBeat[] {
@@ -429,10 +449,11 @@ function describeTurn(story: SoloStory, rules: SoloRules, shown: Shown): SoloTur
       total: story.acts,
     },
     cast: story.cast.map(({ id, name, portrait }) => ({ id, name, portrait: portrait as string })),
-    meters: metersOf(story).map(({ id, label, goal }) => {
+    meters: metersOf(story).map(({ id, label, goal, look, about }) => {
       const value = toMeter(bonds[id] ?? 0)
       const change = value - toMeter(before.bonds[id] ?? 0)
-      return { label, value, goal: toMeter(goal), change }
+      const face = { ...(look && { look }), ...(about && { about }) }
+      return { label, value, goal: toMeter(goal), change, ...face }
     }),
     ...(verdict && { verdict }),
     beats: standingIn(story, node, beats).map(withoutGone(state)),

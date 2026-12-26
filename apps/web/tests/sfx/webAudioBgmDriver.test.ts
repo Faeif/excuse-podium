@@ -93,8 +93,9 @@ describe('webAudioBgmDriver', () => {
     bgm.pause()
     expect(stop).toHaveBeenCalled()
 
+    // Every sound shares one unlocked context, so nobody may close it.
     bgm.dispose()
-    expect(close).toHaveBeenCalled()
+    expect(close).not.toHaveBeenCalled()
   })
 
   it('falls back to HTMLAudioElement when AudioContext is unavailable', async () => {

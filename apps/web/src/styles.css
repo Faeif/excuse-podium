@@ -61,6 +61,8 @@
   --animate-rain: rain 620ms linear infinite;
   --animate-mote: mote 9s ease-in-out infinite;
   --animate-fog: fog 16s ease-in-out infinite;
+  --animate-snow: snow 9s linear infinite;
+  --animate-lightning: lightning 7s linear infinite;
 
   --animate-playhead: playhead 1s linear forwards;
   @keyframes playhead {
@@ -90,6 +92,26 @@
   @keyframes rain {
     to {
       transform: translate(-12vh, 130vh);
+    }
+  }
+  @keyframes snow {
+    50% {
+      transform: translate(3rem, 52vh);
+    }
+    to {
+      transform: translate(-1rem, 106vh);
+    }
+  }
+  /* Two short flashes, far enough apart to be weather and not a strobe. */
+  @keyframes lightning {
+    0%,
+    61%,
+    64%,
+    100% {
+      filter: none;
+    }
+    62% {
+      filter: brightness(6) opacity(0.5);
     }
   }
   @keyframes mote {

@@ -19,7 +19,7 @@ const NO_MOVES: readonly StagedMove[] = []
 /** The character being moved, where they are at the chosen frame, and how to change that. */
 export function useMover() {
   const { story, spot, edit, goTo } = useStudioContext()
-  const { part, id, at: line, line: said } = useDirectedLine()
+  const { part, id, at: line, line: said, present } = useDirectedLine()
   const moves = said?.stage?.moves ?? NO_MOVES
   const cast = useMemo(() => story.cast.map((member) => member.id), [story.cast])
   const isCast = (who: string | undefined) => who !== undefined && cast.includes(who)
@@ -30,7 +30,7 @@ export function useMover() {
   const frames = framesIn(ms)
   const frame = Math.min(spot.frame, frames)
   const own = moves.find(({ who }) => who === mover)
-  const stands = useMemo(() => standingAt(mover, cast, speaker), [mover, cast, speaker])
+  const stands = useMemo(() => standingAt(mover, present, speaker), [mover, present, speaker])
   // Until somebody moves them they stand where the stage puts them, and moves start from there.
   const move = useMemo<StagedMove>(
     () => own ?? { who: mover, keys: [{ at: 0, ...stands }] },

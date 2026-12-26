@@ -5,12 +5,12 @@ import { ConnectedApps } from '../features/connections/ConnectedApps.tsx'
 import { PlanAndCoins } from '../features/plan/PlanAndCoins.tsx'
 import { ProfileCard } from '../features/settings/ProfileCard.tsx'
 import { updatePreferences, usePreferences } from '../features/settings/preferencesStore.ts'
+import { SecurityCard } from '../features/settings/SecurityCard.tsx'
 import { readSettingsTab, SettingsNav } from '../features/settings/SettingsNav.tsx'
+import { SoundLevels } from '../features/settings/SoundLevels.tsx'
 import { StoryPace } from '../features/settings/StoryPace.tsx'
 import { signOut, useSession } from '../lib/auth-client.ts'
-import { HostAudioMixer } from '../sfx/mixer.ts'
 import { Button, Card, LanguageSwitcher, Pill, StageFrame } from '../ui/index.ts'
-import { Slider } from '../ui/Slider.tsx'
 import { Switch } from '../ui/Switch.tsx'
 import { VoiceCloneStudio } from '../voice/VoiceCloneStudio.tsx'
 
@@ -29,22 +29,12 @@ export function SettingsPage() {
   const prefs = usePreferences()
   const opened = readSettingsTab(useSearch())
   const tab = opened ?? 'audio'
-  const [mixer] = useState(() => new HostAudioMixer())
   const [summary, setSummary] = useState<AccountSummary | null>(null)
   const [confirmWord, setConfirmWord] = useState('')
   const [deleting, setDeleting] = useState(false)
   const [deleteFeedback, setDeleteFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(
     null,
   )
-
-  useEffect(() => {
-    mixer.setVolumes({
-      voice: prefs.voiceVolume,
-      sfx: prefs.sfxVolume,
-      music: prefs.musicVolume,
-    })
-    mixer.setClarityOptions({ autoDuckOnVoice: prefs.autoDuckOnVoice })
-  }, [mixer, prefs.autoDuckOnVoice, prefs.musicVolume, prefs.sfxVolume, prefs.voiceVolume])
 
   useEffect(() => {
     if (tab !== 'data' || !session?.user) return
@@ -111,42 +101,7 @@ export function SettingsPage() {
                   {t('pages.settings.volumeHeading')}
                 </h2>
 
-                <div className="flex flex-col gap-4">
-                  {(
-                    [
-                      {
-                        key: 'voice',
-                        label: t('pages.settings.voiceLabel'),
-                        val: prefs.voiceVolume,
-                        onChange: (v: number) => updatePreferences({ voiceVolume: v }),
-                      },
-                      {
-                        key: 'sfx',
-                        label: t('pages.settings.sfxLabel'),
-                        val: prefs.sfxVolume,
-                        onChange: (v: number) => updatePreferences({ sfxVolume: v }),
-                      },
-                      {
-                        key: 'music',
-                        label: t('pages.settings.musicLabel'),
-                        val: prefs.musicVolume,
-                        onChange: (v: number) => updatePreferences({ musicVolume: v }),
-                      },
-                    ] as const
-                  ).map((row) => {
-                    const pct = Math.round(row.val * 100)
-                    return (
-                      <Slider
-                        key={row.key}
-                        label={row.label}
-                        step={5}
-                        value={pct}
-                        text={`${pct}%`}
-                        onChange={(next) => row.onChange(next / 100)}
-                      />
-                    )
-                  })}
-                </div>
+                <SoundLevels />
 
                 <div className="border-t-2 border-ink pt-4">
                   <Switch
@@ -167,12 +122,15 @@ export function SettingsPage() {
           )}
 
           {tab === 'account' && (
-            <Card variant="stage" className="flex flex-col gap-5 p-6">
-              <h2 className="font-display text-title font-extrabold text-cream">
-                {tSettings('account.heading')}
-              </h2>
-              <ProfileCard />
-            </Card>
+            <>
+              <Card variant="stage" className="flex flex-col gap-5 p-6">
+                <h2 className="font-display text-title font-extrabold text-cream">
+                  {tSettings('account.heading')}
+                </h2>
+                <ProfileCard />
+              </Card>
+              {session?.user && <SecurityCard />}
+            </>
           )}
 
           {tab === 'agents' && <ConnectedApps />}

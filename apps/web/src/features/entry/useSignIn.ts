@@ -1,3 +1,4 @@
+import { SIGN_UP_PROBLEMS, type SignUpProblem } from '@ep/contracts'
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'wouter'
 import { z } from 'zod'
@@ -5,15 +6,38 @@ import { authClient } from '../../lib/auth-client.ts'
 import { loginPath } from './returnPath.ts'
 
 const REQUEST_TIMEOUT_MS = 8000
-const AuthConfig = z.object({ auth: z.object({ google: z.boolean() }) })
+const AuthConfig = z.object({
+  auth: z.object({ google: z.boolean(), mail: z.boolean().default(false) }),
+})
+export type SignInWays = z.infer<typeof AuthConfig>['auth']
+const EMAIL_ONLY: SignInWays = { google: false, mail: false }
 
+export interface Account {
+  email: string
+  password: string
+}
 export type SignInRequest =
   | { method: 'google' }
-  | { method: 'email'; email: string; password: string }
-  | { method: 'register'; name: string; email: string; password: string }
-export type SignInFailure = 'credentials' | 'emailTaken' | 'register' | 'google' | 'network'
+  | ({ method: 'email' } & Account)
+  | ({ method: 'register'; name: string } & Account)
+export type SignInFailure =
+  | 'credentials'
+  | 'emailTaken'
+  | 'register'
+  | 'google'
+  | 'network'
+  | 'tooMany'
+  | 'unreachable'
+  | 'throwaway'
+  | 'short'
+  | 'personal'
+  | 'leaked'
 export type SignInState =
-  { status: 'idle' } | { status: 'submitting' } | { status: 'failed'; reason: SignInFailure }
+  | { status: 'idle' }
+  | { status: 'submitting' }
+  | { status: 'failed'; reason: SignInFailure }
+  /** The account is there, and its address has to be confirmed first. */
+  | { status: 'mailed'; account: Account }
 
 const REJECTED = {
   google: 'google',
@@ -21,8 +45,18 @@ const REJECTED = {
   register: 'register',
 } as const satisfies Record<SignInRequest['method'], SignInFailure>
 
-export function useGoogleSignInAvailable() {
-  const [available, setAvailable] = useState(false)
+const PROBLEMS: Record<SignUpProblem, SignInFailure> = {
+  EMAIL_UNREACHABLE: 'unreachable',
+  EMAIL_THROWAWAY: 'throwaway',
+  EMAIL_TAKEN: 'emailTaken',
+  PASSWORD_TOO_SHORT: 'short',
+  PASSWORD_PERSONAL: 'personal',
+  PASSWORD_COMPROMISED: 'leaked',
+}
+
+/** What this server is set up for, next to email and password. */
+export function useSignInWays(): SignInWays {
+  const [ways, setWays] = useState(EMAIL_ONLY)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -30,15 +64,15 @@ export function useGoogleSignInAvailable() {
     void fetch('/api/config', { signal })
       .then(async (response) => (response.ok ? AuthConfig.safeParse(await response.json()) : null))
       .then((parsed) => {
-        if (!signal.aborted && parsed?.success) setAvailable(parsed.data.auth.google)
+        if (!signal.aborted && parsed?.success) setWays(parsed.data.auth)
       })
       .catch(() => {
-        if (!controller.signal.aborted) setAvailable(false)
+        if (!controller.signal.aborted) setWays(EMAIL_ONLY)
       })
     return () => controller.abort()
   }, [])
 
-  return available
+  return ways
 }
 
 function send(request: SignInRequest, returnTo: string | null, signal: AbortSignal) {
@@ -53,9 +87,10 @@ function send(request: SignInRequest, returnTo: string | null, signal: AbortSign
     )
   }
   const { email, password } = request
+  const account = { email, password }
   return request.method === 'email'
-    ? authClient.signIn.email({ email, password }, { signal })
-    : authClient.signUp.email({ name: request.name, email, password }, { signal })
+    ? authClient.signIn.email(account, { signal })
+    : authClient.signUp.email({ name: request.name, ...account }, { signal })
 }
 
 function explain(
@@ -63,6 +98,9 @@ function explain(
   error: { status: number; code?: string } | null,
 ): SignInFailure {
   if (error?.code?.startsWith('USER_ALREADY_EXISTS')) return 'emailTaken'
+  const problem = SIGN_UP_PROBLEMS.find((code) => code === error?.code)
+  if (problem) return PROBLEMS[problem]
+  if (error?.status === 429) return 'tooMany'
   if (error && (error.status === 0 || error.status >= 500)) return 'network'
   return REJECTED[method]
 }
@@ -85,6 +123,14 @@ export function useSignIn(returnTo: string | null, googleRejected: boolean) {
     try {
       const { data, error } = await send(request, returnTo, signal)
       if (controller.signal.aborted) return
+      const isUnconfirmed =
+        error?.code === 'EMAIL_NOT_VERIFIED' ||
+        (request.method === 'register' && data && 'token' in data && data.token === null)
+      if (isUnconfirmed && request.method !== 'google') {
+        const { email, password } = request
+        setState({ status: 'mailed', account: { email, password } })
+        return
+      }
       if (error || !data) {
         setState({ status: 'failed', reason: explain(request.method, error) })
         return

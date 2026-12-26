@@ -1,0 +1,3218 @@
+{
+  "title": {
+    "th": "ศาลแพ่งคดีโฟโต้บอมบ์สามล้านไลก์",
+    "en": "The Three-Million-Like Photobomb Lawsuit"
+  },
+  "tagline": {
+    "th": "ทั้งคดียาวหนึ่งวินาที และไม่มีใครดูมันจนจบ",
+    "en": "The whole case is one second long, and nobody has watched all of it"
+  },
+  "synopsis": {
+    "th": "คุณเดินถือหมึกย่างผ่านหลังอินฟลูเอนเซอร์ไปหนึ่งวินาที คลิปมีคนดูสามล้าน เธอฟ้องคุณสามแสน ศาลเปิดหนึ่งวินาทีนั้นทีละเฟรม แต่ท่านผู้พิพากษาดูเหมือนจะสนใจหมึกมากกว่าคุณ",
+    "en": "You walked behind an influencer with a grilled squid. One second, three million views, and she’s suing. The court goes through it frame by frame. The judge seems more interested in the squid."
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "judge-boonlert",
+      "name": {
+        "th": "ท่านผู้พิพากษาบุญเลิศ",
+        "en": "Judge Boonlert"
+      },
+      "portrait": "character.chairman",
+      "about": {
+        "th": "ผู้พิพากษาที่เคร่งที่สุดในศาลแพ่ง ถามคำถามเรื่องหมึกบ่อยเกินความจำเป็นของคดี",
+        "en": "The strictest judge of the civil court. Asks rather more about squid than the case requires"
+      },
+      "secret": {
+        "th": "กินข้าวเย็นคนเดียวทุกวัน ยกเว้นวันพฤหัส",
+        "en": "Eats his dinner alone every day but Thursday"
+      }
+    },
+    {
+      "id": "uncle-pong",
+      "name": {
+        "th": "ลุงป๋อง ทนายจำเป็น",
+        "en": "Uncle Pong, Sort of a Lawyer"
+      },
+      "portrait": "cast.fantasy-throne.pawn-uncle.neutral",
+      "about": {
+        "th": "เจ้าของโรงรับจำนำ รู้กฎหมายสามมาตรา ต่อราคาทุกตัวเลขที่ได้ยิน \"ลดได้อีก!\"",
+        "en": "Owns a pawnshop, knows three laws, and haggles over every number he hears. “Too much!”"
+      },
+      "secret": {
+        "th": "ใจอ่อนกับของที่คนเอามาจำนำทั้งน้ำตา",
+        "en": "Has a soft heart for things that people cry over at his counter"
+      }
+    },
+    {
+      "id": "influencer-mintra",
+      "name": {
+        "th": "มินตรา โจทก์",
+        "en": "Mintra, the Plaintiff"
+      },
+      "portrait": "cast.rooftop-mookata.palm.neutral",
+      "about": {
+        "th": "อินฟลูเอนเซอร์สายกิน คนตามสองล้าน บอกทุกคนว่าโตมาคนเดียว",
+        "en": "Eats on camera for two million followers. Tells everybody that she grew up on her own"
+      },
+      "secret": {
+        "th": "ถามจำเลยอยู่คำถามเดียวซ้ำๆ",
+        "en": "Keeps asking the accused the same question"
+      }
+    },
+    {
+      "id": "lawyer-sajee",
+      "name": {
+        "th": "ทนายศจี ฝ่ายสปอนเซอร์",
+        "en": "Sajee, for the Sponsor"
+      },
+      "portrait": "character.shark-legal",
+      "about": {
+        "th": "ทนายของแบรนด์ปลาเส้นอบกรอบ ชอบคำว่า \"ฉากหลังสะอาด\"",
+        "en": "Lawyer for a brand of crispy fish strips. Very fond of the words “a clean background”"
+      },
+      "secret": {
+        "th": "ไม่เคยกินปลาเส้นยี่ห้อนั้น",
+        "en": "Has never eaten the things"
+      }
+    },
+    {
+      "id": "tech-tao",
+      "name": {
+        "th": "เต๋า คนกดหยุดภาพ",
+        "en": "Tao, Who Presses Pause"
+      },
+      "portrait": "avatar.m2-street",
+      "about": {
+        "th": "เจ้าหน้าที่โสตของศาล งานของเขาคือกดปุ่มหยุด และเขาทำได้ดีมาก",
+        "en": "The court’s video man. His job is to press pause, and he is very good at it"
+      },
+      "secret": {
+        "th": "เห็นอะไรบางอย่างในไฟล์ตั้งแต่เช้า แต่ไม่มีใครถาม",
+        "en": "Saw something in the file this morning. Nobody has asked him"
+      }
+    },
+    {
+      "id": "juk",
+      "name": {
+        "th": "พี่จุก",
+        "en": "Juk"
+      },
+      "portrait": "character.street-vendor",
+      "about": {
+        "th": "คนขายหมึกย่าง แผงที่สามสิบเอ็ด เสียงดัง มือเร็ว จำได้ว่าใครกินเผ็ดแค่ไหน",
+        "en": "Sells grilled squid at stall thirty-one. Loud voice, quick hands, remembers how hot everybody likes it"
+      },
+      "secret": {
+        "th": "หลบกล้องเก่งมาก",
+        "en": "Is very good at staying out of pictures"
+      }
+    }
+  ],
+  "meters": [],
+  "scenes": [
+    {
+      "id": "one-second",
+      "name": {
+        "th": "คดีที่ยาวหนึ่งวินาที",
+        "en": "A case one second long"
+      },
+      "backdrop": "backdrop.courtroom",
+      "lines": [
+        {
+          "say": {
+            "th": "คลิปจริงยาวสิบวิครับ แต่ที่ฟ้องกันมีวิเดียว ผมแบ่งไว้สองร้อยสี่สิบเฟรม",
+            "en": "The clip’s ten seconds. They’re only suing over one of them. I’ve cut it into two hundred and forty frames."
+          },
+          "who": "tech-tao",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "tech-tao",
+                "spot": "left"
+              },
+              {
+                "who": "judge-boonlert",
+                "spot": "back"
+              }
+            ],
+            "card": {
+              "th": "00:06 ถึง 00:07",
+              "en": "00:06 to 00:07"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนจอ มินตรายิ้มถือปลาเส้น แล้วคุณก็เดินผ่านข้างหลัง ช้าๆ เคี้ยวหมึกย่าง มองกล้องพอดี",
+            "en": "On the screen Mintra smiles, holding up a fish strip. Behind her you walk by, slowly, chewing on a grilled squid. You look straight into the lens."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "shutter"
+              }
+            ],
+            "effects": [
+              {
+                "id": "flash",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "ms": 5600
+          }
+        },
+        {
+          "say": {
+            "th": "สามล้านไลก์ค่ะ! คอมเมนต์ทั้งหมดถามว่า \"หมึกร้านไหน\"! สปอนเซอร์หนูถอนตัวเลย!",
+            "en": "THREE MILLION likes! And every single comment says, “Where’s the squid from?” My sponsor walked OUT!"
+          },
+          "who": "influencer-mintra",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "influencer-mintra",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "angry"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามแสนเหรอ ลดได้อีก! ของใช้แล้วนะนั่น คนดูไปตั้งสามล้านรอบ!",
+            "en": "Three hundred thousand? Too much! That clip is SECOND-HAND! It’s been watched three million times!"
+          },
+          "who": "uncle-pong",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "coin"
+              }
+            ],
+            "stand": [
+              {
+                "who": "uncle-pong",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่ละสายตาจากจอ) จำเลย... ไม้ละเท่าไหร่",
+            "en": "(does not take his eyes off the screen) Will the accused tell us... how much was that squid?"
+          },
+          "who": "judge-boonlert",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทั้งห้องหันมาที่คุณ ภาพบนจอค้างอยู่ตรงแก้มตุ่ยๆ ของคุณ",
+          "en": "The whole court looks at you. The picture has stopped on your full cheeks."
+        },
+        "options": [
+          {
+            "id": "public-road",
+            "label": {
+              "th": "เดินบนทางเท้าสาธารณะ เคี้ยวตามสิทธิ",
+              "en": "I was on a public path, chewing within my rights"
+            },
+            "next": "frame-181",
+            "reply": {
+              "say": {
+                "th": "สิทธิในการเคี้ยว ศาลรับไว้พิจารณา ...แล้วน้ำจิ้มล่ะ",
+                "en": "The right to chew is noted. ...And the sauce?"
+              },
+              "who": "judge-boonlert",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "she-behind",
+            "label": {
+              "th": "ฉันเดินอยู่ดีๆ เธอมายืนข้างหน้าฉันเอง",
+              "en": "I was just walking. She was the one standing in front of ME"
+            },
+            "next": "frame-181",
+            "reply": {
+              "say": {
+                "th": "ยืนอยู่ก่อนสี่สิบนาทีค่ะ!",
+                "en": "For FORTY MINUTES!"
+              },
+              "who": "influencer-mintra",
+              "pose": "shocked-rage"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "hungry-look",
+            "label": {
+              "th": "มองกล้องเพราะกล้องมองก่อน",
+              "en": "I looked at the camera because it looked at me first"
+            },
+            "next": "frame-181",
+            "reply": {
+              "say": {
+                "th": "จดไว้เลย นั่นมาตราที่สี่ของลุง!",
+                "en": "Write that down! That’s my fourth law!"
+              },
+              "who": "uncle-pong",
+              "pose": "roast-laugh"
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "judge-boonlert",
+          "believed": {
+            "next": "frame-181",
+            "reply": {
+              "say": {
+                "th": "ฟังได้... แต่ยังไม่ตอบเรื่องราคา เฟรมถัดไป",
+                "en": "That will do... But the price has not been answered. Next frame."
+              },
+              "who": "judge-boonlert",
+              "pose": "neutral"
+            }
+          },
+          "doubted": {
+            "next": "frame-181",
+            "reply": {
+              "say": {
+                "th": "ศาลไม่เชื่อ ...แต่ศาลเชื่อหมึกตัวนั้น เฟรมถัดไป",
+                "en": "The court does not believe you. ...It does believe that squid. Next frame."
+              },
+              "who": "judge-boonlert",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "frame-181",
+      "name": {
+        "th": "เฟรม 181",
+        "en": "Frame 181"
+      },
+      "backdrop": "backdrop.courtroom",
+      "lines": [
+        {
+          "say": {
+            "th": "เฟรมร้อยแปดสิบเอ็ดครับ หมึกเข้าภาพก่อน แล้วคนค่อยตามมา",
+            "en": "Frame one eight one. The squid comes in first. The person comes after."
+          },
+          "who": "tech-tao",
+          "pose": "neutral",
+          "stage": {
+            "cut": "static",
+            "music": "mystery",
+            "sounds": [
+              {
+                "id": "shutter",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "tech-tao",
+                "spot": "left"
+              },
+              {
+                "who": "judge-boonlert",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            },
+            "card": {
+              "th": "เฟรม 181 / 240",
+              "en": "Frame 181 / 240"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ซูม... บั้งสามรอย ย่างด้านเดียวก่อน แล้วพลิกครั้งเดียว ร้านนี้เสียบไม้จากหาง",
+            "en": "Closer... Three cuts. Grilled on one side, and turned only once. This stall puts the stick in from the tail."
+          },
+          "who": "judge-boonlert",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ท่านดูหมึก หรือดูพยานหลักฐาน",
+            "en": "(whispering) Is he looking at the evidence, or at the menu?"
+          },
+          "who": "uncle-pong",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "uncle-pong",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ราคา ท่านจำเลย ศาลถามเป็นครั้งที่สาม",
+            "en": "The price. This is the third time the court has asked."
+          },
+          "who": "judge-boonlert",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "knock",
+                "at": 0.7
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฟรี",
+            "en": "It was free."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ร้านนั้นไม่เคยให้ใครฟรี ...ศาลเคยขอ",
+            "en": "That stall never gave anybody anything for free. ...The court did ask, once."
+          },
+          "who": "judge-boonlert",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.95
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ถุงกระดาษใส่หมึกวางอยู่บนโต๊ะพยานหลักฐาน มันแห้งแล้ว แต่ยังหอม",
+          "en": "The paper bag that the squid came in lies on the evidence table. It has dried, and still smells good."
+        },
+        "options": [
+          {
+            "id": "last-one",
+            "label": {
+              "th": "เขาบอกว่าเป็นไม้สุดท้าย",
+              "en": "I was told it was the last one"
+            },
+            "next": "frame-190",
+            "reply": {
+              "say": {
+                "th": "สุดท้าย... ของคืนนั้น",
+                "en": "The last... of that night."
+              },
+              "who": "judge-boonlert",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "good-looks",
+            "label": {
+              "th": "หน้าตาดีมั้ง เลยได้ฟรี",
+              "en": "Must have been my good looks"
+            },
+            "next": "frame-190",
+            "reply": {
+              "say": {
+                "th": "ศาลดูอยู่สองร้อยเฟรมแล้ว ไม่พบหลักฐานข้อนั้น",
+                "en": "The court has been through two hundred frames, and has found no evidence of that."
+              },
+              "who": "judge-boonlert",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "squid-bag",
+          "asset": "prop.letter-crumpled",
+          "name": {
+            "th": "ถุงกระดาษใส่หมึก",
+            "en": "The squid’s paper bag"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "เขียนด้วยปากกาเมจิกว่า \"ไม้สุดท้าย ฟรี — จ.\" ก้นถุงเปิดเป็นเส้นตรงเป๊ะ เหมือนถูกกรีดด้วยมีด ไม่ใช่ขาดเพราะน้ำจิ้ม",
+            "en": "In felt pen: “Last one. Free. — J.” The bottom has come open in a dead straight line, as if cut with a knife. Sauce does not tear like that"
+          },
+          "flat": true,
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "frame-190",
+      "name": {
+        "th": "เฟรม 190",
+        "en": "Frame 190"
+      },
+      "backdrop": "backdrop.courtroom",
+      "lines": [
+        {
+          "say": {
+            "th": "เฟรมร้อยเก้าสิบ ฉากหลังไม่สะอาดค่ะ แบรนด์ของดิฉันต้องการฉากหลังที่สะอาด",
+            "en": "Frame one nine zero. The background is not clean. My client insists on a clean background."
+          },
+          "who": "lawyer-sajee",
+          "pose": "neutral",
+          "stage": {
+            "cut": "static",
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "shutter",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "lawyer-sajee",
+                "spot": "right"
+              },
+              {
+                "who": "influencer-mintra",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            },
+            "card": {
+              "th": "เฟรม 190 / 240",
+              "en": "Frame 190 / 240"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นั่นตลาดนัดนะแม่คุณ จะให้สะอาดแค่ไหน!",
+            "en": "It’s a MARKET, my dear lady! How clean do you want it?"
+          },
+          "who": "uncle-pong",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "uncle-pong",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เรายินดีจบวันนี้ค่ะ เงื่อนไขเดียว ลบคลิปทุกสำเนา ภายในสี่โมงเย็น",
+            "en": "We are ready to settle today. On one condition. Every copy of that clip is deleted by four this afternoon."
+          },
+          "who": "lawyer-sajee",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลบ... ทุกสำเนาเลยเหรอคะ",
+            "en": "Every copy... All of them?"
+          },
+          "who": "influencer-mintra",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หันมาหาคุณเร็วมาก) ก่อนเดินเข้ามาในกล้อง คุณคุยกับใครหรือเปล่า",
+            "en": "(turns to you, very fast) Before you walked in. Did you talk to anybody?"
+          },
+          "who": "influencer-mintra",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โจทก์ถามคำถามนี้เป็นครั้งที่สี่แล้ว นับตั้งแต่เช้า",
+            "en": "The plaintiff has now asked that four times since this morning."
+          },
+          "who": "judge-boonlert",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ท่านผู้พิพากษาสั่งพักยี่สิบนาที มินตราเดินออกไปคนเดียว ลุงป๋องดึงแขนเสื้อคุณ",
+          "en": "The judge calls a recess of twenty minutes. Mintra goes out alone. Uncle Pong is pulling at your sleeve."
+        },
+        "options": [
+          {
+            "id": "follow-mintra",
+            "label": {
+              "th": "ตามมินตราไป คนฟ้องสามแสนไม่น่าทำหน้าแบบนั้น",
+              "en": "Follow Mintra. That is not the face of somebody suing for money"
+            },
+            "next": "coffee",
+            "reply": {
+              "say": {
+                "th": "ไปเลย! แต่อย่าไปขึ้นราคาให้เขานะ!",
+                "en": "Off you go! Just don’t let her put the price up!"
+              },
+              "who": "uncle-pong",
+              "pose": "roast-laugh"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "go-pong",
+            "label": {
+              "th": "ไปกับลุงป๋อง ร้านอยู่ตรงข้ามศาลพอดี",
+              "en": "Go with Uncle Pong. His shop is just across the road"
+            },
+            "next": "pawnshop",
+            "reply": {
+              "say": {
+                "th": "ลุงมีของจะให้ดู กลิ่นเหมือนถุงใบนั้นเลย",
+                "en": "I’ve got something to show you. It smells just like that bag."
+              },
+              "who": "uncle-pong",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "coffee",
+      "name": {
+        "th": "ร้านกาแฟหน้าศาล",
+        "en": "The café by the court"
+      },
+      "backdrop": "backdrop.rainy-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "มินตรานั่งอยู่โต๊ะในสุด กล้องวางคว่ำ ข้างหน้ามีหมึกย่างหนึ่งไม้จากรถเข็นหน้าศาล ยังไม่ได้แตะ",
+            "en": "Mintra has the table farthest in. Her camera lies face down. Before her is one grilled squid from the cart outside. She has not touched it."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "rain",
+            "music": "sad",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "ms": 5200
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ได้ถ่ายอยู่ค่ะ ไม่ต้องยิ้มก็ได้",
+            "en": "It’s all right, I’m not filming. You don’t have to smile."
+          },
+          "who": "influencer-mintra",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "influencer-mintra",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่กินเหรอ",
+            "en": "Aren’t you going to eat that?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาพลิกสามรอบ ...พลิกรอบเดียวก็พอแล้ว คนทำเป็นเขาจะรู้",
+            "en": "They turned it three times. ...Once is enough. Anybody who knows how would know that."
+          },
+          "who": "influencer-mintra",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไหนบอกว่าไม่เคยเข้าครัว",
+            "en": "I thought you’d never been in a kitchen."
+          },
+          "who": "you"
+        },
+        {
+          "say": {
+            "th": "(ดึงแขนเสื้อลงมาปิดข้อมือ) ...นั่นในคลิปค่ะ",
+            "en": "(pulls a sleeve down over her wrist) ...That’s in the videos."
+          },
+          "who": "influencer-mintra",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ใต้แขนเสื้อที่ดึงลงมา มีรอยไหม้เก่าเป็นเส้นตรง แบบที่ได้จากขอบเตา",
+          "en": "Under that sleeve is an old burn, a straight line, of the kind one gets from the edge of a grill."
+        },
+        "options": [
+          {
+            "id": "same-scar",
+            "label": {
+              "th": "แม่ค้าที่ให้หมึกฉัน ก็มีรอยแบบนี้",
+              "en": "The woman who gave me that squid had one just like it"
+            },
+            "next": "frame-199",
+            "reply": {
+              "say": {
+                "th": "...ข้างไหนคะ",
+                "en": "...On which arm?"
+              },
+              "who": "influencer-mintra",
+              "pose": "shocked-rage"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "share-squid",
+            "label": {
+              "th": "(หักหมึกครึ่งหนึ่งให้) พลิกสามรอบก็ยังกินได้",
+              "en": "(break the squid in two) Three times or not, it’s still squid"
+            },
+            "next": "frame-199",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะทั้งที่ไม่อยาก) คุณนี่กินได้ทุกสถานการณ์จริงๆ",
+                "en": "(laughs, against her will) You really can eat through anything."
+              },
+              "who": "influencer-mintra",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "strap",
+          "asset": "prop.instant-camera",
+          "name": {
+            "th": "กล้องตัวแรกของมินตรา",
+            "en": "Mintra’s first camera"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "บนสายคล้องมีลายมือปากกาเมจิกจางๆ \"ของมิน ห้ามทำตก ผ่อนอยู่ — จ.\"",
+            "en": "On the strap, in faded felt pen: “This is Min’s. DO NOT DROP. Still paying for it. — J.”"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "pawnshop",
+      "name": {
+        "th": "โรงรับจำนำของลุงป๋อง",
+        "en": "Uncle Pong’s pawnshop"
+      },
+      "backdrop": "backdrop.antique-shop",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้ามแตะ ห้ามพิง ห้ามเปิดกล่องดนตรี เปิดแล้วลุงร้องไห้",
+            "en": "Don’t touch, don’t lean, and don’t open the music box. It makes me cry."
+          },
+          "who": "uncle-pong",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "evening",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "uncle-pong",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หลังเคาน์เตอร์มีเตาย่างหมึกตัวหนึ่ง เก่าแต่ขัดจนเห็นหน้าคน",
+            "en": "Behind the counter stands a squid grill, old, and polished until one can see one’s face in it."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามอาทิตย์ก่อน ผู้หญิงคนหนึ่งเข็นมาเอง ยังอุ่นอยู่เลย ลุงให้สองพัน เขาบอกว่า... ลดได้อีก",
+            "en": "Three weeks ago a woman pushed that in here. It was still warm. I offered her two thousand. “Too much,” she said."
+          },
+          "who": "uncle-pong",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "ms": 5200,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มีคนต่อราคาลงด้วยเหรอ",
+            "en": "She haggled you DOWN?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยี่สิบหกปี เจอคนเดียว เขาว่าเอาแค่ค่ารถกลับบ้าน เอาเยอะเดี๋ยวไม่มีปัญญามาไถ่",
+            "en": "One in twenty-six years. She only wanted the bus fare home. If she took more, she said, she’d never be able to buy it back."
+          },
+          "who": "uncle-pong",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วก่อนไปเขาลูบเตาทีนึง เหมือนลูบหัวเด็ก",
+            "en": "And before she went she gave it a stroke. The way you would a child’s head."
+          },
+          "who": "uncle-pong",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "นาฬิกาทุกเรือนในร้านเดินไม่ตรงกัน แต่ทุกเรือนบอกว่าใกล้หมดเวลาพัก",
+          "en": "No two clocks in the shop agree, except that the recess is nearly over."
+        },
+        "options": [
+          {
+            "id": "buy-grill",
+            "label": {
+              "th": "ขายเตานี้ให้ฉันเถอะ",
+              "en": "Sell me that grill"
+            },
+            "next": "frame-199",
+            "reply": {
+              "say": {
+                "th": "ไม่ขาย! ...ไม่ใช่ของลุง ของเขา ลุงแค่ดูแลให้",
+                "en": "Not for sale! ...It isn’t mine. It’s hers. I’m only minding it."
+              },
+              "who": "uncle-pong",
+              "pose": "shocked-rage"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "grill-smell",
+            "label": {
+              "th": "กลิ่นนี้... ฉันกินมันเข้าไปคนละวินาทีเดียวก่อนถูกฟ้อง",
+              "en": "That smell... I was eating that one second before I got sued"
+            },
+            "next": "frame-199",
+            "reply": {
+              "say": {
+                "th": "งั้นเตานี่ก็พยานสำคัญ เดี๋ยวลุงเรียกขึ้นให้การ!",
+                "en": "Then that grill is a key witness! I shall call it to the stand!"
+              },
+              "who": "uncle-pong",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "pawn-ticket",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "ตั๋วจำนำ",
+            "en": "The pawn ticket"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "\"เตาย่างหนึ่งตัว สองร้อยบาท ผู้จำนำ: จุก แผง 31 ครบกำหนดไถ่ วันนี้ ก่อนหกโมงเย็น\"",
+            "en": "“One grill. 200 baht. Pawned by: Juk, stall 31. To be redeemed today, before 6 PM”"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "frame-199",
+      "name": {
+        "th": "เฟรม 199",
+        "en": "Frame 199"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "เฟรมร้อยเก้าสิบเก้าคือตอนที่คุณยิ้ม คุณยังจำได้ว่ายิ้มทำไม",
+            "en": "Frame one nine nine is the one in which you smile. You still remember why."
+          },
+          "stage": {
+            "cut": "static",
+            "mood": "memory",
+            "music": "lullaby",
+            "shots": ["blur"],
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "ms": 4200,
+            "card": {
+              "th": "เฟรม 199 / 240",
+              "en": "Frame 199 / 240"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "น้อง! ไม้สุดท้ายแล้ว เอาไป ฟรี! พี่จะเก็บแผง!",
+            "en": "You there! It’s the last one, take it, it’s free! I’m packing up!"
+          },
+          "who": "juk",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "juk",
+                "spot": "right"
+              }
+            ],
+            "shots": ["rise"],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฟรีจริงเหรอ",
+            "en": "Free? Really?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มีข้อแม้! เดินไปทางโน้นนะ ผ่านหลังเด็กที่เขาถ่ายคลิปอยู่ เดินช้าๆ เคี้ยวไปด้วย",
+            "en": "There’s a catch! Go that way. Past the girl who’s filming. Go slowly, and chew."
+          },
+          "who": "juk",
+          "pose": "neutral",
+          "stage": {
+            "ms": 5200,
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทำไมต้องช้า",
+            "en": "Why slowly?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองข้ามไหล่คุณไป เสียงเบาลง) ...หมึกมันร้อน",
+            "en": "(looks past your shoulder, and her voice drops) ...The squid’s hot."
+          },
+          "who": "juk",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บนจอ คุณกำลังยิ้มค้างอยู่ ในห้องพิจารณาคดี ทุกคนรอให้คุณอธิบายรอยยิ้มนั้น",
+          "en": "On the screen you are still smiling. Back in court they are waiting for you to explain it."
+        },
+        "options": [
+          {
+            "id": "keep-quiet",
+            "label": {
+              "th": "(ไม่พูดถึงข้อแม้) ก็หมึกมันอร่อย",
+              "en": "(say nothing about the catch) It was good squid"
+            },
+            "next": "lunch",
+            "reply": {
+              "say": {
+                "th": "ข้อนี้ศาลเชื่อโดยไม่ต้องสืบพยาน ...พักกินข้าว",
+                "en": "On that point the court needs no witnesses. ...We shall break for lunch."
+              },
+              "who": "judge-boonlert",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "say-slowly",
+            "label": {
+              "th": "มีคนขอให้ฉันเดินช้าๆ",
+              "en": "Somebody asked me to walk slowly"
+            },
+            "next": "lunch",
+            "reply": {
+              "say": {
+                "th": "(ลุกขึ้นยืน เก้าอี้ล้ม) ใครคะ!",
+                "en": "(gets up so fast that her chair falls over) WHO?"
+              },
+              "who": "influencer-mintra",
+              "pose": "shocked-rage"
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lunch",
+      "name": {
+        "th": "โรงอาหารศาล",
+        "en": "The court canteen"
+      },
+      "backdrop": "backdrop.canteen",
+      "lines": [
+        {
+          "say": {
+            "th": "โต๊ะเต็มหมด! นั่งด้วยกันนี่แหละ เรื่องคดีค่อยเกลียดกันต่อตอนบ่าย!",
+            "en": "Every table’s full! Sit here with us. You can all go back to hating each other this afternoon!"
+          },
+          "who": "uncle-pong",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "glass",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "uncle-pong",
+                "spot": "left"
+              },
+              {
+                "who": "judge-boonlert",
+                "spot": "centre"
+              },
+              {
+                "who": "influencer-mintra",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            },
+            "card": {
+              "th": "พักเที่ยง",
+              "en": "Lunch"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ท่านผู้พิพากษาวางถาด มีข้าวเปล่ากับไข่ต้ม เขามองที่ว่างบนจาน เหมือนตรงนั้นเคยมีอะไร",
+            "en": "The judge puts down his tray: plain rice and a boiled egg. He looks at the empty part of the plate, as if something used to be there."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกวันพฤหัส สิบสี่ปี แผงสามสิบเอ็ด เธอจำได้ว่าผมไม่กินเผ็ด ผมไม่เคยบอกชื่อ เธอเรียกผมว่า \"พฤหัส\"",
+            "en": "Every Thursday for fourteen years. Stall thirty-one. She remembered that I can’t take chilli. I never told her my name. She called me “Thursday”."
+          },
+          "who": "judge-boonlert",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "ms": 6600,
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ช้อนค้าง) ...เขาเรียกทุกคนตามวันที่มาค่ะ",
+            "en": "(her spoon stops) ...She calls everybody by the day they come."
+          },
+          "who": "influencer-mintra",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ้าว หนูรู้จักเขาเหรอ",
+            "en": "Oh? Do you know her, my dear?"
+          },
+          "who": "uncle-pong",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เคยผ่านค่ะ",
+            "en": "...I’ve walked past."
+          },
+          "who": "influencer-mintra",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "mutter",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามอาทิตย์ก่อนผมไป แผงว่าง ไม่มีป้าย ไม่มีใครลาใคร (แกะไข่) วันพฤหัสเป็นวันที่ยาวมาก",
+            "en": "Three weeks ago I went, and it was gone. No sign. Nobody had said goodbye. (peels his egg) Thursdays have become very long."
+          },
+          "who": "judge-boonlert",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 6000,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไม่มีใครกินอะไรอยู่ครู่หนึ่ง โจทก์ จำเลย ทนาย และศาล",
+          "en": "For a moment nobody eats. Neither the plaintiff, nor the accused, nor the lawyer, nor the court."
+        },
+        "options": [
+          {
+            "id": "half-egg",
+            "label": {
+              "th": "(แบ่งหมูให้ท่าน) วันนี้วันอะไรนะ",
+              "en": "(give him some of your pork) What day is it today?"
+            },
+            "next": "wide",
+            "reply": {
+              "say": {
+                "th": "พฤหัส ...นี่ถือเป็นสินบนนะ (กิน)",
+                "en": "Thursday. ...This is bribery, you know. (eats it)"
+              },
+              "who": "judge-boonlert",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "sue-her",
+            "label": {
+              "th": "ท่านฟ้องเธอได้ไหม ข้อหาไปไม่ลา",
+              "en": "Can’t you sue her? For leaving without a word"
+            },
+            "next": "wide",
+            "reply": {
+              "say": {
+                "th": "ศาลคิดอยู่สองคืน ...ไม่มีมาตรานั้น",
+                "en": "The court gave it two nights’ thought. ...There is no such law."
+              },
+              "who": "judge-boonlert",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "judge-boonlert",
+          "believed": {
+            "next": "wide",
+            "reply": {
+              "say": {
+                "th": "พูดดี ...ศาลจะไม่จด แต่จะจำ",
+                "en": "Well said. ...The court will not write that down. It will remember it."
+              },
+              "who": "judge-boonlert",
+              "pose": "neutral"
+            }
+          },
+          "doubted": {
+            "next": "wide",
+            "reply": {
+              "say": {
+                "th": "จำเลยเคี้ยวไปพูดไปอีกแล้ว ตรงกับพยานหลักฐาน",
+                "en": "Again the accused speaks while chewing. That agrees with the evidence."
+              },
+              "who": "judge-boonlert",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "judge-diary",
+          "asset": "prop.diary",
+          "name": {
+            "th": "สมุดนัดของท่านผู้พิพากษา",
+            "en": "The judge’s diary"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ทุกวันพฤหัสเขียนว่า \"17:00 หมึก\" สามหน้าล่าสุดเขียนว่า \"17:00 ไปดู\" \"17:00 ไปดู\" \"17:00 ไปดู\"",
+            "en": "Every Thursday says “17:00, squid”. The last three say, “17:00, go and look”, “17:00, go and look”, “17:00, go and look”"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "wide",
+      "name": {
+        "th": "ห้องโสตของศาล",
+        "en": "The court’s video room"
+      },
+      "backdrop": "backdrop.cctv-room",
+      "lines": [
+        {
+          "say": {
+            "th": "พี่ มาดูอะไรนี่ ไม่มีใครถามผม ผมเลยเก็บไว้ตั้งแต่เช้า",
+            "en": "Come and see this. Nobody asked me, so I’ve been sitting on it since this morning."
+          },
+          "who": "tech-tao",
+          "pose": "neutral",
+          "stage": {
+            "cut": "blinds",
+            "mood": "night",
+            "music": "mystery",
+            "sounds": [
+              {
+                "id": "typing",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "tech-tao",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            },
+            "card": {
+              "th": "14:40 น.",
+              "en": "14:40"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คลิปที่ลงเน็ตถูกตัดขอบ ไฟล์เต็มกว้างกว่านี้ ขอบขวาหายไปสองคืบ",
+            "en": "What she posted has been cropped. The full file’s wider. There’s this much missing on the right."
+          },
+          "who": "tech-tao",
+          "pose": "neutral",
+          "stage": {
+            "ms": 4800,
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใครสั่งตัด",
+            "en": "Who had it cut?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ชี้ที่จอ) มีโน้ตแนบมา \"ฝ่ายแบรนด์ขอเอาแผงย่างออก ฉากหลังไม่สะอาด\" ...ส่งมาทุกคลิปเลยพี่ แปดเดือน",
+            "en": "(points at the screen) There’s a note. “Brand asks to lose the grill stall. Background not clean.” ...It’s on every video. For eight months."
+          },
+          "who": "tech-tao",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["pull"],
+            "ms": 6000,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในไฟล์เต็มทุกไฟล์ ตรงแผงสามสิบเอ็ดไม่มีคนขาย มีแต่ผ้ากันเปื้อนผืนหนึ่งโผล่จากใต้เคาน์เตอร์",
+            "en": "In every one of the full files there is nobody at stall thirty-one. Only a bit of an apron, sticking out from under the counter."
+          },
+          "stage": {
+            "music": "sad",
+            "shots": ["closer"],
+            "effects": [],
+            "ms": 5800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟล์เต็มของคืนนั้นเหลืออยู่ที่นี่ที่เดียวครับ สี่โมงผมต้องลบ",
+            "en": "The full one from that night is only on this machine now. I’ve got to wipe it at four."
+          },
+          "who": "tech-tao",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เต๋าวางนิ้วไว้เหนือแป้นพิมพ์ เป็นคนที่เก่งแต่กดหยุด",
+          "en": "Tao’s finger is over the keyboard. Pausing is the only thing he has ever been good at."
+        },
+        "options": [
+          {
+            "id": "show-court",
+            "label": {
+              "th": "เปิดไฟล์เต็มในศาล ให้ทุกคนดูเฟรมที่เหลือ",
+              "en": "Show the full file in court. All the frames that are left"
+            },
+            "next": "frame-212",
+            "reply": {
+              "say": {
+                "th": "ไม่มีใครขอ ผมเปิดเองไม่ได้ ...แต่ถ้าผมเสียบสายผิดล่ะ",
+                "en": "I can’t unless somebody asks. ...Mind you, I could plug in the wrong cable."
+              },
+              "who": "tech-tao",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "who-saw",
+            "label": {
+              "th": "เธอเคยเห็นไฟล์เต็มไหม มินตราน่ะ",
+              "en": "Has she seen the full file? Mintra?"
+            },
+            "next": "frame-212",
+            "reply": {
+              "say": {
+                "th": "เธอเปิดมันทุกคืนครับ มีบันทึกเวลา ตีสอง ตีสาม หยุดที่เฟรมเดิม",
+                "en": "Every night. It keeps a log. Two in the morning, three in the morning. She always stops at the same frame."
+              },
+              "who": "tech-tao",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "eight-months",
+          "asset": "prop.cctv-monitor",
+          "name": {
+            "th": "คลิปเก่าแปดเดือน",
+            "en": "Eight months of clips"
+          },
+          "x": 81,
+          "y": 90,
+          "size": 13,
+          "note": {
+            "th": "เร่งความเร็วดู ทุกครั้งที่กล้องหันไป หมวกสานใบหนึ่งจะก้มหายไปใต้แผง ช่วงแรกช้า ช่วงหลังเร็วมาก เหมือนฝึกมาแล้ว",
+            "en": "Played fast: each time the camera swings round, a straw hat ducks under the counter. Slowly in the early ones. Very fast in the late ones, like somebody who has practised"
+          },
+          "act": "watch"
+        }
+      ]
+    },
+    {
+      "id": "frame-212",
+      "name": {
+        "th": "เฟรม 212",
+        "en": "Frame 212"
+      },
+      "backdrop": "backdrop.courtroom",
+      "lines": [
+        {
+          "say": {
+            "th": "เฟรมสองร้อยสิบสองครับ... โอ๊ะ เสียบผิดสาย",
+            "en": "Frame two one two... Oops. Wrong cable."
+          },
+          "who": "tech-tao",
+          "pose": "neutral",
+          "stage": {
+            "cut": "static",
+            "mood": "evening",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "shutter"
+              }
+            ],
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "tech-tao",
+                "spot": "left"
+              },
+              {
+                "who": "judge-boonlert",
+                "spot": "back"
+              },
+              {
+                "who": "influencer-mintra",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            },
+            "card": {
+              "th": "เฟรม 212 / 240",
+              "en": "Frame 212 / 240"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมึกหลุดจากก้นถุง คุณก้มลงคว้า หนึ่งเฟรมที่คุณไม่ได้บังอะไรเลย",
+            "en": "The squid drops through the bottom of the bag. You bend down to catch it. It is the one frame in which you are not hiding anything."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างหลังคุณ ผู้หญิงใส่หมวกสานยืนตรงขึ้นจากใต้แผง ยกมือข้างหนึ่ง เธอไม่ได้มองกล้อง เธอมองหลังของมินตรา",
+            "en": "Behind you a woman in a straw hat has stood up from under her counter. One hand is raised. She is not looking at the camera. She is looking at Mintra’s back."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer", "pull"],
+            "ms": 7000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หยุดไว้ตรงนี้ ...อย่าเพิ่งเดินต่อ",
+            "en": "Stop it there. ...Do not go on yet."
+          },
+          "who": "judge-boonlert",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นี่แหละค่ะ ฉากหลังไม่สะอาด!",
+            "en": "THERE. You see? Not clean!"
+          },
+          "who": "lawyer-sajee",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "lawyer-sajee",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "annoyed",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หยุดพูดเถอะค่ะ",
+            "en": "Please stop talking."
+          },
+          "who": "influencer-mintra",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทั้งห้องหันไปมองโจทก์ เธอมองมือที่ยกอยู่บนจอ เหมือนคนที่รู้จักมือนั้นดี",
+            "en": "The whole court turns to the plaintiff. She is looking at the hand on the screen, like somebody who knows it well."
+          },
+          "stage": {
+            "music": "sad",
+            "shots": ["pan"],
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เฟรมสองร้อยสิบสองยังค้างอยู่ ไม่มีใครกล้าขอเฟรมถัดไป",
+          "en": "Frame two one two is still on the screen. Nobody dares to ask for the next."
+        },
+        "options": [
+          {
+            "id": "ask-plaintiff",
+            "label": {
+              "th": "ขอถามโจทก์... ฟ้องฉันทำไม จริงๆ",
+              "en": "A question for the plaintiff... Why are you really suing me?"
+            },
+            "next": "why",
+            "reply": {
+              "say": {
+                "th": "คำถามเข้าประเด็น ศาลก็อยากรู้",
+                "en": "The question is in order. The court would like to know too."
+              },
+              "who": "judge-boonlert",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "sit-by",
+            "label": {
+              "th": "(ลากเก้าอี้ไปนั่งข้างโจทก์) เล่าสิ ฉันถูกฟ้องอยู่แล้ว ไม่รีบไปไหน",
+              "en": "(take your chair over to hers) Tell me. I’m being sued, I’m in no hurry"
+            },
+            "next": "why",
+            "reply": {
+              "say": {
+                "th": "จำเลยนั่งฝั่งโจทก์ไม่ได้! ...เออ นั่งไปเถอะ",
+                "en": "The accused can’t sit on that side! ...Oh, go on, sit."
+              },
+              "who": "uncle-pong",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "why",
+      "name": {
+        "th": "คำให้การของโจทก์",
+        "en": "The plaintiff speaks"
+      },
+      "backdrop": "backdrop.courtroom",
+      "lines": [
+        {
+          "say": {
+            "th": "คนในคลิป... พี่สาวหนูค่ะ เลี้ยงหนูมาด้วยหมึกวันละสองร้อยไม้",
+            "en": "That woman... is my sister. She brought me up on two hundred squid a day."
+          },
+          "who": "influencer-mintra",
+          "pose": "facepalm-done",
+          "stage": {
+            "cut": "none",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "influencer-mintra",
+                "spot": "centre"
+              },
+              {
+                "who": "judge-boonlert",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วันแรกที่หนูดัง เขาขอไม่ให้ถ่ายติดแผง หนูบอกว่าไม่เป็นไรหรอก... แล้ววันที่สอง หนูก็ไม่ได้พูดอะไร",
+            "en": "The first time a brand asked me to leave the stall out, I said it was fine having it in... The second time I didn’t say anything."
+          },
+          "who": "influencer-mintra",
+          "pose": "facepalm-done",
+          "stage": {
+            "ms": 6400,
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่จุกได้ยิน ตั้งแต่นั้นพอยกกล้อง พี่ก็หลบเอง ไม่ต้องบอก",
+            "en": "Juk had heard. After that, whenever I picked up my camera, she’d duck. I never even had to ask."
+          },
+          "who": "influencer-mintra",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "ms": 5400,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พอเห็นเฟรมนี้หนูไปที่แผง ก็ไม่มีแล้ว เบอร์ก็ปิด หนูไม่รู้ชื่อคุณ ไม่รู้จะหาคุณที่ไหน",
+            "en": "By the time I saw this frame the stall was gone. Her phone’s off. I didn’t know your name. I didn’t know where to look."
+          },
+          "who": "influencer-mintra",
+          "pose": "shocked-rage",
+          "stage": {
+            "ms": 6000,
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แต่ถ้าฟ้อง... คุณต้องมา แล้วต้องตอบ",
+            "en": "But if I sued... you’d have to come. And you’d have to answer."
+          },
+          "who": "influencer-mintra",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4800,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เช็ดตาด้วยใบเสร็จ) สามแสน... ไม่ลดแล้ว",
+            "en": "(wipes his eyes on a receipt) Three hundred thousand... I take it back. It’s a fair price."
+          },
+          "who": "uncle-pong",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "uncle-pong",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "sound": "sniffle",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "stand"
+      }
+    },
+    {
+      "id": "stand",
+      "name": {
+        "th": "คอกพยาน",
+        "en": "The witness stand"
+      },
+      "backdrop": "backdrop.courtroom",
+      "lines": [
+        {
+          "say": {
+            "th": "จำเลยขึ้นคอกพยาน ...คำพูดสุดท้ายของคนคนหนึ่งอยู่กับคุณ คิดให้ดีก่อนตอบ",
+            "en": "The accused will take the stand. ...You have somebody’s last words with you. Think before you answer."
+          },
+          "who": "judge-boonlert",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "judge-boonlert",
+                "spot": "back"
+              },
+              {
+                "who": "influencer-mintra",
+                "spot": "right"
+              }
+            ],
+            "ms": 5600,
+            "voice": {
+              "tone": "serious"
+            },
+            "card": {
+              "th": "15:50 น.",
+              "en": "15:50"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่จุกพูดว่าอะไรคะ ก่อนคุณจะเดินมา",
+            "en": "What did she say? Before you walked over?"
+          },
+          "who": "influencer-mintra",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณจำได้ทุกคำ \"เดินช้าๆ\" ตอนนั้นคุณนึกว่าเป็นห่วงคุณ",
+            "en": "You remember every word. “Go slowly.” You had thought she was worried about you."
+          },
+          "stage": {
+            "effects": [],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อีกสิบนาทีจะสี่โมงค่ะ",
+            "en": "It is ten minutes to four."
+          },
+          "who": "lawyer-sajee",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "lawyer-sajee",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอถามเป็นครั้งที่ห้า ครั้งนี้ไม่ได้ถามในฐานะโจทก์",
+          "en": "This is the fifth time she has asked. She is not asking as a plaintiff now."
+        },
+        "options": [
+          {
+            "id": "hide-me",
+            "label": {
+              "th": "เขาให้หมึกฉันฟรี เพื่อให้ฉันบังเขาไว้ เขาไม่อยากทำภาพเธอเสีย",
+              "en": "She gave me a free squid so that I’d hide her. She didn’t want to spoil your picture"
+            },
+            "next": "four",
+            "reply": {
+              "say": {
+                "th": "(เงียบไปนานมาก) ...ภาพหนูไม่เคยเสียเพราะพี่",
+                "en": "(is silent for a very long time) ...She never spoiled a single one."
+              },
+              "who": "influencer-mintra",
+              "pose": "facepalm-done"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "proud",
+            "label": {
+              "th": "เขาบอกว่า... ภูมิใจในตัวเธอที่สุด",
+              "en": "She said... that she was so proud of you"
+            },
+            "next": "four",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มทั้งน้ำตา) พี่พูดเหรอคะ... พี่ไม่เคยพูดเลย",
+                "en": "(smiles through her tears) Did she?... She’s never said that."
+              },
+              "who": "influencer-mintra",
+              "pose": "roast-laugh"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "take-deal",
+            "label": {
+              "th": "อย่าไปรู้เลย... ลบคลิปไปเถอะ จะได้จบ",
+              "en": "You’d rather not know... Let them delete it, and let it be over"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ข้อเสนอที่มีเหตุผลที่สุดของวันนี้ค่ะ",
+                "en": "The first sensible thing I have heard today."
+              },
+              "who": "lawyer-sajee",
+              "pose": "neutral"
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "influencer-mintra",
+          "believed": {
+            "next": "four",
+            "reply": {
+              "say": {
+                "th": "...เหมือนได้ยินเสียงพี่เลยค่ะ ขอบคุณนะคะ",
+                "en": "...I can hear her saying it. Thank you."
+              },
+              "who": "influencer-mintra",
+              "pose": "roast-laugh"
+            }
+          },
+          "doubted": {
+            "next": "four",
+            "reply": {
+              "say": {
+                "th": "พี่จุกไม่พูดแบบนั้นค่ะ ...แต่คุณก็ไม่ใช่คนใจร้าย",
+                "en": "That’s not how Juk talks. ...But you’re not unkind, are you."
+              },
+              "who": "influencer-mintra",
+              "pose": "facepalm-done"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "four",
+      "name": {
+        "th": "สี่โมงเย็น",
+        "en": "Four o’clock"
+      },
+      "backdrop": "backdrop.courtroom",
+      "lines": [
+        {
+          "say": {
+            "th": "สี่โมงแล้วค่ะ ขอให้ลบไฟล์เดี๋ยวนี้",
+            "en": "It is four o’clock. Kindly delete that file."
+          },
+          "who": "lawyer-sajee",
+          "pose": "neutral",
+          "stage": {
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "lawyer-sajee",
+                "spot": "right"
+              },
+              {
+                "who": "judge-boonlert",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            },
+            "card": {
+              "th": "16:00 น.",
+              "en": "16:00"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นิ้วอยู่บนปุ่ม มองท่านผู้พิพากษา) ผม... กดเป็นแต่หยุดครับ",
+            "en": "(his finger on the key, looking at the judge) I... only know how to press pause."
+          },
+          "who": "tech-tao",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "tech-tao",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในคลิปนั้นมีหมึกของกลาง ของกลางลบไม่ได้ จนกว่าศาลจะชิม",
+            "en": "That clip contains a squid, which is evidence. Evidence may not be deleted until the court has tasted it."
+          },
+          "who": "judge-boonlert",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "knock",
+                "at": 0.95
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มาตราไหนคะ!",
+            "en": "Under WHAT law?"
+          },
+          "who": "lawyer-sajee",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มาตราสี่!",
+            "en": "LAW NUMBER FOUR!"
+          },
+          "who": "uncle-pong",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "triumph",
+            "stand": [
+              {
+                "who": "uncle-pong",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ศาลจะเดินเผชิญสืบสถานที่เกิดเหตุ ทุกคน เดี๋ยวนี้ ...เอาผ้ากันเปื้อนมาด้วย",
+            "en": "The court will inspect the scene. Everybody. At once. ...And somebody bring an apron."
+          },
+          "who": "judge-boonlert",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["rise"],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "stall"
+      }
+    },
+    {
+      "id": "stall",
+      "name": {
+        "th": "แผงที่สามสิบเอ็ด",
+        "en": "Stall thirty-one"
+      },
+      "backdrop": "backdrop.night-market",
+      "lines": [
+        {
+          "say": {
+            "th": "ตลาดเพิ่งตั้ง ควันขึ้นทุกแผง ยกเว้นช่องเดียวที่ว่าง บนพื้นมีรอยไหม้สี่จุด ห่างกันเท่าขาเตา",
+            "en": "The market is just setting up. Smoke rises from every stall but one. On the ground there are four burnt spots, as far apart as the legs of a grill."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "evening",
+            "music": "sad",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "ms": 6400,
+            "card": {
+              "th": "17:20 น.",
+              "en": "17:20"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนตรงที่เคยยืนทุกวันพฤหัส) ปกติถึงตรงนี้ เธอจะเริ่มย่างแล้ว ไม่ต้องสั่ง",
+            "en": "(stands where he has stood every Thursday) By the time I got here she would have started. I never had to order."
+          },
+          "who": "judge-boonlert",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "judge-boonlert",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ก้มลงไปใต้แผงที่ไม่มีแล้ว นั่งยองๆ) ...มองจากตรงนี้ เห็นแต่รองเท้าคนค่ะ",
+            "en": "(crouches down where the counter was) ...All you can see from here is people’s shoes."
+          },
+          "who": "influencer-mintra",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "influencer-mintra",
+                "spot": "centre"
+              }
+            ],
+            "ms": 5200,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แผงสามสิบเอ็ด... ชื่อจุก (ตบหน้าผากตัวเอง) เตา! ครบกำหนดไถ่วันนี้ ก่อนหกโมง!",
+            "en": "Stall thirty-one... Juk... (slaps his forehead) The GRILL! It’s due today! Before six!"
+          },
+          "who": "uncle-pong",
+          "pose": "shocked-rage",
+          "stage": {
+            "music": "action",
+            "sounds": [
+              {
+                "id": "punch",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "uncle-pong",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นาฬิกาตลาดบอกว่าห้าโมงสี่สิบ",
+            "en": "The market clock says twenty to six."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "clock"
+              }
+            ],
+            "shots": ["whip"]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "รถติดทั้งถนน มีแต่รถเข็นลูกชิ้นคันเดียวที่ยังขยับได้",
+          "en": "The whole road is jammed. The only thing that moves is a meatball cart."
+        },
+        "options": [
+          {
+            "id": "run",
+            "label": {
+              "th": "วิ่ง! ท่านด้วย!",
+              "en": "Run! You too, Your Honour!"
+            },
+            "next": "redeem",
+            "reply": {
+              "say": {
+                "th": "ศาลไม่ได้วิ่งมาตั้งแต่ปีสามสิบเก้า (วิ่ง)",
+                "en": "The court has not run since 1996. (runs)"
+              },
+              "who": "judge-boonlert",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "meatball-cart",
+            "label": {
+              "th": "ขอยืมรถเข็น ในนามของความยุติธรรม",
+              "en": "Borrow the cart, in the name of justice"
+            },
+            "next": "redeem",
+            "reply": {
+              "say": {
+                "th": "ซื้อลูกชิ้นด้วย ยี่สิบ! ...ลดได้อีก!",
+                "en": "And twenty baht of meatballs! ...Too much!"
+              },
+              "who": "uncle-pong",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "stall-price",
+          "asset": "prop.cardboard-boxes",
+          "name": {
+            "th": "กล่องที่ทิ้งไว้ข้างแผง",
+            "en": "A box left by the stall"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ฝากล่องยังมีป้ายราคา ด้านหลังเป็นรูปมินตราตัดจากนิตยสาร ติดเทปไว้ในมุมที่ลูกค้ามองไม่เห็น",
+            "en": "The price list is still on the lid. On the back is a picture of Mintra, cut from a magazine, and taped where no customer could have seen it"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "redeem",
+      "name": {
+        "th": "โรงรับจำนำ ห้าโมงห้าสิบแปด",
+        "en": "The pawnshop, two minutes to six"
+      },
+      "backdrop": "backdrop.antique-shop",
+      "lines": [
+        {
+          "say": {
+            "th": "ผู้หญิงใส่หมวกสานยืนอยู่หน้าประตูที่ล็อก กำแบงก์ยี่สิบไว้สิบใบ",
+            "en": "At the locked door a woman in a straw hat is holding ten twenty-baht notes."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "ms": 4200,
+            "card": {
+              "th": "17:58 น.",
+              "en": "17:58"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลุง! นึกว่าจะเบี้ยวพี่แล้ว! ...อ้าว พฤหัส! มาทำอะไร ผอมลงนะ!",
+            "en": "There you are! I thought you’d done a runner! ...Oh! THURSDAY! What are you doing here? You’ve lost weight!"
+          },
+          "who": "juk",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "juk",
+                "spot": "centre"
+              },
+              {
+                "who": "judge-boonlert",
+                "spot": "back-left"
+              },
+              {
+                "who": "uncle-pong",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "sound": "laugh"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หอบ กล้องยังคล้องอยู่ที่คอ) พี่จุก...",
+            "en": "(out of breath, her camera still round her neck) Juk..."
+          },
+          "who": "influencer-mintra",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "influencer-mintra",
+                "spot": "right"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เห็นกล้อง แล้วก้าวหลบไปข้างๆ ทันที) ถ่ายอยู่เหรอมิน เดี๋ยวพี่หลบให้",
+            "en": "(sees the camera, and at once steps to one side) Are you filming, Min? Hang on. I’ll get out of your way."
+          },
+          "who": "juk",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 6000,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "juk",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.7,
+                    "x": -14,
+                    "y": 0,
+                    "size": 94
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครในร้านขยับ นาฬิกาทุกเรือนตีหกโมงไม่พร้อมกัน",
+            "en": "Nobody in the shop moves. One after the other all the clocks strike six."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "clock"
+              },
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.4
+              },
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "shots": ["pull"],
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "มินตราอ้าปากแล้วไม่มีเสียงออกมา เธอหันมามองคุณ",
+          "en": "Mintra opens her mouth, and nothing comes. She looks at you."
+        },
+        "options": [
+          {
+            "id": "cut-line",
+            "label": {
+              "th": "ถุงใบนั้น... ก้นถุงมีคนกรีดไว้ ตรงมาก",
+              "en": "That paper bag... Somebody had cut the bottom. Very straight"
+            },
+            "next": "again",
+            "reply": {
+              "say": {
+                "th": "(ก้มหน้า จับปีกหมวก) ...เฟรมเดียวเอง",
+                "en": "(looks down, holding the brim of her hat) ...It was only the one frame."
+              },
+              "who": "juk",
+              "pose": "neutral"
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["squid-bag"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "stand-here",
+            "label": {
+              "th": "(ลากเตาย่างไปวางกลางร้าน) แผงอยู่ตรงนี้ คนขายก็ต้องอยู่ตรงนี้",
+              "en": "(drag the grill into the middle) The stall goes here. So the stallholder goes here"
+            },
+            "next": "again",
+            "reply": {
+              "say": {
+                "th": "ก็บังมินหมดสิ...",
+                "en": "But I’ll be blocking Min..."
+              },
+              "who": "juk",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "repeat-it",
+            "label": {
+              "th": "บอกเขาสิมิน ว่าเมื่อบ่ายฉันพูดอะไรในศาล",
+              "en": "Tell her, Min. Tell her what I said in court"
+            },
+            "next": "never-said",
+            "reply": {
+              "say": {
+                "th": "เขาบอกว่า... พี่ภูมิใจในตัวหนูที่สุด",
+                "en": "They said... you were so proud of me."
+              },
+              "who": "influencer-mintra",
+              "pose": "roast-laugh"
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["proud"]
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "juk",
+          "believed": {
+            "next": "again",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะเสียงดัง แล้วหยุดกลางคัน) ...มินให้มาตามพี่จริงเหรอ",
+                "en": "(laughs loudly, and stops halfway) ...Min really came looking for me?"
+              },
+              "who": "juk",
+              "pose": "neutral"
+            }
+          },
+          "doubted": {
+            "next": "again",
+            "reply": {
+              "say": {
+                "th": "ปากหวานเหมือนหมึกค้างคืนเลยนะเรา ...แล้วมินล่ะ ว่าไง",
+                "en": "You’re about as smooth as last night’s squid. ...What about you, Min?"
+              },
+              "who": "juk",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "never-said",
+      "name": {
+        "th": "สิ่งที่ไม่ได้พูด",
+        "en": "What she did not say"
+      },
+      "backdrop": "backdrop.antique-shop",
+      "lines": [
+        {
+          "say": {
+            "th": "...พี่ไม่ได้พูด",
+            "en": "...I never said that."
+          },
+          "who": "juk",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "juk",
+                "spot": "centre"
+              },
+              {
+                "who": "influencer-mintra",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หันมามองคุณช้าๆ)",
+            "en": "(turns, slowly, to look at you)"
+          },
+          "who": "influencer-mintra",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่บอกเด็กนี่ว่า \"เดินช้าๆ\" แค่นั้น (เกาแขน ตรงรอยไหม้) ...แต่ก็คิดอยู่ คิดตลอดแหละ ใครจะไปพูด คนขายหมึก",
+            "en": "I said, “Go slowly.” That was all. (rubs the burn on her arm) ...I did think it, though. I’m always thinking it. But who’d say so? I sell squid."
+          },
+          "who": "juk",
+          "pose": "neutral",
+          "stage": {
+            "ms": 7000,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บันทึกว่า จำเลยให้การเท็จ ...และตรงกับความจริงทุกประการ",
+            "en": "Let it be recorded that the accused has given false evidence. ...Which was true in every respect."
+          },
+          "who": "judge-boonlert",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "judge-boonlert",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "again"
+      }
+    },
+    {
+      "id": "again",
+      "name": {
+        "th": "ถ่ายใหม่",
+        "en": "Once more"
+      },
+      "backdrop": "backdrop.antique-shop",
+      "lines": [
+        {
+          "say": {
+            "th": "(ถอดกล้องจากคอ มือสั่น) พี่จุก... ถ่ายใหม่นะ อันเก่าหนูถ่ายไม่ดี",
+            "en": "(takes the camera off, with shaking hands) Juk... Let’s do it again. The last one was no good."
+          },
+          "who": "influencer-mintra",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "influencer-mintra",
+                "spot": "right"
+              },
+              {
+                "who": "juk",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่เหม็นควันนะ",
+            "en": "I smell of smoke, you know."
+          },
+          "who": "juk",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หนูก็เหม็น หนูฉีดน้ำหอมทับมาแปดเดือนแล้ว",
+            "en": "So do I. I’ve been spraying perfume on it for eight months."
+          },
+          "who": "influencer-mintra",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "sound": "sniffle",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นเตาให้) สองร้อย ไม่คิดดอก! ...เฮ้ย ครั้งแรกในชีวิต ลุงเจ็บหน้าอก",
+            "en": "(hands over the grill) Two hundred, no interest! ...Ooh. That’s a first. I’ve got a pain in my chest."
+          },
+          "who": "uncle-pong",
+          "pose": "shocked-rage",
+          "stage": {
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "cash"
+              }
+            ],
+            "stand": [
+              {
+                "who": "uncle-pong",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แต่ใครจะถือกล้องล่ะคะ",
+            "en": "But who’s going to hold the camera?"
+          },
+          "who": "influencer-mintra",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทุกคนมองคุณ คนที่ทำคลิปนี้พังมาตั้งแต่แรก",
+          "en": "Everybody looks at you, who ruined this clip in the first place."
+        },
+        "options": [
+          {
+            "id": "hold-camera",
+            "label": {
+              "th": "(รับกล้อง) เดี๋ยวฉันถ่าย ครั้งนี้จะไม่เดินไปไหน",
+              "en": "(take the camera) I’ll do it. And this time I won’t walk anywhere"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "เดินช้าๆ ก็ได้ พี่ไม่หลบแล้ว",
+                "en": "You can, if you go slowly. I’m not hiding."
+              },
+              "who": "juk",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "photobomb",
+            "label": {
+              "th": "ตั้งกล้องไว้ แล้วเหลือที่ข้างหลังให้ฉันเดินผ่าน",
+              "en": "Put it on a shelf, and leave room for me to walk through at the back"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "คุณจะเดินเข้ามาอีกเหรอคะ! ...ช้าๆ นะ",
+                "en": "You want to do it AGAIN? ...Slowly, then."
+              },
+              "who": "influencer-mintra",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "judge-order",
+            "label": {
+              "th": "ท่านล่ะ เข้ามาด้วยสิ วันนี้วันพฤหัส",
+              "en": "What about you, Your Honour? Come on in. It’s Thursday"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ศาล... ไม่เคยอยู่ในรูปใคร (ก้าวเข้ามาครึ่งก้าว)",
+                "en": "The court... has never been in anybody’s picture. (takes half a step)"
+              },
+              "who": "judge-boonlert",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s05-detective-court",
+  "cover": {
+    "who": "influencer-mintra",
+    "backdrop": "backdrop.night-market"
+  },
+  "endings": [
+    {
+      "id": "only-one-frame",
+      "title": {
+        "th": "เฟรมเดียวเอง",
+        "en": "Only the One Frame"
+      },
+      "text": {
+        "th": "คืนนั้นจุกกรีดก้นถุงไว้เอง เธอตั้งใจจะหลบให้ครบสองร้อยสี่สิบเฟรมเหมือนทุกคืน แต่ขอไว้เฟรมหนึ่ง คนดูสามล้านไม่มีใครเห็น เธอเลยกลับทะเลไปอย่างสบายใจ เฟรมนั้นตอนนี้ติดอยู่ที่แผง ใหญ่กว่าป้ายราคา",
+        "en": "Juk had cut the bag herself. She meant to hide for all two hundred and forty frames, as she did every night. But she kept one. Three million people did not see it, so she went home to the sea quite content. That frame hangs over the stall now. It is bigger than the price list."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "พี่จุก... กรีดมีดตรงมากเลยนะ",
+            "en": "Juk... You cut that really straight."
+          },
+          "who": "influencer-mintra",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "lullaby",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "sound": "sniffle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พี่ทำหมึกมาสิบสี่ปีนะยะ",
+            "en": "Fourteen years of squid, darling."
+          },
+          "who": "juk",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "sound": "chuckle",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["cut-line"]
+      },
+      "backdrop": "backdrop.night-market"
+    },
+    {
+      "id": "false-and-true",
+      "title": {
+        "th": "ให้การเท็จที่เป็นจริง",
+        "en": "A True False Statement"
+      },
+      "text": {
+        "th": "ศาลปรับคุณสองร้อยบาทฐานให้การเท็จ จุกจ่ายให้ เป็นแบงก์ยี่สิบสิบใบที่เตรียมมาไถ่เตา ตอนนี้พอมีใครมาซื้อหมึก เธอจะพูดออกมาดังๆ ว่าเด็กในจอนั่นน้องสาวเธอ พูดบ่อยจนลูกค้าขอให้หยุด",
+        "en": "The court fines you two hundred baht for false evidence. Juk pays, with the ten notes that she had brought for her grill. Now she tells everybody who buys a squid that the girl on that screen is her sister. She says it so often that people have begun to ask her to stop."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "น้อง! เอากี่ไม้! ...นั่นน้องสาวพี่!",
+            "en": "Hello, dear! How many? ...That’s my SISTER!"
+          },
+          "who": "juk",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "sizzle"
+              }
+            ],
+            "shots": ["rise"],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["repeat-it"]
+      },
+      "backdrop": "backdrop.night-market"
+    },
+    {
+      "id": "thursday",
+      "title": {
+        "th": "คดีวันพฤหัส",
+        "en": "The Thursday Case"
+      },
+      "text": {
+        "th": "คำพิพากษา: คดีนี้ซับซ้อน ต้องเดินเผชิญสืบทุกวันพฤหัส ห้าโมงเย็น ที่แผงสามสิบเอ็ด ไม่มีกำหนดสิ้นสุด ในคลิปใหม่ ท่านผู้พิพากษาอยู่ริมภาพครึ่งตัว คอมเมนต์สามล้านถามว่าคุณลุงคนนั้นคือใคร",
+        "en": "The ruling: this is a complicated case. The court must inspect the scene every Thursday at five, at stall thirty-one, until further notice. In the new clip half of the judge can be seen at the edge. Three million comments ask who the gentleman is."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ไม่เผ็ดครับ",
+            "en": "No chilli, please."
+          },
+          "who": "judge-boonlert",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "sizzle",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รู้แล้ว พฤหัส!",
+            "en": "I KNOW, Thursday!"
+          },
+          "who": "juk",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["judge-order"]
+      },
+      "backdrop": "backdrop.night-market"
+    },
+    {
+      "id": "deleted",
+      "title": {
+        "th": "ฉากหลังสะอาด",
+        "en": "A Clean Background"
+      },
+      "text": {
+        "th": "สี่โมงตรง ไฟล์ถูกลบ คดีจบ ไม่มีใครต้องจ่ายอะไร ลุงป๋องปิดร้านพาคุณไปฉลอง หกโมงเย็นมีผู้หญิงคนหนึ่งมายืนหน้าโรงรับจำนำ รอจนมืด คลิปต่อไปของมินตราฉากหลังขาวสะอาด เธอยิ้ม แล้วเผลอเหลือบมองข้างหลังตัวเองทุกสิบวินาที",
+        "en": "At four the file is deleted. Nobody owes anybody anything. Uncle Pong shuts up shop to buy you dinner. At six a woman comes to his door, and waits there until dark. The background of Mintra’s next clip is perfectly white. She smiles. Every ten seconds, without noticing, she looks over her shoulder."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "ผมกดหยุดทันนะพี่... ไม่มีใครบอกให้หยุด",
+            "en": "I could have pressed pause... Nobody told me to."
+          },
+          "who": "tech-tao",
+          "pose": "neutral",
+          "stage": {
+            "mood": "rain",
+            "music": "sad",
+            "shots": ["pull"],
+            "effects": [],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["take-deal"]
+      },
+      "backdrop": "backdrop.cctv-room"
+    },
+    {
+      "id": "same-squid",
+      "title": {
+        "th": "โฟโต้บอมบ์ครั้งที่สอง",
+        "en": "The Second Photobomb"
+      },
+      "text": {
+        "th": "คลิปใหม่ คุณเดินผ่านหลังสองพี่น้องช้าๆ เคี้ยวหมึก ตามด้วยลุงป๋องกับตั๋วจำนำ ทนายศจีที่ลืมกระเป๋า และคนขายลูกชิ้นที่นึกว่ามีคิว ห้าล้านไลก์ แบรนด์ปลาเส้นขอกลับมาเป็นสปอนเซอร์ มินตราตอบว่า \"ลดได้อีก\"",
+        "en": "In the new clip you walk behind the two sisters, slowly, chewing. After you come Uncle Pong with a ticket, Sajee, who forgot her handbag, and a meatball man who took it for a queue. Five million likes. The fish strips would like to be her sponsor again. “Too much,” says Mintra."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "มาตราห้า! ใครเดินเข้ากล้อง ต้องซื้อหมึก!",
+            "en": "LAW NUMBER FIVE! Whoever walks into the shot buys a squid!"
+          },
+          "who": "uncle-pong",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "festival",
+            "sounds": [
+              {
+                "id": "shutter"
+              }
+            ],
+            "shots": ["whip"],
+            "voice": {
+              "tone": "loud",
+              "sound": "laugh"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["photobomb"]
+      },
+      "backdrop": "backdrop.night-market"
+    },
+    {
+      "id": "in-the-middle",
+      "title": {
+        "th": "อยู่ตรงกลาง",
+        "en": "In the Middle"
+      },
+      "text": {
+        "th": "คลิปใหม่ยาวหนึ่งวินาทีพอดี ไม่มีสินค้า ไม่มีใครพูด มีผู้หญิงสองคนกับเตาหนึ่งตัว คนหนึ่งขยับจะหลบออกข้าง อีกคนจับแขนไว้ตรงรอยไหม้ คุณเป็นคนถ่าย ภาพสั่นนิดหน่อย ไม่มีใครขอให้ถ่ายใหม่",
+        "en": "The new clip is exactly one second long. It sells nothing, and nobody speaks. There are two women and a grill. One of them starts to step aside. The other takes hold of her arm, just where the burn is. You were holding the camera. It shakes a bit. Nobody asks for another take."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "เฟรมสองร้อยสี่สิบครับ ...จบแล้ว ให้เปิดอีกรอบไหม",
+            "en": "Frame two hundred and forty. ...That’s all of it. Shall I play it again?"
+          },
+          "who": "tech-tao",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "lullaby",
+            "sounds": [
+              {
+                "id": "shutter",
+                "power": "soft"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.night-market"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "หมึกย่าง",
+        "en": "squid"
+      },
+      {
+        "th": "ยอดวิว",
+        "en": "views"
+      },
+      {
+        "th": "สปอนเซอร์",
+        "en": "sponsor"
+      },
+      {
+        "th": "ถุง",
+        "en": "bag"
+      },
+      {
+        "th": "ตลาดนัด",
+        "en": "market"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ตั้งใจ",
+        "en": "on purpose"
+      },
+      {
+        "th": "อิจฉา",
+        "en": "jealous"
+      },
+      {
+        "th": "ปลอม",
+        "en": "fake"
+      },
+      {
+        "th": "บังเอิญ",
+        "en": "accident"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "only-one-frame": {
+      "th": "หมึกไม่ได้หล่นเอง ลองจับก้นถุงดู",
+      "en": "Squid does not fall by itself. Feel the bottom of the bag"
+    },
+    "false-and-true": {
+      "th": "พูดแทนคนที่ไม่กล้าพูด แล้วให้เขาได้ยิน",
+      "en": "Speak for somebody who never dared to, and let her hear it"
+    },
+    "thursday": {
+      "th": "มีคนที่ไม่เคยอยู่ในรูปของใคร",
+      "en": "Somebody has never been in anybody’s picture"
+    },
+    "deleted": {
+      "th": "ปล่อยให้มันจบๆ ไป",
+      "en": "Just let it be over"
+    },
+    "same-squid": {
+      "th": "บางภาพดีขึ้นเมื่อมีคนเดินผ่าน",
+      "en": "Some pictures get better when somebody walks through"
+    },
+    "in-the-middle": {
+      "th": "ถือกล้องให้นิ่ง แล้วรอดูว่าใครจะหลบ",
+      "en": "Hold the camera still, and see who tries to step aside"
+    }
+  },
+  "leadsTo": {
+    "id": "s07-night-market-spy-mission",
+    "line": {
+      "th": "ในไฟล์เต็มยังมีอีกคนที่หลบกล้องเก่งกว่าพี่จุก เขาถือไข่ปลาทอด และมองนาฬิกาทุกสิบวินาที",
+      "en": "Somebody else in the full file hides from the camera, and better than Juk. He has a bag of fish balls, and checks his watch every ten seconds"
+    }
+  }
+}

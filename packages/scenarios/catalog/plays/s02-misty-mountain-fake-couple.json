@@ -1,0 +1,3705 @@
+{
+  "title": {
+    "th": "แฟนสามวัน",
+    "en": "Three-Day Boyfriend"
+  },
+  "tagline": {
+    "th": "อ่านให้จบก่อนเซ็น",
+    "en": "Read to the end before you sign"
+  },
+  "synopsis": {
+    "th": "คุณให้เพื่อนสนิทมาเล่นเป็นแฟนสามวัน มีสัญญาสามข้อ ข้อสามมีเทปปิดอยู่ แล้วแม่ก็เดินออกมาจากหมอก พร้อมคำถามห้าสิบใบ",
+    "en": "Your best friend is playing your boyfriend for three days. The contract has three clauses. The third is taped over. Then Mum walks out of the fog with fifty questions."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "mom-orn",
+      "name": {
+        "th": "แม่อร",
+        "en": "Mum Orn"
+      },
+      "portrait": "cast.case.landlady.neutral",
+      "about": {
+        "th": "แม่ของคุณ ดูละครมาสามร้อยเรื่อง ขึ้นดอยทั้งที่ยังไม่ได้แกะโรลม้วนผม",
+        "en": "Your mother. Has watched three hundred TV dramas. Came up the mountain with her curlers still in"
+      },
+      "secret": {
+        "th": "มีเรื่องหนึ่งที่อยากบอกลูกมาทั้งปี ซ้อมหน้ากระจกแล้วสิบสี่รอบ",
+        "en": "Has been meaning to tell you something for a year. Has rehearsed it fourteen times in the mirror"
+      }
+    },
+    {
+      "id": "chin-fake-partner",
+      "name": {
+        "th": "ชิน",
+        "en": "Chin"
+      },
+      "portrait": "cast.dorm-night.jay.neutral",
+      "about": {
+        "th": "เพื่อนสนิทสิบปี เขียนข้อกำหนดการใช้งานเป็นอาชีพ ไม่เคยมีใครอ่านจนจบ",
+        "en": "Your best friend of ten years. Writes terms and conditions. Nobody has ever read one to the end"
+      },
+      "secret": {
+        "th": "รู้ว่าคุณจะไม่ถามเรื่องข้อสาม และหวังว่าคุณจะถาม",
+        "en": "Knew you wouldn’t ask about clause three. Hoped you would"
+      }
+    },
+    {
+      "id": "dr-pan",
+      "name": {
+        "th": "หมอปัณณ์",
+        "en": "Dr Pan"
+      },
+      "portrait": "cast.case.forensic.neutral",
+      "about": {
+        "th": "หมอฟัน พกถุงมือขึ้นดอย ดูรอยยิ้มออกว่าอันไหนจริง",
+        "en": "A dentist. Brought his gloves up the mountain. Can tell a real smile from the back teeth"
+      },
+      "secret": {
+        "th": "ไม่ได้มาดูตัวใคร และเก็บความลับแย่พอๆ กับฟันผุ",
+        "en": "Is not here to be matched with anybody. Keeps secrets the way sugar keeps teeth"
+      }
+    },
+    {
+      "id": "pi-doi",
+      "name": {
+        "th": "พี่ดอย",
+        "en": "Brother Doi"
+      },
+      "portrait": "character.gen-4c5c4c",
+      "about": {
+        "th": "เจ้าของคาเฟ่ ลานกางเต็นท์ และวิทยุสื่อสารเครื่องเดียวบนดอย คิดค่าทุกอย่าง",
+        "en": "Owns the café, the campsite and the only radio on the mountain. Charges for everything"
+      },
+      "secret": {
+        "th": "พนันกับหมาไว้ว่าคู่นี้ของจริง",
+        "en": "Has a bet with the dog that this couple is real"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "near",
+      "label": {
+        "th": "ระยะห่างกับชิน แคบลง",
+        "en": "You and Chin, closer"
+      },
+      "start": 0,
+      "goal": 8,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อเล่นเป็นแฟนจนลืมว่าเล่น",
+        "en": "Rises when you act the couple and forget it is an act"
+      }
+    },
+    {
+      "id": "smile",
+      "label": {
+        "th": "แม่ยังยิ้มอยู่",
+        "en": "Mum is still smiling"
+      },
+      "start": 2,
+      "goal": 8,
+      "look": "laugh",
+      "about": {
+        "th": "ขึ้นเมื่อแม่ได้ฟังเรื่องที่อยากฟัง",
+        "en": "Rises when Mum hears what she hopes to hear"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "photo",
+      "name": {
+        "th": "ระเบียงคาเฟ่",
+        "en": "The café terrace"
+      },
+      "backdrop": "backdrop.misty-mountain-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้อหนึ่ง จับมือได้ เฉพาะตอนมีคนดู",
+            "en": "Clause one. We may hold hands only when somebody is watching."
+          },
+          "who": "chin-fake-partner",
+          "pose": "neutral",
+          "stage": {
+            "mood": "fog",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "chin-fake-partner",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            },
+            "card": {
+              "th": "วันที่หนึ่ง · 06:12 น.",
+              "en": "Day one · 6:12 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตอนนี้ใครดู",
+            "en": "Who’s watching now?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมา",
+            "en": "The dog."
+          },
+          "who": "chin-fake-partner",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมาของร้านชื่อ \"พยาน\" ถือว่านับ",
+            "en": "It’s the café’s dog. Its name is Witness. I think that counts."
+          },
+          "who": "chin-fake-partner",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ชินเขียนข้อกำหนดการใช้งานเป็นอาชีพ ไม่เคยมีใครอ่านงานของเขาจนจบ รวมทั้งคุณ เมื่อวาน ตอนเซ็น",
+            "en": "Chin writes terms and conditions for a living. Nobody has ever read one to the end. Neither did you, yesterday, when you signed."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4800
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อสอง สำคัญสุด ห้ามใช้เรื่องจริง แต่งขึ้นมาทั้งหมด จะได้ไม่ปนกัน",
+            "en": "Clause two. Most important. Use nothing true. Make all of it up, so that we don’t get the two mixed."
+          },
+          "who": "chin-fake-partner",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วข้อสามล่ะ มีเทปปิดอยู่",
+            "en": "And clause three? There’s tape over it."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แกเซ็นไปแล้ว",
+            "en": "...You’ve already signed it."
+          },
+          "who": "chin-fake-partner",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หมอกหนาจนมองไม่เห็นภูเขา ชินชูมือถือ เตรียมถ่ายรูปคู่ส่งให้แม่",
+          "en": "The fog has swallowed the mountains. Chin holds up his phone for the picture you are going to send to Mum."
+        },
+        "options": [
+          {
+            "id": "look-loving",
+            "label": {
+              "th": "ทำหน้ารักฉันหน่อย รักแบบคนดูราคาข้าวมันไก่ก็ได้",
+              "en": "Look at me with love. The way you look at chicken rice"
+            },
+            "next": "mum",
+            "reply": {
+              "say": {
+                "th": "(มองคุณ) ...ข้าวมันไก่ไม่เคยทำผมประหม่า",
+                "en": "(looks at you) ...Chicken rice has never made me nervous."
+              },
+              "who": "chin-fake-partner",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "near": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "cold-hands",
+            "label": {
+              "th": "มือแกเย็นมาก มานี่",
+              "en": "Your hands are freezing. Give them here"
+            },
+            "next": "mum",
+            "reply": {
+              "say": {
+                "th": "พยาน ดูไว้นะ",
+                "en": "Witness. Look over here."
+              },
+              "who": "chin-fake-partner",
+              "pose": "neutral"
+            },
+            "change": {
+              "near": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "three-days",
+            "label": {
+              "th": "สามวันเอง จะยากอะไร แม่อยู่กรุงเทพฯ",
+              "en": "It’s only three days. How hard can it be? Mum’s in Bangkok"
+            },
+            "next": "mum",
+            "reply": {
+              "say": {
+                "th": "ประโยคนี้ปกติผมต้องเขียนหมายเหตุ",
+                "en": "That’s the kind of sentence I normally put a footnote to."
+              },
+              "who": "chin-fake-partner",
+              "pose": "neutral"
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mum",
+      "name": {
+        "th": "ในหมอก",
+        "en": "In the fog"
+      },
+      "backdrop": "backdrop.misty-mountain-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "ลูก! ยืนชิดๆ กันหน่อย แม่มองไม่เห็น!",
+            "en": "Darling! Stand closer together, I can’t see you!"
+          },
+          "who": "mom-orn",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "none",
+            "mood": "fog",
+            "music": "playful",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "stand": [
+              {
+                "who": "mom-orn",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่เดินออกมาจากหมอก โรลม้วนผมยังอยู่บนหัว ในมือถือโกโก้สองแก้ว ข้างหลังมีผู้ชายใส่ถุงมือยาง",
+            "en": "Mum walks out of the fog. She has curlers in her hair and a cup of cocoa in each hand. Behind her is a man in rubber gloves."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "dr-pan",
+                "spot": "back-left"
+              },
+              {
+                "who": "mom-orn",
+                "spot": "left"
+              },
+              {
+                "who": "chin-fake-partner",
+                "spot": "right"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "แม่... มาได้ไง",
+            "en": "Mum... How did you get here?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รถสิลูก... นี่หมอปัณณ์ เขาเป็นหมอฟัน เขาเป็นคนดีมาก แม่อยากให้ลูกชอบเขา",
+            "en": "By car, darling... This is Dr Pan. He’s a dentist. He’s a very good man. I do so want you to like him."
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สวัสดีครับ ยิ้มเมื่อกี้ ฟันกรามไม่โผล่เลยนะครับ",
+            "en": "Good morning. That smile just now didn’t reach your back teeth."
+          },
+          "who": "dr-pan",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สวัสดีครับคุณแม่ ผมชิน เป็น... (มองกระดาษ) แฟนครับ",
+            "en": "Good morning. I’m Chin. I am the... (checks his paper) boyfriend."
+          },
+          "who": "chin-fake-partner",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พ่อหนุ่มคนนี้ แม่เห็นมาสิบปี เพิ่งเลื่อนตำแหน่งเหรอจ๊ะ",
+            "en": "I’ve known this young man for ten years. Has he just been promoted?"
+          },
+          "who": "mom-orn",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "sarcastic",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แม่ยื่นโกโก้ให้ แล้วไม่ปล่อยแก้ว จนกว่าคุณจะตอบ",
+          "en": "Mum holds out the cocoa, and does not let go of it until you answer."
+        },
+        "options": [
+          {
+            "id": "surprised-us",
+            "label": {
+              "th": "เราก็เพิ่งรู้ตัวเหมือนกันแม่",
+              "en": "It surprised us too, Mum"
+            },
+            "next": "first-met",
+            "reply": {
+              "say": {
+                "th": "เรื่องที่ร้อยแปดสิบสอง ตอนที่เจ็ด เป๊ะเลย",
+                "en": "Drama one hundred and eighty-two. Episode seven. Word for word."
+              },
+              "who": "mom-orn",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "probation",
+            "label": {
+              "th": "ผ่านโปรแล้วแม่ สิบปี",
+              "en": "He’s passed his probation, Mum. Ten years"
+            },
+            "next": "first-met",
+            "reply": {
+              "say": {
+                "th": "ผมยังไม่เคยได้วันลาเลยครับ",
+                "en": "I still haven’t had a day off."
+              },
+              "who": "chin-fake-partner",
+              "pose": "neutral"
+            },
+            "change": {
+              "near": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "why-gloves",
+            "label": {
+              "th": "ก่อนอื่นนะ ทำไมหมอใส่ถุงมือขึ้นดอย",
+              "en": "First things first: why is the doctor wearing gloves?"
+            },
+            "next": "first-met",
+            "reply": {
+              "say": {
+                "th": "หนาวครับ",
+                "en": "I’m cold."
+              },
+              "who": "dr-pan",
+              "pose": "neutral"
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "mom-orn",
+          "believed": {
+            "next": "first-met",
+            "reply": {
+              "say": {
+                "th": "อืม... ฟังขึ้น แม่ให้แปดเต็มสิบ แต่ยังไม่ปล่อยแก้วนะ",
+                "en": "Hm... Not bad. Eight out of ten. I’m still not letting go of this cup, though."
+              },
+              "who": "mom-orn",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "smile": 2
+            }
+          },
+          "doubted": {
+            "next": "first-met",
+            "reply": {
+              "say": {
+                "th": "ลูกโกหกแล้วกะพริบตาสองที เหมือนพ่อเลย",
+                "en": "You blink twice when you tell a fib. So did your father."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "two-cups",
+          "asset": "prop.mug-lipstick",
+          "name": {
+            "th": "โกโก้อีกแก้ว",
+            "en": "The other cup of cocoa"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "แม่ถือมาสองแก้ว แก้วหนึ่งให้คุณ อีกแก้วใส่กระติกเก็บไว้ บนฝาเขียนว่า \"ไม่หวาน\" แม่ไม่เคยดื่มอะไรที่ไม่หวาน",
+            "en": "She brought two. One is yours. The other has gone into a flask marked “No sugar”. Your mother has never in her life drunk anything without sugar"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "first-met",
+      "name": {
+        "th": "โต๊ะริมระเบียง",
+        "en": "The table by the rail"
+      },
+      "backdrop": "backdrop.misty-mountain-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "แม่จะถามทีละคนนะ ห้ามแอบฟังกัน แม่เตรียมสมุดมา",
+            "en": "I shall ask you one at a time. No listening in. I’ve brought a notebook."
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "cut": "page",
+            "mood": "fog",
+            "music": "tense",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "mom-orn",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "sarcastic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สมุดสีชมพู หน้าปกเขียนว่า \"คดีที่ 1\"",
+            "en": "The notebook is pink. The cover says “Case no. 1”."
+          },
+          "stage": {
+            "shots": ["drop"]
+          }
+        },
+        {
+          "say": {
+            "th": "เจอกันครั้งแรกที่ไหน วันอะไร ใครใส่สีอะไร",
+            "en": "Where did you first meet, on what day, and who was wearing what colour?"
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "stern",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อสอง ห้ามใช้เรื่องจริง ให้แต่งขึ้นมาทั้งหมด ชินยืนอยู่หลังประตูกระจก ชูสองนิ้วให้คุณ",
+            "en": "Clause two: use nothing true, make it all up. Behind the glass door Chin is holding up two fingers."
+          },
+          "stage": {
+            "shots": ["rise"],
+            "ms": 4600
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปากกาของแม่จ่ออยู่ที่บรรทัดแรก",
+          "en": "Mum’s pen is waiting on the first line."
+        },
+        "options": [
+          {
+            "id": "stuck-lift",
+            "label": {
+              "th": "ในลิฟต์ แม่ มันค้างสามชั่วโมง เขาร้องเพลงให้ฟัง",
+              "en": "In a lift, Mum. It got stuck. He sang to me for three hours"
+            },
+            "next": "chin-answer",
+            "reply": {
+              "say": {
+                "th": "(จด) \"ร้องเพลง\"... ชินเหรอ ชินที่แม่รู้จักน่ะเหรอ",
+                "en": "(writes) “Sang”... Chin did? The Chin I know?"
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "fish-market",
+            "label": {
+              "th": "ตลาดปลาตอนตีห้า เขาสู้กับปลาหมึกอยู่",
+              "en": "At the fish market, at five in the morning. He was fighting a squid"
+            },
+            "next": "chin-answer",
+            "reply": {
+              "say": {
+                "th": "(จด) \"ปลาหมึก\"... ใครชนะ",
+                "en": "(writes) “Squid”... Who won?"
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ask-pan-first",
+            "label": {
+              "th": "แม่ถามหมอก่อนสิ หมอว่างอยู่",
+              "en": "Ask the doctor first, Mum. He’s free"
+            },
+            "next": "pan-walk",
+            "reply": {
+              "say": {
+                "th": "ผมขอพาคนไข้ไปเดินครับคุณแม่ ดูซีดๆ",
+                "en": "I’ll take the patient for a little walk. We’re looking rather pale."
+              },
+              "who": "dr-pan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chin-answer",
+      "name": {
+        "th": "หลังประตูกระจก",
+        "en": "Behind the glass door"
+      },
+      "backdrop": "backdrop.misty-mountain-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "ถึงตาชิน คุณเอาหูแนบกระจก แอบฟังอย่างเปิดเผย",
+            "en": "It is Chin’s turn. You put your ear to the glass, and eavesdrop in full view."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "fog",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "mom-orn",
+                "spot": "left"
+              },
+              {
+                "who": "chin-fake-partner",
+                "spot": "right"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "วันลงทะเบียนครับ ฝนตก แถวยาวถึงโรงอาหาร",
+            "en": "Registration day. It was raining. The queue went all the way back to the canteen."
+          },
+          "who": "chin-fake-partner",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขายืมปากกาผม แล้วคืนมาโดยไม่มีปลอก เชือกรองเท้าสีเขียว ข้างซ้ายหลุดครับ",
+            "en": "I lent out my pen, and it came back without its cap. Green shoelaces. The left one was undone."
+          },
+          "who": "chin-fake-partner",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4800,
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...สีเขียวแบบไหน",
+            "en": "...What sort of green?"
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แบบใบตองครับ... คุณแม่จดทำไมเยอะครับ",
+            "en": "Banana leaf... Why are you writing so much?"
+          },
+          "who": "chin-fake-partner",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีลิฟต์ ไม่มีปลาหมึก วันนั้นฝนตกจริง และปลอกปากกาอันนั้นหายไปจริงๆ",
+            "en": "There was no lift and no squid. But it did rain that day. And you did lose the cap of that pen."
+          },
+          "stage": {
+            "effects": [],
+            "music": "romantic",
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาเดินออกมา ปิดประตูเบาๆ ไม่สบตาคุณ",
+          "en": "He comes out, shuts the door softly, and does not meet your eye."
+        },
+        "options": [
+          {
+            "id": "clause-two-broke",
+            "label": {
+              "th": "ข้อสองบอกว่าห้ามใช้เรื่องจริงไม่ใช่เหรอ",
+              "en": "I thought clause two said nothing true?"
+            },
+            "next": "two-stories",
+            "reply": {
+              "say": {
+                "th": "คิดไม่ทัน... เรื่องจริงมันอยู่ใกล้มือกว่า",
+                "en": "I couldn’t think fast enough... The truth was nearer to hand."
+              },
+              "who": "chin-fake-partner",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "near": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "still-have-pen",
+            "label": {
+              "th": "ปากกาด้ามนั้นไปไหนแล้ว",
+              "en": "What became of that pen?"
+            },
+            "next": "two-stories",
+            "reply": {
+              "say": {
+                "th": "หมึกหมดไปเก้าปีแล้ว (เงียบ) ...อยู่ในกระเป๋าเสื้อ",
+                "en": "It ran out nine years ago. (pause) ...It’s in my shirt pocket."
+              },
+              "who": "chin-fake-partner",
+              "pose": "neutral"
+            },
+            "change": {
+              "near": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "you-ruined-it",
+            "label": {
+              "th": "ฉันเล่าอีกเรื่องไปแล้ว แกทำฉันดูเป็นคนบ้า",
+              "en": "I told her something else entirely! Now I look mad"
+            },
+            "next": "two-stories",
+            "reply": {
+              "say": {
+                "th": "แม่แกรู้อยู่แล้วครับ",
+                "en": "She’s known that for years."
+              },
+              "who": "chin-fake-partner",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pan-walk",
+      "name": {
+        "th": "บันไดไม้ข้างคาเฟ่",
+        "en": "The wooden steps"
+      },
+      "backdrop": "backdrop.misty-mountain-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "อ้าปากกว้างๆ ครับ... แล้วเล่าความจริงมา",
+            "en": "Open wide... and tell me the truth."
+          },
+          "who": "dr-pan",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "fog",
+            "music": "playful",
+            "shots": ["sway"],
+            "stand": [
+              {
+                "who": "dr-pan",
+                "spot": "left"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมอไม่ได้อยากมาใช่ไหม",
+            "en": "You didn’t want to come, did you?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อยากครับ อยากมาก แต่ไม่ได้อยากมาดูตัว ผมมาเป็นเพื่อนคนขับรถ",
+            "en": "Oh, I did. Very much. Just not to be matched with anyone. I came to keep the driver company."
+          },
+          "who": "dr-pan",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนขับรถไหน แม่ขับมาเองไม่ใช่เหรอ",
+            "en": "What driver? Didn’t Mum drive?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...อากาศดีนะครับ (ไม่เห็นอะไรเลยสักอย่าง)",
+            "en": "...Lovely view. (there is no view)"
+          },
+          "who": "dr-pan",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ชินน่ะ กัดฟันทุกครั้งที่คุณเรียกเขาว่าเพื่อน เคลือบฟันจะหมดแล้วครับ",
+            "en": "That Chin of yours grinds his teeth every time you call him your friend. He’ll have no enamel left."
+          },
+          "who": "dr-pan",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หมอปัณณ์ถอดถุงมือข้างหนึ่ง เหมือนจะจับมือเป็นพันธมิตร",
+          "en": "Dr Pan takes off one glove, as if to shake hands on an alliance."
+        },
+        "options": [
+          {
+            "id": "ally",
+            "label": {
+              "th": "ช่วยยืนยันเรื่องเราหน่อย แล้วฉันจะขัดฟันทุกหกเดือน",
+              "en": "Back us up, and I’ll have my teeth cleaned twice a year"
+            },
+            "next": "two-stories",
+            "reply": {
+              "say": {
+                "th": "ใช้ไหมขัดฟันด้วยครับ ไม่งั้นผมสารภาพหมด",
+                "en": "And floss. Or I’ll confess everything."
+              },
+              "who": "dr-pan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "grinds-why",
+            "label": {
+              "th": "เขากัดฟันเพราะหนาวหรือเปล่า",
+              "en": "Maybe he’s only cold?"
+            },
+            "next": "two-stories",
+            "reply": {
+              "say": {
+                "th": "เมื่อกี้คุณเรียกเขาว่าที่รัก เขาหายหนาวเลยครับ",
+                "en": "You called him darling just now. He warmed up at once."
+              },
+              "who": "dr-pan",
+              "pose": "neutral"
+            },
+            "change": {
+              "near": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "who-driver",
+            "label": {
+              "th": "ฉันยังติดใจเรื่องคนขับรถ",
+              "en": "I’m still thinking about that driver"
+            },
+            "next": "two-stories",
+            "reply": {
+              "say": {
+                "th": "เขาฟันดีมากครับ (รีบเดินหนี)",
+                "en": "He has excellent teeth. (hurries off)"
+              },
+              "who": "dr-pan",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "two-stories",
+      "name": {
+        "th": "คำให้การสองฉบับ",
+        "en": "Two statements"
+      },
+      "backdrop": "backdrop.misty-mountain-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "แม่มีคำให้การสองฉบับ ไม่ตรงกันสักคำ",
+            "en": "I have two statements here. They have not one word in common."
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "clear",
+            "music": "tense",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "mom-orn",
+                "spot": "centre"
+              },
+              {
+                "who": "chin-fake-partner",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉบับนึงเหมือนคนแต่งขึ้นมาเมื่อกี้ อีกฉบับ... แม่จดไม่ทันเลย",
+            "en": "One sounds as if somebody made it up this morning. The other one... I couldn’t write fast enough."
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ประกาศครับ! หมอกลงหนัก ถนนลงดอยปิดสองวัน ค่าหมอกคนละห้าสิบ",
+            "en": "Announcement! Heavy fog! The road down is closed for two days! And there’s a fifty-baht fog charge!"
+          },
+          "who": "pi-doi",
+          "stage": {
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "horn",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "pi-doi",
+                "spot": "left"
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมอกคิดเงินด้วยเหรอ",
+            "en": "You charge for fog?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วิวไม่มีแล้วนี่ครับ ก็ต้องขายหมอก",
+            "en": "There’s no view, is there? I’ve got to sell something."
+          },
+          "who": "pi-doi",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วิทยุสื่อสารที่เอวเขาดังซ่า \"ด่านล่างครับ... ถามว่าคุณอรหนาวไหม\"",
+            "en": "The radio on his belt crackles. “Lower checkpoint here... Somebody’s asking if Orn is warm enough.”"
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "static"
+              }
+            ],
+            "shots": ["closer"],
+            "music": "mystery",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนขับรถน่ะ! เขา... ห่วงรถ!",
+            "en": "It’s the driver! He’s... worried about the car!"
+          },
+          "who": "mom-orn",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "hop"
+              }
+            ],
+            "stand": [
+              {
+                "who": "pi-doi",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แม่ปิดสมุดชมพู ถนนปิด ไม่มีใครหนีใครได้อีกสองวัน",
+          "en": "Mum shuts the pink notebook. The road is shut, too. Nobody can run away from anybody for two days."
+        },
+        "options": [
+          {
+            "id": "version-his",
+            "label": {
+              "th": "ใช้ฉบับของชินก็ได้แม่ ของฉันมันเวอร์ชันกำกับเอง",
+              "en": "Use Chin’s version. Mine’s the director’s cut"
+            },
+            "next": "firewood",
+            "reply": {
+              "say": {
+                "th": "แม่ก็ว่าจะใช้ฉบับนั้นอยู่แล้ว (มองชินนานมาก)",
+                "en": "I was going to. (looks at Chin for a long time)"
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "near": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "mum-cold",
+            "label": {
+              "th": "แม่หนาวไหมล่ะ เขาถาม",
+              "en": "Well, are you? Warm enough? He did ask"
+            },
+            "next": "firewood",
+            "reply": {
+              "say": {
+                "th": "...อุ่นดีลูก (หน้าแดงถึงโรลม้วนผม)",
+                "en": "...I’m quite warm, thank you. (blushes right up to her curlers)"
+              },
+              "who": "mom-orn",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "pay-fog",
+            "label": {
+              "th": "จ่ายค่าหมอกให้ทุกคนเลย ถือว่าเลี้ยง",
+              "en": "Fog for everybody. It’s on me"
+            },
+            "next": "firewood",
+            "reply": {
+              "say": {
+                "th": "รับแบบบางหรือแบบหนาครับ",
+                "en": "Light or dense?"
+              },
+              "who": "pi-doi"
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "contract-paper",
+          "asset": "prop.contract",
+          "name": {
+            "th": "สัญญาในกระเป๋าคุณ",
+            "en": "Your copy of the contract"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ค่าจ้าง: ข้าวมันไก่หนึ่งจาน ระยะเวลา: สามวัน ข้อสามมีเทปปิดไว้ ลองลูบดู ใต้เทปมีรอยปากกากดหนักกว่าข้ออื่น",
+            "en": "Fee: one plate of chicken rice. Term: three days. Clause three is under tape. Run a finger over it: the pen pressed harder there than anywhere else"
+          },
+          "as": "paper",
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "firewood",
+      "name": {
+        "th": "ทางไปเอาฟืน",
+        "en": "The way to the woodpile"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "พี่ดอยส่งคุณกับชินไปเอาฟืน หมอกหนาจนไฟฉายส่องได้แค่ปลายเท้า ไม่มีแม่ ไม่มีหมอ แม้แต่หมาก็ไม่ตามมา",
+            "en": "Brother Doi has sent you and Chin for firewood. The torch lights up your own toes and nothing else. No Mum, no dentist. Even the dog has stayed behind."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "fog",
+            "music": "quiet",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "ms": 5200,
+            "card": {
+              "th": "วันที่หนึ่ง · 20:40 น.",
+              "en": "Day one · 8:40 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อย่าไปไกล ผมมองไม่เห็นแก",
+            "en": "Don’t go far. I can’t see you."
+          },
+          "who": "chin-fake-partner",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "chin-fake-partner",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็พูดไปเรื่อยๆ สิ จะได้รู้ว่าอยู่ไหน",
+            "en": "Then keep talking, so I know where you are."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อกำหนดการใช้งาน ข้อหนึ่งจุดหนึ่ง ผู้ใช้ตกลงว่าจะ...",
+            "en": "Terms and conditions. One point one. The user agrees that..."
+          },
+          "who": "chin-fake-partner",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วมีมือหนึ่งมาจับมือคุณ อุ่น และแน่นกว่าที่คิด",
+            "en": "Then a hand finds yours. It is warm. It holds tighter than you would have thought."
+          },
+          "stage": {
+            "stand": [
+              {
+                "who": "chin-fake-partner",
+                "spot": "near"
+              }
+            ],
+            "shots": ["closer"],
+            "music": "romantic",
+            "voice": {
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "chin-fake-partner",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 60,
+                    "y": 0,
+                    "size": 90
+                  },
+                  {
+                    "at": 0.7,
+                    "x": 0,
+                    "y": 0,
+                    "size": 102
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "...ไม่มีใครดูนะ",
+            "en": "...Nobody’s watching."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รู้",
+            "en": "I know."
+          },
+          "who": "chin-fake-partner",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "ms": 3600,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้อหนึ่งเพิ่งขาดไปหนึ่งข้อ เงียบๆ ในหมอก ไม่มีใครปล่อยก่อน",
+          "en": "Clause one has just been broken, very quietly, in the fog. Neither of you lets go."
+        },
+        "options": [
+          {
+            "id": "fog-witness",
+            "label": {
+              "th": "หมอกดูอยู่ ถือว่านับ",
+              "en": "The fog’s watching. I think that counts"
+            },
+            "next": "porridge",
+            "reply": {
+              "say": {
+                "th": "ห้าสิบบาทต่อคน... ก็ควรได้ดูอะไรบ้าง",
+                "en": "At fifty baht a head... it ought to get something to look at."
+              },
+              "who": "chin-fake-partner",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "near": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "for-safety",
+            "label": {
+              "th": "เพื่อความปลอดภัย ใช่ไหม",
+              "en": "For safety. Right?"
+            },
+            "next": "porridge",
+            "reply": {
+              "say": {
+                "th": "ใช่... ความปลอดภัย (ไม่ปล่อย)",
+                "en": "Right... Safety. (does not let go)"
+              },
+              "who": "chin-fake-partner",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "go-on-reading",
+            "label": {
+              "th": "อ่านต่อสิ ข้อหนึ่งจุดสอง",
+              "en": "Go on. One point two"
+            },
+            "next": "porridge",
+            "reply": {
+              "say": {
+                "th": "...ผู้ใช้ตกลงว่าจะอ่านให้จบ สักครั้ง",
+                "en": "...The user agrees to read to the end. Just once."
+              },
+              "who": "chin-fake-partner",
+              "pose": "neutral"
+            },
+            "change": {
+              "near": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "porridge",
+      "name": {
+        "th": "ครัวกระท่อม",
+        "en": "The cabin kitchen"
+      },
+      "backdrop": "backdrop.mountain-cabin",
+      "lines": [
+        {
+          "say": {
+            "th": "เช้าวันที่สอง ชินต้มข้าวต้ม เขาหยิบผักชีออกจากชามคุณทีละใบ เหมือนที่ทำมาสิบปี ไม่ได้มองด้วยซ้ำ",
+            "en": "The second morning. Chin is making rice porridge. He picks the coriander out of your bowl, leaf by leaf, as he has for ten years. He is not even looking."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "dawn",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "bubbles",
+                "power": "soft"
+              }
+            ],
+            "ms": 5400,
+            "stand": [
+              {
+                "who": "chin-fake-partner",
+                "spot": "right"
+              }
+            ],
+            "card": {
+              "th": "วันที่สอง · 07:15 น.",
+              "en": "Day two · 7:15 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณแพ้ผักชีเหรอครับ",
+            "en": "Are you allergic to coriander?"
+          },
+          "who": "dr-pan",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "dr-pan",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ได้แพ้ แค่ทำหน้าแบบนี้ (ทำหน้าคุณ ได้เหมือนมาก)",
+            "en": "No. It just makes this face. (does your face, perfectly)"
+          },
+          "who": "chin-fake-partner",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วลูกแม่ชอบอะไรอีก ตอบเร็วๆ",
+            "en": "And what else does my child like? Quickly!"
+          },
+          "who": "mom-orn",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "mom-orn",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไข่แดงไม่สุก นอนฝั่งหน้าต่าง ปิดไฟแล้วต้องลุกไปดูประตูอีกรอบ ถ้าเงียบแปลว่าโกรธ ถ้าเงียบแล้วกินขนม แปลว่าหายแล้ว",
+            "en": "Runny yolks. The window side. Gets up to check the door again after the light’s out. Silence means angry. Silence with biscuits means it’s over."
+          },
+          "who": "chin-fake-partner",
+          "pose": "neutral",
+          "stage": {
+            "ms": 6200,
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทั้งครัวหยุดเคี้ยว ชินเพิ่งรู้ตัวว่าพูดเยอะไป แล้วตักข้าวต้มใส่ชามที่เต็มอยู่แล้ว",
+            "en": "The whole kitchen has stopped chewing. Chin sees that he has said too much. He ladles more porridge into a bowl that is already full."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...พ่อของลูกยังตอบไม่ได้ถึงสามข้อเลย",
+            "en": "...Your father could never have got to three."
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้าวต้มร้อนมาก แม่มองคุณ รอดูว่าคุณรู้เรื่องเขาบ้างไหม",
+          "en": "The porridge is very hot. Mum looks at you. She is waiting to see what you know about him."
+        },
+        "options": [
+          {
+            "id": "about-chin",
+            "label": {
+              "th": "เขาไม่กินไข่ขาว เขาให้ฉัน ฉันนึกว่าเขาใจดี",
+              "en": "He won’t eat the white. He gives it to me. I thought he was being kind"
+            },
+            "next": "cards",
+            "reply": {
+              "say": {
+                "th": "ก็ใจดีด้วย",
+                "en": "I was that, too."
+              },
+              "who": "chin-fake-partner",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "near": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "dont-know",
+            "label": {
+              "th": "เขา... ชอบ... หมายเหตุ",
+              "en": "He likes... footnotes"
+            },
+            "next": "cards",
+            "reply": {
+              "say": {
+                "th": "*ถูกต้อง",
+                "en": "*Correct."
+              },
+              "who": "chin-fake-partner",
+              "pose": "neutral"
+            },
+            "change": {
+              "near": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-mum",
+            "label": {
+              "th": "แล้วแม่ล่ะ มีใครรู้ไหมว่าแม่ชอบอะไร",
+              "en": "What about you, Mum? Does anybody know what you like?"
+            },
+            "next": "cards",
+            "reply": {
+              "say": {
+                "th": "...ข้าวต้มอร่อยนะจ๊ะ ใส่พริกไทยเหรอ",
+                "en": "...Lovely porridge. Is that pepper?"
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "mom-orn",
+          "believed": {
+            "next": "cards",
+            "reply": {
+              "say": {
+                "th": "รู้จักกันจริงด้วยแฮะ... แม่ชักหิว",
+                "en": "Well, well. You two really do know each other... I’m getting hungry."
+              },
+              "who": "mom-orn",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "near": 2
+            }
+          },
+          "doubted": {
+            "next": "cards",
+            "reply": {
+              "say": {
+                "th": "อันนั้นชื่อเขา กับสีผม ลูก... ใครๆ ก็รู้",
+                "en": "That was his name and the colour of his hair, darling... Anybody knows that."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "doi-radio",
+          "asset": "prop.walkie-talkie",
+          "name": {
+            "th": "วิทยุของพี่ดอย",
+            "en": "Doi’s radio"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "\"ด่านล่างเรียกคาเฟ่... ถามว่าคุณอรทานยาแล้วยัง เม็ดสีขาว หลังอาหาร\" คนขับรถคนนี้รู้ละเอียดกว่าคุณอีก",
+            "en": "“Lower checkpoint to café... Has Orn taken her tablet? The white one, after food.” That driver knows more about it than you do"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "cards",
+      "name": {
+        "th": "รอบกองไฟ",
+        "en": "Round the campfire"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "การ์ดคู่รัก ห้าสิบใบ! ใครตอบผิด... ไปกินข้าวกับหมอปัณณ์!",
+            "en": "Couples’ cards! Fifty of them! Whoever gets one wrong... has dinner with Dr Pan!"
+          },
+          "who": "mom-orn",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "festival",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "mom-orn",
+                "spot": "centre"
+              },
+              {
+                "who": "chin-fake-partner",
+                "spot": "right"
+              },
+              {
+                "who": "dr-pan",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "card": {
+              "th": "วันที่สอง · 19:30 น.",
+              "en": "Day two · 7:30 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมเป็นบทลงโทษเหรอครับ",
+            "en": "I’m the punishment?"
+          },
+          "who": "dr-pan",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "sad",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใบที่สิบเอ็ด! ลูกแม่กลัวอะไรที่สุด",
+            "en": "Card eleven! What is my child most afraid of?"
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "drumroll",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "จิ้งจกครับ แต่บอกคนอื่นว่าไม่กลัว",
+            "en": "House lizards. But tells everybody it isn’t true."
+          },
+          "who": "chin-fake-partner",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "correct",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใบที่ยี่สิบสาม! ร้องไห้ครั้งสุดท้ายเมื่อไหร่",
+            "en": "Card twenty-three! When was the last time there were tears?"
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เดือนมีนา ในรถผม บอกว่าฝุ่นเข้าตา ผมเลยขับวนสะพานให้สี่รอบ ให้ฝุ่นมันหมด",
+            "en": "In March, in my car. It was dust, apparently. So I drove round and round over the bridge, four times, till the dust was gone."
+          },
+          "who": "chin-fake-partner",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 5600,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามสิบแปดใบ ไม่ผิดเลยครับ... คนแกล้งกัน เขาไม่ตอบเร็วขนาดนี้",
+            "en": "Thirty-eight cards. Not one mistake... People who are pretending don’t answer that fast."
+          },
+          "who": "dr-pan",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ถึงตาคุณ ใบที่สามสิบเก้า \"เขาเก็บความลับอะไรไว้\" ชินจ้องกองไฟ",
+          "en": "Your turn. Card thirty-nine: “What is he keeping from you?” Chin stares into the fire."
+        },
+        "options": [
+          {
+            "id": "march-dust",
+            "label": {
+              "th": "ฉันรู้แค่ว่าวันนั้นเขาบอกว่าหลงทาง บนสะพานที่เขาข้ามทุกวัน",
+              "en": "Only that he told me he was lost that night. On a bridge he crosses every day"
+            },
+            "next": "ridge",
+            "reply": {
+              "say": {
+                "th": "ผมหลงจริงๆ",
+                "en": "I was lost."
+              },
+              "who": "chin-fake-partner",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "near": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "pass-card",
+            "label": {
+              "th": "ข้ามใบนี้ได้ไหม ไฟมันแรง",
+              "en": "Can we skip this one? The fire’s very hot"
+            },
+            "next": "ridge",
+            "reply": {
+              "say": {
+                "th": "ข้ามได้ใบเดียวนะ แม่ก็ขอข้ามใบนึงเหมือนกัน",
+                "en": "You may skip one. I’d like to skip one, too."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "dinner-pan",
+            "label": {
+              "th": "ฉันยอมไปกินข้าวกับหมอ สงสารหมอ",
+              "en": "I’ll have dinner with the doctor. I feel sorry for him"
+            },
+            "next": "pan-tent",
+            "reply": {
+              "say": {
+                "th": "ขอบคุณครับ... ผมทำแกงส้มอร่อยนะครับ",
+                "en": "Thank you... I make a very good sour curry."
+              },
+              "who": "dr-pan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "card-back",
+          "asset": "prop.sticky-notes",
+          "name": {
+            "th": "การ์ดใบที่ห้าสิบ",
+            "en": "Card number fifty"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 7,
+          "note": {
+            "th": "สี่สิบเก้าใบเป็นลายมือแม่ ใบสุดท้ายเป็นลายมือใครไม่รู้ หวัดเหมือนใบสั่งยา \"ถ้าเขาไม่ชอบเรา เราจะรอ\"",
+            "en": "Forty-nine are in Mum’s writing. The last is in somebody else’s, a scrawl like a prescription: “If they don’t like me, I’ll wait”"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "ridge",
+      "name": {
+        "th": "สันเขาที่มีสัญญาณ",
+        "en": "The ridge with a signal"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "แม่หายไปจากกองไฟ คุณเจอเธอบนสันเขา ยืนเขย่งชูวิทยุขึ้นฟ้า ในหมอกที่ท่วมถึงเอว",
+            "en": "Mum has left the fire. You find her up on the ridge, on tiptoe, holding the radio to the sky, up to her waist in fog."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "fog",
+            "music": "quiet",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "mom-orn",
+                "spot": "back"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ยังไม่ได้บอกเลย... ก็กลัวน่ะสิ... กลัวลูกไม่ชอบ",
+            "en": "I haven’t told... Well, because I’m frightened... What if they don’t take to it?"
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดูละครมาสามร้อยเรื่อง ไม่เห็นมีเรื่องไหนสอนตอนนี้เลย",
+            "en": "Three hundred dramas, and not one of them has this scene in it."
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "sad",
+              "sound": "sigh",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ้าวลูก! แม่... คุยเรื่องละคร!",
+            "en": "Oh! Darling! I was just... talking about a drama!"
+          },
+          "who": "mom-orn",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "mom-orn",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กับคนขับรถ",
+            "en": "With the driver."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขา... ดูเรื่องเดียวกัน",
+            "en": "He... watches the same one."
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แม่ซ่อนวิทยุไว้ข้างหลัง ไฟสีเขียวยังกะพริบอยู่",
+          "en": "She has put the radio behind her back. Its little green light is still blinking."
+        },
+        "options": [
+          {
+            "id": "how-ends",
+            "label": {
+              "th": "แล้วเรื่องนั้นจบยังไง",
+              "en": "So how does it end?"
+            },
+            "next": "wind",
+            "reply": {
+              "say": {
+                "th": "ยังไม่รู้เลยลูก... เขารอดูอยู่",
+                "en": "I don’t know yet, darling... He’s waiting to find out."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "jacket-mum",
+            "label": {
+              "th": "หนาวไหมแม่ (เอาผ้าพันคอพันให้)",
+              "en": "Aren’t you cold? (wraps the scarf round her)"
+            },
+            "next": "wind",
+            "reply": {
+              "say": {
+                "th": "...วันนี้มีคนถามแม่สองคนแล้วนะ",
+                "en": "...That’s two people who’ve asked me that today."
+              },
+              "who": "mom-orn",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "my-secret-too",
+            "label": {
+              "th": "ฉันก็มีเรื่องที่ยังไม่ได้บอกแม่",
+              "en": "There’s something I haven’t told you, either"
+            },
+            "next": "wind",
+            "reply": {
+              "say": {
+                "th": "เอาไว้พรุ่งนี้ทั้งคู่ดีกว่าลูก คืนนี้หมอกมันหนา",
+                "en": "Let’s both do it tomorrow, darling. It’s too foggy tonight."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pan-tent",
+      "name": {
+        "th": "หน้าเต็นท์หมอปัณณ์",
+        "en": "Outside Dr Pan’s tent"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "เชิญครับ บทลงโทษของคุณ เสิร์ฟพร้อมไหมขัดฟัน",
+            "en": "Do sit down. Your punishment is served, with dental floss."
+          },
+          "who": "dr-pan",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "playful",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "dr-pan",
+                "spot": "right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขารินอะไรร้อนๆ จากกระติกให้คุณ ฝากระติกมีสองใบซ้อนกัน ใบหนึ่งมีรอยลิปสติกสีเดียวกับแม่",
+            "en": "He pours you something hot from a flask. It has two cups, one inside the other. One of them has a lipstick mark on it, in your mother’s shade."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "music": "mystery",
+            "ms": 5000
+          }
+        },
+        {
+          "say": {
+            "th": "กระติกใคร",
+            "en": "Whose flask is this?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ของพ่อผมครับ พ่อทำโกโก้เก่งมากตั้งแต่ปีที่แล้ว ก่อนหน้านั้นต้มน้ำยังไหม้",
+            "en": "My father’s. He’s been very good at cocoa, since last year. Before that he could burn water."
+          },
+          "who": "dr-pan",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตั้งแต่แม่ผมเสีย พ่อไม่เคยผิวปากเลยแปดปี เดือนก่อนผมได้ยินเขาผิวปากในห้องน้ำ ผมยืนฟังอยู่หน้าประตูจนจบเพลง",
+            "en": "After my mother died he didn’t whistle for eight years. Last month I heard him, in the bathroom. I stood outside the door till he got to the end of the song."
+          },
+          "who": "dr-pan",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "ms": 6200,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ผมพูดเยอะไปแล้วครับ",
+            "en": "...I’ve said too much."
+          },
+          "who": "dr-pan",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "mutter",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาปิดฝากระติกช้ามาก เหมือนรอให้คุณถามอีกข้อ",
+          "en": "He screws the lid back on, very slowly, as if he were waiting for one more question."
+        },
+        "options": [
+          {
+            "id": "what-song",
+            "label": {
+              "th": "เพลงอะไร",
+              "en": "What was the song?"
+            },
+            "next": "wind",
+            "reply": {
+              "say": {
+                "th": "เพลงประกอบละครครับ พ่อไม่เคยดูละครเลยทั้งชีวิต",
+                "en": "The theme from some TV drama. He’s never watched one in his life."
+              },
+              "who": "dr-pan",
+              "pose": "neutral"
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "good-son",
+            "label": {
+              "th": "หมอเป็นลูกที่ดีนะ ฟันก็ดี",
+              "en": "You’re a good son. Good teeth, too"
+            },
+            "next": "wind",
+            "reply": {
+              "say": {
+                "th": "(ซึ้ง) ...ไม่เคยมีใครชมทั้งสองอย่างพร้อมกัน",
+                "en": "(moved) ...Nobody’s ever praised both at once."
+              },
+              "who": "dr-pan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "chin-looking",
+            "label": {
+              "th": "ชินมองมาทางนี้หรือเปล่า",
+              "en": "Is Chin looking this way?"
+            },
+            "next": "wind",
+            "reply": {
+              "say": {
+                "th": "สิบสองรอบแล้วครับ เขากำลังใส่ฟืนลงบนเก้าอี้",
+                "en": "Twelve times. He is putting firewood on a chair."
+              },
+              "who": "dr-pan",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "near": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wind",
+      "name": {
+        "th": "ลมกลางคืน",
+        "en": "The night wind"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "ลมพัดมาวูบเดียว กระดาษแผ่นหนึ่งปลิวออกจากกระเป๋าชิน ลอยข้ามกองไฟ แม่คว้าไว้ได้",
+            "en": "One gust. A sheet of paper flies out of Chin’s pocket, over the fire, and into Mum’s hand."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "tense",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "wind"
+              }
+            ],
+            "stand": [
+              {
+                "who": "chin-fake-partner",
+                "spot": "right"
+              },
+              {
+                "who": "mom-orn",
+                "spot": "left"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "\"สัญญาแฟน... ระยะเวลาสามวัน\"",
+            "en": "“Boyfriend Agreement... Term: three days.”"
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"ค่าจ้าง... ข้าวมันไก่หนึ่งจาน\"",
+            "en": "“Fee... one plate of chicken rice.”"
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณแม่ครับ ผมเป็นคนเขียนเอง—",
+            "en": "It was me, I wrote it, it’s—"
+          },
+          "who": "chin-fake-partner",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่ไม่โกรธ ไม่พูดถึงละครเรื่องไหนเลย แม่พับกระดาษตามรอยเดิม",
+            "en": "She is not angry. She does not mention a single drama. She folds the paper along its creases."
+          },
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่... น่ากลัวขนาดนั้นเลยเหรอลูก",
+            "en": "Am I... as frightening as that?"
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "ms": 4600,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถึงต้องจ้างคนมายืนข้างๆ",
+            "en": "That you had to pay somebody to stand next to you?"
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไฟแตกเปรี๊ยะ ไม่มีใครขยับ แม่ยื่นกระดาษคืน",
+          "en": "The fire cracks. Nobody moves. Mum holds out the paper for you to take back."
+        },
+        "options": [
+          {
+            "id": "tired-of-worry",
+            "label": {
+              "th": "ฉันไม่ได้กลัวแม่ ฉันกลัวแม่ห่วง",
+              "en": "I’m not afraid of you. I’m afraid of you worrying"
+            },
+            "next": "mum-door",
+            "reply": {
+              "say": {
+                "th": "มันก็อันเดียวกันนั่นแหละลูก",
+                "en": "It’s the same thing, darling."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "hired-cheap",
+            "label": {
+              "th": "ข้าวมันไก่จานเดียวเองแม่ ยังไม่ได้จ่ายด้วย",
+              "en": "It was only one plate of chicken rice, Mum. And I haven’t paid"
+            },
+            "next": "chin-car",
+            "reply": {
+              "say": {
+                "th": "(เกือบยิ้ม) ...ไปจ่ายเขาซะ",
+                "en": "(almost smiles) ...Then go and pay the man."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "near": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "answers-were-true",
+            "label": {
+              "th": "สามสิบแปดใบนั้น ฉันไม่ได้จ้างเขาตอบ",
+              "en": "I never paid him for those thirty-eight answers"
+            },
+            "next": "chin-car",
+            "reply": {
+              "say": {
+                "th": "...แม่รู้จ้ะ คนที่ไม่รู้คือลูก",
+                "en": "...I know that, darling. It’s you who didn’t."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "near": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "mom-orn",
+          "believed": {
+            "next": "mum-door",
+            "reply": {
+              "say": {
+                "th": "...เข้าไปคุยกันข้างในเถอะ ควันมันเข้าตาแม่",
+                "en": "...Come inside. The smoke’s getting in my eyes."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "smile": 2
+            }
+          },
+          "doubted": {
+            "next": "chin-car",
+            "reply": {
+              "say": {
+                "th": "ดึกแล้วลูก พรุ่งนี้ค่อยแก้ตัว",
+                "en": "It’s late, darling. You can make excuses in the morning."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "smile": -2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "mum-door",
+      "name": {
+        "th": "ในกระท่อม",
+        "en": "In the cabin"
+      },
+      "backdrop": "backdrop.mountain-cabin",
+      "lines": [
+        {
+          "say": {
+            "th": "แม่นั่งแกะโรลม้วนผมทีละอัน วางเรียงบนโต๊ะเหมือนนับอะไรอยู่",
+            "en": "Mum takes out her curlers, one by one, and lines them up on the table as if she were counting something."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "mom-orn",
+                "spot": "centre"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "แม่ไม่ได้อยากให้ลูกมีแฟนหรอก",
+            "en": "I never minded about you having a boyfriend."
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่แค่ไม่อยากให้ลูกกินข้าวคนเดียว แม่กินมาสิบเอ็ดปี มันไม่อร่อยเลย",
+            "en": "I just didn’t want you eating by yourself. I’ve done it for eleven years. Nothing tastes of anything."
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "music": "sad",
+            "ms": 5600,
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่ไม่เคยบอก",
+            "en": "You never said."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็บอกว่า \"กินข้าวยัง\" ทุกวันไง",
+            "en": "I ask you every day if you’ve eaten."
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้าวันนึงแม่... ไม่ได้กินคนเดียวแล้ว ลูกจะ... (หยุด) ช่างเถอะ ส่งโรลให้แม่หน่อย",
+            "en": "If one day I... wasn’t eating alone any more, would you... (stops) Never mind. Pass me that curler."
+          },
+          "who": "mom-orn",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แม่กำโรลสีชมพูไว้ มือสั่นนิดเดียว",
+          "en": "She is holding a pink curler. Her hand is shaking, only a little."
+        },
+        "options": [
+          {
+            "id": "eat-together",
+            "label": {
+              "th": "พรุ่งนี้เช้ากินด้วยกันนะแม่ กี่คนก็ได้",
+              "en": "Let’s have breakfast together tomorrow. As many of us as you like"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "(กะพริบตาสองที) ...กี่คนก็ได้เหรอ",
+                "en": "(blinks twice) ...As many as I like?"
+              },
+              "who": "mom-orn",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "blink-twice",
+            "label": {
+              "th": "แม่กะพริบตาสองทีนะเมื่อกี้",
+              "en": "You blinked twice just then, Mum"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "ฝุ่นเข้าตา!",
+                "en": "It was dust!"
+              },
+              "who": "mom-orn",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "go-to-chin",
+            "label": {
+              "th": "แม่ว่าชิน... เขาไม่ได้แต่งเลยเหรอ",
+              "en": "Chin... You think he didn’t invent any of it?"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "เรื่องที่เท่าไหร่แม่ก็ดูไม่ออก ถ้าแสดงได้ขนาดนั้น",
+                "en": "I’ve seen three hundred of these. Nobody acts that well."
+              },
+              "who": "mom-orn",
+              "pose": "neutral"
+            },
+            "change": {
+              "near": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "mum-calendar",
+          "asset": "prop.calendar-page",
+          "name": {
+            "th": "ปฏิทินพกของแม่",
+            "en": "Mum’s pocket calendar"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "วงแดงไว้วันนี้ ข้างในเขียนว่า \"บอกลูก\" มีรอยลบสิบสามวันก่อนหน้านี้ เขียนคำเดียวกันทุกวัน",
+            "en": "Today has a red ring round it, and the words “Tell them”. The same words have been rubbed out on thirteen days before it"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "chin-car",
+      "name": {
+        "th": "ลานจอดรถ",
+        "en": "Where the car is parked"
+      },
+      "backdrop": "backdrop.campsite",
+      "lines": [
+        {
+          "say": {
+            "th": "ชินกำลังเช็ดกระจกรถ เช็ดเสร็จหมอกก็มาเกาะใหม่ เขาก็เช็ดใหม่",
+            "en": "Chin is wiping the windscreen. The fog settles on it again. He wipes it again."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "fog",
+            "music": "quiet",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "chin-fake-partner",
+                "spot": "far-right"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ขอโทษเรื่องแม่ ผมเขียนรัดกุมทุกข้อ ลืมเขียนเรื่องลม",
+            "en": "I’m sorry about your mum. I’d covered everything. I forgot to put in the wind."
+          },
+          "who": "chin-fake-partner",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อสองน่ะ แกทำผิดทั้งวันเลยนะ",
+            "en": "You’ve been breaking clause two all day long."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมพยายามแต่งแล้ว... คิดไม่ออกว่าจะแต่งให้ดีกว่าของจริงได้ยังไง",
+            "en": "I did try to make things up... I couldn’t think of anything better than what there was."
+          },
+          "who": "chin-fake-partner",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "chin-fake-partner",
+                "spot": "right"
+              }
+            ],
+            "ms": 5200,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พรุ่งนี้ถนนเปิด ผมจะไปก่อนนะ... ตามสัญญา",
+            "en": "The road opens tomorrow. I’ll be off early... It’s in the contract."
+          },
+          "who": "chin-fake-partner",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อไหน",
+            "en": "Which clause?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาพับผ้าเช็ดกระจกเป็นสี่เหลี่ยม สวยเกินความจำเป็น",
+          "en": "He folds the cloth into a square. It is a much neater square than it needs to be."
+        },
+        "options": [
+          {
+            "id": "chicken-owed",
+            "label": {
+              "th": "ฉันยังไม่ได้จ่ายค่าข้าวมันไก่ แกไปไม่ได้",
+              "en": "I still owe you chicken rice. You can’t go"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะนิดเดียว) ...สองจานได้ไหม",
+                "en": "(the smallest laugh) ...Could it be two?"
+              },
+              "who": "chin-fake-partner",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "near": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "hold-sleeve",
+            "label": {
+              "th": "จับชายเสื้อเขาไว้ ไม่พูดอะไร",
+              "en": "Take hold of his sleeve, and say nothing"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "...เงียบแบบมีขนมหรือไม่มีขนม",
+                "en": "...Is that silence with biscuits, or without?"
+              },
+              "who": "chin-fake-partner",
+              "pose": "neutral"
+            },
+            "change": {
+              "near": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "okay-early",
+            "label": {
+              "th": "อืม... ขับรถดีๆ หมอกหนา",
+              "en": "Right... Mind the fog"
+            },
+            "next": "dawn",
+            "reply": {
+              "say": {
+                "th": "ครับ (เช็ดกระจกต่อ ทั้งที่ใสแล้ว)",
+                "en": "I will. (goes on wiping glass that is already clean)"
+              },
+              "who": "chin-fake-partner",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dawn",
+      "name": {
+        "th": "หมอกจาง",
+        "en": "The fog lifts"
+      },
+      "backdrop": "backdrop.misty-mountain-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "ภูเขากลับมาแล้ว มันอยู่ตรงนั้นมาตลอด ห่างไปแค่นิดเดียว",
+            "en": "The mountains are back. They were there the whole time, and much closer than you had thought."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "dawn",
+            "music": "quiet",
+            "shots": ["rise"],
+            "ms": 5000,
+            "card": {
+              "th": "วันที่สาม · 06:12 น.",
+              "en": "Day three · 6:12 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถนนเปิดแล้วครับ! วิวกลับมา ค่าวิวหนึ่งร้อย",
+            "en": "The road’s open! And the view’s back! That’ll be a hundred!"
+          },
+          "who": "pi-doi",
+          "stage": {
+            "stand": [
+              {
+                "who": "pi-doi",
+                "spot": "left"
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ได้ยินเสียงติดเครื่องยนต์ รถชินคันเดียว เขาไม่ได้มาลา เขาฝากของไว้กับพี่ดอย",
+            "en": "An engine starts. It is Chin’s. He has not come to say goodbye. He has left something with Brother Doi."
+          },
+          "stage": {
+            "music": "tense",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "horn",
+                "power": "soft",
+                "at": 0.7
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เขาให้เอานี่ให้ แล้วบอกว่า... \"ไม่ต้องอ่านก็ได้ ปกติก็ไม่มีใครอ่าน\"",
+            "en": "He said to give you this. And he said... “It’s all right not to read it. Nobody ever does.”"
+          },
+          "who": "pi-doi",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สัญญาต้นฉบับ มุมเทปตรงข้อสามเปิดขึ้นมานิดหนึ่ง",
+            "en": "It is the original. One corner of the tape over clause three has come loose."
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "รถเขาจะผ่านโค้งแรกในอีกหนึ่งนาที",
+          "en": "In one minute his car will be round the first bend."
+        },
+        "options": [
+          {
+            "id": "peel-tape",
+            "label": {
+              "th": "แกะเทป อ่านให้จบ สักครั้งในชีวิต",
+              "en": "Peel off the tape. For once in your life, read to the end"
+            },
+            "next": "clause",
+            "reply": {
+              "say": {
+                "th": "ผมยังไม่เคยเห็นใครทำจริงๆ เลยครับ",
+                "en": "I’ve never seen anyone actually do it."
+              },
+              "who": "pi-doi"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "run-road",
+            "label": {
+              "th": "วิ่งตัดลงเขา อ่านไปวิ่งไป",
+              "en": "Run straight down the hill, reading as you go"
+            },
+            "next": "clause",
+            "reply": {
+              "say": {
+                "th": "ทางลัดยี่สิบบาท! ...เอาเถอะ ฟรี!",
+                "en": "Short cut, twenty baht! ...Oh, go on! It’s free!"
+              },
+              "who": "pi-doi"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "send-witness",
+            "label": {
+              "th": "พยาน! ไปขวางรถ!",
+              "en": "Witness! Go and stop that car!"
+            },
+            "next": "clause",
+            "reply": {
+              "say": {
+                "th": "หมาพยานวิ่งไปนอนกลางถนน อย่างเป็นทางการ",
+                "en": "Witness trots off and lies down in the middle of the road, in an official manner."
+              }
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "clause",
+      "name": {
+        "th": "โค้งแรก",
+        "en": "The first bend"
+      },
+      "backdrop": "backdrop.misty-mountain-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "\"ข้อสาม ถ้าฝ่ายใดไม่ได้แกล้ง ให้ฝ่ายนั้นขับรถกลับเงียบๆ และไม่ต้องบอกใคร\"",
+            "en": "“Clause three. If one of us is not pretending, that one shall drive home quietly, and tell nobody.”"
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "dawn",
+            "music": "quiet",
+            "shots": ["closer"],
+            "show": "prop.contract",
+            "ms": 6400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แกอ่านเหรอ",
+            "en": "...You read it?"
+          },
+          "who": "chin-fake-partner",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "chin-fake-partner",
+                "spot": "far-right"
+              }
+            ],
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่เคยมีใครอ่านถึงข้อสามเลยนะ ผมทำงานมาเจ็ดปี",
+            "en": "Nobody has ever got as far as a clause three. In seven years."
+          },
+          "who": "chin-fake-partner",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมคิดว่าสามวัน... ผมจะได้เก็บไว้ใช้นานๆ",
+            "en": "I thought, three days... I could make them last me quite a while."
+          },
+          "who": "chin-fake-partner",
+          "pose": "neutral",
+          "stage": {
+            "music": "romantic",
+            "stand": [
+              {
+                "who": "chin-fake-partner",
+                "spot": "right"
+              }
+            ],
+            "ms": 5000,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เครื่องยนต์ยังติดอยู่ เขายืนข้างรถ มือยังจับประตู",
+            "en": "The engine is still running. He stands beside the car with one hand on the door."
+          },
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ระยะห่างสามก้าว เขาไม่กล้าก้าวก่อน และไม่กล้าขึ้นรถ",
+          "en": "Three steps between you. He does not dare to take the first, and he does not dare to get in the car."
+        },
+        "options": [
+          {
+            "id": "clause-void",
+            "label": {
+              "th": "ข้อสามเป็นโมฆะ เพราะฝ่ายที่ไม่ได้แกล้ง มีสองฝ่าย",
+              "en": "Clause three is void. It says “one of us”. There are two"
+            },
+            "next": "road",
+            "reply": {
+              "say": {
+                "th": "...เป็นข้อโต้แย้งที่ดีที่สุดที่ผมเคยได้ยินในชีวิต",
+                "en": "...That is the finest legal argument I have ever heard."
+              },
+              "who": "chin-fake-partner",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "near": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "turn-off-engine",
+            "label": {
+              "th": "ดับเครื่องก่อน เปลืองน้ำมัน แล้วมากินข้าว",
+              "en": "Switch it off, you’re wasting petrol. Come and have breakfast"
+            },
+            "next": "road",
+            "reply": {
+              "say": {
+                "th": "(ดับเครื่อง) ...มีผักชีไหม",
+                "en": "(switches it off) ...Is there coriander?"
+              },
+              "who": "chin-fake-partner",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "let-him-go",
+            "label": {
+              "th": "ขอเวลาคิดหน่อยนะ... ขับรถดีๆ",
+              "en": "I need some time to think... Drive carefully"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ครับ... เงียบแบบไม่มีขนม ผมเข้าใจ",
+                "en": "Right... Without biscuits, then. I understand."
+              },
+              "who": "chin-fake-partner",
+              "pose": "neutral"
+            },
+            "change": {
+              "near": -2
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "chin-fake-partner",
+          "believed": {
+            "next": "road",
+            "reply": {
+              "say": {
+                "th": "(ดับเครื่อง) ...ช่วยพูดอีกที ช้าๆ ผมจะจด",
+                "en": "(switches off the engine) ...Would you say that again? Slowly. I want to write it down."
+              },
+              "who": "chin-fake-partner",
+              "pose": "roast-laugh"
+            }
+          },
+          "doubted": {
+            "next": "road",
+            "reply": {
+              "say": {
+                "th": "...แกไม่ต้องพูดเพราะสงสารผมก็ได้นะ",
+                "en": "...You needn’t say it because you’re sorry for me."
+              },
+              "who": "chin-fake-partner",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "road",
+      "name": {
+        "th": "อาหารเช้า ห้าเก้าอี้",
+        "en": "Breakfast, five chairs"
+      },
+      "backdrop": "backdrop.misty-mountain-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "แม่จัดโต๊ะไว้ห้าที่ คุณ ชิน หมอปัณณ์ แม่ แล้วก็อีกหนึ่ง",
+            "en": "Mum has laid the table for five. You, Chin, Dr Pan, Mum. And one more."
+          },
+          "stage": {
+            "cut": "page",
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "mom-orn",
+                "spot": "left"
+              },
+              {
+                "who": "chin-fake-partner",
+                "spot": "right"
+              }
+            ],
+            "card": {
+              "th": "วันที่สาม · 07:00 น.",
+              "en": "Day three · 7:00 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เกินมาหนึ่งที่ครับคุณแม่",
+            "en": "There’s one too many."
+          },
+          "who": "chin-fake-partner",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เผื่อ... หมา",
+            "en": "It’s for... the dog."
+          },
+          "who": "mom-orn",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "วิทยุดังซ่า \"ด่านล่างครับ ถนนเปิดแล้ว ถามว่า... ขึ้นไปได้หรือยัง\" แม่กดปิดเสียงแทบไม่ทัน",
+            "en": "The radio crackles. “Lower checkpoint. Road’s open. The question is... may he come up now?” Mum dives for the volume."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "static"
+              }
+            ],
+            "shots": ["closer"],
+            "music": "mystery",
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กินข้าวๆ เย็นหมดแล้ว",
+            "en": "Eat, eat! It’s getting cold!"
+          },
+          "who": "mom-orn",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แม่ตักไข่แดงให้ทุกคน ยกเว้นตัวเอง ตาแม่มองทางขึ้นดอย",
+          "en": "Mum gives everybody an egg except herself. She keeps looking at the road."
+        },
+        "options": [
+          {
+            "id": "talk-to-driver",
+            "label": {
+              "th": "พี่ดอย ขอวิทยุหน่อย ฉันอยากคุยกับคนขับรถ",
+              "en": "Brother Doi, may I have that radio? I’d like a word with the driver"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ลูก! ...ใจเย็นๆ นะ ...เขาหูตึงนิดนึงนะ ...พูดดีๆ นะ!",
+                "en": "Darling! ...Be calm! ...He’s a bit deaf! ...Be NICE!"
+              },
+              "who": "mom-orn",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "smile": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["doi-radio", "card-back"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "mum-directs",
+            "label": {
+              "th": "แม่อยากให้เราทำอะไร แม่กำกับเลย",
+              "en": "What would you like us to do, Mum? You direct"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(ลุกขึ้นทันที) จับมือ! แสงกำลังสวย!",
+                "en": "(on her feet at once) Hold hands! The light’s perfect!"
+              },
+              "who": "mom-orn",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "smile": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "new-contract",
+            "label": {
+              "th": "ชิน ขอปากกาหน่อย ด้ามที่ไม่มีปลอก",
+              "en": "Chin, lend me your pen. The one without a cap"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "หมึกมันหมดแล้ว... (ยื่นให้) แต่เอาเถอะ",
+                "en": "It’s got no ink... (gives it to you) But go on."
+              },
+              "who": "chin-fake-partner",
+              "pose": "roast-laugh"
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s02-romcom-love",
+  "cover": {
+    "who": "chin-fake-partner",
+    "backdrop": "backdrop.misty-mountain-cafe"
+  },
+  "endings": [
+    {
+      "id": "fifth-chair",
+      "title": {
+        "th": "เก้าอี้ตัวที่ห้า",
+        "en": "The Fifth Chair"
+      },
+      "text": {
+        "th": "ปลายสายเงียบไปนาน แล้วเสียงผู้ชายแก่ๆ ก็พูดว่า \"สวัสดีครับ ผมเป็นพ่อของหมอปัณณ์ ผมซ้อมมาแล้ว แต่ลืมหมดเลย\" สิบนาทีต่อมาเขาเดินขึ้นดอยมา หวีผมเปียกน้ำ หอบกระติกโกโก้ที่ไม่ใส่น้ำตาล เขากลัวคุณมากกว่าใครบนโลก",
+        "en": "There is a long silence. Then an elderly voice says, “Good morning. I’m Dr Pan’s father. I had practised this, and now I’ve forgotten all of it.” Ten minutes later he comes up the hill with wet-combed hair and a flask of cocoa with no sugar. There is nobody on earth he is more afraid of than you."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "ถามเขาได้ทุกข้อเลยนะลูก... แม่มีการ์ดห้าสิบใบ",
+            "en": "You may ask him anything you like, darling... I’ve got fifty cards."
+          },
+          "who": "mom-orn",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "chill",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "mom-orn",
+                "spot": "centre"
+              }
+            ],
+            "ms": 5000,
+            "voice": {
+              "tone": "shaky",
+              "sound": "laugh",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["talk-to-driver"]
+      },
+      "backdrop": "backdrop.misty-mountain-cafe"
+    },
+    {
+      "id": "drives-quietly",
+      "title": {
+        "th": "ตามสัญญา",
+        "en": "As Agreed"
+      },
+      "text": {
+        "th": "รถเขาลงเขาไปเงียบๆ ตามข้อสาม บ่ายนั้นคุณเจอกล่องข้าวในกระเป๋าตัวเอง ไข่แดงไม่สุกสองฟอง ไม่มีผักชีสักใบ เย็นนั้นเขาส่งข้อความมาเหมือนทุกวัน ไม่ได้พูดถึงดอย ไม่ได้พูดถึงหมอก คุณพิมพ์ตอบอยู่นาน แล้วลบ แล้วพิมพ์ใหม่",
+        "en": "His car goes down the mountain, quietly, as per clause three. That afternoon you find a lunch box in your bag: two runny yolks, and not one leaf of coriander. In the evening he writes, as he does every day. He does not mention the mountain. You type for a long time, delete it, and start again."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "ถึงบ้านแล้วครับ... อย่าลืมดูประตูอีกรอบก่อนนอน",
+            "en": "I’m home... Don’t forget to check the door again."
+          },
+          "who": "chin-fake-partner",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "sounds": [
+              {
+                "id": "message",
+                "power": "soft"
+              }
+            ],
+            "ms": 5000,
+            "voice": {
+              "tone": "soft",
+              "through": "phone",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["let-him-go"]
+      },
+      "backdrop": "backdrop.parents-living-room"
+    },
+    {
+      "id": "take-twelve",
+      "title": {
+        "th": "เทคที่สิบสอง",
+        "en": "Take Twelve"
+      },
+      "text": {
+        "th": "แม่กำกับจนถึงเที่ยง จับมือเทคที่หนึ่ง จับมือเทคที่เจ็ด หมอปัณณ์ได้บทต้นไม้ พี่ดอยคิดค่าสถานที่ หมาพยานได้บทนำ พอถึงเทคที่สิบสอง แม่ตะโกน \"คัต!\" แต่ไม่มีใครปล่อยมือ แม่เลยปล่อยให้กล้องเดินต่อ",
+        "en": "Mum directs until noon. Holding hands, take one. Holding hands, take seven. Dr Pan plays a tree. Doi charges a location fee. Witness has the lead. On the twelfth take Mum shouts “Cut!”, but nobody lets go. So she leaves the camera running."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณแม่ครับ... ต้นไม้ขอเข้าห้องน้ำครับ",
+            "en": "Excuse me... The tree needs the bathroom."
+          },
+          "who": "dr-pan",
+          "pose": "shocked-rage",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "stand": [
+              {
+                "who": "dr-pan",
+                "spot": "back-right"
+              }
+            ],
+            "ms": 4200,
+            "voice": {
+              "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["mum-directs"]
+      },
+      "backdrop": "backdrop.misty-mountain-cafe"
+    },
+    {
+      "id": "clause-four",
+      "title": {
+        "th": "ข้อสี่",
+        "en": "Clause Four"
+      },
+      "text": {
+        "th": "คุณกดปากกาที่ไม่มีหมึกลงใต้ข้อสาม มองไม่เห็นตัวหนังสือ แต่ลูบแล้วรู้สึกได้ ชินลูบอ่านทีละคำ สองรอบ แล้วไม่ยอมบอกใครว่าเขียนว่าอะไร แม่บอกว่าไม่อยากรู้ แล้วถามทุกสิบนาทีจนถึงกรุงเทพฯ",
+        "en": "You press the pen without ink into the paper, under clause three. You cannot see the words, but you can feel them. Chin reads them with his fingertip, twice, and won’t tell anyone what they say. Mum says she doesn’t want to know. She asks every ten minutes, all the way to Bangkok."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้อสี่ผมไม่มีข้อแก้ไข... ครับ",
+            "en": "I have no amendments to clause four... None."
+          },
+          "who": "chin-fake-partner",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "romantic",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "chin-fake-partner",
+                "spot": "near"
+              }
+            ],
+            "ms": 4600,
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "near",
+            "min": 10
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.misty-mountain-cafe"
+    },
+    {
+      "id": "three-more-days",
+      "title": {
+        "th": "ต่อสัญญา",
+        "en": "Extension"
+      },
+      "text": {
+        "th": "ไม่มีใครกล้าพูดก่อน ชินเลยเสนอให้ต่อสัญญาอีกสามวัน \"เผื่อแม่สงสัย\" แล้วก็ต่ออีกสามวัน แล้วก็อีก ผ่านไปสี่เดือน คุณมีสัญญาอยู่สี่สิบฉบับ แม่เก็บไว้ในสมุดชมพู เขียนหน้าปกใหม่ว่า \"คดีที่ 1 (ปิดแล้ว รอเด็กๆ รู้ตัว)\"",
+        "en": "Neither of you dares to say it first. So Chin suggests three more days, “in case your mum suspects”. Then three more. And three more. Four months later there are forty contracts. Mum keeps them in the pink notebook. The new cover says: “Case no. 1 (closed; waiting for the two of them to notice)”."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ฉบับที่สี่สิบเอ็ด... ข้าวมันไก่ขึ้นราคาแล้วนะ",
+            "en": "Number forty-one... You know chicken rice has gone up?"
+          },
+          "who": "chin-fake-partner",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "playful",
+            "stand": [
+              {
+                "who": "chin-fake-partner",
+                "spot": "right"
+              }
+            ],
+            "ms": 4400,
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.parents-living-room"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "หมอก",
+        "en": "fog"
+      },
+      {
+        "th": "โกโก้",
+        "en": "cocoa"
+      },
+      {
+        "th": "กองไฟ",
+        "en": "campfire"
+      },
+      {
+        "th": "ผ้าพันคอ",
+        "en": "scarf"
+      },
+      {
+        "th": "ละคร",
+        "en": "drama"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ปลอม",
+        "en": "fake"
+      },
+      {
+        "th": "สัญญา",
+        "en": "contract"
+      },
+      {
+        "th": "จ้าง",
+        "en": "hire"
+      },
+      {
+        "th": "แกล้ง",
+        "en": "pretend"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "fifth-chair": {
+      "th": "มีคนถามว่าแม่หนาวไหม ทุกชั่วโมง ลองฟังให้ดีว่าใคร",
+      "en": "Every hour somebody asks if Mum is warm enough. Listen for who it is"
+    },
+    "drives-quietly": {
+      "th": "ขอเวลาคิด ในตอนที่เขาคิดมาสิบปีแล้ว",
+      "en": "Ask for time to think, from somebody who has been thinking for ten years"
+    },
+    "take-twelve": {
+      "th": "ให้คนที่ดูละครมาสามร้อยเรื่องได้ทำเองสักเรื่อง",
+      "en": "Three hundred dramas, and she has never made one herself"
+    },
+    "clause-four": {
+      "th": "เดินเข้าไปหาเขาบ่อยกว่าที่สัญญาอนุญาต",
+      "en": "Get closer than the contract allows, and then closer again"
+    },
+    "three-more-days": {
+      "th": "อ่านครบทุกข้อแล้ว แต่ยังไม่กล้าพูดออกมา",
+      "en": "You have read every clause, and still can’t quite say it"
+    }
+  },
+  "leadsTo": {
+    "id": "s08-wedding-imaginary-fiance",
+    "line": {
+      "th": "ป้าวรรณีส่งการ์ดเชิญงานแต่งมา ในช่อง \"ผู้ติดตาม\" ป้าเขียนมาให้เสร็จแล้วว่า \"นักบิน\" คุณไม่เคยรู้จักนักบินสักคน",
+      "en": "A wedding invitation comes from Auntie Wannee. Under “Guest of” she has already filled in “the pilot”. You have never met a pilot in your life"
+    }
+  }
+}

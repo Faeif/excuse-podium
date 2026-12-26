@@ -1,0 +1,3039 @@
+{
+  "title": {
+    "th": "กองกลางไม่ตรงบัญชี",
+    "en": "The Kitty Doesn’t Add Up"
+  },
+  "tagline": {
+    "th": "สี่คน หนึ่งกองกลาง เงินไม่ตรงอยู่ 10,500 บาท",
+    "en": "Four friends, one kitty, and it is out by 10,500 baht"
+  },
+  "synopsis": {
+    "th": "คุณเป็นเหรัญญิกทริปทะเล เงินกองกลางหายไป 3,420 บาท เพราะตุ๊กตาหนึ่งตัวตอนตีสอง คืนนี้บนรถไฟ เพื่อนขอดูสมุดบัญชี ทีละบรรทัด",
+    "en": "You’re the treasurer of the beach trip. 3,420 baht went on a doll, at two in the morning. Tonight, on the train, your friends would like to see the book. One line at a time."
+  },
+  "mood": "heart",
+  "cast": [
+    {
+      "id": "leader-new",
+      "name": {
+        "th": "นิว หัวหน้าทริป",
+        "en": "New, Head of Trip"
+      },
+      "portrait": "cast.office-meeting.hr-head.neutral",
+      "about": {
+        "th": "วางแผนทริปเป็นตาราง พิมพ์บัตรห้อยคอให้เพื่อนทุกคน พูดเป็นช่องและคอลัมน์ ไม่เคยคำนวณพลาด ตามที่เธอบอก",
+        "en": "Plans holidays as spreadsheets and prints lanyards for her friends. Talks in cells and columns. Has never got a sum wrong, or so she says"
+      },
+      "secret": {
+        "th": "จองตั๋วผิดวัน แล้วแอบแก้โดยไม่บอกใคร",
+        "en": "Booked the tickets for the wrong day, and mended it without telling anyone"
+      }
+    },
+    {
+      "id": "ally-sun",
+      "name": {
+        "th": "ซัน เตียงบน",
+        "en": "Sun, Upper Berth"
+      },
+      "portrait": "avatar.u2-sleepy",
+      "about": {
+        "th": "หลับได้ทุกที่ หาวกลางประโยค ละเมอเป็นเรื่องเป็นราว ไม่เคยเถียงใคร",
+        "en": "Can sleep anywhere, yawns in mid-sentence, talks in his sleep at some length. Has never argued with anybody"
+      },
+      "secret": {
+        "th": "ไม่ได้หลับ ฟังทุกคนอยู่ตลอด เพราะอยากจำเสียงไว้",
+        "en": "Is not asleep. He is listening to them all, because he wants to remember their voices"
+      }
+    },
+    {
+      "id": "gossip-kaemboom",
+      "name": {
+        "th": "แก้มบุ๋ม ผู้ตรวจบัญชี",
+        "en": "Kaemboom the Auditor"
+      },
+      "portrait": "cast.rooftop-mookata.mind.neutral",
+      "about": {
+        "th": "เสียงหวาน ตัวเลขแม่นทุกสตางค์ ขึ้นต้นว่า \"แค่สงสัยนะ\" ก่อนประโยคที่น่ากลัวที่สุด",
+        "en": "A voice like syrup, and a memory for every last baht. Begins her most frightening sentences with “just wondering”"
+      },
+      "secret": {
+        "th": "เคยยืมกองกลางไปห้าร้อย ซื้อขนตาปลอม",
+        "en": "Once borrowed five hundred from the kitty, for false eyelashes"
+      }
+    },
+    {
+      "id": "dao-dining",
+      "name": {
+        "th": "พี่เต๋า รถเสบียง",
+        "en": "Tao from the Dining Car"
+      },
+      "portrait": "character.gen-4c5c4c",
+      "about": {
+        "th": "ตื่นเต็มตาตลอดเวลา กาแฟอยู่ในมือเสมอ จำได้ทุกคนว่าใครค้างค่าขนมจีบ",
+        "en": "Always wide awake, coffee always in hand. Remembers everyone who ever owed him for dumplings"
+      },
+      "secret": {
+        "th": "ปีที่แล้วเห็นพวกคุณหัวเราะกันจนรถเสบียงปิดไม่ลง เลยไม่ทวงเงิน",
+        "en": "Last year you four laughed so much that he could not bring himself to close, or to ask for his money"
+      }
+    },
+    {
+      "id": "mae-saeng",
+      "name": {
+        "th": "แม่แสง บังกะโล",
+        "en": "Mae Saeng of the Bungalows"
+      },
+      "portrait": "cast.case.janitor.neutral",
+      "about": {
+        "th": "เจ้าของบังกะโลหกหลังริมหาด พูดน้อย ถูพื้นตลอดเวลาที่คิดเรื่องอื่น",
+        "en": "Owns six bungalows on the beach. Says little, and mops whenever she is thinking of something else"
+      },
+      "secret": {
+        "th": "ไม่เคยขอให้ลูกกลับมา",
+        "en": "Never asked him to come back"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "fund",
+      "label": {
+        "th": "ความเชื่อใจในกองกลาง",
+        "en": "Trust in the kitty"
+      },
+      "start": 2,
+      "goal": 8,
+      "look": "money",
+      "about": {
+        "th": "ขึ้นเมื่อบอกเรื่องเงินตรงๆ ลงเมื่อผลัดไป",
+        "en": "Rises when you are straight about the money, falls when you stall"
+      }
+    },
+    {
+      "id": "hear",
+      "label": {
+        "th": "ฟังคนที่ไม่พูด",
+        "en": "Hearing the quiet one"
+      },
+      "start": 0,
+      "goal": 8,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อเห็นคนที่เงียบที่สุดในกลุ่ม",
+        "en": "Rises when you notice the quietest friend"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "red-cell",
+      "name": {
+        "th": "บรรทัดที่ 1 ค่าที่พัก",
+        "en": "Line 1: accommodation"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุกคนใส่บัตรห้อยคอด้วย ขอบคุณค่ะ ทริปทะเลครั้งที่หก เข้าวาระ",
+            "en": "Lanyards on, please, thank you. Sixth annual beach trip. To business."
+          },
+          "who": "leader-new",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "horn"
+              },
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "leader-new",
+                "spot": "centre"
+              }
+            ],
+            "card": {
+              "th": "สถานีที่ 1 · 18:40 น.",
+              "en": "Station 1 · 18:40"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ช่องตั๋ว เขียว ช่องอาหาร เขียว ช่องที่พัก... แดง",
+            "en": "Tickets, green. Food, green. Accommodation... red."
+          },
+          "who": "leader-new",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "serious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จากเตียงบน) ...แดงก็สวยดี... คร่อก",
+            "en": "(from the upper berth) ...Red’s nice... zzz."
+          },
+          "who": "ally-sun",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-sun",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "sound": "yawn",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เหรัญญิก ใบจองที่พักอยู่ไหนคะ",
+            "en": "Treasurer. Where is the booking?"
+          },
+          "who": "leader-new",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "stand": [
+              {
+                "who": "leader-new",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "gap": "long",
+              "tone": "stern"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "สมุดบัญชีอยู่บนตักคุณ บรรทัดแรกว่างเปล่า นิวถือปากกาสีเขียวรอ",
+          "en": "The cash book is in your lap. Line one is empty. New is waiting with a green pen."
+        },
+        "options": [
+          {
+            "id": "surprise-place",
+            "label": {
+              "th": "ที่พักเป็นเซอร์ไพรส์ แม้แต่ฉันก็ยังไม่รู้",
+              "en": "It’s a surprise. Even I don’t know yet"
+            },
+            "next": "toy-shop",
+            "reply": {
+              "say": {
+                "th": "...ฉันไม่มีช่องสำหรับเซอร์ไพรส์",
+                "en": "...I haven’t got a column for surprises."
+              },
+              "who": "leader-new",
+              "pose": "neutral"
+            },
+            "change": {
+              "fund": -1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "sea-is-room",
+            "label": {
+              "th": "ทะเลกว้างขนาดนั้น มันจะเต็มได้ยังไง",
+              "en": "It’s the sea. How can it be full?"
+            },
+            "next": "toy-shop",
+            "reply": {
+              "say": {
+                "th": "แค่สงสัยนะ ...เราจะนอนในน้ำเหรอ",
+                "en": "Just wondering... are we sleeping in it?"
+              },
+              "who": "gossip-kaemboom",
+              "pose": "roast-laugh"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "not-yet",
+            "label": {
+              "th": "ยังไม่ได้จอง ฉันมีเหตุผล แต่มันหน้างงมาก",
+              "en": "I haven’t booked. There’s a reason, but it has a very puzzled face"
+            },
+            "next": "toy-shop",
+            "reply": {
+              "say": {
+                "th": "...เหตุผลมีหน้าด้วยเหรอ",
+                "en": "...Your reason has a face?"
+              },
+              "who": "leader-new",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "fund": 2
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "leader-new",
+          "believed": {
+            "next": "toy-shop",
+            "reply": {
+              "say": {
+                "th": "ฉันให้สีเหลือง ...สีเหลืองแปลว่าฉันเชื่อ แต่ฉันนอนไม่หลับ",
+                "en": "I’m giving it yellow. ...Yellow means I believe you, but I won’t sleep."
+              },
+              "who": "leader-new",
+              "pose": "neutral"
+            },
+            "change": {
+              "fund": 1
+            }
+          },
+          "doubted": {
+            "next": "toy-shop",
+            "reply": {
+              "say": {
+                "th": "แดงเข้มค่ะ เพิ่งสร้างสีใหม่ให้เลย",
+                "en": "Dark red. I’ve just created the colour for you."
+              },
+              "who": "leader-new",
+              "pose": "neutral"
+            },
+            "change": {
+              "fund": -1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "cash-book",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดบัญชีกองกลาง",
+            "en": "The cash book"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "รายรับ 4 คน คนละ 3,000 รวม 12,000 รายจ่าย: \"ของจำเป็น 3,420\" ลายมือคุณ เบี้ยวมาก เขียนตอนตีสอง",
+            "en": "In: four people, 3,000 each, 12,000. Out: “Essentials, 3,420”, in your handwriting, very wobbly, at two in the morning"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "toy-shop",
+      "name": {
+        "th": "บรรทัดที่ 2 ของจำเป็น",
+        "en": "Line 2: essentials"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "แค่สงสัยนะ ...สามพันสี่ร้อยยี่สิบบาท ร้าน \"โลกตุ๊กตา\" ตีสองสิบเอ็ดนาที",
+            "en": "Just wondering. ...Three thousand, four hundred and twenty baht. “Dolly World”. Eleven minutes past two in the morning."
+          },
+          "who": "gossip-kaemboom",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "gossip-kaemboom",
+                "spot": "centre"
+              },
+              {
+                "who": "leader-new",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ชื่อร้านมันหลอก ข้างในขายที่พัก",
+            "en": "The name’s misleading. They do rooms."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ละเมอ) ตุ๊กตา... มาส่งวันพุธ... หน้ามันเหมือนฉันเลย",
+            "en": "(in his sleep) The doll... came on Wednesday... looks just like me."
+          },
+          "who": "ally-sun",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-sun",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "sound": "yawn",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทั้งตู้เงียบ เหลือแต่เสียงล้อรถไฟ ถามซ้ำๆ ว่า จริงเหรอ จริงเหรอ จริงเหรอ",
+            "en": "Nobody speaks. There are only the wheels, asking over and over: did you, did you, did you."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แก้มบุ๋มดูดชานมช้าๆ ตาไม่กะพริบ",
+          "en": "Kaemboom sips her bubble tea without blinking."
+        },
+        "options": [
+          {
+            "id": "investment",
+            "label": {
+              "th": "มันเป็นรุ่นลิมิเต็ด ถือเป็นการลงทุนของกลุ่ม",
+              "en": "It’s a limited edition. Think of it as a group investment"
+            },
+            "next": "dumplings",
+            "reply": {
+              "say": {
+                "th": "ผลตอบแทนกี่เปอร์เซ็นต์จ๊ะ",
+                "en": "And what’s the yield, sweetie?"
+              },
+              "who": "gossip-kaemboom",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "sun-pressed",
+            "label": {
+              "th": "ซันเป็นคนบอกให้กด",
+              "en": "Sun told me to press the button"
+            },
+            "next": "dumplings",
+            "reply": {
+              "say": {
+                "th": "(ละเมอชัดมาก) ...จริง",
+                "en": "(very clearly, asleep) ...True."
+              },
+              "who": "ally-sun",
+              "pose": "neutral"
+            },
+            "change": {
+              "hear": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "couldnt-help",
+            "label": {
+              "th": "ตอนนั้นมันมองฉันเหมือนมันรู้จักพวกเรา",
+              "en": "It looked at me as if it knew us"
+            },
+            "next": "dumplings",
+            "reply": {
+              "say": {
+                "th": "...ช่องหมายเหตุไม่พอเขียนแล้วค่ะ",
+                "en": "...The “notes” column isn’t big enough for this."
+              },
+              "who": "leader-new",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "fund": 1
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "gossip-kaemboom",
+          "believed": {
+            "next": "dumplings",
+            "reply": {
+              "say": {
+                "th": "โอเค ...แต่ฉันเก็บสลิปไว้นะ เผื่อสงสัยอีก",
+                "en": "All right. ...I’m keeping the slip, though. In case I wonder again."
+              },
+              "who": "gossip-kaemboom",
+              "pose": "neutral"
+            },
+            "change": {
+              "fund": 1
+            }
+          },
+          "doubted": {
+            "next": "dumplings",
+            "reply": {
+              "say": {
+                "th": "แค่สงสัยเพิ่มขึ้นอีกนิดนึงนะจ๊ะ",
+                "en": "Just wondering a tiny bit more now, sweetie."
+              },
+              "who": "gossip-kaemboom",
+              "pose": "neutral"
+            },
+            "change": {
+              "fund": -1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dumplings",
+      "name": {
+        "th": "บรรทัดที่ 3 ขนมจีบ",
+        "en": "Line 3: dumplings"
+      },
+      "backdrop": "backdrop.night-train",
+      "lines": [
+        {
+          "say": {
+            "th": "ขนมจีบร้อนๆ ครับ! ...อ้าว สี่คนนี้! ปีที่แล้วค้างผมแปดสิบบาท!",
+            "en": "Hot dumplings! ...Oh, it’s you four! You owe me eighty baht from last year!"
+          },
+          "who": "dao-dining",
+          "pose": "roast-laugh",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "playful",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "dao-dining",
+                "spot": "centre"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "door"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "card": {
+              "th": "สถานีที่ 2 · 20:15 น.",
+              "en": "Station 2 · 20:15"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เป็นไปไม่ได้ค่ะ ปีที่แล้วช่องอาหารเขียวหมด",
+            "en": "Impossible. Last year’s food column was all green."
+          },
+          "who": "leader-new",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "leader-new",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนที่ง่วงๆ บอกว่า \"ปีหน้าเดี๋ยวมาจ่ายเอง\" ...ปีนี้แกเดินมาจ่ายตั้งแต่ขึ้นรถเลยครับ จ่ายเผื่อด้วย",
+            "en": "The sleepy one said, “I’ll pay you next year.” ...And this year he came the minute he got on. Paid extra, too."
+          },
+          "who": "dao-dining",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เผื่ออะไร",
+            "en": "Extra for what?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เผื่อปีต่อๆ ไปมั้งครับ ผมก็งง",
+            "en": "For the years after, I suppose. I didn’t get it either."
+          },
+          "who": "dao-dining",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ],
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พี่เต๋ายื่นขนมจีบมาสี่ไม้ แก้มบุ๋มดึงแขนเสื้อคุณ ตาเหลือบไปทางท้ายตู้",
+          "en": "Tao hands over four skewers. Kaemboom tugs at your sleeve, with a glance at the end of the carriage."
+        },
+        "options": [
+          {
+            "id": "go-kaem",
+            "label": {
+              "th": "ไปคุยท้ายตู้กับแก้มบุ๋ม ...ฉันพร้อมรับโทษ",
+              "en": "Go to the end of the carriage with Kaemboom. ...I’m ready for my sentence"
+            },
+            "next": "eyelashes",
+            "reply": {
+              "say": {
+                "th": "ชู่ว์ อย่าให้นิวได้ยิน",
+                "en": "Shh. Don’t let New hear."
+              },
+              "who": "gossip-kaemboom",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "go-sun",
+            "label": {
+              "th": "เอาขนมจีบขึ้นไปให้คนละเมอ",
+              "en": "Take the sleep-talker his dumplings"
+            },
+            "next": "upper-berth",
+            "reply": {
+              "say": {
+                "th": "แกไม่กินนะครับ แกขอแค่กลิ่น บอกว่าจะจำ",
+                "en": "He won’t eat them. He just wanted to smell them. Said he’d like to remember it."
+              },
+              "who": "dao-dining",
+              "pose": "neutral"
+            },
+            "change": {
+              "hear": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "coffee-new",
+            "label": {
+              "th": "กาแฟให้นิวหนึ่งแก้ว เข้มๆ คืนนี้ยาว",
+              "en": "One coffee for New. Strong. It’s going to be a long night"
+            },
+            "next": "eyelashes",
+            "reply": {
+              "say": {
+                "th": "...ลงบัญชีด้วยนะ",
+                "en": "...Put it in the book."
+              },
+              "who": "leader-new",
+              "pose": "neutral"
+            },
+            "change": {
+              "fund": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "tao-tab",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "สมุดเชื่อของพี่เต๋า",
+            "en": "Tao’s tab"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "\"ซัน: จ่ายแล้ว 80 · จ่ายล่วงหน้า ปีหน้า 80 · ปีถัดไป 80 · ปีถัดไปอีก 80\"",
+            "en": "“Sun: paid 80. Paid ahead: next year, 80. The year after, 80. The year after that, 80.”"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "eyelashes",
+      "name": {
+        "th": "บรรทัดที่ไม่มีในสมุด",
+        "en": "A line that isn’t in the book"
+      },
+      "backdrop": "backdrop.night-train",
+      "lines": [
+        {
+          "say": {
+            "th": "(เสียงหวานหายไป) แกรู้แล้วใช่ไหม แกถึงทำหน้าแบบนั้นมาทั้งคืน",
+            "en": "(the syrup is gone) You know, don’t you? That’s why you’ve had that face on all evening."
+          },
+          "who": "gossip-kaemboom",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "none",
+            "music": "mystery",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "gossip-kaemboom",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...รู้ (ไม่รู้)",
+            "en": "...I know. (You don’t.)"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห้าร้อยเอง! ขนตาปลอม! งานแต่งพี่สาว! ฉันใส่คืนพันนึงเลยนะ ฉันนอนไม่หลับมาเจ็ดเดือน!",
+            "en": "It was only five hundred! For eyelashes! My sister’s wedding! I put a thousand back! I haven’t slept for seven months!"
+          },
+          "who": "gossip-kaemboom",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [
+              {
+                "id": "tremble"
+              }
+            ],
+            "voice": {
+              "tone": "fast",
+              "sound": "sob",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขนตาข้างหนึ่งค่อยๆ หลุด แล้วเกาะอยู่บนแก้วชานม",
+            "en": "One of the eyelashes slowly comes loose, and settles on her bubble tea."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แก้มบุ๋มมองคุณเหมือนมองผู้พิพากษา",
+          "en": "Kaemboom looks at you as if you were a judge."
+        },
+        "options": [
+          {
+            "id": "me-too-3420",
+            "label": {
+              "th": "แก ...ฉันสามพันสี่",
+              "en": "Mate... I’m at three thousand four hundred"
+            },
+            "next": "lump",
+            "reply": {
+              "say": {
+                "th": "(กอดคุณแน่นมาก) ขอบคุณที่แย่กว่าฉัน",
+                "en": "(hugs you very hard) Thank you for being worse than me."
+              },
+              "who": "gossip-kaemboom",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "fund": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "forgive-lash",
+            "label": {
+              "th": "สวยไหม วันนั้น",
+              "en": "Did they look nice, that day?"
+            },
+            "next": "lump",
+            "reply": {
+              "say": {
+                "th": "...หลุดตอนโยนช่อดอกไม้",
+                "en": "...They came off when she threw the bouquet."
+              },
+              "who": "gossip-kaemboom",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "fund": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "use-it",
+            "label": {
+              "th": "งั้นคืนนี้แกเลิกสงสัยฉันสักสองชั่วโมง",
+              "en": "Then you’ll stop wondering about me for two hours"
+            },
+            "next": "lump",
+            "reply": {
+              "say": {
+                "th": "ชั่วโมงครึ่ง",
+                "en": "An hour and a half."
+              },
+              "who": "gossip-kaemboom",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "upper-berth",
+      "name": {
+        "th": "เตียงบน",
+        "en": "The upper berth"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณปีนขึ้นไป ซันขยับให้ครึ่งเตียง ข้างหลังเขามีอะไรก้อนใหญ่อยู่ใต้ผ้าห่ม",
+            "en": "You climb up. Sun gives you half the berth. Behind him there is a large lump under the blanket."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "ally-sun",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อย่าดัง ...เขาหลับ",
+            "en": "Shh. ...He’s asleep."
+          },
+          "who": "ally-sun",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใครหลับ",
+            "en": "Who is?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เปิดผ้าห่มนิดเดียว) ...ของจำเป็น",
+            "en": "(lifts a corner of the blanket) ...Essentials."
+          },
+          "who": "ally-sun",
+          "pose": "neutral",
+          "stage": {
+            "show": "prop.doll",
+            "sounds": [
+              {
+                "id": "trombone",
+                "at": 0.8
+              }
+            ],
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มาส่งที่บ้านฉันวันพุธ ...เราซ้อมนั่งข้างกันมาสามวันแล้ว",
+            "en": "It came to my place on Wednesday. ...We’ve been practising sitting next to each other."
+          },
+          "who": "ally-sun",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "slow",
+              "sound": "yawn",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ตุ๊กตาหน้างงตัวเท่าเด็กห้าขวบ ใส่บัตรห้อยคอของนิวแล้วเรียบร้อย",
+          "en": "The puzzled-faced doll is the size of a five-year-old. It is already wearing one of New’s lanyards."
+        },
+        "options": [
+          {
+            "id": "practise-why",
+            "label": {
+              "th": "ซ้อมนั่งทำไม",
+              "en": "Practising for what?"
+            },
+            "next": "lump",
+            "reply": {
+              "say": {
+                "th": "...เผื่อมีที่ว่าง",
+                "en": "...In case there’s an empty seat."
+              },
+              "who": "ally-sun",
+              "pose": "neutral"
+            },
+            "change": {
+              "hear": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "looks-like-you",
+            "label": {
+              "th": "มันเหมือนแกจริงๆ ด้วย ตอนตื่น",
+              "en": "It does look like you. When you’re awake"
+            },
+            "next": "lump",
+            "reply": {
+              "say": {
+                "th": "ใช่ไหม ...ฉันเลยบอกให้แกกด",
+                "en": "Doesn’t it? ...That’s why I told you to press it."
+              },
+              "who": "ally-sun",
+              "pose": "neutral"
+            },
+            "change": {
+              "hear": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "hide-it",
+            "label": {
+              "th": "ถ้านิวเห็น เราตายทั้งสาม",
+              "en": "If New sees this, all three of us are dead"
+            },
+            "next": "lump",
+            "reply": {
+              "say": {
+                "th": "เขาหายใจไม่เป็นอยู่แล้ว ...ได้เปรียบ",
+                "en": "He doesn’t breathe anyway. ...He’s ahead."
+              },
+              "who": "ally-sun",
+              "pose": "neutral"
+            },
+            "change": {
+              "fund": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lump",
+      "name": {
+        "th": "ผู้โดยสารคนที่ห้า",
+        "en": "The fifth passenger"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "(ถือกาแฟเดินกลับมา หยุด) ...ทำไมบนเตียงซันมีสี่ขา",
+            "en": "(comes back with her coffee, and stops) ...Why are there four legs on Sun’s berth?"
+          },
+          "who": "leader-new",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "night",
+            "music": "tense",
+            "stand": [
+              {
+                "who": "leader-new",
+                "spot": "centre"
+              },
+              {
+                "who": "ally-sun",
+                "spot": "back-left"
+              }
+            ],
+            "shots": ["drop"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ละเมอ) สองขานั้น... ญาติ",
+            "en": "(in his sleep) Two of them... are my cousin."
+          },
+          "who": "ally-sun",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "slow",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สวัสดีครับน้อง! กาแฟไหม! ...น้องเขาไม่ค่อยพูดนะครับ",
+            "en": "Hello there! Coffee? ...Quiet sort of chap, isn’t he?"
+          },
+          "who": "dao-dining",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "dao-dining",
+                "spot": "right"
+              }
+            ],
+            "music": "playful",
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตุ๊กตาค่อยๆ เอนตัว แล้วร่วงลงมานั่งตักนิวพอดี หน้างงมองหน้าโกรธ",
+            "en": "Slowly the doll tips over, and lands sitting in New’s lap. A puzzled face looks up at a furious one."
+          },
+          "stage": {
+            "shots": ["sway"],
+            "show": "prop.doll",
+            "sounds": [
+              {
+                "id": "slam",
+                "at": 0.5
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "leader-new",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.55,
+                    "x": 0,
+                    "y": 0,
+                    "size": 94,
+                    "tilt": -4
+                  },
+                  {
+                    "at": 0.8,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100,
+                    "tilt": 0
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "...สามพันสี่ร้อยยี่สิบ",
+            "en": "...Three thousand, four hundred and twenty."
+          },
+          "who": "leader-new",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "นิวไม่ได้ผลักมันออก เธอจัดบัตรห้อยคอให้มันตรง แล้วเงยหน้ามองคุณ",
+          "en": "New doesn’t push it away. She straightens its lanyard, and then looks up at you."
+        },
+        "options": [
+          {
+            "id": "introduce",
+            "label": {
+              "th": "นี่น้องงง ช่องตำแหน่ง \"ขวัญกำลังใจ\"",
+              "en": "This is Ngong. Position: morale"
+            },
+            "next": "count",
+            "reply": {
+              "say": {
+                "th": "...ทำไมมันนั่งหลังตรงกว่าพวกแกทุกคน",
+                "en": "...Why has it got better posture than any of you?"
+              },
+              "who": "leader-new",
+              "pose": "neutral"
+            },
+            "change": {
+              "fund": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "take-blame",
+            "label": {
+              "th": "ฉันเอาเงินกองกลางไปซื้อเอง ฉันคนเดียว",
+              "en": "I took it from the kitty. Just me"
+            },
+            "next": "count",
+            "reply": {
+              "say": {
+                "th": "(ไม่ละเมอแล้ว) ...สองคน",
+                "en": "(not asleep at all) ...Two of us."
+              },
+              "who": "ally-sun",
+              "pose": "neutral"
+            },
+            "change": {
+              "fund": 2,
+              "hear": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "return-policy",
+            "label": {
+              "th": "คืนได้ภายในเจ็ดวัน ...วันนี้วันที่สามสิบ",
+              "en": "It can be returned within seven days. ...This is day thirty"
+            },
+            "next": "count",
+            "reply": {
+              "say": {
+                "th": "สามสิบเอ็ดจ้ะ",
+                "en": "Thirty-one, sweetie."
+              },
+              "who": "gossip-kaemboom",
+              "pose": "neutral"
+            },
+            "change": {
+              "fund": -1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "sun-bag",
+          "asset": "prop.backpack",
+          "name": {
+            "th": "กระเป๋าของซัน",
+            "en": "Sun’s bag"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 12,
+          "note": {
+            "th": "สำหรับทริปสามวัน: หม้อหุงข้าว ผ้าห่ม รูปถ่ายทริปห้าปีใส่กรอบครบทุกปี และรองเท้าอีกหกคู่",
+            "en": "For a three-day trip: a rice cooker, a quilt, five framed photos, one from every trip so far, and six more pairs of shoes"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "name": {
+        "th": "บรรทัดที่ 4 ยอดคงเหลือ",
+        "en": "Line 4: balance"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "นับเงินค่ะ ตรงนี้ เดี๋ยวนี้ ทุกบาท ควรเหลือแปดพันห้าร้อยแปดสิบ",
+            "en": "We count it. Here, now, every baht. There ought to be eight thousand, five hundred and eighty."
+          },
+          "who": "leader-new",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "coin"
+              },
+              {
+                "id": "coin",
+                "at": 0.4
+              }
+            ],
+            "stand": [
+              {
+                "who": "leader-new",
+                "spot": "centre"
+              },
+              {
+                "who": "gossip-kaemboom",
+                "spot": "right"
+              },
+              {
+                "who": "ally-sun",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            },
+            "card": {
+              "th": "สถานีที่ 3 · 22:50 น.",
+              "en": "Station 3 · 22:50"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณเทถุงเงินลงบนโต๊ะ แก้มบุ๋มกลั้นหายใจ นิวก็กลั้นหายใจ แปลกดี",
+            "en": "You empty the bag on to the table. Kaemboom is holding her breath. So, oddly, is New."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หมื่นห้า... หมื่นเจ็ด... หมื่นเก้าพันแปดสิบ",
+            "en": "Fifteen thousand... seventeen... nineteen thousand and eighty."
+          },
+          "who": "leader-new",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "drumroll"
+              }
+            ],
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แค่สงสัยนะ ...เงินหาย มันควรน้อยลงไม่ใช่เหรอ",
+            "en": "Just wondering. ...When money’s missing, isn’t there usually less of it?"
+          },
+          "who": "gossip-kaemboom",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [],
+            "sounds": [
+              {
+                "id": "gong",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "curious",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เกินมา... หมื่นห้าร้อย",
+            "en": "We’re over... by ten thousand five hundred."
+          },
+          "who": "leader-new",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทุกคนมองเงินบนโต๊ะเหมือนมันเป็นงู",
+          "en": "They all look at the money on the table as if it were a snake."
+        },
+        "options": [
+          {
+            "id": "great-treasurer",
+            "label": {
+              "th": "ฉันเป็นเหรัญญิกที่เก่งมาก ชัดเจน",
+              "en": "Clearly I’m an outstanding treasurer"
+            },
+            "next": "confessions",
+            "reply": {
+              "say": {
+                "th": "เก่งแบบนี้เขาเรียกฟอกเงินค่ะ",
+                "en": "That’s not outstanding. That’s laundering."
+              },
+              "who": "leader-new",
+              "pose": "neutral"
+            },
+            "change": {
+              "fund": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "who-put",
+            "label": {
+              "th": "ใครใส่เข้ามา",
+              "en": "Who’s been putting it in?"
+            },
+            "next": "confessions",
+            "reply": {
+              "say": {
+                "th": "(ยกมือครึ่งเดียว) ...แค่ห้าร้อย",
+                "en": "(half raises her hand) ...Only five hundred."
+              },
+              "who": "gossip-kaemboom",
+              "pose": "neutral"
+            },
+            "change": {
+              "hear": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "new-breath",
+            "label": {
+              "th": "นิว ...เมื่อกี้แกกลั้นหายใจทำไม",
+              "en": "New... why were you holding your breath?"
+            },
+            "next": "confessions",
+            "reply": {
+              "say": {
+                "th": "ฉัน... ฝึกปอด",
+                "en": "I was... exercising my lungs."
+              },
+              "who": "leader-new",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "hear": 1
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "confessions",
+      "name": {
+        "th": "ช่องหมายเหตุ",
+        "en": "Notes"
+      },
+      "backdrop": "backdrop.sleeper-train",
+      "lines": [
+        {
+          "say": {
+            "th": "(ถอดบัตรห้อยคอวางลง) ฉันจองตั๋วผิดวัน เดือนมีนา ...เอาไปพันนึงเปลี่ยนตั๋ว แล้วใส่คืนสองพัน",
+            "en": "(takes off her lanyard, and lays it down) I booked the tickets for the wrong day. In March. ...I took a thousand to change them, and put two thousand back."
+          },
+          "who": "leader-new",
+          "pose": "facepalm-done",
+          "stage": {
+            "cut": "none",
+            "music": "playful",
+            "stand": [
+              {
+                "who": "leader-new",
+                "spot": "centre"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แก? ผิด? แกน่ะเหรอ?",
+            "en": "You? Wrong? YOU?"
+          },
+          "who": "gossip-kaemboom",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-kaemboom",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "gap": "quick",
+              "tone": "surprised"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันสร้างช่องลับไว้ช่องหนึ่ง ตัวหนังสือสีขาว บนพื้นขาว",
+            "en": "I made a hidden column. White text. On white."
+          },
+          "who": "leader-new",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยังยืนอยู่ ดูดกาแฟ) สนุกกว่าละครอีกครับ",
+            "en": "(still there, with his coffee) This is better than the telly."
+          },
+          "who": "dao-dining",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "dao-dining",
+                "spot": "back-right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "soft",
+                "at": 0.6
+              }
+            ],
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันก็ห้าร้อย ค่าขนตา คืนไปพันนึง ...สรุปว่าทั้งกลุ่ม ไม่มีใครไว้ใจได้เลยสักคน",
+            "en": "Five hundred, me. Eyelashes. Put a thousand back. ...So there isn’t one honest person in this group."
+          },
+          "who": "gossip-kaemboom",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "chill",
+            "voice": {
+              "tone": "relieved",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "นิวหยิบปากกาสีเขียวขึ้นมา แต่มือยังไม่ขยับ เธอไม่เคยยอมรับว่าผิดมาก่อน",
+          "en": "New picks up the green pen, but her hand does not move. She has never admitted a mistake before."
+        },
+        "options": [
+          {
+            "id": "white-column",
+            "label": {
+              "th": "เปลี่ยนเป็นสีดำเถอะ จะได้อ่านด้วยกัน",
+              "en": "Make the writing black. Then we can all read it"
+            },
+            "next": "lights-out",
+            "reply": {
+              "say": {
+                "th": "...น่าเกลียดนะ ช่องนั้นยาวมาก",
+                "en": "...It isn’t pretty. It’s a very long column."
+              },
+              "who": "leader-new",
+              "pose": "neutral"
+            },
+            "change": {
+              "fund": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "promote-doll",
+            "label": {
+              "th": "เสนอให้น้องงงเป็นเหรัญญิกแทน ไม่เคยยืมเงินใคร",
+              "en": "I nominate the doll as treasurer. It’s never borrowed a baht"
+            },
+            "next": "lights-out",
+            "reply": {
+              "say": {
+                "th": "รับรอง!",
+                "en": "Seconded!"
+              },
+              "who": "gossip-kaemboom",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "fund": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "still-over",
+            "label": {
+              "th": "ห้าร้อย กับพันนึง ...แล้วอีกเก้าพันล่ะ",
+              "en": "Five hundred, and a thousand. ...What about the other nine?"
+            },
+            "next": "lights-out",
+            "reply": {
+              "say": {
+                "th": "ทุกคนหันไปมองเตียงบน เสียงกรนสม่ำเสมอมาก สม่ำเสมอเกินไป",
+                "en": "They all look at the upper berth. The snoring is very regular. A little too regular."
+              }
+            },
+            "change": {
+              "hear": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "fund-envelope",
+          "asset": "prop.envelope-sealed",
+          "name": {
+            "th": "ซองที่ก้นถุงเงิน",
+            "en": "An envelope at the bottom of the bag"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "9,000 บาท มีกระดาษเขียนว่า \"ปีหน้า · ปีถัดไป · ปีถัดไปอีก\" ไม่ลงชื่อ ลายมือง่วงมาก",
+            "en": "9,000 baht, and a slip: “Next year. The year after. The year after that.” No name. The handwriting is very sleepy"
+          },
+          "act": "open"
+        },
+        {
+          "id": "snore",
+          "asset": "prop.old-radio",
+          "name": {
+            "th": "เสียงกรนจากเตียงบน",
+            "en": "Snoring from the upper berth"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "เข้าสี่ ออกสี่ ตรงจังหวะเป๊ะ พอมีคนพูดเรื่องเงิน เขาลืมกรนไปหนึ่งครั้ง",
+            "en": "In for four, out for four, perfectly in time. When somebody mentions the money, he misses one"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "lights-out",
+      "name": {
+        "th": "ตีสองสิบเอ็ดนาที",
+        "en": "Eleven minutes past two"
+      },
+      "backdrop": "backdrop.night-train",
+      "lines": [
+        {
+          "say": {
+            "th": "ไฟดับแล้ว นิวหลับกอดตาราง แก้มบุ๋มหลับกอดนิว ซันยืนอยู่ที่หน้าต่างทางเดิน ตื่นเต็มตา",
+            "en": "The lights are out. New is asleep with her arms round the spreadsheet. Kaemboom is asleep with her arms round New. Sun is standing at the window in the corridor, wide awake."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["sway"],
+            "effects": [],
+            "ms": 6000,
+            "stand": [
+              {
+                "who": "ally-sun",
+                "spot": "centre"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "02:11 น.",
+              "en": "02:11"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขนมจีบไหม เย็นแล้ว ...ยังหอมอยู่",
+            "en": "Dumpling? They’ve gone cold. ...They still smell nice."
+          },
+          "who": "ally-sun",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปีแรกที่เรามา แกจำได้ไหม นิวเมารถ แก้มทำแว่นหล่นทะเล แกร้องเพลงผิดท่อนทั้งคืน ...ฉันไม่ได้หลับเลยนะ",
+            "en": "D’you remember the first year? New got train-sick, Kaem dropped her glasses in the sea, you sang the wrong words all night. ...I wasn’t asleep, you know."
+          },
+          "who": "ally-sun",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วทำไมทำเป็นหลับ",
+            "en": "Then why pretend?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พอฉันหลับ ทุกคนก็เป็นตัวเองกันหมด ...ฉันชอบฟัง",
+            "en": "When I’m asleep, you all just... are who you are. ...I like listening."
+          },
+          "who": "ally-sun",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ally-sun",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไฟสถานีเล็กๆ วิ่งผ่านหน้าเขาไปทีละดวง เขาไม่หาวเลยสักครั้ง",
+          "en": "The lights of a small station pass across his face, one by one. He has not yawned once."
+        },
+        "options": [
+          {
+            "id": "next-year-where",
+            "label": {
+              "th": "ปีหน้าไปไหนกันดี",
+              "en": "Where shall we go next year?"
+            },
+            "next": "three-tickets",
+            "reply": {
+              "say": {
+                "th": "(นานมาก) ...ที่ไหนก็ได้ ที่พวกแกหัวเราะดังๆ",
+                "en": "(a very long time) ...Anywhere you lot can laugh out loud."
+              },
+              "who": "ally-sun",
+              "pose": "neutral"
+            },
+            "change": {
+              "hear": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "nine-thousand",
+            "label": {
+              "th": "เก้าพันนั่น ...ลายมือแกง่วงมากเลยนะ",
+              "en": "That nine thousand... that’s a very sleepy handwriting"
+            },
+            "next": "three-tickets",
+            "reply": {
+              "say": {
+                "th": "...เขียนตอนตื่นแล้วนะ อันนั้น",
+                "en": "...I was awake when I wrote that, actually."
+              },
+              "who": "ally-sun",
+              "pose": "neutral"
+            },
+            "change": {
+              "hear": 3
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["fund-envelope"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "wrong-words",
+            "label": {
+              "th": "ฉันไม่ได้ร้องผิด เพลงมันแต่งมาผิด",
+              "en": "I didn’t sing it wrong. They wrote it wrong"
+            },
+            "next": "three-tickets",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะไม่มีเสียง) ...ท่อนนั้นแหละ ฉันร้องตามแกมาห้าปี",
+                "en": "(laughs without a sound) ...I’ve been singing it your way for five years."
+              },
+              "who": "ally-sun",
+              "pose": "neutral"
+            },
+            "change": {
+              "hear": 1
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "ally-sun",
+          "believed": {
+            "next": "three-tickets",
+            "reply": {
+              "say": {
+                "th": "...แกฟังเก่งนะ ตอนดึกๆ",
+                "en": "...You’re a good listener, late at night."
+              },
+              "who": "ally-sun",
+              "pose": "neutral"
+            },
+            "change": {
+              "hear": 2
+            }
+          },
+          "doubted": {
+            "next": "three-tickets",
+            "reply": {
+              "say": {
+                "th": "...อือ ไปนอนเถอะ",
+                "en": "...Mm. Go to bed."
+              },
+              "who": "ally-sun",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "three-tickets",
+      "name": {
+        "th": "ช่องที่เว้นไว้",
+        "en": "The empty cell"
+      },
+      "backdrop": "backdrop.night-train",
+      "lines": [
+        {
+          "say": {
+            "th": "(เสียงเบามากข้างหลังคุณ) แก ...มานี่หน่อย",
+            "en": "(very quietly, behind you) Hey. ...Come here a second."
+          },
+          "who": "leader-new",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "mystery",
+            "stand": [
+              {
+                "who": "leader-new",
+                "spot": "centre"
+              }
+            ],
+            "shots": ["drop"],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตั๋วขากลับ ฉันซื้อสี่ใบ ...เมื่อวันจันทร์ มีคนยกเลิกไปหนึ่ง",
+            "en": "The tickets home. I bought four. ...On Monday somebody cancelled one."
+          },
+          "who": "leader-new",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["hand"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันเช็กสูตรสิบเอ็ดรอบ ฉันอยากให้มันเป็นที่สูตรผิด",
+            "en": "I’ve checked the formula eleven times. I wanted it to be the formula."
+          },
+          "who": "leader-new",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "stand": [
+              {
+                "who": "leader-new",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หัวหน้าทริปที่ไม่เคยพลาด ยืนถือตั๋วสามใบ แล้วนับใหม่อีกรอบ เผื่อมันจะเป็นสี่",
+            "en": "The girl who never gets a sum wrong stands there with three tickets, and counts them again, in case there are four."
+          },
+          "stage": {
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "นิวเช็ดแว่นด้วยบัตรห้อยคอ มันยิ่งเปื้อน",
+          "en": "New wipes her glasses with her lanyard, which makes them worse."
+        },
+        "options": [
+          {
+            "id": "ask-him",
+            "label": {
+              "th": "พรุ่งนี้เช้า เราถามเขาตรงๆ พร้อมกันสามคน",
+              "en": "In the morning we ask him straight out. All three of us"
+            },
+            "next": "before-dawn",
+            "reply": {
+              "say": {
+                "th": "...ฉันจะเขียนคำถามไว้ เผื่อฉันพูดไม่ออก",
+                "en": "...I’ll write the question down. In case nothing comes out."
+              },
+              "who": "leader-new",
+              "pose": "neutral"
+            },
+            "change": {
+              "fund": 1,
+              "hear": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "let-him-tell",
+            "label": {
+              "th": "รอให้เขาบอกเองเถอะ เขาคงซ้อมอยู่",
+              "en": "Let him tell us himself. I think he’s practising"
+            },
+            "next": "before-dawn",
+            "reply": {
+              "say": {
+                "th": "ซ้อมกับใคร ...อ๋อ ตุ๊กตา",
+                "en": "Practising on who? ...Oh. The doll."
+              },
+              "who": "leader-new",
+              "pose": "neutral"
+            },
+            "change": {
+              "hear": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "formula-again",
+            "label": {
+              "th": "เช็กรอบที่สิบสองด้วยกันไหม",
+              "en": "Shall we check it a twelfth time, together?"
+            },
+            "next": "before-dawn",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะทั้งน้ำมูก) ...เปิดไฟฉายดิ",
+                "en": "(a wet laugh) ...Get your torch."
+              },
+              "who": "leader-new",
+              "pose": "neutral"
+            },
+            "change": {
+              "fund": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "tickets",
+          "asset": "prop.ticket-stub",
+          "name": {
+            "th": "ตั๋วขากลับ",
+            "en": "The tickets home"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "สามใบ นิว แก้มบุ๋ม และคุณ ใบที่สี่ขึ้นว่า \"ยกเลิก โดยผู้โดยสาร เวลา 02:11 น.\"",
+            "en": "Three: New, Kaemboom and you. The fourth says: “Cancelled by passenger, 02:11”"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "before-dawn",
+      "name": {
+        "th": "สถานีเล็ก",
+        "en": "A small station"
+      },
+      "backdrop": "backdrop.night-train",
+      "lines": [
+        {
+          "say": {
+            "th": "รถไฟชะลอ ซันสะพายกระเป๋าใบใหญ่ ถือรองเท้าไว้ในมือ เดินเบามาก ผ่านเพื่อนที่หลับอยู่ทีละคน",
+            "en": "The train slows down. Sun has his big bag on his back and his shoes in his hand. Very softly he walks past his sleeping friends, one after another."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "dawn",
+            "music": "sad",
+            "shots": ["pan"],
+            "effects": [],
+            "ms": 6000,
+            "stand": [
+              {
+                "who": "ally-sun",
+                "spot": "right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "สถานีที่ 5 · 05:20 น.",
+              "en": "Station 5 · 05:20"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เห็นคุณ) ...ฉันละเมอเดิน",
+            "en": "(sees you) ...I’m sleepwalking."
+          },
+          "who": "ally-sun",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-sun",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พร้อมหม้อหุงข้าวเหรอ",
+            "en": "With a rice cooker?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บ้านฉันอยู่สถานีนี้ ...ขอไปแบบนี้ได้ไหม ฉันบอกลาไม่เป็น",
+            "en": "This is my stop. My home. ...Can I just go? I’m no good at goodbyes."
+          },
+          "who": "ally-sun",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ally-sun",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ประตูเปิดแล้ว รถจะจอดสองนาที ตุ๊กตานั่งอยู่ที่นั่งของเขา รัดเข็มขัดเรียบร้อย",
+          "en": "The door is open. The train stops for two minutes. The doll is in his seat, strapped in."
+        },
+        "options": [
+          {
+            "id": "wake-all",
+            "label": {
+              "th": "ตื่น! ทุกคนตื่น! ถึงแล้ว!",
+              "en": "Wake up! Everybody up! We’re here!"
+            },
+            "next": "two-minutes",
+            "reply": {
+              "say": {
+                "th": "(ขนตาข้างเดียว) ห้ะ! ที่ไหน! ใครหาย!",
+                "en": "(one eyelash on) What! Where! Who’s missing!"
+              },
+              "who": "gossip-kaemboom",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "fund": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "carry-cooker",
+            "label": {
+              "th": "ส่งหม้อมา แกถือทุกอย่างคนเดียวไม่ไหวหรอก",
+              "en": "Give me the rice cooker. You can’t carry all that on your own"
+            },
+            "next": "platform",
+            "reply": {
+              "say": {
+                "th": "...ก็ลองแล้ว ตั้งแต่พ่อเสีย",
+                "en": "...I’ve been trying. Since Dad died."
+              },
+              "who": "ally-sun",
+              "pose": "neutral"
+            },
+            "change": {
+              "hear": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "sleep-on",
+            "label": {
+              "th": "งั้น ...ฝันดีนะ ซัน",
+              "en": "Then... sweet dreams, Sun"
+            },
+            "next": "platform",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้าหลายที) ...อือ ฝันดี",
+                "en": "(nods, several times) ...Mm. You too."
+              },
+              "who": "ally-sun",
+              "pose": "neutral"
+            },
+            "change": {
+              "fund": -1
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "two-minutes",
+      "name": {
+        "th": "สองนาที",
+        "en": "Two minutes"
+      },
+      "backdrop": "backdrop.night-train",
+      "lines": [
+        {
+          "say": {
+            "th": "เก็บของสองนาที! ช่องเวลาไม่มี! ตารางไม่มี! ไป!",
+            "en": "Two minutes to pack! No slot! No schedule! Move!"
+          },
+          "who": "leader-new",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "wipe",
+            "music": "action",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "whistle"
+              },
+              {
+                "id": "steps",
+                "at": 0.4
+              }
+            ],
+            "stand": [
+              {
+                "who": "leader-new",
+                "spot": "centre"
+              },
+              {
+                "who": "gossip-kaemboom",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โยนขนมจีบทั้งถาดใส่ถุง) ไปเลยครับ! ไม่คิดตังค์! ...คิดปีหน้า!",
+            "en": "(tips a whole tray of dumplings into a bag) Go! On the house! ...Pay me next year!"
+          },
+          "who": "dao-dining",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "dao-dining",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามคนกับตุ๊กตาหนึ่งตัวกระโดดลงชานชาลา นิวใส่รองเท้าคนละข้าง และไม่ได้จดลงช่องไหนเลย",
+            "en": "Three people and a doll leap on to the platform. New is wearing odd shoes, and does not make a note of it anywhere."
+          },
+          "stage": {
+            "shots": ["blur"],
+            "music": "triumph",
+            "sounds": [
+              {
+                "id": "horn"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "bungalow"
+      }
+    },
+    {
+      "id": "platform",
+      "name": {
+        "th": "ชานชาลา",
+        "en": "The platform"
+      },
+      "backdrop": "backdrop.night-train",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณถือหม้อหุงข้าว เขาถือที่เหลือ ก้าวลงไปได้ข้างเดียว ก็มีเสียงผ้าใบเสียดพื้นวิ่งมาข้างหลัง",
+            "en": "You take the rice cooker, he takes the rest. You have one foot on the platform when there is a squeak of trainers behind you."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-sun",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แค่สงสัยนะ! ...ว่าจะไปกันแค่สองคนเหรอ!",
+            "en": "Just wondering! ...Were you two going without us?"
+          },
+          "who": "gossip-kaemboom",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-kaemboom",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shout",
+              "sound": "sob",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อุ้มตุ๊กตา ใส่รองเท้าคนละข้าง) ฉันตั้งปลุกไว้ตีห้าสิบเก้า ...ฉันวางแผนเผื่อไว้",
+            "en": "(carrying the doll, in odd shoes) I set my alarm for 05:19. ...I had planned for this."
+          },
+          "who": "leader-new",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "leader-new",
+                "spot": "centre"
+              }
+            ],
+            "music": "chill",
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "bungalow"
+      }
+    },
+    {
+      "id": "bungalow",
+      "name": {
+        "th": "บรรทัดที่ 1 อีกครั้ง",
+        "en": "Line 1, again"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "(หยุดถูพื้น) ...ซันบอกว่ามีเพื่อนมาส่ง แม่นึกว่าตุ๊กตาตัวเดียว",
+            "en": "(stops mopping) ...Sun said a friend would see him home. I thought it was just the doll."
+          },
+          "who": "mae-saeng",
+          "pose": "neutral",
+          "stage": {
+            "cut": "iris",
+            "mood": "dawn",
+            "music": "chill",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "mae-saeng",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            },
+            "card": {
+              "th": "ริมทะเล · 06:05 น.",
+              "en": "By the sea · 06:05"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ที่นี่... มีห้องว่างไหมคะ",
+            "en": "Do you... have any rooms?"
+          },
+          "who": "leader-new",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "leader-new",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หกหลัง ว่างหกหลัง ว่างมาตั้งแต่พ่อเขาเสีย",
+            "en": "Six bungalows. Six empty. They’ve been empty since his father died."
+          },
+          "who": "mae-saeng",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่ไม่ได้ขอให้ฉันกลับนะ ...ฉันได้ยินแม่ถูพื้น ผ่านโทรศัพท์ ตีสอง ทุกคืน",
+            "en": "She never asked me to come back. ...I could hear her mopping. Down the phone. At two in the morning. Every night."
+          },
+          "who": "ally-sun",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ally-sun",
+                "spot": "right"
+              }
+            ],
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แม่แสงถูพื้นที่สะอาดอยู่แล้ว ซันยืนอยู่ตรงกลาง ระหว่างแม่กับพวกคุณ",
+          "en": "Mae Saeng is mopping a floor that is already clean. Sun stands in the middle, between her and you."
+        },
+        "options": [
+          {
+            "id": "book-here",
+            "label": {
+              "th": "แม่ ขอจองสี่คืน จ่ายสดจากกองกลาง",
+              "en": "Four nights, please. Cash, from the kitty"
+            },
+            "next": "last-line",
+            "reply": {
+              "say": {
+                "th": "(หยิบปากกา) ...เขียวแล้ว ช่องที่พักเขียวแล้ว",
+                "en": "(takes out her pen) ...Green. Accommodation’s gone green."
+              },
+              "who": "leader-new",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "fund": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "mop-too",
+            "label": {
+              "th": "(หยิบไม้ถูพื้นอีกอัน)",
+              "en": "(Pick up the other mop)"
+            },
+            "next": "last-line",
+            "reply": {
+              "say": {
+                "th": "...ถูพื้นสะอาดสองคน มันเร็วกว่านะ",
+                "en": "...It does go quicker with two."
+              },
+              "who": "mae-saeng",
+              "pose": "neutral"
+            },
+            "change": {
+              "hear": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "why-not-say",
+            "label": {
+              "th": "ทำไมไม่บอกพวกเรา",
+              "en": "Why didn’t you tell us?"
+            },
+            "next": "last-line",
+            "reply": {
+              "say": {
+                "th": "เพราะพวกแกจะไม่หัวเราะไง ...ฉันขอทริปสุดท้ายแบบปกติ",
+                "en": "Because you’d have stopped laughing. ...I wanted the last trip to be a normal one."
+              },
+              "who": "ally-sun",
+              "pose": "neutral"
+            },
+            "change": {
+              "hear": 1
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "ally-sun",
+          "believed": {
+            "next": "last-line",
+            "reply": {
+              "say": {
+                "th": "(หาว ครั้งแรกตั้งแต่เมื่อคืน) ...ค่อยง่วงหน่อย",
+                "en": "(yawns, for the first time since last night) ...Oh, good. Now I’m sleepy."
+              },
+              "who": "ally-sun",
+              "pose": "neutral"
+            },
+            "change": {
+              "hear": 2
+            }
+          },
+          "doubted": {
+            "next": "last-line",
+            "reply": {
+              "say": {
+                "th": "...ไม่ต้องแถก็ได้ ฉันตื่นอยู่",
+                "en": "...You needn’t make things up. I’m awake."
+              },
+              "who": "ally-sun",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "parcel",
+          "asset": "prop.cardboard-boxes",
+          "name": {
+            "th": "กล่องพัสดุหลังบังกะโล",
+            "en": "A parcel behind the bungalow"
+          },
+          "x": 80,
+          "y": 91,
+          "size": 16,
+          "note": {
+            "th": "ผู้ส่ง: โลกตุ๊กตา ผู้รับ: ซัน จำนวนที่สั่ง 1 จำนวนที่เพิ่มทีหลัง 3 ผู้จ่ายส่วนเพิ่ม: ซัน",
+            "en": "From: Dolly World. To: Sun. Ordered: 1. Added later: 3. Paid for by: Sun"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "last-line",
+      "name": {
+        "th": "บรรทัดสุดท้าย",
+        "en": "The last line"
+      },
+      "backdrop": "backdrop.beach-sunset",
+      "lines": [
+        {
+          "say": {
+            "th": "วันสุดท้าย รั้วทาสีเสร็จแล้ว เบี้ยวตรงที่ซันหลับคาแปรง สมุดบัญชีเหลือบรรทัดเดียว",
+            "en": "The last day. The fence is painted, and goes wrong at the spot where Sun fell asleep with the brush. There is one line left in the book."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["sway"],
+            "stand": [
+              {
+                "who": "ally-sun",
+                "spot": "right"
+              },
+              {
+                "who": "leader-new",
+                "spot": "left"
+              },
+              {
+                "who": "gossip-kaemboom",
+                "spot": "centre"
+              }
+            ],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            },
+            "card": {
+              "th": "สามวันต่อมา",
+              "en": "Three days later"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปิดบัญชีค่ะ ...เหลือเก้าพัน ของคนที่ไม่ได้ลงชื่อ",
+            "en": "Closing the accounts. ...Nine thousand left over. From somebody who didn’t sign."
+          },
+          "who": "leader-new",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ฝากไว้นั่นแหละ ถึงฉันจะไม่ได้ไป ก็อยากให้มีคนนั่งตรงนั้น",
+            "en": "...Leave it in. Even if I’m not there I’d like somebody to have the seat."
+          },
+          "who": "ally-sun",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่มีขนตา ไม่มีเสียงหวาน) แค่สงสัยนะ ...ใครบอกว่าแกจะไม่ได้ไป",
+            "en": "(no eyelashes, no syrup) Just wondering. ...Who said you won’t be there?"
+          },
+          "who": "gossip-kaemboom",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "นิวส่งปากกาให้คุณ ไม่ใช่สีเขียว ไม่ใช่สีแดง คุณเป็นคนเขียนบรรทัดสุดท้าย",
+          "en": "New hands you a pen. It is neither green nor red. The last line is yours to write."
+        },
+        "options": [
+          {
+            "id": "same-beach",
+            "label": {
+              "th": "\"ปีหน้า: ที่เดิม หลังที่สาม ซันเปิดประตู\"",
+              "en": "“Next year: same place, bungalow three. Sun gets the door”"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ฉันอาจจะหลับอยู่นะ",
+                "en": "...I might be asleep."
+              },
+              "who": "ally-sun",
+              "pose": "neutral"
+            },
+            "change": {
+              "fund": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "doll-treasurer",
+            "label": {
+              "th": "\"เหรัญญิกคนใหม่: น้องงง เหตุผล: ซื่อสัตย์ที่สุดในกลุ่ม\"",
+              "en": "“New treasurer: the doll. Reason: the only honest one”"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "อนุมัติ ...มันหลังตรงอยู่แล้ว",
+                "en": "Approved. ...It has the posture for it."
+              },
+              "who": "leader-new",
+              "pose": "roast-laugh"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "open-parcel",
+            "label": {
+              "th": "\"จำนวนที่เพิ่มทีหลัง: 3\" ...ซัน กล่องหลังบ้านนั่น",
+              "en": "“Added later: 3.” ...Sun, that box behind the house"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(หลับตาทันที) ...คร่อก",
+                "en": "(shuts his eyes at once) ...Zzz."
+              },
+              "who": "ally-sun",
+              "pose": "neutral"
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["parcel", "cash-book"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "balance",
+            "label": {
+              "th": "\"เงินครบ บัญชีปิด\"",
+              "en": "“All correct. Account closed.”"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ค่ะ",
+                "en": "...Right."
+              },
+              "who": "leader-new",
+              "pose": "neutral"
+            },
+            "change": {
+              "fund": -1
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s08-family-squad",
+  "cover": {
+    "who": "leader-new",
+    "backdrop": "backdrop.sleeper-train"
+  },
+  "endings": [
+    {
+      "id": "added-later",
+      "title": {
+        "th": "จำนวนที่เพิ่มทีหลัง",
+        "en": "Added Later"
+      },
+      "text": {
+        "th": "ในกล่องมีหน้างงอีกสามตัว ตีสองคืนนั้น หลังคุณวางสาย ซันสั่งเพิ่มคนละตัว จะได้มีคนนั่งข้างพวกคุณทุกคน ในคืนที่เขาไม่อยู่ ตอนนี้ทั้งสี่ตัวนั่งเรียงกันอยู่ที่ระเบียง หันหน้าออกทะเล งงพร้อมกัน",
+        "en": "In the box are three more puzzled faces. That night, after you hung up, Sun ordered one for each of you, so that there would be somebody beside you on the nights he wasn’t there. Now all four sit in a row on the porch, looking out to sea, puzzled together."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "(ละเมอ) ...ตัวที่สี่... หน้าเหมือนนิวตอนนับเงิน",
+            "en": "(in his sleep) ...The fourth one... looks like New counting money."
+          },
+          "who": "ally-sun",
+          "pose": "neutral",
+          "stage": {
+            "music": "lullaby",
+            "show": "prop.doll",
+            "voice": {
+              "tone": "slow",
+              "sound": "yawn",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["open-parcel"]
+      },
+      "backdrop": "backdrop.beach-sunset"
+    },
+    {
+      "id": "bungalow-three",
+      "title": {
+        "th": "หลังที่สาม",
+        "en": "Bungalow Three"
+      },
+      "text": {
+        "th": "ทริปครั้งที่เจ็ด แปด และเก้า ไปที่เดิม เงินเก้าพันของซันกลายเป็นหลังคาใหม่ บังกะโลเต็มทั้งหกหลัง เพราะแก้มบุ๋มแค่สงสัยลงในเน็ตว่าทำไมที่สวยขนาดนี้ไม่มีคนรู้จัก",
+        "en": "Trips seven, eight and nine go to the same place. Sun’s nine thousand turns into a new roof. All six bungalows are full, because Kaemboom was just wondering online why nobody knew about somewhere so lovely."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(วางไม้ถูพื้น เป็นครั้งแรก) ...ตีสองแล้ว เสียงดังกันจริงๆ เด็กพวกนี้",
+            "en": "(puts down her mop, for once) ...Two in the morning, and listen to the noise they make."
+          },
+          "who": "mae-saeng",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "chill",
+            "sounds": [
+              {
+                "id": "crickets",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "happy",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["same-beach"]
+      },
+      "backdrop": "backdrop.beach-sunset"
+    },
+    {
+      "id": "honest-one",
+      "title": {
+        "th": "เหรัญญิกหน้างง",
+        "en": "The Puzzled Treasurer"
+      },
+      "text": {
+        "th": "น้องงงดำรงตำแหน่งมาสามปี เงินไม่เคยขาด ไม่เคยเกิน และไม่เคยมีใครกล้ายืม เพราะมันมองหน้า ปีที่แล้วได้รับเลือกเป็นหัวหน้าทริปด้วย คะแนนสามต่อหนึ่ง นิวขอนับใหม่สิบเอ็ดรอบ",
+        "en": "The doll has held office for three years. The kitty has never been short, never been over, and nobody dares to borrow, because it looks at you. Last year it was elected Head of Trip as well, by three votes to one. New asked for eleven recounts."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "...มันได้ช่องเขียวทุกช่องเลยค่ะ",
+            "en": "...It’s got green in every single cell."
+          },
+          "who": "leader-new",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "playful",
+            "show": "prop.doll",
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["doll-treasurer"]
+      },
+      "backdrop": "backdrop.sleeper-train"
+    },
+    {
+      "id": "carried-forward",
+      "title": {
+        "th": "ยอดยกไป",
+        "en": "Carried Forward"
+      },
+      "text": {
+        "th": "คุณเขียนว่าบัญชีปิด บนรถไฟขากลับ ตุ๊กตานั่งที่ของซัน รัดเข็มขัด ตอนตีสอง นิวเปิดสมุดอีกครั้ง แล้วพบว่ามีคนง่วงๆ ขีดคำว่า \"ปิด\" ออก เขียนทับว่า \"ยอดยกไป\"",
+        "en": "You wrote “closed”. On the train home the doll sits in Sun’s seat with its belt on. At two in the morning New opens the book again, and finds that somebody sleepy has crossed out “closed”, and written over it: “Carried forward”."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(กอดน้องงงไว้) ...แค่สงสัยนะ อีกกี่วันจะถึงปีหน้า",
+            "en": "(hugging the doll) ...Just wondering. How many days is it till next year?"
+          },
+          "who": "gossip-kaemboom",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "train",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "hear",
+            "min": 8
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.night-train"
+    },
+    {
+      "id": "closed",
+      "title": {
+        "th": "บัญชีปิด",
+        "en": "Account Closed"
+      },
+      "text": {
+        "th": "เงินครบทุกบาท ปีต่อมานิวส่งตารางทริปครั้งที่เจ็ด ทุกช่องว่าง ไม่มีใครกล้าเติมคนแรก สมุดบัญชีอยู่ในลิ้นชักคุณ บางคืนตอนตีสอง คุณเปิดมาดูลายมือง่วงๆ แล้วปิดไว้อย่างเดิม",
+        "en": "Every baht was there. The next year New sent round the plan for trip seven. All the cells were empty, and nobody liked to be the first to fill one in. The cash book is in your drawer. Some nights, at two, you take it out to look at that sleepy handwriting, and put it back again."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(ข้อความเสียง) ...ยังไม่นอนใช่ไหม ...ฉันก็เหมือนกัน",
+            "en": "(voice message) ...You’re still up, aren’t you? ...So am I."
+          },
+          "who": "ally-sun",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "sounds": [
+              {
+                "id": "message"
+              }
+            ],
+            "voice": {
+              "through": "phone",
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.dorm-night"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "กองกลาง",
+        "en": "kitty"
+      },
+      {
+        "th": "ตุ๊กตา",
+        "en": "doll"
+      },
+      {
+        "th": "ขนมจีบ",
+        "en": "dumplings"
+      },
+      {
+        "th": "ปีหน้า",
+        "en": "next year"
+      },
+      {
+        "th": "บัญชี",
+        "en": "cash book"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ยักยอก",
+        "en": "embezzle"
+      },
+      {
+        "th": "ขโมย",
+        "en": "steal"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      },
+      {
+        "th": "ลืมจอง",
+        "en": "forgot to book"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "added-later": {
+      "th": "พัสดุหนึ่งกล่องยังไม่มีใครเปิด",
+      "en": "There is one parcel nobody has opened"
+    },
+    "bungalow-three": {
+      "th": "ทริปไม่จำเป็นต้องพาทุกคนไปที่เดียวกัน มันไปหาเขาได้",
+      "en": "A trip can also go to where somebody is"
+    },
+    "honest-one": {
+      "th": "ในกลุ่มนี้มีแค่คนเดียวที่ไม่เคยยืมเงิน",
+      "en": "Only one of the group has never borrowed a baht"
+    },
+    "carried-forward": {
+      "th": "ฟังคนที่ทำเป็นหลับ แล้วเขาจะช่วยแก้บัญชีให้",
+      "en": "Listen to the one who pretends to sleep, and he’ll correct your book"
+    },
+    "closed": {
+      "th": "ตัวเลขถูกหมด แต่มีบางคนไม่ได้พูดอะไรเลย",
+      "en": "The numbers were right. But somebody hadn’t said a word"
+    }
+  },
+  "leadsTo": {
+    "id": "s04-year-end-raffle-rigged",
+    "line": {
+      "th": "ในสมุดบัญชีหน้าสุดท้าย มีตั๋วจับสลากงานปีใหม่บริษัทเสียบอยู่ เลขของคุณ ลายมือใครก็ไม่รู้",
+      "en": "Tucked into the last page of the cash book is a raffle ticket for the office New Year party. Your number, in a hand you don’t know"
+    }
+  }
+}

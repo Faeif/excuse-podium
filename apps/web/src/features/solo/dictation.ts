@@ -1,4 +1,5 @@
 import type { Locale } from '@ep/contracts'
+import { closeMicrophone, openMicrophone } from '../../sfx/speakers.ts'
 import { pickSupportedAudioMime, supportsLiveSonioxContainer } from '../../voice/mediaSupport.ts'
 import { SonioxRealtimeClient } from '../../voice/sonioxClient.ts'
 import { openSoloMic, type PlayedStory } from './soloApi.ts'
@@ -24,12 +25,10 @@ export async function startDictation(
   locale: Locale,
   onText: (heard: string) => void,
 ): Promise<Dictation> {
-  const stream = await navigator.mediaDevices.getUserMedia({
-    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-  })
+  const stream = await openMicrophone()
   let client: SonioxRealtimeClient | undefined
   const release = () => {
-    for (const track of stream.getTracks()) track.stop()
+    closeMicrophone(stream)
     client?.close()
   }
   try {

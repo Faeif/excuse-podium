@@ -1,0 +1,3348 @@
+{
+  "title": {
+    "th": "สอบเข้าโรงเรียนเวท แต่ไม้กายสิทธิ์คือตะเกียบ",
+    "en": "Magic Academy Entrance Exam: My Wand Is a Chopstick"
+  },
+  "tagline": {
+    "th": "ร่ายคาถาไม่เป็นสักบท รู้แค่คำที่คนขายก๋วยเตี๋ยวพูดทุกเช้า",
+    "en": "Not one proper spell in your head, only what the noodle man says every morning"
+  },
+  "synopsis": {
+    "th": "วันสอบเข้าโรงเรียนเวท คุณลืมไม้กายสิทธิ์ไว้ที่หอ เลยคว้าตะเกียบจากเรือก๋วยเตี๋ยวหน้าประตู มีสามห้อง สามกรรมการ คนหนึ่งยิ้มไม่หยุด คนหนึ่งตายแล้ว อีกคนเป็นแมว",
+    "en": "Exam day, and your wand is at home, so you grab chopsticks from the noodle boat at the gate. Three examiners: one can’t stop smiling, one is dead, one is a cat."
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "ajarn-pae-archmage",
+      "name": {
+        "th": "อาจารย์แพ จอมเวทเกรดเอ",
+        "en": "Archmage Pae"
+      },
+      "portrait": "character.gen-9b46d0",
+      "about": {
+        "th": "ประธานกรรมการสอบ พูดเป็นข้อๆ เข้มงวดมาก แต่ยิ้มกว้างตลอดเวลาแม้ตอนปรับตก",
+        "en": "Head examiner. Speaks in numbered points. Terribly strict, and beams at you even while failing you"
+      },
+      "secret": {
+        "th": "หน้าค้างเพราะคาถาของตัวเอง ไม่กล้าบอกใครว่าเมื่อยมาก",
+        "en": "Her face is stuck in her own charm, and she tells nobody how much it aches"
+      }
+    },
+    {
+      "id": "ally-moji",
+      "name": {
+        "th": "โมจิ เพื่อนร่วมห้องสอบ",
+        "en": "Moji the Exam Buddy"
+      },
+      "portrait": "avatar.f4-chaotic",
+      "about": {
+        "th": "ผู้สอบที่ตื่นเต้นแทนทุกคน เห็นอะไรก็เล่าต่อเกินจริงสามเท่า อุทาน \"เท่สุดๆ ไปเลย\"",
+        "en": "Excited on everybody’s behalf. Retells everything three sizes bigger. “Coolest thing EVER!”"
+      },
+      "secret": {
+        "th": "สอบมาแล้วสามปี และเป็นต้นตอของทุกข่าวลือ",
+        "en": "Has sat this exam for three years, and is where every rumour starts"
+      }
+    },
+    {
+      "id": "gossip-queen-kaimuk",
+      "name": {
+        "th": "ไข่มุก ตระกูลเวทเก่า",
+        "en": "Kaimuk of the Old Magic House"
+      },
+      "portrait": "cast.classroom-r301.gossip-queen.neutral",
+      "about": {
+        "th": "คุณหนูผู้สังเกตทุกอย่าง ขึ้นต้นว่า \"ขอโทษนะคะ แต่ว่า...\" แล้วตามด้วยมีด",
+        "en": "A young lady who notices everything. Begins with “So sorry, but...” and then comes the knife"
+      },
+      "secret": {
+        "th": "ไม้กายสิทธิ์ของเธอเช่ามา วันละแปดสิบ ที่บ้านไม่เหลืออะไรแล้ว",
+        "en": "Her wand is rented, eighty a day. There is nothing left at home"
+      }
+    },
+    {
+      "id": "grandpa-mee",
+      "name": {
+        "th": "แปะหมี่ เรือก๋วยเตี๋ยว",
+        "en": "Grandpa Mee of the Noodle Boat"
+      },
+      "portrait": "cast.fantasy-throne.pawn-uncle.neutral",
+      "about": {
+        "th": "จอดเรือหน้าประตูโรงเรียนมาห้าสิบปี ปากร้าย คิดเงินด้วยลูกคิด วันสอบชามแรกฟรี",
+        "en": "Has moored at the school gate for fifty years. Sharp tongue, adds up on an abacus. On exam day the first bowl is free"
+      },
+      "secret": {
+        "th": "รู้จักทุกห้องสอบ ทั้งที่บอกว่าไม่เคยเข้าไป",
+        "en": "Knows every exam room, though he says he has never been inside"
+      }
+    },
+    {
+      "id": "professor-prom",
+      "name": {
+        "th": "ศาสตราจารย์พร้อม",
+        "en": "Professor Prom"
+      },
+      "portrait": "cast.case.dorm-ghost.neutral",
+      "about": {
+        "th": "กรรมการห้องกลาง เสียชีวิตแล้วแต่ยังไม่เกษียณ ให้ศูนย์ทุกคนเท่ากัน",
+        "en": "Examiner of the middle room. Dead, but not retired. Gives everybody the same zero"
+      },
+      "secret": {
+        "th": "มีคะแนนหนึ่งใบที่เขาอยากแก้มาห้าสิบปี",
+        "en": "There is one mark he has wanted to change for fifty years"
+      }
+    },
+    {
+      "id": "library-cat",
+      "name": {
+        "th": "คุณนายหน้าสาม แมวบรรณารักษ์",
+        "en": "Madam Page Three, Library Cat"
+      },
+      "portrait": "avatar.x1-cat",
+      "about": {
+        "th": "กรรมการห้องในสุด นั่งทับหนังสือเล่มเดียวมาห้าสิบปี ไม่มีเวทไหนไล่ลุก",
+        "en": "Examiner of the last room. Has sat on one book for fifty years, and no magic can shift her"
+      },
+      "secret": {
+        "th": "มีคนขอร้องให้เธอนั่งทับหน้านั้นไว้",
+        "en": "Somebody asked her to sit on that page"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "score",
+      "label": {
+        "th": "คะแนนกรรมการ",
+        "en": "Marks"
+      },
+      "start": 0,
+      "goal": 6,
+      "look": "skill",
+      "about": {
+        "th": "ขึ้นเมื่อใช้ตะเกียบอย่างที่มันเคยเป็น",
+        "en": "Rises when you use the chopstick for what it is"
+      }
+    },
+    {
+      "id": "rumour",
+      "label": {
+        "th": "ข่าวลือ",
+        "en": "Rumours"
+      },
+      "start": 0,
+      "goal": 6,
+      "look": "rumour",
+      "about": {
+        "th": "ขึ้นเมื่อเล่นใหญ่ให้คนเอาไปเล่าต่อ",
+        "en": "Rises when you put on a show worth retelling"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "boat",
+      "name": {
+        "th": "เรือก๋วยเตี๋ยวหน้าประตูโรงเรียน",
+        "en": "The noodle boat at the school gate"
+      },
+      "backdrop": "backdrop.floating-market",
+      "lines": [
+        {
+          "say": {
+            "th": "เช้าวันสอบ เรือก๋วยเตี๋ยวลำเดิมจอดที่เดิม ชามแรกฟรีสำหรับคนที่กำลังจะอ้วก",
+            "en": "Exam morning. The same noodle boat at the same post. The first bowl is free for anybody who is about to be sick."
+          },
+          "stage": {
+            "music": "chill",
+            "shots": ["pan"],
+            "ms": 4200,
+            "cut": "page",
+            "mood": "dawn",
+            "sounds": [
+              {
+                "id": "bubbles",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "08:41 น. สอบเก้าโมง",
+              "en": "08:41. The exam is at nine"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางชามตรงหน้าคุณ) ร้อนนะ ค่อยๆ",
+            "en": "(sets a bowl in front of you) It’s hot. Take it slow."
+          },
+          "who": "grandpa-mee",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "grandpa-mee",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันท่องคาถาทั้งคืนเลยนะ! จำได้ตั้งครึ่งคำ!",
+            "en": "I studied spells all night! I remember half a word!"
+          },
+          "who": "ally-moji",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "hop"
+              }
+            ],
+            "music": "playful",
+            "stand": [
+              {
+                "who": "ally-moji",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ไม้กายสิทธิ์ฉันอยู่บนหัวเตียง ที่หอ",
+            "en": "...My wand. It’s on my bed. At home."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long",
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หอที่ต้องนั่งเรือสองต่อน่ะนะ? เท่สุดๆ ไป... เอ๊ย ไม่เท่!",
+            "en": "Home, as in two ferries from here? Coolest thing ev... no! NOT cool!"
+          },
+          "who": "ally-moji",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ระฆังดัง ข้างหม้อมีตะเกียบไม้ไผ่คู่หนึ่ง วางแยกไว้บนผ้าสะอาด ข้างหนึ่งสั้นกว่าอีกข้าง มือคุณไปถึงก่อนสมอง",
+            "en": "The bell rings. By the pot lies a pair of bamboo chopsticks, apart from the rest, on a clean cloth. One is shorter. Your hand gets there before your brain."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "เฮ้ย! คู่นั้นไม่ให้ลูกค้าใช้!",
+            "en": "Oi! That pair is not for customers!"
+          },
+          "who": "grandpa-mee",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "lunge"
+              }
+            ],
+            "stand": [
+              {
+                "who": "grandpa-mee",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แปะหมี่ยื่นมือจะเอาคืน แล้วมองข้ามไหล่คุณไปที่ประตูโรงเรียน มือค้าง",
+          "en": "He holds out his hand for them. Then he looks past you, at the school gate, and the hand stops."
+        },
+        "options": [
+          {
+            "id": "wash-bowls",
+            "label": {
+              "th": "ขอแป๊บเดียว ถ้าสอบติด จะมาล้างชามให้ทั้งเทอม",
+              "en": "Just for an hour. If I pass, I’ll wash your bowls all term"
+            },
+            "next": "hall",
+            "reply": {
+              "say": {
+                "th": "ไม่ติดก็ล้าง ชามมันไม่ถามหรอกว่าลื้อสอบได้ไหม",
+                "en": "Pass or fail, you’ll wash. A bowl doesn’t ask for your marks."
+              },
+              "who": "grandpa-mee",
+              "pose": "roast-laugh"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "bamboo-best",
+            "label": {
+              "th": "ไม้ไผ่นำพลังเวทดีที่สุดนะ แค่ไม่มีใครกล้าพูด",
+              "en": "Bamboo carries magic best. It’s just that nobody dares to say so"
+            },
+            "next": "hall",
+            "reply": {
+              "say": {
+                "th": "(หยุดคนหม้อ) ...ประโยคนี้ อั๊วเคยได้ยินใครพูดแล้ว นานมาก",
+                "en": "(stops stirring) ...I heard somebody say that once. Long ago."
+              },
+              "who": "grandpa-mee",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "who-looks",
+            "label": {
+              "th": "กรรมการไม่ดูหรอก ว่าปลายมันเปื้อนน้ำซุป",
+              "en": "They’ll never notice the soup on the end"
+            },
+            "next": "hall",
+            "reply": {
+              "say": {
+                "th": "เขาดู เชื่ออั๊ว เขาดูก่อนอย่างอื่นเลย",
+                "en": "They will. Trust me. It’s the first thing they look at."
+              },
+              "who": "grandpa-mee",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "rumour": 2
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "grandpa-mee",
+          "believed": {
+            "next": "hall",
+            "reply": {
+              "say": {
+                "th": "ปากดีนี่หว่า... เอาไป แล้วเอามาคืนด้วยล่ะ คู่เดียวในโลก",
+                "en": "Got a mouth on you... Take them. And bring them back. There’s only the one pair."
+              },
+              "who": "grandpa-mee",
+              "pose": "neutral"
+            }
+          },
+          "doubted": {
+            "next": "hall",
+            "reply": {
+              "say": {
+                "th": "พูดไม่เห็นเข้าท่า ...วิ่งสิวะ ระฆังที่สองแล้ว!",
+                "en": "Makes no sense at all. ...Well, RUN! That’s the second bell!"
+              },
+              "who": "grandpa-mee",
+              "pose": "shocked-rage"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "boat-notes",
+          "asset": "prop.sticky-notes",
+          "name": {
+            "th": "กระดาษแปะข้างหม้อ",
+            "en": "Notes stuck by the pot"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "\"ห้องซ้าย ธรณีประตูสูง สะดุดทุกปี · ห้องกลางหนาว ให้เด็กกินซุปไปก่อน · ห้องในสุด อย่าจ้องตาแมว\" แปะบอกว่าลูกค้าเล่าให้ฟัง",
+            "en": "“Left room: high doorstep, somebody trips every year. Middle room: cold, give the kids soup first. Last room: don’t stare at the cat.” He says customers told him"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        },
+        {
+          "id": "stub-108",
+          "asset": "prop.ticket-stub",
+          "name": {
+            "th": "บัตรผู้สอบเก่ามาก",
+            "en": "A very old exam slip"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ติดอยู่ใต้ฝาหม้อ ตัวหนังสือจางหมด เหลือแค่ \"108\" กับรอยไหม้เป็นวงกลม",
+            "en": "Stuck under the lid of the pot. The writing has faded. All that is left is “108” and a round scorch mark"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "hall",
+      "name": {
+        "th": "โถงใต้คลอง",
+        "en": "The hall under the canal"
+      },
+      "backdrop": "backdrop.underwater-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "ประตูโรงเรียนพาคุณลงบันไดใต้น้ำ ปลาตะเพียนว่ายผ่านหน้าต่าง มองคุณเหมือนมองคนมาสาย",
+            "en": "The gate leads down, under the water. A carp swims past the window and looks at you the way one looks at latecomers."
+          },
+          "stage": {
+            "music": "epic",
+            "shots": ["rise", "pan"],
+            "ms": 4400,
+            "cut": "doors",
+            "sounds": [
+              {
+                "id": "bubbles"
+              }
+            ],
+            "card": {
+              "th": "สถาบันดาวเหนือ",
+              "en": "North Star Academy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อหนึ่ง เวทมนตร์ไม่มีทางลัด ข้อสอง ห้ามเถียง ข้อสาม ดูข้อหนึ่งค่ะ!",
+            "en": "One: there are no short cuts in magic. Two: no arguing. Three: see one!"
+          },
+          "who": "ajarn-pae-archmage",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "playful",
+            "stand": [
+              {
+                "who": "ajarn-pae-archmage",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ท่านยิ้มใจดีจัง!",
+            "en": "What a kind smile!"
+          },
+          "who": "ally-moji",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-moji",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอโทษนะคะ แต่ท่านยิ้มแบบนี้ตอนปรับพี่สาวฉันตกด้วยค่ะ",
+            "en": "So sorry, but that is also how she smiled when she failed my sister."
+          },
+          "who": "gossip-queen-kaimuk",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-queen-kaimuk",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ที่ว่างเหลือที่เดียว โต๊ะ 108 ฝุ่นหนาเป็นนิ้ว ทุกคนเดินอ้อม",
+            "en": "There is one seat left. Desk 108. The dust is an inch thick, and everybody walks round it."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "spot"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ขอโทษนะคะ แต่ว่า... ไม้กายสิทธิ์ของเธอ มีต้นหอมติดอยู่ค่ะ",
+            "en": "So sorry, but... there is a bit of spring onion on your wand."
+          },
+          "who": "gossip-queen-kaimuk",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-queen-kaimuk",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อาจารย์แพหันมา ยิ้มกว้าง ทั้งห้องรอคำอธิบายเรื่องต้นหอม",
+          "en": "Archmage Pae turns round, beaming. The whole hall is waiting to hear about the spring onion."
+        },
+        "options": [
+          {
+            "id": "onion-seal",
+            "label": {
+              "th": "อย่าแตะ นั่นผนึกชั้นที่หนึ่ง",
+              "en": "Don’t touch it. That’s the first seal"
+            },
+            "next": "bowl-1",
+            "reply": {
+              "say": {
+                "th": "ฉันเห็นมันเรืองแสงค่ะ! สีเขียว! แล้วมีเสียงมังกรด้วย!",
+                "en": "I saw it GLOW! Green! And there was a dragon noise!"
+              },
+              "who": "ally-moji",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "rumour": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "shield-tag",
+            "label": {
+              "th": "เดินไปกระซิบ \"ป้ายราคาโผล่แน่ะ เดี๋ยวฉันยืนบังให้\"",
+              "en": "Go over and whisper: “Your price tag’s showing. I’ll stand in front of it”"
+            },
+            "next": "ghost-1",
+            "reply": {
+              "say": {
+                "th": "(หน้าซีด รีบเก็บป้าย) ...ทำไมถึงช่วยคะ ฉันเพิ่งแทงเธอเรื่องต้นหอม",
+                "en": "(goes pale and tucks it in) ...Why would you help? I just knifed you over an onion."
+              },
+              "who": "gossip-queen-kaimuk",
+              "pose": "shocked-rage"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "rent-price",
+            "label": {
+              "th": "ของเธอก็มีป้ายติดอยู่นะ เช่าวันละเท่าไหร่เหรอ",
+              "en": "Yours has a tag on it. What do they charge per day?"
+            },
+            "next": "ghost-1",
+            "reply": {
+              "say": {
+                "th": "...ห้องนี้ร้อนนะคะ (เดินหนีไปยืนหลังเสา)",
+                "en": "...Warm in here, isn’t it. (goes to stand behind a pillar)"
+              },
+              "who": "gossip-queen-kaimuk",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "rumour": 2
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "ajarn-pae-archmage",
+          "believed": {
+            "next": "bowl-1",
+            "reply": {
+              "say": {
+                "th": "ผักสวนครัวในเวทโบราณ... ข้อหนึ่ง น่าสนใจ เชิญห้องซ้ายค่ะ",
+                "en": "Kitchen herbs in ancient magic... One: interesting. The left door, please."
+              },
+              "who": "ajarn-pae-archmage",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "score": 2
+            }
+          },
+          "doubted": {
+            "next": "ghost-1",
+            "reply": {
+              "say": {
+                "th": "ข้อหนึ่ง ไม่เชื่อ ข้อสอง เชิญห้องกลาง ท่านนั้นไม่เชื่ออะไรทั้งนั้นค่ะ",
+                "en": "One: I don’t believe you. Two: the middle door. He believes nobody."
+              },
+              "who": "ajarn-pae-archmage",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "score": -2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "desk-108",
+          "asset": "prop.scratches",
+          "name": {
+            "th": "รอยใต้โต๊ะ 108",
+            "en": "Marks under desk 108"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ปลายนิ้วคลำเจอตัวหนังสือ ขูดด้วยปลายไม้แหลมๆ นานมากแล้ว \"แม่ครับ มันอุ่นด้วย\"",
+            "en": "Your fingers find letters, scratched with something thin and pointed, long ago: “Mum, it got WARM”"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "bowl-1",
+      "name": {
+        "th": "ห้องซ้าย: ยกชามน้ำ",
+        "en": "Left door: lift the bowl"
+      },
+      "backdrop": "backdrop.exam-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณสะดุดธรณีประตูเข้ามา รอบตัว ชามน้ำสามสิบใบลอยขึ้นพร้อมกันอย่างสง่างาม เหลือของคุณใบเดียว",
+            "en": "You trip over the doorstep on your way in. All around, thirty bowls rise gracefully into the air. All but yours."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "crash",
+                "power": "soft",
+                "at": 0.2
+              },
+              {
+                "id": "magic",
+                "at": 0.7
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อหนึ่ง ทำให้ชามน้ำลอย ข้อสอง สามนาที ข้อสาม ยิ้มไว้นะคะ!",
+            "en": "One: make the bowl of water float. Two: three minutes. Three: keep smiling!"
+          },
+          "who": "ajarn-pae-archmage",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "hop"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ajarn-pae-archmage",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดิฉันไม่ได้ยิ้มอยู่นะคะ หน้าค้างค่ะ คาถายิ้มสู้ ร่ายไว้วันสัมภาษณ์งาน ยี่สิบสองปีแล้ว",
+            "en": "I am not smiling, by the way. My face is stuck. A confidence charm, from my job interview. Twenty-two years ago."
+          },
+          "who": "ajarn-pae-archmage",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ajarn-pae-archmage",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "งานศพดิฉันไปร่วมไม่ได้เลยค่ะ",
+            "en": "I cannot go to funerals."
+          },
+          "who": "ajarn-pae-archmage",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "trombone",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณโบกตะเกียบจนเมื่อย ชามนิ่งสนิท ในหัวมีแค่คำเดียวที่ได้ยินเช้านี้ \"ร้อนนะ ค่อยๆ\"",
+            "en": "You wave the chopsticks until your arm hurts. The bowl does not stir. There is only one thing in your head, from this morning: “It’s hot. Take it slow.”"
+          },
+          "stage": {
+            "music": "tense",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ajarn-pae-archmage",
+                "spot": "right"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อาจารย์แพกดนาฬิกาทราย ยิ้มกว้างเท่าเดิม",
+          "en": "Archmage Pae turns the hourglass, beaming exactly as before."
+        },
+        "options": [
+          {
+            "id": "bowl-soft-1",
+            "label": {
+              "th": "พูดเบาๆ เหมือนวางชามให้ใครสักคน \"ร้อนนะ ค่อยๆ\"",
+              "en": "Say it softly, as if setting a bowl down for somebody: “It’s hot. Take it slow”"
+            },
+            "next": "window",
+            "reply": {
+              "say": {
+                "th": "ชามไม่ลอยค่ะ ...แต่มันอุ่น (จับแก้ม) ดิฉันหายเมื่อยแก้มแล้วค่ะ ครั้งแรกในยี่สิบสองปี",
+                "en": "It isn’t floating. ...It’s warm. (touches her cheek) My face has stopped aching. First time in twenty-two years."
+              },
+              "who": "ajarn-pae-archmage",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "score": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "bowl-latin-1",
+            "label": {
+              "th": "ใส่สำเนียงขลังๆ \"ร้อนนัส! ค่อยค่อยุส!\"",
+              "en": "Make it sound ancient: “HOTTUS! SLOWLIUS!”"
+            },
+            "next": "window",
+            "reply": {
+              "say": {
+                "th": "ข้อหนึ่ง ไม่มีคาถานี้ในโลก ข้อสอง น้ำเดือดแล้วค่ะ ข้อสาม หลบ!",
+                "en": "One: no such spell exists. Two: the water is boiling. Three: DUCK!"
+              },
+              "who": "ajarn-pae-archmage",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "rumour": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "bowl-lift-1",
+            "label": {
+              "th": "เอาตะเกียบคีบขอบชาม แล้วยกขึ้นเลย",
+              "en": "Pinch the rim with the chopsticks and just lift"
+            },
+            "next": "window",
+            "reply": {
+              "say": {
+                "th": "...ลอยค่ะ ตามตัวอักษรคือลอย (จดนานมาก) ใครเขียนข้อสอบนี้คะ อ๋อ ดิฉันเอง",
+                "en": "...It is in the air. Technically. (writes for a long time) Who worded this exam? Oh. I did."
+              },
+              "who": "ajarn-pae-archmage",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "score": 2,
+              "rumour": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "ajarn-pae-archmage",
+          "believed": {
+            "next": "window",
+            "reply": {
+              "say": {
+                "th": "อ้างอิงจากตำราเล่มไหนคะ... ไม่มี? ดีค่ะ เบื่อตำราแล้ว",
+                "en": "Which book is that from?... None? Good. I am tired of books."
+              },
+              "who": "ajarn-pae-archmage",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "score": 4
+            }
+          },
+          "doubted": {
+            "next": "window",
+            "reply": {
+              "say": {
+                "th": "ศูนย์คะแนนค่ะ! อย่าตกใจนะคะที่ดิฉันดูดีใจ",
+                "en": "Zero points! Please don’t mind how happy I look."
+              },
+              "who": "ajarn-pae-archmage",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "score": -2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "window",
+      "name": {
+        "th": "หน้าต่างใต้น้ำ",
+        "en": "The underwater window"
+      },
+      "backdrop": "backdrop.underwater-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "ไข่มุกนั่งอยู่ใต้หน้าต่างบานใหญ่ พยายามแกะอะไรบางอย่างจากด้ามไม้กายสิทธิ์ แกะไม่ออก",
+            "en": "Kaimuk sits below the great window, picking at something on the handle of her wand. It will not come off."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "quiet",
+            "shots": ["pull"]
+          }
+        },
+        {
+          "say": {
+            "th": "กาวดีมากค่ะ ร้านนี้ไม่ไว้ใจลูกค้าเลย",
+            "en": "Excellent glue. That shop does not trust its customers one bit."
+          },
+          "who": "gossip-queen-kaimuk",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            },
+            "moves": [
+              {
+                "who": "gossip-queen-kaimuk",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": -10,
+                    "y": 0,
+                    "size": 96
+                  },
+                  {
+                    "at": 0.6,
+                    "x": -4,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ตระกูลเวทเก่าแก่... บ้านเหลือแต่กรอบรูปค่ะ รูปขายไปแล้ว",
+            "en": "The Old Magic House... All we have left are the picture frames. We sold the pictures."
+          },
+          "who": "gossip-queen-kaimuk",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วิ่งมา) ข่าวใหญ่! เขาว่ากันว่าเธอเป็นหลานมังกรนะ!",
+            "en": "(running up) Big news! They say you’re a dragon’s grandchild!"
+          },
+          "who": "ally-moji",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "music": "playful",
+            "stand": [
+              {
+                "who": "gossip-queen-kaimuk",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "moves": [
+              {
+                "who": "ally-moji",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 110,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 12,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ใครว่า",
+            "en": "Who says?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ฉันเอง",
+            "en": "...Me."
+          },
+          "who": "ally-moji",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไข่มุกมองตะเกียบในมือคุณ แล้วมองป้ายราคาของตัวเอง",
+          "en": "Kaimuk looks at your chopsticks. Then at her own price tag."
+        },
+        "options": [
+          {
+            "id": "hold-one",
+            "label": {
+              "th": "ลองจับข้างหนึ่งไหม ข้างสั้นจับถนัดกว่า",
+              "en": "Want to try holding one? The short one’s easier"
+            },
+            "next": "ghost-2",
+            "reply": {
+              "say": {
+                "th": "(จับด้วยสองนิ้ว) ...มันอุ่นนะคะ ทำไมไม่มีใครบอกว่าเวทมนตร์มันอุ่น",
+                "en": "(holds it between two fingers) ...It’s warm. Why did nobody ever tell me magic is warm?"
+              },
+              "who": "gossip-queen-kaimuk",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "dragon-fee",
+            "label": {
+              "th": "หลานมังกรก็เช่าไม้มา บอกทุกคนแบบนั้นเลย",
+              "en": "Tell them the dragon’s grandchild rents a wand too"
+            },
+            "next": "ghost-2",
+            "reply": {
+              "say": {
+                "th": "ขอโทษนะคะ แต่... (หลุดขำ) ...เมื่อกี้ฉันไม่ได้ขำค่ะ",
+                "en": "So sorry, but... (a laugh gets out) ...I did not laugh just now."
+              },
+              "who": "gossip-queen-kaimuk",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "rumour": 4
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ghost-2",
+      "name": {
+        "th": "ห้องกลาง: ทำให้รู้สึก",
+        "en": "Middle door: make me feel"
+      },
+      "backdrop": "backdrop.haunted-school",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้องกลางอยู่ลึกกว่าที่คิด ยิ่งเดินยิ่งหนาว ไฟดับทีละดวงตามหลังคุณ",
+            "en": "The middle room lies deeper than you thought. It gets colder with every step. Behind you the lights go out, one by one."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "dark",
+            "music": "spooky",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "steps"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ศาสตราจารย์พร้อม ผมตายมาสี่สิบเก้าปี ยังตรวจข้อสอบไม่เสร็จครับ",
+            "en": "Professor Prom. I have been dead for forty-nine years, and I am still not done marking."
+          },
+          "who": "professor-prom",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "aura"
+              }
+            ],
+            "music": "spooky",
+            "stand": [
+              {
+                "who": "professor-prom",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            },
+            "moves": [
+              {
+                "who": "professor-prom",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": -6,
+                    "size": 92
+                  },
+                  {
+                    "at": 0.6,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "โจทย์คือ ทำให้ผมรู้สึกอะไรก็ได้ ที่ผ่านมาทุกคนได้ศูนย์ ยุติธรรมดี",
+            "en": "The task: make me feel something. Anything. So far everybody has got zero. Very fair, I think."
+          },
+          "who": "professor-prom",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วเขาก็เห็นของในมือคุณ แฟ้มร่วงจากมือเขา ทะลุพื้นหายไป",
+            "en": "Then he sees what you are holding. The file falls from his hand, and through the floor."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "flicker",
+                "power": "soft"
+              }
+            ],
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "professor-prom",
+                "spot": "centre"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "...คู่นั้น ได้มาจากไหนครับ",
+            "en": "...That pair. Where did you get it?"
+          },
+          "who": "professor-prom",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "professor-prom",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ห้องหนาวจนเห็นลมหายใจ มีแค่ลมหายใจคุณคนเดียว",
+          "en": "It is so cold that one can see breath. Only yours."
+        },
+        "options": [
+          {
+            "id": "ghost-soft-2",
+            "label": {
+              "th": "แตะมือเขาด้วยปลายไม้ \"ร้อนนะ ค่อยๆ\"",
+              "en": "Touch his hand with the tip: “It’s hot. Take it slow”"
+            },
+            "next": "library",
+            "reply": {
+              "say": {
+                "th": "(มองมือตัวเอง) ...อุ่น... ครั้งสุดท้ายที่ผมเจอแบบนี้ ผมให้เขาตก",
+                "en": "(looks at his hand) ...Warm... The last time somebody did that, I failed him."
+              },
+              "who": "professor-prom",
+              "pose": "neutral"
+            },
+            "change": {
+              "score": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ghost-boo-2",
+            "label": {
+              "th": "จ๊ะเอ๋!",
+              "en": "Boo!"
+            },
+            "next": "library",
+            "reply": {
+              "say": {
+                "th": "...ผมเป็นผีครับ คุณเล่นผิดฝั่ง",
+                "en": "...I am the ghost. You are playing the wrong side."
+              },
+              "who": "professor-prom",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "rumour": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ghost-ask-2",
+            "label": {
+              "th": "เคยเห็นมันมาก่อนใช่ไหม ข้างที่สั้น มันหักตอนไหน",
+              "en": "You’ve seen them before. The short one. When did it break?"
+            },
+            "next": "library",
+            "reply": {
+              "say": {
+                "th": "ตรงนี้ครับ ห้องนี้... หมดเวลา! ข้อต่อไป!",
+                "en": "Here. In this room... Time is up! Next, please!"
+              },
+              "who": "professor-prom",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "score": -2
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "professor-prom",
+          "believed": {
+            "next": "library",
+            "reply": {
+              "say": {
+                "th": "ผมรู้สึก... รำคาญนิดๆ นับเป็นความรู้สึกครับ ผ่าน",
+                "en": "I feel... slightly annoyed. That counts. Pass."
+              },
+              "who": "professor-prom",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "score": 4
+            }
+          },
+          "doubted": {
+            "next": "library",
+            "reply": {
+              "say": {
+                "th": "ไม่รู้สึกอะไรเลยครับ เหมือนเดิม",
+                "en": "Nothing at all. As usual."
+              },
+              "who": "professor-prom",
+              "pose": "neutral"
+            },
+            "change": {
+              "score": -2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ghost-1",
+      "name": {
+        "th": "ห้องกลาง: ทำให้รู้สึก",
+        "en": "Middle door: make me feel"
+      },
+      "backdrop": "backdrop.haunted-school",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้องกลางหนาวเฉียบ มิน่า แปะถึงบังคับให้ซดซุปจนหมดชาม",
+            "en": "The middle room is freezing. So that is why the old man made you finish the soup."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "dark",
+            "music": "spooky",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              },
+              {
+                "id": "wind",
+                "power": "soft",
+                "at": 0.6
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ศาสตราจารย์พร้อม ผมตายมาสี่สิบเก้าปี ยังตรวจข้อสอบไม่เสร็จครับ",
+            "en": "Professor Prom. I have been dead for forty-nine years, and I am still not done marking."
+          },
+          "who": "professor-prom",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "aura"
+              }
+            ],
+            "music": "spooky",
+            "stand": [
+              {
+                "who": "professor-prom",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            },
+            "moves": [
+              {
+                "who": "professor-prom",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": -6,
+                    "size": 92
+                  },
+                  {
+                    "at": 0.6,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "โจทย์คือ ทำให้ผมรู้สึกอะไรก็ได้ ที่ผ่านมาทุกคนได้ศูนย์ ยุติธรรมดี",
+            "en": "The task: make me feel something. Anything. So far everybody has got zero. Very fair, I think."
+          },
+          "who": "professor-prom",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วเขาก็เห็นของในมือคุณ แฟ้มร่วงจากมือเขา ทะลุพื้นหายไป",
+            "en": "Then he sees what you are holding. The file falls from his hand, and through the floor."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "flicker",
+                "power": "soft"
+              }
+            ],
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "professor-prom",
+                "spot": "centre"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "...คู่นั้น ได้มาจากไหนครับ",
+            "en": "...That pair. Where did you get it?"
+          },
+          "who": "professor-prom",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "professor-prom",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ห้องหนาวจนเห็นลมหายใจ มีแค่ลมหายใจคุณคนเดียว",
+          "en": "It is so cold that one can see breath. Only yours."
+        },
+        "options": [
+          {
+            "id": "ghost-soft-1",
+            "label": {
+              "th": "แตะมือเขาด้วยปลายไม้ \"ร้อนนะ ค่อยๆ\"",
+              "en": "Touch his hand with the tip: “It’s hot. Take it slow”"
+            },
+            "next": "lunch",
+            "reply": {
+              "say": {
+                "th": "(มองมือตัวเอง) ...อุ่น... ครั้งสุดท้ายที่ผมเจอแบบนี้ ผมให้เขาตก",
+                "en": "(looks at his hand) ...Warm... The last time somebody did that, I failed him."
+              },
+              "who": "professor-prom",
+              "pose": "neutral"
+            },
+            "change": {
+              "score": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ghost-boo-1",
+            "label": {
+              "th": "จ๊ะเอ๋!",
+              "en": "Boo!"
+            },
+            "next": "lunch",
+            "reply": {
+              "say": {
+                "th": "...ผมเป็นผีครับ คุณเล่นผิดฝั่ง",
+                "en": "...I am the ghost. You are playing the wrong side."
+              },
+              "who": "professor-prom",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "rumour": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ghost-ask-1",
+            "label": {
+              "th": "เคยเห็นมันมาก่อนใช่ไหม ข้างที่สั้น มันหักตอนไหน",
+              "en": "You’ve seen them before. The short one. When did it break?"
+            },
+            "next": "lunch",
+            "reply": {
+              "say": {
+                "th": "ตรงนี้ครับ ห้องนี้... หมดเวลา! ข้อต่อไป!",
+                "en": "Here. In this room... Time is up! Next, please!"
+              },
+              "who": "professor-prom",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "score": -2
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "professor-prom",
+          "believed": {
+            "next": "lunch",
+            "reply": {
+              "say": {
+                "th": "ผมรู้สึก... รำคาญนิดๆ นับเป็นความรู้สึกครับ ผ่าน",
+                "en": "I feel... slightly annoyed. That counts. Pass."
+              },
+              "who": "professor-prom",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "score": 4
+            }
+          },
+          "doubted": {
+            "next": "lunch",
+            "reply": {
+              "say": {
+                "th": "ไม่รู้สึกอะไรเลยครับ เหมือนเดิม",
+                "en": "Nothing at all. As usual."
+              },
+              "who": "professor-prom",
+              "pose": "neutral"
+            },
+            "change": {
+              "score": -2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "warm-bowl",
+          "asset": "prop.holy-water",
+          "name": {
+            "th": "ชามน้ำบนชั้น",
+            "en": "A bowl of water on the shelf"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ป้ายเขียนด้วยลายมือกรรมการ: \"ของผิดปกติ ห้ามทิ้ง น้ำใบนี้อุ่นอยู่ ตรวจทุกเช้า ปีที่ 50 แล้ว ยังอุ่นอยู่\"",
+            "en": "A label in the examiner’s hand: “Irregular. Do not throw away. This water is warm. Checked every morning. Year 50. Still warm”"
+          },
+          "act": "touch"
+        },
+        {
+          "id": "zero-marks",
+          "asset": "prop.exam-paper",
+          "name": {
+            "th": "กองข้อสอบที่ยังตรวจไม่เสร็จ",
+            "en": "The papers still to be marked"
+          },
+          "x": 18,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ทุกแผ่นตรวจแล้ว ศูนย์ทั้งหมด เหลือแผ่นเดียวที่คะแนนถูกขีดฆ่า เขียนใหม่ แล้วขีดฆ่าอีก จนกระดาษทะลุ",
+            "en": "All marked, all zero. On one sheet the mark has been crossed out, written again, and crossed out again, until the pen went through"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "lunch",
+      "name": {
+        "th": "พักเที่ยงใต้คลอง",
+        "en": "Lunch under the canal"
+      },
+      "backdrop": "backdrop.underwater-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "โมจิแกะห่อใบตองวางบนพื้น แบ่งครึ่งโดยไม่ถาม ครึ่งที่ใหญ่กว่าอยู่ฝั่งคุณ",
+            "en": "Moji unwraps a banana leaf on the floor and divides what is in it, without asking. The bigger half is on your side."
+          },
+          "stage": {
+            "cut": "wipe",
+            "music": "chill",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "ปีนี้ปีที่สามของฉันแล้วนะ! ห้องแมวน่ะ ฉันจำลายแมวได้หมดเลย!",
+            "en": "This is my third year! I know that cat’s stripes by heart!"
+          },
+          "who": "ally-moji",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-moji",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สอบตกมาสองปี ไม่เสียใจเหรอ",
+            "en": "You failed twice. Doesn’t it get to you?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็เสียใจนะ แต่ออกไปทีไร แปะก็มีชามวางรอไว้แล้ว เหมือนแกรู้เวลาเป๊ะ",
+            "en": "It does. But whenever I come out, the old man’s got a bowl ready. As if he knew to the minute."
+          },
+          "who": "ally-moji",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อ้อ! แล้วตอนนี้เขาว่ากันว่าเธอเป็นหลานมังกรนะ! ...ฉันว่าเอง!",
+            "en": "Oh! And they say you’re a dragon’s grandchild! ...By “they” I mean me!"
+          },
+          "who": "ally-moji",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "playful",
+            "effects": [
+              {
+                "id": "pop"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ในห่อเหลือลูกชิ้นปลาลูกสุดท้าย โมจิทำเป็นไม่เห็น",
+          "en": "One last fish ball in the leaf. Moji pretends not to see it."
+        },
+        "options": [
+          {
+            "id": "give-ball",
+            "label": {
+              "th": "เธอกินเถอะ ปีนี้ปีสุดท้ายที่เธอต้องสอบแล้ว",
+              "en": "You have it. This is the last year you’ll need to sit this"
+            },
+            "next": "bowl-2",
+            "reply": {
+              "say": {
+                "th": "(เคี้ยวไปยิ้มไป) เท่... สุดๆ... ไปเลย",
+                "en": "(chewing, smiling) Coolest... thing... ever."
+              },
+              "who": "ally-moji",
+              "pose": "roast-laugh"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "keep-ball",
+            "label": {
+              "th": "เก็บใส่กระเป๋าเสื้อไว้ เผื่อต้องติดสินบนใคร",
+              "en": "Slip it into your pocket. You may need a bribe"
+            },
+            "next": "bowl-2",
+            "reply": {
+              "say": {
+                "th": "หลานมังกรพกเสบียง! เดี๋ยวฉันไปบอกคนอื่นก่อนนะ!",
+                "en": "The dragon’s grandchild carries supplies! I have to go and tell people!"
+              },
+              "who": "ally-moji",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "rumour": 4
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bowl-2",
+      "name": {
+        "th": "ห้องซ้าย: ยกชามน้ำ",
+        "en": "Left door: lift the bowl"
+      },
+      "backdrop": "backdrop.exam-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณยกเท้าข้ามธรณีประตูสูงๆ ได้พอดี ข้างหลังมีเสียงคนสะดุดสามคนซ้อน",
+            "en": "You step neatly over the high doorstep. Behind you, three people trip over it in a row."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "clear",
+            "music": "playful",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "crash",
+                "at": 0.6
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อหนึ่ง ทำให้ชามน้ำลอย ข้อสอง สามนาที ข้อสาม ยิ้มไว้นะคะ!",
+            "en": "One: make the bowl of water float. Two: three minutes. Three: keep smiling!"
+          },
+          "who": "ajarn-pae-archmage",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "hop"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ajarn-pae-archmage",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดิฉันไม่ได้ยิ้มอยู่นะคะ หน้าค้างค่ะ คาถายิ้มสู้ ร่ายไว้วันสัมภาษณ์งาน ยี่สิบสองปีแล้ว",
+            "en": "I am not smiling, by the way. My face is stuck. A confidence charm, from my job interview. Twenty-two years ago."
+          },
+          "who": "ajarn-pae-archmage",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ajarn-pae-archmage",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "งานศพดิฉันไปร่วมไม่ได้เลยค่ะ",
+            "en": "I cannot go to funerals."
+          },
+          "who": "ajarn-pae-archmage",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "trombone",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณโบกตะเกียบจนเมื่อย ชามนิ่งสนิท ในหัวมีแค่คำเดียวที่ได้ยินเช้านี้ \"ร้อนนะ ค่อยๆ\"",
+            "en": "You wave the chopsticks until your arm hurts. The bowl does not stir. There is only one thing in your head, from this morning: “It’s hot. Take it slow.”"
+          },
+          "stage": {
+            "music": "tense",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ajarn-pae-archmage",
+                "spot": "right"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "อาจารย์แพกดนาฬิกาทราย ยิ้มกว้างเท่าเดิม",
+          "en": "Archmage Pae turns the hourglass, beaming exactly as before."
+        },
+        "options": [
+          {
+            "id": "bowl-soft-2",
+            "label": {
+              "th": "พูดเบาๆ เหมือนวางชามให้ใครสักคน \"ร้อนนะ ค่อยๆ\"",
+              "en": "Say it softly, as if setting a bowl down for somebody: “It’s hot. Take it slow”"
+            },
+            "next": "library",
+            "reply": {
+              "say": {
+                "th": "ชามไม่ลอยค่ะ ...แต่มันอุ่น (จับแก้ม) ดิฉันหายเมื่อยแก้มแล้วค่ะ ครั้งแรกในยี่สิบสองปี",
+                "en": "It isn’t floating. ...It’s warm. (touches her cheek) My face has stopped aching. First time in twenty-two years."
+              },
+              "who": "ajarn-pae-archmage",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "score": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "bowl-latin-2",
+            "label": {
+              "th": "ใส่สำเนียงขลังๆ \"ร้อนนัส! ค่อยค่อยุส!\"",
+              "en": "Make it sound ancient: “HOTTUS! SLOWLIUS!”"
+            },
+            "next": "library",
+            "reply": {
+              "say": {
+                "th": "ข้อหนึ่ง ไม่มีคาถานี้ในโลก ข้อสอง น้ำเดือดแล้วค่ะ ข้อสาม หลบ!",
+                "en": "One: no such spell exists. Two: the water is boiling. Three: DUCK!"
+              },
+              "who": "ajarn-pae-archmage",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "rumour": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "bowl-lift-2",
+            "label": {
+              "th": "เอาตะเกียบคีบขอบชาม แล้วยกขึ้นเลย",
+              "en": "Pinch the rim with the chopsticks and just lift"
+            },
+            "next": "library",
+            "reply": {
+              "say": {
+                "th": "...ลอยค่ะ ตามตัวอักษรคือลอย (จดนานมาก) ใครเขียนข้อสอบนี้คะ อ๋อ ดิฉันเอง",
+                "en": "...It is in the air. Technically. (writes for a long time) Who worded this exam? Oh. I did."
+              },
+              "who": "ajarn-pae-archmage",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "score": 2,
+              "rumour": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "ajarn-pae-archmage",
+          "believed": {
+            "next": "library",
+            "reply": {
+              "say": {
+                "th": "อ้างอิงจากตำราเล่มไหนคะ... ไม่มี? ดีค่ะ เบื่อตำราแล้ว",
+                "en": "Which book is that from?... None? Good. I am tired of books."
+              },
+              "who": "ajarn-pae-archmage",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "score": 4
+            }
+          },
+          "doubted": {
+            "next": "library",
+            "reply": {
+              "say": {
+                "th": "ศูนย์คะแนนค่ะ! อย่าตกใจนะคะที่ดิฉันดูดีใจ",
+                "en": "Zero points! Please don’t mind how happy I look."
+              },
+              "who": "ajarn-pae-archmage",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "score": -2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "library",
+      "name": {
+        "th": "ห้องในสุด: ไล่แมว",
+        "en": "The last door: move the cat"
+      },
+      "backdrop": "backdrop.library",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้องสมุดทั้งห้องเงียบกริบ กลางโต๊ะมีหนังสือเปิดค้างอยู่เล่มหนึ่ง และมีแมวนั่งทับ",
+            "en": "The library is perfectly silent. On the middle table a book lies open. On the book sits a cat."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["pull"],
+            "ms": 4000
+          }
+        },
+        {
+          "say": {
+            "th": "โจทย์ข้อเดียว ทำให้ฉันลุก ห้าสิบปี ยังไม่มีใครทำได้ เชิญ",
+            "en": "One question only. Make me get up. In fifty years nobody has. Do begin."
+          },
+          "who": "library-cat",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "library-cat",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อัคคีบุปผา! วายุสลาตัน! ...ได้โปรดเถอะค่ะ?",
+            "en": "Flower of Flame! Whirlwind of the South! ...Please?"
+          },
+          "who": "gossip-queen-kaimuk",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "magic"
+              },
+              {
+                "id": "scratch",
+                "at": 0.8
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-queen-kaimuk",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หาว) คำสุดท้ายเกือบได้ผล",
+            "en": "(yawns) The last one nearly worked."
+          },
+          "who": "library-cat",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "sound": "yawn",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ปีที่แล้วฉันร้องเพลงกล่อม เขาหลับทับหนักกว่าเดิมอีก!",
+            "en": "Last year I sang her a lullaby! She fell asleep, and got HEAVIER!"
+          },
+          "who": "ally-moji",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-moji",
+                "spot": "far-right"
+              },
+              {
+                "who": "library-cat",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แมวมองตะเกียบในมือคุณ หูกระดิกหนึ่งข้าง",
+          "en": "The cat looks at your chopsticks. One ear twitches."
+        },
+        "options": [
+          {
+            "id": "warm-chair",
+            "label": {
+              "th": "แตะเบาะเก้าอี้ตัวข้างๆ \"ร้อนนะ ค่อยๆ\"",
+              "en": "Tap the cushion of the next chair: “It’s hot. Take it slow”"
+            },
+            "next": "page",
+            "reply": {
+              "say": {
+                "th": "(ย้ายก้นไปเบาะอุ่น) ...ฉันไม่ได้แพ้ ฉันแค่ย้าย",
+                "en": "(moves her behind to the warm cushion) ...I have not lost. I have relocated."
+              },
+              "who": "library-cat",
+              "pose": "neutral"
+            },
+            "change": {
+              "score": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "one-each",
+            "label": {
+              "th": "ไข่มุก จับข้างนี้ เราร่ายพร้อมกัน ข้างเดียวคีบอะไรไม่ได้หรอก",
+              "en": "Kaimuk, take this one. Together. You can’t pick anything up with one stick"
+            },
+            "next": "page",
+            "reply": {
+              "say": {
+                "th": "(ลุกขึ้นยืน เหยียดหลัง) สองคนพร้อมกัน... โกงนิดๆ แต่ฉันชอบ",
+                "en": "(stands up and stretches) Two at once... A bit of a cheat. I like it."
+              },
+              "who": "library-cat",
+              "pose": "neutral"
+            },
+            "change": {
+              "score": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "fish-trade",
+            "label": {
+              "th": "แลกกัน มีลูกชิ้นปลาหนึ่งลูกในกระเป๋าเสื้อ",
+              "en": "Let’s trade. There’s one fish ball in my shirt pocket"
+            },
+            "next": "page",
+            "reply": {
+              "say": {
+                "th": "วางไว้ตรงนู้น ไกลๆ ...ฉันจะเดินไปเอง ด้วยศักดิ์ศรี",
+                "en": "Put it over there. Further. ...I shall walk to it. With dignity."
+              },
+              "who": "library-cat",
+              "pose": "neutral"
+            },
+            "change": {
+              "rumour": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["keep-ball"]
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "library-cat",
+          "believed": {
+            "next": "page",
+            "reply": {
+              "say": {
+                "th": "ห้าสิบปี เพิ่งมีคนพูดกับฉันดีๆ (ลุก) ก้นชาหมดแล้ว",
+                "en": "Fifty years, and at last somebody speaks to me nicely. (gets up) My behind is quite numb."
+              },
+              "who": "library-cat",
+              "pose": "neutral"
+            },
+            "change": {
+              "score": 4
+            }
+          },
+          "doubted": {
+            "next": "page",
+            "reply": {
+              "say": {
+                "th": "ไม่ลุก... แต่ฉันจะขยับให้ครึ่งก้น",
+                "en": "I will not get up... But you may have half of my behind’s place."
+              },
+              "who": "library-cat",
+              "pose": "neutral"
+            },
+            "change": {
+              "score": -2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "page",
+      "name": {
+        "th": "หน้าที่แมวนั่งทับ",
+        "en": "The page under the cat"
+      },
+      "backdrop": "backdrop.library",
+      "lines": [
+        {
+          "say": {
+            "th": "ใต้แมวคือสมุดผลสอบเล่มเก่า กระดาษเหลือง อุ่น และมีขนติดเต็ม",
+            "en": "Under the cat is an old book of results. The paper is yellow, warm, and covered in fur."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "คนตรวจขอให้ฉันนั่งทับหน้านี้ไว้ ก่อนเขาตาย เขาบอกว่าอาย",
+            "en": "The examiner asked me to sit on this page, before he died. He said he was ashamed of it."
+          },
+          "who": "library-cat",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "library-cat",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้สอบหมายเลข 108... โต๊ะเธอเลยนี่! เท่สุดๆ... ทำไมทุกคนเงียบอะ",
+            "en": "Candidate 108... That’s YOUR desk! Coolest thing... Why’s everyone gone quiet?"
+          },
+          "who": "ally-moji",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "excited",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อ่านเงียบๆ จนจบบรรทัด) ...เธอยืมตะเกียบคู่นี้มาจากใครคะ",
+            "en": "(reads it to the end of the line) ...Who did you borrow those chopsticks from?"
+          },
+          "who": "gossip-queen-kaimuk",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "gossip-queen-kaimuk",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ระฆังเรียกรวมดังแล้ว แมวมองคุณ ไม่ได้มองตะเกียบแล้ว",
+          "en": "The bell calls everyone back. The cat is looking at you now, not at the chopsticks."
+        },
+        "options": [
+          {
+            "id": "take-page",
+            "label": {
+              "th": "ขอยืมหน้านี้ไปให้คนคนหนึ่งดู เดี๋ยวเอามาคืน",
+              "en": "Let me borrow this page. There’s someone who should see it"
+            },
+            "next": "corridor",
+            "reply": {
+              "say": {
+                "th": "ฉันนั่งทับมันมาห้าสิบปี เอาไปเถอะ ฉันจะได้ไปนั่งริมหน้าต่างสักที",
+                "en": "I have sat on it for fifty years. Do take it. I have always wanted the window seat."
+              },
+              "who": "library-cat",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "close-book",
+            "label": {
+              "th": "ปิดสมุด แล้วเชิญแมวกลับมานั่ง เรื่องนี้ไม่ใช่ของเรา",
+              "en": "Close the book and invite the cat back. It isn’t ours to tell"
+            },
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "มารยาทดี... แต่เปิดไว้มันอายน้อยกว่าปิดนะ ฉันรู้ ฉันนั่งมานาน",
+                "en": "Good manners... But a thing like that gets more ashamed in the dark. I should know. I was the dark."
+              },
+              "who": "library-cat",
+              "pose": "neutral"
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "dragon-page",
+            "label": {
+              "th": "โมจิ ไปบอกทุกคนว่าในนี้มีชื่อมังกร",
+              "en": "Moji, go and tell them there’s a dragon’s name in here"
+            },
+            "next": "verdict",
+            "reply": {
+              "say": {
+                "th": "ได้เลย! มังกรชื่ออะไร! ช่างเถอะเดี๋ยวฉันคิดเอง!",
+                "en": "On it! What’s the dragon called! Never mind, I’ll think of something!"
+              },
+              "who": "ally-moji",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "rumour": 4
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "old-roll",
+          "asset": "prop.exam-paper",
+          "name": {
+            "th": "ผลสอบหมายเลข 108",
+            "en": "Result of candidate 108"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "\"ชื่อ: หมี่ อายุ 18 อุปกรณ์: ตะเกียบของแม่ ผล: ชามไม่ลอย แค่อุ่น น้ำอุ่นไม่ใช่เวทมนตร์ ไม่ผ่าน\" ลงชื่อ พร้อม ข้างล่างมีหมึกอีกสี เขียนทีหลัง: \"ผมผิด\"",
+            "en": "“Name: Mee. Age: 18. Tool: his mother’s chopsticks. Result: bowl did not float, only grew warm. Warm water is not magic. Fail.” Signed, Prom. Below, in another ink, added later: “I was wrong”"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "corridor",
+      "name": {
+        "th": "ทางเดินหน้าห้องกลาง",
+        "en": "Outside the middle room"
+      },
+      "backdrop": "backdrop.haunted-school",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณถือกระดาษแผ่นนั้นผ่านห้องกลาง ไฟดวงเดียวสว่างขึ้น เขายืนรออยู่แล้ว",
+            "en": "You carry the page past the middle room. One light comes on. He is standing there already."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "dark",
+            "music": "quiet",
+            "shots": ["closer"]
+          }
+        },
+        {
+          "say": {
+            "th": "คุณอ่านบรรทัดล่างแล้วสินะครับ",
+            "en": "You have read the bottom line, I see."
+          },
+          "who": "professor-prom",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "professor-prom",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมเขียนคำว่า \"ผมผิด\" คืนนั้นเลย เรือเขาจอดห่างไปสี่สิบก้าว ผมเดินไปทุกเย็น ได้แค่สามสิบเก้า",
+            "en": "I wrote “I was wrong” that very night. His boat was forty steps away. Every evening I walked thirty-nine."
+          },
+          "who": "professor-prom",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "professor-prom",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วก้าวสุดท้ายล่ะ",
+            "en": "And the last one?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตายก่อนครับ",
+            "en": "I died."
+          },
+          "who": "professor-prom",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "verdict"
+      }
+    },
+    {
+      "id": "verdict",
+      "name": {
+        "th": "ประกาศผล",
+        "en": "The verdict"
+      },
+      "backdrop": "backdrop.underwater-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุกคนยืนเรียงแถวใต้น้ำ ปลาก็มามุงดูที่หน้าต่างด้วย",
+            "en": "Everybody lines up under the canal. The fish have come to the windows to watch."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "evening",
+            "music": "tense",
+            "shots": ["rise"]
+          }
+        },
+        {
+          "say": {
+            "th": "หมายเลข 108 ข้อหนึ่ง คะแนนคาบเส้นพอดี ข้อสอง ขอดูไม้กายสิทธิ์ค่ะ",
+            "en": "Number 108. One: you are exactly on the line. Two: show me that wand."
+          },
+          "who": "ajarn-pae-archmage",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "push"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ajarn-pae-archmage",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อสาม ห้องนี้อยู่ใต้คลอง ถ้ามีคนโกหก น้ำจะรั่วค่ะ เลือกคำดีๆ นะคะ",
+            "en": "Three: this hall is under a canal, and it leaks when people lie. Do choose your words."
+          },
+          "who": "ajarn-pae-archmage",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ติ๋ง... หยดหนึ่งลงบนหัวโมจิ ทั้งที่เธอยังไม่ได้พูดอะไรเลย",
+            "en": "Drip... One drop lands on Moji’s head. She has not even said anything yet."
+          },
+          "stage": {
+            "music": "playful",
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-moji",
+                "spot": "right"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ลอยออกมาจากกำแพง) ...ผมขอฟังด้วยครับ",
+            "en": "(drifts out of the wall) ...I should like to hear this too."
+          },
+          "who": "professor-prom",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "low"
+            },
+            "moves": [
+              {
+                "who": "professor-prom",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": -80,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.6,
+                    "x": -14,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ตะเกียบสองข้าง ข้างหนึ่งสั้นกว่า วางอยู่บนโต๊ะกรรมการ",
+          "en": "Two chopsticks, one shorter, lie on the examiners’ table."
+        },
+        "options": [
+          {
+            "id": "plain-truth",
+            "label": {
+              "th": "ตะเกียบร้านก๋วยเตี๋ยว ยืมมา ต้องคืนบ่ายนี้",
+              "en": "Chopsticks. From the noodle boat. I have to give them back this afternoon"
+            },
+            "next": "bank",
+            "reply": {
+              "say": {
+                "th": "(เงยมองเพดาน ไม่มีน้ำสักหยด) ...ข้อสี่ค่ะ ดิฉันไม่เคยมีข้อสี่มาก่อน ผ่าน",
+                "en": "(looks up. Not a drop.) ...Four. I have never had a four before. Pass."
+              },
+              "who": "ajarn-pae-archmage",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "score": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "name-him",
+            "label": {
+              "th": "ของผู้สอบ 108 คนก่อน คนที่ทำน้ำอุ่นได้",
+              "en": "They belong to the last candidate 108. The one who made water warm"
+            },
+            "next": "bank",
+            "reply": {
+              "say": {
+                "th": "(เสียงสั่น) ...เรียกชื่อเขาสิครับ ในห้องนี้ไม่เคยมีใครเรียกชื่อเขาเลย เรียกแต่เลข",
+                "en": "(his voice shakes) ...Say his name. In this hall nobody ever called him anything but a number."
+              },
+              "who": "professor-prom",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "score": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["old-roll"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "kaimuk-witness",
+            "label": {
+              "th": "ให้ไข่มุกตอบ เธอสังเกตเก่งที่สุดในห้องนี้",
+              "en": "Ask Kaimuk. Nobody here notices more"
+            },
+            "next": "bank",
+            "reply": {
+              "say": {
+                "th": "ขอโทษนะคะ แต่... ไม้ของฉันเช่ามาค่ะ วันละแปดสิบ ส่วนของเขา เป็นของจริง",
+                "en": "So sorry, but... my wand is rented. Eighty a day. That one, on the other hand, is real."
+              },
+              "who": "gossip-queen-kaimuk",
+              "pose": "neutral"
+            },
+            "change": {
+              "score": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["shield-tag"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "dragon-tooth",
+            "label": {
+              "th": "ฟันมังกร คู่บนกับคู่ล่าง",
+              "en": "Dragon’s teeth. One upper, one lower"
+            },
+            "next": "bank",
+            "reply": {
+              "say": {
+                "th": "ซ่า! ทั้งห้องเปียกตั้งแต่หัวถึงเท้า โมจิปรบมือดังมาก",
+                "en": "SPLASH. The whole hall is soaked from head to foot. Moji claps loudly."
+              }
+            },
+            "change": {
+              "score": -2,
+              "rumour": 4
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "ajarn-pae-archmage",
+          "believed": {
+            "next": "bank",
+            "reply": {
+              "say": {
+                "th": "ข้อหนึ่ง เพดานไม่รั่ว ข้อสอง ดิฉันก็เชื่อค่ะ",
+                "en": "One: the ceiling held. Two: so do I. I believe you."
+              },
+              "who": "ajarn-pae-archmage",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "score": 4
+            }
+          },
+          "doubted": {
+            "next": "bank",
+            "reply": {
+              "say": {
+                "th": "ข้อหนึ่ง กางร่มค่ะ",
+                "en": "One: umbrellas, everybody."
+              },
+              "who": "ajarn-pae-archmage",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "score": -2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "bank",
+      "name": {
+        "th": "สี่สิบก้าว",
+        "en": "Forty steps"
+      },
+      "backdrop": "backdrop.misty-pier",
+      "lines": [
+        {
+          "say": {
+            "th": "ประตูโรงเรียนเปิดออกสู่ท่าน้ำ ทุกคนเดินกลับบ้าน มีคนหนึ่งเดินทะลุคนอื่นมา",
+            "en": "The school gate opens onto the landing. Everybody is walking home. One of them walks through the others."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["pan"],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ฉันผ่านแล้ว!!! ปีที่สาม!!! เขาบอกว่าไม่มีใครรู้จักก้นแมวตัวนั้นดีเท่าฉัน!",
+            "en": "I PASSED!!! Third time!!! They said nobody alive knows that cat’s behind like I do!"
+          },
+          "who": "ally-moji",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "confetti"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-moji",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอโทษนะคะ แต่... (นานมาก) ...ยินดีด้วยค่ะ",
+            "en": "So sorry, but... (a very long time) ...congratulations."
+          },
+          "who": "gossip-queen-kaimuk",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-queen-kaimuk",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นับเบาๆ) สามสิบเจ็ด... สามสิบแปด... สามสิบเก้า",
+            "en": "(counting under his breath) Thirty-seven... Thirty-eight... Thirty-nine."
+          },
+          "who": "professor-prom",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "professor-prom",
+                "spot": "centre"
+              },
+              {
+                "who": "ally-moji",
+                "spot": "away"
+              },
+              {
+                "who": "gossip-queen-kaimuk",
+                "spot": "away"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาหยุด ไม้กระดานใต้เท้าเขามีน้ำค้างแข็งเกาะอยู่แผ่นเดียว ทั้งที่บ่ายนี้ร้อนมาก",
+            "en": "He stops. It is a hot afternoon, and the one board under his feet is white with frost."
+          },
+          "stage": {
+            "shots": ["drop"],
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมส่งแค่นี้ครับ",
+            "en": "This is as far as I go."
+          },
+          "who": "professor-prom",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้างหน้าอีกหนึ่งก้าว มีเรือลำหนึ่ง กับคนแก่คนหนึ่งนั่งหันหลัง",
+          "en": "One step further there is a boat, and an old man with his back turned."
+        },
+        "options": [
+          {
+            "id": "carry-it",
+            "label": {
+              "th": "มีอะไรจะฝากไปให้เขาไหม ฉันถือให้",
+              "en": "Anything you’d like me to take to him?"
+            },
+            "next": "return",
+            "reply": {
+              "say": {
+                "th": "(หยิบชามใบหนึ่งออกมาจากใต้เสื้อคลุม) ...สองมือนะครับ มันอุ่น",
+                "en": "(takes a bowl out from under his gown) ...Use both hands. It’s warm."
+              },
+              "who": "professor-prom",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "forty-now",
+            "label": {
+              "th": "ก้าวที่สี่สิบ นับพร้อมกันไหม",
+              "en": "Number forty. Shall we say it together?"
+            },
+            "next": "return",
+            "reply": {
+              "say": {
+                "th": "(ยกเท้าขึ้น ค้างไว้) ...สามสิบเก้าจุดห้า สถิติใหม่ของผมครับ",
+                "en": "(lifts one foot and holds it there) ...Thirty-nine and a half. A personal best."
+              },
+              "who": "professor-prom",
+              "pose": "neutral"
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "shout-him",
+            "label": {
+              "th": "ตะโกนเรียกเลย ใกล้แค่นี้",
+              "en": "Just shout his name. He’s right there"
+            },
+            "next": "return",
+            "reply": {
+              "say": {
+                "th": "เขาสูดหายใจ ซึ่งผีไม่ต้องทำ \"ม...\" แล้วจมหายลงไปในแผ่นไม้",
+                "en": "He takes a breath, which ghosts need not do. “M...” Then he sinks through the boards and is gone."
+              }
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "return",
+      "name": {
+        "th": "คืนของ",
+        "en": "Giving it back"
+      },
+      "backdrop": "backdrop.floating-market",
+      "lines": [
+        {
+          "say": {
+            "th": "บ่ายคล้อย ลูกค้าหมดแล้ว แปะหมี่นั่งล้างชาม หันหลังให้โรงเรียน เหมือนทุกปี",
+            "en": "Late afternoon. The customers have gone. Grandpa Mee sits washing bowls, with his back to the school, as he does every year."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "evening",
+            "music": "quiet",
+            "shots": ["pull"],
+            "ms": 4600,
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft",
+                "at": 0.5
+              }
+            ],
+            "card": {
+              "th": "15:20 น.",
+              "en": "15:20"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่หันมา) ห้องซ้าย สะดุดไหม",
+            "en": "(without turning) Trip over the step in the left room?"
+          },
+          "who": "grandpa-mee",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "grandpa-mee",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แปะไม่เคยเข้าไปไม่ใช่เหรอ",
+            "en": "I thought you’d never been inside."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ลูกค้าเล่าให้ฟัง (ชามในมือถูอยู่ใบเดิม)",
+            "en": "...Customers talk. (he is still scrubbing the same bowl)"
+          },
+          "who": "grandpa-mee",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เอาตะเกียบอั๊วคืนมา แล้วบอกมา กรรมการมันว่าไงบ้าง... เรื่องตะเกียบ",
+            "en": "Give me my chopsticks. And tell me. What did they say... about the chopsticks?"
+          },
+          "who": "grandpa-mee",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "grandpa-mee",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขารับตะเกียบไป เช็ดให้แห้งทีละข้าง ข้างสั้นเช็ดนานกว่า",
+          "en": "He takes them and dries them one after the other. The short one takes longer."
+        },
+        "options": [
+          {
+            "id": "bring-bowl",
+            "label": {
+              "th": "วางชามที่รับฝากมาลงข้างหม้อ มันยังอุ่นอยู่เลย",
+              "en": "Set the bowl you were given down beside his pot. It’s still warm"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(จุ่มนิ้วลงไป แล้วไม่ดึงออก) ...ห้าสิบปี... มันยังอุ่นอยู่เหรอวะ",
+                "en": "(dips a finger in, and leaves it there) ...Fifty years... It’s still WARM?"
+              },
+              "who": "grandpa-mee",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "score": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["carry-it"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "seat-free",
+            "label": {
+              "th": "โต๊ะ 108 ยังว่างอยู่นะแปะ ปีหน้าไปสอบกัน",
+              "en": "Desk 108 is still free. Come and sit it with me next year"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "บ้าเหรอ อั๊วหกสิบแปดแล้ว! ...สมัครวันไหน",
+                "en": "Are you mad? I’m sixty-eight! ...When do they open?"
+              },
+              "who": "grandpa-mee",
+              "pose": "shocked-rage"
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["old-roll"]
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "give-apron",
+            "label": {
+              "th": "ส่งผ้ากันเปื้อนมา ชามกองนี้ของฉัน",
+              "en": "Pass me the apron. This pile’s mine"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(โยนผ้าให้) น้ำแรกร้อนนะ ค่อยๆ",
+                "en": "(throws it over) First rinse is hot. Take it slow."
+              },
+              "who": "grandpa-mee",
+              "pose": "neutral"
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "dragon-bowl",
+            "label": {
+              "th": "พรุ่งนี้เตรียมชามเพิ่มนะ ข่าวลือไปถึงอำเภอหน้าแล้ว",
+              "en": "Get more bowls for tomorrow. The rumour’s reached the next district"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ข่าวลืออะไร... ทำไมมีคนมาต่อแถวถือตะเกียบ ทำไมมีคนหนึ่งใส่เขา",
+                "en": "What rumour... Why are they queuing up with chopsticks? Why is that one wearing HORNS?"
+              },
+              "who": "grandpa-mee",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "rumour": 2
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "grandpa-mee",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(พยักหน้าช้าๆ) ...มันว่างั้นเหรอ ...เออ ดี",
+                "en": "(nods slowly) ...Did they now. ...Well. Good."
+              },
+              "who": "grandpa-mee",
+              "pose": "neutral"
+            },
+            "change": {
+              "score": 2
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ไม่ต้องปลอบอั๊วหรอก กินอะไรมาหรือยัง นั่ง",
+                "en": "Don’t try to cheer me up. Sit. I’ll do you a bowl."
+              },
+              "who": "grandpa-mee",
+              "pose": "facepalm-done"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "genre": "s01-anime-isekai",
+  "cover": {
+    "who": "ajarn-pae-archmage",
+    "backdrop": "backdrop.underwater-hall"
+  },
+  "endings": [
+    {
+      "id": "still-warm",
+      "title": {
+        "th": "ยังอุ่นอยู่",
+        "en": "Still Warm"
+      },
+      "text": {
+        "th": "เย็นนั้น ผีตนหนึ่งยืนอยู่ริมคลอง ไม่กล้าลงเรือ แปะหมี่มองอยู่นาน แล้วลวกเส้นเพิ่มอีกชาม รุ่งเช้าโต๊ะ 108 ไม่มีฝุ่น ในสมุดผลสอบมีหมึกสดคำเดียว: ผ่าน",
+        "en": "That evening a ghost stands on the bank and dares not come aboard. Grandpa Mee looks at him for a long time. Then he drops another portion in the pot. By morning there is no dust on desk 108, and in the book of results one word in fresh ink: Pass."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "ผมให้คะแนนคุณผิดครับ ห้าสิบปีแล้ว",
+            "en": "I marked you wrong. Fifty years ago."
+          },
+          "who": "professor-prom",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "quiet",
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(วางชามลงตรงหน้าผี) ร้อนนะ ค่อยๆ",
+            "en": "(sets a bowl down in front of the ghost) It’s hot. Take it slow."
+          },
+          "who": "grandpa-mee",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "effects": [
+              {
+                "id": "aura"
+              }
+            ],
+            "ms": 4200,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["bring-bowl"]
+      },
+      "backdrop": "backdrop.floating-market"
+    },
+    {
+      "id": "two-freshmen",
+      "title": {
+        "th": "นักเรียนใหม่สองคน",
+        "en": "Two New Students"
+      },
+      "text": {
+        "th": "ปีถัดมา เรือก๋วยเตี๋ยวปิดหนึ่งวันเป็นครั้งแรก ป้ายเขียนว่า \"ไปสอบ\" ผู้สอบอายุมากที่สุดในประวัติศาสตร์นั่งโต๊ะ 108 คุณนั่ง 109 เขาลอกคุณ",
+        "en": "Next year the noodle boat is closed for a day, for the first time. The sign says “At my exam”. The oldest candidate in the school’s history sits at desk 108. You sit at 109. He copies off you."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(กระซิบ) ข้อสามตอบอะไรวะ",
+            "en": "(whispers) Oi. What did you put for number three?"
+          },
+          "who": "grandpa-mee",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["seat-free"]
+      },
+      "backdrop": "backdrop.exam-hall"
+    },
+    {
+      "id": "a-pair",
+      "title": {
+        "th": "คู่",
+        "en": "A Pair"
+      },
+      "text": {
+        "th": "ไข่มุกคืนไม้เช่าก่อนหกโมง ได้มัดจำคืนสองร้อย เอาไปเลี้ยงก๋วยเตี๋ยวคุณ ใบประกาศผลเขียนชื่อพวกคุณไว้บรรทัดเดียวกัน อุปกรณ์: คนละข้าง",
+        "en": "Kaimuk returns the rented wand before six, gets her deposit back, and buys you noodles with it. The list of results has both your names on one line. Equipment: one stick each."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ขอโทษนะคะ แต่... พรุ่งนี้มากินอีกไหมคะ",
+            "en": "So sorry, but... shall we come here again tomorrow?"
+          },
+          "who": "gossip-queen-kaimuk",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "evening",
+            "music": "chill",
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["kaimuk-witness"]
+      },
+      "backdrop": "backdrop.floating-market"
+    },
+    {
+      "id": "dragon-fashion",
+      "title": {
+        "th": "แฟชั่นฟันมังกร",
+        "en": "Dragon-Tooth Fashion"
+      },
+      "text": {
+        "th": "ภายในหนึ่งอาทิตย์ ตะเกียบหมดทั้งอำเภอ นักเรียนทุกคนพกต้นหอม แปะหมี่ขาย \"ชุดผนึกชั้นที่หนึ่ง\" ชุดละเก้าสิบเก้า แล้วซื้อเครื่องยนต์เรือใหม่",
+        "en": "Within a week there is not a chopstick left in the district, and every student carries a spring onion. Grandpa Mee sells “First Seal” sets at ninety-nine baht and buys a new engine for his boat."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "เวอร์ชันล่าสุดเธอมีปีกแล้วนะ!",
+            "en": "In the latest version you’ve got WINGS!"
+          },
+          "who": "ally-moji",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "effects": [
+              {
+                "id": "stars"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "rumour",
+            "min": 8
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.floating-market"
+    },
+    {
+      "id": "new-subject",
+      "title": {
+        "th": "วิชาใหม่ ห้องเดิม",
+        "en": "A New Subject, an Old Room"
+      },
+      "text": {
+        "th": "คุณผ่าน อาจารย์แพเปิดวิชาใหม่ชื่อ \"เวทอุ่น\" มีนักเรียนคนเดียวกับชามใบเดียว หลังเลิกเรียนคุณยังล้างชามให้แปะ เขายังบอกว่าไม่เคยเข้าไปในโรงเรียน",
+        "en": "You pass. Archmage Pae opens a new subject called Warm Magic, with one student and one bowl. After class you still wash up for the old man. He still says he has never been inside the school."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้อหนึ่ง ดิฉันยิ้มอยู่ค่ะ ข้อสอง อันนี้ยิ้มจริง",
+            "en": "One: I am smiling. Two: this time I mean it."
+          },
+          "who": "ajarn-pae-archmage",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "chill",
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "score",
+            "min": 8
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.exam-hall"
+    },
+    {
+      "id": "all-term",
+      "title": {
+        "th": "ล้างชามทั้งเทอม",
+        "en": "Bowls, All Term"
+      },
+      "text": {
+        "th": "คุณไม่ผ่าน ขาดไปหนึ่งคะแนน เย็นนั้นมีชามวางรออยู่แล้วพอดีเวลา คุณล้างชามทั้งเทอมตามสัญญา ปีหน้าวันสอบ จะมีเด็กหน้าซีดลงเรือมาอีก และคุณจะรู้ว่าต้องพูดอะไร",
+        "en": "You fail by one mark. That evening there is a bowl waiting, right on time. You wash up all term, as agreed. Next exam day some other pale child will climb aboard, and you will know what to say."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(วางชาม) ร้อนนะ ค่อยๆ",
+            "en": "(setting down a bowl) It’s hot. Take it slow."
+          },
+          "who": "you",
+          "stage": {
+            "mood": "clear",
+            "music": "quiet",
+            "shots": ["pull"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.floating-market"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ไม้กายสิทธิ์",
+        "en": "wand"
+      },
+      {
+        "th": "คาถา",
+        "en": "spell"
+      },
+      {
+        "th": "ตำรา",
+        "en": "ancient"
+      },
+      {
+        "th": "ผนึก",
+        "en": "seal"
+      },
+      {
+        "th": "ผู้สืบทอด",
+        "en": "heir"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ตะเกียบ",
+        "en": "chopstick"
+      },
+      {
+        "th": "ลืม",
+        "en": "forgot"
+      },
+      {
+        "th": "ก๋วยเตี๋ยว",
+        "en": "noodle"
+      },
+      {
+        "th": "ต้นหอม",
+        "en": "onion"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "still-warm": {
+      "th": "ในห้องที่หนาวที่สุด มีของอย่างหนึ่งที่ไม่เคยเย็น",
+      "en": "In the coldest room there is one thing that never went cold"
+    },
+    "two-freshmen": {
+      "th": "มีโต๊ะว่างอยู่หนึ่งตัว และคุณรู้ว่าของใคร",
+      "en": "There is one empty desk, and you know whose it is"
+    },
+    "a-pair": {
+      "th": "บังให้ใครบางคน แล้วเขาจะพูดแทนคุณ",
+      "en": "Stand in front of somebody, and she will stand up for you"
+    },
+    "dragon-fashion": {
+      "th": "ให้โมจิเล่าต่อไปเรื่อยๆ",
+      "en": "Let Moji keep telling the story"
+    },
+    "new-subject": {
+      "th": "ทำให้กรรมการสามห้องรู้สึกอะไรสักอย่าง",
+      "en": "Make all three examiners feel something"
+    },
+    "all-term": {
+      "th": "สอบไม่ติดก็ยังมีชามรออยู่",
+      "en": "Even if you fail, there is a bowl waiting"
+    }
+  },
+  "leadsTo": {
+    "id": "s10-floating-market-boat-bargain",
+    "line": {
+      "th": "เรือลำข้างๆ มีคนต่างชาติยืนถือกระดาษแผ่นเดียว มีภาษาไทยหนึ่งประโยค เขาถามว่าคุณอ่านให้ได้ไหม",
+      "en": "On the next boat a foreigner is holding a sheet of paper with one Thai sentence on it. He asks if you could read it for him"
+    }
+  }
+}

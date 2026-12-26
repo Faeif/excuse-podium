@@ -1,0 +1,3301 @@
+{
+  "title": {
+    "th": "พรายน้ำส่งกระทงโฟมคืนถึงมือ",
+    "en": "The River Spirit Returned My Foam Krathong"
+  },
+  "tagline": {
+    "th": "โปรดกดบัตรคิว ใต้แม่น้ำไม่รับเรื่องปากเปล่า",
+    "en": "Please take a number. The river does not deal with people who just turn up"
+  },
+  "synopsis": {
+    "th": "กระทงโฟมสามสิบบาทของคุณลอยทวนน้ำกลับมา พร้อมใบสั่งที่หมึกยังเปียก ค่าปรับจ่ายได้ที่สำนักงานใต้แม่น้ำเท่านั้น ปิดเที่ยงคืน",
+    "en": "Your thirty-baht foam krathong comes back against the current, with a fine on which the ink is still wet. Payable only at the office under the river. Closes at midnight."
+  },
+  "mood": "spooky",
+  "cast": [
+    {
+      "id": "spirit-mae-nam",
+      "name": {
+        "th": "พรายนวล",
+        "en": "Nuan the River Spirit"
+      },
+      "portrait": "cast.case.medium.neutral",
+      "about": {
+        "th": "พรายน้ำสองร้อยปี พูดเพราะเหมือนวรรณคดี ทำงานเหมือนที่ว่าการอำเภอ นั่งครบทุกช่องบริการ",
+        "en": "A river spirit, two hundred years old. Speaks like an old poem, works like a district office, and sits at every counter"
+      },
+      "secret": {
+        "th": "ระเบียบทุกข้อของสำนักงาน เธอเรียนมาจากคนคนเดียว ภายในเย็นเดียว",
+        "en": "She learned every rule of her office from one person, in one evening"
+      }
+    },
+    {
+      "id": "ally-nong-tae",
+      "name": {
+        "th": "น้องเต้",
+        "en": "Tae Next Door"
+      },
+      "portrait": "avatar.u1-highschool",
+      "about": {
+        "th": "น้องข้างบ้าน ม.ปลาย พับใบตองสวยที่สุดในซอย แต่ทำทุกอย่างแบบ... วินาทีสุดท้าย",
+        "en": "The high-school kid next door. Folds the best banana leaves in the lane, but, like... always at the last second"
+      },
+      "secret": {
+        "th": "ปีนี้เขาพับไว้ใบหนึ่ง แต่อาย เลยไม่ได้บอกใคร",
+        "en": "He did fold one this year. He was too shy to tell anybody"
+      }
+    },
+    {
+      "id": "gossip-pa-jit",
+      "name": {
+        "th": "ป้าจิต ประธานชุมชน",
+        "en": "Auntie Jit, Community Chair"
+      },
+      "portrait": "character.market-auntie",
+      "about": {
+        "th": "ขายกระทงให้ชุมชน มีโทรโข่งติดมือ พูดทุกอย่างสองครั้ง เพราะครั้งแรกไม่มีใครฟัง",
+        "en": "Sells the community its krathongs. Never without her megaphone. Says everything twice, because the first time nobody listens"
+      },
+      "secret": {
+        "th": "เคยลอยกระทงโฟมใบหนึ่ง ขอเรื่องที่ไม่กล้าพูดออกโทรโข่ง",
+        "en": "She once floated a foam krathong with a wish she would never have said through the megaphone"
+      }
+    },
+    {
+      "id": "sergeant-eight",
+      "name": {
+        "th": "หมวดสิน บัตรคิวเลขแปด",
+        "en": "Sergeant Sin, Ticket Eight"
+      },
+      "portrait": "character.sergeant",
+      "about": {
+        "th": "ผีตำรวจน้ำ มาแจ้งนกหวีดหาย ถือบัตรคิวเลขแปดมาแล้วยี่สิบปี หลังตรงตลอด",
+        "en": "The ghost of a river policeman, here to report a lost whistle. Has held ticket number eight for twenty years, with a straight back"
+      },
+      "secret": {
+        "th": "เจอนกหวีดตั้งแต่อาทิตย์แรกแล้ว แต่ถ้าเขากลับ สำนักงานก็ไม่เหลือใคร",
+        "en": "He found the whistle in the first week. But if he left, there would be nobody in the office"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "river",
+      "label": {
+        "th": "พรายนวลยิ้ม",
+        "en": "Nuan smiles"
+      },
+      "start": -3,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่ออยู่คุยเป็นเพื่อนพราย",
+        "en": "Rises when you keep the spirit company"
+      }
+    },
+    {
+      "id": "knots",
+      "label": {
+        "th": "ราชการปั่นป่วน",
+        "en": "Red tape in knots"
+      },
+      "start": -3,
+      "goal": 6,
+      "look": "rumour",
+      "about": {
+        "th": "ขึ้นเมื่อกวนระเบียบราชการใต้น้ำ",
+        "en": "Rises when you tangle the river's paperwork"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "pier",
+      "name": {
+        "th": "ท่าน้ำวัดเก่า",
+        "en": "The old temple pier"
+      },
+      "backdrop": "backdrop.loy-krathong-river",
+      "lines": [
+        {
+          "say": {
+            "th": "ประกาศ ประกาศ! กระทงชุมชน สามสิบบาท! ลอยดี ไม่จม! ไม่จมเลย!",
+            "en": "Attention, attention! Community krathongs, thirty baht! They float! They never sink! NEVER!"
+          },
+          "who": "gossip-pa-jit",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "festival",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "gossip-pa-jit",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            },
+            "card": {
+              "th": "คืนลอยกระทง 22:10 น.",
+              "en": "Loy Krathong night, 10:10 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แบบ... ใบตองหมดแล้วอะพี่ แบบ... เหลือแต่โฟมป้าจิต",
+            "en": "Like... they’re out of banana leaf. Like... there’s only Auntie Jit’s foam ones."
+          },
+          "who": "ally-nong-tae",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-nong-tae",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใบเดียวเอง แม่น้ำไม่รู้หรอก",
+            "en": "It’s only one. The river won’t notice."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วแม่พี่ไม่ว่าเหรอ แบบ... ที่พี่มาท่านี้ ตั้งแต่ตอนห้าขวบที่พี่ตกน้ำอะ",
+            "en": "Won’t your mum mind? You being at this pier, I mean. Since you fell in when you were, like... five."
+          },
+          "who": "ally-nong-tae",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "จำไม่ได้แล้ว ...จำได้แค่ว่ามันสนุก",
+            "en": "I can’t remember it. ...Only that it was fun."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พระจันทร์เต็มดวง กระทงโฟมสีชมพูแตะน้ำ เทียนไม่ไหวเลย คุณพนมมือ",
+            "en": "A full moon. The pink foam krathong touches the water. Its candle does not even flicker. You put your palms together."
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 4600
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ขอได้หนึ่งข้อ",
+          "en": "One wish."
+        },
+        "options": [
+          {
+            "id": "wish-rich",
+            "label": {
+              "th": "ขอให้รวย แบบไม่ต้องทำอะไร",
+              "en": "Make me rich. Without having to do anything"
+            },
+            "next": "fine",
+            "reply": {
+              "say": {
+                "th": "แบบ... พี่ มันเลี้ยวกลับมาอะ",
+                "en": "Like... um. It’s turning round."
+              },
+              "who": "ally-nong-tae",
+              "pose": "neutral"
+            },
+            "change": {
+              "knots": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "wish-mum",
+            "label": {
+              "th": "ขอให้แม่สบายดี ไม่ต้องห่วงเรามาก",
+              "en": "Keep Mum well, and don’t let her worry about me"
+            },
+            "next": "fine",
+            "reply": {
+              "say": {
+                "th": "แบบ... พี่ มันหยุด ...มันหันมาทางเราอะ",
+                "en": "Like... it’s stopped. ...It’s turning this way."
+              },
+              "who": "ally-nong-tae",
+              "pose": "neutral"
+            },
+            "change": {
+              "river": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "wish-talk",
+            "label": {
+              "th": "ขอให้มีใครสักคนคุยด้วยตอนดึกๆ",
+              "en": "Let there be somebody to talk to, late at night"
+            },
+            "next": "fine",
+            "reply": {
+              "say": {
+                "th": "แบบ... พี่ มันลอยทวนน้ำอะ!",
+                "en": "Like... it’s coming UPSTREAM!"
+              },
+              "who": "ally-nong-tae",
+              "pose": "neutral"
+            },
+            "change": {
+              "river": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "stall",
+          "asset": "prop.cardboard-boxes",
+          "name": {
+            "th": "ลังหลังแผงป้าจิต",
+            "en": "Boxes behind Auntie Jit’s stall"
+          },
+          "x": 82,
+          "y": 90,
+          "size": 20,
+          "note": {
+            "th": "ใบสั่งซื้อ 300 ใบ ช่องหมายเหตุเขียนว่า \"ขอราคาถูกสุด ปีที่แล้วเด็กท้ายซอยยืนดูเฉยๆ ไม่มีตังค์\"",
+            "en": "Order form: 300 pieces. Under “remarks”: “Cheapest you have. Last year the kids from the end of the lane only stood and watched. No money”"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "fine",
+      "name": {
+        "th": "ใบสั่ง",
+        "en": "A fine"
+      },
+      "backdrop": "backdrop.misty-pier",
+      "lines": [
+        {
+          "say": {
+            "th": "มือสีขาวคู่หนึ่งโผล่พ้นน้ำ วางกระทงคืนบนท่าอย่างเบามือ เทียนยังติดอยู่ แล้วมืออีกข้างก็วางใบสั่ง",
+            "en": "Two white hands come out of the water and set your krathong back on the pier, very gently. The candle is still burning. Then a third hand puts down a piece of paper."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "fog",
+            "music": "mystery",
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ],
+            "ms": 5400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...แบบ พี่ เมื่อกี้มันสามมืออะ",
+            "en": "...Like. That was three hands."
+          },
+          "who": "ally-nong-tae",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-nong-tae",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "scared"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้ใดเป็นเจ้าของกระทงใบนี้",
+            "en": "Who among you is the owner of this vessel?"
+          },
+          "who": "spirit-mae-nam",
+          "pose": "neutral",
+          "stage": {
+            "music": "tense",
+            "stand": [
+              {
+                "who": "spirit-mae-nam",
+                "spot": "right"
+              }
+            ],
+            "effects": [
+              {
+                "id": "aura",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใบตองเปื่อยในสามวัน โฟมเปื่อยในห้าร้อยปี ...ข้าต้องนั่งดูมันทั้งห้าร้อยปีนะเจ้า",
+            "en": "Banana leaf is gone in three days. Foam, in five hundred years. ...And I have to sit and watch it, for all five hundred."
+          },
+          "who": "spirit-mae-nam",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ค่าปรับ... โอนได้ไหม",
+            "en": "The fine... can I do a bank transfer?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "nervous",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ชำระที่สำนักงาน กดบัตรคิวด้วย ปิดเที่ยงคืน ...ข้าไม่ได้ตั้งกฎนะ",
+            "en": "Payable at the office. Take a number. We close at midnight. ...I do not make the rules."
+          },
+          "who": "spirit-mae-nam",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ด้านหลังใบสั่งมีตัวหนังสือเล็กเท่ามด เรียงแน่นจนเต็มหน้า หนึ่งพันสองร้อยสี่บรรทัด",
+            "en": "The back of the fine is covered in writing as small as ants. One thousand two hundred and four lines of it."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอถือปากการอ หมึกหยดเป็นน้ำ",
+          "en": "Her pen is waiting. It drips river water."
+        },
+        "options": [
+          {
+            "id": "it-is-mine",
+            "label": {
+              "th": "ของฉันเอง ซื้อเอง ลอยเอง",
+              "en": "It’s mine. I bought it, I floated it"
+            },
+            "next": "queue",
+            "reply": {
+              "say": {
+                "th": "(ปากกาหยุด) ...สองร้อยปี เพิ่งมีคนตอบช่องนี้",
+                "en": "(the pen stops) ...In two hundred years nobody has ever filled in this box."
+              },
+              "who": "spirit-mae-nam",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "river": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "blame-tae",
+            "label": {
+              "th": "ของเต้",
+              "en": "It’s Tae’s"
+            },
+            "next": "queue-tae",
+            "reply": {
+              "say": {
+                "th": "(มองคุณ) ...ครับ แบบ ...ของผมเอง",
+                "en": "(looks at you) ...Yes. Like. ...It’s mine."
+              },
+              "who": "ally-nong-tae",
+              "pose": "neutral"
+            },
+            "change": {
+              "river": -3,
+              "knots": 1
+            },
+            "tone": "risky"
+          },
+          {
+            "id": "finders-keepers",
+            "label": {
+              "th": "ลอยไปถึงมือใคร ก็ของคนนั้นไง",
+              "en": "It belongs to whoever it floats to"
+            },
+            "next": "queue",
+            "reply": {
+              "say": {
+                "th": "งั้นข้ามีอยู่หนึ่งพันสองร้อยสี่ใบแล้ว",
+                "en": "In that case I own one thousand two hundred and four."
+              },
+              "who": "spirit-mae-nam",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "knots": 3
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "spirit-mae-nam",
+          "believed": {
+            "next": "queue",
+            "reply": {
+              "say": {
+                "th": "พูดยาว แต่ฟังขึ้น โปรดไปพูดอีกครั้งที่ช่องหนึ่ง",
+                "en": "Long, but not unreasonable. Kindly say it all again at counter one."
+              },
+              "who": "spirit-mae-nam",
+              "pose": "neutral"
+            },
+            "change": {
+              "river": 2
+            }
+          },
+          "doubted": {
+            "next": "queue",
+            "reply": {
+              "say": {
+                "th": "ช่อง \"เหตุผล\" มีแค่สองบรรทัด เจ้าใช้ไปเจ็ด",
+                "en": "The box marked “reason” has two lines. You have used seven."
+              },
+              "who": "spirit-mae-nam",
+              "pose": "neutral"
+            },
+            "change": {
+              "knots": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "the-fine",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "ใบสั่ง หมึกยังเปียก",
+            "en": "The fine, ink still wet"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ตราประทับรูปปลา หางเบี้ยว ลงชื่อ \"แม่น้ำ\" ช่องอาชีพผู้ต้องหา มีให้เลือกสองข้อ \"เด็กดี\" กับ \"เด็กดื้อ\"",
+            "en": "The stamp is a fish with a crooked tail. Signed: “The River”. Under “occupation of the accused” there are two boxes to tick: “good” and “naughty”"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "queue",
+      "name": {
+        "th": "โปรดกดบัตรคิว",
+        "en": "Please take a number"
+      },
+      "backdrop": "backdrop.underwater-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณก้าวลงน้ำ แล้วก็หายใจได้ปกติ ใต้แม่น้ำมีห้องโถงใหญ่เท่าโบสถ์ เก้าอี้พลาสติกเรียงเป็นแถว นาฬิกา กับป้าย \"ห้ามวิ่ง\"",
+            "en": "You step into the water and go on breathing. Under the river there is a hall as big as a temple. Rows of plastic chairs, a clock, a sign: “No running”."
+          },
+          "stage": {
+            "cut": "iris",
+            "mood": "dream",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "bubbles"
+              }
+            ],
+            "shots": ["pull"],
+            "ms": 5200,
+            "card": {
+              "th": "สำนักงานแม่น้ำ สาขาท่าวัดเก่า 22:40 น.",
+              "en": "The River Office, Old Temple Pier Branch, 10:40 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เลขอะไรครับ",
+            "en": "What number have you got?"
+          },
+          "who": "sergeant-eight",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sergeant-eight",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สาม",
+            "en": "Three."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "โชคดีครับ ผมเลขแปด ...รอมายี่สิบปี",
+            "en": "Lucky you. I’m eight. ...Twenty years now."
+          },
+          "who": "sergeant-eight",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้ายไฟเหนือช่องบริการขึ้นเลขห้า เลขหก เลขเจ็ด แล้วก็กลับไปเลขหนึ่ง",
+            "en": "The lit sign above the counters says five, six, seven, and then one again."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "effects": [],
+            "ms": 4400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เลขแปดไม่เคยมาครับ แต่ระเบียบก็คือระเบียบ",
+            "en": "It never gets to eight. But rules are rules."
+          },
+          "who": "sergeant-eight",
+          "pose": "neutral",
+          "stage": {
+            "sounds": [
+              {
+                "id": "rimshot",
+                "at": 0.9
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "counter1"
+      }
+    },
+    {
+      "id": "queue-tae",
+      "name": {
+        "th": "ผู้ต้องหา",
+        "en": "The accused"
+      },
+      "backdrop": "backdrop.underwater-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "ใต้แม่น้ำมีห้องโถงใหญ่เท่าโบสถ์ เก้าอี้พลาสติกเรียงเป็นแถว เต้นั่งอยู่แถวหน้า ข้อมือผูกเชือกกล้วยเป็นโบ",
+            "en": "Under the river there is a hall as big as a temple, with rows of plastic chairs. Tae sits in the front row. His wrists are tied with banana string, in a bow."
+          },
+          "stage": {
+            "cut": "iris",
+            "mood": "dream",
+            "music": "sad",
+            "sounds": [
+              {
+                "id": "bubbles"
+              }
+            ],
+            "shots": ["pull"],
+            "ms": 5200,
+            "card": {
+              "th": "สำนักงานแม่น้ำ สาขาท่าวัดเก่า 22:40 น.",
+              "en": "The River Office, Old Temple Pier Branch, 10:40 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แบบ... ไม่เป็นไรพี่ ผมได้เลขเก้า ลุงเขาบอกว่าเก้านี่ดี",
+            "en": "Like... it’s fine. I got number nine. He says nine’s a good one."
+          },
+          "who": "ally-nong-tae",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-nong-tae",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมเลขแปดครับ รอมายี่สิบปี",
+            "en": "I’m eight. Twenty years I’ve been waiting."
+          },
+          "who": "sergeant-eight",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sergeant-eight",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้ายไฟเหนือช่องบริการขึ้นเลขหก เลขเจ็ด แล้วก็กลับไปเลขหนึ่ง",
+            "en": "The lit sign above the counters says six, seven, and then one again."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "effects": [],
+            "ms": 4000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...พี่ แบบ ...รีบหน่อยนะ",
+            "en": "...Um. Like. ...Be quick, okay?"
+          },
+          "who": "ally-nong-tae",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "counter1"
+      }
+    },
+    {
+      "id": "counter1",
+      "name": {
+        "th": "ช่อง 1 รับคำร้อง",
+        "en": "Counter 1: Applications"
+      },
+      "backdrop": "backdrop.underwater-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "หมายเลขสาม เชิญช่องหนึ่ง ...โปรดกรอกแบบฟอร์ม ตัวบรรจง ห้ามเขียนเลยเส้น",
+            "en": "Number three, to counter one. ...Kindly fill in the form. Best handwriting. Do not go over the lines."
+          },
+          "who": "spirit-mae-nam",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "dream",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "stand": [
+              {
+                "who": "spirit-mae-nam",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ชื่อ ที่อยู่ สีที่ชอบ สัตว์ที่กลัว ลายเซ็นผู้ปกครอง",
+            "en": "Name. Address. Favourite colour. Animal you are afraid of. Signature of parent or guardian."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4000
+          }
+        },
+        {
+          "say": {
+            "th": "สีที่ชอบ เกี่ยวอะไรกับค่าปรับ",
+            "en": "What’s my favourite colour got to do with a fine?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "sarcastic"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้าไม่ได้ตั้งกฎ",
+            "en": "I do not make the rules."
+          },
+          "who": "spirit-mae-nam",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ประทับตราแรงมาก) เอกสารไม่ครบ!",
+            "en": "(brings the stamp down hard) Papers incomplete!"
+          },
+          "who": "spirit-mae-nam",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "punch"
+              }
+            ],
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอดูมีความสุขมาก ตอนพูดคำนั้น",
+            "en": "It seems to make her very happy to say that."
+          },
+          "stage": {
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ยังเหลือช่องสุดท้าย \"เหตุผลที่ไม่ใช้ใบตอง\"",
+          "en": "One box is left. “Reason for not using banana leaf.”"
+        },
+        "options": [
+          {
+            "id": "queue-long",
+            "label": {
+              "th": "คิวใบตองยาว ฉันเลยเลือกอันที่ง่าย",
+              "en": "The banana leaf queue was long. I took the easy one"
+            },
+            "next": "bench",
+            "reply": {
+              "say": {
+                "th": "...ตรงไปตรงมา ข้าไม่มีตราสำหรับกรณีนี้",
+                "en": "...An honest answer. I have no stamp for that."
+              },
+              "who": "spirit-mae-nam",
+              "pose": "neutral"
+            },
+            "change": {
+              "river": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "pink-matches",
+            "label": {
+              "th": "สีชมพูมันเข้ากับรองเท้า",
+              "en": "The pink went with my shoes"
+            },
+            "next": "counter2",
+            "reply": {
+              "say": {
+                "th": "(จดอย่างตั้งใจ) สีที่ชอบ ชมพู ...เห็นไหม ช่องนี้ใช้ได้จริง",
+                "en": "(writing it down with care) Favourite colour: pink. ...You see? That box does have its uses."
+              },
+              "who": "spirit-mae-nam",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "knots": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "see-manager",
+            "label": {
+              "th": "ขอพบหัวหน้าหน่อย",
+              "en": "I’d like to see the manager"
+            },
+            "next": "counter2",
+            "reply": {
+              "say": {
+                "th": "หัวหน้าอยู่ช่องสอง ...นางไม่ถูกกับข้า",
+                "en": "The manager is at counter two. ...She and I do not get on."
+              },
+              "who": "spirit-mae-nam",
+              "pose": "neutral"
+            },
+            "change": {
+              "knots": 2
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "spirit-mae-nam",
+          "believed": {
+            "next": "bench",
+            "reply": {
+              "say": {
+                "th": "รับไว้พิจารณา โปรดรอที่เก้าอี้ จนกว่าจะครบเจ็ด",
+                "en": "Received. Kindly wait on the chairs until I have counted to seven."
+              },
+              "who": "spirit-mae-nam",
+              "pose": "neutral"
+            },
+            "change": {
+              "river": 2
+            }
+          },
+          "doubted": {
+            "next": "counter2",
+            "reply": {
+              "say": {
+                "th": "ไม่ตรงแบบฟอร์ม เชิญช่องสอง",
+                "en": "That does not fit the form. Counter two, please."
+              },
+              "who": "spirit-mae-nam",
+              "pose": "neutral"
+            },
+            "change": {
+              "knots": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "fish-stamp",
+          "asset": "prop.stamp",
+          "name": {
+            "th": "ตรายางของสำนักงาน",
+            "en": "The office stamp"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "ด้ามใหม่ แต่หน้าตราแกะจากหัวมัน รูปปลาหางเบี้ยว รอยมีดเล็กๆ แบบเด็กแกะ เปลี่ยนหัวมันมาแล้วไม่รู้กี่หัว แต่แกะเบี้ยวตามเดิมทุกครั้ง",
+            "en": "The handle is new. The face is cut from a potato: a fish with a crooked tail, a child’s work. Many potatoes have come and gone since, and each has been carved exactly as crooked as the first"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "counter2",
+      "name": {
+        "th": "ช่อง 2 พักเที่ยง",
+        "en": "Counter 2: Closed for lunch"
+      },
+      "backdrop": "backdrop.underwater-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "ช่องสองมีป้าย \"พักเที่ยง\" ตอนนี้ห้าทุ่ม ม่านเปิดออก คนที่นั่งอยู่หน้าตาคุ้นมาก",
+            "en": "Counter two has a sign: “Closed for lunch.” It is eleven at night. The shutter goes up. The clerk’s face is very familiar."
+          },
+          "stage": {
+            "cut": "blinds",
+            "mood": "dream",
+            "music": "playful",
+            "shots": ["pan"],
+            "ms": 4600,
+            "card": {
+              "th": "ช่อง 2 ห่างจากช่อง 1 สองเมตร",
+              "en": "Counter 2. Two metres from counter 1"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สวัสดีเจ้าค่ะ ช่องหนึ่งส่งมาหรือ นางนั่นเขียนใบส่งตัวผิดอีกแล้วใช่ไหมเจ้าคะ",
+            "en": "Good evening! Did counter one send you? She’s filled in the slip wrong again, hasn’t she?"
+          },
+          "who": "spirit-mae-nam",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "spirit-mae-nam",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เมื่อกี้ก็คุยกันอยู่",
+            "en": "...We were talking just now."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ใช่เจ้าค่ะ นั่นช่องหนึ่ง ข้าช่องสอง ช่องสามใจดีที่สุด แต่มาสาย",
+            "en": "Oh no. That’s Counter One. I am Counter Two. Counter Three is the nicest, but she’s always late."
+          },
+          "who": "spirit-mae-nam",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "fast"
+            },
+            "moves": [
+              {
+                "who": "spirit-mae-nam",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.3,
+                    "x": -60,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.6,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "บนโต๊ะมีแก้วน้ำสี่ใบ เขียนชื่อช่องไว้ครบทุกใบ มีใบเดียวที่เคยใช้",
+            "en": "On the desk stand four cups, each with the number of a counter. Only one of them has ever been used."
+          },
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอยิ้มรอ เหมือนรอให้ใครเล่นด้วย",
+          "en": "She waits, smiling, as if for somebody to play along."
+        },
+        "options": [
+          {
+            "id": "say-hello-three",
+            "label": {
+              "th": "ฝากสวัสดีช่องสามด้วยนะ",
+              "en": "Give my regards to counter three"
+            },
+            "next": "counter3",
+            "reply": {
+              "say": {
+                "th": "(ยิ้มกว้าง แล้ววิ่งไปบอกจริงๆ) ช่องสามฝากสวัสดีกลับเจ้าค่ะ!",
+                "en": "(beams, and actually runs over to tell her) Counter Three says hello back!"
+              },
+              "who": "spirit-mae-nam",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "river": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "staff-meeting",
+            "label": {
+              "th": "น่าจะนัดประชุมทั้งสี่ช่องนะ จะได้คืนดีกัน",
+              "en": "You four should have a staff meeting. Make up"
+            },
+            "next": "counter3",
+            "reply": {
+              "say": {
+                "th": "เคยประชุมแล้วเจ้าค่ะ เสียงแตก สามต่อหนึ่ง ข้าน้อยใจอยู่นาน",
+                "en": "We did. It went to a vote. Three against one. I was hurt for years."
+              },
+              "who": "spirit-mae-nam",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "knots": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "all-of-them-you",
+            "label": {
+              "th": "ทั้งสี่ช่องนี่ มีเธอคนเดียวใช่ไหม",
+              "en": "All four counters... it’s just you, isn’t it?"
+            },
+            "next": "counter3",
+            "reply": {
+              "say": {
+                "th": "(ม่านลงมาครึ่งหนึ่ง) ...ช่องสองพักเที่ยงเจ้าค่ะ",
+                "en": "(the shutter comes halfway down) ...Counter Two is at lunch."
+              },
+              "who": "spirit-mae-nam",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "river": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bench",
+      "name": {
+        "th": "เก้าอี้แถวหน้า",
+        "en": "The front row"
+      },
+      "backdrop": "backdrop.underwater-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "แต่ก่อนไม่มีแบบนี้นะครับ ไม่มีช่อง ไม่มีคิว ใครขออะไร แม่น้ำก็รับไปเลย",
+            "en": "It wasn’t like this before, you know. No counters, no tickets. You wished, and the river took it."
+          },
+          "who": "sergeant-eight",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "dream",
+            "music": "quiet",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "sergeant-eight",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            },
+            "card": {
+              "th": "เก้าอี้พลาสติก แถวหน้า 22:55 น.",
+              "en": "Plastic chairs, front row, 10:55 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วระเบียบพวกนี้มาจากไหน",
+            "en": "So where did all the rules come from?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยี่สิบปีก่อน เช้าวันหนึ่ง อยู่ๆ เธอก็ตั้งโต๊ะ มีตรายาง มีป้ายพักเที่ยง ...ดูตื่นเต้นมาก",
+            "en": "Twenty years ago. One morning there she was with a desk. A stamp. A lunch sign. ...So excited."
+          },
+          "who": "sergeant-eight",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอถามผมว่ามีเรื่องจะแจ้งไหม ผมก็เลย... ทำนกหวีดหาย",
+            "en": "She asked me if I had anything to report. So I... lost my whistle."
+          },
+          "who": "sergeant-eight",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในกระเป๋าเสื้อของหมวด มีสายนกหวีดห้อยออกมานิดหนึ่ง",
+            "en": "A bit of whistle cord is hanging out of the sergeant’s breast pocket."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เขาเห็นว่าคุณเห็น เขานั่งหลังตรงกว่าเดิม",
+          "en": "He sees that you have seen it. He sits up even straighter."
+        },
+        "options": [
+          {
+            "id": "keep-looking",
+            "label": {
+              "th": "หายากนะ นกหวีดนี่ คงต้องรออีกนาน",
+              "en": "Hard to find, whistles. You may have to wait a good while yet"
+            },
+            "next": "counter3",
+            "reply": {
+              "say": {
+                "th": "(กระแอม) ...ครับ ผมก็ว่าอย่างนั้น",
+                "en": "(clears his throat) ...Yes. That’s what I think, too."
+              },
+              "who": "sergeant-eight",
+              "pose": "neutral"
+            },
+            "change": {
+              "river": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "blow-it",
+            "label": {
+              "th": "ลองเป่าดูไหม เผื่อมันได้ยินเสียงตัวเอง",
+              "en": "Give it a blow. Perhaps it’ll hear itself"
+            },
+            "next": "counter3",
+            "reply": {
+              "say": {
+                "th": "ใต้น้ำเป่าแล้วเป็นฟองครับ ลองมาแล้ว ...สองพันครั้ง",
+                "en": "Under water you only get bubbles. I’ve tried. ...Two thousand times."
+              },
+              "who": "sergeant-eight",
+              "pose": "neutral"
+            },
+            "change": {
+              "knots": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "why-stay",
+            "label": {
+              "th": "ทำไมไม่กลับบ้านล่ะ หมวด",
+              "en": "Why don’t you go home, Sergeant?"
+            },
+            "next": "counter3",
+            "reply": {
+              "say": {
+                "th": "ถ้าผมกลับ เธอก็ไม่มีคิวให้เรียกสิครับ",
+                "en": "If I went home, she’d have no one to call."
+              },
+              "who": "sergeant-eight",
+              "pose": "neutral"
+            },
+            "change": {
+              "river": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "rules",
+          "asset": "prop.pinboard",
+          "name": {
+            "th": "ระเบียบสำนักงาน",
+            "en": "Office regulations"
+          },
+          "x": 81,
+          "y": 91,
+          "size": 17,
+          "note": {
+            "th": "\"ข้อ 1 ห้ามวิ่ง ข้อ 2 ห้ามแย่งดินสอ ข้อ 3 เที่ยงแล้วต้องกินข้าว ข้อ 4 ใครร้องไห้ได้แซงคิว\" ลายมือสวยแบบโบราณ คัดจากอะไรสักอย่างที่สะกดผิด",
+            "en": "“1. No running. 2. No grabbing pencils. 3. Twelve o’clock is lunch. 4. Anyone who cries may go first.” In a beautiful old hand, copied from something with spelling mistakes"
+          },
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "counter3",
+      "name": {
+        "th": "ช่อง 3 ตรวจคำขอ",
+        "en": "Counter 3: Wishes"
+      },
+      "backdrop": "backdrop.underwater-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "ช่องสามเอง ...พลิกใบสั่งดูสิเจ้า อ่านให้ข้าฟังสักสามข้อ",
+            "en": "This is counter three. ...Turn the fine over. Read me three of them."
+          },
+          "who": "spirit-mae-nam",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "dream",
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "spirit-mae-nam",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"ขอให้แมวกลับบ้าน\" \"ขอให้สอบติด ...ให้เพื่อนติดด้วย\" \"ขอให้พ่อหยุดไอ\"",
+            "en": "“Let the cat come home.” “Let me pass. ...And my friend, too.” “Let Dad stop coughing.”"
+          },
+          "who": "you",
+          "stage": {
+            "shots": ["closer"],
+            "ms": 5400,
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใบตองเปื่อยเมื่อใด คำขอก็หลุดออกมาหาข้า แต่โฟมมันไม่เปื่อย คำขอก็ติดอยู่ข้างใน",
+            "en": "When the leaf rots, the wish comes loose and drifts down to me. Foam does not rot. The wish stays stuck inside."
+          },
+          "who": "spirit-mae-nam",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห้าร้อยปี เจ้า ...แมวตัวนั้นจะกลับบ้านทันไหม",
+            "en": "Five hundred years. ...Would the cat still get home in time, do you think?"
+          },
+          "who": "spirit-mae-nam",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ส่วนใบล่าสุด เจ้าขอว่าอะไร โปรดแจ้งด้วยวาจา",
+            "en": "And the latest one. What did you wish for? An oral statement, please."
+          },
+          "who": "spirit-mae-nam",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "spirit-mae-nam",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปากกาเธอรออยู่ที่บรรทัด 1,204",
+          "en": "Her pen is waiting at line 1,204."
+        },
+        "options": [
+          {
+            "id": "say-talk",
+            "label": {
+              "th": "ขอให้มีคนคุยด้วยตอนดึก ...ก็กำลังคุยอยู่นี่ไง",
+              "en": "Somebody to talk to late at night. ...Well, here we are"
+            },
+            "next": "jit",
+            "reply": {
+              "say": {
+                "th": "(หมึกหยดโดนโต๊ะ) ...คำขอนี้ ห้าทุ่มสิบนาที นับว่าดึกหรือยัง",
+                "en": "(a drop of ink falls on the desk) ...Would ten past eleven count as late?"
+              },
+              "who": "spirit-mae-nam",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "river": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["wish-talk"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "say-mum",
+            "label": {
+              "th": "ขอให้แม่ไม่ต้องห่วง ...นี่ยังไม่ได้บอกแม่เลยว่าอยู่ใต้น้ำ",
+              "en": "That Mum shouldn’t worry. ...I haven’t told her I’m under a river"
+            },
+            "next": "jit",
+            "reply": {
+              "say": {
+                "th": "มารดาเจ้าทำงานที่อำเภอใช่ไหม ...ข้าเดาเอา",
+                "en": "Your mother works at the district office, does she not? ...A guess."
+              },
+              "who": "spirit-mae-nam",
+              "pose": "neutral"
+            },
+            "change": {
+              "river": 3
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["wish-mum"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "say-rich",
+            "label": {
+              "th": "ขอให้รวย ถอนได้ไหม เปลี่ยนให้แมวแทน",
+              "en": "To be rich. Can I withdraw it? Give mine to the cat"
+            },
+            "next": "jit",
+            "reply": {
+              "say": {
+                "th": "โอนสิทธิ์ให้แมว ต้องใช้แบบฟอร์ม ม.เหมียว",
+                "en": "A transfer to a cat requires Form M, for Meow."
+              },
+              "who": "spirit-mae-nam",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "river": 2,
+              "knots": 2
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["wish-rich"]
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "read-more",
+            "label": {
+              "th": "ขออ่านต่ออีกหน่อย ยังเหลือพันสองร้อยเอ็ดข้อ",
+              "en": "Let me read on. There are twelve hundred and one to go"
+            },
+            "next": "jit",
+            "reply": {
+              "say": {
+                "th": "...ไม่เคยมีใครขออ่านต่อ",
+                "en": "...Nobody has ever asked to read on."
+              },
+              "who": "spirit-mae-nam",
+              "pose": "neutral"
+            },
+            "change": {
+              "river": 3
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jit",
+      "name": {
+        "th": "ผู้ต้องหาหมายเลขหนึ่ง",
+        "en": "Accused number one"
+      },
+      "backdrop": "backdrop.underwater-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "(ยกโทรโข่ง มีแต่ฟองออกมา) ...บุ๋ง บุ๋ง... (ลดโทรโข่ง) ป้าได้ใบสั่งมาสามร้อยใบ!",
+            "en": "(lifts the megaphone; only bubbles come out) ...Blub. Blub... (lowers it) I’ve been sent three hundred fines!"
+          },
+          "who": "gossip-pa-jit",
+          "pose": "neutral",
+          "stage": {
+            "cut": "doors",
+            "mood": "dream",
+            "music": "playful",
+            "sounds": [
+              {
+                "id": "bubbles",
+                "power": "strong"
+              },
+              {
+                "id": "door"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-pa-jit",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            },
+            "card": {
+              "th": "23:10 น.",
+              "en": "11:10 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้จัดจำหน่าย โปรดกดบัตรคิว",
+            "en": "The supplier. Kindly take a number."
+          },
+          "who": "spirit-mae-nam",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "spirit-mae-nam",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใบตองใบละร้อย โฟมสามสิบ คนมีสามสิบ เขาก็มีเรื่องจะขอเหมือนกันนะ!",
+            "en": "Leaf is a hundred baht. Foam is thirty. People who’ve got thirty have things to wish for as well!"
+          },
+          "who": "gossip-pa-jit",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พรายนวลอ้าปาก แล้วไม่มีอะไรออกมา แม้แต่ฟอง",
+            "en": "Nuan opens her mouth. Nothing comes out. Not even a bubble."
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "ms": 4000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วทุกปี ป้าก็พูดให้เก็บขึ้น พูดจนโทรโข่งพัง ไม่มีใครฟังป้าสักคน",
+            "en": "And every year I tell them to fish the things out again. I’ve worn out megaphones. Not one of them listens."
+          },
+          "who": "gossip-pa-jit",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทั้งสองคนหันมาทางคุณพร้อมกัน",
+          "en": "They both turn to you."
+        },
+        "options": [
+          {
+            "id": "both-right",
+            "label": {
+              "th": "ถูกทั้งคู่ คนมีสามสิบต้องได้ลอย แม่น้ำก็ต้องได้ฟัง",
+              "en": "You’re both right. Thirty baht should buy a wish the river can hear"
+            },
+            "next": "notice",
+            "reply": {
+              "say": {
+                "th": "...เออ ประโยคเดียวจบ ป้าพูดมาสิบปี",
+                "en": "...Huh. One sentence. I’ve been at it for ten years."
+              },
+              "who": "gossip-pa-jit",
+              "pose": "neutral"
+            },
+            "change": {
+              "river": 3,
+              "knots": 1
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "try-again",
+            "label": {
+              "th": "ป้าพูดใหม่ซิ ไม่ต้องใช้โทรโข่ง ฉันฟังอยู่",
+              "en": "Say it again, Auntie. Without the megaphone. I’m listening"
+            },
+            "next": "notice",
+            "reply": {
+              "say": {
+                "th": "(อึ้ง) ...ป้าลืมแล้วว่าจะพูดอะไร ไม่เคยมีใครให้พูดจบ",
+                "en": "(at a loss) ...I’ve forgotten what it was. Nobody ever let me finish."
+              },
+              "who": "gossip-pa-jit",
+              "pose": "neutral"
+            },
+            "change": {
+              "river": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "split-300",
+            "label": {
+              "th": "จ่ายค่าปรับสามร้อยใบ มีส่วนลดไหม",
+              "en": "Three hundred fines. Is there a discount?"
+            },
+            "next": "notice",
+            "reply": {
+              "say": {
+                "th": "ครบสิบใบ แถมหนึ่ง",
+                "en": "Buy ten, get one free."
+              },
+              "who": "spirit-mae-nam",
+              "pose": "neutral"
+            },
+            "change": {
+              "knots": 4
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "gossip-pa-jit",
+          "believed": {
+            "next": "notice",
+            "reply": {
+              "say": {
+                "th": "พูดเข้าท่า มาเป็นรองประธานไหม",
+                "en": "You talk sense. Want to be deputy chair?"
+              },
+              "who": "gossip-pa-jit",
+              "pose": "neutral"
+            },
+            "change": {
+              "river": 2
+            }
+          },
+          "doubted": {
+            "next": "notice",
+            "reply": {
+              "say": {
+                "th": "หา? พูดใหม่ซิ ป้าไม่ได้ยิน ...เอ๊ะ แบบนี้เองเหรอที่เขารู้สึก",
+                "en": "What? Say again? I wasn’t listening. ...Oh. So THAT’S what it’s like."
+              },
+              "who": "gossip-pa-jit",
+              "pose": "neutral"
+            },
+            "change": {
+              "knots": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "notice",
+      "name": {
+        "th": "ช่อง 4",
+        "en": "Counter 4"
+      },
+      "backdrop": "backdrop.underwater-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "ช่องสี่ปิดไฟอยู่ มีกระดาษแปะไว้ที่กระจก ตราประทับใหญ่ เป็นรูปคลื่น ไม่ใช่รูปปลา",
+            "en": "Counter four is dark. There is a paper stuck to the glass. The seal on it is large, and it is not a fish. It is a wave."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "dark",
+            "music": "mystery",
+            "shots": ["closer"],
+            "ms": 4600,
+            "card": {
+              "th": "23:20 น.",
+              "en": "11:20 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"ปิดสาขาถาวร เที่ยงคืนนี้ เหตุผล ไม่มีคำขอมาถึงเลยหลายปี ลงนาม ทะเล\"",
+            "en": "“Branch to close for good, tonight at midnight. Reason: for some years, not one wish has arrived. Signed, The Sea.”"
+          },
+          "who": "you",
+          "stage": {
+            "ms": 5400,
+            "voice": {
+              "tone": "slow",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พับผ้าเช็ดโต๊ะ) ไม่เป็นไรหรอก ข้าเก็บของแล้ว มีกล่องเดียว",
+            "en": "(folding the cloth she wipes the desks with) It is quite all right. I have packed. There is only one box."
+          },
+          "who": "spirit-mae-nam",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "spirit-mae-nam",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตราปลา แก้วสี่ใบ ดินสอ ...ทะเลเขามีคอมพิวเตอร์ เขาไม่ใช้ดินสอ",
+            "en": "The fish stamp. Four cups. The pencil. ...The sea has computers. They do not use pencils there."
+          },
+          "who": "spirit-mae-nam",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เดี๋ยว มีอยู่พันสองร้อยข้อหลังใบสั่งไม่ใช่เหรอ! แค่ยังไม่มีใครอ่านออกเสียง!",
+            "en": "Hang on. There are twelve hundred of them on the back of that fine! It’s only that nobody’s read them OUT!"
+          },
+          "who": "gossip-pa-jit",
+          "pose": "neutral",
+          "stage": {
+            "music": "action",
+            "stand": [
+              {
+                "who": "gossip-pa-jit",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...สี่สิบนาที เจ้า",
+            "en": "...In forty minutes?"
+          },
+          "who": "spirit-mae-nam",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ต้องมีคนไปเอากระทงจากคลัง และต้องมีคนพับใบตองให้ทัน",
+          "en": "Somebody has to fetch them from the archive. And somebody has to fold a great deal of banana leaf."
+        },
+        "options": [
+          {
+            "id": "to-archive",
+            "label": {
+              "th": "ฉันไปคลังเอง ชั้นไหน",
+              "en": "I’ll do the archive. Which shelf?"
+            },
+            "next": "archive",
+            "reply": {
+              "say": {
+                "th": "ทุกชั้น ...ยกเว้นชั้นในสุด ชั้นนั้นห้ามดู ห้ามเลยนะ",
+                "en": "All of them. ...Except the last. You must not look at that one. You must NOT."
+              },
+              "who": "spirit-mae-nam",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "river": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "to-leaves",
+            "label": {
+              "th": "เต้! ใบตอง! วินาทีสุดท้ายของแกมาถึงแล้ว",
+              "en": "Tae! Banana leaf! Your last second has come"
+            },
+            "next": "leaves",
+            "reply": {
+              "say": {
+                "th": "(โผล่มาจากหลังป้าจิต) แบบ... ผมรอประโยคนี้มาทั้งชีวิตเลยพี่!",
+                "en": "(popping up behind Auntie Jit) Like... I’ve waited my whole life to hear that!"
+              },
+              "who": "ally-nong-tae",
+              "pose": "neutral"
+            },
+            "change": {
+              "knots": 2,
+              "river": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "hold-the-sea",
+            "label": {
+              "th": "เขียนตอบทะเลไป ว่าเอกสารไม่ครบ",
+              "en": "Write back to the sea: papers incomplete"
+            },
+            "next": "archive",
+            "reply": {
+              "say": {
+                "th": "(ตาโต) ...ทำแบบนั้นกับทะเลได้ด้วยหรือ",
+                "en": "(wide-eyed) ...Can one DO that to the sea?"
+              },
+              "who": "spirit-mae-nam",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "knots": 4,
+              "river": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "her-box",
+          "asset": "prop.cardboard-boxes",
+          "name": {
+            "th": "กล่องของพรายนวล",
+            "en": "Nuan’s box"
+          },
+          "x": 81,
+          "y": 91,
+          "size": 18,
+          "note": {
+            "th": "ใต้แก้วสี่ใบมีหมอนใบหนึ่ง ผ้าห่มผืนหนึ่ง และป้าย \"เดี๋ยวกลับมา\" ที่เธอเก็บมาจากช่องสี่ ไม่ยอมแกะเทปออก",
+            "en": "Under the cups are one pillow, one blanket, and the sign from counter four: “Back soon”. She has not had the heart to peel off the tape"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "archive",
+      "name": {
+        "th": "คลังคำขอที่ยังมาไม่ถึง",
+        "en": "The archive of wishes that never arrived"
+      },
+      "backdrop": "backdrop.evidence-room",
+      "lines": [
+        {
+          "say": {
+            "th": "กระทงโฟมเรียงบนชั้น ปีต่อปี สูงจนถึงเพดาน ทุกใบเทียนยังติดอยู่ ถ้าเงี่ยหูฟัง จะได้ยินเสียงกระซิบของคนที่พนมมืออยู่",
+            "en": "Foam krathongs on shelves, year by year, up to the ceiling. Every candle is still burning. If you listen, you can hear people whispering with their palms together."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "dream",
+            "music": "mystery",
+            "shots": ["rise"],
+            "ms": 5600,
+            "card": {
+              "th": "คลัง 23:25 น.",
+              "en": "The archive, 11:25 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"ขอให้แม่หายดี\" ใบตองจะพาไปถึงในสามวัน ใบนี้อยู่ตรงนี้มาเก้าปีแล้ว",
+            "en": "“Let Mum get well.” On banana leaf it would have got there in three days. This one has been here for nine years."
+          },
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "shots": ["closer"],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงดังมาจากข้างนอก) เจ้ายังไม่ได้ดูชั้นในสุดใช่ไหม!",
+            "en": "(calling from outside) You have not looked at the last shelf, have you?"
+          },
+          "who": "spirit-mae-nam",
+          "pose": "neutral",
+          "stage": {
+            "music": "playful",
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยัง!",
+            "en": "No!"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "shout",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ชั้นในสุดมีกระทงใบเดียว ใบเล็กมาก สีชมพูซีดจนเกือบขาว ข้างๆ วางกล่องเล็กๆ ไม่ได้ล็อก",
+            "en": "On the last shelf there is a single krathong. A very small one, its pink faded nearly to white. Beside it stands a little box, not locked."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["hand"],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้างนอก เธอเริ่มนับหนึ่งถึงเจ็ดแล้ว",
+          "en": "Outside, she has begun to count to seven."
+        },
+        "options": [
+          {
+            "id": "all-but-one",
+            "label": {
+              "th": "ขนมาครบแล้ว ยกเว้นใบเล็กใบหนึ่ง",
+              "en": "I’ve got them all. Except for one small one"
+            },
+            "next": "announce",
+            "reply": {
+              "say": {
+                "th": "(เร็วมาก) ใบเล็กอะไร ไม่มี ไม่เคยมี",
+                "en": "(very fast) What small one? There is none. There never was."
+              },
+              "who": "spirit-mae-nam",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "river": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "foam-is-light",
+            "label": {
+              "th": "พันสองร้อยใบ เบากว่าที่คิดนะ",
+              "en": "Twelve hundred of them, and they weigh nothing at all"
+            },
+            "next": "announce",
+            "reply": {
+              "say": {
+                "th": "โฟมเบา เจ้า ...ที่หนักคือข้างใน",
+                "en": "The foam is light. ...It is what is inside that is heavy."
+              },
+              "who": "spirit-mae-nam",
+              "pose": "neutral"
+            },
+            "change": {
+              "river": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "giant-squid",
+            "label": {
+              "th": "ชั้นในสุดมีปลาหมึกยักษ์อยู่ใช่ไหม",
+              "en": "There’s a giant squid on the last shelf, isn’t there?"
+            },
+            "next": "announce",
+            "reply": {
+              "say": {
+                "th": "ใช่! ตัวใหญ่มาก! ดุด้วย! กลับออกมาได้แล้ว!",
+                "en": "Yes! An enormous one! Very fierce! Now come out of there!"
+              },
+              "who": "spirit-mae-nam",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "knots": 3
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "small-one",
+          "asset": "prop.treasure-chest",
+          "name": {
+            "th": "กล่องข้างกระทงใบเล็ก",
+            "en": "The box beside the small krathong"
+          },
+          "x": 81,
+          "y": 92,
+          "size": 14,
+          "note": {
+            "th": "ป้ายผูกไว้ \"เรื่องนี้ไม่ส่งออก เจ้าหน้าที่ขอเก็บไว้เอง\" ข้างในไม่มีทองสักชิ้น มีเปลือกหอย ดินสอสั้นๆ กับลูกแก้ว ของที่คนอายุห้าขวบเรียกว่าสมบัติ",
+            "en": "The label: “Not to be forwarded. Kept by staff.” It is all treasure, by the standards of a five-year-old: glass beads, shells, gold paper, a very short pencil"
+          },
+          "hidden": {
+            "gives": "ticket-eight",
+            "hint": {
+              "th": "ก้นกล่องมีกระดาษแผ่นหนึ่งติดอยู่",
+              "en": "There is a piece of paper stuck to the bottom"
+            }
+          },
+          "act": "dig"
+        }
+      ]
+    },
+    {
+      "id": "leaves",
+      "name": {
+        "th": "โต๊ะพับใบตอง",
+        "en": "The folding table"
+      },
+      "backdrop": "backdrop.banana-grove",
+      "lines": [
+        {
+          "say": {
+            "th": "แบบ... พับกลีบ ทบ กลัดไม้ แล้วก็หมุน แบบ... ง่ายมาก",
+            "en": "Like... fold a petal, tuck it, pin it, turn. Like... it’s dead easy."
+          },
+          "who": "ally-nong-tae",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "action",
+            "stand": [
+              {
+                "who": "ally-nong-tae",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            },
+            "card": {
+              "th": "ดงกล้วยหลังวัด 23:25 น.",
+              "en": "The banana grove behind the temple, 11:25 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(พับได้ใบหนึ่ง เป็นทรงหมวกตำรวจ) ...แบบนี้ใช้ได้ไหมครับ",
+            "en": "(holds up his first; it is shaped like a police cap) ...Will this do?"
+          },
+          "who": "sergeant-eight",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sergeant-eight",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แบบ... สวยเลยลุง เอียงๆ แบบมีสไตล์",
+            "en": "Like... it’s great. Kind of crooked. It’s got style."
+          },
+          "who": "ally-nong-tae",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "sound": "laugh"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เด็กท้ายซอยมายืนดูที่รั้ว ไม่มีใครพูดอะไร เต้ขยับให้นั่ง แล้วยื่นใบตองให้คนละใบ",
+            "en": "The kids from the end of the lane have come to the fence to watch. Nobody says anything. Tae moves up and hands each of them a leaf."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["pan"],
+            "ms": 5000,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยี่สิบปีแล้วครับ ที่ผมไม่ได้ลุกจากเก้าอี้ตัวนั้น ...ถ้าเธอเรียกเลขแปดตอนนี้ จะทำยังไง",
+            "en": "Twenty years since I last got up from that chair. ...What if she calls number eight now?"
+          },
+          "who": "sergeant-eight",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แบบ... เดี๋ยวผมวิ่งไปตามลุงเอง",
+            "en": "Like... then I’ll run and fetch you."
+          },
+          "who": "ally-nong-tae",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "announce"
+      },
+      "things": [
+        {
+          "id": "hidden-leaf",
+          "asset": "prop.garland",
+          "name": {
+            "th": "ของที่เต้ซ่อนไว้หลังกอกล้วย",
+            "en": "What Tae had hidden behind the bananas"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "กระทงใบตองที่พับเสร็จตั้งแต่บ่าย ร้อยดอกรักกับกุหลาบรอบขอบ ป้ายเล็กๆ เขียนว่า \"ให้พี่\" แล้วขีดฆ่า แล้วเขียนใหม่ว่า \"ให้พี่ ถ้าไม่ทันก็ไม่เป็นไร\"",
+            "en": "A banana-leaf krathong, finished since the afternoon, with a garland round its edge. The little label says “for you”, crossed out, and then again: “for you, if it’s not too late, no worries if it is”"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "announce",
+      "name": {
+        "th": "ประกาศ ประกาศ",
+        "en": "Attention, attention"
+      },
+      "backdrop": "backdrop.loy-krathong-river",
+      "lines": [
+        {
+          "say": {
+            "th": "ประกาศ ประกาศ! ใครขอให้แมวกลับบ้าน ปีหกสอง!",
+            "en": "Attention, attention! Who wished for the cat to come home, in 2019?"
+          },
+          "who": "gossip-pa-jit",
+          "pose": "neutral",
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "festival",
+            "shots": ["whip"],
+            "stand": [
+              {
+                "who": "gossip-pa-jit",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            },
+            "card": {
+              "th": "ท่าน้ำ 23:40 น.",
+              "en": "The pier, 11:40 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เงียบไปครึ่งแม่น้ำ แล้วเสียงผู้ชายตะโกนมาจากอีกฝั่ง \"กลับแล้ว! กลับมาท้องด้วย!\"",
+            "en": "Half the river goes quiet. Then a man shouts from the far bank: “She did! She came back pregnant!”"
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "applause",
+                "at": 0.7
+              }
+            ],
+            "ms": 4800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โผล่มาแค่ตา) ...นั่นคือเสียงคนตอบหรือ",
+            "en": "(only her eyes above the water) ...Is that what it sounds like, when they answer?"
+          },
+          "who": "spirit-mae-nam",
+          "pose": "shocked-rage",
+          "stage": {
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "spirit-mae-nam",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "\"ขอให้สอบติด ให้เพื่อนติดด้วย\"! ...ติดไหม! ...ติดคนเดียว! ...แล้วเพื่อนล่ะ!",
+            "en": "“Let me pass, and my friend too!” Did you? ...Only one of you? ...Which one?"
+          },
+          "who": "gossip-pa-jit",
+          "pose": "neutral",
+          "stage": {
+            "music": "festival",
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สองฝั่งเริ่มตะโกนตอบกันเอง ทุกข้อที่มีคนได้ยิน เทียนดับหนึ่งเล่ม แล้วโฟมก็ร่วงเป็นผง",
+            "en": "Both banks are shouting to each other now. With every wish that is heard one candle goes out, and a piece of foam falls to dust."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "sparks"
+              }
+            ],
+            "shots": ["rise"],
+            "music": "triumph",
+            "ms": 5200
+          }
+        },
+        {
+          "say": {
+            "th": "คุณหยิบใบถัดไป \"ขอให้มีคนฟังบ้าง\" ลายมือนี้คุณเห็นทุกวัน บนป้ายหน้าชุมชน",
+            "en": "You pick up the next one. “Let somebody listen to me.” You know this handwriting. You see it every day, on the community notice board."
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าจิตยื่นโทรโข่งมาให้ \"อ่านสิ ใบต่อไป\"",
+          "en": "Auntie Jit holds out the megaphone. “Go on, then. Next.”"
+        },
+        "options": [
+          {
+            "id": "give-it-to-her",
+            "label": {
+              "th": "ใบนี้ต้องให้เจ้าของพูดเอง ...ทุกคนเงียบหน่อย",
+              "en": "This one should be read by its owner. ...Quiet, everybody"
+            },
+            "next": "memory",
+            "reply": {
+              "say": {
+                "th": "(อ่านแล้วนิ่ง วางโทรโข่งลง ทั้งแม่น้ำเงียบ) ...ป้าแค่อยากบอกว่า เดินกลับบ้านระวังลื่นนะ",
+                "en": "(reads it, puts down the megaphone; the whole river is silent) ...I only wanted to say: mind your step going home. It’s slippery."
+              },
+              "who": "gossip-pa-jit",
+              "pose": "neutral"
+            },
+            "change": {
+              "river": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "anonymous",
+            "label": {
+              "th": "\"ขอให้มีคนฟังบ้าง\" ...ใครขอไม่รู้ แต่ฟังอยู่นะ",
+              "en": "“Let somebody listen to me.” ...No name on it. Whoever you are, we’re listening"
+            },
+            "next": "memory",
+            "reply": {
+              "say": {
+                "th": "...(หันหน้าไปทางอื่น) ฝุ่นโฟมมันเข้าตา",
+                "en": "...(looks the other way) It’s this foam dust. In my eyes."
+              },
+              "who": "gossip-pa-jit",
+              "pose": "neutral"
+            },
+            "change": {
+              "river": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "louder",
+            "label": {
+              "th": "ป้าจิต! ใบนี้ขอให้โทรโข่งดังขึ้นอีก!",
+              "en": "Auntie Jit! This one wants the megaphone louder!"
+            },
+            "next": "memory",
+            "reply": {
+              "say": {
+                "th": "อนุมัติ!!",
+                "en": "GRANTED!"
+              },
+              "who": "gossip-pa-jit",
+              "pose": "neutral"
+            },
+            "change": {
+              "knots": 4
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "gossip-pa-jit",
+          "believed": {
+            "next": "memory",
+            "reply": {
+              "say": {
+                "th": "...แกรู้ใช่ไหมว่าของใคร ...ขอบใจ",
+                "en": "...You know whose it is, don’t you. ...Thank you."
+              },
+              "who": "gossip-pa-jit",
+              "pose": "neutral"
+            },
+            "change": {
+              "river": 2
+            }
+          },
+          "doubted": {
+            "next": "memory",
+            "reply": {
+              "say": {
+                "th": "อ่านอะไรของแก! เอามา ป้าอ่านเอง! ...อ้าว",
+                "en": "What are you mumbling? Give it here, I’ll... ...Oh."
+              },
+              "who": "gossip-pa-jit",
+              "pose": "neutral"
+            },
+            "change": {
+              "knots": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "memory",
+      "name": {
+        "th": "บรรทัดแรก",
+        "en": "Line one"
+      },
+      "backdrop": "backdrop.misty-pier",
+      "lines": [
+        {
+          "say": {
+            "th": "เหลือข้อสุดท้าย มันคือบรรทัดแรกสุดหลังใบสั่ง ลายมือเด็ก ตัวหนังสือล้มไปทางขวาทุกตัว \"ขอไห้มีเพื่อนเล่น\"",
+            "en": "One is left. It is the very first line on the back of the fine. A child’s letters, all toppling over to the right. “Let me hav a frend to play with.”"
+          },
+          "stage": {
+            "cut": "white",
+            "mood": "memory",
+            "music": "lullaby",
+            "shots": ["pull"],
+            "ms": 5800,
+            "card": {
+              "th": "ท่าเดียวกัน ยี่สิบปีก่อน",
+              "en": "The same pier, twenty years ago"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เด็กห้าขวบก้มมองกระทงโฟมของตัวเอง ก้มเกินไปนิดเดียว โฟมใบนั้นลอยดี ไม่จม มันพยุงหัวเล็กๆ ไว้ จนมีมือสีขาวมาดันเข้าฝั่ง",
+            "en": "A five-year-old leans out to look at a foam krathong. Leans a little too far. It floats well, that foam. It never sinks. It holds up one small head until two white hands come and push it ashore."
+          },
+          "stage": {
+            "effects": [],
+            "music": "sad",
+            "shots": ["drop"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ],
+            "ms": 6400,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห้ามให้คนเห็นตัว ห้ามตอบคำขอเอง ข้ารู้กฎทุกข้อ ...แล้วเด็กคนนั้นก็ถามข้าว่า \"เล่นออฟฟิศเป็นไหม\"",
+            "en": "We may not be seen. We may not answer a wish ourselves. I knew all the rules. ...And the child said to me: “Do you know how to play Office?”"
+          },
+          "who": "spirit-mae-nam",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "spirit-mae-nam",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มีตรายาง มีแบบฟอร์ม มีพักเที่ยง คิวมีแค่เจ็ด เพราะนับได้แค่เจ็ด ...ข้าไม่เคยสนุกเท่านั้นเลย ในสองร้อยปี",
+            "en": "There was a stamp, and forms, and lunch. Numbers up to seven, that being as far as one of us could count. ...In two hundred years I had never had so much fun."
+          },
+          "who": "spirit-mae-nam",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "lullaby",
+            "shots": ["closer"],
+            "ms": 6000,
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พอมีคนมาเรียกกลับบ้าน เด็กคนนั้นบอกว่า \"พรุ่งนี้มาเล่นต่อนะ\"",
+            "en": "Then somebody came to take the child home. “Let’s go on tomorrow!”"
+          },
+          "who": "spirit-mae-nam",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ข้าก็เลยเล่นต่อ",
+            "en": "...So I went on."
+          },
+          "who": "spirit-mae-nam",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4800,
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "หมอกบนน้ำขาวเหมือนกระดาษเปล่า คุณจำได้แล้วว่าสนุกเพราะอะไร",
+          "en": "The mist on the water is as white as an empty form. You remember now what it was that had been such fun."
+        },
+        "options": [
+          {
+            "id": "it-was-me",
+            "label": {
+              "th": "\"เอกสารไม่ครบ\" ...ฉันเป็นคนสอนคำนี้เอง",
+              "en": "“Papers incomplete.” ...I taught you that"
+            },
+            "next": "midnight",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะ น้ำตาลอยขึ้น เพราะอยู่ในน้ำ) เจ้าพูดไม่ชัดด้วยซ้ำ \"เอกกะสานมะคบ\"",
+                "en": "(laughs; under water, tears float upwards) You could not even say it. “Papers in-comp-eat.”"
+              },
+              "who": "spirit-mae-nam",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "river": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "late-by-20",
+            "label": {
+              "th": "มาสายไปยี่สิบปี ต้องกรอกฟอร์มไหน",
+              "en": "Twenty years late. Which form do I fill in?"
+            },
+            "next": "midnight",
+            "reply": {
+              "say": {
+                "th": "แบบ ส.สาย ...ข้าพิมพ์เตรียมไว้ตั้งแต่วันที่สอง",
+                "en": "Form L, for Late. ...I had it ready on the second day."
+              },
+              "who": "spirit-mae-nam",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "river": 2,
+              "knots": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "mum-stopped-me",
+            "label": {
+              "th": "แม่ไม่ให้มาอีกเลย ฉันนึกว่าฝันไป",
+              "en": "Mum never let me come back. I thought I’d dreamt you"
+            },
+            "next": "midnight",
+            "reply": {
+              "say": {
+                "th": "ข้าก็นึกว่าเจ้าลืม ...ฝันยังดีกว่าลืมนะ",
+                "en": "And I thought you had forgotten. ...I would rather have been a dream."
+              },
+              "who": "spirit-mae-nam",
+              "pose": "neutral"
+            },
+            "change": {
+              "river": 2
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "her-treasure",
+          "asset": "prop.treasure-chest",
+          "name": {
+            "th": "กล่องที่เธอถือขึ้นมาด้วย",
+            "en": "The little box in her hands"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 13,
+          "note": {
+            "th": "เปลือกหอย ลูกแก้ว ดินสอสั้นๆ ป้ายผูกไว้ว่า \"เจ้าหน้าที่ขอเก็บไว้เอง\" ดินสอแท่งนั้นมีรอยฟันน้ำนม และคุณจำรสมันได้",
+            "en": "Shells, glass beads, a very short pencil. The label says “Kept by staff”. There are milk-tooth marks on the pencil. You can remember how it tasted"
+          },
+          "hidden": {
+            "gives": "ticket-eight",
+            "hint": {
+              "th": "ก้นกล่องมีกระดาษแผ่นหนึ่งติดอยู่",
+              "en": "There is a piece of paper stuck to the bottom"
+            }
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "midnight",
+      "name": {
+        "th": "เวลาปิดทำการ",
+        "en": "Closing time"
+      },
+      "backdrop": "backdrop.underwater-hall",
+      "lines": [
+        {
+          "say": {
+            "th": "นาฬิกาเรือนใหญ่เหลืออีกหนึ่งนาที ตัวเลขบนป้ายไฟวิ่งขึ้น หนึ่งพันสองร้อยสอง หนึ่งพันสองร้อยสาม หนึ่งพันสองร้อยสี่",
+            "en": "One minute left on the big clock. The figures on the lit sign are racing up. One thousand two hundred and two. And three. And four."
+          },
+          "stage": {
+            "cut": "doors",
+            "mood": "dream",
+            "music": "action",
+            "sounds": [
+              {
+                "id": "clock"
+              }
+            ],
+            "shots": ["rise"],
+            "ms": 5400,
+            "card": {
+              "th": "23:59 น.",
+              "en": "11:59 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กระดาษของทะเลบนกระจกช่องสี่ค่อยๆ เปื่อย แล้วหลุดลงมา ใช้เวลาไม่ถึงสามวัน",
+            "en": "On the glass of counter four the sea’s notice goes soft, and slides off. It did not take three days."
+          },
+          "stage": {
+            "music": "triumph",
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนขึ้น นั่งลง) ...สาขาไม่ปิดแล้วใช่ไหมครับ ผมจะได้นั่งต่อ",
+            "en": "(stands up; sits down) ...So it isn’t closing? Then I’ll keep my seat."
+          },
+          "who": "sergeant-eight",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sergeant-eight",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "relieved"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กอดกล่องใบเดียวไว้ ไม่รู้จะวางตรงไหน) ...สองร้อยปี ข้าไม่เคยถามใครเลยว่า แล้วหลังเลิกงานเขาทำอะไรกัน",
+            "en": "(holding her one box, not knowing where to put it) ...Two hundred years, and I have never asked anyone: what do people do after work?"
+          },
+          "who": "spirit-mae-nam",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "spirit-mae-nam",
+                "spot": "centre"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ใบสั่งในมือคุณแห้งแล้ว ด้านหลังว่างเปล่าทั้งแผ่น",
+          "en": "The fine in your hand has dried. The back of it is quite blank."
+        },
+        "options": [
+          {
+            "id": "call-eight",
+            "label": {
+              "th": "ออกมานั่งฝั่งนี้ เดี๋ยวฉันเป็นเจ้าหน้าที่ให้ ...เรียกเลขแปด",
+              "en": "Come and sit on this side. I’ll be the clerk. ...I’m calling number eight"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(วางกล่องลง) ...เลขแปด มีด้วยหรือ",
+                "en": "(puts down the box) ...There is an eight?"
+              },
+              "who": "spirit-mae-nam",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "river": 5
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["ticket-eight"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "see-the-moon",
+            "label": {
+              "th": "ขึ้นไปดูพระจันทร์กัน จากข้างบนมันกลมนะ",
+              "en": "Come up and look at the moon. From above, it’s round"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "กลมหรือ ...ข้าเห็นมันยับมาตลอด",
+                "en": "Round? ...I have only ever seen it crumpled."
+              },
+              "who": "spirit-mae-nam",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "river": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "hire-everyone",
+            "label": {
+              "th": "ป้าจิตช่องสอง เต้ช่องสาม หมวดคุมประตู ฉันช่องสี่",
+              "en": "Auntie Jit on two, Tae on three, the sergeant on the door, me on four"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ประกาศ ประกาศ! ช่องสองไม่พักเที่ยงแล้วจ้า!",
+                "en": "Attention, attention! Counter two no longer does lunch!"
+              },
+              "who": "gossip-pa-jit",
+              "pose": "neutral"
+            },
+            "change": {
+              "knots": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "just-the-fine",
+            "label": {
+              "th": "งั้นฉันจ่ายค่าปรับ แล้วกลับเลยนะ",
+              "en": "Right. I’ll pay the fine and be off, then"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...สามสิบบาทถ้วน เชิญช่องหนึ่ง",
+                "en": "...Thirty baht exactly. Counter one, please."
+              },
+              "who": "spirit-mae-nam",
+              "pose": "neutral"
+            },
+            "change": {
+              "river": -5,
+              "knots": -4
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "spirit-mae-nam",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...คำตอบนี้ ข้าขอไม่ประทับตรานะ ขอเก็บไว้เฉยๆ",
+                "en": "...I shall not stamp that answer. I should just like to keep it."
+              },
+              "who": "spirit-mae-nam",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "river": 3
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...เจ้าตอบเหมือนกรอกฟอร์มเลย",
+                "en": "...You answer as if you were filling in a form."
+              },
+              "who": "spirit-mae-nam",
+              "pose": "neutral"
+            },
+            "change": {
+              "river": 1
+            }
+          }
+        }
+      }
+    }
+  ],
+  "genre": "s06-thai-horror-comedy",
+  "items": [
+    {
+      "id": "ticket-eight",
+      "asset": "prop.ticket-stub",
+      "name": {
+        "th": "บัตรคิวใบสุดท้าย",
+        "en": "The last ticket"
+      },
+      "note": {
+        "th": "ดินสอสี เลขแปดนอนตะแคง เหมือนคนเพิ่งหัดเขียนแล้วมันล้ม ข้างหลังลายมือผู้ใหญ่ ตัวบรรจง \"เขาหัดเขียนเลขแปดให้ข้า ก่อนกลับบ้าน ยังไม่ได้ใช้\"",
+        "en": "In crayon: a figure eight lying on its side, as if somebody had only just learned to write it and it fell over. On the back, in careful old handwriting: “Learned to write an eight for me, just before bedtime. Not used yet”"
+      },
+      "as": "paper"
+    }
+  ],
+  "cover": {
+    "who": "spirit-mae-nam",
+    "backdrop": "backdrop.loy-krathong-river"
+  },
+  "endings": [
+    {
+      "id": "number-eight",
+      "title": {
+        "th": "หมายเลขแปด",
+        "en": "Number Eight"
+      },
+      "text": {
+        "th": "คุณนั่งลงหลังช่องหนึ่ง เก้าอี้เตี้ยกว่าที่จำได้ ป้ายไฟกะพริบ ห้า หก เจ็ด แล้วค้างอยู่นาน ก่อนเลขแปดจะขึ้น มันนอนตะแคง หมวดสินลุกขึ้นยืน มองบัตรของตัวเอง แล้วยื่นให้พรายนวล",
+        "en": "You sit down behind counter one. The chair is lower than you remember. The sign flickers: five, six, seven. It hesitates for a long time. Then comes the eight, lying on its side. The sergeant stands up, looks at his ticket, and holds it out to Nuan."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "เชิญก่อนเลยครับ ...ผมเจอนกหวีดแล้ว",
+            "en": "After you. ...I’ve found my whistle."
+          },
+          "who": "sergeant-eight",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dream",
+            "music": "lullaby",
+            "stand": [
+              {
+                "who": "sergeant-eight",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นั่งฝั่งประชาชนเป็นครั้งแรก หลังตรงมาก) ...ต้องใช้เอกสารอะไรบ้าง",
+            "en": "(for the first time, on the public side; very upright) ...What papers do I need?"
+          },
+          "who": "spirit-mae-nam",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "spirit-mae-nam",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แค่สีที่ชอบ",
+            "en": "Just your favourite colour."
+          },
+          "who": "you",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["call-eight"]
+      },
+      "backdrop": "backdrop.underwater-hall"
+    },
+    {
+      "id": "receipt",
+      "title": {
+        "th": "ใบเสร็จรับเงิน",
+        "en": "Receipt"
+      },
+      "text": {
+        "th": "คุณจ่ายสามสิบบาท ได้ใบเสร็จหนึ่งใบ เดินกลับขึ้นท่า แห้งสนิททั้งตัว ข้างหลังใบเสร็จมีดินสอจางๆ เขียนไว้บรรทัดเดียว \"พรุ่งนี้มาเล่นต่อก็ได้นะ\" คุณเห็นมันตอนหยิบกางเกงออกจากเครื่องซักผ้า",
+        "en": "You pay thirty baht, get a receipt, and climb back up to the pier, dry from head to foot. On the back there is a single line in faint pencil: “We could always go on tomorrow.” You notice it when you take your trousers out of the washing machine."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "หมายเลขหนึ่ง เชิญช่องหนึ่ง ...หมายเลขหนึ่ง",
+            "en": "Number one, to counter one. ...Number one."
+          },
+          "who": "spirit-mae-nam",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dark",
+            "music": "sad",
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "stand": [
+              {
+                "who": "spirit-mae-nam",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["just-the-fine"]
+      },
+      "backdrop": "backdrop.underwater-hall"
+    },
+    {
+      "id": "open-all-night",
+      "title": {
+        "th": "เปิดบริการยี่สิบสี่ชั่วโมง",
+        "en": "Open Round the Clock"
+      },
+      "text": {
+        "th": "ป้าจิตนั่งช่องสอง เรียกคิวด้วยโทรโข่ง เต้รับเรื่องช่องสาม เสร็จวินาทีสุดท้ายทุกเรื่อง ช่องสี่ของคุณมีคนร้องเรียนมากที่สุด พรายนวลภูมิใจ เอาใบร้องเรียนใส่กรอบ",
+        "en": "Auntie Jit calls the numbers at counter two, by megaphone. Tae is on three; every case is finished at the very last second. Your counter four has the most complaints. Nuan is so proud that she has framed them."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "หมายเลขเจ็ด! หมายเลขเจ็ด! ...ไม่มีใครฟังป้าเลย!",
+            "en": "Number seven! Number SEVEN! ...Nobody listens to me!"
+          },
+          "who": "gossip-pa-jit",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dream",
+            "music": "festival",
+            "stand": [
+              {
+                "who": "gossip-pa-jit",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมฟังอยู่ครับ แต่ผมเลขแปด",
+            "en": "I’m listening, ma’am. But I’m eight."
+          },
+          "who": "sergeant-eight",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "sergeant-eight",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "knots",
+            "min": 9
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.underwater-hall"
+    },
+    {
+      "id": "three-days",
+      "title": {
+        "th": "สามวันถึง",
+        "en": "Delivered in Three Days"
+      },
+      "text": {
+        "th": "ปีถัดมา ทั้งซอยพับใบตอง ใบแรกฟรี ใบที่สองสอนคนข้างๆ คืนนั้นมีผู้หญิงใส่สไบนั่งปลายท่า ดูพระจันทร์จนดึก สามวันต่อมา ทุกบ้านได้ใบตอบรับที่ยังเปียกอยู่ ประทับตราปลา",
+        "en": "A year later the whole lane folds banana leaves. The first is free; for the second you teach your neighbour. A woman in a shawl sits at the end of the pier until late, looking at the moon. Three days afterwards every house gets a receipt, still wet, stamped with a fish."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ของเจ้า คำขอได้รับอนุมัติ ...ข้าว่างทุกคืน หลังห้าทุ่ม",
+            "en": "Yours has been approved. ...I am free every night, after eleven."
+          },
+          "who": "spirit-mae-nam",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "night",
+            "music": "chill",
+            "stand": [
+              {
+                "who": "spirit-mae-nam",
+                "spot": "right"
+              }
+            ],
+            "shots": ["closer"],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "river",
+            "min": 10
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.loy-krathong-river"
+    },
+    {
+      "id": "back-soon",
+      "title": {
+        "th": "เดี๋ยวกลับมา",
+        "en": "Back Soon"
+      },
+      "text": {
+        "th": "สาขาไม่ปิด แต่คืนนั้นเป็นคืนแรกที่ป้าย \"เดี๋ยวกลับมา\" แขวนครบทั้งสี่ช่อง พรายนวลไปเที่ยวทะเลเจ็ดวัน ส่งโปสการ์ดมาหาคุณ กรอกมาครบทุกช่อง แม้แต่ช่องลายเซ็นผู้ปกครอง",
+        "en": "The branch stays open. But that night, for the first time, the sign “Back soon” hangs at all four counters. Nuan takes seven days by the sea. She sends you a postcard, with every box filled in, even “signature of parent or guardian”."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "แบบ... พี่ ในช่องผู้ปกครอง เขาเซ็นว่า \"โตแล้ว\" อะ",
+            "en": "Like... look. Where it says parent, she’s put: “All grown up.”"
+          },
+          "who": "ally-nong-tae",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "chill",
+            "stand": [
+              {
+                "who": "ally-nong-tae",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "sound": "laugh"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.misty-pier"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "กระทง",
+        "en": "krathong"
+      },
+      {
+        "th": "ใบตอง",
+        "en": "banana leaf"
+      },
+      {
+        "th": "แม่น้ำ",
+        "en": "river"
+      },
+      {
+        "th": "พรายน้ำ",
+        "en": "spirit"
+      },
+      {
+        "th": "พระจันทร์",
+        "en": "moon"
+      }
+    ],
+    "banned": [
+      {
+        "th": "โฟม",
+        "en": "foam"
+      },
+      {
+        "th": "ขี้เกียจ",
+        "en": "lazy"
+      },
+      {
+        "th": "ทิ้ง",
+        "en": "throw"
+      },
+      {
+        "th": "ขยะ",
+        "en": "rubbish"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "number-eight": {
+      "th": "ชั้นในสุดของคลังห้ามดู ห้ามเลยนะ",
+      "en": "You must not look at the last shelf in the archive. You must NOT"
+    },
+    "receipt": {
+      "th": "รีบจ่าย รีบกลับ",
+      "en": "Pay up and go home"
+    },
+    "open-all-night": {
+      "th": "ปั่นราชการให้ป่วนพอจะมีคนมาสมัครงาน",
+      "en": "Tangle the red tape until people apply for jobs in it"
+    },
+    "three-days": {
+      "th": "ให้คนที่รับเรื่องของทุกคน มีใครรับเรื่องของตัวเองบ้าง",
+      "en": "Let the one who takes everybody’s wishes have somebody take hers"
+    },
+    "back-soon": {
+      "th": "อยู่กับเธอจนถึงเวลาเลิกงาน",
+      "en": "Stay with her until closing time"
+    }
+  },
+  "leadsTo": {
+    "id": "s09-loy-krathong-wish-paper",
+    "line": {
+      "th": "ยังเหลือคำขออีกแผ่น ไม่อยู่ในรายการ หมึกหายไปครึ่งหนึ่ง อ่านได้แค่ \"คืนนี้ อย่าให้เขา...\"",
+      "en": "One wish is left that was on no list. Half of it has washed away. All you can read is: “Tonight, don’t let him...”"
+    }
+  }
+}

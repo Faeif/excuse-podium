@@ -1,12 +1,23 @@
 import { expect, type Page, test } from '@playwright/test'
 import { catalogRoomEpisode } from '../../../packages/scenarios/src/catalogRoom.ts'
-import { answers, ending, SOLO_ID as ID, next, readUntilAnswer, serveSolo } from './solo-fixture.ts'
+import {
+  answers,
+  ending,
+  SOLO_ID as ID,
+  next,
+  readUntilAnswer,
+  SECOND_SCENE_ANSWER,
+  serveSolo,
+  skipToEnding,
+} from './solo-fixture.ts'
 
 function getCatalogRoom() {
   const room = catalogRoomEpisode(ID, 'th')
   if (!room) throw new Error('missing story')
   return room
 }
+
+const inSecondScene = (page: Page) => answers(page).filter({ hasText: SECOND_SCENE_ANSWER })
 
 async function answerFirst(page: Page) {
   const answer = await answers(page).first().elementHandle()
@@ -24,11 +35,11 @@ test('a story can be left, resumed and played alone to an ending', async ({ page
   await start.click()
   await readUntilAnswer(page)
   await answerFirst(page)
-  await expect(page.getByText('ฉาก 2/5')).toBeVisible()
+  await expect(inSecondScene(page)).toBeVisible()
 
   await page.getByRole('link', { name: 'ออก' }).click()
   await page.getByRole('link', { name: 'เล่นต่อจากที่ค้างไว้' }).click()
-  await expect(page.getByText('ฉาก 2/5')).toBeVisible()
+  await expect(inSecondScene(page)).toBeVisible()
 
   for (let turn = 0; turn < 12 && !(await ending(page).isVisible()); turn++) {
     await answerFirst(page)
@@ -89,8 +100,8 @@ test('an answer that fails to send can be sent again', async ({ page }) => {
   await page.route('**/api/solo/*', (route) => route.abort(), { times: 1 })
   await answers(page).first().click()
   await expect(page.getByRole('alert')).toContainText('ส่งคำตอบไม่สำเร็จ')
-  await answers(page).first().click()
-  await expect(page.getByText('ฉาก 2/5')).toBeVisible()
+  await answerFirst(page)
+  await expect(inSecondScene(page)).toBeVisible()
 })
 
 test('the next button holds still while the pointer rests elsewhere', async ({ page }) => {
@@ -123,10 +134,7 @@ test('a main stage is played alone without opening a room', async ({ page }) => 
   })
   await page.goto('/episodes/classroom-r301?lang=th')
   await page.getByRole('link', { name: 'เล่นคนเดียว' }).click()
-  await readUntilAnswer(page)
-  for (let turn = 0; turn < 12 && !(await ending(page).isVisible()); turn++) {
-    await answerFirst(page)
-  }
+  await skipToEnding(page)
   await page.getByRole('link', { name: 'ดูฉากจบทั้งหมด' }).click()
   await expect(page).toHaveURL(/\/episodes\/classroom-r301/)
   await expect(page.getByText('เจอฉากจบแล้ว 1/4')).toBeVisible()

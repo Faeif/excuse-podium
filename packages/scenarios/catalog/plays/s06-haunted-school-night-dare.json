@@ -1,0 +1,3220 @@
+{
+  "title": {
+    "th": "ท้าผีตึกเก่า แต่ดันเจอครูเวร",
+    "en": "Seven Ghosts and One Night Teacher"
+  },
+  "tagline": {
+    "th": "ผีไม่หักคะแนนความประพฤติ แต่ครูหัก",
+    "en": "Ghosts don’t take off marks. Teachers do"
+  },
+  "synopsis": {
+    "th": "ตึกเก่าจะปิดวันจันทร์ คืนนี้คุณเลยปีนเข้ามาล่าผีเจ็ดตน แล้วเจอครูเวรก่อน ครูดูรายชื่อผี แล้วบอกว่า ไปกันให้ครบทุกตัว",
+    "en": "The old building closes on Monday, so tonight you climbed in to hunt its seven ghosts, and met the night teacher first. She reads your list of ghosts and says: very well. All seven."
+  },
+  "mood": "spooky",
+  "cast": [
+    {
+      "id": "teacher-somsri",
+      "name": {
+        "th": "ครูสมศรี ไม้เรียวทอง",
+        "en": "Teacher Somsri"
+      },
+      "portrait": "character.teacher",
+      "about": {
+        "th": "ครูเวรกลางคืน จำชื่อจริงกับเลขที่ได้ทุกคน ถามสั้นๆ แล้วเงียบ จนคนตอบสารภาพเรื่องอื่นออกมาด้วย",
+        "en": "The night teacher. Knows every full name and register number. Asks something short, then waits until you confess to other things as well"
+      },
+      "secret": {
+        "th": "เวรกลางคืนยกเลิกไปสิบปีแล้ว เธอยังเดินอยู่ เพราะรู้ว่าในตึกมีใครบ้าง",
+        "en": "Night duty was abolished ten years ago. She still walks, because she knows who is in the building"
+      }
+    },
+    {
+      "id": "ally-joke",
+      "name": {
+        "th": "โจ๊ก หัวโจกห้อง",
+        "en": "Joke the Ringleader"
+      },
+      "portrait": "cast.classroom-r301.captain-joke.neutral",
+      "about": {
+        "th": "ต้นคิดทุกเรื่อง วิ่งหนีคนแรกทุกครั้ง พูดว่า \"ใจเย็นๆ\" ดังขึ้นตามระดับความกลัว",
+        "en": "Every plan is his, and he is always the first to run. Says “stay calm” louder the more scared he is"
+      },
+      "secret": {
+        "th": "บางคืนเขานอนที่โรงเรียน เพราะบ้านมีห้าคน ห้องเดียว ทีวีสามเครื่อง",
+        "en": "Some nights he sleeps at school. Home is five people, one room and three televisions"
+      }
+    },
+    {
+      "id": "gossip-pim",
+      "name": {
+        "th": "พิม ข่าวไวประจำสาย",
+        "en": "Pim the Grapevine"
+      },
+      "portrait": "cast.classroom-r301.gossip-queen.neutral",
+      "about": {
+        "th": "รู้ทุกเรื่องของทุกคน อัดเสียงไว้ก่อนเสมอ พูดหวานจนคนฟังลืมว่ากำลังซวย",
+        "en": "Knows everything about everybody and records first, asks later. So sweet that you forget you are in trouble"
+      },
+      "secret": {
+        "th": "ทุกคนถามข่าวจากเธอ ไม่เคยมีใครถามว่าเธอเป็นยังไง",
+        "en": "Everybody asks her for news. Nobody ever asks how she is"
+      }
+    },
+    {
+      "id": "principal",
+      "name": {
+        "th": "ผอ. วิเชียร",
+        "en": "Principal Wichian"
+      },
+      "portrait": "character.chairman",
+      "about": {
+        "th": "ผู้อำนวยการผู้นิ่งเหมือนรูปปั้นหน้าโรงเรียน ลายเซ็นสวย เป่าแซกไม่ได้เรื่อง",
+        "en": "As still as the statue at the gate. Beautiful signature, dreadful saxophone"
+      },
+      "secret": {
+        "th": "ยี่สิบสองปีแล้วที่เขาเป่าเพลงเดียว และหยุดที่ห้องที่ 24 ทุกครั้ง",
+        "en": "For twenty-two years he has played one song, and stopped at bar 24 every time"
+      }
+    },
+    {
+      "id": "auntie-sa",
+      "name": {
+        "th": "ป้าสา แม่บ้าน",
+        "en": "Auntie Sa the Cleaner"
+      },
+      "portrait": "cast.case.janitor.neutral",
+      "about": {
+        "th": "ถูพื้นโรงเรียนนี้มาสิบแปดปี รู้ว่ารอยเท้าไหนของใคร",
+        "en": "Has mopped this school for eighteen years and knows whose footprint is whose"
+      },
+      "secret": {
+        "th": "สอบเทียบ ม.6 เดือนหน้า ยังไม่กล้าบอกใคร",
+        "en": "Sits her school certificate next month and has not dared to tell anyone"
+      }
+    },
+    {
+      "id": "tonkla",
+      "name": {
+        "th": "ต้นกล้า ม.6/2",
+        "en": "Tonkla, Class 6/2"
+      },
+      "portrait": "avatar.u1-highschool",
+      "about": {
+        "th": "หัวหน้าวงโยธวาทิต สุภาพ ใจเย็น สอนกี่รอบก็ได้",
+        "en": "Leader of the school band. Polite, patient, will teach it as many times as it takes"
+      },
+      "secret": {
+        "th": "จบไปแล้วยี่สิบสองปี แต่มีลูกศิษย์คนหนึ่งยังสอบไม่ผ่าน",
+        "en": "Left twenty-two years ago, but one of his pupils has still not passed"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "mercy",
+      "label": {
+        "th": "ครูใจอ่อน",
+        "en": "Her soft side"
+      },
+      "start": -3,
+      "goal": 6,
+      "look": "heart",
+      "about": {
+        "th": "ขึ้นเมื่อเห็นว่าครูยังรอใครอยู่",
+        "en": "Rises when you see whom the teacher still waits for"
+      }
+    },
+    {
+      "id": "panic",
+      "label": {
+        "th": "ความป่วน",
+        "en": "Mayhem"
+      },
+      "start": -3,
+      "goal": 6,
+      "look": "fear",
+      "about": {
+        "th": "ขึ้นเมื่อทำให้คืนนี้วุ่นกว่าเดิม",
+        "en": "Rises when you make the night wilder"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "window",
+      "name": {
+        "th": "ทางเดินชั้นสอง ตึกเก่า",
+        "en": "Second floor, the old building"
+      },
+      "backdrop": "backdrop.haunted-school",
+      "lines": [
+        {
+          "say": {
+            "th": "(กระซิบดังมาก) ใจเย็นๆ ทุกคน ฉันคุมสถานการณ์ได้... ว่าแต่ใครจับไหล่ฉันอยู่",
+            "en": "(a very loud whisper) Stay calm, everyone, I’ve got this... By the way, who’s holding my shoulder?"
+          },
+          "who": "ally-joke",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dark",
+            "music": "spooky",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "ally-joke",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            },
+            "card": {
+              "th": "00:07 น.",
+              "en": "12:07 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พิมชูมือให้ดูทั้งสองข้าง คุณเองขาข้างหนึ่งยังอยู่นอกหน้าต่าง",
+            "en": "Pim holds up both her hands. You still have one leg outside the window."
+          },
+          "stage": {
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "gossip-pim",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครูเองจ้ะ",
+            "en": "That would be me."
+          },
+          "who": "teacher-somsri",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "spot"
+              }
+            ],
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "teacher-somsri",
+                "spot": "right"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            },
+            "moves": [
+              {
+                "who": "teacher-somsri",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 40,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.3,
+                    "x": 6,
+                    "y": 0,
+                    "size": 104
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ใจเย็นๆ!! ใจเย็นนนน!!",
+            "en": "STAY CALM! STAAAY CALM!"
+          },
+          "who": "ally-joke",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "tremble"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นายปรเมศวร์ ใจกล้า เลขที่เก้า ลดเสียงลง ...ผีไม่หักคะแนนความประพฤตินะจ๊ะ แต่ครูหัก",
+            "en": "Poramet Jaikla, number nine. Volume, please. ...Ghosts do not take off conduct marks. I do."
+          },
+          "who": "teacher-somsri",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พิมแค่เดินผ่านมาค่ะครู... ชั้นสอง... ตอนเที่ยงคืน",
+            "en": "I was just passing, Miss... On the second floor... at midnight."
+          },
+          "who": "gossip-pim",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "playful"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ไฟฉายเลื่อนมาที่คุณ แล้วครูก็เงียบ เงียบแบบมืออาชีพ",
+          "en": "The torch moves to you. She says nothing. She is very good at it."
+        },
+        "options": [
+          {
+            "id": "goodbye-building",
+            "label": {
+              "th": "วันจันทร์เขาจะปิดตึกแล้ว ยังไม่มีใครมาลาเลย",
+              "en": "It closes on Monday, and nobody has come to say goodbye to it"
+            },
+            "next": "list",
+            "reply": {
+              "say": {
+                "th": "(ไฟฉายลดลงคืบหนึ่ง) ...ทั้งสองขาเข้ามาข้างในก่อนจ้ะ เดี๋ยวเป็นตะคริว",
+                "en": "(the torch sinks an inch) ...Bring the other leg in, dear. You’ll get cramp."
+              },
+              "who": "teacher-somsri",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "sleepwalk",
+            "label": {
+              "th": "ละเมอ ยังไม่ตื่นเลยตอนนี้ คุยกับครูอยู่ในฝัน",
+              "en": "I’m sleepwalking. I’m not awake now. You’re in my dream"
+            },
+            "next": "list",
+            "reply": {
+              "say": {
+                "th": "งั้นฝันว่าโดนหักยี่สิบคะแนนนะจ๊ะ",
+                "en": "Then dream that you have lost twenty marks."
+              },
+              "who": "teacher-somsri",
+              "pose": "neutral"
+            },
+            "change": {
+              "panic": 3
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ghost-hunt",
+            "label": {
+              "th": "มาจับผีเจ็ดตน มีรายชื่อ มีแผนที่ ขาดแค่ความกล้า",
+              "en": "We’re hunting seven ghosts. We have a list and a map. Only the courage is missing"
+            },
+            "next": "list",
+            "reply": {
+              "say": {
+                "th": "ไปบอกเขาทำไม!!",
+                "en": "Why would you TELL her?"
+              },
+              "who": "ally-joke",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "mercy": 1,
+              "panic": 1
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "teacher-somsri",
+          "believed": {
+            "next": "list",
+            "reply": {
+              "say": {
+                "th": "แปลกดี... ครูเคยพูดประโยคนี้กับครูเวรคนก่อน",
+                "en": "Curious... I once said much the same to the teacher before me."
+              },
+              "who": "teacher-somsri",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 3
+            }
+          },
+          "doubted": {
+            "next": "list",
+            "reply": {
+              "say": {
+                "th": "ครูรอฟังเรื่องจริงได้ถึงหกโมงเช้าจ้ะ",
+                "en": "I can wait for the true version until six in the morning."
+              },
+              "who": "teacher-somsri",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": -1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "list",
+      "name": {
+        "th": "ใต้หลอดไฟที่ยังติดอยู่ดวงเดียว",
+        "en": "Under the one lamp that still works"
+      },
+      "backdrop": "backdrop.haunted-school",
+      "lines": [
+        {
+          "say": {
+            "th": "เอารายชื่อมา",
+            "en": "The list."
+          },
+          "who": "teacher-somsri",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "teacher-somsri",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "gap": "long",
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(อ่านเสียงสั่น) ข้อหนึ่ง... ผีครูถือไม้ เดินเคาะพื้นทุกเที่ยงคืน แต๊ก... แต๊ก... แต๊ก",
+            "en": "(reading, shakily) One... The teacher with the stick. She walks at midnight, tapping the floor. Tick... tick... tick."
+          },
+          "who": "ally-joke",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-joke",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกคนค่อยๆ มองไม้ในมือครูสมศรี",
+            "en": "Slowly, everybody looks at the stick in Teacher Somsri’s hand."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "effects": [],
+            "ms": 3400,
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.1
+              },
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.4
+              },
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ขีดออกได้จ้ะ",
+            "en": "...You may cross that one off."
+          },
+          "who": "teacher-somsri",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เหลือหก งั้นไปให้ครบทุกตัว ข้อไหนอธิบายได้ ครูคืนให้สิบคะแนน ข้อไหนอธิบายไม่ได้...",
+            "en": "Six left. Very well, we shall see them all. Explain one, and you get ten marks back. Fail to explain one..."
+          },
+          "who": "teacher-somsri",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ไม่ได้คะแนนเหรอคะ",
+            "en": "...We get none?"
+          },
+          "who": "gossip-pim",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-pim",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ก็แปลว่ามันจริงจ้ะ",
+            "en": "...Then it is real, dear."
+          },
+          "who": "teacher-somsri",
+          "pose": "neutral",
+          "stage": {
+            "music": "spooky",
+            "effects": [
+              {
+                "id": "flicker"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ข้อสองกับข้อสามอยู่คนละปีกตึก",
+          "en": "Two and three are at opposite ends of the building."
+        },
+        "options": [
+          {
+            "id": "go-cubicle",
+            "label": {
+              "th": "ข้อสอง เสียงร้องไห้ ห้องน้ำหญิงห้องที่สาม",
+              "en": "Number two: the crying in the girls’ toilets, cubicle three"
+            },
+            "next": "cubicle",
+            "reply": {
+              "say": {
+                "th": "ไม่เห็นน่ากลัวเลย ข้ามไปก็ได้มั้ง... นะ?",
+                "en": "That one’s not even scary. We could skip it... couldn’t we?"
+              },
+              "who": "gossip-pim",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "mercy": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "go-lab",
+            "label": {
+              "th": "ข้อสาม ไฟห้องวิทย์ ที่ติดเองหลังเที่ยงคืน",
+              "en": "Number three: the light in the science lab that comes on after midnight"
+            },
+            "next": "lab",
+            "reply": {
+              "say": {
+                "th": "ใจเย็นๆ... โครงกระดูกในนั้นมันมีเพื่อนไหม",
+                "en": "Stay calm... That skeleton in there. Does it have friends?"
+              },
+              "who": "ally-joke",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "panic": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "legend-list",
+          "asset": "prop.notebook",
+          "name": {
+            "th": "สมุดเจ็ดตำนานของโจ๊ก",
+            "en": "Joke’s book of legends"
+          },
+          "x": 21,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "1 ผีครูถือไม้ 2 เสียงร้องไห้ห้องน้ำที่สาม 3 ไฟห้องวิทย์ 4 เสียงกรนห้องเก็บเบาะ (ลายมือตรงนี้สั่นเป็นพิเศษ) 5 เงากินข้าวบนบันไดชั้นบนสุด 6 แซกโซโฟนตีหนึ่ง 7 \"ห้ามพูดถึง\"",
+            "en": "1 the teacher with the stick. 2 crying, cubicle three. 3 the lab light. 4 snoring in the mat room (very shaky writing here). 5 the shadow that eats lunch on the top stairs. 6 the saxophone at one. 7 “do not talk about it”"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "cubicle",
+      "name": {
+        "th": "หน้าห้องน้ำหญิง ชั้นสอง",
+        "en": "Outside the girls’ toilets"
+      },
+      "backdrop": "backdrop.haunted-school",
+      "lines": [
+        {
+          "say": {
+            "th": "ประตูห้องที่สามปิดไม่สนิท ข้างในสะอาดกว่าห้องอื่น บนชั้นมีทิชชู่กล่องใหม่ กับลูกอมมะนาวสองเม็ด",
+            "en": "The door of cubicle three is not quite shut. It is cleaner than the others. On the shelf are a new box of tissues and two lemon sweets."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "dark",
+            "music": "tense",
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "ผีที่นี่ใช้ทิชชู่ยี่ห้อดีด้วยว่ะ",
+            "en": "This ghost buys the expensive tissues."
+          },
+          "who": "ally-joke",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-joke",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่ได้ซื้อเองย่ะ! มันมีมาวางไว้ทุกวันจัน—",
+            "en": "I don’t buy them! They’re just there every Mon—"
+          },
+          "who": "gossip-pim",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-pim",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "gap": "none",
+              "tone": "annoyed"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เงียบ ก๊อกน้ำหยดหนึ่งที",
+            "en": "Silence. A tap drips, once."
+          },
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "ms": 3200,
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ทุกคนถามข่าวฉันทั้งวัน มันก็ต้องมีสักที่... ที่ไม่ต้องรู้อะไรเลย",
+            "en": "...All day long, everybody asks me what’s new. There has to be one place... where I don’t know anything."
+          },
+          "who": "gossip-pim",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "sad"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "พิมไม่ได้อัดเสียง เป็นครั้งแรกที่คุณเห็นเธอถือมือถือคว่ำหน้า",
+          "en": "Her phone is face down. You have never seen that before."
+        },
+        "options": [
+          {
+            "id": "how-are-you",
+            "label": {
+              "th": "แล้วพิมล่ะ วันนี้เป็นไงบ้าง",
+              "en": "And you, Pim? How was your day?"
+            },
+            "next": "mats",
+            "reply": {
+              "say": {
+                "th": "(อ้าปาก ไม่มีเสียง) ...ขอเวลาคิดแป๊บ ไม่เคยมีใครถาม",
+                "en": "(opens her mouth; nothing comes) ...Give me a second. Nobody’s ever asked."
+              },
+              "who": "gossip-pim",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "mercy": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "bad-plumbing",
+            "label": {
+              "th": "สรุป ท่อน้ำมีปัญหา ไม่มีผี ไม่มีคน ขีดออก",
+              "en": "Verdict: bad plumbing. No ghost, no person. Cross it off"
+            },
+            "next": "mats",
+            "reply": {
+              "say": {
+                "th": "(เบามาก) ...ขอบใจนะ",
+                "en": "(very quietly) ...Thanks."
+              },
+              "who": "gossip-pim",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 2,
+              "panic": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "sweet-mystery",
+            "label": {
+              "th": "ลูกอมนั่นของใคร ถ้าไม่ใช่ของพิม... ก็มีคนที่สอง",
+              "en": "Whose sweets are those? If they aren’t yours... there’s somebody else"
+            },
+            "next": "mats",
+            "reply": {
+              "say": {
+                "th": "ของหมดอายุทั้งนั้นแหละจ้ะ ไปต่อ",
+                "en": "Long past their date, I’m sure. Next."
+              },
+              "who": "teacher-somsri",
+              "pose": "neutral"
+            },
+            "change": {
+              "panic": 3
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lab",
+      "name": {
+        "th": "ห้องวิทย์ ไฟสว่างหนึ่งดวง",
+        "en": "The science lab, one light on"
+      },
+      "backdrop": "backdrop.science-lab",
+      "lines": [
+        {
+          "say": {
+            "th": "ใต้ไฟดวงเดียว มีเงาถือไม้ยาวๆ ก้มอยู่เหนืออะไรบางอย่าง ปากพึมพำไม่หยุด",
+            "en": "Under the single lamp a figure with a long pole bends over something, muttering without a pause."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "spooky",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "...เอ็กซ์กำลังสอง... ลบสี่... ย้ายข้าง... ไอ้เอ็กซ์ แกจะย้ายไปไหนของแก",
+            "en": "...x squared... minus four... move it across... Oh, x, where do you keep going?"
+          },
+          "who": "auntie-sa",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-sa",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "mutter"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผี... ทำการบ้าน",
+            "en": "The ghost... is doing homework."
+          },
+          "who": "ally-joke",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-joke",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ว้าย! ...ครู ป้าขอโทษค่ะ เดือนหน้าสอบเทียบ ม.6 ที่บ้านหลานมันล้อ ป้าเลยมาอ่านที่นี่",
+            "en": "Eek! ...Miss, I’m sorry. I sit my school certificate next month. The kids at home tease me, so I read here."
+          },
+          "who": "auntie-sa",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-sa",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หลอดไฟดวงนี้สว่างดีไหมป้าสา",
+            "en": "Is that bulb bright enough for you, Sa?"
+          },
+          "who": "teacher-somsri",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "teacher-somsri",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดีค่ะ มีคนเปลี่ยนให้ใหม่ทุกเดือน... ไม่รู้ใคร",
+            "en": "Lovely, thank you. Somebody puts in a new one every month... I never found out who."
+          },
+          "who": "auntie-sa",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บนกระดาษมีสมการหนึ่งข้อ ลบแล้วเขียนใหม่จนกระดาษบาง",
+          "en": "There is one equation on the page, rubbed out and rewritten until the paper has gone thin."
+        },
+        "options": [
+          {
+            "id": "teach-x",
+            "label": {
+              "th": "เอ็กซ์มีสองคำตอบนะ บวกสองกับลบสอง มันมีฝาแฝด",
+              "en": "x has two answers, you know. Two and minus two. It’s a twin"
+            },
+            "next": "mats",
+            "reply": {
+              "say": {
+                "th": "ฝาแฝด! ...ไม่มีใครเคยบอกป้าว่ามันมีสองคน ป้าไล่หาอยู่คนเดียว",
+                "en": "A twin! ...Nobody told me there were two of them. I’ve been chasing the one."
+              },
+              "who": "auntie-sa",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "mercy": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "ask-help",
+            "label": {
+              "th": "ป้า วันจันทร์พวกเราก็มีสอบ แบ่งกันลอกไหม",
+              "en": "Auntie, we’ve got a test on Monday as well. Shall we copy off each other?"
+            },
+            "next": "mats",
+            "reply": {
+              "say": {
+                "th": "ครูยังยืนอยู่ตรงนี้นะจ๊ะ",
+                "en": "I am still standing here."
+              },
+              "who": "teacher-somsri",
+              "pose": "neutral"
+            },
+            "change": {
+              "panic": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "skeleton-tutor",
+            "label": {
+              "th": "ผีจริงๆ เขาติวให้อยู่หลังตู้ ป้าไม่เห็นเหรอ",
+              "en": "There’s a real ghost behind the cabinet, coaching you. Can’t you see it?"
+            },
+            "next": "mats",
+            "reply": {
+              "say": {
+                "th": "ออกไปข้างนอกเดี๋ยวนี้ ทุกคน! ใจเย็นๆ! วิ่ง!",
+                "en": "Everybody out! Stay calm! RUN!"
+              },
+              "who": "ally-joke",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "panic": 4
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mats",
+      "name": {
+        "th": "ห้องเก็บเบาะยิม",
+        "en": "The mat room"
+      },
+      "backdrop": "backdrop.evidence-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้อสองกับข้อสาม เป็นคนทั้งคู่ ครูขีดให้แล้ว ...ข้อสี่ เสียงกรนในห้องเก็บเบาะ",
+            "en": "Two and three both turn out to be people. Crossed off. ...Number four. Snoring in the mat room."
+          },
+          "who": "teacher-somsri",
+          "pose": "neutral",
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "teacher-somsri",
+                "spot": "far-right"
+              }
+            ],
+            "card": {
+              "th": "00:38 น.",
+              "en": "12:38 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห้องนี้ไม่มีอะไรหรอก! ฉันดูแล้ว! เมื่อวาน! เอ๊ย ไม่เคยดู!",
+            "en": "There’s nothing in here! I checked! Yesterday! I mean never!"
+          },
+          "who": "ally-joke",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-joke",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนเบาะยูโดมีผ้าห่มลายหมีพับเรียบร้อย แปรงสีฟัน กับนาฬิกาปลุกตั้งไว้ตีห้าครึ่ง ก่อนภารโรงเปิดประตู",
+            "en": "On the judo mats: a blanket with bears on it, neatly folded. A toothbrush. An alarm clock set for half past five, before anyone unlocks the gate."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ไม่ได้ยกมือถือขึ้น) ...ไอ้โจ๊ก",
+            "en": "(not lifting her phone) ...Oh, Joke."
+          },
+          "who": "gossip-pim",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-pim",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บ้านมีห้าคน ห้องเดียว ทีวีสามเครื่อง... ฉันแค่มานอนให้มันเงียบๆ บ้าง บางคืน ไม่ได้ดราม่า",
+            "en": "We’re five people in one room with three TVs... I only come here for the quiet. Some nights. It’s not a drama."
+          },
+          "who": "ally-joke",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แต่ผ้าห่มไม่ใช่ของฉันนะ มันมาเอง ตั้งแต่หน้าหนาวปีก่อน",
+            "en": "The blanket isn’t mine, though. It just turned up. Winter before last."
+          },
+          "who": "ally-joke",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "hesitant"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ครูสมศรีกำลังสนใจเพดานมาก",
+          "en": "Teacher Somsri has become very interested in the ceiling."
+        },
+        "options": [
+          {
+            "id": "last-night",
+            "label": {
+              "th": "ที่ชวนมาคืนนี้ เพราะเป็นคืนสุดท้ายของห้องนี้ใช่ไหม",
+              "en": "That’s why you asked us tonight. It’s this room’s last night"
+            },
+            "next": "top-stairs",
+            "reply": {
+              "say": {
+                "th": "...ก็ไม่อยากมาลามันคนเดียวไง",
+                "en": "...I didn’t want to say goodbye to it on my own, all right?"
+              },
+              "who": "ally-joke",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "mercy": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "my-place",
+            "label": {
+              "th": "บ้านฉันทีวีเครื่องเดียว เสียด้วย มานอนได้",
+              "en": "We’ve got one TV and it’s broken. Come to ours"
+            },
+            "next": "top-stairs",
+            "reply": {
+              "say": {
+                "th": "เสียจริงเหรอ... โคตรดีเลย",
+                "en": "Really broken? ...That’s beautiful."
+              },
+              "who": "ally-joke",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "mercy": 2,
+              "panic": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "bear-blanket",
+            "label": {
+              "th": "ผ้าห่มหมีมาเอง ผีที่นี่รสนิยมดีมาก",
+              "en": "A blanket with bears, out of nowhere. This ghost has taste"
+            },
+            "next": "top-stairs",
+            "reply": {
+              "say": {
+                "th": "เซลส์ห้างลดราคาจ้ะ ...ครูเดาเอา",
+                "en": "There was a sale on. ...I should imagine."
+              },
+              "who": "teacher-somsri",
+              "pose": "neutral"
+            },
+            "change": {
+              "panic": 3
+            },
+            "tone": "bold"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "duty-order",
+          "asset": "prop.contract",
+          "name": {
+            "th": "คำสั่งโรงเรียน บนผนัง",
+            "en": "A school order on the wall"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "\"ยกเลิกเวรกลางคืนของครู ตั้งแต่ 1 พ.ค. 2559\" สิบปีมาแล้ว ใต้ลายเซ็นมีดินสอเขียนเบาๆ ว่า \"รับทราบ แต่ไม่เห็นด้วย ส.\"",
+            "en": "“Night duty for teachers is abolished as of 1 May 2016.” That was ten years ago. Under it, faintly, in pencil: “Noted. Not agreed. S.”"
+          },
+          "as": "paper",
+          "act": "read"
+        },
+        {
+          "id": "alarm",
+          "asset": "prop.alarm-clock",
+          "name": {
+            "th": "นาฬิกาปลุกของโจ๊ก",
+            "en": "Joke’s alarm clock"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ตั้งไว้ 05:30 มีสติกเกอร์แปะว่า \"ใจเย็นๆ เช้าแล้ว\"",
+            "en": "Set for 5:30. On it a sticker: “Stay calm. It’s morning.”"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "top-stairs",
+      "name": {
+        "th": "บันไดขึ้นชั้นบนสุด",
+        "en": "The top flight of stairs"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้อห้า... เงาบนบันไดขั้นบนสุด นั่งกินข้าวคนเดียวทุกเที่ยง พอขึ้นไปดู ก็หายไป",
+            "en": "Number five... The shadow at the top of the stairs. It eats lunch alone, every day. Go up to look, and it’s gone."
+          },
+          "who": "gossip-pim",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "dark",
+            "music": "spooky",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "gossip-pim",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อันนี้ของจริง ฉันเห็นกับตา เทอมที่แล้ว มันมีกล่องข้าวด้วย",
+            "en": "This one’s real. I saw it myself, last term. It had a lunch box."
+          },
+          "who": "ally-joke",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-joke",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณรู้จักบันไดขั้นนั้นดี ขั้นที่สองจากบน มันอุ่นเพราะโดนแดดถึงบ่ายโมง",
+            "en": "You know that step. Second from the top. It is the warm one. It gets the sun until one o’clock."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณย้ายมากลางเทอม ตอนนั้นทุกโต๊ะในโรงอาหารมีเจ้าของหมดแล้ว",
+            "en": "You came in the middle of the term. By then, every table in the canteen belonged to somebody."
+          },
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใครอธิบายข้อนี้ได้บ้าง",
+            "en": "Can anybody explain this one?"
+          },
+          "who": "teacher-somsri",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "teacher-somsri",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ครูไม่ได้ส่องไฟมาที่คุณ เธอจงใจส่องไปทางอื่น",
+          "en": "She is not pointing the torch at you. She is pointing it, on purpose, somewhere else."
+        },
+        "options": [
+          {
+            "id": "that-was-me",
+            "label": {
+              "th": "ผีตัวนั้น... ฉันเอง ข้าวไข่เจียวทุกวันเลย",
+              "en": "That ghost... was me. It was always omelette"
+            },
+            "next": "guard",
+            "reply": {
+              "say": {
+                "th": "ฉันขึ้นไปหาสามรอบ! เธอวิ่งเร็วเกินไป! จะชวนมากินด้วยกัน!",
+                "en": "I went up there three times! You ran too fast! I wanted you at our table!"
+              },
+              "who": "gossip-pim",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "mercy": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "it-left",
+            "label": {
+              "th": "ผีตัวนี้ไปแล้วล่ะ มันมีเพื่อนแล้ว",
+              "en": "That one has moved on. It has friends now"
+            },
+            "next": "guard",
+            "reply": {
+              "say": {
+                "th": "รู้ได้ไงวะ ...เออ เดี๋ยว ...อ๋อ",
+                "en": "How would you know? ...Hang on. ...Oh."
+              },
+              "who": "ally-joke",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "haunted-lunch",
+            "label": {
+              "th": "ตัวนี้อันตรายมาก มันกินไข่เจียวของคนที่มองมัน",
+              "en": "Very dangerous, that one. It eats the omelette of whoever looks at it"
+            },
+            "next": "guard",
+            "reply": {
+              "say": {
+                "th": "ฉันมองไปแล้ว!!",
+                "en": "But I LOOKED at it!"
+              },
+              "who": "ally-joke",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "panic": 4
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "guard",
+      "name": {
+        "th": "เสียงไม้เคาะ",
+        "en": "The tapping stick"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "แต๊ก... แต๊ก... แต๊ก... เสียงไม้เคาะพื้นดังมาจากชั้นล่าง",
+            "en": "Tick... tick... tick... Down on the floor below, a stick is tapping."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "dark",
+            "music": "mystery",
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.1
+              },
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.4
+              },
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "shots": ["drop"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อหนึ่ง... ใจเย็นๆ... ก็แค่ครูสมศรี...",
+            "en": "Number one... Stay calm... It’s only Teacher Somsri..."
+          },
+          "who": "ally-joke",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-joke",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครูยืนอยู่ตรงนี้จ้ะ",
+            "en": "I am standing right here, dear."
+          },
+          "who": "teacher-somsri",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "teacher-somsri",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ใจ ไม่ เย็น แล้ว",
+            "en": "...I am no longer calm."
+          },
+          "who": "ally-joke",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "tremble"
+              }
+            ],
+            "voice": {
+              "gap": "quick",
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โผล่มาพร้อมไม้ถูพื้น) ป้าเองค่ะ! พื้นเปียกนะคะ เดินชิดขวา... ครูเคยเคาะเตือนป้าแบบนี้ทุกคืน ป้าเลยเคาะบ้าง",
+            "en": "(comes up with a mop) Only me! Wet floor, keep to the right... Miss always taps so I know she’s coming. So I tap back."
+          },
+          "who": "auntie-sa",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "steps",
+                "power": "soft",
+                "at": 0.1
+              }
+            ],
+            "stand": [
+              {
+                "who": "auntie-sa",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "happy"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครูเคาะ... เพื่อให้คนที่แอบอยู่ รู้ตัวก่อน",
+            "en": "You tap... so that whoever is hiding hears you first."
+          },
+          "who": "gossip-pim",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "gossip-pim",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม้มันหนักจ้ะ มือครูไม่มีแรง ...เดินต่อ",
+            "en": "It is a heavy stick, and I have weak wrists. ...Keep walking."
+          },
+          "who": "teacher-somsri",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "one-oclock"
+      },
+      "things": [
+        {
+          "id": "torch",
+          "asset": "prop.flashlight",
+          "name": {
+            "th": "ไฟฉายสำรองของครูสมศรี",
+            "en": "Her spare torch"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "หน้ากระจกแปะกระดาษแก้วสีส้มไว้สองชั้น จับแล้วยังอุ่น แสงจึงนุ่มพอจะไม่แยงตาใคร ที่บังเอิญหลับอยู่ในห้องที่ไม่ควรหลับ",
+            "en": "Two layers of orange cellophane are taped over the glass, still warm to the touch. The light comes out soft. It would not wake anybody who happened to be asleep in a room where nobody should be"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "one-oclock",
+      "name": {
+        "th": "ทางเดินไปห้องดนตรี",
+        "en": "On the way to the music room"
+      },
+      "backdrop": "backdrop.haunted-school",
+      "lines": [
+        {
+          "say": {
+            "th": "ตีหนึ่งตรง เสียงแซกโซโฟนลอยมาจากสุดทางเดิน ช้า เศร้า แล้วก็เพี้ยน",
+            "en": "One o’clock exactly. From the end of the corridor comes a saxophone. Slow. Sad. Out of tune."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "dark",
+            "music": "spooky",
+            "shots": ["pull"],
+            "ms": 4600,
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "01:00 น. · ข้อหก",
+              "en": "1:00 AM · Number six"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใจ... ใจ... เย็...",
+            "en": "Stay... st... c..."
+          },
+          "who": "ally-joke",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "tremble"
+              }
+            ],
+            "voice": {
+              "tone": "shaky",
+              "sound": "gasp"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มันหยุดตรงนี้ทุกคืน... ท่อนเดิม แล้วเริ่มใหม่",
+            "en": "It always stops there... at the same place. And then it starts again."
+          },
+          "who": "gossip-pim",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-pim",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยืนขวางทางเดิน) ข้อนี้ครูให้ฟรี สิบคะแนน กลับบ้านกันได้แล้ว",
+            "en": "(standing across the corridor) You may have this one for free. Ten marks. Time to go home."
+          },
+          "who": "teacher-somsri",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ],
+            "stand": [
+              {
+                "who": "teacher-somsri",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            },
+            "moves": [
+              {
+                "who": "teacher-somsri",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 20,
+                    "y": 0,
+                    "size": 98
+                  },
+                  {
+                    "at": 0.5,
+                    "x": 0,
+                    "y": 0,
+                    "size": 106
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ครูสมศรีไม่เคยให้อะไรฟรี",
+          "en": "Teacher Somsri has never given anything away for free."
+        },
+        "options": [
+          {
+            "id": "who-guarding",
+            "label": {
+              "th": "ครูกำลังปกป้องใครอยู่",
+              "en": "Who are you protecting, Miss?"
+            },
+            "next": "music-room",
+            "reply": {
+              "say": {
+                "th": "...คนที่กลัวเด็กหัวเราะจ้ะ เข้าไปได้ แต่ห้ามขำ",
+                "en": "...Somebody who is afraid of being laughed at. You may go in. But nobody giggles."
+              },
+              "who": "teacher-somsri",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "listen-again",
+            "label": {
+              "th": "พิม ที่อัดไว้คืนก่อนๆ เปิดให้ฟังหน่อย",
+              "en": "Pim, you’ve recorded this before. Play it"
+            },
+            "next": "recording",
+            "reply": {
+              "say": {
+                "th": "มีสิบเอ็ดคืน... ไม่ได้ตั้งใจอัดนะ แค่ตั้งใจลืมปิด",
+                "en": "Eleven nights of it... I didn’t mean to record. I meant to forget to stop."
+              },
+              "who": "gossip-pim",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "charge",
+            "label": {
+              "th": "สามคนพร้อมกัน บุกเลย หนึ่ง สอง—",
+              "en": "All together now, charge! One, two—"
+            },
+            "next": "music-room",
+            "reply": {
+              "say": {
+                "th": "สาม!! ...อ้าว ทำไมฉันวิ่งคนเดียว",
+                "en": "THREE! ...Wait, why am I the only one running?"
+              },
+              "who": "ally-joke",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "panic": 4
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "teacher-somsri",
+          "believed": {
+            "next": "music-room",
+            "reply": {
+              "say": {
+                "th": "ถอดรองเท้าก่อน พื้นไม้ตรงนั้นดัง",
+                "en": "Shoes off first. The floor creaks there."
+              },
+              "who": "teacher-somsri",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 2
+            }
+          },
+          "doubted": {
+            "next": "recording",
+            "reply": {
+              "say": {
+                "th": "ยืนฟังตรงนี้ก็พอจ้ะ",
+                "en": "You can hear perfectly well from here."
+              },
+              "who": "teacher-somsri",
+              "pose": "neutral"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "recording",
+      "name": {
+        "th": "หลังตู้ล็อกเกอร์",
+        "en": "Behind the lockers"
+      },
+      "backdrop": "backdrop.haunted-school",
+      "lines": [
+        {
+          "say": {
+            "th": "คืนวันอังคาร ตีหนึ่งสิบสอง ฟังนะ",
+            "en": "Tuesday night, twelve past one. Listen."
+          },
+          "who": "gossip-pim",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "gossip-pim",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในคลิป แซกโซโฟนเพี้ยนเล่นมาถึงท่อนเดิม แล้วหยุด มีเสียงถอนหายใจ",
+            "en": "On the recording the crooked saxophone reaches the same place and stops. Somebody sighs."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "static",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วแซกโซโฟนอีกตัวก็เล่นต่อ เบาๆ ไม่เพี้ยนเลยสักโน้ต แปดห้อง จนจบเพลง",
+            "en": "And then a second saxophone goes on. Very softly. Not one wrong note. Eight bars, to the end of the song."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "fear",
+                "power": "soft"
+              }
+            ],
+            "music": "romantic",
+            "ms": 5200,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ห้องดนตรีมีแซกตัวเดียวนะเว้ย",
+            "en": "...There’s only one saxophone in this school."
+          },
+          "who": "ally-joke",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-joke",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(เสียงเบาลงเป็นครั้งแรก) ...เปิดอีกทีซิ",
+            "en": "(quietly, for the first time tonight) ...Play that again."
+          },
+          "who": "teacher-somsri",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "teacher-somsri",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "gap": "long",
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "music-room"
+      },
+      "things": [
+        {
+          "id": "pim-phone",
+          "asset": "prop.phone-cracked",
+          "name": {
+            "th": "มือถือของพิม",
+            "en": "Pim’s phone"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 8,
+          "phone": {
+            "owner": {
+              "th": "พิม",
+              "en": "Pim"
+            },
+            "chats": [
+              {
+                "with": {
+                  "th": "ห้องข่าวสายชั้น",
+                  "en": "Year group news"
+                },
+                "messages": [
+                  {
+                    "text": {
+                      "th": "พิม ใครเลิกกับใคร",
+                      "en": "Pim, who broke up with who"
+                    },
+                    "at": "16:02"
+                  },
+                  {
+                    "text": {
+                      "th": "พิม ข้อสอบออกอะไร",
+                      "en": "Pim, what’s in the test"
+                    },
+                    "at": "17:40"
+                  },
+                  {
+                    "text": {
+                      "th": "พิม เงินทอนฉันอยู่กับใคร",
+                      "en": "Pim, who’s got my change"
+                    },
+                    "at": "19:15"
+                  },
+                  {
+                    "mine": true,
+                    "text": {
+                      "th": "วันนี้วันเกิดเราเอง 😅 ช่างเถอะ เงินทอนอยู่กับโบว์",
+                      "en": "it’s my birthday today 😅 never mind, Bow has your change"
+                    },
+                    "at": "19:16"
+                  }
+                ]
+              }
+            ],
+            "notes": [
+              {
+                "title": {
+                  "th": "เสียงตีหนึ่ง",
+                  "en": "1 AM sounds"
+                },
+                "text": {
+                  "th": "อัดได้ 11 คืน ตัวที่หนึ่งหยุดที่ห้อง 24 ทุกคืน ตัวที่สองรอสามวินาที แล้วเล่นต่อให้จบ เหมือนครูทำให้ดูเป็นตัวอย่าง",
+                  "en": "11 nights. The first one always stops at bar 24. The second waits three seconds and plays it to the end. Like a teacher showing how it goes"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "music-room",
+      "name": {
+        "th": "ห้องดนตรี",
+        "en": "The music room"
+      },
+      "backdrop": "backdrop.radio-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "คนที่ยืนกลางห้อง สวมสูทเต็มยศ เท้าเปล่า กอดแซกโซโฟนไว้เหมือนถูกจับได้ว่าขโมยไก่",
+            "en": "In the middle of the room stands a man in a full suit and bare feet, clutching a saxophone like a stolen chicken."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "night",
+            "music": "playful",
+            "shots": ["cuts"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "...ผมมาตรวจ... ความดัง",
+            "en": "...I am inspecting... the volume."
+          },
+          "who": "principal",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "principal",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผอ.!! ผีคือ ผอ.!!",
+            "en": "The PRINCIPAL! The ghost is the PRINCIPAL!"
+          },
+          "who": "ally-joke",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "shake"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-joke",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ท่านคะ เด็กๆ ชมว่าเพราะค่ะ",
+            "en": "They were just saying how lovely it sounds, sir."
+          },
+          "who": "teacher-somsri",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "teacher-somsri",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครเคยพูดอย่างนั้นครับ แม้แต่ภรรยาผม... โดยเฉพาะภรรยาผม",
+            "en": "Nobody has ever said that. Not even my wife... Particularly not my wife."
+          },
+          "who": "principal",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "sad"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้วทำไม... บนกระดานเขียนว่า \"เอาใหม่\" คะ",
+            "en": "And why... does it say “Again” on the board?"
+          },
+          "who": "gossip-pim",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "push",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ชอล์กสีขาว ลายมือเรียบร้อย ผอ. ไม่ได้หันไปมอง เหมือนชินแล้ว",
+          "en": "White chalk, neat handwriting. The principal does not turn to look. He seems used to it."
+        },
+        "options": [
+          {
+            "id": "play-for-us",
+            "label": {
+              "th": "เป่าให้ฟังหน่อยได้ไหม สัญญาว่าไม่ขำ",
+              "en": "Would you play it for us? We promise not to laugh"
+            },
+            "next": "bar-24",
+            "reply": {
+              "say": {
+                "th": "(นิ่งไปนาน) ...มีคนขอฟัง... ครั้งแรกในรอบยี่สิบสองปีครับ",
+                "en": "(a long pause) ...A request... The first in twenty-two years."
+              },
+              "who": "principal",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "volume-report",
+            "label": {
+              "th": "ผลตรวจความดังเป็นไงบ้าง ผอ. เพื่อนบ้านรอฟังอยู่",
+              "en": "And the results, sir? How loud is it? The neighbours would like to know"
+            },
+            "next": "bar-24",
+            "reply": {
+              "say": {
+                "th": "เกินมาตรฐานครับ ผมจะตักเตือนตัวเอง",
+                "en": "Over the limit. I shall be giving myself a warning."
+              },
+              "who": "principal",
+              "pose": "neutral"
+            },
+            "change": {
+              "panic": 2,
+              "mercy": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "sell-secret",
+            "label": {
+              "th": "พิม อัดไว้ยัง ขอสี่สิบคะแนนแลกกับความเงียบ",
+              "en": "Pim, got that? Forty marks for our silence, sir"
+            },
+            "next": "bar-24",
+            "reply": {
+              "say": {
+                "th": "ต่อรองเก่งนะครับ อยู่ชมรมโต้วาทีหรือเปล่า",
+                "en": "You bargain well. Are you in the debating club?"
+              },
+              "who": "principal",
+              "pose": "neutral"
+            },
+            "change": {
+              "panic": 4,
+              "mercy": -2
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "principal",
+          "believed": {
+            "next": "bar-24",
+            "reply": {
+              "say": {
+                "th": "ขอบคุณครับ... เชิญนั่ง เก้าอี้ตัวซ้ายขอเว้นไว้นะครับ",
+                "en": "Thank you... Please sit. Not on the left-hand chair, if you don’t mind."
+              },
+              "who": "principal",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 3
+            }
+          },
+          "doubted": {
+            "next": "bar-24",
+            "reply": {
+              "say": {
+                "th": "ผมก็เคยอายุเท่าพวกคุณครับ โกหกเก่งกว่านี้ด้วย",
+                "en": "I was your age once. I lied better."
+              },
+              "who": "principal",
+              "pose": "neutral"
+            },
+            "change": {
+              "panic": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "sax-case",
+          "asset": "prop.suitcase",
+          "name": {
+            "th": "กล่องแซกโซโฟนเก่า",
+            "en": "The old saxophone case"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 14,
+          "note": {
+            "th": "ป้ายชื่อข้างในไม่ใช่ชื่อ ผอ. เขียนว่า \"ต้นกล้า ม.6/2 หัวหน้าวงโยธวาทิต\"",
+            "en": "The name inside is not the principal’s. It says: “Tonkla, 6/2, band leader”"
+          },
+          "hidden": {
+            "gives": "reed",
+            "hint": {
+              "th": "ช่องเล็กๆ ใต้ผ้ากำมะหยี่ยังไม่เคยเปิด",
+              "en": "There is a little pocket under the velvet that nobody has opened"
+            }
+          },
+          "act": "open"
+        },
+        {
+          "id": "chalk-box",
+          "asset": "prop.chalk",
+          "name": {
+            "th": "กล่องชอล์กใต้กระดาน",
+            "en": "The chalk under the board"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "ป้าสาเติมให้ทุกวันจันทร์ พอวันศุกร์ก็หมด ทั้งที่ห้องนี้เลิกใช้สอนมาแปดปีแล้ว",
+            "en": "Auntie Sa fills it every Monday. By Friday it is empty. Nobody has taught in this room for eight years"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "bar-24",
+      "name": {
+        "th": "ห้องดนตรี ตีหนึ่งครึ่ง",
+        "en": "The music room, half past one"
+      },
+      "backdrop": "backdrop.radio-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ผอ. เช็ดแซกโซโฟนด้วยผ้าเช็ดหน้า ทีละปุ่ม เริ่มจากปุ่มที่ไม่มีใครเห็น",
+            "en": "The principal wipes the saxophone with his handkerchief, key by key, starting with the ones nobody ever sees."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["pan"],
+            "ms": 4200
+          }
+        },
+        {
+          "say": {
+            "th": "ยี่สิบสองปีก่อน ผมเป็นครูเลขใหม่ วงโยธวาทิตไม่มีครู เด็ก ม.6 คนหนึ่งเลยบอกว่า \"งั้นผมสอนครูเองครับ\"",
+            "en": "Twenty-two years ago I was new here, teaching maths, and the band had no teacher. A boy in his last year said: “Then I’ll teach you, sir.”"
+          },
+          "who": "principal",
+          "pose": "neutral",
+          "stage": {
+            "mood": "memory",
+            "stand": [
+              {
+                "who": "principal",
+                "spot": "right"
+              },
+              {
+                "who": "tonkla",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เขาสอนใจเย็นมาก ผมเพี้ยนกี่รอบ ก็พูดอยู่คำเดียว \"เอาใหม่ครับ\"",
+            "en": "He was so patient. However badly I played, he only ever said one thing. “Again, sir.”"
+          },
+          "who": "principal",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สอนมาถึงห้องที่ 24 เขาบอกว่า ที่เหลือไว้เดือนหน้า... เขารู้ตัวว่าป่วยครับ แต่ไม่ได้บอกผม",
+            "en": "We got to bar 24. The rest next month, he said... He was ill, and he knew it. He didn’t tell me."
+          },
+          "who": "principal",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พิมปิดเครื่องอัดเสียง ไม่มีใครบอกให้ปิด",
+            "en": "Pim switches her recorder off. Nobody told her to."
+          },
+          "stage": {
+            "effects": [],
+            "ms": 2600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมเลยเป่าได้ถึงแค่ห้องที่ 24 ...แล้วครูสมศรีก็มาเขียน \"เอาใหม่\" บนกระดานให้ทุกเช้า ขอบคุณนะครับ",
+            "en": "So bar 24 is as far as I go. ...And every morning Teacher Somsri writes “Again” on the board for me. I never thanked you for that."
+          },
+          "who": "principal",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ดิฉันนึกว่าท่านเขียนเองค่ะ",
+            "en": "...I thought that was you, sir."
+          },
+          "who": "teacher-somsri",
+          "pose": "neutral",
+          "stage": {
+            "music": "spooky",
+            "effects": [
+              {
+                "id": "flicker",
+                "at": 0.6
+              }
+            ],
+            "stand": [
+              {
+                "who": "teacher-somsri",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "seven"
+      }
+    },
+    {
+      "id": "seven",
+      "name": {
+        "th": "ข้อเจ็ด",
+        "en": "Number seven"
+      },
+      "backdrop": "backdrop.radio-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ไม่มีใครพูดอะไร ชอล์กบนรางกลิ้งหนึ่งรอบ แล้วหยุด",
+            "en": "Nobody speaks. On its ledge under the board, a piece of chalk rolls over once, and stops."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "dark",
+            "music": "tense",
+            "shots": ["pull"],
+            "ms": 4000,
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.5
+              }
+            ],
+            "stand": [
+              {
+                "who": "tonkla",
+                "spot": "back-left"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อเจ็ด... \"ห้ามพูดถึง\"...",
+            "en": "Number seven... “do not talk about it”..."
+          },
+          "who": "ally-joke",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "บนเก้าอี้ตัวซ้ายมีเด็กผู้ชายใส่เสื้อไหมพรมสีครีมนั่งอยู่ เขานั่งอยู่ตรงนั้นตั้งแต่ตีหนึ่ง",
+            "en": "On the left-hand chair sits a boy in a cream cardigan. He has been sitting there since one o’clock."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "aura",
+                "power": "soft"
+              }
+            ],
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห้องที่ 24 ครับครู... รีบหายใจไปหน่อย",
+            "en": "Bar 24, sir... You breathe a little too soon."
+          },
+          "who": "tonkla",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "tonkla",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            },
+            "moves": [
+              {
+                "who": "tonkla",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": -16,
+                    "y": 0,
+                    "size": 88
+                  },
+                  {
+                    "at": 1,
+                    "x": -10,
+                    "y": 0,
+                    "size": 96
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "...ต้นกล้า",
+            "en": "...Tonkla."
+          },
+          "who": "principal",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "principal",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ต้นกล้ายิ้มให้คุณอย่างสุภาพ แบบรุ่นพี่ที่รอให้รุ่นน้องพูดก่อน",
+          "en": "Tonkla smiles at you politely, like an older student who lets the younger ones speak first."
+        },
+        "options": [
+          {
+            "id": "why-stay",
+            "label": {
+              "th": "จบไปตั้งนานแล้ว ทำไมพี่ยังอยู่โรงเรียน",
+              "en": "You finished school ages ago. Why are you still here?"
+            },
+            "next": "last-bars",
+            "reply": {
+              "say": {
+                "th": "ลูกศิษย์พี่ยังสอบไม่ผ่านน่ะ",
+                "en": "One of my pupils hasn’t passed yet."
+              },
+              "who": "tonkla",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 2
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "twenty-two-years",
+            "label": {
+              "th": "ยี่สิบสองปี สอนคนเดียว ไม่เคยคิดจะยอมแพ้เลยเหรอ",
+              "en": "Twenty-two years on one pupil. Did you never think of giving up?"
+            },
+            "next": "last-bars",
+            "reply": {
+              "say": {
+                "th": "คิดทุกคืนเลย ฟังดูสิ",
+                "en": "Every night. You’ve heard him."
+              },
+              "who": "tonkla",
+              "pose": "neutral"
+            },
+            "change": {
+              "panic": 2,
+              "mercy": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "joke-faints",
+            "label": {
+              "th": "สวัสดี! นี่โจ๊ก เขากล้ามาก... โจ๊ก? โจ๊กไปไหนแล้ว",
+              "en": "Hello! This is Joke, he’s very brave... Joke? Where’s he gone?"
+            },
+            "next": "last-bars",
+            "reply": {
+              "say": {
+                "th": "(เสียงจากใต้โต๊ะ) ใจเย็นๆ ฉันแค่... หาเหรียญ",
+                "en": "(from under a desk) Stay calm. I’m just... looking for a coin."
+              },
+              "who": "ally-joke",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "panic": 4
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "tonkla",
+          "believed": {
+            "next": "last-bars",
+            "reply": {
+              "say": {
+                "th": "ขอบคุณนะ ไม่ค่อยมีคนคุยกับพี่ เขาชอบวิ่งกัน",
+                "en": "Thanks. People don’t usually chat. They run."
+              },
+              "who": "tonkla",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 2
+            }
+          },
+          "doubted": {
+            "next": "last-bars",
+            "reply": {
+              "say": {
+                "th": "เอาใหม่... ลองพูดอีกที แบบที่คิดจริงๆ",
+                "en": "Again... This time say what you really think."
+              },
+              "who": "tonkla",
+              "pose": "neutral"
+            },
+            "change": {
+              "panic": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "last-bars",
+      "name": {
+        "th": "แปดห้องสุดท้าย",
+        "en": "The last eight bars"
+      },
+      "backdrop": "backdrop.radio-studio",
+      "lines": [
+        {
+          "say": {
+            "th": "ผมเป่าไม่ได้หรอก... ตอนจบ ผมไม่เคยกล้าถามใครว่ามันเป็นยังไง",
+            "en": "I can’t play it... the ending. I never dared to ask anyone how it goes."
+          },
+          "who": "principal",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "night",
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "principal",
+                "spot": "centre"
+              },
+              {
+                "who": "tonkla",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "shaky"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ท่านคะ ดิฉันเดินผ่านห้องนี้มาสิบปี ไม่ใช่เพราะมันเพราะ",
+            "en": "Sir. I have walked past this door every night for ten years. Not because it was good."
+          },
+          "who": "teacher-somsri",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "teacher-somsri",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เพราะท่านไม่เลิก",
+            "en": "...Because you never stopped."
+          },
+          "who": "teacher-somsri",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แซกโซโฟนอยู่ในมือ ผอ. เด็กบนเก้าอี้ตัวซ้ายนั่งตัวตรง ยกมือขึ้นเตรียมให้จังหวะ",
+            "en": "The saxophone is in the principal’s hands. On the left-hand chair the boy sits up straight and lifts one hand, ready to count him in."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "ms": 4200
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทุกคนมองคุณ เพราะคุณยืนใกล้ ผอ. ที่สุด",
+          "en": "Everyone looks at you. You are the one standing next to him."
+        },
+        "options": [
+          {
+            "id": "use-reed",
+            "label": {
+              "th": "ลิ้นอันนี้เขาเก็บไว้ให้ \"วันที่ครูเล่นจบเพลง\" คืนนี้แหละ",
+              "en": "He left you this reed “for the day you get to the end”. That’s tonight"
+            },
+            "next": "morning",
+            "reply": {
+              "say": {
+                "th": "(มองลายมือบนกล่องนานมาก) ...ผมหาไม่เจอมายี่สิบสองปี ครับ... คืนนี้",
+                "en": "(looks at the writing on the box for a very long time) ...Twenty-two years I couldn’t find it. Yes... Tonight."
+              },
+              "who": "principal",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["reed"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "hum-it",
+            "label": {
+              "th": "ไม่ต้องกลัวเพี้ยน เราจะฮัมไปด้วยกันทั้งห้อง",
+              "en": "Never mind the wrong notes. We’ll all hum along"
+            },
+            "next": "morning",
+            "reply": {
+              "say": {
+                "th": "ฉันจำทำนองได้! ฟังมาสิบเอ็ดคืน! หืม หืม หื๊มมม...",
+                "en": "I know the tune! I’ve had eleven nights of it! Hmm, hmm, hmmmm..."
+              },
+              "who": "gossip-pim",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "mercy": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "full-band",
+            "label": {
+              "th": "ตั้งวงเลย โจ๊กตีโต๊ะ ครูเคาะไม้ พิมร้อง ใครหลับอยู่ให้ตื่น!",
+              "en": "Full band! Joke on desk, Miss on stick, Pim sings. Wake the whole street!"
+            },
+            "next": "morning",
+            "reply": {
+              "say": {
+                "th": "(แต๊ก แต๊ก แต๊ก) ...สี่จังหวะนะจ๊ะ ไม่ใช่สาม",
+                "en": "(tick, tick, tick) ...That’s four beats, dear. Not three."
+              },
+              "who": "teacher-somsri",
+              "pose": "neutral"
+            },
+            "change": {
+              "panic": 5,
+              "mercy": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "stop-here",
+            "label": {
+              "th": "หยุดตรงห้อง 24 ก็ได้นะ บางเพลงไม่ต้องจบ",
+              "en": "You could stop at bar 24. Some songs don’t have to end"
+            },
+            "next": "morning",
+            "reply": {
+              "say": {
+                "th": "...เอาใหม่ครับ",
+                "en": "...Again, please."
+              },
+              "who": "tonkla",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": -3,
+              "panic": -3
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "morning",
+      "name": {
+        "th": "หน้าต่างบานเดิม",
+        "en": "The same window"
+      },
+      "backdrop": "backdrop.haunted-school",
+      "lines": [
+        {
+          "say": {
+            "th": "ตีห้าครึ่ง นาฬิกาปลุกของใครบางคนดังอยู่ในห้องเก็บเบาะ ครูสมศรีเปิดสมุดคะแนนบนขอบหน้าต่าง",
+            "en": "Half past five. In the mat room somebody’s alarm clock is ringing. Teacher Somsri opens her book of marks on the window sill."
+          },
+          "stage": {
+            "cut": "black",
+            "music": "chill",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "ring",
+                "power": "soft"
+              },
+              {
+                "id": "crickets",
+                "power": "soft",
+                "at": 0.5
+              }
+            ],
+            "mood": "dawn",
+            "card": {
+              "th": "05:30 น.",
+              "en": "5:30 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ครูคะ... ทิชชู่ ผ้าห่ม หลอดไฟห้องวิทย์... ครูใช่ไหมคะ",
+            "en": "Miss... the tissues, the blanket, the bulb in the lab... That was you, wasn’t it?"
+          },
+          "who": "gossip-pim",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-pim",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตำนานข้อหนึ่งจ้ะ ผีถือไม้ เดินตรวจตึกทุกคืน ...ก็ต้องรู้สิ ว่าตึกมีใครอยู่บ้าง",
+            "en": "Legend number one, dear. She walks the building every night. ...One does get to know who is in it."
+          },
+          "who": "teacher-somsri",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "teacher-somsri",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แล้ววันจันทร์ตึกปิด... พวกเราไปอยู่ไหนกันล่ะครับครู",
+            "en": "So when it closes on Monday... where do we all go, Miss?"
+          },
+          "who": "ally-joke",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-joke",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "sad"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จ่อปากกา) ครูต้องเขียนรายงานว่าคืนนี้เจอผีกี่ตัว ...เจอกี่ตัวดีจ๊ะ",
+            "en": "(pen ready) I must report how many ghosts we found tonight. ...How many shall we say?"
+          },
+          "who": "teacher-somsri",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอถามคุณจริงๆ และเธอจะเขียนตามนั้น",
+          "en": "It is a real question. She will write down whatever you say."
+        },
+        "options": [
+          {
+            "id": "none-all-people",
+            "label": {
+              "th": "ศูนย์ เจอแต่คนที่ยังไม่อยากกลับบ้าน",
+              "en": "None. Only people who didn’t want to go home yet"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ประโยคนี้ไม่ต้องแก้คำผิดเลยจ้ะ",
+                "en": "I have nothing to correct in that sentence."
+              },
+              "who": "teacher-somsri",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "eight-ghosts",
+            "label": {
+              "th": "แปด นับพวกเราด้วย ผีคืนนี้เสียงดังที่สุดในประวัติศาสตร์",
+              "en": "Eight, counting us. We were the loudest thing that ever haunted this place"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ข้อแปด ผีสามตัวกับวงแซกโซโฟน! จดเลยครู!",
+                "en": "Number eight: the three idiots and their brass band! Write that down, Miss!"
+              },
+              "who": "ally-joke",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "panic": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "no-idea",
+            "label": {
+              "th": "เขียนว่าไม่เคยมีใครมาที่นี่ก็พอ",
+              "en": "Write that nobody was ever here"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ถ้าต้องการอย่างนั้นจ้ะ",
+                "en": "...If that is what you want."
+              },
+              "who": "teacher-somsri",
+              "pose": "neutral"
+            },
+            "change": {
+              "mercy": -4,
+              "panic": -3
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s06-thai-horror-comedy",
+  "items": [
+    {
+      "id": "reed",
+      "asset": "prop.ring-box",
+      "name": {
+        "th": "กล่องใบเล็กในช่องลับ",
+        "en": "The little box in the pocket"
+      },
+      "note": {
+        "th": "ข้างในคือลิ้นแซกโซโฟนอันใหม่ ไม่เคยใช้ ลายมือเรียบร้อยเขียนบนฝาว่า \"สำหรับวันที่ครูเล่นจบเพลงครับ ไม่ต้องรีบ\"",
+        "en": "Inside is a new saxophone reed, never used. On the lid, in neat handwriting: “For the day you get to the end, sir. No hurry.”"
+      },
+      "as": "paper"
+    }
+  ],
+  "cover": {
+    "who": "teacher-somsri",
+    "backdrop": "backdrop.haunted-school"
+  },
+  "endings": [
+    {
+      "id": "passed",
+      "title": {
+        "th": "สอบผ่าน",
+        "en": "Passed"
+      },
+      "text": {
+        "th": "ผอ. เป่าจนจบเพลง เพี้ยนสามโน้ต ไม่มีใครขำ เช้าวันจันทร์คนงานมาขนของ บนกระดานห้องดนตรีไม่มีคำว่า \"เอาใหม่\" แล้ว มีคำใหม่คำเดียว ผอ. ขอให้ยกกระดานไปทั้งแผ่น ห้ามลบ",
+        "en": "The principal plays to the end. Three wrong notes. Nobody laughs. On Monday the removal men find that the board in the music room no longer says “Again”. There is one new word on it. He asks them to carry the whole board out, and not to wipe it."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "ครูสอนเลข... แต่ผมเป็นคนได้คะแนน",
+            "en": "I was the teacher... and I’m the one waiting for my mark."
+          },
+          "who": "principal",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dream",
+            "music": "quiet",
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผ่านครับ ครู",
+            "en": "You’ve passed, sir."
+          },
+          "who": "tonkla",
+          "pose": "neutral",
+          "stage": {
+            "music": "romantic",
+            "effects": [
+              {
+                "id": "aura"
+              }
+            ],
+            "shots": ["closer"],
+            "ms": 4600,
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["use-reed"]
+      },
+      "backdrop": "backdrop.radio-studio"
+    },
+    {
+      "id": "omelette-club",
+      "title": {
+        "th": "บันไดขั้นที่สองจากบน",
+        "en": "Second Step from the Top"
+      },
+      "text": {
+        "th": "เที่ยงวันจันทร์ บันไดตึกใหม่ชั้นบนสุดแน่นจนเดินขึ้นไม่ได้ พิม โจ๊ก ป้าสากับสมุดเลข และ ผอ. ที่ทำเป็นเดินผ่าน ข้าวไข่เจียวหกกล่อง ตำนานข้อห้าหมดอายุอย่างเป็นทางการ",
+        "en": "Monday, noon. Nobody can get past on the top stairs of the new building. Pim, Joke, Auntie Sa with her algebra, the principal pretending to walk by. Six boxes of omelette. Legend number five has officially expired."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "นี่ข่าวใหญ่ของวันนี้นะ... วันนี้ฉันสบายดี",
+            "en": "Here’s today’s big news... I’m fine today."
+          },
+          "who": "gossip-pim",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "chill",
+            "mood": "clear",
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "mercy",
+            "min": 3
+          }
+        ],
+        "picked": ["that-was-me"]
+      },
+      "backdrop": "backdrop.stairwell-night"
+    },
+    {
+      "id": "legend-eight",
+      "title": {
+        "th": "ตำนานข้อที่แปด",
+        "en": "Legend Number Eight"
+      },
+      "text": {
+        "th": "ทั้งซอยโทรมาแจ้งว่าตึกเก่ามีวงโยธวาทิตผี นักข่าวมาตอนเจ็ดโมง เทศบาลสั่งงดปิดตึก เพราะไม่มีผู้รับเหมาคนไหนกล้าเข้า ครูสมศรีเขียนในรายงานว่า \"ได้ผลดีเกินคาด\"",
+        "en": "The whole street rings up about a ghostly brass band. The press comes at seven. The closing is called off, because no builder will set foot in the place. Teacher Somsri’s report says: “Better than expected.”"
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "ใจเย็นๆ ทุกคน... เรามีงานจองถึงฮาโลวีนแล้ว",
+            "en": "Stay calm, everyone... We’re booked up till Halloween."
+          },
+          "who": "ally-joke",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "stars"
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "panic",
+            "min": 5
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.haunted-school"
+    },
+    {
+      "id": "friday-band",
+      "title": {
+        "th": "ชมรมที่ไม่มีใครสมัคร",
+        "en": "The Club Nobody Joined"
+      },
+      "text": {
+        "th": "ในตึกใหม่มีห้องเล็กๆ เปิดไฟถึงสองทุ่ม บนประตูเขียนว่า \"ชมรมดนตรี\" ข้างในมีเบาะยูโด ทิชชู่ โคมไฟอ่านหนังสือ และเก้าอี้ตัวซ้ายที่ไม่มีใครนั่ง",
+        "en": "In the new building there is a small room with its light on until eight. The door says “Music Club”. Inside are judo mats, tissues, a reading lamp, and a left-hand chair that nobody sits on."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "นักเรียนชมรมนี้มาสายได้จ้ะ แต่ห้ามไม่มา",
+            "en": "In this club, you may come late. You may not stay away."
+          },
+          "who": "teacher-somsri",
+          "pose": "neutral",
+          "stage": {
+            "music": "chill",
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "mercy",
+            "min": 3
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.radio-studio"
+    },
+    {
+      "id": "minus-twenty",
+      "title": {
+        "th": "ไม่เคยมีใครมาที่นี่",
+        "en": "Nobody Was Ever Here"
+      },
+      "text": {
+        "th": "รายงานเขียนว่า \"ไม่พบสิ่งใด\" หักคนละยี่สิบ ตึกปิดตามกำหนด วันอังคารมีกล่องวางบนโต๊ะคุณ ข้างในมีผ้าห่มลายหมี ทิชชู่ หลอดไฟ กับโน้ต \"ฝากแจกจ่ายให้ถูกคน\"",
+        "en": "The report says: “Nothing found.” Twenty marks off each. The building closes on time. On Tuesday there is a box on your desk with a bear blanket, tissues and a light bulb. A note says: “Please see that these reach the right people.”"
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "ในตึกที่ว่างเปล่า ตีหนึ่งตรง มีคนเริ่มเพลงใหม่ตั้งแต่ต้น",
+            "en": "In the empty building, at one o’clock exactly, somebody starts the song again from the beginning."
+          },
+          "stage": {
+            "mood": "dark",
+            "music": "quiet",
+            "shots": ["pull"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.haunted-school"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ตำนาน",
+        "en": "legend"
+      },
+      {
+        "th": "ห้องดนตรี",
+        "en": "music room"
+      },
+      {
+        "th": "แซกโซโฟน",
+        "en": "saxophone"
+      },
+      {
+        "th": "ไฟฉาย",
+        "en": "torch"
+      },
+      {
+        "th": "ตึกเก่า",
+        "en": "old building"
+      }
+    ],
+    "banned": [
+      {
+        "th": "ท้าผี",
+        "en": "dare"
+      },
+      {
+        "th": "ปีน",
+        "en": "climb"
+      },
+      {
+        "th": "โดดเรียน",
+        "en": "skip class"
+      },
+      {
+        "th": "ความผิดโจ๊ก",
+        "en": "blame joke"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "passed": {
+      "th": "ในกล่องของคนสอน มีของที่เก็บไว้ให้คนเรียน",
+      "en": "The one who taught left something in his case for the one who learned"
+    },
+    "omelette-club": {
+      "th": "มีตำนานข้อหนึ่งที่คุณอธิบายได้คนเดียว",
+      "en": "One of the legends can be explained by nobody but you"
+    },
+    "legend-eight": {
+      "th": "ทำให้ทั้งซอยนอนไม่หลับ",
+      "en": "Make sure the whole street is awake"
+    },
+    "friday-band": {
+      "th": "ทำให้ครูอยากเปิดไฟไว้ให้",
+      "en": "Give her a reason to leave a light on"
+    },
+    "minus-twenty": {
+      "th": "ทำเหมือนคืนนี้ไม่เคยเกิดขึ้น",
+      "en": "Pretend that tonight never happened"
+    }
+  },
+  "leadsTo": {
+    "id": "s01-alien-transfer-student",
+    "line": {
+      "th": "บนบันไดขั้นที่สองจากบน มีคนใหม่มานั่งแล้ว ที่คาดผมของเขากะพริบเป็นสีเขียว",
+      "en": "On the second step from the top sits somebody new. Their hair band is blinking green"
+    }
+  }
+}

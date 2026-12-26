@@ -1,0 +1,2946 @@
+{
+  "title": {
+    "th": "ลิฟต์ชั้น 13 ที่ไม่มีอยู่จริง",
+    "en": "The Floor 13 That Doesn’t Exist"
+  },
+  "tagline": {
+    "th": "ผู้โดยสารสี่คน น้ำหนักเกินมา 3.8 กิโล",
+    "en": "Four passengers, and 3.8 kilos too many"
+  },
+  "synopsis": {
+    "th": "ตีสามสิบสาม กล้องจับภาพคุณกดปุ่มชั้น 13 พร้อมห่อผ้าที่ร้องแง้ว ตึกนี้ไม่มีชั้น 13 ไม่มีปุ่ม และในมือป้านิติมีชามข้าวชื่อคุณ",
+    "en": "At 3:13 AM the camera saw you press 13, holding a bundle that said miaow. The building has no floor 13 and no such button. And the manager is holding a food bowl with your name on it."
+  },
+  "mood": "spooky",
+  "cast": [
+    {
+      "id": "manager-taew",
+      "name": {
+        "th": "ป้าแต๋ว นิติบุคคล",
+        "en": "Auntie Taew, the Manager"
+      },
+      "portrait": "cast.office-meeting.hr-head.neutral",
+      "about": {
+        "th": "ผู้จัดการอาคารมายี่สิบปี ท่องกฎคอนโดได้ทุกข้อ อ้างเลขข้อเวลากลัว ออกใบเตือนคุณมาแล้ว 23 ใบ",
+        "en": "Has run the building for twenty years. Knows every rule by number and quotes them when she is afraid. Has written you 23 warnings"
+      },
+      "secret": {
+        "th": "รู้ตั้งแต่วันที่คุณเซ็นสัญญาเช่า ว่าคุณคือเด็กเจ้าของชามใบนั้น",
+        "en": "Has known since you signed the lease that you are the child whose name is on that bowl"
+      }
+    },
+    {
+      "id": "ally-fah",
+      "name": {
+        "th": "ช่างฟ้า ห้อง 1208",
+        "en": "Fah from 1208"
+      },
+      "portrait": "avatar.m1-eng",
+      "about": {
+        "th": "วิศวกรใจดี อธิบายได้ทุกอย่างยกเว้นหูตัวเอง ที่แดงทุกครั้งเวลาโกหก",
+        "en": "A kind engineer who can explain everything except his own ears, which go red whenever he lies"
+      },
+      "secret": {
+        "th": "บนขอบประตูห้องเขามีรอยวัดส่วนสูงเด็กคนหนึ่ง ชื่อเดียวกับคุณ",
+        "en": "On his door frame somebody once measured a child. The child has your name"
+      }
+    },
+    {
+      "id": "gossip-jaemint",
+      "name": {
+        "th": "เจ๊มิ้นท์ ไลฟ์สด",
+        "en": "Sis Mint Live"
+      },
+      "portrait": "cast.rooftop-mookata.palm.neutral",
+      "about": {
+        "th": "ไลฟ์ล่าผีทุกคืน เรียกคนดูว่าสายมูที่รัก กลัวผีมาก แต่กลัวไม่มีคนดูมากกว่า",
+        "en": "Hunts ghosts live every night for her “darlings”. Terrified of ghosts, and more terrified of nobody watching"
+      },
+      "secret": {
+        "th": "ไลฟ์แรกของเธอมีคนดูคนเดียว และเธอไม่เคยรู้ว่าใคร",
+        "en": "Her first live had one single viewer, and she never found out who"
+      }
+    },
+    {
+      "id": "cat-lift",
+      "name": {
+        "th": "ผู้โดยสารคนที่ห้า",
+        "en": "The Fifth Passenger"
+      },
+      "portrait": "avatar.x1-cat",
+      "about": {
+        "th": "หนัก 3.8 กิโล ขึ้นลิฟต์ทุกคืนตอนตีสามสิบสาม",
+        "en": "Weighs 3.8 kilos. Takes the lift every night at 3:13"
+      },
+      "secret": {
+        "th": "ไม่เคยคิดเลยว่าตัวเองถูกทิ้ง",
+        "en": "It never once crossed her mind that she had been left"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "trust",
+      "label": {
+        "th": "ป้าแต๋วใจอ่อน",
+        "en": "Auntie Taew softens"
+      },
+      "start": -3,
+      "goal": 6,
+      "look": "trust",
+      "about": {
+        "th": "ขึ้นเมื่อช่วยตามหาแมว ลงเมื่อเอาเงินจบเรื่อง",
+        "en": "Rises when you help find the cat, falls when you just pay"
+      }
+    },
+    {
+      "id": "live",
+      "label": {
+        "th": "ยอดไลฟ์",
+        "en": "Live viewers"
+      },
+      "start": -3,
+      "goal": 6,
+      "look": "crowd",
+      "about": {
+        "th": "ขึ้นเมื่อให้คนดูช่วยลุ้น",
+        "en": "Rises when the viewers join the hunt"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "lobby",
+      "name": {
+        "th": "ล็อบบี้ ตีสามครึ่ง",
+        "en": "The lobby, half past three"
+      },
+      "backdrop": "backdrop.condo-elevator-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "ข้อ 7.2 ค่ะ ห้ามนำสัตว์เลี้ยง สิ่งมีชีวิต และสิ่งที่ไม่มีชีวิตแต่ยังเดินได้ เข้าอาคาร",
+            "en": "Rule 7.2. No pets, no living things, and no things that are not living but still walk about."
+          },
+          "who": "manager-taew",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "shots": ["pan"],
+            "stand": [
+              {
+                "who": "manager-taew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            },
+            "card": {
+              "th": "03:31 น.",
+              "en": "3:31 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ห่อผ้าสีชมพูในอ้อมแขนคุณตอบว่า แง้ว",
+            "en": "The pink bundle in your arms says: miaow."
+          },
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สายมูที่รัก! ได้ยินไหมคะ! วิญญาณร้องเป็นเสียงแมว!",
+            "en": "Darlings! Did you hear that? The spirit does a cat voice!"
+          },
+          "who": "gossip-jaemint",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-jaemint",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "excited",
+              "sound": "gasp"
+            },
+            "moves": [
+              {
+                "who": "gossip-jaemint",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 60,
+                    "y": 0,
+                    "size": 90
+                  },
+                  {
+                    "at": 0.3,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "ตามหลักฟิสิกส์ ผีกดลิฟต์ไม่ได้ครับ แต่แมว... แม้ว... แม้ว่าจะดึกแล้วก็ตาม",
+            "en": "In physics, a ghost cannot press a lift button. But a cat... a cat... categorically nobody can."
+          },
+          "who": "ally-fah",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat",
+                "at": 0.5
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-fah",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณฟ้าคะ หูคุณแดงถึงคอแล้วค่ะ",
+            "en": "Mr Fah. Your ears have gone red down to the collar."
+          },
+          "who": "manager-taew",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ตีสามสิบสาม คุณกดชั้น 13 ตึกนี้ไม่มีชั้น 13 ค่ะ แล้วก็ชามใบนี้... ชื่อคุณ จำลายมือตัวเองได้ไหมคะ",
+            "en": "At 3:13 you pressed 13. We have no 13. And this bowl... it has your name on it. Do you recognise the handwriting?"
+          },
+          "who": "manager-taew",
+          "pose": "neutral",
+          "stage": {
+            "show": "prop.holy-water",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "manager-taew",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ห่อผ้าดิ้นหนึ่งที ป้าแต๋วจ่อปากกาไว้ที่ใบเตือนใบที่ 24",
+          "en": "The bundle wriggles. Her pen is waiting over warning number 24."
+        },
+        "options": [
+          {
+            "id": "rice-cooker",
+            "label": {
+              "th": "หม้อหุงข้าวน่ะ เสียงมันเพี้ยน กำลังเอาไปซ่อม",
+              "en": "It’s a rice cooker. Makes a funny noise. I was taking it in"
+            },
+            "next": "doors",
+            "reply": {
+              "say": {
+                "th": "มันกะพริบตาค่ะ",
+                "en": "It blinked."
+              },
+              "who": "manager-taew",
+              "pose": "neutral"
+            },
+            "change": {
+              "live": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "lift-chose",
+            "label": {
+              "th": "ไม่ได้กดนะ ปุ่มมันติดเองก่อนนิ้วจะถึง",
+              "en": "I never pressed it. It lit up before my finger got there"
+            },
+            "next": "doors",
+            "reply": {
+              "say": {
+                "th": "ลิฟต์เลือกเธอแล้ว! ขึ้นหัวข้อไลฟ์ใหม่เลยค่ะ!",
+                "en": "The lift has chosen! New title for tonight, everybody!"
+              },
+              "who": "gossip-jaemint",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "live": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "sick-kitten",
+            "label": {
+              "th": "ตัวเล็กสุดบนดาดฟ้า มันเป็นหวัด ฝนจะตก เลยอุ้มลงมา",
+              "en": "The smallest one from the roof. It has a cold, and rain was coming"
+            },
+            "next": "doors",
+            "reply": {
+              "say": {
+                "th": "ไข้สูงไหมคะ ...หมายถึง ค่าปรับสูงนะคะ",
+                "en": "Is the fever high? ...I mean, the fine is high."
+              },
+              "who": "manager-taew",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "manager-taew",
+          "believed": {
+            "next": "doors",
+            "reply": {
+              "say": {
+                "th": "(ลดปากกาลงนิดหนึ่ง) ...ฟังขึ้นค่ะ แต่ยังไม่พ้นข้อ 7.2",
+                "en": "(lowers the pen a little) ...Plausible. It still breaks 7.2."
+              },
+              "who": "manager-taew",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            }
+          },
+          "doubted": {
+            "next": "doors",
+            "reply": {
+              "say": {
+                "th": "ยี่สิบปีนะคะ ดิฉันฟังมาทุกแบบแล้ว",
+                "en": "Twenty years in this job. I have heard them all."
+              },
+              "who": "manager-taew",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": -1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "camera",
+          "asset": "prop.cctv-monitor",
+          "name": {
+            "th": "ภาพกล้องในลิฟต์",
+            "en": "The lift camera"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 15,
+          "note": {
+            "th": "03:13:13 นิ้วคุณแตะผนังเรียบๆ ระหว่างปุ่ม 12A กับ 14 ตรงนั้นสว่างขึ้นก่อนนิ้วถึงครึ่งวินาที",
+            "en": "03:13:13. Your finger goes to bare wall, between the buttons 12A and 14. It lights up half a second before you touch it"
+          },
+          "act": "watch"
+        },
+        {
+          "id": "bowl",
+          "asset": "prop.holy-water",
+          "name": {
+            "th": "ชามที่มีชื่อคุณ",
+            "en": "The bowl with your name"
+          },
+          "x": 20,
+          "y": 93,
+          "size": 10,
+          "note": {
+            "th": "สีเทียนซีดๆ ตัว ร ล้มไปข้างหลัง คนเขียนคงอายุไม่เกินหกขวบ คุณไม่เคยเห็นมันบนดาดฟ้า",
+            "en": "Faded crayon. The R leans over backwards. Whoever wrote it was six at most. You have never seen it on the roof"
+          },
+          "hidden": {
+            "gives": "bowl-under",
+            "hint": {
+              "th": "ใต้ชามมีสีเทียนเปื้อนอยู่อีก พลิกดูสิ",
+              "en": "There is crayon on the underside too. Turn it over"
+            }
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "doors",
+      "name": {
+        "th": "หน้าลิฟต์ตัวขวา",
+        "en": "In front of the right-hand lift"
+      },
+      "backdrop": "backdrop.condo-elevator-lobby",
+      "lines": [
+        {
+          "say": {
+            "th": "ติ๊ง... ลิฟต์เปิดเอง ข้างในว่าง มีขนสีส้มเส้นหนึ่งลอยลงมา ช้ามาก",
+            "en": "Ding... The lift opens by itself. Nobody inside. One orange hair comes floating down, in no hurry."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "dark",
+            "music": "spooky",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "bell"
+              },
+              {
+                "id": "door",
+                "power": "soft",
+                "at": 0.4
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แปลกครับ ลิฟต์เปล่า แต่เซนเซอร์อ่านน้ำหนักได้ 3.8 กิโล",
+            "en": "Odd. It’s empty, but the sensor reads 3.8 kilos."
+          },
+          "who": "ally-fah",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-fah",
+                "spot": "left"
+              },
+              {
+                "who": "manager-taew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผีอะไรหนักสามโลแปด!",
+            "en": "What kind of ghost weighs three point eight?"
+          },
+          "who": "gossip-jaemint",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "tremble"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-jaemint",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผีที่ดูแลตัวเองค่ะ ...ดิฉันไม่ได้กลัวนะคะ ข้อ 19 ห้ามกลัวในพื้นที่ส่วนกลาง",
+            "en": "One that watches its figure. ...I am not afraid. Rule 19: no being afraid in the common areas."
+          },
+          "who": "manager-taew",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky"
+            },
+            "moves": [
+              {
+                "who": "manager-taew",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 0,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.7,
+                    "x": -10,
+                    "y": 0,
+                    "size": 94,
+                    "tilt": -2
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ประตูลิฟต์ไม่ยอมปิด มันรอ",
+          "en": "The doors do not close. They are waiting."
+        },
+        "options": [
+          {
+            "id": "me-first",
+            "label": {
+              "th": "เข้าไปก่อนเลย ห่อผ้านี่ไม่กลัว ฉันก็ไม่กลัว",
+              "en": "I’ll go first. The bundle isn’t scared, so neither am I"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "เดี๋ยวค่ะ... เดินชิดขวา ข้อ 11",
+                "en": "Wait... Keep to the right. Rule 11."
+              },
+              "who": "manager-taew",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "manager-first",
+            "label": {
+              "th": "ลิฟต์เสียเป็นหน้าที่นิตินะ เชิญป้าก่อนเลย",
+              "en": "A faulty lift is the manager’s job. After you"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "...คุณอ่านข้อบังคับด้วยเหรอคะ (ก้าวเข้าไป ตาปิด)",
+                "en": "...You have read the rules? (steps in, eyes shut)"
+              },
+              "who": "manager-taew",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "live": 1,
+              "trust": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "live-first",
+            "label": {
+              "th": "เจ๊มิ้นท์ คนดูอยากเห็นข้างในไหม",
+              "en": "Mint, wouldn’t your viewers love to see inside?"
+            },
+            "next": "lift",
+            "reply": {
+              "say": {
+                "th": "อยากค่ะ! ...เจ๊ถือกล้องอยู่ข้างหลังนะ ข้างหลังสุดเลย",
+                "en": "They would! ...I’ll film from the back. The very back."
+              },
+              "who": "gossip-jaemint",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "live": 3
+            },
+            "tone": "risky"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lift",
+      "name": {
+        "th": "ในลิฟต์",
+        "en": "Inside the lift"
+      },
+      "backdrop": "backdrop.elevator-inside",
+      "lines": [
+        {
+          "say": {
+            "th": "ประตูปิด จอขึ้นว่า ผู้โดยสาร 5 คน คุณนับใหม่อีกรอบ ได้สี่",
+            "en": "The doors close. The display says: 5 passengers. You count again. Four."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "night",
+            "music": "tense",
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "door",
+                "power": "soft"
+              },
+              {
+                "id": "buzzer",
+                "power": "soft",
+                "at": 0.6
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "นับห่อผ้าหรือยังคะ",
+            "en": "Did you count the bundle?"
+          },
+          "who": "gossip-jaemint",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jaemint",
+                "spot": "back-left"
+              },
+              {
+                "who": "ally-fah",
+                "spot": "left"
+              },
+              {
+                "who": "manager-taew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลูกแมวหนักแค่สี่ขีดครับ ...เอ๊ย ข้าวสาร ข้าวสารครับ",
+            "en": "A kitten is only four hundred grams. ...Rice. I mean a bag of rice."
+          },
+          "who": "ally-fah",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไฟดับ เหลือปุ่มสองดวงที่สว่างขึ้นเอง 5 กับดาดฟ้า",
+            "en": "The light goes. Two buttons switch themselves on: 5, and Roof."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "flicker"
+              }
+            ],
+            "mood": "dark",
+            "ms": 3400
+          }
+        },
+        {
+          "say": {
+            "th": "ลิฟต์ตัวนี้เลือกให้เราค่ะ ข้อ 14 ห้ามขัดใจลิฟต์... อันนี้ดิฉันเพิ่งคิด",
+            "en": "It is letting us choose. Rule 14: never argue with the lift... I made that one up just now."
+          },
+          "who": "manager-taew",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปุ่มทั้งสองกะพริบสลับกัน เหมือนหางใครแกว่ง",
+          "en": "The two buttons blink in turn, like a tail going from side to side."
+        },
+        "options": [
+          {
+            "id": "press-five",
+            "label": {
+              "th": "กดชั้น 5",
+              "en": "Press 5"
+            },
+            "next": "floor-five",
+            "reply": {
+              "say": {
+                "th": "ชั้นห้า... ห้องเก่าเจ๊เองนะ",
+                "en": "Five... I used to live there."
+              },
+              "who": "gossip-jaemint",
+              "pose": "neutral"
+            },
+            "change": {
+              "live": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "press-roof",
+            "label": {
+              "th": "กดดาดฟ้า",
+              "en": "Press Roof"
+            },
+            "next": "roof-then",
+            "reply": {
+              "say": {
+                "th": "ดาดฟ้าไม่มีอะไรครับ ไม่มีเลย ไม่มีแม้แต่แมวสามตัว",
+                "en": "There is nothing on the roof. Nothing. Not even three cats."
+              },
+              "who": "ally-fah",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "repair-log",
+          "asset": "prop.clipboard",
+          "name": {
+            "th": "สมุดซ่อมลิฟต์ของช่างฟ้า",
+            "en": "Fah’s repair log"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "\"ตี 3:13 ทุกคืน จอดทุกชั้น เปิดประตูสิบสามวินาที ปิด ไปชั้นต่อไป ไม่มีใครเข้าหรือออก ซ่อมแล้ว 41 ครั้ง ไม่พบอาการเสีย\"",
+            "en": "“3:13 every night. Stops at each floor. Opens for thirteen seconds. Closes. Goes on to the next. Nobody in, nobody out. Repaired 41 times. No fault found.”"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "floor-five",
+      "name": {
+        "th": "ชั้น 5 เมื่อสองปีก่อน",
+        "en": "Floor 5, two years ago"
+      },
+      "backdrop": "backdrop.dorm-night",
+      "lines": [
+        {
+          "say": {
+            "th": "ประตูเปิดเข้าไปในห้องนอนของใครบางคน บนเตียง เจ๊มิ้นท์อีกคนกำลังจัดผมหน้ามือถือ",
+            "en": "The doors open straight into a bedroom. On the bed another Mint is fixing her hair in front of a phone."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "memory",
+            "music": "chill",
+            "shots": ["shade"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "ชั้น 5 · สองปีก่อน",
+              "en": "Floor 5 · two years ago"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สวัสดีค่ะ ทุกคน... ทุกคนที่มีคนเดียว",
+            "en": "Hello, everybody... all one of you."
+          },
+          "who": "gossip-jaemint",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jaemint",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนดู 1 คน พิมพ์มาข้อความเดียว \"กินข้าวหรือยัง\"",
+            "en": "One viewer. One message: “Have you eaten?”"
+          },
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "message",
+                "power": "soft",
+                "at": 0.3
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ไอ) ข้อ 4 ห้ามถ่ายทอดสดหลังสี่ทุ่มค่ะ ดิฉันแค่... เข้าไปตรวจ",
+            "en": "(coughs) Rule 4: no broadcasting after ten. I only looked in... to inspect."
+          },
+          "who": "manager-taew",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "stand": [
+              {
+                "who": "manager-taew",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "sound": "cough"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้า?... ป้าเข้ามาทุกคืนเลยนะ สองปี",
+            "en": "Auntie?... You looked in every single night. For two years."
+          },
+          "who": "gossip-jaemint",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jaemint",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ก็ตรวจทุกคืนค่ะ",
+            "en": "I am very thorough."
+          },
+          "who": "manager-taew",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "stuck"
+      },
+      "things": [
+        {
+          "id": "avatar-pic",
+          "asset": "prop.phone-cracked",
+          "name": {
+            "th": "จอไลฟ์แรกของเจ๊มิ้นท์",
+            "en": "Mint’s first live"
+          },
+          "x": 79,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "บัญชีของคนดูคนเดียวชื่อ \"ไม่ใช่นิติ\" รูปโปรไฟล์เป็นแมวส้มใส่หูกระต่ายสีน้ำเงิน นอนบนตักคนใส่สูทกรมท่า",
+            "en": "The one viewer is called “not_the_manager”. The picture: an orange cat in a blue bow tie, asleep on a navy suit"
+          },
+          "as": "phone"
+        }
+      ]
+    },
+    {
+      "id": "roof-then",
+      "name": {
+        "th": "ดาดฟ้า เมื่อแปดเดือนก่อน",
+        "en": "The roof, eight months ago"
+      },
+      "backdrop": "backdrop.dorm-rooftop-tanks",
+      "lines": [
+        {
+          "say": {
+            "th": "ประตูเปิดออกสู่คืนที่คุณเพิ่งย้ายเข้ามา ข้างแท็งก์น้ำมีเงาสองคนชนกันพอดี ต่างคนต่างซ่อนอะไรไว้ข้างหลัง",
+            "en": "The doors open on your first week here. By the water tanks two shadows bump into each other, each hiding something behind its back."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "memory",
+            "music": "playful",
+            "shots": ["shade"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              },
+              {
+                "id": "crickets",
+                "power": "soft",
+                "at": 0.4
+              }
+            ],
+            "card": {
+              "th": "ดาดฟ้า · แปดเดือนก่อน",
+              "en": "Roof · eight months ago"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผมมาตรวจท่อครับ",
+            "en": "I’m here to check the pipes."
+          },
+          "who": "ally-fah",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-fah",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "มาดูดาว... ว่าแต่ท่ออะไร มีปลาทูด้วย",
+            "en": "I came for the stars... What sort of pipe needs a mackerel?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "playful",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(หูแดงทั้งตอนนั้นและตอนนี้) ...จำได้หมดเลยนะครับ",
+            "en": "(his ears are red then, and red now) ...You remember all of it."
+          },
+          "who": "ally-fah",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "stand": [
+              {
+                "who": "ally-fah",
+                "spot": "centre"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "สองคนนี้... เลี้ยงบนดาดฟ้าดิฉันมาแปดเดือน",
+            "en": "You two... on my roof... for eight months."
+          },
+          "who": "manager-taew",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "manager-taew",
+                "spot": "far-right"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คืนนั้นผมมีเรื่องจะบอกคุณอีกเรื่องครับ แล้วผมก็พูดว่าฝนจะตก",
+            "en": "There was something else I meant to tell you that night. What I said was: looks like rain."
+          },
+          "who": "ally-fah",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "ally-fah",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "hesitant",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "stuck"
+      },
+      "things": [
+        {
+          "id": "tape",
+          "asset": "prop.measuring-tape",
+          "name": {
+            "th": "ตลับเมตรของช่างฟ้า",
+            "en": "Fah’s tape measure"
+          },
+          "x": 80,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "มีเทปแปะไว้ที่ 112 เซน เขียนว่า \"ขอบประตูห้อง 1208 รอยวัดตัวเด็ก ชื่อเหมือนคนห้อง 906 เป๊ะ จะบอกยังไงดี\" คุณอยู่ห้อง 906",
+            "en": "A bit of tape at 112 cm: “Door frame, room 1208. Somebody measured a child. Same name as 906. How do I say this?” You live in 906"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stuck",
+      "name": {
+        "th": "ระหว่างชั้น",
+        "en": "Between floors"
+      },
+      "backdrop": "backdrop.elevator-inside",
+      "lines": [
+        {
+          "say": {
+            "th": "ประตูปิด ลิฟต์วิ่งต่อแล้วค้าง จอนับ 9... 10... 11... แล้วถอยกลับ เหมือนลืมว่าดูชั้นไหนไปแล้ว",
+            "en": "The doors shut. It climbs, and sticks. 9... 10... 11... and back again, like somebody who has lost count of where they have looked."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "dark",
+            "music": "tense",
+            "shots": ["hand"]
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างบน ไกลออกไปในช่องลิฟต์ มีเสียงเบาๆ ติ๊ง... ติ๊ง... ติ๊ง... ไม่ใช่เสียงลิฟต์",
+            "en": "Far above, up in the shaft, there is a small sound. Ting... ting... ting... That is not the lift."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "glass",
+                "power": "soft",
+                "at": 0.2
+              },
+              {
+                "id": "glass",
+                "power": "soft",
+                "at": 0.45
+              },
+              {
+                "id": "glass",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "music": "mystery",
+            "shots": ["drop"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เหมือนมีคนเคาะชามเรียกอะไรสักอย่างครับ... ทุกคืน ผมนึกว่าน็อตหลวม",
+            "en": "It sounds like somebody tapping a bowl, calling something... I hear it every night. I thought it was a loose bolt."
+          },
+          "who": "ally-fah",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้าแต๋วคะ... ป้ากอดชามทำไม",
+            "en": "Auntie... why are you hugging that bowl?"
+          },
+          "who": "gossip-jaemint",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jaemint",
+                "spot": "left"
+              },
+              {
+                "who": "manager-taew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ดิฉันไม่ได้กลัวว่าจะเจอผีค่ะ... กลัวว่าจะไม่ใช่ตัวที่คิด",
+            "en": "I am not afraid that it’s a ghost... I’m afraid that it’s the wrong one."
+          },
+          "who": "manager-taew",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "quiet",
+            "shots": ["closer"],
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าแต๋วเพิ่งพูดเรื่องของตัวเอง เป็นครั้งแรกในรอบแปดเดือน",
+          "en": "It is the first thing in eight months that she has said about herself."
+        },
+        "options": [
+          {
+            "id": "whose-bowl",
+            "label": {
+              "th": "ชามนั่นไม่ใช่ของบนดาดฟ้าใช่ไหม ป้าเอามันมาจากไหน",
+              "en": "That bowl isn’t from the roof, is it? Where did you get it?"
+            },
+            "next": "office",
+            "reply": {
+              "say": {
+                "th": "จากลิ้นชักดิฉันค่ะ ...มันอยู่ในนั้นมานานกว่าลิฟต์ตัวนี้อีก",
+                "en": "From my drawer. ...It has been in there longer than this lift has."
+              },
+              "who": "manager-taew",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "kitten-lap",
+            "label": {
+              "th": "ฝากอุ้มหน่อย มือชาแล้ว (ส่งห่อผ้าให้ป้า)",
+              "en": "Hold this for me? My arms are numb (hands her the bundle)"
+            },
+            "next": "office",
+            "reply": {
+              "say": {
+                "th": "ดิฉันไม่... (ห่อผ้าเงียบสนิท หลับไปในสามวินาที) ...ข้อ 7.2 ค่ะ เจ้าตัวเล็ก",
+                "en": "I do not... (the bundle is asleep in three seconds) ...Rule 7.2, little one."
+              },
+              "who": "manager-taew",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 4
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "tell-viewers",
+            "label": {
+              "th": "เล่าให้คนดูฟังสิป้า คืนนี้มีมากกว่าหนึ่งคนนะ",
+              "en": "Tell the viewers. There’s more than one of them tonight"
+            },
+            "next": "office",
+            "reply": {
+              "say": {
+                "th": "สองหมื่นแล้วค่ะ! ยิ้มหน่อยป้า!",
+                "en": "Twenty thousand! Smile, Auntie!"
+              },
+              "who": "gossip-jaemint",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "live": 4
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "manager-taew",
+          "believed": {
+            "next": "office",
+            "reply": {
+              "say": {
+                "th": "...ขอบคุณค่ะ ข้อนี้ไม่มีในระเบียบ แต่ขอบคุณ",
+                "en": "...Thank you. There is no rule for that. But thank you."
+              },
+              "who": "manager-taew",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            }
+          },
+          "doubted": {
+            "next": "office",
+            "reply": {
+              "say": {
+                "th": "ยืนให้ห่างประตูด้วยค่ะ ข้อ 12",
+                "en": "Stand clear of the doors. Rule 12."
+              },
+              "who": "manager-taew",
+              "pose": "neutral"
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "intercom",
+          "asset": "prop.walkie-talkie",
+          "name": {
+            "th": "โทรศัพท์ฉุกเฉินในลิฟต์",
+            "en": "The lift’s emergency phone"
+          },
+          "x": 81,
+          "y": 92,
+          "size": 8,
+          "note": {
+            "th": "ไม่มีเจ้าหน้าที่รับสาย มีแต่เสียงฝน เสียงเคาะชามสามที แล้วเด็กคนหนึ่งตะโกนคำเดิมซ้ำๆ ฟังไม่ชัด เหมือนคำว่า พรุ่งนี้",
+            "en": "Nobody answers. Only rain, three taps on a bowl, and a child shouting one word over and over. It is not clear. It might be “tomorrow”"
+          },
+          "act": "listen"
+        }
+      ]
+    },
+    {
+      "id": "office",
+      "name": {
+        "th": "ห้องนิติ เมื่อสิบสองปีก่อน",
+        "en": "The manager’s office, twelve years ago"
+      },
+      "backdrop": "backdrop.evidence-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้องนิติ ไฟดวงเดียว ป้าแต๋วเมื่อสิบสองปีก่อนนั่งกับพื้น บนตักมีเสื้อสูทห่ออะไรนุ่มๆ สีส้ม",
+            "en": "The office, one lamp. The Taew of twelve years ago sits on the floor. Something soft and orange is wrapped in the jacket on her lap."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "memory",
+            "music": "quiet",
+            "shots": ["pan"],
+            "ms": 4400,
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "card": {
+              "th": "ชั้น 1 · สิบสองปีก่อน",
+              "en": "Ground floor · twelve years ago"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อ 44 ห้ามตากผ้านอกระเบียง... ข้อ 45 ห้ามตอกตะปูหลังหกโมง... หลับยัง เจ็ดจุดสอง",
+            "en": "Rule 44, no washing on the balcony... Rule 45, no hammering after six... Asleep yet, Seven Point Two?"
+          },
+          "who": "manager-taew",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "manager-taew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) ป้าตั้งชื่อแมวว่าเจ็ดจุดสอง...",
+            "en": "(whispering) She named a cat Seven Point Two..."
+          },
+          "who": "gossip-jaemint",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jaemint",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อ 46 ห้ามวิ่งในทางเดิน ...ข้อนี้ยกให้ เธอวิ่งไม่ไหวแล้วนี่",
+            "en": "Rule 46, no running in the corridors ...We can skip that one. Your running days are over."
+          },
+          "who": "manager-taew",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "warm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อ 47 ห้ามไปก่อนฉันนะ",
+            "en": "Rule 47. No leaving before I do."
+          },
+          "who": "manager-taew",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 4200,
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอเคาะชามเบาๆ สามที เหมือนทุกคืน ไม่มีหูข้างไหนตั้งขึ้นมา",
+            "en": "She taps the bowl three times, softly, as she has every night. No ears go up."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "glass",
+                "power": "soft",
+                "at": 0.2
+              },
+              {
+                "id": "glass",
+                "power": "soft",
+                "at": 0.45
+              },
+              {
+                "id": "glass",
+                "power": "soft",
+                "at": 0.7
+              }
+            ],
+            "music": "sad",
+            "shots": ["hand"],
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ระเบียบอาคารมีแค่ 46 ข้อ คุณรู้ดี คุณโดนเตือนมาครึ่งเล่มแล้ว",
+            "en": "The house rules stop at 46. You should know. You have been warned about half of them."
+          },
+          "stage": {
+            "ms": 3800,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "night-twelve"
+      },
+      "things": [
+        {
+          "id": "letters",
+          "asset": "prop.envelope-sealed",
+          "name": {
+            "th": "จดหมายตีกลับ 14 ฉบับ",
+            "en": "Fourteen letters, returned"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ถึงครอบครัวห้อง 1208 ฉบับแรก \"แมวของคุณยังอยู่ที่นี่ค่ะ กินเก่งมาก\" ฉบับสุดท้าย \"ถ้าเด็กถามถึง บอกเขาว่าเธอสบายดี\"",
+            "en": "To the family from 1208. The first: “Your cat is still here. She eats very well.” The last: “If the child asks, please say she is fine.”"
+          },
+          "as": "paper",
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "night-twelve",
+      "name": {
+        "th": "ชั้น 12 เมื่อยี่สิบปีก่อน",
+        "en": "Floor 12, twenty years ago"
+      },
+      "backdrop": "backdrop.rainy-dorm-corridor",
+      "lines": [
+        {
+          "say": {
+            "th": "ฝนตก กล่องกระดาษเต็มทางเดิน ผู้ชายคนหนึ่งขนของโดยไม่เปิดไฟ เหมือนกลัวว่าใครจะตื่น",
+            "en": "Rain. Boxes all along the corridor. A man is carrying things out with the lights off, as if somebody might wake."
+          },
+          "stage": {
+            "cut": "wipe",
+            "mood": "rain",
+            "music": "quiet",
+            "shots": ["pull"],
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              },
+              {
+                "id": "thunder",
+                "power": "soft",
+                "at": 0.5
+              }
+            ],
+            "card": {
+              "th": "ชั้น 12 · ยี่สิบปีก่อน",
+              "en": "Floor 12 · twenty years ago"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เด็กหกขวบในเสื้อกันฝนเคาะชาม ติ๊ง ติ๊ง ติ๊ง แล้วตะโกนอยู่คำเดียว \"พรุ่งนี้! พรุ่งนี้!\"",
+            "en": "A child of six in a raincoat taps on a bowl, ting, ting, ting, and shouts one word, over and over. “Tomorrow! Tomorrow!”"
+          },
+          "stage": {
+            "shots": ["closer"],
+            "sounds": [
+              {
+                "id": "glass",
+                "at": 0.2
+              },
+              {
+                "id": "glass",
+                "at": 0.35
+              },
+              {
+                "id": "glass",
+                "at": 0.5
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "\"ไม่มีพรุ่งนี้แล้วลูก เราต้องไปคืนนี้\" ผู้ชายคนนั้นพูด แล้วอุ้มเด็กขึ้น ชามหล่น",
+            "en": "“There is no tomorrow, love. We have to go tonight,” says the man, and picks the child up. The bowl falls."
+          },
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขออยู่ต่ออีกวันเดียวเอง... สงสารนะครับ",
+            "en": "Only asking for one more day... Poor thing."
+          },
+          "who": "ally-fah",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-fah",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ชามกลิ้งมาหยุดตรงรางประตูลิฟต์ ใบเดียวกับที่อยู่ในมือป้าแต๋ว ป้าไม่ได้มองชาม ป้ามองคุณ",
+            "en": "The bowl rolls up to the lift and stops. It is the one in Taew’s hands. She is not looking at the bowl. She is looking at you."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "push",
+                "power": "soft"
+              }
+            ],
+            "music": "tense",
+            "ms": 4600,
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ฝนตกหนักแบบนี้เลยค่ะ คืนนั้น",
+            "en": "...It rained just like this, that night."
+          },
+          "who": "manager-taew",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "manager-taew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "low"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เสียงรองเท้าเด็กวิ่งลงบันไดหนีไฟ เสื้อกันฝนตัวนั้น คุณเคยเห็นในรูปที่บ้าน",
+          "en": "Small shoes are running down the fire stairs. That raincoat. There is a photo of it at home."
+        },
+        "options": [
+          {
+            "id": "run-after",
+            "label": {
+              "th": "วิ่งตามไป เด็กคนนั้นลืมชาม",
+              "en": "Run after them. That kid forgot the bowl"
+            },
+            "next": "stairs",
+            "reply": {
+              "say": {
+                "th": "สิบสามวินาทีนะครับ! ประตูเปิดแค่สิบสามวินาที!",
+                "en": "Thirteen seconds! The doors only stay for thirteen seconds!"
+              },
+              "who": "ally-fah",
+              "pose": "neutral"
+            },
+            "change": {
+              "live": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "since-when",
+            "label": {
+              "th": "ป้ารู้ตั้งแต่เมื่อไหร่",
+              "en": "How long have you known?"
+            },
+            "next": "handwriting",
+            "reply": {
+              "say": {
+                "th": "ตั้งแต่คุณเซ็นชื่อค่ะ",
+                "en": "Since you signed your name."
+              },
+              "who": "manager-taew",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stairs",
+      "name": {
+        "th": "บันไดหนีไฟ",
+        "en": "The fire stairs"
+      },
+      "backdrop": "backdrop.stairwell-night",
+      "lines": [
+        {
+          "say": {
+            "th": "เด็กยืนอยู่ที่ชานพัก น้ำหยดจากฮู้ด หันมามองคุณ ด้วยหน้าที่คุณเห็นในกระจกทุกเช้า แค่เล็กกว่า",
+            "en": "The child is on the landing, water dripping from the hood, and turns round. It is the face you see in the mirror every morning, only smaller."
+          },
+          "stage": {
+            "cut": "none",
+            "mood": "rain",
+            "music": "quiet",
+            "shots": ["hand", "closer"],
+            "ms": 4800,
+            "sounds": [
+              {
+                "id": "splash",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "\"เห็นพรุ่งนี้ไหม\" เด็กถาม",
+            "en": "“Have you seen Tomorrow?” the child asks."
+          },
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...พรุ่งนี้?",
+            "en": "...Seen tomorrow?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างล่างมีเสียงแตรสั้นๆ สองที รถกำลังจะออก",
+            "en": "Down below a horn sounds, twice, short. The car is leaving."
+          },
+          "stage": {
+            "music": "tense",
+            "sounds": [
+              {
+                "id": "horn",
+                "at": 0.3
+              },
+              {
+                "id": "horn",
+                "power": "soft",
+                "at": 0.5
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คุณมีเวลาตอบตัวเองประโยคเดียว",
+          "en": "You have time to tell yourself one thing."
+        },
+        "options": [
+          {
+            "id": "she-is-fat",
+            "label": {
+              "th": "สบายดี มีคนดูแลอยู่ อ้วนมากด้วย",
+              "en": "She’s all right. Somebody’s looking after her. She’s very fat"
+            },
+            "next": "thirteen",
+            "reply": {
+              "say": {
+                "th": "เด็กพยักหน้า เช็ดจมูกกับแขนเสื้อ \"ดีแล้ว... เขาชอบคนเกาคาง\"",
+                "en": "The child nods and wipes a nose on a sleeve. “Good... She likes it under the chin.”"
+              }
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "will-find",
+            "label": {
+              "th": "ไปเถอะ เดี๋ยวฉันหาให้เอง",
+              "en": "Go on. I’ll find her for you"
+            },
+            "next": "thirteen",
+            "reply": {
+              "say": {
+                "th": "เด็กยื่นนิ้วก้อยมา เย็นและเปียก คุณเกี่ยวก้อยกับตัวเอง",
+                "en": "A little finger is held out, cold and wet. You make a pinky promise with yourself."
+              }
+            },
+            "change": {
+              "trust": 2,
+              "live": 1
+            },
+            "tone": "bold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "handwriting",
+      "name": {
+        "th": "หน้าห้อง 1208",
+        "en": "Outside 1208"
+      },
+      "backdrop": "backdrop.rainy-dorm-corridor",
+      "lines": [
+        {
+          "say": {
+            "th": "ลายมือโตขึ้นเยอะค่ะ แต่ตัว ร ยังล้มไปข้างหลังเหมือนเดิม",
+            "en": "Your handwriting has grown up. But your R still leans over backwards."
+          },
+          "who": "manager-taew",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "rain",
+            "music": "quiet",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "manager-taew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "soft"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "จำไม่ได้เลย... ว่าเคยอยู่ที่นี่",
+            "en": "I don’t remember... I never knew I lived here."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แปดเดือนค่ะ ดิฉันเคาะห้องคุณทุกอาทิตย์ เตรียมคำถามไว้ พอเปิดประตู... ก็ออกใบเตือนทุกที",
+            "en": "Eight months. Every week I knocked with a question ready. Then you’d open the door... and I would write you a warning."
+          },
+          "who": "manager-taew",
+          "pose": "facepalm-done",
+          "stage": {
+            "sounds": [
+              {
+                "id": "knock",
+                "power": "soft",
+                "at": 0.3
+              }
+            ],
+            "stand": [
+              {
+                "who": "manager-taew",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "sad"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รองเท้าล้ำเส้นสามเซน... คือคิดถึงเหรอป้า",
+            "en": "“Shoes three centimetres over the line”... that was you being shy?"
+          },
+          "who": "gossip-jaemint",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jaemint",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "soft",
+              "sound": "sniffle"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขอบประตูห้องผมก็มีครับ ชื่อคุณ สูง 112 ผมทาสีเว้นไว้",
+            "en": "It’s on my door frame as well. Your name, 112 centimetres. I painted round it."
+          },
+          "who": "ally-fah",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-fah",
+                "spot": "right"
+              },
+              {
+                "who": "manager-taew",
+                "spot": "centre"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "thirteen"
+      }
+    },
+    {
+      "id": "thirteen",
+      "name": {
+        "th": "ชั้นที่ไม่มีปุ่ม",
+        "en": "The floor without a button"
+      },
+      "backdrop": "backdrop.attic",
+      "lines": [
+        {
+          "say": {
+            "th": "จอไม่ขึ้นตัวเลข ประตูเปิดเงียบๆ ข้างในคือของที่คนย้ายออกทิ้งไว้ เรียงบนชั้นตามเลขห้อง",
+            "en": "The display shows nothing. The doors open without a sound. Everything people left when they moved out is here, on shelves, by room number."
+          },
+          "stage": {
+            "mood": "dream",
+            "music": "spooky",
+            "shots": ["pan", "rise"],
+            "ms": 5000,
+            "cut": "iris",
+            "card": {
+              "th": "ชั้น 13",
+              "en": "Floor 13"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ร่มสองร้อยคัน... รองเท้าข้างซ้าย... ชั้น 1208 ครับ เสื้อกันฝนเด็ก สีเทียน ฟันน้ำนมหนึ่งซี่ ปลาทูแห้งหนึ่งตัว",
+            "en": "Two hundred umbrellas... left shoes... Here’s 1208. A child’s raincoat. Crayons. One milk tooth. One dried mackerel."
+          },
+          "who": "ally-fah",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-fah",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีใครเอามาวางค่ะ ดูสิ... ทุกอย่างมีรอยเขี้ยว มีใครคาบมา",
+            "en": "Nobody put these here. Look... there are tooth marks on all of it. Somebody carried them."
+          },
+          "who": "manager-taew",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "manager-taew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เหมียว",
+            "en": "Miaow."
+          },
+          "who": "cat-lift",
+          "pose": "neutral",
+          "stage": {
+            "effects": [],
+            "music": "quiet",
+            "shots": ["closer"],
+            "ms": 3600,
+            "stand": [
+              {
+                "who": "cat-lift",
+                "spot": "back"
+              }
+            ],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            },
+            "moves": [
+              {
+                "who": "cat-lift",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 90,
+                    "y": 0,
+                    "size": 70
+                  },
+                  {
+                    "at": 0.6,
+                    "x": 14,
+                    "y": 0,
+                    "size": 82
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "แว่น... แว่นใครคะนั่น",
+            "en": "Those glasses... whose are they?"
+          },
+          "who": "gossip-jaemint",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "gossip-jaemint",
+                "spot": "far-left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แว่นดิฉันค่ะ หายไปตั้งแต่ปี 57",
+            "en": "Mine. I lost them in 2014."
+          },
+          "who": "manager-taew",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "shaky",
+              "gap": "quick"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แมวส้มมองทุกคนทีละคน แล้วมาหยุดที่คุณ เอียงคอ เหมือนไม่แน่ใจ คุณสูงขึ้นมากเหลือเกิน",
+          "en": "The orange cat looks at each of you in turn and stops at you, head tilted. Not sure. You have got so very tall."
+        },
+        "options": [
+          {
+            "id": "call-name",
+            "label": {
+              "th": "\"พรุ่งนี้\" มาเร็ว ข้าวเสร็จแล้ว",
+              "en": "“Tomorrow!” Come on. Dinner’s ready"
+            },
+            "next": "thinks",
+            "reply": {
+              "say": {
+                "th": "เหมียว!",
+                "en": "Miaow!"
+              },
+              "who": "cat-lift",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 4
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["bowl-under"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "tap-bowl",
+            "label": {
+              "th": "นั่งลงกับพื้น ให้เตี้ยเท่าเดิม แล้วเคาะชามสามที",
+              "en": "Sit on the floor, as small as you used to be, and tap the bowl three times"
+            },
+            "next": "thinks",
+            "reply": {
+              "say": {
+                "th": "ติ๊ง ติ๊ง ติ๊ง หูสองข้างตั้งขึ้นพร้อมกัน",
+                "en": "Ting, ting, ting. Both ears go up at once."
+              }
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "show-small",
+            "label": {
+              "th": "เปิดห่อผ้าให้ดู มีเด็กหลงมาอีกตัว",
+              "en": "Open the bundle. Here’s another lost one"
+            },
+            "next": "thinks",
+            "reply": {
+              "say": {
+                "th": "แมวดมลูกแมวหนึ่งที แล้วเลียหัวมันแรงๆ แบบคนที่ไม่มีเวลาทั้งคืน",
+                "en": "She sniffs the kitten once and washes its head, hard, like somebody with a whole building still to do."
+              }
+            },
+            "change": {
+              "trust": 1,
+              "live": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "film-cat",
+            "label": {
+              "th": "เจ๊ ถ่ายไว้เร็ว แมวผีใส่แว่น",
+              "en": "Mint, quick, film this. A ghost cat. In glasses"
+            },
+            "next": "thinks",
+            "reply": {
+              "say": {
+                "th": "สายมูที่รัก... หนึ่งแสนแล้ว... เจ๊ไม่กล้าหายใจ",
+                "en": "Darlings... a hundred thousand of you... I daren’t breathe."
+              },
+              "who": "gossip-jaemint",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "live": 5
+            },
+            "tone": "risky"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "raincoat",
+          "asset": "prop.cloth-torn",
+          "name": {
+            "th": "เสื้อกันฝนตัวจิ๋ว",
+            "en": "The tiny raincoat"
+          },
+          "x": 19,
+          "y": 92,
+          "size": 9,
+          "note": {
+            "th": "กลิ่นฝน สีเทียน กับปลาทู และกลิ่นขนมปังปิ้งของบ้านที่คุณนึกหน้าตาไม่ออกแล้ว แต่จมูกจำได้",
+            "en": "Rain, crayons, mackerel. And toast, from a home you can no longer picture. Your nose remembers it, though"
+          },
+          "act": "smell"
+        }
+      ]
+    },
+    {
+      "id": "thinks",
+      "name": {
+        "th": "ชั้น 13",
+        "en": "Floor 13"
+      },
+      "backdrop": "backdrop.attic",
+      "lines": [
+        {
+          "say": {
+            "th": "สมุดซ่อมของผม... จอดทุกชั้น เปิดสิบสามวินาที แล้วไปต่อ มันไม่ได้เสียครับ",
+            "en": "My repair log... Every floor, thirteen seconds, then on to the next. It was never broken."
+          },
+          "who": "ally-fah",
+          "pose": "neutral",
+          "stage": {
+            "cut": "none",
+            "mood": "dream",
+            "music": "quiet",
+            "stand": [
+              {
+                "who": "ally-fah",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "slow"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอชะโงกดูค่ะ... ทีละชั้น ทุกคืน",
+            "en": "She was looking in... Floor by floor. Every night."
+          },
+          "who": "manager-taew",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "manager-taew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยี่สิบปี ดิฉันนึกว่าเธอเสียใจที่ถูกทิ้ง ไม่ใช่เลยค่ะ... เธอคิดว่าคุณหาย",
+            "en": "Twenty years I thought she was sad to be left behind. She wasn’t at all... She thought you were lost."
+          },
+          "who": "manager-taew",
+          "pose": "facepalm-done",
+          "stage": {
+            "effects": [],
+            "shots": ["closer"],
+            "ms": 5200,
+            "voice": {
+              "tone": "shaky",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แมวคาบเสื้อกันฝนตัวจิ๋วลากมาวางบนเท้าคุณ แล้วนั่งทับไว้ กันคุณหายอีก",
+            "en": "The cat drags the tiny raincoat across the floor, lays it over your feet, and sits down on it. So that you won’t get lost again."
+          },
+          "stage": {
+            "music": "romantic",
+            "ms": 5000,
+            "stand": [
+              {
+                "who": "cat-lift",
+                "spot": "near"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(ปิดไลฟ์) ...ขอโทษนะสายมู เรื่องนี้เจ๊ขอดูคนเดียว",
+            "en": "(ends the live) ...Sorry, darlings. This one I’d like to keep."
+          },
+          "who": "gossip-jaemint",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "sound": "sniffle",
+              "tone": "soft"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "go",
+        "next": "roof"
+      }
+    },
+    {
+      "id": "roof",
+      "name": {
+        "th": "ดาดฟ้า ก่อนฟ้าสาง",
+        "en": "The roof, before dawn"
+      },
+      "backdrop": "backdrop.dorm-rooftop-tanks",
+      "lines": [
+        {
+          "say": {
+            "th": "ลิฟต์จอดที่ดาดฟ้า ข้างแท็งก์น้ำมีศาลไม้หลังเล็ก ลูกแมวอีกสองตัวนอนขดอยู่ใต้หลังคา",
+            "en": "The lift lets you out on the roof. Next to the tanks stands a little wooden shrine, two more kittens curled up under its eaves."
+          },
+          "stage": {
+            "cut": "black",
+            "mood": "evening",
+            "music": "chill",
+            "shots": ["rise"],
+            "sounds": [
+              {
+                "id": "bell",
+                "power": "soft"
+              },
+              {
+                "id": "wind",
+                "power": "soft",
+                "at": 0.4
+              }
+            ],
+            "card": {
+              "th": "05:20 น.",
+              "en": "5:20 AM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ็ดจุดสองนอนอยู่ตรงนี้ค่ะ ดิฉันถึงไม่ให้ใครขึ้นมา",
+            "en": "Seven Point Two is buried here. That’s why I never let anyone up."
+          },
+          "who": "manager-taew",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "manager-taew",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลูกแมวมันเลือกที่เองนะครับ ตามหลัก... ไม่มีหลักครับ มันแค่เลือก",
+            "en": "The kittens picked the spot themselves. The principle is... There is no principle. They just did."
+          },
+          "who": "ally-fah",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ally-fah",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใบเตือน 23 ใบ ดิฉันมีคำถามเดียวเท่านั้นแหละค่ะ... ตอนนั้น ทำไมไม่มีใครกลับมารับเธอ",
+            "en": "Twenty-three warnings, and only ever one question... Why did nobody come back for her?"
+          },
+          "who": "manager-taew",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "music": "quiet",
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "คำถามนี้รอมายี่สิบปี ป้าแต๋วไม่ได้โกรธ แค่อยากรู้",
+          "en": "The question is twenty years old. She is not angry. She only wants to know."
+        },
+        "options": [
+          {
+            "id": "called-her",
+            "label": {
+              "th": "ตะโกนเรียกมันทั้งคืน แต่ไม่มีใครรู้ว่าเป็นชื่อ",
+              "en": "I called for her all night. Nobody knew it was a name"
+            },
+            "next": "rule",
+            "reply": {
+              "say": {
+                "th": "(นิ่งไปนาน) ...\"พรุ่งนี้\"... ดิฉันอยู่ชั้นล่าง ได้ยินค่ะ นึกว่าเด็กงอแง",
+                "en": "(a long silence) ...“Tomorrow”... I was downstairs. I heard it. I thought: a tired child."
+              },
+              "who": "manager-taew",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "trust": 6
+            },
+            "needs": {
+              "meters": [],
+              "picked": [],
+              "found": ["bowl-under"]
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "i-forgot",
+            "label": {
+              "th": "ลืมไปแล้วจริงๆ ว่าเคยมีมัน อันนี้แย่กว่าไม่กลับมาอีก",
+              "en": "I forgot I ever had her. That’s worse than not coming back"
+            },
+            "next": "rule",
+            "reply": {
+              "say": {
+                "th": "หกขวบเองค่ะ คนที่ควรจำคือผู้ใหญ่ ...ดิฉันจำแทนให้แล้ว",
+                "en": "You were six. Remembering is for grown-ups. ...I did it for you."
+              },
+              "who": "manager-taew",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 4
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "ticket-24",
+            "label": {
+              "th": "งั้นออกใบที่ 24 มาเลย ข้อหามารับช้าไปยี่สิบปี",
+              "en": "Write me number 24, then. Collected twenty years late"
+            },
+            "next": "rule",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะทั้งน้ำตา) ค่าปรับวันละห้าสิบบาทนะคะ คูณเอาเองค่ะ",
+                "en": "(laughing and crying) That’s fifty baht a day. You do the sum."
+              },
+              "who": "manager-taew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 3,
+              "live": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "ask-crowd",
+            "label": {
+              "th": "เจ๊มิ้นท์ เปิดไลฟ์อีกที ให้คนดูช่วยหาบ้านให้ลูกแมว",
+              "en": "Mint, go live again. Let them find the kittens a home"
+            },
+            "next": "rule",
+            "reply": {
+              "say": {
+                "th": "ได้ค่ะ! หัวข้อ \"ด่วน ผีฝากลูก\"!",
+                "en": "On it! Title: “Urgent! Ghost needs babysitter!”"
+              },
+              "who": "gossip-jaemint",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "live": 5
+            },
+            "tone": "risky"
+          }
+        ],
+        "say": {
+          "to": "manager-taew",
+          "believed": {
+            "next": "rule",
+            "reply": {
+              "say": {
+                "th": "...ค่ะ แค่นี้แหละค่ะ ที่อยากได้ยิน",
+                "en": "...Yes. That was all I wanted to hear."
+              },
+              "who": "manager-taew",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 4
+            }
+          },
+          "doubted": {
+            "next": "rule",
+            "reply": {
+              "say": {
+                "th": "(หันไปทางศาล) ...ไม่เป็นไรค่ะ มันนานมากแล้ว",
+                "en": "(turns to the shrine) ...Never mind. It was a long time ago."
+              },
+              "who": "manager-taew",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "trust": -2
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "shrine",
+          "asset": "prop.spirit-house",
+          "name": {
+            "th": "ศาลหลังเล็ก",
+            "en": "The little shrine"
+          },
+          "x": 17,
+          "y": 91,
+          "size": 32,
+          "note": {
+            "th": "ข้างในไม่มีตุ๊กตานางรำ มีแค่หูกระต่ายสีน้ำเงิน กับระเบียบอาคารฉบับพับเล็กๆ เปิดค้างที่หน้าสุดท้าย",
+            "en": "No dancing figures inside. Only a blue bow tie, and a very small folded copy of the house rules, open at the last page"
+          },
+          "act": "open"
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "name": {
+        "th": "ดาดฟ้า ฟ้าเริ่มสาง",
+        "en": "The roof, first light"
+      },
+      "backdrop": "backdrop.dorm-rooftop-tanks",
+      "lines": [
+        {
+          "say": {
+            "th": "ป้าแต๋วนั่งยองป้อนยาลูกแมวตัวเล็กสุด มือนิ่งมาก แบบคนที่เคยทำมาแล้วเป็นพันครั้ง",
+            "en": "Auntie Taew squats down and gives the smallest one its medicine. Her hand is very steady. She has done this a thousand times."
+          },
+          "stage": {
+            "cut": "none",
+            "music": "chill",
+            "shots": ["pan"],
+            "ms": 4400,
+            "mood": "dawn"
+          }
+        },
+        {
+          "say": {
+            "th": "(ล้วงกระเป๋า) ตามหลักวิศวกรรม นี่คือ... สารดูดความชื้นครับ",
+            "en": "(reaching into his pocket) Speaking as an engineer, this is... a drying agent."
+          },
+          "who": "ally-fah",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "รสปลาทูหรือคะ",
+            "en": "Mackerel flavour?"
+          },
+          "who": "manager-taew",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "gap": "quick",
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อ 7.2 ดิฉันเขียนเองค่ะ ไม่ได้เกลียดสัตว์... คนย้ายออกได้ แต่มันย้ายตามไม่ได้",
+            "en": "I wrote 7.2 myself. I don’t hate animals... People can move out. They can’t move with them."
+          },
+          "who": "manager-taew",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยื่นปากกาให้คุณ) ถ้าจะแก้ข้อนี้ คุณจะเขียนว่าอะไรคะ",
+            "en": "(holds out her pen) If you could change it, what would you write?"
+          },
+          "who": "manager-taew",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "manager-taew",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "นี่ไม่ใช่ใบเตือน เป็นกระดาษเปล่า",
+          "en": "It is not a warning. It is a blank page."
+        },
+        "options": [
+          {
+            "id": "take-along",
+            "label": {
+              "th": "เลี้ยงได้ แต่ถ้าย้าย ต้องอุ้มไปด้วย ข้อแก้ตัวไม่รับ",
+              "en": "Animals allowed. If you move, you carry them. No excuses accepted"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ข้อแก้ตัวไม่รับ... คุณเป็นคนเขียนเองนะคะ จำไว้",
+                "en": "“No excuses accepted.” In your handwriting. I shall keep this."
+              },
+              "who": "manager-taew",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "trust": 3
+            },
+            "tone": "sweet"
+          },
+          {
+            "id": "staff-cats",
+            "label": {
+              "th": "รับเข้าทำงานเลย กะดึก ดูแลลิฟต์ เงินเดือนเป็นปลา",
+              "en": "Hire them. Night shift, lift department, paid in fish"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "ถ่ายบัตรพนักงานให้ค่ะ! หน้าตรงหน่อยลูก!",
+                "en": "I’ll do the staff photos! Look at the camera, sweetie!"
+              },
+              "who": "gossip-jaemint",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "live": 4
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "leave-it",
+            "label": {
+              "th": "ไม่ต้องแก้หรอก ปรับมาเถอะ ฉันจ่าย",
+              "en": "Leave it as it is. Fine me. I’ll pay"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ค่ะ ระเบียบก็คือระเบียบ",
+                "en": "...Very well. A rule is a rule."
+              },
+              "who": "manager-taew",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": -4,
+              "live": -3
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "manager-taew",
+          "believed": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(อ่านทวน พับใส่กระเป๋าเสื้อ) ใช้ได้ค่ะ",
+                "en": "(reads it over, folds it into her breast pocket) That will do."
+              },
+              "who": "manager-taew",
+              "pose": "neutral"
+            },
+            "change": {
+              "trust": 3
+            }
+          },
+          "doubted": {
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "เขียนอ่านไม่ออกค่ะ ตัว ร ล้มอีกแล้ว",
+                "en": "I can’t read this. Your R has fallen over again."
+              },
+              "who": "manager-taew",
+              "pose": "facepalm-done"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "genre": "s06-thai-horror-comedy",
+  "items": [
+    {
+      "id": "bowl-under",
+      "asset": "prop.holy-water",
+      "name": {
+        "th": "ใต้ชาม",
+        "en": "Under the bowl"
+      },
+      "note": {
+        "th": "สีเทียนเขียนวนรอบก้น \"ข้าวของพรุ่งนี้\" เหมือนเด็กเก็บข้าวไว้กินวันหลัง แต่คำว่า พรุ่งนี้ วาดหูแมวไว้สองข้าง",
+        "en": "In crayon, round the rim: “Tomorrow’s dinner”. As if a child was saving food for the next day. But the T of Tomorrow has two pointed ears"
+      },
+      "as": "look"
+    }
+  ],
+  "cover": {
+    "who": "manager-taew",
+    "backdrop": "backdrop.elevator-inside"
+  },
+  "endings": [
+    {
+      "id": "found-you",
+      "title": {
+        "th": "เจอตัวแล้ว",
+        "en": "Found"
+      },
+      "text": {
+        "th": "พรุ่งนี้วิ่งเข้ามาเอาหัวโขกคางคุณ เหมือนยี่สิบปีเป็นแค่ห้านาที คืนถัดมา ตีสามสิบสาม ลิฟต์ไม่จอดที่ชั้นไหนอีกเลย ชามใต้ศาลว่างเปล่า เลียเกลี้ยงจนเห็นชื่อคุณ",
+        "en": "Tomorrow runs up and butts your chin, as if twenty years had been five minutes. The next night, at 3:13, the lift does not stop anywhere. The bowl by the shrine is empty, licked so clean that you can read your name."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "ยี่สิบปี ดิฉันเรียกเธอผิดชื่อมาตลอดเลยค่ะ",
+            "en": "All those years, and I had her name wrong."
+          },
+          "who": "manager-taew",
+          "pose": "facepalm-done",
+          "stage": {
+            "mood": "evening",
+            "music": "quiet",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ลิฟต์หายแล้วครับ ...ผมไม่ได้ซ่อมนะครับ",
+            "en": "The lift is working. ...I didn’t fix it."
+          },
+          "who": "ally-fah",
+          "pose": "neutral",
+          "stage": {
+            "music": "romantic",
+            "shots": ["rise"],
+            "ms": 4200,
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["call-name"]
+      },
+      "backdrop": "backdrop.elevator-inside"
+    },
+    {
+      "id": "viral-shift",
+      "title": {
+        "th": "พนักงานกะดึกสามอัตรา",
+        "en": "Three Vacancies, Night Shift"
+      },
+      "text": {
+        "th": "ลูกแมวสามตัวได้บัตรพนักงาน ห้องว่างในตึกขายหมดในสามวัน คนซื้อถามอยู่คำถามเดียว ว่าชั้น 13 จองได้ไหม ป้าแต๋วตอบว่าเต็มแล้วค่ะ มีเจ้าของ",
+        "en": "The three kittens get staff badges, and every empty flat is sold in three days. Buyers only ask one thing: is floor 13 available? Taken, says Auntie Taew. By the owner."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "คนดูแสนห้าค่ะ! แต่คอมเมนต์แรกยังเป็นคนเดิม \"กินข้าวหรือยัง\"",
+            "en": "A hundred and fifty thousand! And the first comment is still the same person. “Have you eaten?”"
+          },
+          "who": "gossip-jaemint",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ],
+            "music": "playful",
+            "voice": {
+              "sound": "laugh"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "live",
+            "min": 6
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.condo-elevator-lobby"
+    },
+    {
+      "id": "late-pickup",
+      "title": {
+        "th": "มารับช้าไปยี่สิบปี",
+        "en": "Collected Twenty Years Late"
+      },
+      "text": {
+        "th": "ป้าแต๋วคืนจดหมายสิบสี่ฉบับให้คุณ คุณอ่านจนจบตรงนั้น แล้วเขียนฉบับที่สิบห้าตอบกลับ ใส่ไว้ในศาล มีแค่บรรทัดเดียว \"ฝากขอบคุณคนที่ดูแลมันด้วย\" ป้าแอบอ่านตั้งแต่เช้า",
+        "en": "Auntie Taew gives you the fourteen letters, and you read them all, right there. You write a fifteenth and leave it in the shrine. One line: “Please thank whoever took care of her.” She has read it before breakfast."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ใบเตือนที่ 24 ค่ะ รองเท้าล้ำเส้นอีกแล้ว ...กินข้าวหรือยังคะ",
+            "en": "Warning number 24. Your shoes are over the line again. ...Have you eaten?"
+          },
+          "who": "manager-taew",
+          "pose": "roast-laugh",
+          "stage": {
+            "music": "chill",
+            "mood": "clear",
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "trust",
+            "min": 7
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.rainy-dorm-corridor"
+    },
+    {
+      "id": "rule-seven-three",
+      "title": {
+        "th": "ข้อ 7.3",
+        "en": "Rule 7.3"
+      },
+      "text": {
+        "th": "ระเบียบใหม่ติดในลิฟต์ทุกตัว \"เลี้ยงได้ ย้ายเมื่อไหร่ อุ้มไปด้วย\" ลูกแมวตัวเล็กสุดย้ายไปอยู่กับคุณ ทุกคืนตีสามสิบสาม มันนั่งมองประตู แล้วร้องทักใครบางคน",
+        "en": "A new rule hangs in both lifts: “Animals welcome. If you go, they go with you.” The smallest kitten moves in with you. Every night at 3:13 it sits facing the door and says hello to somebody."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ลิฟต์ยังจอดทุกชั้นอยู่ครับ แต่ตอนนี้จอดห้องคุณนานสุด",
+            "en": "It still stops at every floor. But now it stays longest at yours."
+          },
+          "who": "ally-fah",
+          "pose": "neutral",
+          "stage": {
+            "music": "quiet",
+            "voice": {
+              "tone": "warm"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "trust",
+            "min": 1
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.elevator-inside"
+    },
+    {
+      "id": "fined",
+      "title": {
+        "th": "ใบที่ 24",
+        "en": "Number 24"
+      },
+      "text": {
+        "th": "คุณจ่ายค่าปรับห้าพัน ลูกแมวทั้งสามถูกยึดตามระเบียบ ไปไว้ห้องนิติ ไม่มีใครถามว่าทำไมสูทป้าแต๋วมีขนสีส้มทุกเช้า และทำไมไฟห้องนั้นเปิดถึงข้อ 46 ทุกคืน",
+        "en": "You pay five thousand. The kittens are confiscated, as per the rules, to the manager’s office. Nobody asks why there is orange hair on her suit each morning, or why the lamp in there burns every night until Rule 46."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "(ผ่านประตู) ข้อ 1 ห้ามส่งเสียงดังค่ะ... ข้อ 2... หลับยังคะ เจ้าตัวเล็ก",
+            "en": "(through a door) Rule 1, no loud noise... Rule 2... Asleep yet, little one?"
+          },
+          "who": "manager-taew",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "quiet",
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.condo-elevator-lobby"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ชั้น 13",
+        "en": "floor 13"
+      },
+      {
+        "th": "ลิฟต์",
+        "en": "lift"
+      },
+      {
+        "th": "ระเบียบ",
+        "en": "rule"
+      },
+      {
+        "th": "ชาม",
+        "en": "bowl"
+      },
+      {
+        "th": "ดาดฟ้า",
+        "en": "roof"
+      }
+    ],
+    "banned": [
+      {
+        "th": "สัตว์เลี้ยง",
+        "en": "pet"
+      },
+      {
+        "th": "แอบ",
+        "en": "secretly"
+      },
+      {
+        "th": "ผีหลอก",
+        "en": "haunted"
+      },
+      {
+        "th": "ช่างมัน",
+        "en": "whatever"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "found-you": {
+      "th": "ชามใบหนึ่งมีสองด้าน และเด็กคนนั้นไม่ได้ขอเลื่อนวัน",
+      "en": "A bowl has two sides, and the child was not asking for another day"
+    },
+    "viral-shift": {
+      "th": "ให้คนทั้งเมืองได้ดูไปพร้อมกัน",
+      "en": "Let the whole city watch"
+    },
+    "late-pickup": {
+      "th": "ตอบคำถามเดียวของป้าแต๋วให้ตรงกับใจ",
+      "en": "Give her one question an honest answer"
+    },
+    "rule-seven-three": {
+      "th": "ทำให้คนเขียนกฎ อยากเขียนใหม่",
+      "en": "Make the one who wrote the rule want to rewrite it"
+    },
+    "fined": {
+      "th": "ปิดใจใส่กัน ทั้งที่อยากคุย",
+      "en": "Keep the door shut on somebody who came to talk"
+    }
+  },
+  "leadsTo": {
+    "id": "s09-moto-taxi-wedding-shortcut",
+    "line": {
+      "th": "เช้าวันนั้นลิฟต์ปกติแล้ว แต่คุณสายมาก หน้าตึกมีวินคันหนึ่งติดเครื่องรอ ท้ายรถผูกโบว์งานแต่ง",
+      "en": "The lift is working again, but you are terribly late. Outside, a motorbike taxi is running, with a wedding ribbon tied to its back"
+    }
+  }
+}

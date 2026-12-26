@@ -1,11 +1,16 @@
 import { cimd } from '@better-auth/cimd'
 import { fetchClientMetadataResource } from '@better-auth/cimd/node'
 import { mcp } from '@better-auth/mcp'
-import { CONNECTOR_SCOPES } from '@ep/contracts'
+import { CONNECTOR_SCOPES, EMAIL_CODE_LENGTH, MIN_PASSWORD_LENGTH } from '@ep/contracts'
 import { betterAuth } from 'better-auth'
-import { jwt } from 'better-auth/plugins'
+import { emailOTP, jwt } from 'better-auth/plugins'
 import type { Pool } from 'pg'
+import type { RateLimitStorage } from '../adapters/rateLimits.ts'
+import { type SignUpLookups, signUpLookups } from '../domain/signUpRules.ts'
+import { checkBefore, tellAfter } from './authChecks.ts'
 import type { ApiEnv } from './env.ts'
+import { accountMailer, EMAIL_CODE_MINUTES, type Mailer } from './mail.ts'
+import { hashPassword, isPassword } from './passwordHash.ts'
 
 /** The address people give to their AI app. */
 export const connectorUrl = (env: Pick<ApiEnv, 'BETTER_AUTH_URL'>) =>
@@ -29,8 +34,52 @@ const connectorLogin = (env: ApiEnv) => [
   cimd({ fetchClientMetadataResource, metadataProfile: 'mcp-2026-07-28' }),
 ]
 
-export function createAuth(pool: Pool, env: ApiEnv) {
+/** Wrong guesses before a number stops working. */
+const CODE_TRIES = 5
+/** What the plugin can also do and nobody here uses. */
+const UNUSED = [
+  '/sign-in/email-otp',
+  '/email-otp/check-verification-otp',
+  '/forget-password/email-otp',
+  '/email-otp/request-email-change',
+  '/email-otp/change-email',
+]
+
+/** Proves an address with a mailed number, for a new account or a forgotten password. */
+const codeByMail = (mailer: Mailer) =>
+  emailOTP({
+    otpLength: EMAIL_CODE_LENGTH,
+    expiresIn: EMAIL_CODE_MINUTES * 60,
+    allowedAttempts: CODE_TRIES,
+    storeOTP: 'hashed',
+    disableSignUp: true,
+    overrideDefaultEmailVerification: true,
+    // One address may stand for a whole classroom. A single code is guarded by its tries.
+    rateLimit: { window: 60, max: 60 },
+    sendVerificationOTP: ({ email, otp, type }) =>
+      mailer.code(email, type === 'forget-password' ? 'reset' : 'confirm', otp),
+  })
+
+/** A room full of people shares one address, so these only stop machines. */
+const LIMITS = {
+  '/sign-up/email': { window: 3600, max: 40 },
+  '/sign-in/email': { window: 60, max: 30 },
+}
+
+export interface AuthParts {
+  lookups?: SignUpLookups
+  /** Counts requests for all servers together. Without it each server counts its own. */
+  limits?: RateLimitStorage
+}
+
+export function createAuth(
+  pool: Pool,
+  env: ApiEnv,
+  { lookups = signUpLookups, limits }: AuthParts = {},
+) {
   const isProd = env.NODE_ENV === 'production'
+  // Off until a sender has been set up.
+  const mailer = accountMailer(env)
   const socialProviders =
     env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
       ? {
@@ -48,8 +97,15 @@ export function createAuth(pool: Pool, env: ApiEnv) {
     trustedOrigins: [...new Set([env.APP_ORIGIN, env.BETTER_AUTH_URL])],
     emailAndPassword: {
       enabled: true,
-      requireEmailVerification: false,
+      minPasswordLength: MIN_PASSWORD_LENGTH,
+      requireEmailVerification: Boolean(mailer),
+      revokeSessionsOnPasswordReset: true,
+      password: { hash: hashPassword, verify: isPassword },
     },
+    account: { encryptOAuthTokens: true },
+    ...(mailer && { emailVerification: { sendOnSignIn: true } }),
+    rateLimit: { customRules: LIMITS, ...(limits && { customStorage: limits }) },
+    hooks: { before: checkBefore(pool, lookups), after: tellAfter(mailer) },
     advanced: {
       useSecureCookies: isProd,
       trustedProxyHeaders: isProd,
@@ -65,8 +121,8 @@ export function createAuth(pool: Pool, env: ApiEnv) {
     },
     ...(socialProviders ? { socialProviders } : {}),
     // The connector's own tokens come from /oauth2/token. This one would hand out a login as a token.
-    disabledPaths: ['/token'],
-    plugins: connectorLogin(env),
+    disabledPaths: ['/token', ...UNUSED],
+    plugins: [...connectorLogin(env), ...(mailer ? [codeByMail(mailer)] : [])],
   })
 }
 

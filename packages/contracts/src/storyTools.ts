@@ -17,7 +17,7 @@ import { ITEM_LIMITS, StoryItem } from './item.ts'
 import { readVoiceName } from './library.ts'
 import { OwnEffect } from './ownEffect.ts'
 import { picturesOnPhone } from './phone.ts'
-import { ClipName, Staging } from './staging.ts'
+import { ClipName, STAGE_SOUNDS, STAGE_SPOTS, STAGING_LIMITS, Staging } from './staging.ts'
 import {
   putItem,
   putThing,
@@ -33,7 +33,7 @@ import {
   setMap,
   stageLine,
 } from './storyEdit.ts'
-import { StoryThing, THING_LIMITS } from './thing.ts'
+import { StoryThing, THING_ACTS, THING_LIMITS } from './thing.ts'
 
 export const STORY_PARTS = [
   'story',
@@ -148,7 +148,10 @@ export const STORY_TOOLS = {
     run: (story, { id }) => removeCast(id)(story),
   }),
   put_meter: tool({
-    description: 'Add a meter, or replace the one with the same id.',
+    description:
+      'Add a meter, or replace the one with the same id. The player has to bring it up to goal. ' +
+      'look is the picture beside its name. about tells the player in one short line what makes it rise, ' +
+      'like "Rises when you admit things"; it is shown before their first answer.',
     input: CreatedMeter,
     target: ({ id }) => ({ part: 'meter', id }),
     run: (story, meter) => ({ ...story, meters: put(story.meters, meter) }),
@@ -182,6 +185,7 @@ export const STORY_TOOLS = {
       'Put a thing into the place of a scene, or change or move the one with the same id: evidence, a letter, furniture. It lies in the picture behind the characters.',
       'asset is a picture from find_pictures (things). x and y say where its lower edge touches the floor or table, in percent of the picture: x 0 is left, y 100 is the bottom; the floor is usually y 75-95 and a table 60-75. size is its height in percent of the picture: a cup 6, a bag 14, a wardrobe 60. Further back is higher up and smaller.',
       'note is what a player reads when they search the place and look at it closely; without a note it is only decoration. as is how the note looks: paper for anything written, phone for messages, look for what one notices. An answer or an ending can ask for it with needs/when: { found: [id] }.',
+      `act is how the player finds out about it, and names the button: ${THING_ACTS.join(', ')}. Listen at a door, smell a cup, dig through rubbish: it makes a place more than a search, and the note then tells what that sense notices.`,
       'phone makes it a real phone the player opens, with chats, photos, calls and notes: use it on a phone, laptop or tablet when what somebody wrote is the evidence. lock closes it with four digits that must be findable elsewhere, and hint says where to think. Write chats the way people really text: short, several in a row, with times.',
       'tool makes it something the player takes along and uses on other things: kind decides what that looks like (light, uv, look, dust, open, force, listen, spirit) and how says in one sentence what it does.',
       'hidden means there is more to it: gives is the id of an item (put_item it first) that comes to light, with is the id of the tool or key it takes, code four digits instead; with neither, a second look is enough. hint is what one sees while it is closed.',
@@ -293,8 +297,10 @@ export const STORY_TOOLS = {
   direct_line: tool({
     description: [
       'Decide what the stage does during one line of a scene or an ending. `line` counts from 0. This replaces how the line was staged before; whatever you leave out, the stage chooses from the words. Leave out `stage` to give all of it back.',
-      'effects (one per group plays at a time; `at` 0-1 is when it starts within the line): words: pop, wave, tremble, whisper. Speaker: hop, lunge (at the viewer), fear (shivers), knock (sent flying), aura (powers up). Camera: push (slow zoom), snap (sudden zoom), shake, tilt. Light: spot, flicker, flash. Screen: lines (speed lines), bars (cinema bars). Over the head: bang (!), ask (?), sweat, anger, love, stars, laugh. Crowd: comments, storm (hearts), combo (laugh counter). An empty list keeps the stage still.',
-      'shots move over the picture of the place: pan, pull, closer, rise, cuts, blur, hand (shaky), manga (panels), shade (a shadow appears). cut hides a change of place. card fills the screen before the line, like "three hours later". music and mood stay until the place changes.',
+      'effects (one per group plays at a time; `at` 0-1 is when it starts within the line): words: pop, wave, tremble, whisper. Speaker: hop, lunge (at the viewer), fear (shivers), knock (sent flying), aura (powers up). Camera: push (slow zoom), snap (sudden zoom), shake, tilt. Light: spot, flicker, flash. Screen: lines (speed lines), bars (cinema bars). Over the head: bang (!), ask (?), sweat, anger, love, stars, laugh. Crowd: comments, storm (hearts), combo (laugh counter). In the air: confetti, petals, sparks, smoke. Broken picture: crack, glitch. An empty list keeps the stage still.',
+      'shots move over the picture of the place: pan, pull, closer, rise, cuts, blur, hand (shaky), manga (panels), shade (a shadow appears), whip (whips round), drop (falls down), sway (drifts). cut hides a change of place. card fills the screen before the line, like "three hours later". music and mood stay until the place changes.',
+      `sounds are heard with the line (at most ${STAGING_LIMITS.sounds}, on few lines, with something on stage that makes them): ${STAGE_SOUNDS.join(', ')}.`,
+      `stand says where people are from this line on, until the place changes: ${STAGE_SPOTS.join(', ')}. The back row is smaller and darker, near is right before the viewer, away has left. It also brings on somebody who has not spoken yet. Whoever is not named keeps their place, so set it when people come, go, take sides or turn away, and let it fit the picture: a cook behind the counter, a boss at the head of the table.`,
       'moves send characters around while the line is said: keys from the first to the last moment (at 0-1), x -100 left edge to 100 right edge, y negative is up, size and tilt; the stage fills in between. Someone at x 160 is out of sight. Give 2-6 keys.',
       'voice is how the line is said: tone (one feeling), sound (one sound before the words, on few lines), gap (how soon the next line follows: none cuts in, quick, long), through (radio, phone, hall for an echo, thought). Left out, the voice follows the words, what the speaker does in (brackets) and their face, which is usually best.',
       'own plays effects that were written for this story with put_effect.',

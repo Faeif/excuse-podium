@@ -13,6 +13,7 @@ import {
   VOICE_CLONE_HARD_MAX_SEC,
 } from '../lib/voiceClone.ts'
 import { play } from '../sfx/sfx.ts'
+import { closeMicrophone, openMicrophone } from '../sfx/speakers.ts'
 import { buttonClass } from '../ui/Button.tsx'
 import { Button, Card, Pill } from '../ui/index.ts'
 import { ClonedVoicesList } from './ClonedVoicesList.tsx'
@@ -79,7 +80,7 @@ export function VoiceCloneStudio() {
       rafRef.current = null
     }
     if (streamRef.current) {
-      for (const tr of streamRef.current.getTracks()) tr.stop()
+      closeMicrophone(streamRef.current)
       streamRef.current = null
     }
     if (audioCtxRef.current) {
@@ -133,9 +134,7 @@ export function VoiceCloneStudio() {
       return
     }
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-      })
+      const stream = await openMicrophone()
       streamRef.current = stream
       const mime = pickSupportedAudioMime(
         typeof MediaRecorder !== 'undefined' ? MediaRecorder : undefined,

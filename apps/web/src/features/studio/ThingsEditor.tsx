@@ -1,10 +1,13 @@
 import { thingDefaults } from '@ep/assets'
 import {
   type CreatedScene,
+  canExamine,
   type Hidden,
   ITEM_LIMITS,
   type StoryThing,
+  THING_ACTS,
   THING_LIMITS,
+  type ThingAct,
 } from '@ep/contracts'
 import { freeId, putThing, removeThing } from '@ep/contracts/story-edit'
 import { useState } from 'react'
@@ -102,6 +105,17 @@ function ThingForm({ scene, thing }: { scene: string; thing: StoryThing }) {
         text={`${Math.round(thing.turn ?? 0)}°`}
         onChange={(turn) => set({ turn: turn || undefined }, 'turn')}
       />
+      {canExamine(thing) && (
+        <Choice<ThingAct | ''>
+          label={t('thing.act')}
+          value={thing.act ?? ''}
+          options={[
+            { value: '', label: t('thing.anyAct') },
+            ...THING_ACTS.map((value) => ({ value, label: t(`act.${value}`) })),
+          ]}
+          onPick={(act) => set({ act: act || undefined }, 'act')}
+        />
+      )}
       <div className="flex flex-wrap gap-2">
         <Button
           size="sm"

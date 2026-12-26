@@ -38,8 +38,9 @@ describe('Phase audio mix table (ADR-008)', () => {
       setTargetAtTime: vi.fn(),
       setValueAtTime: vi.fn(),
     })
-    const createGain = () => ({ gain: gainParam(), connect: vi.fn() })
+    const createGain = () => ({ gain: gainParam(), connect: vi.fn(), disconnect: vi.fn() })
     const ctx = {
+      state: 'running',
       currentTime: 1,
       destination: {},
       createGain,
@@ -105,9 +106,10 @@ describe('Phase audio mix table (ADR-008)', () => {
       setValueAtTime: vi.fn(),
     })
     const ctx = {
+      state: 'running',
       currentTime: 1,
       destination: {},
-      createGain: () => ({ gain: gainParam(), connect: vi.fn() }),
+      createGain: () => ({ gain: gainParam(), connect: vi.fn(), disconnect: vi.fn() }),
       createAnalyser: () => ({ connect: vi.fn() }),
       createBufferSource: () => musicSource,
       close: vi.fn().mockResolvedValue(undefined),
