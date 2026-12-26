@@ -570,7 +570,8 @@
             ],
             "effects": [
               {
-                "id": "flash"
+                "id": "flash",
+                "power": "soft"
               }
             ],
             "stand": [

@@ -338,6 +338,21 @@
         },
         {
           "say": {
+            "th": "...ไม่ใช่ถามว่าใครอยากเป็นกองหน้านะ ถามว่าใครป่วย",
+            "en": "...I’m not asking who wants to be striker. I’m asking who’s ill."
+          },
+          "who": "ally-bank",
+          "pose": "facepalm-done",
+          "stage": {
+            "shots": ["cuts"],
+            "voice": {
+              "tone": "whisper",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
             "th": "เจ็ดมือ ไมเกรน ท้องเสีย ตาแดง ปวดหลัง ข้อเท้าแพลง ฟันคุด และไส้ติ่งของคุณ ทั้งหมดอยู่บริษัทเดียวกัน",
             "en": "Seven hands go up. A migraine, a bad stomach, a red eye, a sore back, a sprained ankle, a wisdom tooth, and your appendix. They all work for the same firm."
           },
@@ -1884,6 +1899,18 @@
             "shots": ["pull"],
             "voice": {
               "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในสนามมีคนตะโกนชื่อเล่นกัน แปดชื่อ เก้าชื่อ เขาขยับปากตามทุกชื่อ เขาจำได้หมด",
+            "en": "Out on the pitch they are shouting to each other by nickname, eight of them, nine. His lips move with every one. He knows them all."
+          },
+          "stage": {
+            "shots": ["pan"],
+            "voice": {
               "gap": "long"
             }
           }

@@ -2019,7 +2019,7 @@
         "th": "ลิฟต์ไม่มีสัญญาณ",
         "en": "No signal in the lift"
       },
-      "backdrop": "backdrop.hospital-ward",
+      "backdrop": "backdrop.elevator-inside",
       "lines": [
         {
           "say": {
