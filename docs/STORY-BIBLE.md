@@ -42,6 +42,7 @@ Part two opens only after part one, with an opening for each of its endings. The
 | `s02-wedding-crash-emergency-best-man` | `s10-wedding-envelope-hundred` | |
 | `s08-fake-dentist-son-in-law` | `s10-dentist-floss-lie` | |
 | `s06-temple-monk-fake-medium` | `s10-temple-fair-dart-rig` | |
+| `s08-khaosan-sister-sighting` | `s04-sick-day-football-referee` | |
 
 | Story | Shape | Heart | Object | Leads to |
 |---|---|---|---|---|
