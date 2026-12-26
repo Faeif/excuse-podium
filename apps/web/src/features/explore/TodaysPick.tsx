@@ -71,6 +71,7 @@ export function TodaysPick({
           key={id}
           story={id}
           name={say(item.leadNameTh, item.leadNameEn)}
+          canType={item.speaksFirst !== false}
           onShuffle={onShuffle}
         />
       </div>
@@ -104,17 +105,19 @@ export function TodaysPick({
 function TryAnswer({
   story,
   name,
+  canType,
   onShuffle,
 }: {
   story: string
   name: string
+  canType: boolean
   onShuffle: () => void
 }) {
   const { t } = useTranslation()
   const [, navigate] = useLocation()
   const [text, setText] = useState('')
   const href = `/stories/${story}/play`
-  const keep = () => text.trim() && keepFirstWords(story, text.trim())
+  const keep = () => canType && text.trim() && keepFirstWords(story, text.trim())
   return (
     <form
       onSubmit={(event) => {
@@ -124,14 +127,16 @@ function TryAnswer({
       }}
       className="flex w-full max-w-xl flex-col gap-3"
     >
-      <Input
-        value={text}
-        maxLength={FIRST_WORDS}
-        aria-label={t('pages.explore.tryIt', { name })}
-        placeholder={t('pages.explore.tryIt', { name })}
-        onChange={(event) => setText(event.target.value)}
-        className="min-h-13 text-lead"
-      />
+      {canType && (
+        <Input
+          value={text}
+          maxLength={FIRST_WORDS}
+          aria-label={t('pages.explore.tryIt', { name })}
+          placeholder={t('pages.explore.tryIt', { name })}
+          onChange={(event) => setText(event.target.value)}
+          className="min-h-13 text-lead"
+        />
+      )}
       <div className="flex flex-wrap gap-3">
         <Link
           href={href}

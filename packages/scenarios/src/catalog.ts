@@ -7,9 +7,11 @@ import {
   type CatalogSeasonId,
   type CatalogSeasonMeta,
   type CatalogSummaryItem,
+  type CreatedScene,
   compileCreatedStory,
   PublicCatalogEpisode,
   type PublicEnding,
+  partsOf,
   playMinutes,
 } from '@ep/contracts'
 import { z } from 'zod'
@@ -144,11 +146,29 @@ export function loadSeasonEpisodes(
   return parsed.data
 }
 
+/** What the first question shows on screen, so an answer typed before opening fits it. */
+function openingLine(scene: CreatedScene | undefined): string | undefined {
+  if (!scene) return undefined
+  const last = scene.lines.at(-1)?.say
+  const said = last ? partsOf(last).filter(({ kind }) => kind === 'said') : []
+  const single = said.length === 1 ? said[0]?.text.trim() : undefined
+  if (single && single.length >= 6 && single.length <= 320) return single
+  const prompt = scene.after.kind === 'ask' ? scene.after.prompt.trim() : ''
+  return prompt.length >= 6 && prompt.length <= 320 ? prompt : undefined
+}
+
 /** A play tells its own story, so what the catalogue says about it comes from there. */
 function asWritten(episode: CatalogEpisode): CatalogEpisode {
   const play = playInBoth(episode.id)
   if (!play) return episode
   const { th, en } = play
+  const leadLineTh = openingLine(th.story.scenes[0])
+  const leadLineEn = openingLine(en.story.scenes[0])
+  const [first, ...rest] = episode.chapters
+  const chapters =
+    first && leadLineTh && leadLineEn
+      ? [{ ...first, leadLineTh, leadLineEn }, ...rest]
+      : episode.chapters
   return {
     ...episode,
     titleTh: th.story.title,
@@ -157,6 +177,7 @@ function asWritten(episode: CatalogEpisode): CatalogEpisode {
     hookEn: en.story.synopsis ?? episode.hookEn,
     mood: th.story.mood ?? episode.mood,
     minutes: playMinutes(compileCreatedStory(th.story)),
+    chapters,
   }
 }
 
@@ -204,8 +225,12 @@ export function loadAllCatalogEpisodes(catalogDir = CATALOG_DIR): readonly Catal
 export function toCatalogSummary(ep: CatalogEpisode): CatalogSummaryItem {
   const lead = ep.cast[0]
   const part = partOf(ep.id)
+  const play = playInBoth(ep.id)
+  const firstAfter = play?.th.story.scenes[0]?.after
+  const speaksFirst = !play || (firstAfter?.kind === 'ask' && Boolean(firstAfter.say))
   return {
     ...(part && { part }),
+    speaksFirst,
     id: ep.id,
     episodeNumber: ep.episodeNumber,
     seasonId: ep.seasonId,

@@ -34,8 +34,8 @@
 
 ### 1. ส่งก้อนที่อยู่ใน `feat/stories-next` (ทำก่อน)
 
-- [ ] เล่น 8 เรื่องใหม่ในเบราว์เซอร์ อย่างน้อยเรื่องละรอบ ทั้งจอมือถือและคอม: `s04-exit-interview-fake-offer`, `s09-flood-wfh-hero`, `s10-wedding-envelope-hundred`, `s10-dentist-floss-lie`, `s10-temple-fair-dart-rig`, `s04-sick-day-football-referee`, `s10-fake-sick-leave-ward`, `s04-wfh-beach-boss-same-flight`
-- [ ] เช็กว่าฉากเปิดของตอนต่อ ตรงกับฉากจบของตอนก่อน
+- [x] เล่น 8 เรื่องใหม่ในเบราว์เซอร์ อย่างน้อยเรื่องละรอบ ทั้งจอมือถือและคอม: `s04-exit-interview-fake-offer`, `s09-flood-wfh-hero`, `s10-wedding-envelope-hundred`, `s10-dentist-floss-lie`, `s10-temple-fair-dart-rig`, `s04-sick-day-football-referee`, `s10-fake-sick-leave-ward`, `s04-wfh-beach-boss-same-flight`
+- [x] เช็กว่าฉากเปิดของตอนต่อ ตรงกับฉากจบของตอนก่อน
 - [ ] `make ci` และ `make e2e` แล้วเปิด PR เดียว, merge, deploy staging
 - [ ] เช็กบน staging ว่าแชตกลุ่มในมือถือไม่ขึ้นคำว่า `playerName` อีก (แก้ใน `aiWriter.ts` มีเทสต์แล้ว แต่ยังไม่ได้ลองกับ AI จริง)
 

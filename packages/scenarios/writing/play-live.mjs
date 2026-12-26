@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 
 const R = new URL('../../..', import.meta.url).pathname.replace(/\/$/, '')
-const pw = createRequire(R + '/apps/web/package.json')('@playwright/test')
+const pw = createRequire(`${R}/apps/web/package.json`)('@playwright/test')
 const [, , B, one, two, seed = '3'] = process.argv,
   OUT = process.env.PICTURES ?? '/tmp/play-live',
   t0 = Date.now()
@@ -13,7 +13,7 @@ const rnd = (n) => {
   luck = (luck * 1103515245 + 12345) % 2 ** 31
   return Math.floor((luck / 2 ** 31) * n)
 }
-const say = (...m) => console.log(((Date.now() - t0) / 1000).toFixed(0) + 's', ...m)
+const say = (...m) => console.log(`${((Date.now() - t0) / 1000).toFixed(0)}s`, ...m)
 const play = JSON.parse(readFileSync(`${R}/packages/scenarios/catalog/plays/${two}.json`)),
   openings = (play.th ?? play).follows?.openings ?? play.story?.follows?.openings ?? []
 const b = await pw.chromium.launch(),
@@ -47,7 +47,7 @@ async function run(label, limit = 260) {
     }
     if (await done.isVisible()) {
       await page.waitForTimeout(900)
-      await shot(label + '-end')
+      await shot(`${label}-end`)
       const text = (await page.locator('main').innerText()).replace(/\s+/g, ' ')
       say(label, 'END', text.slice(0, 240))
       return { heard, text }
@@ -61,7 +61,7 @@ async function run(label, limit = 260) {
     if (heard.length < 4) {
       await page.waitForTimeout(1500)
       heard.push((await page.locator('main').innerText()).replace(/\s+/g, ' ').slice(0, 330))
-      if (label === 'two') await shot('two-' + heard.length)
+      if (label === 'two') await shot(`two-${heard.length}`)
     }
     await next.click({ timeout: 4000 }).catch(() => {})
     await page.waitForTimeout(100)
@@ -80,7 +80,7 @@ try {
   await shot('before')
   say('BEFORE', (await page.locator('main').innerText()).replace(/\s+/g, ' ').slice(0, 260))
   await page.goto(`${B}/stories/${one}/play?lang=th`)
-  const first = await run('one')
+  await run('one')
   const reached = await page.evaluate((k) => localStorage.getItem(k), `ep.solo.v1.${one}`)
   say('reached', String(reached).slice(0, 200))
   await page.goto(`${B}/stories/${two}/play?lang=th`)

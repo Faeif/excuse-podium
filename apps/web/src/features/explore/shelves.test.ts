@@ -54,4 +54,17 @@ describe('shelvesOf', () => {
     expect(easy.every(({ difficulty }) => difficulty <= 2)).toBe(true)
     expect(ids(easy).filter((id) => ids(forYou).includes(id) || id === pick?.id)).toEqual([])
   })
+
+  test('todays pick skips locked sequels and stories that cannot be answered by typing first', () => {
+    const first = shelvesOf(catalog, nothing, 7).pick
+    const marked = items.map((item) =>
+      item.id === first?.id
+        ? { ...item, part: { number: 2, after: 's1-0', titleTh: 'ก่อน', titleEn: 'Before' } }
+        : { ...item, speaksFirst: item.id === 's4-9' },
+    )
+    const { pick, forYou, all } = shelvesOf({ ...catalog, items: marked }, nothing, 7)
+    expect(pick?.id).toBe('s4-9')
+    expect(ids(forYou)).not.toContain('s4-9')
+    expect(new Set(ids(all)).size).toBe(items.length)
+  })
 })
