@@ -40,6 +40,7 @@ Part two opens only after part one, with an opening for each of its endings. The
 | `s06-river-spirit-foam-krathong` | `s09-loy-krathong-wish-paper` | |
 | `s04-interview-receptionist-ceo` | `s04-exit-interview-fake-offer` | `s09-flood-wfh-hero` |
 | `s02-wedding-crash-emergency-best-man` | `s10-wedding-envelope-hundred` | |
+| `s08-fake-dentist-son-in-law` | `s10-dentist-floss-lie` | |
 
 | Story | Shape | Heart | Object | Leads to |
 |---|---|---|---|---|
