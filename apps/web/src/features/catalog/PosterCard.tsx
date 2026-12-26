@@ -45,6 +45,11 @@ export function PosterCard({ item, seasonLabel, accent, rank }: PosterCardProps)
           {seasonLabel}
         </span>
       )}
+      {item.part && !rank && (
+        <span className="absolute top-2 right-2 rounded-sm bg-onair px-2 py-0.5 font-display text-caption font-black text-cream italic">
+          {t('parts.number', { ns: 'solo', number: item.part.number })}
+        </span>
+      )}
       {found > 0 && (
         <span className="absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-pill bg-cream px-2 py-0.5 font-display text-caption font-bold text-ink">
           <Sticker id="sticker.star" size="xs" alt={t('endingFound', { ns: 'solo' })} />

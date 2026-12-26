@@ -2,7 +2,7 @@ Read this when choices, meters, conditions or endings are made or repaired.
 
 A choice is only a choice when the player can guess what it risks and is surprised by what it costs.
 
-- **Options pull in different directions.** Not good, neutral, bad, but three things somebody could sensibly want: honest, clever, loyal. Each should please one character and annoy another.
+- **Options pull in different directions.** Not good, neutral, bad, but three things somebody could sensibly want: honest, clever, loyal. Each should please one character and annoy another. `tone` says on the button which kind it is: honest, kind, sweet, playful, bold, risky, dodge, blame, bluff, sneaky or silent. Never give two options of one question the same tone.
 - **Answer every choice.** The very next reply shows that it was heard, even when the road joins again.
 - **Join again, but remember.** Most scenes meet up; `picked` brings an early choice back two scenes later. One such callback does more than three extra scenes.
 - **Meters move visibly.** Starting in the middle, a normal answer moves one by 2 to 4 and a big one by 6 to 8. If the sum of the best answers cannot reach a condition, nobody gets there: add it up.

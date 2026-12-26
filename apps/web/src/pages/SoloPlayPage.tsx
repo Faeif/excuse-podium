@@ -9,6 +9,7 @@ import { FlyingWords } from '../features/solo/FlyingWords.tsx'
 import { NewsBanner } from '../features/solo/NewsBanner.tsx'
 import { MapDialog } from '../features/solo/PlaceMap.tsx'
 import { MyPhone } from '../features/solo/phone/MyPhone.tsx'
+import { Recap } from '../features/solo/Recap.tsx'
 import { lookableIn } from '../features/solo/SearchPlace.tsx'
 import { SoloAnswer } from '../features/solo/SoloAnswer.tsx'
 import { SoloEnding } from '../features/solo/SoloEnding.tsx'
@@ -39,21 +40,30 @@ interface SoloPlayerProps {
   home: string
   /** A creator trying their own unpublished story. */
   isDraft?: boolean
+  /** The ending of the part before that a creator wants to go on from. */
+  after?: string | undefined
 }
 
-export function SoloPlayer({ id, home, isDraft = false }: SoloPlayerProps) {
+export function SoloPlayer({ id, home, isDraft = false, after }: SoloPlayerProps) {
   const { t } = useTranslation('solo')
-  const solo = useSoloGame(id, isDraft)
+  const solo = useSoloGame(id, isDraft, after)
   const { game, restart } = solo
 
   if (game.status === 'playing' || game.status === 'loading') {
     return (
       <>
         <Curtain label={t('loading')} isOpen={game.status === 'playing'} />
-        {game.status === 'playing' && game.turn.asked && (
+        {game.status === 'playing' && game.turn.recap && (
+          <Recap
+            recap={game.turn.recap}
+            backdrop={game.turn.beats[0]?.place.backdrop}
+            onBegin={solo.beginPart}
+          />
+        )}
+        {game.status === 'playing' && !game.turn.recap && game.turn.asked && (
           <Yesterday turn={game.turn} asked={game.turn.asked} onAnswer={solo.answerBefore} />
         )}
-        {game.status === 'playing' && !game.turn.asked && (
+        {game.status === 'playing' && !game.turn.recap && !game.turn.asked && (
           <Playing id={id} home={home} isDraft={isDraft} game={game} solo={solo} />
         )}
       </>
@@ -73,6 +83,11 @@ export function SoloPlayer({ id, home, isDraft = false }: SoloPlayerProps) {
             {t('adultsAsk')}
           </Link>
         )}
+        {game.status === 'locked' && (
+          <Link href={home} className={buttonClass()}>
+            {t('parts.see')}
+          </Link>
+        )}
         {game.status === 'missing' && (
           <Link href={isDraft ? home : '/episodes'} className={buttonClass()}>
             {t(isDraft ? 'draft.back' : 'browse')}
@@ -89,7 +104,7 @@ function Playing({
   isDraft,
   game,
   solo,
-}: Required<SoloPlayerProps> & {
+}: Required<Omit<SoloPlayerProps, 'after'>> & {
   game: Extract<SoloGame, { status: 'playing' }>
   solo: ReturnType<typeof useSoloGame>
 }) {

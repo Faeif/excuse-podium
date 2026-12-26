@@ -76,6 +76,14 @@ function storyDesk(pool: Pool, user: string, origin: string, limitsOf: Limits): 
         )
         return rows[0] ? CreatedStory.parse(rows[0].draft) : null
       }),
+    slugOf: (id) =>
+      asUser(async (db) => {
+        const { rows } = await db.query(
+          'SELECT slug FROM created_stories WHERE id=$1 AND author_id=$2',
+          [id, user],
+        )
+        return rows[0]?.slug ?? null
+      }),
     add: async (story) => {
       const { connectorEdits, stories } = await limitsOf(user)
       return asUser(async (db) => {
@@ -139,6 +147,7 @@ const DEEDS: Record<string, Deed['did']> = {
   read_skill: 'reading',
   play_test: 'testing',
   new_story: 'starting',
+  next_part: 'starting',
   draw_picture: 'making',
   draw_face: 'making',
   film_clip: 'making',

@@ -116,6 +116,9 @@ function StoryRow({ story, onDeleted }: { story: StoryCard; onDeleted: () => voi
               <Button size="sm" variant="secondary" onClick={() => void share()}>
                 {t(link === 'copied' ? 'create:wizard.copiedLink' : 'create:mine.share')}
               </Button>
+              <Link href={`/create/new?partOf=${id}`} className={buttonClass('secondary', 'sm')}>
+                {t('studio:part.write')}
+              </Link>
               <Button size="sm" variant="secondary" onClick={() => setShowsPlays(true)}>
                 {t('studio:plays.open')}
               </Button>

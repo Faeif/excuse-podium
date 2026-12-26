@@ -4,6 +4,7 @@ import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import type { ChatPurse } from './adapters/chatPurse.ts'
 import { createFileStore, type FileStore } from './adapters/fileStore.ts'
+import { storyProgress } from './adapters/storyProgress.ts'
 import { createOrderBook } from './domain/appOrders.ts'
 import { forgetVoice } from './domain/clonedVoices.ts'
 import { createDrawer } from './domain/drawer.ts'
@@ -245,6 +246,7 @@ export function createApp(deps: AppDeps) {
     fetchFn: deps.fetchFn,
     getUserId,
     created: deps.pool && getUserId ? createdStorySource(deps.pool, getUserId) : undefined,
+    progress: deps.pool && storyProgress(deps.pool),
   })
   registerStoryChatRoutes(app, {
     env: deps.env,

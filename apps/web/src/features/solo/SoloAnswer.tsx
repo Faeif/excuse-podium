@@ -1,4 +1,4 @@
-import type { HeldItem, SoloTurnResponse } from '@ep/contracts'
+import type { AnswerTone, HeldItem, SoloTurnResponse } from '@ep/contracts'
 import { motion } from 'motion/react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -17,12 +17,19 @@ import type { PlayedStory } from './soloApi.ts'
 type Answer = Extract<SoloTurnResponse['next'], { kind: 'answer' }>
 type Talk = NonNullable<NonNullable<Answer['say']>['talk']>
 
-const TONE = {
+const TONE: Record<AnswerTone, { edge: string; text: string }> = {
   sweet: { edge: 'border-t-drama', text: 'text-drama' },
   playful: { edge: 'border-t-chaos', text: 'text-chaos' },
   risky: { edge: 'border-t-onair', text: 'text-onair' },
   bold: { edge: 'border-t-saved', text: 'text-saved' },
-} as const
+  honest: { edge: 'border-t-saved', text: 'text-saved' },
+  kind: { edge: 'border-t-drama', text: 'text-drama' },
+  dodge: { edge: 'border-t-logic', text: 'text-logic' },
+  blame: { edge: 'border-t-onair', text: 'text-onair' },
+  bluff: { edge: 'border-t-marquee', text: 'text-marquee' },
+  sneaky: { edge: 'border-t-logic', text: 'text-logic' },
+  silent: { edge: 'border-t-cream', text: 'text-cream-dim' },
+}
 
 interface SoloAnswerProps {
   story: PlayedStory

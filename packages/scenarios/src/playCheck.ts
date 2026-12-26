@@ -54,7 +54,8 @@ const pictures = JSON.parse(
   readFileSync(new URL('../../assets/manifest.json', import.meta.url), 'utf8'),
 ) as object
 
-const linesOf = ({ scenes, endings }: CreatedStory) => [
+const linesOf = ({ scenes, endings, follows }: CreatedStory) => [
+  ...(follows?.openings.flatMap(({ lines }) => lines) ?? []),
   ...scenes.flatMap(({ lines }) => lines),
   ...endings.flatMap(({ lines }) => lines),
 ]
@@ -96,12 +97,14 @@ function wording(story: CreatedStory, locale: Locale): string[] {
 
 function voices({ cast, scenes, endings }: CreatedStory): string[] {
   const { portraits, narrator } = loadStoryVoices()
-  const used = cast.map(({ portrait }) => portraits[portrait]?.voice)
+  const used = cast.map(({ portrait, voice }) => portraits[voice ?? portrait]?.voice)
   const lines = linesOf({ scenes, endings } as CreatedStory)
-  const wrong = cast.filter(({ id, portrait }) => {
+  const wrong = cast.filter(({ id, portrait, voice }) => {
     const said = lines.flatMap(({ who, say }) => (who === id ? say : [])).join(' ')
     const lead = (said.match(MALE) ?? []).length - (said.match(FEMALE) ?? []).length
-    return portraits[portrait]?.gender === 'male' ? lead <= -CLEAR_LEAD : lead >= CLEAR_LEAD
+    return portraits[voice ?? portrait]?.gender === 'male'
+      ? lead <= -CLEAR_LEAD
+      : lead >= CLEAR_LEAD
   })
   return [
     ...(used.includes(undefined) ? ['somebody has no voice'] : []),

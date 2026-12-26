@@ -280,3 +280,60 @@ describe('what lies in a place, and what characters remember', () => {
     expect(next.state.memory?.[0]?.fact).toBe('เรื่องที่ 1')
   })
 })
+
+describe('a story in parts', () => {
+  const second = createdSoloStory(
+    CreatedStory.parse({
+      ...base,
+      follows: {
+        story: 'mums-cake',
+        title: 'เค้กวันเกิดแม่',
+        part: 2,
+        openings: [
+          { ending: 'hug', lines: [{ who: 'mom', say: 'เมื่อวานบอกว่า {lie} ใช่ไหม' }] },
+          { lines: [{ say: 'วันต่อมา' }] },
+        ],
+      },
+    }),
+  )
+  const told = { who: 'mom', ask: 'อธิบายสิ', said: 'แมวหิว' }
+  const memory = [
+    { to: 'mom', fact: 'มีแมว' },
+    { to: 'stranger', fact: 'ไม่ได้อยู่ในตอนนี้' },
+  ]
+  const start = (came?: Parameters<typeof playSoloTurn>[4]) =>
+    playSoloTurn(second, { kind: 'start' }, loadSoloRules(), nobody, came)
+
+  test('opens with what the last ending led to, and quotes what was said there', async () => {
+    const turn = await start({ ending: 'e-hug', title: 'กอดกัน', told, memory })
+    expect(turn.beats.map(({ say }) => say)).toEqual(['เมื่อวานบอกว่า แมวหิว ใช่ไหม', 'เค้กหายไปไหน'])
+    expect(turn.recap).toEqual({ part: 2, title: 'เค้กวันเกิดแม่', ending: 'กอดกัน', said: 'แมวหิว' })
+    expect(turn.state.before).toEqual(told)
+    expect(turn.state.memory).toEqual([{ to: 'mom', fact: 'มีแมว' }])
+  })
+
+  test('opens for everybody else too', async () => {
+    const other = await start({ ending: 'e-dishes', title: 'ล้างจาน' })
+    expect(other.beats[0]?.say).toBe('วันต่อมา')
+    expect((await start()).recap).toBeUndefined()
+  })
+
+  test('keeps the last excuse for the next part, short enough to be quoted', async () => {
+    const { state } = await start()
+    const yard = await playSoloTurn(
+      second,
+      { kind: 'choice', state, option: 0 },
+      loadSoloRules(),
+      nobody,
+    )
+    const text = `แมว${'หิว'.repeat(40)}`
+    const end = await playSoloTurn(
+      second,
+      { kind: 'say', state: yard.state, text },
+      loadSoloRules(),
+      nobody,
+    )
+    expect(end.state.told?.who).toBe('mom')
+    expect([...(end.state.told?.said ?? '')]).toHaveLength(60)
+  })
+})

@@ -14,13 +14,15 @@ import { readSttToken, type SonioxSttSessionConfig } from '../../voice/sonioxCli
 
 const REQUEST_TIMEOUT_MS = 10_000
 
+const Refused = z.object({ error: z.string() })
+
 export type SoloMove = SoloTurnRequest['move']
 
-/** Nothing when this story cannot be played alone, `adults` when it asks how old they are first, `signedOut` when it asks who they are, and `changed` when it is not the story they started. */
+/** Nothing when this story cannot be played alone, `adults` when it asks how old they are first, `signedOut` when it asks who they are, `locked` when the part before comes first, and `changed` when it is not the story they started. */
 export async function sendSoloMove(
   id: string,
   request: SoloTurnRequest,
-): Promise<SoloTurnResponse | 'adults' | 'signedOut' | 'changed' | null> {
+): Promise<SoloTurnResponse | 'adults' | 'signedOut' | 'locked' | 'changed' | null> {
   const response = await fetch(`/api/solo/${encodeURIComponent(id)}`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
@@ -29,7 +31,10 @@ export async function sendSoloMove(
   })
   if (response.status === 404) return null
   if (response.status === 401) return 'signedOut'
-  if (response.status === 403) return 'adults'
+  if (response.status === 403) {
+    const refused = Refused.safeParse(await response.json().catch(() => null))
+    return refused.data?.error === 'PART_LOCKED' ? 'locked' : 'adults'
+  }
   if (response.status === 409) return 'changed'
   if (!response.ok) throw new Error(`solo turn ${response.status}`)
   return SoloTurnResponse.parse(await response.json())

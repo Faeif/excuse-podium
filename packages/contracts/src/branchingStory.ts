@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { ITEM_LIMITS, StoryItem } from './item.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Slug } from './scenario.ts'
-import { Staging } from './staging.ts'
+import { AnswerTone, Staging } from './staging.ts'
 import { StoryThing, THING_LIMITS } from './thing.ts'
 import { CastPose } from './turn.ts'
 
@@ -160,7 +160,7 @@ export const StoryNode = z.discriminatedUnion('kind', [
           Outcome.extend({
             label: Label,
             needs: Condition.optional(),
-            tone: z.enum(['sweet', 'playful', 'risky', 'bold']).optional(),
+            tone: AnswerTone.optional(),
           }),
         )
         .max(4),

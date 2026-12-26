@@ -162,7 +162,18 @@ const CatalogEpisodeBase = z.object({
 export const PublicEnding = CatalogEnding.omit({ kind: true, badgeTh: true, badgeEn: true })
 export type PublicEnding = z.infer<typeof PublicEnding>
 
+/** A story that goes on from another one, and is closed until that one is finished. */
+const CatalogPart = z
+  .object({
+    number: z.number().int().min(2),
+    after: Slug,
+    titleTh: z.string(),
+    titleEn: z.string(),
+  })
+  .strict()
+
 export const PublicCatalogEpisode = CatalogEpisodeBase.extend({
+  part: CatalogPart.optional(),
   endings: z.array(PublicEnding).min(3).max(8),
 }).strict()
 export type PublicCatalogEpisode = z.infer<typeof PublicCatalogEpisode>
@@ -203,6 +214,7 @@ export const CatalogSummaryItem = z
     leadLineEn: cleanSingleLineText(1, 200),
     endingCount: z.number().int().min(1).max(8),
     chapterCount: z.number().int().min(1).max(6),
+    part: CatalogPart.optional(),
   })
   .strict()
 export type CatalogSummaryItem = z.infer<typeof CatalogSummaryItem>

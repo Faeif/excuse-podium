@@ -1,5 +1,5 @@
 import type { Locale } from '@ep/contracts'
-import { type BlankCopy, blankStory } from '@ep/contracts/story-edit'
+import { type BlankCopy, blankStory, nextPartOf } from '@ep/contracts/story-edit'
 import { normalizeLocale } from '@ep/i18n'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -25,7 +25,7 @@ const NEW = 'new'
 /** A story of one's own, a copy of a built-in one, or whatever was left on this device. */
 async function open(
   id: string,
-  copyOf: string | null,
+  { copyOf, partOf }: { copyOf: string | null; partOf: string | null },
   hasIdea: boolean,
   locale: Locale,
   copy: BlankCopy,
@@ -33,8 +33,13 @@ async function open(
   if (id !== NEW) {
     return withUnsaved(await fetchMyStory(id))
   }
-  const left = hasIdea || copyOf ? null : readLocalDraft()
-  if (hasIdea || copyOf || (!left && isAboutAnother(readChat(NEW)))) forgetChat(NEW)
+  const isFresh = hasIdea || copyOf !== null || partOf !== null
+  const left = isFresh ? null : readLocalDraft()
+  if (isFresh || (!left && isAboutAnother(readChat(NEW)))) forgetChat(NEW)
+  if (partOf) {
+    const { draft, slug } = await fetchMyStory(partOf)
+    return { story: nextPartOf(draft, slug, copy), saved: null }
+  }
   if (copyOf) return { story: await copyStory(copyOf, locale), saved: null }
   return { story: left ?? blankStory(locale, copy), saved: null, isBlank: !left }
 }
@@ -43,6 +48,7 @@ export function StudioPage() {
   const { id } = useParams<{ id: string }>()
   const query = new URLSearchParams(useSearch())
   const copyOf = query.get('from')
+  const partOf = query.get('partOf')
   // Kept from the first look at it: once the story has an address, the idea is used up.
   const [idea] = useState(() => (id === NEW && query.has('idea') ? readIdea() : null))
   const { t, i18n } = useTranslation('studio')
@@ -53,7 +59,8 @@ export function StudioPage() {
   const [attempt, setAttempt] = useState(0)
   const added = useRef<string | null>(null)
   const locale = normalizeLocale(i18n.language)
-  const needsAccount = !signedIn && (id !== NEW || copyOf !== null || idea !== null)
+  const needsAccount =
+    !signedIn && (id !== NEW || copyOf !== null || partOf !== null || idea !== null)
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: the language only matters when opening
   useEffect(() => {
@@ -62,7 +69,7 @@ export function StudioPage() {
     let current = true
     setOpening('loading')
     const copy = { scene: t('blank.scene'), lead: t('blank.lead'), meter: t('blank.meter') }
-    open(id, copyOf, idea !== null, locale, copy).then(
+    open(id, { copyOf, partOf }, idea !== null, locale, copy).then(
       (next) => {
         if (!current) return
         forgetIdea()
@@ -73,7 +80,7 @@ export function StudioPage() {
     return () => {
       current = false
     }
-  }, [id, copyOf, isPending, needsAccount, attempt])
+  }, [id, copyOf, partOf, isPending, needsAccount, attempt])
 
   if (needsAccount && !isPending) {
     return (

@@ -1,0 +1,3664 @@
+{
+  "title": {
+    "th": "ทิชชู่ไม่มีก้น",
+    "en": "Tissues Have No Bottom"
+  },
+  "tagline": {
+    "th": "โต๊ะหนึ่งตัว ทิชชู่หนึ่งห่อ ป้าแปดคน กับอาหารเก้าจาน",
+    "en": "One table, one packet of tissues, eight aunties, and nine plates"
+  },
+  "synopsis": {
+    "th": "คุณวางทิชชู่จองโต๊ะไว้เลี้ยงไก่คืนต้น กลับมาเจอป้าแปดคนนั่งเต็ม หัวหน้าแก๊งบอกว่าทิชชู่ไม่มีก้น แล้วห่อที่วางอยู่บนเก้าอี้ตัวที่เก้านั่นของใคร",
+    "en": "You saved a table with tissues to buy Ton his chicken back. Eight aunties are sitting at it. Tissues have no bottom, says their leader. Then whose packet is that on the ninth chair?"
+  },
+  "mood": "laugh",
+  "cast": [
+    {
+      "id": "auntie-ratree",
+      "name": {
+        "th": "ป้าราตรี",
+        "en": "Auntie Ratree"
+      },
+      "portrait": "character.market-auntie",
+      "about": {
+        "th": "ประธานชมรมไทเก๊กสวนหลังห้าง ตัดสินทุกเรื่องในประโยคเดียว",
+        "en": "President of the tai chi club behind the mall. Settles everything in one sentence"
+      },
+      "secret": {
+        "th": "สั่งข้าวเก้าจานทุกเสาร์ ทั้งที่มากันแปดคน",
+        "en": "She orders nine plates every Saturday, though eight of them come"
+      }
+    },
+    {
+      "id": "ton",
+      "name": {
+        "th": "ต้น",
+        "en": "Ton"
+      },
+      "portrait": "cast.dorm-night.ton.neutral",
+      "about": {
+        "th": "รูมเมตหน้าโกรธใจดี พกตะหลิวมาห้าง และพกกระดาษแผ่นหนึ่งที่ไม่ยอมให้ใครดู",
+        "en": "Your roommate with the angry face and the kind heart. Has brought his spatula to the mall, and a sheet of paper nobody may see"
+      },
+      "secret": {
+        "th": "ใบสมัครสอบรอบสี่กรอกครบแล้ว ปิดรับหกโมงเย็นวันนี้",
+        "en": "The form for his fourth try is all filled in. It closes at six today"
+      }
+    },
+    {
+      "id": "jay",
+      "name": {
+        "th": "เจ นักสืบประจำห้อง",
+        "en": "Jay, Room Detective"
+      },
+      "portrait": "cast.dorm-night.jay.neutral",
+      "about": {
+        "th": "พากย์ทุกอย่างเป็นสารคดีอาชญากรรม วันนี้แบกกระเป๋าที่ร้องเหมียวได้",
+        "en": "Narrates life as a crime documentary. Today his backpack meows"
+      },
+      "secret": {
+        "th": "รู้เรื่องใบสมัครของต้นมาสองวันแล้ว ไม่กล้าพูด เพราะรอบก่อนซื้อพลุมาเก้อ",
+        "en": "He has known about Ton’s form for two days and said nothing. Last time he bought the party popper too soon"
+      }
+    },
+    {
+      "id": "somjeed",
+      "name": {
+        "th": "ส้มจี๊ด",
+        "en": "Somjeed"
+      },
+      "portrait": "cast.dorm-night.somjeed.neutral",
+      "about": {
+        "th": "แมวพูดได้ อยู่ในกระเป๋า เพราะห้างนี้ห้ามสัตว์เลี้ยง เธอถือว่าป้ายนั้นไม่ได้หมายถึงเธอ",
+        "en": "A talking cat in a backpack. The mall allows no pets. She does not feel addressed"
+      },
+      "secret": {
+        "th": "ได้กลิ่นยาหม่องเก้าขวด จากป้าแปดคน",
+        "en": "She can smell nine jars of balm on eight aunties"
+      }
+    },
+    {
+      "id": "gossip-captain",
+      "name": {
+        "th": "กัปตัน หลานป้า",
+        "en": "Captain, the Nephew"
+      },
+      "portrait": "cast.classroom-r301.captain-joke.neutral",
+      "about": {
+        "th": "หลานป้าราตรี พากย์ชีวิตคนอื่นเหมือนบอลนัดชิง มีไมค์เป็นตะเกียบ",
+        "en": "Ratree’s nephew. Commentates on other people’s lives like a cup final, into a chopstick"
+      },
+      "secret": {
+        "th": "เป็นคนยกจานที่เก้าไปทิ้งทุกเสาร์ และไม่เคยเล่าให้ใครฟัง",
+        "en": "He is the one who clears away the ninth plate every Saturday. He has never told anybody"
+      }
+    },
+    {
+      "id": "ally-fern",
+      "name": {
+        "th": "เฟิร์น",
+        "en": "Fern"
+      },
+      "portrait": "avatar.f3-scholar",
+      "about": {
+        "th": "แฟนคุณ ใจเย็นกับทุกเรื่องในโลก ยกเว้นแม่",
+        "en": "The one you are going out with. Calm about everything in the world but her mother"
+      },
+      "secret": {
+        "th": "บอกแม่ไว้ว่าคุณเป็นคนไม่เคยเถียงผู้ใหญ่",
+        "en": "She has told her mother that you never argue with your elders"
+      }
+    }
+  ],
+  "meters": [
+    {
+      "id": "grace",
+      "label": {
+        "th": "ป้าราตรีนับถือ",
+        "en": "Auntie Ratree’s respect"
+      },
+      "start": -4,
+      "goal": 6,
+      "look": "trust",
+      "about": {
+        "th": "ขึ้นเมื่อเห็นหัวคนอื่น และพูดตรงๆ",
+        "en": "Rises when you think of others and speak plainly"
+      }
+    },
+    {
+      "id": "stir",
+      "label": {
+        "th": "ทั้งชั้นมุงดู",
+        "en": "The whole floor is watching"
+      },
+      "start": -2,
+      "goal": 6,
+      "look": "crowd",
+      "about": {
+        "th": "ขึ้นเมื่อศึกชิงโต๊ะยิ่งบานปลาย",
+        "en": "Rises when the war for the table gets out of hand"
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "siege",
+      "name": {
+        "th": "ฟู้ดคอร์ท โต๊ะเก้า",
+        "en": "The food court, table nine"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "คุณไปต่อคิวไก่สี่นาที กลับมาถึงโต๊ะเก้า มีป้านั่งอยู่แปดคน ทิชชู่ของคุณกำลังถูกใช้เช็ดช้อน",
+            "en": "You queued for chicken for four minutes. Eight aunties are sitting at table nine. They are wiping their spoons with your tissues."
+          },
+          "stage": {
+            "mood": "clear",
+            "music": "tense",
+            "cut": "wipe",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "auntie-ratree",
+                "spot": "centre"
+              }
+            ],
+            "card": {
+              "th": "เสาร์ 12:04 น.",
+              "en": "Saturday, 12:04"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทิชชู่ไม่มีก้น นั่งไม่ได้จ้ะ",
+            "en": "Tissues have no bottom, dear. They can’t sit."
+          },
+          "who": "auntie-ratree",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "และแล้ว! ผู้ท้าชิงถือบัตรคิวไก่เข้าสู่สนาม! ป้าครับ คนนี้แหละครับ!",
+            "en": "And here we go! The challenger enters the pitch with a chicken ticket! Auntie, this is the one!"
+          },
+          "who": "gossip-captain",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "spot"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "whistle"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            },
+            "moves": [
+              {
+                "who": "gossip-captain",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": -110,
+                    "y": 0,
+                    "size": 100
+                  },
+                  {
+                    "at": 0.35,
+                    "x": -28,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบใส่มือถือ) เหยื่อคือโต๊ะหนึ่งตัว อายุยังน้อย มีเก้าที่นั่ง...",
+            "en": "(whispers into his phone) The victim: one table. Young. Nine seats..."
+          },
+          "who": "jay",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "jay",
+                "spot": "back-left"
+              }
+            ],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เดี๋ยว นี่ก็พากย์เหรอ",
+            "en": "Hang on. You’re a commentator too?"
+          },
+          "who": "gossip-captain",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ],
+            "voice": {
+              "tone": "curious",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สารคดี คนละสาย",
+            "en": "Documentary. A different school."
+          },
+          "who": "jay",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าแปดคนวางช้อนพร้อมกัน เหมือนซ้อมมา",
+          "en": "Eight aunties put down eight spoons at once, as if rehearsed."
+        },
+        "options": [
+          {
+            "id": "tissue-sat",
+            "label": {
+              "th": "ทิชชู่ไม่มีก้น แต่มันมาถึงก่อนนะป้า",
+              "en": "It may have no bottom, but it got here before you did"
+            },
+            "next": "hq",
+            "reply": {
+              "say": {
+                "th": "มาก่อน ไม่ได้แปลว่านั่งเป็นจ้ะ",
+                "en": "Being first is not the same as being seated, dear."
+              },
+              "who": "auntie-ratree",
+              "pose": "neutral"
+            },
+            "change": {
+              "stir": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "sit-please",
+            "label": {
+              "th": "เชิญนั่งเลย ขอทิชชู่คืนสักแผ่นพอ",
+              "en": "Please, stay. I’ll just have one tissue back"
+            },
+            "next": "hq",
+            "reply": {
+              "say": {
+                "th": "(ส่งให้หนึ่งแผ่น) ...แผ่นนี้ยังไม่ได้ใช้",
+                "en": "(hands you one) ...This one is clean."
+              },
+              "who": "auntie-ratree",
+              "pose": "neutral"
+            },
+            "change": {
+              "grace": 2
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "blame-ton",
+            "label": {
+              "th": "คนเฝ้าโต๊ะคือเขา ถามเขาเลย",
+              "en": "He was guarding it. Ask him"
+            },
+            "next": "hq",
+            "reply": {
+              "say": {
+                "th": "เราไปหยิบซอสแป๊บเดียว!",
+                "en": "I went for the sauce! For one second!"
+              },
+              "who": "ton",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "stir": 1,
+              "grace": -1
+            },
+            "tone": "blame"
+          }
+        ],
+        "say": {
+          "to": "auntie-ratree",
+          "believed": {
+            "next": "hq",
+            "reply": {
+              "say": {
+                "th": "พูดจาเข้าท่า... แต่โต๊ะก็ยังไม่คืนนะจ๊ะ",
+                "en": "You talk sense... You’re still not getting the table."
+              },
+              "who": "auntie-ratree",
+              "pose": "neutral"
+            },
+            "change": {
+              "grace": 2
+            }
+          },
+          "doubted": {
+            "next": "hq",
+            "reply": {
+              "say": {
+                "th": "ป้าสอนไทเก๊กมาสิบเอ็ดปี ได้ยินข้ออ้างมาทุกท่าแล้วจ้ะ",
+                "en": "I’ve taught tai chi for eleven years, dear. I know every excuse there is, and its footwork."
+              },
+              "who": "auntie-ratree",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "stir": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "nine-plates",
+          "asset": "prop.receipt",
+          "name": {
+            "th": "ใบสั่งอาหารโต๊ะเก้า",
+            "en": "Table nine’s order"
+          },
+          "x": 23,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "ข้าวมันไก่ไม่หนัง 8 ข้าวมันไก่หนังล้วน 1 รวมเก้าจาน",
+            "en": "Chicken rice, no skin: 8. Chicken rice, all skin: 1. Nine plates in all"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "read"
+        }
+      ]
+    },
+    {
+      "id": "hq",
+      "name": {
+        "th": "กองบัญชาการ หลังถังแยกขยะ",
+        "en": "Headquarters, behind the recycling bins"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "(กางทิชชู่แผ่นสุดท้าย วาดแผนที่) โต๊ะเก้าอยู่ตรงนี้ เราอยู่ตรงนี้ ตรงนี้คราบซอส ไม่เกี่ยว",
+            "en": "(spreads out the last tissue and draws a map) Table nine is here. We are here. This is sauce. Ignore it."
+          },
+          "who": "jay",
+          "pose": "neutral",
+          "stage": {
+            "cut": "page",
+            "mood": "dark",
+            "music": "action",
+            "shots": ["shade"],
+            "stand": [
+              {
+                "who": "jay",
+                "spot": "centre"
+              },
+              {
+                "who": "ton",
+                "spot": "right"
+              },
+              {
+                "who": "somjeed",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "serious"
+            },
+            "card": {
+              "th": "ปฏิบัติการชิงโต๊ะ",
+              "en": "Operation Table Nine"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จากในกระเป๋า) ป้าแปดคน ยาหม่องเก้าขวด... ข้านับจมูก ไม่ได้นับหัว",
+            "en": "(from the backpack) Eight aunties. Nine jars of balm... I count with my nose, not by heads."
+          },
+          "who": "somjeed",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "ask"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ยัดกระดาษแผ่นหนึ่งลงกระเป๋ากางเกง) ช่างโต๊ะเถอะ ยืนกินก็ได้ วันนี้เรารีบ... ไม่ เราไม่ได้รีบ",
+            "en": "(stuffs a sheet of paper into his pocket) Forget the table. Let’s eat standing. I’m in a hurry... No. I’m not in a hurry."
+          },
+          "who": "ton",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ทุกสงครามมีสองทาง ส่งทูต หรือส่งแมว",
+            "en": "There are two ways in every war. Send an envoy, or send the cat."
+          },
+          "who": "jay",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "dramatic"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แผนที่ทิชชู่เริ่มเปื่อย ต้องตัดสินใจเดี๋ยวนี้",
+          "en": "The map is going soggy. Decide now."
+        },
+        "options": [
+          {
+            "id": "envoy",
+            "label": {
+              "th": "ส่งทูต ฉันไปเจรจาเอง ถือธงขาวแผ่นนี้",
+              "en": "Send an envoy. I’ll go, with this for a white flag"
+            },
+            "next": "parley",
+            "reply": {
+              "say": {
+                "th": "นั่นแผนที่ผม!",
+                "en": "That’s my map!"
+              },
+              "who": "jay",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "grace": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "cat-spy",
+            "label": {
+              "th": "ส่งแมว เข้าทางใต้โต๊ะ",
+              "en": "Send the cat. Under the table"
+            },
+            "next": "under",
+            "reply": {
+              "say": {
+                "th": "ค่าเสี่ยงภัย ปลาทูสองตัว... ไม่รวมค่าชุดพราง",
+                "en": "Danger money, two mackerel... Camouflage is extra."
+              },
+              "who": "somjeed",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "stir": 1
+            },
+            "tone": "sneaky"
+          },
+          {
+            "id": "why-hurry",
+            "label": {
+              "th": "ต้น นายรีบไปไหน",
+              "en": "Ton. What’s the hurry?"
+            },
+            "next": "parley",
+            "reply": {
+              "say": {
+                "th": "ไก่ไง ไก่จะเย็น!",
+                "en": "The chicken! It’ll get cold!"
+              },
+              "who": "ton",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "grace": 1
+            },
+            "tone": "kind"
+          }
+        ]
+      }
+    },
+    {
+      "id": "parley",
+      "name": {
+        "th": "โต๊ะเจรจา ซึ่งคือโต๊ะเก้า",
+        "en": "The negotiating table, which is table nine"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "กติกาของโต๊ะเก้า ข้อเดียว ที่เป็นของคนนั่ง ไม่ใช่ของสิ่งของ",
+            "en": "Table nine has one rule. A seat belongs to a person, never to a thing."
+          },
+          "who": "auntie-ratree",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "cut": "wipe",
+            "stand": [
+              {
+                "who": "auntie-ratree",
+                "spot": "centre"
+              },
+              {
+                "who": "gossip-captain",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กติกาเหล็กครับท่านผู้ชม! สิบเอ็ดปีไม่เคยมีใครแหกได้!",
+            "en": "The iron rule, ladies and gentlemen! Unbroken for eleven years!"
+          },
+          "who": "gossip-captain",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "soft"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณนับเก้าอี้ เก้าตัว ป้าแปดคน ตัวที่เก้าไม่มีใครนั่ง บนนั้นมีทิชชู่วางอยู่หนึ่งห่อ ไม่ใช่ของคุณ",
+            "en": "You count the chairs. Nine. Eight aunties. Nobody is in the ninth. On it lies a packet of tissues. It is not yours."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["hand"],
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...มองอะไรจ๊ะ",
+            "en": "...What are you looking at, dear?"
+          },
+          "who": "auntie-ratree",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "fast",
+              "gap": "none"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ทั้งแปดคนเลื่อนถ้วยน้ำจิ้มมาบังเก้าอี้ตัวนั้น",
+          "en": "All eight slide their sauce bowls in front of that chair."
+        },
+        "options": [
+          {
+            "id": "that-has-none",
+            "label": {
+              "th": "ห่อนั้นก็ไม่มีก้นเหมือนกันนะ",
+              "en": "That packet hasn’t got a bottom either"
+            },
+            "next": "queue",
+            "reply": {
+              "say": {
+                "th": "ห่อนั้น... ไม่เหมือนกัน",
+                "en": "That one... is different."
+              },
+              "who": "auntie-ratree",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "stir": 1,
+              "grace": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "saw-nothing",
+            "label": {
+              "th": "(มองเพดาน) ห้างนี้ฝ้าสวยเนอะ",
+              "en": "(looks up) Lovely ceiling they have here"
+            },
+            "next": "queue",
+            "reply": {
+              "say": {
+                "th": "...โกหกไม่เก่ง แต่มีมารยาท",
+                "en": "...A poor liar, but well brought up."
+              },
+              "who": "auntie-ratree",
+              "pose": "neutral"
+            },
+            "change": {
+              "grace": 2
+            },
+            "tone": "silent"
+          },
+          {
+            "id": "rent-it",
+            "label": {
+              "th": "ขอเช่าเก้าอี้ตัวนั้น นาทีละบาท",
+              "en": "Can I rent that chair? One baht a minute"
+            },
+            "next": "queue",
+            "reply": {
+              "say": {
+                "th": "ข้อเสนอสุดช็อก! ป้าหน้าตึงแล้วครับ!",
+                "en": "A shock offer! Auntie’s face has frozen!"
+              },
+              "who": "gossip-captain",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "stir": 2,
+              "grace": -1
+            },
+            "tone": "playful"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "ninth-chair",
+          "asset": "prop.plastic-stool",
+          "name": {
+            "th": "เก้าอี้ตัวที่เก้า",
+            "en": "The ninth chair"
+          },
+          "x": 81,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "เบาะไม่มีฝุ่น มีคนเช็ดให้ทุกเสาร์ ทิชชู่บนนั้นยังไม่แกะ ลายดอกบัว รุ่นที่เลิกขายไปแล้ว",
+            "en": "No dust on it. Somebody wipes it every Saturday. The packet is unopened, with a lotus on it. They stopped making those"
+          },
+          "act": "touch"
+        }
+      ]
+    },
+    {
+      "id": "under",
+      "name": {
+        "th": "ใต้โต๊ะเก้า",
+        "en": "Under table nine"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "ใต้โต๊ะมีรองเท้าผ้าใบแปดคู่ เรียงตรงเหมือนสวนสนาม แมวเดินผ่านไปทีละคู่ อย่างผู้ตรวจพล",
+            "en": "Under the table stand eight pairs of trainers, straight as a parade. The cat walks past them, one by one, like a general."
+          },
+          "stage": {
+            "mood": "dark",
+            "music": "mystery",
+            "cut": "iris",
+            "shots": ["drop"],
+            "stand": [
+              {
+                "who": "somjeed",
+                "spot": "near"
+              }
+            ],
+            "card": {
+              "th": "กล้องแมว",
+              "en": "Cat cam"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) แปดคู่... กับที่ว่างหนึ่งที่ พื้นตรงนั้นสึกกว่าทุกที่",
+            "en": "(whispers) Eight pairs... and one gap. The floor is more worn there than anywhere."
+          },
+          "who": "somjeed",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จากบนโต๊ะ) จานหนังล้วน วางไว้ตรงนั้นแหละ อย่าให้ใครแตะ",
+            "en": "(from above) The one with all the skin, put it there. Nobody touches it."
+          },
+          "who": "auntie-ratree",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "through": "hall"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้า... เจ็ดเสาร์แล้วนะ",
+            "en": "Auntie... That’s seven Saturdays now."
+          },
+          "who": "gossip-captain",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กินข้าวไป",
+            "en": "Eat your rice."
+          },
+          "who": "auntie-ratree",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แมวโผล่ออกมาที่เท้าคุณ มีหนังไก่ติดหนวดหนึ่งชิ้น",
+          "en": "The cat comes out at your feet with a bit of chicken skin on her whiskers."
+        },
+        "options": [
+          {
+            "id": "who-ninth",
+            "label": {
+              "th": "จานที่เก้าเป็นของใคร",
+              "en": "Whose is the ninth plate?"
+            },
+            "next": "queue",
+            "reply": {
+              "say": {
+                "th": "ของคนที่พวกเขาไม่กล้าพูดชื่อ... ข้าไม่คิดเงินนะ ข้อนี้",
+                "en": "Somebody whose name they dare not say... No charge for that one."
+              },
+              "who": "somjeed",
+              "pose": "neutral"
+            },
+            "change": {
+              "grace": 1
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "you-ate",
+            "label": {
+              "th": "แกกินจานที่ห้ามแตะใช่ไหม",
+              "en": "You ate from the plate nobody may touch, didn’t you?"
+            },
+            "next": "queue",
+            "reply": {
+              "say": {
+                "th": "ข้าไม่ได้แตะ... ข้าเลีย",
+                "en": "I did not touch it... I licked."
+              },
+              "who": "somjeed",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "stir": 2
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "queue",
+      "name": {
+        "th": "คิวร้านไก่ทอด",
+        "en": "The chicken queue"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "คิวไก่ยาวไปถึงบันไดเลื่อน ต้นยืนข้างคุณ ไม่พูดอะไร มือไม่ออกจากกระเป๋ากางเกงเลย",
+            "en": "The queue reaches the escalator. Ton stands beside you and says nothing. His hand never leaves his pocket."
+          },
+          "stage": {
+            "mood": "clear",
+            "music": "chill",
+            "cut": "wipe",
+            "shots": ["sway"],
+            "stand": [
+              {
+                "who": "ton",
+                "spot": "centre"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "แกว่า... ถ้าคนเราล้มต่อหน้าคนทั้งสวนอะ เขาควรกลับไปที่เดิมปะ",
+            "en": "Say... somebody falls flat in front of a whole park. Should they ever go back there?"
+          },
+          "who": "ton",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใครล้ม",
+            "en": "Who fell?"
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "curious"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สมมติ",
+            "en": "It’s a “say”."
+          },
+          "who": "ton",
+          "pose": "shocked-rage",
+          "stage": {
+            "voice": {
+              "tone": "fast",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "กระดาษในกระเป๋าเขาโผล่ออกมามุมหนึ่ง คุณเห็นคำว่า \"ครั้งที่ 4\" กับ \"ภายใน 18.00 น.\"",
+            "en": "A corner of the paper sticks out. You can read “4th attempt” and “before 6 PM”."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["hand"],
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "บัตรคิวเบอร์ 88 ตอนนี้เรียกเบอร์ 86",
+          "en": "Your number is 88. They are calling 86."
+        },
+        "options": [
+          {
+            "id": "i-saw",
+            "label": {
+              "th": "หกโมงเย็นวันนี้ใช่ไหม",
+              "en": "It’s six o’clock today, isn’t it?"
+            },
+            "next": "call",
+            "reply": {
+              "say": {
+                "th": "(ยัดกระดาษลึกลงไปอีก) ...อย่าบอกเจ เดี๋ยวมันซื้อพลุ",
+                "en": "(pushes the paper deeper) ...Don’t tell Jay. He’ll buy fireworks."
+              },
+              "who": "ton",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "grace": 1
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "i-would-go",
+            "label": {
+              "th": "ถ้าเป็นฉัน จะกลับไปล้มท่าเดิมให้เนียนกว่าเดิม",
+              "en": "Me? I’d go back and fall again, only better"
+            },
+            "next": "call",
+            "reply": {
+              "say": {
+                "th": "(หลุดขำ) ล้มเนียนนี่มันยังไงวะ",
+                "en": "(laughs in spite of himself) What’s a better fall?"
+              },
+              "who": "ton",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "stir": 1
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "biggest",
+            "label": {
+              "th": "น่องเอาชิ้นใหญ่สุด ใส่ชื่อนาย",
+              "en": "The biggest drumstick. With your name on it"
+            },
+            "next": "call",
+            "reply": {
+              "say": {
+                "th": "...เรากินแต่ปีก",
+                "en": "...I only eat wings."
+              },
+              "who": "ton",
+              "pose": "neutral"
+            },
+            "change": {
+              "grace": 1
+            },
+            "tone": "sweet"
+          }
+        ],
+        "say": {
+          "to": "ton",
+          "believed": {
+            "next": "call",
+            "reply": {
+              "say": {
+                "th": "แกพูดเหมือนมันง่ายอะ... แต่ขอบใจ",
+                "en": "You make it sound easy... Thanks, though."
+              },
+              "who": "ton",
+              "pose": "neutral"
+            },
+            "change": {
+              "grace": 1
+            }
+          },
+          "doubted": {
+            "next": "call",
+            "reply": {
+              "say": {
+                "th": "คนที่บอกว่า \"{lie}\" ไม่มีสิทธิ์สอนใครนะ",
+                "en": "Somebody who says “{lie}” doesn’t get to give advice."
+              },
+              "who": "ton",
+              "pose": "neutral"
+            },
+            "change": {
+              "stir": 1
+            }
+          }
+        }
+      },
+      "things": [
+        {
+          "id": "ton-form",
+          "asset": "prop.exam-paper",
+          "name": {
+            "th": "กระดาษในกระเป๋าต้น",
+            "en": "The paper in Ton’s pocket"
+          },
+          "x": 82,
+          "y": 93,
+          "size": 8,
+          "note": {
+            "th": "ใบสมัครสอบ กรอกครบทุกช่อง เหลือช่องเดียว \"ยืนยันการสมัคร\" มีรอยดินสอกาแล้วลบ กาแล้วลบ",
+            "en": "An exam form. Everything is filled in but the last box, “I confirm”. It has been ticked in pencil and rubbed out, many times"
+          },
+          "as": "paper",
+          "flat": true,
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "call",
+      "name": {
+        "th": "ข้างตู้น้ำ เสียงดังกว่าที่คิด",
+        "en": "By the water cooler, louder than you would like"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "มือถือสั่น เฟิร์น เก้าข้อความรวด ข้อความสุดท้ายมีคำเดียว \"รับ\"",
+            "en": "Your phone buzzes. Fern, nine messages in a row. The last is a single word: “Answer”."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "message"
+              },
+              {
+                "id": "message",
+                "at": 0.15
+              },
+              {
+                "id": "message",
+                "at": 0.3
+              }
+            ],
+            "music": "romantic",
+            "shots": ["closer"],
+            "cut": "none"
+          }
+        },
+        {
+          "say": {
+            "th": "เย็นนี้หกโมงนะ อย่าลืม แม่ทำแกงเอง แม่ไม่เคยทำแกงให้ใคร",
+            "en": "Six o’clock tonight, don’t forget. Mum’s cooking a curry herself. She never cooks for anyone."
+          },
+          "who": "ally-fern",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "fast",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หกโมง...",
+            "en": "Six..."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "mutter",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้อหนึ่ง อย่าเถียงแม่ ข้อสอง อย่าเถียงแม่ ข้อสาม ถ้าแม่ชวนรำไทเก๊ก ให้รำ",
+            "en": "One: don’t argue with Mum. Two: don’t argue with Mum. Three: if she asks you to do tai chi, do it."
+          },
+          "who": "ally-fern",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "serious",
+              "through": "phone"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ข้างหลังคุณ ป้าราตรีลุกขึ้นยืดเส้น ยกแขนช้าๆ เป็นรูปดอกบัว",
+            "en": "Behind you Auntie Ratree gets up to stretch. Slowly, her arms open like a lotus."
+          },
+          "stage": {
+            "effects": [],
+            "shots": ["whip"],
+            "music": "mystery",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เฟิร์นถามว่า \"ตอนนี้อยู่ไหน ทำไมเสียงดัง\"",
+          "en": "“Where are you?” asks Fern. “Why is it so loud?”"
+        },
+        "options": [
+          {
+            "id": "in-war",
+            "label": {
+              "th": "อยู่ในสงคราม กับป้าแปดคน",
+              "en": "At war. With eight aunties"
+            },
+            "next": "duel",
+            "reply": {
+              "say": {
+                "th": "อย่าเถียงผู้ใหญ่นะ! เดี๋ยว... แปดคนเหรอ",
+                "en": "Don’t argue with your elders! Wait... Eight of them?"
+              },
+              "who": "ally-fern",
+              "pose": "neutral"
+            },
+            "change": {
+              "stir": 1
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "at-library",
+            "label": {
+              "th": "ห้องสมุด... ชั้นที่มีคนผัดกะเพรา",
+              "en": "The library... The floor where they fry things"
+            },
+            "next": "duel",
+            "reply": {
+              "say": {
+                "th": "ห้องสมุดไหนเรียกคิวไก่",
+                "en": "What library calls out chicken numbers?"
+              },
+              "who": "ally-fern",
+              "pose": "neutral"
+            },
+            "change": {
+              "stir": 2
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "what-curry",
+            "label": {
+              "th": "แม่ชอบคนแบบไหน",
+              "en": "What kind of person does your mum like?"
+            },
+            "next": "duel",
+            "reply": {
+              "say": {
+                "th": "คนที่เห็นว่าใครไม่มีที่นั่ง... แม่พูดแบบนี้ตลอดเลย",
+                "en": "Somebody who notices who has no seat... She always says that."
+              },
+              "who": "ally-fern",
+              "pose": "neutral"
+            },
+            "change": {
+              "grace": 2
+            },
+            "tone": "sweet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "duel",
+      "name": {
+        "th": "ลานหน้าโต๊ะเก้า",
+        "en": "The arena in front of table nine"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "เอาอย่างนี้ ท่าดอกบัวคลี่ ใครขาตกก่อน คนนั้นยืนกิน",
+            "en": "Let’s settle it. The Opening Lotus. Whoever’s foot comes down first eats standing up."
+          },
+          "who": "auntie-ratree",
+          "pose": "neutral",
+          "stage": {
+            "mood": "evening",
+            "music": "epic",
+            "cut": "blinds",
+            "shots": ["rise"],
+            "stand": [
+              {
+                "who": "auntie-ratree",
+                "spot": "right"
+              },
+              {
+                "who": "gossip-captain",
+                "spot": "back-left"
+              },
+              {
+                "who": "jay",
+                "spot": "back-right"
+              }
+            ],
+            "voice": {
+              "tone": "stern"
+            },
+            "card": {
+              "th": "ศึกดอกบัวคลี่",
+              "en": "The Duel of the Opening Lotus"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฝั่งแดง ป้าราตรี สถิติสี่สิบเจ็ดนาที!",
+            "en": "In the red corner, Auntie Ratree! Personal best: forty-seven minutes!"
+          },
+          "who": "gossip-captain",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "bell"
+              }
+            ],
+            "effects": [
+              {
+                "id": "lines"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ฝั่งน้ำเงิน... เมื่อวานล้มตอนใส่กางเกง",
+            "en": "In the blue corner... somebody who fell over yesterday putting on trousers."
+          },
+          "who": "jay",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขาคุณลอยขึ้น ทั้งฟู้ดคอร์ทกลั้นหายใจ แม้แต่หม้อทอดก็เบาเสียงลง",
+            "en": "Your foot leaves the floor. The whole food court holds its breath. Even the fryers go quiet."
+          },
+          "stage": {
+            "music": "quiet",
+            "effects": [
+              {
+                "id": "freeze"
+              }
+            ],
+            "shots": ["pull"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นิ่งสนิท ไม่หายใจแรง) เจ็ดอาทิตย์ก่อน มีคนเซตรงท่านี้... ล้มกันทั้งแถว",
+            "en": "(perfectly still) Seven weeks ago somebody wobbled just here... The whole row went down."
+          },
+          "who": "auntie-ratree",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ขาคุณสั่น เธอมองข้ามไหล่คุณไป ที่โต๊ะสิบสี่",
+          "en": "Your leg is shaking. She is looking over your shoulder, at table fourteen."
+        },
+        "options": [
+          {
+            "id": "fall-first",
+            "label": {
+              "th": "(วางขาลงก่อน) ป้าชนะ เชิญนั่ง",
+              "en": "(puts the foot down) You win. Please, sit"
+            },
+            "next": "bag",
+            "reply": {
+              "say": {
+                "th": "ป้าเห็นนะ ว่ายังไหวอยู่",
+                "en": "I saw that. You had more in you."
+              },
+              "who": "auntie-ratree",
+              "pose": "neutral"
+            },
+            "change": {
+              "grace": 3
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "talk-fall",
+            "label": {
+              "th": "แล้วคนที่เซ ตอนนี้อยู่ไหน",
+              "en": "The one who wobbled. Where is she now?"
+            },
+            "next": "bag",
+            "reply": {
+              "say": {
+                "th": "(ขาตก) ...ลมมันแรง",
+                "en": "(her foot comes down) ...There was a draught."
+              },
+              "who": "auntie-ratree",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "grace": 1,
+              "stir": 1
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "hop",
+            "label": {
+              "th": "(กระโดดขาเดียว) นี่เรียกท่าดอกบัวหนีน้ำ",
+              "en": "(hopping) This one is called Lotus Flees the Flood"
+            },
+            "next": "bag",
+            "reply": {
+              "say": {
+                "th": "ไม่เคยมีในตำรา! กรรมการงงทั้งสนาม!",
+                "en": "It’s in no book! The referees are baffled!"
+              },
+              "who": "gossip-captain",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "stir": 3
+            },
+            "tone": "playful"
+          }
+        ],
+        "say": {
+          "to": "auntie-ratree",
+          "believed": {
+            "next": "bag",
+            "reply": {
+              "say": {
+                "th": "ปากกับขา ไปทางเดียวกัน หายากนะ",
+                "en": "Your mouth and your legs agree. That’s rare."
+              },
+              "who": "auntie-ratree",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "grace": 2,
+              "stir": 1
+            }
+          },
+          "doubted": {
+            "next": "bag",
+            "reply": {
+              "say": {
+                "th": "พูดมาก ลมออก ขาเลยสั่น",
+                "en": "All that talk lets the air out. That’s why you shake."
+              },
+              "who": "auntie-ratree",
+              "pose": "neutral"
+            },
+            "change": {
+              "stir": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "bag",
+      "name": {
+        "th": "กระเป๋าร้องเหมียว",
+        "en": "The backpack meows"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "เมี้ยว",
+            "en": "Meow."
+          },
+          "who": "somjeed",
+          "pose": "shocked-rage",
+          "stage": {
+            "cut": "none",
+            "music": "tense",
+            "stand": [
+              {
+                "who": "jay",
+                "spot": "centre"
+              },
+              {
+                "who": "somjeed",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "loud",
+              "gap": "none"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คนทั้งชั้นมองกระเป๋า ป้ายเหนือหัวเจเขียนว่า \"งดนำสัตว์เลี้ยงเข้า\" มีรูปแมวด้วย หน้าคล้ายมาก",
+            "en": "The whole floor looks at the bag. The sign above Jay says “No pets”. It has a picture of a cat on it. The likeness is striking."
+          },
+          "stage": {
+            "shots": ["whip"],
+            "sounds": [
+              {
+                "id": "scratch"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสียง... ท้องผมครับ",
+            "en": "That was... my stomach."
+          },
+          "who": "jay",
+          "pose": "shocked-rage",
+          "stage": {
+            "effects": [
+              {
+                "id": "sweat"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(จากในกระเป๋า) ท้องเจ้าไม่เคยพูดจาไพเราะขนาดนั้น",
+            "en": "(from the bag) Your stomach has never been so eloquent."
+          },
+          "who": "somjeed",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้เล่นสำรองลงสนามแล้วครับ! มีหาง!",
+            "en": "A substitution! And she’s got a tail!"
+          },
+          "who": "gossip-captain",
+          "pose": "roast-laugh",
+          "stage": {
+            "sounds": [
+              {
+                "id": "whistle"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-captain",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "excited"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ยามกำลังเดินมาจากทางบันไดเลื่อน",
+          "en": "A guard is coming from the escalator."
+        },
+        "options": [
+          {
+            "id": "under-shawl",
+            "label": {
+              "th": "ป้า... ขอยืมผ้าคลุมไหล่หน่อย",
+              "en": "Auntie... may I borrow your shawl?"
+            },
+            "next": "ninth",
+            "reply": {
+              "say": {
+                "th": "(คลุมให้ทั้งกระเป๋า) หลานป้าเอง เด็กมันขี้ร้อน",
+                "en": "(covers the bag) That’s my grandchild. She doesn’t like the heat."
+              },
+              "who": "auntie-ratree",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "grace": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "she-judge",
+            "label": {
+              "th": "นี่ไม่ใช่สัตว์เลี้ยง นี่ผู้พิพากษา",
+              "en": "That’s no pet. That’s a judge"
+            },
+            "next": "ninth",
+            "reply": {
+              "say": {
+                "th": "เจ้าทาสพูดถูก ครั้งแรกในรอบปี",
+                "en": "My servant is right. For the first time this year."
+              },
+              "who": "somjeed",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "stir": 3
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "it-was-me",
+            "label": {
+              "th": "(ร้องเอง) เมี้ยว... คอแห้งนิดหน่อย",
+              "en": "(meows yourself) Meow... Bit of a dry throat"
+            },
+            "next": "ninth",
+            "reply": {
+              "say": {
+                "th": "...ผมจะจำวันนี้ไว้",
+                "en": "...I’ll remember this day."
+              },
+              "who": "jay",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "stir": 2
+            },
+            "tone": "silent"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ninth",
+      "name": {
+        "th": "จานที่เก้า",
+        "en": "The ninth plate"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "ยามไปแล้ว ป้าทั้งแปดเขยิบให้พวกคุณยืนพิงขอบโต๊ะ จานหนังล้วนยังตั้งอยู่หน้าเก้าอี้ว่าง เย็นแล้ว",
+            "en": "The guard has gone. The aunties move over so that you can lean on the table. The plate with all the skin still stands before the empty chair. It is cold."
+          },
+          "stage": {
+            "mood": "evening",
+            "music": "sad",
+            "shots": ["closer"],
+            "cut": "none",
+            "stand": [
+              {
+                "who": "auntie-ratree",
+                "spot": "right"
+              },
+              {
+                "who": "gossip-captain",
+                "spot": "left"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "(วางตะเกียบ เลิกพากย์) ...เดี๋ยวผมยกไปเก็บครับป้า เหมือนทุกที",
+            "en": "(puts down the chopstick, no commentary) ...I’ll clear it away, Auntie. Same as always."
+          },
+          "who": "gossip-captain",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "อีกห้านาที",
+            "en": "Five more minutes."
+          },
+          "who": "auntie-ratree",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(โผล่หัวจากผ้าคลุม) ยาหม่องขวดที่เก้า... โต๊ะสิบสี่ หลังเมนูอันใหญ่ที่สุดในห้าง",
+            "en": "(puts her head out of the shawl) The ninth jar of balm... Table fourteen. Behind the biggest menu in the building."
+          },
+          "who": "somjeed",
+          "pose": "neutral",
+          "stage": {
+            "effects": [
+              {
+                "id": "idea"
+              }
+            ],
+            "shots": ["pan"],
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "โต๊ะสิบสี่ห่างไปสิบสองก้าว เมนูอันนั้นไม่เคยเปิดหน้าเลยสักหน้า",
+          "en": "Table fourteen is twelve steps away. Not one page of that menu has been turned."
+        },
+        "options": [
+          {
+            "id": "go-fourteen",
+            "label": {
+              "th": "(เดินไปโต๊ะสิบสี่)",
+              "en": "(walk over to table fourteen)"
+            },
+            "next": "fourteen",
+            "reply": {
+              "say": {
+                "th": "...อย่าบอกว่าป้าใช้ให้ไปนะ",
+                "en": "...Don’t say I sent you."
+              },
+              "who": "auntie-ratree",
+              "pose": "neutral"
+            },
+            "change": {
+              "grace": 1
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "whose-seat",
+            "label": {
+              "th": "ป้าเก็บที่ไว้ให้ใคร",
+              "en": "Who are you keeping it for?"
+            },
+            "next": "arrival",
+            "reply": {
+              "say": {
+                "th": "คนที่จองโต๊ะนี้ด้วยทิชชู่มาสิบเอ็ดปี... เช้านี้เห็นห่อของหนู ป้านึกว่าเขากลับมา",
+                "en": "For the one who kept this table with tissues for eleven years... When I saw your packet, I thought she had come back."
+              },
+              "who": "auntie-ratree",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "grace": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "eat-it",
+            "label": {
+              "th": "ถ้าไม่มีคนกิน ขอหนังนะ",
+              "en": "If nobody wants it, can I have the skin?"
+            },
+            "next": "arrival",
+            "reply": {
+              "say": {
+                "th": "(ปัดมือ) อันนี้ห้าม จริงๆ",
+                "en": "(blocks your hand) Not that one. Really."
+              },
+              "who": "gossip-captain",
+              "pose": "shocked-rage"
+            },
+            "change": {
+              "stir": 1,
+              "grace": -2
+            },
+            "tone": "risky"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "club-photo",
+          "asset": "prop.photo-frame",
+          "name": {
+            "th": "รูปในกระเป๋าป้าราตรี",
+            "en": "The picture in Ratree’s bag"
+          },
+          "x": 19,
+          "y": 93,
+          "size": 9,
+          "note": {
+            "th": "ชมรมไทเก๊ก เก้าคน ยืนขาเดียว คนริมสุดกำลังเซ ทุกคนกำลังหัวเราะ รูปนี้ถูกพับ แล้วก็ถูกรีดให้เรียบ",
+            "en": "The tai chi club: nine women on one leg. The one at the end is tipping over. Everybody is laughing. The picture has been folded up, and then smoothed flat again"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "fourteen",
+      "name": {
+        "th": "โต๊ะสิบสี่ หลังเมนู",
+        "en": "Table fourteen, behind the menu"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "หลังเมนูมีป้าตัวเล็กหนึ่งคน แว่นดำอันใหญ่ น้ำเปล่าหนึ่งแก้ว นั่งหลังตรงเหมือนกำลังถูกถ่ายรูป",
+            "en": "Behind the menu sits a small woman in very large sunglasses, with a glass of water. Her back is as straight as if for a photograph."
+          },
+          "stage": {
+            "mood": "memory",
+            "music": "quiet",
+            "shots": ["closer"],
+            "cut": "white",
+            "stand": [
+              {
+                "who": "somjeed",
+                "spot": "left"
+              }
+            ],
+            "card": {
+              "th": "สิบสองก้าว",
+              "en": "Twelve steps"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เจ้าขาวนั่นคือยาหม่อง ข้าคือแมว เราเข้าใจตรงกันแล้ว",
+            "en": "That is balm. I am a cat. We understand each other."
+          },
+          "who": "somjeed",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เธอไม่พูด เธอดึงทิชชู่ลายดอกบัวออกมาหนึ่งแผ่น เขียน แล้วเลื่อนมาให้ \"เขายังโกรธกันอยู่ไหม ที่ป้าทำล้มทั้งแถว\"",
+            "en": "She says nothing. She takes out a tissue with a lotus on it, writes, and slides it across: “Are they still angry that I made them all fall?”"
+          },
+          "stage": {
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "paper"
+              }
+            ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...",
+            "en": "..."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ที่โต๊ะเก้า ป้าราตรีกำลังตักหนังไก่ชิ้นที่สวยที่สุดจากจานตัวเอง ไปใส่จานที่ไม่มีคนกิน",
+            "en": "At table nine, Auntie Ratree is putting the best piece of skin from her own plate on the one nobody eats."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "music": "sad",
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ปากกาอยู่ตรงหน้าคุณ ทิชชู่เหลือที่ว่างอีกครึ่งแผ่น",
+          "en": "The pen lies in front of you. Half of the tissue is still blank."
+        },
+        "options": [
+          {
+            "id": "nine-plates",
+            "label": {
+              "th": "(เขียน) \"เขาสั่งเก้าจานทุกเสาร์\"",
+              "en": "(write) “They order nine plates every Saturday”"
+            },
+            "next": "arrival",
+            "reply": {
+              "say": {
+                "th": "เธออ่านสามรอบ แล้วพับทิชชู่เก็บใส่กระเป๋า ช้ามาก แว่นดำหันไปทางอื่น",
+                "en": "She reads it three times. Then she folds the tissue, very slowly, and puts it away. The sunglasses turn aside."
+              }
+            },
+            "change": {
+              "grace": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "angry-yes",
+            "label": {
+              "th": "(เขียน) \"โกรธ ที่ไม่กลับมา\"",
+              "en": "(write) “Yes. That you haven’t come back”"
+            },
+            "next": "arrival",
+            "reply": {
+              "say": {
+                "th": "ไหล่เล็กๆ นั้นสั่นหนึ่งที จะหัวเราะหรือร้องไห้ คุณไม่แน่ใจ เธอเองก็ไม่แน่ใจ",
+                "en": "The small shoulders shake, once. You cannot tell whether she is laughing or crying. Nor can she."
+              }
+            },
+            "change": {
+              "grace": 1
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "teach-fall",
+            "label": {
+              "th": "(เขียน) \"สอนล้มหน่อย มีคนอยากเรียน\"",
+              "en": "(write) “Teach me to fall. I know someone who needs lessons”"
+            },
+            "next": "arrival",
+            "reply": {
+              "say": {
+                "th": "เธอมองข้ามไหล่คุณ ไปที่หนุ่มถือตะหลิวซึ่งกำลังกำกระดาษแผ่นหนึ่ง แล้วพยักหน้า",
+                "en": "She looks over your shoulder at the young man with the spatula, clutching his sheet of paper. She nods."
+              }
+            },
+            "change": {
+              "grace": 1,
+              "stir": 1
+            },
+            "tone": "playful"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arrival",
+      "name": {
+        "th": "บันไดเลื่อน",
+        "en": "The escalator"
+      },
+      "backdrop": "backdrop.mall-food-court",
+      "lines": [
+        {
+          "say": {
+            "th": "(ลงบันไดเลื่อนมา ถือดอกไม้) มาแล้ว! ขอโทษนะ ประชุมเพิ่งเลิก... แม่",
+            "en": "(coming down the escalator with flowers) Here I am! Sorry, the meeting only just... Mum?"
+          },
+          "who": "ally-fern",
+          "pose": "neutral",
+          "stage": {
+            "mood": "clear",
+            "music": "playful",
+            "cut": "doors",
+            "shots": ["pan"],
+            "voice": {
+              "tone": "happy"
+            },
+            "moves": [
+              {
+                "who": "ally-fern",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 110,
+                    "y": -30,
+                    "size": 90
+                  },
+                  {
+                    "at": 0.4,
+                    "x": 28,
+                    "y": 0,
+                    "size": 100
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "say": {
+            "th": "คุณหันไปดูว่าแม่เฟิร์นอยู่ไหน ป้าราตรีก็หันมาดูว่าแฟนลูกสาวอยู่ไหน แล้วทั้งคู่ก็หยุดหัน",
+            "en": "You turn to see where Fern’s mother is. Auntie Ratree turns to see where her daughter’s sweetheart is. Then you both stop turning."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "freeze"
+              }
+            ],
+            "sounds": [
+              {
+                "id": "scratch"
+              }
+            ],
+            "shots": ["whip"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...คนที่ไม่เคยเถียงผู้ใหญ่",
+            "en": "...The one who never argues with elders."
+          },
+          "who": "auntie-ratree",
+          "pose": "shocked-rage",
+          "stage": {
+            "stand": [
+              {
+                "who": "auntie-ratree",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่คะ คือหนูอธิบายได้... หนูอธิบายไม่ได้ค่ะ",
+            "en": "Mum, I can explain... I can’t explain."
+          },
+          "who": "ally-fern",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พลิกล็อก! พลิกล็อกครั้งใหญ่ของฤดูกาล!",
+            "en": "An upset! The biggest upset of the season!"
+          },
+          "who": "gossip-captain",
+          "pose": "shocked-rage",
+          "stage": {
+            "sounds": [
+              {
+                "id": "drumroll"
+              }
+            ],
+            "effects": [
+              {
+                "id": "comments"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "ป้าแปดคนมองคุณ เฟิร์นมองคุณ ดอกไม้ก็เหมือนจะมองคุณ",
+          "en": "Eight aunties look at you. Fern looks at you. Even the flowers seem to."
+        },
+        "options": [
+          {
+            "id": "proper-hello",
+            "label": {
+              "th": "(ไหว้) เริ่มใหม่ได้ไหม สวัสดี... คนที่แพ้ท่าดอกบัว",
+              "en": "(a proper bow) Can we start again? Hello. I’m the one who lost to the lotus"
+            },
+            "next": "dinner",
+            "reply": {
+              "say": {
+                "th": "(กลั้นยิ้ม) ...แกงมีเก้าที่พอดี ไปบ้านป้าให้หมดนี่แหละ",
+                "en": "(hiding a smile) ...There’s curry for nine. You’re all coming to my house. Now."
+              },
+              "who": "auntie-ratree",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "grace": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "not-argue",
+            "label": {
+              "th": "ไม่ได้เถียง นั่นเรียกเจรจาสันติภาพ",
+              "en": "That wasn’t arguing. Those were peace talks"
+            },
+            "next": "dinner",
+            "reply": {
+              "say": {
+                "th": "เจรจา... โดยมีแมวเป็นอาวุธ ไปต่อกันที่บ้านป้า เดี๋ยวนี้",
+                "en": "Peace talks... with a cat for a weapon. We’ll go on with this at my house. Now."
+              },
+              "who": "auntie-ratree",
+              "pose": "neutral"
+            },
+            "change": {
+              "stir": 2
+            },
+            "tone": "bluff"
+          },
+          {
+            "id": "blame-fern",
+            "label": {
+              "th": "เฟิร์นไม่เคยบอกว่าแม่คุมกองทัพ",
+              "en": "Fern never said her mother has an army"
+            },
+            "next": "dinner",
+            "reply": {
+              "say": {
+                "th": "บอกแล้ว! ข้อหนึ่ง ข้อสอง!",
+                "en": "I did! Rules one and two!"
+              },
+              "who": "ally-fern",
+              "pose": "neutral"
+            },
+            "change": {
+              "stir": 1
+            },
+            "tone": "blame"
+          }
+        ],
+        "say": {
+          "to": "auntie-ratree",
+          "believed": {
+            "next": "dinner",
+            "reply": {
+              "say": {
+                "th": "ปากแบบนี้... เข้าบ้านป้าได้ แต่ถอดรองเท้าก่อน",
+                "en": "With a mouth like that... you may come in. Shoes off."
+              },
+              "who": "auntie-ratree",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "grace": 3
+            }
+          },
+          "doubted": {
+            "next": "dinner",
+            "reply": {
+              "say": {
+                "th": "เดี๋ยวไปแก้ตัวต่อที่บ้าน ป้ามีเวลาทั้งเย็น",
+                "en": "You can go on explaining at my house. I have all evening."
+              },
+              "who": "auntie-ratree",
+              "pose": "neutral"
+            },
+            "change": {
+              "stir": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dinner",
+      "name": {
+        "th": "บ้านป้าราตรี ห้าโมงยี่สิบ",
+        "en": "Auntie Ratree’s house, 5:20 PM"
+      },
+      "backdrop": "backdrop.parents-living-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ห้องรับแขกสำหรับสี่คน มีสิบสองคนกับแมวหนึ่งตัว ทุกคนเข่าชนกัน แกงหม้อเดียว ช้อนไม่พอ",
+            "en": "A living room for four holds twelve people and a cat, all knees. There is one pot of curry and not enough spoons."
+          },
+          "stage": {
+            "mood": "evening",
+            "music": "festival",
+            "cut": "doors",
+            "shots": ["pull"],
+            "stand": [
+              {
+                "who": "auntie-ratree",
+                "spot": "centre"
+              },
+              {
+                "who": "ally-fern",
+                "spot": "left"
+              },
+              {
+                "who": "ton",
+                "spot": "back-right"
+              }
+            ],
+            "card": {
+              "th": "17:20 น.",
+              "en": "5:20 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ใครไม่มีที่นั่ง ยกมือ",
+            "en": "Hands up, who has no seat?"
+          },
+          "who": "auntie-ratree",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "stern"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(นั่งบนโซฟาตัวที่ดีที่สุด) ข้าไม่มีปัญหา",
+            "en": "(on the best chair) I am quite all right."
+          },
+          "who": "somjeed",
+          "pose": "roast-laugh",
+          "stage": {
+            "stand": [
+              {
+                "who": "somjeed",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "calm"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ต้นยกมือ แต่ไม่ได้เรื่องที่นั่ง เขายกดูนาฬิกา แล้วรีบเอาลง",
+            "en": "Ton puts up his hand. It is not about a seat. He is looking at his watch. He puts it down again, quickly."
+          },
+          "stage": {
+            "music": "quiet",
+            "sounds": [
+              {
+                "id": "clock",
+                "power": "soft"
+              }
+            ],
+            "shots": ["hand"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ ไม่ใช้เสียงพากย์) มันปิดหกโมง... ผมรู้มาสองวันแล้ว พูดไม่ออก รอบก่อนผมซื้อพลุ",
+            "en": "(whispers, without the voice) It closes at six... I’ve known for two days. I couldn’t say it. Last time I bought fireworks."
+          },
+          "who": "jay",
+          "pose": "facepalm-done",
+          "stage": {
+            "stand": [
+              {
+                "who": "jay",
+                "spot": "near"
+              }
+            ],
+            "voice": {
+              "tone": "whisper",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "แม่ของแฟนกำลังตักแกงใส่จานคุณ อีกสี่สิบนาทีจะหกโมง",
+          "en": "Your sweetheart’s mother is filling your plate. It is forty minutes to six."
+        },
+        "options": [
+          {
+            "id": "leave-table",
+            "label": {
+              "th": "ป้า ขอลุกจากโต๊ะก่อน เพื่อนมีนัดที่เลื่อนไม่ได้",
+              "en": "Auntie, I have to leave the table. My friend has something that can’t wait"
+            },
+            "next": "cafe",
+            "reply": {
+              "say": {
+                "th": "(หยุดทัพพีกลางอากาศ) ...ลุกจากโต๊ะป้า เพื่อเพื่อน",
+                "en": "(the ladle stops in mid-air) ...You would leave my table for a friend."
+              },
+              "who": "auntie-ratree",
+              "pose": "neutral"
+            },
+            "change": {
+              "grace": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "drag-ton",
+            "label": {
+              "th": "(ลากต้นออกทางครัว) ห้องน้ำไปทางไหน",
+              "en": "(drag Ton out through the kitchen) Where’s the bathroom?"
+            },
+            "next": "cafe",
+            "reply": {
+              "say": {
+                "th": "ทางนั้นมันประตูรั้ว...",
+                "en": "That’s the front gate..."
+              },
+              "who": "ally-fern",
+              "pose": "neutral"
+            },
+            "change": {
+              "stir": 2
+            },
+            "tone": "sneaky"
+          },
+          {
+            "id": "stay-eat",
+            "label": {
+              "th": "(ตักแกงคำแรก) อร่อยมาก...",
+              "en": "(first spoonful) This is so good..."
+            },
+            "next": "stay",
+            "reply": {
+              "say": {
+                "th": "(วางมือลงบนกระเป๋ากางเกง ไม่พูดอะไร)",
+                "en": "(lays his hand on his pocket and says nothing)"
+              },
+              "who": "ton",
+              "pose": "neutral"
+            },
+            "change": {
+              "grace": 1
+            },
+            "tone": "dodge"
+          }
+        ]
+      },
+      "things": [
+        {
+          "id": "nine-bowls",
+          "asset": "prop.photo-frame",
+          "name": {
+            "th": "รูปบนตู้",
+            "en": "The picture on the cabinet"
+          },
+          "x": 77,
+          "y": 93,
+          "size": 11,
+          "note": {
+            "th": "ป้าราตรีกับป้าตัวเล็กใส่แว่นดำ สมัยสาวๆ นั่งเก้าอี้ตัวเดียวกันคนละครึ่ง",
+            "en": "Auntie Ratree and a small woman in sunglasses, long ago, sharing one chair, half each"
+          },
+          "act": "look"
+        }
+      ]
+    },
+    {
+      "id": "cafe",
+      "name": {
+        "th": "ร้านเน็ตหน้าปากซอย ห้าโมงห้าสิบ",
+        "en": "The internet café on the corner, 5:50 PM"
+      },
+      "backdrop": "backdrop.internet-cafe",
+      "lines": [
+        {
+          "say": {
+            "th": "เครื่องว่างเครื่องเดียว คีย์บอร์ดไม่มีตัว ส เด็กข้างๆ กำลังแพ้เกมเสียงดัง ต้นกางใบสมัครบนตัก",
+            "en": "One computer is free. Its S key is missing. The boy next door is losing a game, loudly. Ton spreads the form on his knees."
+          },
+          "stage": {
+            "mood": "neon",
+            "music": "tense",
+            "cut": "static",
+            "sounds": [
+              {
+                "id": "typing"
+              }
+            ],
+            "shots": ["hand"],
+            "stand": [
+              {
+                "who": "ton",
+                "spot": "centre"
+              }
+            ],
+            "card": {
+              "th": "17:50 น.",
+              "en": "5:50 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "สามรอบแล้วนะ แกรู้ปะ รอบแรกแม่เลี้ยงทั้งซอย รอบสองเลี้ยงแค่บ้าน รอบสามเราไม่ได้บอกใคร",
+            "en": "Three times. You know what? The first time, Mum fed the whole street. The second time, just the family. The third time I told nobody."
+          },
+          "who": "ton",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ถ้ารอบสี่ตกอีก เราจะเหลืออะไรให้บอกใครวะ",
+            "en": "If I fail again, what will I have left to tell anybody?"
+          },
+          "who": "ton",
+          "pose": "facepalm-done",
+          "stage": {
+            "music": "sad",
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "หน้าจอถามว่า \"ยืนยันการสมัคร\" มุมจอบอกว่าเหลือเจ็ดนาที",
+            "en": "“Confirm registration?” asks the screen. Seven minutes, says its corner."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "clock"
+              }
+            ],
+            "shots": ["hand"],
+            "effects": [
+              {
+                "id": "pulse"
+              }
+            ]
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เมาส์อยู่ในมือเขา เขาไม่กด และเขาไม่ปล่อย",
+          "en": "The mouse is in his hand. He does not click, and he does not let go."
+        },
+        "options": [
+          {
+            "id": "press-together",
+            "label": {
+              "th": "(วางมือทับ) กดด้วยกัน ตกก็ตกด้วยกัน",
+              "en": "(put your hand on his) We’ll press it together. If you fall, we both do"
+            },
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "(คลิก) ...มือแกมันไก่ทอดนี่หว่า",
+                "en": "(click) ...Your hand smells of fried chicken."
+              },
+              "who": "ton",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "grace": 1
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "ninth-auntie",
+            "label": {
+              "th": "มีป้าคนหนึ่งล้มทั้งแถว ทุกเสาร์เขายังสั่งข้าวไว้ให้",
+              "en": "An auntie once brought the whole row down. They still order her plate every week"
+            },
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "(เงียบไปนาน แล้วคลิก) ...ของเราเอาหนังด้วยนะ",
+                "en": "(a long silence, then: click) ...I’ll have mine with the skin."
+              },
+              "who": "ton",
+              "pose": "neutral"
+            },
+            "change": {
+              "grace": 2
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "your-call",
+            "label": {
+              "th": "ไม่กดก็ได้ แต่ขอให้เป็นนายที่ไม่กด ไม่ใช่นาฬิกา",
+              "en": "You don’t have to. But let it be you who decides, not the clock"
+            },
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "(มองนาฬิกา เหลือสองนาที แล้วคลิก) ...เกลียดเวลาแกพูดถูก",
+                "en": "(looks at the clock, two minutes left: click) ...I hate it when you’re right."
+              },
+              "who": "ton",
+              "pose": "neutral"
+            },
+            "change": {
+              "grace": 1
+            },
+            "tone": "bold"
+          }
+        ],
+        "say": {
+          "to": "ton",
+          "believed": {
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "(คลิก) ...ถ้าตก แกเลี้ยงนะ ถ้าผ่าน แกก็เลี้ยง",
+                "en": "(click) ...If I fail, you’re buying. If I pass, you’re buying too."
+              },
+              "who": "ton",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "grace": 2
+            }
+          },
+          "doubted": {
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "(คลิก) ไม่ได้กดเพราะแกพูดนะ กดเพราะอยากให้แกหยุดพูด",
+                "en": "(click) I didn’t do that because of what you said. I did it so you’d stop saying it."
+              },
+              "who": "ton",
+              "pose": "neutral"
+            },
+            "change": {
+              "stir": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stay",
+      "name": {
+        "th": "โต๊ะแกง หกโมงสามนาที",
+        "en": "The curry, 6:03 PM"
+      },
+      "backdrop": "backdrop.parents-living-room",
+      "lines": [
+        {
+          "say": {
+            "th": "หกโมงสามนาที ต้นหยิบกระดาษออกจากกระเป๋า พับครึ่ง พับอีกครึ่ง แล้วเอารองขาโต๊ะที่โยก",
+            "en": "6:03 PM. Ton takes the paper from his pocket, folds it once, folds it again, and puts it under the table leg that wobbles."
+          },
+          "stage": {
+            "mood": "night",
+            "music": "sad",
+            "shots": ["hand"],
+            "cut": "black",
+            "stand": [
+              {
+                "who": "ton",
+                "spot": "right"
+              },
+              {
+                "who": "auntie-ratree",
+                "spot": "left"
+              }
+            ],
+            "card": {
+              "th": "18:03 น.",
+              "en": "6:03 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...หนู นั่นใบอะไร",
+            "en": "...What was that paper, dear?"
+          },
+          "who": "auntie-ratree",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ไม่มีอะไรครับ โต๊ะมันโยก",
+            "en": "Nothing. The table wobbled."
+          },
+          "who": "ton",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "mutter",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มองเก้าอี้ว่างข้างตัว) ...ป้าก็เคยพูดแบบนั้น เรื่องเก้าอี้",
+            "en": "(looks at the empty chair beside her) ...I said something like that once. About a chair."
+          },
+          "who": "auntie-ratree",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "โต๊ะไม่โยกแล้ว ไม่มีใครตักแกงต่อ",
+          "en": "The table no longer wobbles. Nobody reaches for the curry."
+        },
+        "options": [
+          {
+            "id": "next-round",
+            "label": {
+              "th": "(ดึงกระดาษออกมา คลี่ให้เรียบ) รอบหน้าฉันไปนั่งเฝ้าหน้าจอด้วย",
+              "en": "(pull the paper out and smooth it) Next time I’ll sit in front of that screen with you"
+            },
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "โต๊ะโยกอีกแล้วเนี่ย... เออ รอบหน้า",
+                "en": "Now it’s wobbling again... Fine. Next time."
+              },
+              "who": "ton",
+              "pose": "neutral"
+            },
+            "change": {
+              "grace": 1
+            },
+            "tone": "kind"
+          },
+          {
+            "id": "saw-it",
+            "label": {
+              "th": "ฉันเห็นนาฬิกา แล้วฉันก็ตักแกง",
+              "en": "I saw the clock. And I had some curry"
+            },
+            "next": "door",
+            "reply": {
+              "say": {
+                "th": "...เออ เราก็เห็นว่าแกเห็น",
+                "en": "...Yeah. I saw you see it."
+              },
+              "who": "ton",
+              "pose": "neutral"
+            },
+            "change": {
+              "stir": -1
+            },
+            "tone": "honest"
+          }
+        ]
+      }
+    },
+    {
+      "id": "door",
+      "name": {
+        "th": "หน้าบ้านป้าราตรี ทุ่มครึ่ง",
+        "en": "Auntie Ratree’s doorstep, 7:30 PM"
+      },
+      "backdrop": "backdrop.parents-living-room",
+      "lines": [
+        {
+          "say": {
+            "th": "ทุ่มครึ่ง ป้าทั้งแปดหารองเท้าตัวเองอยู่ หน้าประตูมีรองเท้าเก้าคู่... นับใหม่ แปดคู่",
+            "en": "Half past seven. Eight aunties are looking for their shoes. By the door there are nine pairs... You count again. Eight."
+          },
+          "stage": {
+            "mood": "night",
+            "music": "chill",
+            "cut": "page",
+            "sounds": [
+              {
+                "id": "crickets"
+              }
+            ],
+            "shots": ["sway"],
+            "stand": [
+              {
+                "who": "auntie-ratree",
+                "spot": "centre"
+              },
+              {
+                "who": "ally-fern",
+                "spot": "left"
+              }
+            ],
+            "card": {
+              "th": "19:30 น.",
+              "en": "7:30 PM"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(กระซิบ) แม่ห่อแกงให้กลับบ้านด้วย... แม่ไม่เคยห่อให้ใคร",
+            "en": "(whispers) She packed you some curry to take home... She never does that."
+          },
+          "who": "ally-fern",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "whisper"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เสาร์หน้า เที่ยงตรง โต๊ะเก้า ใครมาช้า ป้าไม่เก็บที่ให้",
+            "en": "Next Saturday. Noon sharp. Table nine. I don’t keep seats for people who are late."
+          },
+          "who": "auntie-ratree",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "stern",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ในมือเธอคือทิชชู่ลายดอกบัว ห่อที่ยังไม่แกะ เธอกำมันแน่นจนพลาสติกลั่น",
+            "en": "In her hand is the packet with the lotus on it, still unopened. She holds it so tightly that the wrapping crackles."
+          },
+          "stage": {
+            "music": "quiet",
+            "shots": ["hand"],
+            "sounds": [
+              {
+                "id": "paper",
+                "power": "soft"
+              }
+            ],
+            "effects": [],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "after": {
+        "kind": "ask",
+        "prompt": {
+          "th": "เธอยังไม่ปิดประตู เหมือนรอให้ใครพูดอะไรสักอย่าง",
+          "en": "She has not shut the door. She seems to be waiting for somebody to say something."
+        },
+        "options": [
+          {
+            "id": "twelve-steps",
+            "label": {
+              "th": "จากโต๊ะเก้าไปโต๊ะสิบสี่ สิบสองก้าวเองนะป้า ฉันนับมาแล้ว",
+              "en": "It’s only twelve steps from table nine to fourteen, Auntie. I counted them"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...ป้ารู้ ป้านับทุกเสาร์",
+                "en": "...I know. I count them every Saturday."
+              },
+              "who": "auntie-ratree",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "grace": 1
+            },
+            "needs": {
+              "meters": [],
+              "picked": ["go-fourteen"]
+            },
+            "tone": "honest"
+          },
+          {
+            "id": "i-will-save",
+            "label": {
+              "th": "เสาร์หน้าฉันมาก่อน จองให้ทั้งเก้าที่ ด้วยก้นตัวเอง",
+              "en": "Next Saturday I’ll come first and keep all nine seats. With my own bottom"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(หัวเราะเสียงดังเป็นครั้งแรกของวัน) ก้นเดียว เก้าที่!",
+                "en": "(laughs out loud for the first time today) One bottom, nine seats!"
+              },
+              "who": "auntie-ratree",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "grace": 2
+            },
+            "tone": "playful"
+          },
+          {
+            "id": "rematch",
+            "label": {
+              "th": "เสาร์หน้าขอล้างตา ท่าดอกบัวหนีน้ำ",
+              "en": "Next Saturday I want a rematch. Lotus Flees the Flood"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "(โผล่จากหลังตู้รองเท้า) ศึกล้างตาครับท่านผู้ชม!",
+                "en": "(pops up from behind the shoes) The rematch, ladies and gentlemen!"
+              },
+              "who": "gossip-captain",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "stir": 2
+            },
+            "tone": "bold"
+          },
+          {
+            "id": "goodnight",
+            "label": {
+              "th": "ขอบคุณสำหรับแกง",
+              "en": "Thank you for the curry"
+            },
+            "next": "finish",
+            "reply": {
+              "say": {
+                "th": "...กลับดีๆ จ้ะ",
+                "en": "...Get home safely, dear."
+              },
+              "who": "auntie-ratree",
+              "pose": "neutral"
+            },
+            "tone": "silent"
+          }
+        ]
+      }
+    }
+  ],
+  "genre": "s10-slice-of-absurd",
+  "cover": {
+    "who": "auntie-ratree",
+    "backdrop": "backdrop.mall-food-court"
+  },
+  "follows": {
+    "story": "dorm-night",
+    "title": {
+      "th": "คดีไก่ทอดชิ้นสุดท้าย",
+      "en": "The Case of the Last Fried Chicken"
+    },
+    "part": 2,
+    "openings": [
+      {
+        "ending": "heat-first",
+        "title": {
+          "th": "อุ่นก่อนนะ",
+          "en": "Heat It First"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "เช้าวันเสาร์ กล่องในตู้เย็นว่างแล้ว บนฝามีลายมือต้นเพิ่มมาหนึ่งบรรทัด \"วันนี้ตาแกเลี้ยง\"",
+              "en": "Saturday morning. The box in the fridge is empty. On its lid Ton has added one line: “Your turn to buy.”"
+            },
+            "stage": {
+              "mood": "dawn",
+              "music": "chill",
+              "shots": ["closer"]
+            }
+          },
+          {
+            "say": {
+              "th": "น่องเอาชิ้นใหญ่สุดในร้านนะ... ไม่ใช่ของเรา ของแก",
+              "en": "Get the biggest drumstick they have... Not for me. For you."
+            },
+            "who": "ton",
+            "pose": "neutral",
+            "stage": {
+              "stand": [
+                {
+                  "who": "ton",
+                  "spot": "right"
+                }
+              ],
+              "voice": {
+                "tone": "mutter",
+                "gap": "long"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "ending": "two-names",
+        "title": {
+          "th": "สองชื่อบนฝากล่อง",
+          "en": "Two Names on the Lid"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "เช้าวันเสาร์ บนตู้เย็นมีรายการแปะไว้ \"ไก่สองกล่อง ชื่อต้น\" ลายมือคุณเอง คุณสัญญาไว้แล้ว",
+              "en": "Saturday morning. There is a list on the fridge: “Two boxes of chicken, Ton’s name on both.” It is your handwriting. You promised."
+            },
+            "stage": {
+              "mood": "dawn",
+              "music": "chill",
+              "shots": ["closer"]
+            }
+          },
+          {
+            "say": {
+              "th": "คนที่บอกว่า \"{lie}\" ยังกล้าให้สัญญาอีกเนอะ... ไปกัน หิวแล้ว",
+              "en": "The person who told me “{lie}” makes promises too, huh... Come on. I’m hungry."
+            },
+            "who": "ton",
+            "pose": "roast-laugh",
+            "stage": {
+              "stand": [
+                {
+                  "who": "ton",
+                  "spot": "right"
+                }
+              ],
+              "voice": {
+                "tone": "playful"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "ending": "cat-court",
+        "title": {
+          "th": "ศาลแมว แผนกคดีตู้เย็น",
+          "en": "Cat Court, Fridge Division"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "เช้าวันเสาร์ คลิปศาลแมวมีคนดูห้าหมื่น คนทั้งห้างหันมองกระเป๋าของเจ กระเป๋าหันกลับไปมองเหมือนกัน",
+              "en": "Saturday morning. Fifty thousand people have seen the cat court. The whole mall is looking at Jay’s backpack. The backpack is looking back."
+            },
+            "stage": {
+              "mood": "dawn",
+              "music": "playful",
+              "shots": ["pan"]
+            }
+          },
+          {
+            "say": {
+              "th": "ลายเซ็น ปลาทูหนึ่งตัว ถ่ายรูปคู่ สองตัว",
+              "en": "An autograph, one mackerel. A picture with me, two."
+            },
+            "who": "somjeed",
+            "pose": "neutral",
+            "stage": {
+              "stand": [
+                {
+                  "who": "somjeed",
+                  "spot": "left"
+                }
+              ],
+              "voice": {
+                "tone": "stern"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "ending": "no-key",
+        "title": {
+          "th": "กุญแจตู้เย็นสี่ดอก",
+          "en": "Four Keys to One Fridge"
+        },
+        "lines": [
+          {
+            "say": {
+              "th": "เช้าวันเสาร์ ตู้เย็นยังล็อกอยู่ คุณไม่มีกุญแจ คุณมีแต่เงินในกระเป๋า กับที่อยู่ร้านไก่",
+              "en": "Saturday morning. The fridge is still locked, and you have no key. What you have is some money and the address of the chicken shop."
+            },
+            "stage": {
+              "mood": "rain",
+              "music": "quiet",
+              "shots": ["closer"]
+            }
+          },
+          {
+            "say": {
+              "th": "...มาทำไม",
+              "en": "...What are you doing here?"
+            },
+            "who": "ton",
+            "pose": "neutral",
+            "stage": {
+              "stand": [
+                {
+                  "who": "ton",
+                  "spot": "back-right"
+                }
+              ],
+              "voice": {
+                "tone": "low",
+                "gap": "long"
+              }
+            }
+          },
+          {
+            "say": {
+              "th": "มาเลี้ยงไก่คืน สองกล่อง",
+              "en": "Buying you your chicken back. Two boxes."
+            },
+            "who": "you",
+            "stage": {
+              "voice": {
+                "tone": "soft",
+                "gap": "long"
+              }
+            }
+          },
+          {
+            "say": {
+              "th": "...กล่องใหญ่นะ",
+              "en": "...Large ones."
+            },
+            "who": "ton",
+            "pose": "neutral",
+            "stage": {
+              "voice": {
+                "tone": "mutter"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "say": {
+              "th": "เช้าวันเสาร์ หลังคดีไก่ทอดปิดไปหนึ่งคืน ไก่ที่กินไปต้องใช้คืน สองกล่อง",
+              "en": "Saturday morning, one night after the case of the fried chicken. What was eaten must be paid back, in two boxes."
+            },
+            "stage": {
+              "mood": "dawn",
+              "music": "chill",
+              "shots": ["closer"]
+            }
+          },
+          {
+            "say": {
+              "th": "ตามมา ก่อนโต๊ะเต็ม",
+              "en": "Come on, before the tables are gone."
+            },
+            "who": "ton",
+            "pose": "neutral",
+            "stage": {
+              "stand": [
+                {
+                  "who": "ton",
+                  "spot": "right"
+                }
+              ],
+              "voice": {
+                "tone": "calm"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "endings": [
+    {
+      "id": "nine-of-nine",
+      "title": {
+        "th": "สิบสองก้าว",
+        "en": "Twelve Steps"
+      },
+      "text": {
+        "th": "เสาร์ถัดมา ป้าราตรีลุกจากโต๊ะเก้า เดินสิบสองก้าว แล้วนั่งลงที่โต๊ะสิบสี่ เธอวางทิชชู่ห่อนั้นลงระหว่างกัน ไม่มีใครพูดขอโทษ ป้าตัวเล็กแกะห่อ แล้วหยิบให้เธอหนึ่งแผ่น สองคนนั่งเก้าอี้ตัวเดียวกันคนละครึ่ง",
+        "en": "The next Saturday, Auntie Ratree gets up from table nine, walks twelve steps and sits down at fourteen. She puts the packet between them. Nobody says sorry. The small woman opens it and hands her one. They share a chair, half each."
+      },
+      "tone": "secret",
+      "lines": [
+        {
+          "say": {
+            "th": "เสาร์ เที่ยงตรง โต๊ะเก้ามีป้าเจ็ดคน ทุกคนแกล้งดูเมนู ไม่มีใครเปิดหน้าไหนเลย",
+            "en": "Saturday, noon. Seven aunties sit at table nine. All of them pretend to read the menu. Nobody turns a page."
+          },
+          "stage": {
+            "mood": "clear",
+            "music": "quiet",
+            "cut": "white",
+            "shots": ["pan"]
+          }
+        },
+        {
+          "say": {
+            "th": "(ยกตะเกียบขึ้นพากย์ อ้าปาก แล้ววางลง)",
+            "en": "(lifts his chopstick, opens his mouth, and puts it down again)"
+          },
+          "who": "gossip-captain",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...ท่านั้นน่ะ ล้มสวยที่สุดในสิบเอ็ดปี",
+            "en": "...That fall. It was the finest in eleven years."
+          },
+          "who": "auntie-ratree",
+          "pose": "neutral",
+          "stage": {
+            "shots": ["closer"],
+            "music": "romantic",
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ยาหม่องเก้าขวด ป้าเก้าคน... คดีปิด ไม่คิดเงิน",
+            "en": "Nine jars of balm. Nine aunties... Case closed. No charge."
+          },
+          "who": "somjeed",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(มือถือสั่น เขาอ่าน แล้วยื่นให้คุณดูทั้งที่มือสั่น) ...สนามสอบอยู่ในตึกนี้ ชั้นบนเรานี่เอง",
+            "en": "(his phone buzzes; he reads, and holds it out to you with a shaking hand) ...The exam. It’s in this building. Right upstairs."
+          },
+          "who": "ton",
+          "pose": "shocked-rage",
+          "stage": {
+            "sounds": [
+              {
+                "id": "message"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["twelve-steps"]
+      },
+      "backdrop": "backdrop.mall-food-court"
+    },
+    {
+      "id": "lotus-pupil",
+      "title": {
+        "th": "ศิษย์คนที่สิบ",
+        "en": "The Tenth Pupil"
+      },
+      "text": {
+        "th": "ตีห้าครึ่งวันอาทิตย์ เสื้อชมรมตัวใหม่แขวนอยู่หน้าประตูห้องคุณ ปักเลขสิบ ป้าราตรียืนรออยู่ข้างล่างพร้อมเก้าอี้พับหนึ่งตัว \"ทิชชู่ไม่มีก้น แต่หนูมี\" เธอบอก แล้วก็ชี้ให้คุณยืน",
+        "en": "Sunday, half past five in the morning. A new club shirt hangs on your door with a number ten on it. Auntie Ratree is waiting downstairs with a folding chair. “Tissues have no bottom,” she says, “but you have.” Then she makes you stand."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "ขาซ้าย",
+            "en": "Left leg."
+          },
+          "who": "auntie-ratree",
+          "pose": "neutral",
+          "stage": {
+            "mood": "dawn",
+            "music": "lullaby",
+            "shots": ["rise"],
+            "voice": {
+              "tone": "calm",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ป้า นี่ตีห้าครึ่ง",
+            "en": "Auntie, it’s half past five."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "sad",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ขาซ้าย ไม่มีนาฬิกาจ้ะ",
+            "en": "A left leg has no clock, dear."
+          },
+          "who": "auntie-ratree",
+          "pose": "roast-laugh",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "คุณยืนขาเดียวได้สี่วินาที ป้าทั้งแปดปรบมือ บนม้านั่งไกลๆ มีเมนูอันใหญ่อันหนึ่งปรบมือด้วย",
+            "en": "You stand on one leg for four seconds. All eight aunties applaud. On a bench far away, a very large menu applauds as well."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "applause",
+                "power": "soft"
+              }
+            ],
+            "shots": ["pull"],
+            "music": "mystery",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "grace",
+            "min": 7
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.temple-courtyard"
+    },
+    {
+      "id": "league",
+      "title": {
+        "th": "ลีกทิชชู่แห่งชาติ",
+        "en": "The National Tissue League"
+      },
+      "text": {
+        "th": "คลิปดังข้ามคืน ห้างตีเส้นสนามรอบโต๊ะเก้า เจกับกัปตันพากย์คู่กันทุกเสาร์ คนหนึ่งสายบอล คนหนึ่งสายฆาตกรรม คุณได้เสื้อเบอร์สิบสี่ ไม่มีใครบอกว่าทำไม และไม่มีใครได้กินข้าวที่โต๊ะนั้นอีกเลย",
+        "en": "The clip goes round overnight. The mall paints a pitch around table nine. Jay and Captain commentate together every Saturday, one as if it were football, the other as if it were murder. You get shirt number fourteen. Nobody says why. And nobody ever eats at that table again."
+      },
+      "tone": "funny",
+      "lines": [
+        {
+          "say": {
+            "th": "เสียบสกัดด้วยถาด! ใบเหลืองครับ!",
+            "en": "A sliding tackle with a tray! That’s a yellow card!"
+          },
+          "who": "gossip-captain",
+          "pose": "roast-laugh",
+          "stage": {
+            "mood": "clear",
+            "music": "action",
+            "sounds": [
+              {
+                "id": "whistle"
+              }
+            ],
+            "stand": [
+              {
+                "who": "gossip-captain",
+                "spot": "left"
+              },
+              {
+                "who": "jay",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "shout"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ผู้ตายคือไข่ต้มครึ่งซีก... มันมีครอบครัว",
+            "en": "The deceased: half a boiled egg... It had a family."
+          },
+          "who": "jay",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "dramatic",
+              "gap": "quick"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "(ใส่ปลอกแขนกัปตันทีม) เก้าคน ขาดหนึ่ง! ใครนั่งโต๊ะสิบสี่อยู่น่ะ ลงสนาม!",
+            "en": "(wearing the armband) We’re one short of nine! You at table fourteen, you’re on!"
+          },
+          "who": "auntie-ratree",
+          "pose": "shocked-rage",
+          "stage": {
+            "shots": ["whip"],
+            "voice": {
+              "tone": "loud"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "เมนูอันใหญ่ค่อยๆ ลดลงมา หนึ่งนิ้ว",
+            "en": "Slowly, the large menu comes down. By an inch."
+          },
+          "stage": {
+            "effects": [
+              {
+                "id": "freeze"
+              }
+            ],
+            "music": "mystery",
+            "shots": ["closer"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [
+          {
+            "id": "stir",
+            "min": 9
+          }
+        ],
+        "picked": []
+      },
+      "backdrop": "backdrop.mall-food-court"
+    },
+    {
+      "id": "standing",
+      "title": {
+        "th": "ยืนกิน",
+        "en": "Eating Standing Up"
+      },
+      "text": {
+        "th": "คุณกับต้นกินไก่กันที่ป้ายรถเมล์ ไม่มีโต๊ะ ไม่มีใครพูด กล่องที่สองยังไม่ได้เปิด ต้นเลื่อนมาให้คุณ ทิชชู่ไม่เหลือสักแผ่น คุณเลยเช็ดมือกับกระดาษที่เขายื่นให้ มันมีรอยพับเท่าขาโต๊ะ ไม่ต้องคลี่ดูก็รู้",
+        "en": "You and Ton eat the chicken at the bus stop. There is no table, and nobody talks. The second box is still shut. Ton pushes it over to you. There are no tissues left, so you wipe your hands on the paper he holds out. It has been folded to the size of a table leg. You need not open it to know what it is."
+      },
+      "tone": "bad",
+      "lines": [
+        {
+          "say": {
+            "th": "น่องของแก",
+            "en": "The drumstick’s yours."
+          },
+          "who": "ton",
+          "pose": "neutral",
+          "stage": {
+            "mood": "rain",
+            "music": "sad",
+            "shots": ["closer"],
+            "stand": [
+              {
+                "who": "ton",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "low",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "นายกินเถอะ",
+            "en": "You have it."
+          },
+          "who": "you",
+          "stage": {
+            "voice": {
+              "tone": "soft",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "...เรากินแต่ปีก แกก็รู้",
+            "en": "...I only eat wings. You know that."
+          },
+          "who": "ton",
+          "pose": "facepalm-done",
+          "stage": {
+            "voice": {
+              "tone": "mutter",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "รถเมล์มา ประตูเปิด มีป้าตัวเล็กใส่แว่นดำลงมาหนึ่งคน เธอมองกระดาษเปื้อนๆ ในมือคุณ แล้วยื่นทิชชู่ลายดอกบัวให้หนึ่งห่อ",
+            "en": "A bus comes. The door opens, and a small woman in large sunglasses gets off. She looks at the greasy paper in your hand, and holds out a packet of tissues with a lotus on it."
+          },
+          "stage": {
+            "sounds": [
+              {
+                "id": "door"
+              }
+            ],
+            "shots": ["pan"],
+            "music": "mystery",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "when": {
+        "meters": [],
+        "picked": ["stay-eat"]
+      },
+      "backdrop": "backdrop.rainy-bus-stop"
+    },
+    {
+      "id": "seat-nine",
+      "title": {
+        "th": "เลขที่นั่งสอบ",
+        "en": "The Seat Number"
+      },
+      "text": {
+        "th": "ใบยืนยันมาถึงตอนสองทุ่ม ต้นไม่ได้ดูวันสอบ เขาดูเลขที่นั่ง เลขเก้า ป้าราตรีถ่ายรูปไปอัดกรอบ แล้วโทรสั่งข้าวไว้ล่วงหน้าให้วันสอบ เก้าจาน เผื่อใครไม่มีที่นั่ง",
+        "en": "The confirmation comes at eight. Ton does not look at the date. He looks at the seat number. Nine. Auntie Ratree has it framed, and orders lunch for the day of the exam in advance: nine plates, in case somebody has no seat."
+      },
+      "tone": "good",
+      "lines": [
+        {
+          "say": {
+            "th": "(ถือถุงใบใหญ่ไว้ข้างหลัง) ผมไม่ได้ซื้ออะไรมานะ",
+            "en": "(with a large bag behind his back) I didn’t buy anything."
+          },
+          "who": "jay",
+          "pose": "neutral",
+          "stage": {
+            "mood": "night",
+            "music": "playful",
+            "stand": [
+              {
+                "who": "jay",
+                "spot": "left"
+              }
+            ],
+            "voice": {
+              "tone": "nervous"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พลุใช่ปะ",
+            "en": "It’s fireworks, isn’t it?"
+          },
+          "who": "ton",
+          "pose": "neutral",
+          "stage": {
+            "stand": [
+              {
+                "who": "ton",
+                "spot": "right"
+              }
+            ],
+            "voice": {
+              "tone": "deadpan",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "พลุสำหรับคนที่กดสมัคร ไม่ใช่คนที่สอบผ่าน ผมถามที่ร้านแล้ว เขาบอกใช้ได้",
+            "en": "They’re for signing up. Not for passing. I asked in the shop. They said that’s allowed."
+          },
+          "who": "jay",
+          "pose": "roast-laugh",
+          "stage": {
+            "effects": [
+              {
+                "id": "sparks"
+              }
+            ],
+            "voice": {
+              "tone": "fast"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ต้นหัวเราะจนต้องนั่งลงกับพื้น แล้วเขาก็พลิกดูใบยืนยันอีกที ข้างหลังมีชื่อผู้คุมสอบ คุณเคยเห็นชื่อนี้ บนฝากล่องแกงที่ถืออยู่",
+            "en": "Ton laughs until he has to sit down on the floor. Then he turns the paper over. There is the name of the examiner. You have seen it before: on the lid of the curry in your hands."
+          },
+          "stage": {
+            "music": "mystery",
+            "shots": ["hand"],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        }
+      ],
+      "backdrop": "backdrop.dorm-lobby"
+    }
+  ],
+  "words": {
+    "must": [
+      {
+        "th": "ทิชชู่",
+        "en": "tissues"
+      },
+      {
+        "th": "เก้าอี้",
+        "en": "chair"
+      },
+      {
+        "th": "แบ่งกัน",
+        "en": "share"
+      },
+      {
+        "th": "ผู้ใหญ่",
+        "en": "elders"
+      },
+      {
+        "th": "ไทเก๊ก",
+        "en": "tai chi"
+      },
+      {
+        "th": "ดอกบัว",
+        "en": "lotus"
+      }
+    ],
+    "banned": [
+      {
+        "th": "แก่",
+        "en": "old lady"
+      },
+      {
+        "th": "จอง",
+        "en": "reserved"
+      },
+      {
+        "th": "มาก่อน",
+        "en": "here first"
+      },
+      {
+        "th": "ขอโทษ",
+        "en": "sorry"
+      },
+      {
+        "th": "ไก่เย็น",
+        "en": "cold chicken"
+      }
+    ]
+  },
+  "rules": {
+    "judge": "ai",
+    "rounds": 3,
+    "strictness": "normal"
+  },
+  "remix": true,
+  "hints": {
+    "nine-of-nine": {
+      "th": "เก้าอี้ตัวที่เก้ามีเจ้าของ เธออยู่ใกล้กว่าที่คิด ลองเดินไปหา แล้วบอกคนที่ควรรู้",
+      "en": "The ninth chair belongs to somebody, and she is nearer than you think. Go to her, and then tell the one who ought to know"
+    },
+    "lotus-pupil": {
+      "th": "คนที่เห็นว่าใครไม่มีที่นั่ง จะมีที่นั่งเสมอ",
+      "en": "Whoever notices who has no seat will always have one"
+    },
+    "league": {
+      "th": "ยิ่งบานปลาย ยิ่งมีคนซื้อตั๋ว",
+      "en": "The further it goes, the more people buy tickets"
+    },
+    "standing": {
+      "th": "เห็นนาฬิกา เห็นกระเป๋ากางเกงเขา แล้วตักแกงต่อ",
+      "en": "See the clock, see his pocket, and have some more curry"
+    },
+    "seat-nine": {
+      "th": "บางนัดสำคัญกว่าแกง แม้จะเป็นแกงของแม่แฟน",
+      "en": "Some appointments matter more than curry, even the curry of your sweetheart’s mother"
+    }
+  },
+  "leadsTo": {
+    "id": "s02-rooftop-mookata-overtime-lie",
+    "line": {
+      "th": "เฟิร์นส่งรูปมาหนึ่งรูป หมูกระทะบนดาดฟ้า จานวางไว้สองที่ ที่หนึ่งเป็นของคนที่บอกว่าติดงานอยู่",
+      "en": "Fern sends a photo: a barbecue on a rooftop, set for two. One of the two said they were stuck at work"
+    }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "ton",
+      "ask": {
+        "th": "เมื่อคืนหายไปไหนมา ไก่เย็นหมดแล้ว",
+        "en": "Where were you last night? The chicken went cold"
+      },
+      "ideas": [
+        {
+          "th": "ช่วยแมวลงจากต้นไม้",
+          "en": "helping a cat out of a tree"
+        },
+        {
+          "th": "นั่งรถเมล์เลยไปสุดสาย",
+          "en": "slept on the bus to the last stop"
+        },
+        {
+          "th": "ติดอยู่ในลิฟต์กับวงดนตรี",
+          "en": "stuck in a lift with a band"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
+}

@@ -77,6 +77,9 @@ export function PublishDialog(props: PublishDialogProps) {
       {state === 'done' && saved ? (
         <>
           <PublishedCard sharePath={`/s/${saved.slug}`} />
+          <Link href={`/create/new?partOf=${saved.id}`} className={buttonClass('secondary', 'lg')}>
+            {t('part.write')}
+          </Link>
           <PenName />
           <ListingRequest storyId={saved.id} />
         </>

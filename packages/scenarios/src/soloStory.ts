@@ -13,6 +13,7 @@ import {
   SoloRules,
   SoloScript,
   StageSoloStory,
+  type StoryFollows,
   StoryGraph,
   type StoryNode,
   type StoryRules,
@@ -36,7 +37,15 @@ export type SoloStory = StoryGraph & {
   /** Whom a stuck player can call. */
   helper?: string
   /** The story to go on to when this one is over. */
-  leadsTo?: { id: string; title: string; line: string }
+  leadsTo?: {
+    id: string
+    title: string
+    line: string
+    part?: number | undefined
+    backdrop?: string | undefined
+  }
+  /** The part before this one, and how this one opens after each of its endings. */
+  follows?: StoryFollows
 }
 
 const STAGES_DIR = fileURLToPath(new URL('../stages', import.meta.url))
@@ -408,20 +417,27 @@ export function getSoloStory(id: string, locale: Locale): SoloStory | null {
   const story = written
     ? compileSoloStory(written.episode, written.script, locale)
     : play
-      ? { ...createdSoloStory(play.story), leadsTo: nextAfter(play, locale) }
+      ? { ...createdSoloStory(play.story), leadsTo: nextAfter(id, play, locale) }
       : mystery && createdSoloStory(mystery)
   if (story) compiled.set(key, story)
   return story
 }
 
-function nextAfter({ leadsTo: { id, line } }: WrittenPlay, locale: Locale) {
+function nextAfter(from: string, { leadsTo: { id, line } }: WrittenPlay, locale: Locale) {
   const next = getCatalogEpisodeById(id)
   if (!next) throw new Error(`nothing to go on to: ${id}`)
-  return { id, line, title: locale === 'th' ? next.titleTh : next.titleEn }
+  const follows = getPlay(id, locale)?.story.follows
+  return {
+    id,
+    line,
+    title: locale === 'th' ? next.titleTh : next.titleEn,
+    ...(follows?.story === from && { part: follows.part }),
+    backdrop: next.chapters[0]?.backdropId,
+  }
 }
 
 export function createdSoloStory(story: CreatedStory): SoloStory {
-  const { words, rules, effects } = story
+  const { words, rules, effects, follows } = story
   const oldLies = story.oldLies
     ?.map((lie) => ({ ...lie, ideas: lie.ideas.filter(Boolean) }))
     .filter(({ ask, ideas }) => ask && ideas.length > 0)
@@ -433,5 +449,6 @@ export function createdSoloStory(story: CreatedStory): SoloStory {
     ...(effects && { effects }),
     ...(oldLies?.length && { oldLies }),
     ...(story.helper && { helper: story.helper }),
+    ...(follows && { follows }),
   }
 }

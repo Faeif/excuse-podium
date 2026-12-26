@@ -24,7 +24,14 @@
     "sweet": "Sweet",
     "playful": "Cheeky",
     "risky": "Risky",
-    "bold": "Bold"
+    "bold": "Bold",
+    "honest": "Honest",
+    "kind": "Kind",
+    "dodge": "Dodge",
+    "blame": "Blame",
+    "bluff": "Bluff",
+    "sneaky": "Sneaky",
+    "silent": "Silent"
   },
   "bonusWords": "Bonus words:",
   "bannedWords": "Don't say:",
@@ -331,5 +338,85 @@
     "unlock": "Use {{name}}",
     "go": "Go in",
     "later": "Hear this out first, then go"
+  },
+  "teller": "Som the cat",
+  "locked": "Finish the part before this one first, then it opens.",
+  "recap": {
+    "before": "Previously",
+    "ended": "Last time ended with",
+    "said": "You said",
+    "begin": "Begin part {{part}}"
+  },
+  "parts": {
+    "heading": "All parts of this story",
+    "number": "Part {{number}}",
+    "done": "Finished",
+    "locked": "Not open yet",
+    "first": "Finish \"{{title}}\" first, then this part opens.",
+    "goFirst": "Play the part before",
+    "see": "See the part before",
+    "play": "Play part {{part}}: {{title}}",
+    "nextStory": "Next story"
+  },
+  "starters": {
+    "heading": "Stuck? Begin like this",
+    "ways": {
+      "story": {
+        "name": "Tell a story",
+        "begin": [
+          "It all started when",
+          "You will not believe it, but just now",
+          "Let me begin at the beginning:"
+        ]
+      },
+      "half": {
+        "name": "Half confess",
+        "begin": ["Fine, I admit that", "It is true that", "I only did one small thing:"]
+      },
+      "blame": {
+        "name": "Blame someone",
+        "begin": [
+          "The one you should ask is",
+          "If anyone is to blame, it is",
+          "It was not me, it was"
+        ]
+      },
+      "back": {
+        "name": "Ask back",
+        "begin": [
+          "Before you say anything, tell me why",
+          "And why does nobody ask how",
+          "What would you have done if"
+        ]
+      },
+      "beg": {
+        "name": "Ask for mercy",
+        "begin": [
+          "Give me one more chance, because",
+          "I was afraid to say it because",
+          "Have a heart, you see,"
+        ]
+      },
+      "deny": {
+        "name": "Deny it",
+        "begin": [
+          "That is impossible, because back then",
+          "You have it all wrong. What really happened is",
+          "I did not do it, and I can prove it:"
+        ]
+      },
+      "witness": {
+        "name": "Call a witness",
+        "begin": ["Somebody saw that", "Ask anyone here, they all know that", "My star witness is"]
+      },
+      "change": {
+        "name": "Change the subject",
+        "begin": [
+          "Wait, did you just hear that",
+          "That reminds me that",
+          "Never mind that. What worries me more is"
+        ]
+      }
+    }
   }
 }

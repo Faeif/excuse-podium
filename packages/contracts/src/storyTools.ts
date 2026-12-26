@@ -9,6 +9,7 @@ import {
   MapPlace,
   OldLie,
   StoryDeal,
+  StoryFollows,
   type StoryLine,
   StoryRules,
   StoryWords,
@@ -277,6 +278,32 @@ export const STORY_TOOLS = {
     run: ({ oldLies: _, ...story }, { lies }) => ({
       ...story,
       ...(lies.length > 0 && { oldLies: lies }),
+    }),
+  }),
+  set_openings: tool({
+    description:
+      'Only for a story that is a later part (it has `follows`): how it opens, before its first scene. One entry for each ending of the part before (ending is its id, as in follows.openings), and one without ending for everybody else. A few lines each: show what that ending led to, so that two players who ended differently wake up in different trouble. {lie} is the last excuse the player made in the part before, in their own words. The list replaces the old one. Read the skill "parts" first.',
+    input: z.object({ openings: StoryFollows.shape.openings }).strict(),
+    target: () => ({ part: 'story', id: 'story' }),
+    refuse: ({ follows, cast }, { openings }) => {
+      if (!follows) return 'this story is not a later part of another one'
+      const known = new Set(['you', ...cast.map(({ id }) => id)])
+      const wrong = openings.flatMap(({ lines }) => lines).find(({ who }) => who && !known.has(who))
+      return wrong && `there is no character "${wrong.who}"`
+    },
+    run: (story, { openings }) => ({
+      ...story,
+      ...(story.follows && {
+        follows: {
+          ...story.follows,
+          openings: openings.map((opening) => {
+            const title = story.follows?.openings.find(
+              ({ ending }) => ending === opening.ending,
+            )?.title
+            return { ...opening, ...(title && { title }) }
+          }),
+        },
+      }),
     }),
   }),
   put_ending: tool({

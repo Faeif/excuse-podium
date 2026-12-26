@@ -15,7 +15,7 @@ import { PAST_LIMITS } from './pastExcuse.ts'
 import { StoryPhone } from './phone.ts'
 import { cleanSingleLineText } from './player.ts'
 import { AssetId, Locale, Slug } from './scenario.ts'
-import { Staging, VoiceStaging } from './staging.ts'
+import { AnswerTone, Staging, VoiceStaging } from './staging.ts'
 import { PlacedThing, THING_LIMITS } from './thing.ts'
 import { CastPose } from './turn.ts'
 
@@ -256,6 +256,8 @@ export const SoloState = z
     memory: z.array(SoloMemory).max(SOLO_MEMORY_LIMITS.entries).optional(),
     pact: SoloPact.optional(),
     before: ToldBefore.optional(),
+    /** The last thing they told somebody, for the next part to quote. */
+    told: ToldBefore.optional(),
     /** Who bets that the player gets away with the next excuse, and who does not. */
     bets: z.record(Slug, z.boolean()).optional(),
     past: PastExcuses,
@@ -274,6 +276,8 @@ export const SoloTurnRequest = z
         .object({
           kind: z.literal('start'),
           draft: z.literal(true).optional(),
+          /** Which ending of the part before a creator wants to try their opening for. */
+          after: Slug.optional(),
           past: PastExcuses,
         })
         .strict(),
@@ -472,6 +476,16 @@ export const SoloTurnResponse = z
     /** What somebody just made a note of, to hold against the player later. */
     noted: SoloMemory.optional(),
     asked: AskedBefore.optional(),
+    /** What happened in the part before, for a player who goes on from there. */
+    recap: z
+      .object({
+        part: z.number().int().min(2),
+        title: z.string(),
+        ending: z.string(),
+        said: z.string().optional(),
+      })
+      .strict()
+      .optional(),
     /** Whom the player can call when they are stuck. */
     helper: Slug.optional(),
     /** What this story leaves out. */
@@ -489,7 +503,7 @@ export const SoloTurnResponse = z
                 .object({
                   index: z.number().int(),
                   label: z.string(),
-                  tone: z.enum(['sweet', 'playful', 'risky', 'bold']).optional(),
+                  tone: AnswerTone.optional(),
                   /** What has to be found in this place first. */
                   missing: z.array(Slug).optional(),
                   /** Which meters this answer moves, by their place in `meters`. Not which way. */
@@ -574,10 +588,26 @@ export const SoloTurnResponse = z
           /** The player may take the story and change it into their own. */
           canRemix: z.literal(true).optional(),
           /** What leads on to another story. */
-          leadsTo: z.object({ id: Slug, title: z.string(), line: z.string() }).strict().optional(),
+          leadsTo: z
+            .object({
+              id: Slug,
+              title: z.string(),
+              line: z.string(),
+              /** The same story goes on. */
+              part: z.number().int().min(2).optional(),
+              backdrop: AssetId.optional(),
+            })
+            .strict()
+            .optional(),
         })
         .strict(),
     ]),
   })
   .strict()
 export type SoloTurnResponse = z.infer<typeof SoloTurnResponse>
+
+/** The endings somebody has reached, by story. */
+export const StoryProgress = z
+  .object({ stories: z.array(z.object({ story: Slug, endings: z.array(Slug) }).strict()) })
+  .strict()
+export type StoryProgress = z.infer<typeof StoryProgress>

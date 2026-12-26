@@ -15,6 +15,7 @@ import { castPortrait, EpisodeBanner } from '../features/episodes/EpisodeCast.ts
 import { ModePills } from '../features/episodes/ModePills.tsx'
 import { RoomSetup } from '../features/room-setup/RoomSetup.tsx'
 import { usePlayModes } from '../features/room-setup/usePlayModes.ts'
+import { PartList } from '../features/solo/PartList.tsx'
 import { SoloPlayLinks } from '../features/solo/SoloPlayLinks.tsx'
 import { readSoloSave, SOLO_ENDINGS } from '../features/solo/soloSave.ts'
 import {
@@ -121,6 +122,7 @@ export function EpisodeDetailPage() {
         </Link>
 
         <EpisodeHero stage={stage} />
+        <PartList storyId={stage.spec.id} />
         <CatalogStandingBar story={stage.spec.id} here={`/episodes/${stage.spec.id}`} />
 
         <CastPersonalities stage={stage} />

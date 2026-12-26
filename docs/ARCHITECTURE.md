@@ -39,7 +39,7 @@ Proxmox VE Private Cloud (VM + Docker Compose / K3s + Tailscale Mesh + Snapshot 
 
 1. **Server-Authoritative FSM (`ADR-004`):**
    - State machine: `LOBBY → EYECATCH → SABOTAGE → PREP → TWIST? → CHALLENGE → SHOWTIME[i] → RUNOFF? → RESULTS → CLOSED`
-   - **Timer Authority:** Cloud Run เป็น stateless scale `0..N` จึงห้ามใช้ `setTimeout()` ใน Hono — ตัวตรวจหมดเวลา phase อยู่ที่ Proxmox worker ผ่าน Redis ZSET (`room:deadlines`) + `SET NX PX` lock เพื่อให้ transition เกิดครั้งเดียวแน่นอน
+   - **Timer Authority:** Cloud Run เป็น stateless scale `0..N` จึงห้ามใช้ `setTimeout()` ใน Hono — ตัวตรวจหมดเวลา phase อยู่ที่ Proxmox worker ผ่าน Redis ZSET (`room:deadlines`) + `SET NX PX` lock โดย worker หลับด้วย `BLPOP` จนถึงกำหนดถัดไป และคนที่ตั้งกำหนดใหม่เป็นคนปลุก (ไม่ถามซ้ำ เพราะ Redis คิดเงินต่อคำสั่ง) เพื่อให้ transition เกิดครั้งเดียวแน่นอน
 2. **Reliable SSE Fan-Out & Reconnect:**
    - Cloud Run ตั้ง HTTP request timeout `3600s` และส่ง `Cache-Control: no-cache, no-transform`, `X-Accel-Buffering: no`, `:ping` ทุก 15 วิ
    - ใช้ **1 shared Redis Pub/Sub subscriber ต่อ 1 Cloud Run instance** กระจายลง `Map<roomCode, Set<stream>>` ในหน่วยความจำ (กัน connection ระเบิดตอน 200 VU)

@@ -255,6 +255,22 @@ export function createdStorySource(
       )
       return { ...kept, basedOn: { slug, title: story.title } }
     },
+    /** The part its creator wrote to go on from here, if it is out. */
+    async nextPart(slug: string) {
+      if (!z.uuid().safeParse(slug).success) return undefined
+      const { rows } = await pool.query(
+        `SELECT slug FROM created_story_versions
+         WHERE story->'follows'->>'story'=$1 AND story ? 'follows'
+           AND author_id=(SELECT author_id FROM created_story_versions WHERE slug=$2 LIMIT 1)
+         ORDER BY version DESC LIMIT 1`,
+        [slug, slug],
+      )
+      const next = rows[0] && (await findPublishedStory(pool, rows[0].slug))
+      if (next?.story.follows?.story !== slug) return undefined
+      const { title, tagline, follows } = next.story
+      const { backdrop } = coverOf(next.story)
+      return { id: rows[0].slug as string, title, line: tagline, part: follows.part, backdrop }
+    },
     recordTurn: (turn: Parameters<typeof recordTurn>[1]) => recordTurn(pool, turn),
     async finishDraft(req: Request, slug: string) {
       const user = await getUserId(req)
@@ -266,7 +282,11 @@ export type CreatedStorySource = ReturnType<typeof createdStorySource>
 
 function toPoster(slug: string, story: CreatedStory, artists: string[]): StoryPoster {
   const { locale, title, tagline, synopsis, mood, cast, endings, remix, adult, basedOn } = story
+  const { follows } = story
   return {
+    ...(follows && {
+      part: { number: follows.part, after: follows.story, title: follows.title },
+    }),
     slug,
     locale,
     title,

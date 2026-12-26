@@ -1,7 +1,14 @@
 import { describe, expect, test } from 'vitest'
 import { z } from 'zod'
+import { CreatedStory } from './createdStory.ts'
 import { findStoryProblems } from './createdStoryCheck.ts'
-import { blankStory, setEndings, stageLine, withoutPicturesOfOthers } from './storyEdit.ts'
+import {
+  blankStory,
+  nextPartOf,
+  setEndings,
+  stageLine,
+  withoutPicturesOfOthers,
+} from './storyEdit.ts'
 import { runStoryTool, STORY_TOOLS } from './storyTools.ts'
 
 const story = blankStory('th', { scene: 'ครัว', lead: 'แม่', meter: 'ความเชื่อ' })
@@ -126,6 +133,30 @@ describe('story tools', () => {
     expect(voiceAfter(undefined, 'character.detective')).toBe('character.detective')
     const lent = withoutPicturesOfOthers({ ...story, cast: [{ ...lead, voice: own }] }, [])
     expect(lent.cast[0]?.voice).toBeUndefined()
+  })
+
+  test('the next part keeps the people and opens after each ending of the part before', () => {
+    const copy = { scene: 'เช้าวันใหม่', lead: 'แม่', meter: 'ความเชื่อ' }
+    const endings = story.endings.map((one) => ({ ...one, title: `จบ ${one.id}` }))
+    const first = { ...story, title: 'เค้กหาย', endings }
+    const next = CreatedStory.parse(nextPartOf(first, 'cake', copy))
+    expect(next.cast).toEqual(story.cast)
+    expect(next.follows).toMatchObject({ story: 'cake', title: 'เค้กหาย', part: 2 })
+    const after = next.follows?.openings.map(({ ending }) => ending)
+    expect(after).toEqual([...story.endings.map(({ id }) => id), undefined])
+    expect(nextPartOf(next, 'cake-2', copy).follows?.part).toBe(3)
+
+    const [ending] = endings
+    const openings = [
+      { ending: ending?.id, lines: [{ who: story.cast[0]?.id, say: 'ไหนว่า {lie}' }] },
+      { lines: [{ say: 'เช้าวันต่อมา' }] },
+    ]
+    const written = runStoryTool(next, 'set_openings', { openings }, limits)
+    if (!written.ok) throw new Error(written.why)
+    expect(written.story.follows?.openings[0]).toMatchObject({ title: ending?.title })
+    expect(runStoryTool(story, 'set_openings', { openings }, limits).ok).toBe(false)
+    const stranger = [{ lines: [{ who: 'nobody', say: 'หวัดดี' }] }]
+    expect(runStoryTool(next, 'set_openings', { openings: stranger }, limits).ok).toBe(false)
   })
 
   test('old lies are asked by somebody in the story, and quoted only once they were told', () => {

@@ -11,6 +11,7 @@ import { Hono } from 'hono'
 import { Pool } from 'pg'
 import { afterAll, beforeAll, describe, expect, test } from 'vitest'
 import { withUserScope } from '../src/adapters/postgres.ts'
+import { storyProgress } from '../src/adapters/storyProgress.ts'
 import { runMigrations } from '../src/db/migrate.ts'
 import { parseApiEnv } from '../src/lib/env.ts'
 import { AppError } from '../src/lib/errors.ts'
@@ -96,6 +97,7 @@ describe.skipIf(!local)('stories people make', () => {
     }),
     getUserId,
     created: createdStorySource(pool, getUserId),
+    progress: storyProgress(pool),
   })
   const call = (
     user: string,
@@ -343,5 +345,37 @@ describe.skipIf(!local)('stories people make', () => {
     await publish(id)
     await deleteAllUserAccountData(pool, owner)
     expect((await call('', 'GET', `shared-stories/${slug}`)).status).toBe(404)
+  })
+
+  test('a part stays closed until the one before it is finished, on any device', async () => {
+    const first = await save()
+    await playDraft(first.slug)
+    expect((await publish(first.id)).status).toBe(200)
+    const follows = {
+      story: first.slug,
+      title: first.draft.title,
+      part: 2,
+      openings: [{ ending: 'end', lines: [{ who: 'mom', say: 'เมื่อวานล้างจานหมดหรือยัง' }] }],
+    }
+    const second = await save({ ...story('เค้กชิ้นที่สอง'), follows })
+    await playDraft(second.slug)
+    expect((await publish(second.id)).status).toBe(200)
+
+    const start = { kind: 'start' }
+    const locked = await turn(other, second.slug, start)
+    expect([locked.status, locked.body.error]).toEqual([403, 'PART_LOCKED'])
+
+    const { state } = SoloTurnResponse.parse((await turn(other, first.slug, start)).body)
+    await turn(other, first.slug, { kind: 'choice', state, option: 0 })
+    const open = await turn(other, second.slug, start)
+    expect(open.body.beats[0].say).toBe('เมื่อวานล้างจานหมดหรือยัง')
+    expect(open.body.recap).toMatchObject({ part: 2, ending: 'จบ' })
+
+    const again = SoloTurnResponse.parse((await turn(other, first.slug, start)).body)
+    const end = await turn(other, first.slug, { kind: 'choice', state: again.state, option: 0 })
+    expect(end.body.next.leadsTo).toMatchObject({ id: second.slug, part: 2 })
+
+    const mine = await call(other, 'GET', 'solo-progress')
+    expect((await mine.json()).stories).toContainEqual({ story: first.slug, endings: ['e-end'] })
   })
 })

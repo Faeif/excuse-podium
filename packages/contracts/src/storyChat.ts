@@ -35,6 +35,7 @@ export type ChatMode = z.infer<typeof ChatMode>
 export const SKILL_IDS = [
   'first-story',
   'comebacks',
+  'parts',
   'comedy',
   'thai-talk',
   'branches',

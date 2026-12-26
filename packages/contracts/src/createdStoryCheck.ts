@@ -3,6 +3,7 @@ import {
   type CreatedStory,
   FINISH,
   isOpen,
+  openingsOf,
   optionsOf,
   type StoryCondition,
   type StoryDeal,
@@ -159,6 +160,9 @@ function unknownNames(story: CreatedStory): StoryProblem[] {
     ...(story.oldLies ?? []).filter(({ who }) => who === 'you' || !cast.has(who)),
     ...story.scenes.filter((scene) => !isFine(scene)),
     ...story.endings.filter((ending) => !speaks(ending.lines) || !knows(ending.when)),
+    ...openingsOf(story)
+      .filter(({ lines }) => !speaks(lines))
+      .map(() => ({ id: 'story' })),
     ...(story.map ?? [])
       .filter(({ scene, needs }) => !story.scenes.some(({ id }) => id === scene) || !knows(needs))
       .map(({ scene }) => ({ id: scene })),
@@ -225,11 +229,21 @@ function earlyLies(story: CreatedStory): StoryProblem[] {
   return [
     ...story.scenes.filter((scene) => {
       const first = quotes([...scene.lines.map(({ say }) => say), ...wordsOf(scene)])
-      return isAsked ? opening.has(scene.id) && first : quotes(heardIn(scene).map(({ say }) => say))
+      // Who comes from the part before has told something already.
+      return isAsked
+        ? !story.follows && opening.has(scene.id) && first
+        : quotes(heardIn(scene).map(({ say }) => say))
     }),
     ...(isAsked
       ? []
-      : story.endings.filter(({ text, lines }) => quotes([text, ...lines.map(({ say }) => say)]))),
+      : [
+          ...story.endings.filter(({ text, lines }) =>
+            quotes([text, ...lines.map(({ say }) => say)]),
+          ),
+          ...openingsOf(story)
+            .filter(({ lines }) => quotes(lines.map(({ say }) => say)))
+            .map(() => ({ id: 'story' })),
+        ]),
   ].map(({ id }) => ({ code: 'lie-not-told' as const, at: id }))
 }
 
@@ -238,7 +252,10 @@ export function findStoryProblems(story: CreatedStory): StoryProblem[] {
   const { cast, meters, words, rules, scenes } = story
   const hasTalk = scenes.some(({ after }) => after.kind === 'ask' && after.say)
   return [
-    ...(story.title && story.tagline && [...words.must, ...words.banned].every(Boolean)
+    ...(story.title &&
+    story.tagline &&
+    [...words.must, ...words.banned].every(Boolean) &&
+    openingsOf(story).every(({ lines }) => lines.every(({ say }) => say))
       ? []
       : [{ code: 'empty-text' as const, at: 'story' }]),
     ...cast
