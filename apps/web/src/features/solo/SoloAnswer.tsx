@@ -1,8 +1,10 @@
 import type { HeldItem, SoloTurnResponse } from '@ep/contracts'
 import { motion } from 'motion/react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { keepThaiWords } from '../../lib/thaiWrap.ts'
 import { play } from '../../sfx/sfx.ts'
+import { useMoment } from '../../stage/effects/moments.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Deals } from './Deals.tsx'
 import { Earshot, type Whispering } from './Earshot.tsx'
@@ -63,6 +65,8 @@ export function SoloAnswer({
 }: SoloAnswerProps) {
   const { t } = useTranslation('solo')
   const { say, prompt, options, deals, map } = answer
+  const perform = useMoment()
+  const [picked, setPicked] = useState<number>()
   return (
     <section
       aria-label={prompt}
@@ -105,11 +109,15 @@ export function SoloAnswer({
                 type="button"
                 disabled={sending}
                 onClick={() => {
-                  play('tap')
-                  if (isLocked) onSearch()
-                  else onPick(index)
+                  if (isLocked) {
+                    play('boing')
+                    return onSearch()
+                  }
+                  perform(tone ?? 'plain')
+                  setPicked(index)
+                  onPick(index)
                 }}
-                className={`flex size-full min-h-11 cursor-pointer items-baseline gap-2 rounded-md border-2 border-t-4 border-cream/20 bg-ink-soft px-3 py-1.5 text-left text-label text-cream transition-[translate,border-color] duration-fast hover:-translate-y-0.5 hover:border-cream focus-visible:outline-3 focus-visible:outline-cream active:translate-y-0.5 disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none md:flex-col md:gap-0.5 ${tone ? TONE[tone].edge : ''}`}
+                className={`flex size-full min-h-11 cursor-pointer items-baseline gap-2 rounded-md border-2 border-t-4 border-cream/20 bg-ink-soft px-3 py-1.5 text-left text-label text-cream transition-[translate,border-color] duration-fast hover:-translate-y-0.5 hover:border-cream focus-visible:outline-3 focus-visible:outline-cream active:translate-y-0.5 disabled:pointer-events-none motion-reduce:transition-none md:flex-col md:gap-0.5 ${tone ? TONE[tone].edge : ''} ${tone === 'risky' ? 'motion-safe:hover:animate-shiver' : ''} ${sending && picked === index ? 'scale-105 border-marquee motion-safe:animate-glow' : 'disabled:opacity-40'}`}
               >
                 {!isLocked && tone && (
                   <span
@@ -143,7 +151,10 @@ export function SoloAnswer({
         <SayBox
           say={say}
           sending={sending}
-          onSay={(text, spoken) => onSay(text, spoken, shown)}
+          onSay={(text, spoken) => {
+            perform(shown ? 'shown' : 'said')
+            onSay(text, spoken, shown)
+          }}
           {...talking}
         />
       )}
@@ -180,11 +191,13 @@ function Needle({ talk: { sway, goal, left }, name }: { talk: Talk; name: string
         <motion.span
           initial={false}
           animate={{ left: `${((sway + goal) / (2 * goal)) * 100}%` }}
-          transition={{ type: 'spring', stiffness: 220, damping: 12 }}
+          transition={{ type: 'spring', stiffness: 180, damping: 7 }}
           className="absolute -inset-y-1 w-1.5 -translate-x-1/2 rounded-pill bg-cream"
         />
       </div>
-      <span className="font-display text-caption font-bold text-cream">
+      <span
+        className={`font-display text-caption font-bold ${left === 1 ? 'text-onair motion-safe:animate-pulse' : 'text-cream'}`}
+      >
         {t(left === 1 ? 'talk.last' : 'talk.left', { left })}
       </span>
     </div>

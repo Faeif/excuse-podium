@@ -39,6 +39,17 @@ export const STAGE_EFFECTS = [
   'smoke',
   'crack',
   'glitch',
+  'pulse',
+  'freeze',
+  'rewind',
+  'fireworks',
+  'beams',
+  'coins',
+  'notes',
+  'dizzy',
+  'sleepy',
+  'idea',
+  'embers',
 ] as const
 export type StageEffectId = (typeof STAGE_EFFECTS)[number]
 
@@ -149,6 +160,14 @@ export const STAGE_SOUNDS = [
   'trombone',
   'fanfare',
   'applause',
+  'paper',
+  'stamp',
+  'plop',
+  'chime',
+  'gasp',
+  'rewind',
+  'fireworks',
+  'zip',
 ] as const
 export type StageSoundId = (typeof STAGE_SOUNDS)[number]
 

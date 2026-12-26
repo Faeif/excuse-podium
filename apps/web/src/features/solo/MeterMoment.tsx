@@ -2,6 +2,7 @@ import { motion } from 'motion/react'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Cue } from '../../sfx/sfx.ts'
+import { useMoment } from '../../stage/effects/moments.ts'
 import { MeterBar } from './MeterBar.tsx'
 import { justReached, type ShownMeter } from './meters.ts'
 
@@ -19,10 +20,12 @@ export function MeterMoment({
   onCue: (cue: Cue) => void
 }) {
   const { t } = useTranslation('solo')
+  const perform = useMoment()
   const moved = meters.filter(({ change }) => change !== 0)
   // biome-ignore lint/correctness/useExhaustiveDependencies: one sound for one answer
   useEffect(() => {
     if (moved.length > 0) onCue(cueFor(moved))
+    if (moved.some(justReached)) perform('reached')
   }, [meters])
   if (moved.length === 0) return null
   return (

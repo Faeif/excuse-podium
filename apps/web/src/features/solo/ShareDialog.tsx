@@ -1,5 +1,7 @@
+import { motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { playSound } from '../../sfx/sfx.ts'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Modal } from '../../ui/Modal.tsx'
 import { drawShareCard, type SharedLine } from './shareCard.ts'
@@ -18,6 +20,7 @@ export function ShareDialog({ line, onClose }: { line: SharedLine; onClose: () =
       .then((blob) => {
         if (!isOpen) return
         url = URL.createObjectURL(blob)
+        playSound({ id: 'shutter' })
         setPicture({ url, file: new File([blob], FILE, { type: blob.type }) })
       })
       .catch(() => setFailed(true))
@@ -31,7 +34,10 @@ export function ShareDialog({ line, onClose }: { line: SharedLine; onClose: () =
     <Modal open title={t('share.title')} onClose={onClose}>
       <div className="flex flex-col items-center gap-4">
         {picture ? (
-          <img
+          <motion.img
+            initial={{ filter: 'brightness(4)', scale: 0.9, rotate: -4 }}
+            animate={{ filter: 'brightness(1)', scale: 1, rotate: 0 }}
+            transition={{ duration: 0.6 }}
             src={picture.url}
             alt={line.say}
             width={1080}

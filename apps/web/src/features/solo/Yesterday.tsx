@@ -1,9 +1,9 @@
 import { type AskedBefore, OLD_LIE_LIMITS, type SoloTurnResponse } from '@ep/contracts'
 import { motion } from 'motion/react'
-import { type FormEvent, type ReactNode, useState } from 'react'
+import { type FormEvent, type ReactNode, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { keepThaiWords } from '../../lib/thaiWrap.ts'
-import { play } from '../../sfx/sfx.ts'
+import { play, playSound } from '../../sfx/sfx.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Input } from '../../ui/Field.tsx'
 import { StageFrame } from '../../ui/index.ts'
@@ -25,11 +25,15 @@ export function Yesterday({
   const [text, setText] = useState('')
   const [said, setSaid] = useState<string>()
   const { name = '', portrait } = cast.find(({ id }) => id === who) ?? {}
+  useEffect(() => {
+    playSound({ id: by === 'letter' ? 'paper' : 'message' })
+    navigator.vibrate?.([60, 60, 60])
+  }, [by])
   const Paper = by === 'letter' ? Letter : Message
   const send = (event: FormEvent) => {
     event.preventDefault()
     if (!text.trim()) return
-    play('whoosh')
+    playSound({ id: by === 'letter' ? 'paper' : 'message', power: 'soft' })
     setSaid(text.trim())
   }
   return (
@@ -48,8 +52,21 @@ export function Yesterday({
         {said ? (
           <div role="status" className="flex flex-col items-center gap-3 text-center">
             <p className="text-body text-cream-dim">{t('yesterday.seen', { name })}</p>
-            <p className="font-display text-lead font-bold text-marquee">{t('yesterday.warn')}</p>
-            <Button size="lg" onClick={() => onAnswer(said)}>
+            <motion.p
+              initial={{ scale: 1.7, rotate: 5, opacity: 0 }}
+              animate={{ scale: 1, rotate: -2, opacity: 1 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 17, delay: 0.7 }}
+              className="font-display text-lead font-bold text-marquee"
+            >
+              {t('yesterday.warn')}
+            </motion.p>
+            <Button
+              size="lg"
+              onClick={() => {
+                playSound({ id: 'rewind' })
+                onAnswer(said)
+              }}
+            >
               {t('yesterday.begin')}
             </Button>
           </div>
@@ -65,8 +82,13 @@ export function Yesterday({
             />
             <p className="text-small text-cream-dim">{t('yesterday.ideas')}</p>
             <ul className="flex flex-wrap gap-2">
-              {ideas.filter(Boolean).map((idea) => (
-                <li key={idea}>
+              {ideas.filter(Boolean).map((idea, index) => (
+                <motion.li
+                  key={idea}
+                  initial={{ y: 16, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ delay: 0.5 + index * 0.12 }}
+                >
                   <button
                     type="button"
                     onClick={() => {
@@ -77,7 +99,7 @@ export function Yesterday({
                   >
                     {keepThaiWords(idea)}
                   </button>
-                </li>
+                </motion.li>
               ))}
             </ul>
             <Button type="submit" size="lg" disabled={!text.trim()}>
@@ -103,8 +125,8 @@ function Message({ name, portrait, ask, said }: PaperProps) {
   return (
     <motion.div
       initial={{ y: 40, opacity: 0 }}
-      animate={{ y: 0, rotate: [3, -3, 2, 0], opacity: 1 }}
-      transition={{ duration: 0.5 }}
+      animate={{ y: 0, rotate: [3, -3, 3, -2, 1, 0], opacity: 1 }}
+      transition={{ duration: 0.6 }}
       className="w-full overflow-hidden rounded-card border border-cream/20 bg-ink shadow-float"
     >
       <p className="flex items-center gap-3 border-b border-cream/10 p-3">
@@ -133,10 +155,10 @@ function Letter({ name, portrait, ask, said }: PaperProps) {
   const { t } = useTranslation('solo')
   return (
     <motion.div
-      initial={{ y: 60, rotate: 6, opacity: 0 }}
-      animate={{ y: 0, rotate: -1.5, opacity: 1 }}
-      transition={{ type: 'spring', stiffness: 160, damping: 16 }}
-      className="flex w-full flex-col gap-4 rounded-md border-2 border-ink bg-cream-warm p-6 text-ink shadow-stage"
+      initial={{ y: 60, rotateX: 80, rotate: 6, opacity: 0 }}
+      animate={{ y: 0, rotateX: 0, rotate: -1.5, opacity: 1 }}
+      transition={{ type: 'spring', stiffness: 120, damping: 14 }}
+      className="flex w-full origin-top flex-col gap-4 rounded-md border-2 border-ink bg-cream-warm p-6 text-ink shadow-stage"
     >
       <Ink>{keepThaiWords(ask)}</Ink>
       <p className="flex items-center justify-end gap-2 font-display text-label font-bold">

@@ -3,7 +3,7 @@ import { normalizeLocale } from '@ep/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { readSavedPlayerName } from '../../lib/storyFormat.ts'
-import { play } from '../../sfx/sfx.ts'
+import { playSound } from '../../sfx/sfx.ts'
 import { addMessages, GROUP, readChats } from './phone/chatStore.ts'
 import { sendSoloGroup } from './soloApi.ts'
 
@@ -55,7 +55,8 @@ export function useBets(
         if (!isCurrent || !last || !who) return
         addMessages(storyId, GROUP, messages, state.nodeId)
         latest.current.onBets(bets, [...members])
-        play('tap')
+        playSound({ id: 'message', power: 'soft' })
+        navigator.vibrate?.([40, 50, 40])
         setNews(({ count }) => ({
           count: count + messages.length,
           latest: { name: who.name, portrait: who.portrait, text: last.text },

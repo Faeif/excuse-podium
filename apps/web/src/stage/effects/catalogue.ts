@@ -47,6 +47,17 @@ export const EFFECTS: Record<StageEffectId, EffectInfo> = {
   smoke: { layer: 'air', cue: 'whoosh' },
   crack: { layer: 'screen', strong: true, cue: 'boom' },
   glitch: { layer: 'screen', strong: true },
+  pulse: { layer: 'light', cue: 'heartbeat' },
+  freeze: { layer: 'screen', strong: true, cue: 'boom' },
+  rewind: { layer: 'screen', strong: true, cue: 'whoosh' },
+  fireworks: { layer: 'air', strong: true, cue: 'sparkle' },
+  beams: { layer: 'light' },
+  coins: { layer: 'air', cue: 'sparkle' },
+  notes: { layer: 'marks' },
+  dizzy: { layer: 'marks' },
+  sleepy: { layer: 'marks' },
+  idea: { layer: 'marks', cue: 'sting' },
+  embers: { layer: 'air' },
 }
 
 export const isStrong = (effects: readonly StagedEffect[]) =>

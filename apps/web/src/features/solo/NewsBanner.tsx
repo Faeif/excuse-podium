@@ -32,9 +32,12 @@ export function NewsBanner({
             data-news
             onClick={onOpen}
             initial={{ y: -90, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
+            animate={{ y: 0, x: [0, -5, 5, -4, 4, 0], opacity: 1 }}
             exit={{ y: -90, opacity: 0 }}
-            transition={{ type: 'spring', stiffness: 340, damping: 28 }}
+            transition={{
+              y: { type: 'spring', stiffness: 340, damping: 22 },
+              x: { delay: 0.3, duration: 0.4 },
+            }}
             className="pointer-events-auto flex w-full max-w-md cursor-pointer items-center gap-3 rounded-card border border-cream/20 bg-ink-soft/95 p-2.5 text-left text-cream shadow-float focus-visible:outline-3 focus-visible:outline-cream"
           >
             <Face name={latest.name} portrait={latest.portrait} size="size-10" />

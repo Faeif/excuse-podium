@@ -729,7 +729,18 @@
     "sparks": "Sparks",
     "smoke": "Smoke",
     "crack": "Cracked screen",
-    "glitch": "Glitch"
+    "glitch": "Glitch",
+    "pulse": "Heartbeat",
+    "freeze": "Freeze",
+    "rewind": "Rewind",
+    "fireworks": "Fireworks",
+    "beams": "Stage lights",
+    "coins": "Coins",
+    "notes": "Music notes",
+    "dizzy": "Dizzy",
+    "sleepy": "Sleepy",
+    "idea": "Idea",
+    "embers": "Embers"
   },
   "shot": {
     "pan": "Pan across",
@@ -1317,7 +1328,15 @@
     "scratch": "Record scratch",
     "trombone": "Sad trombone",
     "fanfare": "Fanfare",
-    "applause": "Applause"
+    "applause": "Applause",
+    "paper": "Paper",
+    "stamp": "Stamp",
+    "plop": "Plop",
+    "chime": "Chime",
+    "gasp": "Gasp",
+    "rewind": "Tape rewind",
+    "fireworks": "Fireworks",
+    "zip": "Zip"
   },
   "soundGroup": {
     "phone": "Phone and desk",

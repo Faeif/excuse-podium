@@ -140,6 +140,20 @@ const comeAndGo = (peak: number): Keyframe[] => [
   { opacity: 0 },
 ]
 
+/** Where each firework goes off, in percent of the stage. */
+const BURSTS = [
+  [24, 24, 'bg-marquee'],
+  [72, 18, 'bg-drama'],
+  [48, 34, 'bg-saved'],
+  [82, 38, 'bg-logic'],
+] as const
+/** Where each light stands and how far it leans. */
+const BEAMS = [
+  [12, 26, 'from-marquee/70'],
+  [88, -26, 'from-drama/60'],
+  [50, 13, 'from-cream/50'],
+] as const
+
 const RAYS =
   'bg-[repeating-conic-gradient(var(--color-cream)_0_1.1deg,transparent_1.1deg_5deg)] [mask:radial-gradient(closest-side,transparent_48%,var(--color-ink)_78%)]'
 
@@ -488,6 +502,144 @@ export const PERFORM: Record<StageEffectId, Perform> = {
         { delay: i * 60, fill: 'both', easing: 'steps(1)' },
       )
     })
+  },
+  pulse: (stage) => {
+    const edge = put(stage, 'inset-0')
+    edge.style.background =
+      'radial-gradient(ellipse at 50% 45%, transparent 45%, var(--color-onair) 130%)'
+    stage.animate(
+      edge,
+      [0, 0.9, 0.2, 0.7, 0, 0, 0.9, 0.2, 0.7, 0].map((opacity) => ({
+        opacity: opacity * Math.min(1, stage.strength),
+      })),
+      1900,
+      { fill: 'both', easing: 'ease-in-out' },
+    )
+  },
+  freeze: (stage) => {
+    const still = [
+      { opacity: 0 },
+      { opacity: 1, offset: 0.04 },
+      { opacity: 1, offset: 0.8 },
+      { opacity: 0 },
+    ]
+    veil(stage, 'backdrop-grayscale backdrop-contrast-125', still, 1500)
+    veil(stage, 'border-8 border-cream', still, 1500)
+    PERFORM.flash(stage)
+  },
+  rewind: (stage) => {
+    const mark = put(stage, `${MARK} top-24 left-4 text-heading text-cream`, '◀◀')
+    stage.animate(mark, comeAndGo(1), 1300, { fill: 'both' })
+    const far = stage.parts.front.clientHeight * 1.1
+    for (let i = 0; i < 5; i++) {
+      const band = put(stage, 'inset-x-0 h-[5%] bg-cream/25 mix-blend-screen')
+      band.style.top = '100%'
+      stage.animate(band, [{ transform: 'none' }, { transform: `translateY(-${far}px)` }], 520, {
+        delay: i * 150,
+        fill: 'both',
+        easing: 'linear',
+      })
+    }
+    camera(
+      stage,
+      [0, 7, -6, 5, -4, 3, 0].map((x) => ({ transform: `translateX(${x * stage.strength}px)` })),
+      1100,
+    )
+  },
+  fireworks: (stage) => {
+    const total = Math.round(16 * Math.min(1.4, stage.strength))
+    BURSTS.forEach(([x, y, look], burst) => {
+      for (let i = 0; i < total; i++) {
+        const spark = put(stage, `size-2 rounded-pill ${look}`)
+        spark.style.left = `${x}%`
+        spark.style.top = `${y}%`
+        const angle = (i / total) * Math.PI * 2
+        const far = 70 + (i % 3) * 34
+        const [dx, dy] = [Math.cos(angle) * far, Math.sin(angle) * far]
+        stage.animate(
+          spark,
+          [
+            { transform: 'scale(0)', opacity: 1 },
+            { transform: `translate(${dx}px, ${dy}px)`, opacity: 1, offset: 0.45 },
+            { transform: `translate(${dx * 1.1}px, ${dy + 70}px) scale(.3)`, opacity: 0 },
+          ],
+          1500,
+          { delay: burst * 320, fill: 'both' },
+        )
+      }
+    })
+  },
+  beams: (stage) => {
+    const bright = Math.min(1, stage.strength)
+    BEAMS.forEach(([x, lean, look], i) => {
+      const beam = put(
+        stage,
+        `bottom-0 h-[130%] w-[26%] origin-bottom bg-linear-to-t ${look} to-transparent mix-blend-screen [clip-path:polygon(46%_100%,54%_100%,100%_0,0_0)]`,
+      )
+      beam.style.left = `${x - 13}%`
+      stage.animate(
+        beam,
+        [
+          { transform: `rotate(${lean}deg)`, opacity: 0 },
+          { transform: `rotate(${-lean}deg)`, opacity: bright, offset: 0.35 },
+          { transform: `rotate(${lean}deg)`, opacity: bright, offset: 0.75 },
+          { transform: 'rotate(0deg)', opacity: 0 },
+        ],
+        3200,
+        { delay: i * 140, fill: 'both', easing: 'ease-in-out' },
+      )
+    })
+  },
+  coins: (stage) => {
+    const total = Math.round(18 * stage.strength)
+    for (let i = 0; i < total; i++) {
+      const coin = put(stage, 'size-5 rounded-pill border-3 border-chaos bg-marquee')
+      coin.style.left = `${(i * 43) % 100}%`
+      coin.style.top = '-6%'
+      fall(stage, coin, { ms: 1300 + (i % 4) * 200, delay: (i % 9) * 80, drift: 24, spins: 2 })
+    }
+  },
+  notes: (stage) =>
+    float(stage, ['♪', '♫', '♬'], Math.round(6 * stage.strength), 'text-heading text-logic'),
+  sleepy: (stage) => float(stage, ['z', 'Z', 'Zz'], 4, 'text-heading text-cream'),
+  idea: (stage) => {
+    float(stage, ['💡'], 1, 'text-hero')
+    PERFORM.flash({ ...stage, strength: stage.strength * 0.4 })
+  },
+  dizzy: (stage) => {
+    const { x, y } = headOf(stage)
+    for (let i = 0; i < 4; i++) {
+      const star = put(stage, `${MARK} text-title text-marquee`, i % 2 ? '★' : '✦')
+      star.style.left = `${x}%`
+      star.style.top = `${y - 6}%`
+      const round = Array.from({ length: 13 }, (_, step) => {
+        const angle = (step / 6 + i / 4) * Math.PI * 2
+        return {
+          transform: `translate(${Math.cos(angle) * 70}px, ${Math.sin(angle) * 18}px)`,
+          opacity: step === 0 || step === 12 ? 0 : 1,
+        }
+      })
+      stage.animate(star, round, 2200, { fill: 'both', easing: 'linear' })
+    }
+  },
+  embers: (stage) => {
+    const total = Math.round(22 * stage.strength)
+    for (let i = 0; i < total; i++) {
+      const ember = put(stage, `size-1.5 rounded-pill ${i % 3 ? 'bg-chaos' : 'bg-marquee'}`)
+      ember.style.left = `${(i * 29) % 100}%`
+      ember.style.top = '102%'
+      const drift = ((i * 47) % 90) - 45
+      stage.animate(
+        ember,
+        [
+          { transform: 'none', opacity: 0 },
+          { transform: `translate(${drift}px, -30vh)`, opacity: 1, offset: 0.4 },
+          { transform: `translate(${-drift}px, -85vh) scale(.4)`, opacity: 0 },
+        ],
+        2800 + (i % 5) * 300,
+        { delay: i * 90, fill: 'both', easing: 'linear' },
+      )
+    }
   },
 }
 

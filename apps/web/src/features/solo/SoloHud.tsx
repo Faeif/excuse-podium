@@ -30,7 +30,12 @@ function TakeOut({
       onClick={onClick}
       className="relative size-11 shrink-0 cursor-pointer rounded-md transition-transform hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-cream active:scale-95"
     >
-      {picture}
+      <span
+        key={count}
+        className={`block size-full ${count > 0 ? 'motion-safe:animate-peek' : ''}`}
+      >
+        {picture}
+      </span>
       {count > 0 && (
         <motion.span
           key={count}

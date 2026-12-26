@@ -1,10 +1,12 @@
 import type { SoloPact, SoloTurnResponse } from '@ep/contracts'
 import { normalizeLocale } from '@ep/i18n'
+import { motion } from 'motion/react'
 import { type FormEvent, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { readSavedPlayerName } from '../../lib/storyFormat.ts'
 import { keepThaiWords } from '../../lib/thaiWrap.ts'
-import { play } from '../../sfx/sfx.ts'
+import { playSound } from '../../sfx/sfx.ts'
+import { useMoment } from '../../stage/effects/moments.ts'
 import { Button } from '../../ui/Button.tsx'
 import { Input } from '../../ui/Field.tsx'
 import { Modal } from '../../ui/Modal.tsx'
@@ -34,14 +36,17 @@ export function Earshot({ near, whispering }: { near: readonly Person[]; whisper
   return (
     <div data-earshot className="flex flex-wrap items-center gap-x-2 gap-y-1 text-small text-cream">
       <span className="text-cream-dim">{t('near.hears')}</span>
-      {near.map((one) =>
+      {near.map((one, index) =>
         canWhisper ? (
-          <button
+          <motion.button
             key={one.id}
+            initial={{ y: 14, scale: 0.6, opacity: 0 }}
+            animate={{ y: 0, scale: 1, opacity: 1 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 16, delay: 0.25 + index * 0.1 }}
             type="button"
             aria-label={t('near.pull', { name: one.name })}
             onClick={() => {
-              play('tap')
+              playSound({ id: 'plop' })
               setPerson(one)
             }}
             className="flex min-h-11 cursor-pointer items-center gap-1.5 rounded-pill border-2 border-dashed border-cream/40 py-0.5 pr-3 pl-1 hover:border-marquee focus-visible:outline-3 focus-visible:outline-cream"
@@ -49,7 +54,7 @@ export function Earshot({ near, whispering }: { near: readonly Person[]; whisper
             <Face name={one.name} portrait={one.portrait} size="size-8" />
             <span className="max-w-32 truncate">{one.name}</span>
             <BetMark bet={state.bets?.[one.id]} />
-          </button>
+          </motion.button>
         ) : (
           <span key={one.id} className="flex items-center gap-1.5">
             <Face name={one.name} portrait={one.portrait} size="size-7" />
@@ -60,7 +65,14 @@ export function Earshot({ near, whispering }: { near: readonly Person[]; whisper
       )}
       {canWhisper && <span className="text-cream-dim">{t('near.tap')}</span>}
       {helper && !pact?.done && (
-        <strong className="text-marquee">{t('near.arranged', { name: helper.name })}</strong>
+        <motion.strong
+          initial={{ scale: 0.4, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: 'spring', stiffness: 380, damping: 14 }}
+          className="text-marquee"
+        >
+          {t('near.arranged', { name: helper.name })}
+        </motion.strong>
       )}
       {person && (
         <Whisper person={person} whispering={whispering} onClose={() => setPerson(undefined)} />
@@ -74,11 +86,15 @@ function BetMark({ bet }: { bet: boolean | undefined }) {
   const { t } = useTranslation('solo')
   if (bet === undefined) return null
   return (
-    <strong
+    <motion.strong
+      key={String(bet)}
+      initial={{ rotateX: 90, scale: 1.6 }}
+      animate={{ rotateX: 0, scale: 1 }}
+      transition={{ type: 'spring', stiffness: 300, damping: 14 }}
       className={`rounded-pill px-2 font-display text-caption ${bet ? 'bg-saved text-ink' : 'bg-onair text-cream'}`}
     >
       {t(bet ? 'bets.for' : 'bets.against')}
-    </strong>
+    </motion.strong>
   )
 }
 
@@ -92,11 +108,15 @@ function Whisper({
   onClose: () => void
 }) {
   const { t, i18n } = useTranslation('solo')
+  const perform = useMoment()
   const [text, setText] = useState('')
   const [status, setStatus] = useState<'idle' | 'waiting' | 'ignored' | 'failed'>('idle')
   const [answer, setAnswer] = useState<{ say: string; pact: SoloPact }>()
   const close = () => {
-    if (answer) onPact(answer.pact)
+    if (answer) {
+      onPact(answer.pact)
+      perform('arranged')
+    }
     onClose()
   }
   const ask = async (event: FormEvent) => {
@@ -124,12 +144,23 @@ function Whisper({
   return (
     <Modal open title={t('near.title', { name })} onClose={close}>
       <div className="flex flex-col items-center gap-4 text-center">
-        <Face name={name} portrait={portrait} size="size-28" />
+        <span
+          className={
+            status === 'waiting' ? 'motion-safe:animate-hover' : 'motion-safe:animate-peek'
+          }
+        >
+          <Face name={name} portrait={portrait} size="size-28" />
+        </span>
         {answer ? (
           <>
-            <blockquote className="rounded-bubble bg-cream px-4 py-3 text-lead text-ink italic">
+            <motion.blockquote
+              initial={{ scale: 0.5, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 18 }}
+              className="rounded-bubble bg-cream px-4 py-3 text-lead text-ink italic"
+            >
               {keepThaiWords(answer.say)}
-            </blockquote>
+            </motion.blockquote>
             <p className="text-small text-cream-dim">{t('near.wonder', { name })}</p>
             <Button size="lg" onClick={close}>
               {t('near.back')}

@@ -2,7 +2,7 @@ import { type AssetId, assetUrl, hasAsset } from '@ep/assets'
 import type { SoloTurnResponse } from '@ep/contracts'
 import { useTranslation } from 'react-i18next'
 import { keepThaiWords } from '../../lib/thaiWrap.ts'
-import { play } from '../../sfx/sfx.ts'
+import { playSound } from '../../sfx/sfx.ts'
 import { Modal } from '../../ui/Modal.tsx'
 
 type Answer = Extract<SoloTurnResponse['next'], { kind: 'answer' }>
@@ -27,7 +27,7 @@ export function PlaceMap({
             type="button"
             disabled={isHere || !isOpen}
             onClick={() => {
-              play('whoosh')
+              playSound({ id: 'steps' })
               onWalk(to)
             }}
             className={`group relative flex aspect-video w-full cursor-pointer items-end overflow-hidden rounded-card border-3 text-left focus-visible:outline-3 focus-visible:outline-cream disabled:cursor-default ${isHere ? 'border-marquee' : 'border-cream/20 enabled:hover:border-cream'}`}

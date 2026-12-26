@@ -1,10 +1,11 @@
 import type { SoloTurnResponse } from '@ep/contracts'
 import { motion } from 'motion/react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Redirect, useParams } from 'wouter'
 import { loginPath } from '../features/entry/returnPath.ts'
 import { Bag } from '../features/solo/Bag.tsx'
+import { FlyingWords } from '../features/solo/FlyingWords.tsx'
 import { NewsBanner } from '../features/solo/NewsBanner.tsx'
 import { MapDialog } from '../features/solo/PlaceMap.tsx'
 import { MyPhone } from '../features/solo/phone/MyPhone.tsx'
@@ -22,6 +23,7 @@ import {
   useSoloGame,
 } from '../features/solo/useSoloGame.ts'
 import { Yesterday } from '../features/solo/Yesterday.tsx'
+import { useMoment } from '../stage/effects/moments.ts'
 import { Curtain } from '../ui/Curtain.tsx'
 import { Button, buttonClass, StageFrame } from '../ui/index.ts'
 
@@ -98,8 +100,14 @@ function Playing({
   const [isMapOpen, setMapOpen] = useState(false)
   /** Held up for this answer only. */
   const [held, setHeld] = useState<{ id: string | undefined; turn: SoloTurnResponse }>()
+  /** The words in the air. */
+  const [thrown, setThrown] = useState<string>()
   const show = (id: string | undefined) => setHeld({ id, turn })
-  const walk = (to: string) => decide({ kind: 'walk', to })
+  const act = (move: Exclude<Parameters<typeof decide>[0], { kind: 'say' }>) => {
+    setThrown(undefined)
+    decide(move)
+  }
+  const walk = (to: string) => act({ kind: 'walk', to })
   const map = next.kind === 'answer' ? next.map : undefined
   const listener = next.kind === 'answer' ? next.say?.to : undefined
   const met = metSoFar(game)
@@ -107,6 +115,7 @@ function Playing({
   const known = { ...turn, cast: turn.cast.filter((person) => met.has(person.id)) }
   const { news, tell, read, hide } = useBets(id, turn, [...everybody], placeBets)
   const near = nearNow(game)
+  const landing = turn.verdict ? (turn.verdict.believed ? 'believed' : 'doubted') : 'heard'
   // The group knows who is here, so it stays quiet until the player has met them all.
   const isHere = beat >= turn.beats.length - 1
   const listenerId = next.kind === 'answer' ? next.say?.id : undefined
@@ -152,7 +161,8 @@ function Playing({
         ),
       }}
       home={home}
-      verdict={<Verdict turn={turn} />}
+      verdict={<Verdict key={turn.beats.length} turn={turn} />}
+      flying={<FlyingWords text={sending === 'yes' ? thrown : undefined} landing={landing} />}
       ending={
         next.kind === 'ending' && (
           <SoloEnding
@@ -163,6 +173,7 @@ function Playing({
             isNew={newEnding}
             onRestart={restart}
             shared={bestExchange(game)}
+            cast={known.cast}
           />
         )
       }
@@ -190,19 +201,20 @@ function Playing({
               onMap={() => setMapOpen(true)}
               onDeal={(deal) => {
                 voice.hush()
-                decide({ kind: 'deal', deal })
+                act({ kind: 'deal', deal })
               }}
               handsFree={talksOutLoud && state.talk !== undefined && !voice.isSpeaking}
               onListening={voice.setListening}
               onPick={(option) => {
                 voice.hush()
-                decide({ kind: 'choice', option })
+                act({ kind: 'choice', option })
               }}
               onSay={(text, spoken, shown) => {
                 voice.hush()
                 setTalksOutLoud(spoken)
                 voice.think(next.say?.thinking)
                 tell(text)
+                setThrown(text)
                 decide({ kind: 'say', text, near, ...(shown && { show: shown }) })
                 setHeld(undefined)
               }}
@@ -221,6 +233,11 @@ function Playing({
 function Verdict({ turn }: { turn: SoloTurnResponse }) {
   const { t } = useTranslation('solo')
   const { verdict } = turn
+  const perform = useMoment()
+  const outcome = verdict && (verdict.believed ? 'believed' : 'doubted')
+  useEffect(() => {
+    if (outcome) perform(outcome)
+  }, [outcome, perform])
   if (!verdict) return null
   return (
     <motion.p

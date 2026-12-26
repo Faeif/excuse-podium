@@ -12,10 +12,11 @@ import { preload } from 'react-dom'
 import type { Cue } from '../../sfx/sfx.ts'
 import { Air, MoodTint } from '../../stage/effects/Air.tsx'
 import type { Direction } from '../../stage/effects/direct.ts'
+import { StageMoments } from '../../stage/effects/moments.ts'
 import { OwnEffects } from '../../stage/effects/OwnEffects.tsx'
 import { useCrowdWords, useEffectStrength } from '../../stage/effects/useEffectSettings.ts'
 import { useMoves } from '../../stage/effects/useMoves.ts'
-import { useStageEffects } from '../../stage/effects/useStageEffects.ts'
+import { useStageEffects, useStageMoments } from '../../stage/effects/useStageEffects.ts'
 import { useStageSounds } from '../../stage/effects/useStageSounds.ts'
 import { HeldUp } from '../../stage/HeldUp.tsx'
 import { PlacePicture } from '../../stage/PlacePicture.tsx'
@@ -95,6 +96,7 @@ export function SoloStage({
     words,
     onCue,
   })
+  const perform = useStageMoments(stage, { strength, words, onSound })
   useStageSounds(isHeld ? undefined : line, lineLength(line, isVoiced), onSound)
   const moves = line?.stage?.moves
   const poses = useMoves(stage, moves, {
@@ -180,7 +182,7 @@ export function SoloStage({
           </div>
         )}
       </div>
-      {children}
+      <StageMoments value={perform}>{children}</StageMoments>
     </main>
   )
 }

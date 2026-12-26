@@ -34,6 +34,8 @@ interface StoryTellerProps {
   home?: string
   /** What decided this turn, shown over its first lines. */
   verdict: ReactNode
+  /** The player's own words, while nobody has answered them. */
+  flying?: ReactNode
   ending: ReactNode
   /** What comes after the last line. */
   children: (voice: ReturnType<typeof useSoloVoice>, search: Search) => ReactNode
@@ -53,6 +55,7 @@ export function StoryTeller({
   onReadTo,
   home,
   verdict,
+  flying,
   ending,
   children,
   onFind,
@@ -123,6 +126,7 @@ export function StoryTeller({
           <div className="pointer-events-none relative z-10 h-0 w-full">
             <div className="absolute inset-x-0 bottom-10 flex flex-col items-center gap-2">
               {past.length === 0 && isLeadIn(turn, beat) && <MeterGoals meters={turn.meters} />}
+              {flying}
               {beat <= 1 && verdict}
               {beat <= 1 && (
                 <MeterMoment meters={turn.meters} onCue={(cue) => voice.mixer.playSfx(cue)} />

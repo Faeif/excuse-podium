@@ -9,6 +9,7 @@ import {
   held,
   isInBag,
   isLyingThere,
+  LIE,
   matchesLiveWord,
   meetsCondition,
   phoneInWords,
@@ -560,13 +561,28 @@ function makeDeal(story: SoloStory, before: SoloState, node: Decision, index: nu
   }
 }
 
+const BACKS_UP: SoloBeat['stage'] = {
+  effects: [{ id: 'hop' }, { id: 'spot' }, { id: 'idea', at: 0.1 }],
+  sounds: [{ id: 'chime', power: 'soft' }],
+}
+const TELLS_ON: SoloBeat['stage'] = {
+  effects: [{ id: 'lunge' }, { id: 'freeze', at: 0.5 }],
+  sounds: [{ id: 'gasp' }, { id: 'scratch', at: 0.5 }],
+}
+/** For a line that quotes the player's old lie and has no effects of its own. */
+const COMES_BACK: SoloBeat['stage'] = {
+  effects: [{ id: 'pop' }, { id: 'rewind' }],
+  sounds: [{ id: 'rewind', power: 'soft' }],
+}
+
 /** What was arranged in secret comes out right after the player's own words. */
 function withWitness({ beats, ...turn }: SoloTurnResponse, state: SoloState): SoloTurnResponse {
   const pact = witnessOf(state)
   const [you, ...answer] = beats
   if (!pact || you?.who !== 'you') return { ...turn, beats }
   const pose = pact.keeps ? 'neutral' : 'facepalm-done'
-  const spoken = { who: pact.who, say: pact.line, pose, place: you.place } as const
+  const stage = pact.keeps ? BACKS_UP : TELLS_ON
+  const spoken = { who: pact.who, say: pact.line, pose, place: you.place, stage } as const
   return { ...turn, beats: [you, spoken, ...answer] }
 }
 
@@ -581,7 +597,11 @@ function withLie(turn: SoloTurnResponse, lie: string): SoloTurnResponse {
   const quoted = (text: string) => quoteLie(text, lie)
   return {
     ...turn,
-    beats: beats.map((beat) => ({ ...beat, say: quoted(beat.say) })),
+    beats: beats.map((beat) =>
+      beat.say.includes(LIE)
+        ? { ...beat, say: quoted(beat.say), stage: { ...COMES_BACK, ...beat.stage } }
+        : beat,
+    ),
     next:
       next.kind === 'ending'
         ? { ...next, text: quoted(next.text) }

@@ -5,12 +5,14 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'wouter'
 import { pickLocale } from '../../components/StageLorePanels.tsx'
 import { keepThaiWords } from '../../lib/thaiWrap.ts'
-import { play } from '../../sfx/sfx.ts'
+import { useMoment } from '../../stage/effects/moments.ts'
+import { posed } from '../../stage/posed.ts'
 import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Pill } from '../../ui/Pill.tsx'
 import { stockShelf } from '../catalog/recommend.ts'
 import { useCatalog } from '../catalog/useCatalog.ts'
 import { CatalogStandingBar, StandingBar } from '../creators/StandingBar.tsx'
+import { Face } from './phone/PhoneApps.tsx'
 import { ShareDialog } from './ShareDialog.tsx'
 import type { SharedLine } from './shareCard.ts'
 import { readSoloSave, SOLO_ENDINGS } from './soloSave.ts'
@@ -34,6 +36,8 @@ interface SoloEndingProps {
   onRestart: () => void
   /** The best exchange of this play, to show others. */
   shared?: SharedLine | null
+  /** Everybody the player met. */
+  cast: SoloTurnResponse['cast']
 }
 
 export function SoloEnding({
@@ -44,6 +48,7 @@ export function SoloEnding({
   isNew,
   onRestart,
   shared,
+  cast,
 }: SoloEndingProps) {
   const [isSharing, setSharing] = useState(false)
   const { t, i18n } = useTranslation('solo')
@@ -62,6 +67,7 @@ export function SoloEnding({
       className="relative z-20 flex flex-col items-center gap-4 p-4 pb-6 text-center"
     >
       <EndingCard ending={ending} />
+      <CurtainCall cast={cast} tone={ending.tone} />
       {!isDraft && (
         <div className="w-full max-w-2xl text-left empty:hidden">
           {home.startsWith('/s/') ? (
@@ -110,10 +116,48 @@ export function SoloEnding({
   )
 }
 
+const FACES = {
+  good: 'roast-laugh',
+  funny: 'roast-laugh',
+  bad: 'facepalm-done',
+  secret: 'neutral',
+} as const
+
+/** Everybody comes back on, one after the other, and takes a bow. */
+function CurtainCall({ cast, tone }: { cast: SoloTurnResponse['cast']; tone: Ending['tone'] }) {
+  const { t } = useTranslation('solo')
+  return (
+    <ul aria-label={t('curtainCall')} className="flex flex-wrap items-end justify-center gap-3">
+      {cast.map(({ id, name, portrait }, index) => {
+        const enters = 0.8 + index * 0.18
+        return (
+          <motion.li
+            key={id}
+            initial={{ y: 70, opacity: 0 }}
+            animate={{ y: 0, rotateX: [0, 50, 0], opacity: 1 }}
+            transition={{
+              y: { type: 'spring', stiffness: 300, damping: 15, delay: enters },
+              opacity: { delay: enters },
+              rotateX: { delay: enters + 0.5, duration: 0.8 },
+            }}
+            className="flex w-16 origin-bottom flex-col items-center gap-1 md:w-20"
+          >
+            <Face name={name} portrait={posed(portrait, FACES[tone])} size="size-14 md:size-18" />
+            <span className="w-full truncate font-display text-caption font-bold text-cream">
+              {name}
+            </span>
+          </motion.li>
+        )
+      })}
+    </ul>
+  )
+}
+
 /** The stamp and the closing words, with the sound that belongs to them. */
 export function EndingCard({ ending }: { ending: Ending }) {
   const { t } = useTranslation('solo')
-  useEffect(() => play(ending.tone === 'bad' ? 'boing' : 'sting'), [ending.tone])
+  const perform = useMoment()
+  useEffect(() => perform(`ending-${ending.tone}`), [ending.tone, perform])
   return (
     <>
       <motion.p
@@ -124,12 +168,17 @@ export function EndingCard({ ending }: { ending: Ending }) {
       >
         {t(`ending.${ending.tone}`)}
       </motion.p>
-      <div className="flex w-full max-w-2xl flex-col gap-3 rounded-card border-3 border-ink bg-cream p-5 text-ink shadow-stage">
+      <motion.div
+        initial={{ y: 40, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ type: 'spring', stiffness: 200, damping: 22, delay: 0.35 }}
+        className="flex w-full max-w-2xl flex-col gap-3 rounded-card border-3 border-ink bg-cream p-5 text-ink shadow-stage"
+      >
         <h2 id="solo-ending" className="font-display text-title font-black md:text-heading">
           {keepThaiWords(ending.title)}
         </h2>
         <p className="text-lead">{keepThaiWords(ending.text)}</p>
-      </div>
+      </motion.div>
     </>
   )
 }
