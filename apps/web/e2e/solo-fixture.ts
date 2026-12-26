@@ -86,11 +86,13 @@ export async function readUntilAnswer(page: Page) {
 /** The quick way through a long story: past the talk, straight to each answer. */
 export async function skipToEnding(page: Page) {
   const skip = page.getByRole('button', { name: 'ข้ามบทพูด' })
-  const decision = answers(page).first().or(ending(page))
+  // An answer that was just given stays on screen, switched off, until the story goes on.
+  const answer = page.locator('[data-options] button:enabled').first()
+  const decision = answer.or(ending(page))
   for (;;) {
     await next(page).or(decision).first().waitFor()
     if (await ending(page).isVisible()) return
-    if (await answers(page).first().isVisible()) await answers(page).first().click()
+    if (await answer.isVisible()) await answer.click()
     else if (await skip.isVisible()) await skip.click()
     else await next(page).click()
   }

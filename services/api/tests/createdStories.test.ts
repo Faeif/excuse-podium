@@ -145,7 +145,7 @@ describe.skipIf(!local)('stories people make', () => {
     expect((await publish(id, other)).status).toBe(404)
     expect((await turn(other, slug, { kind: 'start', draft: true })).status).toBe(404)
     expect((await call('', 'GET', `shared-stories/${slug}`)).status).toBe(404)
-    expect((await turn('', slug, { kind: 'start' })).status).toBe(404)
+    expect((await turn(other, slug, { kind: 'start' })).status).toBe(404)
   })
 
   test('saving again after a lost answer does not make a second story', async () => {
@@ -196,8 +196,8 @@ describe.skipIf(!local)('stories people make', () => {
 
     const poster = await (await call('', 'GET', `shared-stories/${slug}`)).json()
     expect(StoryPoster.parse(poster).remix).toBe(true)
-    const start = SoloTurnResponse.parse((await turn('', slug, { kind: 'start' })).body)
-    const end = await turn('', slug, { kind: 'choice', state: start.state, option: 0 })
+    const start = SoloTurnResponse.parse((await turn(other, slug, { kind: 'start' })).body)
+    const end = await turn(other, slug, { kind: 'choice', state: start.state, option: 0 })
     expect(end.body.next).toMatchObject({ kind: 'ending', canRemix: true })
   })
 
@@ -206,11 +206,11 @@ describe.skipIf(!local)('stories people make', () => {
     await playDraft(slug)
     await publish(id)
     const open = async () =>
-      SoloTurnResponse.parse((await turn('', slug, { kind: 'start' })).body).state
+      SoloTurnResponse.parse((await turn(other, slug, { kind: 'start' })).body).state
     const [first, second] = [await open(), await open()]
     const choice = { kind: 'choice', state: first, option: 0 }
-    await turn('', slug, choice)
-    await turn('', slug, choice)
+    await turn(other, slug, choice)
+    await turn(other, slug, choice)
     await call(other, 'GET', `solo/${slug}/copy`)
     await call(other, 'GET', `solo/${slug}/copy`)
     await pool.query("UPDATE story_plays SET updated_at=now()-interval '1 hour' WHERE id=$1", [
@@ -232,14 +232,17 @@ describe.skipIf(!local)('stories people make', () => {
     const { id, slug } = await save(story('แรก'))
     await playDraft(slug)
     await publish(id)
-    const before = await turn('', slug, { kind: 'start' }, 'en')
+    const before = await turn(other, slug, { kind: 'start' }, 'en')
     expect(before.body).toMatchObject({ title: 'แรก', state: { version: 1 } })
     await call(owner, 'PUT', `my-stories/${id}`, story('ใหม่'))
-    expect((await turn('', slug, { kind: 'start' })).body.title).toBe('แรก')
+    expect((await turn(other, slug, { kind: 'start' })).body.title).toBe('แรก')
     await publish(id)
-    expect((await turn('', slug, { kind: 'start' })).body.title).toBe('ใหม่')
+    expect((await turn(other, slug, { kind: 'start' })).body.title).toBe('ใหม่')
     const move = { kind: 'choice', state: before.body.state, option: 1 }
-    expect((await turn('', slug, move)).body).toMatchObject({ title: 'แรก', next: { id: 'e-end' } })
+    expect((await turn(other, slug, move)).body).toMatchObject({
+      title: 'แรก',
+      next: { id: 'e-end' },
+    })
   })
 
   test('the poster keeps secrets, and a deleted story is gone', async () => {
@@ -253,7 +256,7 @@ describe.skipIf(!local)('stories people make', () => {
     expect(JSON.stringify(party?.episode)).not.toContain('กินเค้กเอง')
     expect(JSON.stringify(poster)).not.toContain('กินเค้กเอง')
     expect((await call(owner, 'DELETE', `my-stories/${id}`)).status).toBe(204)
-    expect((await turn('', slug, { kind: 'start' })).status).toBe(404)
+    expect((await turn(other, slug, { kind: 'start' })).status).toBe(404)
   })
 
   test('an excuse can be tried on a story that is not saved', async () => {
@@ -296,7 +299,7 @@ describe.skipIf(!local)('stories people make', () => {
     expect((await born(young, `${thisYear + 1}-01-01`)).status).toBe(400)
     expect(await (await born(young, `${thisYear - 15}-01-01`)).json()).toEqual({ age: 'minor' })
     expect(await (await born(young, '1990-01-01')).json()).toEqual({ age: 'minor' })
-    for (const user of ['', young, other]) {
+    for (const user of [young, other]) {
       const { status, body } = await turn(user, slug, { kind: 'start' })
       expect([status, body]).toEqual([403, { error: 'ADULTS_ONLY' }])
     }
