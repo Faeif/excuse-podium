@@ -55,6 +55,8 @@ export interface DefendantRecorderProps {
 }
 
 const MAX_TRANSCRIPT_CHARS = 600
+// Browsers choose up to 192 kbit/s, and a host may allow 45 s: that would not fit the 1 MB an upload may have.
+const AUDIO_BITS_PER_SECOND = 64_000
 const MAX_TYPING_CHARS = 140
 
 export function sanitizeTypedTranscript(raw: string, maxCodePoints = MAX_TYPING_CHARS): string {
@@ -258,7 +260,10 @@ export function DefendantRecorder({
         setMode('mic-blocked')
         return
       }
-      const recorder = new MediaRecorder(stream, { mimeType })
+      const recorder = new MediaRecorder(stream, {
+        mimeType,
+        audioBitsPerSecond: AUDIO_BITS_PER_SECOND,
+      })
       mediaRecorderRef.current = recorder
       startedAtRef.current = Date.now()
       const stopAt = Math.min(

@@ -4,6 +4,7 @@ import { SharedEpisode } from './episodeV2.ts'
 import { RoomMode, RoomPhase } from './phase.ts'
 import { cleanSingleLineText, Player, RawDisplayNameInput, RoomCode } from './player.ts'
 import { ROOM_PEOPLE, RoomDoor } from './roomDoor.ts'
+import { RoomPacing } from './roomPacing.ts'
 import { RoomScoring } from './roomScoring.ts'
 import { RoomStory } from './roomStory.ts'
 import {
@@ -146,6 +147,7 @@ export const CreateRoomRequest = z
     flow: RoundFlow.optional(),
     turnOrder: TurnOrder.optional(),
     scoring: RoomScoring.optional(),
+    pacing: RoomPacing.optional(),
     maxPeople: z.number().int().min(ROOM_PEOPLE.min).max(ROOM_PEOPLE.max).optional(),
     isListed: z.boolean().optional(),
   })

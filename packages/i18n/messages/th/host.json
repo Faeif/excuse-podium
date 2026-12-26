@@ -94,5 +94,32 @@
     "believed": "{{name}} แถสำเร็จ · {{points}} คะแนน",
     "doubted": "{{name}} แถไม่รอด · ได้แค่ {{points}} คะแนน",
     "silent": "รอบนี้ไม่มีใครพูด"
+  },
+  "partyExtras": {
+    "capFlood": {
+      "badge": "CAP! ทะลักเวที",
+      "line0": "ห้องนี้ไม่เชื่อสักนิด กด CAP รัวจนเวทีสั่นแล้ว!",
+      "line1": "แถมาได้ไงก่อน ลูกขุนเทใจกด CAP กันยกห้อง!",
+      "line2": "ไฟลุกท่วมโพเดียมแล้ว คำนี้รอดยากจริง!"
+    },
+    "juryLeaderboard": {
+      "title": "Top 3 ลูกขุนตาคม",
+      "bestBet": "ทายแม่นสุด: {{name}}",
+      "bonusLabel": "+{{points}}"
+    }
+  },
+  "endingCard": {
+    "openCta": "การ์ดจบเกม",
+    "copyCta": "คัดลอกสรุปผล",
+    "copied": "คัดลอกแล้ว!",
+    "eyebrow": "EXCUSE PODIUM · การ์ดสรุปตอน",
+    "roomLabel": "ห้อง {{code}}",
+    "ending": {
+      "saved": "รอดหวุดหวิด!",
+      "cap": "โป๊ะแตกกลางเวที",
+      "chaos": "ตอนจบอลหม่าน!"
+    },
+    "scoreLabel": "คะแนนรวม",
+    "shareSummary": "Excuse Podium ห้อง {{code}} — {{ending}} | แชมป์: {{name}} ({{score}} คะแนน)"
   }
 }

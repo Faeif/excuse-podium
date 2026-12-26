@@ -3,9 +3,11 @@ import {
   OWN_SCREEN_SPEAKERS,
   type PlayMode,
   type RoomDoor,
+  type RoomPacing,
   type RoomScoring,
   type RoundFlow,
   type SharedEpisode,
+  STANDARD_PACING,
   STANDARD_SCORING,
   type TurnOrder,
 } from '@ep/contracts'
@@ -20,6 +22,7 @@ import { DoorSettings } from '../apart/DoorSettings.tsx'
 import { loginPath } from '../entry/returnPath.ts'
 import { FlowEditor } from './FlowEditor.tsx'
 import { defaultFlow, defaultTurnOrder } from './flow.ts'
+import { PacingEditor } from './PacingEditor.tsx'
 import { ScoringEditor } from './ScoringEditor.tsx'
 import { StagePoster, StageThumbnails } from './StagePicker.tsx'
 import { createRoom } from './setup.ts'
@@ -154,6 +157,7 @@ export function RoomSetup({
     isLocked: false,
   })
   const [scoring, setScoring] = useState<RoomScoring>()
+  const [pacing, setPacing] = useState<RoomPacing>()
   const [status, setStatus] = useState<SubmitState>('idle')
   const busy = useRef(false)
   const active = useRef(false)
@@ -176,6 +180,7 @@ export function RoomSetup({
         flow: chosenFlow,
         turnOrder,
         scoring,
+        pacing,
         ...(isApart && { maxPeople: door.maxPeople, isListed: door.isListed }),
       })
       if (!active.current) return
@@ -233,6 +238,7 @@ export function RoomSetup({
               select={setLocale}
             />
             <ScoringEditor scoring={scoring ?? STANDARD_SCORING} onChange={setScoring} />
+            <PacingEditor pacing={pacing ?? STANDARD_PACING} onChange={setPacing} />
             <FlowEditor flow={chosenFlow ?? defaultFlow} onChange={setChosenFlow} />
           </div>
           {import.meta.env.DEV && previewCode && (

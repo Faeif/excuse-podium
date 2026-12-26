@@ -57,7 +57,7 @@ test('an answer typed on the episodes page waits at the first question of the st
   })
   await page.goto('/episodes?lang=th')
   const pick = page.locator('section[aria-labelledby="todays-pick"]')
-  await expect(pick.getByText('นาที')).toBeVisible()
+  await expect(pick.getByText(/^≈ \d+ นาที/)).toBeVisible()
   await pick.getByRole('textbox').fill('แมวกินไปแล้วครับ')
   await shot(page, 'explore-try')
   const asked = await pick.locator('p').last().innerText()

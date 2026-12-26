@@ -10,6 +10,7 @@ import type { RoomStreamState } from '../../lib/sse.ts'
 import { ShowtimeStage } from '../../stage/ShowtimeStage.tsx'
 import { Card } from '../../ui/Card.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
+import { CapFloodBanner } from '../party-extras/CapFloodBanner.tsx'
 import { type ResultsHost, ResultsStage } from '../results/ResultsStage.tsx'
 import { RoomClosed } from '../results/RoomClosed.tsx'
 import { RunoffStage } from '../results/RunoffStage.tsx'
@@ -126,7 +127,14 @@ export function RoomStage({
       </div>
 
       {activePhase === 'SHOWTIME' || (fakeMode && activePhase === 'RECORD') ? (
-        <div className="flex flex-1">
+        <div className="relative flex flex-1">
+          {!snapshot?.recordingWindow && turnResult && (
+            <div className="absolute inset-x-0 top-20 z-20 flex justify-center px-4">
+              <CapFloodBanner
+                capCount={liveStream.voteTalliesBySeat[String(turnResult.seat)]?.capCount ?? 0}
+              />
+            </div>
+          )}
           {!snapshot?.recordingWindow && turnResult && (
             <ShowtimeStage
               stageId={stageView?.spec.id}

@@ -181,5 +181,26 @@
       "creative": "Creative",
       "inCharacter": "In character"
     }
+  },
+  "pacing": {
+    "title": "Timers and cards",
+    "summary": "Prep {{prep}}s · Speak {{record}}s · {{cards}} cards",
+    "presets": "Game pace",
+    "preset": {
+      "quick": "Quick",
+      "standard": "Standard",
+      "relaxed": "Relaxed"
+    },
+    "unit": {
+      "seconds": "{{count}}s",
+      "cards": "{{count}} cards"
+    },
+    "field": {
+      "sabotage": "Card throw time",
+      "prep": "Prep time",
+      "record": "Speaking time",
+      "sabotagePerJuror": "Cards per juror",
+      "sabotagePerDefendant": "Max cards per speaker"
+    }
   }
 }
