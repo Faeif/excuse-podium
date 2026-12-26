@@ -7,7 +7,7 @@
     "start": "tsx src/index.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run src tests --exclude tests/integration/**",
-    "test:integration": "REQUIRE_REDIS=1 vitest run tests/integration",
+    "test:integration": "REQUIRE_REDIS=1 vitest run --no-file-parallelism tests/integration",
     "auth:migrate": "pnpm exec auth migrate --config src/lib/auth-cli.ts"
   },
   "dependencies": {

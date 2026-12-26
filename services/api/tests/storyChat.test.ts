@@ -276,6 +276,51 @@ describe('the story chat', () => {
     expect(JSON.stringify(asked[1]?.messages)).not.toContain('keeps the story from being played')
   })
 
+  test('only what this message broke has to be put right, not what was wrong before', async () => {
+    const written = {
+      ...titled,
+      scenes: titled.scenes.map((scene) => ({ ...scene, lines: [{ say: 'เค้กหายไปแล้ว' }] })),
+    }
+    const { say, asked } = setUp([
+      { calls: [{ name: 'put_meter', input: { id: 'trust', label: '', start: 1, goal: 9 } }] },
+      { text: 'เสร็จแล้ว' },
+      { text: 'เสร็จแล้ว' },
+    ])
+    await say({ story: written, text: 'เพิ่มหลอดความไว้ใจ' })
+    const heard = JSON.stringify(asked.at(-1)?.messages)
+    expect(heard).toContain('played: trust: empty-text')
+    expect(heard).not.toContain('ending-1: empty-text')
+  })
+
+  test('a next part that is being written has to be finished', async () => {
+    const [scene] = titled.scenes
+    const { say, asked } = setUp([
+      {
+        calls: [
+          { name: 'put_scene', input: { scene: { ...scene, lines: [{ say: 'เช้าวันต่อมา' }] } } },
+        ],
+      },
+      { text: 'เสร็จแล้ว' },
+      { text: 'เสร็จจริง' },
+    ])
+    const follows = { story: 'part-one', title: 'ตอนแรก', part: 2, openings: [{ lines: [] }] }
+    await say({ story: { ...titled, follows }, text: 'เขียนตอนสองให้จบ' })
+    expect(JSON.stringify(asked[2]?.messages.at(-1))).toContain('ending-1: empty-text')
+  })
+
+  test('a next part of which only the openings are written is left like that', async () => {
+    const openings = [{ lines: [{ say: 'เช้าวันต่อมา' }] }]
+    const { say, asked } = setUp([
+      { calls: [{ name: 'set_openings', input: { openings } }] },
+      { text: 'เปิดเรื่องแล้ว' },
+      { text: 'ไม่ควรถูกถามอีก' },
+    ])
+    const follows = { story: 'part-one', title: 'ตอนแรก', part: 2, openings: [{ lines: [] }] }
+    const { events } = await say({ story: { ...titled, follows }, text: 'เขียนบทเปิด' })
+    expect(events.at(-1)).toMatchObject({ kind: 'end', why: 'done' })
+    expect(asked).toHaveLength(2)
+  })
+
   test('nothing can be drawn while planning, or where no drawing is set up', async () => {
     const { orders, drawer } = drawerStub()
     const names = async (more: { drawer: Drawer | null }, body: object) => {

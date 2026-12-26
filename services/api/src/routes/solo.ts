@@ -434,7 +434,9 @@ export function registerSoloRoutes(
     const kept = await shelf?.read(file).catch(warn('story_voice_read_failed'))
     if (kept) return reply(kept)
 
-    if (!visitorVoiceLimiter.allow(extractClientIp(c.req.raw)) || !totalVoiceLimiter.allow('all')) {
+    // Counted per account: a whole classroom shares one address.
+    const player = (await getUserId?.(c.req.raw)) ?? extractClientIp(c.req.raw)
+    if (!visitorVoiceLimiter.allow(player) || !totalVoiceLimiter.allow('all')) {
       throw new AppError(429, 'RATE_LIMITED')
     }
     const sound = await speakLine(line, voiceKey, hangUp, fetchFn).catch(warn('solo_voice_failed'))

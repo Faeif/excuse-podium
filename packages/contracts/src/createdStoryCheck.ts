@@ -241,7 +241,8 @@ function earlyLies(story: CreatedStory): StoryProblem[] {
             quotes([text, ...lines.map(({ say }) => say)]),
           ),
           ...openingsOf(story)
-            .filter(({ lines }) => quotes(lines.map(({ say }) => say)))
+            // After a known ending, what the player said in the part before is known too.
+            .filter(({ ending, lines }) => !ending && quotes(lines.map(({ say }) => say)))
             .map(() => ({ id: 'story' })),
         ]),
   ].map(({ id }) => ({ code: 'lie-not-told' as const, at: id }))

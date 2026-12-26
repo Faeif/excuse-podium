@@ -415,7 +415,7 @@
       "showMore": "Show {{count}} more",
       "back": "← Back to episodes",
       "notFound": "This story isn't in the library.",
-      "episodeNumber": "Episode {{count}}",
+      "episodeNumber": "Story {{count}}",
       "difficulty": "Difficulty {{count}}/5",
       "castHeading": "Cast",
       "situationsHeading": "Situations to talk your way out of",

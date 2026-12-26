@@ -25,7 +25,7 @@ export function Recap({ recap: { part, title, ending, said }, backdrop, onBegin 
     <StageFrame>
       <section
         aria-labelledby="recap"
-        className="mx-auto flex w-full max-w-2xl flex-col items-center gap-5 py-6 text-center"
+        className="mx-auto flex min-h-[72dvh] w-full max-w-2xl flex-col items-center justify-center gap-6 py-6 text-center"
       >
         <header>
           <p className="font-display text-label font-bold text-cream-dim">{t('recap.before')}</p>

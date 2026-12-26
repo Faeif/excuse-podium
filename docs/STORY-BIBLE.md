@@ -31,12 +31,13 @@ Branch and come back: the ways part for a scene or two and meet again at the big
 
 Part two opens only after part one, with an opening for each of its endings. The people carry over, so a later part may only follow a story whose characters it shares.
 
-| Part one | Part two |
-|---|---|
-| `dorm-night` | `s10-food-court-tissue-claim` |
-| `office-meeting` | `s04-rooftop-headhunter-whistleblower` |
-| `s02-rainy-cafe-anonymous-notes` | `s09-rainy-bus-stop-no-show` |
-| `s02-airport-forgotten-birthday` | `s09-last-call-gate-c9` |
+| Part one | Part two | Part three |
+|---|---|---|
+| `dorm-night` | `s10-food-court-tissue-claim` | `s10-condo-secret-cat` |
+| `office-meeting` | `s04-rooftop-headhunter-whistleblower` | |
+| `s02-rainy-cafe-anonymous-notes` | `s09-rainy-bus-stop-no-show` | |
+| `s02-airport-forgotten-birthday` | `s09-last-call-gate-c9` | |
+| `s06-river-spirit-foam-krathong` | `s09-loy-krathong-wish-paper` | |
 
 | Story | Shape | Heart | Object | Leads to |
 |---|---|---|---|---|
@@ -128,7 +129,7 @@ Part two opens only after part one, with an opening for each of its endings. The
 | `s09-songkran-silom-alibi` | A family in your living room and you soaked at the door: comedy of drying | Granny came because she will not travel again | a silver bowl | `s08-fake-dentist-son-in-law` |
 | `s09-rainy-bus-stop-no-show` | The same two hours, first from your side of the street, then from the other | She had seen you after four minutes and stayed | an umbrella nobody opens | `s03-canteen-confession-admin` |
 | `s09-khaosan-fake-champion` | Training montage in one evening; the child champion coaches you | The pen friend is ill and flew here to see you win once | a pair of small gloves | `s01-tournament-fake-power-up` |
-| `s09-loy-krathong-wish-paper` | A sheet of paper changes hands; each reader reads it differently aloud | Your partner's mum is afraid of being left alone on this night | the wish paper, half washed out | `s06-red-envelope-ghost-wedding` |
+| `s09-loy-krathong-wish-paper` | A sheet of paper changes hands; each reader reads it differently aloud | The threat everybody reads into it was a kind wish for a stranger: you | the wish paper, half washed out | `s06-red-envelope-ghost-wedding` |
 | `s09-road-trip-ghost-booking` | Ghost story whose ghost is a hotel: it takes guests for one night | The friends knew since the petrol station; nobody wanted the trip to end | a key with number 0 | `s06-hospital-night-escape` |
 | `s10-dentist-floss-lie` | Absurd escalation in a dead serious tone: the gum as crime scene | The dentist has never flossed either | thirty untouched boxes | `s07-cinema-spoiler-tribunal` |
 | `s10-fake-sick-leave-ward` | Bed curtain theatre: ill on the left, healthy on the right | The boss's mother takes you for her visitor and he lets her | a wristband with somebody else's name | `s04-wfh-beach-boss-same-flight` |
@@ -139,7 +140,7 @@ Part two opens only after part one, with an opening for each of its endings. The
 | `s10-wedding-envelope-hundred` | The life of one banknote, handed from person to person | The bride once lent you a hundred, your last supper that month: she knows the note | the hundred-baht note | `s05-supreme-excuse-tribunal` |
 | `s10-food-court-tissue-claim` | Siege warfare over a table, with maps and envoys | The eight aunties meet for the ninth, whose seat it is | a packet of tissues | `s02-rooftop-mookata-overtime-lie` |
 | `s10-reunion-karaoke-star` | Ten years of posts against ten years of truth; the class compares | The teacher has printed all of them; she sings the song you wrote at 16 | a cassette from class 6/2 | `s05-noir-tape-betrayal` |
-| `s10-condo-secret-cat` | Animal politics: a meeting in which everybody has something hidden at home | The manager feeds it; fifty owners, thirty-one secret pets | a bell | `s06-condo-floor-13-elevator` |
+| `s10-condo-secret-cat` | Animal politics: a meeting in which everybody has something hidden at home | The manager fell silent when his wife died; the talking cat learned to speak in his flat | a bell | `s06-condo-floor-13-elevator` |
 | `classroom-r301` | Countdown with a culprit: ten minutes, a deleted folder, three who could have | The captain deleted it because his part was bad and he would rather be hated than laughed at | the file "do it later" | `s05-forensic-glitter-prank` |
 | `dorm-night` | Kitchen trial by a talking cat who saw everything and wants a bribe | Ton failed today and the last piece was the good thing about the day; Jay ate the first ones | the chicken bone | `s10-food-court-tissue-claim` |
 | `fantasy-throne` | Quest through a city in which everyone has pawned something for love | The king pawned the crown's jewel first: he understands you better than he says | a pawn ticket | `s01-villainess-engagement-break` |

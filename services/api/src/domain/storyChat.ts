@@ -111,15 +111,20 @@ function idleParts({ cast, meters, scenes, endings }: CreatedStory): string[] {
   ]
 }
 
-/** What still keeps a story from being played well, or an empty text. */
-function whatIsLeft(story: CreatedStory, isFresh: boolean): string {
+/** Nothing happens in it yet, like in a new story and in a part that was only just begun. */
+const isBlank = ({ title, scenes }: CreatedStory) =>
+  title === PLACEHOLDER_TITLE || scenes.every(({ lines }) => lines.every(({ say }) => !say))
+
+/** What still keeps a story from being played well. */
+function whatIsLeft(story: CreatedStory, isFresh: boolean): string[] {
   const problems = [
     ...findStoryProblems(story).map(({ code, at }) => `${at}: ${code}`),
-    ...(isFresh ? idleParts(story) : []),
+    // A next part begins with everybody from the one before, whether they come again or not.
+    ...(isFresh && !story.follows ? idleParts(story) : []),
   ]
-  if (problems.length > 0) return problems.join(', ')
+  if (problems.length > 0) return problems
   const unreached = unreachedEndings(story) ?? []
-  return unreached.map((id) => `${id}: no way of playing leads to this ending`).join(', ')
+  return unreached.map((id) => `${id}: no way of playing leads to this ending`)
 }
 
 const parseInput = (input: string): unknown => {
@@ -167,8 +172,9 @@ export async function chatAboutStory(
   const { making } = deps
   const maker = making && makerFor(making)
   const isPlanning = request.mode !== 'auto'
-  const isFresh = request.story.title === PLACEHOLDER_TITLE
-  const known = new Set(findStoryProblems(request.story).map(({ code, at }) => `${at}: ${code}`))
+  const isFresh = isBlank(request.story)
+  /** Older problems belong to the creator, who may not want them touched. */
+  const known = new Set(isFresh ? [] : whatIsLeft(request.story, isFresh))
   const messages = firstMessages(request, deps)
   const pictures = { priceUsd: 0, costUsd: 0 }
   const spent = { usd: 0, tokens: { input: 0, output: 0 }, pictures }
@@ -293,9 +299,10 @@ export async function chatAboutStory(
     spent.tokens.output += reply.tokens.output
     if (isTheirTurn) return { why: 'done', ...spent }
 
-    const left = (isFresh ? hasWritten : hasChanged) ? whatIsLeft(story, isFresh) : ''
-    const isTheirs = !isFresh && left.split(', ').every((problem) => known.has(problem))
-    const toFix = request.only || isTheirs ? '' : left
+    const mustPlay = !request.only && (isFresh ? hasWritten : hasChanged)
+    const toFix = (mustPlay ? whatIsLeft(story, isFresh) : [])
+      .filter((problem) => !known.has(problem))
+      .join(', ')
     if (reply.calls.length === 0) {
       if (!toFix) return { why: 'done', ...spent }
       speak('\n\n')
