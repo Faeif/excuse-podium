@@ -41,6 +41,7 @@ Part two opens only after part one, with an opening for each of its endings. The
 | `s04-interview-receptionist-ceo` | `s04-exit-interview-fake-offer` | `s09-flood-wfh-hero` |
 | `s02-wedding-crash-emergency-best-man` | `s10-wedding-envelope-hundred` | |
 | `s08-fake-dentist-son-in-law` | `s10-dentist-floss-lie` | |
+| `s06-temple-monk-fake-medium` | `s10-temple-fair-dart-rig` | |
 
 | Story | Shape | Heart | Object | Leads to |
 |---|---|---|---|---|
