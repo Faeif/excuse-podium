@@ -415,7 +415,7 @@
       "showMore": "ดูอีก {{count}} เรื่อง",
       "back": "← กลับไปเลือกตอน",
       "notFound": "ไม่พบเรื่องนี้ในคลัง",
-      "episodeNumber": "ตอนที่ {{count}}",
+      "episodeNumber": "เรื่องที่ {{count}}",
       "difficulty": "ความยาก {{count}}/5",
       "castHeading": "ตัวละครในเรื่อง",
       "situationsHeading": "สถานการณ์ที่ต้องแถ",

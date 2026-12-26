@@ -312,6 +312,11 @@ describe('a story in parts', () => {
     expect(turn.state.memory).toEqual([{ to: 'mom', fact: 'มีแมว' }])
   })
 
+  test('never quotes somebody who only tapped', async () => {
+    const turn = await start({ ending: 'e-hug', title: 'กอดกัน' })
+    expect(turn.beats.map(({ say }) => say)).toEqual(['เค้กหายไปไหน'])
+  })
+
   test('opens for everybody else too', async () => {
     const other = await start({ ending: 'e-dishes', title: 'ล้างจาน' })
     expect(other.beats[0]?.say).toBe('วันต่อมา')

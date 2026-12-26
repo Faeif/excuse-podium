@@ -7,7 +7,7 @@ import { Face } from './phone/PhoneApps.tsx'
 /** Words in front of the place they are about. */
 export function InFrontOf({ backdrop, children }: { backdrop?: string; children: ReactNode }) {
   return (
-    <div className="relative w-full max-w-2xl overflow-hidden rounded-card border-3 border-ink bg-ink p-4 md:p-6">
+    <div className="relative w-full max-w-2xl overflow-hidden rounded-card border-3 border-ink bg-ink px-4 py-12 md:px-6 md:py-16">
       {backdrop && hasAsset(backdrop) && (
         <img
           src={assetUrl(backdrop, 720)}

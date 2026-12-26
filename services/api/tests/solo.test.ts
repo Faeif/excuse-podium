@@ -542,13 +542,16 @@ describe('characters that speak out loud', () => {
         asked.push(JSON.parse(String(init?.body)))
         return reply()
       },
+      async (request) => request.headers.get('x-player') ?? 'player',
     )
     return { app, asked }
   }
   const start = async (app: typeof writtenOnly) =>
     SoloTurnResponse.parse(await (await post({ kind: 'start' }, EPISODE, 'th', app)).json())
-  const listen = (app: typeof writtenOnly, line = '') =>
-    app.request(`/api/solo/voice?line=${encodeURIComponent(line)}`)
+  const listen = (app: typeof writtenOnly, line = '', player = 'player') =>
+    app.request(`/api/solo/voice?line=${encodeURIComponent(line)}`, {
+      headers: { 'x-player': player },
+    })
 
   test('the narrator and the character are read by different voices', async () => {
     const { app, asked } = buildSpeakingApp()
@@ -603,6 +606,8 @@ describe('characters that speak out loud', () => {
     for (let i = 0; i < 65; i++) statuses.push((await listen(app, beats[0]?.voice)).status)
     expect(statuses.at(-1)).toBe(429)
     expect(asked).toHaveLength(60)
+    const neighbour = await listen(app, beats[0]?.voice, 'somebody on the same Wi-Fi')
+    expect(neighbour.status).toBe(200)
   })
 
   test("a new line stops the one the same player skipped, and nobody else's", async () => {

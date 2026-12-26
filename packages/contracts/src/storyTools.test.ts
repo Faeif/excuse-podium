@@ -179,6 +179,19 @@ describe('story tools', () => {
     if (!first) throw new Error('no scene')
     const early = { ...first, lines: [{ say: 'ไหนว่า {lie}' }] }
     expect(codes({ ...asked.story, scenes: [early, ...others] })).toContain('lie-not-told')
+    const opened = (ending?: string) => ({
+      ...story,
+      follows: {
+        story: 'part-one',
+        title: 'ตอนแรก',
+        part: 2,
+        openings: [
+          { ...(ending && { ending, title: 'จบแบบหนึ่ง' }), lines: [{ say: 'ไหนว่า {lie}' }] },
+        ],
+      },
+    })
+    expect(codes(opened('caught'))).not.toContain('lie-not-told')
+    expect(codes(opened())).toContain('lie-not-told')
     const none = runStoryTool(asked.story, 'set_old_lies', { lies: [] }, limits)
     expect(none.ok && none.story.oldLies).toBeUndefined()
   })

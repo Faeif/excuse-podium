@@ -612,10 +612,13 @@ function openPart(story: SoloStory, turn: SoloTurnResponse, came?: CameFrom): So
   const opening =
     openings.find(({ ending }) => ending && `e-${ending}` === came?.ending) ??
     openings.find(({ ending }) => !ending)
-  const beats = [...(opening?.lines ?? []).map((line) => ({ ...line, place })), ...turn.beats]
+  const said = came?.told && !checkSafeText(came.told.said) ? came.told.said : undefined
+  const canQuote = said !== undefined || story.oldLies?.some(({ ideas }) => ideas[0])
+  // Who only tapped their way through the part before said nothing that could be quoted.
+  const lines = (opening?.lines ?? []).filter(({ say }) => canQuote || !say.includes(LIE))
+  const beats = [...lines.map((line) => ({ ...line, place })), ...turn.beats]
   if (!came) return { ...turn, beats }
   const memory = came.memory?.filter(({ to }) => cast.some(({ id }) => id === to)) ?? []
-  const said = came.told && !checkSafeText(came.told.said) ? came.told.said : undefined
   return {
     ...turn,
     beats,
