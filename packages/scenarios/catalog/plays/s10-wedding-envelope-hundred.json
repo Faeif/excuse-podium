@@ -9,7 +9,7 @@
   },
   "synopsis": {
     "th": "ร้อยวันหลังแต่งงาน เจ้าสาวจะเปิดซองทุกซองบนเวทีและตะโกนชื่อคนให้ ซองคุณมีร้อยบาทใบเดียว ไม่ได้เขียนชื่อ แถมซองหมื่นของป้าจิ๋วหายไป และทุกคนหันมามองคุณ",
-    "en": "A hundred days on, the bride will open every envelope on stage and shout out who gave what. Yours holds one hundred baht and no name. Then Auntie Jiw’s ten thousand vanishes, and everybody looks at you."
+    "en": "A hundred days on, the bride will open every envelope on stage and shout who gave what. Yours holds one hundred baht and no name. Then Auntie Jiw’s ten thousand vanishes, and all eyes turn to you."
   },
   "mood": "heart",
   "cast": [
@@ -302,7 +302,38 @@
             },
             "tone": "sneaky"
           }
-        ]
+        ],
+        "say": {
+          "to": "gossip-nok",
+          "believed": {
+            "next": "memory",
+            "reply": {
+              "say": {
+                "th": "(มองแบงก์ใหม่ เบาเสียงลง) ...เออ บางคนมันก็ไม่กล้าบอกจริงๆ แหละ",
+                "en": "(looks at the note again, and lowers her voice) ...Well. Some people really can’t bring themselves to say."
+              },
+              "who": "gossip-nok",
+              "pose": "facepalm-done"
+            },
+            "change": {
+              "star": 2
+            }
+          },
+          "doubted": {
+            "next": "memory",
+            "reply": {
+              "say": {
+                "th": "พูดเหมือนรู้จักคนให้เลยนะ ...หรือว่ารู้จัก",
+                "en": "You talk as if you knew them. ...Do you?"
+              },
+              "who": "gossip-nok",
+              "pose": "neutral"
+            },
+            "change": {
+              "suspect": 2
+            }
+          }
+        }
       },
       "things": [
         {
@@ -679,8 +710,8 @@
       "after": {
         "kind": "ask",
         "prompt": {
-          "th": "ลุงยามนับเหรียญในกระเป๋าใหม่อีกรอบ มีครบค่ารถเมล์พอดี",
-          "en": "The guard counts the coins in his pocket once more. There is just enough for his bus."
+          "th": "ลุงยามนับเหรียญในกระเป๋าใหม่อีกรอบ มีครบค่ารถเมล์พอดี เขาก็ยังให้ร้อยนั้นไป",
+          "en": "The guard counts the coins in his pocket once more. There is just enough for his bus. And still he gave that note away."
         },
         "options": [
           {
@@ -817,6 +848,24 @@
           "stage": {
             "shots": ["hand"],
             "music": "quiet",
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ร้อยเดียวใบนั้นเดินผ่านมือสามคนในสิบนาที ทุกคนขาดเงิน ไม่มีใครเก็บไว้เอง และทุกคนโกหกตอนส่งต่อ",
+            "en": "In ten minutes that one note has passed through three pairs of hands. All three were short of money. Nobody kept it. And everybody lied when they gave it away."
+          },
+          "stage": {
+            "shots": ["pull"],
+            "effects": [
+              {
+                "id": "stars",
+                "power": "soft"
+              }
+            ],
             "voice": {
               "gap": "long"
             }
@@ -973,17 +1022,36 @@
           "who": "gossip-nok",
           "pose": "facepalm-done",
           "stage": {
-            "stand": [
-              {
-                "who": "gossip-nok",
-                "spot": "back-right"
-              }
-            ],
             "shots": ["pull"],
             "voice": {
               "tone": "soft",
               "gap": "long"
-            }
+            },
+            "moves": [
+              {
+                "who": "gossip-nok",
+                "keys": [
+                  {
+                    "at": 0,
+                    "x": 78,
+                    "y": 6,
+                    "size": 76
+                  },
+                  {
+                    "at": 0.6,
+                    "x": 80,
+                    "y": 6,
+                    "size": 76
+                  },
+                  {
+                    "at": 1,
+                    "x": 90,
+                    "y": 6,
+                    "size": 74
+                  }
+                ]
+              }
+            ]
           }
         },
         {
@@ -1186,6 +1254,19 @@
                 "power": "soft"
               }
             ],
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "แม่บ้านคนหนึ่งใส่คำขอโทษหนึ่งหน้ากระดาษ เพราะใส่เงินไม่ได้ ลายมือเรียบร้อยมาก เธอลบคำว่า \"จน\" แล้วเขียนใหม่ว่า \"ช่วงนี้\"",
+            "en": "One of the maids put in a page of apology, because she could not put in money. Her writing is very neat. She has rubbed out “poor”, and written “just now” instead."
+          },
+          "stage": {
+            "shots": ["hand"],
+            "music": "quiet",
             "voice": {
               "gap": "long"
             }
@@ -1427,7 +1508,38 @@
             },
             "tone": "dodge"
           }
-        ]
+        ],
+        "say": {
+          "to": "bride-ploy",
+          "believed": {
+            "next": "groom",
+            "reply": {
+              "say": {
+                "th": "...(เบามาก) เธอพูดเหมือนคนที่เคยหิว (ลุกขึ้น) ไปหาสามีฉันหน่อย! เขาอยู่ดาดฟ้า!!",
+                "en": "...(very quietly) You sound like somebody who has been hungry. (gets up) GO AND SEE MY HUSBAND! HE’S ON THE ROOF!"
+              },
+              "who": "bride-ploy",
+              "pose": "neutral"
+            },
+            "change": {
+              "star": 3
+            }
+          },
+          "doubted": {
+            "next": "groom",
+            "reply": {
+              "say": {
+                "th": "ฟังไม่ทัน!! เสียงฉันดังกลบ!! ไปบอกสามีฉันแทน!! เขาอยู่ดาดฟ้า!!",
+                "en": "I DIDN’T CATCH THAT! I’M TOO LOUD! TELL MY HUSBAND! HE’S ON THE ROOF!"
+              },
+              "who": "bride-ploy",
+              "pose": "roast-laugh"
+            },
+            "change": {
+              "star": 1
+            }
+          }
+        }
       },
       "things": [
         {
@@ -1811,6 +1923,20 @@
             "shots": ["closer"],
             "voice": {
               "tone": "nervous",
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
+            "th": "ร้อยวันมานี้ ป้าบอกว่าลืมกุญแจกล่อง บอกว่าฤกษ์ไม่ดี บอกว่าปลวกขึ้น ...ปลวกมันจะไปขึ้นกล่องเหล็กได้ไง",
+            "en": "For a hundred days I’ve said that I’d lost the key. That it was an unlucky date. That there were termites. ...In a tin box."
+          },
+          "who": "gossip-nok",
+          "pose": "neutral",
+          "stage": {
+            "voice": {
+              "tone": "deadpan",
               "gap": "long"
             }
           }
