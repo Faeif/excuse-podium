@@ -32,8 +32,10 @@ import {
   registerCreatedStoryRoutes,
 } from './routes/createdStories.ts'
 import { registerCreatorRoutes } from './routes/creators.ts'
+import { registerCustomCardRoutes } from './routes/customCards.ts'
 import { registerDrawRoutes } from './routes/draw.ts'
 import { findPublishedEpisode, registerEpisodeRoutes } from './routes/episodes.ts'
+import { registerLeaderboardRoutes } from './routes/leaderboard.ts'
 import { registerLibraryRoutes } from './routes/library.ts'
 import { type LiveTalkRouteDeps, registerLiveTalkRoutes } from './routes/liveTalk.ts'
 import { createTill } from './routes/paidOrder.ts'
@@ -340,6 +342,8 @@ export function createApp(deps: AppDeps) {
       ...deps.roomRealtime,
       reactShedThreshold: deps.env.SSE_SHED_REACT_THRESHOLD,
     })
+    registerLeaderboardRoutes(app, deps.roomRealtime)
+    registerCustomCardRoutes(app, deps.roomRealtime)
     registerResultsRoutes(app, {
       store: deps.roomRealtime.store,
       pool: deps.pool,

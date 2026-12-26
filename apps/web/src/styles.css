@@ -14,6 +14,7 @@
 @theme {
   --animate-breathe: breathe 4.5s ease-in-out infinite;
   --animate-drift: drift 40s ease-in-out infinite alternate;
+  --animate-sunburst: sunburst 32s linear infinite;
   --animate-arrive: arrive 400ms ease-out;
 
   @keyframes breathe {
@@ -117,6 +118,11 @@
       transform: scale(1.07) translateX(1.2%);
     }
   }
+  @keyframes sunburst {
+    to {
+      transform: rotate(360deg);
+    }
+  }
 }
 
 @layer base {
@@ -172,4 +178,17 @@
   );
   background-size: 200% 100%;
   background-clip: text;
+}
+
+@utility bg-sunburst {
+  background-image: repeating-conic-gradient(
+    from 0deg,
+    var(--color-paper) 0deg 12deg,
+    transparent 12deg 24deg
+  );
+}
+
+@utility bg-halftone {
+  background-image: radial-gradient(var(--color-ink) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
 }

@@ -14,7 +14,11 @@ import {
   seatTheme,
 } from '../showtime/BroadcastChrome.tsx'
 import { type RoundAward, roundAwards } from './awards.ts'
+import { ChampionBackdrop } from './ChampionBackdrop.tsx'
+import { ChampionConfetti } from './ChampionConfetti.tsx'
+import { EndingCard } from './EndingCard.tsx'
 import { type RankedSpeaker, rankSpeakers } from './rankSpeakers.ts'
+import { ScoreBadge } from './ScoreBadge.tsx'
 import { ScoreSplit } from './ScoreSplit.tsx'
 
 const ENTRANCE = { type: 'spring', stiffness: 220, damping: 20 } as const
@@ -39,6 +43,7 @@ export type ResultsHost = {
 
 export function ResultsStage({ snapshot, stageTitle, turnResultsBySeat, host }: ResultsStageProps) {
   const { t } = useTranslation('host')
+  const [showEndingCard, setShowEndingCard] = useState(false)
   const [champion, ...others] = rankSpeakers(snapshot).filter(({ score }) => score)
   const awards = roundAwards(snapshot, turnResultsBySeat)
   const quoteOf = ({ player }: RankedSpeaker) => turnResultsBySeat[player.seat]?.transcript.trim()
@@ -69,9 +74,27 @@ export function ResultsStage({ snapshot, stageTitle, turnResultsBySeat, host }: 
           )}
           {awards.length > 0 && <Awards awards={awards} />}
           {snapshot.mode === 'online' && <GoalReveal snapshot={snapshot} />}
+          {champion && (
+            <div className="flex flex-wrap gap-2">
+              <Button variant="secondary" size="md" onClick={() => setShowEndingCard(true)}>
+                {t('endingCard.openCta')}
+              </Button>
+            </div>
+          )}
           {host && <ResultsActions hasStory={snapshot.story !== undefined} host={host} />}
         </div>
       </div>
+      {showEndingCard && champion && (
+        <EndingCard
+          snapshot={snapshot}
+          stageTitle={stageTitle}
+          champion={champion}
+          quote={quoteOf(champion)}
+          awards={awards}
+          turnResultsBySeat={turnResultsBySeat}
+          onClose={() => setShowEndingCard(false)}
+        />
+      )}
     </StageShell>
   )
 }
@@ -94,45 +117,71 @@ function ChampionCard({
       initial={reducedMotion ? false : { scale: 0.85, rotate: -3, opacity: 0 }}
       animate={{ scale: 1, rotate: 0, opacity: 1 }}
       transition={ENTRANCE}
-      className="relative flex min-h-120 flex-col lg:min-h-[64dvh] justify-between gap-6 overflow-hidden rounded-lg border-4 border-ink bg-marquee p-6 text-ink shadow-offset-onair sm:p-8"
+      className="relative flex min-h-120 flex-col justify-between gap-6 overflow-hidden rounded-lg border-4 border-ink bg-marquee p-6 text-ink shadow-offset-onair sm:p-8 lg:min-h-[64dvh]"
     >
+      <ChampionBackdrop focus="right" />
+      <ChampionConfetti />
       {avatar && (
         <motion.img
           src={avatar}
           alt=""
-          initial={reducedMotion ? false : { x: '30%' }}
-          animate={{ x: 0 }}
-          transition={{ ...ENTRANCE, delay: 0.15 }}
-          className="absolute -right-10 bottom-0 h-4/5 object-contain object-bottom"
+          initial={reducedMotion ? false : { x: '30%', opacity: 0 }}
+          animate={reducedMotion ? { x: 0, opacity: 1 } : { x: 0, opacity: 1, y: [0, -6, 0] }}
+          transition={{
+            x: { ...ENTRANCE, delay: 0.15 },
+            opacity: { duration: 0.3, delay: 0.15 },
+            y: { duration: 3.6, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut', delay: 0.6 },
+          }}
+          className="absolute -right-8 bottom-0 z-10 h-[84%] object-contain object-bottom drop-shadow-lg"
         />
       )}
-      <div className="relative">
-        <p className="flex items-center gap-2 font-display text-lead font-extrabold">
-          <Sticker id="sticker.crown" size="sm" />
+      <div className="relative z-20 flex flex-col items-start gap-2">
+        <p className="inline-flex -rotate-2 items-center gap-2 rounded-pill border-3 border-ink bg-paper px-3.5 py-1 font-display text-small font-black text-ink shadow-offset-onair">
+          <motion.span
+            animate={reducedMotion ? undefined : { rotate: [-10, 10, -10], y: [0, -2, 0] }}
+            transition={{ duration: 2.2, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut' }}
+            className="inline-flex"
+          >
+            <Sticker id="sticker.crown" size="sm" />
+          </motion.span>
           {t('results.championTag')}
         </p>
-        <h2 className="font-display text-mega font-black italic">
-          {score?.titles[0] ?? t('results.championTitle')}
-          <span className="block text-display break-words not-italic">{player.displayName}</span>
+        <h2 className="flex flex-col items-start gap-2 font-display text-mega leading-none font-black italic drop-shadow-xs">
+          <span>{score?.titles[0] ?? t('results.championTitle')}</span>
+          <span className="inline-flex items-center gap-2 rounded-card border-3 border-ink bg-cream px-3.5 py-1 text-display break-words not-italic shadow-offset-onair">
+            {player.displayName}
+          </span>
         </h2>
       </div>
-      <div className="relative flex w-3/5 flex-col gap-3">
+      <div className="relative z-20 flex w-full flex-col gap-3 sm:w-3/5">
         {quote && (
-          <blockquote className="rounded-md border-3 border-ink bg-paper px-4 py-3 font-display text-lead font-bold">
+          <motion.blockquote
+            initial={reducedMotion ? false : { y: 18, opacity: 0, rotate: -2 }}
+            animate={{ y: 0, opacity: 1, rotate: -1 }}
+            transition={{ ...ENTRANCE, delay: 0.2 }}
+            className="relative rounded-md border-4 border-ink bg-paper px-4 py-3 font-display text-lead font-bold shadow-offset-onair"
+          >
             <p className="line-clamp-4">“{quote}”</p>
-          </blockquote>
+            <span
+              aria-hidden="true"
+              className="absolute -right-2.5 bottom-5 size-4 rotate-45 border-r-4 border-t-4 border-ink bg-paper"
+            />
+          </motion.blockquote>
         )}
-        <p className="self-start rounded-card bg-marquee/90 pr-3 font-display text-mega font-black tabular-nums">
-          {score?.totalScore}
-          <span className="block font-body text-body font-semibold">
-            {score && <ScoreSplit score={score} rules={rules} />}
-          </span>
-          {!!score?.runoffVotes && (
-            <span className="block font-body text-body font-bold">
-              {t('results.wonRunoff', { votes: score.runoffVotes })}
-            </span>
-          )}
-        </p>
+        <ScoreBadge
+          score={score?.totalScore ?? 0}
+          label={t('endingCard.scoreLabel')}
+          detail={
+            <>
+              {score && <ScoreSplit score={score} rules={rules} />}
+              {!!score?.runoffVotes && (
+                <span className="mt-0.5 block font-body text-caption font-bold text-saved">
+                  {t('results.wonRunoff', { votes: score.runoffVotes })}
+                </span>
+              )}
+            </>
+          }
+        />
       </div>
     </motion.section>
   )
