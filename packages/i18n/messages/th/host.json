@@ -104,26 +104,22 @@
     },
     "juryLeaderboard": {
       "title": "Top 3 ลูกขุนตาคม",
-      "empty": "ยังไม่มีคะแนนโบนัสลูกขุนในรอบนี้",
       "bestBet": "ทายแม่นสุด: {{name}}",
       "bonusLabel": "+{{points}}"
     }
   },
   "endingCard": {
     "openCta": "การ์ดจบเกม",
-    "closeCta": "ปิด",
     "copyCta": "คัดลอกสรุปผล",
     "copied": "คัดลอกแล้ว!",
     "eyebrow": "EXCUSE PODIUM · การ์ดสรุปตอน",
     "roomLabel": "ห้อง {{code}}",
-    "progress": "ปลดล็อก {{unlocked}}/{{total}}",
     "ending": {
-      "good": "รอดหวุดหวิด!",
-      "bad": "โป๊ะแตกกลางเวที",
-      "secret_chaos": "ตอนจบอลหม่านลับ!"
+      "saved": "รอดหวุดหวิด!",
+      "cap": "โป๊ะแตกกลางเวที",
+      "chaos": "ตอนจบอลหม่าน!"
     },
     "scoreLabel": "คะแนนรวม",
-    "awardsTitle": "รางวัลเด่นรอบนี้",
     "shareSummary": "Excuse Podium ห้อง {{code}} — {{ending}} | แชมป์: {{name}} ({{score}} คะแนน)"
   }
 }

@@ -21,7 +21,49 @@ test.describe('GP-08 EndingCard 9:16 shareable poster', () => {
     }
 
     const dialog = page.getByRole('dialog')
-    await dialog.getByRole('button', { name: 'ปิด', exact: true }).click()
+    await expect(dialog.getByText(/ปลดล็อก/)).toHaveCount(0)
+    await page.keyboard.press('Escape')
     await expect(poster).toBeHidden()
+  })
+
+  test('the jurors who earned a bonus are named on the results', async ({ page }) => {
+    const juror = { predictedSeat: 1, rankBonus: 300, snipeCount: 0, snipeBonus: 0 }
+    await page.route('**/api/rooms/R327/votes', (route) =>
+      route.fulfill({
+        json: {
+          phase: 'RESULTS',
+          myPredictionSeat: null,
+          myVoteBySeat: {},
+          tallies: {},
+          runoff: { needsRunoff: false, gap: 0, threshold: 0, finalistSeats: [] },
+          mySnipes: [],
+          juryStandings: [
+            {
+              ...juror,
+              playerId: 'j1',
+              displayName: 'ส้มจี๊ด',
+              predictCorrect: true,
+              predictBonus: 300,
+              totalBonus: 600,
+              rank: 1,
+            },
+            {
+              ...juror,
+              playerId: 'j2',
+              displayName: 'ตั้ม',
+              predictCorrect: false,
+              predictBonus: 0,
+              rankBonus: 0,
+              totalBonus: 0,
+              rank: 2,
+            },
+          ],
+        },
+      }),
+    )
+    await page.goto('/room/R327?fake=1&phase=RESULTS')
+    await expect(page.getByText('ทายแม่นสุด: ส้มจี๊ด')).toBeVisible()
+    await expect(page.getByText('+600')).toBeVisible()
+    await expect(page.getByText('ตั้ม', { exact: true })).toHaveCount(0)
   })
 })

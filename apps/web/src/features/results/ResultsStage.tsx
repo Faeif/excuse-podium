@@ -7,6 +7,8 @@ import { Button, buttonClass } from '../../ui/Button.tsx'
 import { Card } from '../../ui/Card.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
 import { GoalReveal } from '../apart/SecretGoals.tsx'
+import { JuryLeaderboardCard } from '../party-extras/JuryLeaderboardCard.tsx'
+import { useJuryStandings } from '../party-extras/useJuryStandings.ts'
 import {
   DefendantAvatar,
   defendantAvatarUrl,
@@ -46,6 +48,7 @@ export function ResultsStage({ snapshot, stageTitle, turnResultsBySeat, host }: 
   const [showEndingCard, setShowEndingCard] = useState(false)
   const [champion, ...others] = rankSpeakers(snapshot).filter(({ score }) => score)
   const awards = roundAwards(snapshot, turnResultsBySeat)
+  const standings = useJuryStandings(snapshot.code, host !== undefined)
   const quoteOf = ({ player }: RankedSpeaker) => turnResultsBySeat[player.seat]?.transcript.trim()
 
   return (
@@ -73,6 +76,7 @@ export function ResultsStage({ snapshot, stageTitle, turnResultsBySeat, host }: 
             </ol>
           )}
           {awards.length > 0 && <Awards awards={awards} />}
+          <JuryLeaderboardCard standings={standings} />
           {snapshot.mode === 'online' && <GoalReveal snapshot={snapshot} />}
           {champion && (
             <div className="flex flex-wrap gap-2">
@@ -132,7 +136,7 @@ function ChampionCard({
             opacity: { duration: 0.3, delay: 0.15 },
             y: { duration: 3.6, repeat: Number.POSITIVE_INFINITY, ease: 'easeInOut', delay: 0.6 },
           }}
-          className="absolute -right-8 bottom-0 z-10 h-[84%] object-contain object-bottom drop-shadow-lg"
+          className="absolute -right-8 bottom-0 z-10 h-[84%] object-contain object-bottom drop-shadow-lg max-sm:top-24 max-sm:bottom-auto max-sm:h-64"
         />
       )}
       <div className="relative z-20 flex flex-col items-start gap-2">
@@ -146,14 +150,14 @@ function ChampionCard({
           </motion.span>
           {t('results.championTag')}
         </p>
-        <h2 className="flex flex-col items-start gap-2 font-display text-mega leading-none font-black italic drop-shadow-xs">
+        <h2 className="flex flex-col items-start gap-2 font-display text-display leading-none font-black italic drop-shadow-xs sm:text-mega">
           <span>{score?.titles[0] ?? t('results.championTitle')}</span>
-          <span className="inline-flex items-center gap-2 rounded-card border-3 border-ink bg-cream px-3.5 py-1 text-display break-words not-italic shadow-offset-onair">
+          <span className="inline-flex items-center gap-2 rounded-card border-3 border-ink bg-cream px-3.5 py-1 text-title break-words not-italic sm:text-display shadow-offset-onair">
             {player.displayName}
           </span>
         </h2>
       </div>
-      <div className="relative z-20 flex w-full flex-col gap-3 sm:w-3/5">
+      <div className="relative z-20 flex w-full flex-col gap-3 max-sm:mt-32 sm:w-3/5">
         {quote && (
           <motion.blockquote
             initial={reducedMotion ? false : { y: 18, opacity: 0, rotate: -2 }}

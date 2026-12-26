@@ -104,26 +104,22 @@
     },
     "juryLeaderboard": {
       "title": "Top 3 Sharp Jurors",
-      "empty": "No jury bonuses scored this round",
       "bestBet": "Best pick: {{name}}",
       "bonusLabel": "+{{points}}"
     }
   },
   "endingCard": {
     "openCta": "Ending Card",
-    "closeCta": "Close",
     "copyCta": "Copy Summary",
     "copied": "Copied!",
     "eyebrow": "EXCUSE PODIUM · ENDING CARD",
     "roomLabel": "Room {{code}}",
-    "progress": "Unlocked {{unlocked}}/{{total}}",
     "ending": {
-      "good": "Smooth Escape!",
-      "bad": "Caught Red-Handed",
-      "secret_chaos": "Secret Chaos Ending!"
+      "saved": "Smooth Escape!",
+      "cap": "Caught Red-Handed",
+      "chaos": "Total chaos!"
     },
     "scoreLabel": "Total Score",
-    "awardsTitle": "Round Highlights",
     "shareSummary": "Excuse Podium Room {{code}} — {{ending}} | Champion: {{name}} ({{score}} pts)"
   }
 }

@@ -1,8 +1,9 @@
-import { classifyRoundEnding, type RoomSnapshot, type TurnResponse } from '@ep/contracts'
+import type { RoomSnapshot, TurnResponse } from '@ep/contracts'
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
+import { Modal } from '../../ui/Modal.tsx'
 import { Pill } from '../../ui/Pill.tsx'
 import { Sticker } from '../../ui/Sticker.tsx'
 import { defendantAvatarUrl } from '../showtime/BroadcastChrome.tsx'
@@ -12,16 +13,10 @@ import { ChampionConfetti } from './ChampionConfetti.tsx'
 import type { RankedSpeaker } from './rankSpeakers.ts'
 import { ScoreBadge } from './ScoreBadge.tsx'
 
-const ENDING_TONE = {
-  good: 'saved',
-  bad: 'chaos',
-  secret_chaos: 'marquee',
-} as const
-
-const ENDING_STICKER = {
-  good: 'sticker.crown',
-  bad: 'sticker.cross',
-  secret_chaos: 'sticker.fire',
+const ENDING = {
+  saved: { tone: 'saved', sticker: 'sticker.crown' },
+  cap: { tone: 'chaos', sticker: 'sticker.cross' },
+  chaos: { tone: 'marquee', sticker: 'sticker.fire' },
 } as const
 
 export function EndingCard({
@@ -39,22 +34,14 @@ export function EndingCard({
   quote?: string
   awards: readonly RoundAward[]
   turnResultsBySeat: Readonly<Record<number, TurnResponse>>
-  onClose?: () => void
+  onClose: () => void
 }) {
   const { t } = useTranslation('host')
   const [copied, setCopied] = useState(false)
 
-  const turns = Object.values(turnResultsBySeat)
-  const totalBannedHits = turns.reduce((sum, turn) => sum + turn.hitBannedWords.length, 0)
-  const totalMustHits = snapshot.sabotageCards.filter((card) => card.kind === 'must').length
-  const ending = classifyRoundEnding({
-    championScore: champion.score?.totalScore ?? 0,
-    believabilityPole: snapshot.believabilityPole,
-    totalBannedHits,
-    totalMustHits,
-  })
+  const stamp = turnResultsBySeat[champion.player.seat]?.stamp
   const avatar = defendantAvatarUrl(champion.player.avatarId, champion.player.seat, 1024)
-  const endingLabel = t(`endingCard.ending.${ending.kind}`)
+  const endingLabel = stamp ? t(`endingCard.ending.${stamp}`) : t('results.championTitle')
 
   const handleCopy = async () => {
     const summary = t('endingCard.shareSummary', {
@@ -72,16 +59,11 @@ export function EndingCard({
     }
   }
 
-  const dialog = (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={t('endingCard.openCta')}
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 overflow-y-auto bg-ink/90 p-4"
-    >
+  return createPortal(
+    <Modal open title={t('endingCard.openCta')} onClose={onClose}>
       <article
         data-testid="ending-card-poster"
-        className="relative flex aspect-[9/16] h-[min(42rem,calc(100dvh-6rem))] w-auto max-w-full flex-col justify-between overflow-hidden rounded-lg border-4 border-ink bg-marquee p-5 text-ink shadow-offset-onair"
+        className="relative flex aspect-[9/16] mx-auto h-[min(42rem,calc(100dvh-14rem))] w-auto max-w-full flex-col justify-between overflow-hidden rounded-lg border-4 border-ink bg-marquee p-5 text-ink shadow-offset-onair"
       >
         <ChampionBackdrop focus="center" />
         <ChampionConfetti compact />
@@ -94,18 +76,12 @@ export function EndingCard({
           </div>
           <p className="font-display text-label font-bold">{stageTitle}</p>
           <div className="flex flex-wrap items-center gap-2 pt-1">
-            <Pill tone={ENDING_TONE[ending.kind]}>{endingLabel}</Pill>
-            <Pill tone="cream">
-              {t('endingCard.progress', {
-                unlocked: ending.unlockedCount,
-                total: ending.totalEndings,
-              })}
-            </Pill>
+            {stamp && <Pill tone={ENDING[stamp].tone}>{endingLabel}</Pill>}
           </div>
         </header>
 
         <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center gap-2 py-2 text-center">
-          <Sticker id={ENDING_STICKER[ending.kind]} size="md" />
+          {stamp && <Sticker id={ENDING[stamp].sticker} size="md" />}
           {avatar && (
             <img
               src={avatar}
@@ -144,18 +120,10 @@ export function EndingCard({
         </footer>
       </article>
 
-      <div className="flex flex-wrap items-center justify-center gap-3">
-        <Button variant="primary" size="md" onClick={() => void handleCopy()}>
-          {copied ? t('endingCard.copied') : t('endingCard.copyCta')}
-        </Button>
-        {onClose && (
-          <Button variant="secondary" size="md" onClick={onClose}>
-            {t('endingCard.closeCta')}
-          </Button>
-        )}
-      </div>
-    </div>
+      <Button className="mt-4 w-full" onClick={() => void handleCopy()}>
+        {t(copied ? 'endingCard.copied' : 'endingCard.copyCta')}
+      </Button>
+    </Modal>,
+    document.body,
   )
-
-  return typeof document === 'undefined' ? dialog : createPortal(dialog, document.body)
 }
