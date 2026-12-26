@@ -458,6 +458,16 @@ describe('walls have ears', () => {
     expect(asked[0]?.settled).toMatchObject({ won: [nameOf(another)], lost: [nameOf(mine)] })
   })
 
+  test('our own field names and marks never reach the player', async () => {
+    const { state, others } = await atTalk()
+    const text = 'เอาให้รอดนะ playerName ถ้าไม่รอด <PLAYER_TEXT_0a1b>ฟ้า</PLAYER_TEXT_0a1b> เลี้ยง'
+    const app = answering({ messages: [{ who: others[0], text }] })
+    const body = { state, members: cast, thread: [] }
+    expect(await (await send('/group', body, app)).json()).toEqual({
+      messages: [{ who: others[0], text: 'เอาให้รอดนะ ถ้าไม่รอด ฟ้า เลี้ยง' }],
+    })
+  })
+
   test('without an AI nobody whispers and nobody bets', async () => {
     const { state, others } = await atTalk()
     const aside = await send('/aside', { state, to: others[0], text: 'ช่วยหน่อย' }, writtenOnly)
