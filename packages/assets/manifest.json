@@ -506,6 +506,15 @@
       "1536": "files/backdrop/haunted-school@1536.webp"
     }
   },
+  "backdrop.hidden-study": {
+    "kind": "backdrop",
+    "width": 1536,
+    "height": 1024,
+    "src": {
+      "768": "files/backdrop/hidden-study@768.webp",
+      "1536": "files/backdrop/hidden-study@1536.webp"
+    }
+  },
   "backdrop.hospital-ward": {
     "kind": "backdrop",
     "width": 1536,
@@ -873,15 +882,6 @@
     "src": {
       "768": "files/backdrop/science-lab@768.webp",
       "1536": "files/backdrop/science-lab@1536.webp"
-    }
-  },
-  "backdrop.hidden-study": {
-    "kind": "backdrop",
-    "width": 1536,
-    "height": 1024,
-    "src": {
-      "768": "files/backdrop/hidden-study@768.webp",
-      "1536": "files/backdrop/hidden-study@1536.webp"
     }
   },
   "backdrop.skytrain-platform": {
@@ -2396,6 +2396,15 @@
       "1024": "files/poster/startup-shark@1024.webp"
     }
   },
+  "prop.aircon-remote": {
+    "kind": "prop",
+    "width": 199,
+    "height": 303,
+    "src": {
+      "160": "files/prop/aircon-remote@160.webp",
+      "199": "files/prop/aircon-remote@199.webp"
+    }
+  },
   "prop.alarm-clock": {
     "kind": "prop",
     "width": 391,
@@ -2450,6 +2459,24 @@
       "427": "files/prop/bed@427.webp"
     }
   },
+  "prop.bike-helmet": {
+    "kind": "prop",
+    "width": 258,
+    "height": 246,
+    "src": {
+      "160": "files/prop/bike-helmet@160.webp",
+      "258": "files/prop/bike-helmet@258.webp"
+    }
+  },
+  "prop.binoculars": {
+    "kind": "prop",
+    "width": 298,
+    "height": 250,
+    "src": {
+      "160": "files/prop/binoculars@160.webp",
+      "298": "files/prop/binoculars@298.webp"
+    }
+  },
   "prop.blueprint": {
     "kind": "prop",
     "width": 454,
@@ -2466,6 +2493,15 @@
     "src": {
       "160": "files/prop/boba@160.webp",
       "246": "files/prop/boba@246.webp"
+    }
+  },
+  "prop.bolt-cutter": {
+    "kind": "prop",
+    "width": 294,
+    "height": 318,
+    "src": {
+      "160": "files/prop/bolt-cutter@160.webp",
+      "294": "files/prop/bolt-cutter@294.webp"
     }
   },
   "prop.bonfire": {
@@ -2639,6 +2675,15 @@
       "425": "files/prop/comb-hair@425.webp"
     }
   },
+  "prop.compass": {
+    "kind": "prop",
+    "width": 235,
+    "height": 277,
+    "src": {
+      "160": "files/prop/compass@160.webp",
+      "235": "files/prop/compass@235.webp"
+    }
+  },
   "prop.contract": {
     "kind": "prop",
     "width": 449,
@@ -2675,6 +2720,15 @@
       "412": "files/prop/crystal-ball@412.webp"
     }
   },
+  "prop.curtain-red": {
+    "kind": "prop",
+    "width": 261,
+    "height": 316,
+    "src": {
+      "160": "files/prop/curtain-red@160.webp",
+      "261": "files/prop/curtain-red@261.webp"
+    }
+  },
   "prop.desk": {
     "kind": "prop",
     "width": 449,
@@ -2682,6 +2736,15 @@
     "src": {
       "160": "files/prop/desk@160.webp",
       "449": "files/prop/desk@449.webp"
+    }
+  },
+  "prop.desk-lamp": {
+    "kind": "prop",
+    "width": 216,
+    "height": 297,
+    "src": {
+      "160": "files/prop/desk-lamp@160.webp",
+      "216": "files/prop/desk-lamp@216.webp"
     }
   },
   "prop.diamond-pink": {
@@ -2711,6 +2774,15 @@
       "325": "files/prop/doll@325.webp"
     }
   },
+  "prop.donation-box": {
+    "kind": "prop",
+    "width": 236,
+    "height": 282,
+    "src": {
+      "160": "files/prop/donation-box@160.webp",
+      "236": "files/prop/donation-box@236.webp"
+    }
+  },
   "prop.door-ajar": {
     "kind": "prop",
     "width": 270,
@@ -2720,6 +2792,42 @@
       "270": "files/prop/door-ajar@270.webp"
     }
   },
+  "prop.door-metal": {
+    "kind": "prop",
+    "width": 228,
+    "height": 290,
+    "src": {
+      "160": "files/prop/door-metal@160.webp",
+      "228": "files/prop/door-metal@228.webp"
+    }
+  },
+  "prop.door-wood": {
+    "kind": "prop",
+    "width": 216,
+    "height": 300,
+    "src": {
+      "160": "files/prop/door-wood@160.webp",
+      "216": "files/prop/door-wood@216.webp"
+    }
+  },
+  "prop.doorbell": {
+    "kind": "prop",
+    "width": 166,
+    "height": 298,
+    "src": {
+      "160": "files/prop/doorbell@160.webp",
+      "166": "files/prop/doorbell@166.webp"
+    }
+  },
+  "prop.dumbbell": {
+    "kind": "prop",
+    "width": 297,
+    "height": 196,
+    "src": {
+      "160": "files/prop/dumbbell@160.webp",
+      "297": "files/prop/dumbbell@297.webp"
+    }
+  },
   "prop.durian": {
     "kind": "prop",
     "width": 468,
@@ -2727,6 +2835,32 @@
     "src": {
       "160": "files/prop/durian@160.webp",
       "468": "files/prop/durian@468.webp"
+    }
+  },
+  "prop.ear-trumpet": {
+    "kind": "prop",
+    "width": 302,
+    "height": 245,
+    "src": {
+      "160": "files/prop/ear-trumpet@160.webp",
+      "302": "files/prop/ear-trumpet@302.webp"
+    }
+  },
+  "prop.electric-fan": {
+    "kind": "prop",
+    "width": 213,
+    "height": 305,
+    "src": {
+      "160": "files/prop/electric-fan@160.webp",
+      "213": "files/prop/electric-fan@213.webp"
+    }
+  },
+  "prop.elevator-buttons": {
+    "kind": "prop",
+    "width": 146,
+    "height": 282,
+    "src": {
+      "146": "files/prop/elevator-buttons@146.webp"
     }
   },
   "prop.envelope-sealed": {
@@ -2765,6 +2899,15 @@
       "442": "files/prop/fingerprint-kit@442.webp"
     }
   },
+  "prop.fire-extinguisher": {
+    "kind": "prop",
+    "width": 169,
+    "height": 306,
+    "src": {
+      "160": "files/prop/fire-extinguisher@160.webp",
+      "169": "files/prop/fire-extinguisher@169.webp"
+    }
+  },
   "prop.first-aid": {
     "kind": "prop",
     "width": 418,
@@ -2772,6 +2915,15 @@
     "src": {
       "160": "files/prop/first-aid@160.webp",
       "418": "files/prop/first-aid@418.webp"
+    }
+  },
+  "prop.fish-tank": {
+    "kind": "prop",
+    "width": 300,
+    "height": 274,
+    "src": {
+      "160": "files/prop/fish-tank@160.webp",
+      "300": "files/prop/fish-tank@300.webp"
     }
   },
   "prop.flashlight": {
@@ -2801,6 +2953,15 @@
       "428": "files/prop/flip-flop@428.webp"
     }
   },
+  "prop.food-cart": {
+    "kind": "prop",
+    "width": 317,
+    "height": 329,
+    "src": {
+      "160": "files/prop/food-cart@160.webp",
+      "317": "files/prop/food-cart@317.webp"
+    }
+  },
   "prop.footprints": {
     "kind": "prop",
     "width": 291,
@@ -2828,6 +2989,15 @@
       "368": "files/prop/fried-chicken@368.webp"
     }
   },
+  "prop.fuse-box": {
+    "kind": "prop",
+    "width": 273,
+    "height": 264,
+    "src": {
+      "160": "files/prop/fuse-box@160.webp",
+      "273": "files/prop/fuse-box@273.webp"
+    }
+  },
   "prop.garland": {
     "kind": "prop",
     "width": 272,
@@ -2835,6 +3005,15 @@
     "src": {
       "160": "files/prop/garland@160.webp",
       "272": "files/prop/garland@272.webp"
+    }
+  },
+  "prop.gate-locked": {
+    "kind": "prop",
+    "width": 273,
+    "height": 287,
+    "src": {
+      "160": "files/prop/gate-locked@160.webp",
+      "273": "files/prop/gate-locked@273.webp"
     }
   },
   "prop.gavel": {
@@ -2864,6 +3043,15 @@
       "284": "files/prop/ghost-meter@284.webp"
     }
   },
+  "prop.gift-box": {
+    "kind": "prop",
+    "width": 258,
+    "height": 276,
+    "src": {
+      "160": "files/prop/gift-box@160.webp",
+      "258": "files/prop/gift-box@258.webp"
+    }
+  },
   "prop.glass-shards": {
     "kind": "prop",
     "width": 421,
@@ -2889,6 +3077,15 @@
     "src": {
       "160": "files/prop/gloves-black@160.webp",
       "410": "files/prop/gloves-black@410.webp"
+    }
+  },
+  "prop.hand-bell": {
+    "kind": "prop",
+    "width": 221,
+    "height": 285,
+    "src": {
+      "160": "files/prop/hand-bell@160.webp",
+      "221": "files/prop/hand-bell@221.webp"
     }
   },
   "prop.handcuffs": {
@@ -2972,6 +3169,15 @@
       "407": "files/prop/instant-camera@407.webp"
     }
   },
+  "prop.karaoke-machine": {
+    "kind": "prop",
+    "width": 313,
+    "height": 264,
+    "src": {
+      "160": "files/prop/karaoke-machine@160.webp",
+      "313": "files/prop/karaoke-machine@313.webp"
+    }
+  },
   "prop.key-ring": {
     "kind": "prop",
     "width": 424,
@@ -2988,6 +3194,23 @@
     "src": {
       "160": "files/prop/keycard@160.webp",
       "388": "files/prop/keycard@388.webp"
+    }
+  },
+  "prop.keypad": {
+    "kind": "prop",
+    "width": 181,
+    "height": 263,
+    "src": {
+      "160": "files/prop/keypad@160.webp",
+      "181": "files/prop/keypad@181.webp"
+    }
+  },
+  "prop.ladder": {
+    "kind": "prop",
+    "width": 151,
+    "height": 323,
+    "src": {
+      "151": "files/prop/ladder@151.webp"
     }
   },
   "prop.lantern": {
@@ -3017,6 +3240,40 @@
       "408": "files/prop/letter-crumpled@408.webp"
     }
   },
+  "prop.light-switch": {
+    "kind": "prop",
+    "width": 154,
+    "height": 214,
+    "src": {
+      "154": "files/prop/light-switch@154.webp"
+    }
+  },
+  "prop.locker": {
+    "kind": "prop",
+    "width": 144,
+    "height": 359,
+    "src": {
+      "144": "files/prop/locker@144.webp"
+    }
+  },
+  "prop.lost-found-box": {
+    "kind": "prop",
+    "width": 327,
+    "height": 326,
+    "src": {
+      "160": "files/prop/lost-found-box@160.webp",
+      "327": "files/prop/lost-found-box@327.webp"
+    }
+  },
+  "prop.lottery-ticket": {
+    "kind": "prop",
+    "width": 250,
+    "height": 267,
+    "src": {
+      "160": "files/prop/lottery-ticket@160.webp",
+      "250": "files/prop/lottery-ticket@250.webp"
+    }
+  },
   "prop.love-letter": {
     "kind": "prop",
     "width": 420,
@@ -3033,6 +3290,15 @@
     "src": {
       "160": "files/prop/lunch-tray@160.webp",
       "480": "files/prop/lunch-tray@480.webp"
+    }
+  },
+  "prop.magnet-string": {
+    "kind": "prop",
+    "width": 176,
+    "height": 300,
+    "src": {
+      "160": "files/prop/magnet-string@160.webp",
+      "176": "files/prop/magnet-string@176.webp"
     }
   },
   "prop.magnifier": {
@@ -3071,6 +3337,24 @@
       "424": "files/prop/megaphone@424.webp"
     }
   },
+  "prop.menu-board": {
+    "kind": "prop",
+    "width": 250,
+    "height": 286,
+    "src": {
+      "160": "files/prop/menu-board@160.webp",
+      "250": "files/prop/menu-board@250.webp"
+    }
+  },
+  "prop.metal-detector": {
+    "kind": "prop",
+    "width": 276,
+    "height": 303,
+    "src": {
+      "160": "files/prop/metal-detector@160.webp",
+      "276": "files/prop/metal-detector@276.webp"
+    }
+  },
   "prop.microphone": {
     "kind": "prop",
     "width": 196,
@@ -3078,6 +3362,15 @@
     "src": {
       "160": "files/prop/microphone@160.webp",
       "196": "files/prop/microphone@196.webp"
+    }
+  },
+  "prop.microwave": {
+    "kind": "prop",
+    "width": 304,
+    "height": 221,
+    "src": {
+      "160": "files/prop/microwave@160.webp",
+      "304": "files/prop/microwave@304.webp"
     }
   },
   "prop.mirror-cracked": {
@@ -3098,6 +3391,15 @@
       "419": "files/prop/money-bag@419.webp"
     }
   },
+  "prop.money-envelope": {
+    "kind": "prop",
+    "width": 240,
+    "height": 300,
+    "src": {
+      "160": "files/prop/money-envelope@160.webp",
+      "240": "files/prop/money-envelope@240.webp"
+    }
+  },
   "prop.mookata": {
     "kind": "prop",
     "width": 512,
@@ -3114,6 +3416,15 @@
     "src": {
       "160": "files/prop/mortar@160.webp",
       "460": "files/prop/mortar@460.webp"
+    }
+  },
+  "prop.mosquito-coil": {
+    "kind": "prop",
+    "width": 234,
+    "height": 276,
+    "src": {
+      "160": "files/prop/mosquito-coil@160.webp",
+      "234": "files/prop/mosquito-coil@234.webp"
     }
   },
   "prop.motorbike": {
@@ -3188,6 +3499,15 @@
       "449": "files/prop/old-radio@449.webp"
     }
   },
+  "prop.old-tv": {
+    "kind": "prop",
+    "width": 296,
+    "height": 234,
+    "src": {
+      "160": "files/prop/old-tv@160.webp",
+      "296": "files/prop/old-tv@296.webp"
+    }
+  },
   "prop.old-well": {
     "kind": "prop",
     "width": 460,
@@ -3204,6 +3524,15 @@
     "src": {
       "160": "files/prop/padlock-broken@160.webp",
       "410": "files/prop/padlock-broken@410.webp"
+    }
+  },
+  "prop.parcel": {
+    "kind": "prop",
+    "width": 288,
+    "height": 248,
+    "src": {
+      "160": "files/prop/parcel@160.webp",
+      "288": "files/prop/parcel@288.webp"
     }
   },
   "prop.phone-cracked": {
@@ -3269,6 +3598,15 @@
       "428": "files/prop/pinboard@428.webp"
     }
   },
+  "prop.plastic-stool": {
+    "kind": "prop",
+    "width": 245,
+    "height": 260,
+    "src": {
+      "160": "files/prop/plastic-stool@160.webp",
+      "245": "files/prop/plastic-stool@245.webp"
+    }
+  },
   "prop.pocket-watch": {
     "kind": "prop",
     "width": 414,
@@ -3278,6 +3616,15 @@
       "414": "files/prop/pocket-watch@414.webp"
     }
   },
+  "prop.postcard": {
+    "kind": "prop",
+    "width": 273,
+    "height": 224,
+    "src": {
+      "160": "files/prop/postcard@160.webp",
+      "273": "files/prop/postcard@273.webp"
+    }
+  },
   "prop.potion": {
     "kind": "prop",
     "width": 423,
@@ -3285,6 +3632,15 @@
     "src": {
       "160": "files/prop/potion@160.webp",
       "423": "files/prop/potion@423.webp"
+    }
+  },
+  "prop.printer": {
+    "kind": "prop",
+    "width": 289,
+    "height": 246,
+    "src": {
+      "160": "files/prop/printer@160.webp",
+      "289": "files/prop/printer@289.webp"
     }
   },
   "prop.ray-gun": {
@@ -3303,6 +3659,15 @@
     "src": {
       "160": "files/prop/receipt@160.webp",
       "310": "files/prop/receipt@310.webp"
+    }
+  },
+  "prop.record-player": {
+    "kind": "prop",
+    "width": 295,
+    "height": 296,
+    "src": {
+      "160": "files/prop/record-player@160.webp",
+      "295": "files/prop/record-player@295.webp"
     }
   },
   "prop.red-button": {
@@ -3330,6 +3695,24 @@
     "src": {
       "160": "files/prop/red-drink-spill@160.webp",
       "448": "files/prop/red-drink-spill@448.webp"
+    }
+  },
+  "prop.report-card": {
+    "kind": "prop",
+    "width": 269,
+    "height": 302,
+    "src": {
+      "160": "files/prop/report-card@160.webp",
+      "269": "files/prop/report-card@269.webp"
+    }
+  },
+  "prop.rice-cooker": {
+    "kind": "prop",
+    "width": 307,
+    "height": 287,
+    "src": {
+      "160": "files/prop/rice-cooker@160.webp",
+      "307": "files/prop/rice-cooker@307.webp"
     }
   },
   "prop.ring-box": {
@@ -3404,6 +3787,15 @@
       "260": "files/prop/role-witness@260.webp"
     }
   },
+  "prop.rope-hook": {
+    "kind": "prop",
+    "width": 278,
+    "height": 269,
+    "src": {
+      "160": "files/prop/rope-hook@160.webp",
+      "278": "files/prop/rope-hook@278.webp"
+    }
+  },
   "prop.sacred-thread": {
     "kind": "prop",
     "width": 393,
@@ -3431,6 +3823,15 @@
       "451": "files/prop/salt-circle@451.webp"
     }
   },
+  "prop.scissors": {
+    "kind": "prop",
+    "width": 292,
+    "height": 302,
+    "src": {
+      "160": "files/prop/scissors@160.webp",
+      "292": "files/prop/scissors@292.webp"
+    }
+  },
   "prop.scratches": {
     "kind": "prop",
     "width": 356,
@@ -3438,6 +3839,15 @@
     "src": {
       "160": "files/prop/scratches@160.webp",
       "356": "files/prop/scratches@356.webp"
+    }
+  },
+  "prop.screwdriver": {
+    "kind": "prop",
+    "width": 283,
+    "height": 277,
+    "src": {
+      "160": "files/prop/screwdriver@160.webp",
+      "283": "files/prop/screwdriver@283.webp"
     }
   },
   "prop.scroll": {
@@ -3611,6 +4021,33 @@
       "416": "files/prop/ticket-stub@416.webp"
     }
   },
+  "prop.tiffin": {
+    "kind": "prop",
+    "width": 196,
+    "height": 328,
+    "src": {
+      "160": "files/prop/tiffin@160.webp",
+      "196": "files/prop/tiffin@196.webp"
+    }
+  },
+  "prop.train-ticket": {
+    "kind": "prop",
+    "width": 300,
+    "height": 192,
+    "src": {
+      "160": "files/prop/train-ticket@160.webp",
+      "300": "files/prop/train-ticket@300.webp"
+    }
+  },
+  "prop.trapdoor": {
+    "kind": "prop",
+    "width": 311,
+    "height": 244,
+    "src": {
+      "160": "files/prop/trapdoor@160.webp",
+      "311": "files/prop/trapdoor@311.webp"
+    }
+  },
   "prop.trash-bag": {
     "kind": "prop",
     "width": 446,
@@ -3627,6 +4064,15 @@
     "src": {
       "160": "files/prop/treasure-chest@160.webp",
       "470": "files/prop/treasure-chest@470.webp"
+    }
+  },
+  "prop.treasure-map": {
+    "kind": "prop",
+    "width": 274,
+    "height": 264,
+    "src": {
+      "160": "files/prop/treasure-map@160.webp",
+      "274": "files/prop/treasure-map@274.webp"
     }
   },
   "prop.trophy": {
@@ -3717,6 +4163,41 @@
     "src": {
       "160": "files/prop/wardrobe@160.webp",
       "299": "files/prop/wardrobe@299.webp"
+    }
+  },
+  "prop.water-cooler": {
+    "kind": "prop",
+    "width": 135,
+    "height": 313,
+    "src": {
+      "135": "files/prop/water-cooler@135.webp"
+    }
+  },
+  "prop.water-jar": {
+    "kind": "prop",
+    "width": 256,
+    "height": 280,
+    "src": {
+      "160": "files/prop/water-jar@160.webp",
+      "256": "files/prop/water-jar@256.webp"
+    }
+  },
+  "prop.wedding-cake": {
+    "kind": "prop",
+    "width": 247,
+    "height": 301,
+    "src": {
+      "160": "files/prop/wedding-cake@160.webp",
+      "247": "files/prop/wedding-cake@247.webp"
+    }
+  },
+  "prop.wedding-invite": {
+    "kind": "prop",
+    "width": 260,
+    "height": 278,
+    "src": {
+      "160": "files/prop/wedding-invite@160.webp",
+      "260": "files/prop/wedding-invite@260.webp"
     }
   },
   "prop.wheelchair": {

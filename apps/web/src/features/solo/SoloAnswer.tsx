@@ -38,6 +38,8 @@ interface SoloAnswerProps {
   shown: string | undefined
   onShow: (id: string | undefined) => void
   onSearch: () => void
+  /** There is something to look at in this place. */
+  canSearch: boolean
   onDeal: (id: string) => void
   onMap: () => void
   meters: readonly ShownMeter[]
@@ -56,6 +58,7 @@ export function SoloAnswer({
   shown,
   onShow,
   onSearch,
+  canSearch,
   onDeal,
   onMap,
   meters,
@@ -139,6 +142,11 @@ export function SoloAnswer({
           )
         })}
       </ul>
+      {options.length === 0 && !say && canSearch && (
+        <Button size="lg" disabled={sending} onClick={onSearch}>
+          {t('search.lookAround')}
+        </Button>
+      )}
       {say && evidence.length > 0 && (
         <EvidenceRow
           label={t('search.show', { name: say.to })}

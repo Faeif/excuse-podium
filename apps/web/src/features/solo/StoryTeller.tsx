@@ -41,6 +41,8 @@ interface StoryTellerProps {
   children: (voice: ReturnType<typeof useSoloVoice>, search: Search) => ReactNode
   /** Lets the player look around. Without it the things in a place are only there to be seen. */
   onFind?: (id: string) => void
+  /** Leaves through a door in the place. */
+  onOpenDoor?: (thing: string) => void
   /** The player's phone, bag and map, while one of them is out. */
   carried?: (what: Carried, onClose: () => void, search: Search | undefined) => ReactNode
   /** What just came in on the player's phone, and a way to read it. */
@@ -59,6 +61,7 @@ export function StoryTeller({
   ending,
   children,
   onFind,
+  onOpenDoor,
   carried,
   news,
 }: StoryTellerProps) {
@@ -167,7 +170,13 @@ export function StoryTeller({
           found={state.clues}
           phones={turn.phones}
           items={turn.items}
-          tools={bag.filter(({ tool }) => tool)}
+          bag={bag}
+          helper={turn.cast.find(({ id }) => id === turn.helper)}
+          onOpenDoor={
+            here.name === beats.at(-1)?.place.name && next.kind === 'answer'
+              ? onOpenDoor
+              : undefined
+          }
           startWith={searching.tool}
           onFind={onFind}
           onClose={() => setSearching(null)}

@@ -242,8 +242,13 @@ async function hearExcuse(
 function placeOf(story: SoloStory, placeId: string): SoloBeat['place'] {
   const place = story.places.find(({ id }) => id === placeId)
   if (!place) throw new RangeError(`unknown place ${placeId}`)
-  const { name, backdrop, things } = place
-  return { name, backdrop, ...(things && { things: things.map(placed) }) }
+  const { name, backdrop, things, dark } = place
+  return {
+    name,
+    backdrop,
+    ...(things && { things: things.map(placed) }),
+    ...(dark && { dark }),
+  }
 }
 
 /** Plays every scene up to the next thing the player has to decide. */
@@ -316,9 +321,10 @@ function mapFrom(
   state: StoryState,
   around: readonly string[],
 ) {
-  if (!ways || !here) return undefined
+  const onMap = ways?.filter(({ door }) => !door) ?? []
+  if (onMap.length === 0 || !here) return undefined
   const placeAt = (id: string) => story.places.find((place) => place.id === id)
-  const all = [{ place: here, needs: undefined }, ...ways]
+  const all = [{ place: here, needs: undefined }, ...onMap]
   return story.places.flatMap(({ id }) => {
     const way = all.find(({ place }) => place === id)
     const place = placeAt(id)
@@ -493,6 +499,7 @@ function describeTurn(story: SoloStory, rules: SoloRules, shown: Shown): SoloTur
     ...(noted && { noted }),
     ...(effects.length > 0 && { effects }),
     ...(without.length > 0 && { without }),
+    ...(story.helper && { helper: story.helper }),
     next: describeNext(story, node, { state, usedWords, talk }, rules),
   }
 }
@@ -661,8 +668,11 @@ async function takeTurn(
     return describeTurn(story, rules, { before, usedWords, memory, ...shown })
   }
 
-  if (move.kind === 'walk') {
-    const index = node.ways?.findIndex(({ place }) => place === move.to) ?? -1
+  if (move.kind === 'walk' || move.kind === 'door') {
+    const index =
+      node.ways?.findIndex(({ place, door }) =>
+        move.kind === 'door' ? door === move.thing : !door && place === move.to,
+      ) ?? -1
     if (!meetsCondition(before, node.ways?.[index]?.needs) || index < 0)
       throw new InvalidSoloMoveError()
     const after = advanceStory(story, before, { kind: 'way', index })

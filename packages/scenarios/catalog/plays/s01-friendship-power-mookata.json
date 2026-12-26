@@ -3317,6 +3317,18 @@
         },
         {
           "say": {
+            "th": "ในเครื่องยังมีข้อความเมื่อคืนค่ะ \"{lie}\" ...สี่คน สี่เรื่อง ไม่มีใครอยู่ตรงนั้นเลย",
+            "en": "I still have last night's message. \"{lie}\"... Four people, four stories, and nobody was there."
+          },
+          "who": "reporter-lens",
+          "stage": {
+            "voice": {
+              "gap": "long"
+            }
+          }
+        },
+        {
+          "say": {
             "th": "ขอโทษนะคะ เทปวันจันทร์... จะให้เลนส์เปิดฉบับไหนดี",
             "en": "Excuse me. About Monday... Which version would you like me to play?"
           },
@@ -3754,5 +3766,30 @@
       "th": "ป้าเจ้าของร้านขายเตาเก่าใบนั้นไปแล้ว ให้นักศึกษาคนหนึ่งที่หอห้ามปิ้งย่างเด็ดขาด เขาถามแค่ว่า \"มันเข้าใต้เตียงได้ไหมครับ\"",
       "en": "The old pan has been sold to a student whose dorm forbids grilling. He had one question: “Does it fit under a bed?”"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "reporter-lens",
+      "ask": {
+        "th": "เช็กข้อมูลก่อนออกอากาศค่ะ เมื่อวานเย็นคุณอยู่ที่ไหน",
+        "en": "Fact check before we air. Where were you yesterday evening?"
+      },
+      "ideas": [
+        {
+          "th": "ลับดาบแห่งมิตรภาพ",
+          "en": "sharpening the blade of friendship"
+        },
+        {
+          "th": "ช่วยแมวลงจากพระอาทิตย์ตก",
+          "en": "helping a cat down from the sunset"
+        },
+        {
+          "th": "ประชุมลับกับตัวเอง",
+          "en": "a secret meeting with myself"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

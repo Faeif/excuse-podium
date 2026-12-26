@@ -11,7 +11,7 @@ import { type CallToolResult, McpServer } from '@modelcontextprotocol/server'
 import { z } from 'zod'
 import { codeError } from './effectCode.ts'
 import { MAKING_TOOLS, type MakingToolName, type Workshop } from './making.ts'
-import type { PictureShelf } from './pictureLibrary.ts'
+import { type PictureShelf, thingJob } from './pictureLibrary.ts'
 
 type Changed = ReturnType<typeof runStoryTool>
 /** The stories of the person an app is connected to, and nobody else's. */
@@ -165,7 +165,7 @@ function addWritingTools(server: McpServer, { desk, blank }: ConnectorOptions) {
         spendingAnEdit(async () => {
           const { has: hasPicture } = await desk.shelf()
           const result = await desk.change(story_id, (story) =>
-            runStoryTool(story, name, change, { hasPicture, codeError }),
+            runStoryTool(story, name, change, { hasPicture, codeError, jobOf: thingJob }),
           )
           if (!result) return refuse(NOT_FOUND)
           if (!result.ok) return refuse(`not done: ${result.why}`)
@@ -214,7 +214,7 @@ function addManyChanges(server: McpServer, { desk }: ConnectorOptions) {
         let refused: ReturnType<typeof runSteps>['refused'] = []
         let done: StoryChange[] = []
         const result = await desk.change(story_id, (story) => {
-          const ran = runSteps(story, steps, { hasPicture, codeError })
+          const ran = runSteps(story, steps, { hasPicture, codeError, jobOf: thingJob })
           done = ran.done
           refused = ran.refused
           const [change] = done.slice(-1)

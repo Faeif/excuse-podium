@@ -31,7 +31,7 @@ function TakeOut({
       className="relative size-11 shrink-0 cursor-pointer rounded-md transition-transform hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-cream active:scale-95"
     >
       <span
-        key={count}
+        key={`picture-${count}`}
         className={`block size-full ${count > 0 ? 'motion-safe:animate-peek' : ''}`}
       >
         {picture}

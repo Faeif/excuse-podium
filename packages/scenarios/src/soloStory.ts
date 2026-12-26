@@ -33,6 +33,8 @@ export type SoloStory = StoryGraph & {
   effects?: readonly OwnEffect[]
   /** What the player may be asked before it begins. */
   oldLies?: readonly OldLie[]
+  /** Whom a stuck player can call. */
+  helper?: string
   /** The story to go on to when this one is over. */
   leadsTo?: { id: string; title: string; line: string }
 }
@@ -430,5 +432,6 @@ export function createdSoloStory(story: CreatedStory): SoloStory {
     rules,
     ...(effects && { effects }),
     ...(oldLies?.length && { oldLies }),
+    ...(story.helper && { helper: story.helper }),
   }
 }

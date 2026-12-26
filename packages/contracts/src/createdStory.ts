@@ -132,6 +132,8 @@ export const CreatedScene = z
     name: text(LIMITS.sceneName),
     backdrop: AssetId,
     things: z.array(StoryThing).max(THING_LIMITS.inScene).optional(),
+    /** Nothing can be found here before there is some light. */
+    dark: z.literal(true).optional(),
     deals: z.array(StoryDeal).max(ITEM_LIMITS.deals).optional(),
     lines: Lines.min(1),
     after: After,
@@ -215,6 +217,8 @@ export const CreatedStory = z
     oldLies: z.array(OldLie).max(OLD_LIE_LIMITS.inStory).optional(),
     /** Scenes to walk between freely. A scene that is not on it holds the player until they answer. */
     map: z.array(MapPlace).max(ITEM_LIMITS.map).optional(),
+    /** Whom a stuck player can call for a hint. */
+    helper: Id.optional(),
     endings: z.array(CreatedEnding).min(1).max(LIMITS.endings),
     /** Effects made for this story; its lines name them. */
     effects: z.array(OwnEffect).max(OWN_EFFECT_LIMITS.effects).optional(),

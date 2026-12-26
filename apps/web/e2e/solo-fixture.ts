@@ -69,6 +69,17 @@ export async function serveSolo(
   })
 }
 
+/** Plays a story that only exists in a test. */
+export async function serveStory(page: Page, story: CreatedStory) {
+  await serveSolo(page)
+  const graph = createdSoloStory(story)
+  await page.route('**/api/solo/*', async (route) => {
+    const { move } = SoloTurnRequest.parse(route.request().postDataJSON())
+    const json = await playSoloTurn(graph, move, loadSoloRules(), async () => null)
+    return route.fulfill({ json })
+  })
+}
+
 /** A card between two scenes says what is on it first. */
 export const next = (page: Page) => page.getByRole('button', { name: /(^|· )ต่อไป$/ })
 export const answers = (page: Page) => page.locator('[data-options] button')

@@ -6,11 +6,13 @@ import {
   patchScene,
   removeScene,
   setAsks,
+  setDark,
 } from '@ep/contracts/story-edit'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../../ui/Button.tsx'
 import { Choice } from '../../ui/Choice.tsx'
 import { Input } from '../../ui/Field.tsx'
+import { Switch } from '../../ui/Switch.tsx'
 import { AskEditor } from './AskEditor.tsx'
 import { DealsEditor } from './DealsEditor.tsx'
 import { Labelled } from './Labelled.tsx'
@@ -57,6 +59,10 @@ export function ScenePanel() {
         onChange={(lines, field) => edit(patchScene(id, { lines }), field)}
       />
       <ThingsEditor scene={scene} />
+      <Switch isOn={scene.dark === true} onChange={(isOn) => edit(setDark(id, isOn))}>
+        <strong className="block font-display text-label">{t('scene.dark')}</strong>
+        <span className="text-small text-cream-dim">{t('scene.darkHint')}</span>
+      </Switch>
       <Choice
         label={t('scene.after')}
         value={after.kind}

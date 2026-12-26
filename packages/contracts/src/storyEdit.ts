@@ -295,6 +295,15 @@ const forgetPicks = (gone: readonly string[]) => (story: CreatedStory) =>
     picked: when.picked.filter((id) => !gone.includes(id)),
   }))
 
+/** Without its key it simply opens. */
+function unlocked<T extends { with?: string | undefined }>(
+  lock: T,
+  isGone: (id: string | undefined) => boolean,
+): T {
+  const { with: key, ...open } = lock
+  return isGone(key) ? (open as T) : lock
+}
+
 /** Whatever asked for these things, gave them or hid them no longer does. */
 const forgetThings = (gone: readonly string[]) => (story: CreatedStory) => {
   const isGone = (id: string | undefined) => id !== undefined && gone.includes(id)
@@ -310,11 +319,11 @@ const forgetThings = (gone: readonly string[]) => (story: CreatedStory) => {
         deals: scene.deals.filter(({ wants, gives }) => !isGone(wants) && !isGone(gives)),
       }),
       ...(scene.things && {
-        things: scene.things.map(({ hidden, ...thing }) => {
-          if (!hidden || isGone(hidden.gives)) return thing
-          const { with: tool, ...open } = hidden
-          return { ...thing, hidden: isGone(tool) ? open : hidden }
-        }),
+        things: scene.things.map(({ hidden, door, ...thing }) => ({
+          ...thing,
+          ...(hidden && !isGone(hidden.gives) && { hidden: unlocked(hidden, isGone) }),
+          ...(door && { door: unlocked(door, isGone) }),
+        })),
       }),
     })),
   }
@@ -347,9 +356,34 @@ export const setDeals =
     }),
   })
 
+export const setDark =
+  (id: string, isDark: boolean): Edit =>
+  (story) => ({
+    ...story,
+    scenes: story.scenes.map((scene) => {
+      if (scene.id !== id) return scene
+      const { dark: _, ...rest } = scene
+      return isDark ? { ...rest, dark: true } : rest
+    }),
+  })
+
+export const setHelper =
+  (who: string | undefined): Edit =>
+  ({ helper: _, ...story }) => ({ ...story, ...(who && { helper: who }) })
+
 export const setMap =
   (places: NonNullable<CreatedStory['map']>): Edit =>
   ({ map: _, ...story }) => ({ ...story, ...(places.length > 0 && { map: places }) })
+
+const withoutDoorsTo = (scene: CreatedScene, id: string): CreatedScene =>
+  scene.things?.some(({ door }) => door?.to === id)
+    ? {
+        ...scene,
+        things: scene.things.map(({ door, ...thing }) =>
+          door && door.to !== id ? { ...thing, door } : thing,
+        ),
+      }
+    : scene
 
 /** Whatever led here goes on to where this scene led. */
 export const removeScene =
@@ -364,6 +398,7 @@ export const removeScene =
     const scenes = story.scenes
       .filter((other) => other.id !== id)
       .map((other) => mapOutcomes(other, (way) => (way.next === id ? { ...way, next } : way)))
+      .map((other) => withoutDoorsTo(other, id))
     const map = (story.map ?? []).filter((place) => place.scene !== id)
     const left = setMap(map)(
       forgetPicks(optionsOf(scene).map((option) => option.id))({ ...story, scenes }),
@@ -515,7 +550,15 @@ export const removeCast =
       lines: ending.lines.map(leaves),
     }))
     const oldLies = story.oldLies?.filter(({ who }) => who !== id)
-    return { ...story, cast, scenes, endings, ...(oldLies && { oldLies }) }
+    const { helper, ...rest } = story
+    return {
+      ...rest,
+      cast,
+      scenes,
+      endings,
+      ...(oldLies && { oldLies }),
+      ...(helper && helper !== id && { helper }),
+    }
   }
 
 export const addMeter =

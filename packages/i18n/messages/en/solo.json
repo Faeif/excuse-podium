@@ -119,7 +119,12 @@
     "open": "Search the place ({{count}})",
     "again": "Look around again",
     "locked": "Something in this place has to be found first",
-    "show": "Show {{name}}:"
+    "show": "Show {{name}}:",
+    "tooDark": "Too dark to see anything. Find some light first",
+    "call": "Call {{name}}",
+    "advice": "Try the spot that is blinking",
+    "lookAround": "Look for a way out",
+    "goOn": "Keep looking"
   },
   "memory": {
     "noted": "{{name}} will remember:",
@@ -245,7 +250,10 @@
     "touch": "Touch",
     "open": "Open",
     "watch": "Watch",
-    "dig": "Dig"
+    "dig": "Dig",
+    "door": "Door",
+    "on": "Turn on",
+    "off": "Turn off"
   },
   "tune": {
     "open": "Settings",
@@ -317,5 +325,11 @@
     "save": "Save picture",
     "invite": "Talk your way out of it at"
   },
-  "curtainCall": "Curtain call"
+  "curtainCall": "Curtain call",
+  "door": {
+    "locked": "Locked. It takes a key",
+    "unlock": "Use {{name}}",
+    "go": "Go in",
+    "later": "Hear this out first, then go"
+  }
 }

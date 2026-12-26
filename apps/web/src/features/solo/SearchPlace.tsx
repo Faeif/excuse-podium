@@ -2,6 +2,7 @@ import type { AssetId } from '@ep/assets'
 import {
   canExamine,
   canTake,
+  givesLight,
   type HeldItem,
   held,
   isLyingThere,
@@ -21,11 +22,13 @@ import { PlacePicture } from '../../stage/PlacePicture.tsx'
 import { ItemPicture, THING_BOX, ThingPicture, thingStyle } from '../../stage/ThingPicture.tsx'
 import { Button } from '../../ui/Button.tsx'
 import { NoteCard } from './NoteCard.tsx'
+import { DoorCard, HelperSays, isTurnedOn, useHum } from './PlaceParts.tsx'
 import { FoundPhone } from './phone/FoundPhone.tsx'
 import { PhoneOverlay } from './phone/PhoneFrame.tsx'
 import { PhoneLock } from './phone/PhoneLock.tsx'
 
 const HINT_MS = 2600
+const ADVICE_MS = 7000
 const DARK: readonly (StageMood | undefined)[] = ['night', 'dark']
 /** What a tool sounds like when it works. */
 const SOUND: Record<ToolKind, Cue> = {
@@ -64,6 +67,11 @@ export const isDone = (thing: PlacedThing, found: readonly string[]) =>
   (!canTake(thing) || found.includes(thing.id)) &&
   (!thing.hidden || found.includes(thing.hidden.gives))
 
+export interface Helper {
+  name: string
+  portrait: string
+}
+
 interface SearchPlaceProps {
   place: SoloBeat['place']
   mood: StageMood | undefined
@@ -71,7 +79,12 @@ interface SearchPlaceProps {
   phones: SoloTurnResponse['phones']
   /** What may be hidden around here. */
   items: SoloTurnResponse['items']
-  tools: readonly HeldItem[]
+  /** Everything the player carries. */
+  bag: readonly HeldItem[]
+  /** Whom they can call when they are stuck. */
+  helper?: Helper | undefined
+  /** Leaves through a door. Without it all doors stay shut for now. */
+  onOpenDoor?: ((thing: string) => void) | undefined
   /** Already in hand when the player starts looking. */
   startWith?: string | undefined
   onFind: (id: string) => void
@@ -85,7 +98,9 @@ export function SearchPlace({
   found,
   phones,
   items = [],
-  tools,
+  bag,
+  helper,
+  onOpenDoor,
   startWith,
   onFind,
   onClose,
@@ -93,17 +108,31 @@ export function SearchPlace({
   const { t } = useTranslation('solo')
   const dialog = useRef<HTMLDialogElement>(null)
   const view = useRef<HTMLDivElement>(null)
+  const room = useRef<HTMLDivElement>(null)
   const [looking, setLooking] = useState<PlacedThing | null>(null)
   const [got, setGot] = useState<HeldItem | null>(null)
   const [hint, setHint] = useState<string | null>(null)
-  const [inHand, setInHand] = useState(startWith)
+  const tools = bag.filter(({ tool }) => tool)
+  const [inHand, setInHand] = useState(
+    startWith ?? (place.dark ? tools.find(givesLight)?.id : undefined),
+  )
+  /** What was switched since the player came in. */
+  const [flipped, setFlipped] = useState<readonly string[]>([])
+  const [advice, setAdvice] = useState<string | null>(null)
   const [nothing, setNothing] = useState(false)
   const things = lookableIn(place)
   const isHere = (thing: PlacedThing) => isLyingThere({ clues: found, flags: [] }, thing)
-  const left = things.filter((thing) => !isDone(thing, found))
-  const isDark = DARK.includes(mood)
+  const isOn = (thing: PlacedThing) => isTurnedOn(thing, found, flipped)
+  const isLit = things.some((thing) => thing.turnsOn?.lights && isOn(thing))
   const tool = tools.find(({ id }) => id === inHand)
   const beam = tool?.tool && BEAMS[tool.tool.kind]
+  const isDark = (DARK.includes(mood) || place.dark === true) && !isLit
+  const isBlind = place.dark === true && !isLit && !(tool && givesLight(tool))
+  // Small things lie on top, so that a big one never keeps a finger from them.
+  const inSight = (isBlind ? things.filter(givesLight) : things).toSorted((a, b) => b.size - a.size)
+  const toFind = things.filter((thing) => canTake(thing) || thing.hidden)
+  const left = toFind.filter((thing) => !isDone(thing, found))
+  useHum(things.flatMap((thing) => (isOn(thing) ? (thing.turnsOn?.sound ?? []) : [])))
 
   useEffect(() => {
     dialog.current?.showModal()
@@ -121,6 +150,11 @@ export function SearchPlace({
     const timer = setTimeout(() => setNothing(false), HINT_MS)
     return () => clearTimeout(timer)
   }, [nothing])
+  useEffect(() => {
+    if (!advice) return
+    const timer = setTimeout(() => setAdvice(null), ADVICE_MS)
+    return () => clearTimeout(timer)
+  }, [advice])
 
   const phone = looking && phones?.[looking.id]
   const isClosed = (thing: PlacedThing) => thing.hidden && !found.includes(thing.hidden.gives)
@@ -137,7 +171,24 @@ export function SearchPlace({
     play('boing')
     setNothing(true)
   }
+  const flip = (thing: PlacedThing) => {
+    const wasOn = isOn(thing)
+    const isFirst = !found.includes(thing.id)
+    playSound({ id: 'plop' })
+    // A lamp that was found burns until somebody turns it off again.
+    if (!(isFirst && thing.turnsOn?.lights))
+      setFlipped((now) =>
+        now.includes(thing.id) ? now.filter((id) => id !== thing.id) : [...now, thing.id],
+      )
+    if (isFirst) onFind(thing.id)
+    if (!wasOn && thing.note) setLooking(thing)
+  }
   const lookAt = (thing: PlacedThing) => {
+    if (thing.door) {
+      playSound({ id: 'knock', power: 'soft' })
+      return setLooking(thing)
+    }
+    if (thing.turnsOn && !tool) return flip(thing)
     if (tool && isClosed(thing) && thing.hidden?.with === tool.id)
       return reveal(thing, tool.tool?.kind)
     if (tool && isDone(thing, found)) return tryTool(thing, tool)
@@ -149,9 +200,12 @@ export function SearchPlace({
     setLooking(thing)
   }
   const giveHint = () => {
-    const next = left[0]
+    const next = left.find((thing) => inSight.includes(thing)) ?? things.find(({ door }) => door)
     if (!next) return
-    play('whoosh')
+    if (helper) {
+      playSound({ id: 'ring', power: 'soft' })
+      setAdvice(next.tip || t('search.advice'))
+    } else play('whoosh')
     setHint(next.id)
     view.current
       ?.querySelector(`[data-look="${next.id}"]`)
@@ -160,6 +214,9 @@ export function SearchPlace({
   const pointLight = ({ clientX, clientY, currentTarget }: PointerEvent<HTMLElement>) => {
     currentTarget.style.setProperty('--light-x', `${clientX}px`)
     currentTarget.style.setProperty('--light-y', `${clientY}px`)
+    // The dark moves along with the picture, so its middle is counted from the picture's edge.
+    const edge = room.current?.getBoundingClientRect().left ?? 0
+    currentTarget.style.setProperty('--room-x', `${clientX - edge}px`)
   }
   return (
     <dialog
@@ -177,14 +234,25 @@ export function SearchPlace({
       className="m-0 h-dvh max-h-none w-dvw max-w-none overflow-hidden bg-ink text-cream"
     >
       <div ref={view} className="h-full overflow-x-auto overflow-y-hidden overscroll-contain">
-        <div className="@container-size relative h-full w-[max(100dvw,150dvh)] overflow-hidden">
+        <div
+          ref={room}
+          className="@container-size relative h-full w-[max(100dvw,150dvh)] overflow-hidden"
+        >
           <PlacePicture
             backdrop={place.backdrop as AssetId}
             things={place.things?.filter(isHere)}
           />
+          {isBlind && (
+            <div
+              aria-hidden="true"
+              data-blind
+              className="pointer-events-none absolute inset-0 bg-radial-[circle_min(30vw,9rem)_at_var(--room-x,50%)_var(--light-y,60%)] from-ink/70 to-ink/97"
+            />
+          )}
           <div className="absolute top-1/2 left-1/2 h-[max(100cqh,66.67cqw)] w-[max(100cqw,150cqh)] -translate-1/2">
-            {things.filter(isHere).map((thing) => {
-              const isFound = isDone(thing, found)
+            {inSight.filter(isHere).map((thing) => {
+              const isFound = !thing.door && isDone(thing, found)
+              const verb = verbOf(thing, isOn(thing))
               const secret = beam && isClosed(thing) && thing.hidden?.with === inHand
               const hiddenItem = secret && items.find(({ id }) => id === thing.hidden?.gives)
               return (
@@ -193,10 +261,10 @@ export function SearchPlace({
                   type="button"
                   data-look={thing.id}
                   aria-label={
-                    isFound || found.includes(thing.id)
-                      ? thing.name
-                      : thing.act
-                        ? `${t('search.something')} · ${t(`verb.${thing.act}`)}`
+                    thing.door || isFound || found.includes(thing.id)
+                      ? `${thing.name}${thing.door || thing.turnsOn ? ` · ${t(`verb.${verb ?? 'look'}`)}` : ''}`
+                      : verb
+                        ? `${t('search.something')} · ${t(`verb.${verb}`)}`
                         : t('search.something')
                   }
                   onClick={() => lookAt(thing)}
@@ -212,12 +280,19 @@ export function SearchPlace({
                       <ThingPicture thing={{ asset: hiddenItem.asset, flat: true }} />
                     </span>
                   )}
-                  {!isFound && thing.act && (
+                  {isOn(thing) && (
+                    <span
+                      aria-hidden="true"
+                      data-on
+                      className={`pointer-events-none absolute -inset-1/2 -z-10 rounded-pill bg-radial from-marquee/45 to-transparent to-70% ${thing.turnsOn?.lights ? 'scale-150' : 'motion-safe:animate-pulse'}`}
+                    />
+                  )}
+                  {verb && (!isFound || thing.turnsOn) && (
                     <span className="absolute top-full left-1/2 mt-1 -translate-x-1/2 rounded-pill border-2 border-ink bg-cream px-2 py-0.5 font-display text-caption font-black whitespace-nowrap text-ink">
-                      {t(`verb.${thing.act}`)}
+                      {t(`verb.${verb}`)}
                     </span>
                   )}
-                  {isFound && (
+                  {isFound && !thing.turnsOn && (
                     <span className="absolute -top-2 -right-2 flex size-6 items-center justify-center rounded-pill border-2 border-ink bg-saved font-display text-caption font-black text-ink">
                       ✓
                     </span>
@@ -233,25 +308,27 @@ export function SearchPlace({
           aria-hidden="true"
           data-beam={tool?.tool?.kind}
           style={{ '--beam': beam } as CSSProperties}
-          className="pointer-events-none fixed inset-0 bg-radial-[circle_min(28vw,12rem)_at_var(--light-x,50vw)_var(--light-y,50vh)] from-(--beam)/45 via-(--beam)/12 via-70% to-ink/62"
+          className={`pointer-events-none fixed inset-0 bg-radial-[circle_min(28vw,12rem)_at_var(--light-x,50vw)_var(--light-y,50vh)] from-(--beam)/45 via-(--beam)/12 via-70% ${isDark && place.dark ? 'to-ink/94' : 'to-ink/62'}`}
         />
       )}
-      {isDark && !beam && (
+      {isDark && !beam && !isBlind && (
         <div
           aria-hidden="true"
           data-torch
-          className="pointer-events-none fixed inset-0 bg-radial-[circle_min(34vw,15rem)_at_var(--light-x,50vw)_var(--light-y,50vh)] from-transparent from-35% to-ink/88"
+          className={`pointer-events-none fixed inset-0 bg-radial-[circle_min(34vw,15rem)_at_var(--light-x,50vw)_var(--light-y,50vh)] from-transparent from-35% to-ink/88`}
         />
       )}
       <header className="pointer-events-none fixed inset-x-0 top-0 flex items-start justify-between gap-2 bg-gradient-to-b from-ink/85 to-transparent p-3 pb-10">
         <div>
           <h2 className="font-display text-title font-black">{keepThaiWords(place.name)}</h2>
-          <p role="status" className="font-display text-label font-bold text-marquee">
-            {t(left.length > 0 ? 'search.count' : 'search.all', {
-              found: things.length - left.length,
-              total: things.length,
-            })}
-          </p>
+          {toFind.length > 0 && (
+            <p role="status" className="font-display text-label font-bold text-marquee">
+              {t(left.length > 0 ? 'search.count' : 'search.all', {
+                found: toFind.length - left.length,
+                total: toFind.length,
+              })}
+            </p>
+          )}
         </div>
         <Button
           size="sm"
@@ -264,26 +341,48 @@ export function SearchPlace({
       </header>
       {!looking && !got && (
         <footer className="pointer-events-none fixed inset-x-0 bottom-0 flex flex-col items-center gap-2 bg-gradient-to-t from-ink/85 to-transparent p-3 pt-10 text-center">
+          {helper && advice && <HelperSays helper={helper} say={advice} />}
           <p role="status" className="text-small text-cream">
             {nothing && t('tool.nothing')}
             {!nothing &&
               tool &&
               keepThaiWords(tool.tool?.how || t(`tool.${tool.tool?.kind ?? 'look'}`))}
-            {!nothing && !tool && t(isDark ? 'search.howDark' : 'search.how')}
+            {!nothing &&
+              !tool &&
+              t(isBlind ? 'search.tooDark' : isDark ? 'search.howDark' : 'search.how')}
           </p>
           <div className="flex max-w-full items-center gap-2">
             {tools.length > 0 && <ToolBelt tools={tools} inHand={inHand} onTake={setInHand} />}
-            {left.length > 0 && (
+            {(left.length > 0 || things.some(({ door }) => door)) && (
               <Button size="sm" variant="ghost" className="pointer-events-auto" onClick={giveHint}>
-                {t('search.hint')}
+                {helper ? t('search.call', { name: helper.name }) : t('search.hint')}
               </Button>
             )}
           </div>
         </footer>
       )}
       {got && <NoteCard key={got.id} thing={got} isNew onClose={() => setGot(null)} />}
-      {looking && !phone && (
-        <NoteCard thing={held(plain(looking))} onClose={() => setLooking(null)}>
+      {looking?.door && (
+        <DoorCard
+          thing={looking}
+          door={looking.door}
+          bag={bag}
+          onOpen={
+            onOpenDoor &&
+            (() => {
+              onOpenDoor(looking.id)
+              dialog.current?.close()
+            })
+          }
+          onClose={() => setLooking(null)}
+        />
+      )}
+      {looking && !phone && !looking.door && (
+        <NoteCard
+          thing={held(plain(looking))}
+          onClose={() => setLooking(null)}
+          {...(isClosed(looking) && { back: t('search.goOn') })}
+        >
           {isClosed(looking) && (
             <Closed
               thing={looking}
@@ -309,7 +408,27 @@ export function SearchPlace({
   )
 }
 
-const plain = ({ x, y, size, turn, flip, flat, act, hidden, ...item }: PlacedThing) => item
+/** What tapping it does, in a word. */
+const verbOf = ({ door, turnsOn, act }: PlacedThing, isOn: boolean) => {
+  if (door) return 'door'
+  if (turnsOn) return isOn ? 'off' : 'on'
+  return act
+}
+
+export const plain = ({
+  x,
+  y,
+  size,
+  turn,
+  flip,
+  flat,
+  act,
+  hidden,
+  door,
+  turnsOn,
+  tip,
+  ...item
+}: PlacedThing) => item
 
 function ToolBelt({
   tools,

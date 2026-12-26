@@ -30,6 +30,8 @@ const WIDTHS = {
 const SHEET_COLUMNS = 3
 /** Alpha below the first is dust, above the second is solid. */
 const DUST = [70, 200]
+/** Fewer pixels than this are not a part of any drawing. */
+const SPECK = 60
 const QUALITY = 82
 const FETCH_TIMEOUT_MS = 30_000
 
@@ -50,10 +52,12 @@ async function ensureRaw(/** @type {string} */ hash) {
 }
 
 /** Drops the dust around a drawing and cuts it down to what is left. */
-async function cutOut(/** @type {import('sharp').Sharp} */ picture) {
+async function cutOut(
+  /** @type {import('sharp').Sharp} */ picture,
+  [none = 0, solid = 255] = DUST,
+) {
   const { data, info } = await picture.ensureAlpha().raw().toBuffer({ resolveWithObject: true })
   const { width, height } = info
-  const [none = 0, solid = 255] = DUST
   let [left, top, right, bottom] = [width, height, -1, -1]
   for (let i = 3; i < data.length; i += 4) {
     const alpha = data[i] ?? 0
@@ -69,6 +73,43 @@ async function cutOut(/** @type {import('sharp').Sharp} */ picture) {
   if (right < 0) throw new Error('nothing is drawn here')
   const box = { left, top, width: right - left + 1, height: bottom - top + 1 }
   return { data, raw: { width, height, channels: /** @type {const} */ (4) }, box }
+}
+
+/**
+ * Which cell of the sheet every pixel belongs to. A drawing that reaches into the cell next door
+ * belongs to the one its middle is in, and comes out whole.
+ */
+function cellsOf(
+  /** @type {Awaited<ReturnType<typeof cutOut>>} */ { data, raw: { width, height } },
+) {
+  const cell = width / SHEET_COLUMNS
+  const cellOf = new Int16Array(width * height).fill(-1)
+  const isDrawn = (/** @type {number} */ at) => (data[at * 4 + 3] ?? 0) > 0 && cellOf[at] === -1
+  for (let start = 0; start < cellOf.length; start++) {
+    if (!isDrawn(start)) continue
+    const shape = [start]
+    let [across, down] = [0, 0]
+    cellOf[start] = -2
+    for (const at of shape) {
+      const x = at % width
+      across += x
+      down += Math.floor(at / width)
+      for (const next of [
+        at - width,
+        at + width,
+        ...(x > 0 ? [at - 1] : []),
+        ...(x < width - 1 ? [at + 1] : []),
+      ]) {
+        if (next < 0 || next >= cellOf.length || !isDrawn(next)) continue
+        cellOf[next] = -2
+        shape.push(next)
+      }
+    }
+    if (shape.length < SPECK) continue
+    const [column, row] = [across, down].map((sum) => Math.floor(sum / shape.length / cell))
+    for (const at of shape) cellOf[at] = (row ?? 0) * SHEET_COLUMNS + (column ?? 0)
+  }
+  return cellOf
 }
 
 /** @typedef {string | string[] | { id: string, clean: true }} Drawn */
@@ -89,13 +130,13 @@ async function* picturesIn(
     const { data, raw } = await cutOut(sharp(path))
     return yield { id: drawn.id, picture: sharp(data, { raw }) }
   }
-  const { width = 0 } = await sharp(path).metadata()
-  const cell = Math.floor(width / SHEET_COLUMNS)
+  const sheet = await cutOut(sharp(path))
+  const cellOf = cellsOf(sheet)
   for (const [i, id] of drawn.entries()) {
     if (!isWanted(id)) continue
-    const [column, row] = [i % SHEET_COLUMNS, Math.floor(i / SHEET_COLUMNS)]
-    const at = { left: column * cell, top: row * cell, width: cell, height: cell }
-    const { data, raw, box } = await cutOut(sharp(path).extract(at))
+    const own = Buffer.from(sheet.data)
+    for (let at = 0; at < cellOf.length; at++) if (cellOf[at] !== i) own[at * 4 + 3] = 0
+    const { data, raw, box } = await cutOut(sharp(own, { raw: sheet.raw }), [0, 255])
     const trimmed = await sharp(data, { raw }).extract(box).png().toBuffer()
     yield { id, picture: sharp(trimmed) }
   }

@@ -24,7 +24,7 @@ import { historyFor } from './chatHistory.ts'
 import { isTalkTool, runTalkTool, talkTools } from './chatTools.ts'
 import { codeError } from './effectCode.ts'
 import { isMakingTool, MAKING_TOOLS, type MakingToolName, makerFor, whyNotMade } from './making.ts'
-import { GAME_SHELF, type PictureShelf, shelfWith } from './pictureLibrary.ts'
+import { GAME_SHELF, type PictureShelf, shelfWith, thingJob } from './pictureLibrary.ts'
 
 /** A shorter reply is not worth starting. */
 const MIN_REPLY_TOKENS = 600
@@ -235,7 +235,7 @@ export async function chatAboutStory(
     }
     if (isPlanning)
       return void answers.set(call.id, 'not done: the creator wants to talk it through first')
-    const limits = { hasPicture: shelf.has, codeError, only: request.only }
+    const limits = { hasPicture: shelf.has, codeError, only: request.only, jobOf: thingJob }
     const result = runStoryTool(story, call.name, input, limits)
     if (!result.ok) return void answers.set(call.id, `not done: ${result.why}`)
     story = result.story

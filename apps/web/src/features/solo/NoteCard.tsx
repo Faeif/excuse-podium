@@ -17,12 +17,15 @@ export function NoteCard({
   thing,
   isNew = false,
   onClose,
+  back,
   children,
 }: {
   thing: HeldItem
   /** It just came into the player's hands. */
   isNew?: boolean
   onClose: () => void
+  /** What leaving it alone is called, when it does not go into the bag. */
+  back?: string
   /** What else can be done with it. */
   children?: ReactNode
 }) {
@@ -70,7 +73,7 @@ export function NoteCard({
         )}
         {children}
         <Button autoFocus variant={children ? 'secondary' : 'primary'} onClick={onClose}>
-          {t(children ? 'bag.back' : 'search.keep')}
+          {back ?? t(children ? 'bag.back' : 'search.keep')}
         </Button>
       </motion.div>
     </motion.section>

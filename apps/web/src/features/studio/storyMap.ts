@@ -10,10 +10,11 @@ export interface MapNode {
   row: number
 }
 
-export function nextOf({ after }: CreatedScene): string[] {
+export function nextOf({ after, things = [] }: CreatedScene): string[] {
   if (after.kind === 'go') return [after.next]
   const ways = [...after.options, ...(after.say ? [after.say.believed, after.say.doubted] : [])]
-  return [...new Set(ways.map(({ next }) => next))]
+  const doors = things.flatMap(({ door }) => door?.to ?? [])
+  return [...new Set([...ways.map(({ next }) => next), ...doors])]
 }
 
 /** Where each scene stands: one column further right than the first scene that leads to it. */

@@ -68,15 +68,6 @@ export function SoloEnding({
     >
       <EndingCard ending={ending} />
       <CurtainCall cast={cast} tone={ending.tone} />
-      {!isDraft && (
-        <div className="w-full max-w-2xl text-left empty:hidden">
-          {home.startsWith('/s/') ? (
-            <StandingBar slug={storyId} />
-          ) : (
-            <CatalogStandingBar story={storyId} here={home} />
-          )}
-        </div>
-      )}
       <p className="flex flex-wrap items-center justify-center gap-2">
         {isNew && <Pill tone="marquee">{t('newEnding')}</Pill>}
         {!isDraft && <Pill>{t('found', { found, total: ending.total ?? SOLO_ENDINGS })}</Pill>}
@@ -111,6 +102,15 @@ export function SoloEnding({
           </Link>
         )}
       </div>
+      {!isDraft && (
+        <div className="w-full max-w-2xl text-left empty:hidden">
+          {home.startsWith('/s/') ? (
+            <StandingBar slug={storyId} />
+          ) : (
+            <CatalogStandingBar story={storyId} here={home} />
+          )}
+        </div>
+      )}
       {shared && isSharing && <ShareDialog line={shared} onClose={() => setSharing(false)} />}
     </section>
   )
@@ -127,7 +127,10 @@ const FACES = {
 function CurtainCall({ cast, tone }: { cast: SoloTurnResponse['cast']; tone: Ending['tone'] }) {
   const { t } = useTranslation('solo')
   return (
-    <ul aria-label={t('curtainCall')} className="flex flex-wrap items-end justify-center gap-3">
+    <ul
+      aria-label={t('curtainCall')}
+      className="flex max-w-2xl flex-wrap items-end justify-center gap-3 rounded-card bg-ink/80 px-4 py-2"
+    >
       {cast.map(({ id, name, portrait }, index) => {
         const enters = 0.8 + index * 0.18
         return (

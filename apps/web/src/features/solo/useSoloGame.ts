@@ -16,6 +16,7 @@ import { readSavedPlayerName } from '../../lib/storyFormat.ts'
 import { posed } from '../../stage/posed.ts'
 import { entersWith, type OnStage, standing } from '../../stage/standing.ts'
 import { addMessages, forgetChats } from './phone/chatStore.ts'
+import { plain } from './SearchPlace.tsx'
 import { rememberSaid, saidElsewhere } from './saidBefore.ts'
 import { sharedLine } from './shareCard.ts'
 import { type SoloMove, sendSoloMove } from './soloApi.ts'
@@ -54,6 +55,7 @@ type Decision =
   | { kind: 'say'; text: string; show?: string | undefined; near: string[] }
   | { kind: 'deal'; deal: string }
   | { kind: 'walk'; to: string }
+  | { kind: 'door'; thing: string }
 
 /** The player knows what they just said, so the story picks up at the reaction to it. */
 const firstBeat = ({ beats }: SoloTurnResponse) => (beats[0]?.who === 'you' ? 1 : 0)
@@ -111,9 +113,7 @@ export const metSoFar = ({ turn, beat, past, met }: Extract<SoloGame, { status: 
 /** Everything the player found or was given and still has, in the order they got it. */
 export function bagOf({ found = [], items = [], beats, state }: SoloTurnResponse): HeldItem[] {
   const here = beats.flatMap(({ place }) => place.things ?? [])
-  const lying = [...found, ...here].map(({ x, y, size, turn, flip, flat, act, hidden, ...item }) =>
-    held(item),
-  )
+  const lying = [...found, ...here].map((thing) => held(plain(thing)))
   const byId = new Map([...lying, ...items].map((item) => [item.id, item]))
   return state.clues.flatMap((id) => (isInBag(state, id) ? (byId.get(id) ?? []) : []))
 }

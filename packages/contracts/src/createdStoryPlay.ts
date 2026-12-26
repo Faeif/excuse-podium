@@ -112,6 +112,21 @@ const hiddenFinds = (things: readonly StoryThing[], here: string) =>
       : [],
   )
 
+/** Doors are ways on that only show where they are. */
+const doorWays = (things: readonly StoryThing[], goTo: (scene: string) => string) =>
+  things.flatMap(({ id, door }) =>
+    door
+      ? [
+          {
+            place: `s-${door.to}`,
+            door: id,
+            ...(door.with && { needs: { allClues: [door.with], noFlags: [goneFlag(door.with)] } }),
+            next: goTo(door.to),
+          },
+        ]
+      : [],
+  )
+
 interface Remembered {
   /** Where one can walk to from a place on the map. */
   ways: readonly { place: string; needs?: ReturnType<typeof toCondition>; next: string }[]
@@ -133,6 +148,10 @@ function sceneNodes(
   const onward = after.kind === 'go' ? goTo(after.next) : `q-${id}`
   const search = searchNodes(scene, searches, onward)
   const isOnMap = ways.some((way) => way.place === place)
+  const waysOn = [
+    ...(isOnMap ? ways.filter((way) => way.place !== place) : []),
+    ...doorWays(things, goTo),
+  ]
   const been = isOnMap && !tries ? { effect: { flag: beenFlag(id) } } : {}
   const opening = { id: place, kind: 'scene', place, lines, ...been, next: search.first }
   if (after.kind === 'go') return [opening, ...search.nodes]
@@ -156,7 +175,7 @@ function sceneNodes(
     prompt: after.prompt,
     place,
     ...(scene.deals?.length && { deals: scene.deals.map((deal) => dealNode(deal, here, goTo)) }),
-    ...(isOnMap && { ways: ways.filter((way) => way.place !== place) }),
+    ...(waysOn.length > 0 && { ways: waysOn }),
     ...(finds.length > 0 && { finds }),
   }
   return [
@@ -225,7 +244,9 @@ export function compileCreatedStory(story: CreatedStory, tries = false): StoryGr
   const used = [
     ...conditions.flatMap((when) => when?.found ?? []),
     ...scenes.flatMap(({ deals = [] }) => deals).flatMap(({ wants }) => wants ?? []),
-    ...thingsIn(story).flatMap(({ hidden }) => hidden?.with ?? []),
+    ...thingsIn(story).flatMap(({ hidden, door }) =>
+      [hidden?.with, door?.with].flatMap((id) => id ?? []),
+    ),
   ]
   const goTo = (scene: string) =>
     !tries && visited.some(({ id }) => id === scene) ? `w-${scene}` : nodeFor(scene)
@@ -251,6 +272,7 @@ export function compileCreatedStory(story: CreatedStory, tries = false): StoryGr
         name: scene.name || title,
         backdrop: scene.backdrop,
         things: thingsHere(story, scene),
+        ...(scene.dark && { dark: true }),
       })),
       ...finales.map(({ place }) => place),
     ],

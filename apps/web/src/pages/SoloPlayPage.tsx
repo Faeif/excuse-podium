@@ -9,6 +9,7 @@ import { FlyingWords } from '../features/solo/FlyingWords.tsx'
 import { NewsBanner } from '../features/solo/NewsBanner.tsx'
 import { MapDialog } from '../features/solo/PlaceMap.tsx'
 import { MyPhone } from '../features/solo/phone/MyPhone.tsx'
+import { lookableIn } from '../features/solo/SearchPlace.tsx'
 import { SoloAnswer } from '../features/solo/SoloAnswer.tsx'
 import { SoloEnding } from '../features/solo/SoloEnding.tsx'
 import { StoryTeller } from '../features/solo/StoryTeller.tsx'
@@ -107,6 +108,7 @@ function Playing({
     setThrown(undefined)
     decide(move)
   }
+  const openDoor = (thing: string) => act({ kind: 'door', thing })
   const walk = (to: string) => act({ kind: 'walk', to })
   const map = next.kind === 'answer' ? next.map : undefined
   const listener = next.kind === 'answer' ? next.say?.to : undefined
@@ -162,6 +164,7 @@ function Playing({
       }}
       home={home}
       verdict={<Verdict key={turn.beats.length} turn={turn} />}
+      onOpenDoor={openDoor}
       flying={<FlyingWords text={sending === 'yes' ? thrown : undefined} landing={landing} />}
       ending={
         next.kind === 'ending' && (
@@ -198,6 +201,7 @@ function Playing({
               shown={held?.turn.state.nodeId === state.nodeId ? held.id : undefined}
               onShow={show}
               onSearch={() => search()}
+              canSearch={lookableIn(turn.beats.at(-1)?.place).length > 0}
               onMap={() => setMapOpen(true)}
               onDeal={(deal) => {
                 voice.hush()

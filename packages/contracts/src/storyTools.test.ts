@@ -32,6 +32,22 @@ describe('story tools', () => {
     expect(again).toMatchObject({ ok: true, change: { did: 'changed' } })
   })
 
+  test('a new thing does what its picture is for, unless it was told otherwise', () => {
+    const lamp = { size: 14, turnsOn: { lights: true as const } }
+    const known = { hasPicture: () => true, jobOf: () => lamp }
+    const thing = { id: 'lamp', name: 'โคมไฟ', asset: 'prop.desk-lamp', x: 40, y: 80, size: 20 }
+    const put = (from: typeof story, change: object = {}) => {
+      const input = { scene: 'scene-1', thing: { ...thing, ...change } }
+      const done = runStoryTool(from, 'put_thing', input, known)
+      if (!done.ok) throw new Error(done.why)
+      return done.story
+    }
+    const placed = put(story)
+    expect(placed.scenes[0]?.things).toEqual([{ ...thing, turnsOn: { lights: true } }])
+    expect(put(story, { turnsOn: {} }).scenes[0]?.things?.[0]?.turnsOn).toEqual({})
+    expect(put(placed, { x: 10 }).scenes[0]?.things?.[0]).not.toHaveProperty('turnsOn')
+  })
+
   test('a clip stays where its creator put it, and is not lent to others', () => {
     const id = '3f0c6f0e-7a51-4b7c-9d52-0e6a1b2c3d4e'
     const clip = 'clip.3f0c6f0e7a514b7c9d520e6a1b2c3d4e'

@@ -288,6 +288,8 @@ export const SoloTurnRequest = z
       z.object({ kind: z.literal('deal'), state: SoloState, deal: Slug }).strict(),
       /** Walks to another place on the map. */
       z.object({ kind: z.literal('walk'), state: SoloState, to: Slug }).strict(),
+      /** Goes through a door they have opened. */
+      z.object({ kind: z.literal('door'), state: SoloState, thing: Slug }).strict(),
       z
         .object({
           kind: z.literal('say'),
@@ -409,6 +411,7 @@ const SoloBeat = z
         name: z.string(),
         backdrop: AssetId,
         things: z.array(PlacedThing).max(THING_LIMITS.inScene).optional(),
+        dark: z.literal(true).optional(),
       })
       .strict(),
   })
@@ -469,6 +472,8 @@ export const SoloTurnResponse = z
     /** What somebody just made a note of, to hold against the player later. */
     noted: SoloMemory.optional(),
     asked: AskedBefore.optional(),
+    /** Whom the player can call when they are stuck. */
+    helper: Slug.optional(),
     /** What this story leaves out. */
     without: z.array(z.enum(['witness', 'bets'])).optional(),
     /** The story's own effects that these beats play. */

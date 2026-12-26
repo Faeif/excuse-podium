@@ -2,6 +2,7 @@ import { thingDefaults } from '@ep/assets'
 import {
   type CreatedScene,
   canExamine,
+  FINISH,
   type Hidden,
   ITEM_LIMITS,
   type StoryThing,
@@ -22,6 +23,7 @@ import { ItemPicker, ownableIn } from './ItemPicker.tsx'
 import { Labelled } from './Labelled.tsx'
 import { LibraryPicker } from './LibraryPicker.tsx'
 import { useStudioContext } from './studioContext.ts'
+import { DoorEditor, SwitchEditor } from './ThingJobs.tsx'
 
 /** New things land on the floor, each a little beside the last. */
 const landing = (count: number) => ({ x: 30 + ((count * 13) % 45), y: 84 })
@@ -35,9 +37,9 @@ export function ThingsEditor({ scene }: { scene: CreatedScene }) {
   const chosen = things.find(({ id }) => id === spot.thing)
   const add = (asset: string, name: string) => {
     const id = freeId(story, 'thing')
-    edit(
-      putThing(scene.id, { id, name, asset, ...landing(things.length), ...thingDefaults(asset) }),
-    )
+    const { leads, ...job } = thingDefaults(asset)
+    const place = { id, name, asset, ...landing(things.length), ...job }
+    edit(putThing(scene.id, leads ? { ...place, door: { to: FINISH } } : place))
     goTo({ thing: id })
   }
   return (
@@ -82,7 +84,7 @@ export function ThingsEditor({ scene }: { scene: CreatedScene }) {
 type Change = { [Key in keyof StoryThing]?: StoryThing[Key] | undefined }
 
 function ThingForm({ scene, thing }: { scene: string; thing: StoryThing }) {
-  const { edit, goTo } = useStudioContext()
+  const { story, edit, goTo } = useStudioContext()
   const { t } = useTranslation('studio')
   const set = (change: Change, field: string) =>
     edit(putThing(scene, kept(thing, change)), `${thing.id}-${field}`)
@@ -90,6 +92,25 @@ function ThingForm({ scene, thing }: { scene: string; thing: StoryThing }) {
     <div className="flex flex-col gap-3 rounded-md border-2 border-cream/15 p-3">
       <ItemFieldsForm item={thing} onChange={set} />
       <HiddenEditor hidden={thing.hidden} onChange={(hidden, field) => set({ hidden }, field)} />
+      <DoorEditor
+        scene={scene}
+        door={thing.door}
+        onChange={(door, field) => set({ door }, field)}
+      />
+      <SwitchEditor
+        turnsOn={thing.turnsOn}
+        onChange={(turnsOn, field) => set({ turnsOn }, field)}
+      />
+      {story.helper && canExamine(thing) && (
+        <Labelled label={t('thing.tip')}>
+          <Input
+            value={thing.tip ?? ''}
+            maxLength={ITEM_LIMITS.hint}
+            placeholder={t('thing.tipExample')}
+            onChange={({ target }) => set({ tip: target.value || undefined }, 'tip')}
+          />
+        </Labelled>
+      )}
       <Slider
         label={t('thing.size')}
         value={Math.round(thing.size)}

@@ -2267,6 +2267,21 @@
         },
         {
           "say": {
+            "th": "ก็เมื่อวานถามว่ามาร้านนี้ทำไมทุกที แกบอกว่า \"{lie}\" ...ใครเขาจะเชื่อ",
+            "en": "Yesterday I asked why it is always this café, and you said \"{lie}\"... Who would believe that?"
+          },
+          "who": "khaotu-roommate",
+          "stage": {
+            "effects": [
+              {
+                "id": "laugh",
+                "power": "soft"
+              }
+            ]
+          }
+        },
+        {
+          "say": {
             "th": "นึกว่าคบกันแล้วด้วย บอกแม่ไปแล้วเนี่ย",
             "en": "I thought you two were going out. I’ve told my mum."
           },
@@ -3017,5 +3032,30 @@
       "th": "มีร่มคันหนึ่งพิงอยู่ที่ป้ายรถเมล์ฝั่งตรงข้าม ไม่มีใครกาง ลุงสายแปดบอกว่ามันรอใครบางคนมาสองชั่วโมงแล้ว",
       "en": "An umbrella is leaning at the stop across the road, and nobody opens it. The driver says it has been waiting for someone for two hours"
     }
-  }
+  },
+  "oldLies": [
+    {
+      "id": "old-lie",
+      "who": "khaotu-roommate",
+      "ask": {
+        "th": "อือ... วันนี้ฝนตกอีกละ แกไปร้านนั้นทำไมทุกที",
+        "en": "Mm... raining again. Why do you always go to that café?"
+      },
+      "ideas": [
+        {
+          "th": "ร่มมันชอบที่นั่น",
+          "en": "my umbrella likes it there"
+        },
+        {
+          "th": "ไปนับลูกค้าให้เขา",
+          "en": "I count their customers"
+        },
+        {
+          "th": "เก้าอี้ตรงนั้นช่วยเรื่องหลัง",
+          "en": "that chair is good for my back"
+        }
+      ],
+      "by": "phone"
+    }
+  ]
 }

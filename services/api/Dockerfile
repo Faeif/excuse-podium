@@ -28,6 +28,7 @@ COPY package.json pnpm-workspace.yaml tsconfig.base.json ./
 COPY packages/contracts/package.json ./packages/contracts/package.json
 COPY packages/contracts/src ./packages/contracts/src
 COPY packages/assets/manifest.json ./packages/assets/manifest.json
+COPY packages/assets/things.json ./packages/assets/things.json
 # What clips and drawings can start from.
 COPY packages/assets/public/files/backdrop ./packages/assets/public/files/backdrop
 COPY packages/assets/public/files/character ./packages/assets/public/files/character

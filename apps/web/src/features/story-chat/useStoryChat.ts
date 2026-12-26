@@ -1,5 +1,5 @@
-import { hasAsset } from '@ep/assets'
-import { type CreatedStory, readClipName } from '@ep/contracts'
+import { hasAsset, thingDefaults } from '@ep/assets'
+import { type CreatedStory, jobOf, readClipName } from '@ep/contracts'
 import type { Edit } from '@ep/contracts/story-edit'
 import { runStoryTool, type StoryChange } from '@ep/contracts/story-tools'
 import { useEffect, useRef, useState } from 'react'
@@ -95,7 +95,10 @@ export function useStoryChat({ storyId, story, edit, onChange, onDrawn }: Studio
           if (event.kind === 'picture') onDrawn()
           continue
         }
-        const result = runStoryTool(now, event.name, event.input, { hasPicture })
+        const result = runStoryTool(now, event.name, event.input, {
+          hasPicture,
+          jobOf: (asset) => jobOf(thingDefaults(asset)),
+        })
         if (!result.ok) continue
         now = result.story
         edit(() => result.story, `chat-${id}`)
